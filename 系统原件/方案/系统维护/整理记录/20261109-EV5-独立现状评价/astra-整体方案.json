@@ -1,0 +1,356 @@
+{
+  "schemaVersion": 1,
+  "batch": "20261109-EV5-独立现状评价",
+  "status": "供主控实施与限定独审；不是验收回执",
+  "notAcceptanceReceipt": true,
+  "notLearningFacts": true,
+  "formalState": {
+    "day": 0,
+    "startDate": null,
+    "trialPausedAt": "E017",
+    "formalStartAuthorized": false
+  },
+  "sourcesRead": {
+    "personalDirect": [
+      "AGENTS.md",
+      "方案/课堂执行/正式教学新会话交接.md",
+      "方案/系统维护/整理记录/20261109-EV5-独立现状评价/评价发现.json",
+      "方案/课堂执行/T1训练与课堂落实.md",
+      "方案/课堂执行/T2训练与可靠执行.md",
+      "方案/课堂执行/T3应试深化与课堂执行.md",
+      "资料/教学备课母本/N1训练与补救/训练执行入口.md",
+      "资料/教学备课母本/M1概念实做/线代-D03-消元秩与等价.md",
+      "资料/教学备课母本/逐题备课/M2-2016-Q23.md",
+      "资料/教学备课母本/逐题备课/M2-2023-Q19.md",
+      "资料/教学备课母本/逐题备课/M2-2024-Q21.md",
+      "资料/教学备课母本/N1训练与补救/保护后讲练/A22.md"
+    ],
+    "structuredCurrentData": [
+      "方案/覆盖与容量/逐日执行事件.json",
+      "方案/覆盖与容量/容量计算.json",
+      "资料/教学备课母本/N1训练与补救/训练执行索引.json",
+      "资料/教学备课母本/N1训练与补救/T3原题动作路线.json",
+      "资料/教学备课母本/N1训练与补救/T4优先保持路线.json",
+      "资料/教学备课母本/N1训练与补救/S2训练任务.json",
+      "资料/教学备课母本/N1训练与补救/T1专项训练/任务索引.json"
+    ],
+    "sameChainReadReuse": "主控确认已实际完整读过当前规则/规划/每日及全部C01-C06/E001-E017、个人档案、阶段小结、教学问题、60卡点；未改部分同链复用；不声称本代理重新逐字阅读。"
+  },
+  "mustChange": [
+    {
+      "id": "teaching_handoffs",
+      "owner": "root",
+      "events": [
+        "D10-concept-01",
+        "D03-concept-02"
+      ],
+      "minutesUnchanged": [
+        65,
+        50
+      ],
+      "action": "同一原对象的后半演示转成明确接手、停点与提交后核答；不新增另一题",
+      "acceptance": "原内容完整、接手不预露核答、预算未称实测、受影响公式实看"
+    },
+    {
+      "id": "ordinary_evidence_and_send",
+      "owner": "ev5_runtime_fix",
+      "action": "普通记录受助/错误/完整性与通过身份一致；最终发送绑定真实claim；去内部身份及仅空白变化不绕过",
+      "acceptance": "正常路径与指定负例均通过，不写真实学习事实"
+    },
+    {
+      "id": "earlier_retention",
+      "owner": "ev5_runtime_fix",
+      "action": "限定白名单提前，真实日末/来源/容量同核；成功取消晚日未占hold及默认重复选择，后续反证恢复",
+      "acceptance": "下列正反例；晚日已reserved仍扣原claim，早日实耗不退"
+    },
+    {
+      "id": "current_narrative",
+      "owner": "root",
+      "action": "旧六项96/8941与T3 8919标历史候选，不与当前五包默认并列；同步容量分解、白名单和客观边界",
+      "acceptance": "当前叙述核验及人工读回，未变材料复用旧证据"
+    }
+  ],
+  "earlyRetentionWhitelist": [
+    {
+      "taskId": "S2-A17",
+      "rangeId": "M2-2017-Q19-P02",
+      "dayRange": [
+        19,
+        23
+      ],
+      "resourcePattern": "D{day:02d}-repair-01",
+      "minimumMinutes": 14,
+      "defaultDay": 28,
+      "defaultResource": "D28-review_spare-02"
+    },
+    {
+      "taskId": "S2-F07",
+      "rangeId": "M2-2025-Q22-P02",
+      "days": [
+        24
+      ],
+      "resourceIds": [
+        "D24-repair-01"
+      ],
+      "minimumMinutes": 23,
+      "defaultDay": 25,
+      "defaultResource": "D25-review_spare-02"
+    },
+    {
+      "taskId": "S2-D10",
+      "rangeId": "M2-2016-Q13-WHOLE",
+      "days": [
+        24
+      ],
+      "resourceIds": [
+        "D24-repair-01"
+      ],
+      "minimumMinutes": 17,
+      "defaultDay": 28,
+      "defaultResource": "D28-review_spare-02"
+    },
+    {
+      "taskId": "S2-V01",
+      "rangeId": "M2-2020-Q17-WHOLE",
+      "days": [
+        17
+      ],
+      "resourceIds": [
+        "S2-D17-headroom"
+      ],
+      "minimumMinutes": 17,
+      "defaultDay": 27,
+      "defaultResource": "D27-review_spare-02",
+      "condition": "原headroom6，至少另11真实同日净节余；D24固定局部已给驻点，不开放日末提前"
+    }
+  ],
+  "earlyGates": [
+    "urgentEarlierCheck=true",
+    "urgentEvidenceRef",
+    "当前来源/同父前问/正式真实前置正确",
+    "跨最新真实来源与帮助日",
+    "ready_for_extra及无阻塞、未完attempt",
+    "requiredTasksAndFeedbackComplete=true",
+    "真实dayEndEvidenceRef",
+    "单槽余量>=任务/教师含反馈估计/历史完整实耗的最大值",
+    "取题与最终发送重核"
+  ],
+  "successfulEarlyRules": {
+    "requires": [
+      "当前task/range/package有效源",
+      "真实committed claim",
+      "全部输出逐项原答判断correct",
+      "反馈完成及全部帮助身份齐",
+      "wholeRangeIndependent=true",
+      "completeRetentionPassed=true",
+      "无后续同范围新助、错误、缺项、unknown或源变"
+    ],
+    "effects": [
+      "释放晚日未占hold",
+      "selector不以旧需要机械重选同站",
+      "早日真实claim永远保留",
+      "晚日已实际reserved仍扣原claims"
+    ],
+    "notEnough": [
+      "准备",
+      "预留",
+      "局部成功",
+      "受助正确",
+      "partial",
+      "resume"
+    ],
+    "laterCounterevidence": "撤销旧成功对晚日待检的豁免，凭最新真实依据重新预留"
+  },
+  "capacity": {
+    "eventCount": 446,
+    "baseline": 8932,
+    "nonRepairAndShared": 8302,
+    "repair": 405,
+    "shared": 225,
+    "outsideBaseline": 68,
+    "maximum": 9000,
+    "priorityFullRetention": 88,
+    "priorityOutsideBaseline": 17,
+    "priorityInsideShared": 71,
+    "defaultWindowProjection": 8949,
+    "afterPriorityNominalRemainder": {
+      "repair": 405,
+      "shared": 154,
+      "fragmentedOutside": 51,
+      "total": 610
+    },
+    "earlyThreeSuccessExample": {
+      "tasks": [
+        "S2-A17",
+        "S2-F07",
+        "S2-D10"
+      ],
+      "movedMinutes": 54,
+      "repairRemaining": 351,
+      "sharedRemaining": 208,
+      "fragmentedOutside": 51,
+      "total": 610
+    },
+    "notFreeBudget": "包含已排资源，按日/真实消耗/整包/保底竞争，不可跨日任意拼接"
+  },
+  "verificationCases": [
+    {
+      "case": "A17 D19 repair15真实结束后余15，最新源D18全正确且跨帮助日，需14",
+      "expected": "可预留14；成功后D28原14未占hold释放并不自动再选"
+    },
+    {
+      "case": "A17无日末解除、余13、同日局部提示，任一成立",
+      "expected": "拒绝提前完整保持"
+    },
+    {
+      "case": "D24已有必要补救21，再F07 23及D10 17",
+      "expected": "第二包拒绝，因合61>60"
+    },
+    {
+      "case": "D17仅原散余6，无真实净节余",
+      "expected": "V01 17拒绝；至少另11真实节余才可能放行"
+    },
+    {
+      "case": "D24局部复验已给V01驻点后申请完整保持",
+      "expected": "拒绝提前保持身份"
+    },
+    {
+      "case": "早日受助/partial/未正确/续做",
+      "expected": "早实耗保留，晚日hold不解除"
+    },
+    {
+      "case": "早日完整独立pass后新增同范围错误/帮助/unknown",
+      "expected": "旧pass不再释放晚日默认并须最新来源核验"
+    },
+    {
+      "case": "晚日已reserved之后出现早完成凭据",
+      "expected": "不得绕过原claim返还或重复释放其minutes"
+    },
+    {
+      "case": "普通训练净题去s2身份并仅改变空白/换行",
+      "expected": "最终发送不得绕过真实预留"
+    }
+  ],
+  "publicAnchors": [
+    {
+      "events": [
+        "D14-question-05"
+      ],
+      "day": 14,
+      "minutes": [
+        25
+      ],
+      "source": "资料/教学备课母本/逐题备课/M2-2016-Q23.md",
+      "range": "M2-2016-Q23-P02",
+      "outputs": "结合律归纳B幂、沿既成P01结果交全部三列组合、核乘法次序",
+      "noProtectedLeak": "不教保护卷矩形分解专属对象或公式"
+    },
+    {
+      "events": [
+        "D18-question-08",
+        "D23-question-10",
+        "D23-question-11"
+      ],
+      "days": [
+        18,
+        23,
+        23
+      ],
+      "minutes": [
+        25,
+        25,
+        25
+      ],
+      "sources": [
+        "资料/教学备课母本/逐题备课/M2-2025-Q21.md",
+        "资料/教学备课母本/逐题备课/M2-2024-Q21.md"
+      ],
+      "outputs": "公开双向割线证明、逐点夹界及积分误差完整证明",
+      "noProtectedLeak": "保护题特殊反向组合不能凭共同动作授通过"
+    },
+    {
+      "events": [
+        "D21-question-03",
+        "D21-question-04"
+      ],
+      "day": 21,
+      "minutes": [
+        40,
+        30
+      ],
+      "source": "资料/教学备课母本/逐题备课/M2-2023-Q19.md",
+      "outputs": "同区域的面积/旋转体积分别建立微元、有限截断、收敛与结果",
+      "noExtraFixedMinutes": true
+    }
+  ],
+  "dimensions": [
+    {
+      "id": "goal",
+      "name": "目标与课程定位",
+      "action": "复用完整任务和140目标；只按真实产物判断",
+      "limit": "不保证140"
+    },
+    {
+      "id": "coverage",
+      "name": "考纲原问覆盖与重点稳练",
+      "action": "保留298/247/274、35复验及保护；五完整保持真实占槽",
+      "limit": "单父135和保护only38不冒异题"
+    },
+    {
+      "id": "teaching",
+      "name": "讲解适配均衡",
+      "action": "D03二三轮与D10首轮产物/停点/核答实改",
+      "limit": "不推广为全247效果验证"
+    },
+    {
+      "id": "method_selection",
+      "name": "方法识别简法混合",
+      "action": "复用8公共路线和现有无标签题；前置真通才完整净题先做",
+      "limit": "受助与局部不授整类迁移"
+    },
+    {
+      "id": "depth",
+      "name": "训练深度",
+      "action": "11自编题保留可选；5全原问保持提前白名单实际可执行",
+      "limit": "不把库存当容量"
+    },
+    {
+      "id": "retention_transfer",
+      "name": "保持迁移",
+      "action": "早成功释放晚hold并去重；后错/新助恢复",
+      "limit": "未发生证据未知"
+    },
+    {
+      "id": "repair",
+      "name": "补救恢复",
+      "action": "早claim保留、唯一账、具体返回、全输出真实判断",
+      "limit": "未获容量仍未排"
+    },
+    {
+      "id": "capacity",
+      "name": "150小时容错",
+      "action": "8302+405+225+68=9000；五保持后610分布核对",
+      "limit": "不可任意跨日调用610"
+    },
+    {
+      "id": "exam",
+      "name": "考场和末段周期",
+      "action": "保3x180与240主块；交卷后原35优先适配真实缺口",
+      "limit": "末段长保持不能保证"
+    },
+    {
+      "id": "maintenance",
+      "name": "维护可靠性",
+      "action": "普通身份一致、发送真实claim、去标记空白变式反例及本批恢复",
+      "limit": "检查数不代内容"
+    }
+  ],
+  "boundaries": [
+    "未实测速度、独立完整、保持、迁移、混合、限时和分数继续未知",
+    "135单父及38保护only资源边界真实保留",
+    "末段新复杂组合不保证长保持；无D31",
+    "全主线失败/连续短窗不能保证全量消化",
+    "本方案不是passed回执，主控须实改/关联/限定独审/恢复"
+  ],
+  "stopCondition": "本批已知准备缺陷和采纳补强经实际验收闭合即收口，不以客观未知继续无限扩审"
+}

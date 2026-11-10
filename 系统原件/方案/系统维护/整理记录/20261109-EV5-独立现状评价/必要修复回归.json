@@ -1,0 +1,1307 @@
+{
+  "passed": true,
+  "count": 57,
+  "checks": [
+    "局部必要修复正确后可清本次债而非整个原问掌握",
+    "局部修复即使遗留origin指向完整原问也不能授原事件完成",
+    "局部修复不能以origin纸卷补足标准180整卷完成",
+    "必要补救交全反馈完仍错保原答实耗与债",
+    "必要修复判断缺项不能清债",
+    "必要修复字迹不清不能清债",
+    "必要修复反馈缺证据不能清债",
+    "必要修复原答缺证据不能清债",
+    "必要修复仅自报全部核对不能清债",
+    "错误实际补救不能被空requiredItems掩盖",
+    "committed仍错同任务可另取真实必要槽且不要求无债",
+    "实际同attempt正确订正保旧错答计5加3才清债",
+    "最新正确之后旧审阅凭据不能冒充本次读回",
+    "旧正确不得遮住后来同任务错误",
+    "必要补救跨日实际订正保来源与5加4不混耗",
+    "已经正确的必要补救不重复占订正槽",
+    "必要订正真实资源不足不派空槽",
+    "D24受助2后D30无新帮助可保原助史完成且不授独立保持",
+    "同attempt累计帮助日不得倒退",
+    "帮助日不得在本次实际日之后",
+    "主控R1帮助False加实际帮助凭据仍拒绝",
+    "无真实债正常D6前移仍完整18加8一次锁定",
+    "前移旧ready口头无债不能覆盖真实未完",
+    "存在另一真实原位断点时可选前移不再占26",
+    "仅旧claim保存的已开始任务也阻止新前移",
+    "帮助身份未知的旧partial可照存但不授独立保持",
+    "自编额外训练也先处理其他已开始claim",
+    "必要补救置换不反要求无债且先锁完整返回25",
+    "前置较新完整错答不被旧完成覆盖且发生事实保留",
+    "较新明确错前置阻断正常前移消费者",
+    "前置最新incorrect即使缺wholeCorrect也必须保债",
+    "前置最新missing即使缺wholeCorrect也必须保债",
+    "前置最新unknown即使缺wholeCorrect也必须保债",
+    "前置最新unclear即使缺wholeCorrect也必须保债",
+    "legacy无细判但有实际全交反馈不凭空诊断错",
+    "已有明确错不能靠后来仅完成标志清债",
+    "最新真实正确重建恢复前置而旧错不删除",
+    "自编实际前置消费者也不能沿用旧正确",
+    "全交反馈仍错首教保债和真实1分钟不撤销已发生",
+    "完整错首教可同日另锁真实净剩3而不强迫写无债",
+    "已知错订正缺studentOriginalWorkRef保存实耗但不清债",
+    "已知错订正缺feedbackEvidenceRef保存实耗但不清债",
+    "已知错订正缺allRequiredOutputsChecked保存实耗但不清债",
+    "已知错不能由任意一项correct和全范围布尔清债",
+    "若另给source所求必须与真实当前粒度一致",
+    "真实原问所求重复判断不能冒充全集",
+    "原位实际1加订正3后恢复前置只扣净剩且不重复原预算",
+    "原位更新保旧错误历史且未作正确判断不清债",
+    "原位后续真实完整正确核验可恢复资格且保旧史",
+    "原位真实未完必要续做不被自身noBlockingDebtFalse锁死",
+    "前移后新错会失资格但不撤销已发生或重复收两问原位26分钟",
+    "委派内原全链深审10项及新增跨日正例保留通过",
+    "T4原123项用真实前问所求替换历史占位后通过",
+    "原T4独立56项全部通过",
+    "EV5现行原112项及后续补充按真实所求合法正例回放通过",
+    "历史测试文件只在内存修正占位未写入原文",
+    "本次不写真实学习账及状态事件"
+  ],
+  "onlyMemoryFixtures": true,
+  "learningRecordWritten": false,
+  "sourceSHA256": {
+    "资料/教学备课母本/N1训练与补救/S2训练执行.py": "01b241565b9fb7b3371cee9de11634984595e8f201aad87bfb304ffa9aeb569e"
+  },
+  "watchedSHA256": {
+    "资料/教学备课母本/N1训练与补救/S2实际占用账.json": "fc76efb038c9e68f38eca12b3d29e6d8bc74595f01b82a8a71587157a6cabdc6",
+    "资料/教学备课母本/N1训练与补救/S2训练实证.json": "612488957bf2d7fc438cf0f1c8ec63e614c2a4585577ade99a6b42d0e60f51ce",
+    "学习记录/系统状态.json": "0922d8e3c58f04997b2fd176c06efbab555707e206bfd96adcfe3f12535d7eba",
+    "学习记录/学习事件记录.md": "1d1027a79c0fe92e89b67c5754c5fa65dd7653f8f1f23dc574eb02a859d24091"
+  },
+  "deep": {
+    "passed": true,
+    "count": 77,
+    "checks": [
+      {
+        "name": "深审01正例：五包无助完整正确正常授保持及晚日释放",
+        "passed": true
+      },
+      {
+        "name": "深审01反例：五包helpFalse加本次helpRef不能授保持或释放晚日",
+        "passed": true
+      },
+      {
+        "name": "深审01跨日正例：24日受助30日续做保真实旧帮助日与2加5实耗",
+        "passed": true
+      },
+      {
+        "name": "深审02正例：自编首次无助完整正确正常授首次独立",
+        "passed": true
+      },
+      {
+        "name": "深审02反例：自编helpFalse加本次helpRef不能授首次独立",
+        "passed": true
+      },
+      {
+        "name": "深审04正例：自身未完不自阻，原断点可继续发出",
+        "passed": true
+      },
+      {
+        "name": "深审04反例：自编续做须重核另一真实债",
+        "passed": true
+      },
+      {
+        "name": "深审03正例：必要补救正确重建且反馈完成可正常清债",
+        "passed": true
+      },
+      {
+        "name": "深审03错误原答和5分钟真实实耗可保存",
+        "passed": true
+      },
+      {
+        "name": "深审03反例：交全反馈完但仍错不能清债放可选",
+        "passed": true
+      },
+      {
+        "name": "深审03订正正例：必要修复不被可选无债闸锁死，旧错5加新4分钟并留",
+        "passed": true
+      },
+      {
+        "name": "深审07正例：真实前置和容量齐可正常前移18加8",
+        "passed": true
+      },
+      {
+        "name": "深审07反例：新真实未完债禁止前移，即使旧无债布尔仍真",
+        "passed": true
+      },
+      {
+        "name": "深审08反例：较新明确错误前置不能沿用旧正确而前移",
+        "passed": true
+      },
+      {
+        "name": "深审08恢复正例：最新真实正确重建恢复前置且旧错保留",
+        "passed": true
+      },
+      {
+        "name": "深审08反例：首教全交全反馈但明确仍错须保必要债并禁可选前移",
+        "passed": true
+      },
+      {
+        "name": "深审05正例 M2-2017-Q19-P02 全部真实前置齐仍可独立接手",
+        "passed": true
+      },
+      {
+        "name": "深审05反例 M2-2017-Q19-P02 前问缺失且context伪补不能独立",
+        "passed": true
+      },
+      {
+        "name": "深审05反例 M2-2017-Q19-P02 前问新错不能沿用旧完成",
+        "passed": true
+      },
+      {
+        "name": "深审05关联：真实错答后证据不足订正，T1和S2均不得解前问",
+        "passed": true
+      },
+      {
+        "name": "深审05关联恢复：当前完整前问正确合核后T1与S2同时恢复",
+        "passed": true
+      },
+      {
+        "name": "深审05正例 M2-2025-Q22-P02 全部真实前置齐仍可独立接手",
+        "passed": true
+      },
+      {
+        "name": "深审05反例 M2-2025-Q22-P02 前问缺失且context伪补不能独立",
+        "passed": true
+      },
+      {
+        "name": "深审05反例 M2-2025-Q22-P02 前问新错不能沿用旧完成",
+        "passed": true
+      },
+      {
+        "name": "深审05正例 M2-2016-Q23-P02 全部真实前置齐仍可独立接手",
+        "passed": true
+      },
+      {
+        "name": "深审05反例 M2-2016-Q23-P02 前问缺失且context伪补不能独立",
+        "passed": true
+      },
+      {
+        "name": "深审05反例 M2-2016-Q23-P02 前问新错不能沿用旧完成",
+        "passed": true
+      },
+      {
+        "name": "矩阵基线：真实部分可存且不凭部分释放节余",
+        "passed": true
+      },
+      {
+        "name": "矩阵基线：拒消息间隔冒充学习计时及倒退实耗",
+        "passed": true
+      },
+      {
+        "name": "矩阵基线：真实完整后仅释放同日一分，不转授掌握",
+        "passed": true
+      },
+      {
+        "name": "矩阵必要原位续做：有债据实为false仍能取得足额返回而不自锁",
+        "passed": true
+      },
+      {
+        "name": "矩阵原位续做：无真实开始记录不得虚建返回",
+        "passed": true
+      },
+      {
+        "name": "矩阵已知错订正：缺原答反馈和全范围证据的一项correct不能清债",
+        "passed": true
+      },
+      {
+        "name": "矩阵已知错订正：所求不匹配不能靠两个全范围布尔清债",
+        "passed": true
+      },
+      {
+        "name": "矩阵已知错订正：真实当前所求全集正确可清债且保旧错实耗",
+        "passed": true
+      },
+      {
+        "name": "矩阵真实五包首教卡→review桥→错答→真实槽→完整细项订正 S2-D10",
+        "passed": true
+      },
+      {
+        "name": "矩阵真实五包首教卡→review桥→错答→真实槽→完整细项订正 S2-A17",
+        "passed": true
+      },
+      {
+        "name": "矩阵真实五包首教卡→review桥→错答→真实槽→完整细项订正 S2-V01",
+        "passed": true
+      },
+      {
+        "name": "矩阵真实五包首教卡→review桥→错答→真实槽→完整细项订正 S2-M04",
+        "passed": true
+      },
+      {
+        "name": "矩阵真实五包首教卡→review桥→错答→真实槽→完整细项订正 S2-F07",
+        "passed": true
+      },
+      {
+        "name": "矩阵短窗：300基线在180窗显示缺额和具体完整截止，不放额外槽",
+        "passed": true
+      },
+      {
+        "name": "矩阵置换：先锁完整25返回再给必要20，原问从当日移除一次",
+        "passed": true
+      },
+      {
+        "name": "矩阵置换：拒已开始及无足额完整返回",
+        "passed": true
+      },
+      {
+        "name": "矩阵原卷：真实180连续主块成立且不能靠预留成立",
+        "passed": true
+      },
+      {
+        "name": "矩阵原卷：中断原卷不得靠跨日resume冒标准180",
+        "passed": true
+      },
+      {
+        "name": "矩阵原卷：100分钟中断真实保存，未答范围保留且不授标准卷",
+        "passed": true
+      },
+      {
+        "name": "矩阵N1普通：净题独立可发，未知阶段和他题提示拒发",
+        "passed": true
+      },
+      {
+        "name": "矩阵N1保护：逐父题真实提交后可反馈，单凭据不得解多题",
+        "passed": true
+      },
+      {
+        "name": "矩阵N1保护图：本题已交加当前亲核可发，独立前或无亲核拒发",
+        "passed": true
+      },
+      {
+        "name": "矩阵N1路径：拒教师核答、越根、未绑定整份PDF",
+        "passed": true
+      },
+      {
+        "name": "矩阵N1复验：当前全身份和净题SHA可发，旧SHA或缺启用拒发",
+        "passed": true
+      },
+      {
+        "name": "矩阵N1整卷：真实准备开场后完整净卷可发，缺真实准备拒发",
+        "passed": true
+      },
+      {
+        "name": "矩阵N1整卷：全卷真实提交才转反馈，缺题/旧SHA拒发",
+        "passed": true
+      },
+      {
+        "name": "矩阵概念：备课不授正式权限，第二段缺第一段实际证据拒取",
+        "passed": true
+      },
+      {
+        "name": "矩阵概念：真实前段证据可顺序续讲，错误阶段返回拒取",
+        "passed": true
+      },
+      {
+        "name": "矩阵概念权限：实际同批通过加正式启动才允许",
+        "passed": true
+      },
+      {
+        "name": "矩阵概念权限：旧批回执不授当前正式权限",
+        "passed": true
+      },
+      {
+        "name": "矩阵概念图发送 D02-concept-02：提供本次亲核元数据后可发",
+        "passed": true
+      },
+      {
+        "name": "矩阵概念图发送 D18-concept-01：提供本次亲核元数据后可发",
+        "passed": true
+      },
+      {
+        "name": "矩阵概念图发送 D18-concept-02：提供本次亲核元数据后可发",
+        "passed": true
+      },
+      {
+        "name": "矩阵概念图发送 D02-concept-01：提供本次亲核元数据后可发",
+        "passed": true
+      },
+      {
+        "name": "矩阵概念图发送 D01-concept-03：提供本次亲核元数据后可发",
+        "passed": true
+      },
+      {
+        "name": "矩阵公式：精确整式取用不授发送，近似输入拒替换",
+        "passed": true
+      },
+      {
+        "name": "矩阵保存：正式未开课拒写",
+        "passed": true
+      },
+      {
+        "name": "矩阵保存：准备未接受拒写",
+        "passed": true
+      },
+      {
+        "name": "矩阵保存：授权临时账原子写回读回",
+        "passed": true
+      },
+      {
+        "name": "矩阵保存：变换失败保原账并释放锁",
+        "passed": true
+      },
+      {
+        "name": "矩阵保存：已有锁拒并发且不删他人锁",
+        "passed": true
+      },
+      {
+        "name": "矩阵版本：当前批次版本与实际绑定字节一致可过",
+        "passed": true
+      },
+      {
+        "name": "矩阵版本：旧批次或自动回退不得充当前版",
+        "passed": true
+      },
+      {
+        "name": "矩阵版本：接受前绑定源变字节必报",
+        "passed": true
+      },
+      {
+        "name": "矩阵恢复编排 normal：空根实际小包解压与回执读回",
+        "passed": true,
+        "explicitContentAndReadyStubs": true
+      },
+      {
+        "name": "矩阵恢复编排 candidate_failure：失败不得留下接受或passed",
+        "passed": true,
+        "explicitContentAndReadyStubs": true
+      },
+      {
+        "name": "矩阵恢复编排 after_accept_failure：失败不得留下接受或passed",
+        "passed": true,
+        "explicitContentAndReadyStubs": true
+      },
+      {
+        "name": "矩阵恢复编排 ready_failure：失败不得留下接受或passed",
+        "passed": true,
+        "explicitContentAndReadyStubs": true
+      },
+      {
+        "name": "矩阵恢复编排 restored_check_failure：失败不得留下接受或passed",
+        "passed": true,
+        "explicitContentAndReadyStubs": true
+      },
+      {
+        "name": "新增深审所有场景均未写真实学习账",
+        "passed": true
+      }
+    ],
+    "failed": [],
+    "onlyMemoryOrTemporaryFixtures": true,
+    "learningRecordWritten": false,
+    "watchedSHA256": {
+      "资料/教学备课母本/N1训练与补救/S2实际占用账.json": "fc76efb038c9e68f38eca12b3d29e6d8bc74595f01b82a8a71587157a6cabdc6",
+      "资料/教学备课母本/N1训练与补救/S2训练实证.json": "612488957bf2d7fc438cf0f1c8ec63e614c2a4585577ade99a6b42d0e60f51ce",
+      "学习记录/系统状态.json": "0922d8e3c58f04997b2fd176c06efbab555707e206bfd96adcfe3f12535d7eba",
+      "学习记录/学习事件记录.md": "1d1027a79c0fe92e89b67c5754c5fa65dd7653f8f1f23dc574eb02a859d24091"
+    },
+    "sourceSHA256": {
+      "资料/教学备课母本/N1训练与补救/S2训练执行.py": "01b241565b9fb7b3371cee9de11634984595e8f201aad87bfb304ffa9aeb569e",
+      "方案/课堂执行/N1发送负载核验.py": "734578e6ceced2b7d4d8e347a12b9b1677ddd13907a28e2a96dda011e8365e8c"
+    }
+  },
+  "legacyT4": {
+    "passed": true,
+    "checks": 123,
+    "details": [
+      "当前事件与资源投影8932/9000/68一致",
+      "原T3八路线全部原站身份与预算逐字保留",
+      "T3现行概念源及原站源指纹读回一致",
+      "正式未开课实际写账入口拒绝且不触碰真实账",
+      "S2-D10实物完整范围与估时逐动作一致",
+      "S2-A17实物完整范围与估时逐动作一致",
+      "S2-V01实物完整范围与估时逐动作一致",
+      "S2-M04实物完整范围与估时逐动作一致",
+      "S2-F07实物完整范围与估时逐动作一致",
+      "D6实选M04完整保持17且不释放D23",
+      "D6预留后余量13",
+      "D6已有M04不能再前移26",
+      "旧26前移预留不释放D23",
+      "旧26占用后不再发M04",
+      "S2-F07实际优先取足额完整包",
+      "S2-F07select与最终发送负载完全一致",
+      "S2-F07发送重核且不暴露教师路线",
+      "S2-F07独立负载不夹带教师所求核答清单",
+      "25日必要保底仍完整",
+      "S2-F07最终发送拒绝回选旧正确来源",
+      "S2-F07真实主块超时后拒绝旧预留发题",
+      "S2-F07独立完整正确才得保持",
+      "S2-F07字迹未明不授完整保持",
+      "S2-F07受助全对不授完整保持",
+      "S2-F07完整提交不能省全部所求判断",
+      "S2-V01实际优先取足额完整包",
+      "S2-V01select与最终发送负载完全一致",
+      "S2-V01发送重核且不暴露教师路线",
+      "S2-V01独立负载不夹带教师所求核答清单",
+      "27日必要保底仍完整",
+      "S2-V01最终发送拒绝回选旧正确来源",
+      "S2-V01真实主块超时后拒绝旧预留发题",
+      "S2-V01独立完整正确才得保持",
+      "S2-V01字迹未明不授完整保持",
+      "S2-V01受助全对不授完整保持",
+      "S2-V01完整提交不能省全部所求判断",
+      "S2-A17实际优先取足额完整包",
+      "S2-A17select与最终发送负载完全一致",
+      "S2-A17发送重核且不暴露教师路线",
+      "S2-A17独立负载不夹带教师所求核答清单",
+      "28日必要保底仍完整",
+      "S2-A17最终发送拒绝回选旧正确来源",
+      "S2-A17真实主块超时后拒绝旧预留发题",
+      "S2-A17独立完整正确才得保持",
+      "S2-A17字迹未明不授完整保持",
+      "S2-A17受助全对不授完整保持",
+      "S2-A17完整提交不能省全部所求判断",
+      "同题无帮助订正保留错答且不伪造帮助或新独立",
+      "D28先A17后D10",
+      "D28两个完整保持14+17恰留必要保底19",
+      "D28保底未解除不授可选练余额",
+      "D28首包超3分钟后第二完整17拒发",
+      "必要补救可用19保底且不反向要求无欠账",
+      "S2-D10缺第1项完整所求不给通过",
+      "S2-D10缺第2项完整所求不给通过",
+      "S2-D10缺第3项完整所求不给通过",
+      "S2-D10缺第4项完整所求不给通过",
+      "S2-A17缺第1项完整所求不给通过",
+      "S2-A17缺第2项完整所求不给通过",
+      "S2-A17缺第3项完整所求不给通过",
+      "S2-A17缺第4项完整所求不给通过",
+      "S2-V01缺第1项完整所求不给通过",
+      "S2-V01缺第2项完整所求不给通过",
+      "S2-V01缺第3项完整所求不给通过",
+      "S2-V01缺第4项完整所求不给通过",
+      "S2-M04缺第1项完整所求不给通过",
+      "S2-M04缺第2项完整所求不给通过",
+      "S2-M04缺第3项完整所求不给通过",
+      "S2-M04缺第4项完整所求不给通过",
+      "S2-F07缺第1项完整所求不给通过",
+      "S2-F07缺第2项完整所求不给通过",
+      "S2-F07缺第3项完整所求不给通过",
+      "S2-F07缺第4项完整所求不给通过",
+      "S2-F07缺第5项完整所求不给通过",
+      "S2-A17缺真实前问不假借结果",
+      "S2-F07缺真实前问不假借结果",
+      "必要补救实耗抵保底一次而非重复扣20",
+      "补救20加保持23总43而非63",
+      "旧practice claim不能绕过保底",
+      "practice_view最终拒绝旧claim侵保底",
+      "practice resume31不能侵D27保底20",
+      "25日可选练不能抢走未预留优先保持",
+      "25日空泛延期无具体原问债不释放",
+      "27日可选练不能抢走未预留优先保持",
+      "27日空泛延期无具体原问债不释放",
+      "28日可选练不能抢走未预留优先保持",
+      "28日空泛延期无具体原问债不释放",
+      "明确延期保留原问债后仅释放优先量不释放保底",
+      "来源变化后旧延期不继续释放优先量",
+      "审查反例：全部judgements correct但漏核全部要求仍成真实债",
+      "审查相邻边界：重复判断项不能以部分correct消债",
+      "审查相邻边界：字迹未明不能以部分correct消债",
+      "审查反例：原问部分5分钟后旧日末解除值不能释放20保底",
+      "自身同attempt必要订正不自阻最终续做",
+      "审查反例：订正预留后新本卷必要债使最终续做暂停",
+      "同原问第二次完整保持另有独立attempt身份",
+      "审查反例：第二次23加6只计29不混第一次23",
+      "审查反例：S2-F07前问仅complete但错误不能承接",
+      "S2-F07最新前问真实正确反馈允许合法异解承接",
+      "审查反例：S2-A17前问仅complete但错误不能承接",
+      "S2-A17最新前问真实正确反馈允许合法异解承接",
+      "短窗作为合法截止分支显示120差额及原账180截止",
+      "真实此前未完主线不能被陈旧ready标志放行额外select",
+      "原卷必要补救resume保留身份且不反向要求无欠账",
+      "旧T3语义保持：test_ambiguous_and_wrong_identity",
+      "旧T3语义保持：test_assisted_and_partial_are_not_independent",
+      "旧T3语义保持：test_cross_day_help_and_unfinished",
+      "旧T3语义保持：test_estimate_overrun_and_required_priority",
+      "旧T3真实不清不被noBlockingDebt旧真值覆盖",
+      "旧T3 E24后10订正不能越20保底",
+      "旧T3仅完成反馈事实不能清真实错债",
+      "旧T3实际同attempt正确重建才清债且保累计39",
+      "旧T3语义保持：test_explicit_self_composed_debt_until_same_attempt_rebuilt",
+      "旧T3语义保持：test_latest_actual_source_and_same_day_partial",
+      "旧T3语义保持：test_resume_preserves_attempt_and_spent_time",
+      "旧T3语义保持：test_three_day_whole_cycle",
+      "旧T3语义保持：test_transfer_source_and_exposure",
+      "旧T3自编错后D25余24不能越20保底再订正20",
+      "旧T3原错答保留且后日订正累计46不授新独立",
+      "旧T3后日足额正确重建后保持仍继承46完整实耗",
+      "旧T3后日真实保持可通过",
+      "旧T3语义保持：test_wrong_source_needs_real_same_attempt_correction",
+      "真实学习账与状态字节无写入"
+    ],
+    "studentRecordsWritten": false,
+    "fixtureContractAdaptation": {
+      "oldFile": "方案/系统维护/整理记录/20261109-T4-适配与可靠交付/训练实证测试.py",
+      "originalSHA256": "4a11ac94054f5b3e61206558778e758113cb6de949a12907f616ce7aec4f7eed",
+      "memorySourceSHA256": "7c315df5fc14bf7844a3c009581ecfba1edcdffd60242b4c15766f7d0eabe437",
+      "changedSourceLines": 1,
+      "affectedPositiveCases": 2,
+      "events": [
+        "D09-question-08",
+        "D18-question-01"
+      ],
+      "change": "两条合法异解正例由泛称占位改成同事件索引实际完整原问所求；生产代码不做任何占位白名单或转换。",
+      "historicalFileUnchanged": true,
+      "productionJudgementUnchanged": true,
+      "notRawHistoricalScriptPass": true
+    }
+  },
+  "legacyIndependent": {
+    "passed": true,
+    "checks": [
+      {
+        "name": "旧题整句所求合法批改可用",
+        "passed": true
+      },
+      {
+        "name": "旧题字符级伪批改拒绝",
+        "passed": true
+      },
+      {
+        "name": "S2-D10首教全部所求可批改",
+        "passed": true
+      },
+      {
+        "name": "S2-D10首教漏一项拒绝",
+        "passed": true
+      },
+      {
+        "name": "S2-D10首教重复项代替末项拒绝",
+        "passed": true
+      },
+      {
+        "name": "S2-A17首教全部所求可批改",
+        "passed": true
+      },
+      {
+        "name": "S2-A17首教漏一项拒绝",
+        "passed": true
+      },
+      {
+        "name": "S2-A17首教重复项代替末项拒绝",
+        "passed": true
+      },
+      {
+        "name": "S2-A17实际学生负载明确只做第Ⅱ问且保留完整净题",
+        "passed": true
+      },
+      {
+        "name": "S2-V01首教全部所求可批改",
+        "passed": true
+      },
+      {
+        "name": "S2-V01首教漏一项拒绝",
+        "passed": true
+      },
+      {
+        "name": "S2-V01首教重复项代替末项拒绝",
+        "passed": true
+      },
+      {
+        "name": "S2-M04首教全部所求可批改",
+        "passed": true
+      },
+      {
+        "name": "S2-M04首教漏一项拒绝",
+        "passed": true
+      },
+      {
+        "name": "S2-M04首教重复项代替末项拒绝",
+        "passed": true
+      },
+      {
+        "name": "S2-F07首教全部所求可批改",
+        "passed": true
+      },
+      {
+        "name": "S2-F07首教漏一项拒绝",
+        "passed": true
+      },
+      {
+        "name": "S2-F07首教重复项代替末项拒绝",
+        "passed": true
+      },
+      {
+        "name": "S2-F07实际学生负载明确只做第Ⅱ问且保留完整净题",
+        "passed": true
+      },
+      {
+        "name": "N1真实预留的完整净负载可用",
+        "passed": true
+      },
+      {
+        "name": "N1同一负载在实际空账拒绝",
+        "passed": true
+      },
+      {
+        "name": "N1缺少s2TaskId拒绝",
+        "passed": true
+      },
+      {
+        "name": "N1缺少s2ClaimId拒绝",
+        "passed": true
+      },
+      {
+        "name": "N1缺少s2EvidenceFingerprint拒绝",
+        "passed": true
+      },
+      {
+        "name": "N1篡改s2ClaimId拒绝",
+        "passed": true
+      },
+      {
+        "name": "N1篡改s2EvidenceFingerprint拒绝",
+        "passed": true
+      },
+      {
+        "name": "N1篡改request拒绝",
+        "passed": true
+      },
+      {
+        "name": "N1篡改phase拒绝",
+        "passed": true
+      },
+      {
+        "name": "预留后同日新帮助使旧发送失效",
+        "passed": true
+      },
+      {
+        "name": "明确漏核保存为真实阻断且不授保持",
+        "passed": true
+      },
+      {
+        "name": "自己的已开始未完任务允许按原槽续做",
+        "passed": true
+      },
+      {
+        "name": "未完attempt阻止旧日末标志解除20保底",
+        "passed": true
+      },
+      {
+        "name": "完整正确反馈无债时可依法解除保底",
+        "passed": true
+      },
+      {
+        "name": "S2-F07较新错前问覆盖旧complete",
+        "passed": true
+      },
+      {
+        "name": "S2-A17较新错前问覆盖旧complete",
+        "passed": true
+      },
+      {
+        "name": "同题订正保留旧错实耗且不授新完整保持",
+        "passed": true
+      },
+      {
+        "name": "订正预留后新卷面必要债使最终发送暂停",
+        "passed": true
+      },
+      {
+        "name": "第二次保持的订正实耗不混入第一次23分钟",
+        "passed": true
+      },
+      {
+        "name": "D1真实180短窗列完整截止与具体后移",
+        "passed": true
+      },
+      {
+        "name": "D1真实180短窗不授额外容量",
+        "passed": true
+      },
+      {
+        "name": "D1真实240短窗列完整截止与具体后移",
+        "passed": true
+      },
+      {
+        "name": "D1真实240短窗不授额外容量",
+        "passed": true
+      },
+      {
+        "name": "D2真实180短窗列完整截止与具体后移",
+        "passed": true
+      },
+      {
+        "name": "D2真实180短窗不授额外容量",
+        "passed": true
+      },
+      {
+        "name": "D2真实240短窗列完整截止与具体后移",
+        "passed": true
+      },
+      {
+        "name": "D2真实240短窗不授额外容量",
+        "passed": true
+      },
+      {
+        "name": "D6优先包17与原30余额唯一计算",
+        "passed": true
+      },
+      {
+        "name": "D6保持占后13且不释放未做前移链D23",
+        "passed": true
+      },
+      {
+        "name": "多源矩阵首段有对象与接手且无整矩阵核答",
+        "passed": true
+      },
+      {
+        "name": "矩阵后段缺真实前段证据时拒绝",
+        "passed": true
+      },
+      {
+        "name": "矩阵后段真实前段绑定后仅返回特殊矩阵接手",
+        "passed": true
+      },
+      {
+        "name": "多源旧阶段指纹不能沿用",
+        "passed": true
+      },
+      {
+        "name": "多源任一附加来源指纹变化即拒绝",
+        "passed": true
+      },
+      {
+        "name": "T3概念课堂.py普通命令在GBK环境仍完整输出UTF8数学",
+        "passed": true
+      },
+      {
+        "name": "T1课堂任务.py普通命令在GBK环境仍完整输出UTF8数学",
+        "passed": true
+      },
+      {
+        "name": "学习状态及真实账字节不变",
+        "passed": true
+      }
+    ],
+    "count": 56,
+    "failed": [],
+    "onlyMemoryFixtures": true,
+    "learningRecordWritten": false
+  },
+  "legacyEV5": {
+    "passed": true,
+    "checks": 112,
+    "details": [
+      "修改前红例实际复现：无真实预留的普通负载通过",
+      "修改前红例实际复现：受助错误与独立保持矛盾原样保存",
+      "修后同一口头来源不能选普通任务",
+      "普通V03有真实来源与完整18分钟候选",
+      "普通V03候选已带三字段及全部原问要求",
+      "修后候选未预留N1拒绝",
+      "真实普通预留与通用retention_view和N1接通",
+      "普通净题只包含本题题面/原问要求及三身份字段",
+      "普通负载缺s2TaskId拒绝",
+      "普通负载缺s2ClaimId拒绝",
+      "普通负载缺s2EvidenceFingerprint拒绝",
+      "普通负载缺request拒绝",
+      "普通负载缺text拒绝",
+      "普通负载同时删三绑定仍拒绝",
+      "普通去掉三绑定再改末尾换行仍拒绝",
+      "普通去掉三绑定再改前后半角空白仍拒绝",
+      "普通去掉三绑定再改全角空白仍拒绝",
+      "普通去掉三绑定再改半角冒号变体仍拒绝",
+      "独审A01去三身份再加请求末尾换行反例拒绝",
+      "普通负载篡改s2TaskId拒绝",
+      "普通负载篡改s2ClaimId拒绝",
+      "普通负载篡改s2EvidenceFingerprint拒绝",
+      "普通负载篡改request拒绝",
+      "普通负载篡改text拒绝",
+      "普通负载篡改phase拒绝",
+      "已取消旧槽普通负载拒绝",
+      "真实原位超时后旧普通负载拒绝",
+      "新错答覆盖旧正确来源后普通负载拒绝",
+      "无足额槽不产生普通候选",
+      "缺真实前置不由实证表口头放行",
+      "普通最近来源凭据错配拒绝",
+      "普通独立完整正确跨首教自然日可取得保持",
+      "普通完整正确受助保存原答但不授独立保持",
+      "普通本attempt明确帮助凭据不能被helpFalse覆盖",
+      "普通帮助字段缺真实日不授独立",
+      "普通未来帮助日不授独立",
+      "普通矛盾自报保留错误原答和原自报但清除所有通过",
+      "普通全部交完但错误形成真实债并阻止可选select",
+      "普通完整提交缺helpThisAttempt拒绝",
+      "普通完整提交缺allAttemptHelpAccountedFor拒绝",
+      "普通完整提交缺studentOriginalWorkRef拒绝",
+      "普通完整提交缺feedbackEvidenceRef拒绝",
+      "普通完整提交缺outputJudgements拒绝",
+      "普通完整提交缺wholeRangeCorrect拒绝",
+      "普通完整提交缺allOriginalRequirementsAccountedFor拒绝",
+      "普通allOriginalRequirementsAccountedFor不完整正确不能清债",
+      "普通wholeRangeCorrect不完整正确不能清债",
+      "普通outputJudgements不完整正确不能清债",
+      "普通重复输出判断不能冒充全范围",
+      "普通部分原答同日续做仍保断点且N1可用",
+      "普通已开始续做不能伪装新独立",
+      "同日普通部分后完整正确保累计实耗不授新的独立保持",
+      "普通跨日续做保attempt换claim封存前日5分钟",
+      "跨日普通完成只计5加7且不授新保持",
+      "普通错误原答取得真实同日订正槽可发送",
+      "普通同attempt订正保原错答计18加6并实际清债",
+      "普通刚反馈当日不能另授新保持",
+      "普通真实次日保持另有attempt且继承慢速完整估时24",
+      "普通多attempt记录不得含糊匹配",
+      "第二普通attempt累计24不混前次24",
+      "删ordinary标记仍不能把旧claim降级授保持",
+      "baseline-resume保持原完成计时兼容且不授外填独立保持迁移",
+      "required-paper-repair保持原完成计时兼容且不授外填独立保持迁移",
+      "forward-whole保持原完成计时兼容且不授外填独立保持迁移",
+      "N1原190类净题白名单保持通过",
+      "N1原30种教师训练库泄漏关口保持拒绝",
+      "N1无实际提交不能提前发保护题核答",
+      "N1复验缺启用与原卷缺启动证据保持拒绝",
+      "A17提前D19只用当日真实repair15的完整14",
+      "A17提前D20只用当日真实repair15的完整14",
+      "A17提前D21只用当日真实repair15的完整14",
+      "A17提前D22只用当日真实repair15的完整14",
+      "A17提前D23只用当日真实repair15的完整14",
+      "A17必要反馈未真实结束不得提前",
+      "A17没有提前真实需要凭据不得提前",
+      "A17同槽仅余13不能截成片段",
+      "A17同日局部接触后不能提前保持",
+      "提前仅候选不释放晚日A17保持14",
+      "提前真实预留经通用view与N1可发",
+      "提前仅reserved不释放晚日A17保持14",
+      "提前预留后真实日末解除证据变化N1拒旧卡",
+      "提前预留后同槽真实用时超出N1拒旧卡",
+      "提前受助正确不释放晚日hold",
+      "提前错误不释放晚日hold",
+      "提前部分/续做不释放晚日hold",
+      "提前完整独立成功才释放A17晚日未占14且早日实耗保留",
+      "提前成功晚日selector同站去重",
+      "提前成功后同范围新错恢复晚日hold",
+      "提前成功后同范围新帮助恢复晚日hold",
+      "后帮助已真实完整正确重建后可按新来源重新占晚日默认槽",
+      "提前成功来源包不匹配不能释hold",
+      "提前成功不退已占晚日claim分钟",
+      "D24实际日末可提前F07完整23",
+      "D24零必要占用时F07加D10同账只占40",
+      "S2-F07提前D24当前真实payload经N1通过",
+      "S2-D10提前D24当前真实payload经N1通过",
+      "D24必要21加F0723后余16不发D1017",
+      "D24必要反馈未结束不提前F07",
+      "S2-A17非白名单D18不提前",
+      "S2-A17非白名单D24不提前",
+      "S2-F07非白名单D23不提前",
+      "S2-D10非白名单D23不提前",
+      "S2-V01非白名单D24不提前",
+      "S2-M04非白名单D5不提前",
+      "V01 D17原6分钟不能冒充完整17",
+      "V01 D17只有真实完成净省11后6加11才放完整17",
+      "V01真实提前成功暂释D27未占hold且不退款早日17",
+      "V01后来真实固定局部检验即恢复D27完整hold",
+      "V01后局部记录不能被缺rangeId及旧源绕过晚日取题",
+      "T4既有训练123项按当前所求契约回放通过；仅两旧占位正例数据适配，历史源码未改",
+      "T4既有独立56项原样通过",
+      "真实账/实证/状态/事件字节未写入"
+    ],
+    "onlyMemoryFixtures": true,
+    "learningRecordWritten": false,
+    "watchedSHA256": {
+      "资料/教学备课母本/N1训练与补救/S2实际占用账.json": "fc76efb038c9e68f38eca12b3d29e6d8bc74595f01b82a8a71587157a6cabdc6",
+      "资料/教学备课母本/N1训练与补救/S2训练实证.json": "612488957bf2d7fc438cf0f1c8ec63e614c2a4585577ade99a6b42d0e60f51ce",
+      "学习记录/系统状态.json": "0922d8e3c58f04997b2fd176c06efbab555707e206bfd96adcfe3f12535d7eba",
+      "学习记录/学习事件记录.md": "1d1027a79c0fe92e89b67c5754c5fa65dd7653f8f1f23dc574eb02a859d24091"
+    },
+    "sourceSHA256": {
+      "资料/教学备课母本/N1训练与补救/S2训练执行.py": "01b241565b9fb7b3371cee9de11634984595e8f201aad87bfb304ffa9aeb569e",
+      "方案/课堂执行/N1发送负载核验.py": "734578e6ceced2b7d4d8e347a12b9b1677ddd13907a28e2a96dda011e8365e8c"
+    },
+    "legacyTraining": {
+      "passed": true,
+      "checks": 123,
+      "details": [
+        "当前事件与资源投影8932/9000/68一致",
+        "原T3八路线全部原站身份与预算逐字保留",
+        "T3现行概念源及原站源指纹读回一致",
+        "正式未开课实际写账入口拒绝且不触碰真实账",
+        "S2-D10实物完整范围与估时逐动作一致",
+        "S2-A17实物完整范围与估时逐动作一致",
+        "S2-V01实物完整范围与估时逐动作一致",
+        "S2-M04实物完整范围与估时逐动作一致",
+        "S2-F07实物完整范围与估时逐动作一致",
+        "D6实选M04完整保持17且不释放D23",
+        "D6预留后余量13",
+        "D6已有M04不能再前移26",
+        "旧26前移预留不释放D23",
+        "旧26占用后不再发M04",
+        "S2-F07实际优先取足额完整包",
+        "S2-F07select与最终发送负载完全一致",
+        "S2-F07发送重核且不暴露教师路线",
+        "S2-F07独立负载不夹带教师所求核答清单",
+        "25日必要保底仍完整",
+        "S2-F07最终发送拒绝回选旧正确来源",
+        "S2-F07真实主块超时后拒绝旧预留发题",
+        "S2-F07独立完整正确才得保持",
+        "S2-F07字迹未明不授完整保持",
+        "S2-F07受助全对不授完整保持",
+        "S2-F07完整提交不能省全部所求判断",
+        "S2-V01实际优先取足额完整包",
+        "S2-V01select与最终发送负载完全一致",
+        "S2-V01发送重核且不暴露教师路线",
+        "S2-V01独立负载不夹带教师所求核答清单",
+        "27日必要保底仍完整",
+        "S2-V01最终发送拒绝回选旧正确来源",
+        "S2-V01真实主块超时后拒绝旧预留发题",
+        "S2-V01独立完整正确才得保持",
+        "S2-V01字迹未明不授完整保持",
+        "S2-V01受助全对不授完整保持",
+        "S2-V01完整提交不能省全部所求判断",
+        "S2-A17实际优先取足额完整包",
+        "S2-A17select与最终发送负载完全一致",
+        "S2-A17发送重核且不暴露教师路线",
+        "S2-A17独立负载不夹带教师所求核答清单",
+        "28日必要保底仍完整",
+        "S2-A17最终发送拒绝回选旧正确来源",
+        "S2-A17真实主块超时后拒绝旧预留发题",
+        "S2-A17独立完整正确才得保持",
+        "S2-A17字迹未明不授完整保持",
+        "S2-A17受助全对不授完整保持",
+        "S2-A17完整提交不能省全部所求判断",
+        "同题无帮助订正保留错答且不伪造帮助或新独立",
+        "D28先A17后D10",
+        "D28两个完整保持14+17恰留必要保底19",
+        "D28保底未解除不授可选练余额",
+        "D28首包超3分钟后第二完整17拒发",
+        "必要补救可用19保底且不反向要求无欠账",
+        "S2-D10缺第1项完整所求不给通过",
+        "S2-D10缺第2项完整所求不给通过",
+        "S2-D10缺第3项完整所求不给通过",
+        "S2-D10缺第4项完整所求不给通过",
+        "S2-A17缺第1项完整所求不给通过",
+        "S2-A17缺第2项完整所求不给通过",
+        "S2-A17缺第3项完整所求不给通过",
+        "S2-A17缺第4项完整所求不给通过",
+        "S2-V01缺第1项完整所求不给通过",
+        "S2-V01缺第2项完整所求不给通过",
+        "S2-V01缺第3项完整所求不给通过",
+        "S2-V01缺第4项完整所求不给通过",
+        "S2-M04缺第1项完整所求不给通过",
+        "S2-M04缺第2项完整所求不给通过",
+        "S2-M04缺第3项完整所求不给通过",
+        "S2-M04缺第4项完整所求不给通过",
+        "S2-F07缺第1项完整所求不给通过",
+        "S2-F07缺第2项完整所求不给通过",
+        "S2-F07缺第3项完整所求不给通过",
+        "S2-F07缺第4项完整所求不给通过",
+        "S2-F07缺第5项完整所求不给通过",
+        "S2-A17缺真实前问不假借结果",
+        "S2-F07缺真实前问不假借结果",
+        "必要补救实耗抵保底一次而非重复扣20",
+        "补救20加保持23总43而非63",
+        "旧practice claim不能绕过保底",
+        "practice_view最终拒绝旧claim侵保底",
+        "practice resume31不能侵D27保底20",
+        "25日可选练不能抢走未预留优先保持",
+        "25日空泛延期无具体原问债不释放",
+        "27日可选练不能抢走未预留优先保持",
+        "27日空泛延期无具体原问债不释放",
+        "28日可选练不能抢走未预留优先保持",
+        "28日空泛延期无具体原问债不释放",
+        "明确延期保留原问债后仅释放优先量不释放保底",
+        "来源变化后旧延期不继续释放优先量",
+        "审查反例：全部judgements correct但漏核全部要求仍成真实债",
+        "审查相邻边界：重复判断项不能以部分correct消债",
+        "审查相邻边界：字迹未明不能以部分correct消债",
+        "审查反例：原问部分5分钟后旧日末解除值不能释放20保底",
+        "自身同attempt必要订正不自阻最终续做",
+        "审查反例：订正预留后新本卷必要债使最终续做暂停",
+        "同原问第二次完整保持另有独立attempt身份",
+        "审查反例：第二次23加6只计29不混第一次23",
+        "审查反例：S2-F07前问仅complete但错误不能承接",
+        "S2-F07最新前问真实正确反馈允许合法异解承接",
+        "审查反例：S2-A17前问仅complete但错误不能承接",
+        "S2-A17最新前问真实正确反馈允许合法异解承接",
+        "短窗作为合法截止分支显示120差额及原账180截止",
+        "真实此前未完主线不能被陈旧ready标志放行额外select",
+        "原卷必要补救resume保留身份且不反向要求无欠账",
+        "旧T3语义保持：test_ambiguous_and_wrong_identity",
+        "旧T3语义保持：test_assisted_and_partial_are_not_independent",
+        "旧T3语义保持：test_cross_day_help_and_unfinished",
+        "旧T3语义保持：test_estimate_overrun_and_required_priority",
+        "旧T3真实不清不被noBlockingDebt旧真值覆盖",
+        "旧T3 E24后10订正不能越20保底",
+        "旧T3仅完成反馈事实不能清真实错债",
+        "旧T3实际同attempt正确重建才清债且保累计39",
+        "旧T3语义保持：test_explicit_self_composed_debt_until_same_attempt_rebuilt",
+        "旧T3语义保持：test_latest_actual_source_and_same_day_partial",
+        "旧T3语义保持：test_resume_preserves_attempt_and_spent_time",
+        "旧T3语义保持：test_three_day_whole_cycle",
+        "旧T3语义保持：test_transfer_source_and_exposure",
+        "旧T3自编错后D25余24不能越20保底再订正20",
+        "旧T3原错答保留且后日订正累计46不授新独立",
+        "旧T3后日足额正确重建后保持仍继承46完整实耗",
+        "旧T3后日真实保持可通过",
+        "旧T3语义保持：test_wrong_source_needs_real_same_attempt_correction",
+        "真实学习账与状态字节无写入"
+      ],
+      "studentRecordsWritten": false,
+      "fixtureContractAdaptation": {
+        "oldFile": "方案/系统维护/整理记录/20261109-T4-适配与可靠交付/训练实证测试.py",
+        "originalSHA256": "4a11ac94054f5b3e61206558778e758113cb6de949a12907f616ce7aec4f7eed",
+        "memorySourceSHA256": "7c315df5fc14bf7844a3c009581ecfba1edcdffd60242b4c15766f7d0eabe437",
+        "changedSourceLines": 1,
+        "affectedPositiveCases": 2,
+        "events": [
+          "D09-question-08",
+          "D18-question-01"
+        ],
+        "change": "两条合法异解正例由泛称占位改成同事件索引实际完整原问所求；生产代码不做任何占位白名单或转换。",
+        "historicalFileUnchanged": true,
+        "productionJudgementUnchanged": true,
+        "notRawHistoricalScriptPass": true
+      }
+    },
+    "legacyIndependent": {
+      "passed": true,
+      "checks": [
+        {
+          "name": "旧题整句所求合法批改可用",
+          "passed": true
+        },
+        {
+          "name": "旧题字符级伪批改拒绝",
+          "passed": true
+        },
+        {
+          "name": "S2-D10首教全部所求可批改",
+          "passed": true
+        },
+        {
+          "name": "S2-D10首教漏一项拒绝",
+          "passed": true
+        },
+        {
+          "name": "S2-D10首教重复项代替末项拒绝",
+          "passed": true
+        },
+        {
+          "name": "S2-A17首教全部所求可批改",
+          "passed": true
+        },
+        {
+          "name": "S2-A17首教漏一项拒绝",
+          "passed": true
+        },
+        {
+          "name": "S2-A17首教重复项代替末项拒绝",
+          "passed": true
+        },
+        {
+          "name": "S2-A17实际学生负载明确只做第Ⅱ问且保留完整净题",
+          "passed": true
+        },
+        {
+          "name": "S2-V01首教全部所求可批改",
+          "passed": true
+        },
+        {
+          "name": "S2-V01首教漏一项拒绝",
+          "passed": true
+        },
+        {
+          "name": "S2-V01首教重复项代替末项拒绝",
+          "passed": true
+        },
+        {
+          "name": "S2-M04首教全部所求可批改",
+          "passed": true
+        },
+        {
+          "name": "S2-M04首教漏一项拒绝",
+          "passed": true
+        },
+        {
+          "name": "S2-M04首教重复项代替末项拒绝",
+          "passed": true
+        },
+        {
+          "name": "S2-F07首教全部所求可批改",
+          "passed": true
+        },
+        {
+          "name": "S2-F07首教漏一项拒绝",
+          "passed": true
+        },
+        {
+          "name": "S2-F07首教重复项代替末项拒绝",
+          "passed": true
+        },
+        {
+          "name": "S2-F07实际学生负载明确只做第Ⅱ问且保留完整净题",
+          "passed": true
+        },
+        {
+          "name": "N1真实预留的完整净负载可用",
+          "passed": true
+        },
+        {
+          "name": "N1同一负载在实际空账拒绝",
+          "passed": true
+        },
+        {
+          "name": "N1缺少s2TaskId拒绝",
+          "passed": true
+        },
+        {
+          "name": "N1缺少s2ClaimId拒绝",
+          "passed": true
+        },
+        {
+          "name": "N1缺少s2EvidenceFingerprint拒绝",
+          "passed": true
+        },
+        {
+          "name": "N1篡改s2ClaimId拒绝",
+          "passed": true
+        },
+        {
+          "name": "N1篡改s2EvidenceFingerprint拒绝",
+          "passed": true
+        },
+        {
+          "name": "N1篡改request拒绝",
+          "passed": true
+        },
+        {
+          "name": "N1篡改phase拒绝",
+          "passed": true
+        },
+        {
+          "name": "预留后同日新帮助使旧发送失效",
+          "passed": true
+        },
+        {
+          "name": "明确漏核保存为真实阻断且不授保持",
+          "passed": true
+        },
+        {
+          "name": "自己的已开始未完任务允许按原槽续做",
+          "passed": true
+        },
+        {
+          "name": "未完attempt阻止旧日末标志解除20保底",
+          "passed": true
+        },
+        {
+          "name": "完整正确反馈无债时可依法解除保底",
+          "passed": true
+        },
+        {
+          "name": "S2-F07较新错前问覆盖旧complete",
+          "passed": true
+        },
+        {
+          "name": "S2-A17较新错前问覆盖旧complete",
+          "passed": true
+        },
+        {
+          "name": "同题订正保留旧错实耗且不授新完整保持",
+          "passed": true
+        },
+        {
+          "name": "订正预留后新卷面必要债使最终发送暂停",
+          "passed": true
+        },
+        {
+          "name": "第二次保持的订正实耗不混入第一次23分钟",
+          "passed": true
+        },
+        {
+          "name": "D1真实180短窗列完整截止与具体后移",
+          "passed": true
+        },
+        {
+          "name": "D1真实180短窗不授额外容量",
+          "passed": true
+        },
+        {
+          "name": "D1真实240短窗列完整截止与具体后移",
+          "passed": true
+        },
+        {
+          "name": "D1真实240短窗不授额外容量",
+          "passed": true
+        },
+        {
+          "name": "D2真实180短窗列完整截止与具体后移",
+          "passed": true
+        },
+        {
+          "name": "D2真实180短窗不授额外容量",
+          "passed": true
+        },
+        {
+          "name": "D2真实240短窗列完整截止与具体后移",
+          "passed": true
+        },
+        {
+          "name": "D2真实240短窗不授额外容量",
+          "passed": true
+        },
+        {
+          "name": "D6优先包17与原30余额唯一计算",
+          "passed": true
+        },
+        {
+          "name": "D6保持占后13且不释放未做前移链D23",
+          "passed": true
+        },
+        {
+          "name": "多源矩阵首段有对象与接手且无整矩阵核答",
+          "passed": true
+        },
+        {
+          "name": "矩阵后段缺真实前段证据时拒绝",
+          "passed": true
+        },
+        {
+          "name": "矩阵后段真实前段绑定后仅返回特殊矩阵接手",
+          "passed": true
+        },
+        {
+          "name": "多源旧阶段指纹不能沿用",
+          "passed": true
+        },
+        {
+          "name": "多源任一附加来源指纹变化即拒绝",
+          "passed": true
+        },
+        {
+          "name": "T3概念课堂.py普通命令在GBK环境仍完整输出UTF8数学",
+          "passed": true
+        },
+        {
+          "name": "T1课堂任务.py普通命令在GBK环境仍完整输出UTF8数学",
+          "passed": true
+        },
+        {
+          "name": "学习状态及真实账字节不变",
+          "passed": true
+        }
+      ],
+      "count": 56,
+      "failed": [],
+      "onlyMemoryFixtures": true,
+      "learningRecordWritten": false
+    }
+  },
+  "legacyFixtureNormalization": {
+    "oldFile": "方案/系统维护/整理记录/20261109-T4-适配与可靠交付/训练实证测试.py",
+    "originalSHA256": "4a11ac94054f5b3e61206558778e758113cb6de949a12907f616ce7aec4f7eed",
+    "memorySourceSHA256": "7c315df5fc14bf7844a3c009581ecfba1edcdffd60242b4c15766f7d0eabe437",
+    "changedSourceLines": 1,
+    "affectedPositiveCases": 2,
+    "events": [
+      "D09-question-08",
+      "D18-question-01"
+    ],
+    "change": "两条合法异解正例由泛称占位改成同事件索引实际完整原问所求；生产代码不做任何占位白名单或转换。",
+    "historicalFileUnchanged": true,
+    "productionJudgementUnchanged": true,
+    "notRawHistoricalScriptPass": true
+  }
+}

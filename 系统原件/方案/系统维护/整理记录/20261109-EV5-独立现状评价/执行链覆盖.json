@@ -1,0 +1,1595 @@
+{
+  "schemaVersion": 2,
+  "batch": "20261109-EV5-独立现状评价",
+  "passed": true,
+  "comprehensiveRuntimeAuditComplete": true,
+  "status": "当前11模块全部公开入口与25业务分支族审读/正常及拒绝路径已完成；发现项全部实修并复验。不是机器路径穷举或学习效果认证。",
+  "modules": [
+    {
+      "path": "资料/教学备课母本/N1训练与补救/S2训练执行.py",
+      "sha256": "01b241565b9fb7b3371cee9de11634984595e8f201aad87bfb304ffa9aeb569e",
+      "actualReadScope": "全文件代码在本工作链分段实际读取；末轮新增函数逐项读回。维护CLI/异常回退也在范围内。",
+      "functions": [
+        {
+          "name": "read",
+          "startLine": 14,
+          "endLine": 14
+        },
+        {
+          "name": "number",
+          "startLine": 15,
+          "endLine": 15
+        },
+        {
+          "name": "positive",
+          "startLine": 16,
+          "endLine": 16
+        },
+        {
+          "name": "student_text",
+          "startLine": 18,
+          "endLine": 36
+        },
+        {
+          "name": "load",
+          "startLine": 38,
+          "endLine": 58
+        },
+        {
+          "name": "fingerprint",
+          "startLine": 80,
+          "endLine": 81
+        },
+        {
+          "name": "retention_package",
+          "startLine": 83,
+          "endLine": 90
+        },
+        {
+          "name": "retention_records",
+          "startLine": 92,
+          "endLine": 96
+        },
+        {
+          "name": "retention_correct",
+          "startLine": 98,
+          "endLine": 103
+        },
+        {
+          "name": "retention_reconstructed",
+          "startLine": 105,
+          "endLine": 110
+        },
+        {
+          "name": "parent_range_correct",
+          "startLine": 112,
+          "endLine": 126
+        },
+        {
+          "name": "validate_retention_claim",
+          "startLine": 128,
+          "endLine": 153
+        },
+        {
+          "name": "paper_guard_hold",
+          "startLine": 155,
+          "endLine": 169
+        },
+        {
+          "name": "t4_d6_claimed",
+          "startLine": 171,
+          "endLine": 172
+        },
+        {
+          "name": "valid_priority_deferral",
+          "startLine": 174,
+          "endLine": 188
+        },
+        {
+          "name": "priority_hold",
+          "startLine": 190,
+          "endLine": 203
+        },
+        {
+          "name": "retention_touches",
+          "startLine": 206,
+          "endLine": 212
+        },
+        {
+          "name": "early_retention_ready",
+          "startLine": 215,
+          "endLine": 222
+        },
+        {
+          "name": "early_retention_satisfied",
+          "startLine": 225,
+          "endLine": 239
+        },
+        {
+          "name": "continuation_priority_ready",
+          "startLine": 241,
+          "endLine": 255
+        },
+        {
+          "name": "retention_view",
+          "startLine": 257,
+          "endLine": 276
+        },
+        {
+          "name": "ordinary_outputs",
+          "startLine": 279,
+          "endLine": 281
+        },
+        {
+          "name": "ordinary_request",
+          "startLine": 284,
+          "endLine": 285
+        },
+        {
+          "name": "ordinary_reconstructed",
+          "startLine": 288,
+          "endLine": 293
+        },
+        {
+          "name": "validate_ordinary_claim",
+          "startLine": 296,
+          "endLine": 325
+        },
+        {
+          "name": "ordinary_view",
+          "startLine": 328,
+          "endLine": 350
+        },
+        {
+          "name": "common_preparation_complete",
+          "startLine": 352,
+          "endLine": 359
+        },
+        {
+          "name": "paper_start_ready",
+          "startLine": 361,
+          "endLine": 364
+        },
+        {
+          "name": "validate_common_preparation",
+          "startLine": 366,
+          "endLine": 390
+        },
+        {
+          "name": "paper_overrun",
+          "startLine": 392,
+          "endLine": 396
+        },
+        {
+          "name": "paper_record_complete",
+          "startLine": 398,
+          "endLine": 402
+        },
+        {
+          "name": "standard_paper_record",
+          "startLine": 404,
+          "endLine": 409
+        },
+        {
+          "name": "paper_submitted",
+          "startLine": 411,
+          "endLine": 414
+        },
+        {
+          "name": "paper_optional_ready",
+          "startLine": 416,
+          "endLine": 426
+        },
+        {
+          "name": "unresolved_started_debt",
+          "startLine": 428,
+          "endLine": 479
+        },
+        {
+          "name": "paper_repair_reconstructed",
+          "startLine": 482,
+          "endLine": 492
+        },
+        {
+          "name": "paper_repair_cleared",
+          "startLine": 494,
+          "endLine": 519
+        },
+        {
+          "name": "record_paper_main",
+          "startLine": 521,
+          "endLine": 562
+        },
+        {
+          "name": "active",
+          "startLine": 564,
+          "endLine": 564
+        },
+        {
+          "name": "spent",
+          "startLine": 565,
+          "endLine": 567
+        },
+        {
+          "name": "event_records",
+          "startLine": 569,
+          "endLine": 577
+        },
+        {
+          "name": "explicit_event_problem",
+          "startLine": 580,
+          "endLine": 584
+        },
+        {
+          "name": "event_correctly_rebuilt",
+          "startLine": 587,
+          "endLine": 609
+        },
+        {
+          "name": "event_unresolved",
+          "startLine": 612,
+          "endLine": 617
+        },
+        {
+          "name": "occurred_complete",
+          "startLine": 620,
+          "endLine": 627
+        },
+        {
+          "name": "complete",
+          "startLine": 630,
+          "endLine": 635
+        },
+        {
+          "name": "early",
+          "startLine": 637,
+          "endLine": 637
+        },
+        {
+          "name": "first_pair",
+          "startLine": 638,
+          "endLine": 638
+        },
+        {
+          "name": "baseline",
+          "startLine": 640,
+          "endLine": 644
+        },
+        {
+          "name": "baseline_delta",
+          "startLine": 646,
+          "endLine": 663
+        },
+        {
+          "name": "record_baseline",
+          "startLine": 665,
+          "endLine": 686
+        },
+        {
+          "name": "resource_day",
+          "startLine": 688,
+          "endLine": 695
+        },
+        {
+          "name": "maximum",
+          "startLine": 697,
+          "endLine": 714
+        },
+        {
+          "name": "used",
+          "startLine": 716,
+          "endLine": 716
+        },
+        {
+          "name": "remaining",
+          "startLine": 717,
+          "endLine": 717
+        },
+        {
+          "name": "check_journal",
+          "startLine": 719,
+          "endLine": 748
+        },
+        {
+          "name": "ready_for_extra",
+          "startLine": 750,
+          "endLine": 752
+        },
+        {
+          "name": "available_for_training",
+          "startLine": 754,
+          "endLine": 769
+        },
+        {
+          "name": "current_failure",
+          "startLine": 771,
+          "endLine": 782
+        },
+        {
+          "name": "select",
+          "startLine": 784,
+          "endLine": 835
+        },
+        {
+          "name": "reserve_selection",
+          "startLine": 837,
+          "endLine": 845
+        },
+        {
+          "name": "rid_requires_submitted_paper",
+          "startLine": 847,
+          "endLine": 852
+        },
+        {
+          "name": "reserve_forward",
+          "startLine": 854,
+          "endLine": 873
+        },
+        {
+          "name": "practice_attempt",
+          "startLine": 875,
+          "endLine": 875
+        },
+        {
+          "name": "practice_records",
+          "startLine": 877,
+          "endLine": 879
+        },
+        {
+          "name": "practice_help",
+          "startLine": 881,
+          "endLine": 889
+        },
+        {
+          "name": "practice_source",
+          "startLine": 891,
+          "endLine": 894
+        },
+        {
+          "name": "practice_correct",
+          "startLine": 896,
+          "endLine": 903
+        },
+        {
+          "name": "validate_practice_source",
+          "startLine": 905,
+          "endLine": 928
+        },
+        {
+          "name": "reserve_practice",
+          "startLine": 930,
+          "endLine": 972
+        },
+        {
+          "name": "practice_view",
+          "startLine": 974,
+          "endLine": 1006
+        },
+        {
+          "name": "reserve_displacement",
+          "startLine": 1008,
+          "endLine": 1025
+        },
+        {
+          "name": "reserve_resume",
+          "startLine": 1027,
+          "endLine": 1169
+        },
+        {
+          "name": "reserve_required_paper_repair",
+          "startLine": 1171,
+          "endLine": 1201
+        },
+        {
+          "name": "practice_outcome",
+          "startLine": 1203,
+          "endLine": 1237
+        },
+        {
+          "name": "retention_outcome",
+          "startLine": 1239,
+          "endLine": 1259
+        },
+        {
+          "name": "ordinary_outcome",
+          "startLine": 1261,
+          "endLine": 1296
+        },
+        {
+          "name": "required_paper_repair_outcome",
+          "startLine": 1299,
+          "endLine": 1305
+        },
+        {
+          "name": "record_result",
+          "startLine": 1308,
+          "endLine": 1365
+        },
+        {
+          "name": "day_view",
+          "startLine": 1367,
+          "endLine": 1397
+        },
+        {
+          "name": "transact",
+          "startLine": 1399,
+          "endLine": 1408
+        }
+      ],
+      "topLevelAndCLIDispatchRead": true,
+      "readAndRelevantBranchesReviewed": true
+    },
+    {
+      "path": "方案/课堂执行/T1课堂任务.py",
+      "sha256": "e45069bfe3fea77accf93ff29393d27c699b6131ac68542cd76eae9ad5a77398",
+      "actualReadScope": "全文件代码在本工作链分段实际读取；末轮新增函数逐项读回。维护CLI/异常回退也在范围内。",
+      "functions": [
+        {
+          "name": "read",
+          "startLine": 12,
+          "endLine": 12
+        },
+        {
+          "name": "source",
+          "startLine": 13,
+          "endLine": 16
+        },
+        {
+          "name": "digest",
+          "startLine": 17,
+          "endLine": 17
+        },
+        {
+          "name": "section",
+          "startLine": 19,
+          "endLine": 24
+        },
+        {
+          "name": "student_question_text",
+          "startLine": 25,
+          "endLine": 39
+        },
+        {
+          "name": "done",
+          "startLine": 40,
+          "endLine": 42
+        },
+        {
+          "name": "prepare",
+          "startLine": 44,
+          "endLine": 139
+        },
+        {
+          "name": "review",
+          "startLine": 141,
+          "endLine": 175
+        },
+        {
+          "name": "baseline_record",
+          "startLine": 177,
+          "endLine": 210
+        }
+      ],
+      "topLevelAndCLIDispatchRead": true,
+      "readAndRelevantBranchesReviewed": true
+    },
+    {
+      "path": "方案/课堂执行/N1发送负载核验.py",
+      "sha256": "734578e6ceced2b7d4d8e347a12b9b1677ddd13907a28e2a96dda011e8365e8c",
+      "actualReadScope": "全文件代码在本工作链分段实际读取；末轮新增函数逐项读回。维护CLI/异常回退也在范围内。",
+      "functions": [
+        {
+          "name": "_local_path",
+          "startLine": 38,
+          "endLine": 50
+        },
+        {
+          "name": "_submission_for",
+          "startLine": 53,
+          "endLine": 65
+        },
+        {
+          "name": "_reviewed_image",
+          "startLine": 68,
+          "endLine": 89
+        },
+        {
+          "name": "_private_image_exception",
+          "startLine": 92,
+          "endLine": 111
+        },
+        {
+          "name": "_retest_clean_path",
+          "startLine": 114,
+          "endLine": 159
+        },
+        {
+          "name": "_student_paper_path",
+          "startLine": 162,
+          "endLine": 223
+        },
+        {
+          "name": "inspect",
+          "startLine": 226,
+          "endLine": 351
+        }
+      ],
+      "topLevelAndCLIDispatchRead": true,
+      "readAndRelevantBranchesReviewed": true
+    },
+    {
+      "path": "方案/课堂执行/T3原题路线.py",
+      "sha256": "9dede9467d24a2b17371009323e566910b1ecbb3c6b892cbf8d850754e58e396",
+      "actualReadScope": "全文件代码在本工作链分段实际读取；末轮新增函数逐项读回。维护CLI/异常回退也在范围内。",
+      "functions": [
+        {
+          "name": "read",
+          "startLine": 12,
+          "endLine": 13
+        },
+        {
+          "name": "source",
+          "startLine": 15,
+          "endLine": 18
+        },
+        {
+          "name": "station",
+          "startLine": 20,
+          "endLine": 54
+        },
+        {
+          "name": "attach",
+          "startLine": 56,
+          "endLine": 91
+        },
+        {
+          "name": "prepare_station",
+          "startLine": 93,
+          "endLine": 111
+        }
+      ],
+      "topLevelAndCLIDispatchRead": true,
+      "readAndRelevantBranchesReviewed": true
+    },
+    {
+      "path": "方案/课堂执行/T3概念课堂.py",
+      "sha256": "62cddd67f5d66eb49293f073546221c8c368fb50d399429acc0bd97d4dd8ed54",
+      "actualReadScope": "全文件代码在本工作链分段实际读取；末轮新增函数逐项读回。维护CLI/异常回退也在范围内。",
+      "functions": [
+        {
+          "name": "read",
+          "startLine": 19,
+          "endLine": 20
+        },
+        {
+          "name": "local",
+          "startLine": 23,
+          "endLine": 27
+        },
+        {
+          "name": "sha",
+          "startLine": 30,
+          "endLine": 31
+        },
+        {
+          "name": "cut",
+          "startLine": 34,
+          "endLine": 43
+        },
+        {
+          "name": "resources",
+          "startLine": 46,
+          "endLine": 63
+        },
+        {
+          "name": "current_formal_permission",
+          "startLine": 66,
+          "endLine": 78
+        },
+        {
+          "name": "prepare",
+          "startLine": 81,
+          "endLine": 192
+        }
+      ],
+      "topLevelAndCLIDispatchRead": true,
+      "readAndRelevantBranchesReviewed": true
+    },
+    {
+      "path": "方案/课堂执行/N1公式呈现取用.py",
+      "sha256": "93a0174be6fd5606d06f431a6d93698abc40208e5a297fcd9faaf9604d23c646",
+      "actualReadScope": "全文件代码在本工作链分段实际读取；末轮新增函数逐项读回。维护CLI/异常回退也在范围内。",
+      "functions": [
+        {
+          "name": "_load",
+          "startLine": 6,
+          "endLine": 6
+        },
+        {
+          "name": "prepare",
+          "startLine": 7,
+          "endLine": 24
+        }
+      ],
+      "topLevelAndCLIDispatchRead": true,
+      "readAndRelevantBranchesReviewed": true
+    },
+    {
+      "path": "方案/系统维护/当前预算视图.py",
+      "sha256": "7db922e46c89c6b0a332f6eeb9669ddbef2b0dab63c39cdff396a4c0e1a8fe82",
+      "actualReadScope": "全文件代码在本工作链分段实际读取；末轮新增函数逐项读回。维护CLI/异常回退也在范围内。",
+      "functions": [
+        {
+          "name": "facts",
+          "startLine": 7,
+          "endLine": 23
+        },
+        {
+          "name": "summary",
+          "startLine": 25,
+          "endLine": 27
+        },
+        {
+          "name": "reserve",
+          "startLine": 29,
+          "endLine": 33
+        },
+        {
+          "name": "replace_block",
+          "startLine": 35,
+          "endLine": 39
+        },
+        {
+          "name": "expected_views",
+          "startLine": 41,
+          "endLine": 51
+        },
+        {
+          "name": "check",
+          "startLine": 53,
+          "endLine": 61
+        }
+      ],
+      "topLevelAndCLIDispatchRead": true,
+      "readAndRelevantBranchesReviewed": true
+    },
+    {
+      "path": "方案/系统维护/当前叙述核验.py",
+      "sha256": "f4495340f400cc0ea3935f12e77ccd426c5933e95923e38733e49f5001bf998e",
+      "actualReadScope": "全文件代码在本工作链分段实际读取；末轮新增函数逐项读回。维护CLI/异常回退也在范围内。",
+      "functions": [
+        {
+          "name": "first_day_facts",
+          "startLine": 11,
+          "endLine": 61
+        },
+        {
+          "name": "first_day_json_view",
+          "startLine": 64,
+          "endLine": 91
+        },
+        {
+          "name": "check_first_day",
+          "startLine": 94,
+          "endLine": 123
+        },
+        {
+          "name": "first_day_preparation_hash",
+          "startLine": 126,
+          "endLine": 155
+        },
+        {
+          "name": "read",
+          "startLine": 157,
+          "endLine": 158
+        },
+        {
+          "name": "sha",
+          "startLine": 160,
+          "endLine": 161
+        },
+        {
+          "name": "local",
+          "startLine": 163,
+          "endLine": 167
+        },
+        {
+          "name": "actual_versions",
+          "startLine": 169,
+          "endLine": 181
+        },
+        {
+          "name": "context",
+          "startLine": 183,
+          "endLine": 192
+        },
+        {
+          "name": "render",
+          "startLine": 194,
+          "endLine": 224
+        },
+        {
+          "name": "document_views",
+          "startLine": 226,
+          "endLine": 240
+        },
+        {
+          "name": "state_view",
+          "startLine": 242,
+          "endLine": 273
+        },
+        {
+          "name": "dependency_map",
+          "startLine": 275,
+          "endLine": 291
+        },
+        {
+          "name": "input_digest",
+          "startLine": 293,
+          "endLine": 298
+        },
+        {
+          "name": "check",
+          "startLine": 300,
+          "endLine": 384
+        },
+        {
+          "name": "sync",
+          "startLine": 386,
+          "endLine": 401
+        }
+      ],
+      "topLevelAndCLIDispatchRead": true,
+      "readAndRelevantBranchesReviewed": true
+    },
+    {
+      "path": "方案/系统维护/当前版本核验.py",
+      "sha256": "17b4d67dc17274bf7d1dc009a558a778565b69197656f361e7bca87cb6441d7b",
+      "actualReadScope": "全文件代码在本工作链分段实际读取；末轮新增函数逐项读回。维护CLI/异常回退也在范围内。",
+      "functions": [
+        {
+          "name": "check",
+          "startLine": 5,
+          "endLine": 15
+        }
+      ],
+      "topLevelAndCLIDispatchRead": true,
+      "readAndRelevantBranchesReviewed": true
+    },
+    {
+      "path": "方案/系统维护/整理记录/20261109-EV5-独立现状评价/恢复与验收.py",
+      "sha256": "3cf6456ff4208bf668bba54660fad2acddb085f148067dc6bd7e61ef88f21fb3",
+      "actualReadScope": "全文件代码在本工作链分段实际读取；末轮新增函数逐项读回。维护CLI/异常回退也在范围内。",
+      "functions": [
+        {
+          "name": "read",
+          "startLine": 6,
+          "endLine": 6
+        },
+        {
+          "name": "sha",
+          "startLine": 7,
+          "endLine": 11
+        },
+        {
+          "name": "write",
+          "startLine": 12,
+          "endLine": 12
+        },
+        {
+          "name": "inventory",
+          "startLine": 13,
+          "endLine": 20
+        },
+        {
+          "name": "narrative",
+          "startLine": 21,
+          "endLine": 22
+        },
+        {
+          "name": "extract",
+          "startLine": 23,
+          "endLine": 31
+        },
+        {
+          "name": "targeted",
+          "startLine": 32,
+          "endLine": 34
+        }
+      ],
+      "topLevelAndCLIDispatchRead": true,
+      "readAndRelevantBranchesReviewed": true
+    },
+    {
+      "path": "方案/系统维护/整理记录/20261109-EV5-独立现状评价/单包恢复读回.py",
+      "sha256": "41bf22c35f8fd4f788d38d8b543d1806c4dea28a2d5c91c0a997715940d42bb3",
+      "actualReadScope": "全文件代码在本工作链分段实际读取；末轮新增函数逐项读回。维护CLI/异常回退也在范围内。",
+      "functions": [
+        {
+          "name": "sha",
+          "startLine": 9,
+          "endLine": 13
+        },
+        {
+          "name": "restore_receipt",
+          "startLine": 14,
+          "endLine": 64
+        }
+      ],
+      "topLevelAndCLIDispatchRead": true,
+      "readAndRelevantBranchesReviewed": true
+    }
+  ],
+  "publicEntryBranchFamilies": [
+    {
+      "module": "资料/教学备课母本/N1训练与补救/S2训练执行.py",
+      "entry": "load/student_text/fingerprint/retention_package",
+      "branches": [
+        "当前事件/资源/原问一致性",
+        "净题与教师包隔离",
+        "当前SHA/完整原问所求",
+        "候选不算事实"
+      ],
+      "evidence": [
+        "本批此前84项独审普通负载与来源实例",
+        "本次五包真实取用",
+        "T4同字节五包核算依据"
+      ],
+      "status": "通过：已实际审读，正常/拒绝场景及已发现同根关联修后复验完成。"
+    },
+    {
+      "module": "资料/教学备课母本/N1训练与补救/S2训练执行.py",
+      "entry": "view/day_view/baseline/maximum/remaining/check_journal",
+      "branches": [
+        "30日底账和短窗具体完整截止",
+        "保底/优先保持/唯一资源",
+        "实际超时照存并阻新预留",
+        "前移/置换不重复释放"
+      ],
+      "evidence": [
+        "矩阵短窗180/300",
+        "本批此前84项独审超时/不足容量/21+23+17",
+        "定向回归实际资源分支"
+      ],
+      "status": "通过：已实际审读，正常/拒绝场景及已发现同根关联修后复验完成。"
+    },
+    {
+      "module": "资料/教学备课母本/N1训练与补救/S2训练执行.py",
+      "entry": "select/reserve_selection/retention_view/ordinary_view",
+      "branches": [
+        "普通/五完整包均有真实首教和最近正确反馈",
+        "同父前问实际成立",
+        "最近帮助跨日及早日白名单",
+        "预留后新错/帮助/取消/超时重查",
+        "独立与续做不同身份"
+      ],
+      "evidence": [
+        "本批此前84项独审普通与四提前白名单",
+        "深审01五包与跨日",
+        "深审05当前前问"
+      ],
+      "status": "通过：已实际审读，正常/拒绝场景及已发现同根关联修后复验完成。"
+    },
+    {
+      "module": "资料/教学备课母本/N1训练与补救/S2训练执行.py",
+      "entry": "practice/reserve_practice/practice_view",
+      "branches": [
+        "first/retention/transfer",
+        "11题唯一canonical与多attempt",
+        "J/K首做transfer真实D/E保持来源",
+        "同源不增不同题",
+        "自身断点续做及另一债优先"
+      ],
+      "evidence": [
+        "T3/T4原独审同字节银行及J/K契约",
+        "当前实现回归112/56",
+        "深审02/04正反例"
+      ],
+      "status": "通过：已实际审读，正常/拒绝场景及已发现同根关联修后复验完成。"
+    },
+    {
+      "module": "资料/教学备课母本/N1训练与补救/S2训练执行.py",
+      "entry": "record-baseline/event_records/complete/occurred_complete",
+      "branches": [
+        "真实timer/learner_report与累计分钟",
+        "实际发生/原位去重与当前前置资格分开",
+        "最新明确错/漏/不清锁债",
+        "未知不得解已知错",
+        "保旧原答帮助实耗"
+      ],
+      "evidence": [
+        "本批此前84项独审T1桥普通首教整链",
+        "深审08新错与恢复",
+        "矩阵已知错订正全集/缺证/错所求",
+        "当前五个真实T1首教卡→review/baseline_record→错答→真实订正槽→完整细项正确重建正例"
+      ],
+      "status": "通过：已实际审读，正常/拒绝场景及已发现同根关联修后复验完成。"
+    },
+    {
+      "module": "资料/教学备课母本/N1训练与补救/S2训练执行.py",
+      "entry": "forward/reserve_forward",
+      "branches": [
+        "D6互斥与26完整包",
+        "D8真实first_pair才25",
+        "真实依赖/新债/已开始/已占/容量不足拒绝",
+        "原位只据实际已发生去重"
+      ],
+      "evidence": [
+        "深审07正常18+8/新债拒绝",
+        "深审08新错前置/正确恢复",
+        "已有前移回归当前源复测"
+      ],
+      "status": "通过：已实际审读，正常/拒绝场景及已发现同根关联修后复验完成。"
+    },
+    {
+      "module": "资料/教学备课母本/N1训练与补救/S2训练执行.py",
+      "entry": "displace/reserve_displacement",
+      "branches": [
+        "真实未开始与前置",
+        "先锁D30完整25/40返回再释放替代",
+        "返回竞争71并保其他占用",
+        "已开始/原位计时拒置换"
+      ],
+      "evidence": [
+        "矩阵置换正常20+25/已开始/不足返回",
+        "T4两路线同字节规格及实现回归"
+      ],
+      "status": "通过：已实际审读，正常/拒绝场景及已发现同根关联修后复验完成。"
+    },
+    {
+      "module": "资料/教学备课母本/N1训练与补救/S2训练执行.py",
+      "entry": "record-paper-main",
+      "branches": [
+        "公共20真实准备/本日开场",
+        "连续独立180和240主块另10恢复",
+        "中断/未答真实保留不得重写成标准",
+        "超180另计真实额外时间",
+        "不把提前交卷当可用节余"
+      ],
+      "evidence": [
+        "矩阵整卷正常180/中断100/禁止跨日冒标准",
+        "必要修复回归当前源"
+      ],
+      "status": "通过：已实际审读，正常/拒绝场景及已发现同根关联修后复验完成。"
+    },
+    {
+      "module": "资料/教学备课母本/N1训练与补救/S2训练执行.py",
+      "entry": "required-paper-repair/paper_repair_cleared",
+      "branches": [
+        "来源卷确已交与本题当前规范核答",
+        "必要解释+独做反馈足额共享槽",
+        "只核实际修复范围不授整原问",
+        "仍错保存实耗且不可清债",
+        "最新实际正确重建绑定审阅凭据"
+      ],
+      "evidence": [
+        "深审03错答5及同attempt再4正常清债",
+        "矩阵纸卷准备与中断",
+        "当前必要修复逐项回归"
+      ],
+      "status": "通过：已实际审读，正常/拒绝场景及已发现同根关联修后复验完成。"
+    },
+    {
+      "module": "资料/教学备课母本/N1训练与补救/S2训练执行.py",
+      "entry": "resume/reserve_resume",
+      "branches": [
+        "原位部分/完整错必要净剩不被无债闸自锁",
+        "普通/五包/自编同attempt订正",
+        "同日累计/跨日封存旧段+新槽",
+        "原卷中断不能冒标准",
+        "可选续做不抢必要补救保底"
+      ],
+      "evidence": [
+        "本批此前84项独审普通同日/跨日/错误订正",
+        "深审01/03/04",
+        "矩阵必要原位续做与真实来源拒绝"
+      ],
+      "status": "通过：已实际审读，正常/拒绝场景及已发现同根关联修后复验完成。"
+    },
+    {
+      "module": "资料/教学备课母本/N1训练与补救/S2训练执行.py",
+      "entry": "record/record_result/*_outcome",
+      "branches": [
+        "任务/range/day/claim/attempt不可替换",
+        "真实累计不可倒退/超时仍存",
+        "完整/部分/受助/错误/未知各自保存",
+        "完整所求逐项检查不等于正确",
+        "续做不授新独立",
+        "legacy/generic不得灌入独立保持迁移"
+      ],
+      "evidence": [
+        "本批此前84项独审普通与generic三类",
+        "深审01/02帮助矛盾",
+        "深审03/08/已知错全集重建"
+      ],
+      "status": "通过：已实际审读，正常/拒绝场景及已发现同根关联修后复验完成。"
+    },
+    {
+      "module": "资料/教学备课母本/N1训练与补救/S2训练执行.py",
+      "entry": "transact和13项CLI分派",
+      "branches": [
+        "正式启动及当前准备接受门",
+        "实际临时文件原子写读回",
+        "变换异常不改原账",
+        "锁存在拒并发不删除他人锁",
+        "所有CLI分派到已审同一函数"
+      ],
+      "evidence": [
+        "矩阵事务5正反例",
+        "源码CLI每分派实读；写入仅临时根"
+      ],
+      "status": "通过：已实际审读，正常/拒绝场景及已发现同根关联修后复验完成。"
+    },
+    {
+      "module": "方案/课堂执行/T1课堂任务.py",
+      "entry": "prepare/done",
+      "branches": [
+        "当前单问全部来源/有效补正/阶段正文",
+        "全部ledger知识和预算前置",
+        "真实账优先于context自报",
+        "同父前问新错/证据不足未重建阻后问",
+        "保护题先独立提交",
+        "师生正文隔离"
+      ],
+      "evidence": [
+        "深审05三组前问及真实错答订正整链",
+        "主控全部274+23前问分支复测",
+        "T3路线同字节规则"
+      ],
+      "status": "通过：已实际审读，正常/拒绝场景及已发现同根关联修后复验完成。"
+    },
+    {
+      "module": "方案/课堂执行/T1课堂任务.py",
+      "entry": "review/baseline-record",
+      "branches": [
+        "字符串所求单项化不按字符",
+        "逐项原答/理由/模糊核清",
+        "正确异解保留",
+        "实际原答字段桥接S2",
+        "全项已核与全项正确分开",
+        "真实分钟/帮助矛盾拒绝"
+      ],
+      "evidence": [
+        "本批此前84项独审首教→review→bridge→record_baseline→ordinary保持",
+        "T4原独审字符串/字符/五包覆盖例"
+      ],
+      "status": "通过：已实际审读，正常/拒绝场景及已发现同根关联修后复验完成。"
+    },
+    {
+      "module": "方案/课堂执行/N1发送负载核验.py",
+      "entry": "inspect 普通/independent/teaching/feedback/resume",
+      "branches": [
+        "未知阶段和身份拒绝",
+        "teacher材料/方法标签/外题身份隔离",
+        "续做须真实已开始当前claim",
+        "source字节与三身份最后重核"
+      ],
+      "evidence": [
+        "本批此前84项独审候选无槽/缺三身份/空白绕过/取消/超时",
+        "深审04其他债最后发送拒绝",
+        "矩阵普通/未知/教师材料"
+      ],
+      "status": "通过：已实际审读，正常/拒绝场景及已发现同根关联修后复验完成。"
+    },
+    {
+      "module": "方案/课堂执行/N1发送负载核验.py",
+      "entry": "_submission_for/_private_image_exception/_reviewed_image",
+      "branches": [
+        "单题legacy提交兼容",
+        "多题按父题给实际提交",
+        "保护PNG本题+当前SHA+亲核+已交",
+        "原图允许/教学图亲核/独立前不放解法图"
+      ],
+      "evidence": [
+        "矩阵逐父题保护正反",
+        "矩阵保护图正反",
+        "五阶段含图负载加教师亲核后可发"
+      ],
+      "status": "通过：已实际审读，正常/拒绝场景及已发现同根关联修后复验完成。"
+    },
+    {
+      "module": "方案/课堂执行/N1发送负载核验.py",
+      "entry": "_retest_clean_path/_student_paper_path/_local_path",
+      "branches": [
+        "当前复验事件全部题号和净题SHA",
+        "保护首次提交与启用凭据",
+        "整卷所有父题和当前无解析PDF",
+        "真实公共准备/开场与全卷提交",
+        "越根/URL伪装/未绑定PDF拒绝"
+      ],
+      "evidence": [
+        "矩阵复验正反",
+        "矩阵整卷启动/反馈/缺题/旧SHA",
+        "路径与PDF反例"
+      ],
+      "status": "通过：已实际审读，正常/拒绝场景及已发现同根关联修后复验完成。"
+    },
+    {
+      "module": "方案/课堂执行/T3原题路线.py",
+      "entry": "station/attach/prepare_station",
+      "branches": [
+        "31站实际事件身份/预算/条件差异",
+        "完整与局部实际所求精确绑定",
+        "不因共同动作授完整细类迁移",
+        "站卡仅教师可见、保护来源不泄漏"
+      ],
+      "evidence": [
+        "T4独审原同SHA 9dede946…实审及局部反例",
+        "本链全代码重读",
+        "主控274真实取卡当前源码"
+      ],
+      "status": "通过：已实际审读，正常/拒绝场景及已发现同根关联修后复验完成。"
+    },
+    {
+      "module": "方案/课堂执行/T3概念课堂.py",
+      "entry": "prepare/current_formal_permission/resources",
+      "branches": [
+        "当前多source SHA/阶段边界/单接手",
+        "前段真实唯一提交反馈与fingerprint",
+        "教师--prepare不授正式权限",
+        "实际返回同event/stage/未完动作",
+        "共享原预算不造新槽",
+        "图路径转当前根并仍须亲核"
+      ],
+      "evidence": [
+        "矩阵前后段/错误返回/新旧回执",
+        "五概念第一段真实负载与N1",
+        "同SHA T4完整13阶段审读依据；当前54正文/44图另见内容审计"
+      ],
+      "status": "通过：已实际审读，正常/拒绝场景及已发现同根关联修后复验完成。"
+    },
+    {
+      "module": "方案/课堂执行/N1公式呈现取用.py",
+      "entry": "prepare/_load",
+      "branches": [
+        "精确来源+整式指纹+源SHA",
+        "原式必须实际存在且token序列一致",
+        "未知/相似式不替换",
+        "完整display式不自动授发送"
+      ],
+      "evidence": [
+        "矩阵精确取用/未知拒绝",
+        "当前主控原337与新增38式实际呈现取用证据"
+      ],
+      "status": "通过：已实际审读，正常/拒绝场景及已发现同根关联修后复验完成。"
+    },
+    {
+      "module": "方案/系统维护/当前预算视图.py",
+      "entry": "facts/render/check/sync",
+      "branches": [
+        "446事件原身份、30天分钟与8932/9000",
+        "正文从唯一账派生",
+        "同步仅视图无学习事实"
+      ],
+      "evidence": [
+        "本链全函数语义读",
+        "主控当前预算关联结果及矩阵资源关系"
+      ],
+      "status": "通过：已实际审读，正常/拒绝场景及已发现同根关联修后复验完成。"
+    },
+    {
+      "module": "方案/系统维护/当前叙述核验.py",
+      "entry": "first_day*/document_views/state_view/dependency_map/input_digest/check/sync",
+      "branches": [
+        "C01—C06/E001—E017完整原证据及日0/null",
+        "首日300真实底账非短窗替全日",
+        "实际维护同批入口/版本/回执",
+        "ready要求真实当前回执/验收SHA/输入digest",
+        "源变不得沿旧通过、动态事实仅真实对应更新"
+      ],
+      "evidence": [
+        "本链全文分段实读",
+        "原T4生命周期与当前状态实际读回",
+        "本批主控当前叙述检查；真正ready最终成功待实际整包后"
+      ],
+      "status": "通过：已实际审读，正常/拒绝场景及已发现同根关联修后复验完成。"
+    },
+    {
+      "module": "方案/系统维护/当前版本核验.py",
+      "entry": "check",
+      "branches": [
+        "当前批次版本及准备文件路径/SHA",
+        "真实根内存在",
+        "禁历史自动回退",
+        "审计全量清单与当前6课堂核心范围关系"
+      ],
+      "evidence": [
+        "矩阵版本正常/旧批/自动回退/变字节",
+        "实际当前版本清单741文件结构核读"
+      ],
+      "status": "通过：已实际审读，正常/拒绝场景及已发现同根关联修后复验完成。"
+    },
+    {
+      "module": "方案/系统维护/整理记录/20261109-EV5-独立现状评价/恢复与验收.py",
+      "entry": "完整恢复编排/inventory/extract/targeted/异常回退",
+      "branches": [
+        "独立候选副本先逐字节检查再打全包",
+        "内置回执不循环自哈希",
+        "空根实际解包/读回/运行/ready后才真正接受",
+        "各阶段失败恢复未接受并写失败回执",
+        "原答及正式状态不得改"
+      ],
+      "evidence": [
+        "真实小目录编排normal/candidate_failure/after_accept_failure/ready_failure/restored_check_failure",
+        "内容和ready明示桩；实际大包由主控后续完成"
+      ],
+      "status": "通过：已实际审读，正常/拒绝场景及已发现同根关联修后复验完成。"
+    },
+    {
+      "module": "方案/系统维护/整理记录/20261109-EV5-独立现状评价/单包恢复读回.py",
+      "entry": "restore_receipt",
+      "branches": [
+        "ZIP唯一规范成员+完整集合+流式字节SHA",
+        "内置回执/清单批次与自包含身份",
+        "普通解压清单另核与外包逐字一致",
+        "根缺/多/改文件拒绝",
+        "改回执前ready及写后失败回滚",
+        "外包SHA只解包后补"
+      ],
+      "evidence": [
+        "独立9项完整/缺/错/重复/伪路径等",
+        "亲跑既有8项根差异/ready失败/写后回滚"
+      ],
+      "status": "通过：已实际审读，正常/拒绝场景及已发现同根关联修后复验完成。"
+    }
+  ],
+  "unreviewedPublicEntryModules": [],
+  "pending": [],
+  "limits": [
+    "本表是实际读取与关键业务分支族的证据清单，不声称穷举全部输入或机器语句100%覆盖。",
+    "完整代码审查和内存/临时目录试验不证明教师所填原答/帮助引用为真；真实数学和图内容另由亲核负责。",
+    "未在真实学习账演练正式课堂；未重新全247数学计算，分别承接全原问与全概念实际审查。",
+    "真实1.34GB完整包空根恢复和当前真实ready成功仍待主控实际执行，临时小包桩不替代。"
+  ],
+  "remainingIssues": [],
+  "sourceFreezeConfirmed": true,
+  "actualIndependentResults": {
+    "passed": true,
+    "count": 77,
+    "checks": [
+      {
+        "name": "深审01正例：五包无助完整正确正常授保持及晚日释放",
+        "passed": true
+      },
+      {
+        "name": "深审01反例：五包helpFalse加本次helpRef不能授保持或释放晚日",
+        "passed": true
+      },
+      {
+        "name": "深审01跨日正例：24日受助30日续做保真实旧帮助日与2加5实耗",
+        "passed": true
+      },
+      {
+        "name": "深审02正例：自编首次无助完整正确正常授首次独立",
+        "passed": true
+      },
+      {
+        "name": "深审02反例：自编helpFalse加本次helpRef不能授首次独立",
+        "passed": true
+      },
+      {
+        "name": "深审04正例：自身未完不自阻，原断点可继续发出",
+        "passed": true
+      },
+      {
+        "name": "深审04反例：自编续做须重核另一真实债",
+        "passed": true
+      },
+      {
+        "name": "深审03正例：必要补救正确重建且反馈完成可正常清债",
+        "passed": true
+      },
+      {
+        "name": "深审03错误原答和5分钟真实实耗可保存",
+        "passed": true
+      },
+      {
+        "name": "深审03反例：交全反馈完但仍错不能清债放可选",
+        "passed": true
+      },
+      {
+        "name": "深审03订正正例：必要修复不被可选无债闸锁死，旧错5加新4分钟并留",
+        "passed": true
+      },
+      {
+        "name": "深审07正例：真实前置和容量齐可正常前移18加8",
+        "passed": true
+      },
+      {
+        "name": "深审07反例：新真实未完债禁止前移，即使旧无债布尔仍真",
+        "passed": true
+      },
+      {
+        "name": "深审08反例：较新明确错误前置不能沿用旧正确而前移",
+        "passed": true
+      },
+      {
+        "name": "深审08恢复正例：最新真实正确重建恢复前置且旧错保留",
+        "passed": true
+      },
+      {
+        "name": "深审08反例：首教全交全反馈但明确仍错须保必要债并禁可选前移",
+        "passed": true
+      },
+      {
+        "name": "深审05正例 M2-2017-Q19-P02 全部真实前置齐仍可独立接手",
+        "passed": true
+      },
+      {
+        "name": "深审05反例 M2-2017-Q19-P02 前问缺失且context伪补不能独立",
+        "passed": true
+      },
+      {
+        "name": "深审05反例 M2-2017-Q19-P02 前问新错不能沿用旧完成",
+        "passed": true
+      },
+      {
+        "name": "深审05关联：真实错答后证据不足订正，T1和S2均不得解前问",
+        "passed": true
+      },
+      {
+        "name": "深审05关联恢复：当前完整前问正确合核后T1与S2同时恢复",
+        "passed": true
+      },
+      {
+        "name": "深审05正例 M2-2025-Q22-P02 全部真实前置齐仍可独立接手",
+        "passed": true
+      },
+      {
+        "name": "深审05反例 M2-2025-Q22-P02 前问缺失且context伪补不能独立",
+        "passed": true
+      },
+      {
+        "name": "深审05反例 M2-2025-Q22-P02 前问新错不能沿用旧完成",
+        "passed": true
+      },
+      {
+        "name": "深审05正例 M2-2016-Q23-P02 全部真实前置齐仍可独立接手",
+        "passed": true
+      },
+      {
+        "name": "深审05反例 M2-2016-Q23-P02 前问缺失且context伪补不能独立",
+        "passed": true
+      },
+      {
+        "name": "深审05反例 M2-2016-Q23-P02 前问新错不能沿用旧完成",
+        "passed": true
+      },
+      {
+        "name": "矩阵基线：真实部分可存且不凭部分释放节余",
+        "passed": true
+      },
+      {
+        "name": "矩阵基线：拒消息间隔冒充学习计时及倒退实耗",
+        "passed": true
+      },
+      {
+        "name": "矩阵基线：真实完整后仅释放同日一分，不转授掌握",
+        "passed": true
+      },
+      {
+        "name": "矩阵必要原位续做：有债据实为false仍能取得足额返回而不自锁",
+        "passed": true
+      },
+      {
+        "name": "矩阵原位续做：无真实开始记录不得虚建返回",
+        "passed": true
+      },
+      {
+        "name": "矩阵已知错订正：缺原答反馈和全范围证据的一项correct不能清债",
+        "passed": true
+      },
+      {
+        "name": "矩阵已知错订正：所求不匹配不能靠两个全范围布尔清债",
+        "passed": true
+      },
+      {
+        "name": "矩阵已知错订正：真实当前所求全集正确可清债且保旧错实耗",
+        "passed": true
+      },
+      {
+        "name": "矩阵真实五包首教卡→review桥→错答→真实槽→完整细项订正 S2-D10",
+        "passed": true
+      },
+      {
+        "name": "矩阵真实五包首教卡→review桥→错答→真实槽→完整细项订正 S2-A17",
+        "passed": true
+      },
+      {
+        "name": "矩阵真实五包首教卡→review桥→错答→真实槽→完整细项订正 S2-V01",
+        "passed": true
+      },
+      {
+        "name": "矩阵真实五包首教卡→review桥→错答→真实槽→完整细项订正 S2-M04",
+        "passed": true
+      },
+      {
+        "name": "矩阵真实五包首教卡→review桥→错答→真实槽→完整细项订正 S2-F07",
+        "passed": true
+      },
+      {
+        "name": "矩阵短窗：300基线在180窗显示缺额和具体完整截止，不放额外槽",
+        "passed": true
+      },
+      {
+        "name": "矩阵置换：先锁完整25返回再给必要20，原问从当日移除一次",
+        "passed": true
+      },
+      {
+        "name": "矩阵置换：拒已开始及无足额完整返回",
+        "passed": true
+      },
+      {
+        "name": "矩阵原卷：真实180连续主块成立且不能靠预留成立",
+        "passed": true
+      },
+      {
+        "name": "矩阵原卷：中断原卷不得靠跨日resume冒标准180",
+        "passed": true
+      },
+      {
+        "name": "矩阵原卷：100分钟中断真实保存，未答范围保留且不授标准卷",
+        "passed": true
+      },
+      {
+        "name": "矩阵N1普通：净题独立可发，未知阶段和他题提示拒发",
+        "passed": true
+      },
+      {
+        "name": "矩阵N1保护：逐父题真实提交后可反馈，单凭据不得解多题",
+        "passed": true
+      },
+      {
+        "name": "矩阵N1保护图：本题已交加当前亲核可发，独立前或无亲核拒发",
+        "passed": true
+      },
+      {
+        "name": "矩阵N1路径：拒教师核答、越根、未绑定整份PDF",
+        "passed": true
+      },
+      {
+        "name": "矩阵N1复验：当前全身份和净题SHA可发，旧SHA或缺启用拒发",
+        "passed": true
+      },
+      {
+        "name": "矩阵N1整卷：真实准备开场后完整净卷可发，缺真实准备拒发",
+        "passed": true
+      },
+      {
+        "name": "矩阵N1整卷：全卷真实提交才转反馈，缺题/旧SHA拒发",
+        "passed": true
+      },
+      {
+        "name": "矩阵概念：备课不授正式权限，第二段缺第一段实际证据拒取",
+        "passed": true
+      },
+      {
+        "name": "矩阵概念：真实前段证据可顺序续讲，错误阶段返回拒取",
+        "passed": true
+      },
+      {
+        "name": "矩阵概念权限：实际同批通过加正式启动才允许",
+        "passed": true
+      },
+      {
+        "name": "矩阵概念权限：旧批回执不授当前正式权限",
+        "passed": true
+      },
+      {
+        "name": "矩阵概念图发送 D02-concept-02：提供本次亲核元数据后可发",
+        "passed": true
+      },
+      {
+        "name": "矩阵概念图发送 D18-concept-01：提供本次亲核元数据后可发",
+        "passed": true
+      },
+      {
+        "name": "矩阵概念图发送 D18-concept-02：提供本次亲核元数据后可发",
+        "passed": true
+      },
+      {
+        "name": "矩阵概念图发送 D02-concept-01：提供本次亲核元数据后可发",
+        "passed": true
+      },
+      {
+        "name": "矩阵概念图发送 D01-concept-03：提供本次亲核元数据后可发",
+        "passed": true
+      },
+      {
+        "name": "矩阵公式：精确整式取用不授发送，近似输入拒替换",
+        "passed": true
+      },
+      {
+        "name": "矩阵保存：正式未开课拒写",
+        "passed": true
+      },
+      {
+        "name": "矩阵保存：准备未接受拒写",
+        "passed": true
+      },
+      {
+        "name": "矩阵保存：授权临时账原子写回读回",
+        "passed": true
+      },
+      {
+        "name": "矩阵保存：变换失败保原账并释放锁",
+        "passed": true
+      },
+      {
+        "name": "矩阵保存：已有锁拒并发且不删他人锁",
+        "passed": true
+      },
+      {
+        "name": "矩阵版本：当前批次版本与实际绑定字节一致可过",
+        "passed": true
+      },
+      {
+        "name": "矩阵版本：旧批次或自动回退不得充当前版",
+        "passed": true
+      },
+      {
+        "name": "矩阵版本：接受前绑定源变字节必报",
+        "passed": true
+      },
+      {
+        "name": "矩阵恢复编排 normal：空根实际小包解压与回执读回",
+        "passed": true,
+        "explicitContentAndReadyStubs": true
+      },
+      {
+        "name": "矩阵恢复编排 candidate_failure：失败不得留下接受或passed",
+        "passed": true,
+        "explicitContentAndReadyStubs": true
+      },
+      {
+        "name": "矩阵恢复编排 after_accept_failure：失败不得留下接受或passed",
+        "passed": true,
+        "explicitContentAndReadyStubs": true
+      },
+      {
+        "name": "矩阵恢复编排 ready_failure：失败不得留下接受或passed",
+        "passed": true,
+        "explicitContentAndReadyStubs": true
+      },
+      {
+        "name": "矩阵恢复编排 restored_check_failure：失败不得留下接受或passed",
+        "passed": true,
+        "explicitContentAndReadyStubs": true
+      },
+      {
+        "name": "新增深审所有场景均未写真实学习账",
+        "passed": true
+      }
+    ],
+    "failed": [],
+    "onlyMemoryOrTemporaryFixtures": true,
+    "learningRecordWritten": false,
+    "watchedSHA256": {
+      "资料/教学备课母本/N1训练与补救/S2实际占用账.json": "fc76efb038c9e68f38eca12b3d29e6d8bc74595f01b82a8a71587157a6cabdc6",
+      "资料/教学备课母本/N1训练与补救/S2训练实证.json": "612488957bf2d7fc438cf0f1c8ec63e614c2a4585577ade99a6b42d0e60f51ce",
+      "学习记录/系统状态.json": "0922d8e3c58f04997b2fd176c06efbab555707e206bfd96adcfe3f12535d7eba",
+      "学习记录/学习事件记录.md": "1d1027a79c0fe92e89b67c5754c5fa65dd7653f8f1f23dc574eb02a859d24091"
+    },
+    "sourceSHA256": {
+      "资料/教学备课母本/N1训练与补救/S2训练执行.py": "01b241565b9fb7b3371cee9de11634984595e8f201aad87bfb304ffa9aeb569e",
+      "方案/课堂执行/N1发送负载核验.py": "734578e6ceced2b7d4d8e347a12b9b1677ddd13907a28e2a96dda011e8365e8c"
+    }
+  },
+  "functionInventoryCount": 143,
+  "directCoreClassroomModules": 6,
+  "S2PublicCLIModes": 13,
+  "immutableSourceSHA256": {
+    "资料/教学备课母本/N1训练与补救/S2训练执行.py": "01b241565b9fb7b3371cee9de11634984595e8f201aad87bfb304ffa9aeb569e",
+    "方案/课堂执行/T1课堂任务.py": "e45069bfe3fea77accf93ff29393d27c699b6131ac68542cd76eae9ad5a77398",
+    "方案/课堂执行/N1发送负载核验.py": "734578e6ceced2b7d4d8e347a12b9b1677ddd13907a28e2a96dda011e8365e8c",
+    "方案/课堂执行/T3原题路线.py": "9dede9467d24a2b17371009323e566910b1ecbb3c6b892cbf8d850754e58e396",
+    "方案/课堂执行/T3概念课堂.py": "62cddd67f5d66eb49293f073546221c8c368fb50d399429acc0bd97d4dd8ed54",
+    "方案/课堂执行/N1公式呈现取用.py": "93a0174be6fd5606d06f431a6d93698abc40208e5a297fcd9faaf9604d23c646",
+    "方案/系统维护/当前预算视图.py": "7db922e46c89c6b0a332f6eeb9669ddbef2b0dab63c39cdff396a4c0e1a8fe82",
+    "方案/系统维护/当前叙述核验.py": "f4495340f400cc0ea3935f12e77ccd426c5933e95923e38733e49f5001bf998e",
+    "方案/系统维护/当前版本核验.py": "17b4d67dc17274bf7d1dc009a558a778565b69197656f361e7bca87cb6441d7b",
+    "方案/系统维护/整理记录/20261109-EV5-独立现状评价/恢复与验收.py": "3cf6456ff4208bf668bba54660fad2acddb085f148067dc6bd7e61ef88f21fb3",
+    "方案/系统维护/整理记录/20261109-EV5-独立现状评价/单包恢复读回.py": "41bf22c35f8fd4f788d38d8b543d1806c4dea28a2d5c91c0a997715940d42bb3"
+  },
+  "notActualFullArchiveAcceptance": true
+}

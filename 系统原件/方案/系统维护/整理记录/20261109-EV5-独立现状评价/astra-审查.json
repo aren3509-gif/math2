@@ -1,0 +1,899 @@
+{
+  "schemaVersion": 2,
+  "batch": "20261109-EV5-独立现状评价",
+  "passed": true,
+  "reviewKind": "当前完整运行公开入口、真实前置/容量/发送及版本恢复生命周期的独立深审",
+  "reviewer": "Astra独立审查",
+  "reviewedAt": "2026-11-09T21:13:08.812645+08:00",
+  "scope": [
+    "当前6个课堂核心模块全部公开入口及内部资格/资源/来源分支",
+    "基线/原卷/必要修复/前移/置换/普通与五包/自编多attempt/同跨日续做/记录与最后发送",
+    "当前实际状态镜像、预算、版本隔离、叙述ready与完整单包恢复正常/失败生命周期",
+    "新增D03/D10数学与课堂亲核；全54概念/247父题274范围实质验据按其他指定审查和匹配字节承接"
+  ],
+  "issues": [
+    {
+      "id": "EV5-01",
+      "status": "closed",
+      "reproduction": "D10第一轮原无明确接手产物和停点。",
+      "resolution": "现同一L[u]=L[v]=q且q不恒零，学生计算平均与差；独立核得q与0，停后再发教师核答。原15/22/28及总65不变。"
+    },
+    {
+      "id": "EV5-02",
+      "status": "closed",
+      "reproduction": "普通原题错/受助与外填独立保持标记可矛盾共存。",
+      "resolution": "来源、全部输出与帮助一致性由普通实际结果推导；矛盾自报另存；错漏成债，同attempt真实订正及原实耗保留。正、错、受助、局部、跨日独立亲测。"
+    },
+    {
+      "id": "EV5-03",
+      "status": "closed",
+      "reproduction": "普通S2候选缺真实占槽仍可通过最终发送。",
+      "resolution": "候选/实际预留/当前取用分开，N1重核当前真实claim与完整负载；缺身份、取消、真实超时、来源变更均拒绝；合法首教和普通真实预留正常。"
+    },
+    {
+      "id": "EV5-IR-01",
+      "status": "closed",
+      "reproduction": "A01未预留候选删三个s2身份，request仅尾加换行，原新增N1守卫放行。",
+      "resolution": "现行训练请求先规范化合理空白与全半角，再识别绑定；独立三种空白反例均拒绝，原首教净题兼容。"
+    },
+    {
+      "id": "EV5-IR-02",
+      "status": "closed",
+      "reproduction": "普通T1原答字段与普通S2首教来源字段不衔接，合法批改后后续保持仍缺真实原答引用。",
+      "resolution": "所有卡提供教师记录契约；baseline_record显式映射真实原答地址、计时、逐项结论/帮助。实际prepare→review→baseline_record→record_baseline→select端到端通过；review通过但错答不授来源。"
+    },
+    {
+      "id": "EV5-IR-03",
+      "status": "closed",
+      "reproduction": "新增T1桥helpThisAttempt=false但带本次lastHelpDay/helpEvidenceRef仍输出整问独立。",
+      "resolution": "矛盾帮助字段明确拒绝；无助合法记录与普通实际完整闭环同时通过。"
+    },
+    {
+      "id": "EV5-IR-04",
+      "status": "closed",
+      "reproduction": "D03入口映射仍称两次自编接手，与当前四轮接手不符。",
+      "resolution": "已原位更新四轮各一次，最后全文读回；正文50分钟及15/13/10/12未变。"
+    },
+    {
+      "id": "EV5-DEEP-01",
+      "status": "closed",
+      "source": "S2训练执行.py retention_outcome (1117-1133), early_retention_satisfied (224-238)",
+      "reproduction": "合法D24 S2-D10提前claim，全正确原答helpThisAttempt=false同时lastHelpDay=24/helpEvidenceRef=本次实际提示，仍completeRetentionPassed=true并释放D28未占保持量。",
+      "expected": "归为受助或拒绝矛盾；无助完整正例仍可保持，真实早日成本不丢。",
+      "resolution": "五包矛盾帮助拒绝；跨日继续保真实最近旧帮助日，24日2加30日5实耗及不授新保持正例通过。"
+    },
+    {
+      "id": "EV5-DEEP-02",
+      "status": "closed",
+      "source": "S2训练执行.py practice_outcome (1083-1115)",
+      "reproduction": "合法D6 T1-A首次claim，同形helpFalse+本次helpRef输入仍firstIndependentPassed=true。",
+      "expected": "本次实际帮助不可授首次独立/保持/迁移；无助合法首次保留。",
+      "resolution": "自编本次helpFalse与真实helpRef拒绝；正常无助首次仍可过。"
+    },
+    {
+      "id": "EV5-DEEP-03",
+      "status": "closed",
+      "source": "S2训练执行.py paper_repair_cleared (473-488), record_result, unresolved_started_debt",
+      "reproduction": "D25真实180主块/恢复后，必要修复5分钟原答明确wholeRangeCorrect=false且incorrect，但全交+反馈引用即paper_repair_cleared=true/unresolved_started_debt=false/paper_optional_ready=true。",
+      "expected": "错误原答与实际5分钟照存，未正确重建继续为债；必要修复正确重建正例可清债，同任务真实订正应可执行。",
+      "resolution": "必要修复逐实际输出正确重建才清债；旧错5分钟保存，同attempt真实再4分钟订正可清债，不受可选无债标志自锁，不授整原问独立。"
+    },
+    {
+      "id": "EV5-DEEP-04",
+      "status": "closed",
+      "source": "S2训练执行.py practice_view (882-912)",
+      "reproduction": "T1-A自身部分2分钟后新增另一原位真实未完债；全局debt=true而practice_view/N1仍能发自编resume。",
+      "expected": "续做重新核其他实际债；自身未完不能自阻，已用时间与原断点保留。",
+      "resolution": "自编续做重新核其他真实债与最终N1；自身断点能正常继续，不自阻。"
+    },
+    {
+      "id": "EV5-DEEP-05",
+      "status": "closed",
+      "reproduction": "T1原来仅看索引前置，漏ledger同父前问；且独立最新记录判定会与S2已知错债分歧。",
+      "resolution": "合并知识/预算前置并共用S2.complete；三条缺失/新错反例及实际首教错答→必要订正→后问正反已验。"
+    },
+    {
+      "id": "EV5-DEEP-06",
+      "status": "closed",
+      "reproduction": "仅含清单的残缺ZIP曾能借已完整根通过自包含，另清单错批次可过。",
+      "resolution": "ZIP唯一规范成员、完整集合、每成员SHA及内置回执/清单同批身份先核；独立9项及原8恢复失败反例亲跑通过。"
+    },
+    {
+      "id": "EV5-DEEP-07",
+      "status": "closed",
+      "reproduction": "可选forward原来不读实际新债，实际未完原位仍能预留18加8。",
+      "resolution": "前移重核真实债/在做attempt；完整正常26仍可预留。"
+    },
+    {
+      "id": "EV5-DEEP-08",
+      "status": "closed",
+      "reproduction": "旧完整镜像掩盖较新明确错，baseline完整错不构成债；把发生和正确资格混用。",
+      "resolution": "complete核最新资格与已知错正确重建，occurred_complete仅保发生/预算；旧错误和实耗留存，必要原位净剩不被自己的noBlockingDebt=false锁死。"
+    },
+    {
+      "id": "EV5-DEEP-09",
+      "status": "closed",
+      "reproduction": "真实baseline错答→实际resume槽→record_result仅一条任意correct、缺原答/反馈/全集仍清债；T1随后也可能授后问。",
+      "resolution": "最终01b241函数要求实际当前原答/反馈、显式全范围核查及当前question所求精确全集；五包同时接受实际T1已审细项。概念/bridge缺结构化所求仍须完整检查与原答反馈。两拒绝例及五包真实首教桥完整订正全通过，未知不能清已知错。"
+    },
+    {
+      "id": "EV5-DEEP-10",
+      "status": "closed",
+      "reproduction": "恢复后段失败虽回false，currentTask仍写已复核并等待正式开课。",
+      "resolution": "失败回退同步overallAccepted、currentTask、remainingWork与EV5-RESTORE，保lastEvidence/原答/正式状态。独立5种小包编排结果全通过；后段失败不残留已复核/等待开课措辞。"
+    },
+    {
+      "id": "EV5-META-01",
+      "status": "closed",
+      "reproduction": "主控发现当前protection.isolatedSourceGap仍保S1已解的旧来源缺口。",
+      "resolution": "当前null、历史缺口及真实S1来源说明均已亲读；原学习事实不改。"
+    }
+  ],
+  "openBlockingIssues": [],
+  "actualReadSources": [
+    {
+      "path": "AGENTS.md",
+      "sha256": "5d2062201e19ea69060bbe4f47981e7b9f7e5ebb6969953e762d7a6cd038d043",
+      "actualReadScope": "当前全文实际读。"
+    },
+    {
+      "path": "方案/课堂执行/正式教学新会话交接.md",
+      "sha256": "72a0b9a8cbec430c2722e08af64816a1e5601f2724f0099348d0e7db08348413",
+      "actualReadScope": "当前全文实际读；同工作链未变规则及真实档案复用，不声称重新全读。"
+    },
+    {
+      "path": "方案/系统维护/整理记录/20261109-EV5-独立现状评价/评价发现.json",
+      "sha256": "b03c894d002546b55bf9c15b36aece605ad9621a12738e462159a6a523bbbcf9",
+      "actualReadScope": "全文实际读，核三项原发现与准备/学习边界。"
+    },
+    {
+      "path": "方案/系统维护/整理记录/20261109-EV5-独立现状评价/实修说明.json",
+      "sha256": "76c875c80dd897000d12fa8669f011d2f3210ac42a43af95bcb2ca70b1f216ed",
+      "actualReadScope": "全文实际读，核本轮范围与未验收身份。"
+    },
+    {
+      "path": "方案/系统维护/整理记录/20261109-EV5-独立现状评价/astra-整体方案.md",
+      "sha256": "89088b1e6ac7f9674a65c68d61aa755686dd5a69ccc8f316bf5efe4f773b2cef",
+      "actualReadScope": "全文分段实际读；只审本批实际落地，不重复审其引用的未改旧题。"
+    },
+    {
+      "path": "方案/系统维护/整理记录/20261109-EV5-独立现状评价/astra-整体方案.json",
+      "sha256": "3653e20886a66b20ba7a2cb39ecfea31e1f0ecf051a89edd4dbe117a2533b9f5",
+      "actualReadScope": "结构化读取白名单、容量、实际验收规格与客观边界。"
+    },
+    {
+      "path": "方案/系统维护/整理记录/20261109-EV5-独立现状评价/运行接口与实修记录.json",
+      "sha256": "61ea918ffabb56772e4295ddc8ea32fe6ec57f19ebf5eae3450e8e960a499662",
+      "actualReadScope": "初版及最新全文实际读；接口描述与实际函数交叉核，不以自报检查数代替内容判断。"
+    },
+    {
+      "path": "资料/教学备课母本/N1训练与补救/S2训练执行.py",
+      "sha256": "01b241565b9fb7b3371cee9de11634984595e8f201aad87bfb304ffa9aeb569e",
+      "actualReadScope": "全文件代码在本工作链分段实际读取；末轮新增函数逐项读回。维护CLI/异常回退也在范围内。"
+    },
+    {
+      "path": "方案/课堂执行/N1发送负载核验.py",
+      "sha256": "734578e6ceced2b7d4d8e347a12b9b1677ddd13907a28e2a96dda011e8365e8c",
+      "actualReadScope": "全文件代码在本工作链分段实际读取；末轮新增函数逐项读回。维护CLI/异常回退也在范围内。"
+    },
+    {
+      "path": "方案/课堂执行/T1课堂任务.py",
+      "sha256": "e45069bfe3fea77accf93ff29393d27c699b6131ac68542cd76eae9ad5a77398",
+      "actualReadScope": "全文件代码在本工作链分段实际读取；末轮新增函数逐项读回。维护CLI/异常回退也在范围内。"
+    },
+    {
+      "path": "资料/教学备课母本/M1概念实做/微分应用-D10-二阶常系数.md",
+      "sha256": "319ed2a763e97a31f58e201a3d8512355a671cb5736e1d4730408f08cc144c25",
+      "actualReadScope": "当前全文实际读；本批第一轮接手与核答逐式亲核，后两轮未改字节复用并读其接续。"
+    },
+    {
+      "path": "资料/教学备课母本/M1概念实做/线代-D03-消元秩与等价.md",
+      "sha256": "2005c07062549cf0e3b556eac158ba5f4c2694d523653bdeea1fbc0a44af41d1",
+      "actualReadScope": "当前全文分段实际读；第二、三轮新增接手/核答和相邻原对象逐式亲核。"
+    },
+    {
+      "path": "资料/教学备课母本/M1概念实做/线代-D03-消元秩与等价-入口映射.json",
+      "sha256": "d26b8cb6a27717a84da5303c9720cf3cb419fb9614ca34d58d6bf2810d33acec",
+      "actualReadScope": "全文实际读；两次改为四轮各一次的最后修订读回。"
+    },
+    {
+      "path": "资料/教学备课母本/N1训练与补救/S2训练任务.json",
+      "sha256": "cecdcf6f7b3a55ad3205830d7d03895104b69457d1b5f1677fd403958e19e34b",
+      "actualReadScope": "本批与修前同SHA；结构化核190任务，亲读A01/V03/F01及五保持身份/输出/来源字段；未重做190数学审计。"
+    },
+    {
+      "path": "资料/教学备课母本/N1训练与补救/T4优先保持路线.json",
+      "sha256": "4e5f628538f8a2c1d0bcf4eae95684239f19b05d3d645ee99ebd89c73f5ff19e",
+      "actualReadScope": "T4已亲读内容按匹配源复用；本批通过实际priority_hold调用核五站默认与保底。"
+    },
+    {
+      "path": "资料/教学备课母本/N1训练与补救/S2容量资源.json",
+      "sha256": "d10365659efefcaad68cc89b6471df6aab814b16b9880cc83af217f6c57fed47",
+      "actualReadScope": "本批diff实际读；只有执行版本/EV5使用边界更新，原资源按同字节复用并运行核算。"
+    },
+    {
+      "path": "方案/覆盖与容量/逐日执行事件.json",
+      "sha256": "8c8f6297e30a1924876e240302ac7f8d1ca4138e5fd6eb60ad6bd4990190304d",
+      "actualReadScope": "全文件SHA与修前一致；结构化逐事件核446、8932以及repair405/shared225，本批无事件字段修改。"
+    },
+    {
+      "path": "方案/覆盖与容量/容量计算.json",
+      "sha256": "c54af5ddaafe9c047d380d28ab0cc43b8fdbd8493228e60b82c2a51d3dcebb2e",
+      "actualReadScope": "全文件SHA与修前一致；复用T4已验9000上限，亲算本批默认8949和610分布。"
+    },
+    {
+      "path": "资料/教学备课母本/N1训练与补救/训练执行入口.md",
+      "sha256": "9cf52cad9fa8977184c725715c461321c22e8f07cbb32dbdefa575eaa4022970",
+      "actualReadScope": "最新全文实际读；S1旧日序/SHA只追溯，当前EV5唯一账、首教桥、保护及补救边界一致。"
+    },
+    {
+      "path": "方案/课堂执行/T3应试深化与课堂执行.md",
+      "sha256": "ae0999eb171b28a1fd0080f995183258fba6b6bbdc58402f9d5afcf2764e27fb",
+      "actualReadScope": "最新全文及末次全范围口径改句实际读；白名单、单槽、完整/局部、当前版本与剩余容量边界核。"
+    },
+    {
+      "path": "方案/30天带学规划.md",
+      "sha256": "f6864738eb52132f0e573e573f10cb6253a684b7c68a6300471136b897e069e1",
+      "actualReadScope": "本批全部diff及EV5新增段实际读；原正文同链已读、未改部分按字节复用。"
+    },
+    {
+      "path": "方案/每日教学安排.md",
+      "sha256": "4fe803352acc4b2bfc3690be7f2cc4fdfe5143fdc4c5ee92e5189165f8c3b0ea",
+      "actualReadScope": "本批全部diff及EV5新增段实际读；原正文同链已读、未改部分按字节复用。"
+    },
+    {
+      "path": "方案/系统维护/整理记录/20261109-EV5-独立现状评价/修前清单.json",
+      "sha256": "09c859913647fc43e03899dbccbe37d248a49e15b338e02636b4df3080f3ec94",
+      "actualReadScope": "结构化读原4644路径与SHA；458个原题净题/逐题备课/专项目录文件逐一与修前比字节，无变化。"
+    },
+    {
+      "path": "方案/系统维护/整理记录/20261109-EV5-独立现状评价/当前公式呈现实测.json",
+      "sha256": "77fc5b957bfa39ae3cdbb9bad2c0cb66b7763903181963646cd1649e11a365ed",
+      "actualReadScope": "读最新主控实测记录：38式/38实例/3来源，bindingErrors与failures为空；本代理未另开浏览器冒称独立实测。"
+    },
+    {
+      "path": "方案/系统维护/整理记录/20261109-EV5-独立现状评价/独立反例.py",
+      "sha256": "56f10696ee26dd0458143f8e1905f4634a12a6e4f8acae2e7d5478b64aa0ecd0",
+      "actualReadScope": "本代理写入且读回；此前84与新增77/9的实际调用、内存/临时文件边界分别记载；不写真实学习账。"
+    },
+    {
+      "path": "方案/系统维护/当前叙述绑定.json",
+      "sha256": "97e0a8445152370b15abf35bef50969f6ea5cb1103cf25bd886c6f1d23edc042",
+      "actualReadScope": "完整配置结构核读；四份本批独审/覆盖/脚本均实际在sourceFiles，报告自身不做循环哈希。"
+    },
+    {
+      "path": "资料/教学备课母本/逐日实施稿/第17天.md",
+      "sha256": "a1c21c27f76f31717ce27ea0ca69169f23808c876c4b111a7fc396f37ab297ef",
+      "actualReadScope": "本批新增EV5日稿段逐文件提取、与已亲读统一段逐字比较一致；原未改正文复用同链已验依据。"
+    },
+    {
+      "path": "资料/教学备课母本/逐日实施稿/第19天.md",
+      "sha256": "026d8114eab3ed0b3a7d0b839542352230d0b9624e3c47bde7baf5f7e73056a0",
+      "actualReadScope": "本批新增EV5日稿段逐文件提取、与已亲读统一段逐字比较一致；原未改正文复用同链已验依据。"
+    },
+    {
+      "path": "资料/教学备课母本/逐日实施稿/第20天.md",
+      "sha256": "2666842b081def853c06738f267f8d9218a16c5910ac82588ab0d5197f5f3161",
+      "actualReadScope": "本批新增EV5日稿段逐文件提取、与已亲读统一段逐字比较一致；原未改正文复用同链已验依据。"
+    },
+    {
+      "path": "资料/教学备课母本/逐日实施稿/第21天.md",
+      "sha256": "1b0dc1fe9873c38cc738a829f56ea36e173bf10ce5b640000a17830698e23c83",
+      "actualReadScope": "本批新增EV5日稿段逐文件提取、与已亲读统一段逐字比较一致；原未改正文复用同链已验依据。"
+    },
+    {
+      "path": "资料/教学备课母本/逐日实施稿/第22天.md",
+      "sha256": "8d83c6e290ac053e5dbda3806e042b925e419a8e189572e3bf56cccce5283e9e",
+      "actualReadScope": "本批新增EV5日稿段逐文件提取、与已亲读统一段逐字比较一致；原未改正文复用同链已验依据。"
+    },
+    {
+      "path": "资料/教学备课母本/逐日实施稿/第23天.md",
+      "sha256": "a702d92bb9dc186ba4f87c45033e7a08be474afd2ad378e90e9ecbead215941c",
+      "actualReadScope": "本批新增EV5日稿段逐文件提取、与已亲读统一段逐字比较一致；原未改正文复用同链已验依据。"
+    },
+    {
+      "path": "资料/教学备课母本/逐日实施稿/第24天.md",
+      "sha256": "df330cf2cd93dc65e4670e6c10c80eb3adf67bb2f05eecbda7b6d5bb52482812",
+      "actualReadScope": "本批新增EV5日稿段逐文件提取、与已亲读统一段逐字比较一致；原未改正文复用同链已验依据。"
+    },
+    {
+      "path": "资料/教学备课母本/逐日实施稿/第25天.md",
+      "sha256": "273987e7f3540071e3fb74924c1f0c5f7e4f8d52d877c86d48b9867fbb9d1a35",
+      "actualReadScope": "本批新增EV5日稿段逐文件提取、与已亲读统一段逐字比较一致；原未改正文复用同链已验依据。"
+    },
+    {
+      "path": "资料/教学备课母本/逐日实施稿/第27天.md",
+      "sha256": "f0e57dcd4471e4c47bf7c2264478018522dbf1aad5e1f9437af83b7470b85900",
+      "actualReadScope": "本批新增EV5日稿段逐文件提取、与已亲读统一段逐字比较一致；原未改正文复用同链已验依据。"
+    },
+    {
+      "path": "资料/教学备课母本/逐日实施稿/第28天.md",
+      "sha256": "a469494a211f16088cc11d5fd17aa563508adbef487f7ddf0d394b4c0c3b4cac",
+      "actualReadScope": "本批新增EV5日稿段逐文件提取、与已亲读统一段逐字比较一致；原未改正文复用同链已验依据。"
+    },
+    {
+      "path": "方案/课堂执行/T3原题路线.py",
+      "sha256": "9dede9467d24a2b17371009323e566910b1ecbb3c6b892cbf8d850754e58e396",
+      "actualReadScope": "全文件代码在本工作链分段实际读取；末轮新增函数逐项读回。维护CLI/异常回退也在范围内。"
+    },
+    {
+      "path": "方案/课堂执行/T3概念课堂.py",
+      "sha256": "62cddd67f5d66eb49293f073546221c8c368fb50d399429acc0bd97d4dd8ed54",
+      "actualReadScope": "全文件代码在本工作链分段实际读取；末轮新增函数逐项读回。维护CLI/异常回退也在范围内。"
+    },
+    {
+      "path": "方案/课堂执行/N1公式呈现取用.py",
+      "sha256": "93a0174be6fd5606d06f431a6d93698abc40208e5a297fcd9faaf9604d23c646",
+      "actualReadScope": "全文件代码在本工作链分段实际读取；末轮新增函数逐项读回。维护CLI/异常回退也在范围内。"
+    },
+    {
+      "path": "方案/系统维护/当前预算视图.py",
+      "sha256": "7db922e46c89c6b0a332f6eeb9669ddbef2b0dab63c39cdff396a4c0e1a8fe82",
+      "actualReadScope": "全文件代码在本工作链分段实际读取；末轮新增函数逐项读回。维护CLI/异常回退也在范围内。"
+    },
+    {
+      "path": "方案/系统维护/当前叙述核验.py",
+      "sha256": "f4495340f400cc0ea3935f12e77ccd426c5933e95923e38733e49f5001bf998e",
+      "actualReadScope": "全文件代码在本工作链分段实际读取；末轮新增函数逐项读回。维护CLI/异常回退也在范围内。"
+    },
+    {
+      "path": "方案/系统维护/当前版本核验.py",
+      "sha256": "17b4d67dc17274bf7d1dc009a558a778565b69197656f361e7bca87cb6441d7b",
+      "actualReadScope": "全文件代码在本工作链分段实际读取；末轮新增函数逐项读回。维护CLI/异常回退也在范围内。"
+    },
+    {
+      "path": "方案/系统维护/整理记录/20261109-EV5-独立现状评价/恢复与验收.py",
+      "sha256": "3cf6456ff4208bf668bba54660fad2acddb085f148067dc6bd7e61ef88f21fb3",
+      "actualReadScope": "全文件代码在本工作链分段实际读取；末轮新增函数逐项读回。维护CLI/异常回退也在范围内。"
+    },
+    {
+      "path": "方案/系统维护/整理记录/20261109-EV5-独立现状评价/单包恢复读回.py",
+      "sha256": "41bf22c35f8fd4f788d38d8b543d1806c4dea28a2d5c91c0a997715940d42bb3",
+      "actualReadScope": "全文件代码在本工作链分段实际读取；末轮新增函数逐项读回。维护CLI/异常回退也在范围内。"
+    },
+    {
+      "path": "方案/系统维护/当前版本清单.json",
+      "sha256": "98386607b6557f1fed87afd4e6756856eb8e090b575cfb0b62bf9077b67d0eb5",
+      "actualReadScope": "完整JSON结构解析并逐741实际文件核当前SHA/版本/根边界；不是逐741份数学重算。"
+    },
+    {
+      "path": "方案/系统维护/整理记录/20261109-EV5-独立现状评价/本轮实际改动与全范围审计.md",
+      "sha256": "55573c7f2fcd34b3948ee1bf7f6f419e0c7eb86c96a54df05689a922d8cd6b15",
+      "actualReadScope": "当前全文实际读；全范围、实修与尚待真正整包接受、学习边界一致。"
+    },
+    {
+      "path": "方案/系统维护/整理记录/20261109-EV5-独立现状评价/旧夹具契约适配.py",
+      "sha256": "e5de66573aaca2766b3377b04b3e1254dff90f51fa1d80efb8f415ac36fd92a9",
+      "actualReadScope": "全文实际读；仅内存精确替换历史123测试的一行占位所求，涉及2正例，原文件和生产判定不改；不称历史脚本原样通过。"
+    },
+    {
+      "path": "方案/系统维护/整理记录/20261109-EV5-独立现状评价/单包反例测试.py",
+      "sha256": "8f0e5942357b3db21f4b830de532b776005234c84f425431fe6d1f85afb32de1",
+      "actualReadScope": "全文实际读且亲跑8个真实临时目录拒绝例，包含写后ready失败回滚。"
+    },
+    {
+      "path": "资料/教学备课母本/N1训练与补救/训练执行索引.json",
+      "sha256": "96dd3adf980be62d576d0b4dc8d0b3cac6b44dc3cb4c30141c98ee59409d015c",
+      "actualReadScope": "本工作链现行274原范围/35复验结构与接口所求实际读取；前问和当前精确所求随真卡调用核，不在此冒充全247重算。"
+    },
+    {
+      "path": "资料/教学备课母本/分阶段课堂/T3概念分段映射.json",
+      "sha256": "3e0d0b576987fefa846869ca38edd7d599cc2372cd7eb4712411b9a8725a5663",
+      "actualReadScope": "当前全部映射结构解析，五事件首段实际取用及前后段/指纹/权限/返回正反；全文教学语义另承接当前概念实审。"
+    },
+    {
+      "path": "资料/教学备课母本/N1训练与补救/T1专项训练/任务索引.json",
+      "sha256": "bb7dbae5f30847554f9586c8539110bdfc8ab36f7900a261c139b16c9a0d08fb",
+      "actualReadScope": "原T3/T4本工作链已完整读和算，当前11身份/requiredOutputs/来源与真实首做保持迁移接口复核。"
+    },
+    {
+      "path": "资料/教学备课母本/N1训练与补救/T3原题动作路线.json",
+      "sha256": "132b735303ea8f7cd30dbe13a03a3b13dc37cd6fdd2b1925cc139867bcc0578e",
+      "actualReadScope": "T3/T4本工作链已实际读全部31站，当前工具精确源/完整局部身份复用匹配字节；本轮重读全部工具。"
+    },
+    {
+      "path": "方案/课堂执行/N1窄屏公式呈现.json",
+      "sha256": "588d172e18d1653b7243e47c8dfa61bb92b504590353c46da782e7d754ff9e12",
+      "actualReadScope": "当前映射结构、精确来源整式取用和不授发送权限核；实际38式390px呈现为主控实测依据。"
+    }
+  ],
+  "mathematicalReview": {
+    "D10": "L[(u+v)/2]=q，L[u-v]=0；q不恒零排除把差当同一非齐次解，完整所求与教师核答一致。",
+    "D03": "AF第二列=(-1+1,-2+2,-3+3)^T=0；第一三列保留，AF=V。A(1,1,1)^T=(2,5,7)^T=b=a1+a2+a3；追加b不增列方向。学生产物/停点明确，教师核答在提交后；这些是受教后的局部接手，不冒独立整问。",
+    "timing": "D03原50=15+13+10+12、D10原65=15+22+28，均未实测个人速度。"
+  },
+  "capacity": {
+    "events": 446,
+    "baseline": 8932,
+    "maximum": 9000,
+    "defaultProjection": 8949,
+    "nonRepairShared": 8302,
+    "repair": 405,
+    "shared": 225,
+    "outsideBaseline": 68,
+    "nominalAfterDefault": 610,
+    "detail": "610=405+154+51；提前A17/F07/D10合54真实成功时351+208+51仍610；D24必要21+23+17=61>60，第二包拒绝；V01 D17原6不足17，另须至少11真实净省。"
+  },
+  "reuse": {
+    "previousReview": "方案/系统维护/整理记录/20261109-T4-适配与可靠交付/astra-审查.json",
+    "previousReviewSHA256": "5f393e0323b1f60c9254c6320d5473a0b5ca131533ca7415a6ea64dbb825e8fd",
+    "unchangedScopedFiles": 458,
+    "meaning": "逐项比较修前清单SHA；不把匹配字节称为本批重新全247逐式复核。原五保持/11自编数学和未改公开、保护原题按已有审查复用。"
+  },
+  "formalState": {
+    "formalTeachingStarted": false,
+    "formalDay": 0,
+    "startDate": null,
+    "trialPausedAt": "E017",
+    "crossSystem831": "已取消",
+    "learningRecordWritten": false
+  },
+  "finalAcceptance": {
+    "overallAccepted": false,
+    "actualFullRestoreCompleted": false,
+    "responsible": "主控在本回执后执行最终检查与真实完整包恢复",
+    "condition": "本批最终恢复回执实际存在并passed，且当前ready通过，才可接受"
+  },
+  "limitations": [
+    "完整运行审查覆盖当前全部公开模块/操作和重要业务分支族；不是穷举所有机器路径、恶意输入或未知风险为零。",
+    "程序核身份、范围、字节、资源和证据结构；教师仍须实际读原答、核数学与帮助真实性。N1的文本提示识别为启发式，不自动认证语义无泄漏。",
+    "本代理亲核D03/D10新增数学/接手和当前运行；全54概念、247父题/274范围、训练与44图由另两分工逐项实审及匹配来源承接，不声称本代理重算全部。",
+    "5个小包生命周期内的内容/ready为明示桩；真正完整系统包、空根逐文件读回、整体验收与真实ready成功仍由主控在本报告通过后实际执行。",
+    "原84是本批此前独审，原123当前回放明确使用内存一行/两正例契约适配；不把适配回放写成历史源原样通过。",
+    "正式课堂未发生，不授实际速度、独立、保持、迁移、成绩或140分保证；原答帮助/E017/日0日期空保留，831取消。"
+  ],
+  "reviewStatus": "完整当前运行公开入口及关联状态、容量、版本、恢复生命周期独审通过；本批实际大包最终接受仍待主控执行。",
+  "sourceFreezeConfirmed": true,
+  "comprehensiveRuntimeAuditComplete": true,
+  "remainingIssues": [],
+  "runtimeCoverageEvidence": "方案/系统维护/整理记录/20261109-EV5-独立现状评价/执行链覆盖.json",
+  "realFullArchiveRestored": false,
+  "priorIndependentEvidence": {
+    "count": 84,
+    "passed": true,
+    "sourceSHA256": {
+      "资料/教学备课母本/N1训练与补救/S2训练执行.py": "1e5f5ff8dd31863515a4dc65bd322f84485895e0e51999b56b92a88f3ec76b37",
+      "方案/课堂执行/N1发送负载核验.py": "734578e6ceced2b7d4d8e347a12b9b1677ddd13907a28e2a96dda011e8365e8c",
+      "方案/课堂执行/T1课堂任务.py": "99af2a1d6fa02af15e5de1dc184ffaf482cebe137bb4a55683ce5c5a4c9a08fd"
+    },
+    "meaning": "本批此前实际完成的84项内存独审；保留当时源SHA，不以该局部数量冒充本次全运行覆盖。当前变动影响由77项全链矩阵及主控整套当前回归另核。"
+  },
+  "independentTests": {
+    "passed": true,
+    "count": 77,
+    "checks": [
+      {
+        "name": "深审01正例：五包无助完整正确正常授保持及晚日释放",
+        "passed": true
+      },
+      {
+        "name": "深审01反例：五包helpFalse加本次helpRef不能授保持或释放晚日",
+        "passed": true
+      },
+      {
+        "name": "深审01跨日正例：24日受助30日续做保真实旧帮助日与2加5实耗",
+        "passed": true
+      },
+      {
+        "name": "深审02正例：自编首次无助完整正确正常授首次独立",
+        "passed": true
+      },
+      {
+        "name": "深审02反例：自编helpFalse加本次helpRef不能授首次独立",
+        "passed": true
+      },
+      {
+        "name": "深审04正例：自身未完不自阻，原断点可继续发出",
+        "passed": true
+      },
+      {
+        "name": "深审04反例：自编续做须重核另一真实债",
+        "passed": true
+      },
+      {
+        "name": "深审03正例：必要补救正确重建且反馈完成可正常清债",
+        "passed": true
+      },
+      {
+        "name": "深审03错误原答和5分钟真实实耗可保存",
+        "passed": true
+      },
+      {
+        "name": "深审03反例：交全反馈完但仍错不能清债放可选",
+        "passed": true
+      },
+      {
+        "name": "深审03订正正例：必要修复不被可选无债闸锁死，旧错5加新4分钟并留",
+        "passed": true
+      },
+      {
+        "name": "深审07正例：真实前置和容量齐可正常前移18加8",
+        "passed": true
+      },
+      {
+        "name": "深审07反例：新真实未完债禁止前移，即使旧无债布尔仍真",
+        "passed": true
+      },
+      {
+        "name": "深审08反例：较新明确错误前置不能沿用旧正确而前移",
+        "passed": true
+      },
+      {
+        "name": "深审08恢复正例：最新真实正确重建恢复前置且旧错保留",
+        "passed": true
+      },
+      {
+        "name": "深审08反例：首教全交全反馈但明确仍错须保必要债并禁可选前移",
+        "passed": true
+      },
+      {
+        "name": "深审05正例 M2-2017-Q19-P02 全部真实前置齐仍可独立接手",
+        "passed": true
+      },
+      {
+        "name": "深审05反例 M2-2017-Q19-P02 前问缺失且context伪补不能独立",
+        "passed": true
+      },
+      {
+        "name": "深审05反例 M2-2017-Q19-P02 前问新错不能沿用旧完成",
+        "passed": true
+      },
+      {
+        "name": "深审05关联：真实错答后证据不足订正，T1和S2均不得解前问",
+        "passed": true
+      },
+      {
+        "name": "深审05关联恢复：当前完整前问正确合核后T1与S2同时恢复",
+        "passed": true
+      },
+      {
+        "name": "深审05正例 M2-2025-Q22-P02 全部真实前置齐仍可独立接手",
+        "passed": true
+      },
+      {
+        "name": "深审05反例 M2-2025-Q22-P02 前问缺失且context伪补不能独立",
+        "passed": true
+      },
+      {
+        "name": "深审05反例 M2-2025-Q22-P02 前问新错不能沿用旧完成",
+        "passed": true
+      },
+      {
+        "name": "深审05正例 M2-2016-Q23-P02 全部真实前置齐仍可独立接手",
+        "passed": true
+      },
+      {
+        "name": "深审05反例 M2-2016-Q23-P02 前问缺失且context伪补不能独立",
+        "passed": true
+      },
+      {
+        "name": "深审05反例 M2-2016-Q23-P02 前问新错不能沿用旧完成",
+        "passed": true
+      },
+      {
+        "name": "矩阵基线：真实部分可存且不凭部分释放节余",
+        "passed": true
+      },
+      {
+        "name": "矩阵基线：拒消息间隔冒充学习计时及倒退实耗",
+        "passed": true
+      },
+      {
+        "name": "矩阵基线：真实完整后仅释放同日一分，不转授掌握",
+        "passed": true
+      },
+      {
+        "name": "矩阵必要原位续做：有债据实为false仍能取得足额返回而不自锁",
+        "passed": true
+      },
+      {
+        "name": "矩阵原位续做：无真实开始记录不得虚建返回",
+        "passed": true
+      },
+      {
+        "name": "矩阵已知错订正：缺原答反馈和全范围证据的一项correct不能清债",
+        "passed": true
+      },
+      {
+        "name": "矩阵已知错订正：所求不匹配不能靠两个全范围布尔清债",
+        "passed": true
+      },
+      {
+        "name": "矩阵已知错订正：真实当前所求全集正确可清债且保旧错实耗",
+        "passed": true
+      },
+      {
+        "name": "矩阵真实五包首教卡→review桥→错答→真实槽→完整细项订正 S2-D10",
+        "passed": true
+      },
+      {
+        "name": "矩阵真实五包首教卡→review桥→错答→真实槽→完整细项订正 S2-A17",
+        "passed": true
+      },
+      {
+        "name": "矩阵真实五包首教卡→review桥→错答→真实槽→完整细项订正 S2-V01",
+        "passed": true
+      },
+      {
+        "name": "矩阵真实五包首教卡→review桥→错答→真实槽→完整细项订正 S2-M04",
+        "passed": true
+      },
+      {
+        "name": "矩阵真实五包首教卡→review桥→错答→真实槽→完整细项订正 S2-F07",
+        "passed": true
+      },
+      {
+        "name": "矩阵短窗：300基线在180窗显示缺额和具体完整截止，不放额外槽",
+        "passed": true
+      },
+      {
+        "name": "矩阵置换：先锁完整25返回再给必要20，原问从当日移除一次",
+        "passed": true
+      },
+      {
+        "name": "矩阵置换：拒已开始及无足额完整返回",
+        "passed": true
+      },
+      {
+        "name": "矩阵原卷：真实180连续主块成立且不能靠预留成立",
+        "passed": true
+      },
+      {
+        "name": "矩阵原卷：中断原卷不得靠跨日resume冒标准180",
+        "passed": true
+      },
+      {
+        "name": "矩阵原卷：100分钟中断真实保存，未答范围保留且不授标准卷",
+        "passed": true
+      },
+      {
+        "name": "矩阵N1普通：净题独立可发，未知阶段和他题提示拒发",
+        "passed": true
+      },
+      {
+        "name": "矩阵N1保护：逐父题真实提交后可反馈，单凭据不得解多题",
+        "passed": true
+      },
+      {
+        "name": "矩阵N1保护图：本题已交加当前亲核可发，独立前或无亲核拒发",
+        "passed": true
+      },
+      {
+        "name": "矩阵N1路径：拒教师核答、越根、未绑定整份PDF",
+        "passed": true
+      },
+      {
+        "name": "矩阵N1复验：当前全身份和净题SHA可发，旧SHA或缺启用拒发",
+        "passed": true
+      },
+      {
+        "name": "矩阵N1整卷：真实准备开场后完整净卷可发，缺真实准备拒发",
+        "passed": true
+      },
+      {
+        "name": "矩阵N1整卷：全卷真实提交才转反馈，缺题/旧SHA拒发",
+        "passed": true
+      },
+      {
+        "name": "矩阵概念：备课不授正式权限，第二段缺第一段实际证据拒取",
+        "passed": true
+      },
+      {
+        "name": "矩阵概念：真实前段证据可顺序续讲，错误阶段返回拒取",
+        "passed": true
+      },
+      {
+        "name": "矩阵概念权限：实际同批通过加正式启动才允许",
+        "passed": true
+      },
+      {
+        "name": "矩阵概念权限：旧批回执不授当前正式权限",
+        "passed": true
+      },
+      {
+        "name": "矩阵概念图发送 D02-concept-02：提供本次亲核元数据后可发",
+        "passed": true
+      },
+      {
+        "name": "矩阵概念图发送 D18-concept-01：提供本次亲核元数据后可发",
+        "passed": true
+      },
+      {
+        "name": "矩阵概念图发送 D18-concept-02：提供本次亲核元数据后可发",
+        "passed": true
+      },
+      {
+        "name": "矩阵概念图发送 D02-concept-01：提供本次亲核元数据后可发",
+        "passed": true
+      },
+      {
+        "name": "矩阵概念图发送 D01-concept-03：提供本次亲核元数据后可发",
+        "passed": true
+      },
+      {
+        "name": "矩阵公式：精确整式取用不授发送，近似输入拒替换",
+        "passed": true
+      },
+      {
+        "name": "矩阵保存：正式未开课拒写",
+        "passed": true
+      },
+      {
+        "name": "矩阵保存：准备未接受拒写",
+        "passed": true
+      },
+      {
+        "name": "矩阵保存：授权临时账原子写回读回",
+        "passed": true
+      },
+      {
+        "name": "矩阵保存：变换失败保原账并释放锁",
+        "passed": true
+      },
+      {
+        "name": "矩阵保存：已有锁拒并发且不删他人锁",
+        "passed": true
+      },
+      {
+        "name": "矩阵版本：当前批次版本与实际绑定字节一致可过",
+        "passed": true
+      },
+      {
+        "name": "矩阵版本：旧批次或自动回退不得充当前版",
+        "passed": true
+      },
+      {
+        "name": "矩阵版本：接受前绑定源变字节必报",
+        "passed": true
+      },
+      {
+        "name": "矩阵恢复编排 normal：空根实际小包解压与回执读回",
+        "passed": true,
+        "explicitContentAndReadyStubs": true
+      },
+      {
+        "name": "矩阵恢复编排 candidate_failure：失败不得留下接受或passed",
+        "passed": true,
+        "explicitContentAndReadyStubs": true
+      },
+      {
+        "name": "矩阵恢复编排 after_accept_failure：失败不得留下接受或passed",
+        "passed": true,
+        "explicitContentAndReadyStubs": true
+      },
+      {
+        "name": "矩阵恢复编排 ready_failure：失败不得留下接受或passed",
+        "passed": true,
+        "explicitContentAndReadyStubs": true
+      },
+      {
+        "name": "矩阵恢复编排 restored_check_failure：失败不得留下接受或passed",
+        "passed": true,
+        "explicitContentAndReadyStubs": true
+      },
+      {
+        "name": "新增深审所有场景均未写真实学习账",
+        "passed": true
+      }
+    ],
+    "failed": [],
+    "onlyMemoryOrTemporaryFixtures": true,
+    "learningRecordWritten": false,
+    "watchedSHA256": {
+      "资料/教学备课母本/N1训练与补救/S2实际占用账.json": "fc76efb038c9e68f38eca12b3d29e6d8bc74595f01b82a8a71587157a6cabdc6",
+      "资料/教学备课母本/N1训练与补救/S2训练实证.json": "612488957bf2d7fc438cf0f1c8ec63e614c2a4585577ade99a6b42d0e60f51ce",
+      "学习记录/系统状态.json": "0922d8e3c58f04997b2fd176c06efbab555707e206bfd96adcfe3f12535d7eba",
+      "学习记录/学习事件记录.md": "1d1027a79c0fe92e89b67c5754c5fa65dd7653f8f1f23dc574eb02a859d24091"
+    },
+    "sourceSHA256": {
+      "资料/教学备课母本/N1训练与补救/S2训练执行.py": "01b241565b9fb7b3371cee9de11634984595e8f201aad87bfb304ffa9aeb569e",
+      "方案/课堂执行/N1发送负载核验.py": "734578e6ceced2b7d4d8e347a12b9b1677ddd13907a28e2a96dda011e8365e8c"
+    }
+  },
+  "sourceSHA256": {
+    "资料/教学备课母本/N1训练与补救/S2训练执行.py": "01b241565b9fb7b3371cee9de11634984595e8f201aad87bfb304ffa9aeb569e",
+    "方案/课堂执行/T1课堂任务.py": "e45069bfe3fea77accf93ff29393d27c699b6131ac68542cd76eae9ad5a77398",
+    "方案/课堂执行/N1发送负载核验.py": "734578e6ceced2b7d4d8e347a12b9b1677ddd13907a28e2a96dda011e8365e8c",
+    "方案/课堂执行/T3原题路线.py": "9dede9467d24a2b17371009323e566910b1ecbb3c6b892cbf8d850754e58e396",
+    "方案/课堂执行/T3概念课堂.py": "62cddd67f5d66eb49293f073546221c8c368fb50d399429acc0bd97d4dd8ed54",
+    "方案/课堂执行/N1公式呈现取用.py": "93a0174be6fd5606d06f431a6d93698abc40208e5a297fcd9faaf9604d23c646",
+    "方案/系统维护/当前预算视图.py": "7db922e46c89c6b0a332f6eeb9669ddbef2b0dab63c39cdff396a4c0e1a8fe82",
+    "方案/系统维护/当前叙述核验.py": "f4495340f400cc0ea3935f12e77ccd426c5933e95923e38733e49f5001bf998e",
+    "方案/系统维护/当前版本核验.py": "17b4d67dc17274bf7d1dc009a558a778565b69197656f361e7bca87cb6441d7b",
+    "方案/系统维护/整理记录/20261109-EV5-独立现状评价/恢复与验收.py": "3cf6456ff4208bf668bba54660fad2acddb085f148067dc6bd7e61ef88f21fb3",
+    "方案/系统维护/整理记录/20261109-EV5-独立现状评价/单包恢复读回.py": "41bf22c35f8fd4f788d38d8b543d1806c4dea28a2d5c91c0a997715940d42bb3"
+  },
+  "runtimeCoverageSHA256": "5e1007f215a6d5563cf4a58bdeb1eaff08d7991b6443e2096be8da6ad82b3e71",
+  "restoreMemberTests": {
+    "passed": true,
+    "count": 9,
+    "cases": [
+      "complete",
+      "manifest_only",
+      "missing_member",
+      "different_zip_bytes",
+      "failed_embedded_receipt",
+      "wrong_manifest_batch",
+      "extra_member",
+      "duplicate_member",
+      "pseudo_path"
+    ],
+    "method": "本代理实际在独立小临时根运行当前helper；ready为明示桩，仅证明成员/字节及回执边界。"
+  },
+  "originalRestoreFailureTests": {
+    "passed": true,
+    "count": 8,
+    "cases": [
+      "changed_byte",
+      "extra_file",
+      "missing_file",
+      "failed_receipt",
+      "wrong_batch",
+      "manifest_tampered",
+      "ready_rejected",
+      "ready_changes_after_write"
+    ],
+    "method": "本代理亲跑当前单包反例测试.py；真实状态及真实回执未改。"
+  },
+  "restoreLifecycleTests": {
+    "passed": true,
+    "count": 5,
+    "includedIn77": true,
+    "cases": [
+      "normal",
+      "candidate_failure",
+      "after_accept_failure",
+      "ready_failure",
+      "restored_check_failure"
+    ],
+    "method": "完整恢复程序实际在小临时根运行；正常空根解包、回执/包哈希读回及四阶段失败回退。定向内容和ready明示桩，不替真实系统大包验收。"
+  },
+  "currentVersionBoundary": {
+    "passed": true,
+    "boundPreparationFiles": 741,
+    "rules": "1.62",
+    "plan": "3.11",
+    "daily": "1.24",
+    "adaptiveExecution": "S2-EV5",
+    "stableToolNamesAreNotRollbackSwitches": true,
+    "noAutomaticHistoricalFallback": true
+  },
+  "reviewDoesNotAcceptWholeSystem": true,
+  "normalRealReadyAfterFullRestorePending": true,
+  "externalContentEvidence": [
+    {
+      "path": "方案/系统维护/整理记录/20261109-EV5-独立现状评价/全概念深审.json",
+      "role": "其他受派审查者逐54概念实际正文语义；本代理不重复全文审。",
+      "sha256": "d78364b77c81c29538590b8c8544d4df35574fd449d1d740d961e031c2405853"
+    },
+    {
+      "path": "方案/系统维护/整理记录/20261109-EV5-独立现状评价/全概念复核与图审.json",
+      "role": "四项修复及44图像素/时机实际复核；本代理已读范围结论，不冒称另看全44图。",
+      "sha256": "4528e3a2dfaff33018efc33a46ca9b43835714a8da8cf9881def154487f2d9bd"
+    },
+    {
+      "path": "方案/系统维护/整理记录/20261109-EV5-独立现状评价/全原问验据审计.json",
+      "role": "逐247父题/274原范围具体实审证据及当前训练对应；本代理未重算全部原题。",
+      "sha256": "d04f78c241be45899776e68fe3c8f3e3862067ea79ecbf2e83b05266892d738f"
+    },
+    {
+      "path": "方案/系统维护/整理记录/20261109-EV5-独立现状评价/全范围内容验据结果.json",
+      "role": "主控把各项具体内容证据及修后来源闭合；其passed不替本报告运行判定。",
+      "sha256": "0619c16a960cc81ff19d31c5351db202cf3bdb4234dce0934ebb1fc47ba9ab55"
+    }
+  ],
+  "actualStateReadback": {
+    "formalTeachingStarted": false,
+    "formalNaturalDay": 0,
+    "formalTeachingStartDate": null,
+    "formalTeachingEndDate": null,
+    "lastEvidence": "E017",
+    "trialPaused": true,
+    "activeBatch": "20261109-EV5-独立现状评价",
+    "overallAcceptedAtReview": false,
+    "isolatedSourceGap": null,
+    "historicalSourceGapBeforeS1": "M2-2023-Q21-P02",
+    "lifecycleMutableNotImmutableAuditSource": true,
+    "crossSystemDelivery": "已取消，不发送"
+  }
+}

@@ -1,0 +1,4886 @@
+{
+  "scope": "教师专用；不得向学生或831投递本JSON，其中含保护答案。",
+  "purpose": "当前保护课堂文本横线分式排版；不改数学、来源与学习事实",
+  "created": "2026-11-07T19:02:02.264942",
+  "files": [
+    {
+      "file": "资料/教学备课母本/教师专用预留题/M2-2016-Q04.md",
+      "changedLines": [],
+      "beforeSHA256": "7e2bec043ea76c8f56d30830504f3395fb4a636bd2cc43abe8f40ad0b6abc4df",
+      "afterSHA256": "7e2bec043ea76c8f56d30830504f3395fb4a636bd2cc43abe8f40ad0b6abc4df",
+      "sourceHeaderUnchanged": true,
+      "review": {
+        "status": "已逐文件核查，无需新增横线分式修复",
+        "reviewedChangedLines": 0,
+        "remainingActualSlashFractions": [],
+        "retainedNonMathSlashLines": [],
+        "sourceHeaderSlashLinesUnmodified": [
+          5,
+          9
+        ]
+      }
+    },
+    {
+      "file": "资料/教学备课母本/教师专用预留题/M2-2017-Q09.md",
+      "changedLines": [
+        {
+          "line": 15,
+          "before": "所求：求y=x(1+arcsin(2/x))的斜渐近线。",
+          "after": "所求：求$y=x(1+\\arcsin (\\frac{2}{x}))$的斜渐近线。"
+        },
+        {
+          "line": 19,
+          "before": "第一笔及其目的：写k=lim y/x、b=lim(y−kx)，分别标±∞。",
+          "after": "第一笔及其目的：写$k=\\lim  \\frac{y}{x}$、b=lim(y−kx)，分别标±∞。"
+        },
+        {
+          "line": 21,
+          "before": "条件用途：实数定义域|x|≥2；正负无穷两端均使2/x→0。",
+          "after": "条件用途：实数定义域|x|≥2；正负无穷两端均使$\\frac{2}{x}\\to 0$。"
+        },
+        {
+          "line": 25,
+          "before": "1. 由y/x=1+arcsin(2/x)→1求斜率。",
+          "after": "1. 由$\\frac{y}{x}=1+\\arcsin (\\frac{2}{x})\\to 1$求斜率。"
+        },
+        {
+          "line": 27,
+          "before": "2. 由y−x=x arcsin(2/x)→2求截距。",
+          "after": "2. 由$y-x=x \\arcsin (\\frac{2}{x})\\to 2$求截距。"
+        },
+        {
+          "line": 31,
+          "before": "本题不可省的依据与输出：保留上列推导中的原条件、等式成立条件及各分支；所求为“求y=x(1+arcsin(2/x))的斜渐近线。”，不能交其他对象或只算中间量。",
+          "after": "本题不可省的依据与输出：保留上列推导中的原条件、等式成立条件及各分支；所求为“求$y=x(1+\\arcsin (\\frac{2}{x}))$的斜渐近线。”，不能交其他对象或只算中间量。"
+        },
+        {
+          "line": 33,
+          "before": "检查：x→−∞时x与arcsin(2/x)同时负，乘积仍趋2。这些检查应让用户做一次实际动作，不只说小心。",
+          "after": "检查：x→−∞时x与$\\arcsin (\\frac{2}{x})$同时负，乘积仍趋2。这些检查应让用户做一次实际动作，不只说小心。"
+        }
+      ],
+      "beforeSHA256": "bddeb8efed31ce2132a22247ccb01e9c53d479a393478ea3240c90030f08baa2",
+      "afterSHA256": "d487c43eab3d20ab6bf9ec851b3edd4e04d3803ee268e1b5f915e69f9bca2163",
+      "sourceHeaderUnchanged": true,
+      "review": {
+        "status": "已实修并逐条复核",
+        "reviewedChangedLines": 7,
+        "remainingActualSlashFractions": [],
+        "retainedNonMathSlashLines": [
+          {
+            "line": 37,
+            "kind": "来源身份或路径"
+          },
+          {
+            "line": 41,
+            "kind": "来源身份或路径"
+          },
+          {
+            "line": 45,
+            "kind": "教学动作并列"
+          },
+          {
+            "line": 49,
+            "kind": "教学动作并列"
+          },
+          {
+            "line": 50,
+            "kind": "交付区块结束标记"
+          }
+        ],
+        "sourceHeaderSlashLinesUnmodified": [
+          5,
+          9
+        ]
+      }
+    },
+    {
+      "file": "资料/教学备课母本/教师专用预留题/M2-2018-Q03.md",
+      "changedLines": [],
+      "beforeSHA256": "d81c5de815807ce6f7c5f671012b01e5385c73543267eeb940c092cd074116db",
+      "afterSHA256": "d81c5de815807ce6f7c5f671012b01e5385c73543267eeb940c092cd074116db",
+      "sourceHeaderUnchanged": true,
+      "review": {
+        "status": "已逐文件核查，无需新增横线分式修复",
+        "reviewedChangedLines": 0,
+        "remainingActualSlashFractions": [],
+        "retainedNonMathSlashLines": [
+          {
+            "line": 37,
+            "kind": "来源身份或路径"
+          },
+          {
+            "line": 42,
+            "kind": "教学动作并列"
+          },
+          {
+            "line": 46,
+            "kind": "教学动作并列"
+          },
+          {
+            "line": 47,
+            "kind": "交付区块结束标记"
+          }
+        ],
+        "sourceHeaderSlashLinesUnmodified": [
+          5,
+          9
+        ]
+      }
+    },
+    {
+      "file": "资料/教学备课母本/教师专用预留题/M2-2020-Q02.md",
+      "changedLines": [
+        {
+          "line": 16,
+          "before": "本段任务：求题给分式函数e^[1/(x−1)]ln∣1+x∣/[(e^x−1)(x−2)]的第二类间断点个数。",
+          "after": "本段任务：求题给分式函数$\\frac{e^{\\frac{1}{x-1}}\\ln|1+x|}{(e^x-1)(x-2)}$的第二类间断点个数。"
+        },
+        {
+          "line": 28,
+          "before": "2. 在 \\(x=-1\\)，指数趋 \\(e^{-1/2}>0\\)，分母趋 \\(3(1-e^{-1})>0\\)，而 \\(\\ln|1+x|\\to-\\infty\\)，故两侧均趋 \\(-\\infty\\)。",
+          "after": "2. 在 \\(x=-1\\)，指数趋 \\(e^{-\\frac{1}{2}}>0\\)，分母趋 \\(3(1-e^{-1})>0\\)，而 \\(\\ln|1+x|\\to-\\infty\\)，故两侧均趋 \\(-\\infty\\)。"
+        }
+      ],
+      "beforeSHA256": "9c98a6973b75a7ac8316344c771ebbc2adc16dc53858cb96db24a9b4cc853105",
+      "afterSHA256": "35bbf93ea86dda1fbb654c0e17232659b82fcf579234006e4bf34bbea751f614",
+      "sourceHeaderUnchanged": true,
+      "review": {
+        "status": "已实修并逐条复核",
+        "reviewedChangedLines": 2,
+        "remainingActualSlashFractions": [],
+        "retainedNonMathSlashLines": [
+          {
+            "line": 43,
+            "kind": "中文选项或方法并列，不是除法"
+          }
+        ],
+        "sourceHeaderSlashLinesUnmodified": [
+          5,
+          9
+        ]
+      }
+    },
+    {
+      "file": "资料/教学备课母本/教师专用预留题/M2-2021-Q01.md",
+      "changedLines": [
+        {
+          "line": 35,
+          "before": "核对动作：不能写成x⁴/4；双侧比值趋0仍成立",
+          "after": "核对动作：不能写成$\\frac{x^4}{4}$；双侧比值趋0仍成立"
+        }
+      ],
+      "beforeSHA256": "9752911e214847db919db7c14755e1af68de1e612a83aa7f7fbd67388d031ca3",
+      "afterSHA256": "16b394c2ccff346b1a346739fbd9c31f854f0132590487433ea7394c43f961b5",
+      "sourceHeaderUnchanged": true,
+      "review": {
+        "status": "已实修并逐条复核",
+        "reviewedChangedLines": 1,
+        "remainingActualSlashFractions": [],
+        "retainedNonMathSlashLines": [
+          {
+            "line": 37,
+            "kind": "中文选项或方法并列，不是除法"
+          }
+        ],
+        "sourceHeaderSlashLinesUnmodified": [
+          5,
+          9
+        ]
+      }
+    },
+    {
+      "file": "资料/教学备课母本/教师专用预留题/M2-2021-Q02.md",
+      "changedLines": [
+        {
+          "line": 17,
+          "before": "选择理由：写f(x)=1+x/2+o(x)，先得lim f(x)=1=f(0)。",
+          "after": "选择理由：写$f(x)=1+\\frac{x}{2}+o(x)$，先得lim f(x)=1=f(0)。"
+        },
+        {
+          "line": 19,
+          "before": "第一笔及其目的：写f(x)=1+x/2+o(x)，先得lim f(x)=1=f(0)。",
+          "after": "第一笔及其目的：写$f(x)=1+\\frac{x}{2}+o(x)$，先得lim f(x)=1=f(0)。"
+        },
+        {
+          "line": 25,
+          "before": "1. 写f(x)=1+x/2+o(x)，先得lim f(x)=1=f(0)。",
+          "after": "1. 写$f(x)=1+\\frac{x}{2}+o(x)$，先得lim f(x)=1=f(0)。"
+        },
+        {
+          "line": 27,
+          "before": "2. 写[f(x)−1]/x→1/2，故f′(0)=1/2≠0。",
+          "after": "2. 写$\\frac{f(x)-1}{x}\\to\\frac{1}{2}$，故$f'(0)=\\frac{1}{2}\\ne0$。"
+        }
+      ],
+      "beforeSHA256": "2d0abbbe7fb4596c4c8eafce37adfd7ace854efd6938b10e6d6cb31eafd0630f",
+      "afterSHA256": "20e4f3757b93f59bf856db4243a9fa7298acc641bc1a6a3c6669ea5a8f982252",
+      "sourceHeaderUnchanged": true,
+      "review": {
+        "status": "已实修并逐条复核",
+        "reviewedChangedLines": 4,
+        "remainingActualSlashFractions": [],
+        "retainedNonMathSlashLines": [
+          {
+            "line": 15,
+            "kind": "中文选项或方法并列，不是除法"
+          },
+          {
+            "line": 31,
+            "kind": "中文选项或方法并列，不是除法"
+          },
+          {
+            "line": 37,
+            "kind": "来源身份或路径"
+          },
+          {
+            "line": 41,
+            "kind": "来源身份或路径"
+          },
+          {
+            "line": 45,
+            "kind": "教学动作并列"
+          },
+          {
+            "line": 49,
+            "kind": "教学动作并列"
+          },
+          {
+            "line": 50,
+            "kind": "交付区块结束标记"
+          }
+        ],
+        "sourceHeaderSlashLinesUnmodified": [
+          5,
+          9
+        ]
+      }
+    },
+    {
+      "file": "资料/教学备课母本/教师专用预留题/M2-2021-Q03.md",
+      "changedLines": [
+        {
+          "line": 40,
+          "before": "8. $C$；体积单位$\\mathrm{cm}^{3}/\\mathrm{s}$，表面积单位$\\mathrm{cm}^{2}/\\mathrm{s}$。体积下降而表面积上升不矛盾，两个表达式对$r,h$的权重不同。",
+          "after": "8. $C$；体积单位$\\frac{\\mathrm{cm}^{3}}{\\mathrm{s}}$，表面积单位$\\frac{\\mathrm{cm}^{2}}{\\mathrm{s}}$。体积下降而表面积上升不矛盾，两个表达式对$r,h$的权重不同。"
+        }
+      ],
+      "beforeSHA256": "12a6b362adb2962a29fdcbb88966a34ecf0a5c15effd17f1a59c3b4ea240bec3",
+      "afterSHA256": "0598ef0ab2529833f7b44c0fd30fa4ba4d69c39f652109cccf9b3d287460526d",
+      "sourceHeaderUnchanged": true,
+      "review": {
+        "status": "已实修并逐条复核",
+        "reviewedChangedLines": 1,
+        "remainingActualSlashFractions": [],
+        "retainedNonMathSlashLines": [
+          {
+            "line": 49,
+            "kind": "中文选项或方法并列，不是除法"
+          }
+        ],
+        "sourceHeaderSlashLinesUnmodified": [
+          5,
+          9
+        ]
+      }
+    },
+    {
+      "file": "资料/教学备课母本/教师专用预留题/M2-2021-Q04.md",
+      "changedLines": [
+        {
+          "line": 15,
+          "before": "所求：求a>0且f(x)=ax−b ln x恰有两个零点时b/a的全部取值范围。",
+          "after": "所求：求a>0且f(x)=ax−b ln x恰有两个零点时$\\frac{b}{a}$的全部取值范围。"
+        },
+        {
+          "line": 17,
+          "before": "选择理由：先讨论b≤0：f′=a−b/x>0，至多一个零点，排除。",
+          "after": "选择理由：先讨论b≤0：$f'=a-\\frac{b}{x}>0$，至多一个零点，排除。"
+        },
+        {
+          "line": 19,
+          "before": "第一笔及其目的：先讨论b≤0：f′=a−b/x>0，至多一个零点，排除。",
+          "after": "第一笔及其目的：先讨论b≤0：$f'=a-\\frac{b}{x}>0$，至多一个零点，排除。"
+        },
+        {
+          "line": 27,
+          "before": "2. $a>0$不会改变零点，令$c=b/a$，把函数除以$a$得到$g=x-c \\ln x$，域$x>0$。",
+          "after": "2. $a>0$不会改变零点，令$c=\\frac{b}{a}$，把函数除以$a$得到$g=x-c \\ln x$，域$x>0$。"
+        },
+        {
+          "line": 35,
+          "before": "6. $g'=1-c/x$，在$(0,c)$负、$(c,\\infty )$正，唯一最低点$x=c$；左右端极限均$\\infty$。",
+          "after": "6. $g'=1-\\frac{c}{x}$，在$(0,c)$负、$(c,\\infty )$正，唯一最低点$x=c$；左右端极限均$\\infty$。"
+        },
+        {
+          "line": 45,
+          "before": "本题不可省的依据与输出：保留上列推导中的原条件、等式成立条件及各分支；所求为“求a>0且f(x)=ax−b ln x恰有两个零点时b/a的全部取值范围。”，不能交其他对象或只算中间量。",
+          "after": "本题不可省的依据与输出：保留上列推导中的原条件、等式成立条件及各分支；所求为“求a>0且f(x)=ax−b ln x恰有两个零点时$\\frac{b}{a}$的全部取值范围。”，不能交其他对象或只算中间量。"
+        }
+      ],
+      "beforeSHA256": "35b7339d5b4dce3d766dd56f6c5b00953e5ffe5b0ced80f8adb8dafbe7c78ea3",
+      "afterSHA256": "cce187aed48cb1b76c9a8898280db548caec2168f8721c60e4cd1a53c5f82659",
+      "sourceHeaderUnchanged": true,
+      "review": {
+        "status": "已实修并逐条复核",
+        "reviewedChangedLines": 6,
+        "remainingActualSlashFractions": [],
+        "retainedNonMathSlashLines": [
+          {
+            "line": 51,
+            "kind": "来源身份或路径"
+          },
+          {
+            "line": 56,
+            "kind": "教学动作并列"
+          },
+          {
+            "line": 58,
+            "kind": "中文选项或方法并列，不是除法"
+          },
+          {
+            "line": 60,
+            "kind": "教学动作并列"
+          },
+          {
+            "line": 61,
+            "kind": "交付区块结束标记"
+          }
+        ],
+        "sourceHeaderSlashLinesUnmodified": [
+          5,
+          9
+        ]
+      }
+    },
+    {
+      "file": "资料/教学备课母本/教师专用预留题/M2-2021-Q05.md",
+      "changedLines": [],
+      "beforeSHA256": "9296813b790125c0dea5ccba0c873b3594445d09340837c6e4c441c9195eeb12",
+      "afterSHA256": "9296813b790125c0dea5ccba0c873b3594445d09340837c6e4c441c9195eeb12",
+      "sourceHeaderUnchanged": true,
+      "review": {
+        "status": "已逐文件核查，无需新增横线分式修复",
+        "reviewedChangedLines": 0,
+        "remainingActualSlashFractions": [],
+        "retainedNonMathSlashLines": [],
+        "sourceHeaderSlashLinesUnmodified": [
+          5,
+          9
+        ]
+      }
+    },
+    {
+      "file": "资料/教学备课母本/教师专用预留题/M2-2021-Q06.md",
+      "changedLines": [],
+      "beforeSHA256": "e6b3003240d89d0fcd711526b26f66f25c5a7d33e35b2f61105a3f99a26edbc7",
+      "afterSHA256": "e6b3003240d89d0fcd711526b26f66f25c5a7d33e35b2f61105a3f99a26edbc7",
+      "sourceHeaderUnchanged": true,
+      "review": {
+        "status": "已逐文件核查，无需新增横线分式修复",
+        "reviewedChangedLines": 0,
+        "remainingActualSlashFractions": [],
+        "retainedNonMathSlashLines": [
+          {
+            "line": 47,
+            "kind": "来源身份或路径"
+          },
+          {
+            "line": 52,
+            "kind": "教学动作并列"
+          },
+          {
+            "line": 56,
+            "kind": "教学动作并列"
+          },
+          {
+            "line": 57,
+            "kind": "交付区块结束标记"
+          }
+        ],
+        "sourceHeaderSlashLinesUnmodified": [
+          5,
+          9
+        ]
+      }
+    },
+    {
+      "file": "资料/教学备课母本/教师专用预留题/M2-2021-Q07.md",
+      "changedLines": [
+        {
+          "line": 17,
+          "before": "选择理由：写∫₀¹f(x)dx=lim Σₖ₌₁ⁿ f((2k−1)/(2n))·(1/n)。",
+          "after": "选择理由：写$\\int_0^1f(x)\\,dx=\\lim_{n\\to\\infty}\\sum_{k=1}^nf\\left(\\frac{2k-1}{2n}\\right)\\frac{1}{n}$。"
+        },
+        {
+          "line": 19,
+          "before": "第一笔及其目的：写∫₀¹f(x)dx=lim Σₖ₌₁ⁿ f((2k−1)/(2n))·(1/n)。",
+          "after": "第一笔及其目的：写$\\int_0^1f(x)\\,dx=\\lim_{n\\to\\infty}\\sum_{k=1}^nf\\left(\\frac{2k-1}{2n}\\right)\\frac{1}{n}$。"
+        },
+        {
+          "line": 25,
+          "before": "1. 写∫₀¹f(x)dx=lim Σₖ₌₁ⁿ f((2k−1)/(2n))·(1/n)。",
+          "after": "1. 写$\\int_0^1f(x)\\,dx=\\lim_{n\\to\\infty}\\sum_{k=1}^nf\\left(\\frac{2k-1}{2n}\\right)\\frac{1}{n}$。"
+        },
+        {
+          "line": 27,
+          "before": "2. 这是n份中点取样，选B；其余选项权重总长分别为1/2、2、4。",
+          "after": "2. 这是n份中点取样，选B；其余选项权重总长分别为$\\frac{1}{2}$、2、4。"
+        }
+      ],
+      "beforeSHA256": "d1e7af795199bfa8ad14d0153ba537bae24518275a6c092f1bb3c1e5191fbff7",
+      "afterSHA256": "7b0e6b4a657f9a33ff46abc64acad55dec2d361a06c7b44c2e8aa4ee6516303f",
+      "sourceHeaderUnchanged": true,
+      "review": {
+        "status": "已实修并逐条复核",
+        "reviewedChangedLines": 4,
+        "remainingActualSlashFractions": [],
+        "retainedNonMathSlashLines": [
+          {
+            "line": 35,
+            "kind": "来源身份或路径"
+          },
+          {
+            "line": 39,
+            "kind": "来源身份或路径"
+          },
+          {
+            "line": 43,
+            "kind": "教学动作并列"
+          },
+          {
+            "line": 47,
+            "kind": "教学动作并列"
+          },
+          {
+            "line": 48,
+            "kind": "交付区块结束标记"
+          }
+        ],
+        "sourceHeaderSlashLinesUnmodified": [
+          5,
+          9
+        ]
+      }
+    },
+    {
+      "file": "资料/教学备课母本/教师专用预留题/M2-2021-Q08.md",
+      "changedLines": [
+        {
+          "line": 29,
+          "before": "3. 再令p=u+v,q=u−v，得f=(p²−q²)/2，第三变量系数0。",
+          "after": "3. 再令p=u+v,q=u−v，得$f=\\frac{p^2-q^2}{2}$，第三变量系数0。"
+        }
+      ],
+      "beforeSHA256": "76cc140030bd342db6449b2d9eaa6687112714ef0f307a11dae48f64d45b703b",
+      "afterSHA256": "87d1494054e339ce7a97f7749025873fd170303fa462c23428c68fe0e8a0daa7",
+      "sourceHeaderUnchanged": true,
+      "review": {
+        "status": "已实修并逐条复核",
+        "reviewedChangedLines": 1,
+        "remainingActualSlashFractions": [],
+        "retainedNonMathSlashLines": [
+          {
+            "line": 39,
+            "kind": "来源身份或路径"
+          },
+          {
+            "line": 44,
+            "kind": "教学动作并列"
+          },
+          {
+            "line": 46,
+            "kind": "中文选项或方法并列，不是除法"
+          },
+          {
+            "line": 48,
+            "kind": "教学动作并列"
+          },
+          {
+            "line": 49,
+            "kind": "交付区块结束标记"
+          }
+        ],
+        "sourceHeaderSlashLinesUnmodified": [
+          5,
+          9
+        ]
+      }
+    },
+    {
+      "file": "资料/教学备课母本/教师专用预留题/M2-2021-Q09.md",
+      "changedLines": [],
+      "beforeSHA256": "4b15b08816e2e82bfcfa14724226efa6263ac1b0ee3d33789070187339d12cc4",
+      "afterSHA256": "4b15b08816e2e82bfcfa14724226efa6263ac1b0ee3d33789070187339d12cc4",
+      "sourceHeaderUnchanged": true,
+      "review": {
+        "status": "已逐文件核查，无需新增横线分式修复",
+        "reviewedChangedLines": 0,
+        "remainingActualSlashFractions": [],
+        "retainedNonMathSlashLines": [
+          {
+            "line": 37,
+            "kind": "来源身份或路径"
+          },
+          {
+            "line": 42,
+            "kind": "教学动作并列"
+          },
+          {
+            "line": 44,
+            "kind": "中文选项或方法并列，不是除法"
+          },
+          {
+            "line": 46,
+            "kind": "教学动作并列"
+          },
+          {
+            "line": 47,
+            "kind": "交付区块结束标记"
+          }
+        ],
+        "sourceHeaderSlashLinesUnmodified": [
+          5,
+          9
+        ]
+      }
+    },
+    {
+      "file": "资料/教学备课母本/教师专用预留题/M2-2021-Q10.md",
+      "changedLines": [],
+      "beforeSHA256": "2e301e25be766ddee21ec6e66ccfe284b15d62599695e5e6741d6802c08753cf",
+      "afterSHA256": "2e301e25be766ddee21ec6e66ccfe284b15d62599695e5e6741d6802c08753cf",
+      "sourceHeaderUnchanged": true,
+      "review": {
+        "status": "已逐文件核查，无需新增横线分式修复",
+        "reviewedChangedLines": 0,
+        "remainingActualSlashFractions": [],
+        "retainedNonMathSlashLines": [
+          {
+            "line": 39,
+            "kind": "来源身份或路径"
+          },
+          {
+            "line": 44,
+            "kind": "教学动作并列"
+          },
+          {
+            "line": 46,
+            "kind": "中文选项或方法并列，不是除法"
+          },
+          {
+            "line": 48,
+            "kind": "教学动作并列"
+          },
+          {
+            "line": 49,
+            "kind": "交付区块结束标记"
+          }
+        ],
+        "sourceHeaderSlashLinesUnmodified": [
+          5,
+          9
+        ]
+      }
+    },
+    {
+      "file": "资料/教学备课母本/教师专用预留题/M2-2021-Q11.md",
+      "changedLines": [
+        {
+          "line": 27,
+          "before": "2. 令u=x² ln3，则2x dx=du/ln3。",
+          "after": "2. 令u=x² ln3，则$2x dx=\\frac{du}{\\ln3}$。"
+        },
+        {
+          "line": 29,
+          "before": "3. 积分=(1/ln3)∫₀^∞e^(−u)du=1/ln3；端点指数衰减保证收敛。",
+          "after": "3. 积分$=(\\frac{1}{\\ln3})\\int _{0}^\\infty e^{-u}du=\\frac{1}{\\ln3}$；端点指数衰减保证收敛。"
+        }
+      ],
+      "beforeSHA256": "79bc9f567925d98a1fb88ce39ef4703db2236ed571bf9d6f991b252b44c18fbf",
+      "afterSHA256": "dbe33104b1eaaf9c257b261df46d10b0b13922f90ee320cd8bd860e856b8a602",
+      "sourceHeaderUnchanged": true,
+      "review": {
+        "status": "已实修并逐条复核",
+        "reviewedChangedLines": 2,
+        "remainingActualSlashFractions": [],
+        "retainedNonMathSlashLines": [
+          {
+            "line": 37,
+            "kind": "来源身份或路径"
+          },
+          {
+            "line": 41,
+            "kind": "来源身份或路径"
+          },
+          {
+            "line": 45,
+            "kind": "教学动作并列"
+          },
+          {
+            "line": 47,
+            "kind": "中文选项或方法并列，不是除法"
+          },
+          {
+            "line": 49,
+            "kind": "教学动作并列"
+          },
+          {
+            "line": 50,
+            "kind": "交付区块结束标记"
+          }
+        ],
+        "sourceHeaderSlashLinesUnmodified": [
+          5,
+          9
+        ]
+      }
+    },
+    {
+      "file": "资料/教学备课母本/教师专用预留题/M2-2021-Q12.md",
+      "changedLines": [
+        {
+          "line": 15,
+          "before": "所求：求所给参数曲线确定的y(x)在t=0处的二阶导数d²y/dx²。",
+          "after": "所求：求所给参数曲线确定的y(x)在t=0处的二阶导数$\\frac{d^2y}{dx^2}$。"
+        },
+        {
+          "line": 31,
+          "before": "4. $y'(t)=4te^t+2t=2t(2e^t+1)$。除$x'$后$dy/dx=2t$，约去的因子严格正。",
+          "after": "4. $y'(t)=4te^t+2t=2t(2e^t+1)$。除$x'$后$\\frac{dy}{dx}=2t$，约去的因子严格正。"
+        },
+        {
+          "line": 35,
+          "before": "6. $d^{2}y/dx^{2}=[d(2t)/dt]/(2e^t+1)=2/(2e^t+1)$。",
+          "after": "6. $\\frac{d^2y}{dx^2}=\\frac{\\frac{d(2t)}{dt}}{2e^t+1}=\\frac{2}{2e^t+1}$。"
+        },
+        {
+          "line": 39,
+          "before": "8. $t=0$时值$2/3$。不要先把$t=0$代进斜率得到$0$后，再对这个数求导。",
+          "after": "8. $t=0$时值$\\frac{2}{3}$。不要先把$t=0$代进斜率得到$0$后，再对这个数求导。"
+        },
+        {
+          "line": 41,
+          "before": "本题不可省的依据与输出：保留上列推导中的原条件、等式成立条件及各分支；所求为“求所给参数曲线确定的y(x)在t=0处的二阶导数d²y/dx²。”，不能交其他对象或只算中间量。",
+          "after": "本题不可省的依据与输出：保留上列推导中的原条件、等式成立条件及各分支；所求为“求所给参数曲线确定的y(x)在t=0处的二阶导数$\\frac{d^2y}{dx^2}$。”，不能交其他对象或只算中间量。"
+        },
+        {
+          "line": 43,
+          "before": "检查：不能把d(2t)/dt=2作为二阶导答案。这些检查应让用户做一次实际动作，不只说小心。",
+          "after": "检查：不能把$\\frac{d(2t)}{dt}=2$作为二阶导答案。这些检查应让用户做一次实际动作，不只说小心。"
+        }
+      ],
+      "beforeSHA256": "208abb8f3536bf2c4fc35cb9efebec032a301e9e5956910017fa16c9e9b6d1b3",
+      "afterSHA256": "09b4dccccdc08e2d3de67e212b01ca0137f8346a7aae16e896d7dd9f75ed06ac",
+      "sourceHeaderUnchanged": true,
+      "review": {
+        "status": "已实修并逐条复核",
+        "reviewedChangedLines": 6,
+        "remainingActualSlashFractions": [],
+        "retainedNonMathSlashLines": [
+          {
+            "line": 47,
+            "kind": "来源身份或路径"
+          },
+          {
+            "line": 52,
+            "kind": "教学动作并列"
+          },
+          {
+            "line": 56,
+            "kind": "教学动作并列"
+          },
+          {
+            "line": 57,
+            "kind": "交付区块结束标记"
+          }
+        ],
+        "sourceHeaderSlashLinesUnmodified": [
+          5,
+          9
+        ]
+      }
+    },
+    {
+      "file": "资料/教学备课母本/教师专用预留题/M2-2021-Q13.md",
+      "changedLines": [
+        {
+          "line": 27,
+          "before": "2. 在$(0,2)$有$z+2\\ln z=1$。$z=1$满足，左式对$z$导数$1+2/z>0$，故正根唯一，$z(0,2)=1$。",
+          "after": "2. 在$(0,2)$有$z+2\\ln z=1$。$z=1$满足，左式对$z$导数$1+\\frac{2}{z}>0$，故正根唯一，$z(0,2)=1$。"
+        },
+        {
+          "line": 31,
+          "before": "4. $z+(x+1)z_x+(y/z)z_x-2y/(1+4x^{2}y^{2})=0$。反正切内层$2xy$对$x$导数是$2y$。",
+          "after": "4. $z+(x+1)z_x+(\\frac{y}{z})z_x-\\frac{2y}{1+4x^{2}y^{2}}=0$。反正切内层$2xy$对$x$导数是$2y$。"
+        },
+        {
+          "line": 35,
+          "before": "6. $z_x$系数$x+1+y/z$在$(0,2,1)$为$3$，不为零。",
+          "after": "6. $z_x$系数$x+1+\\frac{y}{z}$在$(0,2,1)$为$3$，不为零。"
+        },
+        {
+          "line": 43,
+          "before": "检查：ln z的偏导含z_x/z；arctan内层导数是2y。这些检查应让用户做一次实际动作，不只说小心。",
+          "after": "检查：ln z的偏导含$\\frac{z_x}{z}$；arctan内层导数是2y。这些检查应让用户做一次实际动作，不只说小心。"
+        }
+      ],
+      "beforeSHA256": "6c8e340f69aef71edfc655e14277914f339bf775a8c725c0ad9c778581a5cf05",
+      "afterSHA256": "b3363a50ab7ed1f1921d07673f2a9506201d7c38104a06301b24eb889b874715",
+      "sourceHeaderUnchanged": true,
+      "review": {
+        "status": "已实修并逐条复核",
+        "reviewedChangedLines": 4,
+        "remainingActualSlashFractions": [],
+        "retainedNonMathSlashLines": [
+          {
+            "line": 47,
+            "kind": "来源身份或路径"
+          },
+          {
+            "line": 52,
+            "kind": "教学动作并列"
+          },
+          {
+            "line": 56,
+            "kind": "教学动作并列"
+          },
+          {
+            "line": 57,
+            "kind": "交付区块结束标记"
+          }
+        ],
+        "sourceHeaderSlashLinesUnmodified": [
+          5,
+          9
+        ]
+      }
+    },
+    {
+      "file": "资料/教学备课母本/教师专用预留题/M2-2021-Q14.md",
+      "changedLines": [
+        {
+          "line": 15,
+          "before": "所求：对f(t)=∫₁^(t²)dx∫_(√x)^t sin(x/y)dy，求f′(π/2)。",
+          "after": "所求：对$f(t)=\\int _{1}^{t^{2}}dx\\int _{\\sqrt{x}}^t \\sin (\\frac{x}{y})dy$，求$f'(\\frac{\\pi}{2})$。"
+        },
+        {
+          "line": 17,
+          "before": "选择理由：在t>1时改写f(t)=∫₁ᵗdy∫₁ʸ² sin(x/y)dx。",
+          "after": "选择理由：在t>1时改写$f(t)=\\int _{1}^{t}dy\\int _{1}^{y^2} \\sin (\\frac{x}{y})dx$。"
+        },
+        {
+          "line": 19,
+          "before": "第一笔及其目的：在t>1时改写f(t)=∫₁ᵗdy∫₁ʸ² sin(x/y)dx。",
+          "after": "第一笔及其目的：在t>1时改写$f(t)=\\int _{1}^{t}dy\\int _{1}^{y^2} \\sin (\\frac{x}{y})dx$。"
+        },
+        {
+          "line": 21,
+          "before": "条件用途：只需t=π/2邻域，t>1",
+          "after": "条件用途：只需$t=\\frac{\\pi}{2}$邻域，t>1"
+        },
+        {
+          "line": 31,
+          "before": "4. $f(t)=\\int _1^t dy\\int _1^{y^{2}}\\sin (x/y)dx$。内层把$y$当常量，原函数是$-y \\cos (x/y)$。",
+          "after": "4. $f(t)=\\int _1^t dy\\int _1^{y^{2}}\\sin (\\frac{x}{y})dx$。内层把$y$当常量，原函数是$-y \\cos (\\frac{x}{y})$。"
+        },
+        {
+          "line": 35,
+          "before": "6. 内层值$y[\\cos (1/y)-\\cos y]$，所以$f(t)=\\int _1^t y[\\cos (1/y)-\\cos y]dy$。",
+          "after": "6. 内层值$y[\\cos (\\frac{1}{y})-\\cos y]$，所以$f(t)=\\int _1^t y[\\cos (\\frac{1}{y})-\\cos y]dy$。"
+        },
+        {
+          "line": 39,
+          "before": "8. $f'(t)=t[\\cos (1/t)-\\cos t]$，代$t=\\pi /2$，$\\cos (\\pi /2)=0$，得到$(\\pi /2)\\cos (2/\\pi )$。",
+          "after": "8. $f'(t)=t[\\cos (\\frac{1}{t})-\\cos t]$，代$t=\\frac{\\pi}{2}$，$\\cos (\\frac{\\pi}{2})=0$，得到$(\\frac{\\pi}{2})\\cos (\\frac{2}{\\pi} )$。"
+        },
+        {
+          "line": 43,
+          "before": "10. 原式直接Leibniz：外上限贡献为$2t\\cdot \\int _t^t \\sin (t^{2}/y)dy=0$；参数只在内上限出现，余项$\\int _1^{t^{2}}\\sin (x/t)dx=t[\\cos (1/t)-\\cos t]$。两路线同值。",
+          "after": "10. 原式直接Leibniz：外上限贡献为$2t\\cdot \\int _t^t \\sin (\\frac{t^2}{y})dy=0$；参数只在内上限出现，余项$\\int _1^{t^{2}}\\sin (\\frac{x}{t})dx=t[\\cos (\\frac{1}{t})-\\cos t]$。两路线同值。"
+        },
+        {
+          "line": 45,
+          "before": "本题不可省的依据与输出：保留上列推导中的原条件、等式成立条件及各分支；所求为“对f(t)=∫₁^(t²)dx∫_(√x)^t sin(x/y)dy，求f′(π/2)。”，不能交其他对象或只算中间量。",
+          "after": "本题不可省的依据与输出：保留上列推导中的原条件、等式成立条件及各分支；所求为“对$f(t)=\\int _{1}^{t^{2}}dx\\int _{\\sqrt{x}}^t \\sin (\\frac{x}{y})dy$，求$f'(\\frac{\\pi}{2})$。”，不能交其他对象或只算中间量。"
+        },
+        {
+          "line": 47,
+          "before": "检查：不能把x/y误写成y/x；不必把t<1的反向积分混进本点计算。这些检查应让用户做一次实际动作，不只说小心。",
+          "after": "检查：不能把$\\frac{x}{y}$误写成$\\frac{y}{x}$；不必把t<1的反向积分混进本点计算。这些检查应让用户做一次实际动作，不只说小心。"
+        }
+      ],
+      "beforeSHA256": "f1e878c09affadc8baf8c1b8bdc77d4d224103e6b6503001d96cdbfe711fc4fe",
+      "afterSHA256": "d9aa88c0786b853c71625dcd2b2deb6fd66a9d294509a814800c493744f6fd72",
+      "sourceHeaderUnchanged": true,
+      "review": {
+        "status": "已实修并逐条复核",
+        "reviewedChangedLines": 10,
+        "remainingActualSlashFractions": [],
+        "retainedNonMathSlashLines": [
+          {
+            "line": 51,
+            "kind": "来源身份或路径"
+          },
+          {
+            "line": 56,
+            "kind": "教学动作并列"
+          },
+          {
+            "line": 58,
+            "kind": "中文选项或方法并列，不是除法"
+          },
+          {
+            "line": 60,
+            "kind": "教学动作并列"
+          },
+          {
+            "line": 61,
+            "kind": "交付区块结束标记"
+          }
+        ],
+        "sourceHeaderSlashLinesUnmodified": [
+          5,
+          9
+        ]
+      }
+    },
+    {
+      "file": "资料/教学备课母本/教师专用预留题/M2-2021-Q15.md",
+      "changedLines": [
+        {
+          "line": 17,
+          "before": "选择理由：写特征根r=1，r=−1/2±i√3/2。",
+          "after": "选择理由：写特征根r=1，$r=-\\frac{1}{2}\\pm\\frac{i\\sqrt{3}}{2}$。"
+        },
+        {
+          "line": 19,
+          "before": "第一笔及其目的：写特征根r=1，r=−1/2±i√3/2。",
+          "after": "第一笔及其目的：写特征根r=1，$r=-\\frac{1}{2}\\pm\\frac{i\\sqrt{3}}{2}$。"
+        },
+        {
+          "line": 31,
+          "before": "4. $r=1$及$r=(-1\\pm i\\sqrt{3})/2$，都是单根。复根实部$-1/2$、虚部$\\pm \\sqrt{3}/2$。",
+          "after": "4. $r=1$及$r=\\frac{-1\\pm i\\sqrt{3}}{2}$，都是单根。复根实部$-\\frac{1}{2}$、虚部$\\pm \\frac{\\sqrt{3}}{2}$。"
+        },
+        {
+          "line": 35,
+          "before": "6. $y=C_{1}e^x+e^{-x/2}[C_{2}\\cos (\\sqrt{3}x/2)+C_{3}\\sin (\\sqrt{3}x/2)]$。每个三角函数都必须包含$x$。",
+          "after": "6. $y=C_{1}e^x+e^{-\\frac{x}{2}}[C_{2}\\cos (\\frac{\\sqrt{3}x}{2})+C_{3}\\sin (\\frac{\\sqrt{3}x}{2})]$。每个三角函数都必须包含$x$。"
+        },
+        {
+          "line": 43,
+          "before": "10. 原解析答案行及末行写$\\cos (\\sqrt{3}/2)$、$\\sin (\\sqrt{3}/2)$，漏$x$。它们会退化成常数倍$e^{-x/2}$，不能构成原三阶方程通解；特征根行正确。",
+          "after": "10. 原解析答案行及末行写$\\cos (\\frac{\\sqrt{3}}{2})$、$\\sin (\\frac{\\sqrt{3}}{2})$，漏$x$。它们会退化成常数倍$e^{-\\frac{x}{2}}$，不能构成原三阶方程通解；特征根行正确。"
+        },
+        {
+          "line": 47,
+          "before": "检查：不要漏指数因子e^(−x/2)。这些检查应让用户做一次实际动作，不只说小心。",
+          "after": "检查：不要漏指数因子$e^{-\\frac{x}{2}}$。这些检查应让用户做一次实际动作，不只说小心。"
+        }
+      ],
+      "beforeSHA256": "d9f75253a717fc4e0da292ac07914a68c026824a49676a166a9266ac1d9e0901",
+      "afterSHA256": "ef3ba9959521cbe77a4f5273ccb3324436a93c0cfdb21d12d02dfec8e13c5419",
+      "sourceHeaderUnchanged": true,
+      "review": {
+        "status": "已实修并逐条复核",
+        "reviewedChangedLines": 6,
+        "remainingActualSlashFractions": [],
+        "retainedNonMathSlashLines": [
+          {
+            "line": 51,
+            "kind": "来源身份或路径"
+          },
+          {
+            "line": 56,
+            "kind": "教学动作并列"
+          },
+          {
+            "line": 58,
+            "kind": "中文选项或方法并列，不是除法"
+          },
+          {
+            "line": 60,
+            "kind": "教学动作并列"
+          },
+          {
+            "line": 61,
+            "kind": "交付区块结束标记"
+          }
+        ],
+        "sourceHeaderSlashLinesUnmodified": [
+          5,
+          9
+        ]
+      }
+    },
+    {
+      "file": "资料/教学备课母本/教师专用预留题/M2-2021-Q16.md",
+      "changedLines": [],
+      "beforeSHA256": "0592d21e560d659d59db2f09a3f658d3718f5df1c6e3e1be65c9b7655d5a11d9",
+      "afterSHA256": "0592d21e560d659d59db2f09a3f658d3718f5df1c6e3e1be65c9b7655d5a11d9",
+      "sourceHeaderUnchanged": true,
+      "review": {
+        "status": "已逐文件核查，无需新增横线分式修复",
+        "reviewedChangedLines": 0,
+        "remainingActualSlashFractions": [],
+        "retainedNonMathSlashLines": [
+          {
+            "line": 39,
+            "kind": "来源身份或路径"
+          },
+          {
+            "line": 44,
+            "kind": "教学动作并列"
+          },
+          {
+            "line": 46,
+            "kind": "中文选项或方法并列，不是除法"
+          },
+          {
+            "line": 48,
+            "kind": "教学动作并列"
+          },
+          {
+            "line": 49,
+            "kind": "交付区块结束标记"
+          }
+        ],
+        "sourceHeaderSlashLinesUnmodified": [
+          5,
+          9
+        ]
+      }
+    },
+    {
+      "file": "资料/教学备课母本/教师专用预留题/M2-2021-Q17.md",
+      "changedLines": [
+        {
+          "line": 15,
+          "before": "所求：求x→0时[(1+∫₀ˣe^(t²)dt)/(eˣ−1)−1/sin x]的极限。",
+          "after": "所求：求x→0时$\\left[\\frac{1+\\int_0^xe^{t^2}\\,dt}{e^x-1}-\\frac{1}{\\sin x}\\right]$的极限。"
+        },
+        {
+          "line": 27,
+          "before": "2. 代sin x=x+O(x³)、积分=x+O(x³)、e^x−1=x+x²/2+O(x³)，得分子=x²/2+O(x³)。",
+          "after": "2. 代sin x=x+O(x³)、积分=x+O(x³)、$e^x-1=x+\\frac{x^2}{2}+O(x^{3})$，得分子$=\\frac{x^2}{2}+O(x^{3})$。"
+        },
+        {
+          "line": 29,
+          "before": "3. 分母(e^x−1)sin x∼x²，故极限1/2。",
+          "after": "3. 分母(e^x−1)sin x∼x²，故极限$\\frac{1}{2}$。"
+        },
+        {
+          "line": 31,
+          "before": "本题不可省的依据与输出：保留上列推导中的原条件、等式成立条件及各分支；所求为“求x→0时[(1+∫₀ˣe^(t²)dt)/(eˣ−1)−1/sin x]的极限。”，不能交其他对象或只算中间量。",
+          "after": "本题不可省的依据与输出：保留上列推导中的原条件、等式成立条件及各分支；所求为“求x→0时$\\left[\\frac{1+\\int_0^xe^{t^2}\\,dt}{e^x-1}-\\frac{1}{\\sin x}\\right]$的极限。”，不能交其他对象或只算中间量。"
+        }
+      ],
+      "beforeSHA256": "23e1ab78d13ef2e5ca5087966881ee5ec08e50c4d8bc6caf2f7bad7a1416a0ea",
+      "afterSHA256": "87e05437203e3a16817749292d284dd058a9337b1a3cec82a95989bb37224046",
+      "sourceHeaderUnchanged": true,
+      "review": {
+        "status": "已实修并逐条复核",
+        "reviewedChangedLines": 4,
+        "remainingActualSlashFractions": [],
+        "retainedNonMathSlashLines": [
+          {
+            "line": 37,
+            "kind": "来源身份或路径"
+          },
+          {
+            "line": 41,
+            "kind": "来源身份或路径"
+          },
+          {
+            "line": 45,
+            "kind": "教学动作并列"
+          },
+          {
+            "line": 49,
+            "kind": "教学动作并列"
+          },
+          {
+            "line": 50,
+            "kind": "交付区块结束标记"
+          }
+        ],
+        "sourceHeaderSlashLinesUnmodified": [
+          5,
+          9
+        ]
+      }
+    },
+    {
+      "file": "资料/教学备课母本/教师专用预留题/M2-2021-Q18.md",
+      "changedLines": [
+        {
+          "line": 15,
+          "before": "所求：求f(x)=x|x|/(1+x)的全部凹凸区间和全部渐近线。",
+          "after": "所求：求$f(x)=\\frac{x|x|}{1+x}$的全部凹凸区间和全部渐近线。"
+        },
+        {
+          "line": 17,
+          "before": "选择理由：写x<0时f=−x+1−1/(x+1)，x≥0时f=x−1+1/(x+1)。",
+          "after": "选择理由：写x<0时$f=-x+1-\\frac{1}{x+1}$，x≥0时$f=x-1+\\frac{1}{x+1}$。"
+        },
+        {
+          "line": 19,
+          "before": "第一笔及其目的：写x<0时f=−x+1−1/(x+1)，x≥0时f=x−1+1/(x+1)。",
+          "after": "第一笔及其目的：写x<0时$f=-x+1-\\frac{1}{x+1}$，x≥0时$f=x-1+\\frac{1}{x+1}$。"
+        },
+        {
+          "line": 25,
+          "before": "1. 写x<0时f=−x+1−1/(x+1)，x≥0时f=x−1+1/(x+1)。",
+          "after": "1. 写x<0时$f=-x+1-\\frac{1}{x+1}$，x≥0时$f=x-1+\\frac{1}{x+1}$。"
+        },
+        {
+          "line": 27,
+          "before": "2. 求二阶导：x<0为−2/(x+1)³，x>0为2/(x+1)³。",
+          "after": "2. 求二阶导：x<0为$-\\frac{2}{(x+1)^3}$，x>0为$\\frac{2}{(x+1)^3}$。"
+        },
+        {
+          "line": 33,
+          "before": "本题不可省的依据与输出：保留上列推导中的原条件、等式成立条件及各分支；所求为“求f(x)=x|x|/(1+x)的全部凹凸区间和全部渐近线。”，不能交其他对象或只算中间量。",
+          "after": "本题不可省的依据与输出：保留上列推导中的原条件、等式成立条件及各分支；所求为“求$f(x)=\\frac{x|x|}{1+x}$的全部凹凸区间和全部渐近线。”，不能交其他对象或只算中间量。"
+        }
+      ],
+      "beforeSHA256": "0f3285781fe0b176996c9959ffe5a6504e0b8e156e847b66b8ec632c2c833a78",
+      "afterSHA256": "0d6eb98dce151db7845c40d42005b8177dfbf0b48810b786463b60b5fd9b1cf5",
+      "sourceHeaderUnchanged": true,
+      "review": {
+        "status": "已实修并逐条复核",
+        "reviewedChangedLines": 6,
+        "remainingActualSlashFractions": [],
+        "retainedNonMathSlashLines": [
+          {
+            "line": 39,
+            "kind": "来源身份或路径"
+          },
+          {
+            "line": 43,
+            "kind": "来源身份或路径"
+          },
+          {
+            "line": 47,
+            "kind": "教学动作并列"
+          },
+          {
+            "line": 49,
+            "kind": "中文选项或方法并列，不是除法"
+          },
+          {
+            "line": 51,
+            "kind": "教学动作并列"
+          },
+          {
+            "line": 52,
+            "kind": "交付区块结束标记"
+          }
+        ],
+        "sourceHeaderSlashLinesUnmodified": [
+          5,
+          9
+        ]
+      }
+    },
+    {
+      "file": "资料/教学备课母本/教师专用预留题/M2-2021-Q19.md",
+      "changedLines": [
+        {
+          "line": 17,
+          "before": "选择理由：两边求导得f(x)/√x=x/3−1，所以f=x^(3/2)/3−√x。",
+          "after": "选择理由：两边求导得$\\frac{f(x)}{\\sqrt{x}}=\\frac{x}{3}-1$，所以$f=\\frac{x^{\\frac{3}{2}}}{3}-\\sqrt{x}$。"
+        },
+        {
+          "line": 19,
+          "before": "第一笔及其目的：两边求导得f(x)/√x=x/3−1，所以f=x^(3/2)/3−√x。",
+          "after": "第一笔及其目的：两边求导得$\\frac{f(x)}{\\sqrt{x}}=\\frac{x}{3}-1$，所以$f=\\frac{x^{\\frac{3}{2}}}{3}-\\sqrt{x}$。"
+        },
+        {
+          "line": 25,
+          "before": "1. 由∫f(x)/√x dx=x²/6−x+C，两边对x求导，在本题4≤x≤9上得f(x)=x^(3/2)/3−√x；该区间f(x)>0。",
+          "after": "1. 由$\\int \\frac{f(x)}{\\sqrt{x}} dx=\\frac{x^2}{6}-x+C$，两边对x求导，在本题4≤x≤9上得$f(x)=\\frac{x^{\\frac{3}{2}}}{3}-\\sqrt{x}$；该区间f(x)>0。"
+        },
+        {
+          "line": 27,
+          "before": "2. 求f′(x)=(x−1)/(2√x)，则1+f′²=(x+1)²/(4x)。因为x≥4，故√(1+f′²)=(x+1)/(2√x)。",
+          "after": "2. 求$f'(x)=\\frac{x-1}{2\\sqrt{x}}$，则$1+(f')^{2}=\\frac{(x+1)^2}{4x}$。因为x≥4，故$\\sqrt{1+(f')^{2}}=\\frac{x+1}{2\\sqrt{x}}$。"
+        },
+        {
+          "line": 29,
+          "before": "3. 弧长s=∫₄⁹(x+1)/(2√x)dx=[x^(3/2)/3+√x]₄⁹=12−14/3=22/3。",
+          "after": "3. 弧长$s=\\int _{4}^{9}\\frac{x+1}{2\\sqrt{x}}dx=[\\frac{x^{\\frac{3}{2}}}{3}+\\sqrt{x}]_{4}^{9}=12-\\frac{14}{3}=\\frac{22}{3}$。"
+        },
+        {
+          "line": 31,
+          "before": "4. 绕x轴旋转曲面面积A=2π∫₄⁹f(x)√(1+f′²)dx=π∫₄⁹(x²−2x−3)/3 dx。",
+          "after": "4. 绕x轴旋转曲面面积$A=2\\pi \\int _{4}^{9}f(x)\\sqrt{1+(f')^{2}}dx=\\pi \\int _{4}^{9}\\frac{x^2-2x-3}{3} dx$。"
+        },
+        {
+          "line": 33,
+          "before": "5. 其原函数为π(x³/9−x²/3−x)，在9处为45π，在4处为−20π/9；因此A=45π+20π/9=425π/9。所求为s=22/3、A=425π/9。",
+          "after": "5. 其原函数为$\\pi (\\frac{x^3}{9}-\\frac{x^2}{3}-x)$，在9处为45π，在4处为$-\\frac{20\\pi}{9}$；因此$A=45\\pi +\\frac{20\\pi}{9}=\\frac{425\\pi}{9}$。所求为$s=\\frac{22}{3}$、$A=\\frac{425\\pi}{9}$。"
+        }
+      ],
+      "beforeSHA256": "0fcf8e9c45ca07b7d26a3abbbe1890f2de3e32333103c8e4bffde2692723826f",
+      "afterSHA256": "5f922a47f2e4143157b6c63b9f3d0eab8990090aedce2d7fdb9291c850cf12d1",
+      "sourceHeaderUnchanged": true,
+      "review": {
+        "status": "已实修并逐条复核",
+        "reviewedChangedLines": 7,
+        "remainingActualSlashFractions": [],
+        "retainedNonMathSlashLines": [
+          {
+            "line": 41,
+            "kind": "来源身份或路径"
+          },
+          {
+            "line": 45,
+            "kind": "来源身份或路径"
+          },
+          {
+            "line": 49,
+            "kind": "教学动作并列"
+          },
+          {
+            "line": 51,
+            "kind": "中文选项或方法并列，不是除法"
+          },
+          {
+            "line": 53,
+            "kind": "教学动作并列"
+          },
+          {
+            "line": 54,
+            "kind": "交付区块结束标记"
+          }
+        ],
+        "sourceHeaderSlashLinesUnmodified": [
+          5,
+          9
+        ]
+      }
+    },
+    {
+      "file": "资料/教学备课母本/教师专用预留题/M2-2021-Q20.md",
+      "changedLines": [
+        {
+          "line": 18,
+          "before": "方法依据：写y′−6y/x=−6/x，乘积分因子x^(−6)。",
+          "after": "方法依据：写$y'-\\frac{6y}{x}=-\\frac{6}{x}$，乘积分因子x^(−6)。"
+        },
+        {
+          "line": 20,
+          "before": "先写什么及理由：写y′−6y/x=−6/x，乘积分因子x^(−6)。",
+          "after": "先写什么及理由：写$y'-\\frac{6y}{x}=-\\frac{6}{x}$，乘积分因子x^(−6)。"
+        },
+        {
+          "line": 26,
+          "before": "1. 写y′−6y/x=−6/x，乘积分因子x^(−6)。",
+          "after": "1. 写$y'-\\frac{6y}{x}=-\\frac{6}{x}$，乘积分因子x^(−6)。"
+        },
+        {
+          "line": 30,
+          "before": "3. 代y(√3)=10，得到C=1/3，所以y=1+x⁶/3。",
+          "after": "3. 代y(√3)=10，得到$C=\\frac{1}{3}$，所以$y=1+\\frac{x^6}{3}$。"
+        },
+        {
+          "line": 51,
+          "before": "方法依据：承接y(t)=1+t⁶/3，法线为Y−(1+t⁶/3)=−(X−t)/(2t⁵)。",
+          "after": "方法依据：承接$y(t)=1+\\frac{t^6}{3}$，法线为$Y-(1+\\frac{t^6}{3})=-\\frac{X-t}{2t^5}$。"
+        },
+        {
+          "line": 53,
+          "before": "先写什么及理由：承接y(t)=1+t⁶/3，法线为Y−(1+t⁶/3)=−(X−t)/(2t⁵)。",
+          "after": "先写什么及理由：承接$y(t)=1+\\frac{t^6}{3}$，法线为$Y-(1+\\frac{t^6}{3})=-\\frac{X-t}{2t^5}$。"
+        },
+        {
+          "line": 59,
+          "before": "1. 承接y(t)=1+t⁶/3，法线为Y−(1+t⁶/3)=−(X−t)/(2t⁵)。",
+          "after": "1. 承接$y(t)=1+\\frac{t^6}{3}$，法线为$Y-(1+\\frac{t^6}{3})=-\\frac{X-t}{2t^5}$。"
+        },
+        {
+          "line": 61,
+          "before": "2. 令X=0，得I(t)=1+t⁶/3+1/(2t⁴)。",
+          "after": "2. 令X=0，得$I(t)=1+\\frac{t^6}{3}+\\frac{1}{2t^4}$。"
+        },
+        {
+          "line": 65,
+          "before": "4. 又t→0+、∞时I→∞，故最小点P=(1,4/3)，最小截距11/6。",
+          "after": "4. 又t→0+、∞时I→∞，故最小点$P=(1,\\frac{4}{3})$，最小截距$\\frac{11}{6}$。"
+        }
+      ],
+      "beforeSHA256": "a9a62b1ecbc4452c767ff5c64fd9d1d61289d3d9e4b96db63be84cc491442bd6",
+      "afterSHA256": "da514644bce7bc3245fc1131eddad5798dc1baae3876ef22246bfe1242c1135b",
+      "sourceHeaderUnchanged": true,
+      "review": {
+        "status": "已实修并逐条复核",
+        "reviewedChangedLines": 9,
+        "remainingActualSlashFractions": [],
+        "retainedNonMathSlashLines": [
+          {
+            "line": 39,
+            "kind": "中文选项或方法并列，不是除法"
+          }
+        ],
+        "sourceHeaderSlashLinesUnmodified": [
+          5,
+          9
+        ]
+      }
+    },
+    {
+      "file": "资料/教学备课母本/教师专用预留题/M2-2021-Q21.md",
+      "changedLines": [
+        {
+          "line": 32,
+          "before": "4. 第一象限$\\cos 2\\theta \\ge 0$给$0\\le \\theta \\le \\pi /4$。与$x$轴围出的有界瓣沿每条射线从$0$到$r=\\sqrt{\\cos(2\\theta)}$。",
+          "after": "4. 第一象限$\\cos 2\\theta \\ge 0$给$0\\le \\theta \\le \\frac{\\pi}{4}$。与$x$轴围出的有界瓣沿每条射线从$0$到$r=\\sqrt{\\cos(2\\theta)}$。"
+        },
+        {
+          "line": 36,
+          "before": "6. $I=\\int _0^{\\pi /4}\\int _0^{\\sqrt{\\cos(2\\theta)}} r^{3}\\cos \\theta \\sin \\theta drd\\theta$。",
+          "after": "6. $I=\\int _0^{\\frac{\\pi}{4}}\\int _0^{\\sqrt{\\cos(2\\theta)}} r^{3}\\cos \\theta \\sin \\theta drd\\theta$。"
+        },
+        {
+          "line": 40,
+          "before": "8. 径向积分$r^{4}/4$在上限为$\\cos ^{2}2\\theta /4$，$\\cos \\theta \\sin \\theta =\\sin 2\\theta /2$，所以$I=(1/8)\\int _0^{\\pi /4}\\sin 2\\theta \\cos ^{2}2\\theta d\\theta$。",
+          "after": "8. 径向积分$\\frac{r^4}{4}$在上限为$\\frac{\\cos^{2}2\\theta}{4}$，$\\cos \\theta \\sin \\theta =\\frac{\\sin2\\theta}{2}$，所以$I=(\\frac{1}{8})\\int _0^{\\frac{\\pi}{4}}\\sin 2\\theta \\cos ^{2}2\\theta d\\theta$。"
+        },
+        {
+          "line": 44,
+          "before": "10. $[\\cos ^{3}2\\theta ]'=-6\\sin 2\\theta \\cos ^{2}2\\theta$，故$I=-[\\cos ^{3}2\\theta ]_0^{\\pi /4}/48=1/48$。",
+          "after": "10. $[\\cos ^{3}2\\theta ]'=-6\\sin 2\\theta \\cos ^{2}2\\theta$，故$I=-\\frac{[\\cos^{3}2\\theta]_0^{\\frac{\\pi}{4}}}{48}=\\frac{1}{48}$。"
+        }
+      ],
+      "beforeSHA256": "40eb2cc016744cd9e72782a311246a18b831585c5ec6fe0160d6e5d0ee2f5684",
+      "afterSHA256": "e1c13e0135c3ed8101ebb1773e37e0a0429a850750068f801be52d321ebade6f",
+      "sourceHeaderUnchanged": true,
+      "review": {
+        "status": "已实修并逐条复核",
+        "reviewedChangedLines": 4,
+        "remainingActualSlashFractions": [],
+        "retainedNonMathSlashLines": [],
+        "sourceHeaderSlashLinesUnmodified": [
+          5,
+          9
+        ]
+      }
+    },
+    {
+      "file": "资料/教学备课母本/教师专用预留题/M2-2021-Q22.md",
+      "changedLines": [],
+      "beforeSHA256": "bb766d40bb2b469feede110f6299d5d8946c5a54a918e9c34adfef2c1c818eb3",
+      "afterSHA256": "bb766d40bb2b469feede110f6299d5d8946c5a54a918e9c34adfef2c1c818eb3",
+      "sourceHeaderUnchanged": true,
+      "review": {
+        "status": "已逐文件核查，无需新增横线分式修复",
+        "reviewedChangedLines": 0,
+        "remainingActualSlashFractions": [],
+        "retainedNonMathSlashLines": [
+          {
+            "line": 39,
+            "kind": "来源身份或路径"
+          },
+          {
+            "line": 44,
+            "kind": "教学动作并列"
+          },
+          {
+            "line": 48,
+            "kind": "教学动作并列"
+          },
+          {
+            "line": 49,
+            "kind": "交付区块结束标记"
+          }
+        ],
+        "sourceHeaderSlashLinesUnmodified": [
+          5,
+          9
+        ]
+      }
+    },
+    {
+      "file": "资料/教学备课母本/教师专用预留题/M2-2022-Q01.md",
+      "changedLines": [
+        {
+          "line": 19,
+          "before": "第一笔及其目的：把α~β写成lim α/β=1，把α-β=o(α)写成lim(α-β)/α=0。非零无穷小保证去心邻域比值有意义。",
+          "after": "第一笔及其目的：把α~β写成$\\lim  \\frac{\\alpha}{\\beta}=1$，把α-β=o(α)写成$\\lim \\frac{\\alpha-\\beta}{\\alpha}=0$。非零无穷小保证去心邻域比值有意义。"
+        },
+        {
+          "line": 25,
+          "before": "1. 把α~β写成lim α/β=1，把α-β=o(α)写成lim(α-β)/α=0。非零无穷小保证去心邻域比值有意义。",
+          "after": "1. 把α~β写成$\\lim  \\frac{\\alpha}{\\beta}=1$，把α-β=o(α)写成$\\lim \\frac{\\alpha-\\beta}{\\alpha}=0$。非零无穷小保证去心邻域比值有意义。"
+        },
+        {
+          "line": 27,
+          "before": "2. ①：(α/β)²→1，故平方等价。②：α=x,β=-x满足平方等价，但α/β=-1，故②假。",
+          "after": "2. ①：$(\\frac{\\alpha}{\\beta})^{2}\\to 1$，故平方等价。②：α=x,β=-x满足平方等价，但$\\frac{\\alpha}{\\beta}=-1$，故②假。"
+        },
+        {
+          "line": 29,
+          "before": "3. ③：(α-β)/α=1-β/α→0。④：由1-β/α→0知β/α→1，取倒数得α/β→1。",
+          "after": "3. ③：$\\frac{\\alpha-\\beta}{\\alpha}=1-\\frac{\\beta}{\\alpha}\\to 0$。④：由$1-\\frac{\\beta}{\\alpha}\\to 0$知$\\frac{\\beta}{\\alpha}\\to 1$，取倒数得$\\frac{\\alpha}{\\beta}\\to 1$。"
+        }
+      ],
+      "beforeSHA256": "16eafb92143c8ddf3ce1f108749f50c172f732e5158eda9ad02dbb3827a05fcc",
+      "afterSHA256": "419284d972839a6388233020f15ae313a7031f1783ff1509e9a3db1376c67693",
+      "sourceHeaderUnchanged": true,
+      "review": {
+        "status": "已实修并逐条复核",
+        "reviewedChangedLines": 4,
+        "remainingActualSlashFractions": [],
+        "retainedNonMathSlashLines": [
+          {
+            "line": 37,
+            "kind": "来源身份或路径"
+          },
+          {
+            "line": 41,
+            "kind": "来源身份或路径"
+          },
+          {
+            "line": 45,
+            "kind": "教学动作并列"
+          },
+          {
+            "line": 47,
+            "kind": "中文选项或方法并列，不是除法"
+          },
+          {
+            "line": 49,
+            "kind": "教学动作并列"
+          },
+          {
+            "line": 50,
+            "kind": "交付区块结束标记"
+          }
+        ],
+        "sourceHeaderSlashLinesUnmodified": [
+          5,
+          9
+        ]
+      }
+    },
+    {
+      "file": "资料/教学备课母本/教师专用预留题/M2-2022-Q02.md",
+      "changedLines": [
+        {
+          "line": 31,
+          "before": "4. $I=\\int _0^{2} dx\\int _0^x y/\\sqrt{1+x^{3}}dy$。不能只乘区间长度$x$，因为分子$y$也随内变量变。",
+          "after": "4. $I=\\int _0^{2} dx\\int _0^x \\frac{y}{\\sqrt{1+x^3}}dy$。不能只乘区间长度$x$，因为分子$y$也随内变量变。"
+        },
+        {
+          "line": 35,
+          "before": "6. $\\int _0^x y dy=x^{2}/2$，得到$I=(1/2)\\int _0^{2}x^{2}/\\sqrt{1+x^{3}}dx$。",
+          "after": "6. $\\int _0^x y dy=\\frac{x^2}{2}$，得到$I=(\\frac{1}{2})\\int _0^{2}\\frac{x^2}{\\sqrt{1+x^3}}dx$。"
+        },
+        {
+          "line": 39,
+          "before": "8. $[\\sqrt{1+x^{3}}]'=3x^{2}/[2\\sqrt{1+x^{3}}]$，所以$I=(1/3)[\\sqrt{1+x^{3}}]_0^{2}=(3-1)/3=2/3$，$D$。",
+          "after": "8. $[\\sqrt{1+x^{3}}]'=\\frac{3x^2}{2\\sqrt{1+x^3}}$，所以$I=(\\frac{1}{3})[\\sqrt{1+x^{3}}]_0^{2}=\\frac{3-1}{3}=\\frac{2}{3}$，$D$。"
+        }
+      ],
+      "beforeSHA256": "38aaafd8fe89ee0c744876b5012bef16efacf018de74b55bbe21f2c455ddcbcd",
+      "afterSHA256": "b9bbc86553062f5f7eaf4ba5fbe0f02280025816a738d084a333082e7bc0ba0f",
+      "sourceHeaderUnchanged": true,
+      "review": {
+        "status": "已实修并逐条复核",
+        "reviewedChangedLines": 3,
+        "remainingActualSlashFractions": [],
+        "retainedNonMathSlashLines": [
+          {
+            "line": 47,
+            "kind": "来源身份或路径"
+          },
+          {
+            "line": 52,
+            "kind": "教学动作并列"
+          },
+          {
+            "line": 56,
+            "kind": "教学动作并列"
+          },
+          {
+            "line": 57,
+            "kind": "交付区块结束标记"
+          }
+        ],
+        "sourceHeaderSlashLinesUnmodified": [
+          5,
+          9
+        ]
+      }
+    },
+    {
+      "file": "资料/教学备课母本/教师专用预留题/M2-2022-Q03.md",
+      "changedLines": [
+        {
+          "line": 29,
+          "before": "3. D反例（理论说明）：f(0)=0，x≠0时f=x²+x⁵sin(1/x²)。f′(0)=0，f″(0)=2。",
+          "after": "3. D反例（理论说明）：f(0)=0，x≠0时$f=x^{2}+x^{5}\\sin (\\frac{1}{x^2})$。f′(0)=0，f″(0)=2。"
+        },
+        {
+          "line": 31,
+          "before": "4. 对x≠0，f′=2x+5x⁴sin(1/x²)-2x²cos(1/x²)，f″=2+20x³sin(1/x²)-14xcos(1/x²)-4sin(1/x²)/x。",
+          "after": "4. 对x≠0，$f'=2x+5x^{4}\\sin (\\frac{1}{x^2})-2x^{2}\\cos (\\frac{1}{x^2})$，$f^{\\prime\\prime}=2+20x^{3}\\sin (\\frac{1}{x^2})-14x\\cos(\\frac{1}{x^2})-4\\frac{\\sin(\\frac{1}{x^2})}{x}$。"
+        },
+        {
+          "line": 33,
+          "before": "5. 取x_n=(π/2+2nπ)^(-1/2)→0+，f″(x_n)=2+20x_n³-4/x_n<0（充分大n）；因而任意0邻域都不能保持凹函数，D不成立。",
+          "after": "5. 取$x_n=\\left(\\frac{\\pi}{2}+2n\\pi\\right)^{-\\frac{1}{2}}\\to 0+$，$f^{\\prime\\prime}(x_n)=2+20x_n^{3}-\\frac{4}{x_n}<0$（充分大n）；因而任意0邻域都不能保持凹函数，D不成立。"
+        }
+      ],
+      "beforeSHA256": "be9c565fa30a2c9e4d6a3867e98b0991ca91b269feebba4e9a62115650c33149",
+      "afterSHA256": "ee151dad60d751d95961847360fadc6091a9e87f46c1880351f83c0764e6bd56",
+      "sourceHeaderUnchanged": true,
+      "review": {
+        "status": "已实修并逐条复核",
+        "reviewedChangedLines": 3,
+        "remainingActualSlashFractions": [],
+        "retainedNonMathSlashLines": [
+          {
+            "line": 41,
+            "kind": "来源身份或路径"
+          },
+          {
+            "line": 46,
+            "kind": "教学动作并列"
+          },
+          {
+            "line": 48,
+            "kind": "中文选项或方法并列，不是除法"
+          },
+          {
+            "line": 50,
+            "kind": "教学动作并列"
+          },
+          {
+            "line": 51,
+            "kind": "交付区块结束标记"
+          }
+        ],
+        "sourceHeaderSlashLinesUnmodified": [
+          5,
+          9
+        ]
+      }
+    },
+    {
+      "file": "资料/教学备课母本/教师专用预留题/M2-2022-Q04.md",
+      "changedLines": [
+        {
+          "line": 33,
+          "before": "检查：取f(t)=1时F=(x-y)²/2，偏导符号与结果一致（理论检查）。。这些检查应让用户做一次实际动作，不只说小心。",
+          "after": "检查：取f(t)=1时$F=\\frac{(x-y)^2}{2}$，偏导符号与结果一致（理论检查）。。这些检查应让用户做一次实际动作，不只说小心。"
+        }
+      ],
+      "beforeSHA256": "238b718cc0cc1671f2acf4fdf9c5eb1d0f369bf15e8b34b25beb2749253e4567",
+      "afterSHA256": "8d644d3c9a77c8136a3e761388d3b0da042dafdff2409ce6e452621f6a25ba9f",
+      "sourceHeaderUnchanged": true,
+      "review": {
+        "status": "已实修并逐条复核",
+        "reviewedChangedLines": 1,
+        "remainingActualSlashFractions": [],
+        "retainedNonMathSlashLines": [
+          {
+            "line": 37,
+            "kind": "来源身份或路径"
+          },
+          {
+            "line": 42,
+            "kind": "教学动作并列"
+          },
+          {
+            "line": 46,
+            "kind": "教学动作并列"
+          },
+          {
+            "line": 47,
+            "kind": "交付区块结束标记"
+          }
+        ],
+        "sourceHeaderSlashLinesUnmodified": [
+          5,
+          9
+        ]
+      }
+    },
+    {
+      "file": "资料/教学备课母本/教师专用预留题/M2-2022-Q05.md",
+      "changedLines": [
+        {
+          "line": 19,
+          "before": "第一笔及其目的：在1/2拆开，因ln x<0，可对负的被积函数取绝对值判敛。",
+          "after": "第一笔及其目的：在$\\frac{1}{2}$拆开，因ln x<0，可对负的被积函数取绝对值判敛。"
+        },
+        {
+          "line": 25,
+          "before": "1. 在1/2拆开，因ln x<0，可对负的被积函数取绝对值判敛。",
+          "after": "1. 在$\\frac{1}{2}$拆开，因ln x<0，可对负的被积函数取绝对值判敛。"
+        }
+      ],
+      "beforeSHA256": "7725d4c000a077f6590ec804a884a3f8de343f7b6712c8eac240ad80d9c6937f",
+      "afterSHA256": "4e3aba0860eff6f5cda88c2c4e35cfebd4e4f503b47432163b0ee72ed70f7dd2",
+      "sourceHeaderUnchanged": true,
+      "review": {
+        "status": "已实修并逐条复核",
+        "reviewedChangedLines": 2,
+        "remainingActualSlashFractions": [],
+        "retainedNonMathSlashLines": [
+          {
+            "line": 39,
+            "kind": "来源身份或路径"
+          },
+          {
+            "line": 43,
+            "kind": "来源身份或路径"
+          },
+          {
+            "line": 47,
+            "kind": "教学动作并列"
+          },
+          {
+            "line": 49,
+            "kind": "中文选项或方法并列，不是除法"
+          },
+          {
+            "line": 51,
+            "kind": "教学动作并列"
+          },
+          {
+            "line": 52,
+            "kind": "交付区块结束标记"
+          }
+        ],
+        "sourceHeaderSlashLinesUnmodified": [
+          5,
+          9
+        ]
+      }
+    },
+    {
+      "file": "资料/教学备课母本/教师专用预留题/M2-2022-Q06.md",
+      "changedLines": [
+        {
+          "line": 19,
+          "before": "第一笔及其目的：由|x_n|≤π/2得cos x_n∈[0,1]，sin(cos x_n)∈[0,sin1]。",
+          "after": "第一笔及其目的：由$|x_n|\\le \\frac{\\pi}{2}$得cos x_n∈[0,1]，sin(cos x_n)∈[0,sin1]。"
+        },
+        {
+          "line": 25,
+          "before": "1. 由|x_n|≤π/2得cos x_n∈[0,1]，sin(cos x_n)∈[0,sin1]。",
+          "after": "1. 由$|x_n|\\le \\frac{\\pi}{2}$得cos x_n∈[0,1]，sin(cos x_n)∈[0,sin1]。"
+        },
+        {
+          "line": 29,
+          "before": "3. 令x_n=(-1)^nπ/2，则sin(cos x_n)=0收敛，x_n不收敛，故B的原数列结论错误且D中“不一定存在”成立。",
+          "after": "3. 令$x_n=(-1)^n\\frac{\\pi}{2}$，则sin(cos x_n)=0收敛，x_n不收敛，故B的原数列结论错误且D中“不一定存在”成立。"
+        }
+      ],
+      "beforeSHA256": "289011b1c3dbb8d2126a639ab682a34c4bfc65c9f8253c81d5b99f79c284d6bf",
+      "afterSHA256": "be00e67cfe484eea51507a6ef0df8ee49cf5e38fd22c89dc0d4a7648702f6d69",
+      "sourceHeaderUnchanged": true,
+      "review": {
+        "status": "已实修并逐条复核",
+        "reviewedChangedLines": 3,
+        "remainingActualSlashFractions": [],
+        "retainedNonMathSlashLines": [
+          {
+            "line": 39,
+            "kind": "来源身份或路径"
+          },
+          {
+            "line": 43,
+            "kind": "来源身份或路径"
+          },
+          {
+            "line": 47,
+            "kind": "教学动作并列"
+          },
+          {
+            "line": 51,
+            "kind": "教学动作并列"
+          },
+          {
+            "line": 52,
+            "kind": "交付区块结束标记"
+          }
+        ],
+        "sourceHeaderSlashLinesUnmodified": [
+          5,
+          9
+        ]
+      }
+    },
+    {
+      "file": "资料/教学备课母本/教师专用预留题/M2-2022-Q07.md",
+      "changedLines": [
+        {
+          "line": 19,
+          "before": "第一笔及其目的：对0<x<1，令h(x)=ln(1+x)-x/2；h(0)=0，h′=1/(1+x)-1/2>0，因此ln(1+x)>x/2。故I₂>I₁。",
+          "after": "第一笔及其目的：对0<x<1，令$h(x)=\\ln (1+x)-\\frac{x}{2}$；h(0)=0，$h'=\\frac{1}{1+x}-\\frac{1}{2}>0$，因此$\\ln (1+x)>\\frac{x}{2}$。故I₂>I₁。"
+        },
+        {
+          "line": 25,
+          "before": "1. 对0<x<1，令h(x)=ln(1+x)-x/2；h(0)=0，h′=1/(1+x)-1/2>0，因此ln(1+x)>x/2。故I₂>I₁。",
+          "after": "1. 对0<x<1，令$h(x)=\\ln (1+x)-\\frac{x}{2}$；h(0)=0，$h'=\\frac{1}{1+x}-\\frac{1}{2}>0$，因此$\\ln (1+x)>\\frac{x}{2}$。故I₂>I₁。"
+        },
+        {
+          "line": 27,
+          "before": "2. 又令k(x)=x-ln(1+x)，k(0)=0，k′=x/(1+x)>0，故ln(1+x)<x。因cos x>0，ln(1+x)/(1+cos x)<x。",
+          "after": "2. 又令k(x)=x-ln(1+x)，k(0)=0，$k'=\\frac{x}{1+x}>0$，故ln(1+x)<x。因cos x>0，$\\frac{\\ln(1+x)}{1+\\cos x}<x$。"
+        },
+        {
+          "line": 29,
+          "before": "3. 因sin x<1，2x/(1+sin x)>x，于是I₂<∫₀¹x dx<I₃。",
+          "after": "3. 因sin x<1，$\\frac{2x}{1+\\sin x}>x$，于是I₂<∫₀¹x dx<I₃。"
+        }
+      ],
+      "beforeSHA256": "c2a457348bd6e36c6585865825b1cc2b639a3e6a97a98e22d0cbc19db75e86c2",
+      "afterSHA256": "c4240d27cb03bb960a3f05ce2e2b50683840a7f9c9278128f2839efa3c28ffb1",
+      "sourceHeaderUnchanged": true,
+      "review": {
+        "status": "已实修并逐条复核",
+        "reviewedChangedLines": 4,
+        "remainingActualSlashFractions": [],
+        "retainedNonMathSlashLines": [
+          {
+            "line": 39,
+            "kind": "来源身份或路径"
+          },
+          {
+            "line": 43,
+            "kind": "来源身份或路径"
+          },
+          {
+            "line": 47,
+            "kind": "教学动作并列"
+          },
+          {
+            "line": 49,
+            "kind": "中文选项或方法并列，不是除法"
+          },
+          {
+            "line": 51,
+            "kind": "教学动作并列"
+          },
+          {
+            "line": 52,
+            "kind": "交付区块结束标记"
+          }
+        ],
+        "sourceHeaderSlashLinesUnmodified": [
+          5,
+          9
+        ]
+      }
+    },
+    {
+      "file": "资料/教学备课母本/教师专用预留题/M2-2022-Q08.md",
+      "changedLines": [],
+      "beforeSHA256": "9889aab0a283f8126566b6d859e37fd8aec12858c7909ea03ea1370a07322477",
+      "afterSHA256": "9889aab0a283f8126566b6d859e37fd8aec12858c7909ea03ea1370a07322477",
+      "sourceHeaderUnchanged": true,
+      "review": {
+        "status": "已逐文件核查，无需新增横线分式修复",
+        "reviewedChangedLines": 0,
+        "remainingActualSlashFractions": [],
+        "retainedNonMathSlashLines": [
+          {
+            "line": 39,
+            "kind": "来源身份或路径"
+          },
+          {
+            "line": 44,
+            "kind": "教学动作并列"
+          },
+          {
+            "line": 48,
+            "kind": "教学动作并列"
+          },
+          {
+            "line": 49,
+            "kind": "交付区块结束标记"
+          }
+        ],
+        "sourceHeaderSlashLinesUnmodified": [
+          5,
+          9
+        ]
+      }
+    },
+    {
+      "file": "资料/教学备课母本/教师专用预留题/M2-2022-Q09.md",
+      "changedLines": [],
+      "beforeSHA256": "f0070f0b7b15be1ea4b4d79dbd6764fe26f7d957a472b847e3d4fd23dce94ab1",
+      "afterSHA256": "f0070f0b7b15be1ea4b4d79dbd6764fe26f7d957a472b847e3d4fd23dce94ab1",
+      "sourceHeaderUnchanged": true,
+      "review": {
+        "status": "已逐文件核查，无需新增横线分式修复",
+        "reviewedChangedLines": 0,
+        "remainingActualSlashFractions": [],
+        "retainedNonMathSlashLines": [
+          {
+            "line": 39,
+            "kind": "来源身份或路径"
+          },
+          {
+            "line": 44,
+            "kind": "教学动作并列"
+          },
+          {
+            "line": 46,
+            "kind": "中文选项或方法并列，不是除法"
+          },
+          {
+            "line": 48,
+            "kind": "教学动作并列"
+          },
+          {
+            "line": 49,
+            "kind": "交付区块结束标记"
+          }
+        ],
+        "sourceHeaderSlashLinesUnmodified": [
+          5,
+          9
+        ]
+      }
+    },
+    {
+      "file": "资料/教学备课母本/教师专用预留题/M2-2022-Q10.md",
+      "changedLines": [],
+      "beforeSHA256": "4cec74f3a2b8008cc9aecfa22ba82597f8bb80131d587780347428be94f83126",
+      "afterSHA256": "4cec74f3a2b8008cc9aecfa22ba82597f8bb80131d587780347428be94f83126",
+      "sourceHeaderUnchanged": true,
+      "review": {
+        "status": "已逐文件核查，无需新增横线分式修复",
+        "reviewedChangedLines": 0,
+        "remainingActualSlashFractions": [],
+        "retainedNonMathSlashLines": [
+          {
+            "line": 41,
+            "kind": "来源身份或路径"
+          },
+          {
+            "line": 46,
+            "kind": "教学动作并列"
+          },
+          {
+            "line": 50,
+            "kind": "教学动作并列"
+          },
+          {
+            "line": 51,
+            "kind": "交付区块结束标记"
+          }
+        ],
+        "sourceHeaderSlashLinesUnmodified": [
+          5,
+          9
+        ]
+      }
+    },
+    {
+      "file": "资料/教学备课母本/教师专用预留题/M2-2022-Q11.md",
+      "changedLines": [
+        {
+          "line": 19,
+          "before": "第一笔及其目的：设L(x)=((1+eˣ)/2)^cot x>0，ln L=ln(1+(eˣ-1)/2)/tan x。",
+          "after": "第一笔及其目的：设$L(x)=\\left(\\frac{1+e^x}{2}\\right)^{\\cot x}>0$，$\\ln  L=\\frac{\\ln(1+\\frac{e^x-1}{2})}{\\tan x}$。"
+        },
+        {
+          "line": 25,
+          "before": "1. 设L(x)=((1+eˣ)/2)^cot x>0，ln L=ln(1+(eˣ-1)/2)/tan x。",
+          "after": "1. 设$L(x)=\\left(\\frac{1+e^x}{2}\\right)^{\\cot x}>0$，$\\ln  L=\\frac{\\ln(1+\\frac{e^x-1}{2})}{\\tan x}$。"
+        },
+        {
+          "line": 27,
+          "before": "2. x→0时(eˣ-1)/2→0，ln(1+u)~u，eˣ-1~x，tan x~x，故ln L→1/2。",
+          "after": "2. x→0时$\\frac{e^x-1}{2}\\to 0$，ln(1+u)~u，eˣ-1~x，tan x~x，故$\\ln  L\\to \\frac{1}{2}$。"
+        },
+        {
+          "line": 29,
+          "before": "3. 指数函数连续，L→exp(1/2)=√e。",
+          "after": "3. 指数函数连续，$L\\to \\exp (\\frac{1}{2})=\\sqrt{e}$。"
+        },
+        {
+          "line": 33,
+          "before": "检查：从左右两侧cot与对数同变号，乘积均趋正1/2。。这些检查应让用户做一次实际动作，不只说小心。",
+          "after": "检查：从左右两侧cot与对数同变号，乘积均趋正$\\frac{1}{2}$。。这些检查应让用户做一次实际动作，不只说小心。"
+        }
+      ],
+      "beforeSHA256": "1c402a83416a8b245e181b07a2408198076ef86624ea8c35f5e7a22ec8287f34",
+      "afterSHA256": "859fc1bfc0460f9346a747954e4cefbb062da81b279c2ca9ff6f5f4eb6bfdb62",
+      "sourceHeaderUnchanged": true,
+      "review": {
+        "status": "已实修并逐条复核",
+        "reviewedChangedLines": 5,
+        "remainingActualSlashFractions": [],
+        "retainedNonMathSlashLines": [
+          {
+            "line": 37,
+            "kind": "来源身份或路径"
+          },
+          {
+            "line": 41,
+            "kind": "来源身份或路径"
+          },
+          {
+            "line": 45,
+            "kind": "教学动作并列"
+          },
+          {
+            "line": 49,
+            "kind": "教学动作并列"
+          },
+          {
+            "line": 50,
+            "kind": "交付区块结束标记"
+          }
+        ],
+        "sourceHeaderSlashLinesUnmodified": [
+          5,
+          9
+        ]
+      }
+    },
+    {
+      "file": "资料/教学备课母本/教师专用预留题/M2-2022-Q12.md",
+      "changedLines": [
+        {
+          "line": 31,
+          "before": "4. $2x+y+(x+3y^{2})y'=0$，代$(1,1)$得$3+4y'(1)=0$，所以$y'(1)=-3/4$。",
+          "after": "4. $2x+y+(x+3y^{2})y'=0$，代$(1,1)$得$3+4y'(1)=0$，所以$y'(1)=-\\frac{3}{4}$。"
+        },
+        {
+          "line": 39,
+          "before": "8. $2-3/2+6\\cdot 9/16+4y''=0$，即$31/8+4y''=0$，故$y''(1)=-31/32$。",
+          "after": "8. $2-\\frac{3}{2}+6\\cdot \\frac{9}{16}+4y''=0$，即$\\frac{31}{8}+4y''=0$，故$y''(1)=-\\frac{31}{32}$。"
+        }
+      ],
+      "beforeSHA256": "c8739761204bb23dce107bc7995de41755d33273211c2711bbaf5ebc9f18e4f3",
+      "afterSHA256": "d314088804d16f2b0e82aa7cb1bc71cd4550b771064fc33e95a9058cd0e2e4ae",
+      "sourceHeaderUnchanged": true,
+      "review": {
+        "status": "已实修并逐条复核",
+        "reviewedChangedLines": 2,
+        "remainingActualSlashFractions": [],
+        "retainedNonMathSlashLines": [
+          {
+            "line": 47,
+            "kind": "来源身份或路径"
+          },
+          {
+            "line": 52,
+            "kind": "教学动作并列"
+          },
+          {
+            "line": 56,
+            "kind": "教学动作并列"
+          },
+          {
+            "line": 57,
+            "kind": "交付区块结束标记"
+          }
+        ],
+        "sourceHeaderSlashLinesUnmodified": [
+          5,
+          9
+        ]
+      }
+    },
+    {
+      "file": "资料/教学备课母本/教师专用预留题/M2-2022-Q13.md",
+      "changedLines": [
+        {
+          "line": 19,
+          "before": "第一笔及其目的：x²-x+1=(x-1/2)²+3/4>0，2x+3=(2x-1)+4。",
+          "after": "第一笔及其目的：$x^{2}-x+1=(x-\\frac{1}{2})^{2}+\\frac{3}{4}>0$，2x+3=(2x-1)+4。"
+        },
+        {
+          "line": 25,
+          "before": "1. x²-x+1=(x-1/2)²+3/4>0，2x+3=(2x-1)+4。",
+          "after": "1. $x^{2}-x+1=(x-\\frac{1}{2})^{2}+\\frac{3}{4}>0$，2x+3=(2x-1)+4。"
+        },
+        {
+          "line": 27,
+          "before": "2. I=[ln(x²-x+1)]₀¹+4∫₀¹ dx/((x-1/2)²+3/4)。第一项为0。",
+          "after": "2. $I=[\\ln (x^{2}-x+1)]_{0}^{1}+4\\int _{0}^{1} \\frac{dx}{(x-\\frac{1}{2})^2+\\frac{3}{4}}$。第一项为0。"
+        },
+        {
+          "line": 29,
+          "before": "3. 原函数为(8/√3)arctan((2x-1)/√3)，两端反正切为±π/6。",
+          "after": "3. 原函数为$(\\frac{8}{\\sqrt{3}})\\arctan (\\frac{2x-1}{\\sqrt{3}})$，两端反正切为$\\pm \\frac{\\pi}{6}$。"
+        },
+        {
+          "line": 31,
+          "before": "4. I=(8/√3)(π/6+π/6)=8π/(3√3)=8√3π/9。",
+          "after": "4. $I=(\\frac{8}{\\sqrt{3}})(\\frac{\\pi}{6}+\\frac{\\pi}{6})=\\frac{8\\pi}{3\\sqrt{3}}=\\frac{8\\sqrt{3}\\pi}{9}$。"
+        },
+        {
+          "line": 35,
+          "before": "检查：求导ln(x²-x+1)+(8/√3)arctan((2x-1)/√3)可还原被积式。。这些检查应让用户做一次实际动作，不只说小心。",
+          "after": "检查：求导$\\ln (x^{2}-x+1)+(\\frac{8}{\\sqrt{3}})\\arctan (\\frac{2x-1}{\\sqrt{3}})$可还原被积式。。这些检查应让用户做一次实际动作，不只说小心。"
+        }
+      ],
+      "beforeSHA256": "1a70a7a699ac21aecf8b9db1f5519cc5ad97c288391cfb7a0a73b234e3f07b5d",
+      "afterSHA256": "0dca539ec309ab1f294619f80d835d2a3d45a879b19b10d3becb2d9ad0ab3094",
+      "sourceHeaderUnchanged": true,
+      "review": {
+        "status": "已实修并逐条复核",
+        "reviewedChangedLines": 6,
+        "remainingActualSlashFractions": [],
+        "retainedNonMathSlashLines": [
+          {
+            "line": 39,
+            "kind": "来源身份或路径"
+          },
+          {
+            "line": 43,
+            "kind": "来源身份或路径"
+          },
+          {
+            "line": 47,
+            "kind": "教学动作并列"
+          },
+          {
+            "line": 51,
+            "kind": "教学动作并列"
+          },
+          {
+            "line": 52,
+            "kind": "交付区块结束标记"
+          }
+        ],
+        "sourceHeaderSlashLinesUnmodified": [
+          5,
+          9
+        ]
+      }
+    },
+    {
+      "file": "资料/教学备课母本/教师专用预留题/M2-2022-Q14.md",
+      "changedLines": [],
+      "beforeSHA256": "c76cdd77237c4451fce4519911fd8f20097aa941564d97df7e72d0dbd7c1c612",
+      "afterSHA256": "c76cdd77237c4451fce4519911fd8f20097aa941564d97df7e72d0dbd7c1c612",
+      "sourceHeaderUnchanged": true,
+      "review": {
+        "status": "已逐文件核查，无需新增横线分式修复",
+        "reviewedChangedLines": 0,
+        "remainingActualSlashFractions": [],
+        "retainedNonMathSlashLines": [
+          {
+            "line": 47,
+            "kind": "来源身份或路径"
+          },
+          {
+            "line": 52,
+            "kind": "教学动作并列"
+          },
+          {
+            "line": 54,
+            "kind": "中文选项或方法并列，不是除法"
+          },
+          {
+            "line": 56,
+            "kind": "教学动作并列"
+          },
+          {
+            "line": 57,
+            "kind": "交付区块结束标记"
+          }
+        ],
+        "sourceHeaderSlashLinesUnmodified": [
+          5,
+          9
+        ]
+      }
+    },
+    {
+      "file": "资料/教学备课母本/教师专用预留题/M2-2022-Q15.md",
+      "changedLines": [
+        {
+          "line": 19,
+          "before": "第一笔及其目的：0≤θ≤π/3时r=sin3θ≥0，只有端点r=0，不需乘花瓣数。",
+          "after": "第一笔及其目的：$0\\le \\theta \\le \\frac{\\pi}{3}$时r=sin3θ≥0，只有端点r=0，不需乘花瓣数。"
+        },
+        {
+          "line": 25,
+          "before": "1. 0≤θ≤π/3时r=sin3θ≥0，只有端点r=0，不需乘花瓣数。",
+          "after": "1. $0\\le \\theta \\le \\frac{\\pi}{3}$时r=sin3θ≥0，只有端点r=0，不需乘花瓣数。"
+        },
+        {
+          "line": 27,
+          "before": "2. S=(1/2)∫₀^(π/3)sin²3θ dθ=(1/4)∫₀^(π/3)(1-cos6θ)dθ。",
+          "after": "2. $S=(\\frac{1}{2})\\int _{0}^{\\frac{\\pi}{3}}\\sin ^{2}3\\theta  d\\theta =(\\frac{1}{4})\\int _{0}^{\\frac{\\pi}{3}}(1-\\cos 6\\theta )d\\theta $。"
+        },
+        {
+          "line": 29,
+          "before": "3. S=[θ/4-sin6θ/24]₀^(π/3)=π/12。",
+          "after": "3. $S=[\\frac{\\theta}{4}-\\frac{\\sin6\\theta}{24}]_{0}^{\\frac{\\pi}{3}}=\\frac{\\pi}{12}$。"
+        },
+        {
+          "line": 33,
+          "before": "检查：一瓣面积≤(1/2)(π/3)=π/6，与结果相容。。这些检查应让用户做一次实际动作，不只说小心。",
+          "after": "检查：一瓣面积$\\le (\\frac{1}{2})(\\frac{\\pi}{3})=\\frac{\\pi}{6}$，与结果相容。。这些检查应让用户做一次实际动作，不只说小心。"
+        }
+      ],
+      "beforeSHA256": "315d82188fa47c971ca1b4b31e12445dcf9d61973ef0404dbe0670e8dc532a7d",
+      "afterSHA256": "c164f82c051adb96f16b939477d0aa834fa604b2a36dd2dff3c1fef6dc7dc947",
+      "sourceHeaderUnchanged": true,
+      "review": {
+        "status": "已实修并逐条复核",
+        "reviewedChangedLines": 5,
+        "remainingActualSlashFractions": [],
+        "retainedNonMathSlashLines": [
+          {
+            "line": 37,
+            "kind": "来源身份或路径"
+          },
+          {
+            "line": 41,
+            "kind": "来源身份或路径"
+          },
+          {
+            "line": 45,
+            "kind": "教学动作并列"
+          },
+          {
+            "line": 47,
+            "kind": "中文选项或方法并列，不是除法"
+          },
+          {
+            "line": 49,
+            "kind": "教学动作并列"
+          },
+          {
+            "line": 50,
+            "kind": "交付区块结束标记"
+          }
+        ],
+        "sourceHeaderSlashLinesUnmodified": [
+          5,
+          9
+        ]
+      }
+    },
+    {
+      "file": "资料/教学备课母本/教师专用预留题/M2-2022-Q16.md",
+      "changedLines": [],
+      "beforeSHA256": "1e9a45abf6d5552697c5b1eeaa00491cef29548e7d7bb321586dfce9b4741a63",
+      "afterSHA256": "1e9a45abf6d5552697c5b1eeaa00491cef29548e7d7bb321586dfce9b4741a63",
+      "sourceHeaderUnchanged": true,
+      "review": {
+        "status": "已逐文件核查，无需新增横线分式修复",
+        "reviewedChangedLines": 0,
+        "remainingActualSlashFractions": [],
+        "retainedNonMathSlashLines": [
+          {
+            "line": 39,
+            "kind": "来源身份或路径"
+          },
+          {
+            "line": 44,
+            "kind": "教学动作并列"
+          },
+          {
+            "line": 48,
+            "kind": "教学动作并列"
+          },
+          {
+            "line": 49,
+            "kind": "交付区块结束标记"
+          }
+        ],
+        "sourceHeaderSlashLinesUnmodified": [
+          5,
+          9
+        ]
+      }
+    },
+    {
+      "file": "资料/教学备课母本/教师专用预留题/M2-2022-Q17.md",
+      "changedLines": [
+        {
+          "line": 19,
+          "before": "第一笔及其目的：设分子N(x)。N(x)/x²→2且x²→0，故N(x)→0；f在1连续给N(x)→-2f(1)，所以f(1)=0。",
+          "after": "第一笔及其目的：设分子N(x)。$\\frac{N(x)}{x^2}\\to 2$且x²→0，故N(x)→0；f在1连续给N(x)→-2f(1)，所以f(1)=0。"
+        },
+        {
+          "line": 35,
+          "before": "6. 原式$=[f(1+h_{1})-f(1)]/h_{1}\\cdot h_{1}/x^{2}-3[f(1+h_{2})-f(1)]/h_{2}\\cdot h_{2}/x^{2}$。两段首因子都趋$f'(1)$，不是$f'(0)$。",
+          "after": "6. 原式$=\\frac{f(1+h_1)-f(1)}{h_1}\\cdot \\frac{h_1}{x^2}-3\\frac{f(1+h_2)-f(1)}{h_2}\\cdot \\frac{h_2}{x^2}$。两段首因子都趋$f'(1)$，不是$f'(0)$。"
+        },
+        {
+          "line": 39,
+          "before": "8. $h_{1}/x^{2}\\to 1$，$h_{2}/x^{2}=(\\sin x/x)^{2}\\to 1$，于是原极限$-2f'(1)=2$，得$-1$。",
+          "after": "8. $\\frac{h_1}{x^2}\\to 1$，$\\frac{h_2}{x^2}=\\left(\\frac{\\sin x}{x}\\right)^2\\to 1$，于是原极限$-2f'(1)=2$，得$-1$。"
+        }
+      ],
+      "beforeSHA256": "3f1dc159ece16574cb9d3453e23db9149d9a02c3db77fcf028b211ca5f9870e6",
+      "afterSHA256": "9d122226d6d80e4dfb1bc8e87d3ba55733275e55b2013b50ce46d59e57890ed3",
+      "sourceHeaderUnchanged": true,
+      "review": {
+        "status": "已实修并逐条复核",
+        "reviewedChangedLines": 3,
+        "remainingActualSlashFractions": [],
+        "retainedNonMathSlashLines": [
+          {
+            "line": 51,
+            "kind": "来源身份或路径"
+          },
+          {
+            "line": 56,
+            "kind": "教学动作并列"
+          },
+          {
+            "line": 60,
+            "kind": "教学动作并列"
+          },
+          {
+            "line": 61,
+            "kind": "交付区块结束标记"
+          }
+        ],
+        "sourceHeaderSlashLinesUnmodified": [
+          5,
+          9
+        ]
+      }
+    },
+    {
+      "file": "资料/教学备课母本/教师专用预留题/M2-2022-Q18.md",
+      "changedLines": [
+        {
+          "line": 19,
+          "before": "第一笔及其目的：x>0，方程除2x得y′-(2/x)y=(ln x-1/2)/x，积分因子x⁻²。",
+          "after": "第一笔及其目的：x>0，方程除2x得$y'-(\\frac{2}{x})y=\\frac{\\ln x-\\frac{1}{2}}{x}$，积分因子x⁻²。"
+        },
+        {
+          "line": 25,
+          "before": "1. x>0，方程除2x得y′-(2/x)y=(ln x-1/2)/x，积分因子x⁻²。",
+          "after": "1. x>0，方程除2x得$y'-(\\frac{2}{x})y=\\frac{\\ln x-\\frac{1}{2}}{x}$，积分因子x⁻²。"
+        },
+        {
+          "line": 27,
+          "before": "2. (y/x²)′=(ln x-1/2)/x³=[-ln x/(2x²)]′，故y=Cx²-(1/2)ln x。",
+          "after": "2. $(\\frac{y}{x^2})'=\\frac{\\ln x-\\frac{1}{2}}{x^3}=[-\\frac{\\ln x}{2x^2}]'$，故$y=Cx^{2}-(\\frac{1}{2})\\ln  x$。"
+        },
+        {
+          "line": 29,
+          "before": "3. 初值y(1)=1/4给C=1/4，故y=x²/4-(ln x)/2，y′=(x-1/x)/2。",
+          "after": "3. 初值$y(1)=\\frac{1}{4}$给$C=\\frac{1}{4}$，故$y=\\frac{x^2}{4}-\\frac{\\ln x}{2}$，$y'=\\frac{x-\\frac{1}{x}}{2}$。"
+        },
+        {
+          "line": 31,
+          "before": "4. L=∫₁ᵉ√(1+(y′)²)dx=∫₁ᵉ√((x+1/x)²/4)dx。因x>0，平方根=(x+1/x)/2。",
+          "after": "4. $L=\\int _{1}^{e}\\sqrt{1+(y')^2}dx=\\int _{1}^{e}\\sqrt{\\frac{(x+\\frac{1}{x})^2}{4}}dx$。因x>0，平方根$=\\frac{x+\\frac{1}{x}}{2}$。"
+        },
+        {
+          "line": 33,
+          "before": "5. L=[x²/4+(ln x)/2]₁ᵉ=(e²+1)/4。",
+          "after": "5. $L=[\\frac{x^2}{4}+\\frac{\\ln x}{2}]_{1}^{e}=\\frac{e^2+1}{4}$。"
+        },
+        {
+          "line": 37,
+          "before": "检查：代回2xy′-4y=2ln x-1且y(1)=1/4；弧长大于横向跨度e-1。。这些检查应让用户做一次实际动作，不只说小心。",
+          "after": "检查：代回2xy′-4y=2ln x-1且$y(1)=\\frac{1}{4}$；弧长大于横向跨度e-1。。这些检查应让用户做一次实际动作，不只说小心。"
+        }
+      ],
+      "beforeSHA256": "a6c215779f63b3922f35fc7c94c082ca820f66c38748be602ceb9e7ea2dcd0f9",
+      "afterSHA256": "377a5da17dd7936f5a594130d224d7e637ae66ec10d5a1ba64c2b6efdf842754",
+      "sourceHeaderUnchanged": true,
+      "review": {
+        "status": "已实修并逐条复核",
+        "reviewedChangedLines": 7,
+        "remainingActualSlashFractions": [],
+        "retainedNonMathSlashLines": [
+          {
+            "line": 41,
+            "kind": "来源身份或路径"
+          },
+          {
+            "line": 45,
+            "kind": "来源身份或路径"
+          },
+          {
+            "line": 49,
+            "kind": "教学动作并列"
+          },
+          {
+            "line": 53,
+            "kind": "教学动作并列"
+          },
+          {
+            "line": 54,
+            "kind": "交付区块结束标记"
+          }
+        ],
+        "sourceHeaderSlashLinesUnmodified": [
+          5,
+          9
+        ]
+      }
+    },
+    {
+      "file": "资料/教学备课母本/教师专用预留题/M2-2022-Q19.md",
+      "changedLines": [
+        {
+          "line": 27,
+          "before": "2. 极坐标中D₁：0≤θ≤π/2,0≤r≤2；D₂：π/2≤θ≤π,0≤r≤2/(sinθ-cosθ)。D₂分母在区间内为正。",
+          "after": "2. 极坐标中D₁：$0\\le \\theta \\le \\frac{\\pi}{2},0\\le r\\le 2$；D₂：$\\frac{\\pi}{2}\\le \\theta \\le \\pi ,0\\le r\\le \\frac{2}{\\sin\\theta-\\cos\\theta}$。D₂分母在区间内为正。"
+        },
+        {
+          "line": 31,
+          "before": "4. I₁=2∫₀^(π/2)(1-sin2θ)dθ=π-2。",
+          "after": "4. $I_{1}=2\\int _{0}^{\\frac{\\pi}{2}}(1-\\sin 2\\theta )d\\theta =\\pi -2$。"
+        },
+        {
+          "line": 33,
+          "before": "5. I₂=2∫_(π/2)^π (cosθ-sinθ)²/(sinθ-cosθ)²dθ=2(π/2)=π。",
+          "after": "5. $I_{2}=2\\int _{\\frac{\\pi}{2}}^\\pi  \\frac{(\\cos\\theta-\\sin\\theta)^2}{(\\sin\\theta-\\cos\\theta)^2}d\\theta =2(\\frac{\\pi}{2})=\\pi $。"
+        },
+        {
+          "line": 39,
+          "before": "检查：D₁关于x=y对称，D₂关于y=-x对称，(x-y)²/(x²+y²)处处0到2，结果正且小于2面积(D)=2(π+2)。。这些检查应让用户做一次实际动作，不只说小心。",
+          "after": "检查：D₁关于x=y对称，D₂关于y=-x对称，$\\frac{(x-y)^2}{x^2+y^2}$处处0到2，结果正且小于2面积(D)=2(π+2)。。这些检查应让用户做一次实际动作，不只说小心。"
+        }
+      ],
+      "beforeSHA256": "bd75c7ebd5e7a5f880962164f4db32274d23367ab24d9d50e5a048f8ef9fd2e6",
+      "afterSHA256": "b02c7d2f320922d584b8acdd72f8c7c73c380d168dee7c1939556b85b72348fe",
+      "sourceHeaderUnchanged": true,
+      "review": {
+        "status": "已实修并逐条复核",
+        "reviewedChangedLines": 4,
+        "remainingActualSlashFractions": [],
+        "retainedNonMathSlashLines": [
+          {
+            "line": 43,
+            "kind": "来源身份或路径"
+          },
+          {
+            "line": 48,
+            "kind": "教学动作并列"
+          },
+          {
+            "line": 50,
+            "kind": "中文选项或方法并列，不是除法"
+          },
+          {
+            "line": 52,
+            "kind": "教学动作并列"
+          },
+          {
+            "line": 53,
+            "kind": "交付区块结束标记"
+          }
+        ],
+        "sourceHeaderSlashLinesUnmodified": [
+          5,
+          9
+        ]
+      }
+    },
+    {
+      "file": "资料/教学备课母本/教师专用预留题/M2-2022-Q20.md",
+      "changedLines": [],
+      "beforeSHA256": "e2e2ef8bfb7cea731ee67a0ea89eeaea61960119bfe6b5957164519c7d39f184",
+      "afterSHA256": "e2e2ef8bfb7cea731ee67a0ea89eeaea61960119bfe6b5957164519c7d39f184",
+      "sourceHeaderUnchanged": true,
+      "review": {
+        "status": "已逐文件核查，无需新增横线分式修复",
+        "reviewedChangedLines": 0,
+        "remainingActualSlashFractions": [],
+        "retainedNonMathSlashLines": [
+          {
+            "line": 37,
+            "kind": "来源身份或路径"
+          },
+          {
+            "line": 69,
+            "kind": "来源身份或路径"
+          },
+          {
+            "line": 74,
+            "kind": "教学动作并列"
+          },
+          {
+            "line": 78,
+            "kind": "教学动作并列"
+          },
+          {
+            "line": 80,
+            "kind": "中文选项或方法并列，不是除法"
+          },
+          {
+            "line": 82,
+            "kind": "教学动作并列"
+          },
+          {
+            "line": 83,
+            "kind": "交付区块结束标记"
+          }
+        ],
+        "sourceHeaderSlashLinesUnmodified": [
+          5,
+          9
+        ]
+      }
+    },
+    {
+      "file": "资料/教学备课母本/教师专用预留题/M2-2022-Q21.md",
+      "changedLines": [],
+      "beforeSHA256": "fb4fbd1292f420dac6b92477befe19ecad665d6cfd711019b05f82dda7b436b2",
+      "afterSHA256": "fb4fbd1292f420dac6b92477befe19ecad665d6cfd711019b05f82dda7b436b2",
+      "sourceHeaderUnchanged": true,
+      "review": {
+        "status": "已逐文件核查，无需新增横线分式修复",
+        "reviewedChangedLines": 0,
+        "remainingActualSlashFractions": [],
+        "retainedNonMathSlashLines": [],
+        "sourceHeaderSlashLinesUnmodified": [
+          5,
+          9
+        ]
+      }
+    },
+    {
+      "file": "资料/教学备课母本/教师专用预留题/M2-2022-Q22.md",
+      "changedLines": [
+        {
+          "line": 29,
+          "before": "3. 取λ=2的单位向量q₁=(1,0,-1)ᵀ/√2；λ=4的两正交单位向量q₂=(0,1,0)ᵀ，q₃=(1,0,1)ᵀ/√2。",
+          "after": "3. 取λ=2的单位向量$q_{1}=\\frac{1}{\\sqrt{2}}(1,0,-1)^{\\mathsf T}$；λ=4的两正交单位向量q₂=(0,1,0)ᵀ，$q_{3}=\\frac{1}{\\sqrt{2}}(1,0,1)^{\\mathsf T}$。"
+        },
+        {
+          "line": 31,
+          "before": "4. Q=(q₁,q₂,q₃)=[[1/√2,0,1/√2],[0,1,0],[-1/√2,0,1/√2]]，QᵀQ=I，QᵀAQ=diag(2,4,4)。",
+          "after": "4. $Q=(q_{1},q_{2},q_{3})=[[\\frac{1}{\\sqrt{2}},0,\\frac{1}{\\sqrt{2}}],[0,1,0],[-\\frac{1}{\\sqrt{2}},0,\\frac{1}{\\sqrt{2}}]]$，QᵀQ=I，QᵀAQ=diag(2,4,4)。"
+        },
+        {
+          "line": 57,
+          "before": "2. f/(xᵀx)=(2y₁²+4y₂²+4y₃²)/(y₁²+y₂²+y₃²)=2+2(y₂²+y₃²)/(y₁²+y₂²+y₃²)≥2。",
+          "after": "2. $\\frac{f}{x^{\\mathsf T}x}=\\frac{2y_1^2+4y_2^2+4y_3^2}{y_1^2+y_2^2+y_3^2}=2+\\frac{2(y_2^2+y_3^2)}{y_1^2+y_2^2+y_3^2}\\ge 2$。"
+        }
+      ],
+      "beforeSHA256": "cd699a8a850b272af4ae925a9c9233dbcaf20a12a5983bc401c8bf0ab613c0ba",
+      "afterSHA256": "2aa10a41ed5ec1b15b8a86139e3b249eae17c60c604c47f616ef66e8a5520aee",
+      "sourceHeaderUnchanged": true,
+      "review": {
+        "status": "已实修并逐条复核",
+        "reviewedChangedLines": 3,
+        "remainingActualSlashFractions": [],
+        "retainedNonMathSlashLines": [
+          {
+            "line": 41,
+            "kind": "来源身份或路径"
+          },
+          {
+            "line": 67,
+            "kind": "来源身份或路径"
+          },
+          {
+            "line": 72,
+            "kind": "教学动作并列"
+          },
+          {
+            "line": 76,
+            "kind": "教学动作并列"
+          },
+          {
+            "line": 80,
+            "kind": "教学动作并列"
+          },
+          {
+            "line": 81,
+            "kind": "交付区块结束标记"
+          }
+        ],
+        "sourceHeaderSlashLinesUnmodified": [
+          5,
+          9
+        ]
+      }
+    },
+    {
+      "file": "资料/教学备课母本/教师专用预留题/M2-2023-Q02.md",
+      "changedLines": [
+        {
+          "line": 19,
+          "before": "第一笔及其目的：A、B、C的左支ln(√(1+x²)−x)导数为−1/√(1+x²)，均不符。",
+          "after": "第一笔及其目的：A、B、C的左支ln(√(1+x²)−x)导数为$-\\frac{1}{\\sqrt{1+x^2}}$，均不符。"
+        },
+        {
+          "line": 25,
+          "before": "1. A、B、C的左支ln(√(1+x²)−x)导数为−1/√(1+x²)，均不符。",
+          "after": "1. A、B、C的左支ln(√(1+x²)−x)导数为$-\\frac{1}{\\sqrt{1+x^2}}$，均不符。"
+        },
+        {
+          "line": 27,
+          "before": "2. D左支导数为1/√(1+x²)；右支导数为sin x+(x+1)cos x−sin x=(x+1)cos x。",
+          "after": "2. D左支导数为$\\frac{1}{\\sqrt{1+x^2}}$；右支导数为sin x+(x+1)cos x−sin x=(x+1)cos x。"
+        }
+      ],
+      "beforeSHA256": "6dd854b471f425e06cc6eef493085d4406550c9773db8bc7d18ef0636182b2b7",
+      "afterSHA256": "de397697cb7ac54dcdff85173879abae23c33ebd818eb83b87a9b6936637008d",
+      "sourceHeaderUnchanged": true,
+      "review": {
+        "status": "已实修并逐条复核",
+        "reviewedChangedLines": 3,
+        "remainingActualSlashFractions": [],
+        "retainedNonMathSlashLines": [
+          {
+            "line": 37,
+            "kind": "来源身份或路径"
+          },
+          {
+            "line": 41,
+            "kind": "来源身份或路径"
+          },
+          {
+            "line": 45,
+            "kind": "教学动作并列"
+          },
+          {
+            "line": 49,
+            "kind": "教学动作并列"
+          },
+          {
+            "line": 50,
+            "kind": "交付区块结束标记"
+          }
+        ],
+        "sourceHeaderSlashLinesUnmodified": [
+          5,
+          9
+        ]
+      }
+    },
+    {
+      "file": "资料/教学备课母本/教师专用预留题/M2-2025-Q04.md",
+      "changedLines": [
+        {
+          "line": 17,
+          "before": "选择理由：把每个小o命题变成比值趋零，再使用已知f/g→0。",
+          "after": "选择理由：把每个小o命题变成比值趋零，再使用已知$\\frac{f}{g}\\to 0$。"
+        },
+        {
+          "line": 19,
+          "before": "第一笔及其目的：写(f+g)/g=f/g+1以排除第一条",
+          "after": "第一笔及其目的：写$\\frac{f+g}{g}=\\frac{f}{g}+1$以排除第一条"
+        },
+        {
+          "line": 25,
+          "before": "1. 写(f+g)/g=f/g+1以排除第一条",
+          "after": "1. 写$\\frac{f+g}{g}=\\frac{f}{g}+1$以排除第一条"
+        },
+        {
+          "line": 27,
+          "before": "2. 写fg/f²=g/f检查第二条，不能由原条件推出趋零",
+          "after": "2. 写$\\frac{fg}{f^2}=\\frac{g}{f}$检查第二条，不能由原条件推出趋零"
+        },
+        {
+          "line": 29,
+          "before": "3. 利用e^g-1与g等价，得f/(e^g-1)=(f/g)·g/(e^g-1)→0",
+          "after": "3. 利用e^g-1与g等价，得$\\frac{f}{e^g-1}=(\\frac{f}{g})\\cdot \\frac{g}{e^g-1}\\to 0$"
+        },
+        {
+          "line": 31,
+          "before": "4. 用f=g^{3/2}且g>0趋零等反例检验不能随意提高到g²",
+          "after": "4. 用$f=g^{\\frac{3}{2}}$且g>0趋零等反例检验不能随意提高到g²"
+        }
+      ],
+      "beforeSHA256": "18c5aca7e75cf9b0652eae0ea5634329f486fc42a60cb442231395f16b5e89a5",
+      "afterSHA256": "e1fcd16083d831da1c70db0d1e3347963455cf4e9e587424e95af6924efb6941",
+      "sourceHeaderUnchanged": true,
+      "review": {
+        "status": "已实修并逐条复核",
+        "reviewedChangedLines": 6,
+        "remainingActualSlashFractions": [],
+        "retainedNonMathSlashLines": [
+          {
+            "line": 39,
+            "kind": "来源身份或路径"
+          },
+          {
+            "line": 43,
+            "kind": "来源身份或路径"
+          },
+          {
+            "line": 47,
+            "kind": "教学动作并列"
+          },
+          {
+            "line": 49,
+            "kind": "中文选项或方法并列，不是除法"
+          },
+          {
+            "line": 51,
+            "kind": "教学动作并列"
+          },
+          {
+            "line": 52,
+            "kind": "交付区块结束标记"
+          }
+        ],
+        "sourceHeaderSlashLinesUnmodified": [
+          5,
+          9
+        ]
+      }
+    },
+    {
+      "file": "资料/教学备课母本/教师专用预留题/M2-2026-Q01.md",
+      "changedLines": [
+        {
+          "line": 19,
+          "before": "第一笔及其目的：写arcsin x=x+O(x³)、∛(1+x²)-1=x²/3+O(x⁴)",
+          "after": "第一笔及其目的：写arcsin x=x+O(x³)、$\\sqrt[3]{1+x^{2}}-1=\\frac{x^2}{3}+O(x^{4})$"
+        },
+        {
+          "line": 25,
+          "before": "1. 写arcsin x=x+O(x³)、∛(1+x²)-1=x²/3+O(x⁴)",
+          "after": "1. 写arcsin x=x+O(x³)、$\\sqrt[3]{1+x^{2}}-1=\\frac{x^2}{3}+O(x^{4})$"
+        },
+        {
+          "line": 27,
+          "before": "2. 一次项系数b+1须为0，二次系数a须等于1/3",
+          "after": "2. 一次项系数b+1须为0，二次系数a须等于$\\frac{1}{3}$"
+        },
+        {
+          "line": 29,
+          "before": "3. 回查比值趋1，得a=1/3、b=-1并核选项",
+          "after": "3. 回查比值趋1，得$a=\\frac{1}{3}$、b=-1并核选项"
+        }
+      ],
+      "beforeSHA256": "f0b5e15d8a504e87f61cf1b936aff46ec070f0eb79bb3d8988ca806422d3a018",
+      "afterSHA256": "8adc749f612bacbbc8dd290bc792e931df8662be669f20a4a4a7955557f30311",
+      "sourceHeaderUnchanged": true,
+      "review": {
+        "status": "已实修并逐条复核",
+        "reviewedChangedLines": 4,
+        "remainingActualSlashFractions": [],
+        "retainedNonMathSlashLines": [
+          {
+            "line": 37,
+            "kind": "来源身份或路径"
+          },
+          {
+            "line": 41,
+            "kind": "来源身份或路径"
+          },
+          {
+            "line": 45,
+            "kind": "教学动作并列"
+          },
+          {
+            "line": 47,
+            "kind": "中文选项或方法并列，不是除法"
+          },
+          {
+            "line": 49,
+            "kind": "教学动作并列"
+          },
+          {
+            "line": 50,
+            "kind": "交付区块结束标记"
+          }
+        ],
+        "sourceHeaderSlashLinesUnmodified": [
+          5,
+          9
+        ]
+      }
+    },
+    {
+      "file": "资料/教学备课母本/教师专用预留题/M2-2026-Q02.md",
+      "changedLines": [
+        {
+          "line": 39,
+          "before": "8. $\\lambda =2\\mu$，代第一式$5\\mu =1$，所以$\\mu =1/5$、$\\lambda =2/5$，$B$。代回两系数分别$1$与$0$，其他组选项不同时满足。",
+          "after": "8. $\\lambda =2\\mu$，代第一式$5\\mu =1$，所以$\\mu =\\frac{1}{5}$、$\\lambda =\\frac{2}{5}$，$B$。代回两系数分别$1$与$0$，其他组选项不同时满足。"
+        }
+      ],
+      "beforeSHA256": "4df61e6c93d76b589e78f2d583e74e47986033c788e6213c00d0d8245c7764fb",
+      "afterSHA256": "3f262621849eaf9cf884d37cdf58545c137f82c40e0b5b0dfe88b40f6cb70023",
+      "sourceHeaderUnchanged": true,
+      "review": {
+        "status": "已实修并逐条复核",
+        "reviewedChangedLines": 1,
+        "remainingActualSlashFractions": [],
+        "retainedNonMathSlashLines": [
+          {
+            "line": 47,
+            "kind": "来源身份或路径"
+          },
+          {
+            "line": 52,
+            "kind": "教学动作并列"
+          },
+          {
+            "line": 54,
+            "kind": "中文选项或方法并列，不是除法"
+          },
+          {
+            "line": 56,
+            "kind": "教学动作并列"
+          },
+          {
+            "line": 57,
+            "kind": "交付区块结束标记"
+          }
+        ],
+        "sourceHeaderSlashLinesUnmodified": [
+          5,
+          9
+        ]
+      }
+    },
+    {
+      "file": "资料/教学备课母本/教师专用预留题/M2-2026-Q03.md",
+      "changedLines": [],
+      "beforeSHA256": "3488963f4282f3a0dd1bd7b5e3ef15b9e6cc9d89d59588eb96eb695db78356b4",
+      "afterSHA256": "3488963f4282f3a0dd1bd7b5e3ef15b9e6cc9d89d59588eb96eb695db78356b4",
+      "sourceHeaderUnchanged": true,
+      "review": {
+        "status": "已逐文件核查，无需新增横线分式修复",
+        "reviewedChangedLines": 0,
+        "remainingActualSlashFractions": [],
+        "retainedNonMathSlashLines": [],
+        "sourceHeaderSlashLinesUnmodified": [
+          5,
+          9
+        ]
+      }
+    },
+    {
+      "file": "资料/教学备课母本/教师专用预留题/M2-2026-Q04.md",
+      "changedLines": [
+        {
+          "line": 28,
+          "before": "2. 竖直投影系数是竖直距离除以总距离，即 \\(\\frac1{\\sqrt{1+x^2}}\\)。故 \\(dF_y=\\frac{Gm\\,dx}{(1+x^2)^{3/2}}\\)。",
+          "after": "2. 竖直投影系数是竖直距离除以总距离，即 \\(\\frac1{\\sqrt{1+x^2}}\\)。故 \\(dF_y=\\frac{Gm\\,dx}{(1+x^2)^{\\frac{3}{2}}}\\)。"
+        },
+        {
+          "line": 30,
+          "before": "3. 对称小段的水平分量相消，竖直分量相加，\\(F=\\int_{-1}^1\\frac{Gm}{(1+x^2)^{3/2}}\\,dx=\\int_0^1\\frac{2Gm}{(1+x^2)^{3/2}}\\,dx\\)，选D。",
+          "after": "3. 对称小段的水平分量相消，竖直分量相加，\\(F=\\int_{-1}^1\\frac{Gm}{(1+x^2)^{\\frac{3}{2}}}\\,dx=\\int_0^1\\frac{2Gm}{(1+x^2)^{\\frac{3}{2}}}\\,dx\\)，选D。"
+        }
+      ],
+      "beforeSHA256": "3bceb7aa8dc6d1b4ddf3fe127e6ec978c16bca3f22d81e722eed84fa829678d7",
+      "afterSHA256": "0165218923f16900623178cdaeb97b0b1cfa85d57de79ec5a08fb638f99ca8a6",
+      "sourceHeaderUnchanged": true,
+      "review": {
+        "status": "已实修并逐条复核",
+        "reviewedChangedLines": 2,
+        "remainingActualSlashFractions": [],
+        "retainedNonMathSlashLines": [],
+        "sourceHeaderSlashLinesUnmodified": [
+          5,
+          7,
+          9
+        ]
+      }
+    },
+    {
+      "file": "资料/教学备课母本/教师专用预留题/M2-2026-Q05.md",
+      "changedLines": [],
+      "beforeSHA256": "24ee9db75c3268eb119c0ec9e0403fa12debc6e8a80ddac63bd887c0f5f4ef70",
+      "afterSHA256": "24ee9db75c3268eb119c0ec9e0403fa12debc6e8a80ddac63bd887c0f5f4ef70",
+      "sourceHeaderUnchanged": true,
+      "review": {
+        "status": "已逐文件核查，无需新增横线分式修复",
+        "reviewedChangedLines": 0,
+        "remainingActualSlashFractions": [],
+        "retainedNonMathSlashLines": [],
+        "sourceHeaderSlashLinesUnmodified": [
+          5,
+          9
+        ]
+      }
+    },
+    {
+      "file": "资料/教学备课母本/教师专用预留题/M2-2026-Q06.md",
+      "changedLines": [
+        {
+          "line": 27,
+          "before": "2. 由变上限链式求导得f′(x)=3x²e^{x³}/(1+x⁶)，所以f′(1)=3e/2",
+          "after": "2. 由变上限链式求导得$f'(x)=\\frac{3x^2e^{x^3}}{1+x^6}$，所以$f'(1)=\\frac{3e}{2}$"
+        },
+        {
+          "line": 29,
+          "before": "3. 用g′(0)=1/f′(1)=2/(3e)，核点值与导数成对的选项",
+          "after": "3. 用$g'(0)=\\frac{1}{f'(1)}=\\frac{2}{3e}$，核点值与导数成对的选项"
+        }
+      ],
+      "beforeSHA256": "3ff99b8b77dd5686d3f51143870eb214f867d1e80f099a6f17f9083f8fbe21c3",
+      "afterSHA256": "096f6dc0129a04c73cf1c062c110b37ec45bbe22713a6df18279b2a9d70651c5",
+      "sourceHeaderUnchanged": true,
+      "review": {
+        "status": "已实修并逐条复核",
+        "reviewedChangedLines": 2,
+        "remainingActualSlashFractions": [],
+        "retainedNonMathSlashLines": [
+          {
+            "line": 37,
+            "kind": "来源身份或路径"
+          },
+          {
+            "line": 42,
+            "kind": "教学动作并列"
+          },
+          {
+            "line": 46,
+            "kind": "教学动作并列"
+          },
+          {
+            "line": 47,
+            "kind": "交付区块结束标记"
+          }
+        ],
+        "sourceHeaderSlashLinesUnmodified": [
+          5,
+          9
+        ]
+      }
+    },
+    {
+      "file": "资料/教学备课母本/教师专用预留题/M2-2026-Q07.md",
+      "changedLines": [],
+      "beforeSHA256": "7ebc07604989403165fedf9d4ad299d378219494eee7f5a61f958ee74b9be6e3",
+      "afterSHA256": "7ebc07604989403165fedf9d4ad299d378219494eee7f5a61f958ee74b9be6e3",
+      "sourceHeaderUnchanged": true,
+      "review": {
+        "status": "已逐文件核查，无需新增横线分式修复",
+        "reviewedChangedLines": 0,
+        "remainingActualSlashFractions": [],
+        "retainedNonMathSlashLines": [],
+        "sourceHeaderSlashLinesUnmodified": [
+          5,
+          9
+        ]
+      }
+    },
+    {
+      "file": "资料/教学备课母本/教师专用预留题/M2-2026-Q08.md",
+      "changedLines": [],
+      "beforeSHA256": "2d05510badb3d94457f724aeb3862f1f179b892a1bd9df99015418541f56d6f4",
+      "afterSHA256": "2d05510badb3d94457f724aeb3862f1f179b892a1bd9df99015418541f56d6f4",
+      "sourceHeaderUnchanged": true,
+      "review": {
+        "status": "已逐文件核查，无需新增横线分式修复",
+        "reviewedChangedLines": 0,
+        "remainingActualSlashFractions": [],
+        "retainedNonMathSlashLines": [],
+        "sourceHeaderSlashLinesUnmodified": [
+          5,
+          9
+        ]
+      }
+    },
+    {
+      "file": "资料/教学备课母本/教师专用预留题/M2-2026-Q09.md",
+      "changedLines": [],
+      "beforeSHA256": "50dcd4b2522accc42a6f8d01499b22b03ca30e07f7b1ec5636e6d9ed79e0382f",
+      "afterSHA256": "50dcd4b2522accc42a6f8d01499b22b03ca30e07f7b1ec5636e6d9ed79e0382f",
+      "sourceHeaderUnchanged": true,
+      "review": {
+        "status": "已逐文件核查，无需新增横线分式修复",
+        "reviewedChangedLines": 0,
+        "remainingActualSlashFractions": [],
+        "retainedNonMathSlashLines": [
+          {
+            "line": 37,
+            "kind": "来源身份或路径"
+          },
+          {
+            "line": 42,
+            "kind": "教学动作并列"
+          },
+          {
+            "line": 46,
+            "kind": "教学动作并列"
+          },
+          {
+            "line": 47,
+            "kind": "交付区块结束标记"
+          }
+        ],
+        "sourceHeaderSlashLinesUnmodified": [
+          5,
+          9
+        ]
+      }
+    },
+    {
+      "file": "资料/教学备课母本/教师专用预留题/M2-2026-Q10.md",
+      "changedLines": [],
+      "beforeSHA256": "171a7185bb13b89c0455c2f33e9cf7ffd13905cec0dbc6c3ffc35265ac55618a",
+      "afterSHA256": "171a7185bb13b89c0455c2f33e9cf7ffd13905cec0dbc6c3ffc35265ac55618a",
+      "sourceHeaderUnchanged": true,
+      "review": {
+        "status": "已逐文件核查，无需新增横线分式修复",
+        "reviewedChangedLines": 0,
+        "remainingActualSlashFractions": [],
+        "retainedNonMathSlashLines": [
+          {
+            "line": 39,
+            "kind": "来源身份或路径"
+          },
+          {
+            "line": 44,
+            "kind": "教学动作并列"
+          },
+          {
+            "line": 46,
+            "kind": "中文选项或方法并列，不是除法"
+          },
+          {
+            "line": 48,
+            "kind": "教学动作并列"
+          },
+          {
+            "line": 49,
+            "kind": "交付区块结束标记"
+          }
+        ],
+        "sourceHeaderSlashLinesUnmodified": [
+          5,
+          9
+        ]
+      }
+    },
+    {
+      "file": "资料/教学备课母本/教师专用预留题/M2-2026-Q11.md",
+      "changedLines": [
+        {
+          "line": 27,
+          "before": "2. 在无穷处arctan x→π/2、x+1∼x，等价(π/2)x^{-p-1}，需p>0",
+          "after": "2. 在无穷处$\\arctan  x\\to \\frac{\\pi}{2}$、x+1∼x，等价$(\\frac{\\pi}{2})x^{-p-1}$，需p>0"
+        }
+      ],
+      "beforeSHA256": "bcb5ef468696a6061787aae617961a7d2fcda3b679d437ea7e4eec4db149b991",
+      "afterSHA256": "2a48db44c6f020e54b7b124d291b6722a1ed5538d17974d5dc1401907db8bb51",
+      "sourceHeaderUnchanged": true,
+      "review": {
+        "status": "已实修并逐条复核",
+        "reviewedChangedLines": 1,
+        "remainingActualSlashFractions": [],
+        "retainedNonMathSlashLines": [
+          {
+            "line": 37,
+            "kind": "来源身份或路径"
+          },
+          {
+            "line": 41,
+            "kind": "来源身份或路径"
+          },
+          {
+            "line": 45,
+            "kind": "教学动作并列"
+          },
+          {
+            "line": 47,
+            "kind": "中文选项或方法并列，不是除法"
+          },
+          {
+            "line": 49,
+            "kind": "教学动作并列"
+          },
+          {
+            "line": 50,
+            "kind": "交付区块结束标记"
+          }
+        ],
+        "sourceHeaderSlashLinesUnmodified": [
+          5,
+          9
+        ]
+      }
+    },
+    {
+      "file": "资料/教学备课母本/教师专用预留题/M2-2026-Q12.md",
+      "changedLines": [
+        {
+          "line": 15,
+          "before": "所求：求1/x-ln(1+x)/(x sin x)在0处的极限。",
+          "after": "所求：求$\\frac{1}{x}-\\frac{\\ln(1+x)}{x\\sin x}$在0处的极限。"
+        },
+        {
+          "line": 19,
+          "before": "第一笔及其目的：通分为[sin x-ln(1+x)]/(x sin x)",
+          "after": "第一笔及其目的：通分为$\\frac{\\sin x-\\ln(1+x)}{x\\sin x}$"
+        },
+        {
+          "line": 25,
+          "before": "1. 通分为[sin x-ln(1+x)]/(x sin x)",
+          "after": "1. 通分为$\\frac{\\sin x-\\ln(1+x)}{x\\sin x}$"
+        },
+        {
+          "line": 27,
+          "before": "2. 展开sin x=x+O(x³)、ln(1+x)=x-x²/2+O(x³)，故分子=x²/2+O(x³)",
+          "after": "2. 展开sin x=x+O(x³)、$\\ln (1+x)=x-\\frac{x^2}{2}+O(x^{3})$，故分子$=\\frac{x^2}{2}+O(x^{3})$"
+        },
+        {
+          "line": 29,
+          "before": "3. 分母∼x²，得极限1/2；核不能分别对发散两项取极限",
+          "after": "3. 分母∼x²，得极限$\\frac{1}{2}$；核不能分别对发散两项取极限"
+        },
+        {
+          "line": 31,
+          "before": "本题不可省的依据与输出：保留上列推导中的原条件、等式成立条件及各分支；所求为“求1/x-ln(1+x)/(x sin x)在0处的极限。”，不能交其他对象或只算中间量。",
+          "after": "本题不可省的依据与输出：保留上列推导中的原条件、等式成立条件及各分支；所求为“求$\\frac{1}{x}-\\frac{\\ln(1+x)}{x\\sin x}$在0处的极限。”，不能交其他对象或只算中间量。"
+        }
+      ],
+      "beforeSHA256": "2699181a63f19edf88f4aea06ad7fe48d8573c1804e5b2968915415d021b8ae8",
+      "afterSHA256": "1d840700c84b142d28bc138abe046c141afcaa23e588c25b9ea700ea616c5f46",
+      "sourceHeaderUnchanged": true,
+      "review": {
+        "status": "已实修并逐条复核",
+        "reviewedChangedLines": 6,
+        "remainingActualSlashFractions": [],
+        "retainedNonMathSlashLines": [
+          {
+            "line": 37,
+            "kind": "来源身份或路径"
+          },
+          {
+            "line": 41,
+            "kind": "来源身份或路径"
+          },
+          {
+            "line": 45,
+            "kind": "教学动作并列"
+          },
+          {
+            "line": 49,
+            "kind": "教学动作并列"
+          },
+          {
+            "line": 50,
+            "kind": "交付区块结束标记"
+          }
+        ],
+        "sourceHeaderSlashLinesUnmodified": [
+          5,
+          9
+        ]
+      }
+    },
+    {
+      "file": "资料/教学备课母本/教师专用预留题/M2-2026-Q13.md",
+      "changedLines": [
+        {
+          "line": 28,
+          "before": "2. y′=−√3+2x/√(1+2x²)，y″=2/(1+2x²)^(3/2)。",
+          "after": "2. $y'=-\\sqrt{3}+\\frac{2x}{\\sqrt{1+2x^2}}$，$y^{\\prime\\prime}=\\frac{2}{(1+2x^2)^{\\frac{3}{2}}}$。"
+        },
+        {
+          "line": 30,
+          "before": "3. 在x=0得y′=−√3、y″=2，κ=|y″|/[1+(y′)²]^(3/2)=2/8=1/4。原问曲率半径R=1/κ=4。",
+          "after": "3. 在x=0得y′=−√3、y″=2，$\\kappa =\\frac{|y''|}{[1+(y')^2]^{\\frac{3}{2}}}=\\frac{2}{8}=\\frac{1}{4}$。原问曲率半径$R=\\frac{1}{\\kappa}=4$。"
+        }
+      ],
+      "beforeSHA256": "8e1bb5df75b6a5f970f186d7023ac21d302444b9a7e0e16e458f32c2f0d7c4e5",
+      "afterSHA256": "9b04aa2a4b69de543caa853ddb9ad5df60bf42139e1f26d7bdce01995222e298",
+      "sourceHeaderUnchanged": true,
+      "review": {
+        "status": "已实修并逐条复核",
+        "reviewedChangedLines": 2,
+        "remainingActualSlashFractions": [],
+        "retainedNonMathSlashLines": [],
+        "sourceHeaderSlashLinesUnmodified": [
+          5,
+          9
+        ]
+      }
+    },
+    {
+      "file": "资料/教学备课母本/教师专用预留题/M2-2026-Q14.md",
+      "changedLines": [
+        {
+          "line": 31,
+          "before": "4. $g'(t)=f_x(\\ln t,\\sin \\pi t)/t+\\pi \\cos (\\pi t) f_y(\\ln t,\\sin \\pi t)$。",
+          "after": "4. $g'(t)=\\frac{f_x(\\ln t,\\sin\\pi t)}{t}+\\pi \\cos (\\pi t) f_y(\\ln t,\\sin \\pi t)$。"
+        }
+      ],
+      "beforeSHA256": "8254af77b92f7f51a46545a2c6c63354b3962cc80768acbb4c7d42457153b373",
+      "afterSHA256": "12e3798916d65af01f48d9d15114d02da87ea86a2e91267971a4ac8c7377dfd2",
+      "sourceHeaderUnchanged": true,
+      "review": {
+        "status": "已实修并逐条复核",
+        "reviewedChangedLines": 1,
+        "remainingActualSlashFractions": [],
+        "retainedNonMathSlashLines": [
+          {
+            "line": 47,
+            "kind": "来源身份或路径"
+          },
+          {
+            "line": 52,
+            "kind": "教学动作并列"
+          },
+          {
+            "line": 56,
+            "kind": "教学动作并列"
+          },
+          {
+            "line": 57,
+            "kind": "交付区块结束标记"
+          }
+        ],
+        "sourceHeaderSlashLinesUnmodified": [
+          5,
+          9
+        ]
+      }
+    },
+    {
+      "file": "资料/教学备课母本/教师专用预留题/M2-2026-Q15.md",
+      "changedLines": [
+        {
+          "line": 19,
+          "before": "第一笔及其目的：列平均值=(1/2)∫₀²ln(2+x)dx",
+          "after": "第一笔及其目的：列平均值$=(\\frac{1}{2})\\int _{0}^{2}\\ln (2+x)dx$"
+        },
+        {
+          "line": 25,
+          "before": "1. 列平均值=(1/2)∫₀²ln(2+x)dx",
+          "after": "1. 列平均值$=(\\frac{1}{2})\\int _{0}^{2}\\ln (2+x)dx$"
+        }
+      ],
+      "beforeSHA256": "2b5400ba0edbe36574f813e72fb671d0755cf68e6adebed4384b7aa6c8b5c501",
+      "afterSHA256": "2a82c45b7e35f61b540b500b936f020a2290e98703f55f59d3247fa896c040f1",
+      "sourceHeaderUnchanged": true,
+      "review": {
+        "status": "已实修并逐条复核",
+        "reviewedChangedLines": 2,
+        "remainingActualSlashFractions": [],
+        "retainedNonMathSlashLines": [
+          {
+            "line": 37,
+            "kind": "来源身份或路径"
+          },
+          {
+            "line": 41,
+            "kind": "来源身份或路径"
+          },
+          {
+            "line": 45,
+            "kind": "教学动作并列"
+          },
+          {
+            "line": 49,
+            "kind": "教学动作并列"
+          },
+          {
+            "line": 50,
+            "kind": "交付区块结束标记"
+          }
+        ],
+        "sourceHeaderSlashLinesUnmodified": [
+          5,
+          9
+        ]
+      }
+    },
+    {
+      "file": "资料/教学备课母本/教师专用预留题/M2-2026-Q16.md",
+      "changedLines": [],
+      "beforeSHA256": "0a42fa298ddcfde456be0ce22ecef30bbbbb52b465284c632d3d96d3cf44f5e7",
+      "afterSHA256": "0a42fa298ddcfde456be0ce22ecef30bbbbb52b465284c632d3d96d3cf44f5e7",
+      "sourceHeaderUnchanged": true,
+      "review": {
+        "status": "已逐文件核查，无需新增横线分式修复",
+        "reviewedChangedLines": 0,
+        "remainingActualSlashFractions": [],
+        "retainedNonMathSlashLines": [],
+        "sourceHeaderSlashLinesUnmodified": [
+          5,
+          9
+        ]
+      }
+    },
+    {
+      "file": "资料/教学备课母本/教师专用预留题/M2-2026-Q17.md",
+      "changedLines": [
+        {
+          "line": 19,
+          "before": "第一笔及其目的：取θ∈[π/4,3π/4]、r∈[0,√2]",
+          "after": "第一笔及其目的：取$\\theta \\in [\\frac{\\pi}{4},\\frac{3\\pi}{4}]$、r∈[0,√2]"
+        },
+        {
+          "line": 25,
+          "before": "1. 取θ∈[π/4,3π/4]、r∈[0,√2]",
+          "after": "1. 取$\\theta \\in [\\frac{\\pi}{4},\\frac{3\\pi}{4}]$、r∈[0,√2]"
+        },
+        {
+          "line": 33,
+          "before": "5. 角积分∫[π/4,3π/4]sinθ dθ=√2。径向原函数为−r²cos r+2r sin r+2cos r，代0、√2得2√2 sin√2−2。",
+          "after": "5. 角积分$\\int_{\\frac{\\pi}{4}}^{\\frac{3\\pi}{4}}\\sin \\theta  d\\theta =\\sqrt{2}$。径向原函数为−r²cos r+2r sin r+2cos r，代0、√2得2√2 sin√2−2。"
+        }
+      ],
+      "beforeSHA256": "4a55173ec6b2448591862a0b74f6c11ef21da22b48a3109735ee090bc3f3beff",
+      "afterSHA256": "e17cf884ada139842765c0606fe61bb9bbee91a9945f9fa85661229d3a57b2d2",
+      "sourceHeaderUnchanged": true,
+      "review": {
+        "status": "已实修并逐条复核",
+        "reviewedChangedLines": 3,
+        "remainingActualSlashFractions": [],
+        "retainedNonMathSlashLines": [
+          {
+            "line": 43,
+            "kind": "来源身份或路径"
+          },
+          {
+            "line": 48,
+            "kind": "教学动作并列"
+          },
+          {
+            "line": 50,
+            "kind": "中文选项或方法并列，不是除法"
+          },
+          {
+            "line": 52,
+            "kind": "教学动作并列"
+          },
+          {
+            "line": 53,
+            "kind": "交付区块结束标记"
+          }
+        ],
+        "sourceHeaderSlashLinesUnmodified": [
+          5,
+          9
+        ]
+      }
+    },
+    {
+      "file": "资料/教学备课母本/教师专用预留题/M2-2026-Q18.md",
+      "changedLines": [],
+      "beforeSHA256": "862891f0d5e186bb98aee597a1dbc6533a1030f0e569451bd6177e519b211207",
+      "afterSHA256": "862891f0d5e186bb98aee597a1dbc6533a1030f0e569451bd6177e519b211207",
+      "sourceHeaderUnchanged": true,
+      "review": {
+        "status": "已逐文件核查，无需新增横线分式修复",
+        "reviewedChangedLines": 0,
+        "remainingActualSlashFractions": [],
+        "retainedNonMathSlashLines": [],
+        "sourceHeaderSlashLinesUnmodified": [
+          5,
+          9
+        ]
+      }
+    },
+    {
+      "file": "资料/教学备课母本/教师专用预留题/M2-2026-Q19.md",
+      "changedLines": [
+        {
+          "line": 39,
+          "before": "8. $(-2,0)$处$A=-4e^{-2},B=0,C=-2e^{-2}$，$D=8e^{-4}>0$且$A<0$，局部极大值$f(-2,0)=8/e^{2}$。",
+          "after": "8. $(-2,0)$处$A=-4e^{-2},B=0,C=-2e^{-2}$，$D=8e^{-4}>0$且$A<0$，局部极大值$f(-2,0)=\\frac{8}{e^2}$。"
+        },
+        {
+          "line": 43,
+          "before": "10. 没有其他驻点，所以没有极小值。沿$y=0,x\\to \\infty$有$f\\to \\infty$，沿$x=0,|y|\\to \\infty$有$f\\to -\\infty$，因此本题极大值$8/e^{2}$不是全局最大值。",
+          "after": "10. 没有其他驻点，所以没有极小值。沿$y=0,x\\to \\infty$有$f\\to \\infty$，沿$x=0,|y|\\to \\infty$有$f\\to -\\infty$，因此本题极大值$\\frac{8}{e^2}$不是全局最大值。"
+        }
+      ],
+      "beforeSHA256": "a36423e11a9a174fbbeca84d43bf23919baf1a219e23fdca7b3084df774c1397",
+      "afterSHA256": "c4647ad24de1e08009f5eb65cf5d51db8791fb3c5e5c7e120b97a180928de56f",
+      "sourceHeaderUnchanged": true,
+      "review": {
+        "status": "已实修并逐条复核",
+        "reviewedChangedLines": 2,
+        "remainingActualSlashFractions": [],
+        "retainedNonMathSlashLines": [
+          {
+            "line": 55,
+            "kind": "来源身份或路径"
+          },
+          {
+            "line": 60,
+            "kind": "教学动作并列"
+          },
+          {
+            "line": 62,
+            "kind": "中文选项或方法并列，不是除法"
+          },
+          {
+            "line": 64,
+            "kind": "教学动作并列"
+          },
+          {
+            "line": 65,
+            "kind": "交付区块结束标记"
+          }
+        ],
+        "sourceHeaderSlashLinesUnmodified": [
+          5,
+          9
+        ]
+      }
+    },
+    {
+      "file": "资料/教学备课母本/教师专用预留题/M2-2026-Q20.md",
+      "changedLines": [
+        {
+          "line": 19,
+          "before": "第一笔及其目的：求y″=2(3x²-1)/(1+x²)³并核变号，得M=(1/√3,3/4)",
+          "after": "第一笔及其目的：求$y^{\\prime\\prime}=\\frac{2(3x^2-1)}{(1+x^2)^3}$并核变号，得$M=(\\frac{1}{\\sqrt{3}},\\frac{3}{4})$"
+        },
+        {
+          "line": 25,
+          "before": "1. 求y″=2(3x²-1)/(1+x²)³并核变号，得M=(1/√3,3/4)",
+          "after": "1. 求$y^{\\prime\\prime}=\\frac{2(3x^2-1)}{(1+x^2)^3}$并核变号，得$M=(\\frac{1}{\\sqrt{3}},\\frac{3}{4})$"
+        },
+        {
+          "line": 27,
+          "before": "2. 线段OM方程y=(3√3/4)x；在0至1/√3用线段作上界，之后用曲线直到无穷",
+          "after": "2. 线段OM方程$y=(\\frac{3\\sqrt{3}}{4})x$；在0至$\\frac{1}{\\sqrt{3}}$用线段作上界，之后用曲线直到无穷"
+        },
+        {
+          "line": 29,
+          "before": "3. 列V=π[∫₀^{1/√3}(27/16)x²dx+∫_{1/√3}^∞1/(1+x²)²dx]",
+          "after": "3. 列$V=\\pi [\\int _{0}^{\\frac{1}{\\sqrt{3}}}(\\frac{27}{16})x^{2}dx+\\int _{\\frac{1}{\\sqrt{3}}}^\\infty \\frac{1}{(1+x^2)^2}dx]$"
+        },
+        {
+          "line": 33,
+          "before": "5. 第一段积分=√3/16。第二段用F(x)=x/[2(1+x²)]+arctan x/2，尾积分=π/4−(√3/8+π/12)=π/6−√3/8。",
+          "after": "5. 第一段积分$=\\frac{\\sqrt{3}}{16}$。第二段用$F(x)=\\frac{x}{2(1+x^2)}+\\frac{\\arctan x}{2}$，尾积分$=\\frac{\\pi}{4}-(\\frac{\\sqrt{3}}{8}+\\frac{\\pi}{12})=\\frac{\\pi}{6}-\\frac{\\sqrt{3}}{8}$。"
+        },
+        {
+          "line": 35,
+          "before": "6. 两段加后乘π，所求V=π²/6−π√3/16。",
+          "after": "6. 两段加后乘π，所求$V=\\frac{\\pi^2}{6}-\\frac{\\pi\\sqrt{3}}{16}$。"
+        }
+      ],
+      "beforeSHA256": "ee7c7745c68fafd3a19b59089ff5f5fd79423f9041be31eb44e6b86826abdc10",
+      "afterSHA256": "bb73de1a960a752d917cd2fa156e3b84f473c4f17016df2dc73980b698c51f33",
+      "sourceHeaderUnchanged": true,
+      "review": {
+        "status": "已实修并逐条复核",
+        "reviewedChangedLines": 6,
+        "remainingActualSlashFractions": [],
+        "retainedNonMathSlashLines": [
+          {
+            "line": 43,
+            "kind": "来源身份或路径"
+          },
+          {
+            "line": 47,
+            "kind": "来源身份或路径"
+          },
+          {
+            "line": 51,
+            "kind": "教学动作并列"
+          },
+          {
+            "line": 55,
+            "kind": "教学动作并列"
+          },
+          {
+            "line": 56,
+            "kind": "交付区块结束标记"
+          }
+        ],
+        "sourceHeaderSlashLinesUnmodified": [
+          5,
+          9
+        ]
+      }
+    },
+    {
+      "file": "资料/教学备课母本/教师专用预留题/M2-2026-Q21.md",
+      "changedLines": [
+        {
+          "line": 19,
+          "before": "第一笔及其目的：令p=y′得x²p′-2xp-p²=0；在初值非零支令q=1/p，化为q′+2q/x=-1/x²",
+          "after": "第一笔及其目的：令p=y′得x²p′-2xp-p²=0；在初值非零支令$q=\\frac{1}{p}$，化为$q'+\\frac{2q}{x}=-\\frac{1}{x^2}$"
+        },
+        {
+          "line": 25,
+          "before": "1. 令p=y′得x²p′-2xp-p²=0；在初值非零支令q=1/p，化为q′+2q/x=-1/x²",
+          "after": "1. 令p=y′得x²p′-2xp-p²=0；在初值非零支令$q=\\frac{1}{p}$，化为$q'+\\frac{2q}{x}=-\\frac{1}{x^2}$"
+        },
+        {
+          "line": 27,
+          "before": "2. 乘x²积分得x²q=-x+C，用p(3)=-9确定C=2，即p=-x²/(x-2)",
+          "after": "2. 乘x²积分得x²q=-x+C，用p(3)=-9确定C=2，即$p=-\\frac{x^2}{x-2}$"
+        },
+        {
+          "line": 29,
+          "before": "3. 拆p=-x-2-4/(x-2)，积分得y=-x²/2-2x-4ln(x-2)+C₂",
+          "after": "3. 拆$p=-x-2-\\frac{4}{x-2}$，积分得$y=-\\frac{x^2}{2}-2x-4\\ln (x-2)+C_{2}$"
+        },
+        {
+          "line": 31,
+          "before": "4. 用y(3)=1/2定C₂=11；回查方程与两初值及x>2",
+          "after": "4. 用$y(3)=\\frac{1}{2}$定C₂=11；回查方程与两初值及x>2"
+        }
+      ],
+      "beforeSHA256": "602edb15298048ec40940ab4d7cad85ff734d553c8af7ef1e1cfb261c2ea67be",
+      "afterSHA256": "b47100128c13b43a861c2f33b46376fb9056f901fbfdc77562bd0c305b74f3ff",
+      "sourceHeaderUnchanged": true,
+      "review": {
+        "status": "已实修并逐条复核",
+        "reviewedChangedLines": 5,
+        "remainingActualSlashFractions": [],
+        "retainedNonMathSlashLines": [
+          {
+            "line": 39,
+            "kind": "来源身份或路径"
+          },
+          {
+            "line": 44,
+            "kind": "教学动作并列"
+          },
+          {
+            "line": 46,
+            "kind": "中文选项或方法并列，不是除法"
+          },
+          {
+            "line": 48,
+            "kind": "教学动作并列"
+          },
+          {
+            "line": 49,
+            "kind": "交付区块结束标记"
+          }
+        ],
+        "sourceHeaderSlashLinesUnmodified": [
+          5,
+          9
+        ]
+      }
+    },
+    {
+      "file": "资料/教学备课母本/教师专用预留题/M2-2026-Q22.md",
+      "changedLines": [],
+      "beforeSHA256": "e7172d3e80ebc20bdaf72003006210e59e55202861e8de32c981eb9ddace13bd",
+      "afterSHA256": "e7172d3e80ebc20bdaf72003006210e59e55202861e8de32c981eb9ddace13bd",
+      "sourceHeaderUnchanged": true,
+      "review": {
+        "status": "已逐文件核查，无需新增横线分式修复",
+        "reviewedChangedLines": 0,
+        "remainingActualSlashFractions": [],
+        "retainedNonMathSlashLines": [
+          {
+            "line": 37,
+            "kind": "来源身份或路径"
+          },
+          {
+            "line": 67,
+            "kind": "来源身份或路径"
+          },
+          {
+            "line": 72,
+            "kind": "教学动作并列"
+          },
+          {
+            "line": 76,
+            "kind": "教学动作并列"
+          },
+          {
+            "line": 80,
+            "kind": "教学动作并列"
+          },
+          {
+            "line": 81,
+            "kind": "交付区块结束标记"
+          }
+        ],
+        "sourceHeaderSlashLinesUnmodified": [
+          5,
+          9
+        ]
+      }
+    }
+  ],
+  "centralPatch": [
+    {
+      "rangeId": "M2-2017-Q09-WHOLE",
+      "field": "target",
+      "before": "求y=x(1+arcsin(2/x))的斜渐近线。",
+      "after": "求$y=x(1+\\arcsin (\\frac{2}{x}))$的斜渐近线。"
+    },
+    {
+      "rangeId": "M2-2017-Q09-WHOLE",
+      "field": "firstAction",
+      "before": "写k=lim y/x、b=lim(y−kx)，分别标±∞。",
+      "after": "写$k=\\lim  \\frac{y}{x}$、b=lim(y−kx)，分别标±∞。"
+    },
+    {
+      "rangeId": "M2-2017-Q09-WHOLE",
+      "field": "conditions",
+      "before": [
+        "实数定义域|x|≥2；正负无穷两端均使2/x→0。"
+      ],
+      "after": [
+        "实数定义域|x|≥2；正负无穷两端均使$\\frac{2}{x}\\to 0$。"
+      ]
+    },
+    {
+      "rangeId": "M2-2017-Q09-WHOLE",
+      "field": "steps",
+      "before": [
+        "由y/x=1+arcsin(2/x)→1求斜率。",
+        "由y−x=x arcsin(2/x)→2求截距。",
+        "两端都得y=x+2，核极限在负无穷也成立。"
+      ],
+      "after": [
+        "由$\\frac{y}{x}=1+\\arcsin (\\frac{2}{x})\\to 1$求斜率。",
+        "由$y-x=x \\arcsin (\\frac{2}{x})\\to 2$求截距。",
+        "两端都得y=x+2，核极限在负无穷也成立。"
+      ]
+    },
+    {
+      "rangeId": "M2-2017-Q09-WHOLE",
+      "field": "checks",
+      "before": [
+        "x→−∞时x与arcsin(2/x)同时负，乘积仍趋2"
+      ],
+      "after": [
+        "x→−∞时x与$\\arcsin (\\frac{2}{x})$同时负，乘积仍趋2"
+      ]
+    },
+    {
+      "rangeId": "M2-2017-Q09-WHOLE",
+      "field": "pitfalls",
+      "before": [
+        "x→−∞时x与arcsin(2/x)同时负，乘积仍趋2"
+      ],
+      "after": [
+        "x→−∞时x与$\\arcsin (\\frac{2}{x})$同时负，乘积仍趋2"
+      ]
+    },
+    {
+      "rangeId": "M2-2020-Q02-WHOLE",
+      "field": "target",
+      "before": "求题给分式函数e^[1/(x−1)]ln∣1+x∣/[(e^x−1)(x−2)]的第二类间断点个数。",
+      "after": "求题给分式函数$\\frac{e^{\\frac{1}{x-1}}\\ln|1+x|}{(e^x-1)(x-2)}$的第二类间断点个数。"
+    },
+    {
+      "rangeId": "M2-2020-Q02-WHOLE",
+      "field": "steps",
+      "before": [
+        "在 \\(x=0\\) 附近 \\(|1+x|=1+x\\)，且 \\(\\frac{\\ln(1+x)}{e^x-1}\\to1\\)。故 \\(\\lim_{x\\to0}f(x)=-\\frac1{2e}\\)，为可去间断点，不计入第二类。",
+        "在 \\(x=-1\\)，指数趋 \\(e^{-1/2}>0\\)，分母趋 \\(3(1-e^{-1})>0\\)，而 \\(\\ln|1+x|\\to-\\infty\\)，故两侧均趋 \\(-\\infty\\)。",
+        "在 \\(x=1\\)，\\(\\lim_{x\\to1^-}e^{\\frac1{x-1}}=0\\)，\\(\\lim_{x\\to1^+}e^{\\frac1{x-1}}=+\\infty\\)；其余因子之比趋 \\(-\\frac{\\ln2}{e-1}<0\\)。所以左极限为0，右极限为 \\(-\\infty\\)。",
+        "在 \\(x=2\\)，除 \\(x-2\\) 外的因子之比趋 \\(\\frac{e\\ln3}{e^2-1}>0\\)，所以左极限为 \\(-\\infty\\)，右极限为 \\(+\\infty\\)。",
+        "第二类间断点为 \\(-1,1,2\\)，共3个，选C。"
+      ],
+      "after": [
+        "在 \\(x=0\\) 附近 \\(|1+x|=1+x\\)，且 \\(\\frac{\\ln(1+x)}{e^x-1}\\to1\\)。故 \\(\\lim_{x\\to0}f(x)=-\\frac1{2e}\\)，为可去间断点，不计入第二类。",
+        "在 \\(x=-1\\)，指数趋 \\(e^{-\\frac{1}{2}}>0\\)，分母趋 \\(3(1-e^{-1})>0\\)，而 \\(\\ln|1+x|\\to-\\infty\\)，故两侧均趋 \\(-\\infty\\)。",
+        "在 \\(x=1\\)，\\(\\lim_{x\\to1^-}e^{\\frac1{x-1}}=0\\)，\\(\\lim_{x\\to1^+}e^{\\frac1{x-1}}=+\\infty\\)；其余因子之比趋 \\(-\\frac{\\ln2}{e-1}<0\\)。所以左极限为0，右极限为 \\(-\\infty\\)。",
+        "在 \\(x=2\\)，除 \\(x-2\\) 外的因子之比趋 \\(\\frac{e\\ln3}{e^2-1}>0\\)，所以左极限为 \\(-\\infty\\)，右极限为 \\(+\\infty\\)。",
+        "第二类间断点为 \\(-1,1,2\\)，共3个，选C。"
+      ]
+    },
+    {
+      "rangeId": "M2-2021-Q01-WHOLE",
+      "field": "checks",
+      "before": [
+        "不能写成x⁴/4；双侧比值趋0仍成立"
+      ],
+      "after": [
+        "不能写成$\\frac{x^4}{4}$；双侧比值趋0仍成立"
+      ]
+    },
+    {
+      "rangeId": "M2-2021-Q01-WHOLE",
+      "field": "pitfalls",
+      "before": [
+        "不能写成x⁴/4；双侧比值趋0仍成立"
+      ],
+      "after": [
+        "不能写成$\\frac{x^4}{4}$；双侧比值趋0仍成立"
+      ]
+    },
+    {
+      "rangeId": "M2-2021-Q02-WHOLE",
+      "field": "why",
+      "before": "写f(x)=1+x/2+o(x)，先得lim f(x)=1=f(0)。",
+      "after": "写$f(x)=1+\\frac{x}{2}+o(x)$，先得lim f(x)=1=f(0)。"
+    },
+    {
+      "rangeId": "M2-2021-Q02-WHOLE",
+      "field": "firstAction",
+      "before": "写f(x)=1+x/2+o(x)，先得lim f(x)=1=f(0)。",
+      "after": "写$f(x)=1+\\frac{x}{2}+o(x)$，先得lim f(x)=1=f(0)。"
+    },
+    {
+      "rangeId": "M2-2021-Q02-WHOLE",
+      "field": "steps",
+      "before": [
+        "写f(x)=1+x/2+o(x)，先得lim f(x)=1=f(0)。",
+        "写[f(x)−1]/x→1/2，故f′(0)=1/2≠0。",
+        "内点可导极值必须导数为0，所以0不是极值点，选D。"
+      ],
+      "after": [
+        "写$f(x)=1+\\frac{x}{2}+o(x)$，先得lim f(x)=1=f(0)。",
+        "写$\\frac{f(x)-1}{x}\\to\\frac{1}{2}$，故$f'(0)=\\frac{1}{2}\\ne0$。",
+        "内点可导极值必须导数为0，所以0不是极值点，选D。"
+      ]
+    },
+    {
+      "rangeId": "M2-2021-Q03-WHOLE",
+      "field": "steps",
+      "before": [
+        "先写变量函数",
+        "$r=r(t),h=h(t)$，$V=\\pi r^{2}h$，$S=2\\pi r^{2}+2\\pi rh$。表面积含上下两个圆，不能只写侧面积。",
+        "分别求导",
+        "$V'=\\pi (2rhr'+r^{2}h')$；$S'=4\\pi rr'+2\\pi (r'h+rh')$。保持$r,h$变量身份，尚不代时点。",
+        "代入两种速度",
+        "$r=10,h=5,r'=2,h'=-3$，$V'=\\pi (200-300)=-100\\pi$，$S'=80\\pi +2\\pi (10-30)=40\\pi$。",
+        "答完整两量",
+        "$C$；体积单位$\\mathrm{cm}^{3}/\\mathrm{s}$，表面积单位$\\mathrm{cm}^{2}/\\mathrm{s}$。体积下降而表面积上升不矛盾，两个表达式对$r,h$的权重不同。"
+      ],
+      "after": [
+        "先写变量函数",
+        "$r=r(t),h=h(t)$，$V=\\pi r^{2}h$，$S=2\\pi r^{2}+2\\pi rh$。表面积含上下两个圆，不能只写侧面积。",
+        "分别求导",
+        "$V'=\\pi (2rhr'+r^{2}h')$；$S'=4\\pi rr'+2\\pi (r'h+rh')$。保持$r,h$变量身份，尚不代时点。",
+        "代入两种速度",
+        "$r=10,h=5,r'=2,h'=-3$，$V'=\\pi (200-300)=-100\\pi$，$S'=80\\pi +2\\pi (10-30)=40\\pi$。",
+        "答完整两量",
+        "$C$；体积单位$\\frac{\\mathrm{cm}^{3}}{\\mathrm{s}}$，表面积单位$\\frac{\\mathrm{cm}^{2}}{\\mathrm{s}}$。体积下降而表面积上升不矛盾，两个表达式对$r,h$的权重不同。"
+      ]
+    },
+    {
+      "rangeId": "M2-2021-Q04-WHOLE",
+      "field": "target",
+      "before": "求a>0且f(x)=ax−b ln x恰有两个零点时b/a的全部取值范围。",
+      "after": "求a>0且f(x)=ax−b ln x恰有两个零点时$\\frac{b}{a}$的全部取值范围。"
+    },
+    {
+      "rangeId": "M2-2021-Q04-WHOLE",
+      "field": "why",
+      "before": "先讨论b≤0：f′=a−b/x>0，至多一个零点，排除。",
+      "after": "先讨论b≤0：$f'=a-\\frac{b}{x}>0$，至多一个零点，排除。"
+    },
+    {
+      "rangeId": "M2-2021-Q04-WHOLE",
+      "field": "firstAction",
+      "before": "先讨论b≤0：f′=a−b/x>0，至多一个零点，排除。",
+      "after": "先讨论b≤0：$f'=a-\\frac{b}{x}>0$，至多一个零点，排除。"
+    },
+    {
+      "rangeId": "M2-2021-Q04-WHOLE",
+      "field": "steps",
+      "before": [
+        "先规范参数",
+        "$a>0$不会改变零点，令$c=b/a$，把函数除以$a$得到$g=x-c \\ln x$，域$x>0$。",
+        "先处理非正参数",
+        "$c<0$时$g'>0$，左端$-\\infty$右端$\\infty$，只有一个根；$c=0$时$g=x$，没有根。故要两个根必须$c>0$。",
+        "正参数时确定完整形状",
+        "$g'=1-c/x$，在$(0,c)$负、$(c,\\infty )$正，唯一最低点$x=c$；左右端极限均$\\infty$。",
+        "求必要且充分条件",
+        "$g(c)=c(1-\\ln c)$。最低值负时，连续性保证左右各一根，严格单调保证各侧不多于一根。最低值$0$仅在最低点一根，最低值正无根。",
+        "核参数边界",
+        "$c>e$才有两个根，$c=e$排除，结果$A$：$(e,\\infty )$。未用Rolle先推$b>0$，因为符号分支已完整，不能把不同写法当额外必需方法。"
+      ],
+      "after": [
+        "先规范参数",
+        "$a>0$不会改变零点，令$c=\\frac{b}{a}$，把函数除以$a$得到$g=x-c \\ln x$，域$x>0$。",
+        "先处理非正参数",
+        "$c<0$时$g'>0$，左端$-\\infty$右端$\\infty$，只有一个根；$c=0$时$g=x$，没有根。故要两个根必须$c>0$。",
+        "正参数时确定完整形状",
+        "$g'=1-\\frac{c}{x}$，在$(0,c)$负、$(c,\\infty )$正，唯一最低点$x=c$；左右端极限均$\\infty$。",
+        "求必要且充分条件",
+        "$g(c)=c(1-\\ln c)$。最低值负时，连续性保证左右各一根，严格单调保证各侧不多于一根。最低值$0$仅在最低点一根，最低值正无根。",
+        "核参数边界",
+        "$c>e$才有两个根，$c=e$排除，结果$A$：$(e,\\infty )$。未用Rolle先推$b>0$，因为符号分支已完整，不能把不同写法当额外必需方法。"
+      ]
+    },
+    {
+      "rangeId": "M2-2021-Q07-WHOLE",
+      "field": "why",
+      "before": "写∫₀¹f(x)dx=lim Σₖ₌₁ⁿ f((2k−1)/(2n))·(1/n)。",
+      "after": "写$\\int_0^1f(x)\\,dx=\\lim_{n\\to\\infty}\\sum_{k=1}^nf\\left(\\frac{2k-1}{2n}\\right)\\frac{1}{n}$。"
+    },
+    {
+      "rangeId": "M2-2021-Q07-WHOLE",
+      "field": "firstAction",
+      "before": "写∫₀¹f(x)dx=lim Σₖ₌₁ⁿ f((2k−1)/(2n))·(1/n)。",
+      "after": "写$\\int_0^1f(x)\\,dx=\\lim_{n\\to\\infty}\\sum_{k=1}^nf\\left(\\frac{2k-1}{2n}\\right)\\frac{1}{n}$。"
+    },
+    {
+      "rangeId": "M2-2021-Q07-WHOLE",
+      "field": "steps",
+      "before": [
+        "写∫₀¹f(x)dx=lim Σₖ₌₁ⁿ f((2k−1)/(2n))·(1/n)。",
+        "这是n份中点取样，选B；其余选项权重总长分别为1/2、2、4。"
+      ],
+      "after": [
+        "写$\\int_0^1f(x)\\,dx=\\lim_{n\\to\\infty}\\sum_{k=1}^nf\\left(\\frac{2k-1}{2n}\\right)\\frac{1}{n}$。",
+        "这是n份中点取样，选B；其余选项权重总长分别为$\\frac{1}{2}$、2、4。"
+      ]
+    },
+    {
+      "rangeId": "M2-2021-Q08-WHOLE",
+      "field": "steps",
+      "before": [
+        "展开得f=2(x₁+x₂)(x₂+x₃)。",
+        "令u=x₁+x₂,v=x₂+x₃,w=x₂，此替换可逆。",
+        "再令p=u+v,q=u−v，得f=(p²−q²)/2，第三变量系数0。",
+        "因此正、负惯性指数均为1，选B。"
+      ],
+      "after": [
+        "展开得f=2(x₁+x₂)(x₂+x₃)。",
+        "令u=x₁+x₂,v=x₂+x₃,w=x₂，此替换可逆。",
+        "再令p=u+v,q=u−v，得$f=\\frac{p^2-q^2}{2}$，第三变量系数0。",
+        "因此正、负惯性指数均为1，选B。"
+      ]
+    },
+    {
+      "rangeId": "M2-2021-Q11-WHOLE",
+      "field": "steps",
+      "before": [
+        "利用偶性写原式=2∫₀^∞x e^(−x² ln3)dx。",
+        "令u=x² ln3，则2x dx=du/ln3。",
+        "积分=(1/ln3)∫₀^∞e^(−u)du=1/ln3；端点指数衰减保证收敛。"
+      ],
+      "after": [
+        "利用偶性写原式=2∫₀^∞x e^(−x² ln3)dx。",
+        "令u=x² ln3，则$2x dx=\\frac{du}{\\ln3}$。",
+        "积分$=(\\frac{1}{\\ln3})\\int _{0}^\\infty e^{-u}du=\\frac{1}{\\ln3}$；端点指数衰减保证收敛。"
+      ]
+    },
+    {
+      "rangeId": "M2-2021-Q12-WHOLE",
+      "field": "target",
+      "before": "求所给参数曲线确定的y(x)在t=0处的二阶导数d²y/dx²。",
+      "after": "求所给参数曲线确定的y(x)在t=0处的二阶导数$\\frac{d^2y}{dx^2}$。"
+    },
+    {
+      "rangeId": "M2-2021-Q12-WHOLE",
+      "field": "steps",
+      "before": [
+        "先检查横向参数导数",
+        "$x'(t)=2e^t+1>0$，所有$t$都可局部使用公式；目标$t=0$处尤其非零。",
+        "化简第一阶斜率",
+        "$y'(t)=4te^t+2t=2t(2e^t+1)$。除$x'$后$dy/dx=2t$，约去的因子严格正。",
+        "按自变量x求第二阶",
+        "$d^{2}y/dx^{2}=[d(2t)/dt]/(2e^t+1)=2/(2e^t+1)$。",
+        "最后代入参数",
+        "$t=0$时值$2/3$。不要先把$t=0$代进斜率得到$0$后，再对这个数求导。"
+      ],
+      "after": [
+        "先检查横向参数导数",
+        "$x'(t)=2e^t+1>0$，所有$t$都可局部使用公式；目标$t=0$处尤其非零。",
+        "化简第一阶斜率",
+        "$y'(t)=4te^t+2t=2t(2e^t+1)$。除$x'$后$\\frac{dy}{dx}=2t$，约去的因子严格正。",
+        "按自变量x求第二阶",
+        "$\\frac{d^2y}{dx^2}=\\frac{\\frac{d(2t)}{dt}}{2e^t+1}=\\frac{2}{2e^t+1}$。",
+        "最后代入参数",
+        "$t=0$时值$\\frac{2}{3}$。不要先把$t=0$代进斜率得到$0$后，再对这个数求导。"
+      ]
+    },
+    {
+      "rangeId": "M2-2021-Q12-WHOLE",
+      "field": "checks",
+      "before": [
+        "不能把d(2t)/dt=2作为二阶导答案"
+      ],
+      "after": [
+        "不能把$\\frac{d(2t)}{dt}=2$作为二阶导答案"
+      ]
+    },
+    {
+      "rangeId": "M2-2021-Q12-WHOLE",
+      "field": "pitfalls",
+      "before": [
+        "不能把d(2t)/dt=2作为二阶导答案"
+      ],
+      "after": [
+        "不能把$\\frac{d(2t)}{dt}=2$作为二阶导答案"
+      ]
+    },
+    {
+      "rangeId": "M2-2021-Q13-WHOLE",
+      "field": "steps",
+      "before": [
+        "求点值且核唯一性",
+        "在$(0,2)$有$z+2\\ln z=1$。$z=1$满足，左式对$z$导数$1+2/z>0$，故正根唯一，$z(0,2)=1$。",
+        "固定y求完整偏导",
+        "$z+(x+1)z_x+(y/z)z_x-2y/(1+4x^{2}y^{2})=0$。反正切内层$2xy$对$x$导数是$2y$。",
+        "检查能否解出偏导",
+        "$z_x$系数$x+1+y/z$在$(0,2,1)$为$3$，不为零。",
+        "代点解一次方程",
+        "$1+3z_x-4=0$，得到$z_x(0,2)=1$。"
+      ],
+      "after": [
+        "求点值且核唯一性",
+        "在$(0,2)$有$z+2\\ln z=1$。$z=1$满足，左式对$z$导数$1+\\frac{2}{z}>0$，故正根唯一，$z(0,2)=1$。",
+        "固定y求完整偏导",
+        "$z+(x+1)z_x+(\\frac{y}{z})z_x-\\frac{2y}{1+4x^{2}y^{2}}=0$。反正切内层$2xy$对$x$导数是$2y$。",
+        "检查能否解出偏导",
+        "$z_x$系数$x+1+\\frac{y}{z}$在$(0,2,1)$为$3$，不为零。",
+        "代点解一次方程",
+        "$1+3z_x-4=0$，得到$z_x(0,2)=1$。"
+      ]
+    },
+    {
+      "rangeId": "M2-2021-Q13-WHOLE",
+      "field": "checks",
+      "before": [
+        "ln z的偏导含z_x/z；arctan内层导数是2y"
+      ],
+      "after": [
+        "ln z的偏导含$\\frac{z_x}{z}$；arctan内层导数是2y"
+      ]
+    },
+    {
+      "rangeId": "M2-2021-Q13-WHOLE",
+      "field": "pitfalls",
+      "before": [
+        "ln z的偏导含z_x/z；arctan内层导数是2y"
+      ],
+      "after": [
+        "ln z的偏导含$\\frac{z_x}{z}$；arctan内层导数是2y"
+      ]
+    },
+    {
+      "rangeId": "M2-2021-Q14-WHOLE",
+      "field": "target",
+      "before": "对f(t)=∫₁^(t²)dx∫_(√x)^t sin(x/y)dy，求f′(π/2)。",
+      "after": "对$f(t)=\\int _{1}^{t^{2}}dx\\int _{\\sqrt{x}}^t \\sin (\\frac{x}{y})dy$，求$f'(\\frac{\\pi}{2})$。"
+    },
+    {
+      "rangeId": "M2-2021-Q14-WHOLE",
+      "field": "why",
+      "before": "在t>1时改写f(t)=∫₁ᵗdy∫₁ʸ² sin(x/y)dx。",
+      "after": "在t>1时改写$f(t)=\\int _{1}^{t}dy\\int _{1}^{y^2} \\sin (\\frac{x}{y})dx$。"
+    },
+    {
+      "rangeId": "M2-2021-Q14-WHOLE",
+      "field": "firstAction",
+      "before": "在t>1时改写f(t)=∫₁ᵗdy∫₁ʸ² sin(x/y)dx。",
+      "after": "在t>1时改写$f(t)=\\int _{1}^{t}dy\\int _{1}^{y^2} \\sin (\\frac{x}{y})dx$。"
+    },
+    {
+      "rangeId": "M2-2021-Q14-WHOLE",
+      "field": "conditions",
+      "before": [
+        "只需t=π/2邻域，t>1"
+      ],
+      "after": [
+        "只需$t=\\frac{\\pi}{2}$邻域，t>1"
+      ]
+    },
+    {
+      "rangeId": "M2-2021-Q14-WHOLE",
+      "field": "steps",
+      "before": [
+        "先写清当前积分域",
+        "$t>1$时$1\\le x\\le t^{2}$，$\\sqrt{x}\\le y\\le t$。由$\\sqrt{x}\\le y$得$x\\le y^{2}$，合并得到$1\\le y\\le t$，$1\\le x\\le y^{2}$。",
+        "交换次序选容易积分的内变量",
+        "$f(t)=\\int _1^t dy\\int _1^{y^{2}}\\sin (x/y)dx$。内层把$y$当常量，原函数是$-y \\cos (x/y)$。",
+        "完成内积分",
+        "内层值$y[\\cos (1/y)-\\cos y]$，所以$f(t)=\\int _1^t y[\\cos (1/y)-\\cos y]dy$。",
+        "直接取上限值求导",
+        "$f'(t)=t[\\cos (1/t)-\\cos t]$，代$t=\\pi /2$，$\\cos (\\pi /2)=0$，得到$(\\pi /2)\\cos (2/\\pi )$。",
+        "完整替代检查",
+        "原式直接Leibniz：外上限贡献为$2t\\cdot \\int _t^t \\sin (t^{2}/y)dy=0$；参数只在内上限出现，余项$\\int _1^{t^{2}}\\sin (x/t)dx=t[\\cos (1/t)-\\cos t]$。两路线同值。"
+      ],
+      "after": [
+        "先写清当前积分域",
+        "$t>1$时$1\\le x\\le t^{2}$，$\\sqrt{x}\\le y\\le t$。由$\\sqrt{x}\\le y$得$x\\le y^{2}$，合并得到$1\\le y\\le t$，$1\\le x\\le y^{2}$。",
+        "交换次序选容易积分的内变量",
+        "$f(t)=\\int _1^t dy\\int _1^{y^{2}}\\sin (\\frac{x}{y})dx$。内层把$y$当常量，原函数是$-y \\cos (\\frac{x}{y})$。",
+        "完成内积分",
+        "内层值$y[\\cos (\\frac{1}{y})-\\cos y]$，所以$f(t)=\\int _1^t y[\\cos (\\frac{1}{y})-\\cos y]dy$。",
+        "直接取上限值求导",
+        "$f'(t)=t[\\cos (\\frac{1}{t})-\\cos t]$，代$t=\\frac{\\pi}{2}$，$\\cos (\\frac{\\pi}{2})=0$，得到$(\\frac{\\pi}{2})\\cos (\\frac{2}{\\pi} )$。",
+        "完整替代检查",
+        "原式直接Leibniz：外上限贡献为$2t\\cdot \\int _t^t \\sin (\\frac{t^2}{y})dy=0$；参数只在内上限出现，余项$\\int _1^{t^{2}}\\sin (\\frac{x}{t})dx=t[\\cos (\\frac{1}{t})-\\cos t]$。两路线同值。"
+      ]
+    },
+    {
+      "rangeId": "M2-2021-Q14-WHOLE",
+      "field": "checks",
+      "before": [
+        "不能把x/y误写成y/x；不必把t<1的反向积分混进本点计算"
+      ],
+      "after": [
+        "不能把$\\frac{x}{y}$误写成$\\frac{y}{x}$；不必把t<1的反向积分混进本点计算"
+      ]
+    },
+    {
+      "rangeId": "M2-2021-Q14-WHOLE",
+      "field": "pitfalls",
+      "before": [
+        "不能把x/y误写成y/x；不必把t<1的反向积分混进本点计算"
+      ],
+      "after": [
+        "不能把$\\frac{x}{y}$误写成$\\frac{y}{x}$；不必把t<1的反向积分混进本点计算"
+      ]
+    },
+    {
+      "rangeId": "M2-2021-Q15-WHOLE",
+      "field": "why",
+      "before": "写特征根r=1，r=−1/2±i√3/2。",
+      "after": "写特征根r=1，$r=-\\frac{1}{2}\\pm\\frac{i\\sqrt{3}}{2}$。"
+    },
+    {
+      "rangeId": "M2-2021-Q15-WHOLE",
+      "field": "firstAction",
+      "before": "写特征根r=1，r=−1/2±i√3/2。",
+      "after": "写特征根r=1，$r=-\\frac{1}{2}\\pm\\frac{i\\sqrt{3}}{2}$。"
+    },
+    {
+      "rangeId": "M2-2021-Q15-WHOLE",
+      "field": "steps",
+      "before": [
+        "把方程化成代数根问题",
+        "$r^{3}-1=0$，分解$(r-1)(r^{2}+r+1)=0$。",
+        "列齐三个根",
+        "$r=1$及$r=(-1\\pm i\\sqrt{3})/2$，都是单根。复根实部$-1/2$、虚部$\\pm \\sqrt{3}/2$。",
+        "按实根和复根写通解",
+        "$y=C_{1}e^x+e^{-x/2}[C_{2}\\cos (\\sqrt{3}x/2)+C_{3}\\sin (\\sqrt{3}x/2)]$。每个三角函数都必须包含$x$。",
+        "检验阶数与原方程",
+        "每个指数模态满足$r^{3}=1$；实系数算子作用下实部与虚部也满足方程。三常数和三独立模态齐全。",
+        "隔离来源错误",
+        "原解析答案行及末行写$\\cos (\\sqrt{3}/2)$、$\\sin (\\sqrt{3}/2)$，漏$x$。它们会退化成常数倍$e^{-x/2}$，不能构成原三阶方程通解；特征根行正确。"
+      ],
+      "after": [
+        "把方程化成代数根问题",
+        "$r^{3}-1=0$，分解$(r-1)(r^{2}+r+1)=0$。",
+        "列齐三个根",
+        "$r=1$及$r=\\frac{-1\\pm i\\sqrt{3}}{2}$，都是单根。复根实部$-\\frac{1}{2}$、虚部$\\pm \\frac{\\sqrt{3}}{2}$。",
+        "按实根和复根写通解",
+        "$y=C_{1}e^x+e^{-\\frac{x}{2}}[C_{2}\\cos (\\frac{\\sqrt{3}x}{2})+C_{3}\\sin (\\frac{\\sqrt{3}x}{2})]$。每个三角函数都必须包含$x$。",
+        "检验阶数与原方程",
+        "每个指数模态满足$r^{3}=1$；实系数算子作用下实部与虚部也满足方程。三常数和三独立模态齐全。",
+        "隔离来源错误",
+        "原解析答案行及末行写$\\cos (\\frac{\\sqrt{3}}{2})$、$\\sin (\\frac{\\sqrt{3}}{2})$，漏$x$。它们会退化成常数倍$e^{-\\frac{x}{2}}$，不能构成原三阶方程通解；特征根行正确。"
+      ]
+    },
+    {
+      "rangeId": "M2-2021-Q15-WHOLE",
+      "field": "checks",
+      "before": [
+        "不要漏指数因子e^(−x/2)"
+      ],
+      "after": [
+        "不要漏指数因子$e^{-\\frac{x}{2}}$"
+      ]
+    },
+    {
+      "rangeId": "M2-2021-Q15-WHOLE",
+      "field": "pitfalls",
+      "before": [
+        "不要漏指数因子e^(−x/2)"
+      ],
+      "after": [
+        "不要漏指数因子$e^{-\\frac{x}{2}}$"
+      ]
+    },
+    {
+      "rangeId": "M2-2021-Q17-WHOLE",
+      "field": "target",
+      "before": "求x→0时[(1+∫₀ˣe^(t²)dt)/(eˣ−1)−1/sin x]的极限。",
+      "after": "求x→0时$\\left[\\frac{1+\\int_0^xe^{t^2}\\,dt}{e^x-1}-\\frac{1}{\\sin x}\\right]$的极限。"
+    },
+    {
+      "rangeId": "M2-2021-Q17-WHOLE",
+      "field": "steps",
+      "before": [
+        "将两项通分，分子为sin x[1+∫₀ˣe^(t²)dt]−(e^x−1)。",
+        "代sin x=x+O(x³)、积分=x+O(x³)、e^x−1=x+x²/2+O(x³)，得分子=x²/2+O(x³)。",
+        "分母(e^x−1)sin x∼x²，故极限1/2。"
+      ],
+      "after": [
+        "将两项通分，分子为sin x[1+∫₀ˣe^(t²)dt]−(e^x−1)。",
+        "代sin x=x+O(x³)、积分=x+O(x³)、$e^x-1=x+\\frac{x^2}{2}+O(x^{3})$，得分子$=\\frac{x^2}{2}+O(x^{3})$。",
+        "分母(e^x−1)sin x∼x²，故极限$\\frac{1}{2}$。"
+      ]
+    },
+    {
+      "rangeId": "M2-2021-Q18-WHOLE",
+      "field": "target",
+      "before": "求f(x)=x|x|/(1+x)的全部凹凸区间和全部渐近线。",
+      "after": "求$f(x)=\\frac{x|x|}{1+x}$的全部凹凸区间和全部渐近线。"
+    },
+    {
+      "rangeId": "M2-2021-Q18-WHOLE",
+      "field": "why",
+      "before": "写x<0时f=−x+1−1/(x+1)，x≥0时f=x−1+1/(x+1)。",
+      "after": "写x<0时$f=-x+1-\\frac{1}{x+1}$，x≥0时$f=x-1+\\frac{1}{x+1}$。"
+    },
+    {
+      "rangeId": "M2-2021-Q18-WHOLE",
+      "field": "firstAction",
+      "before": "写x<0时f=−x+1−1/(x+1)，x≥0时f=x−1+1/(x+1)。",
+      "after": "写x<0时$f=-x+1-\\frac{1}{x+1}$，x≥0时$f=x-1+\\frac{1}{x+1}$。"
+    },
+    {
+      "rangeId": "M2-2021-Q18-WHOLE",
+      "field": "steps",
+      "before": [
+        "写x<0时f=−x+1−1/(x+1)，x≥0时f=x−1+1/(x+1)。",
+        "求二阶导：x<0为−2/(x+1)³，x>0为2/(x+1)³。",
+        "因此f″>0在(−∞,−1)、(0,∞)，f″<0在(−1,0)；用f″符号同时标注凹凸，0为拐点。",
+        "在x=−1函数发散，垂直渐近线x=−1；x→−∞时y=−x+1，x→∞时y=x−1为斜渐近线；无水平渐近线。"
+      ],
+      "after": [
+        "写x<0时$f=-x+1-\\frac{1}{x+1}$，x≥0时$f=x-1+\\frac{1}{x+1}$。",
+        "求二阶导：x<0为$-\\frac{2}{(x+1)^3}$，x>0为$\\frac{2}{(x+1)^3}$。",
+        "因此f″>0在(−∞,−1)、(0,∞)，f″<0在(−1,0)；用f″符号同时标注凹凸，0为拐点。",
+        "在x=−1函数发散，垂直渐近线x=−1；x→−∞时y=−x+1，x→∞时y=x−1为斜渐近线；无水平渐近线。"
+      ]
+    },
+    {
+      "rangeId": "M2-2021-Q19-WHOLE",
+      "field": "why",
+      "before": "两边求导得f(x)/√x=x/3−1，所以f=x^(3/2)/3−√x。",
+      "after": "两边求导得$\\frac{f(x)}{\\sqrt{x}}=\\frac{x}{3}-1$，所以$f=\\frac{x^{\\frac{3}{2}}}{3}-\\sqrt{x}$。"
+    },
+    {
+      "rangeId": "M2-2021-Q19-WHOLE",
+      "field": "firstAction",
+      "before": "两边求导得f(x)/√x=x/3−1，所以f=x^(3/2)/3−√x。",
+      "after": "两边求导得$\\frac{f(x)}{\\sqrt{x}}=\\frac{x}{3}-1$，所以$f=\\frac{x^{\\frac{3}{2}}}{3}-\\sqrt{x}$。"
+    },
+    {
+      "rangeId": "M2-2021-Q19-WHOLE",
+      "field": "steps",
+      "before": [
+        "由∫f(x)/√x dx=x²/6−x+C，两边对x求导，在本题4≤x≤9上得f(x)=x^(3/2)/3−√x；该区间f(x)>0。",
+        "求f′(x)=(x−1)/(2√x)，则1+f′²=(x+1)²/(4x)。因为x≥4，故√(1+f′²)=(x+1)/(2√x)。",
+        "弧长s=∫₄⁹(x+1)/(2√x)dx=[x^(3/2)/3+√x]₄⁹=12−14/3=22/3。",
+        "绕x轴旋转曲面面积A=2π∫₄⁹f(x)√(1+f′²)dx=π∫₄⁹(x²−2x−3)/3 dx。",
+        "其原函数为π(x³/9−x²/3−x)，在9处为45π，在4处为−20π/9；因此A=45π+20π/9=425π/9。所求为s=22/3、A=425π/9。"
+      ],
+      "after": [
+        "由$\\int \\frac{f(x)}{\\sqrt{x}} dx=\\frac{x^2}{6}-x+C$，两边对x求导，在本题4≤x≤9上得$f(x)=\\frac{x^{\\frac{3}{2}}}{3}-\\sqrt{x}$；该区间f(x)>0。",
+        "求$f'(x)=\\frac{x-1}{2\\sqrt{x}}$，则$1+(f')^{2}=\\frac{(x+1)^2}{4x}$。因为x≥4，故$\\sqrt{1+(f')^{2}}=\\frac{x+1}{2\\sqrt{x}}$。",
+        "弧长$s=\\int _{4}^{9}\\frac{x+1}{2\\sqrt{x}}dx=[\\frac{x^{\\frac{3}{2}}}{3}+\\sqrt{x}]_{4}^{9}=12-\\frac{14}{3}=\\frac{22}{3}$。",
+        "绕x轴旋转曲面面积$A=2\\pi \\int _{4}^{9}f(x)\\sqrt{1+(f')^{2}}dx=\\pi \\int _{4}^{9}\\frac{x^2-2x-3}{3} dx$。",
+        "其原函数为$\\pi (\\frac{x^3}{9}-\\frac{x^2}{3}-x)$，在9处为45π，在4处为$-\\frac{20\\pi}{9}$；因此$A=45\\pi +\\frac{20\\pi}{9}=\\frac{425\\pi}{9}$。所求为$s=\\frac{22}{3}$、$A=\\frac{425\\pi}{9}$。"
+      ]
+    },
+    {
+      "rangeId": "M2-2021-Q20-P01",
+      "field": "why",
+      "before": "写y′−6y/x=−6/x，乘积分因子x^(−6)。",
+      "after": "写$y'-\\frac{6y}{x}=-\\frac{6}{x}$，乘积分因子x^(−6)。"
+    },
+    {
+      "rangeId": "M2-2021-Q20-P01",
+      "field": "firstAction",
+      "before": "写y′−6y/x=−6/x，乘积分因子x^(−6)。",
+      "after": "写$y'-\\frac{6y}{x}=-\\frac{6}{x}$，乘积分因子x^(−6)。"
+    },
+    {
+      "rangeId": "M2-2021-Q20-P01",
+      "field": "steps",
+      "before": [
+        "写y′−6y/x=−6/x，乘积分因子x^(−6)。",
+        "得(x^(−6)y)′=−6x^(−7)，积分得y=1+Cx⁶。",
+        "代y(√3)=10，得到C=1/3，所以y=1+x⁶/3。"
+      ],
+      "after": [
+        "写$y'-\\frac{6y}{x}=-\\frac{6}{x}$，乘积分因子x^(−6)。",
+        "得(x^(−6)y)′=−6x^(−7)，积分得y=1+Cx⁶。",
+        "代y(√3)=10，得到$C=\\frac{1}{3}$，所以$y=1+\\frac{x^6}{3}$。"
+      ]
+    },
+    {
+      "rangeId": "M2-2021-Q20-P02",
+      "field": "why",
+      "before": "承接y(t)=1+t⁶/3，法线为Y−(1+t⁶/3)=−(X−t)/(2t⁵)。",
+      "after": "承接$y(t)=1+\\frac{t^6}{3}$，法线为$Y-(1+\\frac{t^6}{3})=-\\frac{X-t}{2t^5}$。"
+    },
+    {
+      "rangeId": "M2-2021-Q20-P02",
+      "field": "firstAction",
+      "before": "承接y(t)=1+t⁶/3，法线为Y−(1+t⁶/3)=−(X−t)/(2t⁵)。",
+      "after": "承接$y(t)=1+\\frac{t^6}{3}$，法线为$Y-(1+\\frac{t^6}{3})=-\\frac{X-t}{2t^5}$。"
+    },
+    {
+      "rangeId": "M2-2021-Q20-P02",
+      "field": "steps",
+      "before": [
+        "承接y(t)=1+t⁶/3，法线为Y−(1+t⁶/3)=−(X−t)/(2t⁵)。",
+        "令X=0，得I(t)=1+t⁶/3+1/(2t⁴)。",
+        "I′(t)=2t⁵−2t^(−5)，仅在t=1为0，左负右正。",
+        "又t→0+、∞时I→∞，故最小点P=(1,4/3)，最小截距11/6。"
+      ],
+      "after": [
+        "承接$y(t)=1+\\frac{t^6}{3}$，法线为$Y-(1+\\frac{t^6}{3})=-\\frac{X-t}{2t^5}$。",
+        "令X=0，得$I(t)=1+\\frac{t^6}{3}+\\frac{1}{2t^4}$。",
+        "I′(t)=2t⁵−2t^(−5)，仅在t=1为0，左负右正。",
+        "又t→0+、∞时I→∞，故最小点$P=(1,\\frac{4}{3})$，最小截距$\\frac{11}{6}$。"
+      ]
+    },
+    {
+      "rangeId": "M2-2021-Q21-WHOLE",
+      "field": "steps",
+      "before": [
+        "化曲线但保留原点",
+        "原式变$r^{4}=r^{2}\\cos 2\\theta$。$r=0$本来是边界点；非零支为$r^{2}=\\cos 2\\theta$，不把约去$r^{2}$理解为删除原点。",
+        "射线决定完整区域",
+        "第一象限$\\cos 2\\theta \\ge 0$给$0\\le \\theta \\le \\pi /4$。与$x$轴围出的有界瓣沿每条射线从$0$到$r=\\sqrt{\\cos(2\\theta)}$。",
+        "把被积函数和面积元一起替换",
+        "$I=\\int _0^{\\pi /4}\\int _0^{\\sqrt{\\cos(2\\theta)}} r^{3}\\cos \\theta \\sin \\theta drd\\theta$。",
+        "先完成径向积分",
+        "径向积分$r^{4}/4$在上限为$\\cos ^{2}2\\theta /4$，$\\cos \\theta \\sin \\theta =\\sin 2\\theta /2$，所以$I=(1/8)\\int _0^{\\pi /4}\\sin 2\\theta \\cos ^{2}2\\theta d\\theta$。",
+        "按复合幂表取原函数",
+        "$[\\cos ^{3}2\\theta ]'=-6\\sin 2\\theta \\cos ^{2}2\\theta$，故$I=-[\\cos ^{3}2\\theta ]_0^{\\pi /4}/48=1/48$。"
+      ],
+      "after": [
+        "化曲线但保留原点",
+        "原式变$r^{4}=r^{2}\\cos 2\\theta$。$r=0$本来是边界点；非零支为$r^{2}=\\cos 2\\theta$，不把约去$r^{2}$理解为删除原点。",
+        "射线决定完整区域",
+        "第一象限$\\cos 2\\theta \\ge 0$给$0\\le \\theta \\le \\frac{\\pi}{4}$。与$x$轴围出的有界瓣沿每条射线从$0$到$r=\\sqrt{\\cos(2\\theta)}$。",
+        "把被积函数和面积元一起替换",
+        "$I=\\int _0^{\\frac{\\pi}{4}}\\int _0^{\\sqrt{\\cos(2\\theta)}} r^{3}\\cos \\theta \\sin \\theta drd\\theta$。",
+        "先完成径向积分",
+        "径向积分$\\frac{r^4}{4}$在上限为$\\frac{\\cos^{2}2\\theta}{4}$，$\\cos \\theta \\sin \\theta =\\frac{\\sin2\\theta}{2}$，所以$I=(\\frac{1}{8})\\int _0^{\\frac{\\pi}{4}}\\sin 2\\theta \\cos ^{2}2\\theta d\\theta$。",
+        "按复合幂表取原函数",
+        "$[\\cos ^{3}2\\theta ]'=-6\\sin 2\\theta \\cos ^{2}2\\theta$，故$I=-\\frac{[\\cos^{3}2\\theta]_0^{\\frac{\\pi}{4}}}{48}=\\frac{1}{48}$。"
+      ]
+    },
+    {
+      "rangeId": "M2-2022-Q01-WHOLE",
+      "field": "firstAction",
+      "before": "把α~β写成lim α/β=1，把α-β=o(α)写成lim(α-β)/α=0。非零无穷小保证去心邻域比值有意义。",
+      "after": "把α~β写成$\\lim  \\frac{\\alpha}{\\beta}=1$，把α-β=o(α)写成$\\lim \\frac{\\alpha-\\beta}{\\alpha}=0$。非零无穷小保证去心邻域比值有意义。"
+    },
+    {
+      "rangeId": "M2-2022-Q01-WHOLE",
+      "field": "steps",
+      "before": [
+        "把α~β写成lim α/β=1，把α-β=o(α)写成lim(α-β)/α=0。非零无穷小保证去心邻域比值有意义。",
+        "①：(α/β)²→1，故平方等价。②：α=x,β=-x满足平方等价，但α/β=-1，故②假。",
+        "③：(α-β)/α=1-β/α→0。④：由1-β/α→0知β/α→1，取倒数得α/β→1。"
+      ],
+      "after": [
+        "把α~β写成$\\lim  \\frac{\\alpha}{\\beta}=1$，把α-β=o(α)写成$\\lim \\frac{\\alpha-\\beta}{\\alpha}=0$。非零无穷小保证去心邻域比值有意义。",
+        "①：$(\\frac{\\alpha}{\\beta})^{2}\\to 1$，故平方等价。②：α=x,β=-x满足平方等价，但$\\frac{\\alpha}{\\beta}=-1$，故②假。",
+        "③：$\\frac{\\alpha-\\beta}{\\alpha}=1-\\frac{\\beta}{\\alpha}\\to 0$。④：由$1-\\frac{\\beta}{\\alpha}\\to 0$知$\\frac{\\beta}{\\alpha}\\to 1$，取倒数得$\\frac{\\alpha}{\\beta}\\to 1$。"
+      ]
+    },
+    {
+      "rangeId": "M2-2022-Q02-WHOLE",
+      "field": "steps",
+      "before": [
+        "先重写同一三角区域",
+        "$0\\le y\\le 2$且$y\\le x\\le 2$，等价$0\\le x\\le 2$且$0\\le y\\le x$。三角形顶点$(0,0),(2,0),(2,2)$。",
+        "把y放进内层积分",
+        "$I=\\int _0^{2} dx\\int _0^x y/\\sqrt{1+x^{3}}dy$。不能只乘区间长度$x$，因为分子$y$也随内变量变。",
+        "完成容易的内积分",
+        "$\\int _0^x y dy=x^{2}/2$，得到$I=(1/2)\\int _0^{2}x^{2}/\\sqrt{1+x^{3}}dx$。",
+        "用显式复合幂原函数",
+        "$[\\sqrt{1+x^{3}}]'=3x^{2}/[2\\sqrt{1+x^{3}}]$，所以$I=(1/3)[\\sqrt{1+x^{3}}]_0^{2}=(3-1)/3=2/3$，$D$。"
+      ],
+      "after": [
+        "先重写同一三角区域",
+        "$0\\le y\\le 2$且$y\\le x\\le 2$，等价$0\\le x\\le 2$且$0\\le y\\le x$。三角形顶点$(0,0),(2,0),(2,2)$。",
+        "把y放进内层积分",
+        "$I=\\int _0^{2} dx\\int _0^x \\frac{y}{\\sqrt{1+x^3}}dy$。不能只乘区间长度$x$，因为分子$y$也随内变量变。",
+        "完成容易的内积分",
+        "$\\int _0^x y dy=\\frac{x^2}{2}$，得到$I=(\\frac{1}{2})\\int _0^{2}\\frac{x^2}{\\sqrt{1+x^3}}dx$。",
+        "用显式复合幂原函数",
+        "$[\\sqrt{1+x^{3}}]'=\\frac{3x^2}{2\\sqrt{1+x^3}}$，所以$I=(\\frac{1}{3})[\\sqrt{1+x^{3}}]_0^{2}=\\frac{3-1}{3}=\\frac{2}{3}$，$D$。"
+      ]
+    },
+    {
+      "rangeId": "M2-2022-Q03-WHOLE",
+      "field": "steps",
+      "before": [
+        "由f″(x0)存在，f′在x0可导，从而在x0连续。若f′(x0)>0，则存在δ>0使|x-x0|<δ时f′(x)>0，由中值定理f在该邻域严格增加，B成立。",
+        "A反例：f(x)=x³,x0=0；严格增加但f′(0)=0。C反例：f(x)=x⁴,x0=0；按原卷凹函数（向上弯曲）约定成立，但f″(0)=0。",
+        "D反例（理论说明）：f(0)=0，x≠0时f=x²+x⁵sin(1/x²)。f′(0)=0，f″(0)=2。",
+        "对x≠0，f′=2x+5x⁴sin(1/x²)-2x²cos(1/x²)，f″=2+20x³sin(1/x²)-14xcos(1/x²)-4sin(1/x²)/x。",
+        "取x_n=(π/2+2nπ)^(-1/2)→0+，f″(x_n)=2+20x_n³-4/x_n<0（充分大n）；因而任意0邻域都不能保持凹函数，D不成立。"
+      ],
+      "after": [
+        "由f″(x0)存在，f′在x0可导，从而在x0连续。若f′(x0)>0，则存在δ>0使|x-x0|<δ时f′(x)>0，由中值定理f在该邻域严格增加，B成立。",
+        "A反例：f(x)=x³,x0=0；严格增加但f′(0)=0。C反例：f(x)=x⁴,x0=0；按原卷凹函数（向上弯曲）约定成立，但f″(0)=0。",
+        "D反例（理论说明）：f(0)=0，x≠0时$f=x^{2}+x^{5}\\sin (\\frac{1}{x^2})$。f′(0)=0，f″(0)=2。",
+        "对x≠0，$f'=2x+5x^{4}\\sin (\\frac{1}{x^2})-2x^{2}\\cos (\\frac{1}{x^2})$，$f^{\\prime\\prime}=2+20x^{3}\\sin (\\frac{1}{x^2})-14x\\cos(\\frac{1}{x^2})-4\\frac{\\sin(\\frac{1}{x^2})}{x}$。",
+        "取$x_n=\\left(\\frac{\\pi}{2}+2n\\pi\\right)^{-\\frac{1}{2}}\\to 0+$，$f^{\\prime\\prime}(x_n)=2+20x_n^{3}-\\frac{4}{x_n}<0$（充分大n）；因而任意0邻域都不能保持凹函数，D不成立。"
+      ]
+    },
+    {
+      "rangeId": "M2-2022-Q04-WHOLE",
+      "field": "checks",
+      "before": [
+        "取f(t)=1时F=(x-y)²/2，偏导符号与结果一致（理论检查）。"
+      ],
+      "after": [
+        "取f(t)=1时$F=\\frac{(x-y)^2}{2}$，偏导符号与结果一致（理论检查）。"
+      ]
+    },
+    {
+      "rangeId": "M2-2022-Q05-WHOLE",
+      "field": "firstAction",
+      "before": "在1/2拆开，因ln x<0，可对负的被积函数取绝对值判敛。",
+      "after": "在$\\frac{1}{2}$拆开，因ln x<0，可对负的被积函数取绝对值判敛。"
+    },
+    {
+      "rangeId": "M2-2022-Q05-WHOLE",
+      "field": "steps",
+      "before": [
+        "在1/2拆开，因ln x<0，可对负的被积函数取绝对值判敛。",
+        "x→0+时(1-x)^(p-1)→1，|被积式|~(-ln x)x^(-p)。令t=-ln x，积分尾部成为∫ t e^{(p-1)t}dt，恰当p<1收敛，p≥1发散。",
+        "x→1-时-ln x~1-x且x^p→1，绝对值~(1-x)^p；幂积分在p>-1时收敛，p≤-1发散。",
+        "两端同时收敛要求-1<p<1。"
+      ],
+      "after": [
+        "在$\\frac{1}{2}$拆开，因ln x<0，可对负的被积函数取绝对值判敛。",
+        "x→0+时(1-x)^(p-1)→1，|被积式|~(-ln x)x^(-p)。令t=-ln x，积分尾部成为∫ t e^{(p-1)t}dt，恰当p<1收敛，p≥1发散。",
+        "x→1-时-ln x~1-x且x^p→1，绝对值~(1-x)^p；幂积分在p>-1时收敛，p≤-1发散。",
+        "两端同时收敛要求-1<p<1。"
+      ]
+    },
+    {
+      "rangeId": "M2-2022-Q06-WHOLE",
+      "field": "firstAction",
+      "before": "由|x_n|≤π/2得cos x_n∈[0,1]，sin(cos x_n)∈[0,sin1]。",
+      "after": "由$|x_n|\\le \\frac{\\pi}{2}$得cos x_n∈[0,1]，sin(cos x_n)∈[0,sin1]。"
+    },
+    {
+      "rangeId": "M2-2022-Q06-WHOLE",
+      "field": "steps",
+      "before": [
+        "由|x_n|≤π/2得cos x_n∈[0,1]，sin(cos x_n)∈[0,sin1]。",
+        "若sin(cos x_n)→a，连续反函数arcsin在[0,sin1]上给cos x_n=arcsin(sin(cos x_n))→arcsin a。",
+        "令x_n=(-1)^nπ/2，则sin(cos x_n)=0收敛，x_n不收敛，故B的原数列结论错误且D中“不一定存在”成立。",
+        "同一反例下cos(sin x_n)=cos1收敛，但sin x_n=(-1)^n、x_n均不收敛，A、C都假。"
+      ],
+      "after": [
+        "由$|x_n|\\le \\frac{\\pi}{2}$得cos x_n∈[0,1]，sin(cos x_n)∈[0,sin1]。",
+        "若sin(cos x_n)→a，连续反函数arcsin在[0,sin1]上给cos x_n=arcsin(sin(cos x_n))→arcsin a。",
+        "令$x_n=(-1)^n\\frac{\\pi}{2}$，则sin(cos x_n)=0收敛，x_n不收敛，故B的原数列结论错误且D中“不一定存在”成立。",
+        "同一反例下cos(sin x_n)=cos1收敛，但sin x_n=(-1)^n、x_n均不收敛，A、C都假。"
+      ]
+    },
+    {
+      "rangeId": "M2-2022-Q07-WHOLE",
+      "field": "firstAction",
+      "before": "对0<x<1，令h(x)=ln(1+x)-x/2；h(0)=0，h′=1/(1+x)-1/2>0，因此ln(1+x)>x/2。故I₂>I₁。",
+      "after": "对0<x<1，令$h(x)=\\ln (1+x)-\\frac{x}{2}$；h(0)=0，$h'=\\frac{1}{1+x}-\\frac{1}{2}>0$，因此$\\ln (1+x)>\\frac{x}{2}$。故I₂>I₁。"
+    },
+    {
+      "rangeId": "M2-2022-Q07-WHOLE",
+      "field": "steps",
+      "before": [
+        "对0<x<1，令h(x)=ln(1+x)-x/2；h(0)=0，h′=1/(1+x)-1/2>0，因此ln(1+x)>x/2。故I₂>I₁。",
+        "又令k(x)=x-ln(1+x)，k(0)=0，k′=x/(1+x)>0，故ln(1+x)<x。因cos x>0，ln(1+x)/(1+cos x)<x。",
+        "因sin x<1，2x/(1+sin x)>x，于是I₂<∫₀¹x dx<I₃。",
+        "逐点严格不等式在(0,1)成立，积分后仍严格，得I₁<I₂<I₃。"
+      ],
+      "after": [
+        "对0<x<1，令$h(x)=\\ln (1+x)-\\frac{x}{2}$；h(0)=0，$h'=\\frac{1}{1+x}-\\frac{1}{2}>0$，因此$\\ln (1+x)>\\frac{x}{2}$。故I₂>I₁。",
+        "又令k(x)=x-ln(1+x)，k(0)=0，$k'=\\frac{x}{1+x}>0$，故ln(1+x)<x。因cos x>0，$\\frac{\\ln(1+x)}{1+\\cos x}<x$。",
+        "因sin x<1，$\\frac{2x}{1+\\sin x}>x$，于是I₂<∫₀¹x dx<I₃。",
+        "逐点严格不等式在(0,1)成立，积分后仍严格，得I₁<I₂<I₃。"
+      ]
+    },
+    {
+      "rangeId": "M2-2022-Q11-WHOLE",
+      "field": "firstAction",
+      "before": "设L(x)=((1+eˣ)/2)^cot x>0，ln L=ln(1+(eˣ-1)/2)/tan x。",
+      "after": "设$L(x)=\\left(\\frac{1+e^x}{2}\\right)^{\\cot x}>0$，$\\ln  L=\\frac{\\ln(1+\\frac{e^x-1}{2})}{\\tan x}$。"
+    },
+    {
+      "rangeId": "M2-2022-Q11-WHOLE",
+      "field": "steps",
+      "before": [
+        "设L(x)=((1+eˣ)/2)^cot x>0，ln L=ln(1+(eˣ-1)/2)/tan x。",
+        "x→0时(eˣ-1)/2→0，ln(1+u)~u，eˣ-1~x，tan x~x，故ln L→1/2。",
+        "指数函数连续，L→exp(1/2)=√e。"
+      ],
+      "after": [
+        "设$L(x)=\\left(\\frac{1+e^x}{2}\\right)^{\\cot x}>0$，$\\ln  L=\\frac{\\ln(1+\\frac{e^x-1}{2})}{\\tan x}$。",
+        "x→0时$\\frac{e^x-1}{2}\\to 0$，ln(1+u)~u，eˣ-1~x，tan x~x，故$\\ln  L\\to \\frac{1}{2}$。",
+        "指数函数连续，$L\\to \\exp (\\frac{1}{2})=\\sqrt{e}$。"
+      ]
+    },
+    {
+      "rangeId": "M2-2022-Q11-WHOLE",
+      "field": "checks",
+      "before": [
+        "从左右两侧cot与对数同变号，乘积均趋正1/2。"
+      ],
+      "after": [
+        "从左右两侧cot与对数同变号，乘积均趋正$\\frac{1}{2}$。"
+      ]
+    },
+    {
+      "rangeId": "M2-2022-Q12-WHOLE",
+      "field": "steps",
+      "before": [
+        "求并确认唯一点值",
+        "$x=1$时$y^{3}+y=2$，左侧严格递增（导数$3y^{2}+1>0$），$y=1$为唯一实根。$F_y(1,1)=4\\ne 0$。",
+        "完整求一次导",
+        "$2x+y+(x+3y^{2})y'=0$，代$(1,1)$得$3+4y'(1)=0$，所以$y'(1)=-3/4$。",
+        "继续对一般式求导",
+        "$2+2y'+6y(y')^{2}+(x+3y^{2})y''=0$。两个$y'$分别来自$y$的导数以及$xy'$的乘积求导。",
+        "按顺序代入已知数据",
+        "$2-3/2+6\\cdot 9/16+4y''=0$，即$31/8+4y''=0$，故$y''(1)=-31/32$。"
+      ],
+      "after": [
+        "求并确认唯一点值",
+        "$x=1$时$y^{3}+y=2$，左侧严格递增（导数$3y^{2}+1>0$），$y=1$为唯一实根。$F_y(1,1)=4\\ne 0$。",
+        "完整求一次导",
+        "$2x+y+(x+3y^{2})y'=0$，代$(1,1)$得$3+4y'(1)=0$，所以$y'(1)=-\\frac{3}{4}$。",
+        "继续对一般式求导",
+        "$2+2y'+6y(y')^{2}+(x+3y^{2})y''=0$。两个$y'$分别来自$y$的导数以及$xy'$的乘积求导。",
+        "按顺序代入已知数据",
+        "$2-\\frac{3}{2}+6\\cdot \\frac{9}{16}+4y''=0$，即$\\frac{31}{8}+4y''=0$，故$y''(1)=-\\frac{31}{32}$。"
+      ]
+    },
+    {
+      "rangeId": "M2-2022-Q13-WHOLE",
+      "field": "firstAction",
+      "before": "x²-x+1=(x-1/2)²+3/4>0，2x+3=(2x-1)+4。",
+      "after": "$x^{2}-x+1=(x-\\frac{1}{2})^{2}+\\frac{3}{4}>0$，2x+3=(2x-1)+4。"
+    },
+    {
+      "rangeId": "M2-2022-Q13-WHOLE",
+      "field": "steps",
+      "before": [
+        "x²-x+1=(x-1/2)²+3/4>0，2x+3=(2x-1)+4。",
+        "I=[ln(x²-x+1)]₀¹+4∫₀¹ dx/((x-1/2)²+3/4)。第一项为0。",
+        "原函数为(8/√3)arctan((2x-1)/√3)，两端反正切为±π/6。",
+        "I=(8/√3)(π/6+π/6)=8π/(3√3)=8√3π/9。"
+      ],
+      "after": [
+        "$x^{2}-x+1=(x-\\frac{1}{2})^{2}+\\frac{3}{4}>0$，2x+3=(2x-1)+4。",
+        "$I=[\\ln (x^{2}-x+1)]_{0}^{1}+4\\int _{0}^{1} \\frac{dx}{(x-\\frac{1}{2})^2+\\frac{3}{4}}$。第一项为0。",
+        "原函数为$(\\frac{8}{\\sqrt{3}})\\arctan (\\frac{2x-1}{\\sqrt{3}})$，两端反正切为$\\pm \\frac{\\pi}{6}$。",
+        "$I=(\\frac{8}{\\sqrt{3}})(\\frac{\\pi}{6}+\\frac{\\pi}{6})=\\frac{8\\pi}{3\\sqrt{3}}=\\frac{8\\sqrt{3}\\pi}{9}$。"
+      ]
+    },
+    {
+      "rangeId": "M2-2022-Q13-WHOLE",
+      "field": "checks",
+      "before": [
+        "求导ln(x²-x+1)+(8/√3)arctan((2x-1)/√3)可还原被积式。"
+      ],
+      "after": [
+        "求导$\\ln (x^{2}-x+1)+(\\frac{8}{\\sqrt{3}})\\arctan (\\frac{2x-1}{\\sqrt{3}})$可还原被积式。"
+      ]
+    },
+    {
+      "rangeId": "M2-2022-Q15-WHOLE",
+      "field": "firstAction",
+      "before": "0≤θ≤π/3时r=sin3θ≥0，只有端点r=0，不需乘花瓣数。",
+      "after": "$0\\le \\theta \\le \\frac{\\pi}{3}$时r=sin3θ≥0，只有端点r=0，不需乘花瓣数。"
+    },
+    {
+      "rangeId": "M2-2022-Q15-WHOLE",
+      "field": "steps",
+      "before": [
+        "0≤θ≤π/3时r=sin3θ≥0，只有端点r=0，不需乘花瓣数。",
+        "S=(1/2)∫₀^(π/3)sin²3θ dθ=(1/4)∫₀^(π/3)(1-cos6θ)dθ。",
+        "S=[θ/4-sin6θ/24]₀^(π/3)=π/12。"
+      ],
+      "after": [
+        "$0\\le \\theta \\le \\frac{\\pi}{3}$时r=sin3θ≥0，只有端点r=0，不需乘花瓣数。",
+        "$S=(\\frac{1}{2})\\int _{0}^{\\frac{\\pi}{3}}\\sin ^{2}3\\theta  d\\theta =(\\frac{1}{4})\\int _{0}^{\\frac{\\pi}{3}}(1-\\cos 6\\theta )d\\theta $。",
+        "$S=[\\frac{\\theta}{4}-\\frac{\\sin6\\theta}{24}]_{0}^{\\frac{\\pi}{3}}=\\frac{\\pi}{12}$。"
+      ]
+    },
+    {
+      "rangeId": "M2-2022-Q15-WHOLE",
+      "field": "checks",
+      "before": [
+        "一瓣面积≤(1/2)(π/3)=π/6，与结果相容。"
+      ],
+      "after": [
+        "一瓣面积$\\le (\\frac{1}{2})(\\frac{\\pi}{3})=\\frac{\\pi}{6}$，与结果相容。"
+      ]
+    },
+    {
+      "rangeId": "M2-2022-Q15-WHOLE",
+      "field": "pitfalls",
+      "before": [
+        "面积需要r²和1/2；不用r或弧长公式。"
+      ],
+      "after": [
+        "面积需要r²和$\\frac{1}{2}$；不用r或弧长公式。"
+      ]
+    },
+    {
+      "rangeId": "M2-2022-Q17-WHOLE",
+      "field": "firstAction",
+      "before": "设分子N(x)。N(x)/x²→2且x²→0，故N(x)→0；f在1连续给N(x)→-2f(1)，所以f(1)=0。",
+      "after": "设分子N(x)。$\\frac{N(x)}{x^2}\\to 2$且x²→0，故N(x)→0；f在1连续给N(x)→-2f(1)，所以f(1)=0。"
+    },
+    {
+      "rangeId": "M2-2022-Q17-WHOLE",
+      "field": "steps",
+      "before": [
+        "有限商先确定点值",
+        "分母$x^{2}\\to 0$且商$\\to 2$，分子必$\\to 0$；$f$连续又让分子$\\to -2f(1)$，所以$f(1)=0$。此步不能跳过。",
+        "把变化量写准确",
+        "第一个内增量$h_{1}=e^{x^{2}}-1$，第二个$h_{2}=\\sin ^{2}x$；均趋$0$，去心足够小时均正，因此差商可除。",
+        "拆出两段标准差商",
+        "原式$=[f(1+h_{1})-f(1)]/h_{1}\\cdot h_{1}/x^{2}-3[f(1+h_{2})-f(1)]/h_{2}\\cdot h_{2}/x^{2}$。两段首因子都趋$f'(1)$，不是$f'(0)$。",
+        "基本极限给两个比例1",
+        "$h_{1}/x^{2}\\to 1$，$h_{2}/x^{2}=(\\sin x/x)^{2}\\to 1$，于是原极限$-2f'(1)=2$，得$-1$。",
+        "回验符号与来源",
+        "取局部线性函数$f(t)=-(t-1)$，代回原式极限确为$-1+3=2$。原卷与解析均$+2$，旧转录$-2$必须隔离，不能混算。"
+      ],
+      "after": [
+        "有限商先确定点值",
+        "分母$x^{2}\\to 0$且商$\\to 2$，分子必$\\to 0$；$f$连续又让分子$\\to -2f(1)$，所以$f(1)=0$。此步不能跳过。",
+        "把变化量写准确",
+        "第一个内增量$h_{1}=e^{x^{2}}-1$，第二个$h_{2}=\\sin ^{2}x$；均趋$0$，去心足够小时均正，因此差商可除。",
+        "拆出两段标准差商",
+        "原式$=\\frac{f(1+h_1)-f(1)}{h_1}\\cdot \\frac{h_1}{x^2}-3\\frac{f(1+h_2)-f(1)}{h_2}\\cdot \\frac{h_2}{x^2}$。两段首因子都趋$f'(1)$，不是$f'(0)$。",
+        "基本极限给两个比例1",
+        "$\\frac{h_1}{x^2}\\to 1$，$\\frac{h_2}{x^2}=\\left(\\frac{\\sin x}{x}\\right)^2\\to 1$，于是原极限$-2f'(1)=2$，得$-1$。",
+        "回验符号与来源",
+        "取局部线性函数$f(t)=-(t-1)$，代回原式极限确为$-1+3=2$。原卷与解析均$+2$，旧转录$-2$必须隔离，不能混算。"
+      ]
+    },
+    {
+      "rangeId": "M2-2022-Q18-WHOLE",
+      "field": "firstAction",
+      "before": "x>0，方程除2x得y′-(2/x)y=(ln x-1/2)/x，积分因子x⁻²。",
+      "after": "x>0，方程除2x得$y'-(\\frac{2}{x})y=\\frac{\\ln x-\\frac{1}{2}}{x}$，积分因子x⁻²。"
+    },
+    {
+      "rangeId": "M2-2022-Q18-WHOLE",
+      "field": "steps",
+      "before": [
+        "x>0，方程除2x得y′-(2/x)y=(ln x-1/2)/x，积分因子x⁻²。",
+        "(y/x²)′=(ln x-1/2)/x³=[-ln x/(2x²)]′，故y=Cx²-(1/2)ln x。",
+        "初值y(1)=1/4给C=1/4，故y=x²/4-(ln x)/2，y′=(x-1/x)/2。",
+        "L=∫₁ᵉ√(1+(y′)²)dx=∫₁ᵉ√((x+1/x)²/4)dx。因x>0，平方根=(x+1/x)/2。",
+        "L=[x²/4+(ln x)/2]₁ᵉ=(e²+1)/4。"
+      ],
+      "after": [
+        "x>0，方程除2x得$y'-(\\frac{2}{x})y=\\frac{\\ln x-\\frac{1}{2}}{x}$，积分因子x⁻²。",
+        "$(\\frac{y}{x^2})'=\\frac{\\ln x-\\frac{1}{2}}{x^3}=[-\\frac{\\ln x}{2x^2}]'$，故$y=Cx^{2}-(\\frac{1}{2})\\ln  x$。",
+        "初值$y(1)=\\frac{1}{4}$给$C=\\frac{1}{4}$，故$y=\\frac{x^2}{4}-\\frac{\\ln x}{2}$，$y'=\\frac{x-\\frac{1}{x}}{2}$。",
+        "$L=\\int _{1}^{e}\\sqrt{1+(y')^2}dx=\\int _{1}^{e}\\sqrt{\\frac{(x+\\frac{1}{x})^2}{4}}dx$。因x>0，平方根$=\\frac{x+\\frac{1}{x}}{2}$。",
+        "$L=[\\frac{x^2}{4}+\\frac{\\ln x}{2}]_{1}^{e}=\\frac{e^2+1}{4}$。"
+      ]
+    },
+    {
+      "rangeId": "M2-2022-Q18-WHOLE",
+      "field": "checks",
+      "before": [
+        "代回2xy′-4y=2ln x-1且y(1)=1/4；弧长大于横向跨度e-1。"
+      ],
+      "after": [
+        "代回2xy′-4y=2ln x-1且$y(1)=\\frac{1}{4}$；弧长大于横向跨度e-1。"
+      ]
+    },
+    {
+      "rangeId": "M2-2022-Q18-WHOLE",
+      "field": "pitfalls",
+      "before": [
+        "√z²=|z|，须用x>0决定正号；初值是+1/4。"
+      ],
+      "after": [
+        "√z²=|z|，须用x>0决定正号；初值是$+\\frac{1}{4}$。"
+      ]
+    },
+    {
+      "rangeId": "M2-2022-Q19-WHOLE",
+      "field": "steps",
+      "before": [
+        "D在上半平面。x≥0部分D₁是半径2的第一象限四分之一圆；x≤0部分D₂是顶点(0,0),(-2,0),(0,2)的三角形。",
+        "极坐标中D₁：0≤θ≤π/2,0≤r≤2；D₂：π/2≤θ≤π,0≤r≤2/(sinθ-cosθ)。D₂分母在区间内为正。",
+        "被积式=(cosθ-sinθ)²=1-sin2θ，面积元=r dr dθ。原点单点未定义可任意赋值，0≤被积式≤2保证不改变积分。",
+        "I₁=2∫₀^(π/2)(1-sin2θ)dθ=π-2。",
+        "I₂=2∫_(π/2)^π (cosθ-sinθ)²/(sinθ-cosθ)²dθ=2(π/2)=π。",
+        "I=I₁+I₂=2π-2。"
+      ],
+      "after": [
+        "D在上半平面。x≥0部分D₁是半径2的第一象限四分之一圆；x≤0部分D₂是顶点(0,0),(-2,0),(0,2)的三角形。",
+        "极坐标中D₁：$0\\le \\theta \\le \\frac{\\pi}{2},0\\le r\\le 2$；D₂：$\\frac{\\pi}{2}\\le \\theta \\le \\pi ,0\\le r\\le \\frac{2}{\\sin\\theta-\\cos\\theta}$。D₂分母在区间内为正。",
+        "被积式=(cosθ-sinθ)²=1-sin2θ，面积元=r dr dθ。原点单点未定义可任意赋值，0≤被积式≤2保证不改变积分。",
+        "$I_{1}=2\\int _{0}^{\\frac{\\pi}{2}}(1-\\sin 2\\theta )d\\theta =\\pi -2$。",
+        "$I_{2}=2\\int _{\\frac{\\pi}{2}}^\\pi  \\frac{(\\cos\\theta-\\sin\\theta)^2}{(\\sin\\theta-\\cos\\theta)^2}d\\theta =2(\\frac{\\pi}{2})=\\pi $。",
+        "I=I₁+I₂=2π-2。"
+      ]
+    },
+    {
+      "rangeId": "M2-2022-Q19-WHOLE",
+      "field": "checks",
+      "before": [
+        "D₁关于x=y对称，D₂关于y=-x对称，(x-y)²/(x²+y²)处处0到2，结果正且小于2面积(D)=2(π+2)。"
+      ],
+      "after": [
+        "D₁关于x=y对称，D₂关于y=-x对称，$\\frac{(x-y)^2}{x^2+y^2}$处处0到2，结果正且小于2面积(D)=2(π+2)。"
+      ]
+    },
+    {
+      "rangeId": "M2-2022-Q22-P01",
+      "field": "steps",
+      "before": [
+        "二次型矩阵A=[[3,0,1],[0,4,0],[1,0,3]]，交叉项2x₁x₃对应a₁₃=a₃₁=1。",
+        "det(λI-A)=(λ-4)((λ-3)²-1)=(λ-2)(λ-4)²。",
+        "取λ=2的单位向量q₁=(1,0,-1)ᵀ/√2；λ=4的两正交单位向量q₂=(0,1,0)ᵀ，q₃=(1,0,1)ᵀ/√2。",
+        "Q=(q₁,q₂,q₃)=[[1/√2,0,1/√2],[0,1,0],[-1/√2,0,1/√2]]，QᵀQ=I，QᵀAQ=diag(2,4,4)。",
+        "令x=Qy，标准形f=2y₁²+4y₂²+4y₃²。"
+      ],
+      "after": [
+        "二次型矩阵A=[[3,0,1],[0,4,0],[1,0,3]]，交叉项2x₁x₃对应a₁₃=a₃₁=1。",
+        "det(λI-A)=(λ-4)((λ-3)²-1)=(λ-2)(λ-4)²。",
+        "取λ=2的单位向量$q_{1}=\\frac{1}{\\sqrt{2}}(1,0,-1)^{\\mathsf T}$；λ=4的两正交单位向量q₂=(0,1,0)ᵀ，$q_{3}=\\frac{1}{\\sqrt{2}}(1,0,1)^{\\mathsf T}$。",
+        "$Q=(q_{1},q_{2},q_{3})=[[\\frac{1}{\\sqrt{2}},0,\\frac{1}{\\sqrt{2}}],[0,1,0],[-\\frac{1}{\\sqrt{2}},0,\\frac{1}{\\sqrt{2}}]]$，QᵀQ=I，QᵀAQ=diag(2,4,4)。",
+        "令x=Qy，标准形f=2y₁²+4y₂²+4y₃²。"
+      ]
+    },
+    {
+      "rangeId": "M2-2022-Q22-P02",
+      "field": "steps",
+      "before": [
+        "承用P01的x=Qy，Q正交，所以xᵀx=yᵀy，x≠0等价于y≠0。",
+        "f/(xᵀx)=(2y₁²+4y₂²+4y₃²)/(y₁²+y₂²+y₃²)=2+2(y₂²+y₃²)/(y₁²+y₂²+y₃²)≥2。",
+        "y₂=y₃=0,y₁≠0时达到下界；对应x=t(1,0,-1)ᵀ,t≠0。所以min=2。"
+      ],
+      "after": [
+        "承用P01的x=Qy，Q正交，所以xᵀx=yᵀy，x≠0等价于y≠0。",
+        "$\\frac{f}{x^{\\mathsf T}x}=\\frac{2y_1^2+4y_2^2+4y_3^2}{y_1^2+y_2^2+y_3^2}=2+\\frac{2(y_2^2+y_3^2)}{y_1^2+y_2^2+y_3^2}\\ge 2$。",
+        "y₂=y₃=0,y₁≠0时达到下界；对应x=t(1,0,-1)ᵀ,t≠0。所以min=2。"
+      ]
+    },
+    {
+      "rangeId": "M2-2023-Q02-WHOLE",
+      "field": "firstAction",
+      "before": "A、B、C的左支ln(√(1+x²)−x)导数为−1/√(1+x²)，均不符。",
+      "after": "A、B、C的左支ln(√(1+x²)−x)导数为$-\\frac{1}{\\sqrt{1+x^2}}$，均不符。"
+    },
+    {
+      "rangeId": "M2-2023-Q02-WHOLE",
+      "field": "steps",
+      "before": [
+        "A、B、C的左支ln(√(1+x²)−x)导数为−1/√(1+x²)，均不符。",
+        "D左支导数为1/√(1+x²)；右支导数为sin x+(x+1)cos x−sin x=(x+1)cos x。",
+        "D的F(0)=1，右极限为1；左右差商均趋1，所以在0可导且F′(0)=1=f(0)。"
+      ],
+      "after": [
+        "A、B、C的左支ln(√(1+x²)−x)导数为$-\\frac{1}{\\sqrt{1+x^2}}$，均不符。",
+        "D左支导数为$\\frac{1}{\\sqrt{1+x^2}}$；右支导数为sin x+(x+1)cos x−sin x=(x+1)cos x。",
+        "D的F(0)=1，右极限为1；左右差商均趋1，所以在0可导且F′(0)=1=f(0)。"
+      ]
+    },
+    {
+      "rangeId": "M2-2025-Q04-WHOLE",
+      "field": "why",
+      "before": "把每个小o命题变成比值趋零，再使用已知f/g→0。",
+      "after": "把每个小o命题变成比值趋零，再使用已知$\\frac{f}{g}\\to 0$。"
+    },
+    {
+      "rangeId": "M2-2025-Q04-WHOLE",
+      "field": "firstAction",
+      "before": "写(f+g)/g=f/g+1以排除第一条",
+      "after": "写$\\frac{f+g}{g}=\\frac{f}{g}+1$以排除第一条"
+    },
+    {
+      "rangeId": "M2-2025-Q04-WHOLE",
+      "field": "steps",
+      "before": [
+        "写(f+g)/g=f/g+1以排除第一条",
+        "写fg/f²=g/f检查第二条，不能由原条件推出趋零",
+        "利用e^g-1与g等价，得f/(e^g-1)=(f/g)·g/(e^g-1)→0",
+        "用f=g^{3/2}且g>0趋零等反例检验不能随意提高到g²"
+      ],
+      "after": [
+        "写$\\frac{f+g}{g}=\\frac{f}{g}+1$以排除第一条",
+        "写$\\frac{fg}{f^2}=\\frac{g}{f}$检查第二条，不能由原条件推出趋零",
+        "利用e^g-1与g等价，得$\\frac{f}{e^g-1}=(\\frac{f}{g})\\cdot \\frac{g}{e^g-1}\\to 0$",
+        "用$f=g^{\\frac{3}{2}}$且g>0趋零等反例检验不能随意提高到g²"
+      ]
+    },
+    {
+      "rangeId": "M2-2025-Q04-WHOLE",
+      "field": "pitfalls",
+      "before": [
+        "只看f/g→0却忘g→0",
+        "把高阶关系再强行平方"
+      ],
+      "after": [
+        "只看$\\frac{f}{g}\\to 0$却忘g→0",
+        "把高阶关系再强行平方"
+      ]
+    },
+    {
+      "rangeId": "M2-2026-Q01-WHOLE",
+      "field": "firstAction",
+      "before": "写arcsin x=x+O(x³)、∛(1+x²)-1=x²/3+O(x⁴)",
+      "after": "写arcsin x=x+O(x³)、$\\sqrt[3]{1+x^{2}}-1=\\frac{x^2}{3}+O(x^{4})$"
+    },
+    {
+      "rangeId": "M2-2026-Q01-WHOLE",
+      "field": "steps",
+      "before": [
+        "写arcsin x=x+O(x³)、∛(1+x²)-1=x²/3+O(x⁴)",
+        "一次项系数b+1须为0，二次系数a须等于1/3",
+        "回查比值趋1，得a=1/3、b=-1并核选项"
+      ],
+      "after": [
+        "写arcsin x=x+O(x³)、$\\sqrt[3]{1+x^{2}}-1=\\frac{x^2}{3}+O(x^{4})$",
+        "一次项系数b+1须为0，二次系数a须等于$\\frac{1}{3}$",
+        "回查比值趋1，得$a=\\frac{1}{3}$、b=-1并核选项"
+      ]
+    },
+    {
+      "rangeId": "M2-2026-Q02-WHOLE",
+      "field": "steps",
+      "before": [
+        "把两个特解翻译成算子关系",
+        "$Ly_{1}=Ly_{2}=F$。并不需要假设$y_{1},y_{2}$不同或线性无关。",
+        "第一个组合仍满足原右端",
+        "$L(2\\lambda y_{1}+\\mu y_{2})=(2\\lambda +\\mu )F$，应等于$F$，故$2\\lambda +\\mu =1$。",
+        "第二个组合满足齐次右端",
+        "$L(\\lambda y_{1}-2\\mu y_{2})=(\\lambda -2\\mu )F$，应恒为$0$；由$F$不恒为$0$，得$\\lambda -2\\mu =0$。",
+        "联立并回验",
+        "$\\lambda =2\\mu$，代第一式$5\\mu =1$，所以$\\mu =1/5$、$\\lambda =2/5$，$B$。代回两系数分别$1$与$0$，其他组选项不同时满足。"
+      ],
+      "after": [
+        "把两个特解翻译成算子关系",
+        "$Ly_{1}=Ly_{2}=F$。并不需要假设$y_{1},y_{2}$不同或线性无关。",
+        "第一个组合仍满足原右端",
+        "$L(2\\lambda y_{1}+\\mu y_{2})=(2\\lambda +\\mu )F$，应等于$F$，故$2\\lambda +\\mu =1$。",
+        "第二个组合满足齐次右端",
+        "$L(\\lambda y_{1}-2\\mu y_{2})=(\\lambda -2\\mu )F$，应恒为$0$；由$F$不恒为$0$，得$\\lambda -2\\mu =0$。",
+        "联立并回验",
+        "$\\lambda =2\\mu$，代第一式$5\\mu =1$，所以$\\mu =\\frac{1}{5}$、$\\lambda =\\frac{2}{5}$，$B$。代回两系数分别$1$与$0$，其他组选项不同时满足。"
+      ]
+    },
+    {
+      "rangeId": "M2-2026-Q04-WHOLE",
+      "field": "steps",
+      "before": [
+        "质点对微段的引力大小为 \\(dF=\\frac{Gm\\,dx}{1+x^2}\\)，方向从微段 \\((x,0)\\) 指向质点 \\((0,1)\\)。",
+        "竖直投影系数是竖直距离除以总距离，即 \\(\\frac1{\\sqrt{1+x^2}}\\)。故 \\(dF_y=\\frac{Gm\\,dx}{(1+x^2)^{3/2}}\\)。",
+        "对称小段的水平分量相消，竖直分量相加，\\(F=\\int_{-1}^1\\frac{Gm}{(1+x^2)^{3/2}}\\,dx=\\int_0^1\\frac{2Gm}{(1+x^2)^{3/2}}\\,dx\\)，选D。",
+        "这里沿线段的质量分布积分，所求为力，不是沿运动路径计算功；若反问线段对质点的力，大小相同、方向向下。"
+      ],
+      "after": [
+        "质点对微段的引力大小为 \\(dF=\\frac{Gm\\,dx}{1+x^2}\\)，方向从微段 \\((x,0)\\) 指向质点 \\((0,1)\\)。",
+        "竖直投影系数是竖直距离除以总距离，即 \\(\\frac1{\\sqrt{1+x^2}}\\)。故 \\(dF_y=\\frac{Gm\\,dx}{(1+x^2)^{\\frac{3}{2}}}\\)。",
+        "对称小段的水平分量相消，竖直分量相加，\\(F=\\int_{-1}^1\\frac{Gm}{(1+x^2)^{\\frac{3}{2}}}\\,dx=\\int_0^1\\frac{2Gm}{(1+x^2)^{\\frac{3}{2}}}\\,dx\\)，选D。",
+        "这里沿线段的质量分布积分，所求为力，不是沿运动路径计算功；若反问线段对质点的力，大小相同、方向向下。"
+      ]
+    },
+    {
+      "rangeId": "M2-2026-Q06-WHOLE",
+      "field": "steps",
+      "before": [
+        "由上下限相同得f(1)=0，故g(0)=1",
+        "由变上限链式求导得f′(x)=3x²e^{x³}/(1+x⁶)，所以f′(1)=3e/2",
+        "用g′(0)=1/f′(1)=2/(3e)，核点值与导数成对的选项"
+      ],
+      "after": [
+        "由上下限相同得f(1)=0，故g(0)=1",
+        "由变上限链式求导得$f'(x)=\\frac{3x^2e^{x^3}}{1+x^6}$，所以$f'(1)=\\frac{3e}{2}$",
+        "用$g'(0)=\\frac{1}{f'(1)}=\\frac{2}{3e}$，核点值与导数成对的选项"
+      ]
+    },
+    {
+      "rangeId": "M2-2026-Q11-WHOLE",
+      "field": "steps",
+      "before": [
+        "在0处arctan x∼x、x+1∼1，等价x^{1-p}，需1-p>-1即p<2",
+        "在无穷处arctan x→π/2、x+1∼x，等价(π/2)x^{-p-1}，需p>0",
+        "交集0<p<2，分别核p=0、2的对数发散，端点不取"
+      ],
+      "after": [
+        "在0处arctan x∼x、x+1∼1，等价x^{1-p}，需1-p>-1即p<2",
+        "在无穷处$\\arctan  x\\to \\frac{\\pi}{2}$、x+1∼x，等价$(\\frac{\\pi}{2})x^{-p-1}$，需p>0",
+        "交集0<p<2，分别核p=0、2的对数发散，端点不取"
+      ]
+    },
+    {
+      "rangeId": "M2-2026-Q12-WHOLE",
+      "field": "target",
+      "before": "求1/x-ln(1+x)/(x sin x)在0处的极限。",
+      "after": "求$\\frac{1}{x}-\\frac{\\ln(1+x)}{x\\sin x}$在0处的极限。"
+    },
+    {
+      "rangeId": "M2-2026-Q12-WHOLE",
+      "field": "firstAction",
+      "before": "通分为[sin x-ln(1+x)]/(x sin x)",
+      "after": "通分为$\\frac{\\sin x-\\ln(1+x)}{x\\sin x}$"
+    },
+    {
+      "rangeId": "M2-2026-Q12-WHOLE",
+      "field": "steps",
+      "before": [
+        "通分为[sin x-ln(1+x)]/(x sin x)",
+        "展开sin x=x+O(x³)、ln(1+x)=x-x²/2+O(x³)，故分子=x²/2+O(x³)",
+        "分母∼x²，得极限1/2；核不能分别对发散两项取极限"
+      ],
+      "after": [
+        "通分为$\\frac{\\sin x-\\ln(1+x)}{x\\sin x}$",
+        "展开sin x=x+O(x³)、$\\ln (1+x)=x-\\frac{x^2}{2}+O(x^{3})$，故分子$=\\frac{x^2}{2}+O(x^{3})$",
+        "分母∼x²，得极限$\\frac{1}{2}$；核不能分别对发散两项取极限"
+      ]
+    },
+    {
+      "rangeId": "M2-2026-Q13-WHOLE",
+      "field": "steps",
+      "before": [
+        "把原式视为关于y的二次方程：(y+√3x)²=1+2x²。通过(0,1)的分支是y=−√3x+√(1+2x²)，另一负根支在(0,−1)，不能混用。",
+        "y′=−√3+2x/√(1+2x²)，y″=2/(1+2x²)^(3/2)。",
+        "在x=0得y′=−√3、y″=2，κ=|y″|/[1+(y′)²]^(3/2)=2/8=1/4。原问曲率半径R=1/κ=4。"
+      ],
+      "after": [
+        "把原式视为关于y的二次方程：(y+√3x)²=1+2x²。通过(0,1)的分支是y=−√3x+√(1+2x²)，另一负根支在(0,−1)，不能混用。",
+        "$y'=-\\sqrt{3}+\\frac{2x}{\\sqrt{1+2x^2}}$，$y^{\\prime\\prime}=\\frac{2}{(1+2x^2)^{\\frac{3}{2}}}$。",
+        "在x=0得y′=−√3、y″=2，$\\kappa =\\frac{|y''|}{[1+(y')^2]^{\\frac{3}{2}}}=\\frac{2}{8}=\\frac{1}{4}$。原问曲率半径$R=\\frac{1}{\\kappa}=4$。"
+      ]
+    },
+    {
+      "rangeId": "M2-2026-Q13-WHOLE",
+      "field": "pitfalls",
+      "before": [
+        "二阶交叉项漏系数2",
+        "输出曲率1/4"
+      ],
+      "after": [
+        "二阶交叉项漏系数2",
+        "输出曲率$\\frac{1}{4}$"
+      ]
+    },
+    {
+      "rangeId": "M2-2026-Q14-WHOLE",
+      "field": "steps",
+      "before": [
+        "先对齐内点",
+        "$t=1$时$(\\ln t,\\sin \\pi t)=(0,0)$，正好是题给全微分的位置；两项偏导数据都能使用。",
+        "先写完整链式公式",
+        "$g'(t)=f_x(\\ln t,\\sin \\pi t)/t+\\pi \\cos (\\pi t) f_y(\\ln t,\\sin \\pi t)$。",
+        "再代内层速度和点梯度",
+        "$t=1$时内层导数为$1$和$-\\pi$，故$g'(1)=\\pi \\cdot 1+3\\cdot (-\\pi )=-2\\pi$。",
+        "说明来源中间式的错误",
+        "原解析一般式写$\\pi \\cos x$漏了$\\cos$内部$\\pi$，下一行却按$\\cos \\pi$代值，所以最终$-2\\pi$正确。保留终值但修正一般公式，不照抄错误中间式。"
+      ],
+      "after": [
+        "先对齐内点",
+        "$t=1$时$(\\ln t,\\sin \\pi t)=(0,0)$，正好是题给全微分的位置；两项偏导数据都能使用。",
+        "先写完整链式公式",
+        "$g'(t)=\\frac{f_x(\\ln t,\\sin\\pi t)}{t}+\\pi \\cos (\\pi t) f_y(\\ln t,\\sin \\pi t)$。",
+        "再代内层速度和点梯度",
+        "$t=1$时内层导数为$1$和$-\\pi$，故$g'(1)=\\pi \\cdot 1+3\\cdot (-\\pi )=-2\\pi$。",
+        "说明来源中间式的错误",
+        "原解析一般式写$\\pi \\cos x$漏了$\\cos$内部$\\pi$，下一行却按$\\cos \\pi$代值，所以最终$-2\\pi$正确。保留终值但修正一般公式，不照抄错误中间式。"
+      ]
+    },
+    {
+      "rangeId": "M2-2026-Q15-WHOLE",
+      "field": "firstAction",
+      "before": "列平均值=(1/2)∫₀²ln(2+x)dx",
+      "after": "列平均值$=(\\frac{1}{2})\\int _{0}^{2}\\ln (2+x)dx$"
+    },
+    {
+      "rangeId": "M2-2026-Q15-WHOLE",
+      "field": "steps",
+      "before": [
+        "列平均值=(1/2)∫₀²ln(2+x)dx",
+        "令u=2+x，积分限为2、4，使用原函数u ln u-u",
+        "代值后除2，得3ln2-1；核值介于ln2与ln4"
+      ],
+      "after": [
+        "列平均值$=(\\frac{1}{2})\\int _{0}^{2}\\ln (2+x)dx$",
+        "令u=2+x，积分限为2、4，使用原函数u ln u-u",
+        "代值后除2，得3ln2-1；核值介于ln2与ln4"
+      ]
+    },
+    {
+      "rangeId": "M2-2026-Q17-WHOLE",
+      "field": "firstAction",
+      "before": "取θ∈[π/4,3π/4]、r∈[0,√2]",
+      "after": "取$\\theta \\in [\\frac{\\pi}{4},\\frac{3\\pi}{4}]$、r∈[0,√2]"
+    },
+    {
+      "rangeId": "M2-2026-Q17-WHOLE",
+      "field": "steps",
+      "before": [
+        "取θ∈[π/4,3π/4]、r∈[0,√2]",
+        "将y sin√(x²+y²)与面积元合并为r²sinθ sin r dr dθ",
+        "先算角向积分，再对∫r²sin r dr分部积分求端值",
+        "核多出的r来自面积元，结果应为正",
+        "角积分∫[π/4,3π/4]sinθ dθ=√2。径向原函数为−r²cos r+2r sin r+2cos r，代0、√2得2√2 sin√2−2。",
+        "所以I=√2(2√2 sin√2−2)=4sin√2−2√2>0。"
+      ],
+      "after": [
+        "取$\\theta \\in [\\frac{\\pi}{4},\\frac{3\\pi}{4}]$、r∈[0,√2]",
+        "将y sin√(x²+y²)与面积元合并为r²sinθ sin r dr dθ",
+        "先算角向积分，再对∫r²sin r dr分部积分求端值",
+        "核多出的r来自面积元，结果应为正",
+        "角积分$\\int_{\\frac{\\pi}{4}}^{\\frac{3\\pi}{4}}\\sin \\theta  d\\theta =\\sqrt{2}$。径向原函数为−r²cos r+2r sin r+2cos r，代0、√2得2√2 sin√2−2。",
+        "所以I=√2(2√2 sin√2−2)=4sin√2−2√2>0。"
+      ]
+    },
+    {
+      "rangeId": "M2-2026-Q17-WHOLE",
+      "field": "preparationAdditions",
+      "before": [
+        "角积分∫π/4^(3π/4)sinθ dθ=√2；径向原函数-r²cos r+2r sin r+2cos r。结果4sin√2-2√2>0，完整交数值而非只说“分部计算”。"
+      ],
+      "after": [
+        "角积分$\\int \\frac{\\pi}{4}^{\\frac{3\\pi}{4}}\\sin \\theta  d\\theta =\\sqrt{2}$；径向原函数-r²cos r+2r sin r+2cos r。结果4sin√2-2√2>0，完整交数值而非只说“分部计算”。"
+      ]
+    },
+    {
+      "rangeId": "M2-2026-Q19-WHOLE",
+      "field": "steps",
+      "before": [
+        "求偏导并找齐驻点",
+        "$f_x=e^x(2x^{2}+4x-y^{2})$，$f_y=-2y e^x$。因$e^x>0$，$f_y=0$给$y=0$，再由$2x(x+2)=0$得$(0,0)$、$(-2,0)$。",
+        "求用于分类的二阶数据",
+        "$f_{xx}=e^x(2x^{2}+8x+4-y^{2})$，$f_{xy}=-2y e^x$，$f_{yy}=-2e^x$。",
+        "原点不是极值",
+        "$(0,0)$处$A=4,B=0,C=-2$，$D=-8<0$。也可直接沿$y=0$看$f=2x^{2}e^x>0$，沿$x=0$看$f=-y^{2}<0$，任意近处都有正负，鞍点。",
+        "另一点给严格局部极大",
+        "$(-2,0)$处$A=-4e^{-2},B=0,C=-2e^{-2}$，$D=8e^{-4}>0$且$A<0$，局部极大值$f(-2,0)=8/e^{2}$。",
+        "回答完整并检查全局含义",
+        "没有其他驻点，所以没有极小值。沿$y=0,x\\to \\infty$有$f\\to \\infty$，沿$x=0,|y|\\to \\infty$有$f\\to -\\infty$，因此本题极大值$8/e^{2}$不是全局最大值。",
+        "不用Hessian的完整替代",
+        "对固定$x$，$f(x,y)\\le f(x,0)=q(x)$，等号仅$y=0$。$q'=2e^x x(x+2)$，在$-2$附近由正转负，$q$严格局部最大，故$(-2,0)$也严格局部最大；原点仍用两路径排除，驻点必要性保证无其他极值。"
+      ],
+      "after": [
+        "求偏导并找齐驻点",
+        "$f_x=e^x(2x^{2}+4x-y^{2})$，$f_y=-2y e^x$。因$e^x>0$，$f_y=0$给$y=0$，再由$2x(x+2)=0$得$(0,0)$、$(-2,0)$。",
+        "求用于分类的二阶数据",
+        "$f_{xx}=e^x(2x^{2}+8x+4-y^{2})$，$f_{xy}=-2y e^x$，$f_{yy}=-2e^x$。",
+        "原点不是极值",
+        "$(0,0)$处$A=4,B=0,C=-2$，$D=-8<0$。也可直接沿$y=0$看$f=2x^{2}e^x>0$，沿$x=0$看$f=-y^{2}<0$，任意近处都有正负，鞍点。",
+        "另一点给严格局部极大",
+        "$(-2,0)$处$A=-4e^{-2},B=0,C=-2e^{-2}$，$D=8e^{-4}>0$且$A<0$，局部极大值$f(-2,0)=\\frac{8}{e^2}$。",
+        "回答完整并检查全局含义",
+        "没有其他驻点，所以没有极小值。沿$y=0,x\\to \\infty$有$f\\to \\infty$，沿$x=0,|y|\\to \\infty$有$f\\to -\\infty$，因此本题极大值$\\frac{8}{e^2}$不是全局最大值。",
+        "不用Hessian的完整替代",
+        "对固定$x$，$f(x,y)\\le f(x,0)=q(x)$，等号仅$y=0$。$q'=2e^x x(x+2)$，在$-2$附近由正转负，$q$严格局部最大，故$(-2,0)$也严格局部最大；原点仍用两路径排除，驻点必要性保证无其他极值。"
+      ]
+    },
+    {
+      "rangeId": "M2-2026-Q20-WHOLE",
+      "field": "firstAction",
+      "before": "求y″=2(3x²-1)/(1+x²)³并核变号，得M=(1/√3,3/4)",
+      "after": "求$y^{\\prime\\prime}=\\frac{2(3x^2-1)}{(1+x^2)^3}$并核变号，得$M=(\\frac{1}{\\sqrt{3}},\\frac{3}{4})$"
+    },
+    {
+      "rangeId": "M2-2026-Q20-WHOLE",
+      "field": "steps",
+      "before": [
+        "求y″=2(3x²-1)/(1+x²)³并核变号，得M=(1/√3,3/4)",
+        "线段OM方程y=(3√3/4)x；在0至1/√3用线段作上界，之后用曲线直到无穷",
+        "列V=π[∫₀^{1/√3}(27/16)x²dx+∫_{1/√3}^∞1/(1+x²)²dx]",
+        "先用尾部x^{-4}验证收敛，再以反正切型原函数计算，两段相加",
+        "第一段积分=√3/16。第二段用F(x)=x/[2(1+x²)]+arctan x/2，尾积分=π/4−(√3/8+π/12)=π/6−√3/8。",
+        "两段加后乘π，所求V=π²/6−π√3/16。"
+      ],
+      "after": [
+        "求$y^{\\prime\\prime}=\\frac{2(3x^2-1)}{(1+x^2)^3}$并核变号，得$M=(\\frac{1}{\\sqrt{3}},\\frac{3}{4})$",
+        "线段OM方程$y=(\\frac{3\\sqrt{3}}{4})x$；在0至$\\frac{1}{\\sqrt{3}}$用线段作上界，之后用曲线直到无穷",
+        "列$V=\\pi [\\int _{0}^{\\frac{1}{\\sqrt{3}}}(\\frac{27}{16})x^{2}dx+\\int _{\\frac{1}{\\sqrt{3}}}^\\infty \\frac{1}{(1+x^2)^2}dx]$",
+        "先用尾部x^{-4}验证收敛，再以反正切型原函数计算，两段相加",
+        "第一段积分$=\\frac{\\sqrt{3}}{16}$。第二段用$F(x)=\\frac{x}{2(1+x^2)}+\\frac{\\arctan x}{2}$，尾积分$=\\frac{\\pi}{4}-(\\frac{\\sqrt{3}}{8}+\\frac{\\pi}{12})=\\frac{\\pi}{6}-\\frac{\\sqrt{3}}{8}$。",
+        "两段加后乘π，所求$V=\\frac{\\pi^2}{6}-\\frac{\\pi\\sqrt{3}}{16}$。"
+      ]
+    },
+    {
+      "rangeId": "M2-2026-Q20-WHOLE",
+      "field": "preparationAdditions",
+      "before": [
+        "原函数∫dx/(1+x²)²=x/[2(1+x²)]+arctan x/2；尾部积分为π/6-√3/8，线段体积积分为√3/16，故V=π²/6-π√3/16=π(8π-3√3)/48。"
+      ],
+      "after": [
+        "原函数$\\int dx/(1+x^{2})^{2}=\\frac{x}{2(1+x^2)}+\\frac{\\arctan x}{2}$；尾部积分为$\\frac{\\pi}{6}-\\frac{\\sqrt{3}}{8}$，线段体积积分为$\\frac{\\sqrt{3}}{16}$，故$V=\\frac{\\pi^2}{6}-\\frac{\\pi\\sqrt{3}}{16}=\\pi (8\\pi -3\\sqrt{3})/48$。"
+      ]
+    },
+    {
+      "rangeId": "M2-2026-Q21-WHOLE",
+      "field": "firstAction",
+      "before": "令p=y′得x²p′-2xp-p²=0；在初值非零支令q=1/p，化为q′+2q/x=-1/x²",
+      "after": "令p=y′得x²p′-2xp-p²=0；在初值非零支令$q=\\frac{1}{p}$，化为$q'+\\frac{2q}{x}=-\\frac{1}{x^2}$"
+    },
+    {
+      "rangeId": "M2-2026-Q21-WHOLE",
+      "field": "steps",
+      "before": [
+        "令p=y′得x²p′-2xp-p²=0；在初值非零支令q=1/p，化为q′+2q/x=-1/x²",
+        "乘x²积分得x²q=-x+C，用p(3)=-9确定C=2，即p=-x²/(x-2)",
+        "拆p=-x-2-4/(x-2)，积分得y=-x²/2-2x-4ln(x-2)+C₂",
+        "用y(3)=1/2定C₂=11；回查方程与两初值及x>2"
+      ],
+      "after": [
+        "令p=y′得x²p′-2xp-p²=0；在初值非零支令$q=\\frac{1}{p}$，化为$q'+\\frac{2q}{x}=-\\frac{1}{x^2}$",
+        "乘x²积分得x²q=-x+C，用p(3)=-9确定C=2，即$p=-\\frac{x^2}{x-2}$",
+        "拆$p=-x-2-\\frac{4}{x-2}$，积分得$y=-\\frac{x^2}{2}-2x-4\\ln (x-2)+C_{2}$",
+        "用$y(3)=\\frac{1}{2}$定C₂=11；回查方程与两初值及x>2"
+      ]
+    }
+  ],
+  "remainingActualFractions": [],
+  "validation": {
+    "katex": {
+      "allBodyFormulas": 604,
+      "changedLineFormulas": 328,
+      "centralPatchFormulas": 469,
+      "errors": []
+    },
+    "manualBoundaries": {
+      "scope": "所有185变更行逐条复读；核分子、分母、根号、三角函数、对数、指数、积分上下限和导数幂次",
+      "result": "分子分母范围及函数作用范围保持；单独分式纳入完整数学定界，原来的纯文本指数/根号/上下限不留在定界外。",
+      "notClaimed": "KaTeX解析不等于数学等价；此为排版范围人工复核，不代替独立数学终审或真实浏览器验收。"
+    },
+    "sourcePreservation": {
+      "all72SourceHeaderUnchanged": true,
+      "unchangedFilesRemainByteEqual": true
+    },
+    "secondPassMathematicalEquivalence": {
+      "time": "2026-11-07T19:10:38.684106",
+      "method": "第二遍独立于格式转换脚本的整式人工对照复读；未重跑KaTeX作为等价依据",
+      "reviewedFiles": 48,
+      "reviewedChangedLines": 185,
+      "currentBodyVsRecordedAfterMismatches": [],
+      "focus": [
+        "分子分母完整范围",
+        "根号外系数及根号内复合分数",
+        "指数负号与3/2等分数幂",
+        "三角与对数函数完整自变量",
+        "积分上下限及微分变量",
+        "导数符号与导数平方"
+      ],
+      "result": "未发现格式引入的数学不等价或当前正文与after不符",
+      "sympyIndependentManualTranscription": {
+        "identityChecks": 10,
+        "allDifferencesZero": true,
+        "cases": [
+          "2021Q19导数与根号及侧面积被积式3项",
+          "2022Q18导数与根号2项",
+          "2022Q13完整原函数1项",
+          "2026Q20反正切项分母2与完整导数1项",
+          "2021Q14三角参数及内积分1项",
+          "2022Q02根号分母及系数1项",
+          "2026Q21降阶后的二阶方程1项"
+        ]
+      },
+      "boundary": "验证的是本轮排版改动的数学关系与绑定，非全部原题重新独立终审；没有修改保护MD、中央或其他共享业务文件。"
+    }
+  },
+  "summary": {
+    "checkedFiles": 72,
+    "changedFiles": 48,
+    "unchangedFiles": 24,
+    "changedLines": 185,
+    "centralPatchFields": 119,
+    "centralPatchRanges": 50,
+    "remainingActualSlashFractions": 0,
+    "centralApplied": false,
+    "releasedForParentReview": true
+  }
+}

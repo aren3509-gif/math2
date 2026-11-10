@@ -1,0 +1,4708 @@
+{
+  "N1SchedulingProposal": {
+    "status": "已应用58事件重排；真实前置与完整组同日拓扑核验通过",
+    "solverStatus": 0,
+    "solverMessage": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+    "objective": 34.62159999999073,
+    "removedOrderOnlyEdges": [
+      {
+        "eventId": "D02-concept-04",
+        "removedDependency": "D02-concept-02"
+      },
+      {
+        "eventId": "D02-concept-03",
+        "removedDependency": "D02-concept-02"
+      },
+      {
+        "eventId": "D03-concept-02",
+        "removedDependency": "D03-concept-01"
+      },
+      {
+        "eventId": "D05-concept-02",
+        "removedDependency": "D05-concept-01"
+      },
+      {
+        "eventId": "D06-concept-02",
+        "removedDependency": "D06-concept-01"
+      },
+      {
+        "eventId": "D07-concept-02",
+        "removedDependency": "D07-concept-01"
+      },
+      {
+        "eventId": "D08-concept-02",
+        "removedDependency": "D08-concept-01"
+      },
+      {
+        "eventId": "D09-concept-02",
+        "removedDependency": "D09-concept-01"
+      },
+      {
+        "eventId": "D10-concept-02",
+        "removedDependency": "D10-concept-01"
+      },
+      {
+        "eventId": "D11-concept-02",
+        "removedDependency": "D11-concept-01"
+      },
+      {
+        "eventId": "D13-concept-03",
+        "removedDependency": "D13-concept-02"
+      },
+      {
+        "eventId": "D17-concept-02",
+        "removedDependency": "D17-concept-01"
+      },
+      {
+        "eventId": "D17-concept-03",
+        "removedDependency": "D17-concept-02"
+      },
+      {
+        "eventId": "D20-concept-02",
+        "removedDependency": "D20-concept-01"
+      }
+    ],
+    "assignment": {
+      "D01-opening-01": 1,
+      "D01-concept-01": 1,
+      "D01-question-02": 1,
+      "D01-concept-03": 1,
+      "D01-question-01": 1,
+      "D01-exam_setup-01": 1,
+      "D01-repair-01": 1,
+      "D01-closing-01": 1,
+      "D01-buffer-01": 1,
+      "D02-opening-01": 2,
+      "D02-retest-02": 2,
+      "D02-retest-01": 2,
+      "D02-concept-01": 1,
+      "D02-concept-02": 2,
+      "D02-question-03": 2,
+      "D02-bridge-01": 2,
+      "D02-concept-04": 2,
+      "D02-concept-03": 2,
+      "D02-question-02": 2,
+      "D02-question-01": 2,
+      "D02-repair-01": 2,
+      "D02-closing-01": 2,
+      "D02-buffer-01": 2,
+      "D03-opening-01": 3,
+      "D03-retest-01": 3,
+      "D03-concept-01": 4,
+      "D03-question-07": 4,
+      "D03-concept-02": 2,
+      "D03-question-08": 2,
+      "D03-concept-03": 3,
+      "D03-question-01": 3,
+      "D03-question-02": 3,
+      "D03-question-03": 4,
+      "D03-question-04": 3,
+      "D03-question-05": 3,
+      "D03-question-06": 3,
+      "D03-repair-01": 3,
+      "D03-closing-01": 3,
+      "D03-buffer-01": 3,
+      "D04-opening-01": 4,
+      "D04-retest-01": 4,
+      "D04-concept-02": 3,
+      "D04-concept-03": 3,
+      "D04-question-01": 3,
+      "D04-question-02": 4,
+      "D04-concept-01": 4,
+      "D04-bridge-01": 4,
+      "D04-question-04": 4,
+      "D04-question-05": 4,
+      "D04-question-06": 4,
+      "D04-repair-01": 4,
+      "D04-closing-01": 4,
+      "D04-buffer-01": 4,
+      "D05-opening-01": 5,
+      "D05-concept-01": 5,
+      "D05-question-02": 5,
+      "D05-concept-02": 5,
+      "D05-question-01": 4,
+      "D05-question-03": 5,
+      "D05-question-04": 4,
+      "D05-question-05": 5,
+      "D05-question-06": 5,
+      "D05-question-07": 4,
+      "D05-question-08": 5,
+      "D05-repair-01": 5,
+      "D05-closing-01": 5,
+      "D05-buffer-01": 5,
+      "D06-opening-01": 6,
+      "D06-retest-03": 6,
+      "D06-retest-02": 6,
+      "D06-retest-01": 6,
+      "D06-retest_feedback-01": 6,
+      "D06-concept-01": 5,
+      "D06-question-04": 5,
+      "D06-concept-03": 6,
+      "D06-question-01": 6,
+      "D06-concept-02": 3,
+      "D06-question-03": 3,
+      "D06-question-05": 6,
+      "D06-question-02": 6,
+      "D06-question-06": 6,
+      "D06-question-07": 6,
+      "D06-repair-01": 6,
+      "D06-closing-01": 6,
+      "D06-buffer-01": 6,
+      "D07-opening-01": 7,
+      "D07-retest-01": 7,
+      "D07-concept-01": 6,
+      "D07-question-11": 6,
+      "D07-question-02": 7,
+      "D07-concept-02": 7,
+      "D07-question-01": 7,
+      "D07-question-03": 7,
+      "D07-question-04": 7,
+      "D07-question-05": 7,
+      "D07-question-06": 7,
+      "D07-question-07": 7,
+      "D07-question-08": 7,
+      "D07-question-09": 7,
+      "D07-question-10": 7,
+      "D07-repair-01": 7,
+      "D07-closing-01": 7,
+      "D07-buffer-01": 7,
+      "D08-opening-01": 8,
+      "D08-retest-02": 8,
+      "D08-retest-01": 8,
+      "D08-retest_feedback-01": 8,
+      "D08-concept-01": 8,
+      "D08-question-02": 8,
+      "D08-question-01": 8,
+      "D08-concept-02": 8,
+      "D08-bridge-01": 6,
+      "D08-question-03": 8,
+      "D08-question-04": 7,
+      "D08-question-05": 8,
+      "D08-question-06": 8,
+      "D08-repair-01": 8,
+      "D08-closing-01": 8,
+      "D08-buffer-01": 8,
+      "D09-opening-01": 9,
+      "D09-retest-01": 9,
+      "D09-retest-02": 9,
+      "D09-concept-01": 9,
+      "D09-question-02": 9,
+      "D09-concept-02": 9,
+      "D09-question-01": 9,
+      "D09-question-03": 9,
+      "D09-question-04": 13,
+      "D09-question-05": 9,
+      "D09-question-06": 9,
+      "D09-question-07": 6,
+      "D09-question-08": 9,
+      "D09-question-09": 9,
+      "D09-repair-01": 9,
+      "D09-closing-01": 9,
+      "D09-buffer-01": 9,
+      "D10-opening-01": 10,
+      "D10-concept-01": 10,
+      "D10-question-02": 10,
+      "D10-question-10": 11,
+      "D10-question-06": 10,
+      "D10-concept-02": 10,
+      "D10-question-01": 10,
+      "D10-question-03": 7,
+      "D10-question-04": 8,
+      "D10-question-05": 10,
+      "D10-question-08": 9,
+      "D10-question-12": 9,
+      "D10-repair-01": 10,
+      "D10-closing-01": 10,
+      "D10-buffer-01": 10,
+      "D11-opening-01": 11,
+      "D11-retest-01": 11,
+      "D11-retest-02": 11,
+      "D11-retest_feedback-01": 11,
+      "D11-concept-01": 10,
+      "D11-concept-02": 11,
+      "D11-question-01": 10,
+      "D11-question-02": 10,
+      "D11-question-03": 11,
+      "D11-question-04": 11,
+      "D11-question-05": 8,
+      "D11-question-06": 11,
+      "D11-question-07": 11,
+      "D11-repair-01": 11,
+      "D11-closing-01": 11,
+      "D11-buffer-01": 11,
+      "D12-opening-01": 12,
+      "D12-retest-01": 12,
+      "D12-concept-01": 11,
+      "D12-question-01": 11,
+      "D12-question-06": 12,
+      "D12-question-09": 12,
+      "D12-concept-02": 12,
+      "D12-question-04": 12,
+      "D12-question-07": 12,
+      "D12-concept-03": 12,
+      "D12-question-12": 12,
+      "D12-question-05": 12,
+      "D12-question-11": 11,
+      "D12-question-03": 12,
+      "D12-repair-01": 12,
+      "D12-closing-01": 12,
+      "D12-buffer-01": 12,
+      "D13-opening-01": 13,
+      "D13-retest-01": 13,
+      "D13-retest-03": 13,
+      "D13-concept-01": 12,
+      "D13-question-09": 12,
+      "D13-question-04": 12,
+      "D13-concept-02": 13,
+      "D13-question-03": 13,
+      "D13-question-10": 13,
+      "D13-question-05": 13,
+      "D13-question-07": 13,
+      "D13-question-08": 13,
+      "D13-concept-03": 13,
+      "D13-question-11": 13,
+      "D13-question-06": 13,
+      "D13-concept-04": 13,
+      "D13-question-02": 13,
+      "D13-question-13": 12,
+      "D13-repair-01": 13,
+      "D13-closing-01": 13,
+      "D13-buffer-01": 13,
+      "D14-opening-01": 14,
+      "D14-retest-01": 14,
+      "D14-concept-01": 14,
+      "D14-concept-02": 14,
+      "D14-question-01": 14,
+      "D14-question-02": 14,
+      "D14-question-04": 13,
+      "D14-question-05": 14,
+      "D14-question-06": 14,
+      "D14-question-07": 14,
+      "D14-question-08": 13,
+      "D14-question-09": 14,
+      "D14-question-10": 14,
+      "D14-question-11": 14,
+      "D14-repair-01": 14,
+      "D14-closing-01": 14,
+      "D14-buffer-01": 14,
+      "D15-opening-01": 15,
+      "D15-retest-01": 15,
+      "D15-concept-01": 15,
+      "D15-concept-02": 15,
+      "D15-question-02": 15,
+      "D15-question-01": 15,
+      "D15-question-03": 16,
+      "D15-question-04": 14,
+      "D15-question-05": 16,
+      "D15-question-06": 15,
+      "D15-question-07": 15,
+      "D15-question-08": 15,
+      "D15-question-09": 15,
+      "D15-repair-01": 15,
+      "D15-closing-01": 15,
+      "D15-buffer-01": 15,
+      "D16-opening-01": 16,
+      "D16-retest-01": 16,
+      "D16-concept-01": 16,
+      "D16-concept-02": 16,
+      "D16-question-01": 16,
+      "D16-question-02": 19,
+      "D16-question-03": 16,
+      "D16-question-04": 17,
+      "D16-question-05": 16,
+      "D16-question-06": 16,
+      "D16-question-07": 16,
+      "D16-repair-01": 16,
+      "D16-closing-01": 16,
+      "D16-buffer-01": 16,
+      "D17-opening-01": 17,
+      "D17-retest-01": 17,
+      "D17-retest-02": 17,
+      "D17-retest-03": 17,
+      "D17-retest_feedback-01": 17,
+      "D17-concept-01": 17,
+      "D17-concept-02": 17,
+      "D17-concept-03": 17,
+      "D17-question-01": 14,
+      "D17-question-02": 18,
+      "D17-question-03": 17,
+      "D17-question-04": 18,
+      "D17-question-05": 17,
+      "D17-question-06": 17,
+      "D17-question-07": 17,
+      "D17-question-08": 17,
+      "D17-question-09": 17,
+      "D17-question-10": 17,
+      "D17-question-11": 17,
+      "D17-question-12": 17,
+      "D17-repair-01": 17,
+      "D17-closing-01": 17,
+      "D17-buffer-01": 17,
+      "D18-opening-01": 18,
+      "D18-retest-01": 18,
+      "D18-concept-01": 18,
+      "D18-concept-02": 18,
+      "D18-question-01": 15,
+      "D18-question-02": 18,
+      "D18-question-03": 18,
+      "D18-question-04": 18,
+      "D18-question-05": 18,
+      "D18-question-06": 18,
+      "D18-question-07": 18,
+      "D18-question-08": 18,
+      "D18-repair-01": 18,
+      "D18-closing-01": 18,
+      "D18-buffer-01": 18,
+      "D19-opening-01": 19,
+      "D19-retest-01": 19,
+      "D19-concept-01": 19,
+      "D19-concept-02": 19,
+      "D19-question-01": 19,
+      "D19-question-04": 19,
+      "D19-question-02": 19,
+      "D19-question-03": 20,
+      "D19-question-05": 19,
+      "D19-question-06": 18,
+      "D19-question-07": 19,
+      "D19-question-08": 19,
+      "D19-question-09": 19,
+      "D19-question-10": 19,
+      "D19-repair-01": 19,
+      "D19-closing-01": 19,
+      "D19-buffer-01": 19,
+      "D20-opening-01": 20,
+      "D20-retest-01": 20,
+      "D20-concept-01": 19,
+      "D20-concept-02": 20,
+      "D20-question-01": 20,
+      "D20-question-02": 20,
+      "D20-question-03": 22,
+      "D20-question-04": 20,
+      "D20-question-05": 20,
+      "D20-question-06": 20,
+      "D20-question-07": 20,
+      "D20-question-08": 20,
+      "D20-question-09": 20,
+      "D20-question-10": 20,
+      "D20-question-11": 20,
+      "D20-question-12": 19,
+      "D20-question-13": 20,
+      "D20-repair-01": 20,
+      "D20-closing-01": 20,
+      "D20-buffer-01": 20,
+      "D21-opening-01": 21,
+      "D21-retest-01": 21,
+      "D21-concept-01": 21,
+      "D21-concept-02": 21,
+      "D21-question-03": 21,
+      "D21-question-04": 21,
+      "D21-question-01": 21,
+      "D21-question-02": 22,
+      "D21-question-05": 21,
+      "D21-question-06": 21,
+      "D21-question-07": 21,
+      "D21-question-08": 21,
+      "D21-repair-01": 21,
+      "D21-closing-01": 21,
+      "D21-buffer-01": 21,
+      "D22-opening-01": 22,
+      "D22-concept-01": 22,
+      "D22-concept-02": 22,
+      "D22-question-03": 22,
+      "D22-question-01": 22,
+      "D22-question-02": 22,
+      "D22-question-04": 22,
+      "D22-question-06": 22,
+      "D22-question-07": 20,
+      "D22-question-08": 22,
+      "D22-question-09": 23,
+      "D22-question-10": 22,
+      "D22-question-11": 22,
+      "D22-question-12": 22,
+      "D22-question-13": 22,
+      "D22-repair-01": 22,
+      "D22-closing-01": 22,
+      "D22-buffer-01": 22,
+      "D23-opening-01": 23,
+      "D23-retest-01": 23,
+      "D23-concept-01": 23,
+      "D23-question-03": 23,
+      "D23-question-01": 23,
+      "D23-question-02": 23,
+      "D23-question-04": 23,
+      "D23-question-05": 23,
+      "D23-question-06": 23,
+      "D23-question-07": 24,
+      "D23-question-08": 23,
+      "D23-question-09": 23,
+      "D23-question-10": 23,
+      "D23-question-11": 23,
+      "D23-repair-01": 23,
+      "D23-closing-01": 23,
+      "D23-buffer-01": 23,
+      "D24-opening-01": 24,
+      "D24-retest-01": 24,
+      "D24-retest-02": 24,
+      "D24-retest_feedback-01": 24,
+      "D24-question-01": 24,
+      "D24-question-02": 24,
+      "D24-question-03": 24,
+      "D24-question-04": 24,
+      "D24-question-05": 24,
+      "D24-question-06": 24,
+      "D24-repair-01": 24,
+      "D24-closing-01": 24,
+      "D24-buffer-01": 24,
+      "D25-opening-01": 25,
+      "D25-paper-01": 25,
+      "D25-paper_teach-01": 25,
+      "D25-paper_handoff-01": 25,
+      "D25-closing-01": 25,
+      "D25-buffer-01": 25,
+      "D26-opening-01": 26,
+      "D26-error_analysis-01": 26,
+      "D26-retest-02": 26,
+      "D26-retest-01": 26,
+      "D26-retest-03": 26,
+      "D26-retest_feedback-01": 26,
+      "D26-paper_teach-01": 26,
+      "D26-paper_rebuild-01": 26,
+      "D26-retention_buffer-01": 26,
+      "D26-question-01": 26,
+      "D26-question-02": 26,
+      "D26-review_spare-01": 26,
+      "D26-closing-01": 26,
+      "D26-buffer-01": 26,
+      "D27-opening-01": 27,
+      "D27-paper-01": 27,
+      "D27-paper_teach-01": 27,
+      "D27-paper_handoff-01": 27,
+      "D27-closing-01": 27,
+      "D27-buffer-01": 27,
+      "D28-opening-01": 28,
+      "D28-error_analysis-01": 28,
+      "D28-retest-01": 28,
+      "D28-paper_teach-01": 28,
+      "D28-paper_rebuild-01": 28,
+      "D28-question-01": 28,
+      "D28-review_spare-01": 28,
+      "D28-closing-01": 28,
+      "D28-buffer-01": 28,
+      "D29-opening-01": 29,
+      "D29-paper-01": 29,
+      "D29-paper_teach-01": 29,
+      "D29-paper_handoff-01": 29,
+      "D29-closing-01": 29,
+      "D29-buffer-01": 29,
+      "D30-opening-01": 30,
+      "D30-error_analysis-01": 30,
+      "D30-retest-01": 30,
+      "D30-paper_teach-01": 30,
+      "D30-paper_rebuild-01": 30,
+      "D30-review_spare-01": 30,
+      "D30-closing-01": 30,
+      "D30-buffer-01": 30
+    },
+    "moves": [
+      {
+        "eventId": "D02-concept-01",
+        "from": 2,
+        "to": 1,
+        "minutes": 35,
+        "kind": "concept",
+        "label": "幂、指数、对数、三角与反三角及初等复合：服务当日求导的完整基础包",
+        "rangeIds": [],
+        "dependencies": [
+          "D01-concept-01"
+        ]
+      },
+      {
+        "eventId": "D03-concept-01",
+        "from": 3,
+        "to": 4,
+        "minutes": 20,
+        "kind": "concept",
+        "label": "原函数入口：解释、示范与本包完整短接手",
+        "rangeIds": [],
+        "dependencies": [
+          "D02-concept-02"
+        ]
+      },
+      {
+        "eventId": "D03-question-07",
+        "from": 3,
+        "to": 4,
+        "minutes": 20,
+        "kind": "question",
+        "label": "完整2016Q02：逐段求导核原函数候选，再在接点核差商与函数值",
+        "rangeIds": [
+          "M2-2016-Q02-WHOLE"
+        ],
+        "dependencies": [
+          "D03-concept-01",
+          "D02-concept-02",
+          "D01-question-02"
+        ]
+      },
+      {
+        "eventId": "D03-concept-02",
+        "from": 3,
+        "to": 2,
+        "minutes": 50,
+        "kind": "concept",
+        "label": "消元、秩与等价：解释、示范与本包完整短接手",
+        "rangeIds": [],
+        "dependencies": [
+          "D02-concept-04"
+        ]
+      },
+      {
+        "eventId": "D03-question-08",
+        "from": 3,
+        "to": 2,
+        "minutes": 25,
+        "kind": "question",
+        "label": "由初等列变换条件求a。",
+        "rangeIds": [
+          "M2-2018-Q23-P01"
+        ],
+        "dependencies": [
+          "D03-concept-02"
+        ]
+      },
+      {
+        "eventId": "D03-question-03",
+        "from": 3,
+        "to": 4,
+        "minutes": 12,
+        "kind": "question",
+        "label": "选出可只经初等行变换化为目标阶梯矩阵的候选矩阵。",
+        "rangeIds": [
+          "M2-2025-Q09-WHOLE"
+        ],
+        "dependencies": [
+          "D03-concept-02"
+        ]
+      },
+      {
+        "eventId": "D04-concept-02",
+        "from": 4,
+        "to": 3,
+        "minutes": 30,
+        "kind": "concept",
+        "label": "向量线性组合与相关：解释、示范与本包完整短接手",
+        "rangeIds": [],
+        "dependencies": [
+          "D03-concept-02"
+        ]
+      },
+      {
+        "eventId": "D04-concept-03",
+        "from": 4,
+        "to": 3,
+        "minutes": 30,
+        "kind": "concept",
+        "label": "方程相容、自由变量与通解：解释、示范与本包完整短接手",
+        "rangeIds": [],
+        "dependencies": [
+          "D04-concept-02",
+          "D03-concept-02",
+          "D02-concept-03"
+        ]
+      },
+      {
+        "eventId": "D04-question-01",
+        "from": 4,
+        "to": 3,
+        "minutes": 40,
+        "kind": "question",
+        "label": "在Ax=β无解条件下求a。",
+        "rangeIds": [
+          "M2-2016-Q22-P01"
+        ],
+        "dependencies": [
+          "D04-concept-03"
+        ]
+      },
+      {
+        "eventId": "D05-question-01",
+        "from": 5,
+        "to": 4,
+        "minutes": 30,
+        "kind": "question",
+        "label": "求AᵀAx=Aᵀβ的全部解。",
+        "rangeIds": [
+          "M2-2016-Q22-P02"
+        ],
+        "dependencies": [
+          "D04-concept-03",
+          "D02-concept-04",
+          "D04-question-01"
+        ]
+      },
+      {
+        "eventId": "D05-question-04",
+        "from": 5,
+        "to": 4,
+        "minutes": 25,
+        "kind": "question",
+        "label": "求含参平方和为0的全部解。",
+        "rangeIds": [
+          "M2-2018-Q22-P01"
+        ],
+        "dependencies": [
+          "D04-concept-03"
+        ]
+      },
+      {
+        "eventId": "D05-question-07",
+        "from": 5,
+        "to": 4,
+        "minutes": 10,
+        "kind": "question",
+        "label": "由三向量相关且任意两向量无关求ab。",
+        "rangeIds": [
+          "M2-2024-Q16-WHOLE"
+        ],
+        "dependencies": [
+          "D04-concept-02",
+          "D04-concept-03"
+        ]
+      },
+      {
+        "eventId": "D06-concept-01",
+        "from": 6,
+        "to": 5,
+        "minutes": 40,
+        "kind": "concept",
+        "label": "二重积分直角区域：解释、示范与本包完整短接手",
+        "rangeIds": [],
+        "dependencies": [
+          "D05-concept-01"
+        ]
+      },
+      {
+        "eventId": "D06-question-04",
+        "from": 6,
+        "to": 5,
+        "minutes": 18,
+        "kind": "question",
+        "label": "计算累次积分∫0到1 dy∫√y到1 √(x³+1) dx。",
+        "rangeIds": [
+          "M2-2020-Q10-WHOLE"
+        ],
+        "dependencies": [
+          "D04-concept-01",
+          "D06-concept-01"
+        ]
+      },
+      {
+        "eventId": "D06-concept-02",
+        "from": 6,
+        "to": 3,
+        "minutes": 35,
+        "kind": "concept",
+        "label": "特征定义与空间：解释、示范与本包完整短接手",
+        "rangeIds": [],
+        "dependencies": [
+          "D04-concept-03",
+          "D02-concept-03",
+          "D03-concept-03"
+        ]
+      },
+      {
+        "eventId": "D06-question-03",
+        "from": 6,
+        "to": 3,
+        "minutes": 12,
+        "kind": "question",
+        "label": "求使(1,1,2)ᵀ成为A特征向量的a。",
+        "rangeIds": [
+          "M2-2017-Q14-WHOLE"
+        ],
+        "dependencies": [
+          "D06-concept-02"
+        ]
+      },
+      {
+        "eventId": "D07-concept-01",
+        "from": 7,
+        "to": 6,
+        "minutes": 25,
+        "kind": "concept",
+        "label": "圆域与极坐标面积元：解释、示范与本包完整短接手",
+        "rangeIds": [],
+        "dependencies": [
+          "D06-concept-01",
+          "D02-concept-01"
+        ]
+      },
+      {
+        "eventId": "D07-question-11",
+        "from": 7,
+        "to": 6,
+        "minutes": 25,
+        "kind": "question",
+        "label": "计算第一象限给定双曲线与直线围成区域上的∬(1+x-y)。",
+        "rangeIds": [
+          "M2-2024-Q17-WHOLE"
+        ],
+        "dependencies": [
+          "D06-concept-01",
+          "D06-concept-03",
+          "D07-concept-01"
+        ]
+      },
+      {
+        "eventId": "D08-bridge-01",
+        "from": 8,
+        "to": 6,
+        "minutes": 10,
+        "kind": "bridge",
+        "label": "从原二次式填写对称矩阵并展开乘回；只完成局部读式，参数与正交变换回D10完整原问",
+        "rangeIds": [
+          "M2-2017-Q23-WHOLE"
+        ],
+        "dependencies": [
+          "D02-concept-04"
+        ]
+      },
+      {
+        "eventId": "D08-question-04",
+        "from": 8,
+        "to": 7,
+        "minutes": 25,
+        "kind": "question",
+        "label": "由相似确定参数x、y",
+        "rangeIds": [
+          "M2-2019-Q23-P01"
+        ],
+        "dependencies": [
+          "D06-concept-02",
+          "D07-concept-02"
+        ]
+      },
+      {
+        "eventId": "D09-question-04",
+        "from": 9,
+        "to": 13,
+        "minutes": 8,
+        "kind": "question",
+        "label": "比较三个二重积分的大小",
+        "rangeIds": [
+          "M2-2019-Q05-WHOLE"
+        ],
+        "dependencies": [
+          "D06-concept-01",
+          "D05-concept-01",
+          "D13-concept-04"
+        ]
+      },
+      {
+        "eventId": "D09-question-07",
+        "from": 9,
+        "to": 6,
+        "minutes": 18,
+        "kind": "question",
+        "label": "确定四阶矩阵A满足伴随关系及不等条件时秩的全部可能值。",
+        "rangeIds": [
+          "M2-2024-Q09-WHOLE"
+        ],
+        "dependencies": [
+          "D03-concept-03",
+          "D04-concept-02",
+          "D04-concept-03"
+        ]
+      },
+      {
+        "eventId": "D10-question-10",
+        "from": 10,
+        "to": 11,
+        "minutes": 32,
+        "kind": "question",
+        "label": "完整讲练2023Q04：有界/无界、全实轴与通解量词，按二阶常系数实解模式确定a、b条件",
+        "rangeIds": [
+          "M2-2023-Q04-WHOLE"
+        ],
+        "dependencies": [
+          "D10-concept-01",
+          "D02-concept-01"
+        ]
+      },
+      {
+        "eventId": "D10-question-03",
+        "from": 10,
+        "to": 7,
+        "minutes": 30,
+        "kind": "question",
+        "label": "证明r(A)=2。",
+        "rangeIds": [
+          "M2-2017-Q22-P01"
+        ],
+        "dependencies": [
+          "D04-concept-02",
+          "D06-concept-02",
+          "D07-concept-02"
+        ]
+      },
+      {
+        "eventId": "D10-question-04",
+        "from": 10,
+        "to": 8,
+        "minutes": 30,
+        "kind": "question",
+        "label": "求Ax=α1+α2+α3的通解。",
+        "rangeIds": [
+          "M2-2017-Q22-P02"
+        ],
+        "dependencies": [
+          "D04-concept-02",
+          "D04-concept-03",
+          "D10-question-03"
+        ]
+      },
+      {
+        "eventId": "D10-question-08",
+        "from": 10,
+        "to": 9,
+        "minutes": 8,
+        "kind": "question",
+        "label": "求实对称二次型规范形",
+        "rangeIds": [
+          "M2-2019-Q08-WHOLE"
+        ],
+        "dependencies": [
+          "D08-concept-02",
+          "D09-concept-02"
+        ]
+      },
+      {
+        "eventId": "D10-question-12",
+        "from": 10,
+        "to": 9,
+        "minutes": 8,
+        "kind": "question",
+        "label": "确定矩阵恰有一正两负特征值时a,b条件并选项。",
+        "rangeIds": [
+          "M2-2025-Q08-WHOLE"
+        ],
+        "dependencies": [
+          "D09-concept-02",
+          "D06-concept-02"
+        ]
+      },
+      {
+        "eventId": "D11-concept-01",
+        "from": 11,
+        "to": 10,
+        "minutes": 30,
+        "kind": "concept",
+        "label": "降阶的选择与分支：解释、示范与本包完整短接手",
+        "rangeIds": [],
+        "dependencies": [
+          "D10-concept-01"
+        ]
+      },
+      {
+        "eventId": "D11-question-01",
+        "from": 11,
+        "to": 10,
+        "minutes": 40,
+        "kind": "question",
+        "label": "求满足两点条件的u(x)，并写原二阶方程通解。",
+        "rangeIds": [
+          "M2-2016-Q19-WHOLE"
+        ],
+        "dependencies": [
+          "D11-concept-01"
+        ]
+      },
+      {
+        "eventId": "D11-question-02",
+        "from": 11,
+        "to": 10,
+        "minutes": 12,
+        "kind": "question",
+        "label": "求y′=1/(x+y)²满足y(1)=0的解。",
+        "rangeIds": [
+          "M2-2024-Q13-WHOLE"
+        ],
+        "dependencies": [
+          "D09-concept-01"
+        ]
+      },
+      {
+        "eventId": "D11-question-05",
+        "from": 11,
+        "to": 8,
+        "minutes": 8,
+        "kind": "question",
+        "label": "求同时可由α₁、α₂表示、又可由β₁、β₂表示的所有向量γ，选出正确的一参数向量族。",
+        "rangeIds": [
+          "M2-2023-Q10-WHOLE"
+        ],
+        "dependencies": [
+          "D04-concept-03",
+          "D05-concept-02"
+        ]
+      },
+      {
+        "eventId": "D12-concept-01",
+        "from": 12,
+        "to": 11,
+        "minutes": 35,
+        "kind": "concept",
+        "label": "极限、阶与合法运算：解释、示范与本包完整短接手",
+        "rangeIds": [],
+        "dependencies": [
+          "D02-concept-01",
+          "D01-question-02",
+          "D02-concept-02"
+        ]
+      },
+      {
+        "eventId": "D12-question-01",
+        "from": 12,
+        "to": 11,
+        "minutes": 18,
+        "kind": "question",
+        "label": "将三个无穷小按从低阶到高阶排序。",
+        "rangeIds": [
+          "M2-2016-Q01-WHOLE"
+        ],
+        "dependencies": [
+          "D12-concept-01"
+        ]
+      },
+      {
+        "eventId": "D12-question-11",
+        "from": 12,
+        "to": 11,
+        "minutes": 8,
+        "kind": "question",
+        "label": "在非零发散数列条件下选出必然发散的变换数列。",
+        "rangeIds": [
+          "M2-2024-Q04-WHOLE"
+        ],
+        "dependencies": [
+          "D12-concept-01"
+        ]
+      },
+      {
+        "eventId": "D13-concept-01",
+        "from": 13,
+        "to": 12,
+        "minutes": 30,
+        "kind": "concept",
+        "label": "连续、间断与根的存在：解释、示范与本包完整短接手",
+        "rangeIds": [],
+        "dependencies": [
+          "D12-concept-01"
+        ]
+      },
+      {
+        "eventId": "D13-question-09",
+        "from": 13,
+        "to": 12,
+        "minutes": 8,
+        "kind": "question",
+        "label": "确定给定幂指函数的第一类间断点个数并选项。",
+        "rangeIds": [
+          "M2-2024-Q01-WHOLE"
+        ],
+        "dependencies": [
+          "D13-concept-01"
+        ]
+      },
+      {
+        "eventId": "D13-question-04",
+        "from": 13,
+        "to": 12,
+        "minutes": 8,
+        "kind": "question",
+        "label": "判断四个函数在0的可导性。",
+        "rangeIds": [
+          "M2-2018-Q02-WHOLE"
+        ],
+        "dependencies": [
+          "D02-concept-02",
+          "D12-concept-01",
+          "D12-concept-02"
+        ]
+      },
+      {
+        "eventId": "D13-question-13",
+        "from": 13,
+        "to": 12,
+        "minutes": 12,
+        "kind": "question",
+        "label": "由给定极限等于1确定a、b。",
+        "rangeIds": [
+          "M2-2018-Q01-WHOLE"
+        ],
+        "dependencies": [
+          "D12-concept-02"
+        ]
+      },
+      {
+        "eventId": "D14-question-04",
+        "from": 14,
+        "to": 13,
+        "minutes": 25,
+        "kind": "question",
+        "label": "在x>0上求完整f′(x)，并求f的最小值。",
+        "rangeIds": [
+          "M2-2016-Q16-WHOLE"
+        ],
+        "dependencies": [
+          "D05-concept-01",
+          "D13-concept-04"
+        ]
+      },
+      {
+        "eventId": "D14-question-08",
+        "from": 14,
+        "to": 13,
+        "minutes": 25,
+        "kind": "question",
+        "label": "求含∫0^x√(x−t)e^t dt的极限。",
+        "rangeIds": [
+          "M2-2017-Q15-WHOLE"
+        ],
+        "dependencies": [
+          "D04-concept-01",
+          "D05-concept-01",
+          "D12-concept-01"
+        ]
+      },
+      {
+        "eventId": "D15-question-03",
+        "from": 15,
+        "to": 16,
+        "minutes": 10,
+        "kind": "question",
+        "label": "求隐函数在(2,1/2)处的zx。",
+        "rangeIds": [
+          "M2-2018-Q13-WHOLE"
+        ],
+        "dependencies": [
+          "D15-concept-02"
+        ]
+      },
+      {
+        "eventId": "D15-question-04",
+        "from": 15,
+        "to": 14,
+        "minutes": 10,
+        "kind": "question",
+        "label": "计算偏导数组合",
+        "rangeIds": [
+          "M2-2019-Q11-WHOLE"
+        ],
+        "dependencies": [
+          "D14-concept-02"
+        ]
+      },
+      {
+        "eventId": "D15-question-05",
+        "from": 15,
+        "to": 16,
+        "minutes": 25,
+        "kind": "question",
+        "label": "选指数代换参数消去一阶偏导项",
+        "rangeIds": [
+          "M2-2019-Q20-WHOLE"
+        ],
+        "dependencies": [
+          "D15-concept-01"
+        ]
+      },
+      {
+        "eventId": "D16-question-02",
+        "from": 16,
+        "to": 19,
+        "minutes": 12,
+        "kind": "question",
+        "label": "求给定二元多项式函数的全部极值点。",
+        "rangeIds": [
+          "M2-2024-Q12-WHOLE"
+        ],
+        "dependencies": [
+          "D16-concept-01"
+        ]
+      },
+      {
+        "eventId": "D16-question-04",
+        "from": 16,
+        "to": 17,
+        "minutes": 25,
+        "kind": "question",
+        "label": "证明题给对数不等式。",
+        "rangeIds": [
+          "M2-2018-Q18-WHOLE"
+        ],
+        "dependencies": [
+          "D13-concept-04"
+        ]
+      },
+      {
+        "eventId": "D17-question-01",
+        "from": 17,
+        "to": 14,
+        "minutes": 40,
+        "kind": "question",
+        "label": "求分段函数导数和全部极值",
+        "rangeIds": [
+          "M2-2019-Q15-WHOLE"
+        ],
+        "dependencies": [
+          "D13-concept-04"
+        ]
+      },
+      {
+        "eventId": "D17-question-02",
+        "from": 17,
+        "to": 18,
+        "minutes": 12,
+        "kind": "question",
+        "label": "求使f(x)=(x²+a)eˣ没有极值点但有拐点的a的全部取值范围。",
+        "rangeIds": [
+          "M2-2023-Q07-WHOLE"
+        ],
+        "dependencies": [
+          "D17-concept-01",
+          "D13-concept-04"
+        ]
+      },
+      {
+        "eventId": "D17-question-04",
+        "from": 17,
+        "to": 18,
+        "minutes": 10,
+        "kind": "question",
+        "label": "求曲线拐点处的切线。",
+        "rangeIds": [
+          "M2-2018-Q10-WHOLE"
+        ],
+        "dependencies": [
+          "D17-concept-01",
+          "D02-concept-02"
+        ]
+      },
+      {
+        "eventId": "D18-question-01",
+        "from": 18,
+        "to": 15,
+        "minutes": 45,
+        "kind": "question",
+        "label": "证明f在(0,1)至少有一个零点。",
+        "rangeIds": [
+          "M2-2017-Q19-P01"
+        ],
+        "dependencies": [
+          "D13-concept-01",
+          "D12-concept-01"
+        ]
+      },
+      {
+        "eventId": "D19-question-03",
+        "from": 19,
+        "to": 20,
+        "minutes": 30,
+        "kind": "question",
+        "label": "由[0,1]平均值为1求a。",
+        "rangeIds": [
+          "M2-2018-Q16-P02"
+        ],
+        "dependencies": [
+          "D04-concept-01",
+          "D05-concept-01",
+          "D19-question-02"
+        ]
+      },
+      {
+        "eventId": "D19-question-06",
+        "from": 19,
+        "to": 18,
+        "minutes": 25,
+        "kind": "question",
+        "label": "若 $f(0)=0$，则存在 $\\xi\\in(-a,a)$ 使得 $\\displaystyle f''(\\xi)=\\frac1{a^2}[f(a)+f(-a)]$。",
+        "rangeIds": [
+          "M2-2023-Q21-P01"
+        ],
+        "dependencies": [
+          "D18-concept-01",
+          "D18-concept-02"
+        ]
+      },
+      {
+        "eventId": "D20-concept-01",
+        "from": 20,
+        "to": 19,
+        "minutes": 35,
+        "kind": "concept",
+        "label": "复杂有理与根式原函数：解释、示范与本包完整短接手",
+        "rangeIds": [],
+        "dependencies": [
+          "D04-concept-01"
+        ]
+      },
+      {
+        "eventId": "D20-question-03",
+        "from": 20,
+        "to": 22,
+        "minutes": 10,
+        "kind": "question",
+        "label": "计算给定加权三角和的极限。",
+        "rangeIds": [
+          "M2-2016-Q10-WHOLE"
+        ],
+        "dependencies": [
+          "D05-concept-01",
+          "D04-concept-01"
+        ]
+      },
+      {
+        "eventId": "D20-question-12",
+        "from": 20,
+        "to": 19,
+        "minutes": 8,
+        "kind": "question",
+        "label": "判断原点对f、g各自的极值及拐点性质并选项。",
+        "rangeIds": [
+          "M2-2025-Q02-WHOLE"
+        ],
+        "dependencies": [
+          "D17-concept-01",
+          "D05-concept-01",
+          "D12-concept-02"
+        ]
+      },
+      {
+        "eventId": "D21-question-02",
+        "from": 21,
+        "to": 22,
+        "minutes": 30,
+        "kind": "question",
+        "label": "求绕x轴旋转体积",
+        "rangeIds": [
+          "M2-2019-Q17-P02"
+        ],
+        "dependencies": [
+          "D21-concept-01",
+          "D12-question-03"
+        ]
+      },
+      {
+        "eventId": "D22-question-07",
+        "from": 22,
+        "to": 20,
+        "minutes": 25,
+        "kind": "question",
+        "label": "求Σ(k/n²)ln(1+k/n)的极限。",
+        "rangeIds": [
+          "M2-2017-Q17-WHOLE"
+        ],
+        "dependencies": [
+          "D05-concept-01",
+          "D04-concept-01"
+        ]
+      },
+      {
+        "eventId": "D22-question-09",
+        "from": 22,
+        "to": 23,
+        "minutes": 25,
+        "kind": "question",
+        "label": "计算给定非圆区域上的二重积分",
+        "rangeIds": [
+          "M2-2019-Q18-WHOLE"
+        ],
+        "dependencies": [
+          "D07-concept-01"
+        ]
+      },
+      {
+        "eventId": "D23-question-07",
+        "from": 23,
+        "to": 24,
+        "minutes": 25,
+        "kind": "question",
+        "label": "求P到(3,4)、横速度4时的面积变化率。",
+        "rangeIds": [
+          "M2-2018-Q20-WHOLE"
+        ],
+        "dependencies": [
+          "D02-concept-02",
+          "D05-concept-01",
+          "D21-concept-01"
+        ]
+      }
+    ],
+    "dailyTotals": {
+      "1": 290,
+      "2": 296,
+      "3": 294,
+      "4": 297,
+      "5": 295,
+      "6": 269,
+      "7": 300,
+      "8": 298,
+      "9": 297,
+      "10": 299,
+      "11": 298,
+      "12": 297,
+      "13": 300,
+      "14": 297,
+      "15": 299,
+      "16": 298,
+      "17": 294,
+      "18": 297,
+      "19": 300,
+      "20": 298,
+      "21": 300,
+      "22": 299,
+      "23": 300,
+      "24": 299,
+      "25": 240,
+      "26": 300,
+      "27": 240,
+      "28": 300,
+      "29": 240,
+      "30": 300
+    },
+    "atomicGroups": {
+      "D01-opening-01": [
+        "D01-opening-01"
+      ],
+      "D01-concept-01": [
+        "D01-concept-01"
+      ],
+      "D01-question-02": [
+        "D01-question-02"
+      ],
+      "D01-concept-03": [
+        "D01-concept-03"
+      ],
+      "D01-question-01": [
+        "D01-question-01"
+      ],
+      "D01-exam_setup-01": [
+        "D01-exam_setup-01"
+      ],
+      "D01-repair-01": [
+        "D01-repair-01"
+      ],
+      "D01-closing-01": [
+        "D01-closing-01"
+      ],
+      "D01-buffer-01": [
+        "D01-buffer-01"
+      ],
+      "D02-opening-01": [
+        "D02-opening-01"
+      ],
+      "D02-retest-02": [
+        "D02-retest-02"
+      ],
+      "D02-retest-01": [
+        "D02-retest-01"
+      ],
+      "D02-concept-01": [
+        "D02-concept-01"
+      ],
+      "D02-concept-02": [
+        "D02-concept-02"
+      ],
+      "D02-question-03": [
+        "D02-question-03"
+      ],
+      "D02-bridge-01": [
+        "D02-bridge-01"
+      ],
+      "D02-concept-04": [
+        "D02-concept-04"
+      ],
+      "D02-concept-03": [
+        "D02-concept-03"
+      ],
+      "D02-question-02": [
+        "D02-question-02"
+      ],
+      "D02-question-01": [
+        "D02-question-01"
+      ],
+      "D02-repair-01": [
+        "D02-repair-01"
+      ],
+      "D02-closing-01": [
+        "D02-closing-01"
+      ],
+      "D02-buffer-01": [
+        "D02-buffer-01"
+      ],
+      "D03-opening-01": [
+        "D03-opening-01"
+      ],
+      "D03-retest-01": [
+        "D03-retest-01"
+      ],
+      "D03-concept-01": [
+        "D03-concept-01",
+        "D03-question-07"
+      ],
+      "D03-concept-02": [
+        "D03-concept-02",
+        "D03-question-08"
+      ],
+      "D03-concept-03": [
+        "D03-concept-03"
+      ],
+      "D03-question-01": [
+        "D03-question-01"
+      ],
+      "D03-question-02": [
+        "D03-question-02"
+      ],
+      "D03-question-03": [
+        "D03-question-03"
+      ],
+      "D03-question-04": [
+        "D03-question-04"
+      ],
+      "D03-question-05": [
+        "D03-question-05"
+      ],
+      "D03-question-06": [
+        "D03-question-06"
+      ],
+      "D03-repair-01": [
+        "D03-repair-01"
+      ],
+      "D03-closing-01": [
+        "D03-closing-01"
+      ],
+      "D03-buffer-01": [
+        "D03-buffer-01"
+      ],
+      "D04-opening-01": [
+        "D04-opening-01"
+      ],
+      "D04-retest-01": [
+        "D04-retest-01"
+      ],
+      "D04-concept-02": [
+        "D04-concept-02",
+        "D04-concept-03",
+        "D04-question-01"
+      ],
+      "D04-question-02": [
+        "D04-question-02"
+      ],
+      "D04-concept-01": [
+        "D04-concept-01",
+        "D04-bridge-01"
+      ],
+      "D04-question-04": [
+        "D04-question-04"
+      ],
+      "D04-question-05": [
+        "D04-question-05"
+      ],
+      "D04-question-06": [
+        "D04-question-06"
+      ],
+      "D04-repair-01": [
+        "D04-repair-01"
+      ],
+      "D04-closing-01": [
+        "D04-closing-01"
+      ],
+      "D04-buffer-01": [
+        "D04-buffer-01"
+      ],
+      "D05-opening-01": [
+        "D05-opening-01"
+      ],
+      "D05-concept-01": [
+        "D05-concept-01"
+      ],
+      "D05-question-02": [
+        "D05-question-02"
+      ],
+      "D05-concept-02": [
+        "D05-concept-02"
+      ],
+      "D05-question-01": [
+        "D05-question-01"
+      ],
+      "D05-question-03": [
+        "D05-question-03"
+      ],
+      "D05-question-04": [
+        "D05-question-04"
+      ],
+      "D05-question-05": [
+        "D05-question-05"
+      ],
+      "D05-question-06": [
+        "D05-question-06"
+      ],
+      "D05-question-07": [
+        "D05-question-07"
+      ],
+      "D05-question-08": [
+        "D05-question-08"
+      ],
+      "D05-repair-01": [
+        "D05-repair-01"
+      ],
+      "D05-closing-01": [
+        "D05-closing-01"
+      ],
+      "D05-buffer-01": [
+        "D05-buffer-01"
+      ],
+      "D06-opening-01": [
+        "D06-opening-01"
+      ],
+      "D06-retest-03": [
+        "D06-retest-03",
+        "D06-retest-02",
+        "D06-retest-01",
+        "D06-retest_feedback-01"
+      ],
+      "D06-concept-01": [
+        "D06-concept-01",
+        "D06-question-04"
+      ],
+      "D06-concept-03": [
+        "D06-concept-03",
+        "D06-question-01"
+      ],
+      "D06-concept-02": [
+        "D06-concept-02",
+        "D06-question-03"
+      ],
+      "D06-question-05": [
+        "D06-question-05"
+      ],
+      "D06-question-02": [
+        "D06-question-02"
+      ],
+      "D06-question-06": [
+        "D06-question-06"
+      ],
+      "D06-question-07": [
+        "D06-question-07"
+      ],
+      "D06-repair-01": [
+        "D06-repair-01"
+      ],
+      "D06-closing-01": [
+        "D06-closing-01"
+      ],
+      "D06-buffer-01": [
+        "D06-buffer-01"
+      ],
+      "D07-opening-01": [
+        "D07-opening-01"
+      ],
+      "D07-retest-01": [
+        "D07-retest-01"
+      ],
+      "D07-concept-01": [
+        "D07-concept-01",
+        "D07-question-11"
+      ],
+      "D07-question-02": [
+        "D07-question-02"
+      ],
+      "D07-concept-02": [
+        "D07-concept-02"
+      ],
+      "D07-question-01": [
+        "D07-question-01"
+      ],
+      "D07-question-03": [
+        "D07-question-03"
+      ],
+      "D07-question-04": [
+        "D07-question-04"
+      ],
+      "D07-question-05": [
+        "D07-question-05"
+      ],
+      "D07-question-06": [
+        "D07-question-06"
+      ],
+      "D07-question-07": [
+        "D07-question-07"
+      ],
+      "D07-question-08": [
+        "D07-question-08"
+      ],
+      "D07-question-09": [
+        "D07-question-09"
+      ],
+      "D07-question-10": [
+        "D07-question-10"
+      ],
+      "D07-repair-01": [
+        "D07-repair-01"
+      ],
+      "D07-closing-01": [
+        "D07-closing-01"
+      ],
+      "D07-buffer-01": [
+        "D07-buffer-01"
+      ],
+      "D08-opening-01": [
+        "D08-opening-01"
+      ],
+      "D08-retest-02": [
+        "D08-retest-02",
+        "D08-retest-01",
+        "D08-retest_feedback-01"
+      ],
+      "D08-concept-01": [
+        "D08-concept-01",
+        "D08-question-02"
+      ],
+      "D08-question-01": [
+        "D08-question-01"
+      ],
+      "D08-concept-02": [
+        "D08-concept-02"
+      ],
+      "D08-bridge-01": [
+        "D08-bridge-01"
+      ],
+      "D08-question-03": [
+        "D08-question-03"
+      ],
+      "D08-question-04": [
+        "D08-question-04"
+      ],
+      "D08-question-05": [
+        "D08-question-05"
+      ],
+      "D08-question-06": [
+        "D08-question-06"
+      ],
+      "D08-repair-01": [
+        "D08-repair-01"
+      ],
+      "D08-closing-01": [
+        "D08-closing-01"
+      ],
+      "D08-buffer-01": [
+        "D08-buffer-01"
+      ],
+      "D09-opening-01": [
+        "D09-opening-01"
+      ],
+      "D09-retest-01": [
+        "D09-retest-01",
+        "D09-retest-02"
+      ],
+      "D09-concept-01": [
+        "D09-concept-01"
+      ],
+      "D09-question-02": [
+        "D09-question-02"
+      ],
+      "D09-concept-02": [
+        "D09-concept-02"
+      ],
+      "D09-question-01": [
+        "D09-question-01"
+      ],
+      "D09-question-03": [
+        "D09-question-03"
+      ],
+      "D09-question-04": [
+        "D09-question-04"
+      ],
+      "D09-question-05": [
+        "D09-question-05"
+      ],
+      "D09-question-06": [
+        "D09-question-06"
+      ],
+      "D09-question-07": [
+        "D09-question-07"
+      ],
+      "D09-question-08": [
+        "D09-question-08"
+      ],
+      "D09-question-09": [
+        "D09-question-09"
+      ],
+      "D09-repair-01": [
+        "D09-repair-01"
+      ],
+      "D09-closing-01": [
+        "D09-closing-01"
+      ],
+      "D09-buffer-01": [
+        "D09-buffer-01"
+      ],
+      "D10-opening-01": [
+        "D10-opening-01"
+      ],
+      "D10-concept-01": [
+        "D10-concept-01"
+      ],
+      "D10-question-02": [
+        "D10-question-02"
+      ],
+      "D10-question-10": [
+        "D10-question-10"
+      ],
+      "D10-question-06": [
+        "D10-question-06"
+      ],
+      "D10-concept-02": [
+        "D10-concept-02"
+      ],
+      "D10-question-01": [
+        "D10-question-01"
+      ],
+      "D10-question-03": [
+        "D10-question-03"
+      ],
+      "D10-question-04": [
+        "D10-question-04"
+      ],
+      "D10-question-05": [
+        "D10-question-05"
+      ],
+      "D10-question-08": [
+        "D10-question-08"
+      ],
+      "D10-question-12": [
+        "D10-question-12"
+      ],
+      "D10-repair-01": [
+        "D10-repair-01"
+      ],
+      "D10-closing-01": [
+        "D10-closing-01"
+      ],
+      "D10-buffer-01": [
+        "D10-buffer-01"
+      ],
+      "D11-opening-01": [
+        "D11-opening-01"
+      ],
+      "D11-retest-01": [
+        "D11-retest-01",
+        "D11-retest-02",
+        "D11-retest_feedback-01"
+      ],
+      "D11-concept-01": [
+        "D11-concept-01"
+      ],
+      "D11-concept-02": [
+        "D11-concept-02"
+      ],
+      "D11-question-01": [
+        "D11-question-01"
+      ],
+      "D11-question-02": [
+        "D11-question-02"
+      ],
+      "D11-question-03": [
+        "D11-question-03"
+      ],
+      "D11-question-04": [
+        "D11-question-04"
+      ],
+      "D11-question-05": [
+        "D11-question-05"
+      ],
+      "D11-question-06": [
+        "D11-question-06"
+      ],
+      "D11-question-07": [
+        "D11-question-07"
+      ],
+      "D11-repair-01": [
+        "D11-repair-01"
+      ],
+      "D11-closing-01": [
+        "D11-closing-01"
+      ],
+      "D11-buffer-01": [
+        "D11-buffer-01"
+      ],
+      "D12-opening-01": [
+        "D12-opening-01"
+      ],
+      "D12-retest-01": [
+        "D12-retest-01"
+      ],
+      "D12-concept-01": [
+        "D12-concept-01",
+        "D12-question-01"
+      ],
+      "D12-question-06": [
+        "D12-question-06"
+      ],
+      "D12-question-09": [
+        "D12-question-09"
+      ],
+      "D12-concept-02": [
+        "D12-concept-02",
+        "D12-question-04"
+      ],
+      "D12-question-07": [
+        "D12-question-07"
+      ],
+      "D12-concept-03": [
+        "D12-concept-03",
+        "D12-question-12"
+      ],
+      "D12-question-05": [
+        "D12-question-05"
+      ],
+      "D12-question-11": [
+        "D12-question-11"
+      ],
+      "D12-question-03": [
+        "D12-question-03"
+      ],
+      "D12-repair-01": [
+        "D12-repair-01"
+      ],
+      "D12-closing-01": [
+        "D12-closing-01"
+      ],
+      "D12-buffer-01": [
+        "D12-buffer-01"
+      ],
+      "D13-opening-01": [
+        "D13-opening-01"
+      ],
+      "D13-retest-01": [
+        "D13-retest-01"
+      ],
+      "D13-retest-03": [
+        "D13-retest-03"
+      ],
+      "D13-concept-01": [
+        "D13-concept-01",
+        "D13-question-09"
+      ],
+      "D13-question-04": [
+        "D13-question-04"
+      ],
+      "D13-concept-02": [
+        "D13-concept-02",
+        "D13-question-03"
+      ],
+      "D13-question-10": [
+        "D13-question-10"
+      ],
+      "D13-question-05": [
+        "D13-question-05"
+      ],
+      "D13-question-07": [
+        "D13-question-07"
+      ],
+      "D13-question-08": [
+        "D13-question-08"
+      ],
+      "D13-concept-03": [
+        "D13-concept-03",
+        "D13-question-11"
+      ],
+      "D13-question-06": [
+        "D13-question-06"
+      ],
+      "D13-concept-04": [
+        "D13-concept-04",
+        "D13-question-02"
+      ],
+      "D13-question-13": [
+        "D13-question-13"
+      ],
+      "D13-repair-01": [
+        "D13-repair-01"
+      ],
+      "D13-closing-01": [
+        "D13-closing-01"
+      ],
+      "D13-buffer-01": [
+        "D13-buffer-01"
+      ],
+      "D14-opening-01": [
+        "D14-opening-01"
+      ],
+      "D14-retest-01": [
+        "D14-retest-01"
+      ],
+      "D14-concept-01": [
+        "D14-concept-01"
+      ],
+      "D14-concept-02": [
+        "D14-concept-02"
+      ],
+      "D14-question-01": [
+        "D14-question-01"
+      ],
+      "D14-question-02": [
+        "D14-question-02"
+      ],
+      "D14-question-04": [
+        "D14-question-04"
+      ],
+      "D14-question-05": [
+        "D14-question-05"
+      ],
+      "D14-question-06": [
+        "D14-question-06"
+      ],
+      "D14-question-07": [
+        "D14-question-07"
+      ],
+      "D14-question-08": [
+        "D14-question-08"
+      ],
+      "D14-question-09": [
+        "D14-question-09"
+      ],
+      "D14-question-10": [
+        "D14-question-10"
+      ],
+      "D14-question-11": [
+        "D14-question-11"
+      ],
+      "D14-repair-01": [
+        "D14-repair-01"
+      ],
+      "D14-closing-01": [
+        "D14-closing-01"
+      ],
+      "D14-buffer-01": [
+        "D14-buffer-01"
+      ],
+      "D15-opening-01": [
+        "D15-opening-01"
+      ],
+      "D15-retest-01": [
+        "D15-retest-01"
+      ],
+      "D15-concept-01": [
+        "D15-concept-01"
+      ],
+      "D15-concept-02": [
+        "D15-concept-02"
+      ],
+      "D15-question-02": [
+        "D15-question-02"
+      ],
+      "D15-question-01": [
+        "D15-question-01"
+      ],
+      "D15-question-03": [
+        "D15-question-03"
+      ],
+      "D15-question-04": [
+        "D15-question-04"
+      ],
+      "D15-question-05": [
+        "D15-question-05"
+      ],
+      "D15-question-06": [
+        "D15-question-06"
+      ],
+      "D15-question-07": [
+        "D15-question-07"
+      ],
+      "D15-question-08": [
+        "D15-question-08"
+      ],
+      "D15-question-09": [
+        "D15-question-09"
+      ],
+      "D15-repair-01": [
+        "D15-repair-01"
+      ],
+      "D15-closing-01": [
+        "D15-closing-01"
+      ],
+      "D15-buffer-01": [
+        "D15-buffer-01"
+      ],
+      "D16-opening-01": [
+        "D16-opening-01"
+      ],
+      "D16-retest-01": [
+        "D16-retest-01"
+      ],
+      "D16-concept-01": [
+        "D16-concept-01"
+      ],
+      "D16-concept-02": [
+        "D16-concept-02"
+      ],
+      "D16-question-01": [
+        "D16-question-01"
+      ],
+      "D16-question-02": [
+        "D16-question-02"
+      ],
+      "D16-question-03": [
+        "D16-question-03"
+      ],
+      "D16-question-04": [
+        "D16-question-04"
+      ],
+      "D16-question-05": [
+        "D16-question-05"
+      ],
+      "D16-question-06": [
+        "D16-question-06"
+      ],
+      "D16-question-07": [
+        "D16-question-07"
+      ],
+      "D16-repair-01": [
+        "D16-repair-01"
+      ],
+      "D16-closing-01": [
+        "D16-closing-01"
+      ],
+      "D16-buffer-01": [
+        "D16-buffer-01"
+      ],
+      "D17-opening-01": [
+        "D17-opening-01"
+      ],
+      "D17-retest-01": [
+        "D17-retest-01",
+        "D17-retest-02",
+        "D17-retest-03",
+        "D17-retest_feedback-01"
+      ],
+      "D17-concept-01": [
+        "D17-concept-01"
+      ],
+      "D17-concept-02": [
+        "D17-concept-02"
+      ],
+      "D17-concept-03": [
+        "D17-concept-03"
+      ],
+      "D17-question-01": [
+        "D17-question-01"
+      ],
+      "D17-question-02": [
+        "D17-question-02"
+      ],
+      "D17-question-03": [
+        "D17-question-03"
+      ],
+      "D17-question-04": [
+        "D17-question-04"
+      ],
+      "D17-question-05": [
+        "D17-question-05"
+      ],
+      "D17-question-06": [
+        "D17-question-06"
+      ],
+      "D17-question-07": [
+        "D17-question-07"
+      ],
+      "D17-question-08": [
+        "D17-question-08"
+      ],
+      "D17-question-09": [
+        "D17-question-09"
+      ],
+      "D17-question-10": [
+        "D17-question-10"
+      ],
+      "D17-question-11": [
+        "D17-question-11"
+      ],
+      "D17-question-12": [
+        "D17-question-12"
+      ],
+      "D17-repair-01": [
+        "D17-repair-01"
+      ],
+      "D17-closing-01": [
+        "D17-closing-01"
+      ],
+      "D17-buffer-01": [
+        "D17-buffer-01"
+      ],
+      "D18-opening-01": [
+        "D18-opening-01"
+      ],
+      "D18-retest-01": [
+        "D18-retest-01"
+      ],
+      "D18-concept-01": [
+        "D18-concept-01"
+      ],
+      "D18-concept-02": [
+        "D18-concept-02"
+      ],
+      "D18-question-01": [
+        "D18-question-01"
+      ],
+      "D18-question-02": [
+        "D18-question-02"
+      ],
+      "D18-question-03": [
+        "D18-question-03"
+      ],
+      "D18-question-04": [
+        "D18-question-04"
+      ],
+      "D18-question-05": [
+        "D18-question-05"
+      ],
+      "D18-question-06": [
+        "D18-question-06"
+      ],
+      "D18-question-07": [
+        "D18-question-07"
+      ],
+      "D18-question-08": [
+        "D18-question-08"
+      ],
+      "D18-repair-01": [
+        "D18-repair-01"
+      ],
+      "D18-closing-01": [
+        "D18-closing-01"
+      ],
+      "D18-buffer-01": [
+        "D18-buffer-01"
+      ],
+      "D19-opening-01": [
+        "D19-opening-01"
+      ],
+      "D19-retest-01": [
+        "D19-retest-01"
+      ],
+      "D19-concept-01": [
+        "D19-concept-01"
+      ],
+      "D19-concept-02": [
+        "D19-concept-02"
+      ],
+      "D19-question-01": [
+        "D19-question-01"
+      ],
+      "D19-question-04": [
+        "D19-question-04"
+      ],
+      "D19-question-02": [
+        "D19-question-02"
+      ],
+      "D19-question-03": [
+        "D19-question-03"
+      ],
+      "D19-question-05": [
+        "D19-question-05"
+      ],
+      "D19-question-06": [
+        "D19-question-06"
+      ],
+      "D19-question-07": [
+        "D19-question-07"
+      ],
+      "D19-question-08": [
+        "D19-question-08"
+      ],
+      "D19-question-09": [
+        "D19-question-09"
+      ],
+      "D19-question-10": [
+        "D19-question-10"
+      ],
+      "D19-repair-01": [
+        "D19-repair-01"
+      ],
+      "D19-closing-01": [
+        "D19-closing-01"
+      ],
+      "D19-buffer-01": [
+        "D19-buffer-01"
+      ],
+      "D20-opening-01": [
+        "D20-opening-01"
+      ],
+      "D20-retest-01": [
+        "D20-retest-01"
+      ],
+      "D20-concept-01": [
+        "D20-concept-01"
+      ],
+      "D20-concept-02": [
+        "D20-concept-02"
+      ],
+      "D20-question-01": [
+        "D20-question-01"
+      ],
+      "D20-question-02": [
+        "D20-question-02"
+      ],
+      "D20-question-03": [
+        "D20-question-03"
+      ],
+      "D20-question-04": [
+        "D20-question-04"
+      ],
+      "D20-question-05": [
+        "D20-question-05"
+      ],
+      "D20-question-06": [
+        "D20-question-06"
+      ],
+      "D20-question-07": [
+        "D20-question-07"
+      ],
+      "D20-question-08": [
+        "D20-question-08"
+      ],
+      "D20-question-09": [
+        "D20-question-09"
+      ],
+      "D20-question-10": [
+        "D20-question-10"
+      ],
+      "D20-question-11": [
+        "D20-question-11"
+      ],
+      "D20-question-12": [
+        "D20-question-12"
+      ],
+      "D20-question-13": [
+        "D20-question-13"
+      ],
+      "D20-repair-01": [
+        "D20-repair-01"
+      ],
+      "D20-closing-01": [
+        "D20-closing-01"
+      ],
+      "D20-buffer-01": [
+        "D20-buffer-01"
+      ],
+      "D21-opening-01": [
+        "D21-opening-01"
+      ],
+      "D21-retest-01": [
+        "D21-retest-01"
+      ],
+      "D21-concept-01": [
+        "D21-concept-01"
+      ],
+      "D21-concept-02": [
+        "D21-concept-02"
+      ],
+      "D21-question-03": [
+        "D21-question-03"
+      ],
+      "D21-question-04": [
+        "D21-question-04"
+      ],
+      "D21-question-01": [
+        "D21-question-01"
+      ],
+      "D21-question-02": [
+        "D21-question-02"
+      ],
+      "D21-question-05": [
+        "D21-question-05"
+      ],
+      "D21-question-06": [
+        "D21-question-06"
+      ],
+      "D21-question-07": [
+        "D21-question-07"
+      ],
+      "D21-question-08": [
+        "D21-question-08"
+      ],
+      "D21-repair-01": [
+        "D21-repair-01"
+      ],
+      "D21-closing-01": [
+        "D21-closing-01"
+      ],
+      "D21-buffer-01": [
+        "D21-buffer-01"
+      ],
+      "D22-opening-01": [
+        "D22-opening-01"
+      ],
+      "D22-concept-01": [
+        "D22-concept-01"
+      ],
+      "D22-concept-02": [
+        "D22-concept-02"
+      ],
+      "D22-question-03": [
+        "D22-question-03"
+      ],
+      "D22-question-01": [
+        "D22-question-01"
+      ],
+      "D22-question-02": [
+        "D22-question-02"
+      ],
+      "D22-question-04": [
+        "D22-question-04"
+      ],
+      "D22-question-06": [
+        "D22-question-06"
+      ],
+      "D22-question-07": [
+        "D22-question-07"
+      ],
+      "D22-question-08": [
+        "D22-question-08"
+      ],
+      "D22-question-09": [
+        "D22-question-09"
+      ],
+      "D22-question-10": [
+        "D22-question-10"
+      ],
+      "D22-question-11": [
+        "D22-question-11"
+      ],
+      "D22-question-12": [
+        "D22-question-12"
+      ],
+      "D22-question-13": [
+        "D22-question-13"
+      ],
+      "D22-repair-01": [
+        "D22-repair-01"
+      ],
+      "D22-closing-01": [
+        "D22-closing-01"
+      ],
+      "D22-buffer-01": [
+        "D22-buffer-01"
+      ],
+      "D23-opening-01": [
+        "D23-opening-01"
+      ],
+      "D23-retest-01": [
+        "D23-retest-01"
+      ],
+      "D23-concept-01": [
+        "D23-concept-01"
+      ],
+      "D23-question-03": [
+        "D23-question-03"
+      ],
+      "D23-question-01": [
+        "D23-question-01"
+      ],
+      "D23-question-02": [
+        "D23-question-02"
+      ],
+      "D23-question-04": [
+        "D23-question-04"
+      ],
+      "D23-question-05": [
+        "D23-question-05"
+      ],
+      "D23-question-06": [
+        "D23-question-06"
+      ],
+      "D23-question-07": [
+        "D23-question-07"
+      ],
+      "D23-question-08": [
+        "D23-question-08"
+      ],
+      "D23-question-09": [
+        "D23-question-09"
+      ],
+      "D23-question-10": [
+        "D23-question-10"
+      ],
+      "D23-question-11": [
+        "D23-question-11"
+      ],
+      "D23-repair-01": [
+        "D23-repair-01"
+      ],
+      "D23-closing-01": [
+        "D23-closing-01"
+      ],
+      "D23-buffer-01": [
+        "D23-buffer-01"
+      ],
+      "D24-opening-01": [
+        "D24-opening-01"
+      ],
+      "D24-retest-01": [
+        "D24-retest-01",
+        "D24-retest-02",
+        "D24-retest_feedback-01"
+      ],
+      "D24-question-01": [
+        "D24-question-01"
+      ],
+      "D24-question-02": [
+        "D24-question-02"
+      ],
+      "D24-question-03": [
+        "D24-question-03"
+      ],
+      "D24-question-04": [
+        "D24-question-04"
+      ],
+      "D24-question-05": [
+        "D24-question-05"
+      ],
+      "D24-question-06": [
+        "D24-question-06"
+      ],
+      "D24-repair-01": [
+        "D24-repair-01"
+      ],
+      "D24-closing-01": [
+        "D24-closing-01"
+      ],
+      "D24-buffer-01": [
+        "D24-buffer-01"
+      ],
+      "D25-opening-01": [
+        "D25-opening-01"
+      ],
+      "D25-paper-01": [
+        "D25-paper-01",
+        "D25-paper_teach-01",
+        "D25-paper_handoff-01"
+      ],
+      "D25-closing-01": [
+        "D25-closing-01"
+      ],
+      "D25-buffer-01": [
+        "D25-buffer-01"
+      ],
+      "D26-opening-01": [
+        "D26-opening-01"
+      ],
+      "D26-error_analysis-01": [
+        "D26-error_analysis-01"
+      ],
+      "D26-retest-02": [
+        "D26-retest-02",
+        "D26-retest-01",
+        "D26-retest-03",
+        "D26-retest_feedback-01"
+      ],
+      "D26-paper_teach-01": [
+        "D26-paper_teach-01",
+        "D26-paper_rebuild-01"
+      ],
+      "D26-retention_buffer-01": [
+        "D26-retention_buffer-01"
+      ],
+      "D26-question-01": [
+        "D26-question-01"
+      ],
+      "D26-question-02": [
+        "D26-question-02"
+      ],
+      "D26-review_spare-01": [
+        "D26-review_spare-01"
+      ],
+      "D26-closing-01": [
+        "D26-closing-01"
+      ],
+      "D26-buffer-01": [
+        "D26-buffer-01"
+      ],
+      "D27-opening-01": [
+        "D27-opening-01"
+      ],
+      "D27-paper-01": [
+        "D27-paper-01",
+        "D27-paper_teach-01",
+        "D27-paper_handoff-01"
+      ],
+      "D27-closing-01": [
+        "D27-closing-01"
+      ],
+      "D27-buffer-01": [
+        "D27-buffer-01"
+      ],
+      "D28-opening-01": [
+        "D28-opening-01"
+      ],
+      "D28-error_analysis-01": [
+        "D28-error_analysis-01"
+      ],
+      "D28-retest-01": [
+        "D28-retest-01"
+      ],
+      "D28-paper_teach-01": [
+        "D28-paper_teach-01",
+        "D28-paper_rebuild-01"
+      ],
+      "D28-question-01": [
+        "D28-question-01"
+      ],
+      "D28-review_spare-01": [
+        "D28-review_spare-01"
+      ],
+      "D28-closing-01": [
+        "D28-closing-01"
+      ],
+      "D28-buffer-01": [
+        "D28-buffer-01"
+      ],
+      "D29-opening-01": [
+        "D29-opening-01"
+      ],
+      "D29-paper-01": [
+        "D29-paper-01",
+        "D29-paper_teach-01",
+        "D29-paper_handoff-01"
+      ],
+      "D29-closing-01": [
+        "D29-closing-01"
+      ],
+      "D29-buffer-01": [
+        "D29-buffer-01"
+      ],
+      "D30-opening-01": [
+        "D30-opening-01"
+      ],
+      "D30-error_analysis-01": [
+        "D30-error_analysis-01"
+      ],
+      "D30-retest-01": [
+        "D30-retest-01"
+      ],
+      "D30-paper_teach-01": [
+        "D30-paper_teach-01",
+        "D30-paper_rebuild-01"
+      ],
+      "D30-review_spare-01": [
+        "D30-review_spare-01"
+      ],
+      "D30-closing-01": [
+        "D30-closing-01"
+      ],
+      "D30-buffer-01": [
+        "D30-buffer-01"
+      ]
+    }
+  },
+  "previousCandidate": {
+    "moveCount": 51,
+    "dailyTotals": {
+      "1": 290,
+      "2": 296,
+      "3": 294,
+      "4": 285,
+      "5": 295,
+      "6": 281,
+      "7": 300,
+      "8": 298,
+      "9": 297,
+      "10": 299,
+      "11": 298,
+      "12": 297,
+      "13": 300,
+      "14": 297,
+      "15": 299,
+      "16": 298,
+      "17": 294,
+      "18": 297,
+      "19": 300,
+      "20": 298,
+      "21": 300,
+      "22": 299,
+      "23": 300,
+      "24": 299,
+      "25": 240,
+      "26": 300,
+      "27": 240,
+      "28": 300,
+      "29": 240,
+      "30": 300
+    }
+  },
+  "status": "五个指定执行文件完成，预算核验通过；交主控同步实际课稿/关联入口及亲核，正式未开课",
+  "notLearningFacts": true,
+  "scope": [
+    "方案/覆盖与容量/逐日执行事件.json",
+    "方案/覆盖与容量/容量计算.json",
+    "方案/覆盖与容量/容量与全量任务安排.md",
+    "方案/每日教学安排.md",
+    "方案/课堂执行/复验调度与欠账处置.md"
+  ],
+  "baselineZip": "D:\\ChatGPT\\数二手册\\带学系统\\方案\\系统维护\\整理记录\\20261107-N1-九步实改-修改前备份.zip",
+  "beforeSHA256": {
+    "方案/覆盖与容量/逐日执行事件.json": "6b2d67041c8e015f01a107cc88bd3424934a681a51d364a0b2a4e83cf6d6f8f6",
+    "方案/覆盖与容量/容量计算.json": "06d5b93c80c672b0d6e698dc286914792e6e50d14aa7abbf07ee38c558b082e3",
+    "方案/覆盖与容量/容量与全量任务安排.md": "0ec0f2cb89e8e403308371bbba918e646b06499a4be55a456e6caeffe3f5f977",
+    "方案/每日教学安排.md": "b3b114c5e347fc135e6f084652ce57423833ddccc789e3e8ca9ad805d433f4bf",
+    "方案/课堂执行/复验调度与欠账处置.md": "89a97999e7f275860ef799f3fdfe05e8ba139183d6aec8f56d01a4c4bfc85b0e"
+  },
+  "afterSHA256": {
+    "方案/覆盖与容量/逐日执行事件.json": "59dc051c67e7cb281d986bc6a46efa812a0efc5a70f9623ecae86af8bc6b88df",
+    "方案/覆盖与容量/容量计算.json": "c4bb8461ba25ce322e7b96408d8f02f3d9472e726b5d5e7ed86e1c5906bf039b",
+    "方案/覆盖与容量/容量与全量任务安排.md": "a3d1b265e558486d290af3283f997ce2db9c61b316b9d6dd3070e12ddbc94813",
+    "方案/每日教学安排.md": "f15d38c6f9e0ea2941754108d4a75ff76857f81dcead9598e3a12d292b02730a",
+    "方案/课堂执行/复验调度与欠账处置.md": "d70865e74e12bf2b841c40f2b07a018d532e684df2b5052dac4722e6364fd6f1"
+  },
+  "checks": [
+    {
+      "check": "439事件完整保留，唯一公共准备仅稳定身份更名",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "每事件原问范围、原问完成身份与对照隔离不变",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "全部支持/休息事件天数与分钟不变",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "新成本净增129且无任何事件减分钟",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "30天各天完整线合窗",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "3整卷独立180与窗口240及释放日不变",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "6保护独立题与3卷原释放日未移动",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "全部预算/知识前置存在且真实日序在前",
+      "passed": true,
+      "detail": {
+        "edgeCount": 556,
+        "failures": []
+      }
+    },
+    {
+      "check": "保持事件均在所依赖正式任务后日",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "完整绑定讲练组不跨日且连续",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "90窗口分支不超相应分钟",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "普通日5h无未开始基础任务",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "事件/容量逐日内容一致且windowAfter为现行30日",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "D26不存在虚构repair，失败路径指实际资源",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "全体复验失败路由引用实际存在的资源/候选",
+      "passed": true,
+      "detail": {
+        "retestCount": 35,
+        "failures": []
+      }
+    },
+    {
+      "check": "公共准备唯一20且早期/24/25皆为条件同任务",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "D25公共准备后整卷225分支算术",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "D24整项替换294与原问债25有真实候选",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "10个增时事件阶段之和等于当前事件",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "38任务包三档存在且接口真实",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "全量数学未宣称重新终审、无学生结果写入",
+      "passed": true,
+      "detail": "本代理只写五个指定执行文件及本报告，不写学习事实；本轮范围为容量/前置/补救与所移动正文核验。"
+    },
+    {
+      "check": "D2保持激活只据正式首教，E010仅课前曝光",
+      "passed": true,
+      "detail": "先核D01-question-02（2017Q01）正式课程中已完整教练的真实记录，以及最近正式讲解/重做日期与帮助；未有正式首教就不启动此保持。E010只属于课前曝光/试教史，不抵扣首教、分钟或激活正式保持。提交前只发完整净题，请学生不回看并保留依据；是否回看据实记，不凭日号或已排计划授通过。"
+    }
+  ],
+  "passedChecks": 22,
+  "failedChecks": 0,
+  "summary": {
+    "plannedWindowMinutes": 8731,
+    "fullDemandEstimateMinutes": 8731,
+    "explicitTaskMinutes": 7646,
+    "reservedWindowMinutes": 1085,
+    "unallocatedReviewReserveMinutes": 90,
+    "tasksAndProtectedReservesMinutes": 8641,
+    "maximumWindowMinutes": 8820,
+    "unbookedMaximumWindowMinutes": 89,
+    "ordinaryWindowMinutes": 7111,
+    "mockWindowMinutes": 720,
+    "reviewWindowMinutes": 900,
+    "day26RetentionAlreadyIncludedIn240": 30,
+    "fullFiveHourRouteGuaranteed": false,
+    "meaning": "全部439事件按真实前置、完整组与固定保护日实际排入；全量准备基础线可执行。分钟未实测，不保证学生实际全部掌握或所有失败都能修完。89是各天外余量，90是D26/28/30已计入的待分配余量，不能重复相加或拿过去余量补未来。",
+    "fullFiveHourBaselineFits": true,
+    "unfundedBaselineEventCount": 0
+  },
+  "costChanges": {
+    "notLearnerEvidence": true,
+    "changedEventCount": 10,
+    "netDemandIncreaseMinutes": 129,
+    "events": [
+      {
+        "eventId": "D03-concept-02",
+        "oldMinutes": 35,
+        "newMinutes": 50,
+        "delta": 15,
+        "identity": "教师按当前必做动作重估，未实测；不以截止时间硬截讲解",
+        "previousMinutes": 35,
+        "stages": [
+          {
+            "task": "整行及增广右端的等价消元",
+            "minutes": 10
+          },
+          {
+            "task": "阶梯主元、秩和子式",
+            "minutes": 8
+          },
+          {
+            "task": "整列与初等矩阵及等价边界",
+            "minutes": 10
+          },
+          {
+            "task": "参数零支和必要反例",
+            "minutes": 8
+          },
+          {
+            "task": "两轮完整接手与核答反馈",
+            "minutes": 14
+          }
+        ],
+        "source": "资料/教学备课母本/M1概念实做/线代-D03-消元秩与等价.md",
+        "excludes": "仅按实际发生选择补救反例；不把全部失败分支都强加学生。原题自身讲练另占原事件。"
+      },
+      {
+        "eventId": "D10-concept-01",
+        "oldMinutes": 40,
+        "newMinutes": 65,
+        "delta": 25,
+        "identity": "教师按当前必做动作重估，未实测；不以截止时间硬截讲解",
+        "previousMinutes": 40,
+        "stages": [
+          {
+            "task": "线性解结构与任意常数",
+            "minutes": 10
+          },
+          {
+            "task": "三类根、独立性及高阶例",
+            "minutes": 15
+          },
+          {
+            "task": "初值接手、代回与反馈",
+            "minutes": 12
+          },
+          {
+            "task": "待定系数与共振的示范及设型边界",
+            "minutes": 15
+          },
+          {
+            "task": "非齐次完整接手、核答和框架",
+            "minutes": 13
+          }
+        ],
+        "source": "资料/教学备课母本/M1概念实做/微分应用-D10-二阶常系数.md",
+        "excludes": "仅按实际发生选择补救反例；不把全部失败分支都强加学生。原题自身讲练另占原事件。"
+      },
+      {
+        "eventId": "D17-concept-01",
+        "oldMinutes": 15,
+        "newMinutes": 25,
+        "delta": 10,
+        "identity": "教师按当前必做动作重估，未实测；不以截止时间硬截讲解",
+        "previousMinutes": 15,
+        "stages": [
+          {
+            "task": "一阶二阶符号与两类反例",
+            "minutes": 9
+          },
+          {
+            "task": "符号表、点坐标和走势完整接手",
+            "minutes": 10
+          },
+          {
+            "task": "核答、最早断点与框架",
+            "minutes": 6
+          }
+        ],
+        "source": "资料/教学备课母本/M1概念实做/图形-D17-凹凸渐近线与曲率.md",
+        "excludes": "仅按实际发生选择补救反例；不把全部失败分支都强加学生。原题自身讲练另占原事件。"
+      },
+      {
+        "eventId": "D17-concept-02",
+        "oldMinutes": 8,
+        "newMinutes": 20,
+        "delta": 12,
+        "identity": "教师按当前必做动作重估，未实测；不以截止时间硬截讲解",
+        "previousMinutes": 8,
+        "stages": [
+          {
+            "task": "三类定义、同方向双极限与示范",
+            "minutes": 8
+          },
+          {
+            "task": "全部渐近线完整接手",
+            "minutes": 7
+          },
+          {
+            "task": "核答、边界与返回",
+            "minutes": 5
+          }
+        ],
+        "source": "资料/教学备课母本/M1概念实做/图形-D17-凹凸渐近线与曲率.md",
+        "excludes": "仅按实际发生选择补救反例；不把全部失败分支都强加学生。原题自身讲练另占原事件。"
+      },
+      {
+        "eventId": "D17-concept-03",
+        "oldMinutes": 7,
+        "newMinutes": 20,
+        "delta": 13,
+        "identity": "教师按当前必做动作重估，未实测；不以截止时间硬截讲解",
+        "previousMinutes": 7,
+        "stages": [
+          {
+            "task": "曲率半径、合法变量与圆心方向",
+            "minutes": 9
+          },
+          {
+            "task": "导数到曲率圆方程完整接手",
+            "minutes": 7
+          },
+          {
+            "task": "代点、弯向核答与反馈",
+            "minutes": 4
+          }
+        ],
+        "source": "资料/教学备课母本/M1概念实做/图形-D17-凹凸渐近线与曲率.md",
+        "excludes": "仅按实际发生选择补救反例；不把全部失败分支都强加学生。原题自身讲练另占原事件。"
+      },
+      {
+        "eventId": "D21-concept-01",
+        "oldMinutes": 25,
+        "newMinutes": 45,
+        "delta": 20,
+        "identity": "教师按当前必做动作重估，未实测；不以截止时间硬截讲解",
+        "previousMinutes": 25,
+        "stages": [
+          {
+            "task": "面积、圆环和壳的对象及示范",
+            "minutes": 13
+          },
+          {
+            "task": "换轴体积接手和反馈",
+            "minutes": 9
+          },
+          {
+            "task": "弧长、参数条件、侧面积和截面体积",
+            "minutes": 13
+          },
+          {
+            "task": "三类输出接手、核答和区分",
+            "minutes": 10
+          }
+        ],
+        "source": "资料/教学备课母本/M1概念实做/积分-D21-几何微元.md",
+        "excludes": "仅按实际发生选择补救反例；不把全部失败分支都强加学生。原题自身讲练另占原事件。"
+      },
+      {
+        "eventId": "D21-concept-02",
+        "oldMinutes": 20,
+        "newMinutes": 30,
+        "delta": 10,
+        "identity": "教师按当前必做动作重估，未实测；不以截止时间硬截讲解",
+        "previousMinutes": 20,
+        "stages": [
+          {
+            "task": "函数关系合法代换到区域的桥",
+            "minutes": 7
+          },
+          {
+            "task": "函数和区域完整接手与反馈",
+            "minutes": 8
+          },
+          {
+            "task": "共享区域而分别取微元",
+            "minutes": 7
+          },
+          {
+            "task": "改变边界的多输出接手与反馈",
+            "minutes": 8
+          }
+        ],
+        "source": "资料/教学备课母本/M1概念实做/积分-D21-多问衔接.md",
+        "excludes": "仅按实际发生选择补救反例；不把全部失败分支都强加学生。原题自身讲练另占原事件。"
+      },
+      {
+        "eventId": "D22-concept-02",
+        "oldMinutes": 25,
+        "newMinutes": 35,
+        "delta": 10,
+        "identity": "教师按当前必做动作重估，未实测；不以截止时间硬截讲解",
+        "previousMinutes": 25,
+        "stages": [
+          {
+            "task": "质量加权与细杆示范",
+            "minutes": 9
+          },
+          {
+            "task": "面密度、两个质量矩、均匀约去",
+            "minutes": 9
+          },
+          {
+            "task": "薄片三积分与坐标完整实做",
+            "minutes": 11
+          },
+          {
+            "task": "核答、单位和区域边界",
+            "minutes": 6
+          }
+        ],
+        "source": "资料/教学备课母本/M1概念实做/微分应用-D22-物理量与质心.md",
+        "excludes": "仅按实际发生选择补救反例；不把全部失败分支都强加学生。原题自身讲练另占原事件。"
+      },
+      {
+        "eventId": "D05-question-05",
+        "oldMinutes": 8,
+        "newMinutes": 12,
+        "delta": 4,
+        "identity": "教师按当前必做动作重估，未实测；不以截止时间硬截讲解",
+        "previousMinutes": 8,
+        "stages": [
+          {
+            "task": "基础解系到自由方向及原秩",
+            "minutes": 4
+          },
+          {
+            "task": "伴随子式为零的推理与独立交选项",
+            "minutes": 5
+          },
+          {
+            "task": "核答与基础解系含义反馈",
+            "minutes": 3
+          }
+        ],
+        "source": "资料/教学备课母本/逐题备课/M2-2019-Q07.md",
+        "excludes": "仅按实际发生选择补救反例；不把全部失败分支都强加学生。原题自身讲练另占原事件。"
+      },
+      {
+        "eventId": "D09-question-07",
+        "oldMinutes": 8,
+        "newMinutes": 18,
+        "delta": 10,
+        "identity": "教师按当前必做动作重估，未实测；不以截止时间硬截讲解",
+        "previousMinutes": 8,
+        "stages": [
+          {
+            "task": "可逆反证、伴随恒等式和零秩排除",
+            "minutes": 5
+          },
+          {
+            "task": "像包含核到秩上界",
+            "minutes": 5
+          },
+          {
+            "task": "两个可实现矩阵的实做核对",
+            "minutes": 5
+          },
+          {
+            "task": "完整选项结论及反馈",
+            "minutes": 3
+          }
+        ],
+        "source": "资料/教学备课母本/逐题备课/M2-2024-Q09.md",
+        "excludes": "仅按实际发生选择补救反例；不把全部失败分支都强加学生。原题自身讲练另占原事件。"
+      }
+    ],
+    "conceptScopeCount": 54,
+    "scopeBoundary": "54概念入口以M1当前正文及SHA证据复用，按具体动作核本轮10个增时对象；其余原估计仍须真实首批校准，不据未增时声称速度已验证。"
+  },
+  "finalMoves": [
+    {
+      "eventId": "D01-exam_setup-01",
+      "beforeDay": 24,
+      "afterDay": 1,
+      "afterOrder": 6,
+      "minutes": 20,
+      "rangeIds": [],
+      "label": "通用计时与拍照提交演练：用已公开页面核清晰、页序、开始/停笔与提交，不预览保护卷"
+    },
+    {
+      "eventId": "D02-concept-01",
+      "beforeDay": 2,
+      "afterDay": 1,
+      "afterOrder": 7,
+      "minutes": 35,
+      "rangeIds": [],
+      "label": "幂、指数、对数、三角与反三角及初等复合：服务下一任务日求导的完整基础包"
+    },
+    {
+      "eventId": "D03-concept-02",
+      "beforeDay": 3,
+      "afterDay": 2,
+      "afterOrder": 11,
+      "minutes": 50,
+      "rangeIds": [],
+      "label": "消元、秩与等价：解释、示范与本包完整短接手"
+    },
+    {
+      "eventId": "D03-question-08",
+      "beforeDay": 3,
+      "afterDay": 2,
+      "afterOrder": 12,
+      "minutes": 25,
+      "rangeIds": [
+        "M2-2018-Q23-P01"
+      ],
+      "label": "由初等列变换条件求a。"
+    },
+    {
+      "eventId": "D04-concept-02",
+      "beforeDay": 4,
+      "afterDay": 3,
+      "afterOrder": 9,
+      "minutes": 30,
+      "rangeIds": [],
+      "label": "向量线性组合与相关：解释、示范与本包完整短接手"
+    },
+    {
+      "eventId": "D04-concept-03",
+      "beforeDay": 4,
+      "afterDay": 3,
+      "afterOrder": 10,
+      "minutes": 30,
+      "rangeIds": [],
+      "label": "方程相容、自由变量与通解：解释、示范与本包完整短接手"
+    },
+    {
+      "eventId": "D04-question-01",
+      "beforeDay": 4,
+      "afterDay": 3,
+      "afterOrder": 11,
+      "minutes": 40,
+      "rangeIds": [
+        "M2-2016-Q22-P01"
+      ],
+      "label": "在Ax=β无解条件下求a。"
+    },
+    {
+      "eventId": "D06-concept-02",
+      "beforeDay": 6,
+      "afterDay": 3,
+      "afterOrder": 12,
+      "minutes": 35,
+      "rangeIds": [],
+      "label": "特征定义与空间：解释、示范与本包完整短接手"
+    },
+    {
+      "eventId": "D06-question-03",
+      "beforeDay": 6,
+      "afterDay": 3,
+      "afterOrder": 13,
+      "minutes": 12,
+      "rangeIds": [
+        "M2-2017-Q14-WHOLE"
+      ],
+      "label": "求使(1,1,2)ᵀ成为A特征向量的a。"
+    },
+    {
+      "eventId": "D03-concept-01",
+      "beforeDay": 3,
+      "afterDay": 4,
+      "afterOrder": 3,
+      "minutes": 20,
+      "rangeIds": [],
+      "label": "原函数入口：解释、示范与本包完整短接手"
+    },
+    {
+      "eventId": "D03-question-07",
+      "beforeDay": 3,
+      "afterDay": 4,
+      "afterOrder": 4,
+      "minutes": 20,
+      "rangeIds": [
+        "M2-2016-Q02-WHOLE"
+      ],
+      "label": "完整2016Q02：逐段求导核原函数候选，再在接点核差商与函数值"
+    },
+    {
+      "eventId": "D03-question-03",
+      "beforeDay": 3,
+      "afterDay": 4,
+      "afterOrder": 5,
+      "minutes": 12,
+      "rangeIds": [
+        "M2-2025-Q09-WHOLE"
+      ],
+      "label": "选出可只经初等行变换化为目标阶梯矩阵的候选矩阵。"
+    },
+    {
+      "eventId": "D05-question-01",
+      "beforeDay": 5,
+      "afterDay": 4,
+      "afterOrder": 12,
+      "minutes": 30,
+      "rangeIds": [
+        "M2-2016-Q22-P02"
+      ],
+      "label": "求AᵀAx=Aᵀβ的全部解。"
+    },
+    {
+      "eventId": "D05-question-04",
+      "beforeDay": 5,
+      "afterDay": 4,
+      "afterOrder": 13,
+      "minutes": 25,
+      "rangeIds": [
+        "M2-2018-Q22-P01"
+      ],
+      "label": "求含参平方和为0的全部解。"
+    },
+    {
+      "eventId": "D05-question-07",
+      "beforeDay": 5,
+      "afterDay": 4,
+      "afterOrder": 14,
+      "minutes": 10,
+      "rangeIds": [
+        "M2-2024-Q16-WHOLE"
+      ],
+      "label": "由三向量相关且任意两向量无关求ab。"
+    },
+    {
+      "eventId": "D06-concept-01",
+      "beforeDay": 6,
+      "afterDay": 5,
+      "afterOrder": 9,
+      "minutes": 40,
+      "rangeIds": [],
+      "label": "二重积分直角区域：解释、示范与本包完整短接手"
+    },
+    {
+      "eventId": "D06-question-04",
+      "beforeDay": 6,
+      "afterDay": 5,
+      "afterOrder": 10,
+      "minutes": 18,
+      "rangeIds": [
+        "M2-2020-Q10-WHOLE"
+      ],
+      "label": "计算累次积分∫0到1 dy∫√y到1 √(x³+1) dx。"
+    },
+    {
+      "eventId": "D07-concept-01",
+      "beforeDay": 7,
+      "afterDay": 6,
+      "afterOrder": 12,
+      "minutes": 25,
+      "rangeIds": [],
+      "label": "圆域与极坐标面积元：解释、示范与本包完整短接手"
+    },
+    {
+      "eventId": "D07-question-11",
+      "beforeDay": 7,
+      "afterDay": 6,
+      "afterOrder": 13,
+      "minutes": 25,
+      "rangeIds": [
+        "M2-2024-Q17-WHOLE"
+      ],
+      "label": "计算第一象限给定双曲线与直线围成区域上的∬(1+x-y)。"
+    },
+    {
+      "eventId": "D08-bridge-01",
+      "beforeDay": 8,
+      "afterDay": 6,
+      "afterOrder": 14,
+      "minutes": 10,
+      "rangeIds": [
+        "M2-2017-Q23-WHOLE"
+      ],
+      "label": "从原二次式填写对称矩阵并展开乘回；只完成局部读式，参数与正交变换回D10完整原问"
+    },
+    {
+      "eventId": "D09-question-07",
+      "beforeDay": 9,
+      "afterDay": 6,
+      "afterOrder": 15,
+      "minutes": 18,
+      "rangeIds": [
+        "M2-2024-Q09-WHOLE"
+      ],
+      "label": "确定四阶矩阵A满足伴随关系及不等条件时秩的全部可能值。"
+    },
+    {
+      "eventId": "D08-question-04",
+      "beforeDay": 8,
+      "afterDay": 7,
+      "afterOrder": 14,
+      "minutes": 25,
+      "rangeIds": [
+        "M2-2019-Q23-P01"
+      ],
+      "label": "由相似确定参数x、y"
+    },
+    {
+      "eventId": "D10-question-03",
+      "beforeDay": 10,
+      "afterDay": 7,
+      "afterOrder": 15,
+      "minutes": 30,
+      "rangeIds": [
+        "M2-2017-Q22-P01"
+      ],
+      "label": "证明r(A)=2。"
+    },
+    {
+      "eventId": "D10-question-04",
+      "beforeDay": 10,
+      "afterDay": 8,
+      "afterOrder": 12,
+      "minutes": 30,
+      "rangeIds": [
+        "M2-2017-Q22-P02"
+      ],
+      "label": "求Ax=α1+α2+α3的通解。"
+    },
+    {
+      "eventId": "D11-question-05",
+      "beforeDay": 11,
+      "afterDay": 8,
+      "afterOrder": 13,
+      "minutes": 8,
+      "rangeIds": [
+        "M2-2023-Q10-WHOLE"
+      ],
+      "label": "求同时可由α₁、α₂表示、又可由β₁、β₂表示的所有向量γ，选出正确的一参数向量族。"
+    },
+    {
+      "eventId": "D10-question-08",
+      "beforeDay": 10,
+      "afterDay": 9,
+      "afterOrder": 13,
+      "minutes": 8,
+      "rangeIds": [
+        "M2-2019-Q08-WHOLE"
+      ],
+      "label": "求实对称二次型规范形"
+    },
+    {
+      "eventId": "D10-question-12",
+      "beforeDay": 10,
+      "afterDay": 9,
+      "afterOrder": 14,
+      "minutes": 8,
+      "rangeIds": [
+        "M2-2025-Q08-WHOLE"
+      ],
+      "label": "确定矩阵恰有一正两负特征值时a,b条件并选项。"
+    },
+    {
+      "eventId": "D11-concept-01",
+      "beforeDay": 11,
+      "afterDay": 10,
+      "afterOrder": 8,
+      "minutes": 30,
+      "rangeIds": [],
+      "label": "降阶的选择与分支：解释、示范与本包完整短接手"
+    },
+    {
+      "eventId": "D11-question-01",
+      "beforeDay": 11,
+      "afterDay": 10,
+      "afterOrder": 9,
+      "minutes": 40,
+      "rangeIds": [
+        "M2-2016-Q19-WHOLE"
+      ],
+      "label": "求满足两点条件的u(x)，并写原二阶方程通解。"
+    },
+    {
+      "eventId": "D11-question-02",
+      "beforeDay": 11,
+      "afterDay": 10,
+      "afterOrder": 10,
+      "minutes": 12,
+      "rangeIds": [
+        "M2-2024-Q13-WHOLE"
+      ],
+      "label": "求y′=1/(x+y)²满足y(1)=0的解。"
+    },
+    {
+      "eventId": "D10-question-10",
+      "beforeDay": 10,
+      "afterDay": 11,
+      "afterOrder": 5,
+      "minutes": 32,
+      "rangeIds": [
+        "M2-2023-Q04-WHOLE"
+      ],
+      "label": "完整讲练2023Q04：有界/无界、全实轴与通解量词，按二阶常系数实解模式确定a、b条件"
+    },
+    {
+      "eventId": "D12-concept-01",
+      "beforeDay": 12,
+      "afterDay": 11,
+      "afterOrder": 11,
+      "minutes": 35,
+      "rangeIds": [],
+      "label": "极限、阶与合法运算：解释、示范与本包完整短接手"
+    },
+    {
+      "eventId": "D12-question-01",
+      "beforeDay": 12,
+      "afterDay": 11,
+      "afterOrder": 12,
+      "minutes": 18,
+      "rangeIds": [
+        "M2-2016-Q01-WHOLE"
+      ],
+      "label": "将三个无穷小按从低阶到高阶排序。"
+    },
+    {
+      "eventId": "D12-question-11",
+      "beforeDay": 12,
+      "afterDay": 11,
+      "afterOrder": 13,
+      "minutes": 8,
+      "rangeIds": [
+        "M2-2024-Q04-WHOLE"
+      ],
+      "label": "在非零发散数列条件下选出必然发散的变换数列。"
+    },
+    {
+      "eventId": "D13-concept-01",
+      "beforeDay": 13,
+      "afterDay": 12,
+      "afterOrder": 12,
+      "minutes": 30,
+      "rangeIds": [],
+      "label": "连续、间断与根的存在：解释、示范与本包完整短接手"
+    },
+    {
+      "eventId": "D13-question-09",
+      "beforeDay": 13,
+      "afterDay": 12,
+      "afterOrder": 13,
+      "minutes": 8,
+      "rangeIds": [
+        "M2-2024-Q01-WHOLE"
+      ],
+      "label": "确定给定幂指函数的第一类间断点个数并选项。"
+    },
+    {
+      "eventId": "D13-question-04",
+      "beforeDay": 13,
+      "afterDay": 12,
+      "afterOrder": 14,
+      "minutes": 8,
+      "rangeIds": [
+        "M2-2018-Q02-WHOLE"
+      ],
+      "label": "判断四个函数在0的可导性。"
+    },
+    {
+      "eventId": "D13-question-13",
+      "beforeDay": 13,
+      "afterDay": 12,
+      "afterOrder": 15,
+      "minutes": 12,
+      "rangeIds": [
+        "M2-2018-Q01-WHOLE"
+      ],
+      "label": "由给定极限等于1确定a、b。"
+    },
+    {
+      "eventId": "D09-question-04",
+      "beforeDay": 9,
+      "afterDay": 13,
+      "afterOrder": 15,
+      "minutes": 8,
+      "rangeIds": [
+        "M2-2019-Q05-WHOLE"
+      ],
+      "label": "比较三个二重积分的大小"
+    },
+    {
+      "eventId": "D14-question-04",
+      "beforeDay": 14,
+      "afterDay": 13,
+      "afterOrder": 16,
+      "minutes": 25,
+      "rangeIds": [
+        "M2-2016-Q16-WHOLE"
+      ],
+      "label": "在x>0上求完整f′(x)，并求f的最小值。"
+    },
+    {
+      "eventId": "D14-question-08",
+      "beforeDay": 14,
+      "afterDay": 13,
+      "afterOrder": 17,
+      "minutes": 25,
+      "rangeIds": [
+        "M2-2017-Q15-WHOLE"
+      ],
+      "label": "求含∫0^x√(x−t)e^t dt的极限。"
+    },
+    {
+      "eventId": "D15-question-04",
+      "beforeDay": 15,
+      "afterDay": 14,
+      "afterOrder": 13,
+      "minutes": 10,
+      "rangeIds": [
+        "M2-2019-Q11-WHOLE"
+      ],
+      "label": "计算偏导数组合"
+    },
+    {
+      "eventId": "D17-question-01",
+      "beforeDay": 17,
+      "afterDay": 14,
+      "afterOrder": 14,
+      "minutes": 40,
+      "rangeIds": [
+        "M2-2019-Q15-WHOLE"
+      ],
+      "label": "求分段函数导数和全部极值"
+    },
+    {
+      "eventId": "D18-question-01",
+      "beforeDay": 18,
+      "afterDay": 15,
+      "afterOrder": 11,
+      "minutes": 45,
+      "rangeIds": [
+        "M2-2017-Q19-P01"
+      ],
+      "label": "证明f在(0,1)至少有一个零点。"
+    },
+    {
+      "eventId": "D15-question-03",
+      "beforeDay": 15,
+      "afterDay": 16,
+      "afterOrder": 3,
+      "minutes": 10,
+      "rangeIds": [
+        "M2-2018-Q13-WHOLE"
+      ],
+      "label": "求隐函数在(2,1/2)处的zx。"
+    },
+    {
+      "eventId": "D15-question-05",
+      "beforeDay": 15,
+      "afterDay": 16,
+      "afterOrder": 4,
+      "minutes": 25,
+      "rangeIds": [
+        "M2-2019-Q20-WHOLE"
+      ],
+      "label": "选指数代换参数消去一阶偏导项"
+    },
+    {
+      "eventId": "D16-question-04",
+      "beforeDay": 16,
+      "afterDay": 17,
+      "afterOrder": 6,
+      "minutes": 25,
+      "rangeIds": [
+        "M2-2018-Q18-WHOLE"
+      ],
+      "label": "证明题给对数不等式。"
+    },
+    {
+      "eventId": "D17-question-02",
+      "beforeDay": 17,
+      "afterDay": 18,
+      "afterOrder": 3,
+      "minutes": 12,
+      "rangeIds": [
+        "M2-2023-Q07-WHOLE"
+      ],
+      "label": "求使f(x)=(x²+a)eˣ没有极值点但有拐点的a的全部取值范围。"
+    },
+    {
+      "eventId": "D17-question-04",
+      "beforeDay": 17,
+      "afterDay": 18,
+      "afterOrder": 4,
+      "minutes": 10,
+      "rangeIds": [
+        "M2-2018-Q10-WHOLE"
+      ],
+      "label": "求曲线拐点处的切线。"
+    },
+    {
+      "eventId": "D19-question-06",
+      "beforeDay": 19,
+      "afterDay": 18,
+      "afterOrder": 14,
+      "minutes": 25,
+      "rangeIds": [
+        "M2-2023-Q21-P01"
+      ],
+      "label": "若 $f(0)=0$，则存在 $\\xi\\in(-a,a)$ 使得 $\\displaystyle f''(\\xi)=\\frac1{a^2}[f(a)+f(-a)]$。"
+    },
+    {
+      "eventId": "D16-question-02",
+      "beforeDay": 16,
+      "afterDay": 19,
+      "afterOrder": 3,
+      "minutes": 12,
+      "rangeIds": [
+        "M2-2024-Q12-WHOLE"
+      ],
+      "label": "求给定二元多项式函数的全部极值点。"
+    },
+    {
+      "eventId": "D20-concept-01",
+      "beforeDay": 20,
+      "afterDay": 19,
+      "afterOrder": 14,
+      "minutes": 35,
+      "rangeIds": [],
+      "label": "复杂有理与根式原函数：解释、示范与本包完整短接手"
+    },
+    {
+      "eventId": "D20-question-12",
+      "beforeDay": 20,
+      "afterDay": 19,
+      "afterOrder": 15,
+      "minutes": 8,
+      "rangeIds": [
+        "M2-2025-Q02-WHOLE"
+      ],
+      "label": "判断原点对f、g各自的极值及拐点性质并选项。"
+    },
+    {
+      "eventId": "D19-question-03",
+      "beforeDay": 19,
+      "afterDay": 20,
+      "afterOrder": 3,
+      "minutes": 30,
+      "rangeIds": [
+        "M2-2018-Q16-P02"
+      ],
+      "label": "由[0,1]平均值为1求a。"
+    },
+    {
+      "eventId": "D22-question-07",
+      "beforeDay": 22,
+      "afterDay": 20,
+      "afterOrder": 16,
+      "minutes": 25,
+      "rangeIds": [
+        "M2-2017-Q17-WHOLE"
+      ],
+      "label": "求Σ(k/n²)ln(1+k/n)的极限。"
+    },
+    {
+      "eventId": "D20-question-03",
+      "beforeDay": 20,
+      "afterDay": 22,
+      "afterOrder": 2,
+      "minutes": 10,
+      "rangeIds": [
+        "M2-2016-Q10-WHOLE"
+      ],
+      "label": "计算给定加权三角和的极限。"
+    },
+    {
+      "eventId": "D21-question-02",
+      "beforeDay": 21,
+      "afterDay": 22,
+      "afterOrder": 3,
+      "minutes": 30,
+      "rangeIds": [
+        "M2-2019-Q17-P02"
+      ],
+      "label": "求绕x轴旋转体积"
+    },
+    {
+      "eventId": "D22-question-09",
+      "beforeDay": 22,
+      "afterDay": 23,
+      "afterOrder": 3,
+      "minutes": 25,
+      "rangeIds": [
+        "M2-2019-Q18-WHOLE"
+      ],
+      "label": "计算给定非圆区域上的二重积分"
+    },
+    {
+      "eventId": "D23-question-07",
+      "beforeDay": 23,
+      "afterDay": 24,
+      "afterOrder": 5,
+      "minutes": 25,
+      "rangeIds": [
+        "M2-2018-Q20-WHOLE"
+      ],
+      "label": "求P到(3,4)、横速度4时的面积变化率。"
+    }
+  ],
+  "actualMovedIncludingPreparation": 59,
+  "newDependencyCorrections": [
+    {
+      "eventId": "D04-concept-03",
+      "currentDay": 3,
+      "knowledgePrerequisiteEventIds": [
+        "D04-concept-02",
+        "D03-concept-02",
+        "D02-concept-03"
+      ],
+      "correction": [
+        {
+          "added": [
+            "D02-concept-03"
+          ],
+          "basis": "逐实际当前正文核其使用动作，非仅类型标签；2026-11-07排程复核"
+        }
+      ]
+    },
+    {
+      "eventId": "D06-concept-02",
+      "currentDay": 3,
+      "knowledgePrerequisiteEventIds": [
+        "D04-concept-03",
+        "D02-concept-03",
+        "D03-concept-03"
+      ],
+      "correction": [
+        {
+          "added": [
+            "D03-concept-03"
+          ],
+          "basis": "逐实际当前正文核其使用动作，非仅类型标签；2026-11-07排程复核"
+        }
+      ]
+    },
+    {
+      "eventId": "D07-concept-01",
+      "currentDay": 6,
+      "knowledgePrerequisiteEventIds": [
+        "D06-concept-01",
+        "D02-concept-01"
+      ],
+      "correction": [
+        {
+          "added": [
+            "D02-concept-01"
+          ],
+          "basis": "逐实际当前正文核其使用动作，非仅类型标签；2026-11-07排程复核"
+        }
+      ]
+    },
+    {
+      "eventId": "D07-question-11",
+      "currentDay": 6,
+      "knowledgePrerequisiteEventIds": [
+        "D06-concept-01",
+        "D06-concept-03",
+        "D07-concept-01"
+      ],
+      "correction": [
+        {
+          "added": [
+            "D07-concept-01"
+          ],
+          "basis": "逐实际当前正文核其使用动作，非仅类型标签；2026-11-07排程复核"
+        }
+      ]
+    },
+    {
+      "eventId": "D08-bridge-01",
+      "currentDay": 6,
+      "knowledgePrerequisiteEventIds": [
+        "D02-concept-04"
+      ],
+      "correction": [
+        {
+          "added": [
+            "D02-concept-04"
+          ],
+          "basis": "逐实际当前正文核其使用动作，非仅类型标签；2026-11-07排程复核"
+        }
+      ]
+    },
+    {
+      "eventId": "D10-question-03",
+      "currentDay": 7,
+      "knowledgePrerequisiteEventIds": [
+        "D04-concept-02",
+        "D06-concept-02",
+        "D07-concept-02"
+      ],
+      "correction": [
+        {
+          "added": [
+            "D07-concept-02"
+          ],
+          "basis": "逐实际当前正文核其使用动作，非仅类型标签；2026-11-07排程复核"
+        }
+      ]
+    },
+    {
+      "eventId": "D09-question-04",
+      "currentDay": 13,
+      "knowledgePrerequisiteEventIds": [
+        "D06-concept-01",
+        "D05-concept-01",
+        "D13-concept-04"
+      ],
+      "correction": [
+        {
+          "added": [
+            "D13-concept-04"
+          ],
+          "basis": "逐实际当前正文核其使用动作，非仅类型标签；2026-11-07排程复核"
+        }
+      ]
+    },
+    {
+      "eventId": "D20-question-12",
+      "currentDay": 19,
+      "knowledgePrerequisiteEventIds": [
+        "D17-concept-01",
+        "D05-concept-01",
+        "D12-concept-02"
+      ],
+      "correction": [
+        {
+          "added": [
+            "D05-concept-01",
+            "D12-concept-02"
+          ],
+          "basis": "逐实际当前正文核其使用动作，非仅类型标签；2026-11-07排程复核"
+        }
+      ]
+    }
+  ],
+  "scenarios": [
+    {
+      "identity": "假设前面所列真实任务在估计内完成、无新增失败；只演练资源，不是学习记录",
+      "scenario": "D1只有3h，D2/D3也3h",
+      "days": [
+        {
+          "day": 1,
+          "scheduledMinutes": 155,
+          "included": [
+            "D01-concept-01",
+            "D01-question-02"
+          ],
+          "debt": [
+            "D01-concept-03",
+            "D01-question-01",
+            "D01-exam_setup-01",
+            "D02-concept-01"
+          ],
+          "debtMinutes": 135
+        },
+        {
+          "day": 2,
+          "scheduledMinutes": 168,
+          "heldSupportMinutes": 50,
+          "included": [
+            "D02-retest-02",
+            "D01-concept-03",
+            "D01-question-01",
+            "D01-exam_setup-01"
+          ],
+          "postponedRetest": "D02-retest-01因矩阵当日才补教，改D3后才可核间隔",
+          "notStartedFirst": "D02-concept-01",
+          "debtFromD1D2Minutes": 263
+        },
+        {
+          "day": 3,
+          "scheduledMinutes": 178,
+          "heldSupportMinutes": 50,
+          "included": [
+            "D02-retest-01",
+            "D02-concept-01",
+            "D02-concept-02",
+            "D02-question-03",
+            "D02-bridge-01",
+            "D02-concept-04"
+          ],
+          "nextFirst": "D02-concept-03",
+          "currentD3Line": "D3原讲练全后移；D03-retest-01原依赖未教不能启动。"
+        }
+      ]
+    },
+    {
+      "identity": "同上，全部条件演练，不代表正式进度",
+      "scenario": "D1/D2/D3各4h",
+      "days": [
+        {
+          "day": 1,
+          "scheduledMinutes": 235,
+          "debt": [
+            "D01-exam_setup-01",
+            "D02-concept-01"
+          ],
+          "debtMinutes": 55
+        },
+        {
+          "day": 2,
+          "scheduledMinutes": 216,
+          "heldSupportMinutes": 50,
+          "included": [
+            "D02-retest-02",
+            "D02-retest-01",
+            "D01-exam_setup-01",
+            "D02-concept-01",
+            "D02-concept-02",
+            "D02-question-03",
+            "D02-bridge-01",
+            "D02-concept-04"
+          ],
+          "debt": [
+            "D02-concept-03",
+            "D02-question-02",
+            "D02-question-01",
+            "D03-concept-02",
+            "D03-question-08"
+          ],
+          "debtMinutes": 135
+        },
+        {
+          "day": 3,
+          "scheduledMinutes": 238,
+          "heldSupportMinutes": 50,
+          "included": [
+            "D02-concept-03",
+            "D02-question-02",
+            "D02-question-01",
+            "D03-concept-02",
+            "D03-question-08",
+            "D03-concept-03",
+            "D03-question-01"
+          ],
+          "postponedRetest": "D03-retest-01待本日完成行列式首教后，D4真实有间隔再排8；不计当天保持",
+          "nextFirst": "D03-question-02"
+        }
+      ]
+    }
+  ],
+  "readiness": {
+    "taskEventId": "D01-exam_setup-01",
+    "uniqueTaskId": "COMMON-EXAM-READINESS",
+    "minutes": 20,
+    "normalDay": 1,
+    "earlyCatchUpDays": [
+      2,
+      3,
+      4,
+      6
+    ],
+    "earlyCondition": "原教学及真实前债完成且实际剩余≥20；N1全量D2/3/4仅余4/6/3，默认没有新的20分钟空槽。若D1短窗，不能照抄D2全量表，需滚动前置重排；可用D6现余31中的20，前提未被前债使用。",
+    "day24ConditionalBudgetsField": "daily[day=24].readinessCatchUpBudgets",
+    "day25Fallback": {
+      "activation": "前期公共准备未完成且本日总窗至少225分钟；卷面尚未放出。",
+      "allocations": [
+        {
+          "eventId": "D25-opening-01",
+          "minutes": 5
+        },
+        {
+          "eventId": "D01-exam_setup-01",
+          "minutes": 20
+        },
+        {
+          "eventId": "D25-paper-01",
+          "minutes": 180
+        },
+        {
+          "eventId": "D25-buffer-01",
+          "minutes": 15
+        },
+        {
+          "eventId": "D25-closing-01",
+          "minutes": 5
+        }
+      ],
+      "totalMinutes": 225,
+      "deferredEventIds": [
+        "D25-paper_teach-01",
+        "D25-paper_handoff-01"
+      ],
+      "deferredMinutes": 35,
+      "bindAfterSubmission": [
+        "本次真实选定原问ID",
+        "原答最早断点",
+        "25分钟讲解范围",
+        "同一范围10分钟接手"
+      ],
+      "day26FiveHourCandidate": {
+        "useEventIds": [
+          "D26-question-01",
+          "D26-review_spare-01"
+        ],
+        "minutes": 35,
+        "displacedRangeIds": [
+          "M2-2017-Q18-WHOLE"
+        ],
+        "displacedEventId": "D26-question-01",
+        "displacedNextCandidate": {
+          "eventId": "D30-review_spare-01",
+          "minutes": 25,
+          "condition": "真实前置已通、该余量未被前卷高优先任务占用；只在分配账上占一次，竞争时不声称同时补齐"
+        }
+      },
+      "day26ShortWindowCandidate": "只能在D26-paper_teach-01/paper_rebuild-01中分别明确改配25/10分钟给已绑定同一范围，并列被置换的前卷原问。不是将35分钟默默加入原120分钟。",
+      "ifNoCandidateFits": "保留35分钟具体未完范围和占槽冲突，明确全量不能兑现；不得以有候选称已排完。",
+      "preparedCandidates": [
+        {
+          "typeId": "L11",
+          "originalRangeId": "M2-2021-Q07-WHOLE",
+          "taskPacketPath": "资料/教学备课母本/N1训练与补救/保护后讲练/L11.md",
+          "teacherAnswerPath": "资料/教学备课母本/教师专用预留题/M2-2021-Q07.md",
+          "mainLineEstimate": {
+            "explanation": 8,
+            "independentAndFeedback": 8
+          },
+          "wholeFitsDeferred25And10": true
+        },
+        {
+          "typeId": "L15",
+          "originalRangeId": "M2-2021-Q17-WHOLE",
+          "taskPacketPath": "资料/教学备课母本/N1训练与补救/保护后讲练/L15.md",
+          "teacherAnswerPath": "资料/教学备课母本/教师专用预留题/M2-2021-Q17.md",
+          "mainLineEstimate": {
+            "explanation": 12,
+            "independentAndFeedback": 10
+          },
+          "wholeFitsDeferred25And10": true
+        },
+        {
+          "typeId": "C03",
+          "originalRangeId": "M2-2021-Q02-WHOLE",
+          "taskPacketPath": "资料/教学备课母本/N1训练与补救/保护后讲练/C03.md",
+          "teacherAnswerPath": "资料/教学备课母本/教师专用预留题/M2-2021-Q02.md",
+          "mainLineEstimate": {
+            "explanation": 10,
+            "independentAndFeedback": 8
+          },
+          "wholeFitsDeferred25And10": true
+        },
+        {
+          "typeId": "D09",
+          "originalRangeId": "M2-2021-Q05-WHOLE",
+          "taskPacketPath": "资料/教学备课母本/N1训练与补救/保护后讲练/D09.md",
+          "teacherAnswerPath": "资料/教学备课母本/教师专用预留题/M2-2021-Q05.md",
+          "mainLineEstimate": {
+            "explanation": 8,
+            "independentAndFeedback": 8
+          },
+          "wholeFitsDeferred25And10": true
+        },
+        {
+          "typeId": "D19",
+          "originalRangeId": "M2-2021-Q06-WHOLE",
+          "taskPacketPath": "资料/教学备课母本/N1训练与补救/保护后讲练/D19.md",
+          "teacherAnswerPath": "资料/教学备课母本/教师专用预留题/M2-2021-Q06.md",
+          "mainLineEstimate": {
+            "explanation": 12,
+            "independentAndFeedback": 10
+          },
+          "wholeFitsDeferred25And10": true
+        },
+        {
+          "typeId": "A09",
+          "originalRangeId": "M2-2021-Q18-WHOLE",
+          "taskPacketPath": "资料/教学备课母本/N1训练与补救/保护后讲练/A09.md",
+          "teacherAnswerPath": "资料/教学备课母本/教师专用预留题/M2-2021-Q18.md",
+          "mainLineEstimate": {
+            "explanation": 14,
+            "independentAndFeedback": 12
+          },
+          "wholeFitsDeferred25And10": false
+        },
+        {
+          "typeId": "A14",
+          "originalRangeId": "M2-2021-Q04-WHOLE",
+          "taskPacketPath": "资料/教学备课母本/N1训练与补救/保护后讲练/A14.md",
+          "teacherAnswerPath": "资料/教学备课母本/教师专用预留题/M2-2021-Q04.md",
+          "mainLineEstimate": {
+            "explanation": 12,
+            "independentAndFeedback": 10
+          },
+          "wholeFitsDeferred25And10": true
+        },
+        {
+          "typeId": "I13",
+          "originalRangeId": "M2-2021-Q14-WHOLE",
+          "taskPacketPath": "资料/教学备课母本/N1训练与补救/保护后讲练/I13.md",
+          "teacherAnswerPath": "资料/教学备课母本/教师专用预留题/M2-2021-Q14.md",
+          "mainLineEstimate": {
+            "explanation": 12,
+            "independentAndFeedback": 10
+          },
+          "wholeFitsDeferred25And10": true
+        },
+        {
+          "typeId": "O04",
+          "originalRangeId": "M2-2021-Q15-WHOLE",
+          "taskPacketPath": "资料/教学备课母本/N1训练与补救/保护后讲练/O04.md",
+          "teacherAnswerPath": "资料/教学备课母本/教师专用预留题/M2-2021-Q15.md",
+          "mainLineEstimate": {
+            "explanation": 10,
+            "independentAndFeedback": 8
+          },
+          "wholeFitsDeferred25And10": true
+        },
+        {
+          "typeId": "G03",
+          "originalRangeId": "M2-2021-Q19-WHOLE",
+          "taskPacketPath": "资料/教学备课母本/N1训练与补救/保护后讲练/G03.md",
+          "teacherAnswerPath": "资料/教学备课母本/教师专用预留题/M2-2021-Q19.md",
+          "mainLineEstimate": {
+            "explanation": 20,
+            "independentAndFeedback": 18
+          },
+          "wholeFitsDeferred25And10": false
+        },
+        {
+          "typeId": "M09",
+          "originalRangeId": "M2-2021-Q09-WHOLE",
+          "taskPacketPath": "资料/教学备课母本/N1训练与补救/保护后讲练/M09.md",
+          "teacherAnswerPath": "资料/教学备课母本/教师专用预留题/M2-2021-Q09.md",
+          "mainLineEstimate": {
+            "explanation": 10,
+            "independentAndFeedback": 8
+          },
+          "wholeFitsDeferred25And10": true
+        },
+        {
+          "typeId": "M14",
+          "originalRangeId": "M2-2021-Q10-WHOLE",
+          "taskPacketPath": "资料/教学备课母本/N1训练与补救/保护后讲练/M14.md",
+          "teacherAnswerPath": "资料/教学备课母本/教师专用预留题/M2-2021-Q10.md",
+          "mainLineEstimate": {
+            "explanation": 12,
+            "independentAndFeedback": 10
+          },
+          "wholeFitsDeferred25And10": true
+        },
+        {
+          "typeId": "M27",
+          "originalRangeId": "M2-2021-Q16-WHOLE",
+          "taskPacketPath": "资料/教学备课母本/N1训练与补救/保护后讲练/M27.md",
+          "teacherAnswerPath": "资料/教学备课母本/教师专用预留题/M2-2021-Q16.md",
+          "mainLineEstimate": {
+            "explanation": 12,
+            "independentAndFeedback": 10
+          },
+          "wholeFitsDeferred25And10": true
+        },
+        {
+          "typeId": "E08",
+          "originalRangeId": "M2-2021-Q22-WHOLE",
+          "taskPacketPath": "资料/教学备课母本/N1训练与补救/保护后讲练/E08.md",
+          "teacherAnswerPath": "资料/教学备课母本/教师专用预留题/M2-2021-Q22.md",
+          "mainLineEstimate": {
+            "explanation": 22,
+            "independentAndFeedback": 20
+          },
+          "wholeFitsDeferred25And10": false
+        }
+      ],
+      "selectionMechanism": "D25卷交齐后逐原问对完整条件、过程和输出，先选阻断起笔/关键条件或高收益完整得分任务；只有真实原答支持才绑定档位。候选是现成材料，不是预测错题。完整档超过25讲解或10回返就选有独立用途的同一关键段，或改占D26完整60+60并列被置换范围；不得强缩完整原问。"
+    },
+    "displayBoundary": "所有通用演练只用已公开材料；不得提前打开保护卷或透露其方法/类型。",
+    "day24FallbackReplacement": {
+      "activation": "此前未完成且D24实际5小时，可用同一20分钟准备替换尚未开始的25分钟公开题；不动两道保护独立题或60补救。",
+      "displacedEventId": "D24-question-05",
+      "displacedRangeIds": [
+        "M2-2016-Q20-WHOLE"
+      ],
+      "preparedTask": "求旋转体积和全部表面积",
+      "calculation": "299−25+20=294",
+      "returnCandidate": {
+        "eventId": "D30-review_spare-01",
+        "minutes": 25,
+        "condition": "尚空且前置已通，只与D26后移2017Q18等债共用一次；占用冲突则列具体未获容量，不称两者均补齐。"
+      },
+      "shortWindows": "按readinessCatchUpBudgets逐项执行，不能将5h替换分支套到3/4h。"
+    },
+    "day6Candidate": {
+      "eventId": "D01-exam_setup-01",
+      "afterEventId": "D09-question-07",
+      "minutes": 20,
+      "baselineDayMinutes": 269,
+      "afterAllocationMinutes": 289,
+      "onlyIfStillPending": true,
+      "condition": "若前序缺失基本函数等造成额外债，先算真实余量；不凭269自动保证可用。"
+    }
+  },
+  "reviewAllocation": {
+    "identity": "教师条件分配，尚未发生作答；相同分钟只能分配一次",
+    "reviewDays": {
+      "26": {
+        "explanationEventId": "D26-paper_teach-01",
+        "explanationMaximumMinutes": 60,
+        "rebuildEventId": "D26-paper_rebuild-01",
+        "rebuildMaximumMinutes": 60,
+        "unallocatedEventId": "D26-review_spare-01",
+        "unallocatedMaximumMinutes": 10,
+        "protectedRetentionMinutes": 35,
+        "sharedWith": [
+          "前期明确欠账",
+          "前一整卷讲评及重建",
+          "仅保护子类的真实补教需要",
+          "当日保持失败补救"
+        ],
+        "spareNotReservedForAllTasks": true,
+        "replaceableUnstartedEvents": [
+          {
+            "eventId": "D26-question-01",
+            "kind": "question",
+            "minutes": 25,
+            "rangeIds": [
+              "M2-2017-Q18-WHOLE"
+            ],
+            "label": "求由三次方程定义的y(x)的极值。",
+            "requiredPriorEventIds": [
+              "D13-concept-02",
+              "D13-concept-04"
+            ]
+          },
+          {
+            "eventId": "D26-question-02",
+            "kind": "question",
+            "minutes": 25,
+            "rangeIds": [
+              "M2-2020-Q21-WHOLE"
+            ],
+            "label": "由曲线过原点、正向单调及曲边面积与切线三角形面积恒为3:2，求满足几何条件的曲线方程；需明示非退化点x>0的条件解释。",
+            "requiredPriorEventIds": [
+              "D11-concept-02",
+              "D05-concept-01"
+            ]
+          }
+        ],
+        "returnCandidates": [
+          {
+            "eventId": "D30-review_spare-01",
+            "minutes": 25,
+            "displacedEventId": "D26-question-01",
+            "condition": "仅在D30尚空且真实前置完成时；多个候选竞争同60分钟。"
+          },
+          {
+            "eventId": "D30-review_spare-01",
+            "minutes": 25,
+            "displacedEventId": "D26-question-02",
+            "condition": "仅在D30尚空且真实前置完成时；多个候选竞争同60分钟。"
+          }
+        ],
+        "allocationLedgerFields": [
+          "originalRangeId",
+          "actualSubmissionEvidence",
+          "tierKey",
+          "explanationMinutes",
+          "independentAndFeedbackMinutes",
+          "sourceResourceEventId",
+          "usedMinutes",
+          "remainingMinutes",
+          "displacedEventId",
+          "returnResourceEventId",
+          "unfundedMinutes"
+        ]
+      },
+      "28": {
+        "explanationEventId": "D28-paper_teach-01",
+        "explanationMaximumMinutes": 60,
+        "rebuildEventId": "D28-paper_rebuild-01",
+        "rebuildMaximumMinutes": 60,
+        "unallocatedEventId": "D28-review_spare-01",
+        "unallocatedMaximumMinutes": 20,
+        "protectedRetentionMinutes": 35,
+        "sharedWith": [
+          "前期明确欠账",
+          "前一整卷讲评及重建",
+          "仅保护子类的真实补教需要",
+          "当日保持失败补救"
+        ],
+        "spareNotReservedForAllTasks": true,
+        "replaceableUnstartedEvents": [
+          {
+            "eventId": "D28-question-01",
+            "kind": "question",
+            "minutes": 40,
+            "rangeIds": [
+              "M2-2023-Q21-P02"
+            ],
+            "label": "公开对照版本（非损坏旧原题）：设a>0，f在[−a,a]上具有二阶连续导数且在(−a,a)内取得极值。证明存在η∈(−a,a)，使 |f″(η)|≥|f(a)−f(−a)|/(2a²)。",
+            "requiredPriorEventIds": [
+              "D19-question-06",
+              "D18-concept-01",
+              "D18-concept-02"
+            ]
+          }
+        ],
+        "returnCandidates": [
+          {
+            "eventId": "D30-review_spare-01",
+            "minutes": 40,
+            "displacedEventId": "D28-question-01",
+            "condition": "仅在D30尚空且真实前置完成时；多个候选竞争同60分钟。"
+          }
+        ],
+        "allocationLedgerFields": [
+          "originalRangeId",
+          "actualSubmissionEvidence",
+          "tierKey",
+          "explanationMinutes",
+          "independentAndFeedbackMinutes",
+          "sourceResourceEventId",
+          "usedMinutes",
+          "remainingMinutes",
+          "displacedEventId",
+          "returnResourceEventId",
+          "unfundedMinutes"
+        ]
+      },
+      "30": {
+        "explanationEventId": "D30-paper_teach-01",
+        "explanationMaximumMinutes": 60,
+        "rebuildEventId": "D30-paper_rebuild-01",
+        "rebuildMaximumMinutes": 60,
+        "unallocatedEventId": "D30-review_spare-01",
+        "unallocatedMaximumMinutes": 60,
+        "protectedRetentionMinutes": 35,
+        "sharedWith": [
+          "前期明确欠账",
+          "前一整卷讲评及重建",
+          "仅保护子类的真实补教需要",
+          "当日保持失败补救"
+        ],
+        "spareNotReservedForAllTasks": true,
+        "replaceableUnstartedEvents": [],
+        "returnCandidates": [],
+        "allocationLedgerFields": [
+          "originalRangeId",
+          "actualSubmissionEvidence",
+          "tierKey",
+          "explanationMinutes",
+          "independentAndFeedbackMinutes",
+          "sourceResourceEventId",
+          "usedMinutes",
+          "remainingMinutes",
+          "displacedEventId",
+          "returnResourceEventId",
+          "unfundedMinutes"
+        ]
+      }
+    },
+    "requiredBinding": [
+      "来源完整答卷及原问ID",
+      "已有知识/首次说明/同题重建身份",
+      "解释与独做反馈各需分钟",
+      "实际资源事件",
+      "置换原问和后续候选槽"
+    ],
+    "priority": [
+      "阻断后继的真实前置",
+      "已提交卷的完整得分任务与最早断点",
+      "保持失败",
+      "未开始补充原问"
+    ],
+    "notGuaranteed": "全部保护类同时需从头教时不得承诺60+60全部完成；按任务包成本列未获得容量的具体范围，D30后不自动加天。",
+    "packetIndexPath": "资料/教学备课母本/N1训练与补救/训练执行索引.json",
+    "tierKeys": [
+      "completeIndependentCorrect",
+      "localFailure",
+      "mainLineFailure"
+    ],
+    "allocationRule": "逐原问依据真实答卷选择responseTiers档，teacherExplanationMinutes和independentWorkAndFeedbackMinutes分别从解释/重建池扣；同一母题跨标签去重，同档一次收费；升档只补尚未完成差额。正确核答不能冒称补教；局部失败仅对已通过其他部分成立。",
+    "allTypesStress": {
+      "26": {
+        "completeCorrectTotal": 47,
+        "localExplanation": 67,
+        "localRebuild": 72,
+        "mainExplanation": 174,
+        "mainRebuild": 150
+      },
+      "28": {
+        "completeCorrectTotal": 39,
+        "localExplanation": 56,
+        "localRebuild": 59,
+        "mainExplanation": 145,
+        "mainRebuild": 129
+      },
+      "30": {
+        "completeCorrectTotal": 33,
+        "localExplanation": 47,
+        "localRebuild": 53,
+        "mainExplanation": 125,
+        "mainRebuild": 113
+      },
+      "meaning": "压力情景，不是预测学生错误或首次教学必需总量；公开通用动作已教，不等于这38类已会。缺口仍与其他复盘/历史债竞争同池。"
+    },
+    "priorPaidScopeRule": "先读D25/27/29卷后25+10的真实已完成原问/段；在D26/28/30不得把已讲完段作为新首教重复收费。需要异日撤提示重建时仅计实际新增动作，保留先前帮助身份；同父题前问结果由已成立证据复用。",
+    "stressBoundary": "所列包主线失败估计之和，各母例原问唯一；同父题/共享动作仍按已完成事实去重。压力差额是该特定假设计算，不宣称真实最小缺口或学生必然需要。"
+  },
+  "unresolved": [
+    "全部分钟未实测，需正式首批真实任务校准；不保证额外失败、保持迁移或140分。",
+    "3/4小时不能承诺同等全量，累计前置债须按真实窗口滚动重排。",
+    "晚期三档极端需求可超资源，现成材料及具体互斥置换已备，仍可能留未获容量范围。",
+    "D30首次相关题不可能在30日内取得其后的长期保持，不能虚填。",
+    "实际日稿、概念源稿的旧日期/分钟/消费者、总规则/主规划/覆盖与显示入口须主控按本次稳定day/order同步后亲核；本代理未越权写这些路径。"
+  ],
+  "allKnowledgeDependencyDiffs": [
+    {
+      "eventId": "D04-concept-03",
+      "day": 3,
+      "rangeIds": [],
+      "added": [
+        "D02-concept-03"
+      ],
+      "removed": [],
+      "sourceBasis": [
+        {
+          "added": [
+            "D02-concept-03"
+          ],
+          "basis": "逐实际当前正文核其使用动作，非仅类型标签；2026-11-07排程复核"
+        }
+      ]
+    },
+    {
+      "eventId": "D06-concept-02",
+      "day": 3,
+      "rangeIds": [],
+      "added": [
+        "D03-concept-03"
+      ],
+      "removed": [],
+      "sourceBasis": [
+        {
+          "added": [
+            "D03-concept-03"
+          ],
+          "basis": "逐实际当前正文核其使用动作，非仅类型标签；2026-11-07排程复核"
+        }
+      ]
+    },
+    {
+      "eventId": "D05-question-05",
+      "day": 5,
+      "rangeIds": [
+        "M2-2019-Q07-WHOLE"
+      ],
+      "added": [
+        "D04-concept-03"
+      ],
+      "removed": [],
+      "sourceBasis": "已实际核现行原问推导所用积分/几何/线代动作；本轮前置改正"
+    },
+    {
+      "eventId": "D07-concept-01",
+      "day": 6,
+      "rangeIds": [],
+      "added": [
+        "D02-concept-01"
+      ],
+      "removed": [],
+      "sourceBasis": [
+        {
+          "added": [
+            "D02-concept-01"
+          ],
+          "basis": "逐实际当前正文核其使用动作，非仅类型标签；2026-11-07排程复核"
+        }
+      ]
+    },
+    {
+      "eventId": "D07-question-11",
+      "day": 6,
+      "rangeIds": [
+        "M2-2024-Q17-WHOLE"
+      ],
+      "added": [
+        "D07-concept-01"
+      ],
+      "removed": [],
+      "sourceBasis": [
+        {
+          "added": [
+            "D07-concept-01"
+          ],
+          "basis": "逐实际当前正文核其使用动作，非仅类型标签；2026-11-07排程复核"
+        }
+      ]
+    },
+    {
+      "eventId": "D08-bridge-01",
+      "day": 6,
+      "rangeIds": [
+        "M2-2017-Q23-WHOLE"
+      ],
+      "added": [
+        "D02-concept-04"
+      ],
+      "removed": [],
+      "sourceBasis": [
+        {
+          "added": [
+            "D02-concept-04"
+          ],
+          "basis": "逐实际当前正文核其使用动作，非仅类型标签；2026-11-07排程复核"
+        }
+      ]
+    },
+    {
+      "eventId": "D09-question-07",
+      "day": 6,
+      "rangeIds": [
+        "M2-2024-Q09-WHOLE"
+      ],
+      "added": [
+        "D04-concept-02",
+        "D04-concept-03"
+      ],
+      "removed": [],
+      "sourceBasis": "已实际核现行原问推导所用积分/几何/线代动作；本轮前置改正"
+    },
+    {
+      "eventId": "D10-question-03",
+      "day": 7,
+      "rangeIds": [
+        "M2-2017-Q22-P01"
+      ],
+      "added": [
+        "D07-concept-02"
+      ],
+      "removed": [],
+      "sourceBasis": [
+        {
+          "added": [
+            "D07-concept-02"
+          ],
+          "basis": "逐实际当前正文核其使用动作，非仅类型标签；2026-11-07排程复核"
+        }
+      ]
+    },
+    {
+      "eventId": "D09-question-04",
+      "day": 13,
+      "rangeIds": [
+        "M2-2019-Q05-WHOLE"
+      ],
+      "added": [
+        "D13-concept-04"
+      ],
+      "removed": [],
+      "sourceBasis": [
+        {
+          "added": [
+            "D13-concept-04"
+          ],
+          "basis": "逐实际当前正文核其使用动作，非仅类型标签；2026-11-07排程复核"
+        }
+      ]
+    },
+    {
+      "eventId": "D20-question-12",
+      "day": 19,
+      "rangeIds": [
+        "M2-2025-Q02-WHOLE"
+      ],
+      "added": [
+        "D05-concept-01",
+        "D12-concept-02"
+      ],
+      "removed": [],
+      "sourceBasis": [
+        {
+          "added": [
+            "D05-concept-01",
+            "D12-concept-02"
+          ],
+          "basis": "逐实际当前正文核其使用动作，非仅类型标签；2026-11-07排程复核"
+        }
+      ]
+    },
+    {
+      "eventId": "D21-question-03",
+      "day": 21,
+      "rangeIds": [
+        "M2-2023-Q19-P01"
+      ],
+      "added": [
+        "D20-concept-02"
+      ],
+      "removed": [],
+      "sourceBasis": "已实际核现行原问推导所用积分/几何/线代动作；本轮前置改正"
+    },
+    {
+      "eventId": "D21-question-04",
+      "day": 21,
+      "rangeIds": [
+        "M2-2023-Q19-P02"
+      ],
+      "added": [
+        "D20-concept-02"
+      ],
+      "removed": [],
+      "sourceBasis": "已实际核现行原问推导所用积分/几何/线代动作；本轮前置改正"
+    },
+    {
+      "eventId": "D23-question-07",
+      "day": 24,
+      "rangeIds": [
+        "M2-2018-Q20-WHOLE"
+      ],
+      "added": [
+        "D05-concept-01",
+        "D21-concept-01"
+      ],
+      "removed": [],
+      "sourceBasis": "已实际核现行原问推导所用积分/几何/线代动作；本轮前置改正"
+    },
+    {
+      "eventId": "D27-paper-01",
+      "day": 27,
+      "rangeIds": [
+        "M2-2022-Q01-WHOLE",
+        "M2-2022-Q02-WHOLE",
+        "M2-2022-Q03-WHOLE",
+        "M2-2022-Q04-WHOLE",
+        "M2-2022-Q05-WHOLE",
+        "M2-2022-Q06-WHOLE",
+        "M2-2022-Q07-WHOLE",
+        "M2-2022-Q08-WHOLE",
+        "M2-2022-Q09-WHOLE",
+        "M2-2022-Q10-WHOLE",
+        "M2-2022-Q11-WHOLE",
+        "M2-2022-Q12-WHOLE",
+        "M2-2022-Q13-WHOLE",
+        "M2-2022-Q14-WHOLE",
+        "M2-2022-Q15-WHOLE",
+        "M2-2022-Q16-WHOLE",
+        "M2-2022-Q17-WHOLE",
+        "M2-2022-Q18-WHOLE",
+        "M2-2022-Q19-WHOLE",
+        "M2-2022-Q20-P01",
+        "M2-2022-Q20-P02",
+        "M2-2022-Q21-WHOLE",
+        "M2-2022-Q22-P01",
+        "M2-2022-Q22-P02"
+      ],
+      "added": [
+        "D18-concept-02"
+      ],
+      "removed": [],
+      "sourceBasis": "已实际核现行原问推导所用积分/几何/线代动作；本轮前置改正"
+    },
+    {
+      "eventId": "D29-paper-01",
+      "day": 29,
+      "rangeIds": [
+        "M2-2026-Q01-WHOLE",
+        "M2-2026-Q02-WHOLE",
+        "M2-2026-Q03-WHOLE",
+        "M2-2026-Q04-WHOLE",
+        "M2-2026-Q05-WHOLE",
+        "M2-2026-Q06-WHOLE",
+        "M2-2026-Q07-WHOLE",
+        "M2-2026-Q08-WHOLE",
+        "M2-2026-Q09-WHOLE",
+        "M2-2026-Q10-WHOLE",
+        "M2-2026-Q11-WHOLE",
+        "M2-2026-Q12-WHOLE",
+        "M2-2026-Q13-WHOLE",
+        "M2-2026-Q14-WHOLE",
+        "M2-2026-Q15-WHOLE",
+        "M2-2026-Q16-WHOLE",
+        "M2-2026-Q17-WHOLE",
+        "M2-2026-Q18-WHOLE",
+        "M2-2026-Q19-WHOLE",
+        "M2-2026-Q20-WHOLE",
+        "M2-2026-Q21-WHOLE",
+        "M2-2026-Q22-P01",
+        "M2-2026-Q22-P02"
+      ],
+      "added": [
+        "D06-concept-02"
+      ],
+      "removed": [],
+      "sourceBasis": "已实际核现行原问推导所用积分/几何/线代动作；本轮前置改正"
+    }
+  ],
+  "activationCorrection": {
+    "eventId": "D02-retest-02",
+    "before": "核E010等实际已教记录及最近讲解/重做日期；不靠正式日号或D01排过自动授前置。只发完整净题，请学生先不回看并保留必要依据；是否回看据实记。",
+    "after": "先核D01-question-02（2017Q01）正式课程中已完整教练的真实记录，以及最近正式讲解/重做日期与帮助；未有正式首教就不启动此保持。E010只属于课前曝光/试教史，不抵扣首教、分钟或激活正式保持。提交前只发完整净题，请学生不回看并保留依据；是否回看据实记，不凭日号或已排计划授通过。",
+    "kind": "消除将试课E010误作正式保持激活依据"
+  }
+}

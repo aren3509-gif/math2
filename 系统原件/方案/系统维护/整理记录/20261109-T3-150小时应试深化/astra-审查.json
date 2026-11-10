@@ -1,0 +1,750 @@
+{
+  "batch": "20261109-T3-150小时应试深化",
+  "passed": true,
+  "reviewType": "限定独立准备审查",
+  "reviewedAt": "2026-11-09T16:55:20.755943+08:00",
+  "scope": [
+    "J/K净题与规范核答全部所求逐式独算",
+    "8路线31站与24父题条件、8代表站完整来源、局部/完整及保护语义",
+    "8概念stage实际学生正文和教师核答、同源图、阶段与正式门",
+    "本批S2与N1的身份、最新帮助、错误订正、实际欠账、容量及发送反例",
+    "原446事件/8919/9000与原9题保全、三单池候选边界",
+    "自包含恢复两程序及失败路径、普通完整解压小样"
+  ],
+  "issues": [
+    {
+      "id": "AR-01",
+      "title": "普通完整解压清单误判额外文件",
+      "reproduction": "完整ZIP含T3完整清单.json，而原helper清点包括它、sourceManifest不包括；原主解包过滤该文件",
+      "resolution": "现普通完整解出并单独核清单，我的独立extractall小样及外包SHA读回通过",
+      "status": "closed_after_readback_and_retest"
+    },
+    {
+      "id": "AR-02",
+      "title": "后来的同源失败被旧通过attempt绕开",
+      "reproduction": "E27保持通过，E28新attempt失败；K28仍能引用E27，先预留K后失败也能发送",
+      "resolution": "来源canonical最新真实attempt及最近帮助重核，预留和发送独立负例均拒绝",
+      "status": "closed_after_readback_and_retest"
+    },
+    {
+      "id": "AR-03",
+      "title": "同日中断续做被授完整独立",
+      "reproduction": "D25部分提交进入resume后，完整结果wholeRangeIndependent=true原被接受",
+      "resolution": "部分提交保留continued身份，修后独立反例拒绝授新独立",
+      "status": "closed_after_readback_and_retest"
+    },
+    {
+      "id": "AR-04",
+      "title": "明确自编错答未重建却可另加练",
+      "reproduction": "E28有明确新错，旧noBlockingDebt=true仍放T1-A",
+      "resolution": "实际错漏/不清进入欠账，必须同attempt正确重建；必要订正正例仍可取得8分钟且累计32后保持可用",
+      "status": "closed_after_readback_and_retest"
+    },
+    {
+      "id": "AR-05",
+      "title": "发送口允许缺attempt/claim/mode",
+      "reproduction": "单attempt K当前负载删除任一字段原仍通过",
+      "resolution": "三字段均必需并精确比较；缺失/错位拒绝，当前完整净题正例通过",
+      "status": "closed_after_readback_and_retest"
+    },
+    {
+      "id": "AR-06",
+      "title": "局部短检当前返回要求整题",
+      "reproduction": "D03-retest-01是局部8分钟，新增站卡核答及返回却要求完整含参结果",
+      "resolution": "当前所求/检查/返回及实际教师核答均限制原指定片段，全题只追溯；扩全题负例拒绝",
+      "status": "closed_after_readback_and_retest"
+    },
+    {
+      "id": "AR-07",
+      "title": "ready失败可能留下被更新的passed回执",
+      "reproduction": "静态读到原helper先更新回执后核ready，失败无回滚",
+      "resolution": "改为先ready，写后失败还原原字节；预检和写后失败实际反例通过",
+      "status": "closed_after_readback_and_retest"
+    }
+  ],
+  "openBlockingIssues": [],
+  "actualReadSources": [
+    {
+      "path": "AGENTS.md",
+      "sha256": "2dca4861032be959f8cefdc443d74d19042dd620ac68e8e4964a6dd370b01540",
+      "readScope": "全文实际读取；本轮说明含冻结独审实修末段再读回"
+    },
+    {
+      "path": "方案/课堂执行/正式教学新会话交接.md",
+      "sha256": "5702a0631ae06c4ada3ac2779be467320537e5ed260a6673ff4e6e7f91c1da57",
+      "readScope": "全文实际读取；本轮说明含冻结独审实修末段再读回"
+    },
+    {
+      "path": "方案/课堂执行/T3应试深化与课堂执行.md",
+      "sha256": "99888106f42ce04a7ffdd6c2ce2eeb7177becb71af862f66f249d9615c69a296",
+      "readScope": "全文实际读取；本轮说明含冻结独审实修末段再读回"
+    },
+    {
+      "path": "方案/系统维护/整理记录/20261109-T3-150小时应试深化/本轮说明.md",
+      "sha256": "427287bd68b97b659ef563e64a33857d1cecce3c3ba787e9658a4e56f5330ac9",
+      "readScope": "全文实际读取；本轮说明含冻结独审实修末段再读回"
+    },
+    {
+      "path": "学习记录/系统状态.json",
+      "sha256": "4e036b2f7557d93de3fa395e05409453f767247af638f48a075922f022c8db73",
+      "readScope": "activeMaintenance及正式状态、真实学习核心字段实际读；历史大对象首次输出有截断，不冒称全文重读",
+      "mutableMaintenanceMetadata": true
+    },
+    {
+      "path": "资料/教学备课母本/N1训练与补救/T3专项训练/J-净题.md",
+      "sha256": "24fd09aac35a6db442610dfb6cced55b2c9e1a61aad14d0f0df119012ba400f8",
+      "readScope": "全文逐式独立核算，全部所求、框架及补救返回"
+    },
+    {
+      "path": "资料/教学备课母本/N1训练与补救/T3专项训练/J-教师核答.md",
+      "sha256": "08656b8b5f4ecacd86e371ff6445658eef74575289cae8c2bd8c6a408802bed0",
+      "readScope": "全文逐式独立核算，全部所求、框架及补救返回"
+    },
+    {
+      "path": "资料/教学备课母本/N1训练与补救/T3专项训练/K-净题.md",
+      "sha256": "76018dbfc815c0974c95b3fd063e1850390f481bfd5e4ea4be439399c9643897",
+      "readScope": "全文逐式独立核算，全部所求、框架及补救返回"
+    },
+    {
+      "path": "资料/教学备课母本/N1训练与补救/T3专项训练/K-教师核答.md",
+      "sha256": "89f2edb5c8faa15e84db8d543899b89266c818307a061075877b3e8fef6cadaf",
+      "readScope": "全文逐式独立核算，全部所求、框架及补救返回"
+    },
+    {
+      "path": "资料/教学备课母本/N1训练与补救/T1专项训练/任务索引.json",
+      "sha256": "bb7dbae5f30847554f9586c8539110bdfc8ab36f7900a261c139b16c9a0d08fb",
+      "readScope": "全文读取；修前9题字段逐项相等，当前11计数"
+    },
+    {
+      "path": "资料/教学备课母本/分阶段课堂/T3概念分段映射.json",
+      "sha256": "656ac0c266bbe562d9ec5b9ded623930fb3500899a0ce67627352dd3f6369069",
+      "readScope": "全部3事件8stage映射字段全文实际读取"
+    },
+    {
+      "path": "资料/教学备课母本/概念与方法/差商导数微分与链式求导完整讲练.md",
+      "sha256": "decbcf9aa0a16bad3f41ea3c8fd5946eecefa3d37a0a54ce13d9d2670317e287",
+      "readScope": "经当前工具实际输出并亲读4段学生全文及各对应规范核答；源稿前后维护段的完整读取复用父链，不冒称全文重读"
+    },
+    {
+      "path": "资料/教学备课母本/M1概念实做/微分应用-D18-中值与构造.md",
+      "sha256": "8f2073d6a5055cc01c41d85e4c399445942e1a1692643628e2677c2d292a0bd8",
+      "readScope": "经当前工具实际输出并亲读4段学生全文及各对应规范核答；源稿前后维护段的完整读取复用父链，不冒称全文重读"
+    },
+    {
+      "path": "资料/图解/教学准备/差商切线与法线.png",
+      "sha256": "7caa262c2436b6a8155aa3d73a8679e2bc3bac96813f7997ac68eca54c2ce766",
+      "readScope": "实际显示并查看图的对象、坐标、线条、文字及与段落的对应"
+    },
+    {
+      "path": "资料/图解/教学准备/中值定理的桥.png",
+      "sha256": "5d3017cc5698a892a76af77425da854c5fa66c4dcc3338e4c4dc0608e930eb1a",
+      "readScope": "实际显示并查看图的对象、坐标、线条、文字及与段落的对应"
+    },
+    {
+      "path": "资料/教学备课母本/N1训练与补救/T3原题动作路线.json",
+      "sha256": "0d89b2465b86a95e448942d7f2794d6d0bf9c46f288d758e45d2764cd4d4e78e",
+      "readScope": "全部8路线31站身份、条件差异、帮助、任务、补救与范围字段；改后局部站完整读回，sourceBindings逐站程序核字节"
+    },
+    {
+      "path": "资料/课堂题面/按当课释放/M2-2020-Q10.md",
+      "sha256": "15025be231a3c711f0f10eaa2c1552b4ebecd0241b7f96fc701b0e7330f4902a",
+      "readScope": "当前完整净题全文实际读取，核原身份、所求及条件；教师读取不作学生曝光"
+    },
+    {
+      "path": "资料/课堂题面/按当课释放/M2-2017-Q13.md",
+      "sha256": "ac56fddef73682d5a5a072ade644113b63bad5657fd072ab26300b8efb5e435c",
+      "readScope": "当前完整净题全文实际读取，核原身份、所求及条件；教师读取不作学生曝光"
+    },
+    {
+      "path": "资料/课堂题面/待独立时释放/M2-2022-Q02.md",
+      "sha256": "7b8d8ad781de17e8f26f3a5907d90628cec95337ebe705f0db56d808ff6ea45f",
+      "readScope": "当前完整净题全文实际读取，核原身份、所求及条件；教师读取不作学生曝光"
+    },
+    {
+      "path": "资料/教学备课母本/逐题备课/M2-2017-Q13.md",
+      "sha256": "8c518b463fe263694d050434b405478281dbcf93306e18b154f4cb1b53bfe9cc",
+      "readScope": "通过T1当前站卡实际取得并读完整正文、规范核答与框架；未重开247数学全审"
+    },
+    {
+      "path": "资料/课堂题面/按当课释放/M2-2020-Q14.md",
+      "sha256": "c96768bc8ca1891eca70b3511af38f54e41f0c6c0d10f13eb24dc0f28721b3f6",
+      "readScope": "当前完整净题全文实际读取，核原身份、所求及条件；教师读取不作学生曝光"
+    },
+    {
+      "path": "资料/课堂题面/按当课释放/M2-2019-Q14.md",
+      "sha256": "86133e5e94e8f35f4a6767f42bf59550dddf51fd485550466637433f42ebc213",
+      "readScope": "当前完整净题全文实际读取，核原身份、所求及条件；教师读取不作学生曝光"
+    },
+    {
+      "path": "资料/教学备课母本/逐题备课/M2-2019-Q14.md",
+      "sha256": "8f45b635fd96a3e8b3f75b38e1a3c3ede94f6bda99e98b8caa106053405d8fb2",
+      "readScope": "通过T1当前站卡实际取得并读完整正文、规范核答与框架；未重开247数学全审"
+    },
+    {
+      "path": "资料/课堂题面/按当课释放/M2-2025-Q16.md",
+      "sha256": "78e9f28ae19e54119a49be821d2637543438e71202d1ea53c7aba96d7f854177",
+      "readScope": "当前完整净题全文实际读取，核原身份、所求及条件；教师读取不作学生曝光"
+    },
+    {
+      "path": "资料/课堂题面/按当课释放/M2-2017-Q22.md",
+      "sha256": "5f22bfdf6d935808d52e38c35d77a28ea064e5d045b629b9ce6bc9b515fd1042",
+      "readScope": "当前完整净题全文实际读取，核原身份、所求及条件；教师读取不作学生曝光"
+    },
+    {
+      "path": "资料/教学备课母本/逐题备课/M2-2017-Q22.md",
+      "sha256": "7b0c185fcd9d92a52874be68322c375d7c0c9847fb46c4aff04105a6bb309c4c",
+      "readScope": "通过T1当前站卡实际取得并读完整正文、规范核答与框架；未重开247数学全审"
+    },
+    {
+      "path": "资料/课堂题面/按当课释放/M2-2025-Q22.md",
+      "sha256": "81c1b8a3f994505a09e074b2bbf61e8a485356e20165914548bd9a9cddacd9c9",
+      "readScope": "当前完整净题全文实际读取，核原身份、所求及条件；教师读取不作学生曝光"
+    },
+    {
+      "path": "资料/课堂题面/按当课释放/M2-2017-Q23.md",
+      "sha256": "e9e6adb599fa52b151b1a7b258bd39612bd986cc5b7b1623efc440ea6729f1c4",
+      "readScope": "当前完整净题全文实际读取，核原身份、所求及条件；教师读取不作学生曝光"
+    },
+    {
+      "path": "资料/课堂题面/按当课释放/M2-2024-Q22.md",
+      "sha256": "1467d7e060e8ea159b27630c5a36c6668cbdcb8d7a5ba4bfa29439e20b2058a6",
+      "readScope": "当前完整净题全文实际读取，核原身份、所求及条件；教师读取不作学生曝光"
+    },
+    {
+      "path": "资料/课堂题面/待独立时释放/M2-2022-Q22.md",
+      "sha256": "eeaef68951e495ae79cb231f8c424513daa0191987bcbb495168151276099706",
+      "readScope": "当前完整净题全文实际读取，核原身份、所求及条件；教师读取不作学生曝光"
+    },
+    {
+      "path": "资料/教学备课母本/逐题备课/M2-2017-Q23.md",
+      "sha256": "42254f1966026ea82752c0a4beab98c7b7a04d5df2a72bafb3ff08c29eded7bb",
+      "readScope": "通过T1当前站卡实际取得并读完整正文、规范核答与框架；未重开247数学全审"
+    },
+    {
+      "path": "资料/课堂题面/按当课释放/M2-2020-Q17.md",
+      "sha256": "4f6af4ffed1e7db7804685d2d00a67b1c688077e1c29af250d6dfd0b599d8035",
+      "readScope": "当前完整净题全文实际读取，核原身份、所求及条件；教师读取不作学生曝光"
+    },
+    {
+      "path": "资料/课堂题面/按当课释放/M2-2023-Q18.md",
+      "sha256": "b58e52560c1b6ed67da3797830307a265d9feacf207669a18dcecab9e349775c",
+      "readScope": "当前完整净题全文实际读取，核原身份、所求及条件；教师读取不作学生曝光"
+    },
+    {
+      "path": "资料/课堂题面/按当课释放/M2-2024-Q12.md",
+      "sha256": "3348348c15702cb34fd6e2839a92ee3a2707cf915ecb2a57074696ff5b46cc4f",
+      "readScope": "当前完整净题全文实际读取，核原身份、所求及条件；教师读取不作学生曝光"
+    },
+    {
+      "path": "资料/课堂题面/待独立时释放/M2-2026-Q19.md",
+      "sha256": "1ee61f7895118f90d1e17bf581a1f33b943a9e1a76a52ca8de75cf7c8bd29a03",
+      "readScope": "当前完整净题全文实际读取，核原身份、所求及条件；教师读取不作学生曝光"
+    },
+    {
+      "path": "资料/教学备课母本/逐题备课/M2-2024-Q12.md",
+      "sha256": "6715f4a09fe8b9f232258d04edfa3c8989ecbd85944e9e2e5a2c94c9c769d47a",
+      "readScope": "通过T1当前站卡实际取得并读完整正文、规范核答与框架；未重开247数学全审"
+    },
+    {
+      "path": "资料/课堂题面/按当课释放/M2-2016-Q01.md",
+      "sha256": "010056215eceea88d1d3572f38ecbc1046f6abfeac76ef1a3d596c2645bc4d49",
+      "readScope": "当前完整净题全文实际读取，核原身份、所求及条件；教师读取不作学生曝光"
+    },
+    {
+      "path": "资料/课堂题面/按当课释放/M2-2020-Q01.md",
+      "sha256": "a8e5de84cf47556040a65895b31fa93975b7dbb98a635cb7d2765e51cb408edb",
+      "readScope": "当前完整净题全文实际读取，核原身份、所求及条件；教师读取不作学生曝光"
+    },
+    {
+      "path": "资料/课堂题面/待独立时释放/M2-2021-Q01.md",
+      "sha256": "d4fa9d1e7bc9fa151e3ce6e035d15ced8a7875fcbc3c0b03d6c973935b40b15e",
+      "readScope": "当前完整净题全文实际读取，核原身份、所求及条件；教师读取不作学生曝光"
+    },
+    {
+      "path": "资料/教学备课母本/逐题备课/M2-2020-Q01.md",
+      "sha256": "4a651290399ca4dfaa6646b437198f718155d2fe8196595531d66c591a8b92c9",
+      "readScope": "通过T1当前站卡实际取得并读完整正文、规范核答与框架；未重开247数学全审"
+    },
+    {
+      "path": "资料/课堂题面/按当课释放/M2-2016-Q13.md",
+      "sha256": "2b84cb837193c2e78da839c89b9fb3410c99ebcb3918d124ccfe2cbe6d78da9c",
+      "readScope": "当前完整净题全文实际读取，核原身份、所求及条件；教师读取不作学生曝光"
+    },
+    {
+      "path": "资料/课堂题面/按当课释放/M2-2018-Q20.md",
+      "sha256": "f1d9145cc9352bc2798a6586cc36c389f4ad34df77072681cccb5871d3e4d720",
+      "readScope": "当前完整净题全文实际读取，核原身份、所求及条件；教师读取不作学生曝光"
+    },
+    {
+      "path": "资料/课堂题面/待独立时释放/M2-2021-Q03.md",
+      "sha256": "614ffffe53322b34106603b5c266c99c98045395ad8680c181dc52b622123f20",
+      "readScope": "当前完整净题全文实际读取，核原身份、所求及条件；教师读取不作学生曝光"
+    },
+    {
+      "path": "资料/教学备课母本/逐题备课/M2-2018-Q20.md",
+      "sha256": "f20a5314bed0bafeb277d9129120548a1051f795f458f9b02cce654acd9fd26f",
+      "readScope": "通过T1当前站卡实际取得并读完整正文、规范核答与框架；未重开247数学全审"
+    },
+    {
+      "path": "资料/课堂题面/按当课释放/M2-2017-Q19.md",
+      "sha256": "20b0389927ad9016fe8b0f517b4451ff6e6782504a2eaace20f33485b34199f5",
+      "readScope": "当前完整净题全文实际读取，核原身份、所求及条件；教师读取不作学生曝光"
+    },
+    {
+      "path": "资料/课堂题面/按当课释放/M2-2020-Q20.md",
+      "sha256": "d4d0eee481f9bf80f718610733fb47a7519c6623d4ef4bd45f2495fe16e996f5",
+      "readScope": "当前完整净题全文实际读取，核原身份、所求及条件；教师读取不作学生曝光"
+    },
+    {
+      "path": "资料/课堂题面/按当课释放/M2-2019-Q21.md",
+      "sha256": "82c0ea7cfab7d0eae32b9378409f3b6698ddebfc9c2ecaaeb28ca5e541a5229d",
+      "readScope": "当前完整净题全文实际读取，核原身份、所求及条件；教师读取不作学生曝光"
+    },
+    {
+      "path": "资料/教学备课母本/逐题备课/M2-2020-Q20.md",
+      "sha256": "859ea8a40fdca23ef84823d410deef70e6d0536217b407d5f5e69cac6d693ab0",
+      "readScope": "通过T1当前站卡实际取得并读完整正文、规范核答与框架；未重开247数学全审"
+    },
+    {
+      "path": "资料/教学备课母本/N1训练与补救/复验净题/D03-retest-01.md",
+      "sha256": "89cfda442adb9c23387ca5aa6d1a878332be8fe8cbd3193dd993ca99cb372975",
+      "readScope": "全文读取，局部指定片段与全题追溯身份亲核"
+    },
+    {
+      "path": "资料/教学备课母本/N1训练与补救/复验核答/D03-retest-01.md",
+      "sha256": "af3c044c5ce2d8ab1a90d1391268b00414e2de297af4935d13e4f5dba91a1219",
+      "readScope": "冻结实修后全文读回，当前所求、判断、漏答及预算路由均核"
+    },
+    {
+      "path": "资料/教学备课母本/N1训练与补救/S2训练执行.py",
+      "sha256": "f91238257a88ba4c99f9a099059f5d837cf862b77e90b1aa4f1e5ad0eddb474b",
+      "readScope": "本批全部diff及当前canonical/attempt/claim、源帮助、订正、结果判定、真实欠账和容量调用段亲读；未改旧段按父链证据复用"
+    },
+    {
+      "path": "方案/课堂执行/N1发送负载核验.py",
+      "sha256": "2e2e68fefa7654428262717eedb5d11c933c50678e1d66761bee93324d35dc74",
+      "readScope": "文件首段私有边界及自编发送分支实际读；三字段必需及精确比较改后读回"
+    },
+    {
+      "path": "方案/课堂执行/T3概念课堂.py",
+      "sha256": "fe9e7db21342ba486db6b71977d2ff753306178504f84e9ee68a3b7703e620f2",
+      "readScope": "全文实际读取；正式许可、源与指纹、阶段提取、图链和教师隔离亲核"
+    },
+    {
+      "path": "方案/课堂执行/T3原题路线.py",
+      "sha256": "ffe01eb692533c1c4336aef2271dbe534b7d3a8df195ca5e985b66874d44d103",
+      "readScope": "全文及局部站修后范围核验/prepare_station输出读回"
+    },
+    {
+      "path": "方案/课堂执行/T1课堂任务.py",
+      "sha256": "12168038e011fabaae3b0802300a4961d4c3dc82ab6cb859a0ca0b31d61eaaef",
+      "readScope": "本批挂接diff实际读；原未改准备函数复用，8代表站另实际调用读输出"
+    },
+    {
+      "path": "方案/教学规则.md",
+      "sha256": "1415c299a80d85edc06f833150f453d59bffdc3bd658ffd7d946d7eb6783fbcf",
+      "readScope": "本批全部diff实际读回；原未改全文读取按主控确认的同一工作链事实复用"
+    },
+    {
+      "path": "方案/30天带学规划.md",
+      "sha256": "1cb2afe8defde0d115ed2e2aed7a155006f5fdb93ed0e1679965f04b54583a3f",
+      "readScope": "本批全部diff实际读回；原未改全文读取按主控确认的同一工作链事实复用"
+    },
+    {
+      "path": "方案/每日教学安排.md",
+      "sha256": "d6a4156ab31c647c616e2476cc412189548f169095443296852783335855bad7",
+      "readScope": "本批全部diff实际读回；原未改全文读取按主控确认的同一工作链事实复用"
+    },
+    {
+      "path": "方案/系统维护/系统问题与整改表.md",
+      "sha256": "3741b68d2254b5855ab84c66fdf194db7dda3a16f34c98aaa60fe9145e092e71",
+      "readScope": "本批全部diff实际读回；原未改全文读取按主控确认的同一工作链事实复用"
+    },
+    {
+      "path": "学习记录/教师问题与整改表.md",
+      "sha256": "eff5a1ad041c3b23f7ba9a02c9c687074c2242bc3d3a2dde6b4d92b0f96265db",
+      "readScope": "本批全部diff实际读回；原未改全文读取按主控确认的同一工作链事实复用"
+    },
+    {
+      "path": "学习记录/三方卡点逐项闭环表.md",
+      "sha256": "ce27388b18d43f8f443ca0735c9d5a05190b7efdc32e7a78fbd2e2faffae11dd",
+      "readScope": "本批全部diff实际读回；原未改全文读取按主控确认的同一工作链事实复用"
+    },
+    {
+      "path": "资料/教学备课母本/逐日实施稿/第02天.md",
+      "sha256": "25da497f9a3eac63c2c5b38d1360a1d61e73d0114c6fca24992b0037b96396d7",
+      "readScope": "本批新增执行段diff全部读取，原事件分钟不变"
+    },
+    {
+      "path": "资料/教学备课母本/逐日实施稿/第18天.md",
+      "sha256": "52647a56fc267c11f397237b36f7bbe4cb12c17e1613c144529f5f2ef178e440",
+      "readScope": "本批新增执行段diff全部读取，原事件分钟不变"
+    },
+    {
+      "path": "资料/教学备课母本/逐日实施稿/第25天.md",
+      "sha256": "09311e773e4d2bfb408db0b6943c85fa00b62be0033a814964eeca4f081a8bd8",
+      "readScope": "本批新增执行段diff全部读取，原事件分钟不变"
+    },
+    {
+      "path": "资料/教学备课母本/逐日实施稿/第27天.md",
+      "sha256": "5cfb88f5606b0aca0082c7207df6cd038916b57a8cdd793cb95d3d7530341b05",
+      "readScope": "本批新增执行段diff全部读取，原事件分钟不变"
+    },
+    {
+      "path": "资料/教学备课母本/逐日实施稿/第28天.md",
+      "sha256": "ec2c0ed3600cb67bc5329fa99ccdf71daa11a5fada66a38b2af5c4cd072aafb0",
+      "readScope": "本批新增执行段diff全部读取，原事件分钟不变"
+    },
+    {
+      "path": "资料/教学备课母本/N1训练与补救/S2容量资源.json",
+      "sha256": "e3895da6270c25687fad1677fbc4008a66e75099cc4719b4d42404b571d62f7b",
+      "readScope": "本批全部diff实际读取，资源原基线SHA及唯一池接口核验"
+    },
+    {
+      "path": "方案/覆盖与容量/逐日执行事件.json",
+      "sha256": "845072846fffb9eecfa6098198e826f92973ddd6eb21e176a416499d57cd2205",
+      "readScope": "全部事件字段结构读取及修前SHA完全匹配；独立计446/8919，三单池实际日次各50"
+    },
+    {
+      "path": "方案/覆盖与容量/容量计算.json",
+      "sha256": "354f1fb0132dea2136b87a0bd7d65f8bcf309dbb7fce886b92bb323efc7e6b14",
+      "readScope": "全部daily最大窗口结构读取及合计9000"
+    },
+    {
+      "path": "方案/系统维护/当前叙述核验.py",
+      "sha256": "e585db79c07dca54c994e1a126aab4db45f5f12e8f14ee90a3baaecb50c6e53c",
+      "readScope": "state_view、dependency_map、input_digest、check、sync实际读取；--ready当前未接受时确实拒绝"
+    },
+    {
+      "path": "方案/系统维护/整理记录/20261109-T3-150小时应试深化/恢复与验收.py",
+      "sha256": "996f20edf90b55ad922149e5f3fbc279a82cdbd35f4435f21159d3e06bae2da6",
+      "readScope": "全文实际读取及相关运行边界核验"
+    },
+    {
+      "path": "方案/系统维护/整理记录/20261109-T3-150小时应试深化/单包恢复读回.py",
+      "sha256": "225c594a0cbb90847465109cb41a2bff3cf806efacb4cbf4053f427e70512b34",
+      "readScope": "全文实际读取及相关运行边界核验"
+    },
+    {
+      "path": "方案/系统维护/整理记录/20261109-T3-150小时应试深化/单包恢复说明.md",
+      "sha256": "a16a72ea564b31b0c487c7b9da0866d7e708fc649d963195e7ed4a3c2101437b",
+      "readScope": "全文实际读取及相关运行边界核验"
+    },
+    {
+      "path": "方案/系统维护/整理记录/20261109-T3-150小时应试深化/单包反例测试.py",
+      "sha256": "87dc08b61686b338fc3e8162ac2260bf492017c649589ab4c56423d401aec92f",
+      "readScope": "全文实际读取及相关运行边界核验"
+    },
+    {
+      "path": "方案/系统维护/整理记录/20261109-T3-150小时应试深化/运行定向测试.py",
+      "sha256": "ace7414871fdc80065eb932b15a9716c83cb3e25e4910c50eb1679d7a7ee7fc8",
+      "readScope": "全文实际读取及相关运行边界核验"
+    },
+    {
+      "path": "方案/系统维护/整理记录/20261109-T3-150小时应试深化/路线定向测试.py",
+      "sha256": "c709b4deb5a90422c98fa212dec80beaafbb738364ecb77e9f94e411cfd6c3bd",
+      "readScope": "全文实际读取及相关运行边界核验"
+    },
+    {
+      "path": "方案/系统维护/整理记录/20261109-T3-150小时应试深化/定向核验.py",
+      "sha256": "7873d1953ef28765604914f76b062d7a1515b6a68986516810eff174125d5e1b",
+      "readScope": "前140行已覆盖检查主体及末口反例，当前结果另实际读取；不以数量代数学"
+    },
+    {
+      "path": "方案/系统维护/整理记录/20261109-T3-150小时应试深化/修前清单.json",
+      "sha256": "ccb7b428b6aef7c7b1f61cbf55238fb460e74096f40b0c640ec2d3a21aa61bf8",
+      "readScope": "结构读取与相关条目SHA/全量计数求和；非逐份重审4465文件内容"
+    },
+    {
+      "path": "方案/课堂执行/T2训练与可靠执行.md",
+      "sha256": "d6b8709118c32c1fbbea8227d0fa6c26422a35c6f2b1e29a408322e5f892614e",
+      "readScope": "本批全部diff实际读回，含主控最后修复旧当前九题措辞；T2仅保留子集，现行身份与数量只读唯一银行"
+    },
+    {
+      "path": "资料/教学备课母本/N1训练与补救/训练执行入口.md",
+      "sha256": "01cb15619e69464d36190d4c4b2e27089a91cccc27e5094e1979b975ee522d16",
+      "readScope": "本批全部diff实际读回，含主控最后修复旧当前九题措辞；T2仅保留子集，现行身份与数量只读唯一银行"
+    }
+  ],
+  "reusedReadEvidence": [
+    {
+      "path": "学习记录/个人学习档案.md",
+      "sha256": "2aa2e75df73c391f9240b97831cd1bcaa76b56cadafdc66085101769c21be7b7",
+      "basis": "父链已实际全文读取且当前字节与本轮修前匹配；本审查不冒称重读"
+    },
+    {
+      "path": "学习记录/教学问题与改进记录.md",
+      "sha256": "af5f9dd9b63da8f8ab86c4b2865bf0665ef52f5c1a62d5dc338fc0db37db2e2c",
+      "basis": "父链已实际全文读取且当前字节与本轮修前匹配；本审查不冒称重读"
+    },
+    {
+      "path": "学习记录/学习事件记录.md",
+      "sha256": "1d1027a79c0fe92e89b67c5754c5fa65dd7653f8f1f23dc574eb02a859d24091",
+      "basis": "父链已实际全文读取且当前字节与本轮修前匹配；本审查不冒称重读"
+    },
+    {
+      "path": "学习记录/阶段学习小结.md",
+      "sha256": "b6a6e340891bfdb5a7157a461dd4c87d36b3d6e0c760b0463d5aee62cd1c7076",
+      "basis": "父链已实际全文读取且当前字节与本轮修前匹配；本审查不冒称重读"
+    },
+    {
+      "path": "资料/完整卡点表.md",
+      "sha256": "0949d5762d9cf7296d20dbbe1551af3161050ee9491b150d8205709fa7e9fa71",
+      "basis": "父链已实际全文读取且当前字节与本轮修前匹配；本审查不冒称重读"
+    }
+  ],
+  "independentExperiments": [
+    {
+      "script": "astra-独立反例.py",
+      "sha256": "dbb89f015f76a2740577aa71300cf05bccc1d60f71e2ec5877837607b57c6a48",
+      "result": {
+        "passed": true,
+        "checks": [
+          {
+            "case": "六次attempt四个不同题且三池仅一次",
+            "passed": true
+          },
+          {
+            "case": "新source attempt失败后不能绕回旧passed来源",
+            "passed": true,
+            "rejection": "先解决实际前置、欠账和容量警报"
+          },
+          {
+            "case": "预留后source后来失败须阻止发送",
+            "passed": true,
+            "rejection": "来源canonical已有后来真实attempt，不能回选旧通过来源"
+          },
+          {
+            "case": "部分提交的学生负载确为续做",
+            "passed": true
+          },
+          {
+            "case": "同日中断续做不可改授完整独立",
+            "passed": true,
+            "rejection": "受助或中断续做不能改成全题新的独立完成"
+          },
+          {
+            "case": "实际新错未重建不能优先另发无关自编加练",
+            "passed": true,
+            "rejection": "先解决实际前置、欠账和容量警报"
+          },
+          {
+            "case": "N1正确绑定的当前净题可过",
+            "passed": true
+          },
+          {
+            "case": "N1缺失必需身份拒绝:selfComposedAttemptId",
+            "passed": true
+          },
+          {
+            "case": "N1错误身份拒绝:selfComposedAttemptId",
+            "passed": true
+          },
+          {
+            "case": "N1缺失必需身份拒绝:selfComposedClaimId",
+            "passed": true
+          },
+          {
+            "case": "N1错误身份拒绝:selfComposedClaimId",
+            "passed": true
+          },
+          {
+            "case": "N1缺失必需身份拒绝:selfComposedMode",
+            "passed": true
+          },
+          {
+            "case": "N1错误身份拒绝:selfComposedMode",
+            "passed": true
+          },
+          {
+            "case": "N1净题追加具体方法拒绝",
+            "passed": true
+          },
+          {
+            "case": "只回错误输出仍保留正确原段",
+            "passed": true
+          },
+          {
+            "case": "旧错旧耗时保留且实耗累加32",
+            "passed": true
+          },
+          {
+            "case": "新保持完整估时采用真实32",
+            "passed": true
+          },
+          {
+            "case": "订正后的真实隔日保持可通过",
+            "passed": true
+          },
+          {
+            "case": "保持后不同变式仍有足额可发槽",
+            "passed": true
+          },
+          {
+            "case": "正式未启动的课堂标志为不可正式发送",
+            "passed": true
+          },
+          {
+            "case": "概念缺前段不得取第二段",
+            "passed": true,
+            "rejection": "缺此前阶段唯一真实提交与反馈证据，不能乱序取用"
+          },
+          {
+            "case": "概念完整阶段证据可取下一段且不添预算",
+            "passed": true
+          },
+          {
+            "case": "概念旧指纹拒绝",
+            "passed": true,
+            "rejection": "此前阶段未完成、证据不足或来源已变，返回原断点"
+          },
+          {
+            "case": "概念重复阶段记录拒绝",
+            "passed": true,
+            "rejection": "缺此前阶段唯一真实提交与反馈证据，不能乱序取用"
+          },
+          {
+            "case": "真实正式启动且当前匹配通过不受旧授权镜像阻断",
+            "passed": true
+          },
+          {
+            "case": "旧批次通过不授当前正式权限",
+            "passed": true
+          },
+          {
+            "case": "局部站所求与返回只限指定片段",
+            "passed": true
+          },
+          {
+            "case": "局部站返回私自扩为全题被拒绝",
+            "passed": true,
+            "rejection": "当前局部所求、核答及返回必须限定同一指定片段，不得用全题追溯覆盖"
+          },
+          {
+            "case": "真实账与学习状态字节未改",
+            "passed": true
+          }
+        ],
+        "notLearningEvidence": true
+      }
+    },
+    {
+      "script": "astra-单包小样反例.py",
+      "sha256": "e92330213cd037332687dd54a0d7b723d87360ae038e7a820ed721207f1ea887",
+      "result": {
+        "passed": true,
+        "checks": [
+          "普通全解压含清单可读回并计算真实外包哈希",
+          "ready失败不改回执"
+        ],
+        "learningFactsUnchanged": true,
+        "notLargeRestoreEvidence": true
+      }
+    }
+  ],
+  "supportingRuns": [
+    {
+      "script": "运行定向测试.py",
+      "passed": true,
+      "groups": 11
+    },
+    {
+      "script": "课堂分段测试.py",
+      "passed": true,
+      "checks": 108
+    },
+    {
+      "script": "路线定向测试.py",
+      "passed": true,
+      "checks": 212
+    },
+    {
+      "script": "单包反例测试.py",
+      "passed": true,
+      "cases": 8
+    }
+  ],
+  "currentVerification": {
+    "path": "方案/系统维护/整理记录/20261109-T3-150小时应试深化/定向验收结果.json",
+    "sha256": "48bb9c4e60963beed1fa25cce6b7ace9aa00ea52d3adf140167ba74414755e36",
+    "passed": true,
+    "checks": [
+      {
+        "name": "原事件、前置与150小时硬上限不变",
+        "passed": true
+      },
+      {
+        "name": "未改数学证据复用、原9题保留与J/K实际来源",
+        "passed": true
+      },
+      {
+        "name": "真实历史及正式权限边界",
+        "passed": true
+      },
+      {
+        "name": "多attempt、正确来源、订正、保持和混合的运行反例",
+        "passed": true
+      },
+      {
+        "name": "实际8段全文、核答隔离及顺序/旧源/恢复根",
+        "passed": true
+      },
+      {
+        "name": "原题路线站卡实际取用、身份/保护与原负载保全",
+        "passed": true
+      },
+      {
+        "name": "单包损坏、额外文件、缺文件与错误回执不覆盖状态",
+        "passed": true
+      },
+      {
+        "name": "T1挂接后全部原范围调用",
+        "passed": true
+      },
+      {
+        "name": "最终发送口防多attempt串写与新容量绕过",
+        "passed": true
+      },
+      {
+        "name": "规则规划日程、次级状态与当前输入同步",
+        "passed": true
+      }
+    ]
+  },
+  "invariantEvidence": {
+    "originalEventSHA256": "845072846fffb9eecfa6098198e826f92973ddd6eb21e176a416499d57cd2205",
+    "eventCount": 446,
+    "baselineMinutes": 8919,
+    "maximumWindowMinutes": 9000,
+    "oldNineTaskFieldsIdentical": true,
+    "distinctSelfComposedTasks": 11,
+    "newFixedMinutes": 0,
+    "threePoolsAlreadyIncludedMinutes": 150,
+    "snapshotFiles": 4465,
+    "snapshotBytes": 1337455818
+  },
+  "notLearningEvidence": true,
+  "formalStartAuthorized": false,
+  "formalDay": 0,
+  "trialPausedAt": "E017",
+  "crossSystemDelivery": "已取消，不发送",
+  "largeRestoreExecutedByReviewer": false,
+  "overallSystemAcceptedByThisReview": false,
+  "pendingAcceptanceWork": [
+    "主控绑定本审查JSON当前字节",
+    "主控完整候选副本检查后形成单包、空根实际解包、全部读回、运行检查和ready；生成本批最终恢复回执"
+  ],
+  "limitations": [
+    "原247题未变化内容仅复用匹配字节已验依据，非重新全审",
+    "29项独立反例及支持套件计数不是数学证书、学生掌握或独立真实表现",
+    "图实际核看但无新学生曝光事实；教师读过不作学生读过",
+    "本人仅做小型恢复正反例和主程序静态审查，未执行1.34GB大型恢复",
+    "保持/迁移/个人速度/140分结果仍未知，不保证190细类全部双异题或长保持",
+    "最终维护接受会更新状态镜像；此JSON不是正式开课授权或最终恢复回执"
+  ],
+  "readableReport": {
+    "path": "方案/系统维护/整理记录/20261109-T3-150小时应试深化/astra-审查.md",
+    "sha256": "74a23db2ec9167bfd5a5b86e720226f398955ca52c4efeb06344e3ab68131714"
+  },
+  "additionalParentFixReviewed": "两处T2/训练当前九题旧措辞已原位修正，亲核其最新diff，不改变数学、容量或学习事实"
+}

@@ -1,0 +1,1689 @@
+{
+  "schemaVersion": 1,
+  "audit": "EV5四概念定点复核与全当前概念图像素审查",
+  "passed": true,
+  "reason": "限定范围通过：四原概念项与S1文字入口定点复核通过，44张当前图逐张像素实看完成；唯一新发现的泰勒原题图释放冲突已实修并读回闭合。本报告不是整批最终接受回执，也不认证课堂效果。",
+  "scope": "逐日配图JSON daily.entries所有当前PNG（含sequence，不把historicalSequence并作默认）唯一集，加54概念实际正文直接PNG及实际日稿概念段/绑定额外PNG。含配置原题入口的通用图，为按用户边界完整检查而一并实看；不扩查247全部原题图。",
+  "counts": {
+    "uniquePNGs": 44,
+    "pixelViewed": 44,
+    "originalConceptFixesPassed": 4,
+    "newConfirmedOpenReleaseIssue": 0,
+    "newReleaseIssueFixed": 1
+  },
+  "visualMethod": "view_image逐批实看01—22拼页及第44同位配对直接原图；每页2张保完整图，画面数学/标注/原布局可辨。44张逐一核哈希未变，不以源作者说已看代本轮实看。此轮实际重看了全部44，没有依赖代理名/哈希代内容。",
+  "fixedContentChecks": [
+    {
+      "id": "C54-01",
+      "status": "passed",
+      "actualReadback": "D01矩阵标题/位置45、共用45、当前45和特殊源25+20一致；未改事件或添加5分钟。"
+    },
+    {
+      "id": "C54-02",
+      "status": "passed",
+      "actualReadback": "奇偶源首段明确本包后紧接2016Q18原30分钟，与现行日次顺序及净题后放一致。"
+    },
+    {
+      "id": "C54-03",
+      "status": "passed",
+      "actualReadback": "D4原20分钟内有学生停点、F′=(x²+5)′=2x+0=f(x)完整核答、逐点区间关系、常数5导数0、本题复盘/小节总结/判定框架、求导对象反/常数导数错的最早返回。"
+    },
+    {
+      "id": "C54-04",
+      "status": "passed",
+      "actualReadback": "D4原函数和不定积分两概念日稿均不调用累积图；JSON日4两项entry已删除、plannedDays仅5/19；原图D5/19使用保留，无新增图/课时。"
+    },
+    {
+      "id": "S1-current-entry",
+      "status": "passed_within_text_association_scope",
+      "actualReadback": "训练入口现从当前S2训练任务.json types[].S1SharedActionObservations按eventId取并核当前events；原S1整理材料只追溯共同动作理由，旧日序/哈希不作执行位置。运行是否遵守由运行独审核，不用这段文字替程序验收。"
+    }
+  ],
+  "changedSourceHashes": {
+    "资料/教学备课母本/逐日实施稿/第01天.md": "c207833143eb748f329c35d57420f951d1aef685e1a13c55a601611dadac5c76",
+    "资料/教学备课母本/逐日实施稿/第04天.md": "22a1b3c1d97adae0828d091b865ce3ec608383175ddbb0756c614d90d5618071",
+    "资料/教学备课母本/概念与方法/奇偶性与对称积分接手.md": "692f96ae7f0c15dd28ccd6cdcdd47d56ead82622353b284bc638475a76803fe9",
+    "方案/课堂执行/逐日配图与展示.json": "edc300ccb6b78eae3c04dba200191d7b4dcb938fceda4a252c0f05a9f8897c73",
+    "资料/教学备课母本/N1训练与补救/训练执行入口.md": "9cf52cad9fa8977184c725715c461321c22e8f07cbb32dbdefa575eaa4022970",
+    "资料/教学备课母本/逐日实施稿/第12天.md": "5a19b12c6df8e56ac782273aac9a3ea6966f64b2e67dea5233414360a0ee62d2"
+  },
+  "findings": [
+    {
+      "id": "CIMG-01",
+      "status": "fixed_and_readback_passed",
+      "path": "资料/图解/教学准备/泰勒近似与抵消.png",
+      "sha256": "d67c6ec68179a8fd3dfd8027acdb7f72fd9b96612523bbc52df275cb1ae3f495",
+      "currentEvent": "D12-question-04",
+      "finding": "右图已印2016Q15精确关键分子cos2x+2xsinx-1及x⁴/3，现行配置/第12日稿却在原题前概念课调用。2016Q15逐题明确先完整净题自主尝试，不提前附四阶/抵消关系。图的数学正确，但释放身份不一致。",
+      "requiredRepair": "一般概念改用非原题示例图，或原整图只在2016Q15提交后讲评释放；同步配置与第12日稿，保留实际帮助记录；不改原题或分钟。",
+      "evidencePaths": [
+        "方案/课堂执行/逐日配图与展示.json",
+        "资料/教学备课母本/逐日实施稿/第12天.md",
+        "资料/教学备课母本/逐题备课/M2-2016-Q15.md",
+        "资料/教学备课母本/概念与方法/有限泰勒与抵消精度.md"
+      ],
+      "repairReadback": "已亲读当前顶层figures.release、日12唯一entry及第12日稿188行：绑定D12-question-04，仅2016Q15完整提交后讲评；D12-concept-02和原问提交前禁显示。原图SHA匹配未改，不重复像素审。",
+      "currentRelease": "只在2016Q15完整原问实际提交后随讲评展示；概念D12-concept-02及原题独立提交前均不显示，不能提前给专属分子或四阶系数。",
+      "sourceSHA256": {
+        "方案/课堂执行/逐日配图与展示.json": "edc300ccb6b78eae3c04dba200191d7b4dcb938fceda4a252c0f05a9f8897c73",
+        "资料/教学备课母本/逐日实施稿/第12天.md": "5a19b12c6df8e56ac782273aac9a3ea6966f64b2e67dea5233414360a0ee62d2"
+      }
+    }
+  ],
+  "figures": [
+    {
+      "id": 1,
+      "path": "资料/图解/审计补充/零比零要看整体比例.png",
+      "sha256": "226573826354f956fceac16fe8b53d013ba41cac66d66cce9d6e7ddf4718917b",
+      "dimensions": [
+        1494,
+        542
+      ],
+      "uses": [
+        {
+          "day": 1,
+          "entry": {
+            "eventId": "D01-question-02",
+            "name": "零比零要看整体比例",
+            "png": "D:\\ChatGPT\\数二手册\\带学系统\\资料\\图解\\审计补充\\零比零要看整体比例.png",
+            "svg": "D:\\ChatGPT\\数二手册\\带学系统\\资料\\图解\\审计补充\\零比零要看整体比例.svg",
+            "purpose": "同趋零仍需看整体比例",
+            "explanation": "左图分子分母都趋零，右图显示同样的输入下商为固定的二分之一；空点表示不在零直接相除。",
+            "studentAction": "依据两张图解释分子趋零为何不够，回到本题整个商。",
+            "release": "教学示意在对应解释处展示；若当前任务切为无提示检验，不附这张提示图；提交后再解释。",
+            "status": "图已备，尚未据此认定学生看过/理解。",
+            "currentLearnerRule": "正式完整教学，不抵扣试课；独立检验时不展示提示图，教学与提交后讲评按需要展示。"
+          }
+        },
+        {
+          "day": 11,
+          "entry": {
+            "eventId": "D12-concept-01",
+            "name": "零比零要看整体比例",
+            "png": "D:\\ChatGPT\\数二手册\\带学系统\\资料\\图解\\审计补充\\零比零要看整体比例.png",
+            "svg": "D:\\ChatGPT\\数二手册\\带学系统\\资料\\图解\\审计补充\\零比零要看整体比例.svg",
+            "purpose": "同趋零仍需看整体比例",
+            "explanation": "左图分子分母都趋零，右图显示同样的输入下商为固定的二分之一；空点表示不在零直接相除。",
+            "studentAction": "依据两张图解释分子趋零为何不够，回到本题整个商。",
+            "release": "教学示意在对应解释处展示；若当前任务切为无提示检验，不附这张提示图；提交后再解释。",
+            "status": "图已备，尚未据此认定学生看过/理解。"
+          }
+        }
+      ],
+      "pixelRead": true,
+      "viewEvidence": "本轮view_image实际查看；图审拼页01内第1张（不裁切源图，必要缩放可辨）",
+      "observedMathematicsLabelsLayout": "左图分母x/分子x/2同趋零、右图整个商1/2，零点均空心；坐标和横线分式可辨，不把示例当原题。",
+      "useAndReleaseAssessment": "按uses逐项保留实际用途、事件与释放；一般示范在对应讲解处、独立任务隐藏提示，原题专用图提交后才展示。正文单独明确更严格时按其执行。",
+      "conclusion": "visual_math_labels_layout_ok_for_documented_use"
+    },
+    {
+      "id": 2,
+      "path": "资料/图解/连续-点值与趋近值.png",
+      "sha256": "85f4bc113dcf07263de1896ad3bcf1f03ff0301388232eb3012167424aea1710",
+      "dimensions": [
+        2160,
+        1170
+      ],
+      "uses": [
+        {
+          "day": 1,
+          "entry": {
+            "eventId": "D01-question-02",
+            "name": "连续-点值与趋近值",
+            "png": "D:\\ChatGPT\\数二手册\\带学系统\\资料\\图解\\连续-点值与趋近值.png",
+            "svg": "D:\\ChatGPT\\数二手册\\带学系统\\资料\\图解\\连续-点值与趋近值.svg",
+            "purpose": "区分点值与趋近值",
+            "explanation": "实点是点上实际值，空点是原曲线趋近位置；左右趋近与点上输入分开。",
+            "studentAction": "只在原题接手需要时使用图中相应对象、范围或关系；不因用了图另加坐标表、读点或定位验收。",
+            "release": "教学示意在对应解释处展示；若当前任务切为无提示检验，不附这张提示图；提交后再解释。",
+            "status": "图已备，尚未据此认定学生看过/理解。",
+            "currentLearnerRule": "正式完整教学，不抵扣试课；独立检验时不展示提示图，教学与提交后讲评按需要展示。"
+          }
+        },
+        {
+          "day": 12,
+          "entry": {
+            "eventId": "D13-concept-01",
+            "name": "连续-点值与趋近值",
+            "png": "D:\\ChatGPT\\数二手册\\带学系统\\资料\\图解\\连续-点值与趋近值.png",
+            "svg": "D:\\ChatGPT\\数二手册\\带学系统\\资料\\图解\\连续-点值与趋近值.svg",
+            "purpose": "区分点值与趋近值",
+            "explanation": "实点是点上实际值，空点是原曲线趋近位置；左右趋近与点上输入分开。",
+            "studentAction": "只在原题接手需要时使用图中相应对象、范围或关系；不因用了图另加坐标表、读点或定位验收。",
+            "release": "教学示意在对应解释处展示；若当前任务切为无提示检验，不附这张提示图；提交后再解释。",
+            "status": "图已备，尚未据此认定学生看过/理解。"
+          }
+        }
+      ],
+      "pixelRead": true,
+      "viewEvidence": "本轮view_image实际查看；图审拼页01内第2张（不裁切源图，必要缩放可辨）",
+      "observedMathematicsLabelsLayout": "a=3实点(0,3)与空点(0,1)分开，a=1实点接直线；箭头左右趋向1，点值与趋近标注正确。",
+      "useAndReleaseAssessment": "按uses逐项保留实际用途、事件与释放；一般示范在对应讲解处、独立任务隐藏提示，原题专用图提交后才展示。正文单独明确更严格时按其执行。",
+      "conclusion": "visual_math_labels_layout_ok_for_documented_use"
+    },
+    {
+      "id": 3,
+      "path": "资料/图解/矩阵入门-直接标行列.png",
+      "sha256": "fc8dd000f288847217f7428cb46ae40db4816e0eb4bad7ebc1f414afc613b1d6",
+      "dimensions": [
+        1600,
+        848
+      ],
+      "uses": [
+        {
+          "day": 1,
+          "entry": {
+            "eventId": "D01-concept-03",
+            "name": "矩阵行列与完整配对",
+            "png": "D:\\ChatGPT\\数二手册\\带学系统\\资料\\图解\\矩阵入门-直接标行列.png",
+            "svg": null,
+            "purpose": "认清对象和行列；标出参与运算双方、配对及结果行列",
+            "explanation": "横着的一行与竖着的一列按先后位置配对，先分别乘再相加；每次选左边一行，结果放在结果列的相同行。蓝红箭头只标当前两对，不改原矩阵的行列顺序。",
+            "studentAction": "回原题按固定输入顺序写系数并乘回；不额外加坐标定位练习。",
+            "release": "教学示意在对应解释处展示；若当前任务切为无提示检验，不附这张提示图；提交后再解释。",
+            "status": "N1新窄屏图已由主控实际查看；历史认可稿和原图保留。尚未正式展示或验证学习效果。"
+          }
+        },
+        {
+          "day": 1,
+          "eventId": "D01-concept-03",
+          "sequenceName": "矩阵行列位置",
+          "release": "教学示意在对应解释处展示；若当前任务切为无提示检验，不附这张提示图；提交后再解释。"
+        },
+        {
+          "source": "资料/教学备课母本/首课与前五天/2023Q22P01-矩阵入门完整试课讲解.md",
+          "line": 13,
+          "alt": "行列位置",
+          "inlineImage": true
+        }
+      ],
+      "pixelRead": true,
+      "viewEvidence": "本轮view_image实际查看；图审拼页02内第3张（不裁切源图，必要缩放可辨）",
+      "observedMathematicsLabelsLayout": "横行(2,3)与竖列(4,5)保原布局，各行列号箭头准确；左右尺寸1×2与2×1明确。",
+      "useAndReleaseAssessment": "按uses逐项保留实际用途、事件与释放；一般示范在对应讲解处、独立任务隐藏提示，原题专用图提交后才展示。正文单独明确更严格时按其执行。",
+      "conclusion": "visual_math_labels_layout_ok_for_documented_use"
+    },
+    {
+      "id": 4,
+      "path": "资料/图解/矩阵乘法-窄屏-对应配对.png",
+      "sha256": "bf9ff3ef42cab0bac0b84c155706f06a0a9d3c2a3febb5646ea3f6857202eb05",
+      "dimensions": [
+        640,
+        560
+      ],
+      "uses": [
+        {
+          "day": 1,
+          "eventId": "D01-concept-03",
+          "sequenceName": "行与列逐项配对（窄屏）",
+          "release": "教学示意在对应解释处展示；若当前任务切为无提示检验，不附这张提示图；提交后再解释。"
+        }
+      ],
+      "pixelRead": true,
+      "viewEvidence": "本轮view_image实际查看；图审拼页02内第4张（不裁切源图，必要缩放可辨）",
+      "observedMathematicsLabelsLayout": "窄屏仍横行和竖列，蓝2↔4、红3↔5，2×4=8/3×5=15/和23，参与双方没拆散。",
+      "useAndReleaseAssessment": "按uses逐项保留实际用途、事件与释放；一般示范在对应讲解处、独立任务隐藏提示，原题专用图提交后才展示。正文单独明确更严格时按其执行。",
+      "conclusion": "visual_math_labels_layout_ok_for_documented_use"
+    },
+    {
+      "id": 5,
+      "path": "资料/图解/矩阵乘法-窄屏-结果位置.png",
+      "sha256": "f01e9db917b0c260bf192ec6fb6228848a9c3184807a3b48096e3d203f0d4a70",
+      "dimensions": [
+        640,
+        900
+      ],
+      "uses": [
+        {
+          "day": 1,
+          "eventId": "D01-concept-03",
+          "sequenceName": "相乘双方与结果位置（窄屏）",
+          "release": "教学示意在对应解释处展示；若当前任务切为无提示检验，不附这张提示图；提交后再解释。"
+        }
+      ],
+      "pixelRead": true,
+      "viewEvidence": "本轮view_image实际查看；图审拼页03内第5张（不裁切源图，必要缩放可辨）",
+      "observedMathematicsLabelsLayout": "两次都用输入整列(4,5)，左第1/2行分别算23/-1，结果第1/2行同步高亮；无结果位置歧义。",
+      "useAndReleaseAssessment": "按uses逐项保留实际用途、事件与释放；一般示范在对应讲解处、独立任务隐藏提示，原题专用图提交后才展示。正文单独明确更严格时按其执行。",
+      "conclusion": "visual_math_labels_layout_ok_for_documented_use"
+    },
+    {
+      "id": 6,
+      "path": "资料/图解/教学准备/基本函数图形.png",
+      "sha256": "66781a5999e51de65142557c15a00786b1f8dbabe85348a7f7c2f699595a771b",
+      "dimensions": [
+        1560,
+        741
+      ],
+      "uses": [
+        {
+          "day": 1,
+          "entry": {
+            "eventId": "D02-concept-01",
+            "name": "基本函数图形",
+            "png": "D:\\ChatGPT\\数二手册\\带学系统\\资料\\图解\\教学准备\\基本函数图形.png",
+            "svg": "D:\\ChatGPT\\数二手册\\带学系统\\资料\\图解\\教学准备\\基本函数图形.svg",
+            "purpose": "把定义域、单调与基本图形连起来",
+            "explanation": "左图对数没有x≤0部分；右图看同一横坐标处函数值，不从局部图证明所有周期性质。",
+            "studentAction": "只在原题接手需要时使用图中相应对象、范围或关系；不因用了图另加坐标表、读点或定位验收。",
+            "release": "教学示意在对应解释处展示；若当前任务切为无提示检验，不附这张提示图；提交后再解释。",
+            "status": "图已备，尚未据此认定学生看过/理解。"
+          }
+        },
+        {
+          "source": "资料/教学备课母本/概念与方法/基本初等函数与求导输入.md",
+          "line": 58,
+          "alt": "指数与对数的允许输入和图形",
+          "inlineImage": true
+        }
+      ],
+      "pixelRead": true,
+      "viewEvidence": "本轮view_image实际查看；图审拼页03内第6张（不裁切源图，必要缩放可辨）",
+      "observedMathematicsLabelsLayout": "exp全实轴正、ln只正输入且过(1,0)；sin/cos弧度图过0/1正确。有限绘图不代一般周期证明。",
+      "useAndReleaseAssessment": "按uses逐项保留实际用途、事件与释放；一般示范在对应讲解处、独立任务隐藏提示，原题专用图提交后才展示。正文单独明确更严格时按其执行。",
+      "conclusion": "visual_math_labels_layout_ok_for_documented_use"
+    },
+    {
+      "id": 7,
+      "path": "资料/图解/应试任务/02-幂函数与允许输入.png",
+      "sha256": "6d90554b49fde0fc6cf833414b490ac8f632aded7cb358b1ce8a6f6024dbb0ae",
+      "dimensions": [
+        1500,
+        1200
+      ],
+      "uses": [
+        {
+          "day": 1,
+          "entry": {
+            "eventId": "D02-concept-01",
+            "name": "幂函数与允许输入",
+            "png": "D:\\ChatGPT\\数二手册\\带学系统\\资料\\图解\\应试任务\\02-幂函数与允许输入.png",
+            "svg": null,
+            "purpose": "核偶次幂、奇次幂、倒数和平方根的允许输入及基本图形；这四个例子不代所有幂指数。",
+            "explanation": "核偶次幂、奇次幂、倒数和平方根的允许输入及基本图形；这四个例子不代所有幂指数。",
+            "studentAction": "在当前完整原问中使用相应关系；没有额外读点验收。",
+            "release": "相应解释处实际展示；独立尝试提交前不得出专属方法图。",
+            "status": "本轮主控实际查看图；尚非正式向学生展示或理解证据。"
+          }
+        },
+        {
+          "source": "资料/教学备课母本/概念与方法/基本初等函数与求导输入.md",
+          "line": 20,
+          "alt": "四种典型幂函数及允许输入",
+          "inlineImage": true
+        }
+      ],
+      "pixelRead": true,
+      "viewEvidence": "本轮view_image实际查看；图审拼页04内第7张（不裁切源图，必要缩放可辨）",
+      "observedMathematicsLabelsLayout": "四格平方/立方/倒数/平方根图与域吻合；倒数0虚线非图像，平方根原点实点，标签可辨。",
+      "useAndReleaseAssessment": "按uses逐项保留实际用途、事件与释放；一般示范在对应讲解处、独立任务隐藏提示，原题专用图提交后才展示。正文单独明确更严格时按其执行。",
+      "conclusion": "visual_math_labels_layout_ok_for_documented_use"
+    },
+    {
+      "id": 8,
+      "path": "资料/图解/应试任务/03-三角周期与反函数主值.png",
+      "sha256": "321ef363d03c91b9d29ff0f8bb42a1b47319fae0ef4855b41e5b33d61e30291e",
+      "dimensions": [
+        1650,
+        1200
+      ],
+      "uses": [
+        {
+          "day": 1,
+          "entry": {
+            "eventId": "D02-concept-01",
+            "name": "三角周期与反函数主值",
+            "png": "D:\\ChatGPT\\数二手册\\带学系统\\资料\\图解\\应试任务\\03-三角周期与反函数主值.png",
+            "svg": null,
+            "purpose": "实线及端点说明函数值和主值范围，正切断点不得连接；三角语言服务求导和后续积分。",
+            "explanation": "实线及端点说明函数值和主值范围，正切断点不得连接；三角语言服务求导和后续积分。",
+            "studentAction": "在当前完整原问中使用相应关系；没有额外读点验收。",
+            "release": "相应解释处实际展示；独立尝试提交前不得出专属方法图。",
+            "status": "本轮主控实际查看图；尚非正式向学生展示或理解证据。"
+          }
+        },
+        {
+          "source": "资料/教学备课母本/概念与方法/基本初等函数与求导输入.md",
+          "line": 114,
+          "alt": "三角周期和反函数主值",
+          "inlineImage": true
+        },
+        {
+          "source": "资料/教学备课母本/概念与方法/基本初等函数与求导输入.md",
+          "line": 155,
+          "alt": "反求角度的唯一范围：此段看下排",
+          "inlineImage": true
+        }
+      ],
+      "pixelRead": true,
+      "viewEvidence": "本轮view_image实际查看；图审拼页04内第8张（不裁切源图，必要缩放可辨）",
+      "observedMathematicsLabelsLayout": "sin/cos按2π重复，tan断点橙虚线且未跨线连接；arcsin端点实心±π/2，arctan靠近虚线不取到。",
+      "useAndReleaseAssessment": "按uses逐项保留实际用途、事件与释放；一般示范在对应讲解处、独立任务隐藏提示，原题专用图提交后才展示。正文单独明确更严格时按其执行。",
+      "conclusion": "visual_math_labels_layout_ok_for_documented_use"
+    },
+    {
+      "id": 9,
+      "path": "资料/图解/教学准备/差商切线与法线.png",
+      "sha256": "7caa262c2436b6a8155aa3d73a8679e2bc3bac96813f7997ac68eca54c2ce766",
+      "dimensions": [
+        1560,
+        741
+      ],
+      "uses": [
+        {
+          "day": 2,
+          "entry": {
+            "eventId": "D02-concept-02",
+            "name": "差商切线与法线",
+            "png": "D:\\ChatGPT\\数二手册\\带学系统\\资料\\图解\\教学准备\\差商切线与法线.png",
+            "svg": "D:\\ChatGPT\\数二手册\\带学系统\\资料\\图解\\教学准备\\差商切线与法线.svg",
+            "purpose": "区别差商、导数值和直线方程",
+            "explanation": "曲线不是切线；h趋零时割线斜率趋切线斜率。法线垂直于切线，水平切线的情形须另作竖直法线。",
+            "studentAction": "只在原题接手需要时使用图中相应对象、范围或关系；不因用了图另加坐标表、读点或定位验收。",
+            "release": "教学示意在对应解释处展示；若当前任务切为无提示检验，不附这张提示图；提交后再解释。",
+            "status": "图已备，尚未据此认定学生看过/理解。"
+          }
+        },
+        {
+          "day": 11,
+          "entry": {
+            "eventId": "D11-concept-02",
+            "name": "差商切线与法线",
+            "png": "D:\\ChatGPT\\数二手册\\带学系统\\资料\\图解\\教学准备\\差商切线与法线.png",
+            "svg": "D:\\ChatGPT\\数二手册\\带学系统\\资料\\图解\\教学准备\\差商切线与法线.svg",
+            "purpose": "区别差商、导数值和直线方程",
+            "explanation": "曲线不是切线；h趋零时割线斜率趋切线斜率。法线垂直于切线，水平切线的情形须另作竖直法线。",
+            "studentAction": "只在原题接手需要时使用图中相应对象、范围或关系；不因用了图另加坐标表、读点或定位验收。",
+            "release": "教学示意在对应解释处展示；若当前任务切为无提示检验，不附这张提示图；提交后再解释。",
+            "status": "图已备，尚未据此认定学生看过/理解。"
+          }
+        },
+        {
+          "day": 13,
+          "entry": {
+            "eventId": "D13-concept-02",
+            "name": "差商切线与法线",
+            "png": "D:\\ChatGPT\\数二手册\\带学系统\\资料\\图解\\教学准备\\差商切线与法线.png",
+            "svg": "D:\\ChatGPT\\数二手册\\带学系统\\资料\\图解\\教学准备\\差商切线与法线.svg",
+            "purpose": "区别差商、导数值和直线方程",
+            "explanation": "曲线不是切线；h趋零时割线斜率趋切线斜率。法线垂直于切线，水平切线的情形须另作竖直法线。",
+            "studentAction": "只在原题接手需要时使用图中相应对象、范围或关系；不因用了图另加坐标表、读点或定位验收。",
+            "release": "教学示意在对应解释处展示；若当前任务切为无提示检验，不附这张提示图；提交后再解释。",
+            "status": "图已备，尚未据此认定学生看过/理解。"
+          }
+        },
+        {
+          "source": "资料/教学备课母本/概念与方法/差商导数微分与链式求导完整讲练.md",
+          "line": 61,
+          "alt": "平方函数在1处的差商、切线与法线",
+          "inlineImage": true
+        }
+      ],
+      "pixelRead": true,
+      "viewEvidence": "本轮view_image实际查看；图审拼页05内第9张（不裁切源图，必要缩放可辨）",
+      "observedMathematicsLabelsLayout": "平方(1,1)割线、h横变化、切线斜率2及法线-1/2分清，右图两直线同点，标式与曲线相符。",
+      "useAndReleaseAssessment": "按uses逐项保留实际用途、事件与释放；一般示范在对应讲解处、独立任务隐藏提示，原题专用图提交后才展示。正文单独明确更严格时按其执行。",
+      "conclusion": "visual_math_labels_layout_ok_for_documented_use"
+    },
+    {
+      "id": 10,
+      "path": "资料/图解/审计补充/矩阵作用与输入输出.png",
+      "sha256": "623f0a5966682988090bdae993040153a4d55d0b82e32af03b51884f8f9921e8",
+      "dimensions": [
+        1442,
+        663
+      ],
+      "uses": [
+        {
+          "day": 2,
+          "entry": {
+            "eventId": "D02-concept-04",
+            "name": "矩阵作用与输入输出",
+            "png": "D:\\ChatGPT\\数二手册\\带学系统\\资料\\图解\\审计补充\\矩阵作用与输入输出.png",
+            "svg": "D:\\ChatGPT\\数二手册\\带学系统\\资料\\图解\\审计补充\\矩阵作用与输入输出.svg",
+            "purpose": "由行乘列对应输出分量",
+            "explanation": "左图输入(1,1)，右图输出(2,1)；蓝箭头是向量，虚线对应分量，图不替所有输入的恒等验证。",
+            "studentAction": "将一般输入(u,v)按两行作用写成(2u,v)，再回原题。",
+            "release": "教学示意在对应解释处展示；若当前任务切为无提示检验，不附这张提示图；提交后再解释。",
+            "status": "图已备，尚未据此认定学生看过/理解。"
+          }
+        }
+      ],
+      "pixelRead": true,
+      "viewEvidence": "本轮view_image实际查看；图审拼页05内第10张（不裁切源图，必要缩放可辨）",
+      "observedMathematicsLabelsLayout": "输入(1,1)到输出(2,1)，第一分量倍增、第二保留，左右坐标标签和箭头端点一致。",
+      "useAndReleaseAssessment": "按uses逐项保留实际用途、事件与释放；一般示范在对应讲解处、独立任务隐藏提示，原题专用图提交后才展示。正文单独明确更严格时按其执行。",
+      "conclusion": "visual_math_labels_layout_ok_for_documented_use"
+    },
+    {
+      "id": 11,
+      "path": "资料/图解/审计补充/列空间与全部解.png",
+      "sha256": "698b7877961648ac9de0c364f1887fa8876430dced889d7a27647a0d2cd747fe",
+      "dimensions": [
+        1299,
+        636
+      ],
+      "uses": [
+        {
+          "day": 2,
+          "entry": {
+            "eventId": "D03-concept-02",
+            "name": "列空间与全部解",
+            "png": "D:\\ChatGPT\\数二手册\\带学系统\\资料\\图解\\审计补充\\列空间与全部解.png",
+            "svg": "D:\\ChatGPT\\数二手册\\带学系统\\资料\\图解\\审计补充\\列空间与全部解.svg",
+            "purpose": "区分可得到的输出与同一输出的多个输入",
+            "explanation": "左图线上各点满足同一个方程；右图它们全映到(1,0)，而全部可能输出在横轴上。",
+            "studentAction": "用自由参数写左图所有输入，并说明右图为何不能得到(0,1)。",
+            "release": "教学示意在对应解释处展示；若当前任务切为无提示检验，不附这张提示图；提交后再解释。",
+            "status": "图已备，尚未据此认定学生看过/理解。"
+          }
+        },
+        {
+          "day": 3,
+          "entry": {
+            "eventId": "D04-concept-02",
+            "name": "列空间与全部解",
+            "png": "D:\\ChatGPT\\数二手册\\带学系统\\资料\\图解\\审计补充\\列空间与全部解.png",
+            "svg": "D:\\ChatGPT\\数二手册\\带学系统\\资料\\图解\\审计补充\\列空间与全部解.svg",
+            "purpose": "区分可得到的输出与同一输出的多个输入",
+            "explanation": "左图线上各点满足同一个方程；右图它们全映到(1,0)，而全部可能输出在横轴上。",
+            "studentAction": "用自由参数写左图所有输入，并说明右图为何不能得到(0,1)。",
+            "release": "教学示意在对应解释处展示；若当前任务切为无提示检验，不附这张提示图；提交后再解释。",
+            "status": "图已备，尚未据此认定学生看过/理解。"
+          }
+        },
+        {
+          "day": 3,
+          "entry": {
+            "eventId": "D04-concept-03",
+            "name": "列空间与全部解",
+            "png": "D:\\ChatGPT\\数二手册\\带学系统\\资料\\图解\\审计补充\\列空间与全部解.png",
+            "svg": "D:\\ChatGPT\\数二手册\\带学系统\\资料\\图解\\审计补充\\列空间与全部解.svg",
+            "purpose": "区分可得到的输出与同一输出的多个输入",
+            "explanation": "左图线上各点满足同一个方程；右图它们全映到(1,0)，而全部可能输出在横轴上。",
+            "studentAction": "用自由参数写左图所有输入，并说明右图为何不能得到(0,1)。",
+            "release": "教学示意在对应解释处展示；若当前任务切为无提示检验，不附这张提示图；提交后再解释。",
+            "status": "图已备，尚未据此认定学生看过/理解。"
+          }
+        },
+        {
+          "day": 5,
+          "entry": {
+            "eventId": "D05-concept-02",
+            "name": "列空间与全部解",
+            "png": "D:\\ChatGPT\\数二手册\\带学系统\\资料\\图解\\审计补充\\列空间与全部解.png",
+            "svg": "D:\\ChatGPT\\数二手册\\带学系统\\资料\\图解\\审计补充\\列空间与全部解.svg",
+            "purpose": "区分可得到的输出与同一输出的多个输入",
+            "explanation": "左图线上各点满足同一个方程；右图它们全映到(1,0)，而全部可能输出在横轴上。",
+            "studentAction": "用自由参数写左图所有输入，并说明右图为何不能得到(0,1)。",
+            "release": "教学示意在对应解释处展示；若当前任务切为无提示检验，不附这张提示图；提交后再解释。",
+            "status": "图已备，尚未据此认定学生看过/理解。"
+          }
+        }
+      ],
+      "pixelRead": true,
+      "viewEvidence": "本轮view_image实际查看；图审拼页06内第11张（不裁切源图，必要缩放可辨）",
+      "observedMathematicsLabelsLayout": "左x1+x2=1多输入在一线，右都映(1,0)，可能输出横轴与当前输出点分开；不把解集画成列空间。",
+      "useAndReleaseAssessment": "按uses逐项保留实际用途、事件与释放；一般示范在对应讲解处、独立任务隐藏提示，原题专用图提交后才展示。正文单独明确更严格时按其执行。",
+      "conclusion": "visual_math_labels_layout_ok_for_documented_use"
+    },
+    {
+      "id": 12,
+      "path": "资料/图解/教学准备/特征向量的方向.png",
+      "sha256": "3ec6dae7d59c6759f55ec72474ed29f3e088340a28af537f29f2038015af7219",
+      "dimensions": [
+        1560,
+        741
+      ],
+      "uses": [
+        {
+          "day": 3,
+          "entry": {
+            "eventId": "D06-concept-02",
+            "name": "特征向量的方向",
+            "png": "D:\\ChatGPT\\数二手册\\带学系统\\资料\\图解\\教学准备\\特征向量的方向.png",
+            "svg": "D:\\ChatGPT\\数二手册\\带学系统\\资料\\图解\\教学准备\\特征向量的方向.svg",
+            "purpose": "解释特征向量与一般向量的区别",
+            "explanation": "左图v非零且Av是其数倍；右图Aw不与w共线，所以w不是特征向量。特征值可为负或0，本图只演示正倍缩放。",
+            "studentAction": "只在原题接手需要时使用图中相应对象、范围或关系；不因用了图另加坐标表、读点或定位验收。",
+            "release": "教学示意在对应解释处展示；若当前任务切为无提示检验，不附这张提示图；提交后再解释。",
+            "status": "图已备，尚未据此认定学生看过/理解。"
+          }
+        },
+        {
+          "day": 7,
+          "entry": {
+            "eventId": "D07-concept-02",
+            "name": "特征向量的方向",
+            "png": "D:\\ChatGPT\\数二手册\\带学系统\\资料\\图解\\教学准备\\特征向量的方向.png",
+            "svg": "D:\\ChatGPT\\数二手册\\带学系统\\资料\\图解\\教学准备\\特征向量的方向.svg",
+            "purpose": "解释特征向量与一般向量的区别",
+            "explanation": "左图v非零且Av是其数倍；右图Aw不与w共线，所以w不是特征向量。特征值可为负或0，本图只演示正倍缩放。",
+            "studentAction": "只在原题接手需要时使用图中相应对象、范围或关系；不因用了图另加坐标表、读点或定位验收。",
+            "release": "教学示意在对应解释处展示；若当前任务切为无提示检验，不附这张提示图；提交后再解释。",
+            "status": "图已备，尚未据此认定学生看过/理解。"
+          }
+        },
+        {
+          "day": 23,
+          "entry": {
+            "eventId": "D23-concept-01",
+            "name": "特征向量的方向",
+            "png": "D:\\ChatGPT\\数二手册\\带学系统\\资料\\图解\\教学准备\\特征向量的方向.png",
+            "svg": "D:\\ChatGPT\\数二手册\\带学系统\\资料\\图解\\教学准备\\特征向量的方向.svg",
+            "purpose": "解释特征向量与一般向量的区别",
+            "explanation": "左图v非零且Av是其数倍；右图Aw不与w共线，所以w不是特征向量。特征值可为负或0，本图只演示正倍缩放。",
+            "studentAction": "只在原题接手需要时使用图中相应对象、范围或关系；不因用了图另加坐标表、读点或定位验收。",
+            "release": "教学示意在对应解释处展示；若当前任务切为无提示检验，不附这张提示图；提交后再解释。",
+            "status": "图已备，尚未据此认定学生看过/理解。"
+          }
+        }
+      ],
+      "pixelRead": true,
+      "viewEvidence": "本轮view_image实际查看；图审拼页06内第12张（不裁切源图，必要缩放可辨）",
+      "observedMathematicsLabelsLayout": "A=diag(2,1)，v/Av端点分别(1,0)/(2,0)共原线；w=(1,1)到Aw=(2,1)偏离灰原方向，标签可辨。",
+      "useAndReleaseAssessment": "按uses逐项保留实际用途、事件与释放；一般示范在对应讲解处、独立任务隐藏提示，原题专用图提交后才展示。正文单独明确更严格时按其执行。",
+      "conclusion": "visual_math_labels_layout_ok_for_documented_use"
+    },
+    {
+      "id": 13,
+      "path": "资料/图解/教学准备/取样与定积分.png",
+      "sha256": "5dff1916cc89b80f27999832c571bcd7d1872a97dadea657ec86191f42a80296",
+      "dimensions": [
+        1560,
+        741
+      ],
+      "uses": [
+        {
+          "day": 5,
+          "entry": {
+            "eventId": "D05-concept-01",
+            "name": "取样与定积分",
+            "png": "D:\\ChatGPT\\数二手册\\带学系统\\资料\\图解\\教学准备\\取样与定积分.png",
+            "svg": "D:\\ChatGPT\\数二手册\\带学系统\\资料\\图解\\教学准备\\取样与定积分.svg",
+            "purpose": "解释求和极限中样点与权重的不同角色",
+            "explanation": "样点决定高度，权重决定宽度；只改样点不能补偿漏掉的宽度系数。曲线连续保证分割趋细时这些和趋于积分。",
+            "studentAction": "只在原题接手需要时使用图中相应对象、范围或关系；不因用了图另加坐标表、读点或定位验收。",
+            "release": "教学示意在对应解释处展示；若当前任务切为无提示检验，不附这张提示图；提交后再解释。",
+            "status": "图已备，尚未据此认定学生看过/理解。"
+          }
+        },
+        {
+          "source": "资料/教学备课母本/M1概念实做/积分-D05-定积分性质与端点.md",
+          "line": 23,
+          "alt": "定积分取样：同一曲线在四等分与十二等分时的中点矩形贡献",
+          "inlineImage": true
+        }
+      ],
+      "pixelRead": true,
+      "viewEvidence": "本轮view_image实际查看；图审拼页07内第13张（不裁切源图，必要缩放可辨）",
+      "observedMathematicsLabelsLayout": "同1+x²曲线，4与12中点矩形宽1/4与1/12各覆盖[0,1]，高度取中点；图仅近似取样不证一般可积。",
+      "useAndReleaseAssessment": "按uses逐项保留实际用途、事件与释放；一般示范在对应讲解处、独立任务隐藏提示，原题专用图提交后才展示。正文单独明确更严格时按其执行。",
+      "conclusion": "visual_math_labels_layout_ok_for_documented_use"
+    },
+    {
+      "id": 14,
+      "path": "资料/图解/教学准备/原函数与累积.png",
+      "sha256": "1d54cb2fcc6279b851a3aa52e71667fc0f33989d04fcd457b225cd83cc862654",
+      "dimensions": [
+        1560,
+        741
+      ],
+      "uses": [
+        {
+          "day": 5,
+          "entry": {
+            "eventId": "D05-concept-01",
+            "name": "原函数与累积",
+            "png": "D:\\ChatGPT\\数二手册\\带学系统\\资料\\图解\\教学准备\\原函数与累积.png",
+            "svg": "D:\\ChatGPT\\数二手册\\带学系统\\资料\\图解\\教学准备\\原函数与累积.svg",
+            "purpose": "连接导数、原函数、变上限与定积分",
+            "explanation": "阴影表示从0积到当前x的有向累积；对A求导得到当前高度2x。另一个原函数A+C求导相同。",
+            "studentAction": "只在原题接手需要时使用图中相应对象、范围或关系；不因用了图另加坐标表、读点或定位验收。",
+            "release": "教学示意在对应解释处展示；若当前任务切为无提示检验，不附这张提示图；提交后再解释。",
+            "status": "图已备，尚未据此认定学生看过/理解。"
+          }
+        },
+        {
+          "day": 19,
+          "entry": {
+            "eventId": "D19-concept-01",
+            "name": "原函数与累积",
+            "png": "D:\\ChatGPT\\数二手册\\带学系统\\资料\\图解\\教学准备\\原函数与累积.png",
+            "svg": "D:\\ChatGPT\\数二手册\\带学系统\\资料\\图解\\教学准备\\原函数与累积.svg",
+            "purpose": "连接导数、原函数、变上限与定积分",
+            "explanation": "阴影表示从0积到当前x的有向累积；对A求导得到当前高度2x。另一个原函数A+C求导相同。",
+            "studentAction": "只在原题接手需要时使用图中相应对象、范围或关系；不因用了图另加坐标表、读点或定位验收。",
+            "release": "教学示意在对应解释处展示；若当前任务切为无提示检验，不附这张提示图；提交后再解释。",
+            "status": "图已备，尚未据此认定学生看过/理解。"
+          }
+        },
+        {
+          "source": "资料/教学备课母本/M1概念实做/积分-D19-变限积分与复合上下限.md",
+          "line": 35,
+          "alt": "上限决定累积到哪里：A(x) 的导数返回积分上端的函数值",
+          "inlineImage": true
+        }
+      ],
+      "pixelRead": true,
+      "viewEvidence": "本轮view_image实际查看；图审拼页07内第14张（不裁切源图，必要缩放可辨）",
+      "observedMathematicsLabelsLayout": "f(t)=2t，阴影0到当前上限、A=x²与A′=2x分图明确；已撤D4绑定，D5端值关系/D19上限解释才用。",
+      "useAndReleaseAssessment": "按uses逐项保留实际用途、事件与释放；一般示范在对应讲解处、独立任务隐藏提示，原题专用图提交后才展示。正文单独明确更严格时按其执行。",
+      "conclusion": "visual_math_labels_layout_ok_for_documented_use"
+    },
+    {
+      "id": 15,
+      "path": "资料/图解/教学准备/二重积分换序.png",
+      "sha256": "e420f7432e5ebffa279475baebac96d8e294a113308913d947828800bf8d7c2e",
+      "dimensions": [
+        1560,
+        741
+      ],
+      "uses": [
+        {
+          "day": 5,
+          "entry": {
+            "eventId": "D06-concept-01",
+            "name": "二重积分换序",
+            "png": "D:\\ChatGPT\\数二手册\\带学系统\\资料\\图解\\教学准备\\二重积分换序.png",
+            "svg": "D:\\ChatGPT\\数二手册\\带学系统\\资料\\图解\\教学准备\\二重积分换序.svg",
+            "purpose": "把不等式边界对应到两种切片",
+            "explanation": "两图阴影完全相同；左竖线只动y，右横线只动x。不能只交换dxdy而保留旧上下限。",
+            "studentAction": "只在原题接手需要时使用图中相应对象、范围或关系；不因用了图另加坐标表、读点或定位验收。",
+            "release": "教学示意在对应解释处展示；若当前任务切为无提示检验，不附这张提示图；提交后再解释。",
+            "status": "图已备，尚未据此认定学生看过/理解。"
+          }
+        },
+        {
+          "day": 8,
+          "entry": {
+            "eventId": "D08-concept-01",
+            "name": "二重积分换序",
+            "png": "D:\\ChatGPT\\数二手册\\带学系统\\资料\\图解\\教学准备\\二重积分换序.png",
+            "svg": "D:\\ChatGPT\\数二手册\\带学系统\\资料\\图解\\教学准备\\二重积分换序.svg",
+            "purpose": "把不等式边界对应到两种切片",
+            "explanation": "两图阴影完全相同；左竖线只动y，右横线只动x。不能只交换dxdy而保留旧上下限。",
+            "studentAction": "只在原题接手需要时使用图中相应对象、范围或关系；不因用了图另加坐标表、读点或定位验收。",
+            "release": "教学示意在对应解释处展示；若当前任务切为无提示检验，不附这张提示图；提交后再解释。",
+            "status": "图已备，尚未据此认定学生看过/理解。"
+          }
+        },
+        {
+          "day": 22,
+          "entry": {
+            "eventId": "D22-concept-02",
+            "name": "二重积分换序",
+            "png": "D:\\ChatGPT\\数二手册\\带学系统\\资料\\图解\\教学准备\\二重积分换序.png",
+            "svg": "D:\\ChatGPT\\数二手册\\带学系统\\资料\\图解\\教学准备\\二重积分换序.svg",
+            "purpose": "直接呈现本轮均匀三角薄片和原接手的积分区域",
+            "explanation": "左图为0≤x≤1、0≤y≤x；右图为同一区域的横向切片。本轮按正文只用左图的先y后x次序，求形心无需两种都算。",
+            "studentAction": "沿正文原接手求面积和两项一次面积矩，再给形心并核坐标范围；不新增点质量计算或换序验收。",
+            "release": "本事件第3轮随当前薄片区域解释展示；图不印本题面积、矩或形心核答。",
+            "status": "图已备，尚未据此认定学生看过/理解。"
+          }
+        },
+        {
+          "source": "资料/教学备课母本/M1概念实做/积分-D06-直角区域二重积分.md",
+          "line": 21,
+          "alt": "先看左图：固定 x 时，三角形内的 y 从0到 x；右图供下一段换序使用",
+          "inlineImage": true
+        },
+        {
+          "source": "资料/教学备课母本/M1概念实做/积分-D06-直角区域二重积分.md",
+          "line": 70,
+          "alt": "同一三角形的竖切片与横切片：换序保留区域，只改变切片方向",
+          "inlineImage": true
+        },
+        {
+          "source": "资料/教学备课母本/M1概念实做/微分应用-D22-物理量与质心.md",
+          "line": 144,
+          "alt": "本例薄片的区域与条带",
+          "inlineImage": true
+        }
+      ],
+      "pixelRead": true,
+      "viewEvidence": "本轮view_image实际查看；图审拼页08内第15张（不裁切源图，必要缩放可辨）",
+      "observedMathematicsLabelsLayout": "两侧同三角0≤y≤x≤1，左固定x竖条、右固定y横条，范围0≤y≤1/y≤x≤1准确。",
+      "useAndReleaseAssessment": "按uses逐项保留实际用途、事件与释放；一般示范在对应讲解处、独立任务隐藏提示，原题专用图提交后才展示。正文单独明确更严格时按其执行。",
+      "conclusion": "visual_math_labels_layout_ok_for_documented_use"
+    },
+    {
+      "id": 16,
+      "path": "资料/图解/应试任务/04-对称区域的左右配对.png",
+      "sha256": "03393c59cd561db5e0d7a0075b6e184d4b4d6d7fa7fe56f008fb09074dffa18b",
+      "dimensions": [
+        1350,
+        840
+      ],
+      "uses": [
+        {
+          "day": 6,
+          "entry": {
+            "eventId": "D06-concept-03",
+            "name": "对称区域的左右配对",
+            "png": "D:\\ChatGPT\\数二手册\\带学系统\\资料\\图解\\应试任务\\04-对称区域的左右配对.png",
+            "svg": null,
+            "purpose": "一般矩形示意中左右等面积配对，奇项抵消、偶项相加；应用原题还须核真实区域和被积函数，不提前给独立原题专属答案。",
+            "explanation": "一般矩形示意中左右等面积配对，奇项抵消、偶项相加；应用原题还须核真实区域和被积函数，不提前给独立原题专属答案。",
+            "studentAction": "在当前完整原问中使用相应关系；没有额外读点验收。",
+            "release": "相应解释处实际展示；独立尝试提交前不得出专属方法图。",
+            "status": "本轮主控实际查看图；尚非正式向学生展示或理解证据。"
+          }
+        },
+        {
+          "source": "资料/教学备课母本/概念与方法/奇偶性与对称积分接手.md",
+          "line": 54,
+          "alt": "一般对称矩形的左右配对",
+          "inlineImage": true
+        }
+      ],
+      "pixelRead": true,
+      "viewEvidence": "本轮view_image实际查看；图审拼页08内第16张（不裁切源图，必要缩放可辨）",
+      "observedMathematicsLabelsLayout": "一般矩形[-1,1]×[0,1]左右同高等面积块，(-x,y)/(x,y)只变x，注明不是原题域；奇/偶条件分别相消/相加。",
+      "useAndReleaseAssessment": "按uses逐项保留实际用途、事件与释放；一般示范在对应讲解处、独立任务隐藏提示，原题专用图提交后才展示。正文单独明确更严格时按其执行。",
+      "conclusion": "visual_math_labels_layout_ok_for_documented_use"
+    },
+    {
+      "id": 17,
+      "path": "资料/图解/教学准备/极坐标面积元.png",
+      "sha256": "2d33950f7476ed98d25914d2dde4abd5fd064a9f4d0ad258cc5ff2e98945dac6",
+      "dimensions": [
+        1560,
+        741
+      ],
+      "uses": [
+        {
+          "day": 6,
+          "entry": {
+            "eventId": "D07-concept-01",
+            "name": "极坐标面积元",
+            "png": "D:\\ChatGPT\\数二手册\\带学系统\\资料\\图解\\教学准备\\极坐标面积元.png",
+            "svg": "D:\\ChatGPT\\数二手册\\带学系统\\资料\\图解\\教学准备\\极坐标面积元.svg",
+            "purpose": "解释面积元r的来源而非只背公式",
+            "explanation": "扇形小块的径向宽是dr，沿圆弧宽约r dθ；图为有限宽示意，极限给精确面积元。",
+            "studentAction": "只在原题接手需要时使用图中相应对象、范围或关系；不因用了图另加坐标表、读点或定位验收。",
+            "release": "教学示意在对应解释处展示；若当前任务切为无提示检验，不附这张提示图；提交后再解释。",
+            "status": "图已备，尚未据此认定学生看过/理解。"
+          }
+        },
+        {
+          "source": "资料/教学备课母本/M1概念实做/积分-D07-圆域与极坐标.md",
+          "line": 21,
+          "alt": "极坐标的位置与面积小块：径向宽乘角向弧长产生因子 r",
+          "inlineImage": true
+        }
+      ],
+      "pixelRead": true,
+      "viewEvidence": "本轮view_image实际查看；图审拼页09内第17张（不裁切源图，必要缩放可辨）",
+      "observedMathematicsLabelsLayout": "左r距离/θ方向与x=r cosθ,y=r sinθ对应；右有限扇环说明角向弧长带r，近似和精确微分措辞分开。",
+      "useAndReleaseAssessment": "按uses逐项保留实际用途、事件与释放；一般示范在对应讲解处、独立任务隐藏提示，原题专用图提交后才展示。正文单独明确更严格时按其执行。",
+      "conclusion": "visual_math_labels_layout_ok_for_documented_use"
+    },
+    {
+      "id": 18,
+      "path": "资料/图解/审计补充/减投影与正交化.png",
+      "sha256": "43df5e23ffdbb9a7eeb0cbf472cc4e2177a11f6ba37afc028b671823b031317b",
+      "dimensions": [
+        671,
+        626
+      ],
+      "uses": [
+        {
+          "day": 8,
+          "entry": {
+            "eventId": "D08-concept-02",
+            "name": "减投影与正交化",
+            "png": "D:\\ChatGPT\\数二手册\\带学系统\\资料\\图解\\审计补充\\减投影与正交化.png",
+            "svg": "D:\\ChatGPT\\数二手册\\带学系统\\资料\\图解\\审计补充\\减投影与正交化.svg",
+            "purpose": "理解减去投影为何留下正交方向",
+            "explanation": "蓝向量减橙投影得到绿向量；投影在已有方向上，剩余与其垂直，单位化另做。",
+            "studentAction": "用坐标减法求剩余，再算内积和长度核正交规范化。",
+            "release": "教学示意在对应解释处展示；若当前任务切为无提示检验，不附这张提示图；提交后再解释。",
+            "status": "图已备，尚未据此认定学生看过/理解。"
+          }
+        }
+      ],
+      "pixelRead": true,
+      "viewEvidence": "本轮view_image实际查看；图审拼页09内第18张（不裁切源图，必要缩放可辨）",
+      "observedMathematicsLabelsLayout": "v=(2,2)、投影p=(2,0)、余量w=(0,2)，虚线配对和垂直关系正确；余量非零后单位化措辞准确。",
+      "useAndReleaseAssessment": "按uses逐项保留实际用途、事件与释放；一般示范在对应讲解处、独立任务隐藏提示，原题专用图提交后才展示。正文单独明确更严格时按其执行。",
+      "conclusion": "visual_math_labels_layout_ok_for_documented_use"
+    },
+    {
+      "id": 19,
+      "path": "资料/图解/教学准备/微分方程解族.png",
+      "sha256": "4591d22fe71a493c171476980433239220f0f696ad25215a0ff211faffd90b0c",
+      "dimensions": [
+        1560,
+        741
+      ],
+      "uses": [
+        {
+          "day": 9,
+          "entry": {
+            "eventId": "D09-concept-01",
+            "name": "微分方程解族",
+            "png": "D:\\ChatGPT\\数二手册\\带学系统\\资料\\图解\\教学准备\\微分方程解族.png",
+            "svg": "D:\\ChatGPT\\数二手册\\带学系统\\资料\\图解\\教学准备\\微分方程解族.svg",
+            "purpose": "解释解是函数与独立常数作用",
+            "explanation": "左图小箭头显示局部斜率，右图不同C都是同一方程的解。初值选曲线后仍须代回方程验证。",
+            "studentAction": "只在原题接手需要时使用图中相应对象、范围或关系；不因用了图另加坐标表、读点或定位验收。",
+            "release": "教学示意在对应解释处展示；若当前任务切为无提示检验，不附这张提示图；提交后再解释。",
+            "status": "图已备，尚未据此认定学生看过/理解。"
+          }
+        },
+        {
+          "day": 10,
+          "entry": {
+            "eventId": "D10-concept-01",
+            "name": "微分方程解族",
+            "png": "D:\\ChatGPT\\数二手册\\带学系统\\资料\\图解\\教学准备\\微分方程解族.png",
+            "svg": "D:\\ChatGPT\\数二手册\\带学系统\\资料\\图解\\教学准备\\微分方程解族.svg",
+            "purpose": "解释解是函数与独立常数作用",
+            "explanation": "左图小箭头显示局部斜率，右图不同C都是同一方程的解。初值选曲线后仍须代回方程验证。",
+            "studentAction": "只在原题接手需要时使用图中相应对象、范围或关系；不因用了图另加坐标表、读点或定位验收。",
+            "release": "教学示意在对应解释处展示；若当前任务切为无提示检验，不附这张提示图；提交后再解释。",
+            "status": "图已备，尚未据此认定学生看过/理解。"
+          }
+        },
+        {
+          "day": 10,
+          "entry": {
+            "eventId": "D11-concept-01",
+            "name": "微分方程解族",
+            "png": "D:\\ChatGPT\\数二手册\\带学系统\\资料\\图解\\教学准备\\微分方程解族.png",
+            "svg": "D:\\ChatGPT\\数二手册\\带学系统\\资料\\图解\\教学准备\\微分方程解族.svg",
+            "purpose": "解释解是函数与独立常数作用",
+            "explanation": "左图小箭头显示局部斜率，右图不同C都是同一方程的解。初值选曲线后仍须代回方程验证。",
+            "studentAction": "只在原题接手需要时使用图中相应对象、范围或关系；不因用了图另加坐标表、读点或定位验收。",
+            "release": "教学示意在对应解释处展示；若当前任务切为无提示检验，不附这张提示图；提交后再解释。",
+            "status": "图已备，尚未据此认定学生看过/理解。"
+          }
+        },
+        {
+          "source": "资料/教学备课母本/M1概念实做/微分应用-D09-一阶方程.md",
+          "line": 19,
+          "alt": "同一微分方程的斜率与解曲线",
+          "inlineImage": true
+        }
+      ],
+      "pixelRead": true,
+      "viewEvidence": "本轮view_image实际查看；图审拼页10内第19张（不裁切源图，必要缩放可辨）",
+      "observedMathematicsLabelsLayout": "y′=y方向场同高度同斜率，正/零/负层分别向上/水平/向下；Ce^x各常数与(0,1)选择曲线对应。",
+      "useAndReleaseAssessment": "按uses逐项保留实际用途、事件与释放；一般示范在对应讲解处、独立任务隐藏提示，原题专用图提交后才展示。正文单独明确更严格时按其执行。",
+      "conclusion": "visual_math_labels_layout_ok_for_documented_use"
+    },
+    {
+      "id": 20,
+      "path": "资料/图解/教学准备/二次型与坐标变化.png",
+      "sha256": "d744dcf8f7f7312e96cc0aa0174a958dda6514d7b3c1fb506cf4fbada6644836",
+      "dimensions": [
+        1560,
+        741
+      ],
+      "uses": [
+        {
+          "day": 9,
+          "entry": {
+            "eventId": "D09-concept-02",
+            "name": "二次型与坐标变化",
+            "png": "D:\\ChatGPT\\数二手册\\带学系统\\资料\\图解\\教学准备\\二次型与坐标变化.png",
+            "svg": "D:\\ChatGPT\\数二手册\\带学系统\\资料\\图解\\教学准备\\二次型与坐标变化.svg",
+            "purpose": "连接标准形、正定与几何等值线",
+            "explanation": "图用标准坐标u,v，原坐标须通过可逆替换联系；不是所有二次型都画成椭圆，相似与合同也不是同一操作。",
+            "studentAction": "只在原题接手需要时使用图中相应对象、范围或关系；不因用了图另加坐标表、读点或定位验收。",
+            "release": "教学示意在对应解释处展示；若当前任务切为无提示检验，不附这张提示图；提交后再解释。",
+            "status": "图已备，尚未据此认定学生看过/理解。"
+          }
+        },
+        {
+          "day": 10,
+          "entry": {
+            "eventId": "D10-concept-02",
+            "name": "二次型与坐标变化",
+            "png": "D:\\ChatGPT\\数二手册\\带学系统\\资料\\图解\\教学准备\\二次型与坐标变化.png",
+            "svg": "D:\\ChatGPT\\数二手册\\带学系统\\资料\\图解\\教学准备\\二次型与坐标变化.svg",
+            "purpose": "连接标准形、正定与几何等值线",
+            "explanation": "图用标准坐标u,v，原坐标须通过可逆替换联系；不是所有二次型都画成椭圆，相似与合同也不是同一操作。",
+            "studentAction": "只在原题接手需要时使用图中相应对象、范围或关系；不因用了图另加坐标表、读点或定位验收。",
+            "release": "教学示意在对应解释处展示；若当前任务切为无提示检验，不附这张提示图；提交后再解释。",
+            "status": "图已备，尚未据此认定学生看过/理解。"
+          }
+        }
+      ],
+      "pixelRead": true,
+      "viewEvidence": "本轮view_image实际查看；图审拼页10内第20张（不裁切源图，必要缩放可辨）",
+      "observedMathematicsLabelsLayout": "u²+v²=1圆和4u²+v²=1横半轴1/2椭圆，u²-v²=1双曲左右支及惯性保留措辞正确；不是原A配方图。",
+      "useAndReleaseAssessment": "按uses逐项保留实际用途、事件与释放；一般示范在对应讲解处、独立任务隐藏提示，原题专用图提交后才展示。正文单独明确更严格时按其执行。",
+      "conclusion": "visual_math_labels_layout_ok_for_documented_use"
+    },
+    {
+      "id": 21,
+      "path": "资料/图解/应试任务/01-全实轴上指数与振荡解.png",
+      "sha256": "deb3de160eb90640a3ee8bcaa53447d724f41354d5818a8317eff02d8bca71a9",
+      "dimensions": [
+        1500,
+        1200
+      ],
+      "uses": [
+        {
+          "day": 11,
+          "entry": {
+            "eventId": "D10-question-10",
+            "name": "全实轴上指数与振荡解",
+            "png": "D:\\ChatGPT\\数二手册\\带学系统\\资料\\图解\\应试任务\\01-全实轴上指数与振荡解.png",
+            "svg": null,
+            "purpose": "分别看正负两端；振荡指数积用余弦等于1的一串输入证明无界，橙点不是乘积的极大点。",
+            "explanation": "分别看正负两端；振荡指数积用余弦等于1的一串输入证明无界，橙点不是乘积的极大点。",
+            "studentAction": "在当前完整原问中使用相应关系；没有额外读点验收。",
+            "release": "相应解释处实际展示；独立尝试提交前不得出专属方法图。",
+            "status": "本轮主控实际查看图；尚非正式向学生展示或理解证据。"
+          }
+        }
+      ],
+      "pixelRead": true,
+      "viewEvidence": "本轮view_image实际查看；图审拼页11内第21张（不裁切源图，必要缩放可辨）",
+      "observedMathematicsLabelsLayout": "e^x向右/e^-x向左无界、cos在±1间，exp(x/4)cosx橙点取cos=1随x增大；全实轴比较标签准确。",
+      "useAndReleaseAssessment": "按uses逐项保留实际用途、事件与释放；一般示范在对应讲解处、独立任务隐藏提示，原题专用图提交后才展示。正文单独明确更严格时按其执行。",
+      "conclusion": "visual_math_labels_layout_ok_for_documented_use"
+    },
+    {
+      "id": 22,
+      "path": "资料/图解/教学准备/泰勒近似与抵消.png",
+      "sha256": "d67c6ec68179a8fd3dfd8027acdb7f72fd9b96612523bbc52df275cb1ae3f495",
+      "dimensions": [
+        1560,
+        741
+      ],
+      "uses": [
+        {
+          "day": 12,
+          "entry": {
+            "eventId": "D12-question-04",
+            "name": "泰勒近似与抵消",
+            "png": "D:\\ChatGPT\\数二手册\\带学系统\\资料\\图解\\教学准备\\泰勒近似与抵消.png",
+            "svg": "D:\\ChatGPT\\数二手册\\带学系统\\资料\\图解\\教学准备\\泰勒近似与抵消.svg",
+            "purpose": "仅在2016Q15提交后把已推导的抵消阶数与图形对应",
+            "explanation": "右图只是帮助识别阶数，真正极限必须用带余项展开证明；不能由曲线看起来重合代替等价关系。",
+            "studentAction": "沿该题已提交过程复盘，不新增读点任务；图形不替代带余项的展开证明。",
+            "release": "只在2016Q15完整原问实际提交后随讲评展示；概念D12-concept-02及原题独立提交前均不显示，不能提前给专属分子或四阶系数。",
+            "status": "图已备，尚未据此认定学生看过/理解。"
+          }
+        }
+      ],
+      "pixelRead": true,
+      "viewEvidence": "本轮view_image实际查看；图审拼页11内第22张（不裁切源图，必要缩放可辨）",
+      "observedMathematicsLabelsLayout": "左cosx与1-x²/2近0贴近正确；右cos2x+2xsinx-1与x⁴/3形状一致、系数确为1/3，但直接暴露2016Q15关键抵消结果，前置概念绑定时机冲突。 本轮发现后主控仅改配置/第12日稿，现已实际读回为2016Q15完整提交后使用；图像字节未改。",
+      "useAndReleaseAssessment": "按uses逐项保留实际用途、事件与释放；一般示范在对应讲解处、独立任务隐藏提示，原题专用图提交后才展示。正文单独明确更严格时按其执行。",
+      "conclusion": "visual_math_labels_layout_and_repaired_release_ok",
+      "usesAtDiscovery": [
+        {
+          "day": 12,
+          "entry": {
+            "eventId": "D12-concept-02",
+            "name": "泰勒近似与抵消",
+            "png": "D:\\ChatGPT\\数二手册\\带学系统\\资料\\图解\\教学准备\\泰勒近似与抵消.png",
+            "svg": "D:\\ChatGPT\\数二手册\\带学系统\\资料\\图解\\教学准备\\泰勒近似与抵消.svg",
+            "purpose": "把精度与原式抵消结构联系起来",
+            "explanation": "右图只是帮助识别阶数，真正极限必须用带余项展开证明；不能由曲线看起来重合代替等价关系。",
+            "studentAction": "只在原题接手需要时使用图中相应对象、范围或关系；不因用了图另加坐标表、读点或定位验收。",
+            "release": "教学示意在对应解释处展示；若当前任务切为无提示检验，不附这张提示图；提交后再解释。",
+            "status": "图已备，尚未据此认定学生看过/理解。"
+          }
+        }
+      ]
+    },
+    {
+      "id": 23,
+      "path": "资料/教学备课母本/M1概念实做/导数-D13-x平方区间示范.png",
+      "sha256": "9e6cf0b7d643a345eef73f9c784cfa06d41258ba6cef2a7f09142e995704edfa",
+      "dimensions": [
+        1620,
+        1260
+      ],
+      "uses": [
+        {
+          "day": 13,
+          "entry": {
+            "eventId": "D13-concept-04",
+            "name": "导数-D13-x平方区间示范",
+            "png": "D:\\ChatGPT\\数二手册\\带学系统\\资料\\教学备课母本\\M1概念实做\\导数-D13-x平方区间示范.png",
+            "svg": "D:\\ChatGPT\\数二手册\\带学系统\\资料\\教学备课母本\\M1概念实做\\导数-D13-x平方区间示范.svg",
+            "purpose": "当前x平方区间上的升降、点与值",
+            "explanation": "横轴输入、纵轴函数值；蓝线在[-1,0]下降、[0,2]上升，实心端点属于区间。第二轮复用同图比较原示范端点。",
+            "studentAction": "沿正文原接手继续；图只解释已讲示范，不增加坐标表、读点或另一例验收。",
+            "release": "随原x平方示范解释展示；不提供h=x³−3x接手题的图或核答。",
+            "status": "教师新图已实际查看及独算核验；尚未教学或认定学生理解。"
+          }
+        },
+        {
+          "source": "资料/教学备课母本/M1概念实做/导数-D13-单调极值最值.md",
+          "line": 17,
+          "alt": "本轮x平方示范的区间、升降和点坐标",
+          "inlineImage": true
+        }
+      ],
+      "pixelRead": true,
+      "viewEvidence": "本轮view_image实际查看；图审拼页12内第23张（不裁切源图，必要缩放可辨）",
+      "observedMathematicsLabelsLayout": "x²仅[-1,2]实端点(-1,1)/(2,4)，0点(0,0)，先降后升箭头明确，位置与函数值分别标。",
+      "useAndReleaseAssessment": "按uses逐项保留实际用途、事件与释放；一般示范在对应讲解处、独立任务隐藏提示，原题专用图提交后才展示。正文单独明确更严格时按其执行。",
+      "conclusion": "visual_math_labels_layout_ok_for_documented_use"
+    },
+    {
+      "id": 24,
+      "path": "资料/图解/审计补充/二元极限与路径.png",
+      "sha256": "da7e2e0e4d9ca436e775ea2fbd14d6620daaa65c24073c2ca6d76ceaa183e9f5",
+      "dimensions": [
+        1370,
+        636
+      ],
+      "uses": [
+        {
+          "day": 14,
+          "entry": {
+            "eventId": "D14-concept-01",
+            "name": "二元极限与路径",
+            "png": "D:\\ChatGPT\\数二手册\\带学系统\\资料\\图解\\审计补充\\二元极限与路径.png",
+            "svg": "D:\\ChatGPT\\数二手册\\带学系统\\资料\\图解\\审计补充\\二元极限与路径.svg",
+            "purpose": "区分路径与联合极限",
+            "explanation": "两条路径都到同一原点，右图函数值分别趋零和二分之一；若所查路径的极限相同，仍不能仅此证明联合极限存在。",
+            "studentAction": "对照图核刚才已提交的两路径与函数值关系；不重复加读点验收，不由图授自主推导通过。",
+            "release": "本包第一轮路径接手提交后展示；图中已印出结果，提交前不给。独立任务不附提示图。",
+            "status": "图已备，尚未据此认定学生看过/理解。"
+          }
+        },
+        {
+          "source": "资料/教学备课母本/概念与方法/二元极限与连续的具体入口.md",
+          "line": 53,
+          "alt": "二元极限的两条输入路径和对应函数值",
+          "inlineImage": true
+        }
+      ],
+      "pixelRead": true,
+      "viewEvidence": "本轮view_image实际查看；图审拼页12内第24张（不裁切源图，必要缩放可辨）",
+      "observedMathematicsLabelsLayout": "左路径y=0与y=x都去原点，原点空心；右0与1/2两路径值、参数0空心，未画成原点两个函数值。",
+      "useAndReleaseAssessment": "按uses逐项保留实际用途、事件与释放；一般示范在对应讲解处、独立任务隐藏提示，原题专用图提交后才展示。正文单独明确更严格时按其执行。",
+      "conclusion": "visual_math_labels_layout_ok_for_documented_use"
+    },
+    {
+      "id": 25,
+      "path": "资料/图解/教学准备/复合函数依赖.png",
+      "sha256": "d33e6eb9c6117e602041c88a5b1c131217f7862d8c2538dfb6493da43433f855",
+      "dimensions": [
+        1560,
+        741
+      ],
+      "uses": [
+        {
+          "day": 15,
+          "entry": {
+            "eventId": "D15-concept-01",
+            "name": "复合函数依赖",
+            "png": "D:\\ChatGPT\\数二手册\\带学系统\\资料\\图解\\教学准备\\复合函数依赖.png",
+            "svg": "D:\\ChatGPT\\数二手册\\带学系统\\资料\\图解\\教学准备\\复合函数依赖.svg",
+            "purpose": "避免复合偏导漏路径与提前代点",
+            "explanation": "箭头表示依赖，不表示相等。x到z有经u和经v两条路径；二阶求导还要对路径系数求导。",
+            "studentAction": "只在原题接手需要时使用图中相应对象、范围或关系；不因用了图另加坐标表、读点或定位验收。",
+            "release": "教学示意在对应解释处展示；若当前任务切为无提示检验，不附这张提示图；提交后再解释。",
+            "status": "图已备，尚未据此认定学生看过/理解。"
+          }
+        },
+        {
+          "source": "资料/教学备课母本/M1概念实做/微分应用-D15-复合与隐函数.md",
+          "line": 19,
+          "alt": "两个输入变量到外层函数的依赖关系",
+          "inlineImage": true
+        }
+      ],
+      "pixelRead": true,
+      "viewEvidence": "本轮view_image实际查看；图审拼页13内第25张（不裁切源图，必要缩放可辨）",
+      "observedMathematicsLabelsLayout": "x,y到u,v再到z全部路径箭头清楚，z_x=f_u u_x+f_v v_x且固定y；图示依赖非相等，实际D15调用。",
+      "useAndReleaseAssessment": "按uses逐项保留实际用途、事件与释放；一般示范在对应讲解处、独立任务隐藏提示，原题专用图提交后才展示。正文单独明确更严格时按其执行。",
+      "conclusion": "visual_math_labels_layout_ok_for_documented_use"
+    },
+    {
+      "id": 26,
+      "path": "资料/图解/教学准备/多元极值与鞍点.png",
+      "sha256": "cb8f421ec092868accbf86a23d52d4f6d9ee4471978af00643e90cb57dd49754",
+      "dimensions": [
+        1560,
+        741
+      ],
+      "uses": [
+        {
+          "day": 16,
+          "entry": {
+            "eventId": "D16-concept-01",
+            "name": "多元极值与鞍点",
+            "png": "D:\\ChatGPT\\数二手册\\带学系统\\资料\\图解\\教学准备\\多元极值与鞍点.png",
+            "svg": "D:\\ChatGPT\\数二手册\\带学系统\\资料\\图解\\教学准备\\多元极值与鞍点.svg",
+            "purpose": "让同为驻点但不同局部行为可见",
+            "explanation": "左图各方向向外都升高；右图沿x轴升高、沿y轴下降。图帮助理解，判别要由条件和导数证明。",
+            "studentAction": "只在原题接手需要时使用图中相应对象、范围或关系；不因用了图另加坐标表、读点或定位验收。",
+            "release": "教学示意在对应解释处展示；若当前任务切为无提示检验，不附这张提示图；提交后再解释。",
+            "status": "图已备，尚未据此认定学生看过/理解。"
+          }
+        },
+        {
+          "source": "资料/教学备课母本/M1概念实做/微分应用-D16-极值与约束.md",
+          "line": 15,
+          "alt": "局部极小与鞍点的实际对照",
+          "inlineImage": true
+        }
+      ],
+      "pixelRead": true,
+      "viewEvidence": "本轮view_image实际查看；图审拼页13内第26张（不裁切源图，必要缩放可辨）",
+      "observedMathematicsLabelsLayout": "x²+y²碗形原点最低、x²-y²鞍形一高一低，坐标轴/原点和标题一致；零梯度只候选不误当充分。",
+      "useAndReleaseAssessment": "按uses逐项保留实际用途、事件与释放；一般示范在对应讲解处、独立任务隐藏提示，原题专用图提交后才展示。正文单独明确更严格时按其执行。",
+      "conclusion": "visual_math_labels_layout_ok_for_documented_use"
+    },
+    {
+      "id": 27,
+      "path": "资料/图解/教学准备/极值与拐点.png",
+      "sha256": "79b2a00eb7f068d09f328e4f73fc90115db5935f2f0885ce051d142d3e628688",
+      "dimensions": [
+        1560,
+        741
+      ],
+      "uses": [
+        {
+          "day": 17,
+          "entry": {
+            "eventId": "D17-concept-01",
+            "name": "极值与拐点",
+            "png": "D:\\ChatGPT\\数二手册\\带学系统\\资料\\图解\\教学准备\\极值与拐点.png",
+            "svg": "D:\\ChatGPT\\数二手册\\带学系统\\资料\\图解\\教学准备\\极值与拐点.svg",
+            "purpose": "防止把导数等于零统一当成极值或拐点",
+            "explanation": "两图原点一二阶导都为0，但判断不同；需要分别核f′与f″在两侧的符号，不能只看候选方程。",
+            "studentAction": "只在原题接手需要时使用图中相应对象、范围或关系；不因用了图另加坐标表、读点或定位验收。",
+            "release": "教学示意在对应解释处展示；若当前任务切为无提示检验，不附这张提示图；提交后再解释。",
+            "status": "图已备，尚未据此认定学生看过/理解。"
+          }
+        },
+        {
+          "source": "资料/教学备课母本/M1概念实做/图形-D17-凹凸渐近线与曲率.md",
+          "line": 15,
+          "alt": "同一零点处，一阶导变号与二阶导变号分别回答极值和拐点",
+          "inlineImage": true
+        }
+      ],
+      "pixelRead": true,
+      "viewEvidence": "本轮view_image实际查看；图审拼页14内第27张（不裁切源图，必要缩放可辨）",
+      "observedMathematicsLabelsLayout": "x³原点升降不变/二阶变号，x⁴原点极小/二阶不变，红原点和图例准确。",
+      "useAndReleaseAssessment": "按uses逐项保留实际用途、事件与释放；一般示范在对应讲解处、独立任务隐藏提示，原题专用图提交后才展示。正文单独明确更严格时按其执行。",
+      "conclusion": "visual_math_labels_layout_ok_for_documented_use"
+    },
+    {
+      "id": 28,
+      "path": "资料/教学备课母本/M1概念实做/图形-D17-x加倒数渐近线.png",
+      "sha256": "14eb3ec0e541a29b1c3e85eb973f16590f2bd1800bafe7d05f867f7f74adbd0d",
+      "dimensions": [
+        1620,
+        1260
+      ],
+      "uses": [
+        {
+          "day": 17,
+          "entry": {
+            "eventId": "D17-concept-02",
+            "name": "图形-D17-x加倒数渐近线",
+            "png": "D:\\ChatGPT\\数二手册\\带学系统\\资料\\教学备课母本\\M1概念实做\\图形-D17-x加倒数渐近线.png",
+            "svg": "D:\\ChatGPT\\数二手册\\带学系统\\资料\\教学备课母本\\M1概念实做\\图形-D17-x加倒数渐近线.svg",
+            "purpose": "当前x加倒数示范的竖直与斜渐近线",
+            "explanation": "蓝线为x+1/x，紫线x=0、橙线y=x；0两侧分别无界，两个远端差1/x趋零，结论依原极限证明。",
+            "studentAction": "沿正文原接手继续；图只解释已讲示范，不增加坐标表、读点或另一例验收。",
+            "release": "在原示范全部极限解释后展示；不提供g=2x+3+1/(x−1)接手题的图或核答。",
+            "status": "教师新图已实际查看及独算核验；尚未教学或认定学生理解。"
+          }
+        },
+        {
+          "source": "资料/教学备课母本/M1概念实做/图形-D17-凹凸渐近线与曲率.md",
+          "line": 51,
+          "alt": "当前示范x加倒数的两条渐近线",
+          "inlineImage": true
+        }
+      ],
+      "pixelRead": true,
+      "viewEvidence": "本轮view_image实际查看；图审拼页14内第28张（不裁切源图，必要缩放可辨）",
+      "observedMathematicsLabelsLayout": "x+1/x双支与x=0竖虚线、y=x斜虚线，两侧趋±∞标对；远端差1/x→0文字正确，标签无挡断点。",
+      "useAndReleaseAssessment": "按uses逐项保留实际用途、事件与释放；一般示范在对应讲解处、独立任务隐藏提示，原题专用图提交后才展示。正文单独明确更严格时按其执行。",
+      "conclusion": "visual_math_labels_layout_ok_for_documented_use"
+    },
+    {
+      "id": 29,
+      "path": "资料/图解/教学准备/曲率圆与半径.png",
+      "sha256": "9150edb9bb1462e6102c6987a545d98e38898954cc8d8d205064ba585741dee2",
+      "dimensions": [
+        1007,
+        945
+      ],
+      "uses": [
+        {
+          "day": 17,
+          "entry": {
+            "eventId": "D17-concept-03",
+            "name": "曲率圆与半径",
+            "png": "D:\\ChatGPT\\数二手册\\带学系统\\资料\\图解\\教学准备\\曲率圆与半径.png",
+            "svg": "D:\\ChatGPT\\数二手册\\带学系统\\资料\\图解\\教学准备\\曲率圆与半径.svg",
+            "purpose": "把曲率、半径、法线与圆心实际对应",
+            "explanation": "橙色y=x²与蓝色圆只在0附近贴近；半径连接切点与圆心，R不是纵坐标总称。",
+            "studentAction": "只在原题接手需要时使用图中相应对象、范围或关系；不因用了图另加坐标表、读点或定位验收。",
+            "release": "教学示意在对应解释处展示；若当前任务切为无提示检验，不附这张提示图；提交后再解释。",
+            "status": "图已备，尚未据此认定学生看过/理解。"
+          }
+        },
+        {
+          "source": "资料/教学备课母本/M1概念实做/图形-D17-凹凸渐近线与曲率.md",
+          "line": 82,
+          "alt": "抛物线在原点的曲率圆：切点、圆心和半径是不同对象",
+          "inlineImage": true
+        }
+      ],
+      "pixelRead": true,
+      "viewEvidence": "本轮view_image实际查看；图审拼页15内第29张（不裁切源图，必要缩放可辨）",
+      "observedMathematicsLabelsLayout": "y=x²原点切点、圆心(0,1/2)、半径1/2、法线x=0均分明；圆局部贴曲线非整抛物线，κ=2与倒数一致。",
+      "useAndReleaseAssessment": "按uses逐项保留实际用途、事件与释放；一般示范在对应讲解处、独立任务隐藏提示，原题专用图提交后才展示。正文单独明确更严格时按其执行。",
+      "conclusion": "visual_math_labels_layout_ok_for_documented_use"
+    },
+    {
+      "id": 30,
+      "path": "资料/图解/教学准备/中值定理的桥.png",
+      "sha256": "5d3017cc5698a892a76af77425da854c5fa66c4dcc3338e4c4dc0608e930eb1a",
+      "dimensions": [
+        1560,
+        741
+      ],
+      "uses": [
+        {
+          "day": 18,
+          "entry": {
+            "eventId": "D18-concept-01",
+            "name": "中值定理的桥",
+            "png": "D:\\ChatGPT\\数二手册\\带学系统\\资料\\图解\\教学准备\\中值定理的桥.png",
+            "svg": "D:\\ChatGPT\\数二手册\\带学系统\\资料\\图解\\教学准备\\中值定理的桥.svg",
+            "purpose": "让端值信息怎样给内部导数可见",
+            "explanation": "先核闭区间连续、开区间可导，罗尔还需端值相同。图不能替代这些前提，也不保证只有一个中值点。",
+            "studentAction": "只在原题接手需要时使用图中相应对象、范围或关系；不因用了图另加坐标表、读点或定位验收。",
+            "release": "教学示意在对应解释处展示；若当前任务切为无提示检验，不附这张提示图；提交后再解释。",
+            "status": "图已备，尚未据此认定学生看过/理解。"
+          }
+        },
+        {
+          "source": "资料/教学备课母本/M1概念实做/微分应用-D18-中值与构造.md",
+          "line": 19,
+          "alt": "端点函数值与内部导数的联系",
+          "inlineImage": true
+        }
+      ],
+      "pixelRead": true,
+      "viewEvidence": "本轮view_image实际查看；图审拼页15内第30张（不裁切源图，必要缩放可辨）",
+      "observedMathematicsLabelsLayout": "x²[0,2]两端割线与x=1切线平行，(x-1)²两端同值1/中间斜率0；图与拉格朗日/罗尔所述一致。",
+      "useAndReleaseAssessment": "按uses逐项保留实际用途、事件与释放；一般示范在对应讲解处、独立任务隐藏提示，原题专用图提交后才展示。正文单独明确更严格时按其执行。",
+      "conclusion": "visual_math_labels_layout_ok_for_documented_use"
+    },
+    {
+      "id": 31,
+      "path": "资料/图解/教学准备/反常积分的两个端点.png",
+      "sha256": "958e63e85c44f232d8542a59b2438d2048af193cff1bb67676a72157ccadf245",
+      "dimensions": [
+        1560,
+        741
+      ],
+      "uses": [
+        {
+          "day": 20,
+          "entry": {
+            "eventId": "D20-concept-02",
+            "name": "反常积分的两个端点",
+            "png": "D:\\ChatGPT\\数二手册\\带学系统\\资料\\图解\\教学准备\\反常积分的两个端点.png",
+            "svg": "D:\\ChatGPT\\数二手册\\带学系统\\资料\\图解\\教学准备\\反常积分的两个端点.svg",
+            "purpose": "避免把函数有界或趋零与积分收敛混同",
+            "explanation": "左端以ε→0+截断，右端以R→∞截断；结论由截断积分计算支持，图不单独证明收敛。",
+            "studentAction": "只在原题接手需要时使用图中相应对象、范围或关系；不因用了图另加坐标表、读点或定位验收。",
+            "release": "教学示意在对应解释处展示；若当前任务切为无提示检验，不附这张提示图；提交后再解释。",
+            "status": "图已备，尚未据此认定学生看过/理解。"
+          }
+        },
+        {
+          "source": "资料/教学备课母本/M1概念实做/积分-D20-反常积分与比较.md",
+          "line": 43,
+          "alt": "无穷尾部与零点附近的幂函数：是否无界或是否趋零，都不足以单独判断收敛",
+          "inlineImage": true
+        }
+      ],
+      "pixelRead": true,
+      "viewEvidence": "本轮view_image实际查看；图审拼页16内第31张（不裁切源图，必要缩放可辨）",
+      "observedMathematicsLabelsLayout": "近0比较x^-1/2与x^-1，远端x^-2与x^-1，曲线/敛散标签对应；函数趋零不单独决定收敛。",
+      "useAndReleaseAssessment": "按uses逐项保留实际用途、事件与释放；一般示范在对应讲解处、独立任务隐藏提示，原题专用图提交后才展示。正文单独明确更严格时按其执行。",
+      "conclusion": "visual_math_labels_layout_ok_for_documented_use"
+    },
+    {
+      "id": 32,
+      "path": "资料/图解/教学准备/面积与旋转微元.png",
+      "sha256": "6d5dfdc7ceec93e0b710bc844f4b6c108184222d214f616e13e79173d0a910a8",
+      "dimensions": [
+        1560,
+        741
+      ],
+      "uses": [
+        {
+          "day": 21,
+          "entry": {
+            "eventId": "D21-concept-01",
+            "name": "面积与旋转微元",
+            "png": "D:\\ChatGPT\\数二手册\\带学系统\\资料\\图解\\教学准备\\面积与旋转微元.png",
+            "svg": "D:\\ChatGPT\\数二手册\\带学系统\\资料\\图解\\教学准备\\面积与旋转微元.svg",
+            "purpose": "区分半径、面积、体积和弧长因子",
+            "explanation": "左图竖条旋转成圆环，半径是到旋转轴距离；右图直小段示意微弧长的极限，有限曲线弧不能直接用端点勾股代替。",
+            "studentAction": "只在原题接手需要时使用图中相应对象、范围或关系；不因用了图另加坐标表、读点或定位验收。",
+            "release": "教学示意在对应解释处展示；若当前任务切为无提示检验，不附这张提示图；提交后再解释。",
+            "status": "图已备，尚未据此认定学生看过/理解。"
+          }
+        },
+        {
+          "source": "资料/教学备课母本/M1概念实做/积分-D21-几何微元.md",
+          "line": 32,
+          "alt": "通用微元示意：左侧外圆减内圆，右侧切向小三角形用于弧长",
+          "inlineImage": true
+        }
+      ],
+      "pixelRead": true,
+      "viewEvidence": "本轮view_image实际查看；图审拼页16内第32张（不裁切源图，必要缩放可辨）",
+      "observedMathematicsLabelsLayout": "左外R/内r非负曲线和竖切片对应π(R²-r²)dx；右dx/dy切向三角形/斜ds，标题明确微分层面关系。",
+      "useAndReleaseAssessment": "按uses逐项保留实际用途、事件与释放；一般示范在对应讲解处、独立任务隐藏提示，原题专用图提交后才展示。正文单独明确更严格时按其执行。",
+      "conclusion": "visual_math_labels_layout_ok_for_documented_use"
+    },
+    {
+      "id": 33,
+      "path": "资料/教学备课母本/M1概念实做/微分应用-D22-水压窄条.png",
+      "sha256": "1756ece44d215063a487cfd54b7062adf3de5c7799ddd80b3d205ebdcea63ae5",
+      "dimensions": [
+        980,
+        700
+      ],
+      "uses": [
+        {
+          "day": 22,
+          "entry": {
+            "name": "水压窄条与竖直深度",
+            "eventId": "D22-concept-01",
+            "png": "D:\\ChatGPT\\数二手册\\带学系统\\资料\\教学备课母本\\M1概念实做\\微分应用-D22-水压窄条.png",
+            "purpose": "压强乘当前窄条面积，再累加为压力",
+            "explanation": "深度从水面竖直量；条宽与条厚共同给面积，同一平板各条受力同向。",
+            "release": "对应自编前置教学中展示，无保护杆模型。"
+          }
+        },
+        {
+          "source": "资料/教学备课母本/M1概念实做/微分应用-D22-物理量与质心.md",
+          "line": 36,
+          "alt": "矩形板的深度与水平窄条",
+          "inlineImage": true
+        }
+      ],
+      "pixelRead": true,
+      "viewEvidence": "本轮view_image实际查看；图审拼页17内第33张（不裁切源图，必要缩放可辨）",
+      "observedMathematicsLabelsLayout": "自由面h=0，上齐水面矩形板宽b高H；到窄条竖深h、条厚dh和dA=b dh可辨，不把斜距当深度。",
+      "useAndReleaseAssessment": "按uses逐项保留实际用途、事件与释放；一般示范在对应讲解处、独立任务隐藏提示，原题专用图提交后才展示。正文单独明确更严格时按其执行。",
+      "conclusion": "visual_math_labels_layout_ok_for_documented_use"
+    },
+    {
+      "id": 34,
+      "path": "资料/教学备课母本/M1概念实做/微分应用-2025Q06-引力方向.png",
+      "sha256": "f12b8ba3c442bce1ddf025d3e24980f8eea1136d8bb4fcf85bb0a3befa175019",
+      "dimensions": [
+        1445,
+        884
+      ],
+      "uses": [
+        {
+          "day": 22,
+          "entry": {
+            "name": "公开质点引力方向与位移",
+            "eventId": "D22-question-04",
+            "png": "D:\\ChatGPT\\数二手册\\带学系统\\资料\\教学备课母本\\M1概念实做\\微分应用-2025Q06-引力方向.png",
+            "purpose": "分清引力斜向、水平分量与克服引力的外力",
+            "explanation": "Q=(0,1)、P=(x,0)；引力从P指向Q，水平引力向左，外力及位移向右；依本轮真实提示史记录。",
+            "release": "本题片段接手提交后解释图；独立尝试前不发。"
+          }
+        },
+        {
+          "source": "资料/教学备课母本/M1概念实做/微分应用-D22-物理量与质心.md",
+          "line": 78,
+          "alt": "按公开2025Q06条件绘制的方向图，提交后展示",
+          "inlineImage": true
+        }
+      ],
+      "pixelRead": true,
+      "viewEvidence": "本轮view_image实际查看；图审拼页17内第34张（不裁切源图，必要缩放可辨）",
+      "observedMathematicsLabelsLayout": "Q=(0,1)、P=(x,0)、位移正x，蓝引力指Q、红水平向左/绿克服外力向右，r=√(1+x²)和单位质点条件正确。",
+      "useAndReleaseAssessment": "按uses逐项保留实际用途、事件与释放；一般示范在对应讲解处、独立任务隐藏提示，原题专用图提交后才展示。正文单独明确更严格时按其执行。",
+      "conclusion": "visual_math_labels_layout_ok_for_documented_use"
+    },
+    {
+      "id": 35,
+      "path": "资料/图解/首课备课/04-函数输入与输出范围.png",
+      "sha256": "436a52674ee8483d61e55aba48f7cc4c0f9469ebd5104d7dc856de54e5266fb0",
+      "dimensions": [
+        1513,
+        885
+      ],
+      "uses": [
+        {
+          "source": "资料/教学备课母本/M1概念实做/函数-D01-输入范围复合与分段.md",
+          "line": 23,
+          "alt": "输入范围与输出范围",
+          "inlineImage": true
+        }
+      ],
+      "pixelRead": true,
+      "viewEvidence": "本轮view_image实际查看；图审拼页18内第35张（不裁切源图，必要缩放可辨）",
+      "observedMathematicsLabelsLayout": "√(x-1)起(1,0)实点，(2,1)/(5,2)准确；输入从1向右、输出非负继续增大，坐标用途清楚。",
+      "useAndReleaseAssessment": "按uses逐项保留实际用途、事件与释放；一般示范在对应讲解处、独立任务隐藏提示，原题专用图提交后才展示。正文单独明确更严格时按其执行。",
+      "conclusion": "visual_math_labels_layout_ok_for_documented_use"
+    },
+    {
+      "id": 36,
+      "path": "资料/图解/首课备课/07-复合运算顺序.png",
+      "sha256": "f6f44fd821298e5079bf1a6918d9515037eb474e9bc3156818b4909a1ad6293e",
+      "dimensions": [
+        1584,
+        384
+      ],
+      "uses": [
+        {
+          "source": "资料/教学备课母本/M1概念实做/函数-D01-输入范围复合与分段.md",
+          "line": 74,
+          "alt": "右段分子的复合运算顺序",
+          "inlineImage": true
+        }
+      ],
+      "pixelRead": true,
+      "viewEvidence": "本轮view_image实际查看；图审拼页18内第36张（不裁切源图，必要缩放可辨）",
+      "observedMathematicsLabelsLayout": "x→√x→cos√x→1-cos√x箭头顺序/各操作标签准确，原题x>0说明保留；不展示提前极限答案。",
+      "useAndReleaseAssessment": "按uses逐项保留实际用途、事件与释放；一般示范在对应讲解处、独立任务隐藏提示，原题专用图提交后才展示。正文单独明确更严格时按其执行。",
+      "conclusion": "visual_math_labels_layout_ok_for_documented_use"
+    },
+    {
+      "id": 37,
+      "path": "资料/图解/矩阵入门-两项数字配对.png",
+      "sha256": "6768d5d3d16a8c8726219f6a0c92f0159e39913dd05dfcfcec9d72464cdd428b",
+      "dimensions": [
+        1320,
+        1305
+      ],
+      "uses": [
+        {
+          "source": "资料/教学备课母本/首课与前五天/2023Q22P01-矩阵入门完整试课讲解.md",
+          "line": 43,
+          "alt": "对应位置相乘",
+          "inlineImage": true
+        }
+      ],
+      "pixelRead": true,
+      "viewEvidence": "本轮view_image实际查看；图审拼页19内第37张（不裁切源图，必要缩放可辨）",
+      "observedMathematicsLabelsLayout": "原矩阵横行(2,3)/右竖列(4,5)逐对箭头两面板，8和15最后相加23；布局保留，属原稿显式链接非当前默认窄屏替代。",
+      "useAndReleaseAssessment": "按uses逐项保留实际用途、事件与释放；一般示范在对应讲解处、独立任务隐藏提示，原题专用图提交后才展示。正文单独明确更严格时按其执行。",
+      "conclusion": "visual_math_labels_layout_ok_for_documented_use"
+    },
+    {
+      "id": 38,
+      "path": "资料/图解/矩阵-每行计算与结果位置.png",
+      "sha256": "a13c5c1b7838ffaefbc8b5cf0998d3bf997c0ecfa765f90f25f6b6870e1197c6",
+      "dimensions": [
+        1700,
+        1411
+      ],
+      "uses": [
+        {
+          "source": "资料/教学备课母本/首课与前五天/2023Q22P01-矩阵入门完整试课讲解.md",
+          "line": 61,
+          "alt": "行列计算与结果位置",
+          "inlineImage": true
+        }
+      ],
+      "pixelRead": true,
+      "viewEvidence": "本轮view_image实际查看；图审拼页19内第38张（不裁切源图，必要缩放可辨）",
+      "observedMathematicsLabelsLayout": "整乘积和两次行列配对、23/-1填对应格指向明确，同行同列布局保持；图中文字可辨，默认仍取窄屏sequence。",
+      "useAndReleaseAssessment": "按uses逐项保留实际用途、事件与释放；一般示范在对应讲解处、独立任务隐藏提示，原题专用图提交后才展示。正文单独明确更严格时按其执行。",
+      "conclusion": "visual_math_labels_layout_ok_for_documented_use"
+    },
+    {
+      "id": 39,
+      "path": "资料/教学备课母本/M1概念实做/线代-D01-特殊矩阵位置.png",
+      "sha256": "0c4eb8c2c3696f81c773b8d3c6806e69c0eb641beb8edd1f637ee2c07c9672ee",
+      "dimensions": [
+        2288,
+        738
+      ],
+      "uses": [
+        {
+          "source": "资料/教学备课母本/M1概念实做/线代-D01-特殊矩阵.md",
+          "line": 26,
+          "alt": "特殊矩阵的位置：主对角线、上三角的零位置、成对的对称位置",
+          "inlineImage": true
+        }
+      ],
+      "pixelRead": true,
+      "viewEvidence": "本轮view_image实际查看；图审拼页20内第39张（不裁切源图，必要缩放可辨）",
+      "observedMathematicsLabelsLayout": "对角蓝(1,1)/(2,2)、上三角红(2,1)=0、对称黄(1,2)/(2,1)互换且同3，原2×2格局未改变。",
+      "useAndReleaseAssessment": "按uses逐项保留实际用途、事件与释放；一般示范在对应讲解处、独立任务隐藏提示，原题专用图提交后才展示。正文单独明确更严格时按其执行。",
+      "conclusion": "visual_math_labels_layout_ok_for_documented_use"
+    },
+    {
+      "id": 40,
+      "path": "资料/图解/原题配套/2016Q18-区域与对称配对.png",
+      "sha256": "2c708fc37cd09c58052d64bc88f87ed057b13619fbdaad9bdcd55a9b4b05a474",
+      "dimensions": [
+        1428,
+        1037
+      ],
+      "uses": [
+        {
+          "source": "资料/教学备课母本/概念与方法/奇偶性与对称积分接手.md",
+          "line": 116,
+          "alt": "提交后实际区域图：三条边界、水平切片与关于y轴的配对",
+          "inlineImage": true
+        }
+      ],
+      "pixelRead": true,
+      "viewEvidence": "本轮view_image实际查看；图审拼页20内第40张（不裁切源图，必要缩放可辨）",
+      "observedMathematicsLabelsLayout": "2016Q18三角顶边y=1、两边y=±x及三顶点准确，水平截线从(-y,y)到(y,y)，配对(-x,y)/(x,y)只变x；标题明确提交后讲评。",
+      "useAndReleaseAssessment": "按uses逐项保留实际用途、事件与释放；一般示范在对应讲解处、独立任务隐藏提示，原题专用图提交后才展示。正文单独明确更严格时按其执行。",
+      "conclusion": "visual_math_labels_layout_ok_for_documented_use"
+    },
+    {
+      "id": 41,
+      "path": "资料/图解/教学准备/M1-D08-换序分段.png",
+      "sha256": "8041f7d5201b686403ceabe46d1c68bf276843cbdc05705e4de660199a309cdd",
+      "dimensions": [
+        1911,
+        830
+      ],
+      "uses": [
+        {
+          "source": "资料/教学备课母本/M1概念实做/积分-D08-换序分段与必要平移.md",
+          "line": 13,
+          "alt": "当前三角区域的两种切片：x等于1处分段，y等于二分之一时左右交点横坐标为二分之一与二分之三",
+          "inlineImage": true
+        }
+      ],
+      "pixelRead": true,
+      "viewEvidence": "本轮view_image实际查看；图审拼页21内第41张（不裁切源图，必要缩放可辨）",
+      "observedMathematicsLabelsLayout": "同一三角(0,0)/(1,1)/(2,0)，竖切在x=1分上边界，横y=1/2交(1/2,1/2)/(3/2,1/2)正确；两套范围准确。",
+      "useAndReleaseAssessment": "按uses逐项保留实际用途、事件与释放；一般示范在对应讲解处、独立任务隐藏提示，原题专用图提交后才展示。正文单独明确更严格时按其执行。",
+      "conclusion": "visual_math_labels_layout_ok_for_documented_use"
+    },
+    {
+      "id": 42,
+      "path": "资料/教学备课母本/M1概念实做/微分应用-D11-切法线截距.png",
+      "sha256": "93d0c5b19764c2e1444d1f116bd0d11d8a50b8fe52b894015d5439bbd6793925",
+      "dimensions": [
+        1440,
+        960
+      ],
+      "uses": [
+        {
+          "source": "资料/教学备课母本/M1概念实做/微分应用-D11-降阶与建模.md",
+          "line": 93,
+          "alt": "切点、切线纵截距与法线横截距",
+          "inlineImage": true
+        }
+      ],
+      "pixelRead": true,
+      "viewEvidence": "本轮view_image实际查看；图审拼页21内第42张（不裁切源图，必要缩放可辨）",
+      "observedMathematicsLabelsLayout": "平方曲线P(1,1)、切线Y=2X-1纵截距(0,-1)，法线Y=-X/2+3/2横截距(3,0)，两轴/切点/带符号截距分开。",
+      "useAndReleaseAssessment": "按uses逐项保留实际用途、事件与释放；一般示范在对应讲解处、独立任务隐藏提示，原题专用图提交后才展示。正文单独明确更严格时按其执行。",
+      "conclusion": "visual_math_labels_layout_ok_for_documented_use"
+    },
+    {
+      "id": 43,
+      "path": "资料/教学备课母本/M1概念实做/D13-连续间断示范.png",
+      "sha256": "a4de0ffd8efad820478dbbc5323155d6faccfc1dcd177394ced0a3b0508dd41c",
+      "dimensions": [
+        2384,
+        720
+      ],
+      "uses": [
+        {
+          "source": "资料/教学备课母本/M1概念实做/一元-D13-连续间断与根.md",
+          "line": 30,
+          "alt": "可去、跳跃与无穷间断的自编示意",
+          "inlineImage": true
+        }
+      ],
+      "pixelRead": true,
+      "viewEvidence": "本轮view_image实际查看；图审拼页22内第43张（不裁切源图，必要缩放可辨）",
+      "observedMathematicsLabelsLayout": "可去例两侧趋1而实点0；跳跃例左-1空/右1实；1/x两侧±∞且0虚线，三类示例吻合正文与标签。",
+      "useAndReleaseAssessment": "按uses逐项保留实际用途、事件与释放；一般示范在对应讲解处、独立任务隐藏提示，原题专用图提交后才展示。正文单独明确更严格时按其执行。",
+      "conclusion": "visual_math_labels_layout_ok_for_documented_use"
+    },
+    {
+      "id": 44,
+      "path": "资料/图解/矩阵-行列位置与同位配对.png",
+      "sha256": "26716308b8744c1a6a936ea4e246072cdebd53462be2869ee370099ed4190e4d",
+      "dimensions": [
+        1664,
+        1328
+      ],
+      "uses": [
+        {
+          "source": "资料/教学备课母本/逐日实施稿/第01天.md",
+          "eventId": "D01-concept-03",
+          "alt": "原矩阵的行列位置与配对",
+          "inlineImage": false,
+          "release": "E015后当前第二行运算解释；含展开式，保留提示身份，不记无提示"
+        }
+      ],
+      "pixelRead": true,
+      "viewEvidence": "本轮直接view_image原图实际查看",
+      "observedMathematicsLabelsLayout": "原3×3矩阵行列号、第二行框选和输入(1,2,-1)同色配对，展开2×1+(-1)×2+1×(-1)正确且未报和；保留提示背景。",
+      "useAndReleaseAssessment": "按uses逐项保留实际用途、事件与释放；一般示范在对应讲解处、独立任务隐藏提示，原题专用图提交后才展示。正文单独明确更严格时按其执行。",
+      "conclusion": "visual_math_labels_layout_ok_for_documented_use"
+    }
+  ],
+  "notLearningFacts": "正式日0、学生原答/帮助/题源/831不改；图像可用不代表学生看过、理解或掌握。实际聊天/手机渲染不由本PNG检查冒证。",
+  "mutations": "只写本报告和审核拼页/清单辅助物，不改教学源。",
+  "finalAcceptance": false,
+  "finalScopeReceipt": "54概念完整正文审查见先前全概念深审报告；本报告只覆盖四项变更/S1文字关联及44图的像素、用途和释放时机。未改内容不重复全文审。",
+  "reportMetadataCorrection": "主控读回时将第35图跨段误提取的alt定位更正为实际单行图片标题；不改图、正文、视觉结论或用途。"
+}

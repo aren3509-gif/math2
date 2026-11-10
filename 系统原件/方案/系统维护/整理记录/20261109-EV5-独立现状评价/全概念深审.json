@@ -1,0 +1,2607 @@
+{
+  "schemaVersion": 1,
+  "audit": "EV5-全54概念实际课堂准备深审",
+  "writtenAt": "2026-11-09T20:06:26.425524+08:00",
+  "passed": false,
+  "finalAcceptance": false,
+  "scope": {
+    "ledger": "方案/覆盖与容量/逐日执行事件.json",
+    "ledgerSHA256": "8c8f6297e30a1924876e240302ac7f8d1ca4138e5fd6eb60ad6bd4990190304d",
+    "conceptEventsEnumerated": 54,
+    "conceptEventsTextRead": 54,
+    "dailyDraftsLocated": 30,
+    "uniqueSourceFiles": 48,
+    "imagesViewedByThisAgent": 0
+  },
+  "readMethod": "当前事件JSON枚举全部54，再从30日稿定位实际唯一教学源；全部主讲正文逐份完整亲读，同源各事件分别读相关段。D4内联亲读。日稿长输出被截断的概念入口已定点补齐。程序只枚举/定位/计算范围和哈希，不以词数/存在性替代语义判断。源已由主控暂停修改后落本报告SHA。",
+  "contextReadBoundary": "AGENTS、正式交接、EV5实修说明和astra整体方案全文已读。C01-C06来自当前状态实际段，E001-E017原答与帮助亲读，E014-E017截断后另定点补齐。个人档案当前及历史实际输出、教学问题T008-T014表达/图/前置复发段已读；长输出截断处不声称系统状态/全部档案历史全文无遗漏读完。主控同链规则规划等未改读取可复用，但本代理不虚称重读。",
+  "overallAssessment": "54概念主讲正文覆盖已完成，具体对象、条件到动作、连贯任务、完整产物/停点、提交后核答、最早断点返回均逐项判断。确认4项准备/叙述问题，1项前置关联已定点核实关闭（无漏教）；没有将无标题机械判无框架。本文不是247题逐式复核或整批最终接受；图片像素实看为0，视觉/运行/恢复仍由主控后续验。",
+  "learnerBoundary": "保留C01-C06/E001-E017即时和受助历史，教师表达不清不诊断算术弱；试课不抵正式内容/分钟，正式日0。独立/保持/迁移/限时/140成绩均未由准备文件授予。",
+  "findings": [
+    {
+      "id": "C54-01",
+      "status": "confirmed",
+      "eventIds": [
+        "D01-concept-03"
+      ],
+      "description": "现行矩阵概念标题/位置45分钟，日稿同段仍两处40；特殊矩阵实际源25+20=45。已存在45镜像冲突，不是需另加5分钟。",
+      "evidence": [
+        {
+          "path": "资料/教学备课母本/逐日实施稿/第01天.md",
+          "line": 76,
+          "quote": "与原正文共用40分钟"
+        },
+        {
+          "path": "资料/教学备课母本/逐日实施稿/第01天.md",
+          "line": 78,
+          "quote": "本事件当前为40分钟准备估计"
+        }
+      ],
+      "minimalRepair": "日稿两处40同步当前45，事件账不改。"
+    },
+    {
+      "id": "C54-02",
+      "status": "confirmed",
+      "eventIds": [
+        "D06-concept-03"
+      ],
+      "description": "奇偶源首段同时说2016Q18之前，又说本包紧接该原题30分钟后再入线代；真实应概念后发原题。",
+      "evidence": [
+        {
+          "path": "资料/教学备课母本/概念与方法/奇偶性与对称积分接手.md",
+          "line": 3,
+          "quote": "本包在第6天第6序，紧接D06-question-01原2016Q18的30分钟，再进入当前线代任务"
+        }
+      ],
+      "minimalRepair": "明确本包之后紧接原题30分钟，保留事件/预算。"
+    },
+    {
+      "id": "C54-03",
+      "status": "confirmed",
+      "eventIds": [
+        "D03-concept-01"
+      ],
+      "description": "D4原函数短接手产物明确，但实际源仅写交流后给规范表达，未备此接手具体教师核答及定点返回；没有定位到另一个当前实际入口。",
+      "evidence": [
+        {
+          "path": "资料/教学备课母本/逐日实施稿/第04天.md",
+          "line": 59,
+          "quote": "教师连贯说明后交用户核验短演示"
+        }
+      ],
+      "minimalRepair": "原20分钟内备F′(x)=2x=f(x)、常数5导数0及失败返回/据实际交流分别收口，不另加题。",
+      "boundary": "不称该简单运算无法现场计算；确认的是课前实际源未备完整教师核答。"
+    },
+    {
+      "id": "C54-04",
+      "status": "confirmed",
+      "eventIds": [
+        "D03-concept-01"
+      ],
+      "description": "D4原函数正文仅求导回验，日稿图绑定却要求解释0积到x的有向累积与A′返回高度；定积分D5、变限D19未讲，实际执行会提前引入当前不必要积分概念。不是断言图画错。",
+      "evidence": [
+        {
+          "path": "资料/教学备课母本/逐日实施稿/第04天.md",
+          "line": 190,
+          "quote": "阴影表示从0积到当前x的有向累积；对A求导得到当前高度2x"
+        }
+      ],
+      "minimalRepair": "改本事件图绑定为已教求导关系，或明确不调用累积图，并核真实图配置/发送入口。"
+    },
+    {
+      "id": "C54-Q01",
+      "status": "verified_no_prerequisite_gap",
+      "eventIds": [
+        "D15-concept-01"
+      ],
+      "description": "已实际完整读取2019Q11现行逐题正文、有效修订对应原问及事件：z=y f(y²/x)，外层f只接一个内部输入。固定另一变量后使用D2一元链式/乘积和D14偏导即可，不依赖D15两个中间变量的多元链式。正文已具体列u_x、z_x、u_y、z_y及组合抵消；前置D14-concept-02与10分钟原事件相容，不能仅因D15源回引D14题就判未来前置漏教。",
+      "evidence": [
+        {
+          "path": "资料/教学备课母本/M1概念实做/微分应用-D15-复合与隐函数.md",
+          "line": 80,
+          "quote": "D15-question-04"
+        },
+        {
+          "path": "资料/教学备课母本/概念与方法/偏导与全微分的实际计算.md",
+          "line": 5,
+          "quote": "不提前开D15的多中间变量复合求导"
+        }
+      ],
+      "nextAction": "此关联关闭为未确认缺陷；保留本次具体核验依据，不要求调整日序或增课。",
+      "additionalEvidence": {
+        "path": "资料/教学备课母本/逐题备课/M2-2019-Q11.md",
+        "sha256": "649cb372c3539d159cc3b2cb5c5f49bc0b7f96661661cc858ec3b5bc0711e039",
+        "readScope": "本轮完整亲读全部正文；另亲读有效备课修订.json该原问段及当前事件D15-question-04",
+        "keyRelation": "z=y f(y²/x)，固定y时u_x=-y²/x²；固定x时z_y=f(u)+y f′(u)2y/x；线性组合中f′抵消得z。",
+        "originalMinutes": 10,
+        "actualDay": 14,
+        "actualOrder": 13,
+        "knowledgePrerequisiteEventIds": [
+          "D14-concept-02"
+        ]
+      }
+    }
+  ],
+  "dailyEntryIndex": [
+    {
+      "day": 1,
+      "path": "资料/教学备课母本/逐日实施稿/第01天.md",
+      "conceptEventIds": [
+        "D01-concept-01",
+        "D01-concept-03",
+        "D02-concept-01"
+      ],
+      "readingScope": "实际读取概念入口；无概念日只核不存在concept，不声称全部原题段全文复读"
+    },
+    {
+      "day": 2,
+      "path": "资料/教学备课母本/逐日实施稿/第02天.md",
+      "conceptEventIds": [
+        "D02-concept-02",
+        "D02-concept-04",
+        "D02-concept-03",
+        "D03-concept-02"
+      ],
+      "readingScope": "实际读取概念入口；无概念日只核不存在concept，不声称全部原题段全文复读"
+    },
+    {
+      "day": 3,
+      "path": "资料/教学备课母本/逐日实施稿/第03天.md",
+      "conceptEventIds": [
+        "D03-concept-03",
+        "D04-concept-02",
+        "D04-concept-03",
+        "D06-concept-02"
+      ],
+      "readingScope": "实际读取概念入口；无概念日只核不存在concept，不声称全部原题段全文复读"
+    },
+    {
+      "day": 4,
+      "path": "资料/教学备课母本/逐日实施稿/第04天.md",
+      "conceptEventIds": [
+        "D03-concept-01",
+        "D04-concept-01"
+      ],
+      "readingScope": "实际读取概念入口；无概念日只核不存在concept，不声称全部原题段全文复读"
+    },
+    {
+      "day": 5,
+      "path": "资料/教学备课母本/逐日实施稿/第05天.md",
+      "conceptEventIds": [
+        "D05-concept-01",
+        "D05-concept-02",
+        "D06-concept-01"
+      ],
+      "readingScope": "实际读取概念入口；无概念日只核不存在concept，不声称全部原题段全文复读"
+    },
+    {
+      "day": 6,
+      "path": "资料/教学备课母本/逐日实施稿/第06天.md",
+      "conceptEventIds": [
+        "D06-concept-03",
+        "D07-concept-01"
+      ],
+      "readingScope": "实际读取概念入口；无概念日只核不存在concept，不声称全部原题段全文复读"
+    },
+    {
+      "day": 7,
+      "path": "资料/教学备课母本/逐日实施稿/第07天.md",
+      "conceptEventIds": [
+        "D07-concept-02"
+      ],
+      "readingScope": "实际读取概念入口；无概念日只核不存在concept，不声称全部原题段全文复读"
+    },
+    {
+      "day": 8,
+      "path": "资料/教学备课母本/逐日实施稿/第08天.md",
+      "conceptEventIds": [
+        "D08-concept-01",
+        "D08-concept-02"
+      ],
+      "readingScope": "实际读取概念入口；无概念日只核不存在concept，不声称全部原题段全文复读"
+    },
+    {
+      "day": 9,
+      "path": "资料/教学备课母本/逐日实施稿/第09天.md",
+      "conceptEventIds": [
+        "D09-concept-01",
+        "D09-concept-02"
+      ],
+      "readingScope": "实际读取概念入口；无概念日只核不存在concept，不声称全部原题段全文复读"
+    },
+    {
+      "day": 10,
+      "path": "资料/教学备课母本/逐日实施稿/第10天.md",
+      "conceptEventIds": [
+        "D10-concept-01",
+        "D10-concept-02",
+        "D11-concept-01"
+      ],
+      "readingScope": "实际读取概念入口；无概念日只核不存在concept，不声称全部原题段全文复读"
+    },
+    {
+      "day": 11,
+      "path": "资料/教学备课母本/逐日实施稿/第11天.md",
+      "conceptEventIds": [
+        "D11-concept-02",
+        "D12-concept-01"
+      ],
+      "readingScope": "实际读取概念入口；无概念日只核不存在concept，不声称全部原题段全文复读"
+    },
+    {
+      "day": 12,
+      "path": "资料/教学备课母本/逐日实施稿/第12天.md",
+      "conceptEventIds": [
+        "D12-concept-02",
+        "D12-concept-03",
+        "D13-concept-01"
+      ],
+      "readingScope": "实际读取概念入口；无概念日只核不存在concept，不声称全部原题段全文复读"
+    },
+    {
+      "day": 13,
+      "path": "资料/教学备课母本/逐日实施稿/第13天.md",
+      "conceptEventIds": [
+        "D13-concept-02",
+        "D13-concept-03",
+        "D13-concept-04"
+      ],
+      "readingScope": "实际读取概念入口；无概念日只核不存在concept，不声称全部原题段全文复读"
+    },
+    {
+      "day": 14,
+      "path": "资料/教学备课母本/逐日实施稿/第14天.md",
+      "conceptEventIds": [
+        "D14-concept-01",
+        "D14-concept-02"
+      ],
+      "readingScope": "实际读取概念入口；无概念日只核不存在concept，不声称全部原题段全文复读"
+    },
+    {
+      "day": 15,
+      "path": "资料/教学备课母本/逐日实施稿/第15天.md",
+      "conceptEventIds": [
+        "D15-concept-01",
+        "D15-concept-02"
+      ],
+      "readingScope": "实际读取概念入口；无概念日只核不存在concept，不声称全部原题段全文复读"
+    },
+    {
+      "day": 16,
+      "path": "资料/教学备课母本/逐日实施稿/第16天.md",
+      "conceptEventIds": [
+        "D16-concept-01",
+        "D16-concept-02"
+      ],
+      "readingScope": "实际读取概念入口；无概念日只核不存在concept，不声称全部原题段全文复读"
+    },
+    {
+      "day": 17,
+      "path": "资料/教学备课母本/逐日实施稿/第17天.md",
+      "conceptEventIds": [
+        "D17-concept-01",
+        "D17-concept-02",
+        "D17-concept-03"
+      ],
+      "readingScope": "实际读取概念入口；无概念日只核不存在concept，不声称全部原题段全文复读"
+    },
+    {
+      "day": 18,
+      "path": "资料/教学备课母本/逐日实施稿/第18天.md",
+      "conceptEventIds": [
+        "D18-concept-01",
+        "D18-concept-02"
+      ],
+      "readingScope": "实际读取概念入口；无概念日只核不存在concept，不声称全部原题段全文复读"
+    },
+    {
+      "day": 19,
+      "path": "资料/教学备课母本/逐日实施稿/第19天.md",
+      "conceptEventIds": [
+        "D19-concept-01",
+        "D19-concept-02",
+        "D20-concept-01"
+      ],
+      "readingScope": "实际读取概念入口；无概念日只核不存在concept，不声称全部原题段全文复读"
+    },
+    {
+      "day": 20,
+      "path": "资料/教学备课母本/逐日实施稿/第20天.md",
+      "conceptEventIds": [
+        "D20-concept-02"
+      ],
+      "readingScope": "实际读取概念入口；无概念日只核不存在concept，不声称全部原题段全文复读"
+    },
+    {
+      "day": 21,
+      "path": "资料/教学备课母本/逐日实施稿/第21天.md",
+      "conceptEventIds": [
+        "D21-concept-01",
+        "D21-concept-02"
+      ],
+      "readingScope": "实际读取概念入口；无概念日只核不存在concept，不声称全部原题段全文复读"
+    },
+    {
+      "day": 22,
+      "path": "资料/教学备课母本/逐日实施稿/第22天.md",
+      "conceptEventIds": [
+        "D22-concept-01",
+        "D22-concept-02"
+      ],
+      "readingScope": "实际读取概念入口；无概念日只核不存在concept，不声称全部原题段全文复读"
+    },
+    {
+      "day": 23,
+      "path": "资料/教学备课母本/逐日实施稿/第23天.md",
+      "conceptEventIds": [
+        "D23-concept-01"
+      ],
+      "readingScope": "实际读取概念入口；无概念日只核不存在concept，不声称全部原题段全文复读"
+    },
+    {
+      "day": 24,
+      "path": "资料/教学备课母本/逐日实施稿/第24天.md",
+      "conceptEventIds": [],
+      "readingScope": "实际读取概念入口；无概念日只核不存在concept，不声称全部原题段全文复读"
+    },
+    {
+      "day": 25,
+      "path": "资料/教学备课母本/逐日实施稿/第25天.md",
+      "conceptEventIds": [],
+      "readingScope": "实际读取概念入口；无概念日只核不存在concept，不声称全部原题段全文复读"
+    },
+    {
+      "day": 26,
+      "path": "资料/教学备课母本/逐日实施稿/第26天.md",
+      "conceptEventIds": [],
+      "readingScope": "实际读取概念入口；无概念日只核不存在concept，不声称全部原题段全文复读"
+    },
+    {
+      "day": 27,
+      "path": "资料/教学备课母本/逐日实施稿/第27天.md",
+      "conceptEventIds": [],
+      "readingScope": "实际读取概念入口；无概念日只核不存在concept，不声称全部原题段全文复读"
+    },
+    {
+      "day": 28,
+      "path": "资料/教学备课母本/逐日实施稿/第28天.md",
+      "conceptEventIds": [],
+      "readingScope": "实际读取概念入口；无概念日只核不存在concept，不声称全部原题段全文复读"
+    },
+    {
+      "day": 29,
+      "path": "资料/教学备课母本/逐日实施稿/第29天.md",
+      "conceptEventIds": [],
+      "readingScope": "实际读取概念入口；无概念日只核不存在concept，不声称全部原题段全文复读"
+    },
+    {
+      "day": 30,
+      "path": "资料/教学备课母本/逐日实施稿/第30天.md",
+      "conceptEventIds": [],
+      "readingScope": "实际读取概念入口；无概念日只核不存在concept，不声称全部原题段全文复读"
+    }
+  ],
+  "sourceIndex": {
+    "资料/教学备课母本/M1概念实做/函数-D01-输入范围复合与分段.md": {
+      "sha256": "a45386e0e18e7e3ec7cedc38ad69629726a2ca72a00611cdc05ed1e495cae45a",
+      "lineCount": 94,
+      "readingScope": "完整文件全部正文亲读；共享源按本事件范围判断"
+    },
+    "资料/教学备课母本/首课与前五天/2023Q22P01-矩阵入门完整试课讲解.md": {
+      "sha256": "ded96afe865dc371095b7b51cd3caed0f4c40528e68c2d9f4e4960f4e54c705b",
+      "lineCount": 174,
+      "readingScope": "完整文件全部正文亲读；共享源按本事件范围判断"
+    },
+    "资料/教学备课母本/M1概念实做/线代-D01-特殊矩阵.md": {
+      "sha256": "1d4bb14dee36063a63cf0d6f198e587293367f96f1746dee840d4017f7d6f5fa",
+      "lineCount": 92,
+      "readingScope": "完整文件全部正文亲读；共享源按本事件范围判断"
+    },
+    "资料/教学备课母本/概念与方法/基本初等函数与求导输入.md": {
+      "sha256": "4d01dfa93494366e2450fde626b72a623bca9987803cf216712253e64d9f39e0",
+      "lineCount": 182,
+      "readingScope": "完整文件全部正文亲读；共享源按本事件范围判断"
+    },
+    "资料/教学备课母本/概念与方法/差商导数微分与链式求导完整讲练.md": {
+      "sha256": "f4135b7d999d56692e8f330e2010bb571661706c680ddaee6fe2d26d326637a6",
+      "lineCount": 290,
+      "readingScope": "完整文件全部正文亲读；共享源按本事件范围判断"
+    },
+    "资料/教学备课母本/M1概念实做/线代-D02-矩阵加乘与转置.md": {
+      "sha256": "a87b032ee56d3ca790b9be7657dbe9efc44dc8f75ec50b3ee6c62e45fce6c21e",
+      "lineCount": 74,
+      "readingScope": "完整文件全部正文亲读；共享源按本事件范围判断"
+    },
+    "资料/教学备课母本/M1概念实做/线代-D02-行列式与余子式.md": {
+      "sha256": "597dd81417e3d0faab62a0b1d1ac7ba79335f7ddc2726b20388819574e2e81fc",
+      "lineCount": 81,
+      "readingScope": "完整文件全部正文亲读；共享源按本事件范围判断"
+    },
+    "资料/教学备课母本/M1概念实做/线代-D03-消元秩与等价.md": {
+      "sha256": "2005c07062549cf0e3b556eac158ba5f4c2694d523653bdeea1fbc0a44af41d1",
+      "lineCount": 196,
+      "readingScope": "完整文件全部正文亲读；共享源按本事件范围判断"
+    },
+    "资料/教学备课母本/M1概念实做/线代-D03-逆伴随与分块.md": {
+      "sha256": "d47cd9f451351082738f101f8327093576c6f498ba1d828546fa1856f450448d",
+      "lineCount": 130,
+      "readingScope": "完整文件全部正文亲读；共享源按本事件范围判断"
+    },
+    "资料/教学备课母本/M1概念实做/线代-D04-线性组合与相关.md": {
+      "sha256": "5dbd33a70948328869f97ca50801b51fddccc068980066d2c7f1f82273440eaa",
+      "lineCount": 75,
+      "readingScope": "完整文件全部正文亲读；共享源按本事件范围判断"
+    },
+    "资料/教学备课母本/M1概念实做/线代-D04-方程组与通解.md": {
+      "sha256": "907721c48985118d4870a3e0b283c95f92a9f95aa9941acc3fa1c7c4fbe6b415",
+      "lineCount": 121,
+      "readingScope": "完整文件全部正文亲读；共享源按本事件范围判断"
+    },
+    "资料/教学备课母本/M1概念实做/线代-D06-特征值与特征空间.md": {
+      "sha256": "9e18894568da7c85e690b156202b1c071ead2e72695f40832e2ac402dfea7d98",
+      "lineCount": 86,
+      "readingScope": "完整文件全部正文亲读；共享源按本事件范围判断"
+    },
+    "资料/教学备课母本/逐日实施稿/第04天.md": {
+      "sha256": "da9dd9b00cda7281e1ad6834a7a9c91bf9da44a85c9ec57b71d1f15a8568c26b",
+      "lineCount": 195,
+      "readingScope": "本概念内联段及实际图绑定说明亲读；非全日原题逐题复读"
+    },
+    "资料/教学备课母本/M1概念实做/积分-D04-不定积分换元分部.md": {
+      "sha256": "74fff0282ad723f593ddd475fa51240704f8aac9737afe36d322f436f3c313f8",
+      "lineCount": 179,
+      "readingScope": "完整文件全部正文亲读；共享源按本事件范围判断"
+    },
+    "资料/教学备课母本/M1概念实做/积分-D05-定积分性质与端点.md": {
+      "sha256": "38369b43f47cea12bc677aca02237af813db04139000e25a178992c5f0aca440",
+      "lineCount": 136,
+      "readingScope": "完整文件全部正文亲读；共享源按本事件范围判断"
+    },
+    "资料/教学备课母本/M1概念实做/线代-D05-极大无关组与表示.md": {
+      "sha256": "49c8a60f2a98752dd9260c59b5726c9f6122c565993754b2487e5cc3bcb87979",
+      "lineCount": 61,
+      "readingScope": "完整文件全部正文亲读；共享源按本事件范围判断"
+    },
+    "资料/教学备课母本/M1概念实做/积分-D06-直角区域二重积分.md": {
+      "sha256": "ccd6109998df2c9322fa7410a78fd130419775de23ffea3fdc1fdd08c1525537",
+      "lineCount": 153,
+      "readingScope": "完整文件全部正文亲读；共享源按本事件范围判断"
+    },
+    "资料/教学备课母本/概念与方法/奇偶性与对称积分接手.md": {
+      "sha256": "173890e56e10379174b412803f73bf7a5f340b200af661284ccd8051bc3e0367",
+      "lineCount": 216,
+      "readingScope": "完整文件全部正文亲读；共享源按本事件范围判断"
+    },
+    "资料/教学备课母本/M1概念实做/积分-D07-圆域与极坐标.md": {
+      "sha256": "276acc8fcece7f0609e7243edae766083fe8bfb3c21d5900d70c931bbe55ba6b",
+      "lineCount": 107,
+      "readingScope": "完整文件全部正文亲读；共享源按本事件范围判断"
+    },
+    "资料/教学备课母本/M1概念实做/线代-D07-相似对角化与幂.md": {
+      "sha256": "93e0e97a31a5b7726189ba7dbfe2962205c1942cc1e14f0002bc9e66f30efe18",
+      "lineCount": 80,
+      "readingScope": "完整文件全部正文亲读；共享源按本事件范围判断"
+    },
+    "资料/教学备课母本/M1概念实做/积分-D08-换序分段与必要平移.md": {
+      "sha256": "0252545900937ca05068705fdd189b9818cd785bced5c812f086ac9be909a45c",
+      "lineCount": 111,
+      "readingScope": "完整文件全部正文亲读；共享源按本事件范围判断"
+    },
+    "资料/教学备课母本/M1概念实做/线代-D08-施密特与正交对角化.md": {
+      "sha256": "6ce979bfad2a3c92c1fa4d3d6ff9d1b29297d28da997ad040b8525c65075849e",
+      "lineCount": 107,
+      "readingScope": "完整文件全部正文亲读；共享源按本事件范围判断"
+    },
+    "资料/教学备课母本/M1概念实做/微分应用-D09-一阶方程.md": {
+      "sha256": "562a62684f9aca61406b901cc76f8e84c7a54293913f4a86592a338991795d1b",
+      "lineCount": 101,
+      "readingScope": "完整文件全部正文亲读；共享源按本事件范围判断"
+    },
+    "资料/教学备课母本/M1概念实做/线代-D09-二次型与合同.md": {
+      "sha256": "3cfd167aa6ab29ed8b1c5a1820c52ca41d3100ee3bbbebc7fab076eadf544544",
+      "lineCount": 110,
+      "readingScope": "完整文件全部正文亲读；共享源按本事件范围判断"
+    },
+    "资料/教学备课母本/M1概念实做/微分应用-D10-二阶常系数.md": {
+      "sha256": "319ed2a763e97a31f58e201a3d8512355a671cb5736e1d4730408f08cc144c25",
+      "lineCount": 141,
+      "readingScope": "完整文件全部正文亲读；共享源按本事件范围判断"
+    },
+    "资料/教学备课母本/M1概念实做/线代-D10-正定与条件边界.md": {
+      "sha256": "49c16c99e532253be78bc7fe5d18eecbd906b140e653937b567d459906206374",
+      "lineCount": 82,
+      "readingScope": "完整文件全部正文亲读；共享源按本事件范围判断"
+    },
+    "资料/教学备课母本/M1概念实做/微分应用-D11-降阶与建模.md": {
+      "sha256": "1b8b589332084c29cc760786b2a5c413ff12962f2f2242f5ae671951e8efb774",
+      "lineCount": 148,
+      "readingScope": "完整文件全部正文亲读；共享源按本事件范围判断"
+    },
+    "资料/教学备课母本/概念与方法/极限比值与等价替换入口.md": {
+      "sha256": "e83d14749b4396040d1532f4cb077c5ef27b90d6983410500a61532010e93015",
+      "lineCount": 185,
+      "readingScope": "完整文件全部正文亲读；共享源按本事件范围判断"
+    },
+    "资料/教学备课母本/概念与方法/有限泰勒与抵消精度.md": {
+      "sha256": "75eb9cb25fa4f598841aefa005596a61222f85ee9815ebdc76dc247c9c65e435",
+      "lineCount": 161,
+      "readingScope": "完整文件全部正文亲读；共享源按本事件范围判断"
+    },
+    "资料/教学备课母本/概念与方法/洛必达合法使用与未定式转商.md": {
+      "sha256": "0b3556efb12bcabb7273a2e20b3150030b86ad6e619247be807206e6f6b27b0f",
+      "lineCount": 156,
+      "readingScope": "完整文件全部正文亲读；共享源按本事件范围判断"
+    },
+    "资料/教学备课母本/M1概念实做/一元-D13-连续间断与根.md": {
+      "sha256": "589f6d8c4fe01e8d0cbec4dc1ba8aa0093ab0229856b94f67fd8cde223f8fe5e",
+      "lineCount": 105,
+      "readingScope": "完整文件全部正文亲读；共享源按本事件范围判断"
+    },
+    "资料/教学备课母本/M1概念实做/一元-D13-隐式参数反函数.md": {
+      "sha256": "034983c8625dbb2fe83b0beff865e3cffae61f8642f8c5f34a6dd1b10c80eb95",
+      "lineCount": 146,
+      "readingScope": "完整文件全部正文亲读；共享源按本事件范围判断"
+    },
+    "资料/教学备课母本/M1概念实做/导数-D13-高阶乘积.md": {
+      "sha256": "94bb5810d6b7e492593f8dd23bf7d230c5d4c996da576d5ae1a197092ca8e5a3",
+      "lineCount": 111,
+      "readingScope": "完整文件全部正文亲读；共享源按本事件范围判断"
+    },
+    "资料/教学备课母本/M1概念实做/导数-D13-单调极值最值.md": {
+      "sha256": "65137efb8e01c8455189840c8d281995010ccb9d02f86705b6b942d7401dc5bb",
+      "lineCount": 96,
+      "readingScope": "完整文件全部正文亲读；共享源按本事件范围判断"
+    },
+    "资料/教学备课母本/概念与方法/二元极限与连续的具体入口.md": {
+      "sha256": "85155000e175484c81fd8f68f103e6288ddd820b3bd6851d0dbd298369f163e7",
+      "lineCount": 122,
+      "readingScope": "完整文件全部正文亲读；共享源按本事件范围判断"
+    },
+    "资料/教学备课母本/概念与方法/偏导与全微分的实际计算.md": {
+      "sha256": "6d2006fa5f8ca6ada26b6ad9e3d263769e0ec2f93ca0e1fd01f7cd0e620c8324",
+      "lineCount": 160,
+      "readingScope": "完整文件全部正文亲读；共享源按本事件范围判断"
+    },
+    "资料/教学备课母本/M1概念实做/微分应用-D15-复合与隐函数.md": {
+      "sha256": "0323cf4c2b77da3aeacf9f773e89b656f969da9985b86d35c5269dc85400d9c6",
+      "lineCount": 140,
+      "readingScope": "完整文件全部正文亲读；共享源按本事件范围判断"
+    },
+    "资料/教学备课母本/M1概念实做/微分应用-D16-极值与约束.md": {
+      "sha256": "55b00c72ecd0aec4a8cd207bbf4b31bfbb527b64703f3b94fbbec179d51a333f",
+      "lineCount": 118,
+      "readingScope": "完整文件全部正文亲读；共享源按本事件范围判断"
+    },
+    "资料/教学备课母本/M1概念实做/图形-D17-凹凸渐近线与曲率.md": {
+      "sha256": "62c85cd92f79c679dbed5bac693eca46da1564e9a910d5806eb813e4573f070f",
+      "lineCount": 110,
+      "readingScope": "完整文件全部正文亲读；共享源按本事件范围判断"
+    },
+    "资料/教学备课母本/M1概念实做/微分应用-D18-中值与构造.md": {
+      "sha256": "8f2073d6a5055cc01c41d85e4c399445942e1a1692643628e2677c2d292a0bd8",
+      "lineCount": 151,
+      "readingScope": "完整文件全部正文亲读；共享源按本事件范围判断"
+    },
+    "资料/教学备课母本/M1概念实做/积分-D19-变限积分与复合上下限.md": {
+      "sha256": "685281653c50d6f948ae56e2a4b0654daf74e3b9a505796a5d18f28c377ea99e",
+      "lineCount": 107,
+      "readingScope": "完整文件全部正文亲读；共享源按本事件范围判断"
+    },
+    "资料/教学备课母本/M1概念实做/积分-D19-积分关系转方程.md": {
+      "sha256": "a148def45ec0d26e4d5e4a6edac8a699e58af4f7eb579d08eb05cbf030041e1c",
+      "lineCount": 106,
+      "readingScope": "完整文件全部正文亲读；共享源按本事件范围判断"
+    },
+    "资料/教学备课母本/M1概念实做/积分-D20-复杂原函数.md": {
+      "sha256": "f846e7143238d5d9609b020b6d88b33db5aa724aaead904b95408ba7feec88ff",
+      "lineCount": 181,
+      "readingScope": "完整文件全部正文亲读；共享源按本事件范围判断"
+    },
+    "资料/教学备课母本/M1概念实做/积分-D20-反常积分与比较.md": {
+      "sha256": "2a228fe9dc3deae1d299369d92a1ce7db347b0477f407a62497d2525aa31711f",
+      "lineCount": 127,
+      "readingScope": "完整文件全部正文亲读；共享源按本事件范围判断"
+    },
+    "资料/教学备课母本/M1概念实做/积分-D21-几何微元.md": {
+      "sha256": "3fd6149943dfee959675945620b7d3d35f4b8ad9c53aef567a9c3b88eeb3edac",
+      "lineCount": 117,
+      "readingScope": "完整文件全部正文亲读；共享源按本事件范围判断"
+    },
+    "资料/教学备课母本/M1概念实做/积分-D21-多问衔接.md": {
+      "sha256": "52b8f1dbbc3c4ed45db44317e1b18248d0fb87ee68c053470f581c225ee3d1fa",
+      "lineCount": 95,
+      "readingScope": "完整文件全部正文亲读；共享源按本事件范围判断"
+    },
+    "资料/教学备课母本/M1概念实做/微分应用-D22-物理量与质心.md": {
+      "sha256": "18f837d32869b7103509ec3c3a0c5a043058c14cf353e16109645935953367f3",
+      "lineCount": 184,
+      "readingScope": "完整文件全部正文亲读；共享源按本事件范围判断"
+    },
+    "资料/教学备课母本/M1概念实做/线代-D23-综合换基.md": {
+      "sha256": "3b5253ca088875eea35cef95c983c510ce22211e1494befbb4004ae20081d2bb",
+      "lineCount": 75,
+      "readingScope": "完整文件全部正文亲读；共享源按本事件范围判断"
+    }
+  },
+  "events": [
+    {
+      "eventId": "D01-concept-01",
+      "actualDay": 1,
+      "order": 2,
+      "minutes": 55,
+      "label": "函数基础：输入输出、定义域与值域、复合运算顺序、点值与分段规则",
+      "dailyEntry": "资料/教学备课母本/逐日实施稿/第01天.md",
+      "dailyEntryLineRange": [
+        34,
+        42
+      ],
+      "sources": [
+        {
+          "path": "资料/教学备课母本/M1概念实做/函数-D01-输入范围复合与分段.md",
+          "sha256": "a45386e0e18e7e3ec7cedc38ad69629726a2ca72a00611cdc05ed1e495cae45a",
+          "fileLineCount": 94,
+          "eventRelevantLineRange": [
+            1,
+            94
+          ],
+          "readComplete": true,
+          "readingScope": "完整文件全部正文亲读；共享源按本事件范围判断"
+        }
+      ],
+      "textReadComplete": true,
+      "substantiveJudgment": "输入唯一输出→根号/分母条件→反向构造值域→复合→真题分段。三轮交根式范围、联合限制和复合代值、原题选段取值；各有停点和同序核答，a非零先核后用。三项收口现成；失败回具体输入/输出/条件。直接消费者2017Q01，非算术长诊断。",
+      "wrapupAssessment": "按实际核答、边界及当前对象判断收口素材；多个源三项已分别成文，其余有具体框架/边界/消费者可据真实原答分别整理。日稿要求交流后分别交付，未按缺标题机械判无框架。D4短核答缺备另列。",
+      "failurePrerequisiteAndEstimate": "正文具体最早断点及返回已核；必要前置未通停真正依赖任务，超时留具体未完动作/原位。不以分钟表证明够用，均含讲解/动笔/反馈但未学生实测；2019Q11关联已定点核原题关闭，无需D15多内变量法则。",
+      "visualAssessment": {
+        "textRoleAndTimingRead": true,
+        "pixelsViewedByThisAgent": false,
+        "boundary": "只亲读图作用/变量/释放时机；没有逐PNG实看，不把作者已实看措辞冒成本代理实看。"
+      },
+      "findingIds": [],
+      "status": "substantively_read_not_final_acceptance"
+    },
+    {
+      "eventId": "D01-concept-03",
+      "actualDay": 1,
+      "order": 4,
+      "minutes": 45,
+      "label": "矩阵作用：读行列尺寸、特殊矩阵，按输入和系数关系理解矩阵输出",
+      "dailyEntry": "资料/教学备课母本/逐日实施稿/第01天.md",
+      "dailyEntryLineRange": [
+        54,
+        87
+      ],
+      "sources": [
+        {
+          "path": "资料/教学备课母本/首课与前五天/2023Q22P01-矩阵入门完整试课讲解.md",
+          "sha256": "ded96afe865dc371095b7b51cd3caed0f4c40528e68c2d9f4e4960f4e54c705b",
+          "fileLineCount": 174,
+          "eventRelevantLineRange": [
+            1,
+            174
+          ],
+          "readComplete": true,
+          "readingScope": "完整文件全部正文亲读；共享源按本事件范围判断"
+        },
+        {
+          "path": "资料/教学备课母本/M1概念实做/线代-D01-特殊矩阵.md",
+          "sha256": "1d4bb14dee36063a63cf0d6f198e587293367f96f1746dee840d4017f7d6f5fa",
+          "fileLineCount": 92,
+          "eventRelevantLineRange": [
+            1,
+            92
+          ],
+          "readComplete": true,
+          "readingScope": "完整文件全部正文亲读；共享源按本事件范围判断"
+        }
+      ],
+      "textReadComplete": true,
+      "substantiveJudgment": "矩阵整体、行列原布局、指定行与指定列配对和结果格位置均具体；任意输入解释系数，原题后两行/乘回接手。特殊矩阵H(t)一次交对称t=-2、反对称t=2及成对格，核答与返回齐。实际源25+20=45，日稿仍两处40矛盾。消费者2023Q22P01，概念不抵原问40。",
+      "wrapupAssessment": "按实际核答、边界及当前对象判断收口素材；多个源三项已分别成文，其余有具体框架/边界/消费者可据真实原答分别整理。日稿要求交流后分别交付，未按缺标题机械判无框架。D4短核答缺备另列。",
+      "failurePrerequisiteAndEstimate": "正文具体最早断点及返回已核；必要前置未通停真正依赖任务，超时留具体未完动作/原位。不以分钟表证明够用，均含讲解/动笔/反馈但未学生实测；2019Q11关联已定点核原题关闭，无需D15多内变量法则。",
+      "visualAssessment": {
+        "textRoleAndTimingRead": true,
+        "pixelsViewedByThisAgent": false,
+        "boundary": "只亲读图作用/变量/释放时机；没有逐PNG实看，不把作者已实看措辞冒成本代理实看。"
+      },
+      "findingIds": [
+        "C54-01"
+      ],
+      "status": "substantively_read_not_final_acceptance"
+    },
+    {
+      "eventId": "D02-concept-01",
+      "actualDay": 1,
+      "order": 7,
+      "minutes": 40,
+      "label": "幂、指数、对数、三角与反三角及初等复合：服务下一任务日求导的完整基础包",
+      "dailyEntry": "资料/教学备课母本/逐日实施稿/第01天.md",
+      "dailyEntryLineRange": [
+        113,
+        123
+      ],
+      "sources": [
+        {
+          "path": "资料/教学备课母本/概念与方法/基本初等函数与求导输入.md",
+          "sha256": "4d01dfa93494366e2450fde626b72a623bca9987803cf216712253e64d9f39e0",
+          "fileLineCount": 182,
+          "eventRelevantLineRange": [
+            1,
+            182
+          ],
+          "readComplete": true,
+          "readingScope": "完整文件全部正文亲读；共享源按本事件范围判断"
+        }
+      ],
+      "textReadComplete": true,
+      "substantiveJudgment": "幂/指数固定对象有别，实数幂范围分支、对数复合端点、单位圆周期、反求主值逐步具体。三轮H=ln√(4-x)域x<4、sin(2x)正周期π代回、arcsin(2x)域[-1/2,1/2]和值域均有完整产物/停点/核答。三项收口现成；服务D2求导/2016Q13及D4原函数。",
+      "wrapupAssessment": "按实际核答、边界及当前对象判断收口素材；多个源三项已分别成文，其余有具体框架/边界/消费者可据真实原答分别整理。日稿要求交流后分别交付，未按缺标题机械判无框架。D4短核答缺备另列。",
+      "failurePrerequisiteAndEstimate": "正文具体最早断点及返回已核；必要前置未通停真正依赖任务，超时留具体未完动作/原位。不以分钟表证明够用，均含讲解/动笔/反馈但未学生实测；2019Q11关联已定点核原题关闭，无需D15多内变量法则。",
+      "visualAssessment": {
+        "textRoleAndTimingRead": true,
+        "pixelsViewedByThisAgent": false,
+        "boundary": "只亲读图作用/变量/释放时机；没有逐PNG实看，不把作者已实看措辞冒成本代理实看。"
+      },
+      "findingIds": [],
+      "status": "substantively_read_not_final_acceptance"
+    },
+    {
+      "eventId": "D02-concept-02",
+      "actualDay": 2,
+      "order": 4,
+      "minutes": 48,
+      "label": "差商、导数、微分与求导：解释、示范与本包完整短接手",
+      "dailyEntry": "资料/教学备课母本/逐日实施稿/第02天.md",
+      "dailyEntryLineRange": [
+        55,
+        65
+      ],
+      "sources": [
+        {
+          "path": "资料/教学备课母本/概念与方法/差商导数微分与链式求导完整讲练.md",
+          "sha256": "f4135b7d999d56692e8f330e2010bb571661706c680ddaee6fe2d26d326637a6",
+          "fileLineCount": 290,
+          "eventRelevantLineRange": [
+            1,
+            290
+          ],
+          "readComplete": true,
+          "readingScope": "完整文件全部正文亲读；共享源按本事件范围判断"
+        }
+      ],
+      "textReadComplete": true,
+      "substantiveJudgment": "差商并排输入输出，h非零后极限，切法线和连续关系有依据；公式条件、增量微分、时间链式四轮连续任务。平方在2处导数4和两线、x²lnx导数、4h+h²/4h、t/√(t²+4)全核答与最早断点齐。三项收口现成，消费者2016Q13；帮助不抹成独立。",
+      "wrapupAssessment": "按实际核答、边界及当前对象判断收口素材；多个源三项已分别成文，其余有具体框架/边界/消费者可据真实原答分别整理。日稿要求交流后分别交付，未按缺标题机械判无框架。D4短核答缺备另列。",
+      "failurePrerequisiteAndEstimate": "正文具体最早断点及返回已核；必要前置未通停真正依赖任务，超时留具体未完动作/原位。不以分钟表证明够用，均含讲解/动笔/反馈但未学生实测；2019Q11关联已定点核原题关闭，无需D15多内变量法则。",
+      "visualAssessment": {
+        "textRoleAndTimingRead": true,
+        "pixelsViewedByThisAgent": false,
+        "boundary": "只亲读图作用/变量/释放时机；没有逐PNG实看，不把作者已实看措辞冒成本代理实看。"
+      },
+      "findingIds": [],
+      "status": "substantively_read_not_final_acceptance"
+    },
+    {
+      "eventId": "D02-concept-04",
+      "actualDay": 2,
+      "order": 7,
+      "minutes": 20,
+      "label": "矩阵加乘与转置：解释、示范与本包完整短接手",
+      "dailyEntry": "资料/教学备课母本/逐日实施稿/第02天.md",
+      "dailyEntryLineRange": [
+        86,
+        98
+      ],
+      "sources": [
+        {
+          "path": "资料/教学备课母本/M1概念实做/线代-D02-矩阵加乘与转置.md",
+          "sha256": "a87b032ee56d3ca790b9be7657dbe9efc44dc8f75ec50b3ee6c62e45fce6c21e",
+          "fileLineCount": 74,
+          "eventRelevantLineRange": [
+            1,
+            74
+          ],
+          "readComplete": true,
+          "readingScope": "完整文件全部正文亲读；共享源按本事件范围判断"
+        }
+      ],
+      "textReadComplete": true,
+      "substantiveJudgment": "同格加法与行列乘法分开，AB列作用及结果格明确；接手补AB第二列、算BA一格判断次序。核答AB=[[2,1],[1,1]]且BA异，提交后转置倒序有具体一格论证。失败回行列，不开算术摸底。后段转置不另强加全套测；消费者2020Q14对象区分/2024Q08左右乘。",
+      "wrapupAssessment": "按实际核答、边界及当前对象判断收口素材；多个源三项已分别成文，其余有具体框架/边界/消费者可据真实原答分别整理。日稿要求交流后分别交付，未按缺标题机械判无框架。D4短核答缺备另列。",
+      "failurePrerequisiteAndEstimate": "正文具体最早断点及返回已核；必要前置未通停真正依赖任务，超时留具体未完动作/原位。不以分钟表证明够用，均含讲解/动笔/反馈但未学生实测；2019Q11关联已定点核原题关闭，无需D15多内变量法则。",
+      "visualAssessment": {
+        "textRoleAndTimingRead": true,
+        "pixelsViewedByThisAgent": false,
+        "boundary": "只亲读图作用/变量/释放时机；没有逐PNG实看，不把作者已实看措辞冒成本代理实看。"
+      },
+      "findingIds": [],
+      "status": "substantively_read_not_final_acceptance"
+    },
+    {
+      "eventId": "D02-concept-03",
+      "actualDay": 2,
+      "order": 8,
+      "minutes": 30,
+      "label": "行列式与余子式：解释、示范与本包完整短接手",
+      "dailyEntry": "资料/教学备课母本/逐日实施稿/第02天.md",
+      "dailyEntryLineRange": [
+        98,
+        112
+      ],
+      "sources": [
+        {
+          "path": "资料/教学备课母本/M1概念实做/线代-D02-行列式与余子式.md",
+          "sha256": "597dd81417e3d0faab62a0b1d1ac7ba79335f7ddc2726b20388819574e2e81fc",
+          "fileLineCount": 81,
+          "eventRelevantLineRange": [
+            1,
+            81
+          ],
+          "readComplete": true,
+          "readingScope": "完整文件全部正文亲读；共享源按本事件范围判断"
+        }
+      ],
+      "textReadComplete": true,
+      "substantiveJudgment": "矩阵与行列式数分开；删行列、余子式/代数余子式位置符号、元素乘本格余子式逐处解释。T第2行接手交C22=1、C23=4与行列式13，停点/同序核答/错误返回齐。性质和参数零边界真实，异行配对非正常展开。消费者2020Q14与2019Q14。",
+      "wrapupAssessment": "按实际核答、边界及当前对象判断收口素材；多个源三项已分别成文，其余有具体框架/边界/消费者可据真实原答分别整理。日稿要求交流后分别交付，未按缺标题机械判无框架。D4短核答缺备另列。",
+      "failurePrerequisiteAndEstimate": "正文具体最早断点及返回已核；必要前置未通停真正依赖任务，超时留具体未完动作/原位。不以分钟表证明够用，均含讲解/动笔/反馈但未学生实测；2019Q11关联已定点核原题关闭，无需D15多内变量法则。",
+      "visualAssessment": {
+        "textRoleAndTimingRead": true,
+        "pixelsViewedByThisAgent": false,
+        "boundary": "只亲读图作用/变量/释放时机；没有逐PNG实看，不把作者已实看措辞冒成本代理实看。"
+      },
+      "findingIds": [],
+      "status": "substantively_read_not_final_acceptance"
+    },
+    {
+      "eventId": "D03-concept-02",
+      "actualDay": 2,
+      "order": 11,
+      "minutes": 50,
+      "label": "消元、秩与等价：解释、示范与本包完整短接手",
+      "dailyEntry": "资料/教学备课母本/逐日实施稿/第02天.md",
+      "dailyEntryLineRange": [
+        132,
+        140
+      ],
+      "sources": [
+        {
+          "path": "资料/教学备课母本/M1概念实做/线代-D03-消元秩与等价.md",
+          "sha256": "2005c07062549cf0e3b556eac158ba5f4c2694d523653bdeea1fbc0a44af41d1",
+          "fileLineCount": 196,
+          "eventRelevantLineRange": [
+            7,
+            196
+          ],
+          "readComplete": true,
+          "readingScope": "完整文件全部正文亲读；共享源按本事件范围判断"
+        }
+      ],
+      "textReadComplete": true,
+      "substantiveJudgment": "整行方程同解→阶梯主元秩→列操作非同解→两侧初等矩阵→列组合→等价限制→参数分支，四轮主线完整。新第2轮原AF第二列并补全、第3轮原A输入与b列组合均有学生产物/停点/核答；b=(2,5,7)=a1+a2+a3，t=0秩2否则3。15/13/10/12=50；接2018Q23等原题。",
+      "wrapupAssessment": "按实际核答、边界及当前对象判断收口素材；多个源三项已分别成文，其余有具体框架/边界/消费者可据真实原答分别整理。日稿要求交流后分别交付，未按缺标题机械判无框架。D4短核答缺备另列。",
+      "failurePrerequisiteAndEstimate": "正文具体最早断点及返回已核；必要前置未通停真正依赖任务，超时留具体未完动作/原位。不以分钟表证明够用，均含讲解/动笔/反馈但未学生实测；2019Q11关联已定点核原题关闭，无需D15多内变量法则。",
+      "visualAssessment": {
+        "textRoleAndTimingRead": true,
+        "pixelsViewedByThisAgent": false,
+        "boundary": "只亲读图作用/变量/释放时机；没有逐PNG实看，不把作者已实看措辞冒成本代理实看。"
+      },
+      "findingIds": [],
+      "status": "substantively_read_not_final_acceptance"
+    },
+    {
+      "eventId": "D03-concept-03",
+      "actualDay": 3,
+      "order": 3,
+      "minutes": 35,
+      "label": "逆、伴随与分块：解释、示范与本包完整短接手",
+      "dailyEntry": "资料/教学备课母本/逐日实施稿/第03天.md",
+      "dailyEntryLineRange": [
+        48,
+        62
+      ],
+      "sources": [
+        {
+          "path": "资料/教学备课母本/M1概念实做/线代-D03-逆伴随与分块.md",
+          "sha256": "d47cd9f451351082738f101f8327093576c6f498ba1d828546fa1856f450448d",
+          "fileLineCount": 130,
+          "eventRelevantLineRange": [
+            1,
+            130
+          ],
+          "readComplete": true,
+          "readingScope": "完整文件全部正文亲读；共享源按本事件范围判断"
+        }
+      ],
+      "textReadComplete": true,
+      "substantiveJudgment": "从输出还原输入定义逆，增广左右同步行变换，余子式再转置构伴随，分块按兼容尺寸解右上块。接手N逆有存在理由/完整矩阵/乘回，核答[[1/2,-1/6],[0,1/3]]；奇异伴随与块逆条件、次序、失败返回明确。消费者2024Q08、2023Q08；未把任意矩阵都套块逆。",
+      "wrapupAssessment": "按实际核答、边界及当前对象判断收口素材；多个源三项已分别成文，其余有具体框架/边界/消费者可据真实原答分别整理。日稿要求交流后分别交付，未按缺标题机械判无框架。D4短核答缺备另列。",
+      "failurePrerequisiteAndEstimate": "正文具体最早断点及返回已核；必要前置未通停真正依赖任务，超时留具体未完动作/原位。不以分钟表证明够用，均含讲解/动笔/反馈但未学生实测；2019Q11关联已定点核原题关闭，无需D15多内变量法则。",
+      "visualAssessment": {
+        "textRoleAndTimingRead": true,
+        "pixelsViewedByThisAgent": false,
+        "boundary": "只亲读图作用/变量/释放时机；没有逐PNG实看，不把作者已实看措辞冒成本代理实看。"
+      },
+      "findingIds": [],
+      "status": "substantively_read_not_final_acceptance"
+    },
+    {
+      "eventId": "D04-concept-02",
+      "actualDay": 3,
+      "order": 9,
+      "minutes": 30,
+      "label": "向量线性组合与相关：解释、示范与本包完整短接手",
+      "dailyEntry": "资料/教学备课母本/逐日实施稿/第03天.md",
+      "dailyEntryLineRange": [
+        114,
+        126
+      ],
+      "sources": [
+        {
+          "path": "资料/教学备课母本/M1概念实做/线代-D04-线性组合与相关.md",
+          "sha256": "5dbd33a70948328869f97ca50801b51fddccc068980066d2c7f1f82273440eaa",
+          "fileLineCount": 75,
+          "eventRelevantLineRange": [
+            1,
+            75
+          ],
+          "readComplete": true,
+          "readingScope": "完整文件全部正文亲读；共享源按本事件范围判断"
+        }
+      ],
+      "textReadComplete": true,
+      "substantiveJudgment": "整列共同系数拼目标，非零系数零组合定义相关；两两不成比例不冒称整组无关。一次交δ在α/γ的表示与无关证明，核答δ=3α-γ及零右端两行判据齐。秩比较列数而非总拿行数，失败区分表示目标与无关目标。消费者2025Q16、2019Q22。",
+      "wrapupAssessment": "按实际核答、边界及当前对象判断收口素材；多个源三项已分别成文，其余有具体框架/边界/消费者可据真实原答分别整理。日稿要求交流后分别交付，未按缺标题机械判无框架。D4短核答缺备另列。",
+      "failurePrerequisiteAndEstimate": "正文具体最早断点及返回已核；必要前置未通停真正依赖任务，超时留具体未完动作/原位。不以分钟表证明够用，均含讲解/动笔/反馈但未学生实测；2019Q11关联已定点核原题关闭，无需D15多内变量法则。",
+      "visualAssessment": {
+        "textRoleAndTimingRead": true,
+        "pixelsViewedByThisAgent": false,
+        "boundary": "只亲读图作用/变量/释放时机；没有逐PNG实看，不把作者已实看措辞冒成本代理实看。"
+      },
+      "findingIds": [],
+      "status": "substantively_read_not_final_acceptance"
+    },
+    {
+      "eventId": "D04-concept-03",
+      "actualDay": 3,
+      "order": 10,
+      "minutes": 30,
+      "label": "方程相容、自由变量与通解：解释、示范与本包完整短接手",
+      "dailyEntry": "资料/教学备课母本/逐日实施稿/第03天.md",
+      "dailyEntryLineRange": [
+        126,
+        136
+      ],
+      "sources": [
+        {
+          "path": "资料/教学备课母本/M1概念实做/线代-D04-方程组与通解.md",
+          "sha256": "907721c48985118d4870a3e0b283c95f92a9f95aa9941acc3fa1c7c4fbe6b415",
+          "fileLineCount": 121,
+          "eventRelevantLineRange": [
+            1,
+            121
+          ],
+          "readComplete": true,
+          "readingScope": "完整文件全部正文亲读；共享源按本事件范围判断"
+        }
+      ],
+      "textReadComplete": true,
+      "substantiveJudgment": "同一次增广消元读相容/矛盾，自由变量→特解加齐次，基础解系同时无关且表示全部；克拉默替列条件具体。接手两方程三未知量交全部过程，核答(2,0,0)+s(-1,1,0)+t(-1,0,1)与回代齐，三项收口已成文。消费者2016Q22P01/2025Q16/2020Q07。",
+      "wrapupAssessment": "按实际核答、边界及当前对象判断收口素材；多个源三项已分别成文，其余有具体框架/边界/消费者可据真实原答分别整理。日稿要求交流后分别交付，未按缺标题机械判无框架。D4短核答缺备另列。",
+      "failurePrerequisiteAndEstimate": "正文具体最早断点及返回已核；必要前置未通停真正依赖任务，超时留具体未完动作/原位。不以分钟表证明够用，均含讲解/动笔/反馈但未学生实测；2019Q11关联已定点核原题关闭，无需D15多内变量法则。",
+      "visualAssessment": {
+        "textRoleAndTimingRead": true,
+        "pixelsViewedByThisAgent": false,
+        "boundary": "只亲读图作用/变量/释放时机；没有逐PNG实看，不把作者已实看措辞冒成本代理实看。"
+      },
+      "findingIds": [],
+      "status": "substantively_read_not_final_acceptance"
+    },
+    {
+      "eventId": "D06-concept-02",
+      "actualDay": 3,
+      "order": 12,
+      "minutes": 35,
+      "label": "特征定义与空间：解释、示范与本包完整短接手",
+      "dailyEntry": "资料/教学备课母本/逐日实施稿/第03天.md",
+      "dailyEntryLineRange": [
+        146,
+        160
+      ],
+      "sources": [
+        {
+          "path": "资料/教学备课母本/M1概念实做/线代-D06-特征值与特征空间.md",
+          "sha256": "9e18894568da7c85e690b156202b1c071ead2e72695f40832e2ac402dfea7d98",
+          "fileLineCount": 86,
+          "eventRelevantLineRange": [
+            1,
+            86
+          ],
+          "readComplete": true,
+          "readingScope": "完整文件全部正文亲读；共享源按本事件范围判断"
+        }
+      ],
+      "textReadComplete": true,
+      "substantiveJudgment": "Av=λv明确同一数乘整列非零输入，特征方程到全部向量/空间，迹幂和重数不替空间维数。λ=3接手交t(1,1),t≠0、乘回和维1；空间含零、特征向量非零讲清。J/K边界和具体返回齐。消费者2017Q14及2020Q23P01，非零前提不漏。",
+      "wrapupAssessment": "按实际核答、边界及当前对象判断收口素材；多个源三项已分别成文，其余有具体框架/边界/消费者可据真实原答分别整理。日稿要求交流后分别交付，未按缺标题机械判无框架。D4短核答缺备另列。",
+      "failurePrerequisiteAndEstimate": "正文具体最早断点及返回已核；必要前置未通停真正依赖任务，超时留具体未完动作/原位。不以分钟表证明够用，均含讲解/动笔/反馈但未学生实测；2019Q11关联已定点核原题关闭，无需D15多内变量法则。",
+      "visualAssessment": {
+        "textRoleAndTimingRead": true,
+        "pixelsViewedByThisAgent": false,
+        "boundary": "只亲读图作用/变量/释放时机；没有逐PNG实看，不把作者已实看措辞冒成本代理实看。"
+      },
+      "findingIds": [],
+      "status": "substantively_read_not_final_acceptance"
+    },
+    {
+      "eventId": "D03-concept-01",
+      "actualDay": 4,
+      "order": 3,
+      "minutes": 20,
+      "label": "原函数入口：解释、示范与本包完整短接手",
+      "dailyEntry": "资料/教学备课母本/逐日实施稿/第04天.md",
+      "dailyEntryLineRange": [
+        49,
+        63
+      ],
+      "sources": [
+        {
+          "path": "资料/教学备课母本/逐日实施稿/第04天.md",
+          "sha256": "da9dd9b00cda7281e1ad6834a7a9c91bf9da44a85c9ec57b71d1f15a8568c26b",
+          "fileLineCount": 195,
+          "eventRelevantLineRange": [
+            49,
+            63
+          ],
+          "readComplete": true,
+          "readingScope": "本概念内联段及实际图绑定说明亲读；非全日原题逐题复读"
+        }
+      ],
+      "textReadComplete": true,
+      "substantiveJudgment": "原函数按F′=f倒向核验，C任意常数，服务2016Q02完整候选。接手F=x²+5对f=2x求导并说明5作用有明确产物，但只写交流后给规范表达，未备本短接手实际核答/具体返回。日稿累积图要求提前解释0积到x和A′，与当前尚未教积分不合。硬项C54-03/04。",
+      "wrapupAssessment": "按实际核答、边界及当前对象判断收口素材；多个源三项已分别成文，其余有具体框架/边界/消费者可据真实原答分别整理。日稿要求交流后分别交付，未按缺标题机械判无框架。D4短核答缺备另列。",
+      "failurePrerequisiteAndEstimate": "正文具体最早断点及返回已核；必要前置未通停真正依赖任务，超时留具体未完动作/原位。不以分钟表证明够用，均含讲解/动笔/反馈但未学生实测；2019Q11关联已定点核原题关闭，无需D15多内变量法则。",
+      "visualAssessment": {
+        "textRoleAndTimingRead": true,
+        "pixelsViewedByThisAgent": false,
+        "boundary": "只亲读图作用/变量/释放时机；没有逐PNG实看，不把作者已实看措辞冒成本代理实看。"
+      },
+      "findingIds": [
+        "C54-03",
+        "C54-04"
+      ],
+      "status": "confirmed_preparation_gap"
+    },
+    {
+      "eventId": "D04-concept-01",
+      "actualDay": 4,
+      "order": 7,
+      "minutes": 40,
+      "label": "基础积分公式、换元和分部：解释、示范与本包完整短接手",
+      "dailyEntry": "资料/教学备课母本/逐日实施稿/第04天.md",
+      "dailyEntryLineRange": [
+        93,
+        105
+      ],
+      "sources": [
+        {
+          "path": "资料/教学备课母本/M1概念实做/积分-D04-不定积分换元分部.md",
+          "sha256": "74fff0282ad723f593ddd475fa51240704f8aac9737afe36d322f436f3c313f8",
+          "fileLineCount": 179,
+          "eventRelevantLineRange": [
+            1,
+            179
+          ],
+          "readComplete": true,
+          "readingScope": "完整文件全部正文亲读；共享源按本事件范围判断"
+        }
+      ],
+      "textReadComplete": true,
+      "substantiveJudgment": "倒读求导表附区间/常数，换元整个微分，分部由乘积法则并比较剩余难度，有理式恒等拆分。四轮完整接手与核答齐，半系数换元/对数绝对值/分部负号/通分回验都有具体返回。第二换元先选分支，不把积分乘积分。直接接2025Q17拆分桥，完整原问留D5。",
+      "wrapupAssessment": "按实际核答、边界及当前对象判断收口素材；多个源三项已分别成文，其余有具体框架/边界/消费者可据真实原答分别整理。日稿要求交流后分别交付，未按缺标题机械判无框架。D4短核答缺备另列。",
+      "failurePrerequisiteAndEstimate": "正文具体最早断点及返回已核；必要前置未通停真正依赖任务，超时留具体未完动作/原位。不以分钟表证明够用，均含讲解/动笔/反馈但未学生实测；2019Q11关联已定点核原题关闭，无需D15多内变量法则。",
+      "visualAssessment": {
+        "textRoleAndTimingRead": true,
+        "pixelsViewedByThisAgent": false,
+        "boundary": "只亲读图作用/变量/释放时机；没有逐PNG实看，不把作者已实看措辞冒成本代理实看。"
+      },
+      "findingIds": [],
+      "status": "substantively_read_not_final_acceptance"
+    },
+    {
+      "eventId": "D05-concept-01",
+      "actualDay": 5,
+      "order": 2,
+      "minutes": 35,
+      "label": "定积分及性质与端点计算：解释、示范与本包完整短接手",
+      "dailyEntry": "资料/教学备课母本/逐日实施稿/第05天.md",
+      "dailyEntryLineRange": [
+        37,
+        49
+      ],
+      "sources": [
+        {
+          "path": "资料/教学备课母本/M1概念实做/积分-D05-定积分性质与端点.md",
+          "sha256": "38369b43f47cea12bc677aca02237af813db04139000e25a178992c5f0aca440",
+          "fileLineCount": 136,
+          "eventRelevantLineRange": [
+            1,
+            136
+          ],
+          "readComplete": true,
+          "readingScope": "完整文件全部正文亲读；共享源按本事件范围判断"
+        }
+      ],
+      "textReadComplete": true,
+      "substantiveJudgment": "取样贡献含宽度、最大网格趋零、有向累加接定积分；端值差/换限/平均/比较附条件。三轮接手常高度贡献6、移位反正切正反向值、x在[1,3]积分4平均2和界2≤4≤6；核答与最早断点齐。消费者2025Q17、2016Q21、2020Q03，端点无界不能直接普通代入。",
+      "wrapupAssessment": "按实际核答、边界及当前对象判断收口素材；多个源三项已分别成文，其余有具体框架/边界/消费者可据真实原答分别整理。日稿要求交流后分别交付，未按缺标题机械判无框架。D4短核答缺备另列。",
+      "failurePrerequisiteAndEstimate": "正文具体最早断点及返回已核；必要前置未通停真正依赖任务，超时留具体未完动作/原位。不以分钟表证明够用，均含讲解/动笔/反馈但未学生实测；2019Q11关联已定点核原题关闭，无需D15多内变量法则。",
+      "visualAssessment": {
+        "textRoleAndTimingRead": true,
+        "pixelsViewedByThisAgent": false,
+        "boundary": "只亲读图作用/变量/释放时机；没有逐PNG实看，不把作者已实看措辞冒成本代理实看。"
+      },
+      "findingIds": [],
+      "status": "substantively_read_not_final_acceptance"
+    },
+    {
+      "eventId": "D05-concept-02",
+      "actualDay": 5,
+      "order": 4,
+      "minutes": 30,
+      "label": "极大无关组与表示：解释、示范与本包完整短接手",
+      "dailyEntry": "资料/教学备课母本/逐日实施稿/第05天.md",
+      "dailyEntryLineRange": [
+        59,
+        75
+      ],
+      "sources": [
+        {
+          "path": "资料/教学备课母本/M1概念实做/线代-D05-极大无关组与表示.md",
+          "sha256": "49c8a60f2a98752dd9260c59b5726c9f6122c565993754b2487e5cc3bcb87979",
+          "fileLineCount": 61,
+          "eventRelevantLineRange": [
+            1,
+            61
+          ],
+          "readComplete": true,
+          "readingScope": "完整文件全部正文亲读；共享源按本事件范围判断"
+        }
+      ],
+      "textReadComplete": true,
+      "substantiveJudgment": "极大无关组双条件为无关且表示全部原列；行消元选回原列，行列变换保留对象分清。接手α1/α3判断及α2=α3-α1，核答两分量无关证明齐。同秩非同空间有具体反例和失败返回。消费者2024Q16/2016Q22P02是回看，不造D4依赖D5命名。",
+      "wrapupAssessment": "按实际核答、边界及当前对象判断收口素材；多个源三项已分别成文，其余有具体框架/边界/消费者可据真实原答分别整理。日稿要求交流后分别交付，未按缺标题机械判无框架。D4短核答缺备另列。",
+      "failurePrerequisiteAndEstimate": "正文具体最早断点及返回已核；必要前置未通停真正依赖任务，超时留具体未完动作/原位。不以分钟表证明够用，均含讲解/动笔/反馈但未学生实测；2019Q11关联已定点核原题关闭，无需D15多内变量法则。",
+      "visualAssessment": {
+        "textRoleAndTimingRead": true,
+        "pixelsViewedByThisAgent": false,
+        "boundary": "只亲读图作用/变量/释放时机；没有逐PNG实看，不把作者已实看措辞冒成本代理实看。"
+      },
+      "findingIds": [],
+      "status": "substantively_read_not_final_acceptance"
+    },
+    {
+      "eventId": "D06-concept-01",
+      "actualDay": 5,
+      "order": 9,
+      "minutes": 40,
+      "label": "二重积分直角区域：解释、示范与本包完整短接手",
+      "dailyEntry": "资料/教学备课母本/逐日实施稿/第05天.md",
+      "dailyEntryLineRange": [
+        115,
+        127
+      ],
+      "sources": [
+        {
+          "path": "资料/教学备课母本/M1概念实做/积分-D06-直角区域二重积分.md",
+          "sha256": "ccd6109998df2c9322fa7410a78fd130419775de23ffea3fdc1fdd08c1525537",
+          "fileLineCount": 153,
+          "eventRelevantLineRange": [
+            1,
+            153
+          ],
+          "readComplete": true,
+          "readingScope": "完整文件全部正文亲读；共享源按本事件范围判断"
+        }
+      ],
+      "textReadComplete": true,
+      "substantiveJudgment": "两个输入、区域和权重分开；小块权重乘面积、固定一变量内积、同三角形换切片；中值只用已释充分条件。三轮面积1/2、x加权双序1/3、界/平均高度2/3和点(2/3,0)均有完整接手核答。区域先核后算，失败回真实切片；消费者2020Q10及后续2016Q18。",
+      "wrapupAssessment": "按实际核答、边界及当前对象判断收口素材；多个源三项已分别成文，其余有具体框架/边界/消费者可据真实原答分别整理。日稿要求交流后分别交付，未按缺标题机械判无框架。D4短核答缺备另列。",
+      "failurePrerequisiteAndEstimate": "正文具体最早断点及返回已核；必要前置未通停真正依赖任务，超时留具体未完动作/原位。不以分钟表证明够用，均含讲解/动笔/反馈但未学生实测；2019Q11关联已定点核原题关闭，无需D15多内变量法则。",
+      "visualAssessment": {
+        "textRoleAndTimingRead": true,
+        "pixelsViewedByThisAgent": false,
+        "boundary": "只亲读图作用/变量/释放时机；没有逐PNG实看，不把作者已实看措辞冒成本代理实看。"
+      },
+      "findingIds": [],
+      "status": "substantively_read_not_final_acceptance"
+    },
+    {
+      "eventId": "D06-concept-03",
+      "actualDay": 6,
+      "order": 6,
+      "minutes": 10,
+      "label": "对称积分前的奇偶性：先查定义域，再比较相反输入的输出",
+      "dailyEntry": "资料/教学备课母本/逐日实施稿/第06天.md",
+      "dailyEntryLineRange": [
+        72,
+        86
+      ],
+      "sources": [
+        {
+          "path": "资料/教学备课母本/概念与方法/奇偶性与对称积分接手.md",
+          "sha256": "173890e56e10379174b412803f73bf7a5f340b200af661284ccd8051bc3e0367",
+          "fileLineCount": 216,
+          "eventRelevantLineRange": [
+            1,
+            216
+          ],
+          "readComplete": true,
+          "readingScope": "完整文件全部正文亲读；共享源按本事件范围判断"
+        }
+      ],
+      "textReadComplete": true,
+      "substantiveJudgment": "先核对称域再代相反输入，普通积分存在才能相消，二维只变x保持y。矩形P=x(1+y²)接手连区域/变号/积分0依据，核答和三项收口齐；原题另30分钟且提交前隐藏原题图/拆项/换元。首段同时说原题前和紧接原题后矛盾。消费者2016Q18。",
+      "wrapupAssessment": "按实际核答、边界及当前对象判断收口素材；多个源三项已分别成文，其余有具体框架/边界/消费者可据真实原答分别整理。日稿要求交流后分别交付，未按缺标题机械判无框架。D4短核答缺备另列。",
+      "failurePrerequisiteAndEstimate": "正文具体最早断点及返回已核；必要前置未通停真正依赖任务，超时留具体未完动作/原位。不以分钟表证明够用，均含讲解/动笔/反馈但未学生实测；2019Q11关联已定点核原题关闭，无需D15多内变量法则。",
+      "visualAssessment": {
+        "textRoleAndTimingRead": true,
+        "pixelsViewedByThisAgent": false,
+        "boundary": "只亲读图作用/变量/释放时机；没有逐PNG实看，不把作者已实看措辞冒成本代理实看。"
+      },
+      "findingIds": [
+        "C54-02"
+      ],
+      "status": "substantively_read_not_final_acceptance"
+    },
+    {
+      "eventId": "D07-concept-01",
+      "actualDay": 6,
+      "order": 12,
+      "minutes": 25,
+      "label": "圆域与极坐标面积元：解释、示范与本包完整短接手",
+      "dailyEntry": "资料/教学备课母本/逐日实施稿/第06天.md",
+      "dailyEntryLineRange": [
+        136,
+        148
+      ],
+      "sources": [
+        {
+          "path": "资料/教学备课母本/M1概念实做/积分-D07-圆域与极坐标.md",
+          "sha256": "276acc8fcece7f0609e7243edae766083fe8bfb3c21d5900d70c931bbe55ba6b",
+          "fileLineCount": 107,
+          "eventRelevantLineRange": [
+            1,
+            107
+          ],
+          "readComplete": true,
+          "readingScope": "完整文件全部正文亲读；共享源按本事件范围判断"
+        }
+      ],
+      "textReadComplete": true,
+      "substantiveJudgment": "距离方向接坐标，扇环真实面积推r因子，平移后极坐标两步骤分清。第一象限单位圆加权π/8、移心圆盘y积分8π两轮完整产物/停点/核答；圆心常数和面积元失误有具体返回。角端/原点多表示零面积边界解释齐。概念D6，消费者2017Q20在D7。",
+      "wrapupAssessment": "按实际核答、边界及当前对象判断收口素材；多个源三项已分别成文，其余有具体框架/边界/消费者可据真实原答分别整理。日稿要求交流后分别交付，未按缺标题机械判无框架。D4短核答缺备另列。",
+      "failurePrerequisiteAndEstimate": "正文具体最早断点及返回已核；必要前置未通停真正依赖任务，超时留具体未完动作/原位。不以分钟表证明够用，均含讲解/动笔/反馈但未学生实测；2019Q11关联已定点核原题关闭，无需D15多内变量法则。",
+      "visualAssessment": {
+        "textRoleAndTimingRead": true,
+        "pixelsViewedByThisAgent": false,
+        "boundary": "只亲读图作用/变量/释放时机；没有逐PNG实看，不把作者已实看措辞冒成本代理实看。"
+      },
+      "findingIds": [],
+      "status": "substantively_read_not_final_acceptance"
+    },
+    {
+      "eventId": "D07-concept-02",
+      "actualDay": 7,
+      "order": 4,
+      "minutes": 30,
+      "label": "相似对角化与幂：解释、示范与本包完整短接手",
+      "dailyEntry": "资料/教学备课母本/逐日实施稿/第07天.md",
+      "dailyEntryLineRange": [
+        60,
+        74
+      ],
+      "sources": [
+        {
+          "path": "资料/教学备课母本/M1概念实做/线代-D07-相似对角化与幂.md",
+          "sha256": "93e0e97a31a5b7726189ba7dbfe2962205c1942cc1e14f0002bc9e66f30efe18",
+          "fileLineCount": 80,
+          "eventRelevantLineRange": [
+            1,
+            80
+          ],
+          "readComplete": true,
+          "readingScope": "完整文件全部正文亲读；共享源按本事件范围判断"
+        }
+      ],
+      "textReadComplete": true,
+      "substantiveJudgment": "独立特征列→AP=PΛ→可逆左乘/相似，重根方向数与幂还原有依据。接手换列配Λ′=diag(3,2)并核列顺序、A²=[[4,5],[0,9]]齐。失败回具体首列/所求A幂；相同特征值不充分有J/2I反例。消费者2023Q22P02与2020Q08。",
+      "wrapupAssessment": "按实际核答、边界及当前对象判断收口素材；多个源三项已分别成文，其余有具体框架/边界/消费者可据真实原答分别整理。日稿要求交流后分别交付，未按缺标题机械判无框架。D4短核答缺备另列。",
+      "failurePrerequisiteAndEstimate": "正文具体最早断点及返回已核；必要前置未通停真正依赖任务，超时留具体未完动作/原位。不以分钟表证明够用，均含讲解/动笔/反馈但未学生实测；2019Q11关联已定点核原题关闭，无需D15多内变量法则。",
+      "visualAssessment": {
+        "textRoleAndTimingRead": true,
+        "pixelsViewedByThisAgent": false,
+        "boundary": "只亲读图作用/变量/释放时机；没有逐PNG实看，不把作者已实看措辞冒成本代理实看。"
+      },
+      "findingIds": [],
+      "status": "substantively_read_not_final_acceptance"
+    },
+    {
+      "eventId": "D08-concept-01",
+      "actualDay": 8,
+      "order": 5,
+      "minutes": 35,
+      "label": "换序与必要平移：解释、示范与本包完整短接手",
+      "dailyEntry": "资料/教学备课母本/逐日实施稿/第08天.md",
+      "dailyEntryLineRange": [
+        62,
+        74
+      ],
+      "sources": [
+        {
+          "path": "资料/教学备课母本/M1概念实做/积分-D08-换序分段与必要平移.md",
+          "sha256": "0252545900937ca05068705fdd189b9818cd785bced5c812f086ac9be909a45c",
+          "fileLineCount": 111,
+          "eventRelevantLineRange": [
+            1,
+            111
+          ],
+          "readComplete": true,
+          "readingScope": "完整文件全部正文亲读；共享源按本事件范围判断"
+        }
+      ],
+      "textReadComplete": true,
+      "substantiveJudgment": "同三角区域竖切在x=1换边界，横切合一段；平移区域/被积函数/面积元同步；两个径界取交集。接手两种面积式得1，移心平方只到完整合法变换式，核答与阶段停点清楚，不强迫新积分算完。失败回具体交点/常数/r因子。消费者2024Q06、2025Q20。",
+      "wrapupAssessment": "按实际核答、边界及当前对象判断收口素材；多个源三项已分别成文，其余有具体框架/边界/消费者可据真实原答分别整理。日稿要求交流后分别交付，未按缺标题机械判无框架。D4短核答缺备另列。",
+      "failurePrerequisiteAndEstimate": "正文具体最早断点及返回已核；必要前置未通停真正依赖任务，超时留具体未完动作/原位。不以分钟表证明够用，均含讲解/动笔/反馈但未学生实测；2019Q11关联已定点核原题关闭，无需D15多内变量法则。",
+      "visualAssessment": {
+        "textRoleAndTimingRead": true,
+        "pixelsViewedByThisAgent": false,
+        "boundary": "只亲读图作用/变量/释放时机；没有逐PNG实看，不把作者已实看措辞冒成本代理实看。"
+      },
+      "findingIds": [],
+      "status": "substantively_read_not_final_acceptance"
+    },
+    {
+      "eventId": "D08-concept-02",
+      "actualDay": 8,
+      "order": 8,
+      "minutes": 40,
+      "label": "内积、正交化及正交对角化：解释、示范与本包完整短接手",
+      "dailyEntry": "资料/教学备课母本/逐日实施稿/第08天.md",
+      "dailyEntryLineRange": [
+        94,
+        108
+      ],
+      "sources": [
+        {
+          "path": "资料/教学备课母本/M1概念实做/线代-D08-施密特与正交对角化.md",
+          "sha256": "6ce979bfad2a3c92c1fa4d3d6ff9d1b29297d28da997ad040b8525c65075849e",
+          "fileLineCount": 107,
+          "eventRelevantLineRange": [
+            1,
+            107
+          ],
+          "readComplete": true,
+          "readingScope": "完整文件全部正文亲读；共享源按本事件范围判断"
+        }
+      ],
+      "textReadComplete": true,
+      "substantiveJudgment": "内积长度→减投影解系数→非零单位化→Q转置为逆→对称谱，均有具体对象。C换对角顺序接手交Q′=1/√2[[1,1],[-1,1]]及单位正交/特征列双核验；零余量不除，高维减全部已有方向，混不同特征空间不误保特征值。消费者2017Q23既有桥/后续完整问。",
+      "wrapupAssessment": "按实际核答、边界及当前对象判断收口素材；多个源三项已分别成文，其余有具体框架/边界/消费者可据真实原答分别整理。日稿要求交流后分别交付，未按缺标题机械判无框架。D4短核答缺备另列。",
+      "failurePrerequisiteAndEstimate": "正文具体最早断点及返回已核；必要前置未通停真正依赖任务，超时留具体未完动作/原位。不以分钟表证明够用，均含讲解/动笔/反馈但未学生实测；2019Q11关联已定点核原题关闭，无需D15多内变量法则。",
+      "visualAssessment": {
+        "textRoleAndTimingRead": true,
+        "pixelsViewedByThisAgent": false,
+        "boundary": "只亲读图作用/变量/释放时机；没有逐PNG实看，不把作者已实看措辞冒成本代理实看。"
+      },
+      "findingIds": [],
+      "status": "substantively_read_not_final_acceptance"
+    },
+    {
+      "eventId": "D09-concept-01",
+      "actualDay": 9,
+      "order": 4,
+      "minutes": 40,
+      "label": "一阶方程：解释、示范与本包完整短接手",
+      "dailyEntry": "资料/教学备课母本/逐日实施稿/第09天.md",
+      "dailyEntryLineRange": [
+        57,
+        69
+      ],
+      "sources": [
+        {
+          "path": "资料/教学备课母本/M1概念实做/微分应用-D09-一阶方程.md",
+          "sha256": "562a62684f9aca61406b901cc76f8e84c7a54293913f4a86592a338991795d1b",
+          "fileLineCount": 101,
+          "eventRelevantLineRange": [
+            7,
+            101
+          ],
+          "readComplete": true,
+          "readingScope": "完整文件全部正文亲读；共享源按本事件范围判断"
+        }
+      ],
+      "textReadComplete": true,
+      "substantiveJudgment": "未知整个函数、初值选一族具体；可分离保零解，积分因子从乘积导数凑出，比值齐次代换含u项。三次接手有停点和核答：2e^(x²)/0、x-1/2+3e^(-2x)/2、x(lnx+2)，区间/初值/回代齐。消费者2025Q15与2016Q11，原题正确路线不强换。",
+      "wrapupAssessment": "按实际核答、边界及当前对象判断收口素材；多个源三项已分别成文，其余有具体框架/边界/消费者可据真实原答分别整理。日稿要求交流后分别交付，未按缺标题机械判无框架。D4短核答缺备另列。",
+      "failurePrerequisiteAndEstimate": "正文具体最早断点及返回已核；必要前置未通停真正依赖任务，超时留具体未完动作/原位。不以分钟表证明够用，均含讲解/动笔/反馈但未学生实测；2019Q11关联已定点核原题关闭，无需D15多内变量法则。",
+      "visualAssessment": {
+        "textRoleAndTimingRead": true,
+        "pixelsViewedByThisAgent": false,
+        "boundary": "只亲读图作用/变量/释放时机；没有逐PNG实看，不把作者已实看措辞冒成本代理实看。"
+      },
+      "findingIds": [],
+      "status": "substantively_read_not_final_acceptance"
+    },
+    {
+      "eventId": "D09-concept-02",
+      "actualDay": 9,
+      "order": 6,
+      "minutes": 35,
+      "label": "二次型与合同：解释、示范与本包完整短接手",
+      "dailyEntry": "资料/教学备课母本/逐日实施稿/第09天.md",
+      "dailyEntryLineRange": [
+        79,
+        95
+      ],
+      "sources": [
+        {
+          "path": "资料/教学备课母本/M1概念实做/线代-D09-二次型与合同.md",
+          "sha256": "3cfd167aa6ab29ed8b1c5a1820c52ca41d3100ee3bbbebc7fab076eadf544544",
+          "fileLineCount": 110,
+          "eventRelevantLineRange": [
+            1,
+            110
+          ],
+          "readComplete": true,
+          "readingScope": "完整文件全部正文亲读；共享源按本事件范围判断"
+        }
+      ],
+      "textReadComplete": true,
+      "substantiveJudgment": "对称两格合交叉项，配方→新旧变量→可逆合同；标准/规范/惯性/相似等价条件分清。接手新g交矩阵B=[[1,2],[2,3]]、D=[[1,-2],[0,1]]、diag(1,-1)、代回，核答及失败返回齐。零平方项有合法替换，正交指定不能仅用可逆配方。消费者2023Q09/2020Q22P02。",
+      "wrapupAssessment": "按实际核答、边界及当前对象判断收口素材；多个源三项已分别成文，其余有具体框架/边界/消费者可据真实原答分别整理。日稿要求交流后分别交付，未按缺标题机械判无框架。D4短核答缺备另列。",
+      "failurePrerequisiteAndEstimate": "正文具体最早断点及返回已核；必要前置未通停真正依赖任务，超时留具体未完动作/原位。不以分钟表证明够用，均含讲解/动笔/反馈但未学生实测；2019Q11关联已定点核原题关闭，无需D15多内变量法则。",
+      "visualAssessment": {
+        "textRoleAndTimingRead": true,
+        "pixelsViewedByThisAgent": false,
+        "boundary": "只亲读图作用/变量/释放时机；没有逐PNG实看，不把作者已实看措辞冒成本代理实看。"
+      },
+      "findingIds": [],
+      "status": "substantively_read_not_final_acceptance"
+    },
+    {
+      "eventId": "D10-concept-01",
+      "actualDay": 10,
+      "order": 2,
+      "minutes": 65,
+      "label": "二阶常系数与特解：解释、示范与本包完整短接手",
+      "dailyEntry": "资料/教学备课母本/逐日实施稿/第10天.md",
+      "dailyEntryLineRange": [
+        37,
+        49
+      ],
+      "sources": [
+        {
+          "path": "资料/教学备课母本/M1概念实做/微分应用-D10-二阶常系数.md",
+          "sha256": "319ed2a763e97a31f58e201a3d8512355a671cb5736e1d4730408f08cc144c25",
+          "fileLineCount": 141,
+          "eventRelevantLineRange": [
+            7,
+            141
+          ],
+          "readComplete": true,
+          "readingScope": "完整文件全部正文亲读；共享源按本事件范围判断"
+        }
+      ],
+      "textReadComplete": true,
+      "substantiveJudgment": "L是求导相加缩写，线性/非齐次系数和清楚；指数根因求导稳定，完整待定型由右端和共振决定。新首轮平均/差接手核q/0，重根初值(1-x)e^x，余弦共振C1cosx+C2sinx+xsinx/2三轮产物/停点/核答齐。15/22/28=65，消费者2017Q04/2019Q04/2023Q04。",
+      "wrapupAssessment": "按实际核答、边界及当前对象判断收口素材；多个源三项已分别成文，其余有具体框架/边界/消费者可据真实原答分别整理。日稿要求交流后分别交付，未按缺标题机械判无框架。D4短核答缺备另列。",
+      "failurePrerequisiteAndEstimate": "正文具体最早断点及返回已核；必要前置未通停真正依赖任务，超时留具体未完动作/原位。不以分钟表证明够用，均含讲解/动笔/反馈但未学生实测；2019Q11关联已定点核原题关闭，无需D15多内变量法则。",
+      "visualAssessment": {
+        "textRoleAndTimingRead": true,
+        "pixelsViewedByThisAgent": false,
+        "boundary": "只亲读图作用/变量/释放时机；没有逐PNG实看，不把作者已实看措辞冒成本代理实看。"
+      },
+      "findingIds": [],
+      "status": "substantively_read_not_final_acceptance"
+    },
+    {
+      "eventId": "D10-concept-02",
+      "actualDay": 10,
+      "order": 5,
+      "minutes": 30,
+      "label": "正定判据：解释、示范与本包完整短接手",
+      "dailyEntry": "资料/教学备课母本/逐日实施稿/第10天.md",
+      "dailyEntryLineRange": [
+        69,
+        83
+      ],
+      "sources": [
+        {
+          "path": "资料/教学备课母本/M1概念实做/线代-D10-正定与条件边界.md",
+          "sha256": "49c16c99e532253be78bc7fe5d18eecbd906b140e653937b567d459906206374",
+          "fileLineCount": 82,
+          "eventRelevantLineRange": [
+            1,
+            82
+          ],
+          "readComplete": true,
+          "readingScope": "完整文件全部正文亲读；共享源按本事件范围判断"
+        }
+      ],
+      "textReadComplete": true,
+      "substantiveJudgment": "全称非零输入严格正由配方和边界反例接定义，实对称全正谱/顺序主子式条件；半正定不只顺序主子式。接手K(t)全部范围(-2,2)，端点具体零值向量，核答与返回齐。不把元素正负当判据。消费者2025Q08是目标辨别回看，2017Q23另完整求Q。",
+      "wrapupAssessment": "按实际核答、边界及当前对象判断收口素材；多个源三项已分别成文，其余有具体框架/边界/消费者可据真实原答分别整理。日稿要求交流后分别交付，未按缺标题机械判无框架。D4短核答缺备另列。",
+      "failurePrerequisiteAndEstimate": "正文具体最早断点及返回已核；必要前置未通停真正依赖任务，超时留具体未完动作/原位。不以分钟表证明够用，均含讲解/动笔/反馈但未学生实测；2019Q11关联已定点核原题关闭，无需D15多内变量法则。",
+      "visualAssessment": {
+        "textRoleAndTimingRead": true,
+        "pixelsViewedByThisAgent": false,
+        "boundary": "只亲读图作用/变量/释放时机；没有逐PNG实看，不把作者已实看措辞冒成本代理实看。"
+      },
+      "findingIds": [],
+      "status": "substantively_read_not_final_acceptance"
+    },
+    {
+      "eventId": "D11-concept-01",
+      "actualDay": 10,
+      "order": 8,
+      "minutes": 30,
+      "label": "降阶的选择与分支：解释、示范与本包完整短接手",
+      "dailyEntry": "资料/教学备课母本/逐日实施稿/第10天.md",
+      "dailyEntryLineRange": [
+        103,
+        115
+      ],
+      "sources": [
+        {
+          "path": "资料/教学备课母本/M1概念实做/微分应用-D11-降阶与建模.md",
+          "sha256": "1b8b589332084c29cc760786b2a5c413ff12962f2f2242f5ae671951e8efb774",
+          "fileLineCount": 148,
+          "eventRelevantLineRange": [
+            7,
+            76
+          ],
+          "readComplete": true,
+          "readingScope": "完整文件全部正文亲读；共享源按本事件范围判断"
+        }
+      ],
+      "textReadComplete": true,
+      "substantiveJudgment": "缺y设p(x)、缺x设p(y)需链式多p、常值支/有效区间、已知非零解降阶均有实式。接手从y″=(y′)²给定初值继续积分还原y=-ln(1-x),x<1，二次导与初值核答齐；完备性可用(e^-y)″=0。返回求导变量/区间/所求。消费者2016Q19保最高阶零点专审。",
+      "wrapupAssessment": "按实际核答、边界及当前对象判断收口素材；多个源三项已分别成文，其余有具体框架/边界/消费者可据真实原答分别整理。日稿要求交流后分别交付，未按缺标题机械判无框架。D4短核答缺备另列。",
+      "failurePrerequisiteAndEstimate": "正文具体最早断点及返回已核；必要前置未通停真正依赖任务，超时留具体未完动作/原位。不以分钟表证明够用，均含讲解/动笔/反馈但未学生实测；2019Q11关联已定点核原题关闭，无需D15多内变量法则。",
+      "visualAssessment": {
+        "textRoleAndTimingRead": true,
+        "pixelsViewedByThisAgent": false,
+        "boundary": "只亲读图作用/变量/释放时机；没有逐PNG实看，不把作者已实看措辞冒成本代理实看。"
+      },
+      "findingIds": [],
+      "status": "substantively_read_not_final_acceptance"
+    },
+    {
+      "eventId": "D11-concept-02",
+      "actualDay": 11,
+      "order": 6,
+      "minutes": 30,
+      "label": "从条件建方程再回原所求：解释、示范与本包完整短接手",
+      "dailyEntry": "资料/教学备课母本/逐日实施稿/第11天.md",
+      "dailyEntryLineRange": [
+        72,
+        86
+      ],
+      "sources": [
+        {
+          "path": "资料/教学备课母本/M1概念实做/微分应用-D11-降阶与建模.md",
+          "sha256": "1b8b589332084c29cc760786b2a5c413ff12962f2f2242f5ae671951e8efb774",
+          "fileLineCount": 148,
+          "eventRelevantLineRange": [
+            77,
+            148
+          ],
+          "readComplete": true,
+          "readingScope": "完整文件全部正文亲读；共享源按本事件范围判断"
+        }
+      ],
+      "textReadComplete": true,
+      "substantiveJudgment": "数量速率接N′，切点/直线上活动坐标区分；切纵截距、法横截距实际代轴坐标，m=0统一式保留。接手由y-xy′=2x求y=-2xlnx,x>0，初值/原截距回验齐，失败回建模那一笔而非盲补积分。消费者2017Q21、2023Q17P01，换元题各按真实条件。",
+      "wrapupAssessment": "按实际核答、边界及当前对象判断收口素材；多个源三项已分别成文，其余有具体框架/边界/消费者可据真实原答分别整理。日稿要求交流后分别交付，未按缺标题机械判无框架。D4短核答缺备另列。",
+      "failurePrerequisiteAndEstimate": "正文具体最早断点及返回已核；必要前置未通停真正依赖任务，超时留具体未完动作/原位。不以分钟表证明够用，均含讲解/动笔/反馈但未学生实测；2019Q11关联已定点核原题关闭，无需D15多内变量法则。",
+      "visualAssessment": {
+        "textRoleAndTimingRead": true,
+        "pixelsViewedByThisAgent": false,
+        "boundary": "只亲读图作用/变量/释放时机；没有逐PNG实看，不把作者已实看措辞冒成本代理实看。"
+      },
+      "findingIds": [],
+      "status": "substantively_read_not_final_acceptance"
+    },
+    {
+      "eventId": "D12-concept-01",
+      "actualDay": 11,
+      "order": 11,
+      "minutes": 35,
+      "label": "极限、阶与合法运算：解释、示范与本包完整短接手",
+      "dailyEntry": "资料/教学备课母本/逐日实施稿/第11天.md",
+      "dailyEntryLineRange": [
+        126,
+        134
+      ],
+      "sources": [
+        {
+          "path": "资料/教学备课母本/概念与方法/极限比值与等价替换入口.md",
+          "sha256": "e83d14749b4396040d1532f4cb077c5ef27b90d6983410500a61532010e93015",
+          "fileLineCount": 185,
+          "eventRelevantLineRange": [
+            1,
+            185
+          ],
+          "readComplete": true,
+          "readingScope": "完整文件全部正文亲读；共享源按本事件范围判断"
+        }
+      ],
+      "textReadComplete": true,
+      "substantiveJudgment": "趋近对象方向、数列项号、合法运算、夹逼单调有界、阶的比值方向讲清；等价有导数或恒等来源。接手A/B与差的阶、对数根式比合法性，核答1/0及等价非相等齐。三项收口、非零与相减反例和最早返回具体。消费者2016Q01、2018Q09、2023Q03。",
+      "wrapupAssessment": "按实际核答、边界及当前对象判断收口素材；多个源三项已分别成文，其余有具体框架/边界/消费者可据真实原答分别整理。日稿要求交流后分别交付，未按缺标题机械判无框架。D4短核答缺备另列。",
+      "failurePrerequisiteAndEstimate": "正文具体最早断点及返回已核；必要前置未通停真正依赖任务，超时留具体未完动作/原位。不以分钟表证明够用，均含讲解/动笔/反馈但未学生实测；2019Q11关联已定点核原题关闭，无需D15多内变量法则。",
+      "visualAssessment": {
+        "textRoleAndTimingRead": true,
+        "pixelsViewedByThisAgent": false,
+        "boundary": "只亲读图作用/变量/释放时机；没有逐PNG实看，不把作者已实看措辞冒成本代理实看。"
+      },
+      "findingIds": [],
+      "status": "substantively_read_not_final_acceptance"
+    },
+    {
+      "eventId": "D12-concept-02",
+      "actualDay": 12,
+      "order": 5,
+      "minutes": 25,
+      "label": "高阶记号、阶乘与有限展开：解释、示范与本包完整短接手",
+      "dailyEntry": "资料/教学备课母本/逐日实施稿/第12天.md",
+      "dailyEntryLineRange": [
+        70,
+        78
+      ],
+      "sources": [
+        {
+          "path": "资料/教学备课母本/概念与方法/有限泰勒与抵消精度.md",
+          "sha256": "75eb9cb25fa4f598841aefa005596a61222f85ee9815ebdc76dc247c9c65e435",
+          "fileLineCount": 161,
+          "eventRelevantLineRange": [
+            1,
+            161
+          ],
+          "readComplete": true,
+          "readingScope": "完整文件全部正文亲读；共享源按本事件范围判断"
+        }
+      ],
+      "textReadComplete": true,
+      "substantiveJudgment": "高阶导非幂，重复导数解释阶乘，多项式匹配系数和余项比值；抵消后精度来自目标分母。两轮指数二阶商1/2、余弦四阶1/24与低精度不足有完整接手核答；复合2x和外乘x余项变化实算。三项收口齐，失败只回缺的符号/精度。消费者2016Q15/2019Q01。",
+      "wrapupAssessment": "按实际核答、边界及当前对象判断收口素材；多个源三项已分别成文，其余有具体框架/边界/消费者可据真实原答分别整理。日稿要求交流后分别交付，未按缺标题机械判无框架。D4短核答缺备另列。",
+      "failurePrerequisiteAndEstimate": "正文具体最早断点及返回已核；必要前置未通停真正依赖任务，超时留具体未完动作/原位。不以分钟表证明够用，均含讲解/动笔/反馈但未学生实测；2019Q11关联已定点核原题关闭，无需D15多内变量法则。",
+      "visualAssessment": {
+        "textRoleAndTimingRead": true,
+        "pixelsViewedByThisAgent": false,
+        "boundary": "只亲读图作用/变量/释放时机；没有逐PNG实看，不把作者已实看措辞冒成本代理实看。"
+      },
+      "findingIds": [],
+      "status": "substantively_read_not_final_acceptance"
+    },
+    {
+      "eventId": "D12-concept-03",
+      "actualDay": 12,
+      "order": 8,
+      "minutes": 25,
+      "label": "洛必达合法使用与未定式转商：完整解释、示范与接手",
+      "dailyEntry": "资料/教学备课母本/逐日实施稿/第12天.md",
+      "dailyEntryLineRange": [
+        98,
+        106
+      ],
+      "sources": [
+        {
+          "path": "资料/教学备课母本/概念与方法/洛必达合法使用与未定式转商.md",
+          "sha256": "0b3556efb12bcabb7273a2e20b3150030b86ad6e619247be807206e6f6b27b0f",
+          "fileLineCount": 156,
+          "eventRelevantLineRange": [
+            1,
+            156
+          ],
+          "readComplete": true,
+          "readingScope": "完整文件全部正文亲读；共享源按本事件范围判断"
+        }
+      ],
+      "textReadComplete": true,
+      "substantiveJudgment": "未定式非结果；方向/去心可导/两分母非零/导数比有极限逐条可操作，乘积先合法转商。xlnx在0+接手交lnx/(1/x)→-x→0及方向，核答与三项收口齐；直接非未定式/导数比失败不反证原商失败均有具体反例。消费者2019Q09。",
+      "wrapupAssessment": "按实际核答、边界及当前对象判断收口素材；多个源三项已分别成文，其余有具体框架/边界/消费者可据真实原答分别整理。日稿要求交流后分别交付，未按缺标题机械判无框架。D4短核答缺备另列。",
+      "failurePrerequisiteAndEstimate": "正文具体最早断点及返回已核；必要前置未通停真正依赖任务，超时留具体未完动作/原位。不以分钟表证明够用，均含讲解/动笔/反馈但未学生实测；2019Q11关联已定点核原题关闭，无需D15多内变量法则。",
+      "visualAssessment": {
+        "textRoleAndTimingRead": true,
+        "pixelsViewedByThisAgent": false,
+        "boundary": "只亲读图作用/变量/释放时机；没有逐PNG实看，不把作者已实看措辞冒成本代理实看。"
+      },
+      "findingIds": [],
+      "status": "substantively_read_not_final_acceptance"
+    },
+    {
+      "eventId": "D13-concept-01",
+      "actualDay": 12,
+      "order": 12,
+      "minutes": 30,
+      "label": "连续、间断与根的存在：解释、示范与本包完整短接手",
+      "dailyEntry": "资料/教学备课母本/逐日实施稿/第12天.md",
+      "dailyEntryLineRange": [
+        136,
+        144
+      ],
+      "sources": [
+        {
+          "path": "资料/教学备课母本/M1概念实做/一元-D13-连续间断与根.md",
+          "sha256": "589f6d8c4fe01e8d0cbec4dc1ba8aa0093ab0229856b94f67fd8cde223f8fe5e",
+          "fileLineCount": 105,
+          "eventRelevantLineRange": [
+            1,
+            105
+          ],
+          "readComplete": true,
+          "readingScope": "完整文件全部正文亲读；共享源按本事件范围判断"
+        }
+      ],
+      "textReadComplete": true,
+      "substantiveJudgment": "点值/左右走向按分段分别取，可去/跳跃/第二类对象具体；闭区间条件接有界最值/介值，唯一性另证明。接手F在1点值0/极限2/可去、改2修复[0,2]并保证取到2，完整核答返回齐。三项收口已备，消费者2024Q01；2017Q01唤回不抵正式。",
+      "wrapupAssessment": "按实际核答、边界及当前对象判断收口素材；多个源三项已分别成文，其余有具体框架/边界/消费者可据真实原答分别整理。日稿要求交流后分别交付，未按缺标题机械判无框架。D4短核答缺备另列。",
+      "failurePrerequisiteAndEstimate": "正文具体最早断点及返回已核；必要前置未通停真正依赖任务，超时留具体未完动作/原位。不以分钟表证明够用，均含讲解/动笔/反馈但未学生实测；2019Q11关联已定点核原题关闭，无需D15多内变量法则。",
+      "visualAssessment": {
+        "textRoleAndTimingRead": true,
+        "pixelsViewedByThisAgent": false,
+        "boundary": "只亲读图作用/变量/释放时机；没有逐PNG实看，不把作者已实看措辞冒成本代理实看。"
+      },
+      "findingIds": [],
+      "status": "substantively_read_not_final_acceptance"
+    },
+    {
+      "eventId": "D13-concept-02",
+      "actualDay": 13,
+      "order": 4,
+      "minutes": 35,
+      "label": "一元隐式、参数及反函数求导：解释、示范与本包完整短接手",
+      "dailyEntry": "资料/教学备课母本/逐日实施稿/第13天.md",
+      "dailyEntryLineRange": [
+        60,
+        68
+      ],
+      "sources": [
+        {
+          "path": "资料/教学备课母本/M1概念实做/一元-D13-隐式参数反函数.md",
+          "sha256": "034983c8625dbb2fe83b0beff865e3cffae61f8642f8c5f34a6dd1b10c80eb95",
+          "fileLineCount": 146,
+          "eventRelevantLineRange": [
+            1,
+            146
+          ],
+          "readComplete": true,
+          "readingScope": "完整文件全部正文亲读；共享源按本事件范围判断"
+        }
+      ],
+      "textReadComplete": true,
+      "substantiveJudgment": "先认自变量，连接点逐阶换差商对象，隐式y随x变，参数每次除x′，反函数先对应点再倒数。接手x=t+t²/y=t²交点(2,1)、一阶2t/(1+2t)、二阶2/(1+2t)³及t=1值2/3、2/27，核答/失败返回/四入口框架齐。消费者2017Q10等实际参数题。",
+      "wrapupAssessment": "按实际核答、边界及当前对象判断收口素材；多个源三项已分别成文，其余有具体框架/边界/消费者可据真实原答分别整理。日稿要求交流后分别交付，未按缺标题机械判无框架。D4短核答缺备另列。",
+      "failurePrerequisiteAndEstimate": "正文具体最早断点及返回已核；必要前置未通停真正依赖任务，超时留具体未完动作/原位。不以分钟表证明够用，均含讲解/动笔/反馈但未学生实测；2019Q11关联已定点核原题关闭，无需D15多内变量法则。",
+      "visualAssessment": {
+        "textRoleAndTimingRead": true,
+        "pixelsViewedByThisAgent": false,
+        "boundary": "只亲读图作用/变量/释放时机；没有逐PNG实看，不把作者已实看措辞冒成本代理实看。"
+      },
+      "findingIds": [],
+      "status": "substantively_read_not_final_acceptance"
+    },
+    {
+      "eventId": "D13-concept-03",
+      "actualDay": 13,
+      "order": 10,
+      "minutes": 25,
+      "label": "一般高阶乘积：解释、示范与本包完整短接手",
+      "dailyEntry": "资料/教学备课母本/逐日实施稿/第13天.md",
+      "dailyEntryLineRange": [
+        118,
+        126
+      ],
+      "sources": [
+        {
+          "path": "资料/教学备课母本/M1概念实做/导数-D13-高阶乘积.md",
+          "sha256": "94bb5810d6b7e492593f8dd23bf7d230c5d4c996da576d5ae1a197092ca8e5a3",
+          "fileLineCount": 111,
+          "eventRelevantLineRange": [
+            1,
+            111
+          ],
+          "readComplete": true,
+          "readingScope": "完整文件全部正文亲读；共享源按本事件范围判断"
+        }
+      ],
+      "textReadComplete": true,
+      "substantiveJudgment": "高阶乘积分配次数得系数，零阶约定/Σ有解释，多项式先筛项；对数通式逐阶推导非猜。接手x²e^x四阶在0：e^x(x²+8x+12)、值12和一二阶核验齐。失败回漏系数/先代点/阶乘具体一处，有完整操作框架。消费者2024Q14五阶、2020Q04。",
+      "wrapupAssessment": "按实际核答、边界及当前对象判断收口素材；多个源三项已分别成文，其余有具体框架/边界/消费者可据真实原答分别整理。日稿要求交流后分别交付，未按缺标题机械判无框架。D4短核答缺备另列。",
+      "failurePrerequisiteAndEstimate": "正文具体最早断点及返回已核；必要前置未通停真正依赖任务，超时留具体未完动作/原位。不以分钟表证明够用，均含讲解/动笔/反馈但未学生实测；2019Q11关联已定点核原题关闭，无需D15多内变量法则。",
+      "visualAssessment": {
+        "textRoleAndTimingRead": true,
+        "pixelsViewedByThisAgent": false,
+        "boundary": "只亲读图作用/变量/释放时机；没有逐PNG实看，不把作者已实看措辞冒成本代理实看。"
+      },
+      "findingIds": [],
+      "status": "substantively_read_not_final_acceptance"
+    },
+    {
+      "eventId": "D13-concept-04",
+      "actualDay": 13,
+      "order": 13,
+      "minutes": 40,
+      "label": "单调、极值和最值基本工具：解释、示范与本包完整短接手",
+      "dailyEntry": "资料/教学备课母本/逐日实施稿/第13天.md",
+      "dailyEntryLineRange": [
+        146,
+        156
+      ],
+      "sources": [
+        {
+          "path": "资料/教学备课母本/M1概念实做/导数-D13-单调极值最值.md",
+          "sha256": "65137efb8e01c8455189840c8d281995010ccb9d02f86705b6b942d7401dc5bb",
+          "fileLineCount": 96,
+          "eventRelevantLineRange": [
+            1,
+            96
+          ],
+          "readComplete": true,
+          "readingScope": "完整文件全部正文亲读；共享源按本事件范围判断"
+        }
+      ],
+      "textReadComplete": true,
+      "substantiveJudgment": "单调比较任意两输入、导数判区间有条件；极值必要条件由双侧差商；全局先存在再比端点。h=x³-3x两轮从内点符号/极值到仅补端点，核答值±2和全部取得位置齐。闭开无穷/不可导分清，失败返回不重抄正确表。消费者2023Q14唯一性及后续2019Q15。",
+      "wrapupAssessment": "按实际核答、边界及当前对象判断收口素材；多个源三项已分别成文，其余有具体框架/边界/消费者可据真实原答分别整理。日稿要求交流后分别交付，未按缺标题机械判无框架。D4短核答缺备另列。",
+      "failurePrerequisiteAndEstimate": "正文具体最早断点及返回已核；必要前置未通停真正依赖任务，超时留具体未完动作/原位。不以分钟表证明够用，均含讲解/动笔/反馈但未学生实测；2019Q11关联已定点核原题关闭，无需D15多内变量法则。",
+      "visualAssessment": {
+        "textRoleAndTimingRead": true,
+        "pixelsViewedByThisAgent": false,
+        "boundary": "只亲读图作用/变量/释放时机；没有逐PNG实看，不把作者已实看措辞冒成本代理实看。"
+      },
+      "findingIds": [],
+      "status": "substantively_read_not_final_acceptance"
+    },
+    {
+      "eventId": "D14-concept-01",
+      "actualDay": 14,
+      "order": 3,
+      "minutes": 30,
+      "label": "多元极限与连续：解释、示范与本包完整短接手",
+      "dailyEntry": "资料/教学备课母本/逐日实施稿/第14天.md",
+      "dailyEntryLineRange": [
+        49,
+        57
+      ],
+      "sources": [
+        {
+          "path": "资料/教学备课母本/概念与方法/二元极限与连续的具体入口.md",
+          "sha256": "85155000e175484c81fd8f68f103e6288ddd820b3bd6851d0dbd298369f163e7",
+          "fileLineCount": 122,
+          "eventRelevantLineRange": [
+            1,
+            122
+          ],
+          "readComplete": true,
+          "readingScope": "完整文件全部正文亲读；共享源按本事件范围判断"
+        }
+      ],
+      "textReadComplete": true,
+      "substantiveJudgment": "点对输入/距离r/联合全域条件具体，两路径异否定、统一界证明存在，累次不能替代。两轮接手g(t,t)=1/2与轴0矛盾，F绝对值≤|y|≤r到极限0/c=0，完整核答及三项收口齐；图在首接手后，失败不推算术弱。服务偏导可微前置。",
+      "wrapupAssessment": "按实际核答、边界及当前对象判断收口素材；多个源三项已分别成文，其余有具体框架/边界/消费者可据真实原答分别整理。日稿要求交流后分别交付，未按缺标题机械判无框架。D4短核答缺备另列。",
+      "failurePrerequisiteAndEstimate": "正文具体最早断点及返回已核；必要前置未通停真正依赖任务，超时留具体未完动作/原位。不以分钟表证明够用，均含讲解/动笔/反馈但未学生实测；2019Q11关联已定点核原题关闭，无需D15多内变量法则。",
+      "visualAssessment": {
+        "textRoleAndTimingRead": true,
+        "pixelsViewedByThisAgent": false,
+        "boundary": "只亲读图作用/变量/释放时机；没有逐PNG实看，不把作者已实看措辞冒成本代理实看。"
+      },
+      "findingIds": [],
+      "status": "substantively_read_not_final_acceptance"
+    },
+    {
+      "eventId": "D14-concept-02",
+      "actualDay": 14,
+      "order": 4,
+      "minutes": 35,
+      "label": "偏导与全微分：解释、示范与本包完整短接手",
+      "dailyEntry": "资料/教学备课母本/逐日实施稿/第14天.md",
+      "dailyEntryLineRange": [
+        57,
+        65
+      ],
+      "sources": [
+        {
+          "path": "资料/教学备课母本/概念与方法/偏导与全微分的实际计算.md",
+          "sha256": "6d2006fa5f8ca6ada26b6ad9e3d263769e0ec2f93ca0e1fd01f7cd0e620c8324",
+          "fileLineCount": 160,
+          "eventRelevantLineRange": [
+            1,
+            160
+          ],
+          "readComplete": true,
+          "readingScope": "完整文件全部正文亲读；共享源按本事件范围判断"
+        }
+      ],
+      "textReadComplete": true,
+      "substantiveJudgment": "偏导固定另一输入而非设零；增量/线性/余项除距离定义可微；光滑充分条件与逻辑反向边界具体。接手G_y=6b及点2/12，exp(x+y²)求完整dz=e dx+2e dy，条件/代点/增量符号齐。三项收口和原点反例复用齐；不提前塞D15图。消费者2016Q06、2020Q11。",
+      "wrapupAssessment": "按实际核答、边界及当前对象判断收口素材；多个源三项已分别成文，其余有具体框架/边界/消费者可据真实原答分别整理。日稿要求交流后分别交付，未按缺标题机械判无框架。D4短核答缺备另列。",
+      "failurePrerequisiteAndEstimate": "正文具体最早断点及返回已核；必要前置未通停真正依赖任务，超时留具体未完动作/原位。不以分钟表证明够用，均含讲解/动笔/反馈但未学生实测；2019Q11关联已定点核原题关闭，无需D15多内变量法则。",
+      "visualAssessment": {
+        "textRoleAndTimingRead": true,
+        "pixelsViewedByThisAgent": false,
+        "boundary": "只亲读图作用/变量/释放时机；没有逐PNG实看，不把作者已实看措辞冒成本代理实看。"
+      },
+      "findingIds": [],
+      "status": "substantively_read_not_final_acceptance"
+    },
+    {
+      "eventId": "D15-concept-01",
+      "actualDay": 15,
+      "order": 3,
+      "minutes": 35,
+      "label": "依赖关系与复合二阶：解释、示范与本包完整短接手",
+      "dailyEntry": "资料/教学备课母本/逐日实施稿/第15天.md",
+      "dailyEntryLineRange": [
+        46,
+        58
+      ],
+      "sources": [
+        {
+          "path": "资料/教学备课母本/M1概念实做/微分应用-D15-复合与隐函数.md",
+          "sha256": "0323cf4c2b77da3aeacf9f773e89b656f969da9985b86d35c5269dc85400d9c6",
+          "fileLineCount": 140,
+          "eventRelevantLineRange": [
+            7,
+            81
+          ],
+          "readComplete": true,
+          "readingScope": "完整文件全部正文亲读；共享源按本事件范围判断"
+        }
+      ],
+      "textReadComplete": true,
+      "substantiveJudgment": "外层f_u与最终z_x区别并标实际取值点，全部路径和二阶乘积/内层二阶项逐处展开。接手同关系求z_y=f_u-2yf_v和z_yy=f_uu-4yf_uv+4y²f_vv-2f_v，核答/最早返回齐，单t/线性内层边界实文。消费者2017Q16/2024Q20；2019Q11排D14关联已亲读原题关闭：f只含一个内输入，D2一元链式/乘积及D14偏导已足够。",
+      "wrapupAssessment": "按实际核答、边界及当前对象判断收口素材；多个源三项已分别成文，其余有具体框架/边界/消费者可据真实原答分别整理。日稿要求交流后分别交付，未按缺标题机械判无框架。D4短核答缺备另列。",
+      "failurePrerequisiteAndEstimate": "正文具体最早断点及返回已核；必要前置未通停真正依赖任务，超时留具体未完动作/原位。不以分钟表证明够用，均含讲解/动笔/反馈但未学生实测；2019Q11关联已定点核原题关闭，无需D15多内变量法则。",
+      "visualAssessment": {
+        "textRoleAndTimingRead": true,
+        "pixelsViewedByThisAgent": false,
+        "boundary": "只亲读图作用/变量/释放时机；没有逐PNG实看，不把作者已实看措辞冒成本代理实看。"
+      },
+      "findingIds": [
+        "C54-Q01"
+      ],
+      "status": "substantively_read_not_final_acceptance"
+    },
+    {
+      "eventId": "D15-concept-02",
+      "actualDay": 15,
+      "order": 4,
+      "minutes": 30,
+      "label": "多元隐函数：解释、示范与本包完整短接手",
+      "dailyEntry": "资料/教学备课母本/逐日实施稿/第15天.md",
+      "dailyEntryLineRange": [
+        58,
+        72
+      ],
+      "sources": [
+        {
+          "path": "资料/教学备课母本/M1概念实做/微分应用-D15-复合与隐函数.md",
+          "sha256": "0323cf4c2b77da3aeacf9f773e89b656f969da9985b86d35c5269dc85400d9c6",
+          "fileLineCount": 140,
+          "eventRelevantLineRange": [
+            82,
+            140
+          ],
+          "readComplete": true,
+          "readingScope": "完整文件全部正文亲读；共享源按本事件范围判断"
+        }
+      ],
+      "textReadComplete": true,
+      "substantiveJudgment": "先核原点F=0与F_z非零局部函数，再固定变量隐式链/乘积；定理失效不等无函数。接手同点求D z_y+1=0、D z_yy+2z_y²=0再代得-1/3、-2/27，核答/显式教师独核/条件反例齐。失败回本次固定谁或漏项。消费者2023Q13通式、2018Q13。",
+      "wrapupAssessment": "按实际核答、边界及当前对象判断收口素材；多个源三项已分别成文，其余有具体框架/边界/消费者可据真实原答分别整理。日稿要求交流后分别交付，未按缺标题机械判无框架。D4短核答缺备另列。",
+      "failurePrerequisiteAndEstimate": "正文具体最早断点及返回已核；必要前置未通停真正依赖任务，超时留具体未完动作/原位。不以分钟表证明够用，均含讲解/动笔/反馈但未学生实测；2019Q11关联已定点核原题关闭，无需D15多内变量法则。",
+      "visualAssessment": {
+        "textRoleAndTimingRead": true,
+        "pixelsViewedByThisAgent": false,
+        "boundary": "只亲读图作用/变量/释放时机；没有逐PNG实看，不把作者已实看措辞冒成本代理实看。"
+      },
+      "findingIds": [],
+      "status": "substantively_read_not_final_acceptance"
+    },
+    {
+      "eventId": "D16-concept-01",
+      "actualDay": 16,
+      "order": 5,
+      "minutes": 30,
+      "label": "驻点与二阶判别：解释、示范与本包完整短接手",
+      "dailyEntry": "资料/教学备课母本/逐日实施稿/第16天.md",
+      "dailyEntryLineRange": [
+        66,
+        78
+      ],
+      "sources": [
+        {
+          "path": "资料/教学备课母本/M1概念实做/微分应用-D16-极值与约束.md",
+          "sha256": "55b00c72ecd0aec4a8cd207bbf4b31bfbb527b64703f3b94fbbec179d51a333f",
+          "fileLineCount": 118,
+          "eventRelevantLineRange": [
+            7,
+            58
+          ],
+          "readComplete": true,
+          "readingScope": "完整文件全部正文亲读；共享源按本事件范围判断"
+        }
+      ],
+      "textReadComplete": true,
+      "substantiveJudgment": "局部/条件/全局比较对象分清，驻点只候选；AC-B²判别来源和充分条件、零判别回原函数。接手h=x³+y²-3x全部驻点：极小(1,0)值-2、鞍点(-1,0)、无极大；核答返回齐，不授全局，A=0不硬配方。消费者2020Q17/2016Q17。",
+      "wrapupAssessment": "按实际核答、边界及当前对象判断收口素材；多个源三项已分别成文，其余有具体框架/边界/消费者可据真实原答分别整理。日稿要求交流后分别交付，未按缺标题机械判无框架。D4短核答缺备另列。",
+      "failurePrerequisiteAndEstimate": "正文具体最早断点及返回已核；必要前置未通停真正依赖任务，超时留具体未完动作/原位。不以分钟表证明够用，均含讲解/动笔/反馈但未学生实测；2019Q11关联已定点核原题关闭，无需D15多内变量法则。",
+      "visualAssessment": {
+        "textRoleAndTimingRead": true,
+        "pixelsViewedByThisAgent": false,
+        "boundary": "只亲读图作用/变量/释放时机；没有逐PNG实看，不把作者已实看措辞冒成本代理实看。"
+      },
+      "findingIds": [],
+      "status": "substantively_read_not_final_acceptance"
+    },
+    {
+      "eventId": "D16-concept-02",
+      "actualDay": 16,
+      "order": 6,
+      "minutes": 35,
+      "label": "约束与全局最值：解释、示范与本包完整短接手",
+      "dailyEntry": "资料/教学备课母本/逐日实施稿/第16天.md",
+      "dailyEntryLineRange": [
+        78,
+        92
+      ],
+      "sources": [
+        {
+          "path": "资料/教学备课母本/M1概念实做/微分应用-D16-极值与约束.md",
+          "sha256": "55b00c72ecd0aec4a8cd207bbf4b31bfbb527b64703f3b94fbbec179d51a333f",
+          "fileLineCount": 118,
+          "eventRelevantLineRange": [
+            59,
+            118
+          ],
+          "readComplete": true,
+          "readingScope": "完整文件全部正文亲读；共享源按本事件范围判断"
+        }
+      ],
+      "textReadComplete": true,
+      "substantiveJudgment": "约束允许移动接梯度垂直切向/乘数必要条件，全域比较与闭有界存在分清，边界奇点不可达另核。闭圆盘f=x+y接手内部/圆周/全部候选到±√2及两点，核答齐；抽象处退直线允许移动具体补讲。开长方形无最小边界明确。消费者2018Q19保不等式正确路线。",
+      "wrapupAssessment": "按实际核答、边界及当前对象判断收口素材；多个源三项已分别成文，其余有具体框架/边界/消费者可据真实原答分别整理。日稿要求交流后分别交付，未按缺标题机械判无框架。D4短核答缺备另列。",
+      "failurePrerequisiteAndEstimate": "正文具体最早断点及返回已核；必要前置未通停真正依赖任务，超时留具体未完动作/原位。不以分钟表证明够用，均含讲解/动笔/反馈但未学生实测；2019Q11关联已定点核原题关闭，无需D15多内变量法则。",
+      "visualAssessment": {
+        "textRoleAndTimingRead": true,
+        "pixelsViewedByThisAgent": false,
+        "boundary": "只亲读图作用/变量/释放时机；没有逐PNG实看，不把作者已实看措辞冒成本代理实看。"
+      },
+      "findingIds": [],
+      "status": "substantively_read_not_final_acceptance"
+    },
+    {
+      "eventId": "D17-concept-01",
+      "actualDay": 17,
+      "order": 7,
+      "minutes": 25,
+      "label": "凹凸、拐点与描图：解释、示范与本包完整短接手",
+      "dailyEntry": "资料/教学备课母本/逐日实施稿/第17天.md",
+      "dailyEntryLineRange": [
+        83,
+        91
+      ],
+      "sources": [
+        {
+          "path": "资料/教学备课母本/M1概念实做/图形-D17-凹凸渐近线与曲率.md",
+          "sha256": "62c85cd92f79c679dbed5bac693eca46da1564e9a910d5806eb813e4573f070f",
+          "fileLineCount": 110,
+          "eventRelevantLineRange": [
+            7,
+            34
+          ],
+          "readComplete": true,
+          "readingScope": "完整文件全部正文亲读；共享源按本事件范围判断"
+        }
+      ],
+      "textReadComplete": true,
+      "substantiveJudgment": "一阶升降与二阶斜率变化分开，本地凹凸名附符号；拐点须连续且弯向改变，不仅f″=0。g接手已给导数，用同表交分点-1/0/1、单调凹凸、极大(-1,2)/极小(1,-2)/拐点(0,0)与走势；核答、二阶不存在补例和返回齐。消费者2023Q07/2018Q10/2019Q02。",
+      "wrapupAssessment": "按实际核答、边界及当前对象判断收口素材；多个源三项已分别成文，其余有具体框架/边界/消费者可据真实原答分别整理。日稿要求交流后分别交付，未按缺标题机械判无框架。D4短核答缺备另列。",
+      "failurePrerequisiteAndEstimate": "正文具体最早断点及返回已核；必要前置未通停真正依赖任务，超时留具体未完动作/原位。不以分钟表证明够用，均含讲解/动笔/反馈但未学生实测；2019Q11关联已定点核原题关闭，无需D15多内变量法则。",
+      "visualAssessment": {
+        "textRoleAndTimingRead": true,
+        "pixelsViewedByThisAgent": false,
+        "boundary": "只亲读图作用/变量/释放时机；没有逐PNG实看，不把作者已实看措辞冒成本代理实看。"
+      },
+      "findingIds": [],
+      "status": "substantively_read_not_final_acceptance"
+    },
+    {
+      "eventId": "D17-concept-02",
+      "actualDay": 17,
+      "order": 8,
+      "minutes": 20,
+      "label": "三类渐近线：解释、示范与本包完整短接手",
+      "dailyEntry": "资料/教学备课母本/逐日实施稿/第17天.md",
+      "dailyEntryLineRange": [
+        91,
+        99
+      ],
+      "sources": [
+        {
+          "path": "资料/教学备课母本/M1概念实做/图形-D17-凹凸渐近线与曲率.md",
+          "sha256": "62c85cd92f79c679dbed5bac693eca46da1564e9a910d5806eb813e4573f070f",
+          "fileLineCount": 110,
+          "eventRelevantLineRange": [
+            35,
+            66
+          ],
+          "readComplete": true,
+          "readingScope": "完整文件全部正文亲读；共享源按本事件范围判断"
+        }
+      ],
+      "textReadComplete": true,
+      "substantiveJudgment": "三类渐近线按有限点单侧或两远端极限，斜率/截距均有限；图解释同横坐标差趋零。接手g=2x+3+1/(x-1)交x=1、y=2x+3、无水平及完整依据，核答齐；分母零非充分、仅斜率非充分、可相交均有具体补例。消费者2016Q09等当天题。",
+      "wrapupAssessment": "按实际核答、边界及当前对象判断收口素材；多个源三项已分别成文，其余有具体框架/边界/消费者可据真实原答分别整理。日稿要求交流后分别交付，未按缺标题机械判无框架。D4短核答缺备另列。",
+      "failurePrerequisiteAndEstimate": "正文具体最早断点及返回已核；必要前置未通停真正依赖任务，超时留具体未完动作/原位。不以分钟表证明够用，均含讲解/动笔/反馈但未学生实测；2019Q11关联已定点核原题关闭，无需D15多内变量法则。",
+      "visualAssessment": {
+        "textRoleAndTimingRead": true,
+        "pixelsViewedByThisAgent": false,
+        "boundary": "只亲读图作用/变量/释放时机；没有逐PNG实看，不把作者已实看措辞冒成本代理实看。"
+      },
+      "findingIds": [],
+      "status": "substantively_read_not_final_acceptance"
+    },
+    {
+      "eventId": "D17-concept-03",
+      "actualDay": 17,
+      "order": 9,
+      "minutes": 20,
+      "label": "曲率及半径：解释、示范与本包完整短接手",
+      "dailyEntry": "资料/教学备课母本/逐日实施稿/第17天.md",
+      "dailyEntryLineRange": [
+        99,
+        109
+      ],
+      "sources": [
+        {
+          "path": "资料/教学备课母本/M1概念实做/图形-D17-凹凸渐近线与曲率.md",
+          "sha256": "62c85cd92f79c679dbed5bac693eca46da1564e9a910d5806eb813e4573f070f",
+          "fileLineCount": 110,
+          "eventRelevantLineRange": [
+            67,
+            110
+          ],
+          "readComplete": true,
+          "readingScope": "完整文件全部正文亲读；共享源按本事件范围判断"
+        }
+      ],
+      "textReadComplete": true,
+      "substantiveJudgment": "曲率非负/半径倒数/弯向圆心分开，显函数/换变量/参数速度条件明确，零曲率不硬作圆。-x²原点接手交κ=2/R=1/2、圆心(0,-1/2)、x²+(y+1/2)²=1/4和切点核验；核答/失败返回齐。2018Q12只曲率、2024Q11圆方程各保真实所求。",
+      "wrapupAssessment": "按实际核答、边界及当前对象判断收口素材；多个源三项已分别成文，其余有具体框架/边界/消费者可据真实原答分别整理。日稿要求交流后分别交付，未按缺标题机械判无框架。D4短核答缺备另列。",
+      "failurePrerequisiteAndEstimate": "正文具体最早断点及返回已核；必要前置未通停真正依赖任务，超时留具体未完动作/原位。不以分钟表证明够用，均含讲解/动笔/反馈但未学生实测；2019Q11关联已定点核原题关闭，无需D15多内变量法则。",
+      "visualAssessment": {
+        "textRoleAndTimingRead": true,
+        "pixelsViewedByThisAgent": false,
+        "boundary": "只亲读图作用/变量/释放时机；没有逐PNG实看，不把作者已实看措辞冒成本代理实看。"
+      },
+      "findingIds": [],
+      "status": "substantively_read_not_final_acceptance"
+    },
+    {
+      "eventId": "D18-concept-01",
+      "actualDay": 18,
+      "order": 5,
+      "minutes": 35,
+      "label": "中值定理的输入与输出：解释、示范与本包完整短接手",
+      "dailyEntry": "资料/教学备课母本/逐日实施稿/第18天.md",
+      "dailyEntryLineRange": [
+        69,
+        81
+      ],
+      "sources": [
+        {
+          "path": "资料/教学备课母本/M1概念实做/微分应用-D18-中值与构造.md",
+          "sha256": "8f2073d6a5055cc01c41d85e4c399445942e1a1692643628e2677c2d292a0bd8",
+          "fileLineCount": 151,
+          "eventRelevantLineRange": [
+            7,
+            69
+          ],
+          "readComplete": true,
+          "readingScope": "完整文件全部正文亲读；共享源按本事件范围判断"
+        }
+      ],
+      "textReadComplete": true,
+      "substantiveJudgment": "端点增量接内点导数，罗尔三条件、分开开区间保证不同；柯西比式两分母另核。接手三函数零到h″零，第二次对h′及闭开区间条件写实；x²/x³柯西得ξ=14/9在(1,2)，核答/失败返回齐，不擅加h″连续。消费者2017Q19P02与2025Q21。",
+      "wrapupAssessment": "按实际核答、边界及当前对象判断收口素材；多个源三项已分别成文，其余有具体框架/边界/消费者可据真实原答分别整理。日稿要求交流后分别交付，未按缺标题机械判无框架。D4短核答缺备另列。",
+      "failurePrerequisiteAndEstimate": "正文具体最早断点及返回已核；必要前置未通停真正依赖任务，超时留具体未完动作/原位。不以分钟表证明够用，均含讲解/动笔/反馈但未学生实测；2019Q11关联已定点核原题关闭，无需D15多内变量法则。",
+      "visualAssessment": {
+        "textRoleAndTimingRead": true,
+        "pixelsViewedByThisAgent": false,
+        "boundary": "只亲读图作用/变量/释放时机；没有逐PNG实看，不把作者已实看措辞冒成本代理实看。"
+      },
+      "findingIds": [],
+      "status": "substantively_read_not_final_acceptance"
+    },
+    {
+      "eventId": "D18-concept-02",
+      "actualDay": 18,
+      "order": 6,
+      "minutes": 35,
+      "label": "泰勒余项及目标构造：解释、示范与本包完整短接手",
+      "dailyEntry": "资料/教学备课母本/逐日实施稿/第18天.md",
+      "dailyEntryLineRange": [
+        81,
+        95
+      ],
+      "sources": [
+        {
+          "path": "资料/教学备课母本/M1概念实做/微分应用-D18-中值与构造.md",
+          "sha256": "8f2073d6a5055cc01c41d85e4c399445942e1a1692643628e2677c2d292a0bd8",
+          "fileLineCount": 151,
+          "eventRelevantLineRange": [
+            70,
+            151
+          ],
+          "readComplete": true,
+          "readingScope": "完整文件全部正文亲读；共享源按本事件范围判断"
+        }
+      ],
+      "textReadComplete": true,
+      "substantiveJudgment": "余项存在点与实际误差界、o主项局部保号具体，目标端式决定指数构造，目标乘积导数决定G。接手局部比值>1/2证明正性；G三个零到两个不同G′零，区间/条件/核答齐。辅助函数不凭空，帮助不抹。消费者2017Q19P02、2025Q18、2020Q06。",
+      "wrapupAssessment": "按实际核答、边界及当前对象判断收口素材；多个源三项已分别成文，其余有具体框架/边界/消费者可据真实原答分别整理。日稿要求交流后分别交付，未按缺标题机械判无框架。D4短核答缺备另列。",
+      "failurePrerequisiteAndEstimate": "正文具体最早断点及返回已核；必要前置未通停真正依赖任务，超时留具体未完动作/原位。不以分钟表证明够用，均含讲解/动笔/反馈但未学生实测；2019Q11关联已定点核原题关闭，无需D15多内变量法则。",
+      "visualAssessment": {
+        "textRoleAndTimingRead": true,
+        "pixelsViewedByThisAgent": false,
+        "boundary": "只亲读图作用/变量/释放时机；没有逐PNG实看，不把作者已实看措辞冒成本代理实看。"
+      },
+      "findingIds": [],
+      "status": "substantively_read_not_final_acceptance"
+    },
+    {
+      "eventId": "D19-concept-01",
+      "actualDay": 19,
+      "order": 4,
+      "minutes": 30,
+      "label": "上限函数及复合上下限：解释、示范与本包完整短接手",
+      "dailyEntry": "资料/教学备课母本/逐日实施稿/第19天.md",
+      "dailyEntryLineRange": [
+        60,
+        72
+      ],
+      "sources": [
+        {
+          "path": "资料/教学备课母本/M1概念实做/积分-D19-变限积分与复合上下限.md",
+          "sha256": "685281653c50d6f948ae56e2a4b0654daf74e3b9a505796a5d18f28c377ea99e",
+          "fileLineCount": 107,
+          "eventRelevantLineRange": [
+            1,
+            107
+          ],
+          "readComplete": true,
+          "readingScope": "完整文件全部正文亲读；共享源按本事件范围判断"
+        }
+      ],
+      "textReadComplete": true,
+      "substantiveJudgment": "积分变量内部走点/上端决定累积，新增段平均到导数，上下端链式；含参数先换元，零点另定义不擅求f′。接手C两路线导数7x²，G=1+x/2非零公式/零点差商同得1/2，核答/返回齐。消费者2020Q16完整导函数及0连续，分支不漏。",
+      "wrapupAssessment": "按实际核答、边界及当前对象判断收口素材；多个源三项已分别成文，其余有具体框架/边界/消费者可据真实原答分别整理。日稿要求交流后分别交付，未按缺标题机械判无框架。D4短核答缺备另列。",
+      "failurePrerequisiteAndEstimate": "正文具体最早断点及返回已核；必要前置未通停真正依赖任务，超时留具体未完动作/原位。不以分钟表证明够用，均含讲解/动笔/反馈但未学生实测；2019Q11关联已定点核原题关闭，无需D15多内变量法则。",
+      "visualAssessment": {
+        "textRoleAndTimingRead": true,
+        "pixelsViewedByThisAgent": false,
+        "boundary": "只亲读图作用/变量/释放时机；没有逐PNG实看，不把作者已实看措辞冒成本代理实看。"
+      },
+      "findingIds": [],
+      "status": "substantively_read_not_final_acceptance"
+    },
+    {
+      "eventId": "D19-concept-02",
+      "actualDay": 19,
+      "order": 5,
+      "minutes": 25,
+      "label": "积分关系转方程：解释、示范与本包完整短接手",
+      "dailyEntry": "资料/教学备课母本/逐日实施稿/第19天.md",
+      "dailyEntryLineRange": [
+        72,
+        86
+      ],
+      "sources": [
+        {
+          "path": "资料/教学备课母本/M1概念实做/积分-D19-积分关系转方程.md",
+          "sha256": "a148def45ec0d26e4d5e4a6edac8a699e58af4f7eb579d08eb05cbf030041e1c",
+          "fileLineCount": 106,
+          "eventRelevantLineRange": [
+            1,
+            106
+          ],
+          "readComplete": true,
+          "readingScope": "完整文件全部正文亲读；共享源按本事件范围判断"
+        }
+      ],
+      "textReadComplete": true,
+      "substantiveJudgment": "只连续先换f(x-t)固定位置，K=xA-B合法求导，等式取得f可导后才二次导。接手K′=A/K″=f及右端2x全过程，f=2e^-x与A+K=2x核答齐，原式0=0不假给初值。失败回具体换元/首次导式/原关系。消费者2018Q16分问分日。",
+      "wrapupAssessment": "按实际核答、边界及当前对象判断收口素材；多个源三项已分别成文，其余有具体框架/边界/消费者可据真实原答分别整理。日稿要求交流后分别交付，未按缺标题机械判无框架。D4短核答缺备另列。",
+      "failurePrerequisiteAndEstimate": "正文具体最早断点及返回已核；必要前置未通停真正依赖任务，超时留具体未完动作/原位。不以分钟表证明够用，均含讲解/动笔/反馈但未学生实测；2019Q11关联已定点核原题关闭，无需D15多内变量法则。",
+      "visualAssessment": {
+        "textRoleAndTimingRead": true,
+        "pixelsViewedByThisAgent": false,
+        "boundary": "只亲读图作用/变量/释放时机；没有逐PNG实看，不把作者已实看措辞冒成本代理实看。"
+      },
+      "findingIds": [],
+      "status": "substantively_read_not_final_acceptance"
+    },
+    {
+      "eventId": "D20-concept-01",
+      "actualDay": 19,
+      "order": 14,
+      "minutes": 35,
+      "label": "复杂有理与根式原函数：解释、示范与本包完整短接手",
+      "dailyEntry": "资料/教学备课母本/逐日实施稿/第19天.md",
+      "dailyEntryLineRange": [
+        166,
+        178
+      ],
+      "sources": [
+        {
+          "path": "资料/教学备课母本/M1概念实做/积分-D20-复杂原函数.md",
+          "sha256": "f846e7143238d5d9609b020b6d88b33db5aa724aaead904b95408ba7feec88ff",
+          "fileLineCount": 181,
+          "eventRelevantLineRange": [
+            1,
+            181
+          ],
+          "readComplete": true,
+          "readingScope": "完整文件全部正文亲读；共享源按本事件范围判断"
+        }
+      ],
+      "textReadComplete": true,
+      "substantiveJudgment": "重一次各级、二次一次分子，三角配导数/降幂，根式选范围，二次根式分部解回自身有动机。三段完整接手核答：重分式原函数、三角积分+根式仅变换式、缩放二次根式回验；C/C0区分，系数/区间/停点与返回齐。消费者2019Q16、2018Q15、2020Q19。",
+      "wrapupAssessment": "按实际核答、边界及当前对象判断收口素材；多个源三项已分别成文，其余有具体框架/边界/消费者可据真实原答分别整理。日稿要求交流后分别交付，未按缺标题机械判无框架。D4短核答缺备另列。",
+      "failurePrerequisiteAndEstimate": "正文具体最早断点及返回已核；必要前置未通停真正依赖任务，超时留具体未完动作/原位。不以分钟表证明够用，均含讲解/动笔/反馈但未学生实测；2019Q11关联已定点核原题关闭，无需D15多内变量法则。",
+      "visualAssessment": {
+        "textRoleAndTimingRead": true,
+        "pixelsViewedByThisAgent": false,
+        "boundary": "只亲读图作用/变量/释放时机；没有逐PNG实看，不把作者已实看措辞冒成本代理实看。"
+      },
+      "findingIds": [],
+      "status": "substantively_read_not_final_acceptance"
+    },
+    {
+      "eventId": "D20-concept-02",
+      "actualDay": 20,
+      "order": 4,
+      "minutes": 30,
+      "label": "反常积分与比较：解释、示范与本包完整短接手",
+      "dailyEntry": "资料/教学备课母本/逐日实施稿/第20天.md",
+      "dailyEntryLineRange": [
+        61,
+        77
+      ],
+      "sources": [
+        {
+          "path": "资料/教学备课母本/M1概念实做/积分-D20-反常积分与比较.md",
+          "sha256": "2a228fe9dc3deae1d299369d92a1ce7db347b0477f407a62497d2525aa31711f",
+          "fileLineCount": 127,
+          "eventRelevantLineRange": [
+            1,
+            127
+          ],
+          "readComplete": true,
+          "readingScope": "完整文件全部正文亲读；共享源按本事件范围判断"
+        }
+      ],
+      "textReadComplete": true,
+      "substantiveJudgment": "无穷非代入数，有限截断后极限，每坏端独立；非负比较方向和比值0/∞不硬同敛散。接手1/√x两端得2/发散；全半轴1/(√x(1+x))两端阶1/2和3/2，换元端点齐算π，核答与返回齐。对称抵消不算收敛。消费者2024Q07命题等。",
+      "wrapupAssessment": "按实际核答、边界及当前对象判断收口素材；多个源三项已分别成文，其余有具体框架/边界/消费者可据真实原答分别整理。日稿要求交流后分别交付，未按缺标题机械判无框架。D4短核答缺备另列。",
+      "failurePrerequisiteAndEstimate": "正文具体最早断点及返回已核；必要前置未通停真正依赖任务，超时留具体未完动作/原位。不以分钟表证明够用，均含讲解/动笔/反馈但未学生实测；2019Q11关联已定点核原题关闭，无需D15多内变量法则。",
+      "visualAssessment": {
+        "textRoleAndTimingRead": true,
+        "pixelsViewedByThisAgent": false,
+        "boundary": "只亲读图作用/变量/释放时机；没有逐PNG实看，不把作者已实看措辞冒成本代理实看。"
+      },
+      "findingIds": [],
+      "status": "substantively_read_not_final_acceptance"
+    },
+    {
+      "eventId": "D21-concept-01",
+      "actualDay": 21,
+      "order": 3,
+      "minutes": 45,
+      "label": "几何微元：解释、示范与本包完整短接手",
+      "dailyEntry": "资料/教学备课母本/逐日实施稿/第21天.md",
+      "dailyEntryLineRange": [
+        46,
+        58
+      ],
+      "sources": [
+        {
+          "path": "资料/教学备课母本/M1概念实做/积分-D21-几何微元.md",
+          "sha256": "3fd6149943dfee959675945620b7d3d35f4b8ad9c53aef567a9c3b88eeb3edac",
+          "fileLineCount": 117,
+          "eventRelevantLineRange": [
+            1,
+            117
+          ],
+          "readComplete": true,
+          "readingScope": "完整文件全部正文亲读；共享源按本事件范围判断"
+        }
+      ],
+      "textReadComplete": true,
+      "substantiveJudgment": "同区域变所求则微元变，边界/半径/条长/厚度具体；弧长、侧面积、体积分开。接手改绕y轴得π/6，直线2x三输出√5/2π√5/4π/3及微元意义，核答和最早返回齐；重复覆盖、参数遍历、无界要另核。消费者2023Q19两问、2020Q18、2019Q12。",
+      "wrapupAssessment": "按实际核答、边界及当前对象判断收口素材；多个源三项已分别成文，其余有具体框架/边界/消费者可据真实原答分别整理。日稿要求交流后分别交付，未按缺标题机械判无框架。D4短核答缺备另列。",
+      "failurePrerequisiteAndEstimate": "正文具体最早断点及返回已核；必要前置未通停真正依赖任务，超时留具体未完动作/原位。不以分钟表证明够用，均含讲解/动笔/反馈但未学生实测；2019Q11关联已定点核原题关闭，无需D15多内变量法则。",
+      "visualAssessment": {
+        "textRoleAndTimingRead": true,
+        "pixelsViewedByThisAgent": false,
+        "boundary": "只亲读图作用/变量/释放时机；没有逐PNG实看，不把作者已实看措辞冒成本代理实看。"
+      },
+      "findingIds": [],
+      "status": "substantively_read_not_final_acceptance"
+    },
+    {
+      "eventId": "D21-concept-02",
+      "actualDay": 21,
+      "order": 4,
+      "minutes": 30,
+      "label": "多问输出衔接：解释、示范与本包完整短接手",
+      "dailyEntry": "资料/教学备课母本/逐日实施稿/第21天.md",
+      "dailyEntryLineRange": [
+        58,
+        70
+      ],
+      "sources": [
+        {
+          "path": "资料/教学备课母本/M1概念实做/积分-D21-多问衔接.md",
+          "sha256": "52b8f1dbbc3c4ed45db44317e1b18248d0fb87ee68c053470f581c225ee3d1fa",
+          "fileLineCount": 95,
+          "eventRelevantLineRange": [
+            1,
+            95
+          ],
+          "readComplete": true,
+          "readingScope": "完整文件全部正文亲读；共享源按本事件范围判断"
+        }
+      ],
+      "textReadComplete": true,
+      "substantiveJudgment": "前问函数+范围交后问曲线，合法x→1/x取第二关系，反解与全边界成域，面积数不作半径。首接手消元到区域，次接手上界3得f=x、域1≤y≤3/0≤x≤y、面积4/体积52π/3，核答与依赖错先修函数返回齐。消费者2020Q18/2023Q19。",
+      "wrapupAssessment": "按实际核答、边界及当前对象判断收口素材；多个源三项已分别成文，其余有具体框架/边界/消费者可据真实原答分别整理。日稿要求交流后分别交付，未按缺标题机械判无框架。D4短核答缺备另列。",
+      "failurePrerequisiteAndEstimate": "正文具体最早断点及返回已核；必要前置未通停真正依赖任务，超时留具体未完动作/原位。不以分钟表证明够用，均含讲解/动笔/反馈但未学生实测；2019Q11关联已定点核原题关闭，无需D15多内变量法则。",
+      "visualAssessment": {
+        "textRoleAndTimingRead": true,
+        "pixelsViewedByThisAgent": false,
+        "boundary": "只亲读图作用/变量/释放时机；没有逐PNG实看，不把作者已实看措辞冒成本代理实看。"
+      },
+      "findingIds": [],
+      "status": "substantively_read_not_final_acceptance"
+    },
+    {
+      "eventId": "D22-concept-01",
+      "actualDay": 22,
+      "order": 4,
+      "minutes": 30,
+      "label": "功、压力与引力：解释、示范与本包完整短接手",
+      "dailyEntry": "资料/教学备课母本/逐日实施稿/第22天.md",
+      "dailyEntryLineRange": [
+        62,
+        76
+      ],
+      "sources": [
+        {
+          "path": "资料/教学备课母本/M1概念实做/微分应用-D22-物理量与质心.md",
+          "sha256": "18f837d32869b7103509ec3c3a0c5a043058c14cf353e16109645935953367f3",
+          "fileLineCount": 184,
+          "eventRelevantLineRange": [
+            7,
+            89
+          ],
+          "readComplete": true,
+          "readingScope": "完整文件全部正文亲读；共享源按本事件范围判断"
+        }
+      ],
+      "textReadComplete": true,
+      "substantiveJudgment": "位移带符号、功取运动方向分量，压强乘水平条面积；公开单点引力单位化得水平比例。接手变宽板压力ρgbH²/6与单位、水平引力-Gx/(1+x²)^(3/2)及克服外力正/0点为0，核答/失败返回齐，方向图提交后。消费者2020Q12、2025Q06有提示片段、2024Q15。",
+      "wrapupAssessment": "按实际核答、边界及当前对象判断收口素材；多个源三项已分别成文，其余有具体框架/边界/消费者可据真实原答分别整理。日稿要求交流后分别交付，未按缺标题机械判无框架。D4短核答缺备另列。",
+      "failurePrerequisiteAndEstimate": "正文具体最早断点及返回已核；必要前置未通停真正依赖任务，超时留具体未完动作/原位。不以分钟表证明够用，均含讲解/动笔/反馈但未学生实测；2019Q11关联已定点核原题关闭，无需D15多内变量法则。",
+      "visualAssessment": {
+        "textRoleAndTimingRead": true,
+        "pixelsViewedByThisAgent": false,
+        "boundary": "只亲读图作用/变量/释放时机；没有逐PNG实看，不把作者已实看措辞冒成本代理实看。"
+      },
+      "findingIds": [],
+      "status": "substantively_read_not_final_acceptance"
+    },
+    {
+      "eventId": "D22-concept-02",
+      "actualDay": 22,
+      "order": 5,
+      "minutes": 35,
+      "label": "质量、力矩与形心：解释、示范与本包完整短接手",
+      "dailyEntry": "资料/教学备课母本/逐日实施稿/第22天.md",
+      "dailyEntryLineRange": [
+        76,
+        90
+      ],
+      "sources": [
+        {
+          "path": "资料/教学备课母本/M1概念实做/微分应用-D22-物理量与质心.md",
+          "sha256": "18f837d32869b7103509ec3c3a0c5a043058c14cf353e16109645935953367f3",
+          "fileLineCount": 184,
+          "eventRelevantLineRange": [
+            90,
+            184
+          ],
+          "readComplete": true,
+          "readingScope": "完整文件全部正文亲读；共享源按本事件范围判断"
+        }
+      ],
+      "textReadComplete": true,
+      "substantiveJudgment": "两点质量加权到dm，质量矩/实际力矩g分开，对应轴与坐标、常密度才约成形心。三角薄片接手面积1/2、分子1/3和1/6到形心(2/3,1/3)与范围，核答/返回齐，不推广非凸必内部。无直接公开质心题如实标；自编完整接手、D23/24有代价复验不冒真题迁移。",
+      "wrapupAssessment": "按实际核答、边界及当前对象判断收口素材；多个源三项已分别成文，其余有具体框架/边界/消费者可据真实原答分别整理。日稿要求交流后分别交付，未按缺标题机械判无框架。D4短核答缺备另列。",
+      "failurePrerequisiteAndEstimate": "正文具体最早断点及返回已核；必要前置未通停真正依赖任务，超时留具体未完动作/原位。不以分钟表证明够用，均含讲解/动笔/反馈但未学生实测；2019Q11关联已定点核原题关闭，无需D15多内变量法则。",
+      "visualAssessment": {
+        "textRoleAndTimingRead": true,
+        "pixelsViewedByThisAgent": false,
+        "boundary": "只亲读图作用/变量/释放时机；没有逐PNG实看，不把作者已实看措辞冒成本代理实看。"
+      },
+      "findingIds": [],
+      "status": "substantively_read_not_final_acceptance"
+    },
+    {
+      "eventId": "D23-concept-01",
+      "actualDay": 23,
+      "order": 4,
+      "minutes": 20,
+      "label": "综合选法与换基：新概念与规则解释、原始定义/前提和局部接手，按本日分包展开",
+      "dailyEntry": "资料/教学备课母本/逐日实施稿/第23天.md",
+      "dailyEntryLineRange": [
+        61,
+        73
+      ],
+      "sources": [
+        {
+          "path": "资料/教学备课母本/M1概念实做/线代-D23-综合换基.md",
+          "sha256": "3b5253ca088875eea35cef95c983c510ce22211e1494befbb4004ae20081d2bb",
+          "fileLineCount": 75,
+          "eventRelevantLineRange": [
+            1,
+            75
+          ],
+          "readComplete": true,
+          "readingScope": "完整文件全部正文亲读；共享源按本事件范围判断"
+        }
+      ],
+      "textReadComplete": true,
+      "substantiveJudgment": "同向量新旧坐标经v=Pc，先回原坐标作用再换回，按列构造P^-1AP的第一笔有当前依据。接手Ap2=-p1+3p2，补C=[[2,-1],[0,3]]并核新输出(3,3)，核答/失败返回齐。相似/合同按对象分；消费者2020Q23P02前问未通先补。",
+      "wrapupAssessment": "按实际核答、边界及当前对象判断收口素材；多个源三项已分别成文，其余有具体框架/边界/消费者可据真实原答分别整理。日稿要求交流后分别交付，未按缺标题机械判无框架。D4短核答缺备另列。",
+      "failurePrerequisiteAndEstimate": "正文具体最早断点及返回已核；必要前置未通停真正依赖任务，超时留具体未完动作/原位。不以分钟表证明够用，均含讲解/动笔/反馈但未学生实测；2019Q11关联已定点核原题关闭，无需D15多内变量法则。",
+      "visualAssessment": {
+        "textRoleAndTimingRead": true,
+        "pixelsViewedByThisAgent": false,
+        "boundary": "只亲读图作用/变量/释放时机；没有逐PNG实看，不把作者已实看措辞冒成本代理实看。"
+      },
+      "findingIds": [],
+      "status": "substantively_read_not_final_acceptance"
+    }
+  ],
+  "mutations": "仅本报告md/json；未改实际教学源、学生账、系统状态、原题或831。",
+  "supplementalQuestionRead": [
+    {
+      "path": "资料/教学备课母本/逐题备课/M2-2019-Q11.md",
+      "sha256": "649cb372c3539d159cc3b2cb5c5f49bc0b7f96661661cc858ec3b5bc0711e039",
+      "readScope": "本轮完整亲读全部正文；另亲读有效备课修订.json该原问段及当前事件D15-question-04",
+      "keyRelation": "z=y f(y²/x)，固定y时u_x=-y²/x²；固定x时z_y=f(u)+y f′(u)2y/x；线性组合中f′抵消得z。",
+      "originalMinutes": 10,
+      "actualDay": 14,
+      "actualOrder": 13,
+      "knowledgePrerequisiteEventIds": [
+        "D14-concept-02"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,177 @@
+{
+  "stateStable": {
+    "schemaVersion": 1,
+    "updatedDate": "2026-11-04",
+    "learner": {
+      "foundation": "用户自述零基础；具体能力逐项据真实作答认定",
+      "dailyHoursSelfReport": "3—5",
+      "scoreTarget": 140,
+      "targetIsGuarantee": false,
+      "formalLearningDayOne": null,
+      "actualStudyMinutes": null,
+      "timingRule": "仅据用户真实计时；消息间隔和模型处理时间不算学习用时",
+      "monthBudgetSelfReportDays": 30
+    },
+    "visualTeaching": {
+      "date": "2026-11-04",
+      "instruction": "对话教学不要只是文字和表格；该结合图教的地方结合图，以帮助理解吸收",
+      "rule": "按实际理解困难选择曲线、区域、几何、依赖或条件流程图；图中符号与题目对应，解释空实点、箭头与坐标；逐步建立图与公式的联系，不以装饰图替代教学，不机械每题配图。无提示检验前不以图泄露方法。",
+      "currentVisual": {
+        "purpose": "区分趋近值与点值，用同一条直线及不同点值解释连续条件",
+        "png": "资料/图解/连续-点值与趋近值.png",
+        "svg": "资料/图解/连续-点值与趋近值.svg",
+        "source": "资料/图解/连续图解源.py",
+        "authorVisualReview": "已实际查看，数学、中文、空实点和箭头核对；学生理解待反馈"
+      }
+    },
+    "protection": {
+      "reservedWholePapers": [
+        2021,
+        2022,
+        2026
+      ],
+      "specificIndependentParents": [
+        "M2-2016-Q04",
+        "M2-2017-Q09",
+        "M2-2018-Q03",
+        "M2-2020-Q02",
+        "M2-2023-Q02",
+        "M2-2025-Q04"
+      ],
+      "isolatedSourceGap": "M2-2023-Q21-P02",
+      "exposureRule": "题面、标签、提示和解答按实际展示记录；作者读取、文件发布不推定学生阅读；同源不算另一道题",
+      "thisSession": "下列为聊天概念教学演示；不增加真题数、不作为异题真题迁移或整卷分数证据"
+    },
+    "observedNeeds": [
+      {
+        "need": "陌生术语、条件与动作连接不清会使读题停住",
+        "basis": "用户自述及追问有定义、为什么先找点值、为什么靠近但不等于时选该段"
+      },
+      {
+        "need": "点值与极限概念曾混淆",
+        "basis": "曾将点值5称为该点极限；已解释，后续简单题即时表现改善"
+      },
+      {
+        "need": "公式书写与关键依据需要具体反馈",
+        "basis": "早期写lim g(x)=2x+a=a；后续手写题极限式已纠正；左右不等判断未列两具体值"
+      },
+      {
+        "need": "约去共同因子需非零，不能直接约加法项",
+        "basis": "早期约分条件遗漏非零；经讲解能正确处理部分短算式；保持未验证"
+      },
+      {
+        "need": "不接受将所有不会都归为算术不会",
+        "basis": "用户明确指出为什么一直算数，831截图中自述卡在效用函数术语；不操作831文件"
+      }
+    ],
+    "sessionEvidence": [
+      {
+        "id": "C01",
+        "task": "x=0.001时选择f(x)的规则",
+        "studentQuote": "x+1，因为0.001不等于0",
+        "support": "刚解释分段规则后局部接手",
+        "result": "本动作正确"
+      },
+      {
+        "id": "C02",
+        "task": "g(0)的实际取值",
+        "studentQuote": "等于5，根据的是x=0的规定",
+        "support": "明确提问局部接手",
+        "result": "本动作正确"
+      },
+      {
+        "id": "C03",
+        "task": "2x+a在x趋近0时的极限",
+        "studentQuote": "会越来越靠近a，因为x靠近0时2x的极限等于0",
+        "support": "已提醒a固定",
+        "result": "本动作正确"
+      },
+      {
+        "id": "C04",
+        "task": "g(x)=(2x+a,x≠0;5,x=0)连续条件",
+        "studentQuote": "因为当x=0时，g(0)=5；x→0时，limg(x)=2x+a=a，要让g(x))在0处连续，则应g(0)=lim x→0g(x)，即a=5.",
+        "support": "逐步提示后完整连接",
+        "result": "结论与主线正确；极限等号书写修正"
+      },
+      {
+        "id": "C05",
+        "task": "h(x)=(2x−1,x≠2;b,x=2)在2处连续",
+        "studentAnswerTranscription": "h(2)=b；lim(x→2)h(x)=lim(x→2)(2x−1)=3；连续要求h(2)=lim(x→2)h(x)，即b=3",
+        "source": "本会话用户手写图片07150e3b251cae2727fba94ae847f542.jpg",
+        "support": "紧接示范的同结构演示；本次未给步骤提示，无法核实是否回看聊天",
+        "result": "完整正确；即时简单概念迁移，不是真题或延迟证据"
+      },
+      {
+        "id": "C06",
+        "task": "p(x)=(x+1,x<0;b,x=0;x+2,x>0)能否连续",
+        "studentQuote": "没有，因为x→0时左右极限不相等",
+        "support": "未给步骤；此前已教连续与左右不等概念",
+        "result": "判断和核心理由正确；讲评补左右极限1与2；不记完整书面依据已独立写出"
+      }
+    ],
+    "currentEvidenceLimits": {
+      "immediateConceptChecks": "上述简单范围已有真实反馈",
+      "independentOriginalPaperProblem": "未验证",
+      "delayedRetention": "未验证",
+      "mixedMethodSelection": "未验证",
+      "timedPerformance": "未验证",
+      "wholeSyllabusMastery": "未知"
+    },
+    "mode": "交流想法阶段；带学规划未经用户认可；正式带学未开始",
+    "phase": "discussion",
+    "formalTeachingStarted": false,
+    "formalTeachingStartDate": null,
+    "planApproval": "当前草案供审阅，尚未认可；后来按用户明确要求形成新规划，不恢复已撤下旧路线",
+    "storageRoot": "D:\\ChatGPT\\数二手册\\带学系统",
+    "recordRole": "当前资料与真实试教记录，不是已批准带学方案",
+    "materialManifest": "资料/资料清单.json",
+    "potentialDifficulties": "资料/完整卡点表.md",
+    "priorExamplesStatus": "仅为了解卡点的小范围试教；保留原始表现，不计正式课时或正式学习天数",
+    "materials": {
+      "examAnalysis": "资料/考情与差异/考试大纲与真题考情命题分析.md",
+      "materialDifferences": "资料/考情与差异/考纲与材料差异核验结论.md",
+      "questionAnalysis": "资料/逐题分析",
+      "originalPapers": "资料/真题原卷",
+      "answers": "资料/答案解析",
+      "syllabus": "资料/考纲",
+      "questionTable": "资料/数据/原题与小问总表.json",
+      "historicalMethodClassification": "资料/数据/方法与组合总表.json",
+      "questionUseHistory": "资料/数据/题目用途表.json"
+    },
+    "directories": {
+      "资料": "资料",
+      "方案": "方案",
+      "教学内容记录": "教学内容记录",
+      "学习记录": "学习记录"
+    },
+    "dailyRecords": {
+      "formalDays": 0,
+      "teachingContentDirectory": "教学内容记录",
+      "learningRecordDirectory": "学习记录",
+      "status": "尚未开始正式带学，不创建虚假第1天",
+      "teachingContentOrganization": "主题正文＋每日实际范围索引",
+      "learningRecordOrganization": "原始事实与按需分析＋跨日个人档案"
+    },
+    "personalProfile": "学习记录/个人学习档案.md",
+    "recordOrganization": {
+      "authorization": "用户2026-11-04明确授权记录分类与整理方式；课程规划未因此获批",
+      "teachingContent": "正式教学后按完整主题保存可复习正文，按天索引实际教过的范围与版本，不重复堆长解",
+      "learningEvidence": "按实际需要记录原始表现、提示、错误与卡点变化、补救效果、独立保持等；事实、判断和推测分开",
+      "personalProfile": "概括当前能做、仍需帮助、变化及证据边界；引用原始记录，不改写历史",
+      "currentPhase": "仅规划期基线；无正式日记、课时或新课程"
+    },
+    "governingPrinciple": {
+      "rule": "R047",
+      "userInstruction": "最终的一切都是为了让我在应试考试中达到目标的分数，你的所有一切行为都是服务于这个原则的，不要跑偏",
+      "targetScore": 140,
+      "totalScore": 150,
+      "scope": "全部教学与辅助行为；以真实独立及限时应试能力验证，不保证成绩"
+    },
+    "teachingImprovementRecord": "学习记录/教学问题与改进记录.md"
+  },
+  "learningFiles": {
+    "个人学习档案.md": "873428aab9ef7f2cdfdb7e38b8c67786c54d874273502ee331e243ebd139e32d",
+    "教学问题与改进记录.md": "fc61f6eee389512997dd38164caee39b5165d9d1edf6ad652a18e38113f745c4"
+  },
+  "teachingFiles": []
+}
