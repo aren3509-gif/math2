@@ -1,5 +1,11 @@
-"""GPT/Claude 共用的只读接手、核验和显式文件保存入口。仅标准库。"""
+"""GPT/Claude 共用的接手、核验、授课权和显式文件保存入口。仅标准库。
+
+授课权（授课权.json）：同一时刻只有一端持有。start --actor 接手时领取并推送；
+save --release 在换端或日末保存时释放。另一端未释放时 start 拒绝，避免两边同时授课；
+确认放弃另一端未保存内容后才可 --takeover 接管，并记入授课权历史。
+"""
 import argparse
+from datetime import datetime, timedelta, timezone
 import hashlib
 import json
 import subprocess
@@ -7,6 +13,8 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
+LOCK = ROOT / '授课权.json'
+BJ = timezone(timedelta(hours=8))
 
 
 def run(*args):
@@ -34,6 +42,30 @@ def remote_head():
     return git('rev-parse', 'refs/remotes/origin/main')
 
 
+def now():
+    return datetime.now(BJ).isoformat(timespec='seconds')
+
+
+def read_lock():
+    if LOCK.is_file():
+        return json.loads(LOCK.read_text(encoding='utf-8'))
+    return dict(holder=None, history=[])
+
+
+def write_lock(lock):
+    lock['history'] = lock.get('history', [])[-30:]
+    LOCK.write_bytes((json.dumps(lock, ensure_ascii=False, indent=2) + '\n').encode('utf-8'))
+
+
+def push_and_readback(message, actor):
+    git('commit', '-m', message + '\n\nTeaching-Client: ' + actor)
+    commit = git('rev-parse', 'HEAD')
+    git('push', 'origin', 'HEAD:refs/heads/main')
+    observed = git('ls-remote', 'origin', 'refs/heads/main').split()[0]
+    demand(observed == commit, '推送后远端已变化；本地提交保留，须重新核对远端，不能宣称完成交接。')
+    return commit
+
+
 def check():
     if (ROOT / '原件清单.json').is_file():
         commands = [
@@ -56,14 +88,17 @@ def check():
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     sub = parser.add_subparsers(dest='action', required=True)
-    sub.add_parser('start')
+    start = sub.add_parser('start')
+    start.add_argument('--actor', required=True, choices=['GPT', 'Claude'])
+    start.add_argument('--takeover', default='', help='另一端未释放授课权时，写明已确认放弃或已补记的原因')
     sub.add_parser('check')
     save = sub.add_parser('save')
     save.add_argument('--base', required=True, help='本次 start 输出的完整提交号')
     save.add_argument('--actor', required=True, choices=['GPT', 'Claude'])
     save.add_argument('--message', required=True)
     save.add_argument('--dry-run', action='store_true')
-    save.add_argument('files', nargs='+', help='明确列出的仓库相对文件路径；禁止目录和通配符')
+    save.add_argument('--release', action='store_true', help='换端或日末：保存同时释放授课权')
+    save.add_argument('files', nargs='*', help='明确列出的仓库相对文件路径；禁止目录和通配符')
     args = parser.parse_args()
     if args.action == 'start':
         clean()
@@ -72,7 +107,21 @@ def main():
         git('merge', '--ff-only', remote)
         count = check()
         clean()
-        print(json.dumps(dict(passed=True, base=git('rev-parse', 'HEAD'), checks=count), ensure_ascii=False))
+        lock = read_lock()
+        holder = lock.get('holder')
+        if holder and holder != args.actor and not args.takeover:
+            raise RuntimeError(f'授课权仍在{holder}（自{lock.get("since")}起），上一端没有保存释放。请先回到{holder}保存并释放；'
+                               f'若确认那边最后保存后的内容已放弃或已带来补记，再加 --takeover "原因" 接管。')
+        claimed = None
+        if holder != args.actor:
+            lock['history'] = lock.get('history', []) + [dict(event='takeover' if holder else 'claim', actor=args.actor,
+                                                            at=now(), previousHolder=holder, reason=args.takeover or None)]
+            lock.update(holder=args.actor, since=now())
+            write_lock(lock)
+            git('add', '--', LOCK.name)
+            claimed = push_and_readback(f'授课权：{args.actor}接手', args.actor)
+        print(json.dumps(dict(passed=True, base=git('rev-parse', 'HEAD'), checks=count, holder=args.actor,
+                              claimCommit=claimed), ensure_ascii=False))
         return
     if args.action == 'check':
         print(json.dumps(dict(passed=True, checks=check()), ensure_ascii=False))
@@ -80,7 +129,15 @@ def main():
     demand(git('rev-parse', 'HEAD') == args.base, '本地提交与接手版本不同；保留修改并重新核对。')
     demand(remote_head() == args.base, '另一端已更新 main；保留本地修改，合并并核对真实学习事实后重新核验，禁止强推。')
     demand(not git('diff', '--cached', '--name-only'), '暂存区已有内容；先人工核对，禁止混入别的提交。')
+    lock = read_lock()
+    demand(lock.get('holder') == args.actor, f'授课权不在{args.actor}（当前：{lock.get("holder")}）；先 start 领取，不能替另一端写入。')
     files = set(args.files)
+    if args.release:
+        lock['history'] = lock.get('history', []) + [dict(event='release', actor=args.actor, at=now())]
+        lock.update(holder=None, since=None, releasedBy=args.actor, releasedAt=now())
+        if not args.dry_run:
+            write_lock(lock)
+        files.add(LOCK.name)
     for name in files:
         p = Path(name)
         demand(not p.is_absolute() and '..' not in p.parts and p.parts and p.parts[0] != '.git', '文件路径无效。')
@@ -88,6 +145,8 @@ def main():
         demand(target.resolve().is_relative_to(ROOT) and not target.is_symlink() and not target.is_dir(), '只允许仓库内明确文件。')
     changed = set(filter(None, git('diff', '--name-only', '-z').split('\0')))
     changed.update(filter(None, git('ls-files', '--others', '--exclude-standard', '-z').split('\0')))
+    if args.release and args.dry_run:
+        changed.add(LOCK.name)
     demand(changed and changed <= files, '没有变更，或还有未列入的变更；核清全部文件后再保存。')
     def snapshot():
         return (git('status', '--porcelain', '-z'), {
@@ -104,12 +163,9 @@ def main():
            '暂存期间文件发生变化；保留暂存区，人工核对后重新核验。')
     demand(set(filter(None, git('diff', '--cached', '--name-only', '-z').split('\0'))) == changed,
            '暂存文件集合变化；保留暂存区，先人工核对。')
-    git('commit', '-m', args.message + '\n\nTeaching-Client: ' + args.actor)
-    commit = git('rev-parse', 'HEAD')
-    git('push', 'origin', 'HEAD:refs/heads/main')
-    observed = git('ls-remote', 'origin', 'refs/heads/main').split()[0]
-    demand(observed == commit, '推送后远端已变化；本地提交保留，须重新核对远端，不能宣称完成交接。')
-    print(json.dumps(dict(passed=True, pushed=True, commit=commit, checks=count), ensure_ascii=False))
+    commit = push_and_readback(args.message, args.actor)
+    print(json.dumps(dict(passed=True, pushed=True, commit=commit, checks=count, released=args.release,
+                          nextBase=commit), ensure_ascii=False))
 
 
 if __name__ == '__main__':

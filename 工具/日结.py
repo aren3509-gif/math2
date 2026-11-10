@@ -1,4 +1,5 @@
-"""日结工具：一次跑完日末机械步骤，只输出是否通过，不打印文件内容。
+"""【已停用于双端共用：提交推送改用根目录 协作同步.py save；本脚本仅在 --no-push 时用于单独核验】
+日结工具：一次跑完日末机械步骤，只输出是否通过，不打印文件内容。
 用法（仓库根目录）：python3 -I 工具/日结.py "提交说明" [看板输出目录]
 步骤：ready --sync → ready → 接收核验 --resume → 仓库续接核验 → 生成看板数据 → 清 __pycache__ → git 提交推送。
 学习记录分析与系统修改由教师先写好；本工具不写任何学习事实。
@@ -59,7 +60,7 @@ d = run([sys.executable, '-I', '工具/看板数据生成.py', str(BASE / '系�
 report['dashboardData'] = d.returncode == 0
 clean()
 ok = report['ready'] and report['resume'] and report['repo']
-if ok:
+if ok and '--allow-push' in sys.argv:
     run(['git', 'add', '-A'])
     c = run(['git', 'commit', '-q', '-m', MSG + TRAILER])
     run(['git', 'fetch', '-q', 'origin', 'main'])
@@ -69,5 +70,5 @@ if ok:
         report['pushError'] = p.stderr[-300:]
 else:
     report['pushed'] = False
-report['passed'] = ok and report.get('pushed', False)
+report['passed'] = ok
 print(json.dumps(report, ensure_ascii=False))
