@@ -148,10 +148,10 @@
   },
   "rules": {
     "path": "方案/教学规则.md",
-    "version": "1.65",
+    "version": "1.66",
     "updatedDate": "2026-11-11",
-    "sha256": "486e5479e1e4e88f56017bd41213c70bb79a8430be756bf2278a0c0fc6c5b807",
-    "status": "现行教学约束，含用户取消本轮831同步补记；正式开课仍等用户明确口令，试课不抵扣。"
+    "sha256": "03610942e2ebb69a99255b8fe0ef665f7b32ab3d41e54719e7765a0396d360fc",
+    "status": "现行教学约束；正式已于2026-11-10开课，当前日次与停点读currentTask；试课不抵扣，831同步已取消。"
   },
   "latestUserRequirement": "用最强模型实际保障重点题型完整复练材料及足额位置；总时间≤150小时，保留全部原题和必要教学；改完独立复核，不虚报解决；正式开课等待用户明确口令。",
   "directories": {
@@ -164,7 +164,7 @@
     "directory": "方案",
     "fileExists": true,
     "path": "方案/30天带学规划.md",
-    "version": "3.14",
+    "version": "3.15",
     "approval": "用户授权升级审查，当前调整待评阅；正式未开课"
   },
   "dailyRecords": {
@@ -251,7 +251,7 @@
   },
   "teachingImprovementRecord": "学习记录/教学问题与改进记录.md",
   "preparation": {
-    "summary": "方案/系统维护/整理记录/20261111-D1F-首日教学反馈实修/本轮说明.json",
+    "summary": "方案/系统维护/整理记录/20261111-K1-开课状态叙述统一/本轮说明.json",
     "teacherPlans": "资料/教学备课母本/逐日实施稿/入口.md",
     "syllabusChildren": 298,
     "questionParents": 247,
@@ -261,10 +261,10 @@
     "studentQuestionPack": "资料/课堂题面/题面索引.json",
     "classroomProtocol": "方案/课堂执行/课堂启动与提交约定.md",
     "substantiveReview": "方案/系统维护/整理记录/20261107-N2-全247独立复核/N2实改与审计报告.md",
-    "status": "D1F首日教学反馈实修已完成，定向核验及独立复核通过；正式第1天已收口",
+    "status": "K1开课状态叙述统一已完成，定向核验及独立复核通过；正式已于2026-11-10开课，第2天待开场",
     "checkedDate": "2026-11-08",
     "sourceComparison": "资料/用户指定题面/20261108/来源.json",
-    "substantiveVerification": "方案/系统维护/整理记录/20261111-D1F-首日教学反馈实修/定向验收结果.json",
+    "substantiveVerification": "方案/系统维护/整理记录/20261111-K1-开课状态叙述统一/定向验收结果.json",
     "directoryGuide": "说明.md",
     "directoryAudit": "方案/系统维护/整理记录/目录整理核验.json",
     "executionProtocol": "方案/课堂执行/教学执行与接续检查.md",
@@ -281,11 +281,11 @@
     "independentBudgetReview": "方案/系统维护/整理记录/20261107-N2-全247独立复核/独立集成与恢复复核/30日90分支与38包独立预算核验.json",
     "historicalSnapshot": "方案/系统维护/历史规划/20261105-已核同步历史镜像",
     "executionVersion": "RF7-fixed-complete-practice-20261110",
-    "currentReview": "按正式第1天真实学习与教学反馈：补手机Claude端执行约定（语言、排版、配图、严谨、讲法即时调整、日末记录分析与系统更新、必教续讲、换会话、模型提醒），反三角段开头补方向说明，正切半圈配图入库，考场演练压缩做法；未改数学结论、日序、题目、分钟或学习事实",
-    "currentAudit": "方案/系统维护/整理记录/20261111-D1F-首日教学反馈实修/本轮说明.json",
+    "currentReview": "把规则、主规划、每日安排、AGENTS及课堂执行文件中“正式未开课/日0/等开课口令”的现在时旧叙述统一为2026-11-10已开课事实；带日期历史记录与版本表保留；未改数学、日序、题目、分钟、保护或学习事实",
+    "currentAudit": "方案/系统维护/整理记录/20261111-K1-开课状态叙述统一/本轮说明.json",
     "auditCompleteWithinScope": true,
     "currentVerificationCounts": {
-      "receipt": "方案/系统维护/整理记录/20261111-D1F-首日教学反馈实修/定向验收结果.json",
+      "receipt": "方案/系统维护/整理记录/20261111-K1-开课状态叙述统一/定向验收结果.json",
       "notLearningEvidence": true
     },
     "historicalVerificationCountsNote": "历轮计数及证据保留各自范围；当前维护通过取activeMaintenance所指本批实际验收与恢复，未改数学沿用匹配字节的既有实审。",
@@ -298,7 +298,7 @@
       "formulaLookupInstances": 262,
       "meaning": "结构/版本/恢复证据；数学教学质量另看本轮实际内容独审与主控复核，不用计数代内容"
     },
-    "finalDeliveryCondition": "用户第1天反馈对应的入口、源稿、映射哈希一致，未改内容字节复用，独审及同批实际验收通过；不恢复",
+    "finalDeliveryCondition": "改动文件只含开课状态叙述替换及版本号/日期，当前版本清单字节一致，叙述与ready核验通过，独审通过；不恢复",
     "historicalVerificationCountsN2": {
       "notLearningEvidence": true,
       "questionParentsIndependentlyReviewed": 247,
@@ -357,7 +357,7 @@
     },
     "historicalTrainingReviewBeforeS2": "方案/系统维护/整理记录/20261108-S1-用户指定题面/训练接续独立复核.json",
     "currentMetadataSource": "activeMaintenance；本区镜像由当前叙述核验同步，不独立维护。",
-    "finalAcceptanceReceipt": "方案/系统维护/整理记录/20261111-D1F-首日教学反馈实修/最终更新验收结果.json",
+    "finalAcceptanceReceipt": "方案/系统维护/整理记录/20261111-K1-开课状态叙述统一/最终更新验收结果.json",
     "acceptanceMode": "direct_update_no_restore_user_requested",
     "restorationRequired": false
   },
@@ -651,21 +651,21 @@
     "recipientComplete": false
   },
   "activeMaintenance": {
-    "batch": "20261111-D1F-首日教学反馈实修",
-    "status": "D1F首日教学反馈实修已完成，定向核验及独立复核通过；正式第1天已收口",
-    "scope": "按正式第1天真实学习与教学反馈：补手机Claude端执行约定（语言、排版、配图、严谨、讲法即时调整、日末记录分析与系统更新、必教续讲、换会话、模型提醒），反三角段开头补方向说明，正切半圈配图入库，考场演练压缩做法；未改数学结论、日序、题目、分钟或学习事实",
+    "batch": "20261111-K1-开课状态叙述统一",
+    "status": "K1开课状态叙述统一已完成，定向核验及独立复核通过；正式已于2026-11-10开课，第2天待开场",
+    "scope": "把规则、主规划、每日安排、AGENTS及课堂执行文件中“正式未开课/日0/等开课口令”的现在时旧叙述统一为2026-11-10已开课事实；带日期历史记录与版本表保留；未改数学、日序、题目、分钟、保护或学习事实",
     "overallAccepted": true,
     "formalStartAuthorized": false,
     "crossSystemDelivery": "已取消，不发送",
-    "executionEntry": "方案/系统维护/整理记录/20261111-D1F-首日教学反馈实修/本轮说明.json",
-    "verificationReceipt": "方案/系统维护/整理记录/20261111-D1F-首日教学反馈实修/定向验收结果.json",
-    "finalAcceptanceReceipt": "方案/系统维护/整理记录/20261111-D1F-首日教学反馈实修/最终更新验收结果.json",
+    "executionEntry": "方案/系统维护/整理记录/20261111-K1-开课状态叙述统一/本轮说明.json",
+    "verificationReceipt": "方案/系统维护/整理记录/20261111-K1-开课状态叙述统一/定向验收结果.json",
+    "finalAcceptanceReceipt": "方案/系统维护/整理记录/20261111-K1-开课状态叙述统一/最终更新验收结果.json",
     "acceptanceMode": "direct_update_no_restore_user_requested",
     "restorationRequired": false,
     "versions": {
-      "rules": "1.65",
-      "plan": "3.14",
-      "daily": "1.27",
+      "rules": "1.66",
+      "plan": "3.15",
+      "daily": "1.28",
       "unchangedBaselineEvents": "RF7-fixed-complete-practice-20261110",
       "adaptiveExecution": "S2-RF7"
     },
@@ -675,7 +675,7 @@
       "root": "全部施工及主控核验",
       "independent": "未施工代理只读复核及本批独审产物"
     },
-    "acceptanceCondition": "用户第1天反馈对应的入口、源稿、映射哈希一致，未改内容字节复用，独审及同批实际验收通过；不恢复",
+    "acceptanceCondition": "改动文件只含开课状态叙述替换及版本号/日期，当前版本清单字节一致，叙述与ready核验通过，独审通过；不恢复",
     "knownExecutionLimits": [
       "固定完整复练保障准备材料及默认足额位置，不是已掌握或任意失败都能在150小时内全部完成的保证",
       "D30共享仅1分钟；旧25/40分钟返回均无默认足额位置，须另获真实容量才允许置换",
@@ -697,21 +697,21 @@
     "scope": "按当前D1顺序试教矩阵作用及2023Q22第Ⅰ问；不回到已撤独立有界包，不授正式进度。"
   },
   "lastCompletedMaintenance": {
-    "batch": "20261111-D1F-首日教学反馈实修",
-    "status": "D1F首日教学反馈实修已完成，定向核验及独立复核通过；正式第1天已收口",
-    "scope": "按正式第1天真实学习与教学反馈：补手机Claude端执行约定（语言、排版、配图、严谨、讲法即时调整、日末记录分析与系统更新、必教续讲、换会话、模型提醒），反三角段开头补方向说明，正切半圈配图入库，考场演练压缩做法；未改数学结论、日序、题目、分钟或学习事实",
+    "batch": "20261111-K1-开课状态叙述统一",
+    "status": "K1开课状态叙述统一已完成，定向核验及独立复核通过；正式已于2026-11-10开课，第2天待开场",
+    "scope": "把规则、主规划、每日安排、AGENTS及课堂执行文件中“正式未开课/日0/等开课口令”的现在时旧叙述统一为2026-11-10已开课事实；带日期历史记录与版本表保留；未改数学、日序、题目、分钟、保护或学习事实",
     "overallAccepted": true,
     "formalStartAuthorized": false,
     "crossSystemDelivery": "已取消，不发送",
-    "executionEntry": "方案/系统维护/整理记录/20261111-D1F-首日教学反馈实修/本轮说明.json",
-    "verificationReceipt": "方案/系统维护/整理记录/20261111-D1F-首日教学反馈实修/定向验收结果.json",
-    "finalAcceptanceReceipt": "方案/系统维护/整理记录/20261111-D1F-首日教学反馈实修/最终更新验收结果.json",
+    "executionEntry": "方案/系统维护/整理记录/20261111-K1-开课状态叙述统一/本轮说明.json",
+    "verificationReceipt": "方案/系统维护/整理记录/20261111-K1-开课状态叙述统一/定向验收结果.json",
+    "finalAcceptanceReceipt": "方案/系统维护/整理记录/20261111-K1-开课状态叙述统一/最终更新验收结果.json",
     "acceptanceMode": "direct_update_no_restore_user_requested",
     "restorationRequired": false,
     "versions": {
-      "rules": "1.65",
-      "plan": "3.14",
-      "daily": "1.27",
+      "rules": "1.66",
+      "plan": "3.15",
+      "daily": "1.28",
       "unchangedBaselineEvents": "RF7-fixed-complete-practice-20261110",
       "adaptiveExecution": "S2-RF7"
     },
@@ -721,7 +721,7 @@
       "root": "全部施工及主控核验",
       "independent": "未施工代理只读复核及本批独审产物"
     },
-    "acceptanceCondition": "用户第1天反馈对应的入口、源稿、映射哈希一致，未改内容字节复用，独审及同批实际验收通过；不恢复",
+    "acceptanceCondition": "改动文件只含开课状态叙述替换及版本号/日期，当前版本清单字节一致，叙述与ready核验通过，独审通过；不恢复",
     "knownExecutionLimits": [
       "固定完整复练保障准备材料及默认足额位置，不是已掌握或任意失败都能在150小时内全部完成的保证",
       "D30共享仅1分钟；旧25/40分钟返回均无默认足额位置，须另获真实容量才允许置换",
@@ -1614,6 +1614,38 @@
       "independent": "未施工代理只读复核及本批独审产物"
     },
     "acceptanceCondition": "最新用户模型约定及关联入口一致，未改内容字节复用，独审及同批实际验收通过；不恢复，不开课",
+    "knownExecutionLimits": [
+      "固定完整复练保障准备材料及默认足额位置，不是已掌握或任意失败都能在150小时内全部完成的保证",
+      "D30共享仅1分钟；旧25/40分钟返回均无默认足额位置，须另获真实容量才允许置换",
+      "24个不同完整原问范围不等于全部190细类均完成独立保持；个人实际速度和保持迁移待正式真实作答"
+    ]
+  },
+  "previousMaintenanceBeforeK1": {
+    "batch": "20261111-D1F-首日教学反馈实修",
+    "status": "D1F首日教学反馈实修已完成，定向核验及独立复核通过；正式第1天已收口",
+    "scope": "按正式第1天真实学习与教学反馈：补手机Claude端执行约定（语言、排版、配图、严谨、讲法即时调整、日末记录分析与系统更新、必教续讲、换会话、模型提醒），反三角段开头补方向说明，正切半圈配图入库，考场演练压缩做法；未改数学结论、日序、题目、分钟或学习事实",
+    "overallAccepted": true,
+    "formalStartAuthorized": false,
+    "crossSystemDelivery": "已取消，不发送",
+    "executionEntry": "方案/系统维护/整理记录/20261111-D1F-首日教学反馈实修/本轮说明.json",
+    "verificationReceipt": "方案/系统维护/整理记录/20261111-D1F-首日教学反馈实修/定向验收结果.json",
+    "finalAcceptanceReceipt": "方案/系统维护/整理记录/20261111-D1F-首日教学反馈实修/最终更新验收结果.json",
+    "acceptanceMode": "direct_update_no_restore_user_requested",
+    "restorationRequired": false,
+    "versions": {
+      "rules": "1.65",
+      "plan": "3.14",
+      "daily": "1.27",
+      "unchangedBaselineEvents": "RF7-fixed-complete-practice-20261110",
+      "adaptiveExecution": "S2-RF7"
+    },
+    "remainingWork": [],
+    "knownOpenPreparationDefects": [],
+    "owners": {
+      "root": "全部施工及主控核验",
+      "independent": "未施工代理只读复核及本批独审产物"
+    },
+    "acceptanceCondition": "用户第1天反馈对应的入口、源稿、映射哈希一致，未改内容字节复用，独审及同批实际验收通过；不恢复",
     "knownExecutionLimits": [
       "固定完整复练保障准备材料及默认足额位置，不是已掌握或任意失败都能在150小时内全部完成的保证",
       "D30共享仅1分钟；旧25/40分钟返回均无默认足额位置，须另获真实容量才允许置换",
