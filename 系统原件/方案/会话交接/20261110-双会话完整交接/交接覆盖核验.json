@@ -1,0 +1,60 @@
+{
+  "checkedAt": "2026-11-10T16:37:20.028902+08:00",
+  "passed": true,
+  "errors": [],
+  "snapshotBoundary": "本会话取回时第10轮正在进行，包含该轮用户请求及取回前的助手说明；不含随后产生的交接工作输出。",
+  "scope": "完整返回快照的身份、师生正文等值、全部用户消息逐条承接、现行已验系统及学习记录未改；不把机械覆盖当语义无遗漏证明。",
+  "threads": {
+    "原会话": {
+      "threadId": "01a1ab7f-dca2-7f20-bf54-c3301ef72ac7",
+      "turns": 128,
+      "humanMessages": 771,
+      "userMessages": 234,
+      "classifiedUserMessages": 234,
+      "allReturnedItemTypes": {
+        "userMessage": 234,
+        "agentMessage": 537,
+        "commandExecution": 2050,
+        "reasoning": 3431,
+        "subAgentActivity": 787,
+        "fileChange": 323,
+        "imageView": 109,
+        "mcpToolCall": 530,
+        "contextCompaction": 37,
+        "webSearch": 6,
+        "sleep": 17,
+        "collabAgentToolCall": 23
+      },
+      "rawSha256": "fb5d996127054b38205b364f24922242c916a5fa86e4f2b1e6c553ff63e9db49"
+    },
+    "本会话": {
+      "threadId": "01a1c13d-4e4e-7c10-8610-49b3db994a08",
+      "turns": 10,
+      "humanMessages": 59,
+      "userMessages": 18,
+      "classifiedUserMessages": 18,
+      "allReturnedItemTypes": {
+        "userMessage": 18,
+        "agentMessage": 41,
+        "commandExecution": 210,
+        "reasoning": 330,
+        "subAgentActivity": 71,
+        "mcpToolCall": 2,
+        "webSearch": 4,
+        "fileChange": 48,
+        "contextCompaction": 2,
+        "collabAgentToolCall": 13
+      },
+      "rawSha256": "40dc47147ce71e193f8569e956dc0f948e90cde507566e7f9f7cd6bedd682e25"
+    }
+  },
+  "currentBatch": "20261110-RF7-重点题型完整复练",
+  "currentReceipt": "方案/系统维护/整理记录/20261110-RF7-重点题型完整复练/最终更新验收结果.json",
+  "snapshotUserMessages": 252,
+  "additionalLiveUserMessages": 1,
+  "registeredUserMessages": 253,
+  "preservedUserImageAttachments": 8,
+  "teachingFilesUnchanged": true,
+  "formalStarted": false,
+  "lastEvidence": "E017"
+}

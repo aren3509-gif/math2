@@ -1,0 +1,153 @@
+{
+  "completedAt": "2026-11-10T16:43:12.705458+08:00",
+  "passed": true,
+  "scope": "两个会话合并交接及最新系统严格执行指令；不更改RF7教学文件和学习事实，不是新系统恢复或开课授权",
+  "registeredUserMessages": 253,
+  "preservedUserAttachments": 8,
+  "snapshotTurns": [
+    128,
+    10
+  ],
+  "frozenFilesChecked": 169,
+  "frozenMismatch": [],
+  "freezeSha256": "e26f86c5f49f60607c0942c5848b967711bd66a601947004491c8b15f3c1edd0",
+  "independentReviewSha256": "da1273d50bfd574671b4b92fe88be8ec1a59687d299e097bd0e8cba6eddcc4fc",
+  "coverage": {
+    "checkedAt": "2026-11-10T16:43:07.631852+08:00",
+    "passed": true,
+    "errors": [],
+    "snapshotBoundary": "本会话取回时第10轮正在进行，包含该轮用户请求及取回前的助手说明；不含随后产生的交接工作输出。",
+    "scope": "完整返回快照的身份、师生正文等值、全部用户消息逐条承接、现行已验系统及学习记录未改；不把机械覆盖当语义无遗漏证明。",
+    "threads": {
+      "原会话": {
+        "threadId": "01a1ab7f-dca2-7f20-bf54-c3301ef72ac7",
+        "turns": 128,
+        "humanMessages": 771,
+        "userMessages": 234,
+        "classifiedUserMessages": 234,
+        "allReturnedItemTypes": {
+          "userMessage": 234,
+          "agentMessage": 537,
+          "commandExecution": 2050,
+          "reasoning": 3431,
+          "subAgentActivity": 787,
+          "fileChange": 323,
+          "imageView": 109,
+          "mcpToolCall": 530,
+          "contextCompaction": 37,
+          "webSearch": 6,
+          "sleep": 17,
+          "collabAgentToolCall": 23
+        },
+        "rawSha256": "fb5d996127054b38205b364f24922242c916a5fa86e4f2b1e6c553ff63e9db49"
+      },
+      "本会话": {
+        "threadId": "01a1c13d-4e4e-7c10-8610-49b3db994a08",
+        "turns": 10,
+        "humanMessages": 59,
+        "userMessages": 18,
+        "classifiedUserMessages": 18,
+        "allReturnedItemTypes": {
+          "userMessage": 18,
+          "agentMessage": 41,
+          "commandExecution": 210,
+          "reasoning": 330,
+          "subAgentActivity": 71,
+          "mcpToolCall": 2,
+          "webSearch": 4,
+          "fileChange": 48,
+          "contextCompaction": 2,
+          "collabAgentToolCall": 13
+        },
+        "rawSha256": "40dc47147ce71e193f8569e956dc0f948e90cde507566e7f9f7cd6bedd682e25"
+      }
+    },
+    "currentBatch": "20261110-RF7-重点题型完整复练",
+    "currentReceipt": "方案/系统维护/整理记录/20261110-RF7-重点题型完整复练/最终更新验收结果.json",
+    "snapshotUserMessages": 252,
+    "additionalLiveUserMessages": 1,
+    "registeredUserMessages": 253,
+    "preservedUserImageAttachments": 8,
+    "teachingFilesUnchanged": true,
+    "formalStarted": false,
+    "lastEvidence": "E017"
+  },
+  "ready": {
+    "passed": true,
+    "errors": [],
+    "factBlocks": 30,
+    "currentEntryFiles": 54,
+    "dailyDrafts": 30,
+    "inlineEventReferences": 2008,
+    "figureReferences": 49,
+    "budgetNarratives": {
+      "passed": true,
+      "errors": [],
+      "facts": {
+        "total": 8982,
+        "shared": 72,
+        "task": 8910,
+        "maximum": 9000,
+        "extra": 18,
+        "paperRecovery": 30,
+        "uniform": [
+          {
+            "window": 180,
+            "maximum": 5760,
+            "deficit": 3150
+          },
+          {
+            "window": 240,
+            "maximum": 7380,
+            "deficit": 1530
+          },
+          {
+            "window": 300,
+            "maximum": 9000,
+            "deficit": 0
+          }
+        ],
+        "dayCount": 30,
+        "paperDays": [
+          25,
+          27,
+          28
+        ],
+        "routeTotals": [
+          5580,
+          5760,
+          5940,
+          6120,
+          7020,
+          7200,
+          7380,
+          7560,
+          8460,
+          8640,
+          8820,
+          9000
+        ],
+        "reviewDayCount": 3,
+        "firstDay": 300,
+        "conceptMinutes": {
+          "矩阵": 45,
+          "基本函数": 40,
+          "导数": 48
+        },
+        "errors": []
+      },
+      "checkedClaims": 52,
+      "scope": "现行正文预算事实；不证明教学效果或学生掌握"
+    },
+    "routeCapacityProjections": {
+      "passed": true,
+      "errors": [],
+      "checkedClaims": 312
+    },
+    "readyCheck": true,
+    "inputDigest": "e6249d77dda68d1f9fd2ee505aa050d5755d7084c252ddc88be9177cc497c9d2",
+    "scope": "当前叙述与入口同步，不证明学生掌握"
+  },
+  "formalStartAuthorized": false,
+  "nextAction": "在同目录新会话完整执行给新会话的指令.txt，正式开课仍等待用户明确口令"
+}
