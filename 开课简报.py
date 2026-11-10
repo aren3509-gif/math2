@@ -5,6 +5,7 @@
   python3 -B 开课简报.py --核入口                               实际运行当天每项入口，报告能否取到材料
   python3 -B 开课简报.py --摘要已更新 --actor 本端 "说明" 文件…   改了规则的一端：已按改动更新摘要（或说明无需改）
   python3 -B 开课简报.py --复核摘要 --actor 另一端 "说明"         另一端对照原文复核摘要后，才把改动并入复核基准
+  python3 -B 开课简报.py --用户确认采用 --actor 本端 "依据" "用户原话"  用户明确同意不做另一端复核时，以用户确认代替（须写依据和原话）
 
 协作同步.py start 成功后会自动打印本简报。
 规则文件与“经另一端复核的摘要覆盖版本”不同，新会话就必须读改动部分；只有非作者复核才能消除提醒。
@@ -185,13 +186,16 @@ def summary_updated(actor, note, files):
     print(json.dumps({'passed': True, 'pendingFiles': files, 'needsReviewBy': '另一端'}, ensure_ascii=False))
 
 
-def review(actor, note):
+def review(actor, note, user_quote=None):
+    """另一端复核；user_quote 非空时为用户明确同意以其确认代替另一端复核。"""
     require_lock(actor)
     base = read_baseline()
     pend = base.get('pending', [])
     authors = {p['by'] for p in pend}
-    if actor in authors:
+    if user_quote is None and actor in authors:
         sys.exit(f'复核须由非作者完成：待复核改动的作者是 {sorted(authors)}。')
+    if user_quote is not None and not user_quote.strip():
+        sys.exit('用户确认采用须写用户原话。')
     uncovered = [f for f, _, ok in rule_changes() if not ok]
     if uncovered:
         sys.exit(f'以下改动没有作者登记的摘要更新，先由作者运行 --摘要已更新：{uncovered}')
@@ -204,11 +208,15 @@ def review(actor, note):
              or sha_bytes(git('show', f'HEAD:{f}', binary=True)[1]) != sha(ROOT / f)]
     if dirty:
         sys.exit(f'这些规则文件有未提交修改，先提交再复核：{dirty}')
-    base['reviewed'] = dict(by=actor, at=now(), note=note, commit=head,
-                            files={f: sha(ROOT / f) for f in RULE_FILES if (ROOT / f).is_file()})
+    by = actor if user_quote is None else f'用户确认（{actor}登记）'
+    entry = dict(by=by, at=now(), note=note, commit=head,
+                 files={f: sha(ROOT / f) for f in RULE_FILES if (ROOT / f).is_file()})
+    if user_quote is not None:
+        entry.update(mode='用户确认代替另一端复核', userQuote=user_quote, coveredPending=pend)
+    base['reviewed'] = entry
     base['pending'] = []
     write_baseline(base)
-    print(json.dumps({'passed': True, 'reviewedCommit': head, 'by': actor}, ensure_ascii=False))
+    print(json.dumps({'passed': True, 'reviewedCommit': head, 'by': by}, ensure_ascii=False))
 
 
 # ---------- 当天与停点 ----------
@@ -332,7 +340,9 @@ def build():
         for f, how, ok in changed:
             out.append(f"- {f}：{how}{'（作者已更新摘要，待另一端复核）' if ok else '（作者未登记摘要更新）'}")
     else:
-        out.append('规则文件与经复核的摘要覆盖版本一致，按本简报执行；摘要与原文冲突时以原文为准。')
+        rev = read_baseline()['reviewed']
+        how = f"（{rev.get('by')}，{rev.get('at')}）" if rev.get('by') else ''
+        out.append(f'规则文件与经复核的摘要覆盖版本一致{how}，按本简报执行；摘要与原文冲突时以原文为准。')
 
     out.append('\n## 三、必守规则摘要')
     out.append(DIGEST)
@@ -420,15 +430,19 @@ if __name__ == '__main__':
     argv = sys.argv[1:]
     if '--核入口' in argv:
         check_entries()
-    elif '--摘要已更新' in argv or '--复核摘要' in argv:
+    elif '--摘要已更新' in argv or '--复核摘要' in argv or '--用户确认采用' in argv:
         actor = arg_after('--actor')
         if actor not in ('GPT', 'Claude'):
             sys.exit('须写 --actor GPT 或 --actor Claude')
-        rest = [a for a in argv if a not in ('--摘要已更新', '--复核摘要', '--actor', actor)]
+        rest = [a for a in argv if a not in ('--摘要已更新', '--复核摘要', '--用户确认采用', '--actor', actor)]
         if not rest:
             sys.exit('须写说明')
         if '--摘要已更新' in argv:
             summary_updated(actor, rest[0], rest[1:])
+        elif '--用户确认采用' in argv:
+            if len(rest) < 2:
+                sys.exit('须写依据和用户原话')
+            review(actor, rest[0], rest[1])
         else:
             review(actor, rest[0])
     else:
