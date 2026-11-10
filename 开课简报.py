@@ -13,6 +13,7 @@
 """
 import hashlib
 import json
+import os
 import re
 import subprocess
 import sys
@@ -20,6 +21,7 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 sys.dont_write_bytecode = True
+ENV = dict(os.environ, PYTHONDONTWRITEBYTECODE='1')  # 子程序也不写缓存，核验真正只读
 ROOT = Path(__file__).resolve().parent
 SYS = ROOT / '系统原件'
 BASELINE = ROOT / '开课简报基准.json'
@@ -32,6 +34,7 @@ RULE_FILES = [
     '正式教学新会话交接.md', '课堂发送前核对.md', '教学执行与接续检查.md', '已认可讲解与课堂组织基准.md',
     '课堂启动与提交约定.md', '复验调度与欠账处置.md', '实施与个人档案口径.md', '同类训练组织.md',
     '个性化持续改进闭环.md', '讲解执行卡与跨章节防错例.md', 'T1训练与课堂落实.md', 'T3应试深化与课堂执行.md',
+    'T2训练与可靠执行.md', 'RF7重点完整复练与课堂执行.md', '逐日配图与展示.md',
 )]
 
 DIGEST = """\
@@ -41,7 +44,7 @@ DIGEST = """\
 4. 取材：每项开讲前读第五节所列日稿节和正文原文，用所列命令现取题面、讲稿、核答和图；不凭记忆复述题目、答案或图。入口报错就停下诊断，不靠记忆发材料。
 5. 每段次序：分段的事件逐段走“讲解示范→用户接手作答→提交→教师核答反馈→（标了必讲续讲的，讲完续讲）”，这一段核清才进下一段；不把多段合并成一次讲完再一起做，也不跳过核答。第五节列出每个分段事件的段数、各段估计分钟和必讲续讲段。
 6. 教法：一轮只给一个完整小目标，够用户接手才交回；不灌整章，也不每笔碎问。
-7. 保护：独立题、复验提交前只发净题和作答要求，不给类型、方法、核答点、提示图；提交后给完整规范答卷、同类框架、小结。正确异解按原题条件逐步评，不按参考路线强改；拿不准先核等价再判。
+7. 保护：独立题、复验提交前只发净题和作答要求，不给类型、方法、核答点、提示图，也不提醒个人检查点（如“检查lim”），这些留到提交后核答时用；提交后给完整规范答卷、同类框架、小结。正确异解按原题条件逐步评，不按参考路线强改；拿不准先核等价再判。
 8. 证据（R035等）：理解解释、提示后完成、当次无提示作答、不同原题迁移、隔日保持、混合选法、限时分开记录；一次做对不授掌握。保持只认真实首教后、有真实间隔、无新增提示的同范围重建，间隔够了本身不算保持；同日刚补教的、补救、同类训练、来源能力说明都不代替原问保持。没发生的留未知；读过、讲过、检查过都不代替学习效果；教师表达造成的困惑不记学生错。
 9. 发送前：每轮按第四节《课堂发送前核对》12条自查。
 10. 日结：当天最后一项核答完、或计划分钟用完停在完整目标处、或用户说“先到这”，不等用户开口，自动：结合三方卡点逐项闭环表分析学习和教学 → 写学习事件记录、个人档案、卡点表、阶段小结（分析后写，不只存原话和照片）→ 小改直接做 → 列出需用户确认的大改 → 更新《交接状态.md》《进度/进度说明.md》，停点与系统状态 currentTask 一致 → 改过规则文件就同步改本摘要并运行 --摘要已更新 → save --release 推送释放 → 一次性简短告诉用户提交号、今天学了什么、主要卡点、改了什么。用户中途说“先到这”也这样保存释放，并写明没学完的部分。
@@ -60,6 +63,21 @@ TRIGGERS = """\
 | 日结写记录 | 方案/课堂执行/实施与个人档案口径.md、学习记录/三方卡点逐项闭环表.md、方案/课堂执行/个性化持续改进闭环.md |
 | 改系统文件（受哈希约束） | 仓库根目录《协作入口.md》《交接状态.md》的维护批次说明 |
 | 上面没写到、拿不准 | 在 方案/教学规则.md 里按关键词查对应条目读原文，不凭印象 |"""
+
+
+def _monitored():
+    """第七节按需必读里出现的每个方案文件也纳入监控，避免对照表与清单脱节。"""
+    files = list(RULE_FILES)
+    for line in TRIGGERS.splitlines()[2:]:
+        for name in re.findall(r'([^\s、；，（）“”|《》]+\.md)', line):
+            rel = name if name.startswith('方案/') else '方案/课堂执行/' + name
+            full = '系统原件/' + rel
+            if (ROOT / full).is_file() and full not in files:
+                files.append(full)
+    return files
+
+
+RULE_FILES = _monitored()
 
 
 def sha_bytes(b):
@@ -177,7 +195,7 @@ def review(actor, note):
 
 def s2(day):
     r = subprocess.run([sys.executable, '-B', 'phone_runtime.py', 's2', 'view', '--day', str(day)],
-                       cwd=ROOT, capture_output=True, text=True)
+                       cwd=ROOT, capture_output=True, text=True, env=ENV)
     try:
         return json.loads(r.stdout), 'S2实时入口'
     except Exception:
@@ -204,13 +222,27 @@ def entries(e, day, draft, t3map, retests):
         st = t3map[eid]['stages']
         detail = '、'.join(f"第{i + 1}段{s.get('estimateMinutes') or '?'}分" + ('（必讲续讲）' if s.get('continuationRequired') else '')
                            for i, s in enumerate(st))
-        out.append((f'分{len(st)}段：{detail}；逐段取', f'phone_runtime.py t3 --prepare --event {eid} --stage 1'))
+        out.append((f'分{len(st)}段：{detail}；每段核清才取下一段', None))
+        out += [(f'第{i + 1}段', f'phone_runtime.py t3 --prepare --event {eid} --stage {i + 1}') for i in range(len(st))]
     elif kind in ('question', 'bridge') and ranges:
         out += [('取题与教师材料', f'phone_runtime.py t1 prepare --event {eid} --range {r}') for r in ranges]
     elif kind == 'retest' and eid in retests:
         r = retests[eid]
         out.append((f'提交前只发净题 {r["cleanDelivery"]}；提交后核答 {r["teacherAnswer"]}', None))
     return out
+
+
+def conflicts(ct, cur, stop, log_text):
+    msgs = []
+    if cur and stop and cur not in stop:
+        msgs.append(f'《交接状态.md》停点节没有写 {cur}，与系统状态 currentEventId 不一致。')
+    last = ct.get('lastEvidence') or ''
+    ids = re.findall(r'\bF(\d{3})', log_text)
+    if ids and re.fullmatch(r'F\d{3}', last) and max(int(i) for i in ids) > int(last[1:]):
+        msgs.append(f'学习事件记录里已有 F{max(int(i) for i in ids):03d}，比系统状态最后证据 {last} 新，状态可能没跟上记录。')
+    if last and stop and last not in stop:
+        msgs.append(f'《交接状态.md》停点节没有写最后证据 {last}。')
+    return msgs
 
 
 def context():
@@ -253,8 +285,10 @@ def build():
     out.append(f"- 续做任务：{json.dumps(resume, ensure_ascii=False) if resume else '无'}")
     handoff = text(ROOT / '交接状态.md')
     stop = section(handoff, '停点', 2)
-    if cur and stop and cur not in stop:
-        out.append(f'- **冲突：《交接状态.md》停点节没有写 {cur}，与系统状态不一致。开讲前先核对学习事件记录末尾和交接，拿不准问用户。**')
+    log_text = text(SYS / '学习记录/学习事件记录.md')
+    for msg in conflicts(ct, cur, stop, log_text):
+        out.append(f'- **冲突：{msg}开讲前先核对学习事件记录末尾和交接，拿不准问用户。**')
+    out.append('- 冲突检查只比对事件编号和最后证据编号；同一事件内讲到第几段，以学习事件记录末尾和S2已做片段为准，开讲前亲自对一遍。')
     for pat in ('正式记录', '停点'):
         sec = section(handoff, pat, 2)
         if sec:
@@ -297,7 +331,9 @@ def build():
     out.append(f"- 模型约定：GPT/Codex端 {mp.get('model')}·{mp.get('reasoningEffort')}；Claude端见第四节 D1F")
     use = section(text(SYS / '学习记录/个人学习档案.md'), '接下来怎么用', 3)
     if use:
-        out.append('\n' + use)
+        out.append('\n**以下是教师侧检查点：只在用户提交后核答、反馈时使用。复验和独立题提交前不提醒、不暗示，'
+                   '档案原文写“交卷前请用户检查”的，以复验规则为准改到提交后核。**（复验调度与欠账处置：提交前只完整净题，无公式、条件提醒或方法图）')
+        out.append(use)
     out.append('- 卡点依据：系统原件/资料/完整卡点表.md、系统原件/学习记录/三方卡点逐项闭环表.md（日结时读；开讲前只筛本项适用条目）')
 
     out.append('\n## 七、按需必读（用到才读，不一次读完）')
@@ -318,6 +354,10 @@ def check_entries():
     view, source = s2(day)
     draft, t3map, retests = day_inputs(day)
     bad = []
+    if source != 'S2实时入口':
+        bad.append(('S2', source))
+    if not view.get('events'):
+        bad.append(('S2', f'第{day}天没有取到任何事件'))
     for e in view['events']:
         for desc, cmd in entries(e, day, draft, t3map, retests):
             if '须诊断' in desc:
@@ -326,11 +366,10 @@ def check_entries():
                 if not (SYS / path).is_file():
                     bad.append((e['id'], f'文件不存在：{path}'))
             if cmd:
-                r = subprocess.run([sys.executable, '-B', *cmd.split()], cwd=ROOT, capture_output=True, text=True)
+                r = subprocess.run([sys.executable, '-B', *cmd.split()], cwd=ROOT, capture_output=True, text=True,
+                                   env=ENV)
                 if r.returncode != 0:
                     bad.append((e['id'], f'{cmd} 失败：{r.stderr.strip()[-160:]}'))
-    for p in list(ROOT.rglob('__pycache__')):
-        subprocess.run(['rm', '-rf', str(p)])
     print(json.dumps({'passed': not bad, 'day': day, 'source': source, 'problems': bad}, ensure_ascii=False, indent=1))
     sys.exit(0 if not bad else 1)
 
