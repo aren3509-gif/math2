@@ -144,6 +144,14 @@ def check():
 SESSION_FILE = git_dir() / 'math2-teaching-session'
 
 
+def print_card():
+    """开课简报：新会话据此按系统接续，不必整套通读；生成失败不影响授课权。"""
+    r = subprocess.run([sys.executable, '-B', str(Path(__file__).resolve().parent / '开课简报.py')],
+                       capture_output=True, text=True)
+    print('\n----- 开课简报（新会话必须完整读，首条回复按第八节报告）-----')
+    print(r.stdout if r.returncode == 0 else f'开课简报生成失败，先诊断再教：{r.stderr[-300:]}')
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     sub = parser.add_subparsers(dest='action', required=True)
@@ -151,6 +159,7 @@ def main():
     start.add_argument('--actor', required=True, choices=['GPT', 'Claude'], help='领取授课权')
     start.add_argument('--takeover', default='', help='上一会话未释放时，写明用户确认放弃或已补记的原因')
     sub.add_parser('check')
+    sub.add_parser('card', help='只打印开课简报，不动授课权')
     save = sub.add_parser('save')
     save.add_argument('--base', required=True, help='start 或上一次 save 输出的 nextBase')
     save.add_argument('--actor', required=True, choices=['GPT', 'Claude'])
@@ -159,6 +168,9 @@ def main():
     save.add_argument('--release', action='store_true', help='换端或日末：保存同时释放授课权')
     save.add_argument('files', nargs='*', help='明确列出的仓库相对文件路径；禁止目录和通配符')
     args = parser.parse_args()
+    if args.action == 'card':
+        print_card()
+        return
     if args.action == 'check':
         print(json.dumps(dict(passed=True, checks=check()), ensure_ascii=False))
         return
@@ -175,6 +187,7 @@ def main():
         if mine(lock, args.actor):
             print(json.dumps(dict(passed=True, base=base, nextBase=base, checks=count, lock=public(lock),
                                   heldByThisSession=bool(args.actor)), ensure_ascii=False))
+            print_card()
             return
         if holder:
             demand(bool(args.takeover.strip()),
@@ -196,6 +209,7 @@ def main():
         commit = push_and_readback()
         print(json.dumps(dict(passed=True, base=commit, nextBase=commit, checks=count, lock=public(new),
                               heldByThisSession=True), ensure_ascii=False))
+        print_card()
         return
     # save
     demand(git('rev-parse', 'HEAD') == args.base, '本地提交与 --base 不同；保留修改并重新核对。')
