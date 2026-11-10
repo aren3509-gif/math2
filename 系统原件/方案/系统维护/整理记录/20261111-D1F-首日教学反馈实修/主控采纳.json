@@ -1,0 +1,10 @@
+{
+  "batch": "20261111-D1F-首日教学反馈实修",
+  "adoptedBy": "主控",
+  "reviewSha256": "03c3c52af6180bde6598f626e473f1c57b102f6b8b1b76fd17cd6482770b6955",
+  "reviewContentChecks": "独审逐项核差分范围、数学表述、新图实看、哈希、换行风格、规则新增段均通过",
+  "reviewFailedItem": "ready未通过：首日接续投影未同步、最终回执尚未生成；属主控收口步骤，非本批内容缺陷",
+  "resolution": "主控已运行 ready --sync 同步首日接续投影，随后生成最终更新验收结果并重跑 ready",
+  "decision": "采纳独审内容结论；最终回执以同步后 ready 实际通过为条件",
+  "adoptedAt": "2026-11-11T01:47:47.173431+08:00"
+}

@@ -1,0 +1,52 @@
+{
+  "batch": "20261111-D1F-首日教学反馈实修",
+  "reviewer": "未施工独立代理",
+  "passed": false,
+  "checks": [
+    {
+      "item": "非学习记录差分范围",
+      "result": "通过",
+      "detail": "AGENTS.md、教学规则.md仅末尾追加；基本初等函数与求导输入.md仅插入图及说明段（第118-120行）和反三角方向说明段（第143行）；第01天.md仅把原一句拆段并插入手机端压缩做法，原句文字保留；T3映射仅D02-concept-01的sourceSHA256一处；N1仅2处sourceSHA256；当前版本清单仅currentBatch、3个文件哈希、新图登记、previousAcceptedBatch与auditEvidenceBoundary。未见数学结论、题目、日序、分钟数、事件ID改动。"
+    },
+    {
+      "item": "插入的数学表述",
+      "result": "通过",
+      "detail": "sin(π/6)=1/2正确；arcsin(1/2)表述为“哪个角的正弦等于1/2”正确；tan(x+π)=tan x的理由（终点关于原点对称、两坐标均变相反数、比值不变、同一过原点直线）正确；sin、cos转半圈变相反数、整圈才重复正确。"
+    },
+    {
+      "item": "新图实看",
+      "result": "通过",
+      "detail": "图中角x终点(cos x, sin x)、x+π终点(-cos x, -sin x)、过原点虚线、转π弧线及tan(x+π)=(-sin x)/(-cos x)=sin x/cos x=tan x均与上条一致，标注无明显错误，无明显遮挡。"
+    },
+    {
+      "item": "哈希核对",
+      "result": "通过",
+      "detail": "7个改动文件与新图的sha256与当前版本清单登记一致；T3映射D02-concept-01的sourceSHA256与源稿一致；N1中sourcePath为该源稿的2个实例sourceSHA256与源稿一致。N1中currentMatchLines为51、103，位于插入点之前，行号无需变动。"
+    },
+    {
+      "item": "换行风格",
+      "result": "通过",
+      "detail": "改后.md、N1、当前版本清单均全CRLF无混用（AGENTS 51、教学规则 621、基本初等函数 194、第01天 150、N1 25425、清单 844）；T3映射原本即全LF（408），改后仍全LF；git numstat显示均为小幅增减，无整文件重写。"
+    },
+    {
+      "item": "教学规则与AGENTS新增段",
+      "result": "通过",
+      "detail": "新增段与背景约定一一对应；明确限定为手机Claude端，AGENTS写明不能自称运行Sol，原“日常主讲默认GPT-6.1 Sol”保留且属另一端，无直接矛盾。提示（非阻断）：AGENTS.md及教学规则原文仍有“正式未开课、日0”等旧叙述，属既有内容，与正式第1天已收口并存，建议日后统一说明。"
+    },
+    {
+      "item": "仓库续接核验.py",
+      "result": "通过",
+      "detail": "python3 -I 工具/仓库续接核验.py passed=true，preparationMismatch为空，currentBatch为本批；已删除__pycache__。"
+    },
+    {
+      "item": "phone_runtime.py ready",
+      "result": "不通过",
+      "detail": "返回passed=false，errors：正式首日JSON预算/停点/完整证据不同于真实来源；正式首日MD事实不同于真实来源：formal-firstday-stop；课前证据复用与正式首日接续.md正文事实不同于当前事件；当前最终回执缺失。其中“最终回执缺失”属本批待收口（最终更新验收结果.json尚未生成），预期；前三项为学习记录与首日接续投影未同步，非本批改动造成，需日末按CLAUDE.md执行ready --sync后复核。"
+    }
+  ],
+  "issues": [
+    "phone_runtime.py ready未通过：正式首日接续JSON/MD投影与学习记录真实来源不一致（formal-firstday-stop、预算/停点/完整证据），且最终更新验收结果.json尚缺；须由主控完成日末投影同步（ready --sync）并生成最终回执后重跑ready，通过前不得宣称系统核验通过。本批内容改动本身未发现教学或数学错误。"
+  ],
+  "notLearningEvidence": true,
+  "reviewedAt": "2026-11-11T01:46:28+08:00"
+}

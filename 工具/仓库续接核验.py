@@ -26,20 +26,42 @@ def allowed(rel):
 
 
 manifest = json.loads((BASE / '原件清单.json').read_text(encoding='utf-8'))
-missing, unexpected_changed, changed = [], [], []
+# 经维护批次正式改动的准备文件：当前版本清单登记的字节为准；维护记录目录只追加
+version = json.loads((ROOT / '方案/系统维护/当前版本清单.json').read_text(encoding='utf-8'))
+prep = version['preparationFiles']
+RECORD_PREFIX = '方案/系统维护/整理记录/'
+
+
+def sanctioned(rel, path):
+    # 当前版本清单不能登记自身字节；其批次与回执由 phone_runtime.py ready 核验
+    if rel == '方案/系统维护/当前版本清单.json':
+        return True
+    return rel in prep and sha(path) == prep[rel]
+
+
+missing, unexpected_changed, changed, maintained = [], [], [], []
 for rel, entry in manifest['files'].items():
     path = ROOT / rel
     if not path.is_file():
         missing.append(rel)
     elif sha(path) != entry['sha256']:
-        (changed if allowed(rel) else unexpected_changed).append(rel)
+        if allowed(rel):
+            changed.append(rel)
+        elif sanctioned(rel, path):
+            maintained.append(rel)
+        else:
+            unexpected_changed.append(rel)
 extra = sorted(p.relative_to(ROOT).as_posix() for p in ROOT.rglob('*')
                if p.is_file() and p.relative_to(ROOT).as_posix() not in manifest['files'])
-unexpected_extra = [rel for rel in extra if not allowed(rel)]
-passed = not (missing or unexpected_changed or unexpected_extra)
-print(json.dumps(dict(passed=passed, manifestFiles=len(manifest['files']),
+unexpected_extra = [rel for rel in extra if not (allowed(rel) or rel.startswith(RECORD_PREFIX)
+                                                 or sanctioned(rel, ROOT / rel))]
+# 当前版本清单登记的每个准备文件必须与登记字节一致
+prep_mismatch = [rel for rel, h in prep.items() if not (ROOT / rel).is_file() or sha(ROOT / rel) != h]
+passed = not (missing or unexpected_changed or unexpected_extra or prep_mismatch)
+print(json.dumps(dict(passed=passed, manifestFiles=len(manifest['files']), currentBatch=version['currentBatch'],
                       missing=missing, unexpectedChanged=unexpected_changed,
-                      unexpectedExtra=unexpected_extra,
+                      unexpectedExtra=unexpected_extra, preparationMismatch=prep_mismatch,
+                      maintenanceChanged=maintained,
                       learningChanged=changed, learningExtra=[r for r in extra if allowed(r)]),
                  ensure_ascii=False, indent=1))
 sys.exit(0 if passed else 1)
