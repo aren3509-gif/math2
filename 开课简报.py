@@ -1,53 +1,60 @@
-"""数学二开课简报：新会话接手时一次读完的精简入口。只读，仅标准库。
+"""数学二开课简报：新会话接手时一次读完的精简入口。只读，仅标准库。结构与 831 开课简报一致。
 
 用法（仓库根目录）：
-  python3 -B 开课简报.py                      输出简报（每次从真实数据现场生成，不会过期）
-  python3 -B 开课简报.py --记录已读 "读了哪些"  规则文件改动后，会话已读过改动部分，更新基准
+  python3 -B 开课简报.py                                        输出简报（每次从真实数据现场生成）
+  python3 -B 开课简报.py --核入口                               实际运行当天每项入口，报告能否取到材料
+  python3 -B 开课简报.py --摘要已更新 --actor 本端 "说明" 文件…   改了规则的一端：已按改动更新摘要（或说明无需改）
+  python3 -B 开课简报.py --复核摘要 --actor 另一端 "说明"         另一端对照原文复核摘要后，才把改动并入复核基准
 
-协作同步.py start 成功后会自动打印本简报，新会话不必另记命令。
-简报不替代原规则：规则文件相对基准有改动时，简报列出改动的文件及只看改动的命令；
-题面、讲稿、核答仍从系统入口现取，简报不是放行。结构与 831 开课简报一致。
+协作同步.py start 成功后会自动打印本简报。
+规则文件与“经另一端复核的摘要覆盖版本”不同，新会话就必须读改动部分；只有非作者复核才能消除提醒。
+新会话从未读过任何文件，所以基准记录的是“摘要覆盖到哪个版本”，不是“谁读过”。
+确认码只标识本次简报内容，不证明阅读或遵守；题面、讲稿、核答从系统入口现取，简报不是放行。
 """
 import hashlib
 import json
 import re
 import subprocess
 import sys
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 sys.dont_write_bytecode = True
 ROOT = Path(__file__).resolve().parent
 SYS = ROOT / '系统原件'
 BASELINE = ROOT / '开课简报基准.json'
+EXEC = '系统原件/方案/课堂执行/'
 RULE_FILES = [
-    'AGENTS.md', 'CLAUDE.md', '协作入口.md', '开课简报.py',
+    'AGENTS.md', 'CLAUDE.md', '协作入口.md', '开课简报.py', '进度/进度说明.md',
     '系统原件/AGENTS.md', '系统原件/方案/教学规则.md',
     '系统原件/方案/30天带学规划.md', '系统原件/方案/每日教学安排.md',
-    '系统原件/方案/课堂执行/正式教学新会话交接.md',
-    '系统原件/方案/课堂执行/课堂发送前核对.md',
-    '系统原件/方案/课堂执行/教学执行与接续检查.md',
-    '系统原件/方案/课堂执行/已认可讲解与课堂组织基准.md',
-    '系统原件/方案/课堂执行/复验调度与欠账处置.md',
-    '系统原件/方案/课堂执行/实施与个人档案口径.md',
-]
+] + [EXEC + f for f in (
+    '正式教学新会话交接.md', '课堂发送前核对.md', '教学执行与接续检查.md', '已认可讲解与课堂组织基准.md',
+    '课堂启动与提交约定.md', '复验调度与欠账处置.md', '实施与个人档案口径.md', '同类训练组织.md',
+    '个性化持续改进闭环.md', '讲解执行卡与跨章节防错例.md', 'T1训练与课堂落实.md', 'T3应试深化与课堂执行.md',
+)]
 
 DIGEST = """\
 1. 授权：已正式开课（2026-11-10 为第1天），以系统状态和执行账本为准，禁止重开第1天。用户说的日号与系统不一致，先告诉用户再教。授课权在另一端就停下问用户。
-2. 顺序：开场5分钟说今天在30天里的位置、上次真实停点、今天顺序和欠账，不长测；然后严格按第五节 order 逐项推进。必要前置没通过，先补最早断点，暂停真正依赖它的后继。时间不够就停在完整任务处，不线性压缩；跳过、挪动、增删范围、整天移动先问用户。
-3. 取材：每项开讲前用第五节给的入口现取题面、正文、核答和图，完整读该段教师材料原文；不凭记忆复述题目、答案或图。入口报错就停下诊断，不靠记忆发材料。
-4. 教法：一轮只给一个完整小目标，够用户接手才交回；不灌整章，也不每笔碎问。概念课分段讲，每段提交后反馈；映射里 continuationRequired 为真的续讲段必须讲完才进下一段，漏了记教师问题并在下次开场补讲。
-5. 保护：独立题、复验提交前只发净题和作答要求，不给类型、方法、核答点、提示图；提交后给完整规范答卷、同类框架、小结。正确异解按原题条件逐步评，不按参考路线强改；拿不准先核等价再判。
-6. 证据：受助、撤提示、保持、迁移、限时分开认定；没发生的留未知。读过、讲过、检查过都不代替学习效果。教师表达造成的困惑不记学生错。
-7. 发送前：每轮按第四节《课堂发送前核对》12条自查（定位、顺序、任务价值、就地接通、三者对齐、交接、图、真实性、恢复、应试落脚、独立、演练）。
-8. 日结：当天最后一项核答完、或计划分钟用完停在完整目标处、或用户说“先到这”，不等用户开口，自动：结合三方卡点逐项闭环表分析学习和教学 → 写学习事件记录、个人档案、卡点表、阶段小结（分析后写，不只存原话和照片）→ 小改直接做 → 列出需用户确认的大改 → 更新《交接状态.md》《进度/进度说明.md》→ 改过规则就运行 开课简报.py --记录已读 → save --release 推送释放 → 一次性简短告诉用户提交号、今天学了什么、主要卡点、改了什么。用户中途说“先到这”也这样保存释放，并写明没学完的部分。
-9. 断线：用户发截图说“另一边断了，接着上”时，用 start --actor 本端 --takeover 接管，先按截图保真补记最后一次保存之后的内容，不确定的问用户，补记推送后从断点接着教。"""
+2. 模型：Claude端每日默认 Claude Opus 5.5·High，GPT/Codex端按系统状态 teachingModelPolicy（见第六节）；第3/8/13/17/22/24天校准、第26/29天整卷讲评、难证明批改、改规则时，开场或当场提醒用户是否切换。按实际所用模型如实说明，不冒称。
+3. 顺序：开场5分钟说今天在30天里的位置、上次真实停点、今天顺序和欠账，不长测；然后从第一节“恢复位置”起，严格按第五节 order 逐项推进。必要前置没通过，先补最早断点，暂停真正依赖它的后继。时间不够停在完整任务处，不线性压缩；跳过、挪动、增删范围、整天移动先问用户。
+4. 取材：每项开讲前读第五节所列日稿节和正文原文，用所列命令现取题面、讲稿、核答和图；不凭记忆复述题目、答案或图。入口报错就停下诊断，不靠记忆发材料。
+5. 每段次序：分段的事件逐段走“讲解示范→用户接手作答→提交→教师核答反馈→（标了必讲续讲的，讲完续讲）”，这一段核清才进下一段；不把多段合并成一次讲完再一起做，也不跳过核答。第五节列出每个分段事件的段数、各段估计分钟和必讲续讲段。
+6. 教法：一轮只给一个完整小目标，够用户接手才交回；不灌整章，也不每笔碎问。
+7. 保护：独立题、复验提交前只发净题和作答要求，不给类型、方法、核答点、提示图；提交后给完整规范答卷、同类框架、小结。正确异解按原题条件逐步评，不按参考路线强改；拿不准先核等价再判。
+8. 证据（R035等）：理解解释、提示后完成、当次无提示作答、不同原题迁移、隔日保持、混合选法、限时分开记录；一次做对不授掌握。保持只认真实首教后、有真实间隔、无新增提示的同范围重建，间隔够了本身不算保持；同日刚补教的、补救、同类训练、来源能力说明都不代替原问保持。没发生的留未知；读过、讲过、检查过都不代替学习效果；教师表达造成的困惑不记学生错。
+9. 发送前：每轮按第四节《课堂发送前核对》12条自查。
+10. 日结：当天最后一项核答完、或计划分钟用完停在完整目标处、或用户说“先到这”，不等用户开口，自动：结合三方卡点逐项闭环表分析学习和教学 → 写学习事件记录、个人档案、卡点表、阶段小结（分析后写，不只存原话和照片）→ 小改直接做 → 列出需用户确认的大改 → 更新《交接状态.md》《进度/进度说明.md》，停点与系统状态 currentTask 一致 → 改过规则文件就同步改本摘要并运行 --摘要已更新 → save --release 推送释放 → 一次性简短告诉用户提交号、今天学了什么、主要卡点、改了什么。用户中途说“先到这”也这样保存释放，并写明没学完的部分。
+11. 断线：用户发截图说“另一边断了，接着上”时，用 start --actor 本端 --takeover 接管，先按截图保真补记最后一次保存之后的内容，不确定的问用户，补记推送后从断点接着教。"""
 
 TRIGGERS = """\
 | 情况 | 读什么（路径相对 系统原件/） |
 |---|---|
 | 必要前置失败、要补救 | 方案/课堂执行/复验调度与欠账处置.md；训练执行索引里该事件的 N1FailureRouting |
+| 判保持、迁移、独立 | 方案/教学规则.md 的 R035；方案/课堂执行/复验调度与欠账处置.md“先有正式教学，才有保持” |
 | 时间、容量、挪动、跳过 | 仓库根目录运行 phone_runtime.py s2 view --day N；方案/30天带学规划.md 相关节；大改先问用户 |
 | 用户对讲法有异议、听不懂 | 方案/课堂执行/已认可讲解与课堂组织基准.md、讲解执行卡与跨章节防错例.md |
+| 同类训练、加练 | 方案/课堂执行/同类训练组织.md、T1训练与课堂落实.md |
 | 发图 | 方案/课堂执行/逐日配图与展示.md 的当天节 |
 | 整卷、讲评、RF7复练 | 方案/课堂执行/RF7重点完整复练与课堂执行.md、T2训练与可靠执行.md |
 | 日结写记录 | 方案/课堂执行/实施与个人档案口径.md、学习记录/三方卡点逐项闭环表.md、方案/课堂执行/个性化持续改进闭环.md |
@@ -55,8 +62,12 @@ TRIGGERS = """\
 | 上面没写到、拿不准 | 在 方案/教学规则.md 里按关键词查对应条目读原文，不凭印象 |"""
 
 
+def sha_bytes(b):
+    return hashlib.sha256(b).hexdigest()
+
+
 def sha(p):
-    return hashlib.sha256(p.read_bytes()).hexdigest()
+    return sha_bytes(p.read_bytes())
 
 
 def load(rel):
@@ -67,10 +78,13 @@ def text(path):
     return path.read_text(encoding='utf-8-sig')
 
 
-def git(*args):
-    r = subprocess.run(['git', '-c', 'core.quotepath=false', '-C', str(ROOT), *args],
-                       capture_output=True, text=True)
-    return r.returncode, r.stdout.strip()
+def git(*args, binary=False):
+    r = subprocess.run(['git', '-c', 'core.quotepath=false', '-C', str(ROOT), *args], capture_output=True)
+    return r.returncode, (r.stdout if binary else r.stdout.decode('utf-8', 'replace').strip())
+
+
+def now():
+    return datetime.now(timezone(timedelta(hours=8))).isoformat(timespec='seconds')
 
 
 def section(src, pattern, level):
@@ -91,80 +105,171 @@ def section(src, pattern, level):
     return '\n'.join(out).strip()
 
 
-def rule_changes():
+# ---------- 规则变化检查 ----------
+
+def read_baseline():
     if not BASELINE.is_file():
-        return RULE_FILES, None
-    base = json.loads(BASELINE.read_text(encoding='utf-8'))
-    files = base['files']
-    changed = [f for f in RULE_FILES if not (ROOT / f).is_file() or files.get(f) != sha(ROOT / f)]
-    commit = base.get('baseCommit')
-    if commit and git('cat-file', '-e', commit + '^{commit}')[0] != 0:
-        commit = None  # 浅检出看不到基准提交时，只能完整读
-    return changed, commit
+        return {'reviewed': {'files': {}, 'commit': None}, 'pending': []}
+    return json.loads(BASELINE.read_text(encoding='utf-8'))
 
 
-def s2_day(day):
-    """用系统自己的 S2 入口取当天事件及真实完成情况；取不到退回事件底账并标明。"""
+def rule_changes():
+    """返回 [(文件, 读法, 作者是否已登记摘要更新)]；读法为 git diff 命令或完整读。"""
+    base = read_baseline()
+    rev = base['reviewed']
+    pending = {f: h for p in base.get('pending', []) for f, h in p['files'].items()}
+    out = []
+    for f in RULE_FILES:
+        p = ROOT / f
+        cur = sha(p) if p.is_file() else None
+        old = rev['files'].get(f)
+        if cur == old:
+            continue
+        how = '完整读原文'
+        c = rev.get('commit')
+        if old and c:
+            rc, blob = git('show', f'{c}:{f}', binary=True)
+            if rc == 0 and sha_bytes(blob) == old:  # 基准提交里的字节确是复核版本，差分才可靠
+                how = f'只读改动：git diff {c[:12]} -- {f}，改动涉及的条目回原文读完整条'
+        out.append((f, how, pending.get(f) == cur))
+    return out
+
+
+def write_baseline(base):
+    base['note'] = ('reviewed=经非作者复核、摘要已覆盖的规则版本；pending=作者已更新摘要、待另一端复核的改动。'
+                    '与 reviewed 不同的规则文件，新会话都须读改动部分。')
+    BASELINE.write_text(json.dumps(base, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
+
+
+def summary_updated(actor, note, files):
+    base = read_baseline()
+    bad = [f for f in files if f not in RULE_FILES or not (ROOT / f).is_file()]
+    if not files or bad:
+        sys.exit(f'须列出改动过的规则文件（在 RULE_FILES 内）：{bad or "未列文件"}')
+    base.setdefault('pending', []).append(dict(by=actor, at=now(), note=note,
+                                               files={f: sha(ROOT / f) for f in files}))
+    write_baseline(base)
+    print(json.dumps({'passed': True, 'pendingFiles': files, 'needsReviewBy': '另一端'}, ensure_ascii=False))
+
+
+def review(actor, note):
+    base = read_baseline()
+    pend = base.get('pending', [])
+    authors = {p['by'] for p in pend}
+    if actor in authors:
+        sys.exit(f'复核须由非作者完成：待复核改动的作者是 {sorted(authors)}。')
+    uncovered = [f for f, _, ok in rule_changes() if not ok]
+    if uncovered:
+        sys.exit(f'以下改动没有作者登记的摘要更新，先由作者运行 --摘要已更新：{uncovered}')
+    rc, head = git('rev-parse', 'HEAD')
+    dirty = [f for f in RULE_FILES if (ROOT / f).is_file()
+             and sha_bytes(git('show', f'HEAD:{f}', binary=True)[1]) != sha(ROOT / f)]
+    if dirty:
+        sys.exit(f'这些规则文件有未提交修改，先提交再复核：{dirty}')
+    base['reviewed'] = dict(by=actor, at=now(), note=note, commit=head,
+                            files={f: sha(ROOT / f) for f in RULE_FILES if (ROOT / f).is_file()})
+    base['pending'] = []
+    write_baseline(base)
+    print(json.dumps({'passed': True, 'reviewedCommit': head, 'by': actor}, ensure_ascii=False))
+
+
+# ---------- 当天与停点 ----------
+
+def s2(day):
     r = subprocess.run([sys.executable, '-B', 'phone_runtime.py', 's2', 'view', '--day', str(day)],
                        cwd=ROOT, capture_output=True, text=True)
     try:
-        return json.loads(r.stdout)['events'], 'S2实时入口'
+        return json.loads(r.stdout), 'S2实时入口'
     except Exception:
         ev = load('方案/覆盖与容量/逐日执行事件.json')['events']
-        return sorted([e for e in ev if e.get('day') == day], key=lambda e: e['order']), \
+        return {'events': sorted([e for e in ev if e.get('day') == day], key=lambda e: e['order'])}, \
             f'事件底账（S2入口失败，开讲前须诊断：{r.stderr.strip()[-200:]}）'
 
 
-def entry(e, retests, day):
-    kind, eid, ranges = e['kind'], e['id'], e.get('rangeIds') or []
-    if kind == 'concept':
-        return f'phone_runtime.py t3 --prepare --event {eid} --stage 1（按输出 stageCount 逐段取下一段）'
-    if kind in ('question', 'bridge') and ranges:
-        return '；'.join(f'phone_runtime.py t1 prepare --event {eid} --range {r}' for r in ranges)
-    if kind == 'retest' and eid in retests:
-        r = retests[eid]
-        return f'提交前只发净题 {r["cleanDelivery"]}；提交后核答 {r["teacherAnswer"]}'
-    return f'资料/教学备课母本/逐日实施稿/第{day:02d}天.md 对应项'
-
-
-def build():
+def entries(e, day, draft, t3map, retests):
+    """返回 [(说明, 命令或None)]。日稿节总列出；有专用入口再加命令。"""
+    eid, kind, ranges = e['id'], e['kind'], e.get('rangeIds') or []
+    rel = f'资料/教学备课母本/逐日实施稿/第{day:02d}天.md'
     out = []
+    lines = draft.splitlines()
+    hit = next((i for i, l in enumerate(lines) if l.startswith(f'### {eid}')), None)
+    if hit is None:
+        out.append((f'日稿 {rel} 里找不到“### {eid}”节，开讲前须诊断', None))
+    else:
+        out.append((f'日稿节：{rel} 第{hit + 1}行“### {eid}”', None))
+        body = '\n'.join(lines[hit + 1: hit + 12])
+        for link in re.findall(r'\]\(\.\./([^)#]+\.md)', body)[:2]:
+            out.append((f'节内正文：资料/教学备课母本/{link}', None))
+    if kind == 'concept' and eid in t3map:
+        st = t3map[eid]['stages']
+        detail = '、'.join(f"第{i + 1}段{s.get('estimateMinutes') or '?'}分" + ('（必讲续讲）' if s.get('continuationRequired') else '')
+                           for i, s in enumerate(st))
+        out.append((f'分{len(st)}段：{detail}；逐段取', f'phone_runtime.py t3 --prepare --event {eid} --stage 1'))
+    elif kind in ('question', 'bridge') and ranges:
+        out += [('取题与教师材料', f'phone_runtime.py t1 prepare --event {eid} --range {r}') for r in ranges]
+    elif kind == 'retest' and eid in retests:
+        r = retests[eid]
+        out.append((f'提交前只发净题 {r["cleanDelivery"]}；提交后核答 {r["teacherAnswer"]}', None))
+    return out
+
+
+def context():
     state = load('学习记录/系统状态.json')
     ct = state['currentTask']
-    version = load('方案/系统维护/当前版本清单.json').get('currentBatch')
     events = load('方案/覆盖与容量/逐日执行事件.json')['events']
     by_id = {e['id']: e for e in events}
     cur = ct.get('currentEventId')
     day = by_id[cur]['day'] if cur in by_id else (ct.get('naturalDay') or 0) + 1
+    return state, ct, cur, day
+
+
+def day_inputs(day):
+    draft_path = SYS / f'资料/教学备课母本/逐日实施稿/第{day:02d}天.md'
+    draft = text(draft_path) if draft_path.is_file() else ''
+    t3map = {e['eventId']: e for e in load('资料/教学备课母本/分阶段课堂/T3概念分段映射.json')['events']}
+    retests = {r['eventId']: r for r in load('资料/教学备课母本/N1训练与补救/训练执行索引.json')['retests']}
+    return draft, t3map, retests
+
+
+def build():
+    out = []
+    state, ct, cur, day = context()
+    version = load('方案/系统维护/当前版本清单.json').get('currentBatch')
     lock_path = ROOT / '授课权.json'
     lock = json.loads(lock_path.read_text(encoding='utf-8')) if lock_path.is_file() else {}
+    view, source = s2(day)
+    today = view['events']
 
     out.append('# 数学二开课简报（现场生成）')
-    out.append('\n## 一、当前状态')
+    out.append('\n## 一、当前状态与恢复位置')
     formal = state.get('formalTeachingStarted') is True
     out.append(f"- 维护版本：{version}；正式课：{'已开始，开始日 ' + str(state.get('formalTeachingStartDate')) if formal else '未开始'}；按系统记录今天应教第{day}天")
     out.append(f"- 授课权：{lock.get('holder') or '空闲'}（{lock.get('since') or ''}）")
+    out.append(f"- **恢复位置（以此为准，不是日表第一项）**：{cur}；{ct.get('currentTopic', '')}")
+    out.append(f"- 最后真实证据：{ct.get('lastEvidence')}；{ct.get('lastResult', '')}")
+    out.append(f"- 下一步与欠账：{ct.get('nextAction', '')}")
+    partial, resume = view.get('partialWork') or [], view.get('resumeTasks') or []
+    out.append(f"- 已做片段（从这里续，不重置）：{json.dumps(partial, ensure_ascii=False) if partial else '无'}")
+    out.append(f"- 续做任务：{json.dumps(resume, ensure_ascii=False) if resume else '无'}")
     handoff = text(ROOT / '交接状态.md')
+    stop = section(handoff, '停点', 2)
+    if cur and stop and cur not in stop:
+        out.append(f'- **冲突：《交接状态.md》停点节没有写 {cur}，与系统状态不一致。开讲前先核对学习事件记录末尾和交接，拿不准问用户。**')
     for pat in ('正式记录', '停点'):
         sec = section(handoff, pat, 2)
         if sec:
             out.append('\n' + sec)
-    notes = section(text(ROOT / '进度' / '进度说明.md'), '收口要点', 2)
-    if notes:
-        out.append('\n' + notes)
+    log = text(SYS / '学习记录/学习事件记录.md').rstrip().splitlines()
+    out.append('\n### 学习事件记录末尾（最近真实记录）\n' + '\n'.join(log[-12:]))
 
-    changed, commit = rule_changes()
+    changed = rule_changes()
     out.append('\n## 二、规则变化检查')
     if changed:
-        if commit:
-            out.append(f'以下规则文件相对上次基准有改动。**开讲前读完改动部分**（命令：git diff {commit} -- 文件），'
-                       '改动涉及的条目回原文读完整条；读完运行 开课简报.py --记录已读 "读了哪些"，基准随下次 save 推送：')
-        else:
-            out.append('以下规则文件相对上次基准有改动（或尚无基准、或本检出看不到基准提交）。**开讲前完整读这些原文**，'
-                       '读完运行 开课简报.py --记录已读 "读了哪些"，基准随下次 save 推送：')
-        out += [f'- {f}' for f in changed]
+        out.append('以下规则文件与“经另一端复核的摘要覆盖版本”不同，**开讲前按所列读法读完**；摘要可能没覆盖这些改动，冲突时以原文为准：')
+        for f, how, ok in changed:
+            out.append(f"- {f}：{how}{'（作者已更新摘要，待另一端复核）' if ok else '（作者未登记摘要更新）'}")
     else:
-        out.append('规则文件与基准一致，按本简报执行即可，不必通读 CLAUDE.md 所列全部文件；摘要与原文冲突时以原文为准。')
+        out.append('规则文件与经复核的摘要覆盖版本一致，按本简报执行；摘要与原文冲突时以原文为准。')
 
     out.append('\n## 三、必守规则摘要')
     out.append(DIGEST)
@@ -173,24 +278,23 @@ def build():
     out.append(section(text(SYS / '方案/教学规则.md'), r'^D1F', 2))
     out.append('\n' + text(SYS / '方案/课堂执行/课堂发送前核对.md').strip())
 
-    today, source = s2_day(day)
-    retests = {r['eventId']: r for r in load('资料/教学备课母本/N1训练与补救/训练执行索引.json')['retests']}
+    draft, t3map, retests = day_inputs(day)
     total = sum(e['minutes'] for e in today)
-    out.append(f'\n## 五、第{day}天日表（来源：{source}；共{total}分）')
-    out.append(f'教师总稿：系统原件/资料/教学备课母本/逐日实施稿/第{day:02d}天.md（开讲某项前读该项）。'
-               '命令在仓库根目录用 python3 -B 运行，文件路径相对 系统原件/；输出只给教师。')
+    out.append(f'\n## 五、第{day}天日表（来源：{source}；各项合计{total}分，含开场、补救、收口、短休）')
+    out.append('命令在仓库根目录用 python3 -B 运行，文件路径相对 系统原件/；输出只给教师。')
     for e in today:
         done = '（已完成）' if e.get('alreadyActuallyCompleted') else ''
-        out.append(f"{e['order']}. {e['id']}｜{e['minutes']}分｜{e['label'][:34]}{done}")
-        if not done and e['kind'] != 'buffer':
-            out.append(f'   入口：{entry(e, retests, day)}')
+        here = '  ← 恢复位置' if e['id'] == cur else ''
+        out.append(f"{e['order']}. {e['id']}｜{e['minutes']}分｜{e['label'][:34]}{done}{here}")
+        if not done:
+            for desc, cmd in entries(e, day, draft, t3map, retests):
+                out.append(f'   - {desc}' + (f'：{cmd}' if cmd else ''))
 
     out.append('\n## 六、学习状态')
     out.append(f"- 已完成：{ct.get('status', '')}")
-    out.append(f"- 最后结果：{ct.get('lastResult', '')}")
-    out.append(f"- 下一步与欠账：{ct.get('nextAction', '')}")
-    out.append(f"- 停点：{cur}；{ct.get('currentTopic', '')}")
     out.append(f"- 待验证：{'、'.join(ct.get('pendingValidation') or [])}")
+    mp = state.get('teachingModelPolicy', {}).get('mainTeacher', {})
+    out.append(f"- 模型约定：GPT/Codex端 {mp.get('model')}·{mp.get('reasoningEffort')}；Claude端见第四节 D1F")
     use = section(text(SYS / '学习记录/个人学习档案.md'), '接下来怎么用', 3)
     if use:
         out.append('\n' + use)
@@ -201,25 +305,55 @@ def build():
 
     body = '\n'.join(out) + '\n'
     code = hashlib.sha256(body.encode()).hexdigest()[:8]
-    first = next((e['id'] for e in today if not e.get('alreadyActuallyCompleted')), '无')
-    body += (f'\n## 八、接手报告（必须照做）\n确认码：{code}\n'
-             f'首条回复向用户报告一行：确认码 {code}｜第{day}天｜停点 {cur}｜今天第一项 {first}｜需重读的规则文件（无则写无）。'
-             '用户已说“开始”的，报告后直接开讲；日号不一致或授课权在另一端，先问用户。\n')
+    need = '、'.join(f for f, _, _ in changed) or '无'
+    body += (f'\n## 八、接手报告（必须照做）\n确认码：{code}（只标识本次简报内容，不证明已读或已遵守）\n'
+             f'首条回复向用户报告一行：确认码 {code}｜第{day}天｜恢复位置 {cur}｜需读改动的规则文件：{need}。'
+             '用户已说“开始”的，报告后直接开讲；日号不一致、授课权在另一端或第一节有冲突，先问用户。\n')
     return body
 
 
-def record_read():
-    i = sys.argv.index('--记录已读')
-    note = sys.argv[i + 1] if len(sys.argv) > i + 1 else ''
-    files = {f: sha(ROOT / f) for f in RULE_FILES if (ROOT / f).is_file()}
-    BASELINE.write_text(json.dumps({'note': '会话已读过这些规则文件（或其改动部分）时的版本；改动后须重读再更新',
-                                    'readerNote': note, 'baseCommit': git('rev-parse', 'HEAD')[1],
-                                    'files': files}, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
-    print(json.dumps({'passed': True, 'recorded': len(files)}, ensure_ascii=False))
+def check_entries():
+    """实际运行当天每项入口命令、核对文件存在，报告结果；只读。"""
+    state, ct, cur, day = context()
+    view, source = s2(day)
+    draft, t3map, retests = day_inputs(day)
+    bad = []
+    for e in view['events']:
+        for desc, cmd in entries(e, day, draft, t3map, retests):
+            if '须诊断' in desc:
+                bad.append((e['id'], desc))
+            for path in re.findall(r'(资料/[^\s；：，“”]+\.md)', desc):
+                if not (SYS / path).is_file():
+                    bad.append((e['id'], f'文件不存在：{path}'))
+            if cmd:
+                r = subprocess.run([sys.executable, '-B', *cmd.split()], cwd=ROOT, capture_output=True, text=True)
+                if r.returncode != 0:
+                    bad.append((e['id'], f'{cmd} 失败：{r.stderr.strip()[-160:]}'))
+    for p in list(ROOT.rglob('__pycache__')):
+        subprocess.run(['rm', '-rf', str(p)])
+    print(json.dumps({'passed': not bad, 'day': day, 'source': source, 'problems': bad}, ensure_ascii=False, indent=1))
+    sys.exit(0 if not bad else 1)
+
+
+def arg_after(flag):
+    i = sys.argv.index(flag)
+    return sys.argv[i + 1] if len(sys.argv) > i + 1 else ''
 
 
 if __name__ == '__main__':
-    if '--记录已读' in sys.argv[1:]:
-        record_read()
+    argv = sys.argv[1:]
+    if '--核入口' in argv:
+        check_entries()
+    elif '--摘要已更新' in argv or '--复核摘要' in argv:
+        actor = arg_after('--actor')
+        if actor not in ('GPT', 'Claude'):
+            sys.exit('须写 --actor GPT 或 --actor Claude')
+        rest = [a for a in argv if a not in ('--摘要已更新', '--复核摘要', '--actor', actor)]
+        if not rest:
+            sys.exit('须写说明')
+        if '--摘要已更新' in argv:
+            summary_updated(actor, rest[0], rest[1:])
+        else:
+            review(actor, rest[0])
     else:
         sys.stdout.write(build())
