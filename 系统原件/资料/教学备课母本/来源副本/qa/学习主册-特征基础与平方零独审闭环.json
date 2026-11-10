@@ -1,0 +1,37 @@
+{
+  "actor": "/root",
+  "kind": "分域独审闭环绑定汇总",
+  "requiredFindings": [],
+  "inputSHA256": {
+    "work/eigen-rank-main/U57.json": "30d25d23c0c4e9da289f104fdfb4e7faafefa3f5c16cc53ca1dff262102bccaf",
+    "work/eigen-rank-main/U58.json": "e8bdbb53c3a2b0ad780728f20dceb6e8a008910b09dbab439f802545516d83d0",
+    "work/eigen-rank-main/U59.json": "2428839dca3ea9fc423b3984ba953fc6e2cfe757450c7eaf74da4d7e162d56f0"
+  },
+  "children": [
+    {
+      "review": "work/agents/eigen-basic-review/review.json",
+      "closure": "work/agents/eigen-basic-review/closure.json",
+      "actualModel": "gpt-6.1-sol",
+      "reasoningEffort": "high",
+      "parents": [
+        "M2-2017-Q07",
+        "M2-2017-Q14",
+        "M2-2018-Q14"
+      ],
+      "reviewSHA256": "31716753d657a6dc12a70c84539cd95da53a1c42583b60eb3de129e2b23595b6",
+      "closureSHA256": "ce141e767dbeb8946cc751653eb6da4bac007bf27c73946c3ce5e74988ba7ede"
+    },
+    {
+      "review": "work/agents/remaining-math/adj-square-review.json",
+      "closure": "work/agents/remaining-math/adj-square-closure.json",
+      "actualModel": "gpt-6-astra",
+      "reasoningEffort": "high",
+      "parents": [
+        "M2-2024-Q09"
+      ],
+      "reviewSHA256": "d688309d92122b4d79bd9ce5a3afa796afd533674fe98a91c733a4e2a6d7d4f7",
+      "closureSHA256": "2a31ab988dc5d2374b9d1c37c603513ee3ebcef8bc87ed558deff7b2061b6791"
+    }
+  ],
+  "scopeLimit": "各子审查仅覆盖明确分配的题，不声称每位都审了全批。"
+}

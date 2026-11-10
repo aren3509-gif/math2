@@ -1,0 +1,332 @@
+{
+  "workflow": "data/正文优选工作流.json",
+  "workflowSHA256": "15d1ee91a1ced0b2e520845c78544d7791411eaedf6daf6ee412a2092365ed5d",
+  "bodies": [
+    {
+      "path": "content/U74/学习正文.json",
+      "candidatePath": "work/curve-main/U74.json",
+      "reviewedPath": "work/curve-main/U74.json",
+      "sha256": "a8f3a7daf719a1f709533c37237d5b4cca403a003e4db4a27d88be2ae3bec5ca"
+    },
+    {
+      "path": "content/U75/学习正文.json",
+      "candidatePath": "work/curve-main/U75.json",
+      "reviewedPath": "work/curve-main/U75.json",
+      "sha256": "bb31430908bb7916eb105de18c702ed8be5c0ac3aab6515b6595e3a29e2216e0"
+    },
+    {
+      "path": "content/U76/学习正文.json",
+      "candidatePath": "work/curve-main/U76.json",
+      "reviewedPath": "work/curve-main/U76.json",
+      "sha256": "4044974347e8da7af480841f8483c5eca84329f518ed8715a825b794ed48d52c"
+    },
+    {
+      "path": "content/U77/学习正文.json",
+      "candidatePath": "work/curve-main/U77.json",
+      "reviewedPath": "work/curve-main/U77.json",
+      "sha256": "82d01746e32b5f184db8b4556b7225e381e1e89796bdfc38310549ec723320b0"
+    },
+    {
+      "path": "content/U78/学习正文.json",
+      "candidatePath": "work/curve-main/U78.json",
+      "reviewedPath": "work/curve-main/U78.json",
+      "sha256": "b3c51380f2d8d883b504195ee7739f8874fa971cecea95253e6ac6945088798b"
+    }
+  ],
+  "evidence": [
+    {
+      "path": "qa/学习主册-参数曲线与曲率主控核验.json",
+      "sha256": "197a963bbc9ac1f3c1cf1d4abfc67178698c86e77ef3f9176d5b9ca7f808aa37"
+    },
+    {
+      "path": "qa/学习主册-参数曲线与曲率分类终裁.json",
+      "sha256": "4145272d97e9d530becb0c869a9d1d63ad78a5ed68366888177d8cc4c19968e0"
+    },
+    {
+      "path": "work/agents/body-concision/curve-teaching-review.json",
+      "sha256": "11cf73447c83dfed831dafcaf2818c532654e7d6d3477d371f0a58e146708820"
+    },
+    {
+      "path": "work/agents/body-concision/curve-narrow-closure.json",
+      "sha256": "f0b7f2a23a7d0114466c3f655f3ddbecbef0f9292b5a261af556c6bc81f2f9e4"
+    },
+    {
+      "path": "work/agents/remaining-math/curve-body-review.json",
+      "sha256": "3bd998230c4d6b64aabd642367867ba7a016dbbdbf2cb9e881cf70e23b89b16e"
+    },
+    {
+      "path": "work/agents/body-concision/curve-figure-review.json",
+      "sha256": "8d04d5d7f789573e5904d4eb65f3e9d70e8fd1bd577245e009d41725e5a43965"
+    },
+    {
+      "path": "work/agents/eigen-basic-review/curve-endpoint-review.json",
+      "sha256": "c0ad7879b3b7771be2ad523007f768554ef538fd3d22c7a0fbed49b13e0230e4"
+    },
+    {
+      "path": "work/agents/body-concision/curve-independent.json",
+      "sha256": "b0eca6cae73ee588b9ab5e09389817909ffd64cd3d6196b3f384f30b26928176"
+    },
+    {
+      "path": "work/agents/remaining-math/curve-independent.json",
+      "sha256": "f9abcb81d2434acc130d0668478260e5cc51989b1836150be600c518444304dd"
+    },
+    {
+      "path": "work/agents/remaining-math/curve-method-review.json",
+      "sha256": "283697bb8d5461c8dac95f3af4d47177ddbef099e25a192ac54a97fa173160e3"
+    },
+    {
+      "path": "work/agents/eigen-basic-review/curve-endpoint-independent.json",
+      "sha256": "bdb5bc69663eef3616bedc7c7bbe371f422a53cca6e8f0f49201a6f3a75cfa32"
+    },
+    {
+      "path": "work/curve-main/corrections.json",
+      "sha256": "257b6bd17a6b0f0b958de7e6eb95def50d05af3f6b578584795afe6eb59b203f"
+    },
+    {
+      "path": "work/curve-main/root-independent.json",
+      "sha256": "e523de6a8fa58531b2f9e2fade09ad2244c43a245812456378148611f062ce53"
+    },
+    {
+      "path": "work/curve-main/questions.json",
+      "sha256": "8edc4845d334b4f87fdc87fdf5c7f033037c9fb5aad956702f6bb3c68b57472c"
+    },
+    {
+      "path": "work/curve-main/assets/曲率圆圆心方向-坐标.json",
+      "sha256": "fcfd890bcedca88c3842212fc68805aeb24bed77e8c9fa963e5f9864d5d7c8fa"
+    },
+    {
+      "path": "work/draw_curve_circle.py",
+      "sha256": "1f1528e93ceff3da19c7fa7f8f7b2b4ddf9f92b96df3d61fef3e6143f12169bc"
+    },
+    {
+      "path": "qa/学习主册-参数曲线与曲率独审闭环.json",
+      "sha256": "49b3171cd5f4228f05147a38a952ba5c7e27da7679e2ffef8b9ad591133acca0"
+    }
+  ],
+  "closure": "qa/学习主册-参数曲线与曲率独审闭环.json",
+  "protected": {
+    "delivery/v0.5-20261102-累计U04/考研数学二学习主册.docx": "0405eeecd5f4a10689807117cb7e09fe8665ad3ef0d0edeaf8c0561f91e6b262",
+    "delivery/v0.5-20261102-累计U04/考研数学二无提示练习与测评册.docx": "6dd427a863793d6bd2720491c82fe569d554e5b964ebc30b6d597ab5c3d52085",
+    "delivery/v0.5-20261102-累计U04/release.json": "2c5aa59172e98da504f138e3c5a972c99b1aa10248e3fdeba1ed37ae51f2fa18",
+    "资料/答案解析/数学二解析2016.pdf": "8b3ef1bb98131eae2841b6aebb7282a069a8f8113deb954f9eb2f1d39ee7b98e",
+    "资料/真题原卷/2016年考研数学（二）真题.pdf": "37c1683df5f7df67fa4396468a363dbb79cd1a1bd6c400b3c676acb3685b522c",
+    "资料/答案解析/数学二解析2017.pdf": "1d3139cd551956372dec524156132f099a54f23eb05812d07feec9679000bb16",
+    "资料/真题原卷/2017年考研数学（二）真题.pdf": "a9628443881a31ebeafa9b2e6599adb1e2cfff72c8fe01adc9547ff53663f839",
+    "资料/答案解析/数学二解析2018.pdf": "8ae8abbeed79616d36038f5b70f7c69a6a5005c09377327f6b842d9267a4d501",
+    "资料/真题原卷/2018年考研数学（二）真题.pdf": "c4d973842c720bc8fcbaf49cc5971dab307bdeafa4a58b181537c59f7dcaa22e",
+    "资料/答案解析/数学二解析2019.pdf": "9b4d596acfa9e88c1ed468c0af0fbfa05b18d6053ee83da90e7ee01b2473516c",
+    "资料/真题原卷/2019年考研数学（二）真题.pdf": "283a55598e5cc520eff263ae30ed5c5eaf3896bb46435ac720a07871a6cd01a9",
+    "资料/答案解析/数学二解析2020.pdf": "19bea13de6d530127921a3917f0dabdbd5e6f158d3ae6747426611de5b553f2c",
+    "资料/真题原卷/2020年考研数学（二）真题.pdf": "16418550646092f294bc9e2987f405f26061270ffda0d731ff992c036ae96a69",
+    "资料/答案解析/数学二解析2023.pdf": "4c2b6092263b70befba9c18e5c71890faba90e0bef6b60ede08ca108d975c317",
+    "资料/真题原卷/2023年考研数学（二）真题.pdf": "393af7b66b5cae23624d6fc1afa22e4545b88516938bfb20e184d8cd35e77505",
+    "资料/真题原卷/2024年考研数学（二）真题.pdf": "b359bba35eab0ba30433a0da2b3dbb85aa2b05ccaed9ade4a3b08b1933df2279",
+    "资料/答案解析/数学二解析2024.pdf": "97d7afcdb0a05562d5cba7612fa21e84b6c48fa1dab942c9dc06d5a81f7bd067",
+    "资料/真题原卷/2025年考研数学（二）真题.pdf": "1830ccc34bd127f76b526222d501f11b63bee69a783a4c5984fd83e0f260fd51",
+    "资料/答案解析/数学二解析2025.pdf": "0146c0edf822c6c9d857eb29a81b260f35a6c382340402b71610e893ceef1141",
+    "执行方案.md": "408856b513eb033c5080ee66957e698e5a440e63f8ebe4bc569d24d995035690",
+    "data/正文优选工作流.json": "15d1ee91a1ced0b2e520845c78544d7791411eaedf6daf6ee412a2092365ed5d",
+    "data/方法与组合总表.json": "e1400284c5ba0f30331bba30f6bb65ebde5549135431e4b7e949e2a893cf3aec",
+    "资料/逐题分析/question-input.json": "a50592eff2cea02426ce9b47b5e85d3a134b7833d5c30c2cf4ab05beca5406b2"
+  },
+  "questionDecisions": [
+    {
+      "parentId": "M2-2016-Q13",
+      "originalRangeIds": [
+        "M2-2016-Q13-WHOLE"
+      ],
+      "completeTask": "已知动点 $P$ 在曲线 $y=x^3$ 上运动，记坐标原点与点 $P$ 间的距离为 $l$。若点 $P$ 横坐标对时间的变化率为常数 $v_0$，则当点 $P$ 运动到点 $(1,1)$ 时，$l$ 对时间的变化率是________。",
+      "selectedRoute": "先l²=x²+y²，y=x³，统一对时间求导后代点",
+      "alternatives": [
+        "直接根式求导也可，平方关系更少分式且不误约绝对值"
+      ],
+      "selectionReasons": [
+        "条件清楚，复用实际已教前置，演算与回查更稳定；不只追求最短"
+      ],
+      "conditionsAndBranches": [
+        "l在目标点非零；v0可正负零"
+      ],
+      "checkAction": "代回求得2√2v0；方向与单位核",
+      "rootMathApproval": "qa/学习主册-参数曲线与曲率主控核验.json",
+      "independentTeachingApproval": "work/agents/body-concision/curve-teaching-review.json",
+      "closure": "qa/学习主册-参数曲线与曲率独审闭环.json",
+      "status": "审定"
+    },
+    {
+      "parentId": "M2-2017-Q10",
+      "originalRangeIds": [
+        "M2-2017-Q10-WHOLE"
+      ],
+      "completeTask": "设函数 $y=y(x)$ 由参数方程 $\\begin{cases}x=t+e^t,\\\\y=\\sin t\\end{cases}$ 确定，则 $\\left.\\dfrac{d^2y}{dx^2}\\right|_{t=0}=$ ______。",
+      "selectedRoute": "一阶商求导，再除横导",
+      "alternatives": [
+        "显式反解t无简式；直接二阶通式可作回查"
+      ],
+      "selectionReasons": [
+        "条件清楚，复用实际已教前置，演算与回查更稳定；不只追求最短"
+      ],
+      "conditionsAndBranches": [
+        "x_t=1+e^t>0，先一般求导后代t0"
+      ],
+      "checkAction": "通式分子−1、横导立方8",
+      "rootMathApproval": "qa/学习主册-参数曲线与曲率主控核验.json",
+      "independentTeachingApproval": "work/agents/body-concision/curve-teaching-review.json",
+      "closure": "qa/学习主册-参数曲线与曲率独审闭环.json",
+      "status": "审定"
+    },
+    {
+      "parentId": "M2-2018-Q10",
+      "originalRangeIds": [
+        "M2-2018-Q10-WHOLE"
+      ],
+      "completeTask": "曲线 $y=x^2+2\\ln x$ 在其拐点处的切线方程是 ______。",
+      "selectedRoute": "先定义域/二阶变号定位拐点，再点斜式切线",
+      "alternatives": [
+        "单GEOM只给局部几何不能负责凹凸变号找点；单SHAPE不输出直线，已检查合理单法替代"
+      ],
+      "selectionReasons": [
+        "条件清楚，复用实际已教前置，演算与回查更稳定；不只追求最短"
+      ],
+      "conditionsAndBranches": [
+        "x>0排−1，x1两侧二阶异号且连续"
+      ],
+      "checkAction": "直线经过(1,1)，斜率4，切线y4x−3",
+      "rootMathApproval": "qa/学习主册-参数曲线与曲率主控核验.json",
+      "independentTeachingApproval": "work/agents/body-concision/curve-teaching-review.json",
+      "closure": "qa/学习主册-参数曲线与曲率独审闭环.json",
+      "status": "审定"
+    },
+    {
+      "parentId": "M2-2018-Q12",
+      "originalRangeIds": [
+        "M2-2018-Q12-WHOLE"
+      ],
+      "completeTask": "曲线 $\\begin{cases}x=\\cos^3t,\\\\y=\\sin^3t,\\end{cases}$ 在 $t=\\dfrac\\pi4$ 对应点处的曲率为 ______。",
+      "selectedRoute": "四个参数导数分别算再代参数曲率",
+      "alternatives": [
+        "转图形求二阶亦可，但多一层换导，不另把已批准曲率输出拆GEOM"
+      ],
+      "selectionReasons": [
+        "条件清楚，复用实际已教前置，演算与回查更稳定；不只追求最短"
+      ],
+      "conditionsAndBranches": [
+        "二阶光滑；该点速度平方9/4>0"
+      ],
+      "checkAction": "绝对分子9/4、分母27/8，κ2/3",
+      "rootMathApproval": "qa/学习主册-参数曲线与曲率主控核验.json",
+      "independentTeachingApproval": "work/agents/remaining-math/curve-body-review.json",
+      "closure": "qa/学习主册-参数曲线与曲率独审闭环.json",
+      "status": "审定"
+    },
+    {
+      "parentId": "M2-2019-Q10",
+      "originalRangeIds": [
+        "M2-2019-Q10-WHOLE"
+      ],
+      "completeTask": "曲线 $\\begin{cases}x=t-\\sin t,\\\\y=1-\\cos t\\end{cases}$ 在 $t=\\dfrac{3\\pi}{2}$ 对应点的切线在 $y$ 轴上的截距为 ______。",
+      "selectedRoute": "参数点→横导非零→斜率→点斜式→截距",
+      "alternatives": [
+        "消参数产生分支及反三角无必要，固定参数局部几何完整覆盖"
+      ],
+      "selectionReasons": [
+        "条件清楚，复用实际已教前置，演算与回查更稳定；不只追求最短"
+      ],
+      "conditionsAndBranches": [
+        "t3π/2横导1，斜率有限"
+      ],
+      "checkAction": "切线代点，x0时截距3π/2+2",
+      "rootMathApproval": "qa/学习主册-参数曲线与曲率主控核验.json",
+      "independentTeachingApproval": "work/agents/body-concision/curve-teaching-review.json",
+      "closure": "qa/学习主册-参数曲线与曲率独审闭环.json",
+      "status": "审定"
+    },
+    {
+      "parentId": "M2-2020-Q09",
+      "originalRangeIds": [
+        "M2-2020-Q09-WHOLE"
+      ],
+      "completeTask": "设 $\\begin{cases}x=\\sqrt{t^2+1},\\\\y=\\ln\\bigl(t+\\sqrt{t^2+1}\\bigr),\\end{cases}$ 则 $\\left.\\dfrac{d^2y}{dx^2}\\right|_{t=1}=$ ______。",
+      "selectedRoute": "两一阶导约出1/t，再对t导并除横导",
+      "alternatives": [
+        "显式消参要处理正负t；固定t1参数路线更稳"
+      ],
+      "selectionReasons": [
+        "条件清楚，复用实际已教前置，演算与回查更稳定；不只追求最短"
+      ],
+      "conditionsAndBranches": [
+        "t+s>0；t1附近横导正且非零；不混负支"
+      ],
+      "checkAction": "二阶−s/t³，点1为−√2",
+      "rootMathApproval": "qa/学习主册-参数曲线与曲率主控核验.json",
+      "independentTeachingApproval": "work/agents/body-concision/curve-teaching-review.json",
+      "closure": "qa/学习主册-参数曲线与曲率独审闭环.json",
+      "status": "审定"
+    },
+    {
+      "parentId": "M2-2023-Q14",
+      "originalRangeIds": [
+        "M2-2023-Q14-WHOLE"
+      ],
+      "completeTask": "$3x^2=2y^3+y^5$ 确定 $y=y(x)$，则 $y=y(x)$ 在 $x=1$ 处的法线斜率为________。",
+      "selectedRoute": "学生先点与正则系数，一次隐导后负倒数",
+      "alternatives": [
+        "合格单GEOM替代：y>0时(y−1)(y⁴+y³+3y²+3y+3)=0定y1；x正支φ(y)=√[(2y³+y⁵)/3]显式B-A/B-D，φ′1=11/6，法向量(1,−φ′)给−11/6。不得按选用隐导+几何数判必组合"
+      ],
+      "selectionReasons": [
+        "条件清楚，复用实际已教前置，演算与回查更稳定；不只追求最短"
+      ],
+      "conditionsAndBranches": [
+        "原卷3x²；局部正x支覆盖所求点邻域；Fy11≠0且切线斜率非零"
+      ],
+      "checkAction": "原卷独算6/11，法线负倒数，两斜率积−1",
+      "rootMathApproval": "qa/学习主册-参数曲线与曲率主控核验.json",
+      "independentTeachingApproval": "work/agents/body-concision/curve-teaching-review.json",
+      "closure": "qa/学习主册-参数曲线与曲率独审闭环.json",
+      "status": "审定"
+    },
+    {
+      "parentId": "M2-2024-Q11",
+      "originalRangeIds": [
+        "M2-2024-Q11-WHOLE"
+      ],
+      "completeTask": "题干原文 曲线 $y^2=x$ 在点 $(0,0)$ 处的曲率圆方程为________。",
+      "selectedRoute": "交换自变量x=y²→κ→R→法线与弯向→圆心",
+      "alternatives": [
+        "参数(t²,t)也可完整；不选±√x硬在原点代无限斜率"
+      ],
+      "selectionReasons": [
+        "条件清楚，复用实际已教前置，演算与回查更稳定；不只追求最短"
+      ],
+      "conditionsAndBranches": [
+        "局部整曲线光滑，速度(0,1)非零；κ2>0才有限半径"
+      ],
+      "checkAction": "圆过原点、竖切线、右圆心、半径.5与曲率2",
+      "rootMathApproval": "qa/学习主册-参数曲线与曲率主控核验.json",
+      "independentTeachingApproval": "work/agents/remaining-math/curve-body-review.json",
+      "closure": "qa/学习主册-参数曲线与曲率独审闭环.json",
+      "status": "审定"
+    },
+    {
+      "parentId": "M2-2025-Q14",
+      "originalRangeIds": [
+        "M2-2025-Q14-WHOLE"
+      ],
+      "completeTask": "题干原文 已知函数 $y=y(x)$ 由 $\\begin{cases}x=\\ln(1+2t),\\\\2t-\\displaystyle\\int_1^{y+t^2}e^{-u^2}\\,du=0\\end{cases}$ 确定，则 $\\left.\\dfrac{dy}{dx}\\right|_{t=0}=$________。",
+      "selectedRoute": "学生沿t隐导积分上限，得到y_t再除x_t",
+      "alternatives": [
+        "合格单IMPL替代：s=e^x−1=2t，G(y+s²/4)=s；G为连续正核变限积分，B-I已有FTC。点x0y1，Fy=e^-1非零；e^-(...)²(y_x+s s′/2)=s′，点得yx=e。不需额外独立参数/积分方法"
+      ],
+      "selectionReasons": [
+        "条件清楚，复用实际已教前置，演算与回查更稳定；不只追求最短"
+      ],
+      "conditionsAndBranches": [
+        "t>−1/2，点y1由正积分唯一；非零隐系数和横导2"
+      ],
+      "checkAction": "2−e^-1·2e=0，最后比值e",
+      "rootMathApproval": "qa/学习主册-参数曲线与曲率主控核验.json",
+      "independentTeachingApproval": "work/agents/remaining-math/curve-body-review.json",
+      "closure": "qa/学习主册-参数曲线与曲率独审闭环.json",
+      "status": "审定"
+    }
+  ]
+}

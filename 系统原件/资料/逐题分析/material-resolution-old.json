@@ -1,0 +1,99 @@
+{
+  "scope": "仅独立裁定2019Q3与2020Q21；复用此前已亲看局部原页证据，本轮不重扫或扩大读取PDF。未修改HTML。",
+  "items": [
+    {
+      "key": "2019:3",
+      "paperLiteralMathematicalConclusion": {
+        "optionA": "∫0∞ x e^(−x) dx=1，收敛。",
+        "optionB": "∫0∞ x e^(−x²) dx=1/2，收敛。",
+        "optionC": "题卷印为∫0∞ arctan(x)/(1+x) dx，发散至+∞。例如x≥1时arctan(x)≥π/4，与∫1∞1/(1+x)dx比较即可。",
+        "optionD": "∫0∞ x/(1+x²) dx=lim(R→∞)[ln(1+R²)/2]，发散至+∞。",
+        "conclusion": "题卷字面有C、D两个发散选项，不满足单选题只有一项符合要求的前提。"
+      },
+      "solutionVariantMathematicalConclusion": "解析将C写作∫0∞ arctan(x)/(1+x²) dx，原函数为(arctan x)²/2，积分为π²/8而收敛；该版本只有D发散，答案D数学上成立。",
+      "determinedFacts": [
+        "已核题卷C分母为1+x。",
+        "已核解析C分母为1+x²且答案D。",
+        "两个版本的上述敛散结论均能独立数学证明。"
+      ],
+      "undeterminedOriginalIntent": [
+        "现有两份材料不能确定正式命题原稿的C究竟是哪一个表达式。",
+        "题卷重排漏平方是合理解释，但目前只是推断，不能记为已确定的原始原意。"
+      ],
+      "preservationDecision": [
+        "保留题卷原字面及页证据，清楚标记C、D均发散。",
+        "单独保留解析版本C=arctan(x)/(1+x²)、答案D及页证据。",
+        "若教学采用解析版本，应显式写明采用的来源及与题卷的差异，不以无注释改字覆盖题卷。"
+      ],
+      "canCountAsOrdinarySingleChoiceIndependentPass": false,
+      "countingRule": "原题卷版本应列入材料冲突项，不计为唯一答案单选独立通过。明确命名的解析版本可以判为数学检验通过、唯一答案D，但不能代替原题卷版本获得无条件通过。",
+      "evidence": [
+        {
+          "path": "D:\\ChatGPT\\数二手册\\数二历年真题\\2019年考研数学（二）真题.pdf",
+          "pdfPage": 1,
+          "imagePath": "D:\\ChatGPT\\数二手册\\content\\restructure-plan\\work\\exam-analysis-first\\old-evidence-2019-p1.png",
+          "finding": "C印为arctanx/(1+x)，与D均发散"
+        },
+        {
+          "path": "D:\\ChatGPT\\数二手册\\数二历年真题\\数学二解析2019.pdf",
+          "pdfPage": 1,
+          "imagePath": "D:\\ChatGPT\\数二手册\\content\\restructure-plan\\work\\exam-analysis-first\\old-evidence-answer-2019-p1.png",
+          "finding": "印刷171页：按C分母1+x²计算并给D"
+        }
+      ]
+    },
+    {
+      "key": "2020:21",
+      "paperLiteralMathematicalConclusion": {
+        "endpointStrictInterpretation": "若f′>0要求在0也成立，即f′(0)>0（仅给半轴时可理解为右导数），则不存在满足全部条件的曲线。即使把面积比只要求在x>0成立，仍然无解。",
+        "originAreaRatio": "若“任意一点M”也包括M=O，则曲边面积和三角形面积都为0，3:2比值在该点未定义。",
+        "proofWithoutAssumingSecondDerivative": [
+          "先只在x>0使用几何条件。f(0)=0且f′>0给出f(x)>0，记A(x)=∫0到x f(t)dt>0。",
+          "切线三角形面积为f(x)²/[2f′(x)]，面积比3:2等价于4A(x)f′(x)=3f(x)²。",
+          "因A′=f，直接计算d[f A^(−3/4)]/dx=0，得f=K A^(3/4)，K>0。此步只使用题设的一阶可导，不额外假定f二阶可导。",
+          "于是d[A^(1/4)]/dx=K/4。由A(0)=0，得A=(Kx/4)^4、f=Cx³，C=K^4/64>0。",
+          "因此f′(0)=lim(x→0+)[f(x)−f(0)]/x=lim Cx²=0，与f′(0)>0矛盾。"
+        ]
+      },
+      "solutionVariantMathematicalConclusion": {
+        "answer": "解析给出y=Cx³，C>0。",
+        "validInterpretation": "曲线定义在x≥0并过原点；严格正导数与非退化面积比只对x>0要求。",
+        "directCheck": "x>0时f′=3Cx²>0，曲边面积Cx⁴/4，切线三角形面积Cx⁴/6，二者之比3:2；在x=0时f′=0且面积比不定义。",
+        "status": "上述明确限制下数学正确；不能作为严格要求f′(0)>0的原题卷字面解。"
+      },
+      "determinedFacts": [
+        "题卷确有x≥0、f′>0及“任意一点M”字样。",
+        "解析确给出y=Cx³(C>0)。",
+        "若正导数条件包含0，严格字面条件无解。",
+        "若正导数和面积比只约束x>0，答案族恰为y=Cx³(C>0)。"
+      ],
+      "undeterminedOriginalIntent": [
+        "现有两份材料不能确认题卷的f′>0是否原本意在明确覆盖0，还是惯常只用于非退化内点。",
+        "不能由解析答案倒推题卷已明确写出x>0，不能把必要的条件解释藏起来。"
+      ],
+      "preservationDecision": [
+        "保留题卷全部原字面及页证据。",
+        "保留解析答案和推导，同时标明成立的内点解释：f′(x)>0及面积比仅对x>0，原点通过连续/可导延拓纳入曲线。",
+        "另列端点严格解释的无解结论。若形成教学修订题，明确写出修订条件并与原题卷并列，不默改题卷。"
+      ],
+      "canCountAsOrdinarySingleChoiceIndependentPass": false,
+      "countingRule": "本题本来是解答题，并非单选。题卷字面不能计作无条件独立通过；应记为端点条件语义冲突。显式采用x>0内点解释的解析版本可记为数学检验通过，但须保留解释及原文差异。",
+      "evidence": [
+        {
+          "path": "D:\\ChatGPT\\数二手册\\数二历年真题\\2020年考研数学（二）真题.pdf",
+          "pdfPage": 5,
+          "imagePath": "D:\\ChatGPT\\数二手册\\content\\restructure-plan\\work\\exam-analysis-first\\old-evidence-2020-p5.png",
+          "finding": "印刷4页：x≥0和f′>0的原文"
+        },
+        {
+          "path": "D:\\ChatGPT\\数二手册\\数二历年真题\\数学二解析2020.pdf",
+          "pdfPage": 7,
+          "imagePath": "D:\\ChatGPT\\数二手册\\content\\restructure-plan\\work\\exam-analysis-first\\old-evidence-answer-2020-p7.png",
+          "finding": "印刷185页：解析给y=Cx³(C>0)"
+        }
+      ]
+    }
+  ],
+  "originalPdfFullyReopened": false,
+  "newPdfPagesOpenedThisResolution": 0
+}

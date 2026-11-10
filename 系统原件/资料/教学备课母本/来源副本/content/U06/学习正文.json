@@ -1,0 +1,480 @@
+{
+  "schemaVersion": "main-learning-body-v1",
+  "unitId": "U06",
+  "workedParentIds": [
+    "M2-2016-Q09"
+  ],
+  "sections": [
+    {
+      "id": "U06_START",
+      "title": "六  求渐近线的斜率和截距",
+      "level": 1,
+      "blocks": [
+        {
+          "kind": "question",
+          "id": "Q_M2_2016_Q09",
+          "parentId": "M2-2016-Q09",
+          "rangeIds": [
+            "M2-2016-Q09-WHOLE"
+          ],
+          "stem": "曲线 $y=\\dfrac{x^3}{1+x^2}+\\arctan(1+x^2)$ 的斜渐近线方程为________。",
+          "options": null,
+          "score": 4,
+          "sources": [
+            {
+              "sourceId": "src13",
+              "kind": "answer",
+              "relativePath": "资料/答案解析/数学二解析2016.pdf",
+              "physicalPage": 3,
+              "printedPage": null,
+              "sha256": "8b3ef1bb98131eae2841b6aebb7282a069a8f8113deb954f9eb2f1d39ee7b98e",
+              "pageVerification": "历史定位，待本轮逐页核对"
+            },
+            {
+              "sourceId": "src0",
+              "kind": "paper",
+              "relativePath": "资料/真题原卷/2016年考研数学（二）真题.pdf",
+              "physicalPage": 2,
+              "printedPage": 2,
+              "sha256": "37c1683df5f7df67fa4396468a363dbb79cd1a1bd6c400b3c676acb3685b522c",
+              "pageVerification": "主控原页已核"
+            }
+          ],
+          "originalParts": []
+        },
+        {
+          "kind": "heading",
+          "text": "学完要能做什么",
+          "id": null,
+          "level": 3
+        },
+        {
+          "kind": "paragraph",
+          "text": "先看题目指定哪一种渐近线，再确定能趋近的方向。斜线要分别求斜率和截距；最后检查函数减去整条直线是否趋0。"
+        },
+        {
+          "kind": "note",
+          "text": "本单元用代数恒等变形与基本极限，不要求先学洛必达或泰勒展开。",
+          "styleRole": "旁注"
+        },
+        {
+          "kind": "reference",
+          "text": "先理解靠近一条直线",
+          "target": "ASY_BASIC",
+          "resolution": "正文定位；跳转阶段统一接线"
+        },
+        {
+          "kind": "reference",
+          "text": "跟着原题求两个量",
+          "target": "ASY_WORKED",
+          "resolution": "正文定位；跳转阶段统一接线"
+        },
+        {
+          "kind": "reference",
+          "text": "检查与短补",
+          "target": "ASY_REMEDY",
+          "resolution": "正文定位；跳转阶段统一接线"
+        }
+      ]
+    },
+    {
+      "id": "ASY_BASIC",
+      "title": "靠近直线  看的是差趋0",
+      "level": 2,
+      "blocks": [
+        {
+          "kind": "paragraph",
+          "text": "直线写成 $y=kx+b$，k 是斜率，b 是纵轴截距。曲线在某个无穷方向靠近这条线，要求函数值与直线同横坐标的高度差趋0。"
+        },
+        {
+          "kind": "equation",
+          "latex": "\\lim_{x\\to+\\infty}[f(x)-(kx+b)]=0.",
+          "editable": true
+        },
+        {
+          "kind": "paragraph",
+          "text": "负无穷方向同样定义，但要单独检查。仅有 $f(x)/x\\to k$ 只确定增长斜率，尚不能确定截距。"
+        },
+        {
+          "kind": "heading",
+          "text": "按顺序求两个有限数",
+          "id": null,
+          "level": 3
+        },
+        {
+          "kind": "equation",
+          "latex": "k=\\lim\\frac{f(x)}x,\\qquad b=\\lim[f(x)-kx].",
+          "editable": true
+        },
+        {
+          "kind": "paragraph",
+          "text": "为什么这样算：若 $f(x)=kx+b+\\varepsilon(x)$，其中 $\\varepsilon(x)\\to0$，则"
+        },
+        {
+          "kind": "equation",
+          "latex": "\\frac{f(x)}x=k+\\frac bx+\\frac{\\varepsilon(x)}x\\longrightarrow k.",
+          "editable": true
+        },
+        {
+          "kind": "paragraph",
+          "text": "再减去 $kx$，剩下 $b+\\varepsilon(x)\\to b$。反过来，两步极限成立就有 $f(x)-kx-b\\to0$。"
+        },
+        {
+          "kind": "table",
+          "headers": [
+            "得到什么",
+            "可写什么"
+          ],
+          "rows": [
+            [
+              "$k$有限且非0，$b$有限",
+              "斜渐近线 $y=kx+b$"
+            ],
+            [
+              "$k=0$，$b$有限",
+              "水平渐近线 $y=b$"
+            ],
+            [
+              "$k$或$b$没有所需有限极限",
+              "不能凭已有计算写出斜渐近线"
+            ]
+          ]
+        },
+        {
+          "kind": "note",
+          "text": "如果题目问所有渐近线，还要查有限可疑点：至少一侧函数趋无穷时，$x=c$是竖直渐近线。本题明确问斜渐近线。",
+          "styleRole": "旁注"
+        },
+        {
+          "kind": "heading",
+          "text": "先选方向，再判断能不能写直线",
+          "level": 3,
+          "id": null
+        },
+        {
+          "kind": "table",
+          "headers": [
+            "顺序",
+            "要核的条件",
+            "接下来的动作"
+          ],
+          "rows": [
+            [
+              "先选一端",
+              "定义域在这一端有任意远的点",
+              "分别考察正无穷、负无穷"
+            ],
+            [
+              "求斜率",
+              "$\\lim f(x)/x$ 是有限数 $k$",
+              "没有有限斜率就不能写这一端的斜渐近线"
+            ],
+            [
+              "求截距",
+              "$\\lim[f(x)-kx]$ 是有限数 $b$",
+              "$k\\ne0$ 写斜线；$k=0$ 写水平线"
+            ],
+            [
+              "复验",
+              "$f(x)-(kx+b)\\to0$",
+              "再检查另一端，只有方程相同时才合写"
+            ]
+          ]
+        },
+        {
+          "kind": "note",
+          "text": "两端可用同一段计算，但要说明每个关键极限在两端都成立，不能只写正无穷后默认负无穷也相同。",
+          "styleRole": "旁注"
+        }
+      ]
+    },
+    {
+      "id": "ASY_PREP",
+      "title": "带做前  拆有理式与读反正切",
+      "level": 2,
+      "blocks": [
+        {
+          "kind": "heading",
+          "text": "长得像三次除二次，先除出一次项",
+          "id": null,
+          "level": 3
+        },
+        {
+          "kind": "equation",
+          "latex": "x^3=x(1+x^2)-x,\\qquad\\frac{x^3}{1+x^2}=x-\\frac{x}{1+x^2}.",
+          "editable": true
+        },
+        {
+          "kind": "paragraph",
+          "text": "这是准确等式：把右边通分可回到左边。分母 $1+x^2$ 恒正，所有实数都可代入。"
+        },
+        {
+          "kind": "heading",
+          "text": "反正切返回一个角",
+          "id": null,
+          "level": 3
+        },
+        {
+          "kind": "paragraph",
+          "text": "$\\arctan t$ 是位于 $(-\\pi/2,\\pi/2)$ 的那个角，其正切值为 t。t 向正无穷增大时，角从左边靠近 $\\pi/2$；t 向负无穷时，角靠近 $-\\pi/2$。"
+        },
+        {
+          "kind": "equation",
+          "latex": "\\lim_{t\\to+\\infty}\\arctan t=\\frac\\pi2,\\qquad\\lim_{t\\to-\\infty}\\arctan t=-\\frac\\pi2.",
+          "editable": true
+        },
+        {
+          "kind": "paragraph",
+          "text": "本题内部变量是 $1+x^2$。无论 $x$ 趋正无穷还是负无穷，内部变量都趋正无穷，反正切都趋 $\\pi/2$。"
+        },
+        {
+          "kind": "note",
+          "text": "反函数短补　$\\arcsin t$ 返回正弦值为 $t$、且在 $[-\\pi/2,\\pi/2]$ 的角，定义域为 $[-1,1]$；在该区间内连续。使用反三角函数先核自变量范围。",
+          "styleRole": "旁注"
+        },
+        {
+          "kind": "heading",
+          "text": "有界量除以无穷大的量为什么趋0",
+          "level": 3,
+          "id": null
+        },
+        {
+          "kind": "paragraph",
+          "text": "由 $-\\pi/2<\\arctan t<\\pi/2$，反正切的绝对值小于 $\\pi/2$。用绝对值把正、负两个方向合在一起，夹在0和一个趋0的量之间："
+        },
+        {
+          "kind": "equation",
+          "latex": "0\\le\\left|\\frac{\\arctan(1+x^2)}x\\right|\\le\\frac{\\pi}{2|x|}\\longrightarrow0\\qquad(x\\to\\pm\\infty).",
+          "editable": true
+        },
+        {
+          "kind": "paragraph",
+          "text": "这里用的是夹逼：误差的绝对值能被任意小的正数控制，原商就趋0。分母要看绝对值变大，不能因负无穷就把极限写成负的常数。"
+        },
+        {
+          "kind": "heading",
+          "text": "另一项也要算清",
+          "level": 3,
+          "id": null
+        },
+        {
+          "kind": "equation",
+          "latex": "\\frac{x}{1+x^2}=\\frac{1/x}{1+1/x^2}\\longrightarrow0\\qquad(x\\to\\pm\\infty).",
+          "editable": true
+        },
+        {
+          "kind": "paragraph",
+          "text": "上下同除以平方项，只用于无穷远处，那里 x 不为0；结果在两端都趋0。"
+        }
+      ]
+    },
+    {
+      "id": "ASY_WORKED",
+      "title": "带做  两端分别求斜率与截距",
+      "level": 2,
+      "blocks": [
+        {
+          "kind": "reference",
+          "text": "2016年第9题完整题面",
+          "target": "Q_M2_2016_Q09",
+          "resolution": "正文定位；跳转阶段统一接线"
+        },
+        {
+          "kind": "note",
+          "text": "考点　渐近线、极限、准确代数变形。难点是截距需要保留趋常数的项，不能只抓最高次数。",
+          "styleRole": "旁注"
+        },
+        {
+          "kind": "paragraph",
+          "text": "定义域是全体实数，正、负无穷两个方向都能趋近。先把上一页的准确拆分代回原函数："
+        },
+        {
+          "kind": "equation",
+          "latex": "f(x)=x-\\frac{x}{1+x^2}+\\arctan(1+x^2).",
+          "editable": true
+        },
+        {
+          "kind": "heading",
+          "text": "斜率：整体除以x",
+          "id": null,
+          "level": 3
+        },
+        {
+          "kind": "equation",
+          "latex": "\\frac{f(x)}x=1-\\frac1{1+x^2}+\\frac{\\arctan(1+x^2)}x\\longrightarrow1.",
+          "editable": true
+        },
+        {
+          "kind": "paragraph",
+          "text": "第二项趋0；反正切有界，除以趋于正或负无穷的 x 也趋0。因此两个方向的斜率都等于1。"
+        },
+        {
+          "kind": "heading",
+          "text": "截距：从原函数减去x",
+          "id": null,
+          "level": 3
+        },
+        {
+          "kind": "equation",
+          "latex": "f(x)-x=-\\frac{x}{1+x^2}+\\arctan(1+x^2)\\longrightarrow0+\\frac\\pi2=\\frac\\pi2.",
+          "editable": true
+        },
+        {
+          "kind": "paragraph",
+          "text": "这一步在两个方向都成立，所以两端共用同一条斜渐近线："
+        },
+        {
+          "kind": "equation",
+          "latex": "y=x+\\frac\\pi2.",
+          "editable": true
+        }
+      ]
+    },
+    {
+      "id": "ASY_CHECK",
+      "title": "结果回查  直线与曲线的高度差",
+      "level": 2,
+      "blocks": [
+        {
+          "kind": "equation",
+          "latex": "f(x)-\\left(x+\\frac\\pi2\\right)=-\\frac{x}{1+x^2}+\\arctan(1+x^2)-\\frac\\pi2\\longrightarrow0.",
+          "editable": true
+        },
+        {
+          "kind": "paragraph",
+          "text": "即使曲线在有限位置与直线相交，也不影响它在无穷远处靠近直线。"
+        },
+        {
+          "kind": "figure",
+          "path": "content/U06/assets/渐近线与高度差.png",
+          "sha256": "e469cb0ab7abb0ebc699d2870dd51bb1790f60b7a29f38811904182eef6af911",
+          "role": "教学示意"
+        },
+        {
+          "kind": "note",
+          "text": "教学示意按2016年第9题原函数绘制。图帮助看懂“高度差”，两端差趋0的证明以上面的极限为准。",
+          "styleRole": "旁注"
+        },
+        {
+          "kind": "heading",
+          "text": "考场的紧凑写法",
+          "id": null,
+          "level": 3
+        },
+        {
+          "kind": "equation",
+          "latex": "k_\\pm=\\lim_{x\\to\\pm\\infty}\\frac{f(x)}x=1,\\qquad b_\\pm=\\lim_{x\\to\\pm\\infty}[f(x)-x]=\\frac\\pi2.",
+          "editable": true
+        },
+        {
+          "kind": "paragraph",
+          "text": "写出 $y=x+\\pi/2$，并说明正、负无穷两个方向都成立。"
+        }
+      ]
+    },
+    {
+      "id": "ASY_REMEDY",
+      "title": "渐近线练习与定点补救",
+      "level": 2,
+      "blocks": [
+        {
+          "kind": "paragraph",
+          "text": "闭卷回做2016年第9题，再到练习册独立完成2017年第9题。先查定义域，再写所需极限，保留完整过程。"
+        },
+        {
+          "kind": "table",
+          "headers": [
+            "最早卡点",
+            "短补入口",
+            "回来做什么"
+          ],
+          "rows": [
+            [
+              "只有斜率，没有截距",
+              {
+                "text": "两个有限数",
+                "target": "ASY_BASIC"
+              },
+              "补写 $f(x)-kx$ 的极限"
+            ],
+            [
+              "有理式相减算乱",
+              {
+                "text": "准确拆分",
+                "target": "ASY_PREP"
+              },
+              "通分核对后返回原式"
+            ],
+            [
+              "负无穷时反正切取错号",
+              {
+                "text": "内部变量趋向",
+                "target": "ASY_PREP"
+              },
+              "先写内部变量的极限"
+            ],
+            [
+              "把比值趋1当完成",
+              {
+                "text": "高度差回查",
+                "target": "ASY_CHECK"
+              },
+              "写 $f(x)-(kx+b)$ 并求极限"
+            ]
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "text": "次日只凭原题重做两端的截距；一周后与已学任务混合回查。遇到新的相消结构，先找准确变形；需要更高精度时再回接已学的相应工具。"
+        },
+        {
+          "kind": "reference",
+          "text": "任务　求斜率与截距",
+          "target": "ASY_WORKED",
+          "resolution": "正文定位；跳转阶段统一接线"
+        },
+        {
+          "kind": "reference",
+          "text": "知识　渐近线定义",
+          "target": "ASY_BASIC",
+          "resolution": "正文定位；跳转阶段统一接线"
+        },
+        {
+          "kind": "reference",
+          "text": "2016年第9题题面",
+          "target": "Q_M2_2016_Q09",
+          "resolution": "正文定位；跳转阶段统一接线"
+        }
+      ]
+    }
+  ],
+  "authorMetadata": {
+    "stage": "正文已接续并补课；新增段待独立教学复核，未发布",
+    "previousSource": "content/U06/正文源.json",
+    "mathAndClassificationEvidence": "qa/全册-主控极限数列十三题.json",
+    "classificationDecision": {
+      "classification": "单题型",
+      "methodIds": [
+        "M-ASY"
+      ],
+      "methodVersion": "G3-U03-U11-local-v1.0",
+      "witness": [
+        "f=x−x/(1+x²)+atan(1+x²)，正负无穷均有f−x→π/2。",
+        "斜率1，所求y=x+π/2。"
+      ],
+      "alternativeReview": [
+        "精确除法已足够，不需Taylor。"
+      ],
+      "reason": "基本代数与反三角函数端点极限。",
+      "rootAdditionalChecks": [],
+      "evidence": "qa/全册-U03至U11分类主控终裁.json",
+      "reviewer": "主控亲算与逐范围仲裁；Astra High 非盲独立重推对照",
+      "scopeLimit": "固定方法库与面向本册读者的合理路线范围；不宣称排除所有数学解法。",
+      "methodId": "M-ASY"
+    },
+    "exportPolicy": "仅sections进入学习主册；作者元数据不进学生正文；独立题原题及解答未转入本主册段",
+    "navigation": "保留逻辑定位，集中后验",
+    "visualReview": "只复用已有单图核看；新DOCX实际页未生成、未验",
+    "reviewReuse": "已核且未变的主解沿用既有独审；本次新增教学文字不冒称独立复核通过"
+  }
+}

@@ -1,0 +1,310 @@
+{
+  "schemaVersion": "main-learning-body-v1",
+  "unitId": "U64",
+  "workedParentIds": [
+    "M2-2023-Q22"
+  ],
+  "sections": [
+    {
+      "id": "U64_START",
+      "title": "完整求对角化：读矩阵、解特征方程、按列配对",
+      "level": 2,
+      "blocks": [
+        {
+          "kind": "paragraph",
+          "text": "先会U50的行列式、U52“从消元看基础解系为什么有n−r个向量”的齐次求解和U63的对角化条件。先求特征值，再为每个特征值解(A−λE)v=0，最后按同一顺序组成P与Λ。"
+        }
+      ]
+    },
+    {
+      "id": "FULL_DIAGONALIZATION",
+      "title": "2023年第22题：从对任意向量的作用恢复A",
+      "level": 2,
+      "blocks": [
+        {
+          "kind": "question",
+          "parentId": "M2-2023-Q22",
+          "rangeIds": [
+            "M2-2023-Q22-P01",
+            "M2-2023-Q22-P02"
+          ],
+          "stem": "已知 $A\\begin{pmatrix}x_1\\\\x_2\\\\x_3\\end{pmatrix}=\\begin{pmatrix}x_1+x_2+x_3\\\\2x_1-x_2+x_3\\\\x_2-x_3\\end{pmatrix}$ 对所有 $\\boldsymbol x$ 均成立。 （1）求矩阵 $A$； （2）求可逆矩阵 $P$ 和对角矩阵 $\\Lambda$，使得 $P^{-1}AP=\\Lambda$。",
+          "options": [],
+          "score": 12,
+          "sources": [
+            {
+              "sourceId": "src20",
+              "kind": "answer",
+              "relativePath": "资料/答案解析/数学二解析2023.pdf",
+              "physicalPage": 9,
+              "printedPage": null,
+              "sha256": "4c2b6092263b70befba9c18e5c71890faba90e0bef6b60ede08ca108d975c317",
+              "pageVerification": "历史定位，待本轮逐页核对"
+            },
+            {
+              "sourceId": "src7",
+              "kind": "paper",
+              "relativePath": "资料/真题原卷/2023年考研数学（二）真题.pdf",
+              "physicalPage": 5,
+              "printedPage": null,
+              "sha256": "393af7b66b5cae23624d6fc1afa22e4545b88516938bfb20e184d8cd35e77505",
+              "pageVerification": "主控原页已核"
+            }
+          ],
+          "originalParts": [
+            {
+              "rangeId": "M2-2023-Q22-P01",
+              "marker": "（1）"
+            },
+            {
+              "rangeId": "M2-2023-Q22-P02",
+              "marker": "（2）"
+            }
+          ]
+        },
+        {
+          "kind": "note",
+          "text": "第（1）问考点：矩阵乘法的系数。突破：“对所有x”允许依次代三个单位列向量，直接得到A的三列。",
+          "styleRole": "旁注"
+        },
+        {
+          "kind": "paragraph",
+          "text": "依次取x=e1、e2、e3，题给右端分别为(1,2,0)、(1,−1,1)、(1,1,−1)，就是A的三列："
+        },
+        {
+          "kind": "equation",
+          "latex": "\\boxed{A=\\begin{pmatrix}1&1&1\\\\2&-1&1\\\\0&1&-1\\end{pmatrix}.}",
+          "editable": true
+        },
+        {
+          "kind": "note",
+          "text": "第（2）问考点：特征值、特征向量与可逆换基。输入为刚求出的A；难点是行列式符号与P、Λ顺序对应。",
+          "styleRole": "旁注"
+        },
+        {
+          "kind": "paragraph",
+          "text": "沿特征行列式第一行展开："
+        },
+        {
+          "kind": "equation",
+          "latex": "|A-\\lambda E|=(1-\\lambda)[(-1-\\lambda)^2-1]-2(-1-\\lambda)+2.",
+          "editable": true
+        },
+        {
+          "kind": "equation",
+          "latex": "=-\\lambda^3-\\lambda^2+4\\lambda+4=-(\\lambda+1)(\\lambda-2)(\\lambda+2).",
+          "editable": true
+        },
+        {
+          "kind": "paragraph",
+          "text": "故特征值为2、−1、−2。每次解齐次方程时，用u、v、w表示待求特征向量坐标："
+        },
+        {
+          "kind": "table",
+          "headers": [
+            "λ",
+            "独立方程与一个非零解"
+          ],
+          "rows": [
+            [
+              "2",
+              "v−3w=0，−u+v+w=0，取w=1得(4,3,1)。第二行2u−3v+w=0回代成立。"
+            ],
+            [
+              "−1",
+              "v=0，2u+w=0，取u=1得(1,0,−2)。第一行2u+v+w=0同时成立。"
+            ],
+            [
+              "−2",
+              "v+w=0，2u+v+w=0，故u=0，取v=1得(0,1,−1)。第一行3u+v+w=0同时成立。"
+            ]
+          ]
+        },
+        {
+          "kind": "equation",
+          "latex": "P=\\begin{pmatrix}4&1&0\\\\3&0&1\\\\1&-2&-1\\end{pmatrix},\\qquad\\Lambda=\\begin{pmatrix}2&0&0\\\\0&-1&0\\\\0&0&-2\\end{pmatrix}.",
+          "editable": true
+        },
+        {
+          "kind": "paragraph",
+          "text": "三个特征值互异，三列独立，P可逆；也可直接核|P|=12。逐列验算："
+        },
+        {
+          "kind": "equation",
+          "latex": "A\\begin{pmatrix}4\\\\3\\\\1\\end{pmatrix}=\\begin{pmatrix}8\\\\6\\\\2\\end{pmatrix},\\quad A\\begin{pmatrix}1\\\\0\\\\-2\\end{pmatrix}=\\begin{pmatrix}-1\\\\0\\\\2\\end{pmatrix},\\quad A\\begin{pmatrix}0\\\\1\\\\-1\\end{pmatrix}=\\begin{pmatrix}0\\\\-2\\\\2\\end{pmatrix}.",
+          "editable": true
+        },
+        {
+          "kind": "equation",
+          "latex": "AP=P\\Lambda\\quad\\Rightarrow\\quad\\boxed{P^{-1}AP=\\Lambda}.",
+          "editable": true
+        },
+        {
+          "kind": "note",
+          "text": "P不唯一：可对特征向量乘任意非零常数；交换P的两列时，Λ也要交换相应对角元。若特征方程展开出错，把2、−1、−2逐个代入展开式，都应得到0；再核三次式首项为−λ³、常数项为4，返回第一行展开式定位符号。",
+          "styleRole": "旁注"
+        },
+        {
+          "kind": "note",
+          "text": "考场保留A、特征多项式因式分解、三组特征向量、P与Λ及可逆理由；展开与解方程的口头说明可压缩，P的列与Λ的对角元必须配对。",
+          "styleRole": "旁注"
+        }
+      ]
+    }
+  ],
+  "authorMetadata": {
+    "sourceSnapshots": {
+      "M2-2023-Q22": {
+        "id": "M2-2023-Q22",
+        "legacyKey": "2023:22",
+        "year": 2023,
+        "exam": "全国硕士研究生招生考试",
+        "subject": "数学（二）",
+        "paperIdentity": "用户提供本地题卷，不冒称官方全文逐字认证",
+        "questionNumber": 22,
+        "kind": "solution",
+        "score": 12,
+        "scoreEvidence": {
+          "kind": "pdf-question-heading",
+          "sourceId": "src20",
+          "page": 9,
+          "exactText": "22.（本题满分12分）"
+        },
+        "fullStem": "题干原文 已知 $A\\begin{pmatrix}x_1\\\\x_2\\\\x_3\\end{pmatrix}=\\begin{pmatrix}x_1+x_2+x_3\\\\2x_1-x_2+x_3\\\\x_2-x_3\\end{pmatrix}$ 对所有 $\\boldsymbol x$ 均成立。 （1）求矩阵 $A$； （2）求可逆矩阵 $P$ 和对角矩阵 $\\Lambda$，使得 $P^{-1}AP=\\Lambda$。",
+        "fullStemStatus": "原转录逐字保留；待本轮完整原页核验后形成核准题面",
+        "originalTranscriptions": [
+          {
+            "id": "new-t23-22a",
+            "stem": "题干原文 已知 $A\\begin{pmatrix}x_1\\\\x_2\\\\x_3\\end{pmatrix}=\\begin{pmatrix}x_1+x_2+x_3\\\\2x_1-x_2+x_3\\\\x_2-x_3\\end{pmatrix}$ 对所有 $\\boldsymbol x$ 均成立。 （1）求矩阵 $A$； （2）求可逆矩阵 $P$ 和对角矩阵 $\\Lambda$，使得 $P^{-1}AP=\\Lambda$。",
+            "knowledge": "6 · 考查知识点 矩阵与向量相乘；线性变换的矩阵；单位向量与矩阵列；代回检验。",
+            "sourceLinks": [
+              {
+                "id": "src7",
+                "page": 5
+              },
+              {
+                "id": "src20",
+                "page": 9
+              }
+            ]
+          },
+          {
+            "id": "new-t23-22b",
+            "stem": "题干原文 已知 $A\\begin{pmatrix}x_1\\\\x_2\\\\x_3\\end{pmatrix}=\\begin{pmatrix}x_1+x_2+x_3\\\\2x_1-x_2+x_3\\\\x_2-x_3\\end{pmatrix}$ 对所有 $\\boldsymbol x$ 均成立。 （1）求矩阵 $A$； （2）求可逆矩阵 $P$ 和对角矩阵 $\\Lambda$，使得 $P^{-1}AP=\\Lambda$。",
+            "knowledge": "6 · 考查知识点 特征值与特征行列式；齐次方程求特征向量；不同特征值的线性无关性；矩阵相似对角化。",
+            "sourceLinks": [
+              {
+                "id": "src7",
+                "page": 5
+              },
+              {
+                "id": "src20",
+                "page": 9
+              }
+            ]
+          }
+        ],
+        "sourceRecordAliases": [
+          "new-t23-22a",
+          "new-t23-22b"
+        ],
+        "sources": [
+          {
+            "sourceId": "src20",
+            "kind": "answer",
+            "relativePath": "资料/答案解析/数学二解析2023.pdf",
+            "physicalPage": 9,
+            "printedPage": null,
+            "sha256": "4c2b6092263b70befba9c18e5c71890faba90e0bef6b60ede08ca108d975c317",
+            "pageVerification": "历史定位，待本轮逐页核对"
+          },
+          {
+            "sourceId": "src7",
+            "kind": "paper",
+            "relativePath": "资料/真题原卷/2023年考研数学（二）真题.pdf",
+            "physicalPage": 5,
+            "printedPage": null,
+            "sha256": "393af7b66b5cae23624d6fc1afa22e4545b88516938bfb20e184d8cd35e77505",
+            "pageVerification": "主控原页已核"
+          }
+        ],
+        "ranges": [
+          "M2-2023-Q22-P01",
+          "M2-2023-Q22-P02"
+        ],
+        "graphics": {
+          "status": "主控已核无独立原题图",
+          "items": []
+        },
+        "historicalAnalysis": {
+          "key": "2023:22",
+          "completeTarget": "（1）由对任意x成立的A x=(x₁+x₂+x₃,2x₁−x₂+x₃,x₂−x₃)ᵀ确定A；（2）求可逆P及对角Λ，使P⁻¹AP=Λ。",
+          "syllabusDomains": [
+            "L2",
+            "L5",
+            "L4"
+          ],
+          "requiredAbilities": [
+            "由矩阵对任意向量的作用确定各列",
+            "求特征值及各特征向量",
+            "按同一顺序组成P和Λ并保证P可逆"
+          ],
+          "dependencyChain": [
+            "任意向量的作用关系→确定A→特征值特征向量与相似对角化"
+          ],
+          "conditionTraps": [
+            "作用等式对所有x成立，不是只给某一个向量像",
+            "要求P可逆而没有正交要求",
+            "P各列特征向量顺序须与Λ对角顺序对应"
+          ],
+          "reviewNotes": [
+            "两条小问记录合并；A不对称，不应额外要求正交对角化。"
+          ],
+          "stemReadInFull": true,
+          "originalPdfReopened": false,
+          "agentDomainProposal": [
+            "L2",
+            "L5",
+            "L4"
+          ],
+          "rootFullTranscriptionRead": true,
+          "rootTaskAndScopeReviewed": true,
+          "analysisStatus": "完整原题任务分析；非教学或原题全解验收"
+        },
+        "materialDifferences": [],
+        "wholeClassification": {
+          "decision": null,
+          "singleMethodAlternative": "待固定粒度并独立求解后审查"
+        },
+        "reviewStatus": {
+          "source": "主控原卷核读完成；材料差异仍按范围保留",
+          "mathematics": "待完整重算",
+          "classification": "候选待裁定",
+          "teaching": "待审",
+          "release": "未发布"
+        },
+        "verifiedStem": "已知 $A\\begin{pmatrix}x_1\\\\x_2\\\\x_3\\end{pmatrix}=\\begin{pmatrix}x_1+x_2+x_3\\\\2x_1-x_2+x_3\\\\x_2-x_3\\end{pmatrix}$ 对所有 $\\boldsymbol x$ 均成立。 （1）求矩阵 $A$； （2）求可逆矩阵 $P$ 和对角矩阵 $\\Lambda$，使得 $P^{-1}AP=\\Lambda$。",
+        "verifiedStemStatus": "主控已实看原卷全部题面核对；历史转录完整保留，作者旁注已与原题分开",
+        "paperReview": {
+          "actor": "/root",
+          "date": "2026-11-01",
+          "physicalPages": [
+            5
+          ],
+          "printedPages": [
+            null
+          ],
+          "images": [
+            "work/agents/2023/paper-5.png"
+          ],
+          "sourceHash": "393af7b66b5cae23624d6fc1afa22e4545b88516938bfb20e184d8cd35e77505",
+          "scope": "完整原题、选项、原问和图示；非数学分类教学验收",
+          "notes": []
+        }
+      }
+    },
+    "exportPolicy": "只导出sections",
+    "stage": "隔离审稿，状态以验收总表为准",
+    "navigation": "后置"
+  }
+}

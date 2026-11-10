@@ -1,0 +1,563 @@
+{
+  "schemaVersion": "main-learning-body-v1",
+  "unitId": "U62",
+  "workedParentIds": [
+    "M2-2020-Q08",
+    "M2-2017-Q22"
+  ],
+  "sections": [
+    {
+      "id": "U62_START",
+      "title": "特征向量的独立性：选换基列，或反推矩阵秩",
+      "level": 2,
+      "blocks": [
+        {
+          "kind": "paragraph",
+          "text": "先会U52—U54的独立、秩与通解，以及U57的特征向量定义。特征向量之间是否独立，决定它们能否组成可逆换基矩阵。"
+        }
+      ]
+    },
+    {
+      "id": "DISTINCT_INDEPENDENCE",
+      "title": "不同特征值的特征向量为什么独立",
+      "level": 2,
+      "blocks": [
+        {
+          "kind": "paragraph",
+          "text": "设 $Av_i=\\lambda_i v_i$，各向量非零，特征值两两不同。两个向量时，对 $c_1v_1+c_2v_2=0$ 左乘A，再减λ2倍原式，得到："
+        },
+        {
+          "kind": "equation",
+          "latex": "c_1(\\lambda_1-\\lambda_2)v_1=0\\quad\\Rightarrow\\quad c_1=0\\quad\\Rightarrow\\quad c_2=0.",
+          "editable": true
+        },
+        {
+          "kind": "paragraph",
+          "text": "向量更多时用归纳：假设前m−1个已独立。对m个向量的零组合左乘A，减去λm倍原式，剩下前m−1个独立向量的组合；每个系数都必须为0。因各λi−λm非零，前m−1个系数为0，最后一个也为0。这就证明不同特征值对应的特征向量独立。"
+        },
+        {
+          "kind": "paragraph",
+          "text": "同一特征值下的非零线性组合仍是该特征值的特征向量，但不能自动保证组合后的几列独立；必须检查是否丢掉独立方向。"
+        }
+      ]
+    },
+    {
+      "id": "DIAG_COLUMN_ORDER",
+      "title": "2020年第8题：先按1、−1、1排列，再查可逆",
+      "level": 2,
+      "blocks": [
+        {
+          "kind": "question",
+          "parentId": "M2-2020-Q08",
+          "rangeIds": [
+            "M2-2020-Q08-WHOLE"
+          ],
+          "stem": "设 $A$ 为3阶矩阵，$\\alpha_1,\\alpha_2$ 为 $A$ 的属于特征值 $1$ 的线性无关的特征向量，$\\alpha_3$ 为 $A$ 的属于特征值 $-1$ 的特征向量，则满足 $P^{-1}AP=\\begin{pmatrix}1&0&0\\\\0&-1&0\\\\0&0&1\\end{pmatrix}$ 的可逆矩阵 $P$ 可为（ ）。",
+          "options": [
+            {
+              "label": "A",
+              "text": "$(\\alpha_1+\\alpha_3,\\alpha_2,-\\alpha_3)$"
+            },
+            {
+              "label": "B",
+              "text": "$(\\alpha_1+\\alpha_2,\\alpha_2,-\\alpha_3)$"
+            },
+            {
+              "label": "C",
+              "text": "$(\\alpha_1+\\alpha_3,-\\alpha_3,\\alpha_2)$"
+            },
+            {
+              "label": "D",
+              "text": "$(\\alpha_1+\\alpha_2,-\\alpha_3,\\alpha_2)$"
+            }
+          ],
+          "score": 4,
+          "sources": [
+            {
+              "sourceId": "src17",
+              "kind": "answer",
+              "relativePath": "资料/答案解析/数学二解析2020.pdf",
+              "physicalPage": 3,
+              "printedPage": null,
+              "sha256": "19bea13de6d530127921a3917f0dabdbd5e6f158d3ae6747426611de5b553f2c",
+              "pageVerification": "历史定位，待本轮逐页核对"
+            },
+            {
+              "sourceId": "src4",
+              "kind": "paper",
+              "relativePath": "资料/真题原卷/2020年考研数学（二）真题.pdf",
+              "physicalPage": 3,
+              "printedPage": 2,
+              "sha256": "16418550646092f294bc9e2987f405f26061270ffda0d731ff992c036ae96a69",
+              "pageVerification": "主控原页已核"
+            }
+          ],
+          "originalParts": []
+        },
+        {
+          "kind": "note",
+          "text": "考点：对角化的特征列顺序与独立性。突破：AP=PΛ逐列核对，不算P逆。",
+          "styleRole": "旁注"
+        },
+        {
+          "kind": "paragraph",
+          "text": "目标对角元依次为1、−1、1，所以三列必须依次属于这三个特征值。$A(\\alpha_1+\\alpha_3)=\\alpha_1-\\alpha_3$，不等于 $\\alpha_1+\\alpha_3$，故第一列含该和的A、C项排除。B项的第二列α2属于1，第三列−α3属于−1，与目标顺序相反。D项三列作用为："
+        },
+        {
+          "kind": "equation",
+          "latex": "A(\\alpha_1+\\alpha_2)=\\alpha_1+\\alpha_2,\\quad A(-\\alpha_3)=-(-\\alpha_3),\\quad A\\alpha_2=\\alpha_2.",
+          "editable": true
+        },
+        {
+          "kind": "paragraph",
+          "text": "还要证明这三列独立。先设 $u\\alpha_1+v\\alpha_2+w\\alpha_3=0$，左乘A后减原式得 $-2w\\alpha_3=0$，故w=0；再由α1、α2独立得u=v=0。因此α1、α2、α3独立。"
+        },
+        {
+          "kind": "equation",
+          "latex": "c_1(\\alpha_1+\\alpha_2)-c_2\\alpha_3+c_3\\alpha_2=c_1\\alpha_1+(c_1+c_3)\\alpha_2-c_2\\alpha_3=0.",
+          "editable": true
+        },
+        {
+          "kind": "paragraph",
+          "text": "三个系数必须同时为0，依次给c1=0、c2=0、c3=0，D项的P可逆。"
+        },
+        {
+          "kind": "equation",
+          "latex": "\\boxed{P=(\\alpha_1+\\alpha_2,-\\alpha_3,\\alpha_2),\\qquad\\text{选D}.}",
+          "editable": true
+        },
+        {
+          "kind": "note",
+          "text": "回查既核每列特征值，又核整组独立。若只因“每列都是特征向量”便认定可逆，返回零组合；同一特征值可选到重复方向。",
+          "styleRole": "旁注"
+        },
+        {
+          "kind": "note",
+          "text": "考场先写D三列对应1、−1、1，再用零组合证明新列独立；A、C首列与B第二列不符即可排除。重复口头解释可压缩，P可逆的理由须保留。",
+          "styleRole": "旁注"
+        }
+      ]
+    },
+    {
+      "id": "RANK_FROM_DISTINCT",
+      "title": "2017年第22题：先定秩，再求完整通解",
+      "level": 2,
+      "blocks": [
+        {
+          "kind": "question",
+          "parentId": "M2-2017-Q22",
+          "rangeIds": [
+            "M2-2017-Q22-P01",
+            "M2-2017-Q22-P02"
+          ],
+          "stem": "设3阶矩阵 $A=(\\alpha_1,\\alpha_2,\\alpha_3)$ 有3个不同的特征值，且 $\\alpha_3=\\alpha_1+2\\alpha_2$。 （Ⅰ）证明 $r(A)=2$； （Ⅱ）若 $\\beta=\\alpha_1+\\alpha_2+\\alpha_3$，求方程组 $Ax=\\beta$ 的通解。",
+          "options": [],
+          "score": 11,
+          "sources": [
+            {
+              "sourceId": "src14",
+              "kind": "answer",
+              "relativePath": "资料/答案解析/数学二解析2017.pdf",
+              "physicalPage": 5,
+              "printedPage": null,
+              "sha256": "1d3139cd551956372dec524156132f099a54f23eb05812d07feec9679000bb16",
+              "pageVerification": "历史定位，待本轮逐页核对"
+            },
+            {
+              "sourceId": "src1",
+              "kind": "paper",
+              "relativePath": "资料/真题原卷/2017年考研数学（二）真题.pdf",
+              "physicalPage": 4,
+              "printedPage": 4,
+              "sha256": "a9628443881a31ebeafa9b2e6599adb1e2cfff72c8fe01adc9547ff53663f839",
+              "pageVerification": "主控原页已核"
+            }
+          ],
+          "originalParts": [
+            {
+              "rangeId": "M2-2017-Q22-P01",
+              "marker": "（Ⅰ）"
+            },
+            {
+              "rangeId": "M2-2017-Q22-P02",
+              "marker": "（Ⅱ）"
+            }
+          ]
+        },
+        {
+          "kind": "note",
+          "text": "第Ⅰ问考点：列关系与不同特征值。突破：列关系给秩上界；分别排除秩0和1，得到秩下界。",
+          "styleRole": "旁注"
+        },
+        {
+          "kind": "paragraph",
+          "text": "由 $\\alpha_3=\\alpha_1+2\\alpha_2$，第三列依赖前两列，故r(A)≤2。若r(A)=0，则A为零矩阵，只有特征值0，与三个不同特征值矛盾。下面排除r(A)=1。"
+        },
+        {
+          "kind": "paragraph",
+          "text": "若r(A)=1，取A的一个非零列 $u=(u_1,u_2,u_3)^{\\mathrm T}$，所有列均为u的数倍，可写 $A=u(c_1,c_2,c_3)$。于是Au=su，其中 $s=c_1u_1+c_2u_2+c_3u_3$ 是固定的数。对任意非零特征值λ及其非零特征向量v，$\\lambda v=Av=u(c_1v_1+c_2v_2+c_3v_3)$，说明v是u的非零倍数，因此Au=λu，必有λ=s。这样非零特征值最多只有一个，加上0也至多两个不同值，仍与题设矛盾。故r(A)不能为0或1，结合上界得到："
+        },
+        {
+          "kind": "equation",
+          "latex": "\\boxed{r(A)=2.}",
+          "editable": true
+        },
+        {
+          "kind": "note",
+          "text": "第Ⅱ问考点：列组合与特解加齐次通解。输入是第Ⅰ问的秩2，使前两列独立；否则下面不能逐系数比较。",
+          "styleRole": "旁注"
+        },
+        {
+          "kind": "paragraph",
+          "text": "第三列属于前两列且总秩为2，所以α1、α2必独立。将方程Ax=β两边都用这两个独立列表示："
+        },
+        {
+          "kind": "equation",
+          "latex": "Ax=(x_1+x_3)\\alpha_1+(x_2+2x_3)\\alpha_2,\\qquad\\beta=2\\alpha_1+3\\alpha_2.",
+          "editable": true
+        },
+        {
+          "kind": "equation",
+          "latex": "x_1+x_3=2,\\qquad x_2+2x_3=3.",
+          "editable": true
+        },
+        {
+          "kind": "paragraph",
+          "text": "令x3=t，则x1=2−t、x2=3−2t。完整通解为："
+        },
+        {
+          "kind": "equation",
+          "latex": "\\boxed{x=\\begin{pmatrix}2\\\\3\\\\0\\end{pmatrix}+t\\begin{pmatrix}-1\\\\-2\\\\1\\end{pmatrix},\\qquad t\\in\\mathbb R.}",
+          "editable": true
+        },
+        {
+          "kind": "note",
+          "text": "回查：A(2,3,0)ᵀ=2α1+3α2=β，A(−1,−2,1)ᵀ=0；3−r(A)=1，因此一个自由参数已覆盖全部解。若卡在系数比较，先检查两列独立的理由，再返回两条标量方程。",
+          "styleRole": "旁注"
+        },
+        {
+          "kind": "note",
+          "text": "考场按秩≤2→排除0与1→前两列独立→两条坐标方程→通解写。秩1反证可压缩为A的各列均为u的倍数、Au=su、任意非零特征值必为s三步，但须交代其特征向量也落在u方向的原因。",
+          "styleRole": "旁注"
+        }
+      ]
+    }
+  ],
+  "authorMetadata": {
+    "sourceSnapshots": {
+      "M2-2020-Q08": {
+        "id": "M2-2020-Q08",
+        "legacyKey": "2020:8",
+        "year": 2020,
+        "exam": "全国硕士研究生招生考试",
+        "subject": "数学（二）",
+        "paperIdentity": "用户提供本地题卷，不冒称官方全文逐字认证",
+        "questionNumber": 8,
+        "kind": "choice",
+        "score": 4,
+        "scoreEvidence": {
+          "kind": "pdf-section-heading",
+          "sourceId": "src4",
+          "page": 2,
+          "range": [
+            1,
+            8
+          ],
+          "each": 4,
+          "sectionScore": 32,
+          "exactText": "选择题，1—8题，每题4分，共32分"
+        },
+        "fullStem": "题干原文 设 \\(A\\) 为3阶矩阵，\\(\\alpha_1,\\alpha_2\\) 为 \\(A\\) 的属于特征值 \\(1\\) 的线性无关的特征向量，\\(\\alpha_3\\) 为 \\(A\\) 的属于特征值 \\(-1\\) 的特征向量，则满足 \\[P^{-1}AP=\\begin{pmatrix}1&0&0\\\\0&-1&0\\\\0&0&1\\end{pmatrix}\\] 的可逆矩阵 \\(P\\) 可为（ ）。 \\((\\alpha_1+\\alpha_3,\\alpha_2,-\\alpha_3)\\) \\((\\alpha_1+\\alpha_2,\\alpha_2,-\\alpha_3)\\) \\((\\alpha_1+\\alpha_3,-\\alpha_3,\\alpha_2)\\) \\((\\alpha_1+\\alpha_2,-\\alpha_3,\\alpha_2)\\)",
+        "fullStemStatus": "原转录逐字保留；待本轮完整原页核验后形成核准题面",
+        "originalTranscriptions": [
+          {
+            "id": "new-t20-8",
+            "stem": "题干原文 设 \\(A\\) 为3阶矩阵，\\(\\alpha_1,\\alpha_2\\) 为 \\(A\\) 的属于特征值 \\(1\\) 的线性无关的特征向量，\\(\\alpha_3\\) 为 \\(A\\) 的属于特征值 \\(-1\\) 的特征向量，则满足 \\[P^{-1}AP=\\begin{pmatrix}1&0&0\\\\0&-1&0\\\\0&0&1\\end{pmatrix}\\] 的可逆矩阵 \\(P\\) 可为（ ）。 \\((\\alpha_1+\\alpha_3,\\alpha_2,-\\alpha_3)\\) \\((\\alpha_1+\\alpha_2,\\alpha_2,-\\alpha_3)\\) \\((\\alpha_1+\\alpha_3,-\\alpha_3,\\alpha_2)\\) \\((\\alpha_1+\\alpha_2,-\\alpha_3,\\alpha_2)\\)",
+            "knowledge": "6 · 考查知识点 对应“相似对角化”中的已给特征向量分支：同一特征空间的线性组合、非零倍数不改变特征值；由 \\(AP=P\\Lambda\\) 逐列匹配顺序；三条独立特征向量保证 \\(P\\) 可逆。",
+            "sourceLinks": [
+              {
+                "id": "src4",
+                "page": 3
+              },
+              {
+                "id": "src17",
+                "page": 3
+              }
+            ]
+          }
+        ],
+        "sourceRecordAliases": [
+          "new-t20-8"
+        ],
+        "sources": [
+          {
+            "sourceId": "src17",
+            "kind": "answer",
+            "relativePath": "资料/答案解析/数学二解析2020.pdf",
+            "physicalPage": 3,
+            "printedPage": null,
+            "sha256": "19bea13de6d530127921a3917f0dabdbd5e6f158d3ae6747426611de5b553f2c",
+            "pageVerification": "历史定位，待本轮逐页核对"
+          },
+          {
+            "sourceId": "src4",
+            "kind": "paper",
+            "relativePath": "资料/真题原卷/2020年考研数学（二）真题.pdf",
+            "physicalPage": 3,
+            "printedPage": 2,
+            "sha256": "16418550646092f294bc9e2987f405f26061270ffda0d731ff992c036ae96a69",
+            "pageVerification": "主控原页已核"
+          }
+        ],
+        "ranges": [
+          "M2-2020-Q08-WHOLE"
+        ],
+        "graphics": {
+          "status": "主控已核无独立原题图",
+          "items": []
+        },
+        "historicalAnalysis": {
+          "key": "2020:8",
+          "completeTarget": "由α1、α2为特征值1的线性无关特征向量、α3为特征值−1的特征向量，选择使P^−1AP=diag(1,−1,1)的可逆矩阵P。",
+          "syllabusDomains": [
+            "L5",
+            "L3"
+          ],
+          "requiredAbilities": [
+            "识别同特征空间中的合法组合",
+            "按目标对角元顺序匹配矩阵列",
+            "检验列独立性"
+          ],
+          "dependencyChain": [],
+          "conditionTraps": [
+            "α1与α2线性无关",
+            "α3属于不同特征值",
+            "目标列顺序为1、−1、1"
+          ],
+          "reviewNotes": "",
+          "stemReadInFull": true,
+          "originalPdfReopened": false,
+          "agentDomainProposal": [
+            "L5",
+            "L3"
+          ],
+          "rootFullTranscriptionRead": true,
+          "rootTaskAndScopeReviewed": true,
+          "analysisStatus": "完整原题任务分析；非教学或原题全解验收"
+        },
+        "materialDifferences": [],
+        "wholeClassification": {
+          "decision": null,
+          "singleMethodAlternative": "待固定粒度并独立求解后审查"
+        },
+        "reviewStatus": {
+          "source": "主控原卷核读完成；材料差异仍按范围保留",
+          "mathematics": "待完整重算",
+          "classification": "候选待裁定",
+          "teaching": "待审",
+          "release": "未发布"
+        },
+        "verifiedStem": "设 \\(A\\) 为3阶矩阵，\\(\\alpha_1,\\alpha_2\\) 为 \\(A\\) 的属于特征值 \\(1\\) 的线性无关的特征向量，\\(\\alpha_3\\) 为 \\(A\\) 的属于特征值 \\(-1\\) 的特征向量，则满足 \\[P^{-1}AP=\\begin{pmatrix}1&0&0\\\\0&-1&0\\\\0&0&1\\end{pmatrix}\\] 的可逆矩阵 \\(P\\) 可为（ ）。 \\((\\alpha_1+\\alpha_3,\\alpha_2,-\\alpha_3)\\) \\((\\alpha_1+\\alpha_2,\\alpha_2,-\\alpha_3)\\) \\((\\alpha_1+\\alpha_3,-\\alpha_3,\\alpha_2)\\) \\((\\alpha_1+\\alpha_2,-\\alpha_3,\\alpha_2)\\)",
+        "verifiedStemStatus": "主控已实看原卷全部题面核对；历史转录完整保留，作者旁注已与原题分开",
+        "options": [
+          {
+            "label": "A",
+            "text": "(α₁+α₃,α₂,−α₃)",
+            "commonSuffix": ""
+          },
+          {
+            "label": "B",
+            "text": "(α₁+α₂,α₂,−α₃)",
+            "commonSuffix": ""
+          },
+          {
+            "label": "C",
+            "text": "(α₁+α₃,−α₃,α₂)",
+            "commonSuffix": ""
+          },
+          {
+            "label": "D",
+            "text": "(α₁+α₂,−α₃,α₂)",
+            "commonSuffix": ""
+          }
+        ],
+        "paperReview": {
+          "actor": "/root",
+          "date": "2026-11-01",
+          "physicalPages": [
+            3
+          ],
+          "printedPages": [
+            2
+          ],
+          "images": [
+            "work/agents/2019/source-audit-2020-2021/paper-2020-3.png"
+          ],
+          "sourceHash": "16418550646092f294bc9e2987f405f26061270ffda0d731ff992c036ae96a69",
+          "scope": "完整原题、选项、原问和图示；非数学分类教学验收",
+          "notes": [
+            {
+              "kind": "转录结构补全",
+              "original": "原卷选项明确标A、B、C、D。",
+              "input": "旧转录只顺序列选项，未将字母设为独立字段。",
+              "action": "本记录按原页顺序补label，保留所有原选项，不改变内容。",
+              "affectsMathematicalTask": false
+            }
+          ]
+        }
+      },
+      "M2-2017-Q22": {
+        "id": "M2-2017-Q22",
+        "legacyKey": "2017:22",
+        "year": 2017,
+        "exam": "全国硕士研究生招生考试",
+        "subject": "数学（二）",
+        "paperIdentity": "用户提供本地题卷，不冒称官方全文逐字认证",
+        "questionNumber": 22,
+        "kind": "solution",
+        "score": 11,
+        "scoreEvidence": {
+          "kind": "previously-verified-complete-stem",
+          "recordId": "new-t17-22-i",
+          "sourceId": "src1",
+          "page": 4,
+          "exactText": "本题满分11分"
+        },
+        "fullStem": "题干原文 （22）（本题满分11分）设3阶矩阵 \\(A=(\\alpha_1,\\alpha_2,\\alpha_3)\\) 有3个不同的特征值，且 \\(\\alpha_3=\\alpha_1+2\\alpha_2\\)。 （Ⅰ）证明 \\(r(A)=2\\)； （Ⅱ）若 \\(\\beta=\\alpha_1+\\alpha_2+\\alpha_3\\)，求方程组 \\(Ax=\\beta\\) 的通解。",
+        "fullStemStatus": "原转录逐字保留；待本轮完整原页核验后形成核准题面",
+        "originalTranscriptions": [
+          {
+            "id": "new-t17-22-i",
+            "stem": "题干原文 （22）（本题满分11分）设3阶矩阵 \\(A=(\\alpha_1,\\alpha_2,\\alpha_3)\\) 有3个不同的特征值，且 \\(\\alpha_3=\\alpha_1+2\\alpha_2\\)。 （Ⅰ）证明 \\(r(A)=2\\)； （Ⅱ）若 \\(\\beta=\\alpha_1+\\alpha_2+\\alpha_3\\)，求方程组 \\(Ax=\\beta\\) 的通解。",
+            "knowledge": "6 · 考查知识点 对应“矩阵秩”的结构分支：列线性组合给秩上界；互异特征值提供独立特征向量基；可逆相似变换保持秩；对角阵秩等于非零对角元个数。",
+            "sourceLinks": [
+              {
+                "id": "src1",
+                "page": 4
+              },
+              {
+                "id": "src14",
+                "page": 5
+              }
+            ]
+          },
+          {
+            "id": "new-t17-22-ii",
+            "stem": "题干原文 （22）（本题满分11分）设3阶矩阵 \\(A=(\\alpha_1,\\alpha_2,\\alpha_3)\\) 有3个不同的特征值，且 \\(\\alpha_3=\\alpha_1+2\\alpha_2\\)。 （Ⅰ）证明 \\(r(A)=2\\)； （Ⅱ）若 \\(\\beta=\\alpha_1+\\alpha_2+\\alpha_3\\)，求方程组 \\(Ax=\\beta\\) 的通解。",
+            "knowledge": "6 · 考查知识点 对应“线性方程组”的列关系分支：列组合读取特解与齐次解、基础解系维数、特解加齐次通解、线性性与原方程代回。",
+            "sourceLinks": [
+              {
+                "id": "src1",
+                "page": 4
+              },
+              {
+                "id": "src14",
+                "page": 5
+              }
+            ]
+          }
+        ],
+        "sourceRecordAliases": [
+          "new-t17-22-i",
+          "new-t17-22-ii"
+        ],
+        "sources": [
+          {
+            "sourceId": "src14",
+            "kind": "answer",
+            "relativePath": "资料/答案解析/数学二解析2017.pdf",
+            "physicalPage": 5,
+            "printedPage": null,
+            "sha256": "1d3139cd551956372dec524156132f099a54f23eb05812d07feec9679000bb16",
+            "pageVerification": "历史定位，待本轮逐页核对"
+          },
+          {
+            "sourceId": "src1",
+            "kind": "paper",
+            "relativePath": "资料/真题原卷/2017年考研数学（二）真题.pdf",
+            "physicalPage": 4,
+            "printedPage": 4,
+            "sha256": "a9628443881a31ebeafa9b2e6599adb1e2cfff72c8fe01adc9547ff53663f839",
+            "pageVerification": "主控原页已核"
+          }
+        ],
+        "ranges": [
+          "M2-2017-Q22-P01",
+          "M2-2017-Q22-P02"
+        ],
+        "graphics": {
+          "status": "主控已核无独立原题图",
+          "items": []
+        },
+        "historicalAnalysis": {
+          "key": "2017:22",
+          "completeTarget": "对三阶矩阵A有三个不同特征值且第三列α3=α1+2α2，(Ⅰ)证明r(A)=2；(Ⅱ)若β=α1+α2+α3，求Ax=β的通解。",
+          "syllabusDomains": [
+            "L5",
+            "L2",
+            "L3",
+            "L4"
+          ],
+          "requiredAbilities": [
+            "结合谱条件和列关系证明准确的秩",
+            "构造非齐次特解和齐次基础解",
+            "写出全部解"
+          ],
+          "dependencyChain": [
+            "三个不同特征值与列相关性给出r(A)=2→确定齐次解维数并组成非齐次通解"
+          ],
+          "conditionTraps": [
+            "A是3阶",
+            "三个特征值互异",
+            "第三列为前两列指定线性组合"
+          ],
+          "reviewNotes": "输入含两条重复完整题干，已合并。",
+          "stemReadInFull": true,
+          "originalPdfReopened": false,
+          "agentDomainProposal": [
+            "L5",
+            "L2",
+            "L3",
+            "L4"
+          ],
+          "rootFullTranscriptionRead": true,
+          "rootTaskAndScopeReviewed": true,
+          "analysisStatus": "完整原题任务分析；非教学或原题全解验收"
+        },
+        "materialDifferences": [],
+        "wholeClassification": {
+          "decision": null,
+          "singleMethodAlternative": "待固定粒度并独立求解后审查"
+        },
+        "reviewStatus": {
+          "source": "主控原卷核读完成；材料差异仍按范围保留",
+          "mathematics": "待完整重算",
+          "classification": "候选待裁定",
+          "teaching": "待审",
+          "release": "未发布"
+        },
+        "verifiedStem": "设3阶矩阵 \\(A=(\\alpha_1,\\alpha_2,\\alpha_3)\\) 有3个不同的特征值，且 \\(\\alpha_3=\\alpha_1+2\\alpha_2\\)。 （Ⅰ）证明 \\(r(A)=2\\)； （Ⅱ）若 \\(\\beta=\\alpha_1+\\alpha_2+\\alpha_3\\)，求方程组 \\(Ax=\\beta\\) 的通解。",
+        "verifiedStemStatus": "主控已实看原卷全部题面核对；历史转录完整保留，作者旁注已与原题分开",
+        "paperReview": {
+          "actor": "/root",
+          "date": "2026-11-01",
+          "physicalPages": [
+            4
+          ],
+          "printedPages": [
+            4
+          ],
+          "images": [
+            "work/agents/2023/source-audit-2016-2018/2017-paper-4.png"
+          ],
+          "sourceHash": "a9628443881a31ebeafa9b2e6599adb1e2cfff72c8fe01adc9547ff53663f839",
+          "scope": "完整原题、选项、原问和图示；非数学分类教学验收",
+          "notes": []
+        }
+      }
+    },
+    "exportPolicy": "只导出sections",
+    "stage": "隔离审稿，状态以验收总表为准",
+    "navigation": "后置"
+  }
+}

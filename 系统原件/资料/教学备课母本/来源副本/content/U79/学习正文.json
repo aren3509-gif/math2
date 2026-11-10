@@ -1,0 +1,571 @@
+{
+  "schemaVersion": "main-learning-body-v1",
+  "unitId": "U79",
+  "workedParentIds": [
+    "M2-2016-Q10",
+    "M2-2017-Q17"
+  ],
+  "sections": [
+    {
+      "id": "U79_START",
+      "title": "积分和：先找宽度，再读函数",
+      "level": 2,
+      "blocks": [
+        {
+          "kind": "paragraph",
+          "text": "学完能把等距取点的求和极限还原成定积分，再把积分算完。先用已学的基本定积分和分部积分；本节补清“区间宽度”和“取样点”在和式中的位置。"
+        },
+        {
+          "kind": "paragraph",
+          "text": "下面两题都是完整带做。遮住解析后重做可检查自己是否记住流程；读过讲解的同题重做用于复习。"
+        }
+      ]
+    },
+    {
+      "id": "RIEM_BASE",
+      "title": "把等距求和还原成定积分",
+      "level": 2,
+      "blocks": [
+        {
+          "kind": "paragraph",
+          "text": "把区间 $[a,b]$ 平均分成 $n$ 小段，每段宽度为 $\\Delta x=(b-a)/n$，第 $k$ 段的右端为 $x_k=a+k\\Delta x$。每段用一个函数值乘宽度，再相加，就是一个积分和。$k$ 数的是第几段，$n$ 是总段数。"
+        },
+        {
+          "kind": "equation",
+          "latex": "\\sum_{k=1}^{n}f(x_k)\\Delta x=\\frac{b-a}{n}\\sum_{k=1}^{n}f\\!\\left(a+\\frac{k(b-a)}n\\right).",
+          "editable": true
+        },
+        {
+          "kind": "paragraph",
+          "text": "若 $f$ 在闭区间 $[a,b]$ 连续，分得越细，上面这个和便越接近定积分。右端、左端或每小段内其他取样点都可以，条件是宽度和取点仍对应同一分割。"
+        },
+        {
+          "kind": "equation",
+          "latex": "\\lim_{n\\to\\infty}\\frac{b-a}{n}\\sum_{k=1}^{n}f\\!\\left(a+\\frac{k(b-a)}n\\right)=\\int_a^b f(x)\\,dx.",
+          "editable": true
+        },
+        {
+          "kind": "paragraph",
+          "text": "本节取 $a=0,b=1$，所以宽度是 $1/n$，右端取样点是 $k/n$，从 $1/n$ 一直排到1。读题时先留一个 $1/n$ 作宽度，其余所有 $k,n$ 都尽量组成 $k/n$；再把这个比值暂记为 $x$，读出函数。"
+        },
+        {
+          "kind": "equation",
+          "latex": "\\frac1{n^2}\\sum_{k=1}^{n}k\\,h\\!\\left(\\frac kn\\right)=\\frac1n\\sum_{k=1}^{n}\\frac kn\\,h\\!\\left(\\frac kn\\right)\\longrightarrow\\int_0^1xh(x)\\,dx.",
+          "editable": true
+        },
+        {
+          "kind": "note",
+          "text": "检查　这里的 $1/n^2$ 中，一个 $1/n$ 与 $k$ 合成横坐标，另一个才是宽度。不要把两个都当宽度，也不要漏掉 $x$。",
+          "styleRole": "旁注"
+        },
+        {
+          "kind": "paragraph",
+          "text": "连续性是这里采用的充分条件。若函数在端点没有定义或无界，先处理端点，再判断能否使用上式；仅有某个反常积分收敛，不能据此直接套这个闭区间连续公式。"
+        },
+        {
+          "kind": "note",
+          "text": "短补救　若不会从求和式读函数，先把一个求和项写成“宽度×其余部分”，逐项核首项、末项和项数；若剩余部分还单独含 $n$，就尚未还原成功。完成后回到当前题的第一行等式。",
+          "styleRole": "旁注"
+        }
+      ]
+    },
+    {
+      "id": "RIEM_SIN",
+      "title": "2016年第10题：权重与宽度各占一个因子",
+      "level": 2,
+      "blocks": [
+        {
+          "kind": "question",
+          "parentId": "M2-2016-Q10",
+          "rangeIds": [
+            "M2-2016-Q10-WHOLE"
+          ],
+          "stem": "极限 $\\displaystyle\\lim_{n\\to\\infty}\\frac1{n^2}\\left(\\sin\\frac1n+2\\sin\\frac2n+\\cdots+n\\sin\\frac nn\\right)=$________。",
+          "options": [],
+          "score": 4,
+          "sources": [
+            {
+              "sourceId": "src13",
+              "kind": "answer",
+              "relativePath": "资料/答案解析/数学二解析2016.pdf",
+              "physicalPage": 3,
+              "printedPage": null,
+              "sha256": "8b3ef1bb98131eae2841b6aebb7282a069a8f8113deb954f9eb2f1d39ee7b98e",
+              "pageVerification": "历史定位，待本轮逐页核对"
+            },
+            {
+              "sourceId": "src0",
+              "kind": "paper",
+              "relativePath": "资料/真题原卷/2016年考研数学（二）真题.pdf",
+              "physicalPage": 2,
+              "printedPage": 2,
+              "sha256": "37c1683df5f7df67fa4396468a363dbb79cd1a1bd6c400b3c676acb3685b522c",
+              "pageVerification": "主控原页已核"
+            }
+          ],
+          "originalParts": []
+        },
+        {
+          "kind": "note",
+          "text": "考点：积分和、分部积分。难点：看见 $1/n^2$ 时保留一个宽度，并把另一个与 $k$ 配成 $k/n$。",
+          "styleRole": "旁注"
+        },
+        {
+          "kind": "paragraph",
+          "text": "所求是整个加权和的极限，不是单独一项的极限。先按上一节的宽度改写："
+        },
+        {
+          "kind": "equation",
+          "latex": "S_n=\\frac1{n^2}\\sum_{k=1}^{n}k\\sin\\frac kn=\\frac1n\\sum_{k=1}^{n}\\left(\\frac kn\\sin\\frac kn\\right).",
+          "editable": true
+        },
+        {
+          "kind": "figure",
+          "path": "work/agents/figures-typeset/fullbook-integrals/figures/2016Q10-riemann.png",
+          "sha256": "fdc63a714fca2568e55bf36447a370b786564f1a446e565237a97049506ac647",
+          "sourcePath": "work/agents/figures-typeset/fullbook-integrals/figures/2016Q10-riemann.svg",
+          "sourceSha256": "05c5a073fc763b2a1c7d4a51e5b65101ba66476e1fa56daf826a7384090a0c26",
+          "metadataPath": "work/agents/figures-typeset/fullbook-integrals/figures/2016Q10-riemann-metadata.json",
+          "metadataSha256": "6d3a0d29a117264152292f78619e4e047878ffd5fa73a0f9a83935058a96e763",
+          "role": "解析示意",
+          "widthCm": 16.6,
+          "caption": "解析示意：每个矩形的宽度为 $\\frac1n$，高度为 $\\frac{k}{n}\\sin\\frac{k}{n}$。图中只画若干小段，原题仍令 $n\\to\\infty$。",
+          "alt": "曲线h(t)=t sin t在[0,1]的右端点矩形：等分宽1/n，右端点k/n决定矩形高度，所有高度乘宽后相加趋于定积分。",
+          "purpose": "让学习者区分矩形宽度1/n与取样点k/n，识别和式中另一个1/n应与k合成高度，避免把k/n²整个当宽度。"
+        },
+        {
+          "kind": "paragraph",
+          "text": "取 $f(x)=x\\sin x$。它在 $[0,1]$ 连续，且 $k/n$ 正好是这一区间等分后的右端点。因此："
+        },
+        {
+          "kind": "equation",
+          "latex": "\\lim_{n\\to\\infty}S_n=\\int_0^1x\\sin x\\,dx.",
+          "editable": true
+        },
+        {
+          "kind": "paragraph",
+          "text": "极限已经交给定积分。现在要消去乘积中的 $x$，用分部积分：让 $x$ 求导变成1，让 $\\sin x$ 积分成 $-\\cos x$。"
+        },
+        {
+          "kind": "equation",
+          "latex": "u=x,\\quad dv=\\sin x\\,dx,\\quad du=dx,\\quad v=-\\cos x.",
+          "editable": true
+        },
+        {
+          "kind": "equation",
+          "latex": "\\int_0^1x\\sin x\\,dx=[-x\\cos x]_0^1+\\int_0^1\\cos x\\,dx=-\\cos1+[\\sin x]_0^1=\\boxed{\\sin1-\\cos1}.",
+          "editable": true
+        },
+        {
+          "kind": "paragraph",
+          "text": "回查：原函数 $F(x)=\\sin x-x\\cos x$ 的导数是 $\\cos x-(\\cos x-x\\sin x)=x\\sin x$；$F(0)=0$。在 $0<x\\le1$ 上被积函数为正，所以最终值应为正。"
+        },
+        {
+          "kind": "note",
+          "text": "易错与返回　不能对全部项用 $\\sin(k/n)\\sim k/n$：当 $k=n$ 时自变量是1，并没有趋0。若这样替换过，回到第一行，把 $k/n$ 作为遍历整个区间的取样点，再写积分和。若分部后符号错，回到 $v=-\\cos x$，先写 $uv-\\int v\\,du$ 再化简。",
+          "styleRole": "旁注"
+        },
+        {
+          "kind": "note",
+          "text": "考场表达　保留标准和、函数在 $[0,1]$ 连续、对应积分、分部边界项及答案。可压缩分部记号和验导，不省掉宽度或把积分只写成未计算的结果。",
+          "styleRole": "旁注"
+        }
+      ]
+    },
+    {
+      "id": "RIEM_LOG1P",
+      "title": "2017年第17题：积分后再用分部消去对数",
+      "level": 2,
+      "blocks": [
+        {
+          "kind": "question",
+          "parentId": "M2-2017-Q17",
+          "rangeIds": [
+            "M2-2017-Q17-WHOLE"
+          ],
+          "stem": "求 \\(\\lim\\limits_{n\\to\\infty}\\sum\\limits_{k=1}^n\\frac{k}{n^2}\\ln\\left(1+\\frac kn\\right)\\)。",
+          "options": [],
+          "score": 10,
+          "sources": [
+            {
+              "sourceId": "src14",
+              "kind": "answer",
+              "relativePath": "资料/答案解析/数学二解析2017.pdf",
+              "physicalPage": 4,
+              "printedPage": null,
+              "sha256": "1d3139cd551956372dec524156132f099a54f23eb05812d07feec9679000bb16",
+              "pageVerification": "历史定位，待本轮逐页核对"
+            },
+            {
+              "sourceId": "src1",
+              "kind": "paper",
+              "relativePath": "资料/真题原卷/2017年考研数学（二）真题.pdf",
+              "physicalPage": 3,
+              "printedPage": 3,
+              "sha256": "a9628443881a31ebeafa9b2e6599adb1e2cfff72c8fe01adc9547ff53663f839",
+              "pageVerification": "主控原页已核"
+            }
+          ],
+          "originalParts": []
+        },
+        {
+          "kind": "note",
+          "text": "考点：积分和、分部积分与多项式恒等变形。难点：先确定积分核，再把对数的导数变成简单分式。",
+          "styleRole": "旁注"
+        },
+        {
+          "kind": "paragraph",
+          "text": "目标仍是求完整和式的极限。与上一题相同，第一笔先拆出宽度："
+        },
+        {
+          "kind": "equation",
+          "latex": "T_n=\\sum_{k=1}^{n}\\frac{k}{n^2}\\ln\\!\\left(1+\\frac kn\\right)=\\frac1n\\sum_{k=1}^{n}\\frac kn\\ln\\!\\left(1+\\frac kn\\right).",
+          "editable": true
+        },
+        {
+          "kind": "paragraph",
+          "text": "取 $f(x)=x\\ln(1+x)$。当 $0\\le x\\le1$ 时，$1+x\\ge1>0$，对数有定义，$f$ 在整个闭区间连续。因此："
+        },
+        {
+          "kind": "equation",
+          "latex": "\\lim_{n\\to\\infty}T_n=I=\\int_0^1x\\ln(1+x)\\,dx.",
+          "editable": true
+        },
+        {
+          "kind": "paragraph",
+          "text": "让对数求导，$x$ 积分："
+        },
+        {
+          "kind": "equation",
+          "latex": "u=\\ln(1+x),\\quad du=\\frac{dx}{1+x},\\quad dv=x\\,dx,\\quad v=\\frac{x^2}{2}.",
+          "editable": true
+        },
+        {
+          "kind": "equation",
+          "latex": "I=\\left[\\frac{x^2}{2}\\ln(1+x)\\right]_0^1-\\frac12\\int_0^1\\frac{x^2}{1+x}\\,dx=\\frac12\\ln2-\\frac12J.",
+          "editable": true
+        },
+        {
+          "kind": "paragraph",
+          "text": "余下只须算 $J$。用 $(x+1)(x-1)+1=x^2$ 拆分；分母在积分区间内不为0："
+        },
+        {
+          "kind": "equation",
+          "latex": "\\frac{x^2}{1+x}=x-1+\\frac1{1+x},\\qquad J=\\left[\\frac{x^2}{2}-x+\\ln(1+x)\\right]_0^1=\\ln2-\\frac12.",
+          "editable": true
+        },
+        {
+          "kind": "equation",
+          "latex": "I=\\frac12\\ln2-\\frac12\\left(\\ln2-\\frac12\\right)=\\boxed{\\frac14}.",
+          "editable": true
+        },
+        {
+          "kind": "paragraph",
+          "text": "回查：拆分后乘回 $1+x$ 应得 $x^2$。由完整计算得到原函数："
+        },
+        {
+          "kind": "equation",
+          "latex": "F(x)=\\frac{x^2-1}{2}\\ln(1+x)-\\frac{x^2}{4}+\\frac x2,\\qquad F^{\\prime}(x)=x\\ln(1+x)+\\frac{x-1}{2}-\\frac x2+\\frac12=x\\ln(1+x).",
+          "editable": true
+        },
+        {
+          "kind": "paragraph",
+          "text": "再代端点，$F(1)=1/4,F(0)=0$，与答案相同。"
+        },
+        {
+          "kind": "note",
+          "text": "短补救　若积分核写成 $\\ln(1+x)$，返回第一行查遗漏的 $k/n$；若 $J$ 拆错，先把 $x-1+1/(1+x)$ 通分，确认分子为 $x^2$ 后回到 $J$ 的代端点；若两项对数未消掉，返回 $I=\\frac12\\ln2-\\frac12J$，保留括号再展开。",
+          "styleRole": "旁注"
+        },
+        {
+          "kind": "note",
+          "text": "考场表达　保留标准积分和及连续性、$I$ 的分部等式、分式拆分、$J$ 的值和最后相消。常规验导可省，主线与上面的完整解相同。",
+          "styleRole": "旁注"
+        }
+      ]
+    }
+  ],
+  "authorMetadata": {
+    "stage": "隔离作者初稿，待独立数学教学审查及主控裁定",
+    "sourceSnapshots": {
+      "M2-2016-Q10": {
+        "id": "M2-2016-Q10",
+        "legacyKey": "2016:10",
+        "year": 2016,
+        "exam": "全国硕士研究生招生考试",
+        "subject": "数学（二）",
+        "paperIdentity": "用户提供本地题卷，不冒称官方全文逐字认证",
+        "questionNumber": 10,
+        "kind": "fill",
+        "score": 4,
+        "scoreEvidence": {
+          "kind": "pdf-section-heading",
+          "sourceId": "src0",
+          "page": 2,
+          "range": [
+            9,
+            14
+          ],
+          "each": 4,
+          "sectionScore": 24,
+          "exactText": "填空题，9—14题，每题4分，共24分"
+        },
+        "fullStem": "题干原文 极限 $\\displaystyle\\lim_{n\\to\\infty}\\frac1{n^2}\\left(\\sin\\frac1n+2\\sin\\frac2n+\\cdots+n\\sin\\frac nn\\right)=$________。",
+        "fullStemStatus": "原转录逐字保留；待本轮完整原页核验后形成核准题面",
+        "originalTranscriptions": [
+          {
+            "id": "t16-10",
+            "stem": "题干原文 极限 $\\displaystyle\\lim_{n\\to\\infty}\\frac1{n^2}\\left(\\sin\\frac1n+2\\sin\\frac2n+\\cdots+n\\sin\\frac nn\\right)=$________。",
+            "knowledge": "6 · 考查知识点 积分和；分部",
+            "sourceLinks": [
+              {
+                "id": "src0",
+                "page": 2
+              },
+              {
+                "id": "src13",
+                "page": 3
+              }
+            ]
+          }
+        ],
+        "sourceRecordAliases": [
+          "t16-10"
+        ],
+        "sources": [
+          {
+            "sourceId": "src13",
+            "kind": "answer",
+            "relativePath": "资料/答案解析/数学二解析2016.pdf",
+            "physicalPage": 3,
+            "printedPage": null,
+            "sha256": "8b3ef1bb98131eae2841b6aebb7282a069a8f8113deb954f9eb2f1d39ee7b98e",
+            "pageVerification": "历史定位，待本轮逐页核对"
+          },
+          {
+            "sourceId": "src0",
+            "kind": "paper",
+            "relativePath": "资料/真题原卷/2016年考研数学（二）真题.pdf",
+            "physicalPage": 2,
+            "printedPage": 2,
+            "sha256": "37c1683df5f7df67fa4396468a363dbb79cd1a1bd6c400b3c676acb3685b522c",
+            "pageVerification": "主控原页已核"
+          }
+        ],
+        "ranges": [
+          "M2-2016-Q10-WHOLE"
+        ],
+        "graphics": {
+          "status": "主控已核无独立原题图",
+          "items": []
+        },
+        "historicalAnalysis": {
+          "key": "2016:10",
+          "completeTarget": "计算n→∞时n^−2乘以Σ(k=1到n)k sin(k/n)的极限。",
+          "syllabusDomains": [
+            "G1",
+            "G3"
+          ],
+          "requiredAbilities": [
+            "识别离散和的步长与取样点",
+            "计算对应连续极限"
+          ],
+          "dependencyChain": [
+            "求和式归一为定积分和→对应定积分的计算"
+          ],
+          "conditionTraps": [
+            "求和上限为n",
+            "每项同时含k和sin(k/n)"
+          ],
+          "reviewNotes": "",
+          "stemReadInFull": true,
+          "originalPdfReopened": false,
+          "agentDomainProposal": [
+            "G1",
+            "G3"
+          ],
+          "rootFullTranscriptionRead": true,
+          "rootTaskAndScopeReviewed": true,
+          "analysisStatus": "完整原题任务分析；非教学或原题全解验收"
+        },
+        "materialDifferences": [],
+        "wholeClassification": {
+          "decision": null,
+          "singleMethodAlternative": "待固定粒度并独立求解后审查"
+        },
+        "reviewStatus": {
+          "source": "主控原卷核读完成；材料差异仍按范围保留",
+          "mathematics": "待完整重算",
+          "classification": "候选待裁定",
+          "teaching": "待审",
+          "release": "未发布"
+        },
+        "verifiedStem": "极限 $\\displaystyle\\lim_{n\\to\\infty}\\frac1{n^2}\\left(\\sin\\frac1n+2\\sin\\frac2n+\\cdots+n\\sin\\frac nn\\right)=$________。",
+        "verifiedStemStatus": "主控已实看原卷全部题面核对；历史转录完整保留，作者旁注已与原题分开",
+        "paperReview": {
+          "actor": "/root",
+          "date": "2026-11-01",
+          "physicalPages": [
+            2
+          ],
+          "printedPages": [
+            2
+          ],
+          "images": [
+            "work/agents/2023/source-audit-2016-2018/2016-paper-2.png"
+          ],
+          "sourceHash": "37c1683df5f7df67fa4396468a363dbb79cd1a1bd6c400b3c676acb3685b522c",
+          "scope": "完整原题、选项、原问和图示；非数学分类教学验收",
+          "notes": []
+        }
+      },
+      "M2-2017-Q17": {
+        "id": "M2-2017-Q17",
+        "legacyKey": "2017:17",
+        "year": 2017,
+        "exam": "全国硕士研究生招生考试",
+        "subject": "数学（二）",
+        "paperIdentity": "用户提供本地题卷，不冒称官方全文逐字认证",
+        "questionNumber": 17,
+        "kind": "solution",
+        "score": 10,
+        "scoreEvidence": {
+          "kind": "previously-verified-complete-stem",
+          "recordId": "new-t17-17",
+          "sourceId": "src1",
+          "page": 3,
+          "exactText": "本题满分10分"
+        },
+        "fullStem": "题干原文 （17）（本题满分10分）求 \\(\\lim\\limits_{n\\to\\infty}\\sum\\limits_{k=1}^n\\frac{k}{n^2}\\ln\\left(1+\\frac kn\\right)\\)。",
+        "fullStemStatus": "原转录逐字保留；待本轮完整原页核验后形成核准题面",
+        "originalTranscriptions": [
+          {
+            "id": "new-t17-17",
+            "stem": "题干原文 （17）（本题满分10分）求 \\(\\lim\\limits_{n\\to\\infty}\\sum\\limits_{k=1}^n\\frac{k}{n^2}\\ln\\left(1+\\frac kn\\right)\\)。",
+            "knowledge": "6 · 考查知识点 定积分定义；等分右端点积分和；连续函数可积；分部积分；多项式除法。",
+            "sourceLinks": [
+              {
+                "id": "src1",
+                "page": 3
+              },
+              {
+                "id": "src14",
+                "page": 4
+              }
+            ]
+          }
+        ],
+        "sourceRecordAliases": [
+          "new-t17-17"
+        ],
+        "sources": [
+          {
+            "sourceId": "src14",
+            "kind": "answer",
+            "relativePath": "资料/答案解析/数学二解析2017.pdf",
+            "physicalPage": 4,
+            "printedPage": null,
+            "sha256": "1d3139cd551956372dec524156132f099a54f23eb05812d07feec9679000bb16",
+            "pageVerification": "历史定位，待本轮逐页核对"
+          },
+          {
+            "sourceId": "src1",
+            "kind": "paper",
+            "relativePath": "资料/真题原卷/2017年考研数学（二）真题.pdf",
+            "physicalPage": 3,
+            "printedPage": 3,
+            "sha256": "a9628443881a31ebeafa9b2e6599adb1e2cfff72c8fe01adc9547ff53663f839",
+            "pageVerification": "主控原页已核"
+          }
+        ],
+        "ranges": [
+          "M2-2017-Q17-WHOLE"
+        ],
+        "graphics": {
+          "status": "主控已核无独立原题图",
+          "items": []
+        },
+        "historicalAnalysis": {
+          "key": "2017:17",
+          "completeTarget": "计算n→∞时Σ(k=1到n)[k/n²]ln(1+k/n)的极限。",
+          "syllabusDomains": [
+            "G1",
+            "G3"
+          ],
+          "requiredAbilities": [
+            "识别积分和",
+            "计算得到的定积分"
+          ],
+          "dependencyChain": [
+            "离散和转为定积分→定积分计算"
+          ],
+          "conditionTraps": [
+            "求和取样点为k/n",
+            "每项权重为k/n²"
+          ],
+          "reviewNotes": "",
+          "stemReadInFull": true,
+          "originalPdfReopened": false,
+          "agentDomainProposal": [
+            "G1",
+            "G3"
+          ],
+          "rootFullTranscriptionRead": true,
+          "rootTaskAndScopeReviewed": true,
+          "analysisStatus": "完整原题任务分析；非教学或原题全解验收"
+        },
+        "materialDifferences": [],
+        "wholeClassification": {
+          "decision": null,
+          "singleMethodAlternative": "待固定粒度并独立求解后审查"
+        },
+        "reviewStatus": {
+          "source": "主控原卷核读完成；材料差异仍按范围保留",
+          "mathematics": "待完整重算",
+          "classification": "候选待裁定",
+          "teaching": "待审",
+          "release": "未发布"
+        },
+        "verifiedStem": "求 \\(\\lim\\limits_{n\\to\\infty}\\sum\\limits_{k=1}^n\\frac{k}{n^2}\\ln\\left(1+\\frac kn\\right)\\)。",
+        "verifiedStemStatus": "主控已实看原卷全部题面核对；历史转录完整保留，作者旁注已与原题分开",
+        "paperReview": {
+          "actor": "/root",
+          "date": "2026-11-01",
+          "physicalPages": [
+            3
+          ],
+          "printedPages": [
+            3
+          ],
+          "images": [
+            "work/agents/2023/source-audit-2016-2018/2017-paper-3.png"
+          ],
+          "sourceHash": "a9628443881a31ebeafa9b2e6599adb1e2cfff72c8fe01adc9547ff53663f839",
+          "scope": "完整原题、选项、原问和图示；非数学分类教学验收",
+          "notes": []
+        }
+      }
+    },
+    "sourceInput": "work/sums-highderivatives-20261103/sources.json",
+    "sourceInputSha256": "da30550c5d824c985570965e50c8c9ce7507061ab2850f64ab617dc56e2ad412",
+    "sourceVerification": "来源字段逐字继承输入；作者未打开PDF及页图，未读取参考解；主控原页状态保留为其本人证据，不表示本作者已实看。",
+    "exportPolicy": "只导出sections",
+    "navigation": "保留逻辑ID，跳转后置",
+    "figures": "复用既有2016Q10-riemann.png及SVG源，不改资产；插在RIEM_SIN标准和后、取连续函数前；用途为对照矩形宽度与高度。",
+    "exposure": "仅三指定题拟新增带做；不改变真实学习接触记录，不展示其他预留题。",
+    "normalization": "question.stem仅移除“题干原文 ”历史标签；authorMetadata原始快照不改。",
+    "independentReview": "本作者不独审自己；本稿不授G2/G3/G4通过。",
+    "figureReuse": {
+      "path": "work/agents/figures-typeset/fullbook-integrals/figures/2016Q10-riemann.png",
+      "sha256": "fdc63a714fca2568e55bf36447a370b786564f1a446e565237a97049506ac647",
+      "sourcePath": "work/agents/figures-typeset/fullbook-integrals/figures/2016Q10-riemann.svg",
+      "sourceSha256": "05c5a073fc763b2a1c7d4a51e5b65101ba66476e1fa56daf826a7384090a0c26",
+      "metadataPath": "work/agents/figures-typeset/fullbook-integrals/figures/2016Q10-riemann-metadata.json",
+      "metadataSha256": "6d3a0d29a117264152292f78619e4e047878ffd5fa73a0f9a83935058a96e763",
+      "widthCm": 16.6,
+      "verification": "PNG/SVG实际SHA与原metadata一致；主控已实看图。本作者只核资产身份、数学标注文本与插入位置，未授DOCX插入尺寸/WPS验收。",
+      "changeScope": "仅增加一figure块及作者证据，无题面/公式/数学主线变化。",
+      "freeze": "本次变更后冻结等独审。"
+    }
+  }
+}

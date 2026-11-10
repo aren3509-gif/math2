@@ -1,0 +1,51 @@
+{
+  "actor": "/root",
+  "kind": "分域独审闭环汇总",
+  "requiredFindings": [],
+  "inputSHA256": {
+    "work/quadratic-main/U67.json": "17b914ccf1548b6294d78233b4800beef92aa35a7c71919a0e9e6d0e99a697e7",
+    "work/quadratic-main/U69.json": "0a16349ef4d9abb7966ce401ebfaebeeca95d5326cae63609d69e95f34a692bb",
+    "work/quadratic-main/U70.json": "78e2b4f3bc910d185dbc20801ca5375c0f65d03a4fabafb1f0f1e898e524946d",
+    "work/quadratic-main/U68.json": "07056c48b931e1a682a02fbb0577f87b1b10804f1da2e1ec41745ba847e84c89",
+    "work/quadratic-main/U71.json": "0d561b7202dd3cd3357b976655228d934440f2d4d966ca98e4a9873cea377b54",
+    "work/quadratic-main/U72.json": "2ff392256adaa35ea9fe9bc915ec76324e863030d5390ad3df7e32df8e5b92f7",
+    "work/quadratic-main/U73.json": "15c67022a4344dff86933201eb38f9ef5d1804d437d265beabcf230970c0fdfe"
+  },
+  "children": [
+    {
+      "review": "work/agents/eigen-basic-review/quadratic-body-review.json",
+      "closure": "work/agents/eigen-basic-review/quadratic-closure.json",
+      "actualModel": "gpt-6.1-sol",
+      "reasoningEffort": "high",
+      "parents": [
+        "M2-2016-Q08",
+        "M2-2018-Q22",
+        "M2-2019-Q08",
+        "M2-2023-Q09"
+      ],
+      "scope": "U67/U69/U70完整，四父题五原问及共同基础",
+      "reviewSHA256": "718865d2078539e0b4a830e669a82c7bd1277f8622647ff5ebf0e76ca7ca164c",
+      "closureSHA256": "15c17d63715e1980d7bdde441f5f5beee73abf9965e1b445aae25a1993c198de"
+    },
+    {
+      "review": "work/agents/remaining-math/quadratic-body-review.json",
+      "closure": "work/agents/remaining-math/quadratic-closure.json",
+      "actualModel": "gpt-6-astra",
+      "reasoningEffort": "high",
+      "parents": [
+        "M2-2017-Q23",
+        "M2-2020-Q22",
+        "M2-2024-Q22",
+        "M2-2025-Q22"
+      ],
+      "scope": "U68/U71/U72/U73完整，四父题七原问及必要共享前置",
+      "reviewSHA256": "09e2fc7349551d335e759756bb5492b94eb05d7d1e98a6fde4d1c5cd1774b3a7",
+      "closureSHA256": "26bb52e231541a3178a740debbe8c3bce9d43be5caa413ef41e22de0ba16501c"
+    }
+  ],
+  "editorial": {
+    "path": "work/agents/body-concision/quadratic-review/final-binding.json",
+    "sha256": "be86d269735f3f2596fc287db89e0c2ea26810fd8c9fbb9081ffb214dbeb1924"
+  },
+  "scopeLimit": "每位仅授明确分配题，不声称彼此重复全审。"
+}

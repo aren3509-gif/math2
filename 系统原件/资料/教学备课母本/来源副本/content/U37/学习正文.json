@@ -1,0 +1,290 @@
+{
+  "schemaVersion": "main-learning-body-v1",
+  "unitId": "U37",
+  "workedParentIds": [
+    "M2-2024-Q07"
+  ],
+  "sections": [
+    {
+      "id": "U37_START",
+      "title": "反常判敛命题：证明与反例各有任务",
+      "level": 2,
+      "blocks": [
+        {
+          "kind": "paragraph",
+          "text": "先会逐端反常积分定义与非负积分比较。要证明一个“只要……就……”命题，必须照顾全部满足条件的函数；要否定它，只需一个满足前提却破坏结论的函数。以下反例仅作理论论证，不是新增练习题。"
+        }
+      ]
+    },
+    {
+      "id": "TAIL_COMPARE",
+      "title": "先补幂尾积分和比较判别",
+      "level": 2,
+      "blocks": [
+        {
+          "kind": "equation",
+          "latex": "\\int_A^{+\\infty}\\frac{dx}{x^p}=\\frac{A^{1-p}}{p-1}<+\\infty,\\qquad A>0,\\quad p>1.",
+          "editable": true
+        },
+        {
+          "kind": "paragraph",
+          "text": "这是在 $[A,B]$ 用幂函数原函数，再令 $B\\to+\\infty$ 得到的。若连续非负函数满足 $0\\le f(x)\\le C/x^p$（$x\\ge A$），它的截断积分随上限增加且有这个有限上界，故存在有限极限。有限区间上的连续积分不影响尾端收敛。"
+        },
+        {
+          "kind": "note",
+          "text": "比较上界要从某个固定A以后对所有x成立。只沿一个趋无穷的数列成立，不足以控制整段积分。",
+          "styleRole": "旁注"
+        }
+      ]
+    },
+    {
+      "id": "CONVERGENCE_LOGIC",
+      "title": "逐条核前提、结论和量词",
+      "level": 2,
+      "blocks": [
+        {
+          "kind": "question",
+          "parentId": "M2-2024-Q07",
+          "rangeIds": [
+            "M2-2024-Q07-WHOLE"
+          ],
+          "stem": "设非负函数 $f(x)$ 在 $[0,+\\infty)$ 上连续，给出以下三个命题： ①若 $\\displaystyle\\int_0^{+\\infty}f^2(x)\\,dx$ 收敛，则 $\\displaystyle\\int_0^{+\\infty}f(x)\\,dx$ 收敛。 ②若存在 $p>1$，使得 $\\displaystyle\\lim_{x\\to+\\infty}x^pf(x)$ 存在，则 $\\displaystyle\\int_0^{+\\infty}f(x)\\,dx$ 收敛。 ③若 $\\displaystyle\\int_0^{+\\infty}f(x)\\,dx$ 收敛，则存在 $p>1$，使得 $\\displaystyle\\lim_{x\\to+\\infty}x^pf(x)$ 存在。 其中真命题的个数为（ ）。",
+          "options": [
+            {
+              "label": "A",
+              "latex": "0"
+            },
+            {
+              "label": "B",
+              "latex": "1"
+            },
+            {
+              "label": "C",
+              "latex": "2"
+            },
+            {
+              "label": "D",
+              "latex": "3"
+            }
+          ],
+          "score": 5,
+          "sources": [
+            {
+              "sourceId": "src8",
+              "kind": "paper",
+              "relativePath": "资料/真题原卷/2024年考研数学（二）真题.pdf",
+              "physicalPage": 2,
+              "printedPage": 1,
+              "sha256": "b359bba35eab0ba30433a0da2b3dbb85aa2b05ccaed9ade4a3b08b1933df2279",
+              "pageVerification": "主控已核"
+            },
+            {
+              "sourceId": "src8",
+              "kind": "paper",
+              "relativePath": "资料/真题原卷/2024年考研数学（二）真题.pdf",
+              "physicalPage": 3,
+              "printedPage": 2,
+              "sha256": "b359bba35eab0ba30433a0da2b3dbb85aa2b05ccaed9ade4a3b08b1933df2279",
+              "pageVerification": "主控已核"
+            },
+            {
+              "sourceId": "src21",
+              "kind": "answer",
+              "relativePath": "资料/答案解析/数学二解析2024.pdf",
+              "physicalPage": 2,
+              "printedPage": null,
+              "sha256": "97d7afcdb0a05562d5cba7612fa21e84b6c48fa1dab942c9dc06d5a81f7bd067",
+              "pageVerification": "本轮已实看此物理页对应完整题面/题解段；原历史定位保留为来源身份，不再表示当前未读。"
+            },
+            {
+              "sourceId": "src21",
+              "kind": "answer",
+              "relativePath": "资料/答案解析/数学二解析2024.pdf",
+              "physicalPage": 3,
+              "printedPage": null,
+              "sha256": "97d7afcdb0a05562d5cba7612fa21e84b6c48fa1dab942c9dc06d5a81f7bd067",
+              "pageVerification": "本轮已实看此物理页对应完整题面/题解段；原历史定位保留为来源身份，不再表示当前未读。"
+            }
+          ],
+          "originalParts": []
+        },
+        {
+          "kind": "note",
+          "text": "考点：比较判别、反例与量词。难点：第③要求同一个p控制整个尾部，不能只检查几个幂指数。这里“极限存在”按有限实数极限理解，不把趋正无穷叫作收敛极限。",
+          "styleRole": "旁注"
+        },
+        {
+          "kind": "paragraph",
+          "text": "①是假。取理论反例 $f(x)=1/(1+x)$，在 $[0,+\\infty)$ 连续非负。分别算："
+        },
+        {
+          "kind": "equation",
+          "latex": "\\int_0^B f(x)^2dx=1-\\frac1{1+B}\\to1,\\qquad\\int_0^B f(x)dx=\\ln(1+B)\\to+\\infty.",
+          "editable": true
+        },
+        {
+          "kind": "paragraph",
+          "text": "平方可积而本身不可积，所以①的前提成立、结论失败。"
+        },
+        {
+          "kind": "paragraph",
+          "text": "②是真。设某个 $p>1$ 使 $x^pf(x)\\to L$，且 $L$ 为有限实数。非负性给 $L\\ge0$；由极限定义，可选足够大的 $A$ 使 $x^pf(x)\\le L+1$ 对所有 $x\\ge A$ 成立。"
+        },
+        {
+          "kind": "equation",
+          "latex": "0\\le f(x)\\le\\frac{L+1}{x^p},\\qquad x\\ge A.",
+          "editable": true
+        },
+        {
+          "kind": "paragraph",
+          "text": "幂尾积分收敛，比较判别给尾段收敛；初段连续也可积，故②成立。即使L为0，证明也一样有效。"
+        },
+        {
+          "kind": "paragraph",
+          "text": "③是假。取理论反例 $f(x)=1/[(x+e)\\ln^2(x+e)]$。这里 $x+e\\ge e$，对数至少为1，所以函数连续非负且："
+        },
+        {
+          "kind": "equation",
+          "latex": "\\int_0^B f(x)dx=\\left[-\\frac1{\\ln(x+e)}\\right]_0^B=1-\\frac1{\\ln(B+e)}\\to1.",
+          "editable": true
+        },
+        {
+          "kind": "paragraph",
+          "text": "现在必须证明每一个 $p>1$ 都不能给出有限极限。固定任意 $p>1$，令 $q=(p-1)/4>0$。对 $u\\ge1$，由 $1/t\\le t^{q-1}$（$t\\ge1$）积分得："
+        },
+        {
+          "kind": "equation",
+          "latex": "\\ln u\\le\\frac{u^q-1}{q}\\le\\frac{u^q}{q}.",
+          "editable": true
+        },
+        {
+          "kind": "equation",
+          "latex": "x^pf(x)\\ge\\frac{q^2x^p}{(x+e)^{1+2q}}\\ge\\frac{q^2}{2^{1+2q}}x^{(p-1)/2}\\to+\\infty,\\qquad x\\ge e.",
+          "editable": true
+        },
+        {
+          "kind": "paragraph",
+          "text": "末式用 $x+e\\le2x$，以及 $p-1-2q=(p-1)/2>0$。所以不论选哪个 $p>1$，乘积都趋正无穷，没有题目要求的有限极限。③被完整否定，而不是只试了一个p。"
+        },
+        {
+          "kind": "equation",
+          "latex": "\\boxed{\\text{只有②为真，真命题1个，选B。}}",
+          "editable": true
+        },
+        {
+          "kind": "table",
+          "headers": [
+            "选项",
+            "核对"
+          ],
+          "rows": [
+            [
+              "A",
+              "0个：漏掉已证明的②"
+            ],
+            [
+              "B",
+              "1个：恰为②"
+            ],
+            [
+              "C",
+              "2个：把①或③误当真"
+            ],
+            [
+              "D",
+              "3个：忽略两个反例"
+            ]
+          ]
+        },
+        {
+          "kind": "note",
+          "text": "若反例不满足连续非负，就不能用来否定原命题；若第③只证明某个p不行，回“固定任意 $p>1$”这一步；若把正无穷也当作有限存在，回题目所用极限标准。",
+          "styleRole": "旁注"
+        },
+        {
+          "kind": "note",
+          "text": "考场保留①满足前提的反例及两积分、②有限极限给全尾段幂上界、③对任意$p>1$的同一反例证明、真命题数与选项；幂比较的中间常规整理可压缩，不删任意$p$的量词。",
+          "styleRole": "旁注"
+        }
+      ]
+    }
+  ],
+  "authorMetadata": {
+    "stage": "隔离审稿",
+    "sourceSnapshots": {
+      "M2-2024-Q07": {
+        "parentId": "M2-2024-Q07",
+        "fullOriginal": "设非负函数 $f(x)$ 在 $[0,+\\infty)$ 上连续，给出以下三个命题： ①若 $\\displaystyle\\int_0^{+\\infty}f^2(x)\\,dx$ 收敛，则 $\\displaystyle\\int_0^{+\\infty}f(x)\\,dx$ 收敛。 ②若存在 $p>1$，使得 $\\displaystyle\\lim_{x\\to+\\infty}x^pf(x)$ 存在，则 $\\displaystyle\\int_0^{+\\infty}f(x)\\,dx$ 收敛。 ③若 $\\displaystyle\\int_0^{+\\infty}f(x)\\,dx$ 收敛，则存在 $p>1$，使得 $\\displaystyle\\lim_{x\\to+\\infty}x^pf(x)$ 存在。 其中真命题的个数为（ ）。 0 1 2 3",
+        "options": [
+          {
+            "label": "A",
+            "latex": "0"
+          },
+          {
+            "label": "B",
+            "latex": "1"
+          },
+          {
+            "label": "C",
+            "latex": "2"
+          },
+          {
+            "label": "D",
+            "latex": "3"
+          }
+        ],
+        "score": 5,
+        "sources": [
+          {
+            "sourceId": "src8",
+            "kind": "paper",
+            "relativePath": "资料/真题原卷/2024年考研数学（二）真题.pdf",
+            "physicalPage": 2,
+            "printedPage": 1,
+            "sha256": "b359bba35eab0ba30433a0da2b3dbb85aa2b05ccaed9ade4a3b08b1933df2279",
+            "pageVerification": "主控已核"
+          },
+          {
+            "sourceId": "src8",
+            "kind": "paper",
+            "relativePath": "资料/真题原卷/2024年考研数学（二）真题.pdf",
+            "physicalPage": 3,
+            "printedPage": 2,
+            "sha256": "b359bba35eab0ba30433a0da2b3dbb85aa2b05ccaed9ade4a3b08b1933df2279",
+            "pageVerification": "主控已核"
+          },
+          {
+            "sourceId": "src21",
+            "kind": "answer",
+            "relativePath": "资料/答案解析/数学二解析2024.pdf",
+            "physicalPage": 2,
+            "printedPage": null,
+            "sha256": "97d7afcdb0a05562d5cba7612fa21e84b6c48fa1dab942c9dc06d5a81f7bd067",
+            "pageVerification": "本轮已实看此物理页对应完整题面/题解段；原历史定位保留为来源身份，不再表示当前未读。"
+          },
+          {
+            "sourceId": "src21",
+            "kind": "answer",
+            "relativePath": "资料/答案解析/数学二解析2024.pdf",
+            "physicalPage": 3,
+            "printedPage": null,
+            "sha256": "97d7afcdb0a05562d5cba7612fa21e84b6c48fa1dab942c9dc06d5a81f7bd067",
+            "pageVerification": "本轮已实看此物理页对应完整题面/题解段；原历史定位保留为来源身份，不再表示当前未读。"
+          }
+        ],
+        "authorOnlyReserved": false,
+        "rangeIds": [
+          "M2-2024-Q07-WHOLE"
+        ],
+        "sourceReference": {
+          "path": "work/agents/figures-typeset/fullbook-integrals/U-INT-IMPROPER-COMP-complete-draft.json",
+          "sha256": "2dbb0193264db8cfedd6a981b5db50e9afdaac1dd0159a19f26b83548a86b251",
+          "field": "questionRecords/0"
+        }
+      }
+    },
+    "choiceDraft": "data/正文优选工单-积分估计判敛-选法草稿.json",
+    "exportPolicy": "只导出sections",
+    "navigation": "后置"
+  }
+}

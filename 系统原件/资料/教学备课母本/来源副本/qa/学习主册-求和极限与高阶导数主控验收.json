@@ -1,0 +1,50 @@
+{
+  "date": "2026-11-03",
+  "actor": "主控",
+  "scope": "U79/U80/U81六整题",
+  "readFullBodies": true,
+  "independentMathBeforeComparison": "work/sums-highderivatives-20261103/root-independent-before-reference.json",
+  "sourcesViewed": "qa/求和极限与高阶导数-完整核源.json",
+  "classification": "qa/求和极限与高阶导数-分类主控终裁.json",
+  "requiredFindings": [],
+  "inputSHA256": {
+    "work/agents/sums-author-20261103/U79.json": "756a7fe992689ccf46601fab99130e63323fe8838656dd09a25b4487bb410976",
+    "work/agents/sums-author-20261103/U80.json": "321d5a2733a258cbb1bfc461555e59309603bc3da9a3ae48e2d17cb4dcafc3ad",
+    "work/agents/highderiv-author-20261103/U81.json": "83eb1beaf53459be5b08f44701ce24e7539e1300dd2c7bdcb1d308fffc54231b"
+  },
+  "corrections": [
+    {
+      "id": "U80-SIGN",
+      "finding": "负项不能推出极限严格负",
+      "resolution": "先核有限极限非正，再由连续积分核在(0,1)严格负核积分严格负。",
+      "status": "主控实读及非作者上下文复验关闭"
+    },
+    {
+      "id": "U80-LOCATOR",
+      "finding": "学生正文不留内部PART_IMPROPER_WORKED代码",
+      "resolution": "用U11实际中文标题，证明在当前段就地重述。",
+      "status": "已关闭"
+    },
+    {
+      "id": "SINGLE-ALT",
+      "finding": "不能因选定主线两法就错判必要组合",
+      "resolution": "批准有完整证明及适用边界的两条可复用单法，2016Q10与2025Q13终裁单题型；2017Q17组合。",
+      "status": "已关闭"
+    }
+  ],
+  "prerequisites": {
+    "U79": "RIEM_BASE实际教宽度、取点、连续性；已学U11分部，并逐题写u,dv和边界。",
+    "U80": "U79积分和；U11 PART_IMPROPER_WORKED已有ln y/y短补，本稿原位重述，先延拓再截断积分。",
+    "U81": "HD_NOTATION教阶数阶乘和链积规则，HD_PRODUCT解释次数分配，HD_INTEGRAL先教FTC并建立任意阶存在性。"
+  },
+  "figure": {
+    "path": "work/agents/figures-typeset/fullbook-integrals/figures/2016Q10-riemann.png",
+    "sha256": "fdc63a714fca2568e55bf36447a370b786564f1a446e565237a97049506ac647",
+    "source": "work/agents/figures-typeset/fullbook-integrals/figures/2016Q10-riemann.svg",
+    "rootViewed": true,
+    "meaning": "1/n是矩形宽度，(k/n)sin(k/n)是高，n=5仅教学示意；对应原题整个积分核。",
+    "DOCXInsertedSizeViewed": false
+  },
+  "W064": "三题积分和及积分递推末注明确可压缩步骤，另两高阶题附紧凑实式。符合“紧凑表达或明确压缩步骤”，不再重复长解。",
+  "limits": "仅作者侧正文审定；图源已看，最终文档内插图尺寸、原生公式显示与WPS页验后置。未改真实学生记录。"
+}

@@ -1,0 +1,380 @@
+{
+  "reviewId": "main-supplement-review-improper-U32-U35-closure",
+  "date": "2026-11-02",
+  "actualModel": "gpt-6.1-sol",
+  "reasoningEffort": "high",
+  "scope": "仅冻结报告12块中的7text/12cell/1options修订及其上下文窄复验；四稿完整JSON差异、四句原选项和图SHA回查。不重算7题8问。",
+  "requiredFindings": [],
+  "inputSHA256": {
+    "work/improper-sym-main/U32.json": "19d4415c98ec3eef5db477f13948795882e9592dc964008c1015759555643828",
+    "work/improper-sym-main/U33.json": "2e514472763009985e086da5e4796526f58cadbca82d8b57337b16a09e655050",
+    "work/improper-sym-main/U34.json": "5f8121b27469acc9f4806ded8a422b8669c5ebe3dfb6e0d52f0dc8b7135b858e",
+    "work/improper-sym-main/U35.json": "a3f71f0ea7f51e4bc669d4e46d4bd80cf71125bd4604de9681351ca016c510c3",
+    "work/agents/figures-typeset/improper-geometry/2023Q19-area-disk.png": "faac0f9a4d83f9d4a676c77bdbfc8b79cbdd7cdf6bad618ae936b4afab0b2a3f",
+    "work/agents/figures-typeset/improper-geometry/2023Q19-area-disk.svg": "1f325e7abd43aa5b1dde1dad4deec55e295be018b407334035a756b43ada1cea"
+  },
+  "closedFindings": [
+    {
+      "id": "IMPROPER-CHOICE-EXPLANATION-01",
+      "status": "关闭",
+      "basis": "所有指定字段逐字等于冻结minimalReplacement/after；局部上下文无新问题。"
+    },
+    {
+      "id": "IMPROPER-FULL-OPTIONS-02",
+      "status": "关闭",
+      "basis": "所有指定字段逐字等于冻结minimalReplacement/after；局部上下文无新问题。"
+    },
+    {
+      "id": "IMPROPER-DISK-EXPRESSION-03",
+      "status": "关闭",
+      "basis": "所有指定字段逐字等于冻结minimalReplacement/after；局部上下文无新问题。"
+    },
+    {
+      "id": "IMPROPER-MATH-MARKUP-04",
+      "status": "关闭",
+      "basis": "所有指定字段逐字等于冻结minimalReplacement/after；局部上下文无新问题。"
+    }
+  ],
+  "alsoClosedAstraFindings": [
+    {
+      "id": "IS-U32-OPTION-A",
+      "status": "关闭",
+      "file": "work/improper-sym-main/U32.json",
+      "sectionId": "PARITY_INTEGRALS",
+      "block0Based": 11,
+      "row0Based": 0,
+      "column0Based": 1,
+      "basis": "A仅f奇误判；当前明确g奇这一项正确。"
+    },
+    {
+      "id": "IS-U33-OPTION-C",
+      "status": "关闭",
+      "file": "work/improper-sym-main/U33.json",
+      "sectionId": "IMPROPER_CHAIN",
+      "block0Based": 8,
+      "row0Based": 2,
+      "column0Based": 1,
+      "basis": "C=π/4与π²/4相比只少π因子，已删除系数不符。"
+    }
+  ],
+  "verifiedFieldCounts": {
+    "text": 7,
+    "tableCell": 12,
+    "optionsArray": 1
+  },
+  "verifiedFields": [
+    {
+      "findingId": "IMPROPER-CHOICE-EXPLANATION-01",
+      "file": "work/improper-sym-main/U32.json",
+      "sectionId": "PARITY_INTEGRALS",
+      "block0Based": 11,
+      "row0Based": 0,
+      "column0Based": 1,
+      "matchesExactReplacement": true,
+      "before": "f、g的类型都与已核恒等式不符",
+      "current": "把 $f$ 判成奇函数有误；$g$ 为奇函数这一项正确"
+    },
+    {
+      "findingId": "IMPROPER-CHOICE-EXPLANATION-01",
+      "file": "work/improper-sym-main/U32.json",
+      "sectionId": "PARITY_INTEGRALS",
+      "block0Based": 11,
+      "row0Based": 1,
+      "column0Based": 1,
+      "matchesExactReplacement": true,
+      "before": "把f判奇、g判偶",
+      "current": "把 $f$ 判奇、$g$ 判偶，均与结论不符"
+    },
+    {
+      "findingId": "IMPROPER-CHOICE-EXPLANATION-01",
+      "file": "work/improper-sym-main/U32.json",
+      "sectionId": "PARITY_INTEGRALS",
+      "block0Based": 11,
+      "row0Based": 2,
+      "column0Based": 1,
+      "matchesExactReplacement": true,
+      "before": "f偶正确，但g应奇",
+      "current": "$f$ 偶正确，但 $g$ 应奇"
+    },
+    {
+      "findingId": "IMPROPER-CHOICE-EXPLANATION-01",
+      "file": "work/improper-sym-main/U32.json",
+      "sectionId": "PARITY_INTEGRALS",
+      "block0Based": 11,
+      "row0Based": 3,
+      "column0Based": 1,
+      "matchesExactReplacement": true,
+      "before": "f偶、g奇均正确",
+      "current": "$f$ 偶、$g$ 奇均正确"
+    },
+    {
+      "findingId": "IMPROPER-CHOICE-EXPLANATION-01",
+      "file": "work/improper-sym-main/U33.json",
+      "sectionId": "IMPROPER_CHAIN",
+      "block0Based": 8,
+      "row0Based": 2,
+      "column0Based": 1,
+      "matchesExactReplacement": true,
+      "before": "少了一个π因子且系数不符",
+      "current": "少了一个 $\\pi$ 因子"
+    },
+    {
+      "findingId": "IMPROPER-CHOICE-EXPLANATION-01",
+      "file": "work/improper-sym-main/U33.json",
+      "sectionId": "IMPROPER_CHAIN",
+      "block0Based": 8,
+      "row0Based": 3,
+      "column0Based": 1,
+      "matchesExactReplacement": true,
+      "before": "π的次数和系数都不符",
+      "current": "$\\pi$ 的次数和系数都不符"
+    },
+    {
+      "findingId": "IMPROPER-FULL-OPTIONS-02",
+      "file": "work/improper-sym-main/U32.json",
+      "sectionId": "PARITY_INTEGRALS",
+      "block0Based": 0,
+      "field": "options",
+      "matchesExactReplacement": true,
+      "before": [
+        {
+          "label": "A",
+          "text": "f奇g奇"
+        },
+        {
+          "label": "B",
+          "text": "f奇g偶"
+        },
+        {
+          "label": "C",
+          "text": "f偶g偶"
+        },
+        {
+          "label": "D",
+          "text": "f偶g奇"
+        }
+      ],
+      "current": [
+        {
+          "label": "A",
+          "text": "$f(x)$ 是奇函数，$g(x)$ 是奇函数"
+        },
+        {
+          "label": "B",
+          "text": "$f(x)$ 是奇函数，$g(x)$ 是偶函数"
+        },
+        {
+          "label": "C",
+          "text": "$f(x)$ 是偶函数，$g(x)$ 是偶函数"
+        },
+        {
+          "label": "D",
+          "text": "$f(x)$ 是偶函数，$g(x)$ 是奇函数"
+        }
+      ]
+    },
+    {
+      "findingId": "IMPROPER-DISK-EXPRESSION-03",
+      "file": "work/improper-sym-main/U35.json",
+      "sectionId": "U35_START",
+      "block0Based": 0,
+      "field": "text",
+      "matchesExactReplacement": true,
+      "before": "先会反常积分、原函数求导核验和有理式分解。本节新增几何动作：同一竖条的高度用于面积，绕横轴转一周后，其圆盘半径仍是这个高度，截面面积却要平方。",
+      "current": "先会反常积分、原函数求导核验和有理式分解。本节新增几何动作：同一竖条的高度用于面积，绕横轴转一周后，其圆盘半径仍是这个高度；计算截面面积时要将半径平方，再乘以 $\\pi$。"
+    },
+    {
+      "findingId": "IMPROPER-MATH-MARKUP-04",
+      "file": "work/improper-sym-main/U32.json",
+      "sectionId": "CMP_PI",
+      "block0Based": 1,
+      "field": "text",
+      "matchesExactReplacement": true,
+      "before": "考点：定积分比较、严格不等式与对称端点。难点：其中一个积分不易直接求值；突破：以区间长度π作公共标尺。",
+      "current": "考点：定积分比较、严格不等式与对称端点。难点：其中一个积分不易直接求值；突破：以区间长度 $\\pi$ 作公共标尺。"
+    },
+    {
+      "findingId": "IMPROPER-MATH-MARKUP-04",
+      "file": "work/improper-sym-main/U32.json",
+      "sectionId": "CMP_PI",
+      "block0Based": 9,
+      "row0Based": 0,
+      "column0Based": 1,
+      "matchesExactReplacement": true,
+      "before": "把M放在K前，且N与K次序不对",
+      "current": "把 $M$ 放在 $K$ 前，且 $N$ 与 $K$ 次序不对"
+    },
+    {
+      "findingId": "IMPROPER-MATH-MARKUP-04",
+      "file": "work/improper-sym-main/U32.json",
+      "sectionId": "CMP_PI",
+      "block0Based": 9,
+      "row0Based": 1,
+      "column0Based": 1,
+      "matchesExactReplacement": true,
+      "before": "把M放在K前",
+      "current": "把 $M$ 放在 $K$ 前"
+    },
+    {
+      "findingId": "IMPROPER-MATH-MARKUP-04",
+      "file": "work/improper-sym-main/U32.json",
+      "sectionId": "CMP_PI",
+      "block0Based": 9,
+      "row0Based": 2,
+      "column0Based": 1,
+      "matchesExactReplacement": true,
+      "before": "与K>M>N一致",
+      "current": "与 $K>M>N$ 一致"
+    },
+    {
+      "findingId": "IMPROPER-MATH-MARKUP-04",
+      "file": "work/improper-sym-main/U32.json",
+      "sectionId": "CMP_PI",
+      "block0Based": 9,
+      "row0Based": 3,
+      "column0Based": 1,
+      "matchesExactReplacement": true,
+      "before": "把N放在M前",
+      "current": "把 $N$ 放在 $M$ 前"
+    },
+    {
+      "findingId": "IMPROPER-MATH-MARKUP-04",
+      "file": "work/improper-sym-main/U32.json",
+      "sectionId": "CMP_PI",
+      "block0Based": 10,
+      "field": "text",
+      "matchesExactReplacement": true,
+      "before": "若只得到“≤”却不敢判严格，返回连续差值在小区间上严格正的论证；若求不出 $K$，返回目标“比较大小”，先与 $\\pi$ 比较。",
+      "current": "若只得到“$\\le$”却不敢判严格，返回连续差值在小区间上严格正的论证；若求不出 $K$，返回目标“比较大小”，先与 $\\pi$ 比较。"
+    },
+    {
+      "findingId": "IMPROPER-MATH-MARKUP-04",
+      "file": "work/improper-sym-main/U33.json",
+      "sectionId": "U33_START",
+      "block0Based": 0,
+      "field": "text",
+      "matchesExactReplacement": true,
+      "before": "先会有限区间积分、原函数验导和单侧极限。反常积分不是把∞直接当一个数代进公式；先在普通有限区间计算，再让端点趋向问题位置。",
+      "current": "先会有限区间积分、原函数验导和单侧极限。反常积分不是把 $\\infty$ 直接当一个数代进公式；先在普通有限区间计算，再让端点趋向问题位置。"
+    },
+    {
+      "findingId": "IMPROPER-MATH-MARKUP-04",
+      "file": "work/improper-sym-main/U33.json",
+      "sectionId": "IMPROPER_EXP",
+      "block0Based": 1,
+      "field": "text",
+      "matchesExactReplacement": true,
+      "before": "考点：两个坏端、指数极限与链式验导。突破：先写1/x朝哪边走，再看指数，不能只凭分母平方猜敛散。",
+      "current": "考点：两个坏端、指数极限与链式验导。突破：先写 $1/x$ 朝哪边走，再看指数，不能只凭分母平方猜敛散。"
+    },
+    {
+      "findingId": "IMPROPER-MATH-MARKUP-04",
+      "file": "work/improper-sym-main/U34.json",
+      "sectionId": "RATIONAL_TAIL",
+      "block0Based": 7,
+      "field": "text",
+      "matchesExactReplacement": true,
+      "before": "若出现“∞−∞”，返回有限上限这一行，先合对数再取限。",
+      "current": "若出现“$\\infty-\\infty$”，返回有限上限这一行，先合对数再取限。"
+    },
+    {
+      "findingId": "IMPROPER-MATH-MARKUP-04",
+      "file": "work/improper-sym-main/U34.json",
+      "sectionId": "RATIONAL_PARAMETER",
+      "block0Based": 3,
+      "row0Based": 0,
+      "column0Based": 1,
+      "matchesExactReplacement": true,
+      "before": "左端x=1是简单极点，积分发散",
+      "current": "左端 $x=1$ 是简单极点，积分发散"
+    },
+    {
+      "findingId": "IMPROPER-MATH-MARKUP-04",
+      "file": "work/improper-sym-main/U34.json",
+      "sectionId": "RATIONAL_PARAMETER",
+      "block0Based": 3,
+      "row0Based": 2,
+      "column0Based": 1,
+      "matchesExactReplacement": true,
+      "before": "对所有x≥1都有2x+a>0，可继续计算",
+      "current": "对所有 $x\\ge1$ 都有 $2x+a>0$，可继续计算"
+    },
+    {
+      "findingId": "IMPROPER-MATH-MARKUP-04",
+      "file": "work/improper-sym-main/U35.json",
+      "sectionId": "UNBOUNDED_VOLUME",
+      "block0Based": 5,
+      "field": "text",
+      "matchesExactReplacement": true,
+      "before": "回查两者都为正。又 $0<h(x)\\le1/\\sqrt2$，故 $\\pi h^2\\le\\pi h/\\sqrt2$，得到 $V\\le\\pi S/\\sqrt2$，量级相容。若把面积结果乘π就当体积，返回建模处，把圆盘截面积改成 $\\pi h^2$；若直接代∞，回有限 $B$ 的原函数行。",
+      "current": "回查两者都为正。又 $0<h(x)\\le1/\\sqrt2$，故 $\\pi h^2\\le\\pi h/\\sqrt2$，得到 $V\\le\\pi S/\\sqrt2$，量级相容。若把面积结果乘 $\\pi$ 就当体积，返回建模处，把圆盘截面积改成 $\\pi h^2$；若直接代 $\\infty$，回有限 $B$ 的原函数行。"
+    }
+  ],
+  "completeJSONDifference": [
+    {
+      "file": "work/improper-sym-main/U32.json",
+      "backup": "work/improper-sym-main/pre-fix/U32.json",
+      "backupSHA256": "0354fdb892a309fbda8c2c510c98a408ba10e6511ff91ff19b7d3ccd563b2e34",
+      "backupMatchesFrozenInputSHA256": true,
+      "afterRestoringOnlyAuthorizedFieldsEqualsFullBackupJSON": true
+    },
+    {
+      "file": "work/improper-sym-main/U33.json",
+      "backup": "work/improper-sym-main/pre-fix/U33.json",
+      "backupSHA256": "293bce84034604a4328c2b3a008dee5f2a5436a6e4ade5d84cd464de29678b80",
+      "backupMatchesFrozenInputSHA256": true,
+      "afterRestoringOnlyAuthorizedFieldsEqualsFullBackupJSON": true
+    },
+    {
+      "file": "work/improper-sym-main/U34.json",
+      "backup": "work/improper-sym-main/pre-fix/U34.json",
+      "backupSHA256": "99c859e02735834573b1abd4a82ecd267443ebdf4c9fb8f3121a2f9f53540c80",
+      "backupMatchesFrozenInputSHA256": true,
+      "afterRestoringOnlyAuthorizedFieldsEqualsFullBackupJSON": true
+    },
+    {
+      "file": "work/improper-sym-main/U35.json",
+      "backup": "work/improper-sym-main/pre-fix/U35.json",
+      "backupSHA256": "367d263920b7f34196645751a3b846718a18f9308c64a30a5dd9d40c937143dc",
+      "backupMatchesFrozenInputSHA256": true,
+      "afterRestoringOnlyAuthorizedFieldsEqualsFullBackupJSON": true
+    }
+  ],
+  "contextChecks": {
+    "choiceExplanationA": "f误判而g奇正确，表中其他行的奇偶类型及数学标记一致。",
+    "choiceExplanationC": "π因子说明准确，系数1/4相同；其他选项解释未改变答案。",
+    "fullOriginalOptions": "A/B/C/D四句全文逐字可在questions.json/fullOriginal找到，顺序一致；原始包哈希与冻结输入相同。",
+    "diskExpression": "U35入口现明确平方对象为半径并乘π，与后文πh²及图一致；未提前引入新符号。",
+    "mathMarkup": "列明text/cell中的数学式成对行内，语义及相邻推导衔接未改变。"
+  },
+  "unchangedContent": {
+    "allEquations": true,
+    "questionStems": true,
+    "allOtherOptions": true,
+    "sources": true,
+    "originalPartsAndRanges": true,
+    "routesAndHandoffs": true,
+    "authorMetadataAndRawSnapshots": true,
+    "allOtherFields": true,
+    "proof": "完整递归JSON对象比较；只恢复指定7个text、12个cell与1个options数组后，四份当前JSON与各自哈希匹配的修前备份完全相等。"
+  },
+  "figureClosure": {
+    "PNGAndSVGUnchangedFromFrozenInput": true,
+    "figureReferenceSHAMatchesPNG": true,
+    "priorActualVisualReviewInherited": true,
+    "noRepeatViewingBecauseBytesUnchanged": true
+  },
+  "inheritedEvidence": {
+    "work/agents/main-supplement-review/improper-findings.json": "ebed8293f39b407a37b39980bedbcffb1418e7f96001baf5fb205e54e8f6af70",
+    "work/agents/main-supplement-review/improper-independent.json": "89d39420e31c2dc7890d97f144536fb27d23944e48bbfa9cf04a356660a2a73b",
+    "work/improper-sym-main/pre-fix/improper-findings.json": "ebed8293f39b407a37b39980bedbcffb1418e7f96001baf5fb205e54e8f6af70"
+  },
+  "independenceLimitInherited": "沿用improper-independent.json中意外见到originalParts.mathematics.result的披露；本闭环不是新盲审或新源页实看。",
+  "conclusion": "4项必改及Astra两项相应解释问题全部关闭；当前四稿与图哈希已绑定，可供主控后续准入及同字节合入。",
+  "limits": [
+    "未重算7题8问或重核全部题源",
+    "未执行分类终裁、准入、合入或发布",
+    "未改正文/总账/方案/正式件",
+    "不授G5/G6、DOCX/WPS验收或学生通过"
+  ]
+}

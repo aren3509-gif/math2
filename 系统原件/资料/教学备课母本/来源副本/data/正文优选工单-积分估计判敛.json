@@ -1,0 +1,151 @@
+{
+  "workflow": "data/正文优选工作流.json",
+  "workflowSHA256": "15d1ee91a1ced0b2e520845c78544d7791411eaedf6daf6ee412a2092365ed5d",
+  "bodies": [
+    {
+      "path": "content/U36/学习正文.json",
+      "candidatePath": "work/integral-estimate-main/U36.json",
+      "reviewedPath": "work/integral-estimate-main/U36.json",
+      "sha256": "7128eea9db4faa40d13c004f6cbb031bedf0843c1d38f532f69957183207a8d1"
+    },
+    {
+      "path": "content/U37/学习正文.json",
+      "candidatePath": "work/integral-estimate-main/U37.json",
+      "reviewedPath": "work/integral-estimate-main/U37.json",
+      "sha256": "67984c077137db6489438e94579a17bacaed3f4557ab417a5e867865a357f82e"
+    }
+  ],
+  "evidence": [
+    {
+      "path": "qa/学习主册-积分估计判敛主控核验.json",
+      "sha256": "2eea0775c994a01cba4d853a4d6b36253280b4371748bf18f6222bed8502b7e2"
+    },
+    {
+      "path": "qa/学习主册-积分估计判敛分类终裁.json",
+      "sha256": "e2db8109a35ecb0abed6589cab2912437cf3c4e1251e13b9793b9f672e1ee632"
+    },
+    {
+      "path": "work/agents/remaining-math/estimate-review.json",
+      "sha256": "10c68a65adf740ad55aa019673f72b15517a73e474013ab61d4e4d8bf3c7d7d0"
+    },
+    {
+      "path": "work/agents/remaining-math/estimate-independent.json",
+      "sha256": "2f00e47e12dff8ae6c9e4c394b2dbd52f1d5ff3c95e4fd88a740d4dbc34baff0"
+    }
+  ],
+  "closure": "work/agents/remaining-math/estimate-review.json",
+  "protected": {
+    "delivery/v0.5-20261102-累计U04/考研数学二学习主册.docx": "0405eeecd5f4a10689807117cb7e09fe8665ad3ef0d0edeaf8c0561f91e6b262",
+    "delivery/v0.5-20261102-累计U04/考研数学二无提示练习与测评册.docx": "6dd427a863793d6bd2720491c82fe569d554e5b964ebc30b6d597ab5c3d52085",
+    "delivery/v0.5-20261102-累计U04/release.json": "2c5aa59172e98da504f138e3c5a972c99b1aa10248e3fdeba1ed37ae51f2fa18",
+    "资料/答案解析/数学二解析2017.pdf": "1d3139cd551956372dec524156132f099a54f23eb05812d07feec9679000bb16",
+    "资料/真题原卷/2017年考研数学（二）真题.pdf": "a9628443881a31ebeafa9b2e6599adb1e2cfff72c8fe01adc9547ff53663f839",
+    "work/agents/figures-typeset/fullbook-integrals/U-INT-LOCAL-CLAMP-complete-draft.json": "cc37b512a02e8b549b6226f8080d34cadfa5ea20034540ea67ba31daecf8ae7b",
+    "资料/真题原卷/2019年考研数学（二）真题.pdf": "283a55598e5cc520eff263ae30ed5c5eaf3896bb46435ac720a07871a6cd01a9",
+    "work/agents/2023/fullbook-audit/2019-paper-p1.png": "c3ea7ba960380ccb9fb474e277885f6aa2436642f59fae1ba8ba2669847ae4b5",
+    "work/agents/2023/fullbook-audit/batch21-review.json": "adeb77c262f10c042b4fb1fd132218dd1bd4db594adb239e4cefe831d9ad381a",
+    "资料/答案解析/数学二解析2019.pdf": "9b4d596acfa9e88c1ed468c0af0fbfa05b18d6053ee83da90e7ee01b2473516c",
+    "work/agents/2023/fullbook-audit/2019-answer-p1.png": "d9fea4d89f17ef74ee869c5f3af68347780b5049b9d7826a8b1bae8204f443f2",
+    "work/agents/2023/fullbook-audit/2019-answer-p2.png": "4f8318d36812a26b8fe2c16d78036d7dbbb85c954d5a66e0fd94e70c9f113765",
+    "资料/真题原卷/2020年考研数学（二）真题.pdf": "16418550646092f294bc9e2987f405f26061270ffda0d731ff992c036ae96a69",
+    "资料/答案解析/数学二解析2020.pdf": "19bea13de6d530127921a3917f0dabdbd5e6f158d3ae6747426611de5b553f2c",
+    "work/agents/figures-typeset/fullbook-limits/U-LIM-EQ-complete-draft.json": "1e6123474ea6d024bee7a61045116e317d6600047247c0414146d7d4c5b04722",
+    "资料/真题原卷/2024年考研数学（二）真题.pdf": "b359bba35eab0ba30433a0da2b3dbb85aa2b05ccaed9ade4a3b08b1933df2279",
+    "资料/答案解析/数学二解析2024.pdf": "97d7afcdb0a05562d5cba7612fa21e84b6c48fa1dab942c9dc06d5a81f7bd067",
+    "work/agents/figures-typeset/fullbook-integrals/U-INT-IMPROPER-COMP-complete-draft.json": "2dbb0193264db8cfedd6a981b5db50e9afdaac1dd0159a19f26b83548a86b251",
+    "执行方案.md": "408856b513eb033c5080ee66957e698e5a440e63f8ebe4bc569d24d995035690",
+    "data/方法与组合总表.json": "0686467b2b99e0fd0d7dfca91bf03e2f5cea77f41d323c0bc30a2a6b078b1e1e",
+    "资料/逐题分析/question-input.json": "a50592eff2cea02426ce9b47b5e85d3a134b7833d5c30c2cf4ab05beca5406b2",
+    "work/integral-estimate-main/questions.json": "83f5216b640c7b0b72950d82bde7ee55bee79a64db67aa2eaaf991e170a0b697"
+  },
+  "questionDecisions": [
+    {
+      "parentId": "M2-2017-Q15",
+      "originalRangeIds": [
+        "M2-2017-Q15-WHOLE"
+      ],
+      "completeTask": "求积分比值的右极限",
+      "selectedRoute": "原区间夹住指数，直接算权重积分",
+      "alternatives": [
+        "t=xu换元也可但会多一个积分极限交换步骤"
+      ],
+      "selectionReasons": [
+        "无需导积分或洛必达，端点根式不影响连续可积"
+      ],
+      "conditionsAndBranches": [
+        "x>0；权重非负；可除x^(3/2)"
+      ],
+      "checkAction": "上下界同时趋2/3",
+      "rootMathApproval": "qa/学习主册-积分估计判敛主控核验.json",
+      "independentTeachingApproval": "work/agents/remaining-math/estimate-review.json",
+      "closure": "work/agents/remaining-math/estimate-review.json",
+      "status": "审定"
+    },
+    {
+      "parentId": "M2-2020-Q01",
+      "originalRangeIds": [
+        "M2-2020-Q01-WHOLE"
+      ],
+      "completeTask": "比较四个无穷小量的阶并选择最高阶",
+      "selectedRoute": "先证明积分等价引理，再逐项核内核和上限",
+      "alternatives": [
+        "逐项洛必达也可但重复求导且容易漏复合上限"
+      ],
+      "selectionReasons": [
+        "统一条件减少四次独立记忆，不把积分等价当无条件替换"
+      ],
+      "conditionsAndBranches": [
+        "α>-1；上限正且趋0；c>0"
+      ],
+      "checkAction": "四项依次x³/3、2x^(5/2)/5、x³/3、x⁵/(5·2^(3/2))",
+      "rootMathApproval": "qa/学习主册-积分估计判敛主控核验.json",
+      "independentTeachingApproval": "work/agents/remaining-math/estimate-review.json",
+      "closure": "work/agents/remaining-math/estimate-review.json",
+      "status": "审定"
+    },
+    {
+      "parentId": "M2-2019-Q05",
+      "originalRangeIds": [
+        "M2-2019-Q05-WHOLE"
+      ],
+      "completeTask": "排序三个完整二重积分并选项",
+      "selectedRoute": "先约束半径，再比三个内核并交代严格性",
+      "alternatives": [
+        "实际求三个二重积分更长，非原问必要"
+      ],
+      "selectionReasons": [
+        "只用点态比较；不看区域对称就判严格"
+      ],
+      "conditionsAndBranches": [
+        "0≤r≤π/2；内部正面积子域严格"
+      ],
+      "checkAction": "1−cosr<sinr<r在内部成立",
+      "rootMathApproval": "qa/学习主册-积分估计判敛主控核验.json",
+      "independentTeachingApproval": "work/agents/remaining-math/estimate-review.json",
+      "closure": "work/agents/remaining-math/estimate-review.json",
+      "status": "审定"
+    },
+    {
+      "parentId": "M2-2024-Q07",
+      "originalRangeIds": [
+        "M2-2024-Q07-WHOLE"
+      ],
+      "completeTask": "判三个命题真伪并选真命题数",
+      "selectedRoute": "先教幂尾比较，再逐条证明或反例",
+      "alternatives": [
+        "只记幂函数反例不能覆盖第③的全部p，需对任意p证明"
+      ],
+      "selectionReasons": [
+        "逐条量词与有限极限标准清楚；反例算式仅作论证"
+      ],
+      "conditionsAndBranches": [
+        "连续非负；有限极限；存在p与对所有p区分"
+      ],
+      "checkAction": "①假②真③假，真命题1个",
+      "rootMathApproval": "qa/学习主册-积分估计判敛主控核验.json",
+      "independentTeachingApproval": "work/agents/remaining-math/estimate-review.json",
+      "closure": "work/agents/remaining-math/estimate-review.json",
+      "status": "审定"
+    }
+  ]
+}

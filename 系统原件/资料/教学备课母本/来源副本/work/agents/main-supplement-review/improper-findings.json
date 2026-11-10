@@ -1,0 +1,425 @@
+{
+  "reviewId": "main-supplement-review-improper-symmetry-U32-U35",
+  "date": "2026-11-02",
+  "actualModel": "gpt-6.1-sol",
+  "reasoningEffort": "high",
+  "scope": "7父题8原问；完整阅读四稿sections，逐题核数学、端点/参数支、完整选项、必要前置、回查补救及文字/表格数学标记，并实际查看2023Q19新解析图。",
+  "independenceDisclosure": "最初提取fullOriginal/options/sources时亦输出了originalParts；该字段内嵌mathematics.result，意外暴露7题旧结果及题解引用。以下逐题演算自行重推，但本批不能称盲审或未见答案独算。未读completeParentTeaching或旧推导，不将已见结果当独立证据。派工亦已提示重点。 本报告在该自行重推落盘后读新正文；不称新盲审。U33表C的系数解释问题同时收到主控转来的Astra提醒，已直接核算确认。",
+  "inputSHA256": {
+    "work/improper-sym-main/U32.json": "0354fdb892a309fbda8c2c510c98a408ba10e6511ff91ff19b7d3ccd563b2e34",
+    "work/improper-sym-main/U33.json": "293bce84034604a4328c2b3a008dee5f2a5436a6e4ade5d84cd464de29678b80",
+    "work/improper-sym-main/U34.json": "99c859e02735834573b1abd4a82ecd267443ebdf4c9fb8f3121a2f9f53540c80",
+    "work/improper-sym-main/U35.json": "367d263920b7f34196645751a3b846718a18f9308c64a30a5dd9d40c937143dc",
+    "work/agents/figures-typeset/improper-geometry/2023Q19-area-disk.png": "faac0f9a4d83f9d4a676c77bdbfc8b79cbdd7cdf6bad618ae936b4afab0b2a3f",
+    "work/agents/figures-typeset/improper-geometry/2023Q19-area-disk.svg": "1f325e7abd43aa5b1dde1dad4deec55e295be018b407334035a756b43ada1cea",
+    "work/improper-sym-main/questions.json": "bdf70d00612deaa6d9c19f123d6cf26e493626fbbafb954e2e36814ce543f110",
+    "work/agents/main-supplement-review/improper-independent.json": "89d39420e31c2dc7890d97f144536fb27d23944e48bbfa9cf04a356660a2a73b",
+    "work/agents/figures-typeset/calculus-compilation/calculus-remaining-compilation.json": "07620a216f93710bea62e77fc550678055c9c78a910aedfb13e81415387dba88",
+    "work/agents/figures-typeset/improper-geometry/qa.json": "aa09a01f877c258556b3e55879e468fdfb618c032148a7eecc96304702b4f1b5",
+    "work/agents/figures-typeset/fullbook-integrals/U-INT-IMPROPER-DEF-complete-draft.json": "682733412024950d0d7c453c07b17b7e525f65244fb1f4e1c62c23231e8d418a",
+    "work/agents/figures-typeset/fullbook-integrals/U-INT-RATIONAL-complete-draft.json": "916eb1e46319b8e5f540b391ea56aa246b93b926fddcdfbe082c1647667dbd20",
+    "work/agents/figures-typeset/fullbook-integrals/U-INT-SUB-CHAIN-complete-draft.json": "ea5a403285fa64f745c053d31612870eb6d7d54794a2d8e849f089d11f6a9ed7",
+    "work/agents/figures-typeset/fullbook-integrals/U-INT-VOLUME-BOUNDARIES-complete-draft.json": "9b5cb1b5b3eea9d8c690631fcdf9129702829ef3e31ae7e1b2d8fc1c337b2c89",
+    "work/agents/figures-typeset/fullbook-integrals/U-INT-COMPARISON-complete-draft.json": "7e4725833fef57dfd76c73bb4d007b94eb8e0f53f95c09f48ab7edd038476b29",
+    "work/agents/figures-typeset/fullbook-integrals/U-INT-PROPERTIES-complete-draft.json": "1176aa11deb96bb9245f5a0e809ec4ab0f84b7d13cc2275ed70a32821748e574"
+  },
+  "requiredFindings": [
+    {
+      "id": "IMPROPER-CHOICE-EXPLANATION-01",
+      "severity": "两处选项解释存在具体错误",
+      "issue": "U32奇偶题A中g奇正确，不能声称f/g两项都错；U33的C=π/4相比正确π²/4只有π因子差，系数1/4相同。并在同表最小统一数学标记。",
+      "locations": [
+        {
+          "file": "work/improper-sym-main/U32.json",
+          "sectionId": "PARITY_INTEGRALS",
+          "block0Based": 11,
+          "tableCellReplacements": [
+            {
+              "row0Based": 0,
+              "column0Based": 1,
+              "before": "f、g的类型都与已核恒等式不符",
+              "after": "把 $f$ 判成奇函数有误；$g$ 为奇函数这一项正确"
+            },
+            {
+              "row0Based": 1,
+              "column0Based": 1,
+              "before": "把f判奇、g判偶",
+              "after": "把 $f$ 判奇、$g$ 判偶，均与结论不符"
+            },
+            {
+              "row0Based": 2,
+              "column0Based": 1,
+              "before": "f偶正确，但g应奇",
+              "after": "$f$ 偶正确，但 $g$ 应奇"
+            },
+            {
+              "row0Based": 3,
+              "column0Based": 1,
+              "before": "f偶、g奇均正确",
+              "after": "$f$ 偶、$g$ 奇均正确"
+            }
+          ]
+        },
+        {
+          "file": "work/improper-sym-main/U33.json",
+          "sectionId": "IMPROPER_CHAIN",
+          "block0Based": 8,
+          "tableCellReplacements": [
+            {
+              "row0Based": 2,
+              "column0Based": 1,
+              "before": "少了一个π因子且系数不符",
+              "after": "少了一个 $\\pi$ 因子"
+            },
+            {
+              "row0Based": 3,
+              "column0Based": 1,
+              "before": "π的次数和系数都不符",
+              "after": "$\\pi$ 的次数和系数都不符"
+            }
+          ]
+        }
+      ],
+      "regressionScopeAfterFix": "核这些指定cell及表内上下文，其他教学和公式不变。"
+    },
+    {
+      "id": "IMPROPER-FULL-OPTIONS-02",
+      "severity": "完整原选项应恢复",
+      "issue": "2024Q3当前学生options沿用作者缩写“f奇g奇”等。完整四句在fullOriginal中已可见，应原句显示，避免把作者速记作为原题。",
+      "locations": [
+        {
+          "file": "work/improper-sym-main/U32.json",
+          "sectionId": "PARITY_INTEGRALS",
+          "block0Based": 0,
+          "field": "options",
+          "before": [
+            {
+              "label": "A",
+              "text": "f奇g奇"
+            },
+            {
+              "label": "B",
+              "text": "f奇g偶"
+            },
+            {
+              "label": "C",
+              "text": "f偶g偶"
+            },
+            {
+              "label": "D",
+              "text": "f偶g奇"
+            }
+          ],
+          "minimalReplacement": [
+            {
+              "label": "A",
+              "text": "$f(x)$ 是奇函数，$g(x)$ 是奇函数"
+            },
+            {
+              "label": "B",
+              "text": "$f(x)$ 是奇函数，$g(x)$ 是偶函数"
+            },
+            {
+              "label": "C",
+              "text": "$f(x)$ 是偶函数，$g(x)$ 是偶函数"
+            },
+            {
+              "label": "D",
+              "text": "$f(x)$ 是偶函数，$g(x)$ 是奇函数"
+            }
+          ],
+          "originalTextWitness": "同一题questions.json/fullOriginal内四个完整句子；原始作者options字段仅为缩写。只修学生正文options，不改原始包或快照。"
+        }
+      ],
+      "regressionScopeAfterFix": "四选项顺序/奇偶组合和原始fullOriginal逐项核同；不改stem、原始包或源快照。"
+    },
+    {
+      "id": "IMPROPER-DISK-EXPRESSION-03",
+      "severity": "几何运算对象须明确",
+      "issue": "U35_START“截面面积却要平方”会被读成对截面面积平方；应明确平方的是半径，再乘π。后文建模及图均正确，只修这句。",
+      "locations": [
+        {
+          "file": "work/improper-sym-main/U35.json",
+          "sectionId": "U35_START",
+          "block0Based": 0,
+          "field": "text",
+          "before": "先会反常积分、原函数求导核验和有理式分解。本节新增几何动作：同一竖条的高度用于面积，绕横轴转一周后，其圆盘半径仍是这个高度，截面面积却要平方。",
+          "minimalReplacement": "先会反常积分、原函数求导核验和有理式分解。本节新增几何动作：同一竖条的高度用于面积，绕横轴转一周后，其圆盘半径仍是这个高度；计算截面面积时要将半径平方，再乘以 $\\pi$。"
+        }
+      ],
+      "regressionScopeAfterFix": "核入口句与后文h、πh²一致；图和公式不改。"
+    },
+    {
+      "id": "IMPROPER-MATH-MARKUP-04",
+      "severity": "文字及表格数学标记需统一",
+      "issue": "仍有裸比较式K>M>N、1/x、x≥1、2x+a>0和π/∞等。下面一次列出完整最小范围；正确公式块不动，选项字母A/B/C/D作为标签保留普通文字。",
+      "locations": [
+        {
+          "file": "work/improper-sym-main/U32.json",
+          "sectionId": "CMP_PI",
+          "block0Based": 1,
+          "field": "text",
+          "before": "考点：定积分比较、严格不等式与对称端点。难点：其中一个积分不易直接求值；突破：以区间长度π作公共标尺。",
+          "minimalReplacement": "考点：定积分比较、严格不等式与对称端点。难点：其中一个积分不易直接求值；突破：以区间长度 $\\pi$ 作公共标尺。"
+        },
+        {
+          "file": "work/improper-sym-main/U32.json",
+          "sectionId": "CMP_PI",
+          "block0Based": 9,
+          "tableCellReplacements": [
+            {
+              "row0Based": 0,
+              "column0Based": 1,
+              "before": "把M放在K前，且N与K次序不对",
+              "after": "把 $M$ 放在 $K$ 前，且 $N$ 与 $K$ 次序不对"
+            },
+            {
+              "row0Based": 1,
+              "column0Based": 1,
+              "before": "把M放在K前",
+              "after": "把 $M$ 放在 $K$ 前"
+            },
+            {
+              "row0Based": 2,
+              "column0Based": 1,
+              "before": "与K>M>N一致",
+              "after": "与 $K>M>N$ 一致"
+            },
+            {
+              "row0Based": 3,
+              "column0Based": 1,
+              "before": "把N放在M前",
+              "after": "把 $N$ 放在 $M$ 前"
+            }
+          ]
+        },
+        {
+          "file": "work/improper-sym-main/U32.json",
+          "sectionId": "CMP_PI",
+          "block0Based": 10,
+          "field": "text",
+          "before": "若只得到“≤”却不敢判严格，返回连续差值在小区间上严格正的论证；若求不出 $K$，返回目标“比较大小”，先与 $\\pi$ 比较。",
+          "minimalReplacement": "若只得到“$\\le$”却不敢判严格，返回连续差值在小区间上严格正的论证；若求不出 $K$，返回目标“比较大小”，先与 $\\pi$ 比较。"
+        },
+        {
+          "file": "work/improper-sym-main/U33.json",
+          "sectionId": "U33_START",
+          "block0Based": 0,
+          "field": "text",
+          "before": "先会有限区间积分、原函数验导和单侧极限。反常积分不是把∞直接当一个数代进公式；先在普通有限区间计算，再让端点趋向问题位置。",
+          "minimalReplacement": "先会有限区间积分、原函数验导和单侧极限。反常积分不是把 $\\infty$ 直接当一个数代进公式；先在普通有限区间计算，再让端点趋向问题位置。"
+        },
+        {
+          "file": "work/improper-sym-main/U33.json",
+          "sectionId": "IMPROPER_EXP",
+          "block0Based": 1,
+          "field": "text",
+          "before": "考点：两个坏端、指数极限与链式验导。突破：先写1/x朝哪边走，再看指数，不能只凭分母平方猜敛散。",
+          "minimalReplacement": "考点：两个坏端、指数极限与链式验导。突破：先写 $1/x$ 朝哪边走，再看指数，不能只凭分母平方猜敛散。"
+        },
+        {
+          "file": "work/improper-sym-main/U34.json",
+          "sectionId": "RATIONAL_TAIL",
+          "block0Based": 7,
+          "field": "text",
+          "before": "若出现“∞−∞”，返回有限上限这一行，先合对数再取限。",
+          "minimalReplacement": "若出现“$\\infty-\\infty$”，返回有限上限这一行，先合对数再取限。"
+        },
+        {
+          "file": "work/improper-sym-main/U34.json",
+          "sectionId": "RATIONAL_PARAMETER",
+          "block0Based": 3,
+          "tableCellReplacements": [
+            {
+              "row0Based": 0,
+              "column0Based": 1,
+              "before": "左端x=1是简单极点，积分发散",
+              "after": "左端 $x=1$ 是简单极点，积分发散"
+            },
+            {
+              "row0Based": 2,
+              "column0Based": 1,
+              "before": "对所有x≥1都有2x+a>0，可继续计算",
+              "after": "对所有 $x\\ge1$ 都有 $2x+a>0$，可继续计算"
+            }
+          ]
+        },
+        {
+          "file": "work/improper-sym-main/U35.json",
+          "sectionId": "UNBOUNDED_VOLUME",
+          "block0Based": 5,
+          "field": "text",
+          "before": "回查两者都为正。又 $0<h(x)\\le1/\\sqrt2$，故 $\\pi h^2\\le\\pi h/\\sqrt2$，得到 $V\\le\\pi S/\\sqrt2$，量级相容。若把面积结果乘π就当体积，返回建模处，把圆盘截面积改成 $\\pi h^2$；若直接代∞，回有限 $B$ 的原函数行。",
+          "minimalReplacement": "回查两者都为正。又 $0<h(x)\\le1/\\sqrt2$，故 $\\pi h^2\\le\\pi h/\\sqrt2$，得到 $V\\le\\pi S/\\sqrt2$，量级相容。若把面积结果乘 $\\pi$ 就当体积，返回建模处，把圆盘截面积改成 $\\pi h^2$；若直接代 $\\infty$，回有限 $B$ 的原函数行。"
+        }
+      ],
+      "regressionScopeAfterFix": "只核列明text/cell与完整JSON差异；不重算七题。"
+    }
+  ],
+  "conclusion": "七题八问的主体数学、端点独立极限、参数支及图文正确；四项必要修正共12个block，分别是两处选项解释、四句完整选项、圆盘运算对象与其余数学标记。按最小替换修后仅核改动、上下文和完整JSON差异；无须重算整批。",
+  "perParentVerdicts": [
+    {
+      "parentId": "M2-2018-Q05",
+      "file": "work/improper-sym-main/U32.json",
+      "sectionId": "CMP_PI",
+      "block0Based": 0,
+      "rangeIds": [
+        "M2-2018-Q05-WHOLE"
+      ],
+      "optionCount": 4,
+      "stemAfterRemovingTrailingDuplicateChoicesExact": true,
+      "sourceAndRangeExact": true,
+      "options": "完整选项已核；无选项题保持无选项。",
+      "result": "C：K>M>N",
+      "teachingAndMathematics": "M对数原函数端点相同给π；K正差给严格大于π；FTC对正负x分别证明e^x>1+x，分母始终正给N<π，负分子未翻方向；不必求N具体值。"
+    },
+    {
+      "parentId": "M2-2024-Q03",
+      "file": "work/improper-sym-main/U32.json",
+      "sectionId": "PARITY_INTEGRALS",
+      "block0Based": 0,
+      "rangeIds": [
+        "M2-2024-Q03-WHOLE"
+      ],
+      "optionCount": 4,
+      "stemAfterRemovingTrailingDuplicateChoicesExact": true,
+      "sourceAndRangeExact": true,
+      "options": "与原作者options字段相同；2024Q3须按完整原句恢复，见必改项。",
+      "result": "D：f为偶函数，g为奇函数。",
+      "teachingAndMathematics": "h=sin(t³)奇、H偶、复合f偶，再积g奇，方向负号与端点齐全；小正输入证明二者非恒零，排除零函数混淆。主结果D正确，选项全文与A解释待修。"
+    },
+    {
+      "parentId": "M2-2016-Q03",
+      "file": "work/improper-sym-main/U33.json",
+      "sectionId": "IMPROPER_EXP",
+      "block0Based": 0,
+      "rangeIds": [
+        "M2-2016-Q03-WHOLE"
+      ],
+      "optionCount": 4,
+      "stemAfterRemovingTrailingDuplicateChoicesExact": true,
+      "sourceAndRangeExact": true,
+      "options": "完整选项已核；无选项题保持无选项。",
+      "result": "B：①收敛且值1；②在0+发散至+∞。",
+      "teachingAndMathematics": "负半轴无穷端及0−分开，各段有限；正半轴0+发散已足以判整体发散，另段有限不抵消。①值1，②发散，B。"
+    },
+    {
+      "parentId": "M2-2020-Q03",
+      "file": "work/improper-sym-main/U33.json",
+      "sectionId": "IMPROPER_CHAIN",
+      "block0Based": 0,
+      "rangeIds": [
+        "M2-2020-Q03-WHOLE"
+      ],
+      "optionCount": 4,
+      "stemAfterRemovingTrailingDuplicateChoicesExact": true,
+      "sourceAndRangeExact": true,
+      "options": "完整选项已核；无选项题保持无选项。",
+      "result": "A：π²/4",
+      "teachingAndMathematics": "平方反三角原函数逐导因子完整；内点c分开两端并独立取限，左可去右无界，均由有限原函数极限证明可积，Aπ²/4。表C解释待修。"
+    },
+    {
+      "parentId": "M2-2018-Q11",
+      "file": "work/improper-sym-main/U34.json",
+      "sectionId": "RATIONAL_TAIL",
+      "block0Based": 0,
+      "rangeIds": [
+        "M2-2018-Q11-WHOLE"
+      ],
+      "optionCount": 0,
+      "stemAfterRemovingTrailingDuplicateChoicesExact": true,
+      "sourceAndRangeExact": true,
+      "options": "完整选项已核；无选项题保持无选项。",
+      "result": "(ln2)/2",
+      "teachingAndMathematics": "分母零点不在域，A1/A2系数与截断B区分；两个对数在同一有限上限先合并再取限，结果ln2/2。"
+    },
+    {
+      "parentId": "M2-2025-Q11",
+      "file": "work/improper-sym-main/U34.json",
+      "sectionId": "RATIONAL_PARAMETER",
+      "block0Based": 0,
+      "rangeIds": [
+        "M2-2025-Q11-WHOLE"
+      ],
+      "optionCount": 0,
+      "stemAfterRemovingTrailingDuplicateChoicesExact": true,
+      "sourceAndRangeExact": true,
+      "options": "完整选项已核；无选项题保持无选项。",
+      "result": "a=2；常规反常积分有限的合法参数域为a>−2。",
+      "teachingAndMathematics": "a=−2端点简单极点、a<−2内奇点分别排除；a>−2全域无零点且对数合法；恒等式不除a，a0合法但不满足方程，a2唯一且回验有效。"
+    },
+    {
+      "parentId": "M2-2023-Q19",
+      "file": "work/improper-sym-main/U35.json",
+      "sectionId": "UNBOUNDED_MODEL",
+      "block0Based": 0,
+      "rangeIds": [
+        "M2-2023-Q19-P01",
+        "M2-2023-Q19-P02"
+      ],
+      "optionCount": 0,
+      "stemAfterRemovingTrailingDuplicateChoicesExact": true,
+      "sourceAndRangeExact": true,
+      "options": "完整选项已核；无选项题保持无选项。",
+      "result": "（1）S=ln(1+√2)；（2）V=π(1−π/4)。",
+      "teachingAndMathematics": "原题两编号问一处完整显示；同一h及有限B分别建立面积/圆盘体积，面积对数根式逐导及无穷比值、体积分式拆解和arctan端点正确；两结果正且量级回查有效。"
+    }
+  ],
+  "geometryReview": {
+    "actuallyViewedPNG": true,
+    "PNG": "work/agents/figures-typeset/improper-geometry/2023Q19-area-disk.png",
+    "SVG": "work/agents/figures-typeset/improper-geometry/2023Q19-area-disk.svg",
+    "figureRef": {
+      "file": "work/improper-sym-main/U35.json",
+      "sectionId": "UNBOUNDED_MODEL",
+      "block0Based": 3,
+      "SHAHashMatchesActualPNG": true
+    },
+    "verdict": "左图x≥1的正高度、临时B虚线与向右无界箭头明确；右图半径从轴心至圆周，厚度沿x，πh²截面和dV=πh²dx正确。所有公式/上下标/箭头标签可辨，未见关键文字遮挡或截断；不需改图。",
+    "limitations": "窄条和圆盘厚度放大示意，左右比例不同；图不代替极限证明，也不证明DOCX最终实际尺寸排版。"
+  },
+  "sourceReuse": {
+    "sourcePDFCount": 12,
+    "allSourceHashesMatch": true,
+    "sourcePDFSHA256": {
+      "资料/答案解析/数学二解析2016.pdf": "8b3ef1bb98131eae2841b6aebb7282a069a8f8113deb954f9eb2f1d39ee7b98e",
+      "资料/真题原卷/2016年考研数学（二）真题.pdf": "37c1683df5f7df67fa4396468a363dbb79cd1a1bd6c400b3c676acb3685b522c",
+      "资料/答案解析/数学二解析2018.pdf": "8ae8abbeed79616d36038f5b70f7c69a6a5005c09377327f6b842d9267a4d501",
+      "资料/真题原卷/2018年考研数学（二）真题.pdf": "c4d973842c720bc8fcbaf49cc5971dab307bdeafa4a58b181537c59f7dcaa22e",
+      "资料/答案解析/数学二解析2020.pdf": "19bea13de6d530127921a3917f0dabdbd5e6f158d3ae6747426611de5b553f2c",
+      "资料/真题原卷/2020年考研数学（二）真题.pdf": "16418550646092f294bc9e2987f405f26061270ffda0d731ff992c036ae96a69",
+      "资料/真题原卷/2025年考研数学（二）真题.pdf": "1830ccc34bd127f76b526222d501f11b63bee69a783a4c5984fd83e0f260fd51",
+      "资料/答案解析/数学二解析2025.pdf": "0146c0edf822c6c9d857eb29a81b260f35a6c382340402b71610e893ceef1141",
+      "资料/答案解析/数学二解析2023.pdf": "4c2b6092263b70befba9c18e5c71890faba90e0bef6b60ede08ca108d975c317",
+      "资料/真题原卷/2023年考研数学（二）真题.pdf": "393af7b66b5cae23624d6fc1afa22e4545b88516938bfb20e184d8cd35e77505",
+      "资料/真题原卷/2024年考研数学（二）真题.pdf": "b359bba35eab0ba30433a0da2b3dbb85aa2b05ccaed9ade4a3b08b1933df2279",
+      "资料/答案解析/数学二解析2024.pdf": "97d7afcdb0a05562d5cba7612fa21e84b6c48fa1dab942c9dc06d5a81f7bd067"
+    },
+    "oldEvidenceReferencesSHA256": {
+      "work/agents/figures-typeset/fullbook-integrals/U-INT-IMPROPER-DEF-complete-draft.json": "682733412024950d0d7c453c07b17b7e525f65244fb1f4e1c62c23231e8d418a",
+      "work/agents/figures-typeset/fullbook-integrals/U-INT-RATIONAL-complete-draft.json": "916eb1e46319b8e5f540b391ea56aa246b93b926fddcdfbe082c1647667dbd20",
+      "work/agents/figures-typeset/fullbook-integrals/U-INT-SUB-CHAIN-complete-draft.json": "ea5a403285fa64f745c053d31612870eb6d7d54794a2d8e849f089d11f6a9ed7",
+      "work/agents/figures-typeset/fullbook-integrals/U-INT-VOLUME-BOUNDARIES-complete-draft.json": "9b5cb1b5b3eea9d8c690631fcdf9129702829ef3e31ae7e1b2d8fc1c337b2c89",
+      "work/agents/figures-typeset/fullbook-integrals/U-INT-COMPARISON-complete-draft.json": "7e4725833fef57dfd76c73bb4d007b94eb8e0f53f95c09f48ab7edd038476b29",
+      "work/agents/figures-typeset/fullbook-integrals/U-INT-PROPERTIES-complete-draft.json": "1176aa11deb96bb9245f5a0e809ec4ab0f84b7d13cc2275ed70a32821748e574"
+    },
+    "packageHashMatches": true,
+    "actuallyViewedSourcePDFThisReview": false,
+    "newRendering": false,
+    "note": "复用同字节旧核源及主控题面，不声称本轮亲看源PDF；未改原始包或作者快照。"
+  },
+  "completeness": {
+    "parents": 7,
+    "originalRanges": 8,
+    "original2023Q19TwoPartsPreservedInOneQuestion": true,
+    "choiceParents": 4,
+    "eachChoiceHasFourOptions": true,
+    "noReserved2021_2022_2026QuestionInSections": true,
+    "methodClassification": "沿用固定尺度并交主控/Astra定向终裁，不在本报告重新裁分类；选法按可靠完整/前置/风险/回查评估，不称绝对最优。"
+  },
+  "notGranted": [
+    "未修改候选/主源/总账/方案或正式文档",
+    "未运行builder、DOCX或WPS",
+    "未授G5/G6、发布或学生通过"
+  ]
+}

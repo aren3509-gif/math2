@@ -1,0 +1,755 @@
+{
+  "schemaVersion": "main-learning-body-v1",
+  "unitId": "U22",
+  "workedParentIds": [
+    "M2-2023-Q13"
+  ],
+  "sections": [
+    {
+      "id": "U22_START",
+      "title": "隐函数二阶偏导：保留一阶恒等式",
+      "level": 2,
+      "blocks": [
+        {
+          "kind": "question",
+          "parentId": "M2-2023-Q13",
+          "rangeIds": [
+            "M2-2023-Q13-WHOLE"
+          ],
+          "stem": "已知 $z=z(x,y)$，$e^z+xz=2x-y$，求 $\\displaystyle\\frac{\\partial^2z}{\\partial x^2}=$________。",
+          "options": [],
+          "score": 5,
+          "sources": [
+            {
+              "sourceId": "src7",
+              "relativePath": "资料/真题原卷/2023年考研数学（二）真题.pdf",
+              "absolutePath": "D:\\ChatGPT\\数二手册\\数二手册word版\\资料\\真题原卷\\2023年考研数学（二）真题.pdf",
+              "physicalPage": 4,
+              "printedPage": "无印刷页码",
+              "sha256": "393af7b66b5cae23624d6fc1afa22e4545b88516938bfb20e184d8cd35e77505",
+              "historicalSHA256": "393af7b66b5cae23624d6fc1afa22e4545b88516938bfb20e184d8cd35e77505",
+              "hashMatchesHistorical": true,
+              "imagePath": "work/agents/2023/fullbook-audit/2023-paper-p4.png",
+              "imageAbsolutePath": "D:\\ChatGPT\\数二手册\\数二手册word版\\work\\agents\\2023\\fullbook-audit\\2023-paper-p4.png",
+              "imageSHA256": "ddd9e73475e3872e147169c679fb581209a99a269980410058ca0d078edf896b",
+              "historicalActuallyViewed": true,
+              "actuallyViewedThisCompilation": false,
+              "viewingEvidenceFile": "work/agents/2023/fullbook-audit/batch15-review.json",
+              "viewingEvidenceFileSHA256": "306d7f0342b5c3cba996195f898621610218b4e59fa41721aae9c849bf9a16bb"
+            },
+            {
+              "sourceId": "src20",
+              "relativePath": "资料/答案解析/数学二解析2023.pdf",
+              "absolutePath": "D:\\ChatGPT\\数二手册\\数二手册word版\\资料\\答案解析\\数学二解析2023.pdf",
+              "physicalPage": 5,
+              "printedPage": "5",
+              "sha256": "4c2b6092263b70befba9c18e5c71890faba90e0bef6b60ede08ca108d975c317",
+              "historicalSHA256": "4c2b6092263b70befba9c18e5c71890faba90e0bef6b60ede08ca108d975c317",
+              "hashMatchesHistorical": true,
+              "imagePath": "work/agents/2023/fullbook-audit/2023-answer-p5.png",
+              "imageAbsolutePath": "D:\\ChatGPT\\数二手册\\数二手册word版\\work\\agents\\2023\\fullbook-audit\\2023-answer-p5.png",
+              "imageSHA256": "b496c551cd8165b8ed90a3dd16a4ffe6ba5420b965ec96d5e77c3d7b07c0326e",
+              "historicalActuallyViewed": true,
+              "actuallyViewedThisCompilation": false,
+              "viewingEvidenceFile": "work/agents/2023/fullbook-audit/batch15-review.json",
+              "viewingEvidenceFileSHA256": "306d7f0342b5c3cba996195f898621610218b4e59fa41721aae9c849bf9a16bb"
+            }
+          ],
+          "originalParts": []
+        },
+        {
+          "kind": "note",
+          "text": "原卷要求通式，没有指定点。参考解析额外代入了一个点，其点值不能替代本题所求。",
+          "styleRole": "旁注"
+        },
+        {
+          "kind": "paragraph",
+          "text": "目标是只用原变量写出zxx。先固定y求一阶关系，再对整条关系求导；不急着对复杂分式用商法则。"
+        }
+      ]
+    },
+    {
+      "id": "IMPLICIT_SECOND_REGULAR",
+      "title": "先确认在哪个分支可用公式",
+      "level": 2,
+      "blocks": [
+        {
+          "kind": "paragraph",
+          "text": "记 $F(x,y,z)=e^z+xz-2x+y$。F光滑，在原关系上且 $F_z=e^z+x\\ne0$ 时，隐函数定理保证局部光滑的z分支，可以连续求两次偏导。"
+        },
+        {
+          "kind": "equation",
+          "latex": "D=e^z+x.",
+          "editable": true
+        },
+        {
+          "kind": "paragraph",
+          "text": "不能因为指数为正，就断言D恒正，x可能为负。在可微二元隐函数分支上，对原等式求y偏导可得："
+        },
+        {
+          "kind": "equation",
+          "latex": "Dz_y=-1.",
+          "editable": true
+        },
+        {
+          "kind": "paragraph",
+          "text": "若D为0，这条等式不可能成立，所以所讨论的可微分支确须D非零。以下通式都在这个条件下使用；不把分母为0的点强行套入。"
+        }
+      ]
+    },
+    {
+      "id": "IMPLICIT_SECOND_WORKED",
+      "title": "第一次求导后，暂不写复杂分式",
+      "level": 2,
+      "blocks": [
+        {
+          "kind": "paragraph",
+          "text": "固定y。指数项要乘zx，乘积xz要用两项乘积法则，右边2x−y的x偏导是2："
+        },
+        {
+          "kind": "equation",
+          "latex": "e^z z_x+z+xz_x=2,\\qquad Dz_x+z=2,\\qquad z_x=\\frac{2-z}{D}.",
+          "editable": true
+        },
+        {
+          "kind": "paragraph",
+          "text": "保留中间的恒等式。第二次求导时，D和zx都在变，单独的z也要再求导："
+        },
+        {
+          "kind": "equation",
+          "latex": "D_x=e^z z_x+1.",
+          "editable": true
+        },
+        {
+          "kind": "equation",
+          "latex": "Dz_{xx}+(e^z z_x+1)z_x+z_x=0.",
+          "editable": true
+        },
+        {
+          "kind": "equation",
+          "latex": "z_{xx}=-\\frac{e^z(z_x)^2+2z_x}{D}.",
+          "editable": true
+        },
+        {
+          "kind": "paragraph",
+          "text": "两个zx来自不同位置：一个来自D中的x，另一个来自一阶恒等式末尾的z。先把它们写全，再合并。"
+        }
+      ]
+    },
+    {
+      "id": "IMPLICIT_SECOND_RESULT",
+      "title": "代入一阶导，整理为原变量通式",
+      "level": 2,
+      "blocks": [
+        {
+          "kind": "equation",
+          "latex": "z_{xx}=-\\frac{e^z(2-z)^2+2(2-z)D}{D^3}.",
+          "editable": true
+        },
+        {
+          "kind": "equation",
+          "latex": "=-\\frac{(2-z)\\bigl[(4-z)e^z+2x\\bigr]}{(e^z+x)^3},\\qquad e^z+x\\ne0.",
+          "editable": true
+        },
+        {
+          "kind": "paragraph",
+          "text": "通分的分母是 $D^3$：平方的一阶导带来 $D^2$，外层再除 $D$。分子先提取 $2-z$，再把 $D=e^z+x$ 代回，即得到完整通式。"
+        },
+        {
+          "kind": "note",
+          "text": "可把结果代回二阶恒等式检查：$Dz_{xx}+e^z(z_x)^2+2z_x=0$。这里检查的是一般关系，不补造原题没有给的点。",
+          "styleRole": "旁注"
+        },
+        {
+          "kind": "note",
+          "text": "考场先写 $D=e^z+x\\ne0$ 与 $Dz_x+z=2$，再写二阶恒等式并代入 $z_x$，交出原变量通式。通分和提公因子的说明可压缩，两个 $z_x$ 及分母条件不能漏。",
+          "styleRole": "旁注"
+        }
+      ]
+    },
+    {
+      "id": "IMPLICIT_SECOND_REMEDY",
+      "title": "从漏项位置返回",
+      "level": 2,
+      "blocks": [
+        {
+          "kind": "table",
+          "headers": [
+            "症状",
+            "返回动作"
+          ],
+          "rows": [
+            [
+              "对 $e^z$ 求导只写成 $e^z$",
+              "固定 $y$ 的第一次链式求导，补 $z_x$"
+            ],
+            [
+              "$xz$ 只求一项",
+              "先写 $z+xz_x$ 两项"
+            ],
+            [
+              "二阶只出现一个 $z_x$",
+              "回 $D_x$ 与一阶式末尾的 $z$，逐项求导"
+            ],
+            [
+              "把答案写成一个数",
+              "回原卷所求：保持一般x、y、z"
+            ],
+            [
+              "分母没说明条件",
+              "回正则分支D≠0，不能由指数正推出D正"
+            ]
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "text": "回做时先重建一阶恒等式，再写二阶式。把一般通式求对与算对一个点值分别检查，不用后者代替前者。"
+        }
+      ]
+    }
+  ],
+  "authorMetadata": {
+    "stage": "隔离审稿，复核后接入",
+    "sourcePackage": "work/agents/2023/fullbook-audit/astra-remaining-compilation.json",
+    "sourcePackageSHA256": "e8e20830f920022cbbfc38cf60fd86ef23468019336c5f4ae852c0b389f7e378",
+    "sourceSnapshots": {
+      "M2-2023-Q13": {
+        "parentId": "M2-2023-Q13",
+        "year": 2023,
+        "kind": "fill",
+        "score": 5,
+        "authorOnlyReserved": false,
+        "fullOriginal": "已知 $z=z(x,y)$，$e^z+xz=2x-y$，求 $\\displaystyle\\frac{\\partial^2z}{\\partial x^2}=$________。",
+        "options": [],
+        "originalTasks": [
+          {
+            "rangeId": "M2-2023-Q13-WHOLE",
+            "originalMarker": null,
+            "text": "已知 $z=z(x,y)$，$e^z+xz=2x-y$，求 $\\displaystyle\\frac{\\partial^2z}{\\partial x^2}=$________。",
+            "sharedConditions": "已知 $z=z(x,y)$，$e^z+xz=2x-y$，求 $\\displaystyle\\frac{\\partial^2z}{\\partial x^2}=$________。",
+            "sourceBlocked": false,
+            "teachingStepIds": [
+              "M2-2023-Q13-STEP-01",
+              "M2-2023-Q13-STEP-02",
+              "M2-2023-Q13-STEP-03",
+              "M2-2023-Q13-STEP-04",
+              "M2-2023-Q13-STEP-05"
+            ],
+            "priorPartOutputUsed": null
+          }
+        ],
+        "originalGraphics": {
+          "status": "主控已核无独立原题图",
+          "items": []
+        },
+        "teachingSource": {
+          "file": "work/agents/2023/fullbook-audit/batch15-teaching.json",
+          "pointer": "/lessons/0",
+          "sha256": "dab7a22e0fb83d700ab14fe4ca9df9550b562ccb34e2fb5056d0d12ee41896dc"
+        },
+        "mathSource": {
+          "file": "work/agents/2023/fullbook-audit/batch15-review.json",
+          "pointer": "/items/0",
+          "sha256": "306d7f0342b5c3cba996195f898621610218b4e59fa41721aae9c849bf9a16bb"
+        },
+        "allHistoricalCoveragePointers": [
+          {
+            "rangeId": "M2-2023-Q13-WHOLE",
+            "originalMarker": null,
+            "text": "已知 $z=z(x,y)$，$e^z+xz=2x-y$，求 $\\displaystyle\\frac{\\partial^2z}{\\partial x^2}=$________。",
+            "sharedConditions": "已知 $z=z(x,y)$，$e^z+xz=2x-y$，求 $\\displaystyle\\frac{\\partial^2z}{\\partial x^2}=$________。",
+            "mathEvidence": [
+              {
+                "file": "work/agents/2023/fullbook-audit/batch15-review.json",
+                "pointer": "/items/0/stableMainSolution",
+                "basis": "实际完整作者主体字段存在；不是引用路径或旧规范草稿。"
+              },
+              {
+                "file": "work/agents/2023/fullbook-audit/batch15-review.json",
+                "pointer": "/items/0/independentDerivation",
+                "basis": "实际完整作者主体字段存在；不是引用路径或旧规范草稿。"
+              },
+              {
+                "file": "work/agents/2023/fullbook-audit/batch15-teaching.json",
+                "pointer": "/lessons/0/teachingSteps",
+                "basis": "实际完整作者主体字段存在；不是引用路径或旧规范草稿。"
+              }
+            ],
+            "teachingEvidence": [
+              {
+                "file": "work/agents/2023/fullbook-audit/batch15-teaching.json",
+                "pointer": "/lessons/0/teachingSteps",
+                "basis": "实际逐步作者正文；完整性为作者覆盖申报，不等于教学质量验收。"
+              }
+            ]
+          }
+        ],
+        "sources": [
+          {
+            "sourceId": "src7",
+            "relativePath": "资料/真题原卷/2023年考研数学（二）真题.pdf",
+            "absolutePath": "D:\\ChatGPT\\数二手册\\数二手册word版\\资料\\真题原卷\\2023年考研数学（二）真题.pdf",
+            "physicalPage": 4,
+            "printedPage": "无印刷页码",
+            "sha256": "393af7b66b5cae23624d6fc1afa22e4545b88516938bfb20e184d8cd35e77505",
+            "historicalSHA256": "393af7b66b5cae23624d6fc1afa22e4545b88516938bfb20e184d8cd35e77505",
+            "hashMatchesHistorical": true,
+            "imagePath": "work/agents/2023/fullbook-audit/2023-paper-p4.png",
+            "imageAbsolutePath": "D:\\ChatGPT\\数二手册\\数二手册word版\\work\\agents\\2023\\fullbook-audit\\2023-paper-p4.png",
+            "imageSHA256": "ddd9e73475e3872e147169c679fb581209a99a269980410058ca0d078edf896b",
+            "historicalActuallyViewed": true,
+            "actuallyViewedThisCompilation": false,
+            "viewingEvidenceFile": "work/agents/2023/fullbook-audit/batch15-review.json",
+            "viewingEvidenceFileSHA256": "306d7f0342b5c3cba996195f898621610218b4e59fa41721aae9c849bf9a16bb"
+          },
+          {
+            "sourceId": "src20",
+            "relativePath": "资料/答案解析/数学二解析2023.pdf",
+            "absolutePath": "D:\\ChatGPT\\数二手册\\数二手册word版\\资料\\答案解析\\数学二解析2023.pdf",
+            "physicalPage": 5,
+            "printedPage": "5",
+            "sha256": "4c2b6092263b70befba9c18e5c71890faba90e0bef6b60ede08ca108d975c317",
+            "historicalSHA256": "4c2b6092263b70befba9c18e5c71890faba90e0bef6b60ede08ca108d975c317",
+            "hashMatchesHistorical": true,
+            "imagePath": "work/agents/2023/fullbook-audit/2023-answer-p5.png",
+            "imageAbsolutePath": "D:\\ChatGPT\\数二手册\\数二手册word版\\work\\agents\\2023\\fullbook-audit\\2023-answer-p5.png",
+            "imageSHA256": "b496c551cd8165b8ed90a3dd16a4ffe6ba5420b965ec96d5e77c3d7b07c0326e",
+            "historicalActuallyViewed": true,
+            "actuallyViewedThisCompilation": false,
+            "viewingEvidenceFile": "work/agents/2023/fullbook-audit/batch15-review.json",
+            "viewingEvidenceFileSHA256": "306d7f0342b5c3cba996195f898621610218b4e59fa41721aae9c849bf9a16bb"
+          }
+        ],
+        "priorExposure": "已阅历史原卷、解析及自己完整推导；本批复用已实看证据并重核字节哈希，不称再次看页或盲审。",
+        "sourceComparison": "原卷物理4页明确求通式，没有点值条件；解析物理5页把原问改成(1,1)处二阶偏导并给-3/2。此点满足z=0，通式代入确为-3/2，但点值不能替代原卷通式。独推中(0,-1)的-8只是自选代值检查，不是任何原题条件。",
+        "candidateSingleAlternatives": {
+          "candidateExplanation": "隐函数逐次偏导；求通式与点值是不同任务，不能缩减原问。",
+          "completeMathematicalDiscussionRetainedAt": "M2-2023-Q13-FULL-MATH",
+          "formalDecision": null
+        },
+        "methodLibrarySnapshot": "candidate-v0.2-with-local-approvals",
+        "originalConditionsVersusInterpretation": "按fullOriginal保留原条件；区间有效性和定理前提在讲解中说明，来源歧义不补成原文。",
+        "finalClassification": null,
+        "finalTeachingApproval": null,
+        "sectionId": "M2-2023-Q13-AFTER"
+      }
+    },
+    "classificationDecisions": {
+      "M2-2023-Q13": {
+        "classification": "单题型",
+        "methodIds": [
+          "M-IMPL"
+        ],
+        "methodId": "M-IMPL",
+        "methodVersion": "G3-differential30-root-v1.0",
+        "reason": "D=e^z+x，Dzx+z=2；D zxx+e^z zx²+2zx=0，得−(2−z)[(4−z)e^z+2x]/D³；Dzy=−1核正则分支。",
+        "alternativeReview": "完整原问是通式，不采用解析额外点替换原题。IMPL单法足够；版本点值只是旁注。",
+        "nonBasicMethodCountUpperBound": 1,
+        "completeWitness": {
+          "sourceFile": "work/astra-87-root-reviewed-content.json",
+          "sha256": "648341a119165f08942578ed25bcf68300654fb777e3613cb41468304f5579f8",
+          "parentId": "M2-2023-Q13",
+          "completeBlocks": [
+            {
+              "id": "M2-2023-Q13-STEP-01",
+              "stepNumber": 1,
+              "title": "先确定原问",
+              "blocks": [
+                {
+                  "type": "paragraph",
+                  "text": "原卷要求$z_{xx}$的通式，没有指定点。解析在$(1,1)$求数值是另一版本，不能拿$-3/2$填原卷通式。",
+                  "id": "M2-2023-Q13-STEP-01-body",
+                  "runs": [
+                    {
+                      "type": "text",
+                      "text": "原卷要求"
+                    },
+                    {
+                      "type": "math",
+                      "source": "z_xx",
+                      "latex": "z_{xx}",
+                      "editable": true,
+                      "conversion": "reviewed-source-math-span"
+                    },
+                    {
+                      "type": "text",
+                      "text": "的通式，没有指定点。解析在"
+                    },
+                    {
+                      "type": "math",
+                      "source": "(1,1)",
+                      "latex": "(1,1)",
+                      "editable": true,
+                      "conversion": "reviewed-source-math-span"
+                    },
+                    {
+                      "type": "text",
+                      "text": "求数值是另一版本，不能拿"
+                    },
+                    {
+                      "type": "math",
+                      "source": "-3/2",
+                      "latex": "-3/2",
+                      "editable": true,
+                      "conversion": "reviewed-source-math-span"
+                    },
+                    {
+                      "type": "text",
+                      "text": "填原卷通式。"
+                    }
+                  ],
+                  "sourceText": "原卷要求z_xx的通式，没有指定点。解析在(1,1)求数值是另一版本，不能拿-3/2填原卷通式。",
+                  "mathTypesetting": "exact-span-normalized-candidate"
+                }
+              ]
+            },
+            {
+              "id": "M2-2023-Q13-STEP-02",
+              "stepNumber": 2,
+              "title": "固定y，第一次求x偏导",
+              "blocks": [
+                {
+                  "type": "paragraph",
+                  "text": "$e^z$的导数是$e^z z_x$；$xz$的导数是$z+xz_x$；右边是$2$。合并得$(e^z+x)z_x+z=2$。记$D=e^z+x$，则$z_x=(2-z)/D$。",
+                  "id": "M2-2023-Q13-STEP-02-body",
+                  "runs": [
+                    {
+                      "type": "math",
+                      "source": "e^z",
+                      "latex": "e^z",
+                      "editable": true,
+                      "conversion": "reviewed-source-math-span"
+                    },
+                    {
+                      "type": "text",
+                      "text": "的导数是"
+                    },
+                    {
+                      "type": "math",
+                      "source": "e^z z_x",
+                      "latex": "e^z z_x",
+                      "editable": true,
+                      "conversion": "reviewed-source-math-span"
+                    },
+                    {
+                      "type": "text",
+                      "text": "；"
+                    },
+                    {
+                      "type": "math",
+                      "source": "xz",
+                      "latex": "xz",
+                      "editable": true,
+                      "conversion": "reviewed-source-math-span"
+                    },
+                    {
+                      "type": "text",
+                      "text": "的导数是"
+                    },
+                    {
+                      "type": "math",
+                      "source": "z+xz_x",
+                      "latex": "z+xz_x",
+                      "editable": true,
+                      "conversion": "reviewed-source-math-span"
+                    },
+                    {
+                      "type": "text",
+                      "text": "；右边是"
+                    },
+                    {
+                      "type": "math",
+                      "source": "2",
+                      "latex": "2",
+                      "editable": true,
+                      "conversion": "reviewed-source-math-span"
+                    },
+                    {
+                      "type": "text",
+                      "text": "。合并得"
+                    },
+                    {
+                      "type": "math",
+                      "source": "(e^z+x)z_x+z=2",
+                      "latex": "(e^z+x)z_x+z=2",
+                      "editable": true,
+                      "conversion": "reviewed-source-math-span"
+                    },
+                    {
+                      "type": "text",
+                      "text": "。记"
+                    },
+                    {
+                      "type": "math",
+                      "source": "D=e^z+x",
+                      "latex": "D=e^z+x",
+                      "editable": true,
+                      "conversion": "reviewed-source-math-span"
+                    },
+                    {
+                      "type": "text",
+                      "text": "，则"
+                    },
+                    {
+                      "type": "math",
+                      "source": "z_x=(2-z)/D",
+                      "latex": "z_x=(2-z)/D",
+                      "editable": true,
+                      "conversion": "reviewed-source-math-span"
+                    },
+                    {
+                      "type": "text",
+                      "text": "。"
+                    }
+                  ],
+                  "sourceText": "e^z的导数是e^z z_x；xz的导数是z+xz_x；右边是2。合并得(e^z+x)z_x+z=2。记D=e^z+x，则z_x=(2-z)/D。",
+                  "mathTypesetting": "exact-span-normalized-candidate"
+                }
+              ]
+            },
+            {
+              "id": "M2-2023-Q13-STEP-03",
+              "stepNumber": 3,
+              "title": "再次求导前保留恒等式",
+              "blocks": [
+                {
+                  "type": "paragraph",
+                  "text": "对$D z_x+z=2$求导。$D$的导数是$e^z z_x+1$，所以得到$D z_{xx}+(e^z z_x+1)z_x+z_x=0$。这里出现两个$z_x$，不能漏一个。",
+                  "id": "M2-2023-Q13-STEP-03-body",
+                  "runs": [
+                    {
+                      "type": "text",
+                      "text": "对"
+                    },
+                    {
+                      "type": "math",
+                      "source": "D z_x+z=2",
+                      "latex": "D z_x+z=2",
+                      "editable": true,
+                      "conversion": "reviewed-source-math-span"
+                    },
+                    {
+                      "type": "text",
+                      "text": "求导。"
+                    },
+                    {
+                      "type": "math",
+                      "source": "D",
+                      "latex": "D",
+                      "editable": true,
+                      "conversion": "reviewed-source-math-span"
+                    },
+                    {
+                      "type": "text",
+                      "text": "的导数是"
+                    },
+                    {
+                      "type": "math",
+                      "source": "e^z z_x+1",
+                      "latex": "e^z z_x+1",
+                      "editable": true,
+                      "conversion": "reviewed-source-math-span"
+                    },
+                    {
+                      "type": "text",
+                      "text": "，所以得到"
+                    },
+                    {
+                      "type": "math",
+                      "source": "D z_xx+(e^z z_x+1)z_x+z_x=0",
+                      "latex": "D z_{xx}+(e^z z_x+1)z_x+z_x=0",
+                      "editable": true,
+                      "conversion": "reviewed-source-math-span"
+                    },
+                    {
+                      "type": "text",
+                      "text": "。这里出现两个"
+                    },
+                    {
+                      "type": "math",
+                      "source": "z_x",
+                      "latex": "z_x",
+                      "editable": true,
+                      "conversion": "reviewed-source-math-span"
+                    },
+                    {
+                      "type": "text",
+                      "text": "，不能漏一个。"
+                    }
+                  ],
+                  "sourceText": "对D z_x+z=2求导。D的导数是e^z z_x+1，所以得到D z_xx+(e^z z_x+1)z_x+z_x=0。这里出现两个z_x，不能漏一个。",
+                  "mathTypesetting": "exact-span-normalized-candidate"
+                }
+              ]
+            },
+            {
+              "id": "M2-2023-Q13-STEP-04",
+              "stepNumber": 4,
+              "title": "先解出二阶导，再代一阶导",
+              "blocks": [
+                {
+                  "type": "paragraph",
+                  "text": "$z_{xx}=-(e^z z_x^{2}+2z_x)/D$。把$z_x=(2-z)/D$代入，通分得$-(2-z)[(4-z)e^z+2x]/D^{3}$。",
+                  "id": "M2-2023-Q13-STEP-04-body",
+                  "runs": [
+                    {
+                      "type": "math",
+                      "source": "z_xx=-(e^z z_x²+2z_x)/D",
+                      "latex": "z_{xx}=-(e^z z_x^{2}+2z_x)/D",
+                      "editable": true,
+                      "conversion": "reviewed-source-math-span"
+                    },
+                    {
+                      "type": "text",
+                      "text": "。把"
+                    },
+                    {
+                      "type": "math",
+                      "source": "z_x=(2-z)/D",
+                      "latex": "z_x=(2-z)/D",
+                      "editable": true,
+                      "conversion": "reviewed-source-math-span"
+                    },
+                    {
+                      "type": "text",
+                      "text": "代入，通分得"
+                    },
+                    {
+                      "type": "math",
+                      "source": "-(2-z)[(4-z)e^z+2x]/D³",
+                      "latex": "-(2-z)[(4-z)e^z+2x]/D^{3}",
+                      "editable": true,
+                      "conversion": "reviewed-source-math-span"
+                    },
+                    {
+                      "type": "text",
+                      "text": "。"
+                    }
+                  ],
+                  "sourceText": "z_xx=-(e^z z_x²+2z_x)/D。把z_x=(2-z)/D代入，通分得-(2-z)[(4-z)e^z+2x]/D³。",
+                  "mathTypesetting": "exact-span-normalized-candidate"
+                }
+              ]
+            },
+            {
+              "id": "M2-2023-Q13-STEP-05",
+              "stepNumber": 5,
+              "title": "核分母及版本",
+              "blocks": [
+                {
+                  "type": "paragraph",
+                  "text": "$D\\ne 0$才可使用该通式。对原式求$y$偏导得到$D z_y=-1$，也说明可微二元隐函数分支不允许$D=0$。若额外代解析点$(1,1)$，$z=0$、$D=2$，数值确为$-3/2$，只作版本比较。",
+                  "id": "M2-2023-Q13-STEP-05-body",
+                  "runs": [
+                    {
+                      "type": "math",
+                      "source": "D≠0",
+                      "latex": "D\\ne 0",
+                      "editable": true,
+                      "conversion": "reviewed-source-math-span"
+                    },
+                    {
+                      "type": "text",
+                      "text": "才可使用该通式。对原式求"
+                    },
+                    {
+                      "type": "math",
+                      "source": "y",
+                      "latex": "y",
+                      "editable": true,
+                      "conversion": "reviewed-source-math-span"
+                    },
+                    {
+                      "type": "text",
+                      "text": "偏导得到"
+                    },
+                    {
+                      "type": "math",
+                      "source": "D z_y=-1",
+                      "latex": "D z_y=-1",
+                      "editable": true,
+                      "conversion": "reviewed-source-math-span"
+                    },
+                    {
+                      "type": "text",
+                      "text": "，也说明可微二元隐函数分支不允许"
+                    },
+                    {
+                      "type": "math",
+                      "source": "D=0",
+                      "latex": "D=0",
+                      "editable": true,
+                      "conversion": "reviewed-source-math-span"
+                    },
+                    {
+                      "type": "text",
+                      "text": "。若额外代解析点"
+                    },
+                    {
+                      "type": "math",
+                      "source": "(1,1)",
+                      "latex": "(1,1)",
+                      "editable": true,
+                      "conversion": "reviewed-source-math-span"
+                    },
+                    {
+                      "type": "text",
+                      "text": "，"
+                    },
+                    {
+                      "type": "math",
+                      "source": "z=0",
+                      "latex": "z=0",
+                      "editable": true,
+                      "conversion": "reviewed-source-math-span"
+                    },
+                    {
+                      "type": "text",
+                      "text": "、"
+                    },
+                    {
+                      "type": "math",
+                      "source": "D=2",
+                      "latex": "D=2",
+                      "editable": true,
+                      "conversion": "reviewed-source-math-span"
+                    },
+                    {
+                      "type": "text",
+                      "text": "，数值确为"
+                    },
+                    {
+                      "type": "math",
+                      "source": "-3/2",
+                      "latex": "-3/2",
+                      "editable": true,
+                      "conversion": "reviewed-source-math-span"
+                    },
+                    {
+                      "type": "text",
+                      "text": "，只作版本比较。"
+                    }
+                  ],
+                  "sourceText": "D≠0才可使用该通式。对原式求y偏导得到D z_y=-1，也说明可微二元隐函数分支不允许D=0。若额外代解析点(1,1)，z=0、D=2，数值确为-3/2，只作版本比较。",
+                  "mathTypesetting": "exact-span-normalized-candidate"
+                }
+              ]
+            }
+          ],
+          "stepIds": [
+            "M2-2023-Q13-STEP-01",
+            "M2-2023-Q13-STEP-02",
+            "M2-2023-Q13-STEP-03",
+            "M2-2023-Q13-STEP-04",
+            "M2-2023-Q13-STEP-05"
+          ]
+        },
+        "evidence": "qa/全册-微分三十题分类主控终裁.json",
+        "reviewer": "主控完整原题与数学逐项复读仲裁；既有Astra推导已对照，新代理分类审查未取得",
+        "scopeLimit": "固定方法尺度与本册合理路线；不是全册教学、格式或学生通过。"
+      }
+    },
+    "exportPolicy": "只导出sections，作者快照不导出",
+    "navigation": "后置"
+  }
+}

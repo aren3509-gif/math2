@@ -1,0 +1,672 @@
+{
+  "schemaVersion": "main-learning-body-v1",
+  "unitId": "U81",
+  "workedParentIds": [
+    "M2-2016-Q12",
+    "M2-2020-Q04",
+    "M2-2024-Q14"
+  ],
+  "sections": [
+    {
+      "id": "U81_START",
+      "title": "高阶导数：先找每求一次导数留下什么",
+      "level": 2,
+      "blocks": [
+        {
+          "kind": "paragraph",
+          "text": "学完本单元，要能从积分关系递推任意阶导数值，能利用二次多项式的高阶导数为零精简乘积求导。先读“记号与基本动作”，再学乘积公式；三道原题都按完整带做学习。"
+        },
+        {
+          "kind": "paragraph",
+          "text": "学完后遮住解析，分别写出：积分关系为什么允许反复求导、乘积公式的系数从哪里来、代入指定点后哪些项消失。对不上时，按每题末尾的补救位置重算；同题重算用于检查能否复现。"
+        }
+      ]
+    },
+    {
+      "id": "HD_NOTATION",
+      "title": "记号与基本动作：先分清阶数和点值",
+      "level": 2,
+      "blocks": [
+        {
+          "kind": "paragraph",
+          "text": "$f^{(n)}(x)$ 表示对函数连续求 $n$ 次导数，不是 $[f(x)]^n$；$f^{(n)}(a)$ 是求完这 $n$ 次导数后在 $x=a$ 处的值。约定 $f^{(0)}=f$。求导时变量仍是 $x$，过早代入 $a$ 会把函数变成常数。"
+        },
+        {
+          "kind": "paragraph",
+          "text": "阶乘是连续正整数的乘积：$m!=1\\cdot2\\cdots m$，并约定 $0!=1$。例如 $3!=6$，$n!=n(n-1)(n-2)!$。后面用它计算重复求导的系数。"
+        },
+        {
+          "kind": "paragraph",
+          "text": "以下是本单元要用的基本求导动作（教学演示）。平方的导数为 $2x$，再求导为 $2$，再往后为 $0$；指数 $e^x$ 每求一次导数仍为 $e^x$。乘积每求一次导数，都要把“只导前因子”与“只导后因子”两项相加："
+        },
+        {
+          "kind": "equation",
+          "latex": "(uv)^{\\prime}=u^{\\prime}v+uv^{\\prime},\\qquad (x^2)^{\\prime}=2x,\\quad (x^2)^{\\prime\\prime}=2,\\quad (x^2)^{(k)}=0\\ (k\\ge3).",
+          "editable": true
+        },
+        {
+          "kind": "paragraph",
+          "text": "复合函数先求外层，再乘内层的导数。例如 $[\\ln(1-x)]^{\\prime}=\\dfrac1{1-x}\\cdot(-1)=-\\dfrac1{1-x}$；而 $[(1-x)^{-m}]^{\\prime}=(-m)(1-x)^{-m-1}\\cdot(-1)=m(1-x)^{-m-1}$。后一个式子有两个负号。"
+        },
+        {
+          "kind": "note",
+          "text": "短补后返回：若把导数阶数当幂，重读本节首段再认一次所求；若链式负号错，重算上面的两个一阶导数，再回到“对数乘平方”中求一般阶导数的位置。",
+          "styleRole": "旁注"
+        }
+      ]
+    },
+    {
+      "id": "HD_PRODUCT",
+      "title": "二次多项式乘一个函数：高阶乘积只剩三项",
+      "level": 2,
+      "blocks": [
+        {
+          "kind": "paragraph",
+          "text": "先看重复求导怎样产生系数。对乘积法则再求一次导数，$u^{\\prime}v^{\\prime}$ 会出现两次："
+        },
+        {
+          "kind": "equation",
+          "latex": "(uv)^{\\prime\\prime}=u^{\\prime\\prime}v+2u^{\\prime}v^{\\prime}+uv^{\\prime\\prime}.",
+          "editable": true
+        },
+        {
+          "kind": "paragraph",
+          "text": "求 $n$ 次导数时，每次都在两个因子中选一个求导。若其中 $k$ 次落在 $u$ 上，其余 $n-k$ 次落在 $v$ 上，得到 $u^{(k)}v^{(n-k)}$。从 $n$ 个求导位置中选 $k$ 个的选法数叫组合数，记为 $\\binom nk$："
+        },
+        {
+          "kind": "equation",
+          "latex": "\\binom nk=\\frac{n!}{k!(n-k)!},\\qquad (uv)^{(n)}=\\sum_{k=0}^{n}\\binom nk u^{(k)}v^{(n-k)}.",
+          "editable": true
+        },
+        {
+          "kind": "paragraph",
+          "text": "$\\sum$ 表示把所列 $k$ 值对应的项相加。上式叫高阶乘积公式（莱布尼茨公式），要求两个函数有相应阶导数。特别地，不选、选一个、选两个求导位置的数目分别为 $1,n,\\dfrac{n(n-1)}2$；选两个时除以 $2$，是因为先后交换仍是同一对位置。"
+        },
+        {
+          "kind": "paragraph",
+          "text": "本单元只需 $u=x^2$。它从三阶起的导数全为零，公式中 $k\\ge3$ 的项消失，因此对整数 $n\\ge2$："
+        },
+        {
+          "kind": "equation",
+          "latex": "(x^2v)^{(n)}=x^2v^{(n)}+n\\,(2x)v^{(n-1)}+\\frac{n(n-1)}2\\cdot2v^{(n-2)}=x^2v^{(n)}+2nxv^{(n-1)}+n(n-1)v^{(n-2)}.",
+          "editable": true
+        },
+        {
+          "kind": "paragraph",
+          "text": "第一笔先写这三项，再代入求值点。求值点为 $0$ 时，前两项因带 $x^2,x$ 消失；求值点为 $1$ 时，这两项一般还在。不要把“$x^2$ 三阶导为零”误认为整个乘积三阶导为零。"
+        },
+        {
+          "kind": "note",
+          "text": "公式检查：三项中两个因子的求导次数分别为 $(0,n),(1,n-1),(2,n-2)$，每一项的总次数都应为 $n$。若系数遗漏，回本节的“选求导位置”，重新写出 $1,n,n(n-1)/2$，乘上 $x^2$ 的三层导数后再继续。",
+          "styleRole": "旁注"
+        }
+      ]
+    },
+    {
+      "id": "HD_INTEGRAL",
+      "title": "积分关系：先取得可导资格，再求初值与递推",
+      "level": 2,
+      "blocks": [
+        {
+          "kind": "question",
+          "parentId": "M2-2016-Q12",
+          "rangeIds": [
+            "M2-2016-Q12-WHOLE"
+          ],
+          "stem": "已知函数 $f(x)$ 在 $(-\\infty,+\\infty)$ 上连续，且 $f(x)=(x+1)^2+2\\displaystyle\\int_0^x f(t)\\,dt$，则当 $n\\ge2$ 时，$f^{(n)}(0)=$________。",
+          "options": [],
+          "score": 4,
+          "sources": [
+            {
+              "sourceId": "src13",
+              "kind": "answer",
+              "relativePath": "资料/答案解析/数学二解析2016.pdf",
+              "physicalPage": 3,
+              "printedPage": null,
+              "sha256": "8b3ef1bb98131eae2841b6aebb7282a069a8f8113deb954f9eb2f1d39ee7b98e",
+              "pageVerification": "历史定位，待本轮逐页核对"
+            },
+            {
+              "sourceId": "src0",
+              "kind": "paper",
+              "relativePath": "资料/真题原卷/2016年考研数学（二）真题.pdf",
+              "physicalPage": 2,
+              "printedPage": 2,
+              "sha256": "37c1683df5f7df67fa4396468a363dbb79cd1a1bd6c400b3c676acb3685b522c",
+              "pageVerification": "主控原页已核"
+            }
+          ],
+          "originalParts": []
+        },
+        {
+          "kind": "note",
+          "text": "考点：连续变限积分求导、高阶导数递推。难点是题目只给连续，不能直接假定有任意阶导数；先由积分基本定理补出每一阶可导性。",
+          "styleRole": "旁注"
+        },
+        {
+          "kind": "paragraph",
+          "text": "所求是每个整数 $n\\ge2$ 的 $f^{(n)}(0)$，不要求先求出 $f(x)$ 的完整表达式。给定关系中积分的上限恰为 $x$，连续性正好允许用微积分基本定理把它求导。"
+        },
+        {
+          "kind": "paragraph",
+          "text": "第一笔先代 $x=0$：从 $0$ 到 $0$ 的积分为零，故 $f(0)=(0+1)^2=1$。接着说明为什么能够求导：若 $f$ 连续，则 $F(x)=\\int_0^x f(t)\\,dt$ 可导且 $F^{\\prime}(x)=f(x)$。于是原式的右端可导，和它相等的 $f$ 也可导，得到："
+        },
+        {
+          "kind": "equation",
+          "latex": "f^{\\prime}(x)=2(x+1)+2f(x).",
+          "editable": true
+        },
+        {
+          "kind": "paragraph",
+          "text": "这个等式还会逐阶增加可导性：已知 $f$ 连续，右端连续，所以 $f^{\\prime}$ 连续；已知 $f$ 连续可导，右端也连续可导，所以 $f^{\\prime}$ 连续可导，因而 $f$ 有连续二阶导数。继续重复：若 $f$ 有连续 $m$ 阶导数，右端也有连续 $m$ 阶导数，故 $f$ 有连续 $m+1$ 阶导数。这样任意有限阶导数都存在，后面的反复求导才合法。"
+        },
+        {
+          "kind": "paragraph",
+          "text": "现在求递推的起点。先用 $f(0)=1$ 代入一阶关系，再把一阶关系求导一次："
+        },
+        {
+          "kind": "equation",
+          "latex": "f^{\\prime}(0)=2+2\\cdot1=4,\\qquad f^{\\prime\\prime}(x)=2+2f^{\\prime}(x),\\qquad f^{\\prime\\prime}(0)=2+2\\cdot4=10.",
+          "editable": true
+        },
+        {
+          "kind": "paragraph",
+          "text": "二阶关系中还保留常数 $2$，因此不能从二阶开始写 $f^{(n)}=2f^{(n-1)}$。再求一次导数，常数才消失；对 $k\\ge3$："
+        },
+        {
+          "kind": "equation",
+          "latex": "f^{(k)}(x)=2f^{(k-1)}(x),\\qquad f^{(k)}(0)=2f^{(k-1)}(0).",
+          "editable": true
+        },
+        {
+          "kind": "paragraph",
+          "text": "从已算出的二阶值 $10$ 出发，每增加一阶乘一次 $2$。从二阶到 $n$ 阶共增加 $n-2$ 阶，故："
+        },
+        {
+          "kind": "equation",
+          "latex": "\\boxed{f^{(n)}(0)=10\\cdot2^{n-2}=5\\cdot2^{n-1}\\quad(n\\ge2).}",
+          "editable": true
+        },
+        {
+          "kind": "note",
+          "text": "检查：取最低允许阶数 $n=2$，公式给 $10$，与直接计算一致；再算 $f^{(3)}(0)=2\\cdot10=20$，也与通式一致。若把二阶值写成 $8$，返回二阶关系，找回常数 $2$；若幂次错，列出“二阶10、三阶20、四阶40”，数清乘了几次2，再返回最后的 $n$ 阶式。",
+          "styleRole": "旁注"
+        },
+        {
+          "kind": "note",
+          "text": "同线考场表达：由连续性及积分基本定理，原式先推出可导，且 $f^{\\prime}=2(x+1)+2f$；此式递推保证各阶导数存在。写 $f(0)=1,f^{\\prime}(0)=4,f^{\\prime\\prime}(0)=10$，再写 $k\\ge3$ 时 $f^{(k)}(0)=2f^{(k-1)}(0)$，最后给通式。可压缩逐阶文字说明，不能把递推起点提前到二阶。",
+          "styleRole": "旁注"
+        }
+      ]
+    },
+    {
+      "id": "HD_LOG",
+      "title": "对数乘平方：先找在零点留下的一项",
+      "level": 2,
+      "blocks": [
+        {
+          "kind": "question",
+          "parentId": "M2-2020-Q04",
+          "rangeIds": [
+            "M2-2020-Q04-WHOLE"
+          ],
+          "stem": "已知函数 $f(x)=x^2\\ln(1-x)$，当 $n\\ge3$ 时，$f^{(n)}(0)=$（ ）。",
+          "options": [
+            {
+              "label": "A",
+              "text": "$-\\dfrac{n!}{n-2}$",
+              "commonSuffix": ""
+            },
+            {
+              "label": "B",
+              "text": "$\\dfrac{n!}{n-2}$",
+              "commonSuffix": ""
+            },
+            {
+              "label": "C",
+              "text": "$-\\dfrac{(n-2)!}{n}$",
+              "commonSuffix": ""
+            },
+            {
+              "label": "D",
+              "text": "$\\dfrac{(n-2)!}{n}$",
+              "commonSuffix": ""
+            }
+          ],
+          "score": 4,
+          "sources": [
+            {
+              "sourceId": "src17",
+              "kind": "answer",
+              "relativePath": "资料/答案解析/数学二解析2020.pdf",
+              "physicalPage": 2,
+              "printedPage": null,
+              "sha256": "19bea13de6d530127921a3917f0dabdbd5e6f158d3ae6747426611de5b553f2c",
+              "pageVerification": "历史定位，待本轮逐页核对"
+            },
+            {
+              "sourceId": "src4",
+              "kind": "paper",
+              "relativePath": "资料/真题原卷/2020年考研数学（二）真题.pdf",
+              "physicalPage": 2,
+              "printedPage": 1,
+              "sha256": "16418550646092f294bc9e2987f405f26061270ffda0d731ff992c036ae96a69",
+              "pageVerification": "主控原页已核"
+            }
+          ],
+          "originalParts": []
+        },
+        {
+          "kind": "note",
+          "text": "考点：乘积高阶导数、对数复合求导、阶乘化简。突破：先用平方因子把多项高阶乘积缩成三项，再利用求值点为零只留一项。",
+          "styleRole": "旁注"
+        },
+        {
+          "kind": "paragraph",
+          "text": "要找对所有整数 $n\\ge3$ 成立的导数值，逐次求到某一个阶数还不够。令 $v(x)=\\ln(1-x)$。它的实定义域为 $x<1$，包含 $0$ 的邻域，且能任意次求导，因而可用前面已教的三项乘积公式。"
+        },
+        {
+          "kind": "paragraph",
+          "text": "第一笔写出完整三项，然后代 $x=0$，不要先把 $x^2$ 代成零再求导："
+        },
+        {
+          "kind": "equation",
+          "latex": "f^{(n)}(x)=x^2v^{(n)}(x)+2nxv^{(n-1)}(x)+n(n-1)v^{(n-2)}(x),\\qquad f^{(n)}(0)=n(n-1)v^{(n-2)}(0).",
+          "editable": true
+        },
+        {
+          "kind": "paragraph",
+          "text": "现在只差 $v$ 的 $n-2$ 阶导数。由于 $n\\ge3$，这个阶数至少为 $1$。从一阶开始算："
+        },
+        {
+          "kind": "equation",
+          "latex": "v^{\\prime}(x)=-(1-x)^{-1},\\qquad v^{\\prime\\prime}(x)=-(1-x)^{-2},\\qquad v^{(3)}(x)=-2(1-x)^{-3}.",
+          "editable": true
+        },
+        {
+          "kind": "paragraph",
+          "text": "每次对 $(1-x)^{-m}$ 求导都会乘正数 $m$，原来在外面的负号始终保留。据此对整数 $m\\ge1$ 归纳：若第 $m$ 阶有下式左边的形式，求一次导数恰好得到第 $m+1$ 阶的形式："
+        },
+        {
+          "kind": "equation",
+          "latex": "v^{(m)}(x)=-\\frac{(m-1)!}{(1-x)^m},\\qquad v^{(m+1)}(x)=-(m-1)!\\cdot\\frac{m}{(1-x)^{m+1}}=-\\frac{m!}{(1-x)^{m+1}}.",
+          "editable": true
+        },
+        {
+          "kind": "paragraph",
+          "text": "一阶公式已成立，所以该公式对全部 $m\\ge1$ 成立。把 $m=n-2$、$x=0$ 代入，再化简阶乘："
+        },
+        {
+          "kind": "equation",
+          "latex": "v^{(n-2)}(0)=-(n-3)!,\\qquad f^{(n)}(0)=-n(n-1)(n-3)!=-\\frac{n(n-1)(n-2)(n-3)!}{n-2}=\\boxed{-\\frac{n!}{n-2}}.",
+          "editable": true
+        },
+        {
+          "kind": "paragraph",
+          "text": "所以选 A。B 与 D 为正，而本题结果为负，排除；C 虽为负，但把 $n=3$ 代入给 $-1/3$，与正确的 $f^{(3)}(0)=-6$ 不符。A 在 $n=3$ 时给 $-6$，也与通式一致。"
+        },
+        {
+          "kind": "note",
+          "text": "检查与补救：直接用 $n=3$ 的乘积公式算 $f^{(3)}(0)=6v^{\\prime}(0)=-6$。若结果正负交替，返回“记号与基本动作”的复合求导两个负号；若写成 $-(n-2)!$，返回本题第一笔，补上 $n(n-1)$；若阶乘约分错，先在纸上展开 $n!=n(n-1)(n-2)(n-3)!$，再回最后一行。",
+          "styleRole": "旁注"
+        },
+        {
+          "kind": "note",
+          "text": "同线考场表达：记 $v=\\ln(1-x)$，$v^{(m)}(0)=-(m-1)!\\ (m\\ge1)$；由乘积公式，在零点只有 $\\binom n2\\cdot2v^{(n-2)}(0)$ 留下，故 $f^{(n)}(0)=-n(n-1)(n-3)!=-n!/(n-2)$，选 A。可压缩一般阶导数的归纳演算，须保留阶数 $m=n-2\\ge1$ 及非零项系数。",
+          "styleRole": "旁注"
+        }
+      ]
+    },
+    {
+      "id": "HD_EXP",
+      "title": "指数乘平方：在一点求五阶时三项都要留",
+      "level": 2,
+      "blocks": [
+        {
+          "kind": "question",
+          "parentId": "M2-2024-Q14",
+          "rangeIds": [
+            "M2-2024-Q14-WHOLE"
+          ],
+          "stem": "已知函数 $f(x)=x^2(e^x+1)$，则 $f^{(5)}(1)=$________。",
+          "options": [],
+          "score": 5,
+          "sources": [
+            {
+              "sourceId": "src8",
+              "kind": "paper",
+              "relativePath": "资料/真题原卷/2024年考研数学（二）真题.pdf",
+              "physicalPage": 3,
+              "printedPage": 2,
+              "sha256": "b359bba35eab0ba30433a0da2b3dbb85aa2b05ccaed9ade4a3b08b1933df2279",
+              "pageVerification": "主控已核"
+            },
+            {
+              "sourceId": "src21",
+              "kind": "answer",
+              "relativePath": "资料/答案解析/数学二解析2024.pdf",
+              "physicalPage": 5,
+              "printedPage": null,
+              "sha256": "97d7afcdb0a05562d5cba7612fa21e84b6c48fa1dab942c9dc06d5a81f7bd067",
+              "pageVerification": "历史定位，待本轮逐页核对"
+            }
+          ],
+          "originalParts": []
+        },
+        {
+          "kind": "note",
+          "text": "考点：乘积高阶导数、多项式高阶导数消失、指定点代值。易错处：本题代入的是1，不能照搬上一题在0处只留一项的做法。",
+          "styleRole": "旁注"
+        },
+        {
+          "kind": "paragraph",
+          "text": "目标是五阶导数在 $1$ 处的值。先拆开 $f(x)=x^2e^x+x^2$；单独的 $x^2$ 从三阶起导数为零，只需处理乘积 $x^2e^x$。两个因子在实轴上都有各阶导数，可直接用前面的三项公式。"
+        },
+        {
+          "kind": "paragraph",
+          "text": "第一笔把 $n=5$、$v=e^x$ 代入三项公式。$e^x$ 求任何阶导数都不变，而 $x^2$ 只可能分到0、1、2次求导："
+        },
+        {
+          "kind": "equation",
+          "latex": "f^{(5)}(x)=x^2e^x+5(2x)e^x+\\binom52\\cdot2e^x=(x^2+10x+20)e^x.",
+          "editable": true
+        },
+        {
+          "kind": "paragraph",
+          "text": "这里 $\\binom52=\\dfrac{5\\cdot4}{2}=10$，是5次求导中挑两次给平方因子的方式数；它还要乘平方因子的二阶导数 $2$，所以最后一项系数为 $20$。最后才代 $x=1$："
+        },
+        {
+          "kind": "equation",
+          "latex": "\\boxed{f^{(5)}(1)=(1+10+20)e=31e.}",
+          "editable": true
+        },
+        {
+          "kind": "note",
+          "text": "检查：用同一乘积法则逐次核系数。若 $(x^2e^x)^{(k)}=e^xP_k(x)$，再求一次得到 $P_{k+1}=P_k+P_k^{\\prime}$。从 $P_0=x^2$ 出发，一至五阶依次为 $x^2+2x$、$x^2+4x+2$、$x^2+6x+6$、$x^2+8x+12$、$x^2+10x+20$，与三项公式一致。",
+          "styleRole": "旁注"
+        },
+        {
+          "kind": "note",
+          "text": "补救与返回：若少了 $x^2e^x$ 或 $10xe^x$，回“二次多项式乘一个函数”的三项式，逐项标注求导次数之和为5，再回本题代1；若最后常数写10，重算“选两次的方式数乘平方的二阶导数”；若答案写20，返回原题所求点，确认是1。",
+          "styleRole": "旁注"
+        },
+        {
+          "kind": "note",
+          "text": "同线考场表达：$f^{(5)}=(x^2e^x)^{(5)}=x^2e^x+5(2x)e^x+10\\cdot2e^x=(x^2+10x+20)e^x$，故 $f^{(5)}(1)=31e$。可压缩系数来源的文字，保留三项及最终代1。",
+          "styleRole": "旁注"
+        }
+      ]
+    },
+    {
+      "id": "HD_RETURN",
+      "title": "选法与回查：让条件决定保留哪些步骤",
+      "level": 2,
+      "blocks": [
+        {
+          "kind": "paragraph",
+          "text": "积分关系只给连续时，先借变限积分求导建立可导性，再继续求导；不能跳过存在性直接套高阶公式。显式乘积则先核定义域与各阶可导，再观察某个因子的高阶导数是否归零。"
+        },
+        {
+          "kind": "paragraph",
+          "text": "对数乘平方在 $0$ 处只留一项，是因为三项式中的 $x^2$、$x$ 在该点都为零；指数乘平方在 $1$ 处三项均保留。使计算变短的是求值点与因子结构共同作用，不能只看“高阶导数”四个字就用同一删项。"
+        },
+        {
+          "kind": "paragraph",
+          "text": "回查时先重做刚才出错的动作，再遮住解析完成对应整题：积分递推查二阶初值，对数乘积查负号和阶乘，指数乘积查三项系数及代入点。翌日可再闭卷重做检查保持；这三题已经带做，不能把重做称为首次未见检验。"
+        }
+      ]
+    }
+  ],
+  "authorMetadata": {
+    "stage": "隔离作者稿，待独立审查",
+    "sourceSnapshots": {
+      "M2-2016-Q12": {
+        "parentId": "M2-2016-Q12",
+        "fullOriginal": "已知函数 $f(x)$ 在 $(-\\infty,+\\infty)$ 上连续，且 $f(x)=(x+1)^2+2\\displaystyle\\int_0^x f(t)\\,dt$，则当 $n\\ge2$ 时，$f^{(n)}(0)=$________。",
+        "options": [],
+        "score": 4,
+        "sources": [
+          {
+            "sourceId": "src13",
+            "kind": "answer",
+            "relativePath": "资料/答案解析/数学二解析2016.pdf",
+            "physicalPage": 3,
+            "printedPage": null,
+            "sha256": "8b3ef1bb98131eae2841b6aebb7282a069a8f8113deb954f9eb2f1d39ee7b98e",
+            "pageVerification": "历史定位，待本轮逐页核对"
+          },
+          {
+            "sourceId": "src0",
+            "kind": "paper",
+            "relativePath": "资料/真题原卷/2016年考研数学（二）真题.pdf",
+            "physicalPage": 2,
+            "printedPage": 2,
+            "sha256": "37c1683df5f7df67fa4396468a363dbb79cd1a1bd6c400b3c676acb3685b522c",
+            "pageVerification": "主控原页已核"
+          }
+        ],
+        "rangeIds": [
+          "M2-2016-Q12-WHOLE"
+        ],
+        "originalParts": [
+          {
+            "id": "M2-2016-Q12-WHOLE",
+            "parentId": "M2-2016-Q12",
+            "originalMarker": null,
+            "rangeKind": "unnumbered-whole",
+            "text": "已知函数 $f(x)$ 在 $(-\\infty,+\\infty)$ 上连续，且 $f(x)=(x+1)^2+2\\displaystyle\\int_0^x f(t)\\,dt$，则当 $n\\ge2$ 时，$f^{(n)}(0)=$________。",
+            "sharedConditions": "已知函数 $f(x)$ 在 $(-\\infty,+\\infty)$ 上连续，且 $f(x)=(x+1)^2+2\\displaystyle\\int_0^x f(t)\\,dt$，则当 $n\\ge2$ 时，$f^{(n)}(0)=$________。",
+            "textStatus": "主控已核原卷，公式排版仍待Word实看",
+            "legacyDraftIds": [
+              "2016-12-whole"
+            ],
+            "score": null,
+            "scoreNote": "未擅分父题分值",
+            "mainSolution": null,
+            "methodDecision": null,
+            "reviewStatus": {
+              "source": "主控已核原问与共同条件，争议见父题",
+              "mathematics": "待审",
+              "classification": "待审",
+              "teaching": "待审",
+              "layout": "未生成",
+              "release": "未发布",
+              "student": "待真实验证"
+            },
+            "draftReference": {
+              "path": "data/逐问规范草稿.json",
+              "recordId": "M2-2016-Q12-WHOLE"
+            }
+          }
+        ],
+        "graphics": {
+          "status": "主控已核无独立原题图",
+          "items": []
+        },
+        "authorOnlyReserved": false,
+        "sourceReference": {
+          "path": "work/sums-highderivatives-20261103/sources.json",
+          "field": "parents[id=M2-2016-Q12]"
+        },
+        "sourceVerificationAttribution": "完整对象继承主控核原卷记录；本作者只读题面对象，未实看PDF，不将主控实看声称为作者实看。"
+      },
+      "M2-2020-Q04": {
+        "parentId": "M2-2020-Q04",
+        "fullOriginal": "已知函数 \\(f(x)=x^2\\ln(1-x)\\)，当 \\(n\\ge3\\) 时，\\(f^{(n)}(0)=\\)（ ）。 \\(-\\frac{n!}{n-2}\\) \\(\\frac{n!}{n-2}\\) \\(-\\frac{(n-2)!}{n}\\) \\(\\frac{(n-2)!}{n}\\)",
+        "options": [
+          {
+            "label": "A",
+            "text": "−n!/(n−2)",
+            "commonSuffix": ""
+          },
+          {
+            "label": "B",
+            "text": "n!/(n−2)",
+            "commonSuffix": ""
+          },
+          {
+            "label": "C",
+            "text": "−(n−2)!/n",
+            "commonSuffix": ""
+          },
+          {
+            "label": "D",
+            "text": "(n−2)!/n",
+            "commonSuffix": ""
+          }
+        ],
+        "score": 4,
+        "sources": [
+          {
+            "sourceId": "src17",
+            "kind": "answer",
+            "relativePath": "资料/答案解析/数学二解析2020.pdf",
+            "physicalPage": 2,
+            "printedPage": null,
+            "sha256": "19bea13de6d530127921a3917f0dabdbd5e6f158d3ae6747426611de5b553f2c",
+            "pageVerification": "历史定位，待本轮逐页核对"
+          },
+          {
+            "sourceId": "src4",
+            "kind": "paper",
+            "relativePath": "资料/真题原卷/2020年考研数学（二）真题.pdf",
+            "physicalPage": 2,
+            "printedPage": 1,
+            "sha256": "16418550646092f294bc9e2987f405f26061270ffda0d731ff992c036ae96a69",
+            "pageVerification": "主控原页已核"
+          }
+        ],
+        "rangeIds": [
+          "M2-2020-Q04-WHOLE"
+        ],
+        "originalParts": [
+          {
+            "id": "M2-2020-Q04-WHOLE",
+            "parentId": "M2-2020-Q04",
+            "originalMarker": null,
+            "rangeKind": "unnumbered-whole",
+            "text": "已知函数 \\(f(x)=x^2\\ln(1-x)\\)，当 \\(n\\ge3\\) 时，\\(f^{(n)}(0)=\\)（ ）。 \\(-\\frac{n!}{n-2}\\) \\(\\frac{n!}{n-2}\\) \\(-\\frac{(n-2)!}{n}\\) \\(\\frac{(n-2)!}{n}\\)",
+            "sharedConditions": "已知函数 \\(f(x)=x^2\\ln(1-x)\\)，当 \\(n\\ge3\\) 时，\\(f^{(n)}(0)=\\)（ ）。 \\(-\\frac{n!}{n-2}\\) \\(\\frac{n!}{n-2}\\) \\(-\\frac{(n-2)!}{n}\\) \\(\\frac{(n-2)!}{n}\\)",
+            "textStatus": "主控已核原卷，公式排版仍待Word实看",
+            "legacyDraftIds": [
+              "2020-4-整题"
+            ],
+            "score": null,
+            "scoreNote": "未擅分父题分值",
+            "mainSolution": null,
+            "methodDecision": null,
+            "reviewStatus": {
+              "source": "主控已核原问与共同条件，争议见父题",
+              "mathematics": "待审",
+              "classification": "待审",
+              "teaching": "待审",
+              "layout": "未生成",
+              "release": "未发布",
+              "student": "待真实验证"
+            },
+            "draftReference": {
+              "path": "data/逐问规范草稿.json",
+              "recordId": "M2-2020-Q04-WHOLE"
+            }
+          }
+        ],
+        "graphics": {
+          "status": "主控已核无独立原题图",
+          "items": []
+        },
+        "authorOnlyReserved": false,
+        "sourceReference": {
+          "path": "work/sums-highderivatives-20261103/sources.json",
+          "field": "parents[id=M2-2020-Q04]"
+        },
+        "sourceVerificationAttribution": "完整对象继承主控核原卷记录；本作者只读题面对象，未实看PDF，不将主控实看声称为作者实看。"
+      },
+      "M2-2024-Q14": {
+        "parentId": "M2-2024-Q14",
+        "fullOriginal": "题干原文 已知函数 $f(x)=x^2(e^x+1)$，则 $f^{(5)}(1)=$________。",
+        "options": [],
+        "score": 5,
+        "sources": [
+          {
+            "sourceId": "src8",
+            "kind": "paper",
+            "relativePath": "资料/真题原卷/2024年考研数学（二）真题.pdf",
+            "physicalPage": 3,
+            "printedPage": 2,
+            "sha256": "b359bba35eab0ba30433a0da2b3dbb85aa2b05ccaed9ade4a3b08b1933df2279",
+            "pageVerification": "主控已核"
+          },
+          {
+            "sourceId": "src21",
+            "kind": "answer",
+            "relativePath": "资料/答案解析/数学二解析2024.pdf",
+            "physicalPage": 5,
+            "printedPage": null,
+            "sha256": "97d7afcdb0a05562d5cba7612fa21e84b6c48fa1dab942c9dc06d5a81f7bd067",
+            "pageVerification": "历史定位，待本轮逐页核对"
+          }
+        ],
+        "rangeIds": [
+          "M2-2024-Q14-WHOLE"
+        ],
+        "originalParts": [
+          {
+            "id": "M2-2024-Q14-WHOLE",
+            "parentId": "M2-2024-Q14",
+            "originalMarker": null,
+            "rangeKind": "unnumbered-whole",
+            "text": "题干原文 已知函数 $f(x)=x^2(e^x+1)$，则 $f^{(5)}(1)=$________。",
+            "sharedConditions": "题干原文 已知函数 $f(x)=x^2(e^x+1)$，则 $f^{(5)}(1)=$________。",
+            "textStatus": "主控已核原问关系；规范显示前仍须公式及题册校验",
+            "legacyDraftIds": [
+              "2024-14-整题"
+            ],
+            "score": null,
+            "scoreNote": "未擅分父题分值",
+            "mainSolution": null,
+            "methodDecision": null,
+            "reviewStatus": {
+              "source": "主控原卷核读完成，差异按父题登记",
+              "mathematics": "待审",
+              "classification": "待审",
+              "teaching": "待审",
+              "layout": "未生成",
+              "release": "未发布",
+              "student": "待真实验证"
+            },
+            "draftReference": {
+              "path": "data/逐问规范草稿.json",
+              "recordId": "M2-2024-Q14-WHOLE"
+            }
+          }
+        ],
+        "graphics": {
+          "status": "主控已核本题无独立题图",
+          "items": []
+        },
+        "authorOnlyReserved": false,
+        "sourceReference": {
+          "path": "work/sums-highderivatives-20261103/sources.json",
+          "field": "parents[id=M2-2024-Q14]"
+        },
+        "sourceVerificationAttribution": "完整对象继承主控核原卷记录；本作者只读题面对象，未实看PDF，不将主控实看声称为作者实看。"
+      }
+    },
+    "choiceDraft": "work/agents/highderiv-author-20261103/route-decisions.json",
+    "exportPolicy": "只导出sections",
+    "navigation": "后置",
+    "studentExposure": "作者稿未发学生文件；三题本批拟作带做，不修改其他独立题用途或真实接触记录。",
+    "sourceDifferences": [
+      {
+        "parentId": "M2-2024-Q14",
+        "reportedBy": "主控本轮亲核原卷及解析",
+        "paper": "x^2(e^x+1)",
+        "answerRestatement": "x^2(e^x-1)",
+        "decision": "题干保留原卷加号；解析复述减号与其后加号不一致；五阶求值均为31e，不据结果倒改题面。"
+      }
+    ],
+    "independence": "先据题面独算三题及替代路线；之后收到主控结果对照。作者不做自己独审；主控须另行终裁分类和教学。",
+    "notationNormalization": "清除作者标签“题干原文”，2020把原顺序选项设独立字段并正规LaTex显示；原转录、全部原选项及来源保留于快照。",
+    "visualDecision": "三项求导次数分配和零点消项用相邻公式与文字已能准确表达，无几何图或复杂判断分支，不硬配装饰图。"
+  }
+}

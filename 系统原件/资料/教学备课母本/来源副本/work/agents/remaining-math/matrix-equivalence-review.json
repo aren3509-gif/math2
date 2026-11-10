@@ -1,0 +1,179 @@
+{
+  "schemaVersion": "matrix-equivalence-review-v2.0",
+  "actualModel": "gpt-6-astra",
+  "reasoningEffort": "high",
+  "stage": "完整两单元数学与原问已审；两处必要教学衔接待补",
+  "inputSHA256": {
+    "work/matrix-equivalence-main/U55.json": "74e4fcbc6626173ba332a2fcbe6d68a51b0daab463bc195f0774612213323f6c",
+    "work/matrix-equivalence-main/U56.json": "dd1d3a336a00f3b72405d698fe75f9d0a8aa0bddfd190b69c413a431609ce019"
+  },
+  "requiredFindings": [
+    {
+      "id": "ME-ELEMENTARY-SIDE-BRIDGE",
+      "status": "open",
+      "severity": "required-teaching-bridge",
+      "file": "work/matrix-equivalence-main/U56.json",
+      "sectionId": "COLUMN_RIGHT_MULTIPLY",
+      "blockIndex": 1,
+      "field": "text",
+      "problem": "前段仅定义“对单位矩阵做初等列变换得到H”，反段却从P的初等行消元直接跳到右乘这些初等矩阵；两套初等矩阵属于同一集合的对应尚未说明。结论正确，但零基础读者缺少由左行消元转右列变换的理由。",
+      "requiredChange": "最小补一句行/列对应：交换和非零倍乘的初等矩阵也分别表示同号列交换/倍乘；行Ri加kRj得到的初等矩阵，右乘时表示列Cj加kCi，所以每个行初等矩阵及其逆也都是某次列变换矩阵。也可直接用P的列消元证明逆向，避免切换两侧。"
+    },
+    {
+      "id": "ME-COLUMN-COEFFICIENT-ORIGIN",
+      "status": "open",
+      "severity": "required-executable-step",
+      "file": "work/matrix-equivalence-main/U56.json",
+      "sectionId": "COLUMN_PARAM_PART2",
+      "blockIndex": 1,
+      "relatedBlocks": [
+        2
+      ],
+      "problem": "“按给定列逐项核得”直接给6/−2、3/−1、4/−1三组系数，只说明验算，没有告诉初学者怎样从原矩阵找到它们；后面的p列和齐次方向都依赖这些系数，是本题实际构造的关键。",
+      "requiredChange": "补一个短求系数步骤：写cα1+dα2=z，取前两坐标c+2d=z1、c+3d=z2，故d=z2−z1、c=3z1−2z2；第三坐标因z3=−z1+3z2自动吻合。把z依次取α3、β1、β2，即得到已有三组系数。可压为一段加一行公式，不需新增全族P或练习。"
+    }
+  ],
+  "classifications": [
+    {
+      "parentId": "M2-2016-Q14",
+      "rangeId": "M2-2016-Q14-WHOLE",
+      "classification": "single",
+      "methodIds": [
+        "M-ELIM"
+      ],
+      "preserveExisting": true,
+      "approvedDefinitionVersion": "G3-LA34-local-v1.0",
+      "completeWitness": "目标矩阵R3−R1−R2为0，前两行独立故秩2。含参矩阵C1←C1+C2+C3，再R2−R1、R3−R1，得到[[a−2,−1,−1],[0,a+1,0],[0,0,a+1]]。a−1秩1；a2第一列0且后两列独立，秩2；其他a三角主元全部非零，秩3。仅a2同秩而行列等价。",
+      "authorRouteProvenance": "冻结独推先给完整det+分支见证及两差行平面替代；读库后收到主控新的合法变换链，已逐项独立核正。当前推荐采用主控无参数除法的短链，不能称它是未见提示前独推。",
+      "singleAlternatives": [
+        "独推行列式(a−2)(a+1)²再分−1秩1、2秩2完整有效；无需为了课堂采用该路线而强计DET+RANK。",
+        "独推R2−R1/R3−R1给(a+1)(−1,1,0)、(a+1)(−1,0,1)，分a−1及a≠−1后看首行分量和a−2也可判全支，但引空间描述较多。"
+      ],
+      "boundary": "已批准该范围ELIM，保留不换到未批准RANK/EIG。允许矩阵本身行列等价判秩；不把系数矩阵任意列操作说成原方程同未知量保解。"
+    },
+    {
+      "parentId": "M2-2018-Q23",
+      "rangeId": "M2-2018-Q23-P01",
+      "classification": "single",
+      "methodIds": [
+        "M-MEQ"
+      ],
+      "preserveExisting": true,
+      "approvedDefinitionVersion": "G3-LA34-local-v1.0",
+      "completeWitness": "只列变换给B=AP且P可逆。A满足左行关系(1,−3,1)A=0，故同关系必有(1,−3,1)B=0；实际后一行向量为(0,a−2,0)，得a2。以P02可逆P或显式列操作见证证明a2充分。",
+      "boundary": "不能以同秩直接推出列等价；条件保持是MEQ相容性核心，不另加SPAN/RANK。若按原问次序先仅定必要a2，应明示充分性将在下一问的可逆构造落实。"
+    },
+    {
+      "parentId": "M2-2018-Q23",
+      "rangeId": "M2-2018-Q23-P02",
+      "classification": "single",
+      "methodIds": [
+        "M-MEQ"
+      ],
+      "preserveExisting": true,
+      "approvedDefinitionVersion": "G3-LA34-local-v1.0",
+      "completeWitness": "a2时按Ap_j=β_j分列求解：P(s,t,z)=[[3−6s,4−6t,4−6z],[−1+2s,−1+2t,−1+2z],[s,t,z]]，det=z−t。选(0,0,1)得[[3,4,−2],[−1,−1,1],[0,0,1]]，det1并逐列乘回B。",
+      "boundary": "A奇异不可写A^-1B；分别求三列解会允许奇异P，故须独立核列无关或det非零。只求一个P是原问，不把全部P族变成新增考试要求。"
+    }
+  ],
+  "wholeParentClassification": {
+    "M2-2016-Q14": {
+      "classification": "single",
+      "methodIds": [
+        "M-ELIM"
+      ]
+    },
+    "M2-2018-Q23": {
+      "classification": "single",
+      "methodIds": [
+        "M-MEQ"
+      ],
+      "structure": "两真实原问同一矩阵相容性→可逆构造链，不因两问或出现三阶det核验而加方法。P01输出a2，P02输出一个P并回证P01充分性。"
+    }
+  },
+  "prerequisiteReviewPlan": [
+    "先区分同型矩阵的行列等价、仅行变换和仅列变换；等秩只足够行列等价，不足够列空间相同。",
+    "同秩行列等价的充分性须说明共同diag(I_r,0)标准形如何由消元加列操作到达，反向每步可逆；不只给必要方向。",
+    "初等列操作是右乘可逆初等矩阵；解释交换/非零倍乘/倍加为何可逆，并说明AP=B构造中每列是A列组合。",
+    "2016全参数分−1、2、其他，不能通过除a±1/2损失支；a2秩恰2须独立方向或非零二阶子式，det0只给上界。",
+    "2018把A的左行关系传给AP=B须标明固定左系数，不把A可逆当条件；实际B上a−2给必要值。",
+    "分列求解保留至少足够自由度使P可逆，最终乘回与非零det两个检查都须有。",
+    "实际只求一个P，不必把作者全解族或长列操作链全部写给学生；正文选一个稳定构造，作者证据保存完整族。"
+  ],
+  "comparisonWithParentProposedRoute": {
+    "2016": "主控C1求和后两行相减与单ELIM现有范围吻合，三支核正，比显式det再筛低秩更直接；未加新方法。",
+    "2018": "主控左行关系相容性路径与独推列空间平面必要条件等价；两边乘的方向正确，推荐保留。"
+  },
+  "sourceStatus": "本批仅读题面来源元数据，主控将实看页核；数学独推不代表本代理实看来源页。",
+  "studentStatus": "当前两处教学衔接待修，不授整批教学通过；未做WPS/跳转/学生实测。",
+  "writeBoundary": "仅隔离matrix-equivalence-*，不改正式库或重复计数，不参与历史正文精简代理范围",
+  "status": "pending-required-findings",
+  "priorInputSHA256": {
+    "work/matrix-equivalence-main/questions-only.json": "7fb30c4ea7a951fae324f10a9ad0d3745eea362b29909eaec41d63d62ad07a50",
+    "work/agents/remaining-math/matrix-equivalence-independent.json": "9e5e5c453c5f1558ddc500ad8615989e733ed7028a03dccbe76fd473df79fe26",
+    "data/方法与组合总表.json": "ae2c2bb9b1ece7f750608af3bc72ebf795501cb6bfb5f1f401171a865f923171"
+  },
+  "coverage": {
+    "U55": {
+      "sections": [
+        "U55_START",
+        "EQUIVALENCE_RULE",
+        "EQUIVALENCE_PARAMETER"
+      ],
+      "blockCount": 13
+    },
+    "U56": {
+      "sections": [
+        "U56_START",
+        "COLUMN_RIGHT_MULTIPLY",
+        "COLUMN_PARAM_PART1",
+        "COLUMN_PARAM_PART2"
+      ],
+      "blockCount": 20
+    }
+  },
+  "closedInitialFindings": [
+    {
+      "id": "ME-BODY-PENDING",
+      "status": "closed-review-completed",
+      "reason": "U55/U56全部sections及题面/真小问已审，数学结论通过；两处新教学衔接待局部修。"
+    }
+  ],
+  "perUnitReview": [
+    {
+      "unitId": "U55",
+      "parentId": "M2-2016-Q14",
+      "status": "passed",
+      "checks": [
+        "完整3×3原题每个元素、正负号及WHOLE保留，题面与快照只定界符规范化后逐字一致。",
+        "同尺寸、允许行列两类变换、每步可逆及秩保持均说清；由主元列移前、行约化、列消去余列到标准形说明同秩充分性。",
+        "目标矩阵第三行减前两行得零，前两行不同主元，秩2。",
+        "C1求和再R2/R3减R1得到三角式逐项正确，无除a−2/a+1。",
+        "a−1只一非零行秩1；a2后两行独立、首行是−1/3倍两行之和，秩2；其他三非零主元秩3。全参数覆盖。",
+        "末检正确提醒不能一般数非零三角对角当秩，排除只det0导致−1误收。备注均必要，无管理文字。"
+      ]
+    },
+    {
+      "unitId": "U56",
+      "parentId": "M2-2018-Q23",
+      "status": "pending-two-short-bridges",
+      "checks": [
+        "真实Ⅰ求a、Ⅱ求一个可逆P均在完整题干与originalParts保留，不拆成独立父题；无缺条件/新增原问。",
+        "从连续列变换给AP=B、P可逆正确；反向等价结论正确，但行初等矩阵→列动作对应须补一短句。",
+        "A左行关系R1−3R2+R3=0对全部a成立，右乘P后传给B，B关系(0,a−2,0)给唯一必要a2。",
+        "明确必要值需后续可逆构造回证充分，未凭同秩断言列等价。",
+        "a2的三组列表示全部正确，但如何找到系数需补短解方程步骤，避免关键构造只给现成结果。",
+        "p1=(3,−1,0)、p2=(4,−1,0)，v=(−6,2,1)满足Av0，p3=p2+v=(−2,1,1)正确。",
+        "P第三行展开det[[3,4],[−1,−1]]=1，两首列独立且第三列新增方向；不是仅以三列不同保证可逆。AP逐列得β1、β2、β2，恰B。",
+        "没有误写A^-1B（A奇异），没有展示非所求全部P族；两问同MEQ链，不新增方法。"
+      ]
+    }
+  ],
+  "sourceCoverage": {
+    "stemAndRangeComparison": "两题stem与sourceSnapshots verifiedStem规范化后逐字相等，rangeIds完全相同。",
+    "sourceEvidence": "主控报告本批实际看两原卷页完整题面；本代理仅读快照和来源元数据，未声称本轮亲看PDF页。",
+    "nativeRepresentation": "原生矩阵、三支表及逐列等式足够，无额外图需求。"
+  },
+  "classificationDecision": "2016单M-ELIM，2018P01/P02及整题单M-MEQ；按原批准范围保持不变，不新增计数或修改库。",
+  "nextReviewScope": "只核U56上述两段最小补充及两JSON完整差异，未改数学/原问复用本报告。"
+}

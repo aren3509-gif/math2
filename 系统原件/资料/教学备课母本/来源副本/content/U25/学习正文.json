@@ -1,0 +1,758 @@
+{
+  "schemaVersion": "main-learning-body-v1",
+  "unitId": "U25",
+  "workedParentIds": [
+    "M2-2017-Q20"
+  ],
+  "sections": [
+    {
+      "id": "U25_START",
+      "title": "圆域二重积分：从圆心选极坐标",
+      "level": 2,
+      "blocks": [
+        {
+          "kind": "question",
+          "parentId": "M2-2017-Q20",
+          "rangeIds": [
+            "M2-2017-Q20-WHOLE"
+          ],
+          "stem": "已知平面区域 $D=\\{(x,y)\\mid x^2+y^2\\le2y\\}$，计算二重积分 $\\displaystyle\\iint_D(x+1)^2\\,dxdy$。",
+          "options": [],
+          "score": 11,
+          "sources": [
+            {
+              "sourceId": "src1",
+              "relativePath": "资料/真题原卷/2017年考研数学（二）真题.pdf",
+              "absolutePath": "D:\\ChatGPT\\数二手册\\数二手册word版\\资料\\真题原卷\\2017年考研数学（二）真题.pdf",
+              "physicalPage": 3,
+              "printedPage": "3",
+              "sha256": "a9628443881a31ebeafa9b2e6599adb1e2cfff72c8fe01adc9547ff53663f839",
+              "historicalSHA256": "a9628443881a31ebeafa9b2e6599adb1e2cfff72c8fe01adc9547ff53663f839",
+              "hashMatchesHistorical": true,
+              "imagePath": "work/agents/2023/fullbook-audit/2017-paper-p3.png",
+              "imageAbsolutePath": "D:\\ChatGPT\\数二手册\\数二手册word版\\work\\agents\\2023\\fullbook-audit\\2017-paper-p3.png",
+              "imageSHA256": "54b4803b1d57cd3e5cdea3bafccd18b13a813b90cfec2cff860c338e11d7bcee",
+              "historicalActuallyViewed": true,
+              "actuallyViewedThisCompilation": false,
+              "viewingEvidenceFile": "work/agents/2023/fullbook-audit/batch22-review.json",
+              "viewingEvidenceFileSHA256": "c39c2aaba82597a4df08aa4984cae3a1ecc0eb8baf1b02ce5c49e8a33e4232a3"
+            },
+            {
+              "sourceId": "src14",
+              "relativePath": "资料/答案解析/数学二解析2017.pdf",
+              "absolutePath": "D:\\ChatGPT\\数二手册\\数二手册word版\\资料\\答案解析\\数学二解析2017.pdf",
+              "physicalPage": 5,
+              "printedPage": "162",
+              "sha256": "1d3139cd551956372dec524156132f099a54f23eb05812d07feec9679000bb16",
+              "historicalSHA256": "1d3139cd551956372dec524156132f099a54f23eb05812d07feec9679000bb16",
+              "hashMatchesHistorical": true,
+              "imagePath": "work/agents/2023/fullbook-audit/2017-answer-p5.png",
+              "imageAbsolutePath": "D:\\ChatGPT\\数二手册\\数二手册word版\\work\\agents\\2023\\fullbook-audit\\2017-answer-p5.png",
+              "imageSHA256": "474743a30d7836129c98b0eb262cd053071e1a7557206302f143d9c9c2ec90a3",
+              "historicalActuallyViewed": true,
+              "actuallyViewedThisCompilation": false,
+              "viewingEvidenceFile": "work/agents/2023/fullbook-audit/batch22-review.json",
+              "viewingEvidenceFileSHA256": "c39c2aaba82597a4df08aa4984cae3a1ecc0eb8baf1b02ce5c49e8a33e4232a3"
+            }
+          ],
+          "originalParts": []
+        },
+        {
+          "kind": "note",
+          "text": "考点：圆域、平移极坐标、面积元与基本三角积分。先找圆心，再选角度与半径；不是所有圆都以原点为圆心。",
+          "styleRole": "旁注"
+        }
+      ]
+    },
+    {
+      "id": "DPOL_BASIC",
+      "title": "把圆心读准，再写坐标",
+      "level": 2,
+      "blocks": [
+        {
+          "kind": "equation",
+          "latex": "x^2+y^2\\le2y\\quad\\Longleftrightarrow\\quad x^2+(y-1)^2\\le1.",
+          "editable": true
+        },
+        {
+          "kind": "paragraph",
+          "text": "圆心是 $(0,1)$，半径1。先平移坐标：$u=x$、$v=y-1$。平移只换位置，不改变小块面积。然后从新圆心量 $r$ 和 $\\theta$："
+        },
+        {
+          "kind": "equation",
+          "latex": "x=r\\cos\\theta,\\qquad y=1+r\\sin\\theta,\\qquad0\\le r\\le1,\\quad0\\le\\theta\\le2\\pi.",
+          "editable": true
+        },
+        {
+          "kind": "figure",
+          "path": "work/ext-double-main-review/assets/平移圆心的极坐标.png",
+          "source": "work/ext-double-main-review/assets/平移圆心的极坐标.svg",
+          "sha256": "789faee881fb3e8c57644d0b91cbaeec3682cfae6027d58af919ca3b4db4a4d6",
+          "role": "教学示意",
+          "purpose": "标清圆心、半径、角度起始射线和整周范围"
+        },
+        {
+          "kind": "paragraph",
+          "text": "θ扫一整周，r从圆心扫到圆周，覆盖整个圆盘。圆心和角度接缝可能有重复表示，但只占零面积，不使积分重复累加。"
+        }
+      ]
+    },
+    {
+      "id": "DPOL_AREA",
+      "title": "面积元为什么多出r",
+      "level": 2,
+      "blocks": [
+        {
+          "kind": "paragraph",
+          "text": "一个很小的扇块，径向宽度约 $dr$，沿圆弧的宽度约 $r\\,d\\theta$，因此面积元带 $r$。用坐标变换求导也能精确给出同一因子："
+        },
+        {
+          "kind": "equation",
+          "latex": "\\left|\\frac{\\partial(x,y)}{\\partial(r,\\theta)}\\right|=\\left|\\begin{matrix}\\cos\\theta&-r\\sin\\theta\\\\\\sin\\theta&r\\cos\\theta\\end{matrix}\\right|=r,\\qquad dx\\,dy=r\\,dr\\,d\\theta.",
+          "editable": true
+        },
+        {
+          "kind": "paragraph",
+          "text": "变换在 $r>0$、去掉一条角度接缝后光滑且一一对应，面积比例取绝对值。本题 $r\\ge0$，故因子就是 $r$。原被积式是多项式，闭圆盘上连续，可使用这个变换。"
+        },
+        {
+          "kind": "note",
+          "text": "平移后仍需r因子。只把x、y换成三角表达式而漏面积元，会把同一小扇块的面积算错。",
+          "styleRole": "旁注"
+        }
+      ]
+    },
+    {
+      "id": "DPOL_WORKED",
+      "title": "展开三项，各自算完",
+      "level": 2,
+      "blocks": [
+        {
+          "kind": "equation",
+          "latex": "I=\\int_0^{2\\pi}d\\theta\\int_0^1(r\\cos\\theta+1)^2r\\,dr.",
+          "editable": true
+        },
+        {
+          "kind": "equation",
+          "latex": "(r\\cos\\theta+1)^2r=r^3\\cos^2\\theta+2r^2\\cos\\theta+r.",
+          "editable": true
+        },
+        {
+          "kind": "paragraph",
+          "text": "先积r，再积θ，各项系数分别来自幂函数积分："
+        },
+        {
+          "kind": "equation",
+          "latex": "I=\\int_0^{2\\pi}\\left(\\frac14\\cos^2\\theta+\\frac23\\cos\\theta+\\frac12\\right)d\\theta.",
+          "editable": true
+        },
+        {
+          "kind": "equation",
+          "latex": "\\int_0^{2\\pi}\\cos\\theta\\,d\\theta=0,\\qquad\\cos^2\\theta=\\frac{1+\\cos2\\theta}{2},\\qquad\\int_0^{2\\pi}\\cos^2\\theta\\,d\\theta=\\pi.",
+          "editable": true
+        },
+        {
+          "kind": "equation",
+          "latex": "I=\\frac\\pi4+0+\\pi=\\boxed{\\frac{5\\pi}4}.",
+          "editable": true
+        },
+        {
+          "kind": "paragraph",
+          "text": "常数项贡献整个圆盘面积 $\\pi$，平方项非负且贡献 $\\frac\\pi4$，交叉项在整周积分后为0。因此结果大于 $\\pi$，且各项来源可分别回查。"
+        },
+        {
+          "kind": "note",
+          "text": "考场保留配方后的圆心半径、平移极坐标及完整范围、面积元 $r$，再按三项算得 $5\\pi/4$。面积元来源和路线比较的长解释可压缩，平移后不能漏乘 $r$。",
+          "styleRole": "旁注"
+        }
+      ]
+    },
+    {
+      "id": "DPOL_REMEDY",
+      "title": "为什么选平移后的路线",
+      "level": 2,
+      "blocks": [
+        {
+          "kind": "paragraph",
+          "text": "若直接用原点极坐标，边界会变成 $0\\le\\theta\\le\\pi$、$0\\le r\\le2\\sin\\theta$，也能完成，但会出现更多高次三角乘积。本题移到圆心后上限恒为1，展开只有三个基础项，更容易检查。"
+        },
+        {
+          "kind": "table",
+          "headers": [
+            "最早卡点",
+            "返回动作"
+          ],
+          "rows": [
+            [
+              "圆心误读为原点",
+              "先配成 $x^2+(y-1)^2\\le1$"
+            ],
+            [
+              "角度只扫半周",
+              "新原点是圆心，圆盘应转满一周"
+            ],
+            [
+              "漏掉r",
+              "回面积元，随变换一起替换"
+            ],
+            [
+              "结果只剩圆面积",
+              "检查平方展开的 $r^3\\cos^2\\theta$ 项是否漏掉"
+            ]
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "text": "回做先写区域和变换范围，再代被积式与面积元；最后按三项贡献回查。"
+        }
+      ]
+    }
+  ],
+  "authorMetadata": {
+    "stage": "隔离审稿",
+    "sourcePackage": "work/agents/2023/fullbook-audit/astra-remaining-compilation.json",
+    "sourcePackageSHA256": "e8e20830f920022cbbfc38cf60fd86ef23468019336c5f4ae852c0b389f7e378",
+    "sourceSnapshots": {
+      "M2-2017-Q20": {
+        "parentId": "M2-2017-Q20",
+        "year": 2017,
+        "kind": "solution",
+        "score": 11,
+        "authorOnlyReserved": false,
+        "fullOriginal": "已知平面区域 $D=\\{(x,y)\\mid x^2+y^2\\le2y\\}$，计算二重积分 $\\displaystyle\\iint_D(x+1)^2\\,dxdy$。",
+        "options": [],
+        "originalTasks": [
+          {
+            "rangeId": "M2-2017-Q20-WHOLE",
+            "originalMarker": null,
+            "text": "已知平面区域 $D=\\{(x,y)\\mid x^2+y^2\\le2y\\}$，计算二重积分 $\\displaystyle\\iint_D(x+1)^2\\,dxdy$。",
+            "sharedConditions": "已知平面区域 $D=\\{(x,y)\\mid x^2+y^2\\le2y\\}$，计算二重积分 $\\displaystyle\\iint_D(x+1)^2\\,dxdy$。",
+            "sourceBlocked": false,
+            "teachingStepIds": [
+              "M2-2017-Q20-STEP-01",
+              "M2-2017-Q20-STEP-02",
+              "M2-2017-Q20-STEP-03",
+              "M2-2017-Q20-STEP-04"
+            ],
+            "priorPartOutputUsed": null
+          }
+        ],
+        "originalGraphics": {
+          "status": "主控已核无独立原题图",
+          "items": []
+        },
+        "teachingSource": {
+          "file": "work/agents/2023/fullbook-audit/batch22-teaching.json",
+          "pointer": "/lessons/1",
+          "sha256": "168de29ad407cadde77ef45645fed8c7bcd15e9440a2e723bba29cb35f958163"
+        },
+        "mathSource": {
+          "file": "work/agents/2023/fullbook-audit/batch22-review.json",
+          "pointer": "/items/1",
+          "sha256": "c39c2aaba82597a4df08aa4984cae3a1ecc0eb8baf1b02ce5c49e8a33e4232a3"
+        },
+        "allHistoricalCoveragePointers": [
+          {
+            "rangeId": "M2-2017-Q20-WHOLE",
+            "originalMarker": null,
+            "text": "已知平面区域 $D=\\{(x,y)\\mid x^2+y^2\\le2y\\}$，计算二重积分 $\\displaystyle\\iint_D(x+1)^2\\,dxdy$。",
+            "sharedConditions": "已知平面区域 $D=\\{(x,y)\\mid x^2+y^2\\le2y\\}$，计算二重积分 $\\displaystyle\\iint_D(x+1)^2\\,dxdy$。",
+            "mathEvidence": [
+              {
+                "file": "work/agents/2023/fullbook-audit/batch22-review.json",
+                "pointer": "/items/1/stableMainSolution",
+                "basis": "实际完整作者主体字段存在；不是引用路径或旧规范草稿。"
+              },
+              {
+                "file": "work/agents/2023/fullbook-audit/batch22-review.json",
+                "pointer": "/items/1/independentDerivation",
+                "basis": "实际完整作者主体字段存在；不是引用路径或旧规范草稿。"
+              },
+              {
+                "file": "work/agents/2023/fullbook-audit/batch22-teaching.json",
+                "pointer": "/lessons/1/teachingSteps",
+                "basis": "实际完整作者主体字段存在；不是引用路径或旧规范草稿。"
+              }
+            ],
+            "teachingEvidence": [
+              {
+                "file": "work/agents/2023/fullbook-audit/batch22-teaching.json",
+                "pointer": "/lessons/1/teachingSteps",
+                "basis": "实际逐步作者正文；完整性为作者覆盖申报，不等于教学质量验收。"
+              }
+            ]
+          }
+        ],
+        "sources": [
+          {
+            "sourceId": "src1",
+            "relativePath": "资料/真题原卷/2017年考研数学（二）真题.pdf",
+            "absolutePath": "D:\\ChatGPT\\数二手册\\数二手册word版\\资料\\真题原卷\\2017年考研数学（二）真题.pdf",
+            "physicalPage": 3,
+            "printedPage": "3",
+            "sha256": "a9628443881a31ebeafa9b2e6599adb1e2cfff72c8fe01adc9547ff53663f839",
+            "historicalSHA256": "a9628443881a31ebeafa9b2e6599adb1e2cfff72c8fe01adc9547ff53663f839",
+            "hashMatchesHistorical": true,
+            "imagePath": "work/agents/2023/fullbook-audit/2017-paper-p3.png",
+            "imageAbsolutePath": "D:\\ChatGPT\\数二手册\\数二手册word版\\work\\agents\\2023\\fullbook-audit\\2017-paper-p3.png",
+            "imageSHA256": "54b4803b1d57cd3e5cdea3bafccd18b13a813b90cfec2cff860c338e11d7bcee",
+            "historicalActuallyViewed": true,
+            "actuallyViewedThisCompilation": false,
+            "viewingEvidenceFile": "work/agents/2023/fullbook-audit/batch22-review.json",
+            "viewingEvidenceFileSHA256": "c39c2aaba82597a4df08aa4984cae3a1ecc0eb8baf1b02ce5c49e8a33e4232a3"
+          },
+          {
+            "sourceId": "src14",
+            "relativePath": "资料/答案解析/数学二解析2017.pdf",
+            "absolutePath": "D:\\ChatGPT\\数二手册\\数二手册word版\\资料\\答案解析\\数学二解析2017.pdf",
+            "physicalPage": 5,
+            "printedPage": "162",
+            "sha256": "1d3139cd551956372dec524156132f099a54f23eb05812d07feec9679000bb16",
+            "historicalSHA256": "1d3139cd551956372dec524156132f099a54f23eb05812d07feec9679000bb16",
+            "hashMatchesHistorical": true,
+            "imagePath": "work/agents/2023/fullbook-audit/2017-answer-p5.png",
+            "imageAbsolutePath": "D:\\ChatGPT\\数二手册\\数二手册word版\\work\\agents\\2023\\fullbook-audit\\2017-answer-p5.png",
+            "imageSHA256": "474743a30d7836129c98b0eb262cd053071e1a7557206302f143d9c9c2ec90a3",
+            "historicalActuallyViewed": true,
+            "actuallyViewedThisCompilation": false,
+            "viewingEvidenceFile": "work/agents/2023/fullbook-audit/batch22-review.json",
+            "viewingEvidenceFileSHA256": "c39c2aaba82597a4df08aa4984cae3a1ecc0eb8baf1b02ce5c49e8a33e4232a3"
+          }
+        ],
+        "priorExposure": "已阅历史原卷、解析及自己完整推导；本批复用已实看证据并重核字节哈希，不称再次看页或盲审。",
+        "sourceComparison": "原解用对称加原点极坐标，独立平移路线更短，均5π/4。",
+        "candidateSingleAlternatives": {
+          "candidateExplanation": "平移极坐标直接完整替代；普通极坐标或先对称为备选。",
+          "completeMathematicalDiscussionRetainedAt": "M2-2017-Q20-FULL-MATH",
+          "formalDecision": null
+        },
+        "methodLibrarySnapshot": "candidate-v0.2-with-local-approvals",
+        "originalConditionsVersusInterpretation": "按fullOriginal保留原条件；区间有效性和定理前提在讲解中说明，来源歧义不补成原文。",
+        "finalClassification": null,
+        "finalTeachingApproval": null,
+        "sectionId": "M2-2017-Q20-AFTER"
+      }
+    },
+    "classificationDecisions": {
+      "M2-2017-Q20": {
+        "classification": "单题型",
+        "methodIds": [
+          "M-DPOL"
+        ],
+        "methodId": "M-DPOL",
+        "methodVersion": "G3-integrals14-root-v1.0",
+        "reason": "圆心(0,1)半径1，x=r cosθ,y=1+r sinθ；r∈[0,1],θ∈[0,2π]。积分(r cosθ+1)²r直接展开积分给π/4+0+π=5π/4。",
+        "alternativeReview": "平移极坐标明确Jacobian r，三角平方降幂为B-A及B-I；交叉项对完整角区间直接代原函数，不必另用ISYM。",
+        "nonBasicMethodCountUpperBound": 1,
+        "completeWitness": {
+          "sourceFile": "work/astra-87-root-reviewed-content.json",
+          "sha256": "648341a119165f08942578ed25bcf68300654fb777e3613cb41468304f5579f8",
+          "parentId": "M2-2017-Q20",
+          "stepIds": [
+            "M2-2017-Q20-STEP-01",
+            "M2-2017-Q20-STEP-02",
+            "M2-2017-Q20-STEP-03",
+            "M2-2017-Q20-STEP-04"
+          ],
+          "completeBlocks": [
+            {
+              "id": "M2-2017-Q20-STEP-01",
+              "stepNumber": 1,
+              "title": "先找圆心",
+              "blocks": [
+                {
+                  "type": "paragraph",
+                  "text": "$x^{2}+y^{2}\\le 2y$改写为$x^{2}+(y-1)^{2}\\le 1$。圆心$(0,1)$、半径$1$；不要误作以原点为圆心。",
+                  "id": "M2-2017-Q20-STEP-01-body",
+                  "runs": [
+                    {
+                      "type": "math",
+                      "source": "x²+y²≤2y",
+                      "latex": "x^{2}+y^{2}\\le 2y",
+                      "editable": true,
+                      "conversion": "reviewed-source-math-span"
+                    },
+                    {
+                      "type": "text",
+                      "text": "改写为"
+                    },
+                    {
+                      "type": "math",
+                      "source": "x²+(y−1)²≤1",
+                      "latex": "x^{2}+(y-1)^{2}\\le 1",
+                      "editable": true,
+                      "conversion": "reviewed-source-math-span"
+                    },
+                    {
+                      "type": "text",
+                      "text": "。圆心"
+                    },
+                    {
+                      "type": "math",
+                      "source": "(0,1)",
+                      "latex": "(0,1)",
+                      "editable": true,
+                      "conversion": "reviewed-source-math-span"
+                    },
+                    {
+                      "type": "text",
+                      "text": "、半径"
+                    },
+                    {
+                      "type": "math",
+                      "source": "1",
+                      "latex": "1",
+                      "editable": true,
+                      "conversion": "reviewed-source-math-span"
+                    },
+                    {
+                      "type": "text",
+                      "text": "；不要误作以原点为圆心。"
+                    }
+                  ],
+                  "sourceText": "x²+y²≤2y改写为x²+(y−1)²≤1。圆心(0,1)、半径1；不要误作以原点为圆心。",
+                  "mathTypesetting": "exact-span-normalized-candidate"
+                }
+              ]
+            },
+            {
+              "id": "M2-2017-Q20-STEP-02",
+              "stepNumber": 2,
+              "title": "以真正圆心作极坐标",
+              "blocks": [
+                {
+                  "type": "paragraph",
+                  "text": "设$x=r \\cos \\theta$、$y=1+r \\sin \\theta$。$r$从$0$到$1$，$\\theta$从$0$到$2\\pi$，面积元$dxdy=r drd\\theta$。平移没有改变面积比例，径向因子$r$仍必须保留。",
+                  "id": "M2-2017-Q20-STEP-02-body",
+                  "runs": [
+                    {
+                      "type": "text",
+                      "text": "设"
+                    },
+                    {
+                      "type": "math",
+                      "source": "x=r cosθ",
+                      "latex": "x=r \\cos \\theta",
+                      "editable": true,
+                      "conversion": "reviewed-source-math-span"
+                    },
+                    {
+                      "type": "text",
+                      "text": "、"
+                    },
+                    {
+                      "type": "math",
+                      "source": "y=1+r sinθ",
+                      "latex": "y=1+r \\sin \\theta",
+                      "editable": true,
+                      "conversion": "reviewed-source-math-span"
+                    },
+                    {
+                      "type": "text",
+                      "text": "。"
+                    },
+                    {
+                      "type": "math",
+                      "source": "r",
+                      "latex": "r",
+                      "editable": true,
+                      "conversion": "reviewed-source-math-span"
+                    },
+                    {
+                      "type": "text",
+                      "text": "从"
+                    },
+                    {
+                      "type": "math",
+                      "source": "0",
+                      "latex": "0",
+                      "editable": true,
+                      "conversion": "reviewed-source-math-span"
+                    },
+                    {
+                      "type": "text",
+                      "text": "到"
+                    },
+                    {
+                      "type": "math",
+                      "source": "1",
+                      "latex": "1",
+                      "editable": true,
+                      "conversion": "reviewed-source-math-span"
+                    },
+                    {
+                      "type": "text",
+                      "text": "，"
+                    },
+                    {
+                      "type": "math",
+                      "source": "θ",
+                      "latex": "\\theta",
+                      "editable": true,
+                      "conversion": "reviewed-source-math-span"
+                    },
+                    {
+                      "type": "text",
+                      "text": "从"
+                    },
+                    {
+                      "type": "math",
+                      "source": "0",
+                      "latex": "0",
+                      "editable": true,
+                      "conversion": "reviewed-source-math-span"
+                    },
+                    {
+                      "type": "text",
+                      "text": "到"
+                    },
+                    {
+                      "type": "math",
+                      "source": "2π",
+                      "latex": "2\\pi",
+                      "editable": true,
+                      "conversion": "reviewed-source-math-span"
+                    },
+                    {
+                      "type": "text",
+                      "text": "，面积元"
+                    },
+                    {
+                      "type": "math",
+                      "source": "dxdy=r drdθ",
+                      "latex": "dxdy=r drd\\theta",
+                      "editable": true,
+                      "conversion": "reviewed-source-math-span"
+                    },
+                    {
+                      "type": "text",
+                      "text": "。平移没有改变面积比例，径向因子"
+                    },
+                    {
+                      "type": "math",
+                      "source": "r",
+                      "latex": "r",
+                      "editable": true,
+                      "conversion": "reviewed-source-math-span"
+                    },
+                    {
+                      "type": "text",
+                      "text": "仍必须保留。"
+                    }
+                  ],
+                  "sourceText": "设x=r cosθ、y=1+r sinθ。r从0到1，θ从0到2π，面积元dxdy=r drdθ。平移没有改变面积比例，径向因子r仍必须保留。",
+                  "mathTypesetting": "exact-span-normalized-candidate"
+                }
+              ]
+            },
+            {
+              "id": "M2-2017-Q20-STEP-03",
+              "stepNumber": 3,
+              "title": "完整展开再逐项计算",
+              "blocks": [
+                {
+                  "type": "paragraph",
+                  "text": "$I=\\int _{0}^{2\\pi }\\int _{0}^{1}(r \\cos \\theta +1)^{2}r drd\\theta$。展开得到$r^{3}\\cos ^{2}\\theta +2r^{2}\\cos \\theta +r$。利用$\\int \\cos ^{2}\\theta =\\pi$、$\\int \\cos \\theta =0$、$\\int 1=2\\pi$，得$I=(1/4)\\pi +(2/3)\\cdot 0+(1/2)\\cdot 2\\pi =5\\pi /4$。",
+                  "id": "M2-2017-Q20-STEP-03-body",
+                  "runs": [
+                    {
+                      "type": "math",
+                      "source": "I=∫₀^{2π}∫₀¹(r cosθ+1)²r drdθ",
+                      "latex": "I=\\int _{0}^{2\\pi }\\int _{0}^{1}(r \\cos \\theta +1)^{2}r drd\\theta",
+                      "editable": true,
+                      "conversion": "reviewed-source-math-span"
+                    },
+                    {
+                      "type": "text",
+                      "text": "。展开得到"
+                    },
+                    {
+                      "type": "math",
+                      "source": "r³cos²θ+2r²cosθ+r",
+                      "latex": "r^{3}\\cos ^{2}\\theta +2r^{2}\\cos \\theta +r",
+                      "editable": true,
+                      "conversion": "reviewed-source-math-span"
+                    },
+                    {
+                      "type": "text",
+                      "text": "。利用"
+                    },
+                    {
+                      "type": "math",
+                      "source": "∫cos²θ=π",
+                      "latex": "\\int \\cos ^{2}\\theta =\\pi",
+                      "editable": true,
+                      "conversion": "reviewed-source-math-span"
+                    },
+                    {
+                      "type": "text",
+                      "text": "、"
+                    },
+                    {
+                      "type": "math",
+                      "source": "∫cosθ=0",
+                      "latex": "\\int \\cos \\theta =0",
+                      "editable": true,
+                      "conversion": "reviewed-source-math-span"
+                    },
+                    {
+                      "type": "text",
+                      "text": "、"
+                    },
+                    {
+                      "type": "math",
+                      "source": "∫1=2π",
+                      "latex": "\\int 1=2\\pi",
+                      "editable": true,
+                      "conversion": "reviewed-source-math-span"
+                    },
+                    {
+                      "type": "text",
+                      "text": "，得"
+                    },
+                    {
+                      "type": "math",
+                      "source": "I=(1/4)π+(2/3)·0+(1/2)·2π=5π/4",
+                      "latex": "I=(1/4)\\pi +(2/3)\\cdot 0+(1/2)\\cdot 2\\pi =5\\pi /4",
+                      "editable": true,
+                      "conversion": "reviewed-source-math-span"
+                    },
+                    {
+                      "type": "text",
+                      "text": "。"
+                    }
+                  ],
+                  "sourceText": "I=∫₀^{2π}∫₀¹(r cosθ+1)²r drdθ。展开得到r³cos²θ+2r²cosθ+r。利用∫cos²θ=π、∫cosθ=0、∫1=2π，得I=(1/4)π+(2/3)·0+(1/2)·2π=5π/4。",
+                  "mathTypesetting": "exact-span-normalized-candidate"
+                }
+              ]
+            },
+            {
+              "id": "M2-2017-Q20-STEP-04",
+              "stepNumber": 4,
+              "title": "检查方法的必要性",
+              "blocks": [
+                {
+                  "type": "paragraph",
+                  "text": "常数项贡献圆面积$\\pi$，平方项贡献$\\pi /4$，交叉项为$0$，结果大于$\\pi$合理。原点极坐标也可做，但$r$上限是$2\\sin \\theta$且$\\theta$只从$0$到$\\pi$，幂次计算更长；本题已有平移极坐标完整替代，不据旧“对称”标签宣布必须组合。",
+                  "id": "M2-2017-Q20-STEP-04-body",
+                  "runs": [
+                    {
+                      "type": "text",
+                      "text": "常数项贡献圆面积"
+                    },
+                    {
+                      "type": "math",
+                      "source": "π",
+                      "latex": "\\pi",
+                      "editable": true,
+                      "conversion": "reviewed-source-math-span"
+                    },
+                    {
+                      "type": "text",
+                      "text": "，平方项贡献"
+                    },
+                    {
+                      "type": "math",
+                      "source": "π/4",
+                      "latex": "\\pi /4",
+                      "editable": true,
+                      "conversion": "reviewed-source-math-span"
+                    },
+                    {
+                      "type": "text",
+                      "text": "，交叉项为"
+                    },
+                    {
+                      "type": "math",
+                      "source": "0",
+                      "latex": "0",
+                      "editable": true,
+                      "conversion": "reviewed-source-math-span"
+                    },
+                    {
+                      "type": "text",
+                      "text": "，结果大于"
+                    },
+                    {
+                      "type": "math",
+                      "source": "π",
+                      "latex": "\\pi",
+                      "editable": true,
+                      "conversion": "reviewed-source-math-span"
+                    },
+                    {
+                      "type": "text",
+                      "text": "合理。原点极坐标也可做，但"
+                    },
+                    {
+                      "type": "math",
+                      "source": "r",
+                      "latex": "r",
+                      "editable": true,
+                      "conversion": "reviewed-source-math-span"
+                    },
+                    {
+                      "type": "text",
+                      "text": "上限是"
+                    },
+                    {
+                      "type": "math",
+                      "source": "2sinθ",
+                      "latex": "2\\sin \\theta",
+                      "editable": true,
+                      "conversion": "reviewed-source-math-span"
+                    },
+                    {
+                      "type": "text",
+                      "text": "且"
+                    },
+                    {
+                      "type": "math",
+                      "source": "θ",
+                      "latex": "\\theta",
+                      "editable": true,
+                      "conversion": "reviewed-source-math-span"
+                    },
+                    {
+                      "type": "text",
+                      "text": "只从"
+                    },
+                    {
+                      "type": "math",
+                      "source": "0",
+                      "latex": "0",
+                      "editable": true,
+                      "conversion": "reviewed-source-math-span"
+                    },
+                    {
+                      "type": "text",
+                      "text": "到"
+                    },
+                    {
+                      "type": "math",
+                      "source": "π",
+                      "latex": "\\pi",
+                      "editable": true,
+                      "conversion": "reviewed-source-math-span"
+                    },
+                    {
+                      "type": "text",
+                      "text": "，幂次计算更长；本题已有平移极坐标完整替代，不据旧“对称”标签宣布必须组合。"
+                    }
+                  ],
+                  "sourceText": "常数项贡献圆面积π，平方项贡献π/4，交叉项为0，结果大于π合理。原点极坐标也可做，但r上限是2sinθ且θ只从0到π，幂次计算更长；本题已有平移极坐标完整替代，不据旧“对称”标签宣布必须组合。",
+                  "mathTypesetting": "exact-span-normalized-candidate"
+                }
+              ]
+            }
+          ]
+        },
+        "evidence": "qa/全册-积分与基本极限十四题分类主控终裁.json",
+        "scopeLimit": "审定尺度与合理路线范围；不代表全册教学或版式达标。"
+      }
+    },
+    "exportPolicy": "只导出sections；作者快照不导出",
+    "navigation": "后置"
+  }
+}

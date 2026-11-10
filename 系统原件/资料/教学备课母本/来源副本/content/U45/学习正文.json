@@ -1,0 +1,385 @@
+{
+  "schemaVersion": "main-learning-body-v1",
+  "unitId": "U45",
+  "workedParentIds": [
+    "M2-2018-Q20"
+  ],
+  "sections": [
+    {
+      "id": "U45_START",
+      "title": "动点面积变化率：先把面积写成位置的函数",
+      "level": 2,
+      "blocks": [
+        {
+          "kind": "paragraph",
+          "text": "本节要从动点速度求面积随时间的变化率。先会两点式直线方程、上减下定积分及有限链式求导。圆盘体积中的“取截线再累加”思路也可用于平面面积，但这里每片累加的是高度乘宽度。"
+        }
+      ]
+    },
+    {
+      "id": "AREA_RATE_MODEL",
+      "title": "用u记动点，用x记切片",
+      "level": 2,
+      "blocks": [
+        {
+          "kind": "question",
+          "parentId": "M2-2018-Q20",
+          "rangeIds": [
+            "M2-2018-Q20-WHOLE"
+          ],
+          "stem": "已知曲线 $L:y=\\frac49x^2$（x≥0），点O(0,0)，点A(0,1)。设P是L上的动点，S是直线OA与直线AP及曲线L所围图形的面积。若P运动到点(3,4)时沿x轴正向的速度是4，求此时S关于时间t的变化率。",
+          "options": [],
+          "score": 11,
+          "sources": [
+            {
+              "sourceId": "src15",
+              "kind": "answer",
+              "relativePath": "资料/答案解析/数学二解析2018.pdf",
+              "physicalPage": 6,
+              "printedPage": null,
+              "sha256": "8ae8abbeed79616d36038f5b70f7c69a6a5005c09377327f6b842d9267a4d501",
+              "pageVerification": "本轮已实看此物理页对应完整题面/题解段；原历史定位保留为来源身份，不再表示当前未读。"
+            },
+            {
+              "sourceId": "src2",
+              "kind": "paper",
+              "relativePath": "资料/真题原卷/2018年考研数学（二）真题.pdf",
+              "physicalPage": 3,
+              "printedPage": 3,
+              "sha256": "c4d973842c720bc8fcbaf49cc5971dab307bdeafa4a58b181537c59f7dcaa22e",
+              "pageVerification": "主控原页已核"
+            }
+          ],
+          "originalParts": [],
+          "originalGraphics": null
+        },
+        {
+          "kind": "note",
+          "text": "考点：面积建模与链式变化率。难点：动点坐标、积分变量和时间不能混成同一个字母。",
+          "styleRole": "旁注"
+        },
+        {
+          "kind": "paragraph",
+          "text": "记动点 $P=(u,4u^2/9)$，其中 $u=u(t)$。指定时刻 $u=3$，在其邻域取 $u>0$ 即可。求面积时先把u固定，用另一个字母x沿区域从0走到u。直线经过A与P，先写斜率和方程："
+        },
+        {
+          "kind": "equation",
+          "latex": "k_{AP}=\\frac{4u^2/9-1}{u}=\\frac{4u}{9}-\\frac1u,\\qquad y_{AP}=1+\\left(\\frac{4u}{9}-\\frac1u\\right)x.",
+          "editable": true
+        },
+        {
+          "kind": "figure",
+          "path": "work/area-physics-main/figures/2018Q20-moving-area.png",
+          "source": "work/area-physics-main/figures/2018Q20-moving-area.svg",
+          "sha256": "289cc6d45a91c004c2c1d2059528a850f2f224f9e51210381657a957d91534a8",
+          "role": "解析示意",
+          "purpose": "分清动点位置u、积分变量x及时间t，显示直线与抛物线之间的真实高度",
+          "targetWidthCm": 16.6
+        },
+        {
+          "kind": "paragraph",
+          "text": "不能只凭图认定上减下。对 $0\\le x\\le u$，作差并因式分解："
+        },
+        {
+          "kind": "equation",
+          "latex": "y_{AP}-y_L=1+\\left(\\frac{4u}{9}-\\frac1u\\right)x-\\frac49x^2=(u-x)\\left(\\frac49x+\\frac1u\\right)\\ge0.",
+          "editable": true
+        },
+        {
+          "kind": "paragraph",
+          "text": "因此直线在上、抛物线在下，纵轴封住左边，动点是右边界。逐条竖直切片累加得到面积："
+        },
+        {
+          "kind": "equation",
+          "latex": "S(u)=\\int_0^u\\left[1+\\left(\\frac{4u}{9}-\\frac1u\\right)x-\\frac49x^2\\right]dx.",
+          "editable": true
+        },
+        {
+          "kind": "equation",
+          "latex": "S(u)=u+\\left(\\frac{4u}{9}-\\frac1u\\right)\\frac{u^2}{2}-\\frac4{27}u^3=\\frac u2+\\frac{2u^3}{27}.",
+          "editable": true
+        }
+      ]
+    },
+    {
+      "id": "AREA_RATE_TIME",
+      "title": "面积对位置求导，再乘位置对时间的速度",
+      "level": 2,
+      "blocks": [
+        {
+          "kind": "paragraph",
+          "text": "现在把u恢复成随时间变化的量。面积公式提供 $S(u)$，题给速度提供 $du/dt$，链式规则将两者连接："
+        },
+        {
+          "kind": "equation",
+          "latex": "\\frac{dS}{dt}=\\frac{dS}{du}\\frac{du}{dt}=\\left(\\frac12+\\frac{2u^2}{9}\\right)\\frac{du}{dt}.",
+          "editable": true
+        },
+        {
+          "kind": "equation",
+          "latex": "u=3,\\quad\\frac{du}{dt}=4\\quad\\Longrightarrow\\quad\\boxed{\\frac{dS}{dt}=\\left(\\frac12+2\\right)4=10}.",
+          "editable": true
+        },
+        {
+          "kind": "note",
+          "text": "回查：$dS/du>0$，横向正速度应给正面积变化率。若结果只有 $5/2$，是少乘速度4；若先把u写成3再求导，面积已变成常数，应返回保留u的面积公式。考场可合并常规积分运算，但保留上减下依据、$S(u)$和链式代值三处。",
+          "styleRole": "旁注"
+        }
+      ]
+    }
+  ],
+  "authorMetadata": {
+    "stage": "隔离审稿",
+    "sourceSnapshots": {
+      "M2-2018-Q20": {
+        "parentId": "M2-2018-Q20",
+        "fullOriginal": "已知曲线 \\(L:y=\\frac49x^2\\)（x≥0），点O(0,0)，点A(0,1)。设P是L上的动点，S是直线OA与直线AP及曲线L所围图形的面积。若P运动到点(3,4)时沿x轴正向的速度是4，求此时S关于时间t的变化率。",
+        "options": [],
+        "originalParts": [
+          {
+            "label": null,
+            "rangeId": "M2-2018-Q20-WHOLE",
+            "originalText": "已知曲线 \\(L:y=\\frac49x^2\\)（x≥0），点O(0,0)，点A(0,1)。设P是L上的动点，S是直线OA与直线AP及曲线L所围图形的面积。若P运动到点(3,4)时沿x轴正向的速度是4，求此时S关于时间t的变化率。",
+            "sharedConditions": "已知曲线 \\(L:y=\\frac49x^2\\)（x≥0），点O(0,0)，点A(0,1)。设P是L上的动点，S是直线OA与直线AP及曲线L所围图形的面积。若P运动到点(3,4)时沿x轴正向的速度是4，求此时S关于时间t的变化率。",
+            "rangeKind": "unnumbered-whole",
+            "mathematics": {
+              "result": "dS/dt=10",
+              "connectedFullParentDerivationRef": "#/questionRecords/1/completeParentTeaching"
+            },
+            "teaching": {
+              "connectedFullParentLessonRef": "#/questionRecords/1/completeParentTeaching",
+              "retainAllOriginalPartsInOrder": true,
+              "notIndependentProblemCount": "原问不另计新父题，未编号多目标保持WHOLE。"
+            }
+          }
+        ],
+        "originalGraphics": null,
+        "score": 11,
+        "kind": "solution",
+        "rangeIds": [
+          "M2-2018-Q20-WHOLE"
+        ],
+        "authorOnlyReserved": false,
+        "sources": [
+          {
+            "sourceId": "src15",
+            "kind": "answer",
+            "relativePath": "资料/答案解析/数学二解析2018.pdf",
+            "physicalPage": 6,
+            "printedPage": null,
+            "sha256": "8ae8abbeed79616d36038f5b70f7c69a6a5005c09377327f6b842d9267a4d501",
+            "pageVerification": "本轮已实看此物理页对应完整题面/题解段；原历史定位保留为来源身份，不再表示当前未读。"
+          },
+          {
+            "sourceId": "src2",
+            "kind": "paper",
+            "relativePath": "资料/真题原卷/2018年考研数学（二）真题.pdf",
+            "physicalPage": 3,
+            "printedPage": 3,
+            "sha256": "c4d973842c720bc8fcbaf49cc5971dab307bdeafa4a58b181537c59f7dcaa22e",
+            "pageVerification": "主控原页已核"
+          }
+        ],
+        "sourceReference": {
+          "path": "work/agents/figures-typeset/calculus-compilation/calculus-remaining-compilation.json",
+          "sha256": "07620a216f93710bea62e77fc550678055c9c78a910aedfb13e81415387dba88",
+          "field": "questionBank/M2-2018-Q20"
+        },
+        "sourceRecord": {
+          "parentId": "M2-2018-Q20",
+          "rangeIds": [
+            "M2-2018-Q20-WHOLE"
+          ],
+          "kind": "solution",
+          "score": 11,
+          "fullStem": "已知曲线 \\(L:y=\\frac49x^2\\)（x≥0），点O(0,0)，点A(0,1)。设P是L上的动点，S是直线OA与直线AP及曲线L所围图形的面积。若P运动到点(3,4)时沿x轴正向的速度是4，求此时S关于时间t的变化率。",
+          "options": null,
+          "sources": [
+            {
+              "sourceId": "src15",
+              "kind": "answer",
+              "relativePath": "资料/答案解析/数学二解析2018.pdf",
+              "physicalPage": 6,
+              "printedPage": null,
+              "sha256": "8ae8abbeed79616d36038f5b70f7c69a6a5005c09377327f6b842d9267a4d501",
+              "pageVerification": "本轮已实看此物理页对应完整题面/题解段；原历史定位保留为来源身份，不再表示当前未读。"
+            },
+            {
+              "sourceId": "src2",
+              "kind": "paper",
+              "relativePath": "资料/真题原卷/2018年考研数学（二）真题.pdf",
+              "physicalPage": 3,
+              "printedPage": 3,
+              "sha256": "c4d973842c720bc8fcbaf49cc5971dab307bdeafa4a58b181537c59f7dcaa22e",
+              "pageVerification": "主控原页已核"
+            }
+          ],
+          "authorOnlyReserved": false,
+          "independentStatus": "此前已看2018解析p6，非盲审",
+          "answer": "dS/dt=10",
+          "independentFile": "geometry-physics-independent-before-comparison.json",
+          "referenceComparison": "完整原卷和对应参考段已实看，结果一致；所有原问保留。",
+          "completeParentTeaching": [
+            {
+              "parentId": "M2-2018-Q20",
+              "goal": "求指定时刻面积关于时间的变化率。",
+              "firstWrittenLine": "P=(u,4u^2/9),\\quad AP:y=1+\\left(\\frac{4u}{9}-\\frac1u\\right)x\\quad(u>0).",
+              "blocks": [
+                {
+                  "text": "① AP经过A(0,1)与P，斜率为(4u²/9−1)/u。积分区间0到u，直线减抛物线是实际高度。",
+                  "latex": "1+\\left(\\frac{4u}{9}-\\frac1u\\right)x-\\frac49x^2=(u-x)\\left(\\frac49x+\\frac1u\\right)\\ge0"
+                },
+                {
+                  "text": "② 把u固定后对x积分，再化简成面积关于u的函数。",
+                  "latex": "S(u)=\\int_0^u\\left[1+\\left(\\frac{4u}{9}-\\frac1u\\right)x-\\frac49x^2\\right]dx=\\frac u2+\\frac{2u^3}{27}"
+                },
+                {
+                  "text": "③ 先对u求导，再乘动点横向速度。",
+                  "latex": "\\frac{dS}{dt}=\\left(\\frac12+\\frac{2u^2}{9}\\right)\\frac{du}{dt}"
+                },
+                {
+                  "text": "④ P到(3,4)时u=3、du/dt=4，故：",
+                  "latex": "\\frac{dS}{dt}=\\left(\\frac12+2\\right)4=10"
+                }
+              ],
+              "knowledge": [
+                "直线方程",
+                "上减下面积",
+                "动点参数",
+                "链式变化率"
+              ],
+              "difficulty": "混淆动点横坐标u、积分变量x、时间t。",
+              "breakthrough": "先用u写完整几何模型，积分完才连接时间。",
+              "check": "u>0时面积及其对u导数均正；向x正向移动时面积增大，最终10为正。",
+              "result": "dS/dt=10",
+              "selectionReason": "先用u写完整几何模型，积分完才连接时间。",
+              "conditionsAndUses": [
+                {
+                  "condition": "P在指定抛物线上",
+                  "use": "用横坐标u表示P纵坐标和直线斜率。"
+                },
+                {
+                  "condition": "给定横向速度4",
+                  "use": "面积对u求导后再乘du/dt，不把它直接当面积变化率。"
+                }
+              ],
+              "errorsAndRemediation": [
+                {
+                  "wrong": "用P横坐标作积分变量仍当常数",
+                  "returnAnchor": "AREA-B03",
+                  "action": "分开x与u"
+                },
+                {
+                  "wrong": "把横向速度4当面积速度",
+                  "returnAnchor": "AREA-B03",
+                  "action": "算S′(u)后乘du/dt"
+                }
+              ]
+            }
+          ],
+          "actualOriginalQuestions": [
+            {
+              "id": "M2-2018-Q20-WHOLE",
+              "originalMarker": null,
+              "rangeKind": "unnumbered-whole",
+              "text": "已知曲线 \\(L:y=\\frac49x^2\\)（x≥0），点O(0,0)，点A(0,1)。设P是L上的动点，S是直线OA与直线AP及曲线L所围图形的面积。若P运动到点(3,4)时沿x轴正向的速度是4，求此时S关于时间t的变化率。",
+              "sharedConditions": "已知曲线 \\(L:y=\\frac49x^2\\)（x≥0），点O(0,0)，点A(0,1)。设P是L上的动点，S是直线OA与直线AP及曲线L所围图形的面积。若P运动到点(3,4)时沿x轴正向的速度是4，求此时S关于时间t的变化率。",
+              "mathematics": {
+                "result": "dS/dt=10",
+                "connectedFullParentDerivationRef": "#/questionRecords/1/completeParentTeaching"
+              },
+              "teaching": {
+                "connectedFullParentLessonRef": "#/questionRecords/1/completeParentTeaching",
+                "retainAllOriginalPartsInOrder": true,
+                "notIndependentProblemCount": "原问不另计新父题，未编号多目标保持WHOLE。"
+              }
+            }
+          ],
+          "teaching": {
+            "parentId": "M2-2018-Q20",
+            "goal": "求指定时刻面积关于时间的变化率。",
+            "firstWrittenLine": "P=(u,4u^2/9),\\quad AP:y=1+\\left(\\frac{4u}{9}-\\frac1u\\right)x\\quad(u>0).",
+            "blocks": [
+              {
+                "text": "① AP经过A(0,1)与P，斜率为(4u²/9−1)/u。积分区间0到u，直线减抛物线是实际高度。",
+                "latex": "1+\\left(\\frac{4u}{9}-\\frac1u\\right)x-\\frac49x^2=(u-x)\\left(\\frac49x+\\frac1u\\right)\\ge0"
+              },
+              {
+                "text": "② 把u固定后对x积分，再化简成面积关于u的函数。",
+                "latex": "S(u)=\\int_0^u\\left[1+\\left(\\frac{4u}{9}-\\frac1u\\right)x-\\frac49x^2\\right]dx=\\frac u2+\\frac{2u^3}{27}"
+              },
+              {
+                "text": "③ 先对u求导，再乘动点横向速度。",
+                "latex": "\\frac{dS}{dt}=\\left(\\frac12+\\frac{2u^2}{9}\\right)\\frac{du}{dt}"
+              },
+              {
+                "text": "④ P到(3,4)时u=3、du/dt=4，故：",
+                "latex": "\\frac{dS}{dt}=\\left(\\frac12+2\\right)4=10"
+              }
+            ],
+            "knowledge": [
+              "直线方程",
+              "上减下面积",
+              "动点参数",
+              "链式变化率"
+            ],
+            "difficulty": "混淆动点横坐标u、积分变量x、时间t。",
+            "breakthrough": "先用u写完整几何模型，积分完才连接时间。",
+            "check": "u>0时面积及其对u导数均正；向x正向移动时面积增大，最终10为正。",
+            "result": "dS/dt=10",
+            "selectionReason": "先用u写完整几何模型，积分完才连接时间。",
+            "conditionsAndUses": [
+              {
+                "condition": "P在指定抛物线上",
+                "use": "用横坐标u表示P纵坐标和直线斜率。"
+              },
+              {
+                "condition": "给定横向速度4",
+                "use": "面积对u求导后再乘du/dt，不把它直接当面积变化率。"
+              }
+            ],
+            "errorsAndRemediation": [
+              {
+                "wrong": "用P横坐标作积分变量仍当常数",
+                "returnAnchor": "AREA-B03",
+                "action": "分开x与u"
+              },
+              {
+                "wrong": "把横向速度4当面积速度",
+                "returnAnchor": "AREA-B03",
+                "action": "算S′(u)后乘du/dt"
+              }
+            ]
+          }
+        },
+        "sourceRefs": [
+          {
+            "path": "资料/答案解析/数学二解析2018.pdf",
+            "sha256": "8ae8abbeed79616d36038f5b70f7c69a6a5005c09377327f6b842d9267a4d501",
+            "physicalPage": 6,
+            "printedPage": null,
+            "kind": "answer",
+            "sourceId": "src15"
+          },
+          {
+            "path": "资料/真题原卷/2018年考研数学（二）真题.pdf",
+            "sha256": "c4d973842c720bc8fcbaf49cc5971dab307bdeafa4a58b181537c59f7dcaa22e",
+            "physicalPage": 3,
+            "printedPage": 3,
+            "kind": "paper",
+            "sourceId": "src2"
+          }
+        ],
+        "source": {
+          "path": "work/agents/figures-typeset/fullbook-integrals/U-INT-AREA-AND-RATE-complete-draft.json",
+          "sha256": "ca8e87ea9f1da525200791c8b0ee38c613855ea7168cb015ba0a522f765d1e13",
+          "field": "questionRecords/1"
+        }
+      }
+    },
+    "choiceDraft": "data/正文优选工单-面积物理微元-选法草稿.json",
+    "exportPolicy": "只导出sections",
+    "notationNormalization": "只将行内数学定界符\\(和\\)替为成对$；选择题从完整原文中拆出题干和原顺序四选项，不改数学命令或cases行分隔。",
+    "navigation": "后置"
+  }
+}

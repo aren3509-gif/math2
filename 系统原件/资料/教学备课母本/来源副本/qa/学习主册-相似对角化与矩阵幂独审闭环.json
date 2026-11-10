@@ -1,0 +1,56 @@
+{
+  "actor": "/root",
+  "kind": "分域独审及最终范围绑定汇总",
+  "requiredFindings": [],
+  "inputSHA256": {
+    "work/similarity-power-main/U60.json": "b9f8f9ee6c3f411ff04db795fd373cf149d910ff108888dafd4a66f1a8a57a3e",
+    "work/similarity-power-main/U61.json": "c2c9a9234e02cffbbd35f75f30366d09da68357cd9f7fc9999f2673679a5eca3",
+    "work/similarity-power-main/U62.json": "f048be14bca6ae6b49ff341f140cf8d3892a6a7c43d3859b4709e51b9170b7ec",
+    "work/similarity-power-main/U63.json": "6a97fab08732cf91b88360f65a1765ff810781b26c17ce0cffaaabba67bd01f7",
+    "work/similarity-power-main/U64.json": "c015b67efb7d29cbf3edfe5b877d73503195847005c9e645cc155684862c7426",
+    "work/similarity-power-main/U65.json": "4c1c37d9f08db31af734dbab2fc86c96c01cfdef4426eec8ecff02776b5951d3",
+    "work/similarity-power-main/U66.json": "fdc00006862557439cdef0d85bebe5827b0340edff5c909348108b4e19b1b42c"
+  },
+  "children": [
+    {
+      "review": "work/agents/eigen-basic-review/similarity-review.json",
+      "closure": "work/agents/eigen-basic-review/similarity-closure.json",
+      "finalScopeBinding": "work/agents/eigen-basic-review/similarity-final-scope-binding-v2.json",
+      "actualModel": "gpt-6.1-sol",
+      "reasoningEffort": "high",
+      "parents": [
+        "M2-2016-Q07",
+        "M2-2017-Q08",
+        "M2-2018-Q07",
+        "M2-2020-Q08"
+      ],
+      "scope": "U60/U61完整；U62共享前置及2020Q8，排除2017Q22",
+      "reviewSHA256": "ee252229376613fdb428317414ebf5fab34bf5a3d4d7d937f660d915be9959b8",
+      "closureSHA256": "01795a530eda333fffd44461f5a329fcfad2dc2f28f9a069e4fe3bc2ed92247f",
+      "finalScopeBindingSHA256": "94e607d19810a5a39202c1eaac5802c1a0da938fedf58d959b8b483da9398693"
+    },
+    {
+      "review": "work/agents/remaining-math/similarity-power-review.json",
+      "closure": "work/agents/remaining-math/similarity-power-closure.json",
+      "finalScopeBinding": "work/agents/remaining-math/similarity-power-final-binding.json",
+      "actualModel": "gpt-6-astra",
+      "reasoningEffort": "high",
+      "parents": [
+        "M2-2016-Q23",
+        "M2-2017-Q22",
+        "M2-2019-Q23",
+        "M2-2020-Q23",
+        "M2-2023-Q22"
+      ],
+      "scope": "U62的2017Q22及共享前置；U63—U66完整，排除2020Q8",
+      "reviewSHA256": "91d646349067273983e9f18ce2f184d8a8d9263fa328bf7a82d8572d599a76c2",
+      "closureSHA256": "cf527ebd0ce88d549ec904bd77e86760bf2a761596eb0a31f86656a50fbf971d",
+      "finalScopeBindingSHA256": "31d61ca3b843d1746fd5bf8ff7a2a15c8e64d7a429cadc66e89a42be8a413d41"
+    }
+  ],
+  "finalNarrowEditorial": {
+    "path": "work/agents/body-concision/addendum-U60-U66/final-narrow.json",
+    "sha256": "6408bda93109a176cf8a23b2c2a8500cb3aeff77409dcca7de13e10feeb88850"
+  },
+  "scopeLimit": "两位审查者各审明确范围；U62两题分别覆盖，不声称每位审完整批。"
+}

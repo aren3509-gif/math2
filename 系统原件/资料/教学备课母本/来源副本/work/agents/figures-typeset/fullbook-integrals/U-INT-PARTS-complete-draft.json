@@ -1,0 +1,663 @@
+{
+  "schemaVersion": "fullbook-unit-draft-v1",
+  "actualModel": "gpt-6.1-sol",
+  "reasoningEffort": "high (inherited dispatch)",
+  "status": "完整数学与教学作者底稿，待主控审查",
+  "sourceEvidence": {
+    "independentFile": "riemann-parts-independent-before-comparison.json",
+    "allSourceAndAnswerRead": true,
+    "differences": []
+  },
+  "firstAttemptPolicy": "questionRecords保存完整作者解；独立题和后续延迟题在首次主册中只出现中性题号。2021Q7整题仅作者。",
+  "unitId": "U-INT-PARTS-draft",
+  "title": "不必先求内层原函数：让分部积分把它求导消去",
+  "dependsOn": [
+    "D01乘积/链式",
+    "I01基本定理与换元",
+    "L01基本极限"
+  ],
+  "learningOutcomes": [
+    "根据积分结构选择u和dv。",
+    "完整处理边界项，遇端点表面缺口先核有限性。",
+    "把更复杂复合积分通过换元后接回分部路线。"
+  ],
+  "shortPrerequisites": [
+    {
+      "anchor": "PART-B01",
+      "title": "从乘积法则得到分部积分",
+      "blocks": [
+        {
+          "text": "乘积求导后积分，把其中一项移到等式另一边，得到分部积分。选作 $u$ 的部分应越求导越简单，选作 $dv$ 的部分要能积分。",
+          "latex": "\\int_a^bu\\,dv=[uv]_a^b-\\int_a^bv\\,du"
+        },
+        {
+          "text": "不定积分版本最后保留常数；定积分必须把边界项和剩余积分都计算完。",
+          "latex": "\\int u\\,dv=uv-\\int v\\,du"
+        }
+      ]
+    },
+    {
+      "anchor": "PART-B02",
+      "title": "变限积分的导数通常比本身简单",
+      "blocks": [
+        {
+          "text": "若内核连续，$A(x)=\\int_c^xg(t)\\,dt$ 不一定有方便的初等闭式，但其导数就是 $g(x)$。乘上易积因子时，让 $A$ 作被求导部分，避免强求未知原函数。",
+          "latex": "A^\\prime(x)=g(x)"
+        }
+      ]
+    },
+    {
+      "anchor": "PART-B03",
+      "title": "边界先核存在，再代值",
+      "blocks": [
+        {
+          "text": "如果端点的写法包含对数或分母零，不直接做零乘无穷等未定运算；先判断是否可去延拓或需要极限，再算边界项。"
+        }
+      ]
+    },
+    {
+      "anchor": "PART-B04",
+      "title": "反正切导数与基础复合幂原函数",
+      "blocks": [
+        {
+          "text": "下面两式都能用链式求导直接验回。对实指数幂，先取 $v(x)>0$ 的开区间；指数 $\\alpha\\ne-1$。这是明确补齐的基础原函数，不以“分部剩余积分”名义吞并任意结构换元。",
+          "latex": "(\\arctan z)^\\prime=\\frac1{1+z^2},\\qquad\\int v^\\prime(x)v(x)^\\alpha dx=\\frac{v(x)^{\\alpha+1}}{\\alpha+1}+C"
+        },
+        {
+          "text": "当 $\\alpha=-1$ 应另用对数原函数，不能照除以零；定义域和链式系数必须核清。"
+        }
+      ]
+    },
+    {
+      "anchor": "PART-B05",
+      "title": "反常边界中对数除一次幂趋零",
+      "blocks": [
+        {
+          "text": "对 $u\\ge1$，$1/t\\le1/\\sqrt t$ 在 $1\\le t\\le u$ 成立，积分后除以正数u。右端趋0，夹逼给出所需极限，不必增加洛必达作为必需前置。",
+          "latex": "0\\le\\frac{\\ln u}{u}=\\frac1u\\int_1^u\\frac{dt}t\\le\\frac1u\\int_1^ut^{-1/2}dt=\\frac{2(\\sqrt u-1)}u\\to0"
+        }
+      ]
+    }
+  ],
+  "methodDefinition": {
+    "id": "M-IPART",
+    "input": "乘积型或外函数乘未知变限积分的完整积分任务",
+    "firstWrittenLine": "写将被求导的u、将被积分的dv及其合法性。",
+    "steps": [
+      "先核选定u和dv的求导/原函数前置；若需要结构换元则另列该完整候选路线，不自动归入分部。",
+      "选u与dv并算v",
+      "保留完整uv边界项",
+      "计算剩余积分",
+      "不定还原原变量加C，定积分代边界，反常最后取极限",
+      "求导或符号回验"
+    ],
+    "failureBoundary": "不保证任意乘积都能通过分部变简单；如果剩余更难应重选，不机械套。",
+    "classificationBoundary": "2019Q13与2017Q11支持完整M-IPART候选；2018Q15在PART-B04基础复合幂已教时，下面直接分部路线支持完整单M-IPART候选。若此前置未教，不得仅改名掩盖缺口，分类终裁仍由主控。"
+  },
+  "guidedExample": {
+    "goal": "求外面带变量因子、里面有变限积分的完整定积分。",
+    "why": "不必先求内层积分的显式原函数；分部积分把它换成内核，再作基本换元。",
+    "firstWrittenLine": "g(t)=\\frac{\\sin(t^2)}t,\\quad A(x)=\\int_1^xg(t)\\,dt,\\quad I=\\int_0^1xA(x)\\,dx.",
+    "blocks": [
+      {
+        "text": "① 内核在零处只是可去缺口，因基本正弦极限有 $g(t)\\sim t$，可定义 $g(0)=0$ 使其连续。因此 $A$ 在闭区间有限连续，内部导数为 $g(x)$。"
+      },
+      {
+        "text": "② 分部取 $u=A(x)$、$dv=x\\,dx$。一边求导后内层积分消失，另一边只是幂函数积分。",
+        "latex": "I=\\left[\\frac{x^2}{2}A(x)\\right]_0^1-\\frac12\\int_0^1x^2g(x)\\,dx"
+      },
+      {
+        "text": "③ 上端因 $A(1)=0$ 归零，下端因 $A$ 有限而 $x^2=0$ 归零；不可未核有限性就随便写零乘某量。",
+        "latex": "I=-\\frac12\\int_0^1x\\sin(x^2)\\,dx"
+      },
+      {
+        "text": "④ 令 $v=x^2$，边界仍从零到一，得到数值。",
+        "latex": "I=-\\frac14\\int_0^1\\sin v\\,dv=\\frac{\\cos1-1}{4}"
+      }
+    ],
+    "knowledge": [
+      "可去延拓",
+      "变限积分导数",
+      "分部积分",
+      "平方换元"
+    ],
+    "difficulty": "内层积分没有方便的初等闭式，但它的导数是已知的；需要反向利用这一点。",
+    "breakthrough": "优先让未知积分作分部公式中被求导的一边，不强求先算它本身。",
+    "check": "$A(x)\\le0$，所以原外积分非正；$\\cos1-1<0$，符号相符。"
+  },
+  "laterSubstitutionConnection": {
+    "parentId": "M2-2018-Q15",
+    "dependsOn": [
+      "PART-B04反正切导数及基础复合幂",
+      "一元结构换元法（仅先换元路线）"
+    ],
+    "audience": "换元前置教完后的连接任务，首次尝试前不显示具体换元和结果；不冒称与带做同完整任务",
+    "teaching": {
+      "goal": "含根式复合反正切的不定积分，换元与分部的连接回接。",
+      "firstWrittenLine": "u=\\sqrt{e^x-1},\\quad e^x=u^2+1,\\quad e^x\\,dx=2u\\,du\\quad(x>0).",
+      "blocks": [
+        {
+          "text": "① 实被积函数的定义要求 $x\\ge0$，先在开区间 $x>0$ 上求原函数。换元连微分一起写，不能只替换反正切内部。",
+          "latex": "\\int e^{2x}\\arctan\\sqrt{e^x-1}\\,dx=\\int2u(u^2+1)\\arctan u\\,du"
+        },
+        {
+          "text": "② 反正切求导可降为有理式，选 $U=\\arctan u$。另一因子原函数可以多选常数，使分母准确相消。",
+          "latex": "dV=2u(u^2+1)\\,du,\\quad V=\\frac12(u^2+1)^2"
+        },
+        {
+          "text": "③ 分部后仅剩幂函数积分。",
+          "latex": "I=\\frac12(u^2+1)^2\\arctan u-\\frac12\\int(u^2+1)\\,du=\\frac12(u^2+1)^2\\arctan u-\\frac{u^3}{6}-\\frac u2+C"
+        },
+        {
+          "text": "④ 还原原自变量，合并两个根式项。",
+          "latex": "I=\\frac{e^{2x}}2\\arctan\\sqrt{e^x-1}-\\frac{e^x+2}{6}\\sqrt{e^x-1}+C"
+        }
+      ],
+      "difficulty": "同一个原函数可差常数，这里有意识选 $V$ 使后续分式相消；不能忘掉换元中多出的因子。",
+      "check": "先对简洁的变量形式求导验回，再乘换元导数回原被积式；零端点只可作域内侧延拓，不擅加双侧讨论。"
+    },
+    "completeDirectPartsAlternative": {
+      "parentId": "M2-2018-Q15",
+      "title": "完整备选：直接分部，再用已教基础复合幂原函数",
+      "dependsOn": [
+        "PART-B01分部",
+        "PART-B04反正切导数及基础复合幂"
+      ],
+      "firstWrittenLine": "U=\\arctan\\sqrt{e^x-1},\\quad dV=e^{2x}dx,\\quad V=\\frac12e^{2x}\\quad(x>0).",
+      "blocks": [
+        {
+          "text": "① 设 $v=e^x-1>0$ 只是标记复合层以便求导；这条路线不把积分变量改成v。由链式法则，分母中的 $1+v=e^x$ 与分子相消。",
+          "latex": "U^\\prime(x)=\\frac1{1+v}\\frac{e^x}{2\\sqrt v}=\\frac1{2\\sqrt v}"
+        },
+        {
+          "text": "② 直接对原自变量x分部，保留剩余积分。",
+          "latex": "I=\\frac12e^{2x}\\arctan\\sqrt{e^x-1}-\\frac14\\int\\frac{e^{2x}}{\\sqrt{e^x-1}}dx"
+        },
+        {
+          "text": "③ 余式写成两项标准复合幂，$v^\\prime=e^x$，不是声称任意余积分都属分部法。",
+          "latex": "\\frac{e^{2x}}{\\sqrt v}=e^x\\frac{v+1}{\\sqrt v}=v^\\prime(v^{1/2}+v^{-1/2})"
+        },
+        {
+          "text": "④ 按PART-B04的两次基础复合幂原函数，分别取指数 $1/2$ 和 $-1/2$。",
+          "latex": "\\int\\frac{e^{2x}}{\\sqrt{e^x-1}}dx=\\frac23v^{3/2}+2v^{1/2}+C"
+        },
+        {
+          "text": "⑤ 回代并合并，给出完整原函数族。",
+          "latex": "I=\\frac12e^{2x}\\arctan\\sqrt{e^x-1}-\\frac16(e^x-1)^{3/2}-\\frac12\\sqrt{e^x-1}+C=\\frac12e^{2x}\\arctan\\sqrt{e^x-1}-\\frac{e^x+2}{6}\\sqrt{e^x-1}+C"
+        }
+      ],
+      "check": "两路线结果完全相同；对x>0求导验回。实被积函数在x=0有单侧端值，不能擅加x<0实数原函数。",
+      "classification": "在已教PART-B04前提下，基础链式原函数为前置动作，这条直接分部可作为M-IPART单方法候选，终裁仍留主控。"
+    }
+  },
+  "improperReturn": {
+    "parentId": "M2-2017-Q11",
+    "dependsOn": [
+      "反常积分有限截断定义",
+      "PART-B05对数边界夹逼"
+    ],
+    "audience": "前置完成后回接；作者完整解",
+    "teaching": {
+      "goal": "带对数的反常积分，需在反常定义已教后回接。",
+      "firstWrittenLine": "J(B)=\\int_0^B\\frac{\\ln(1+x)}{(1+x)^2}\\,dx,\\qquad B>0.",
+      "blocks": [
+        {
+          "text": "① 先在有限区间分部，取对数为被求导部分，负倒数为另一部分的原函数。",
+          "latex": "u=\\ln(1+x),\\quad dv=\\frac{dx}{(1+x)^2},\\quad v=-\\frac1{1+x}"
+        },
+        {
+          "text": "② 边界与剩余积分都在同一有限上限内求完。",
+          "latex": "J(B)=\\left[-\\frac{\\ln(1+x)}{1+x}\\right]_0^B+\\int_0^B\\frac{dx}{(1+x)^2}=1-\\frac{\\ln(1+B)+1}{1+B}"
+        },
+        {
+          "text": "③ 令 $u=1+B$，按PART-B05已证的夹逼知对数除一次幂趋零，另有 $1/u\\to0$。因此有限截断积分极限存在，反常积分收敛且为1。",
+          "latex": "\\lim_{B\\to+\\infty}J(B)=1"
+        }
+      ],
+      "difficulty": "分部的边界项不是代入符号“无穷”，要作为一个极限整体判断。",
+      "check": "被积函数非负、截断积分递增且趋一。"
+    }
+  },
+  "questionRecords": [
+    {
+      "parentId": "M2-2019-Q13",
+      "rangeIds": [
+        "M2-2019-Q13-WHOLE"
+      ],
+      "fullStem": "已知函数 $f(x)=x\\displaystyle\\int_1^x\\dfrac{\\sin t^2}{t}\\,dt$，则 $\\displaystyle\\int_0^1f(x)\\,dx=$ ______。",
+      "kind": "fill",
+      "score": 4,
+      "options": null,
+      "sources": [
+        {
+          "sourceId": "src16",
+          "kind": "answer",
+          "relativePath": "资料/答案解析/数学二解析2019.pdf",
+          "physicalPage": 3,
+          "printedPage": 173,
+          "sha256": "9b4d596acfa9e88c1ed468c0af0fbfa05b18d6053ee83da90e7ee01b2473516c",
+          "pageVerification": "本轮对应完整题段已实看，页定位见physicalPage；参考结果已比较。"
+        },
+        {
+          "sourceId": "src3",
+          "kind": "paper",
+          "relativePath": "资料/真题原卷/2019年考研数学（二）真题.pdf",
+          "physicalPage": 2,
+          "printedPage": 2,
+          "sha256": "283a55598e5cc520eff263ae30ed5c5eaf3896bb46435ac720a07871a6cd01a9",
+          "pageVerification": "本轮对应完整题段已实看，页定位见physicalPage；参考结果已比较。"
+        }
+      ],
+      "authorOnlyReserved": false,
+      "independentStatus": "先解后比的历史见historicalIndependenceAtFirstDerivation；当前完整原卷和对应参考段均已读取，是否盲解仍按历史接触判断。",
+      "independentDerivation": [
+        "g(t)=sin(t²)/t在0可去延拓为0，因为g(t)∼t。A(x)=∫₁ˣg(t)dt在[0,1]有限且连续。",
+        "I=∫₀¹x A(x)dx，用分部积分取dv=x dx,v=x²/2；边界x1因A1=0，x0因A有限乘x²归0，所以I=−(1/2)∫₀¹x²g(x)dx=−(1/2)∫₀¹x sin(x²)dx。",
+        "u=x²换元，I=−(1/4)∫₀¹sin u du=(cos1−1)/4。"
+      ],
+      "answer": "(cos1−1)/4",
+      "check": "A(x)≤0且x≥0，原积分不应为正；0处内核只有表面缺口，补连续后可合法分部。",
+      "teaching": {
+        "goal": "求外面带变量因子、里面有变限积分的完整定积分。",
+        "why": "不必先求内层积分的显式原函数；分部积分把它换成内核，再作基本换元。",
+        "firstWrittenLine": "g(t)=\\frac{\\sin(t^2)}t,\\quad A(x)=\\int_1^xg(t)\\,dt,\\quad I=\\int_0^1xA(x)\\,dx.",
+        "blocks": [
+          {
+            "text": "① 内核在零处只是可去缺口，因基本正弦极限有 $g(t)\\sim t$，可定义 $g(0)=0$ 使其连续。因此 $A$ 在闭区间有限连续，内部导数为 $g(x)$。"
+          },
+          {
+            "text": "② 分部取 $u=A(x)$、$dv=x\\,dx$。一边求导后内层积分消失，另一边只是幂函数积分。",
+            "latex": "I=\\left[\\frac{x^2}{2}A(x)\\right]_0^1-\\frac12\\int_0^1x^2g(x)\\,dx"
+          },
+          {
+            "text": "③ 上端因 $A(1)=0$ 归零，下端因 $A$ 有限而 $x^2=0$ 归零；不可未核有限性就随便写零乘某量。",
+            "latex": "I=-\\frac12\\int_0^1x\\sin(x^2)\\,dx"
+          },
+          {
+            "text": "④ 令 $v=x^2$，边界仍从零到一，得到数值。",
+            "latex": "I=-\\frac14\\int_0^1\\sin v\\,dv=\\frac{\\cos1-1}{4}"
+          }
+        ],
+        "knowledge": [
+          "可去延拓",
+          "变限积分导数",
+          "分部积分",
+          "平方换元"
+        ],
+        "difficulty": "内层积分没有方便的初等闭式，但它的导数是已知的；需要反向利用这一点。",
+        "breakthrough": "优先让未知积分作分部公式中被求导的一边，不强求先算它本身。",
+        "check": "$A(x)\\le0$，所以原外积分非正；$\\cos1-1<0$，符号相符。"
+      },
+      "answerComparison": "本题完整原卷及解析段已看，结果一致；有过同页接触者逐题不计盲审",
+      "audience": "作者完整主解；独立题只在尝试后显示，预留题仅作者",
+      "historicalIndependenceAtFirstDerivation": "本题解析尚未读",
+      "currentReferenceReadStatus": "对应完整解析已读并比对；主控与Astra本轮已复核数学，不抹去原来的先解/已接触历史。",
+      "completeParentTeaching": [
+        {
+          "goal": "求外面带变量因子、里面有变限积分的完整定积分。",
+          "why": "不必先求内层积分的显式原函数；分部积分把它换成内核，再作基本换元。",
+          "firstWrittenLine": "g(t)=\\frac{\\sin(t^2)}t,\\quad A(x)=\\int_1^xg(t)\\,dt,\\quad I=\\int_0^1xA(x)\\,dx.",
+          "blocks": [
+            {
+              "text": "① 内核在零处只是可去缺口，因基本正弦极限有 $g(t)\\sim t$，可定义 $g(0)=0$ 使其连续。因此 $A$ 在闭区间有限连续，内部导数为 $g(x)$。"
+            },
+            {
+              "text": "② 分部取 $u=A(x)$、$dv=x\\,dx$。一边求导后内层积分消失，另一边只是幂函数积分。",
+              "latex": "I=\\left[\\frac{x^2}{2}A(x)\\right]_0^1-\\frac12\\int_0^1x^2g(x)\\,dx"
+            },
+            {
+              "text": "③ 上端因 $A(1)=0$ 归零，下端因 $A$ 有限而 $x^2=0$ 归零；不可未核有限性就随便写零乘某量。",
+              "latex": "I=-\\frac12\\int_0^1x\\sin(x^2)\\,dx"
+            },
+            {
+              "text": "④ 令 $v=x^2$，边界仍从零到一，得到数值。",
+              "latex": "I=-\\frac14\\int_0^1\\sin v\\,dv=\\frac{\\cos1-1}{4}"
+            }
+          ],
+          "knowledge": [
+            "可去延拓",
+            "变限积分导数",
+            "分部积分",
+            "平方换元"
+          ],
+          "difficulty": "内层积分没有方便的初等闭式，但它的导数是已知的；需要反向利用这一点。",
+          "breakthrough": "优先让未知积分作分部公式中被求导的一边，不强求先算它本身。",
+          "check": "$A(x)\\le0$，所以原外积分非正；$\\cos1-1<0$，符号相符。",
+          "selectionReason": "不必先求内层积分的显式原函数；分部积分把它换成内核，再作基本换元。"
+        }
+      ],
+      "actualOriginalQuestions": [
+        {
+          "id": "M2-2019-Q13-WHOLE",
+          "originalMarker": null,
+          "rangeKind": "unnumbered-whole",
+          "text": "已知函数 $f(x)=x\\displaystyle\\int_1^x\\dfrac{\\sin t^2}{t}\\,dt$，则 $\\displaystyle\\int_0^1f(x)\\,dx=$ ______。",
+          "sharedConditions": "已知函数 $f(x)=x\\displaystyle\\int_1^x\\dfrac{\\sin t^2}{t}\\,dt$，则 $\\displaystyle\\int_0^1f(x)\\,dx=$ ______。",
+          "mathematics": {
+            "result": "(cos1−1)/4",
+            "connectedFullParentDerivationRef": "#/questionRecords/0/completeParentTeaching"
+          },
+          "teaching": {
+            "connectedFullParentLessonRef": "#/questionRecords/0/completeParentTeaching",
+            "retainAllOriginalPartsInOrder": true,
+            "notIndependentProblemCount": "原问不另计新父题，未编号多目标保持WHOLE。"
+          }
+        }
+      ]
+    },
+    {
+      "parentId": "M2-2018-Q15",
+      "rangeIds": [
+        "M2-2018-Q15-WHOLE"
+      ],
+      "fullStem": "求不定积分 $\\displaystyle\\int e^{2x}\\arctan\\sqrt{e^x-1}\\,dx$。",
+      "kind": "solution",
+      "score": 10,
+      "options": null,
+      "sources": [
+        {
+          "sourceId": "src15",
+          "kind": "answer",
+          "relativePath": "资料/答案解析/数学二解析2018.pdf",
+          "physicalPage": 4,
+          "printedPage": 167,
+          "sha256": "8ae8abbeed79616d36038f5b70f7c69a6a5005c09377327f6b842d9267a4d501",
+          "pageVerification": "本轮对应完整题段已实看，页定位见physicalPage；参考结果已比较。"
+        },
+        {
+          "sourceId": "src2",
+          "kind": "paper",
+          "relativePath": "资料/真题原卷/2018年考研数学（二）真题.pdf",
+          "physicalPage": 2,
+          "printedPage": 2,
+          "sha256": "c4d973842c720bc8fcbaf49cc5971dab307bdeafa4a58b181537c59f7dcaa22e",
+          "pageVerification": "本轮对应完整题段已实看，页定位见physicalPage；参考结果已比较。"
+        }
+      ],
+      "authorOnlyReserved": false,
+      "independentStatus": "先解后比的历史见historicalIndependenceAtFirstDerivation；当前完整原卷和对应参考段均已读取，是否盲解仍按历史接触判断。",
+      "independentDerivation": [
+        "实被积函数要求x≥0，先在x>0上求原函数。令u=√(e^x−1)，e^x=u²+1，e^x dx=2u du，则积分变成∫2u(u²+1)arctan u du。",
+        "分部积分U=arctan u，取V=(u²+1)²/2，其导数正好2u(u²+1)。得I=(u²+1)²arctan u/2−(1/2)∫(u²+1)du。",
+        "I=(u²+1)²arctan u/2−u³/6−u/2+C，还原u得所报结果。"
+      ],
+      "answer": "(e^(2x)/2)arctan√(e^x−1)−(e^x+2)√(e^x−1)/6+C",
+      "check": "对u形式求导先回原u被积式，再用du/dx回原积分；x0为定义域端点只可谈右侧延拓，不套双侧导数。",
+      "teaching": {
+        "goal": "含根式复合反正切的不定积分，换元与分部的连接回接。",
+        "firstWrittenLine": "u=\\sqrt{e^x-1},\\quad e^x=u^2+1,\\quad e^x\\,dx=2u\\,du\\quad(x>0).",
+        "blocks": [
+          {
+            "text": "① 实被积函数的定义要求 $x\\ge0$，先在开区间 $x>0$ 上求原函数。换元连微分一起写，不能只替换反正切内部。",
+            "latex": "\\int e^{2x}\\arctan\\sqrt{e^x-1}\\,dx=\\int2u(u^2+1)\\arctan u\\,du"
+          },
+          {
+            "text": "② 反正切求导可降为有理式，选 $U=\\arctan u$。另一因子原函数可以多选常数，使分母准确相消。",
+            "latex": "dV=2u(u^2+1)\\,du,\\quad V=\\frac12(u^2+1)^2"
+          },
+          {
+            "text": "③ 分部后仅剩幂函数积分。",
+            "latex": "I=\\frac12(u^2+1)^2\\arctan u-\\frac12\\int(u^2+1)\\,du=\\frac12(u^2+1)^2\\arctan u-\\frac{u^3}{6}-\\frac u2+C"
+          },
+          {
+            "text": "④ 还原原自变量，合并两个根式项。",
+            "latex": "I=\\frac{e^{2x}}2\\arctan\\sqrt{e^x-1}-\\frac{e^x+2}{6}\\sqrt{e^x-1}+C"
+          }
+        ],
+        "difficulty": "同一个原函数可差常数，这里有意识选 $V$ 使后续分式相消；不能忘掉换元中多出的因子。",
+        "check": "先对简洁的变量形式求导验回，再乘换元导数回原被积式；零端点只可作域内侧延拓，不擅加双侧讨论。"
+      },
+      "answerComparison": "本题完整原卷及解析段已看，结果一致；有过同页接触者逐题不计盲审",
+      "audience": "作者完整主解；独立题只在尝试后显示，预留题仅作者",
+      "historicalIndependenceAtFirstDerivation": "核2018Q16解析时同页已见本题完整解，重算非盲审",
+      "currentReferenceReadStatus": "对应完整解析已读并比对；主控与Astra本轮已复核数学，不抹去原来的先解/已接触历史。",
+      "completeDirectPartsAlternative": {
+        "parentId": "M2-2018-Q15",
+        "title": "完整备选：直接分部，再用已教基础复合幂原函数",
+        "dependsOn": [
+          "PART-B01分部",
+          "PART-B04反正切导数及基础复合幂"
+        ],
+        "firstWrittenLine": "U=\\arctan\\sqrt{e^x-1},\\quad dV=e^{2x}dx,\\quad V=\\frac12e^{2x}\\quad(x>0).",
+        "blocks": [
+          {
+            "text": "① 设 $v=e^x-1>0$ 只是标记复合层以便求导；这条路线不把积分变量改成v。由链式法则，分母中的 $1+v=e^x$ 与分子相消。",
+            "latex": "U^\\prime(x)=\\frac1{1+v}\\frac{e^x}{2\\sqrt v}=\\frac1{2\\sqrt v}"
+          },
+          {
+            "text": "② 直接对原自变量x分部，保留剩余积分。",
+            "latex": "I=\\frac12e^{2x}\\arctan\\sqrt{e^x-1}-\\frac14\\int\\frac{e^{2x}}{\\sqrt{e^x-1}}dx"
+          },
+          {
+            "text": "③ 余式写成两项标准复合幂，$v^\\prime=e^x$，不是声称任意余积分都属分部法。",
+            "latex": "\\frac{e^{2x}}{\\sqrt v}=e^x\\frac{v+1}{\\sqrt v}=v^\\prime(v^{1/2}+v^{-1/2})"
+          },
+          {
+            "text": "④ 按PART-B04的两次基础复合幂原函数，分别取指数 $1/2$ 和 $-1/2$。",
+            "latex": "\\int\\frac{e^{2x}}{\\sqrt{e^x-1}}dx=\\frac23v^{3/2}+2v^{1/2}+C"
+          },
+          {
+            "text": "⑤ 回代并合并，给出完整原函数族。",
+            "latex": "I=\\frac12e^{2x}\\arctan\\sqrt{e^x-1}-\\frac16(e^x-1)^{3/2}-\\frac12\\sqrt{e^x-1}+C=\\frac12e^{2x}\\arctan\\sqrt{e^x-1}-\\frac{e^x+2}{6}\\sqrt{e^x-1}+C"
+          }
+        ],
+        "check": "两路线结果完全相同；对x>0求导验回。实被积函数在x=0有单侧端值，不能擅加x<0实数原函数。",
+        "classification": "在已教PART-B04前提下，基础链式原函数为前置动作，这条直接分部可作为M-IPART单方法候选，终裁仍留主控。"
+      },
+      "completeParentTeaching": [
+        {
+          "goal": "含根式复合反正切的不定积分，换元与分部的连接回接。",
+          "firstWrittenLine": "u=\\sqrt{e^x-1},\\quad e^x=u^2+1,\\quad e^x\\,dx=2u\\,du\\quad(x>0).",
+          "blocks": [
+            {
+              "text": "① 实被积函数的定义要求 $x\\ge0$，先在开区间 $x>0$ 上求原函数。换元连微分一起写，不能只替换反正切内部。",
+              "latex": "\\int e^{2x}\\arctan\\sqrt{e^x-1}\\,dx=\\int2u(u^2+1)\\arctan u\\,du"
+            },
+            {
+              "text": "② 反正切求导可降为有理式，选 $U=\\arctan u$。另一因子原函数可以多选常数，使分母准确相消。",
+              "latex": "dV=2u(u^2+1)\\,du,\\quad V=\\frac12(u^2+1)^2"
+            },
+            {
+              "text": "③ 分部后仅剩幂函数积分。",
+              "latex": "I=\\frac12(u^2+1)^2\\arctan u-\\frac12\\int(u^2+1)\\,du=\\frac12(u^2+1)^2\\arctan u-\\frac{u^3}{6}-\\frac u2+C"
+            },
+            {
+              "text": "④ 还原原自变量，合并两个根式项。",
+              "latex": "I=\\frac{e^{2x}}2\\arctan\\sqrt{e^x-1}-\\frac{e^x+2}{6}\\sqrt{e^x-1}+C"
+            }
+          ],
+          "difficulty": "同一个原函数可差常数，这里有意识选 $V$ 使后续分式相消；不能忘掉换元中多出的因子。",
+          "check": "先对简洁的变量形式求导验回，再乘换元导数回原被积式；零端点只可作域内侧延拓，不擅加双侧讨论。",
+          "selectionReason": "含根式复合反正切的不定积分，换元与分部的连接回接。"
+        },
+        {
+          "parentId": "M2-2018-Q15",
+          "title": "完整备选：直接分部，再用已教基础复合幂原函数",
+          "dependsOn": [
+            "PART-B01分部",
+            "PART-B04反正切导数及基础复合幂"
+          ],
+          "firstWrittenLine": "U=\\arctan\\sqrt{e^x-1},\\quad dV=e^{2x}dx,\\quad V=\\frac12e^{2x}\\quad(x>0).",
+          "blocks": [
+            {
+              "text": "① 设 $v=e^x-1>0$ 只是标记复合层以便求导；这条路线不把积分变量改成v。由链式法则，分母中的 $1+v=e^x$ 与分子相消。",
+              "latex": "U^\\prime(x)=\\frac1{1+v}\\frac{e^x}{2\\sqrt v}=\\frac1{2\\sqrt v}"
+            },
+            {
+              "text": "② 直接对原自变量x分部，保留剩余积分。",
+              "latex": "I=\\frac12e^{2x}\\arctan\\sqrt{e^x-1}-\\frac14\\int\\frac{e^{2x}}{\\sqrt{e^x-1}}dx"
+            },
+            {
+              "text": "③ 余式写成两项标准复合幂，$v^\\prime=e^x$，不是声称任意余积分都属分部法。",
+              "latex": "\\frac{e^{2x}}{\\sqrt v}=e^x\\frac{v+1}{\\sqrt v}=v^\\prime(v^{1/2}+v^{-1/2})"
+            },
+            {
+              "text": "④ 按PART-B04的两次基础复合幂原函数，分别取指数 $1/2$ 和 $-1/2$。",
+              "latex": "\\int\\frac{e^{2x}}{\\sqrt{e^x-1}}dx=\\frac23v^{3/2}+2v^{1/2}+C"
+            },
+            {
+              "text": "⑤ 回代并合并，给出完整原函数族。",
+              "latex": "I=\\frac12e^{2x}\\arctan\\sqrt{e^x-1}-\\frac16(e^x-1)^{3/2}-\\frac12\\sqrt{e^x-1}+C=\\frac12e^{2x}\\arctan\\sqrt{e^x-1}-\\frac{e^x+2}{6}\\sqrt{e^x-1}+C"
+            }
+          ],
+          "check": "两路线结果完全相同；对x>0求导验回。实被积函数在x=0有单侧端值，不能擅加x<0实数原函数。",
+          "classification": "在已教PART-B04前提下，基础链式原函数为前置动作，这条直接分部可作为M-IPART单方法候选，终裁仍留主控。",
+          "selectionReason": "按所求与条件选择本段完整路线。"
+        }
+      ],
+      "actualOriginalQuestions": [
+        {
+          "id": "M2-2018-Q15-WHOLE",
+          "originalMarker": null,
+          "rangeKind": "unnumbered-whole",
+          "text": "求不定积分 $\\displaystyle\\int e^{2x}\\arctan\\sqrt{e^x-1}\\,dx$。",
+          "sharedConditions": "求不定积分 $\\displaystyle\\int e^{2x}\\arctan\\sqrt{e^x-1}\\,dx$。",
+          "mathematics": {
+            "result": "(e^(2x)/2)arctan√(e^x−1)−(e^x+2)√(e^x−1)/6+C",
+            "connectedFullParentDerivationRef": "#/questionRecords/1/completeParentTeaching"
+          },
+          "teaching": {
+            "connectedFullParentLessonRef": "#/questionRecords/1/completeParentTeaching",
+            "retainAllOriginalPartsInOrder": true,
+            "notIndependentProblemCount": "原问不另计新父题，未编号多目标保持WHOLE。"
+          }
+        }
+      ]
+    },
+    {
+      "parentId": "M2-2017-Q11",
+      "rangeIds": [
+        "M2-2017-Q11-WHOLE"
+      ],
+      "fullStem": "$\\displaystyle\\int_0^{+\\infty}\\dfrac{\\ln(1+x)}{(1+x)^2}\\,dx=$ ______。",
+      "kind": "fill",
+      "score": 4,
+      "options": null,
+      "sources": [
+        {
+          "sourceId": "src14",
+          "kind": "answer",
+          "relativePath": "资料/答案解析/数学二解析2017.pdf",
+          "physicalPage": 3,
+          "printedPage": 160,
+          "sha256": "1d3139cd551956372dec524156132f099a54f23eb05812d07feec9679000bb16",
+          "pageVerification": "本轮对应完整题段已实看，页定位见physicalPage；参考结果已比较。"
+        },
+        {
+          "sourceId": "src1",
+          "kind": "paper",
+          "relativePath": "资料/真题原卷/2017年考研数学（二）真题.pdf",
+          "physicalPage": 2,
+          "printedPage": 2,
+          "sha256": "a9628443881a31ebeafa9b2e6599adb1e2cfff72c8fe01adc9547ff53663f839",
+          "pageVerification": "本轮对应完整题段已实看，页定位见physicalPage；参考结果已比较。"
+        }
+      ],
+      "authorOnlyReserved": false,
+      "independentStatus": "先解后比的历史见historicalIndependenceAtFirstDerivation；当前完整原卷和对应参考段均已读取，是否盲解仍按历史接触判断。",
+      "independentDerivation": [
+        "原式只有无穷上限，0处被积函数连续。先取有限B：J(B)=∫₀ᴮln(1+x)/(1+x)²dx。",
+        "分部积分u=ln(1+x),dv=dx/(1+x)²,v=−1/(1+x)，得到J(B)=[−ln(1+x)/(1+x)]₀ᴮ+∫₀ᴮdx/(1+x)²=1−[ln(1+B)+1]/(1+B)。",
+        "B→∞时log(1+B)/(1+B)→0，故J→1，收敛。"
+      ],
+      "answer": "1",
+      "check": "边界对数与一次幂之比趋0要说明；不要直接写含∞的代数值。",
+      "teaching": {
+        "goal": "带对数的反常积分，需在反常定义已教后回接。",
+        "firstWrittenLine": "J(B)=\\int_0^B\\frac{\\ln(1+x)}{(1+x)^2}\\,dx,\\qquad B>0.",
+        "blocks": [
+          {
+            "text": "① 先在有限区间分部，取对数为被求导部分，负倒数为另一部分的原函数。",
+            "latex": "u=\\ln(1+x),\\quad dv=\\frac{dx}{(1+x)^2},\\quad v=-\\frac1{1+x}"
+          },
+          {
+            "text": "② 边界与剩余积分都在同一有限上限内求完。",
+            "latex": "J(B)=\\left[-\\frac{\\ln(1+x)}{1+x}\\right]_0^B+\\int_0^B\\frac{dx}{(1+x)^2}=1-\\frac{\\ln(1+B)+1}{1+B}"
+          },
+          {
+            "text": "③ 对数除一次幂趋零，故有限截断积分极限存在，反常积分收敛且为一。",
+            "latex": "\\lim_{B\\to+\\infty}J(B)=1"
+          }
+        ],
+        "difficulty": "分部的边界项不是代入符号“无穷”，要作为一个极限整体判断。",
+        "check": "被积函数非负、截断积分递增且趋一。"
+      },
+      "answerComparison": "本题完整原卷及解析段已看，结果一致；有过同页接触者逐题不计盲审",
+      "audience": "作者完整主解；独立题只在尝试后显示，预留题仅作者",
+      "historicalIndependenceAtFirstDerivation": "本题解析尚未读",
+      "currentReferenceReadStatus": "对应完整解析已读并比对；主控与Astra本轮已复核数学，不抹去原来的先解/已接触历史。",
+      "completeParentTeaching": [
+        {
+          "goal": "带对数的反常积分，需在反常定义已教后回接。",
+          "firstWrittenLine": "J(B)=\\int_0^B\\frac{\\ln(1+x)}{(1+x)^2}\\,dx,\\qquad B>0.",
+          "blocks": [
+            {
+              "text": "① 先在有限区间分部，取对数为被求导部分，负倒数为另一部分的原函数。",
+              "latex": "u=\\ln(1+x),\\quad dv=\\frac{dx}{(1+x)^2},\\quad v=-\\frac1{1+x}"
+            },
+            {
+              "text": "② 边界与剩余积分都在同一有限上限内求完。",
+              "latex": "J(B)=\\left[-\\frac{\\ln(1+x)}{1+x}\\right]_0^B+\\int_0^B\\frac{dx}{(1+x)^2}=1-\\frac{\\ln(1+B)+1}{1+B}"
+            },
+            {
+              "text": "③ 令 $u=1+B$，按PART-B05已证的夹逼知对数除一次幂趋零，另有 $1/u\\to0$。因此有限截断积分极限存在，反常积分收敛且为1。",
+              "latex": "\\lim_{B\\to+\\infty}J(B)=1"
+            }
+          ],
+          "difficulty": "分部的边界项不是代入符号“无穷”，要作为一个极限整体判断。",
+          "check": "被积函数非负、截断积分递增且趋一。",
+          "selectionReason": "带对数的反常积分，需在反常定义已教后回接。"
+        }
+      ],
+      "actualOriginalQuestions": [
+        {
+          "id": "M2-2017-Q11-WHOLE",
+          "originalMarker": null,
+          "rangeKind": "unnumbered-whole",
+          "text": "$\\displaystyle\\int_0^{+\\infty}\\dfrac{\\ln(1+x)}{(1+x)^2}\\,dx=$ ______。",
+          "sharedConditions": "$\\displaystyle\\int_0^{+\\infty}\\dfrac{\\ln(1+x)}{(1+x)^2}\\,dx=$ ______。",
+          "mathematics": {
+            "result": "1",
+            "connectedFullParentDerivationRef": "#/questionRecords/2/completeParentTeaching"
+          },
+          "teaching": {
+            "connectedFullParentLessonRef": "#/questionRecords/2/completeParentTeaching",
+            "retainAllOriginalPartsInOrder": true,
+            "notIndependentProblemCount": "原问不另计新父题，未编号多目标保持WHOLE。"
+          }
+        }
+      ]
+    }
+  ],
+  "independentPractice": {
+    "neutralQuestionIds": [],
+    "shortage": "当前同完整任务的未暴露异题未核齐；后两题所需新增前置明确回接，不硬当同任务迁移。"
+  },
+  "genericRemediation": [
+    {
+      "symptom": "强求先算未知内层积分",
+      "returnAnchor": "PART-B02",
+      "action": "尝试让它作u，写导数后重看剩余积分。"
+    },
+    {
+      "symptom": "边界项未经检查写零",
+      "returnAnchor": "PART-B03",
+      "action": "先说明每个因子的有限性，再回分部等式。"
+    }
+  ],
+  "retentionPlan": {
+    "nextDay": "遮住带做只写u、dv和两边界项为何为零，标保持。",
+    "oneWeek": "与换元任务混合先判是否需要变变量再分部，按实际提示记录。"
+  },
+  "visualDecision": "本小节核心为乘积法则与内层导数，公式能直接说明，无需装饰图。",
+  "authorReview24": {
+    "input": "work/agents/2023/fullbook-audit/batch24-root-unit-review.json",
+    "rootReview": "qa/全册-主控积分六题.json",
+    "scope": "六父题数学重算一致；本次据报告修术语、前置、完整备选及元数据。不是学生效果或最终教学批准。"
+  },
+  "reviewLimits": [
+    "六父题已取得主控及Astra数学复核，分类终裁、用途与成册验收仍由主控；不代表学生效果。",
+    "实际独立性按首次推导历史保留，不把本轮读过解析重新称盲审。",
+    "本代理未操作WPS或修改正式文件/总账。"
+  ]
+}

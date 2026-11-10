@@ -1,0 +1,770 @@
+{
+  "schemaVersion": "fullbook-unit-draft-v1",
+  "unitId": "U-INT-RATIONAL-draft",
+  "title": "有理式先拆开：重复因子、凑导数与二次配方",
+  "actualModel": "gpt-6.1-sol",
+  "reasoningEffort": "high (inherited dispatch)",
+  "status": "四完整父题教学候选；待主控数学/方法/用途及合册审定",
+  "dependsOn": [
+    "A01多项式恒等与系数",
+    "D01基础求导",
+    "原函数定义",
+    "I01普通定积分基本定理（本节短补）"
+  ],
+  "learningOutcomes": [
+    "能按分母因子类型写完整部分分式。",
+    "能把二次分子拆成分母导数与常数，再用对数/反正切原函数。",
+    "不定积分保留常数与定义区间；定积分核连续并按上减下；无穷上限改极限。"
+  ],
+  "shortPrerequisites": [
+    {
+      "anchor": "RAT-B01",
+      "title": "为什么分母因子不同，分子模板也不同",
+      "blocks": [
+        {
+          "text": "分母是一次因子时分子先设常数；若一次因子重复到二次，两个分母次数都列；无实根二次因子上先设一次式。未知系数通过通分的多项式恒等式比较，不是随意添新条件。",
+          "latex": "\\frac A{x-a}+\\frac B{(x-a)^2}+\\frac{Cx+D}{x^2+px+q}"
+        },
+        {
+          "text": "如果原分子次数不低于分母，先作多项式除法拆出多项式，再对真分式用模板。本批例题已是真分式。"
+        }
+      ]
+    },
+    {
+      "anchor": "RAT-B02",
+      "title": "三个标准原函数与分子凑导数",
+      "blocks": [
+        {
+          "text": "下面各式可由求导验回。对数式在分母非零的连通区间使用；二次配方为正数平方加和后，可匹配反正切。",
+          "latex": "\\int\\frac{dx}{x-a}=\\ln|x-a|+C,\\quad\\int\\frac{dx}{(x-a)^2}=-\\frac1{x-a}+C,\\quad\\int\\frac{du}{1+u^2}=\\arctan u+C"
+        },
+        {
+          "text": "当分子正好是分母的导数时，原函数为对数；差一个系数或常数时必须先拆清。",
+          "latex": "\\int\\frac{q^\\prime(x)}{q(x)}\\,dx=\\ln|q(x)|+C\\quad(q\\ne0)"
+        }
+      ]
+    },
+    {
+      "anchor": "RAT-B03",
+      "title": "从原函数到普通定积分",
+      "blocks": [
+        {
+          "text": "连续函数在有限闭区间上的定积分可理解为带符号的累积，函数在横轴下方的部分给负贡献；不总等于几何面积。用任一原函数计算时，上端值减下端值。",
+          "latex": "F^\\prime=f,\\ f\\in C[a,b]\\Longrightarrow\\int_a^bf(x)\\,dx=F(b)-F(a)"
+        },
+        {
+          "text": "先查积分区间里分母是否为零。若有奇点或无穷端点，需要反常积分定义，不能直接把端点当普通数代入；本批反常补充明确回接。"
+        }
+      ]
+    }
+  ],
+  "methodDefinition": {
+    "id": "M-RAT",
+    "input": "有理函数的不定积分、连续区间定积分或反常截断中的有限积分",
+    "firstWrittenLine": "先因式分解/配方并写定义域，再决定直接凑导数还是部分分式。",
+    "steps": [
+      "查定义域和积分边界",
+      "按因子类型列模板或凑分母导数",
+      "通分比较系数",
+      "逐项标准积分",
+      "按不定/定/反常分别处理常数、上下限或极限",
+      "求导回验拆分式"
+    ],
+    "failureBoundary": "没有先核各项的反常积分收敛，不能把收敛差拆成两个发散积分的差。",
+    "classificationPending": "本四题均有局部有理式积分完整路线；反常题多一层定义极限，主控按方法边界终裁，不按步骤数硬判。"
+  },
+  "guidedExample": {
+    "parentId": "M2-2019-Q16",
+    "goal": "把给定有理式拆成能直接积分的项，求完整原函数族并核定义域。",
+    "why": "分母已经是重复一次因子和无实根二次因子的乘积。部分分式把复杂商拆成幂函数与对数导数，避免盲目换元。",
+    "firstWrittenLine": "\\frac{3x+6}{(x-1)^2(x^2+x+1)}=\\frac A{x-1}+\\frac B{(x-1)^2}+\\frac{Cx+D}{x^2+x+1}.",
+    "blocks": [
+      {
+        "text": "① 先核定义域：二次因子配方恒正，所以只排除 $x=1$。重复因子需要同时保留一次分母和二次分母；二次因子上保留一次分子，不能一开始只设常数。",
+        "latex": "x^2+x+1=\\left(x+\\frac12\\right)^2+\\frac34>0"
+      },
+      {
+        "text": "② 通分后比较分子恒等式，不凭猜测凑系数。",
+        "latex": "3x+6=A(x-1)(x^2+x+1)+B(x^2+x+1)+(Cx+D)(x-1)^2"
+      },
+      {
+        "text": "逐次幂比较系数，得到四条普通一次方程。由第三式与第二式等消元，解出常数；这些常数只是拆分系数，不是题目的参数。",
+        "latex": "\\begin{cases}A+C=0,\\\\B-2C+D=0,\\\\B+C-2D=3,\\\\-A+B+D=6\\end{cases}\\Longrightarrow A=-2,\\ B=3,\\ C=2,\\ D=1"
+      },
+      {
+        "text": "③ 将拆分式准确抄回。最后一项的分子正好是二次分母的导数。",
+        "latex": "\\frac{3x+6}{(x-1)^2(x^2+x+1)}=-\\frac2{x-1}+\\frac3{(x-1)^2}+\\frac{2x+1}{x^2+x+1}"
+      },
+      {
+        "text": "④ 逐项积分。倒数平方的原函数带负号；一次因子对数保留绝对值；二次因子恒正可不写绝对值。",
+        "latex": "\\int\\frac{3x+6}{(x-1)^2(x^2+x+1)}\\,dx=-2\\ln|x-1|-\\frac3{x-1}+\\ln(x^2+x+1)+C"
+      },
+      {
+        "text": "⑤ 最后求导核验，三项导数分别回到拆分的三项。原函数只在不跨过 $x=1$ 的连通区间内讨论，各区间常数可不同。"
+      }
+    ],
+    "knowledge": [
+      "部分分式",
+      "重复因子",
+      "二次配方",
+      "对数导数",
+      "不定积分常数与定义域"
+    ],
+    "difficulty": "分母有重复根时不能漏掉低次分母项；原函数里的负号和对数绝对值要由求导回验。",
+    "breakthrough": "先按因子类型写完整拆分模板，再通分成多项式恒等式；积分阶段只做已学的标准项。",
+    "check": "对最后原函数求导，合分母后分子应为 $3x+6$；在 $x=1$ 不宣称原函数存在。"
+  },
+  "independentPractice": {
+    "neutralQuestionIds": [
+      "M2-2025-Q17"
+    ],
+    "allocation": "作者建议，待主控权威用途核准；首次只完整题面，不显示拆分系数或结果。",
+    "scope": "有理式积分的不同原题，后者要求有限区间数值，需先读RAT-B03；不是两个不同来源以外的伪造变式。"
+  },
+  "studentFirstRelease": {
+    "include": [
+      "learningOutcomes",
+      "shortPrerequisites",
+      "methodDefinition",
+      "guidedExample",
+      "genericRemediation",
+      "retentionPlan"
+    ],
+    "neutralIndependentQuestionIds": [
+      "M2-2025-Q17"
+    ],
+    "exclude": [
+      "authorCorrectionAfterAttempt",
+      "reservedAuthorLesson",
+      "questionRecords中独立题/预留题具体解",
+      "improperReturnSupplement在反常积分尚未教时"
+    ]
+  },
+  "authorCorrectionAfterAttempt": {
+    "parentId": "M2-2025-Q17",
+    "audience": "该题首次尝试完成后订正；不得提前导出下面的拆分系数/结果",
+    "firstWrittenLine": "q(x)=x^2-2x+2=(x-1)^2+1>0,\\quad\\frac1{(x+1)q(x)}=\\frac A{x+1}+\\frac{Bx+C}{q(x)}.",
+    "blocks": [
+      {
+        "text": "① 在原积分区间上 $x+1>0$，分母无零点，是普通定积分。通分比较系数。",
+        "latex": "1=A(x^2-2x+2)+(Bx+C)(x+1)\\Longrightarrow\\begin{cases}A+B=0,\\\\-2A+B+C=0,\\\\2A+C=1\\end{cases}"
+      },
+      {
+        "text": "② 解得系数后，把二次分子拆成分母导数加常数。",
+        "latex": "A=\\frac15,\\ B=-\\frac15,\\ C=\\frac35,\\qquad-x+3=-\\frac12(2x-2)+2"
+      },
+      {
+        "text": "③ 因而可以写出原函数。反正切内部的平移不改变微分比例。",
+        "latex": "F(x)=\\frac15\\ln(x+1)-\\frac1{10}\\ln(x^2-2x+2)+\\frac25\\arctan(x-1)"
+      },
+      {
+        "text": "④ 按上端值减下端值，不把不定积分常数当成定积分结果的一部分。",
+        "latex": "F(1)=\\frac15\\ln2,\\quad F(0)=-\\frac1{10}\\ln2-\\frac\\pi{10},\\quad I=F(1)-F(0)=\\frac{3\\ln2+\\pi}{10}"
+      }
+    ],
+    "check": "回求导得到原被积函数；两端被积函数值都是 $1/2$，可用于查拆分但不能代替全式核验。",
+    "remediation": [
+      {
+        "symptom": "二次分子只设常数",
+        "returnAnchor": "RAT-B01",
+        "action": "恢复一次分子再通分比较系数。"
+      },
+      {
+        "symptom": "配方后忘反正切",
+        "returnAnchor": "RAT-B02",
+        "action": "把二次式写成平方加正数，先配标准积分比例。"
+      },
+      {
+        "symptom": "下端负值直接忽略",
+        "returnAnchor": "RAT-B03",
+        "action": "分别算两端带括号相减，返回④。"
+      }
+    ]
+  },
+  "reservedAuthorLesson": {
+    "parentId": "M2-2022-Q13",
+    "audience": "预留整卷仅作者，不导出题面/标签/解答",
+    "firstWrittenLine": "q=x^2-x+1,\\quad2x+3=q^\\prime+4.",
+    "blocks": [
+      {
+        "text": "① 二次式恒正，先凑分母导数，再配方处理剩余。",
+        "latex": "\\int_0^1\\frac{2x+3}{q}\\,dx=[\\ln q]_0^1+4\\int_0^1\\frac{dx}{(x-1/2)^2+3/4}"
+      },
+      {
+        "text": "② 对数项两端都为零。令 $u=(2x-1)/\\sqrt3$，边界从负 $1/\\sqrt3$ 到正 $1/\\sqrt3$。",
+        "latex": "4\\int_0^1\\frac{dx}{q}=\\frac8{\\sqrt3}\\left[\\arctan\\frac{2x-1}{\\sqrt3}\\right]_0^1=\\frac8{\\sqrt3}\\cdot\\frac\\pi3=\\frac{8\\pi}{3\\sqrt3}"
+      }
+    ],
+    "check": "完整原卷上下限为零到一；不凭记忆改变为其它边界。"
+  },
+  "improperReturnSupplement": {
+    "parentId": "M2-2018-Q11",
+    "dependsOn": [
+      "反常积分定义"
+    ],
+    "audience": "作者回接；尚未教反常积分时不得拿它充当普通定积分例题",
+    "firstWrittenLine": "\\int_5^{+\\infty}\\frac{dx}{x^2-4x+3}=\\lim_{b\\to+\\infty}\\int_5^b\\frac{dx}{(x-1)(x-3)}.",
+    "blocks": [
+      {
+        "text": "① 有限区间先部分分式拆开，区间上没有分母零点。",
+        "latex": "\\frac1{(x-1)(x-3)}=\\frac12\\left(\\frac1{x-3}-\\frac1{x-1}\\right)"
+      },
+      {
+        "text": "② 在同一个有限上限内完成积分，合并对数后才令上限趋无穷。",
+        "latex": "\\frac12\\lim_{b\\to+\\infty}\\left[\\ln\\frac{x-3}{x-1}\\right]_5^b=\\frac12\\left[0-\\ln\\frac12\\right]=\\frac12\\ln2"
+      }
+    ],
+    "check": "拆开的两项反常积分各自发散，不能分别说它们收敛再相减；同一有限截断内相消后取极限才合法。"
+  },
+  "questionRecords": [
+    {
+      "parentId": "M2-2019-Q16",
+      "rangeIds": [
+        "M2-2019-Q16-WHOLE"
+      ],
+      "fullStem": "（本题满分10分）求不定积分 $\\displaystyle\\int\\dfrac{3x+6}{(x-1)^2(x^2+x+1)}\\,dx$。",
+      "kind": "solution",
+      "score": 10,
+      "sources": [
+        {
+          "sourceId": "src16",
+          "kind": "answer",
+          "relativePath": "资料/答案解析/数学二解析2019.pdf",
+          "physicalPage": 4,
+          "printedPage": null,
+          "sha256": "9b4d596acfa9e88c1ed468c0af0fbfa05b18d6053ee83da90e7ee01b2473516c",
+          "pageVerification": "本轮已实看此物理页对应完整题面/题解段；原历史定位保留为来源身份，不再表示当前未读。"
+        },
+        {
+          "sourceId": "src3",
+          "kind": "paper",
+          "relativePath": "资料/真题原卷/2019年考研数学（二）真题.pdf",
+          "physicalPage": 2,
+          "printedPage": 2,
+          "sha256": "283a55598e5cc520eff263ae30ed5c5eaf3896bb46435ac720a07871a6cd01a9",
+          "pageVerification": "主控原页已核"
+        }
+      ],
+      "authorOnlyReserved": false,
+      "independentStatus": "已见参考解后从完整原题重算，非盲审",
+      "independentDerivation": [
+        "设分式=A/(x−1)+B/(x−1)²+(Cx+D)/(x²+x+1)。通分分子恒等式系数比较得A=−2,B=3,C=2,D=1。",
+        "原式=−2/(x−1)+3/(x−1)²+(2x+1)/(x²+x+1)。逐项积分得ln(x²+x+1)−2ln|x−1|−3/(x−1)+C。",
+        "二次式恒正，x=1为原定义域缺口；常数在两个连通区间可各自选，不能声称跨奇点同一原函数。"
+      ],
+      "answer": "ln(x²+x+1)−2ln|x−1|−3/(x−1)+C，x≠1",
+      "check": "求导合分母回原分子3x+6；倒数项原函数为负3/(x−1)，不是正号。",
+      "answerComparison": "完整原卷及对应解析段已实看，结果一致；2019为已见答案后重算，另三题先解后比",
+      "audience": "作者主解；独立题只在尝试后开放，预留年全部作者，反常题需前置回接",
+      "completeParentTeaching": [
+        {
+          "parentId": "M2-2019-Q16",
+          "goal": "把给定有理式拆成能直接积分的项，求完整原函数族并核定义域。",
+          "why": "分母已经是重复一次因子和无实根二次因子的乘积。部分分式把复杂商拆成幂函数与对数导数，避免盲目换元。",
+          "firstWrittenLine": "\\frac{3x+6}{(x-1)^2(x^2+x+1)}=\\frac A{x-1}+\\frac B{(x-1)^2}+\\frac{Cx+D}{x^2+x+1}.",
+          "blocks": [
+            {
+              "text": "① 先核定义域：二次因子配方恒正，所以只排除 $x=1$。重复因子需要同时保留一次分母和二次分母；二次因子上保留一次分子，不能一开始只设常数。",
+              "latex": "x^2+x+1=\\left(x+\\frac12\\right)^2+\\frac34>0"
+            },
+            {
+              "text": "② 通分后比较分子恒等式，不凭猜测凑系数。",
+              "latex": "3x+6=A(x-1)(x^2+x+1)+B(x^2+x+1)+(Cx+D)(x-1)^2"
+            },
+            {
+              "text": "逐次幂比较系数，得到四条普通一次方程。由第三式与第二式等消元，解出常数；这些常数只是拆分系数，不是题目的参数。",
+              "latex": "\\begin{cases}A+C=0,\\\\B-2C+D=0,\\\\B+C-2D=3,\\\\-A+B+D=6\\end{cases}\\Longrightarrow A=-2,\\ B=3,\\ C=2,\\ D=1"
+            },
+            {
+              "text": "③ 将拆分式准确抄回。最后一项的分子正好是二次分母的导数。",
+              "latex": "\\frac{3x+6}{(x-1)^2(x^2+x+1)}=-\\frac2{x-1}+\\frac3{(x-1)^2}+\\frac{2x+1}{x^2+x+1}"
+            },
+            {
+              "text": "④ 逐项积分。倒数平方的原函数带负号；一次因子对数保留绝对值；二次因子恒正可不写绝对值。",
+              "latex": "\\int\\frac{3x+6}{(x-1)^2(x^2+x+1)}\\,dx=-2\\ln|x-1|-\\frac3{x-1}+\\ln(x^2+x+1)+C"
+            },
+            {
+              "text": "⑤ 最后求导核验，三项导数分别回到拆分的三项。原函数只在不跨过 $x=1$ 的连通区间内讨论，各区间常数可不同。"
+            }
+          ],
+          "knowledge": [
+            "部分分式",
+            "重复因子",
+            "二次配方",
+            "对数导数",
+            "不定积分常数与定义域"
+          ],
+          "difficulty": "分母有重复根时不能漏掉低次分母项；原函数里的负号和对数绝对值要由求导回验。",
+          "breakthrough": "先按因子类型写完整拆分模板，再通分成多项式恒等式；积分阶段只做已学的标准项。",
+          "check": "对最后原函数求导，合分母后分子应为 $3x+6$；在 $x=1$ 不宣称原函数存在。",
+          "selectionReason": "分母已经是重复一次因子和无实根二次因子的乘积。部分分式把复杂商拆成幂函数与对数导数，避免盲目换元。",
+          "errorsAndRemediation": [
+            {
+              "wrong": "重复因子只列一项",
+              "returnAnchor": "RAT-B01",
+              "action": "列至二重因子"
+            },
+            {
+              "wrong": "积分后无常数与域",
+              "returnAnchor": "RAT-B02",
+              "action": "求导验回并分开x=1"
+            }
+          ]
+        }
+      ],
+      "actualOriginalQuestions": [
+        {
+          "id": "M2-2019-Q16-WHOLE",
+          "originalMarker": null,
+          "rangeKind": "unnumbered-whole",
+          "text": "（本题满分10分）求不定积分 $\\displaystyle\\int\\dfrac{3x+6}{(x-1)^2(x^2+x+1)}\\,dx$。",
+          "sharedConditions": "（本题满分10分）求不定积分 $\\displaystyle\\int\\dfrac{3x+6}{(x-1)^2(x^2+x+1)}\\,dx$。",
+          "mathematics": {
+            "result": "ln(x²+x+1)−2ln|x−1|−3/(x−1)+C，x≠1",
+            "connectedFullParentDerivationRef": "#/questionRecords/0/completeParentTeaching"
+          },
+          "teaching": {
+            "connectedFullParentLessonRef": "#/questionRecords/0/completeParentTeaching",
+            "retainAllOriginalPartsInOrder": true,
+            "notIndependentProblemCount": "原问不另计新父题，未编号多目标保持WHOLE。"
+          }
+        }
+      ],
+      "teaching": {
+        "parentId": "M2-2019-Q16",
+        "goal": "把给定有理式拆成能直接积分的项，求完整原函数族并核定义域。",
+        "why": "分母已经是重复一次因子和无实根二次因子的乘积。部分分式把复杂商拆成幂函数与对数导数，避免盲目换元。",
+        "firstWrittenLine": "\\frac{3x+6}{(x-1)^2(x^2+x+1)}=\\frac A{x-1}+\\frac B{(x-1)^2}+\\frac{Cx+D}{x^2+x+1}.",
+        "blocks": [
+          {
+            "text": "① 先核定义域：二次因子配方恒正，所以只排除 $x=1$。重复因子需要同时保留一次分母和二次分母；二次因子上保留一次分子，不能一开始只设常数。",
+            "latex": "x^2+x+1=\\left(x+\\frac12\\right)^2+\\frac34>0"
+          },
+          {
+            "text": "② 通分后比较分子恒等式，不凭猜测凑系数。",
+            "latex": "3x+6=A(x-1)(x^2+x+1)+B(x^2+x+1)+(Cx+D)(x-1)^2"
+          },
+          {
+            "text": "逐次幂比较系数，得到四条普通一次方程。由第三式与第二式等消元，解出常数；这些常数只是拆分系数，不是题目的参数。",
+            "latex": "\\begin{cases}A+C=0,\\\\B-2C+D=0,\\\\B+C-2D=3,\\\\-A+B+D=6\\end{cases}\\Longrightarrow A=-2,\\ B=3,\\ C=2,\\ D=1"
+          },
+          {
+            "text": "③ 将拆分式准确抄回。最后一项的分子正好是二次分母的导数。",
+            "latex": "\\frac{3x+6}{(x-1)^2(x^2+x+1)}=-\\frac2{x-1}+\\frac3{(x-1)^2}+\\frac{2x+1}{x^2+x+1}"
+          },
+          {
+            "text": "④ 逐项积分。倒数平方的原函数带负号；一次因子对数保留绝对值；二次因子恒正可不写绝对值。",
+            "latex": "\\int\\frac{3x+6}{(x-1)^2(x^2+x+1)}\\,dx=-2\\ln|x-1|-\\frac3{x-1}+\\ln(x^2+x+1)+C"
+          },
+          {
+            "text": "⑤ 最后求导核验，三项导数分别回到拆分的三项。原函数只在不跨过 $x=1$ 的连通区间内讨论，各区间常数可不同。"
+          }
+        ],
+        "knowledge": [
+          "部分分式",
+          "重复因子",
+          "二次配方",
+          "对数导数",
+          "不定积分常数与定义域"
+        ],
+        "difficulty": "分母有重复根时不能漏掉低次分母项；原函数里的负号和对数绝对值要由求导回验。",
+        "breakthrough": "先按因子类型写完整拆分模板，再通分成多项式恒等式；积分阶段只做已学的标准项。",
+        "check": "对最后原函数求导，合分母后分子应为 $3x+6$；在 $x=1$ 不宣称原函数存在。",
+        "selectionReason": "分母已经是重复一次因子和无实根二次因子的乘积。部分分式把复杂商拆成幂函数与对数导数，避免盲目换元。",
+        "errorsAndRemediation": [
+          {
+            "wrong": "重复因子只列一项",
+            "returnAnchor": "RAT-B01",
+            "action": "列至二重因子"
+          },
+          {
+            "wrong": "积分后无常数与域",
+            "returnAnchor": "RAT-B02",
+            "action": "求导验回并分开x=1"
+          }
+        ]
+      }
+    },
+    {
+      "parentId": "M2-2025-Q17",
+      "rangeIds": [
+        "M2-2025-Q17-WHOLE"
+      ],
+      "fullStem": "计算 $\\displaystyle\\int_0^1\\frac1{(x+1)(x^2-2x+2)}\\,dx$。",
+      "kind": "solution",
+      "score": 10,
+      "sources": [
+        {
+          "sourceId": "src9",
+          "kind": "paper",
+          "relativePath": "资料/真题原卷/2025年考研数学（二）真题.pdf",
+          "physicalPage": 3,
+          "printedPage": 3,
+          "sha256": "1830ccc34bd127f76b526222d501f11b63bee69a783a4c5984fd83e0f260fd51",
+          "pageVerification": "主控已核"
+        },
+        {
+          "sourceId": "src22",
+          "kind": "answer",
+          "relativePath": "资料/答案解析/数学二解析2025.pdf",
+          "physicalPage": 8,
+          "printedPage": null,
+          "sha256": "0146c0edf822c6c9d857eb29a81b260f35a6c382340402b71610e893ceef1141",
+          "pageVerification": "本轮已实看此物理页对应完整题面/题解段；原历史定位保留为来源身份，不再表示当前未读。"
+        }
+      ],
+      "authorOnlyReserved": false,
+      "independentStatus": "首次独推的历史状态见historicalIndependentStatus；当前已读完整参考段并比对，是否盲审仍按此前实际接触。",
+      "independentDerivation": [
+        "q=x²−2x+2=(x−1)²+1>0；在[0,1]上x+1>0，被积函数连续。设1/[(x+1)q]=A/(x+1)+(Bx+C)/q。通分得A+B=0,−2A+B+C=0,2A+C=1，解A=1/5,B=−1/5,C=3/5。",
+        "积分原函数=ln(x+1)/5−lnq/10+(2/5)arctan(x−1)。",
+        "x1值ln2/5；x0值−ln2/10−π/10；相减得3ln2/10+π/10。"
+      ],
+      "answer": "(3ln2+π)/10",
+      "check": "在0与1处原被积函数皆1/2，分式拆解代两端核同；回求导核全式，不把积分常数带进定积分数值。",
+      "answerComparison": "完整原卷及对应解析段已实看，结果一致；2019为已见答案后重算，另三题先解后比",
+      "audience": "作者主解；独立题只在尝试后开放，预留年全部作者，反常题需前置回接",
+      "historicalIndependentStatus": "本题解析尚未读",
+      "completeParentTeaching": [
+        {
+          "parentId": "M2-2025-Q17",
+          "audience": "该题首次尝试完成后订正；不得提前导出下面的拆分系数/结果",
+          "firstWrittenLine": "q(x)=x^2-2x+2=(x-1)^2+1>0,\\quad\\frac1{(x+1)q(x)}=\\frac A{x+1}+\\frac{Bx+C}{q(x)}.",
+          "blocks": [
+            {
+              "text": "① 在原积分区间上 $x+1>0$，分母无零点，是普通定积分。通分比较系数。",
+              "latex": "1=A(x^2-2x+2)+(Bx+C)(x+1)\\Longrightarrow\\begin{cases}A+B=0,\\\\-2A+B+C=0,\\\\2A+C=1\\end{cases}"
+            },
+            {
+              "text": "② 解得系数后，把二次分子拆成分母导数加常数。",
+              "latex": "A=\\frac15,\\ B=-\\frac15,\\ C=\\frac35,\\qquad-x+3=-\\frac12(2x-2)+2"
+            },
+            {
+              "text": "③ 因而可以写出原函数。反正切内部的平移不改变微分比例。",
+              "latex": "F(x)=\\frac15\\ln(x+1)-\\frac1{10}\\ln(x^2-2x+2)+\\frac25\\arctan(x-1)"
+            },
+            {
+              "text": "④ 按上端值减下端值，不把不定积分常数当成定积分结果的一部分。",
+              "latex": "F(1)=\\frac15\\ln2,\\quad F(0)=-\\frac1{10}\\ln2-\\frac\\pi{10},\\quad I=F(1)-F(0)=\\frac{3\\ln2+\\pi}{10}"
+            }
+          ],
+          "check": "回求导得到原被积函数；两端被积函数值都是 $1/2$，可用于查拆分但不能代替全式核验。",
+          "selectionReason": "部分分式后配方凑导数与反正切",
+          "goal": "计算有限区间有理积分并核分母",
+          "difficulty": "二次分子不可只留常数",
+          "breakthrough": "二次分子不可只留常数；按本题第一笔依次落实，不转入本题未要求的其他任务。",
+          "errorsAndRemediation": [
+            {
+              "wrong": "二次因子分子模板漏x",
+              "returnAnchor": "RAT-B01",
+              "action": "写Bx+C"
+            },
+            {
+              "wrong": "ln与arctan端点角度错",
+              "returnAnchor": "RAT-B02",
+              "action": "逐个算x−1在0与1的值"
+            }
+          ]
+        }
+      ],
+      "actualOriginalQuestions": [
+        {
+          "id": "M2-2025-Q17-WHOLE",
+          "originalMarker": null,
+          "rangeKind": "unnumbered-whole",
+          "text": "计算 $\\displaystyle\\int_0^1\\frac1{(x+1)(x^2-2x+2)}\\,dx$。",
+          "sharedConditions": "题干原文 计算 $\\displaystyle\\int_0^1\\frac1{(x+1)(x^2-2x+2)}\\,dx$。",
+          "mathematics": {
+            "result": "(3ln2+π)/10",
+            "connectedFullParentDerivationRef": "#/questionRecords/1/completeParentTeaching"
+          },
+          "teaching": {
+            "connectedFullParentLessonRef": "#/questionRecords/1/completeParentTeaching",
+            "retainAllOriginalPartsInOrder": true,
+            "notIndependentProblemCount": "原问不另计新父题，未编号多目标保持WHOLE。"
+          }
+        }
+      ],
+      "teaching": {
+        "parentId": "M2-2025-Q17",
+        "audience": "该题首次尝试完成后订正；不得提前导出下面的拆分系数/结果",
+        "firstWrittenLine": "q(x)=x^2-2x+2=(x-1)^2+1>0,\\quad\\frac1{(x+1)q(x)}=\\frac A{x+1}+\\frac{Bx+C}{q(x)}.",
+        "blocks": [
+          {
+            "text": "① 在原积分区间上 $x+1>0$，分母无零点，是普通定积分。通分比较系数。",
+            "latex": "1=A(x^2-2x+2)+(Bx+C)(x+1)\\Longrightarrow\\begin{cases}A+B=0,\\\\-2A+B+C=0,\\\\2A+C=1\\end{cases}"
+          },
+          {
+            "text": "② 解得系数后，把二次分子拆成分母导数加常数。",
+            "latex": "A=\\frac15,\\ B=-\\frac15,\\ C=\\frac35,\\qquad-x+3=-\\frac12(2x-2)+2"
+          },
+          {
+            "text": "③ 因而可以写出原函数。反正切内部的平移不改变微分比例。",
+            "latex": "F(x)=\\frac15\\ln(x+1)-\\frac1{10}\\ln(x^2-2x+2)+\\frac25\\arctan(x-1)"
+          },
+          {
+            "text": "④ 按上端值减下端值，不把不定积分常数当成定积分结果的一部分。",
+            "latex": "F(1)=\\frac15\\ln2,\\quad F(0)=-\\frac1{10}\\ln2-\\frac\\pi{10},\\quad I=F(1)-F(0)=\\frac{3\\ln2+\\pi}{10}"
+          }
+        ],
+        "check": "回求导得到原被积函数；两端被积函数值都是 $1/2$，可用于查拆分但不能代替全式核验。",
+        "selectionReason": "部分分式后配方凑导数与反正切",
+        "goal": "计算有限区间有理积分并核分母",
+        "difficulty": "二次分子不可只留常数",
+        "breakthrough": "二次分子不可只留常数；按本题第一笔依次落实，不转入本题未要求的其他任务。",
+        "errorsAndRemediation": [
+          {
+            "wrong": "二次因子分子模板漏x",
+            "returnAnchor": "RAT-B01",
+            "action": "写Bx+C"
+          },
+          {
+            "wrong": "ln与arctan端点角度错",
+            "returnAnchor": "RAT-B02",
+            "action": "逐个算x−1在0与1的值"
+          }
+        ]
+      }
+    },
+    {
+      "parentId": "M2-2022-Q13",
+      "rangeIds": [
+        "M2-2022-Q13-WHOLE"
+      ],
+      "fullStem": "（13）$\\int_0^1\\frac{2x+3}{x^2-x+1}\\,dx=$ ________。",
+      "kind": "fill",
+      "score": 5,
+      "sources": [
+        {
+          "sourceId": "src19",
+          "kind": "answer",
+          "relativePath": "资料/答案解析/数学二解析2022.pdf",
+          "physicalPage": 14,
+          "printedPage": null,
+          "sha256": "48b64e28c1cc881231c846850acf9fd32e376becc5875f5055b570be949a7463",
+          "pageVerification": "本轮已实看此物理页对应完整题面/题解段；原历史定位保留为来源身份，不再表示当前未读。"
+        },
+        {
+          "sourceId": "src6",
+          "kind": "paper",
+          "relativePath": "资料/真题原卷/2022年考研数学（二）真题.pdf",
+          "physicalPage": 2,
+          "printedPage": 2,
+          "sha256": "9a1648a23f18bf6670168262c113d7e007e5fa30b6dd6df5bcf5dd1ea39c259d",
+          "pageVerification": "主控原页已核"
+        }
+      ],
+      "authorOnlyReserved": true,
+      "independentStatus": "首次独推的历史状态见historicalIndependentStatus；当前已读完整参考段并比对，是否盲审仍按此前实际接触。",
+      "independentDerivation": [
+        "q=x²−x+1=(x−1/2)²+3/4>0，分子2x+3=q′+4。",
+        "积分=lnq|₀¹+4∫₀¹ dx/q。两端q都为1，对数项抵消。",
+        "u=(2x−1)/√3，∫₀¹dx/q=(2/√3)[arctan u]_(−1/√3)^(1/√3)=(2/√3)(π/3)=2π/(3√3)。乘4得8π/(3√3)。"
+      ],
+      "answer": "8π/(3√3)",
+      "check": "分母关于x=1/2对称，积分正；原题下限0上限1，必须保留；预留年仅作者。",
+      "answerComparison": "完整原卷及对应解析段已实看，结果一致；2019为已见答案后重算，另三题先解后比",
+      "audience": "作者主解；独立题只在尝试后开放，预留年全部作者，反常题需前置回接",
+      "historicalIndependentStatus": "本题解析尚未读；已实看原卷上下限为0到1，未凭模糊印象用错",
+      "completeParentTeaching": [
+        {
+          "parentId": "M2-2022-Q13",
+          "audience": "预留整卷仅作者，不导出题面/标签/解答",
+          "firstWrittenLine": "q=x^2-x+1,\\quad2x+3=q^\\prime+4.",
+          "blocks": [
+            {
+              "text": "① 二次式恒正，先凑分母导数，再配方处理剩余。",
+              "latex": "\\int_0^1\\frac{2x+3}{q}\\,dx=[\\ln q]_0^1+4\\int_0^1\\frac{dx}{(x-1/2)^2+3/4}"
+            },
+            {
+              "text": "② 对数项两端都为零。令 $u=(2x-1)/\\sqrt3$，边界从负 $1/\\sqrt3$ 到正 $1/\\sqrt3$。",
+              "latex": "4\\int_0^1\\frac{dx}{q}=\\frac8{\\sqrt3}\\left[\\arctan\\frac{2x-1}{\\sqrt3}\\right]_0^1=\\frac8{\\sqrt3}\\cdot\\frac\\pi3=\\frac{8\\pi}{3\\sqrt3}"
+            }
+          ],
+          "check": "完整原卷上下限为零到一；不凭记忆改变为其它边界。",
+          "selectionReason": "按所求与条件选择本段完整路线。"
+        }
+      ],
+      "actualOriginalQuestions": [
+        {
+          "id": "M2-2022-Q13-WHOLE",
+          "originalMarker": null,
+          "rangeKind": "unnumbered-whole",
+          "text": "（13）$\\int_0^1\\frac{2x+3}{x^2-x+1}\\,dx=$ ________。",
+          "sharedConditions": "（13）$\\int_0^1\\frac{2x+3}{x^2-x+1}\\,dx=$ ________。",
+          "mathematics": {
+            "result": "8π/(3√3)",
+            "connectedFullParentDerivationRef": "#/questionRecords/2/completeParentTeaching"
+          },
+          "teaching": {
+            "connectedFullParentLessonRef": "#/questionRecords/2/completeParentTeaching",
+            "retainAllOriginalPartsInOrder": true,
+            "notIndependentProblemCount": "原问不另计新父题，未编号多目标保持WHOLE。"
+          }
+        }
+      ]
+    },
+    {
+      "parentId": "M2-2018-Q11",
+      "rangeIds": [
+        "M2-2018-Q11-WHOLE"
+      ],
+      "fullStem": "$\\displaystyle\\int_5^{+\\infty}\\dfrac1{x^2-4x+3}\\,dx=$ ______。",
+      "kind": "fill",
+      "score": 4,
+      "sources": [
+        {
+          "sourceId": "src15",
+          "kind": "answer",
+          "relativePath": "资料/答案解析/数学二解析2018.pdf",
+          "physicalPage": 3,
+          "printedPage": null,
+          "sha256": "8ae8abbeed79616d36038f5b70f7c69a6a5005c09377327f6b842d9267a4d501",
+          "pageVerification": "本轮已实看此物理页对应完整题面/题解段；原历史定位保留为来源身份，不再表示当前未读。"
+        },
+        {
+          "sourceId": "src2",
+          "kind": "paper",
+          "relativePath": "资料/真题原卷/2018年考研数学（二）真题.pdf",
+          "physicalPage": 2,
+          "printedPage": 2,
+          "sha256": "c4d973842c720bc8fcbaf49cc5971dab307bdeafa4a58b181537c59f7dcaa22e",
+          "pageVerification": "主控原页已核"
+        }
+      ],
+      "authorOnlyReserved": false,
+      "independentStatus": "首次独推的历史状态见historicalIndependentStatus；当前已读完整参考段并比对，是否盲审仍按此前实际接触。",
+      "independentDerivation": [
+        "分母=(x−1)(x−3)，积分区间[5,+∞)无有限奇点。1/[(x−1)(x−3)]=(1/2)[1/(x−3)−1/(x−1)]。",
+        "按定义先把上限换b>5，积分为(1/2)[ln((x−3)/(x−1))]₅ᵇ。b→∞时比值→1，对数→0；下端比值1/2，故积分=(ln2)/2，收敛。"
+      ],
+      "answer": "(ln2)/2",
+      "check": "不能把两项反常积分分别当收敛再相减，它们各自发散；必须在同一有限上限内合并后取极限。",
+      "answerComparison": "完整原卷及对应解析段已实看，结果一致；2019为已见答案后重算，另三题先解后比",
+      "audience": "作者主解；独立题只在尝试后开放，预留年全部作者，反常题需前置回接",
+      "historicalIndependentStatus": "本题解析尚未读",
+      "completeParentTeaching": [
+        {
+          "parentId": "M2-2018-Q11",
+          "dependsOn": [
+            "反常积分定义"
+          ],
+          "audience": "作者回接；尚未教反常积分时不得拿它充当普通定积分例题",
+          "firstWrittenLine": "\\int_5^{+\\infty}\\frac{dx}{x^2-4x+3}=\\lim_{b\\to+\\infty}\\int_5^b\\frac{dx}{(x-1)(x-3)}.",
+          "blocks": [
+            {
+              "text": "① 有限区间先部分分式拆开，区间上没有分母零点。",
+              "latex": "\\frac1{(x-1)(x-3)}=\\frac12\\left(\\frac1{x-3}-\\frac1{x-1}\\right)"
+            },
+            {
+              "text": "② 在同一个有限上限内完成积分，合并对数后才令上限趋无穷。",
+              "latex": "\\frac12\\lim_{b\\to+\\infty}\\left[\\ln\\frac{x-3}{x-1}\\right]_5^b=\\frac12\\left[0-\\ln\\frac12\\right]=\\frac12\\ln2"
+            }
+          ],
+          "check": "拆开的两项反常积分各自发散，不能分别说它们收敛再相减；同一有限截断内相消后取极限才合法。",
+          "selectionReason": "有限截断内合并对数后整体取限",
+          "goal": "求从5到无穷的有理积分",
+          "difficulty": "拆项各自发散不可分别相减",
+          "breakthrough": "拆项各自发散不可分别相减；按本题第一笔依次落实，不转入本题未要求的其他任务。",
+          "errorsAndRemediation": [
+            {
+              "wrong": "分别积分到∞再相减",
+              "returnAnchor": "IMP-B03",
+              "action": "保持同一有限B"
+            },
+            {
+              "wrong": "对数拆开丢极限",
+              "returnAnchor": "RAT-B02",
+              "action": "先写ln((B−3)/(B−1))"
+            }
+          ]
+        }
+      ],
+      "actualOriginalQuestions": [
+        {
+          "id": "M2-2018-Q11-WHOLE",
+          "originalMarker": null,
+          "rangeKind": "unnumbered-whole",
+          "text": "$\\displaystyle\\int_5^{+\\infty}\\dfrac1{x^2-4x+3}\\,dx=$ ______。",
+          "sharedConditions": "$\\displaystyle\\int_5^{+\\infty}\\dfrac1{x^2-4x+3}\\,dx=$ ______。",
+          "mathematics": {
+            "result": "(ln2)/2",
+            "connectedFullParentDerivationRef": "#/questionRecords/3/completeParentTeaching"
+          },
+          "teaching": {
+            "connectedFullParentLessonRef": "#/questionRecords/3/completeParentTeaching",
+            "retainAllOriginalPartsInOrder": true,
+            "notIndependentProblemCount": "原问不另计新父题，未编号多目标保持WHOLE。"
+          }
+        }
+      ],
+      "teaching": {
+        "parentId": "M2-2018-Q11",
+        "dependsOn": [
+          "反常积分定义"
+        ],
+        "audience": "作者回接；尚未教反常积分时不得拿它充当普通定积分例题",
+        "firstWrittenLine": "\\int_5^{+\\infty}\\frac{dx}{x^2-4x+3}=\\lim_{b\\to+\\infty}\\int_5^b\\frac{dx}{(x-1)(x-3)}.",
+        "blocks": [
+          {
+            "text": "① 有限区间先部分分式拆开，区间上没有分母零点。",
+            "latex": "\\frac1{(x-1)(x-3)}=\\frac12\\left(\\frac1{x-3}-\\frac1{x-1}\\right)"
+          },
+          {
+            "text": "② 在同一个有限上限内完成积分，合并对数后才令上限趋无穷。",
+            "latex": "\\frac12\\lim_{b\\to+\\infty}\\left[\\ln\\frac{x-3}{x-1}\\right]_5^b=\\frac12\\left[0-\\ln\\frac12\\right]=\\frac12\\ln2"
+          }
+        ],
+        "check": "拆开的两项反常积分各自发散，不能分别说它们收敛再相减；同一有限截断内相消后取极限才合法。",
+        "selectionReason": "有限截断内合并对数后整体取限",
+        "goal": "求从5到无穷的有理积分",
+        "difficulty": "拆项各自发散不可分别相减",
+        "breakthrough": "拆项各自发散不可分别相减；按本题第一笔依次落实，不转入本题未要求的其他任务。",
+        "errorsAndRemediation": [
+          {
+            "wrong": "分别积分到∞再相减",
+            "returnAnchor": "IMP-B03",
+            "action": "保持同一有限B"
+          },
+          {
+            "wrong": "对数拆开丢极限",
+            "returnAnchor": "RAT-B02",
+            "action": "先写ln((B−3)/(B−1))"
+          }
+        ]
+      }
+    }
+  ],
+  "genericRemediation": [
+    {
+      "symptom": "重复因子漏一项",
+      "returnAnchor": "RAT-B01",
+      "action": "按一次、二次分母全列后再通分。"
+    },
+    {
+      "symptom": "倒数平方原函数号错",
+      "returnAnchor": "RAT-B02",
+      "action": "对所写原函数求导验回，重做该项。"
+    },
+    {
+      "symptom": "定积分下端项漏括号",
+      "returnAnchor": "RAT-B03",
+      "action": "先分开写两端值，再整项相减。"
+    }
+  ],
+  "retentionPlan": {
+    "nextDay": "闭卷重建拆分模板及倒数项负号，标保持。",
+    "oneWeek": "将已做普通定积分与反常定义回接题混合，先判对象类型；预留年仍不释放。"
+  },
+  "visualDecision": "本批理解困难是因子类型与标准原函数匹配，对齐分式和系数方程直接呈现；不为数量加图。",
+  "sourceEvidence": {
+    "independentFile": "rational-independent-before-comparison.json",
+    "allSourceAndAnswerRead": true,
+    "differences": []
+  },
+  "reviewLimits": [
+    "仅作者完整底稿，不授全域通过。",
+    "2019题已见参考解，非盲审；其它独立性逐题记录。",
+    "反常积分补充只在前置已教后开放。"
+  ]
+}

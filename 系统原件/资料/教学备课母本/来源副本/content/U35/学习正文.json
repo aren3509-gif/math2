@@ -1,0 +1,249 @@
+{
+  "schemaVersion": "main-learning-body-v1",
+  "unitId": "U35",
+  "workedParentIds": [
+    "M2-2023-Q19"
+  ],
+  "sections": [
+    {
+      "id": "U35_START",
+      "title": "无界区域：面积与旋转体体积一起建立",
+      "level": 2,
+      "blocks": [
+        {
+          "kind": "paragraph",
+          "text": "先会反常积分、原函数求导核验和有理式分解。本节新增几何动作：同一竖条的高度用于面积，绕横轴转一周后，其圆盘半径仍是这个高度；计算截面面积时要将半径平方，再乘以 $\\pi$。"
+        }
+      ]
+    },
+    {
+      "id": "UNBOUNDED_MODEL",
+      "title": "同一高度，两种微元",
+      "level": 2,
+      "blocks": [
+        {
+          "kind": "question",
+          "parentId": "M2-2023-Q19",
+          "rangeIds": [
+            "M2-2023-Q19-P01",
+            "M2-2023-Q19-P02"
+          ],
+          "stem": "已知平面区域 $D=\\{(x,y)\\mid 0\\le y\\le\\dfrac{1}{x\\sqrt{1+x^2}},\\ x\\ge1\\}$。 （1）求平面区域 $D$ 的面积； （2）求 $D$ 绕 $x$ 轴旋转一周的旋转体体积。",
+          "options": [],
+          "score": 12,
+          "sources": [
+            {
+              "sourceId": "src20",
+              "kind": "answer",
+              "relativePath": "资料/答案解析/数学二解析2023.pdf",
+              "physicalPage": 7,
+              "printedPage": null,
+              "sha256": "4c2b6092263b70befba9c18e5c71890faba90e0bef6b60ede08ca108d975c317",
+              "pageVerification": "本轮已实看此物理页对应完整题面/题解段；原历史定位保留为来源身份，不再表示当前未读。"
+            },
+            {
+              "sourceId": "src7",
+              "kind": "paper",
+              "relativePath": "资料/真题原卷/2023年考研数学（二）真题.pdf",
+              "physicalPage": 5,
+              "printedPage": null,
+              "sha256": "393af7b66b5cae23624d6fc1afa22e4545b88516938bfb20e184d8cd35e77505",
+              "pageVerification": "主控原页已核"
+            }
+          ],
+          "originalParts": [
+            {
+              "rangeId": "M2-2023-Q19-P01",
+              "marker": "（1）",
+              "text": "（1）求平面区域 $D$ 的面积；"
+            },
+            {
+              "rangeId": "M2-2023-Q19-P02",
+              "marker": "（2）",
+              "text": "（2）求 $D$ 绕 $x$ 轴旋转一周的旋转体体积。"
+            }
+          ]
+        },
+        {
+          "kind": "note",
+          "text": "考点：面积微元、圆盘体积、无穷端和两问衔接。难点：无界不等于面积无穷，曲线趋0也不自动保证可积；分别计算两个有限截断极限。",
+          "styleRole": "旁注"
+        },
+        {
+          "kind": "equation",
+          "latex": "h(x)=\\frac1{x\\sqrt{1+x^2}},\\qquad x\\ge1.",
+          "editable": true
+        },
+        {
+          "kind": "figure",
+          "path": "work/agents/figures-typeset/improper-geometry/2023Q19-area-disk.png",
+          "source": "work/agents/figures-typeset/improper-geometry/2023Q19-area-disk.svg",
+          "sha256": "faac0f9a4d83f9d4a676c77bdbfc8b79cbdd7cdf6bad618ae936b4afab0b2a3f",
+          "role": "解析示意",
+          "purpose": "同一竖条与旋转圆盘的高度/半径、截断与向右无界"
+        },
+        {
+          "kind": "paragraph",
+          "text": "先固定 $B>1$。窄竖条宽 $dx$、高 $h$，面积微元为 $h\\,dx$。绕 $x$ 轴旋转，该竖条扫出半径 $h$ 的薄圆盘，体积微元为 $\\pi h^2dx$。于是原（1）（2）分别是："
+        },
+        {
+          "kind": "equation",
+          "latex": "S_B=\\int_1^B\\frac{dx}{x\\sqrt{1+x^2}},\\qquad V_B=\\pi\\int_1^B\\frac{dx}{x^2(1+x^2)}.",
+          "editable": true
+        }
+      ]
+    },
+    {
+      "id": "UNBOUNDED_AREA",
+      "title": "（1）面积：验导根式对数，再取限",
+      "level": 2,
+      "blocks": [
+        {
+          "kind": "paragraph",
+          "text": "记 $s=\\sqrt{1+x^2}$。为看出原函数，先试对数比值 $\\ln[x/(1+s)]$，其两项导数恰好相减："
+        },
+        {
+          "kind": "equation",
+          "latex": "\\frac{d}{dx}\\ln\\frac{x}{1+s}=\\frac1x-\\frac{x}{s(1+s)}=\\frac{s+s^2-x^2}{xs(1+s)}=\\frac1{xs}.",
+          "editable": true
+        },
+        {
+          "kind": "paragraph",
+          "text": "这里 $s^2=1+x^2$，最后约去 $1+s$ 合法；且 $x\\ge1$ 保证对数内部正。故："
+        },
+        {
+          "kind": "equation",
+          "latex": "S_B=\\left[\\ln\\frac{x}{1+\\sqrt{1+x^2}}\\right]_1^B.",
+          "editable": true
+        },
+        {
+          "kind": "paragraph",
+          "text": "无穷端的对数内部 $B/(1+\\sqrt{1+B^2})=1/(1/B+\\sqrt{1+1/B^2})\\to1$，所以："
+        },
+        {
+          "kind": "equation",
+          "latex": "\\boxed{S=\\lim_{B\\to+\\infty}S_B=\\ln(1+\\sqrt2).}",
+          "editable": true
+        }
+      ]
+    },
+    {
+      "id": "UNBOUNDED_VOLUME",
+      "title": "（2）体积：高度平方后再积分",
+      "level": 2,
+      "blocks": [
+        {
+          "kind": "equation",
+          "latex": "\\frac1{x^2(1+x^2)}=\\frac1{x^2}-\\frac1{1+x^2}.",
+          "editable": true
+        },
+        {
+          "kind": "paragraph",
+          "text": "通分后分子为 $1+x^2-x^2=1$，可直接核同。两个基础原函数给："
+        },
+        {
+          "kind": "equation",
+          "latex": "V_B=\\pi\\left[-\\frac1x-\\arctan x\\right]_1^B.",
+          "editable": true
+        },
+        {
+          "kind": "equation",
+          "latex": "\\boxed{V=\\lim_{B\\to+\\infty}V_B=\\pi\\left(1-\\frac\\pi4\\right).}",
+          "editable": true
+        },
+        {
+          "kind": "paragraph",
+          "text": "两问共享区域和高度，但各自建立微元、各自验证极限有限，最终交出面积与体积两个结果，不能只交一个积分。"
+        },
+        {
+          "kind": "note",
+          "text": "回查两者都为正。又 $0<h(x)\\le1/\\sqrt2$，故 $\\pi h^2\\le\\pi h/\\sqrt2$，得到 $V\\le\\pi S/\\sqrt2$，量级相容。若把面积结果乘 $\\pi$ 就当体积，返回建模处，把圆盘截面积改成 $\\pi h^2$；若直接代 $\\infty$，回有限 $B$ 的原函数行。",
+          "styleRole": "旁注"
+        },
+        {
+          "kind": "note",
+          "text": "考场（1）保留有限截断面积式、原函数与无穷端极限；（2）保留半径平方的圆盘式、分式分解与体积极限。常规验导和代端点可压缩，两问各交结果，不能用面积乘$\\pi$代体积。",
+          "styleRole": "旁注"
+        }
+      ]
+    }
+  ],
+  "authorMetadata": {
+    "stage": "隔离审稿",
+    "sourceSnapshots": {
+      "M2-2023-Q19": {
+        "parentId": "M2-2023-Q19",
+        "fullOriginal": "已知平面区域 $D=\\{(x,y)\\mid 0\\le y\\le\\dfrac{1}{x\\sqrt{1+x^2}},\\ x\\ge1\\}$。 （1）求平面区域 $D$ 的面积； （2）求 $D$ 绕 $x$ 轴旋转一周的旋转体体积。",
+        "options": [],
+        "score": 12,
+        "rangeIds": [
+          "M2-2023-Q19-P01",
+          "M2-2023-Q19-P02"
+        ],
+        "originalParts": [
+          {
+            "id": "M2-2023-Q19-P01",
+            "originalMarker": "（1）",
+            "rangeKind": "numbered",
+            "text": "（1）求平面区域 $D$ 的面积；",
+            "sharedConditions": "已知平面区域 $D=\\{(x,y)\\mid 0\\le y\\le\\dfrac{1}{x\\sqrt{1+x^2}},\\ x\\ge1\\}$。",
+            "mathematics": {
+              "result": "$S=\\ln(1+\\sqrt2)$。",
+              "connectedFullParentDerivationRef": "#/questionRecords/1/completeParentTeaching"
+            },
+            "teaching": {
+              "connectedFullParentLessonRef": "#/questionRecords/1/completeParentTeaching",
+              "retainAllOriginalPartsInOrder": true,
+              "notIndependentProblemCount": "原问不另计新父题，未编号多目标保持WHOLE。"
+            }
+          },
+          {
+            "id": "M2-2023-Q19-P02",
+            "originalMarker": "（2）",
+            "rangeKind": "numbered",
+            "text": "（2）求 $D$ 绕 $x$ 轴旋转一周的旋转体体积。",
+            "sharedConditions": "已知平面区域 $D=\\{(x,y)\\mid 0\\le y\\le\\dfrac{1}{x\\sqrt{1+x^2}},\\ x\\ge1\\}$。",
+            "mathematics": {
+              "result": "$V=\\pi(1-\\pi/4)$。",
+              "connectedFullParentDerivationRef": "#/questionRecords/1/completeParentTeaching"
+            },
+            "teaching": {
+              "connectedFullParentLessonRef": "#/questionRecords/1/completeParentTeaching",
+              "retainAllOriginalPartsInOrder": true,
+              "notIndependentProblemCount": "原问不另计新父题，未编号多目标保持WHOLE。"
+            }
+          }
+        ],
+        "sources": [
+          {
+            "sourceId": "src20",
+            "kind": "answer",
+            "relativePath": "资料/答案解析/数学二解析2023.pdf",
+            "physicalPage": 7,
+            "printedPage": null,
+            "sha256": "4c2b6092263b70befba9c18e5c71890faba90e0bef6b60ede08ca108d975c317",
+            "pageVerification": "本轮已实看此物理页对应完整题面/题解段；原历史定位保留为来源身份，不再表示当前未读。"
+          },
+          {
+            "sourceId": "src7",
+            "kind": "paper",
+            "relativePath": "资料/真题原卷/2023年考研数学（二）真题.pdf",
+            "physicalPage": 5,
+            "printedPage": null,
+            "sha256": "393af7b66b5cae23624d6fc1afa22e4545b88516938bfb20e184d8cd35e77505",
+            "pageVerification": "主控原页已核"
+          }
+        ],
+        "sourceReference": {
+          "path": "work/agents/figures-typeset/fullbook-integrals/U-INT-VOLUME-BOUNDARIES-complete-draft.json",
+          "sha256": "9b5cb1b5b3eea9d8c690631fcdf9129702829ef3e31ae7e1b2d8fc1c337b2c89",
+          "field": "questionRecords/1"
+        },
+        "authorOnlyReserved": false
+      }
+    },
+    "choiceDraft": "data/正文优选工单-反常与积分性质-选法草稿.json",
+    "exportPolicy": "只导出sections",
+    "navigation": "最后统一处理"
+  }
+}

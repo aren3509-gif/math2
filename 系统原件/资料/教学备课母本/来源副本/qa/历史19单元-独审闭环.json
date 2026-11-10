@@ -1,0 +1,52 @@
+{
+  "date": "2026-11-03",
+  "actor": "/root",
+  "inputSHA256": {
+    "work/historical-main/U03.json": "dc8e446d1d6f8121f896af639f618f3b84b19ac11118ba9401f270f4729a8b78",
+    "work/agents/body-concision/historical-route-review/U05.json": "cde0e62548d31c4e680144d7629d5e6e6da4c7d3dbf22cc3eaa908d1cdfd726c",
+    "work/agents/body-concision/historical-route-review/U06.json": "060cfb0fc0fcfa3f220072062ba76576869dcb8a349fadeda8ae20135e3cc974",
+    "work/agents/body-concision/historical-route-review/U07.json": "614ccfa351ed6c0bacee8eb3911c7b93aec40efe343c97418b1622a5217443cc",
+    "work/agents/body-concision/historical-route-review/U09.json": "b1593910f60a854f78fa69775e483b51eb0e9ba13a77c76b7129c12e3a105447",
+    "work/agents/body-concision/historical-route-review/U10.json": "d78ad7552d2fe05437985de73c39760fa5b9e6adf9bd096c3def3a54b460b6cb",
+    "work/historical-main/U11.json": "64524cf4bb496696609390d3c952a57ccf345fa5fd772ad818598f80bb73d737",
+    "work/agents/eigen-basic-review/historical-route-review/U14.json": "b7564134a6d3ccdd0a834fb0af97864c1c8d77fcd252026da17848f16b8d2b15",
+    "work/agents/eigen-basic-review/historical-route-review/U15.json": "ff47ba739456c86fda09fe9dd56bd94fbe2fb44b12266999d1afdfd1b5336079",
+    "work/agents/eigen-basic-review/historical-route-review/U16.json": "a59bae6f1284c8558a527f848dc0219c1ab9a366bca0eb090dad2aacbbcaef12",
+    "work/agents/eigen-basic-review/historical-route-review/U17.json": "0abdc29673d56459ea01f9cde715e0e24fec16a044e61d30b586fbb6e402af8a",
+    "work/agents/remaining-math/historical-route-review/U12.json": "26565b8dcd6cbbcc260cd64cfc28ffdd56cdfb940fed419dca9832c1b1090d6f",
+    "work/agents/remaining-math/historical-route-review/U13.json": "756ec748125095d86a1c98fdb907768480525bc512390d4e650966acc86335d1",
+    "work/historical-main/U18.json": "81086cd2d0efa713dbacaafc818ee2f8199f4a9fe45890c2a443db542489e95f",
+    "work/agents/remaining-math/historical-route-review/U19.json": "e6b5ae843e70ea08568b3611012fdcd3f0b4a08e79fe102904d1480a679f0080"
+  },
+  "requiredFindings": [],
+  "actualMathRouteReview": {
+    "U03": "Astra独推及改主线复核；元数据由Sol窄验",
+    "U11/U17": "另一个Sol先独算后完整教学复核，未凭原作者自核放行",
+    "others": "原数学不变复用有效证据；本轮作者完整优选与主控差异/邻接窄验"
+  },
+  "evidenceSHA256": {
+    "work/agents/body-concision/historical-route-review/review.json": "bf76c58f6034e7f39cfdfbc3b8170656422fad0bf735b1da0bb612376021c653",
+    "work/agents/body-concision/historical-route-review/changes.json": "2b525080cfaf44637ff93c4533a319b82f4dd20875ff3c94befabf238250eaac",
+    "work/agents/body-concision/historical-route-review/independent-derivations.json": "2294fd50f5630e9fedd6fe09dfc00c6ab0c710b5a0de0ba3fe740b519c5777d4",
+    "work/agents/eigen-basic-review/historical-route-review/review.json": "d1ccfeedfaf61beb18d30c1a42c8639cc9f0402df1ff86c7cd696f09759d6f66",
+    "work/agents/eigen-basic-review/historical-route-review/closure.json": "6535fc43786550a12bdfda801e73aaf9875be4178975107c3083ec8614391824",
+    "work/agents/eigen-basic-review/historical-route-review/manifest.json": "c933be562db08253a9f1ea62a1a80b17e14a3ccfa7eacc8e14c85080945825e5",
+    "work/agents/eigen-basic-review/historical-route-review/diff.json": "d0a09ac89c11fbce5a482a9a7a819023c75806b1634062cc798a93b152788ecf",
+    "work/agents/eigen-basic-review/historical-route-review/independent.json": "b70cfb01bdc6740792097d43e4a30391e08a7d96454729644e3b21672db96aaa",
+    "work/agents/remaining-math/historical-route-review/review.json": "45f374f8510ba61c7effb8d2c1f1a316a338d88ff7f2c3d81e41ad6faac0b0d1",
+    "work/agents/remaining-math/historical-route-review/closure.json": "b36a9c5159c9738a359b7efebb0a8d60adc91142a3d5bbbf50bdde9e470bd2b7",
+    "work/agents/remaining-math/historical-route-review/diff.json": "eaa46d3ce09e068e4ea1cf9e707e2bd33f093cfdf710479202e903f73e121486",
+    "work/agents/remaining-math/historical-route-review/independent.json": "75432793ae61775d66b3e460b5ac0085cb293f7f25d5baeaf5246ec75dc16d35",
+    "work/agents/remaining-math/historical-route-review/route-alternatives.json": "59f05b00460e8c21366cd405bbe0f1934d112242137aa103df2c62fa62913e6e",
+    "work/agents/remaining-math/U03-row-review.json": "ed625910eb77d457bb0680761835057b5c383ea1934b89e1e0825e77f90103e7",
+    "work/agents/remaining-math/U03-row-independent.json": "c3a518e58032426c5b59d51074a0252acbc1c2a4579b6ee52d2bd29abdcdca67",
+    "work/historical-main/U03-meta-fix.json": "bd9a78ca5275aa33e5a31b6a70885e14413c5970bd9cdbfe323da1e5509d1e69",
+    "work/agents/body-concision/U03-metadata-narrow.json": "28fd64551b19dc9467c8f60a556fe119265fc03556ad67c9406d72dc3a91495f",
+    "work/agents/body-concision/historical-B-cross-review.json": "2b784f6e4650c1e5feb7e8c89776ec5c6a2a8a8806ec2f923b7262ebea1cd11a",
+    "work/agents/body-concision/historical-B-independent-before-candidates.json": "15156309b80ab8b8189dc5f35935b1f5d8c9c83297b4059a779e2e6451430994",
+    "qa/历史19单元-主控优选复验.json": "64ce0925d995c321edb6074749cba188d1ba008a382555d0666abda2a8b1593a",
+    "work/historical-main/math-markup-fixes.json": "5882a22d75f6de6afedccd6d181cbef1e2d7a00dbde5e96fc4fd6f7ea9993628",
+    "work/agents/body-concision/historical-markup-closure.json": "559c63fee20eba672cd96024a0ebe482840ca7c0b584069ec7bbd5ca814fea33"
+  },
+  "limits": "仅作者正文；无新WPS/发布/学生效果通过"
+}

@@ -1,0 +1,312 @@
+{
+  "schemaVersion": "fullbook-unit-draft-v1",
+  "status": "完整可审底稿，非正式已发布",
+  "actualModel": "gpt-6.1-sol",
+  "reasoningEffort": "high (inherited dispatch)",
+  "studentFirstReleasePolicy": "仅导出shortPrerequisites/method/guidedExample及通用自检；questionRecords包含作者订正源，不得整包导出首版，独立题解析与针对性反馈只在尝试后开放；2022Q6全部仅作者。",
+  "authorEvidence": {
+    "independentFile": "independent-SEQ-CONT-before-answer.json",
+    "sourcePages": "source-pages/",
+    "answerComparison": "六题答案均一致",
+    "sourceDifference": [
+      "2024解析物理p2称A和C都可取a_n=2^{(-1)^n}。该列确实使A恒5/2，但C外列在e²+e^(−2)与e^(1/2)+e^(−1/2)之间交替，不能作为C的反例。本稿C改用a_n=(−1)^n，原题未改，答案D不变。"
+    ],
+    "limitations": "作者侧施工与来源差异说明，未替主控终裁、WPS验收或学生成绩。",
+    "nonBlindRecomputation": "2020Q2已在2020解析p1同页见答案后完整重算，不称盲审，推导保存在independent-remainder-before-comparison.json。"
+  },
+  "unitId": "U-CONT-JUMP-draft",
+  "title": "间断点：先找全，再查左右有限性",
+  "dependsOn": [
+    "A01",
+    "A02",
+    "L01",
+    "U01连续基础",
+    "M-POW的正底数对数改写"
+  ],
+  "learningOutcomes": [
+    "从定义域找到全部候选点。",
+    "分别写左右极限，准确区分可去、跳跃与第二类。"
+  ],
+  "shortPrerequisites": [
+    {
+      "id": "CONT-J01",
+      "title": "第一类要两侧都有限",
+      "body": [
+        {
+          "text": "内部间断点左右极限均为有限数，才属于第一类；两侧相等但点值缺失/不相等是可去，两侧有限但不相等是跳跃。任一侧无穷或不存在为第二类。"
+        },
+        {
+          "text": "只查一个方向不够；先写定义域，再逐个列候选，不把每个分母零点直接判同一种。"
+        }
+      ],
+      "returnTo": "逐点左右极限表"
+    }
+  ],
+  "method": {
+    "id": "M-CONT",
+    "input": "原表达式及定义域",
+    "firstWrittenLine": "写可用条件与全部定义域缺口。",
+    "steps": [
+      "列候选点",
+      "核其余各段内部连续",
+      "每点分别求左右极限与点值",
+      "按有限性和相等关系分类",
+      "核题目只问哪个类别并计数"
+    ],
+    "conditions": [
+      "端点只按域内侧谈连续，不伪造另一侧",
+      "讨论间断类型时写清约定"
+    ],
+    "output": "全部候选点分类与所求数量"
+  },
+  "guidedExampleId": "M2-2024-Q01",
+  "guidedExample": {
+    "first": "\\mathcal D=\\mathbb R\\setminus\\{0,1,2\\},\\qquad f(x)=\\exp\\!\\left[\\frac{\\ln|x|}{(1-x)(x-2)}\\right].",
+    "steps": [
+      {
+        "text": "① 其余定义域内由初等函数连续性可知连续，全部候选只有0、1、2。"
+      },
+      {
+        "text": "② 0处指数分母趋−2、对数趋负无穷，两侧f趋正无穷，是第二类。",
+        "math": "\\lim_{x\\to0^-}f(x)=\\lim_{x\\to0^+}f(x)=+\\infty"
+      },
+      {
+        "text": "③ 1处先算指数的0/0。令h=x−1，小邻域x>0；两侧指数都趋1，所以f两侧趋e，是可去间断点，属第一类。",
+        "math": "\\frac{\\ln|x|}{(1-x)(x-2)}=\\frac{\\ln(1+h)}{h(1-h)}\\to1,\\qquad f(1^-)=f(1^+)=e"
+      },
+      {
+        "text": "④ 2处左右分母异号，左侧f无穷，右侧f趋0，是第二类。",
+        "math": "\\lim_{x\\to2^-}f(x)=+\\infty,\\qquad\\lim_{x\\to2^+}f(x)=0"
+      },
+      {
+        "text": "⑤ 第一类恰1个，选C。"
+      }
+    ],
+    "goal": "找齐间断点并按左右有限性分类。",
+    "why": "连续复合在可用处自动连续，先找失效点，再逐点核两侧，幂式取对数只为求极限。",
+    "difficulty": "x=1的底数趋1而指数发散，必须先合并为一个指数再判。",
+    "error": "只看到2右侧趋0就算第一类。",
+    "repair": "回CONT-J01逐点填左右极限；任一侧无穷就排除第一类，返回步骤④。"
+  },
+  "questionRecords": [
+    {
+      "parentId": "M2-2024-Q01",
+      "rangeIds": [
+        "M2-2024-Q01-WHOLE"
+      ],
+      "stem": "函数 $f(x)=|x|^{1/[(1-x)(x-2)]}$ 的第一类间断点的个数为（ ）。",
+      "options": [
+        {
+          "label": "A",
+          "text": "3"
+        },
+        {
+          "label": "B",
+          "text": "2"
+        },
+        {
+          "label": "C",
+          "text": "1"
+        },
+        {
+          "label": "D",
+          "text": "0"
+        }
+      ],
+      "score": 5,
+      "kind": "choice",
+      "sources": [
+        {
+          "sourceId": "src8",
+          "kind": "paper",
+          "relativePath": "资料/真题原卷/2024年考研数学（二）真题.pdf",
+          "physicalPage": 2,
+          "printedPage": 1,
+          "sha256": "b359bba35eab0ba30433a0da2b3dbb85aa2b05ccaed9ade4a3b08b1933df2279",
+          "pageVerification": "主控已核"
+        },
+        {
+          "year": 2024,
+          "kind": "answer",
+          "relativePath": "资料/答案解析/数学二解析2024.pdf",
+          "sha256": "97d7afcdb0a05562d5cba7612fa21e84b6c48fa1dab942c9dc06d5a81f7bd067",
+          "sourceId": "src21",
+          "pages": 9,
+          "originalPath": "D:\\ChatGPT\\数二手册\\数二历年真题\\数学二解析2024.pdf",
+          "sourceVerification": "字节核同；完整题面与数学按工单验收",
+          "physicalPage": 1
+        }
+      ],
+      "authorOnlyReserved": false,
+      "audience": "作者完整主解；独立题仅在完成尝试后导出订正",
+      "prerequisites": [
+        "A01",
+        "A02",
+        "L01"
+      ],
+      "answer": "C：1个第一类间断点",
+      "independentDerivation": [
+        "原式写exp[ln|x|/((1−x)(x−2))]，定义域R去掉0、1、2；其余点为连续初等复合。",
+        "x→0时分母→−2，ln|x|→−∞，指数→+∞，f→+∞。0为第二类。",
+        "x→1时x>0，令h=x−1，则指数ln(1+h)/[h(1−h)]→1。两侧f都趋e，1是可去间断点，属于第一类。",
+        "x→2−时分母趋0+、ln|x|→ln2>0，f→+∞；x→2+时分母趋0−，f→0。2为第二类。",
+        "因此第一类恰1个，选C。"
+      ],
+      "check": "一侧极限无穷即非第一类，不能只看另一侧极限0；x=1处是0/0指数要先求极限。",
+      "classificationCandidate": "M-CONT间断分类单方法，变指数写成exp为表达式合法改写，不另伪造问题",
+      "teaching": {
+        "first": "\\mathcal D=\\mathbb R\\setminus\\{0,1,2\\},\\qquad f(x)=\\exp\\!\\left[\\frac{\\ln|x|}{(1-x)(x-2)}\\right].",
+        "steps": [
+          {
+            "text": "① 其余定义域内由初等函数连续性可知连续，全部候选只有0、1、2。"
+          },
+          {
+            "text": "② 0处指数分母趋−2、对数趋负无穷，两侧f趋正无穷，是第二类。",
+            "math": "\\lim_{x\\to0^-}f(x)=\\lim_{x\\to0^+}f(x)=+\\infty"
+          },
+          {
+            "text": "③ 1处先算指数的0/0。令h=x−1，小邻域x>0；两侧指数都趋1，所以f两侧趋e，是可去间断点，属第一类。",
+            "math": "\\frac{\\ln|x|}{(1-x)(x-2)}=\\frac{\\ln(1+h)}{h(1-h)}\\to1,\\qquad f(1^-)=f(1^+)=e"
+          },
+          {
+            "text": "④ 2处左右分母异号，左侧f无穷，右侧f趋0，是第二类。",
+            "math": "\\lim_{x\\to2^-}f(x)=+\\infty,\\qquad\\lim_{x\\to2^+}f(x)=0"
+          },
+          {
+            "text": "⑤ 第一类恰1个，选C。"
+          }
+        ],
+        "goal": "找齐间断点并按左右有限性分类。",
+        "why": "连续复合在可用处自动连续，先找失效点，再逐点核两侧，幂式取对数只为求极限。",
+        "difficulty": "x=1的底数趋1而指数发散，必须先合并为一个指数再判。",
+        "error": "只看到2右侧趋0就算第一类。",
+        "repair": "回CONT-J01逐点填左右极限；任一侧无穷就排除第一类，返回步骤④。"
+      },
+      "sourceAnswerComparison": "答案一致，已先独立落盘再实看对应解析",
+      "reviewStatus": "待主控独立复核与用途批准，不授发布"
+    },
+    {
+      "parentId": "M2-2020-Q02",
+      "rangeIds": [
+        "M2-2020-Q02-WHOLE"
+      ],
+      "stem": "函数 \\(f(x)=\\frac{e^{\\frac{1}{x-1}}\\ln|1+x|}{(e^x-1)(x-2)}\\) 的第二类间断点的个数为（ ）。",
+      "options": [
+        {
+          "label": "A",
+          "text": "1",
+          "commonSuffix": ""
+        },
+        {
+          "label": "B",
+          "text": "2",
+          "commonSuffix": ""
+        },
+        {
+          "label": "C",
+          "text": "3",
+          "commonSuffix": ""
+        },
+        {
+          "label": "D",
+          "text": "4",
+          "commonSuffix": ""
+        }
+      ],
+      "score": 4,
+      "kind": "choice",
+      "sources": [
+        {
+          "sourceId": "src17",
+          "kind": "answer",
+          "relativePath": "资料/答案解析/数学二解析2020.pdf",
+          "physicalPage": 1,
+          "printedPage": null,
+          "sha256": "19bea13de6d530127921a3917f0dabdbd5e6f158d3ae6747426611de5b553f2c",
+          "pageVerification": "历史定位，待本轮逐页核对"
+        },
+        {
+          "sourceId": "src17",
+          "kind": "answer",
+          "relativePath": "资料/答案解析/数学二解析2020.pdf",
+          "physicalPage": 2,
+          "printedPage": null,
+          "sha256": "19bea13de6d530127921a3917f0dabdbd5e6f158d3ae6747426611de5b553f2c",
+          "pageVerification": "历史定位，待本轮逐页核对"
+        },
+        {
+          "sourceId": "src4",
+          "kind": "paper",
+          "relativePath": "资料/真题原卷/2020年考研数学（二）真题.pdf",
+          "physicalPage": 2,
+          "printedPage": 1,
+          "sha256": "16418550646092f294bc9e2987f405f26061270ffda0d731ff992c036ae96a69",
+          "pageVerification": "主控原页已核"
+        }
+      ],
+      "authorOnlyReserved": false,
+      "audience": "作者审查及完成尝试后订正；预留年全部仅作者",
+      "answer": "C：3个第二类间断点",
+      "prerequisites": [
+        "A01",
+        "A02",
+        "L01"
+      ],
+      "independentStatus": "首批2020解析p1同页已见Q2开头及答案C，故本次是独立重算但非答案盲审",
+      "independentDerivation": [
+        "定义域R去掉−1、0、1、2，其余区间初等复合连续。",
+        "−1处：ln|1+x|两侧趋−∞，其余因子趋有限正倍数，函数两侧趋−∞，第二类。",
+        "0处：ln(1+x)∼x，e^x−1∼x，exp[1/(x−1)]→e^(−1)，故两侧极限−1/(2e)，可去，第一类。",
+        "1处：左侧指数因子趋0，函数趋0；右侧指数因子趋+∞，其余因子趋负常数，函数趋−∞，第二类。",
+        "2处：分子趋e ln3>0，另一分母因子趋e²−1>0，故左极限−∞、右极限+∞，第二类。",
+        "第二类共−1、1、2三个，选C。"
+      ],
+      "teaching": {
+        "goal": "列全间断点并统计第二类。",
+        "why": "分式、对数、指数的失效点不同，要逐点左右核对，不能按分母零点机械分类。",
+        "first": "\\mathcal D=\\mathbb R\\setminus\\{-1,0,1,2\\}.",
+        "steps": [
+          {
+            "text": "① 其余各段内部均初等连续，候选点完整为−1、0、1、2。"
+          },
+          {
+            "text": "② −1处对数趋负无穷，其余因子趋有限正倍数，因此两侧负无穷，第二类。",
+            "math": "\\lim_{x\\to-1^-}f(x)=\\lim_{x\\to-1^+}f(x)=-\\infty"
+          },
+          {
+            "text": "③ 0处两条基本极限相除，指数部分趋e^(−1)，两侧同为有限值，可去，第一类。",
+            "math": "\\lim_{x\\to0}f(x)=\\lim\\frac{e^{1/(x-1)}}{x-2}\\frac{\\ln(1+x)}x\\frac{x}{e^x-1}=-\\frac1{2e}"
+          },
+          {
+            "text": "④ 1处左指数趋0、右指数趋无穷；其余因子趋负常数，所以左0右负无穷，第二类。",
+            "math": "\\lim_{x\\to1^-}f(x)=0,\\qquad\\lim_{x\\to1^+}f(x)=-\\infty"
+          },
+          {
+            "text": "⑤ 2处分子趋e ln3>0，分母的(x−2)跨点变号，因此左负无穷右正无穷，第二类。",
+            "math": "\\lim_{x\\to2^-}f(x)=-\\infty,\\quad\\lim_{x\\to2^+}f(x)=+\\infty"
+          },
+          {
+            "text": "⑥ 第二类是−1、1、2，共3个，选C。"
+          }
+        ],
+        "difficulty": "1处一侧有限、另一侧无穷，仍然是第二类；0处有分母零却可去。",
+        "error": "漏掉ln|1+x|失效的−1点。",
+        "repair": "回A02把对数真数不为0和两个分母非零分开列，返回第一笔。"
+      },
+      "check": "0处不是第二类；1处左侧存在有限极限仍不能归第一类。",
+      "classificationCandidate": "M-CONT完整间断分类，非先验答案推题",
+      "answerComparison": "对应完整解析段已实看，答案一致；先见答案者不计盲解",
+      "reviewStatus": "待主控独立复核、教学/用途批准，不授发布"
+    }
+  ],
+  "independentPractice": {
+    "neutralQuestionIds": [
+      "M2-2020-Q02"
+    ],
+    "allocation": "作者建议，待主控核准；练习页只给完整原题与中性年份题号，全部分类与补救在作答后开放。"
+  },
+  "delayedPlan": {
+    "nextDay": "遮住步骤依次重做0/1/2三点，标保持。"
+  },
+  "visualPlan": "逐点表比新图直接，沿用U01连续/不连续三图作为定义回查。"
+}

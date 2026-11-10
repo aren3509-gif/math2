@@ -1,0 +1,959 @@
+{
+  "unitId": "U-INT-VOLUME-BOUNDARIES-draft",
+  "title": "先读真实区域：圆盘、圆环与全部边界",
+  "dependsOn": [
+    "函数图与区间",
+    "积分上减下",
+    "定积分换元",
+    "参数导数及弧长",
+    "反常积分（无界题回接）",
+    "函数单调极值（参数最大值回接）"
+  ],
+  "shortPrerequisites": [
+    {
+      "anchor": "VOL-B01",
+      "title": "同一竖切片的外半径和内半径",
+      "blocks": [
+        {
+          "text": "绕x轴旋转，垂直x轴的切片是圆盘或圆环，半径是边界到轴的距离。每个x先核截面的实际区间，再用外圆面积减内圆面积。",
+          "latex": "V=\\int_a^b\\pi(R(x)^2-r(x)^2)dx"
+        },
+        {
+          "text": "体积的微元长度是dx，不是曲线斜长ds；表面积则沿实际边界用2π半径乘ds。两者不能互换。"
+        }
+      ]
+    },
+    {
+      "anchor": "VOL-B02",
+      "title": "参数曲线的长度因子",
+      "blocks": [
+        {
+          "text": "若边界以t给出，局部平面位移来自x与y两个方向。长度因子非负。",
+          "latex": "ds=\\sqrt{(x^\\prime(t))^2+(y^\\prime(t))^2}dt\\quad(t\\text{递增})"
+        },
+        {
+          "text": "x随t递减不等于弧长为负。求面积/体积换元若用dx，则必须保留dx符号并同步换上下限；算曲线长度因子则直接取非负根。"
+        }
+      ]
+    },
+    {
+      "anchor": "VOL-B03",
+      "title": "无界区域仍要先有限截断",
+      "blocks": [
+        {
+          "text": "区域延伸到无穷远，面积和体积是否有限需要分别计算，不能凭图形“很薄”断言。先在x≤B内计算，再令B趋无穷；面积用高度，体积用圆盘截面积，衰减速度不同。"
+        }
+      ]
+    },
+    {
+      "anchor": "VOL-B04",
+      "title": "带参数的上下限 逐端用链式求导",
+      "blocks": [
+        {
+          "text": "连续q的原函数Q满足Q′=q。先写积分为Q(β(t))−Q(α(t))再链式求导。",
+          "latex": "\\frac d{dt}\\int_{\\alpha(t)}^{\\beta(t)}q(x)dx=q(\\beta(t))\\beta^\\prime(t)-q(\\alpha(t))\\alpha^\\prime(t)"
+        },
+        {
+          "text": "求到驻点后仍须在原参数范围核导数符号；极大值并不自动等于全局最大值。"
+        }
+      ]
+    }
+  ],
+  "methodDefinition": {
+    "candidateIds": [
+      "M-VOL",
+      "M-ARC",
+      "M-ISUB"
+    ],
+    "firstWrittenLine": "把区域写成每个x上y的实际上下界，再标转轴与外内半径。",
+    "steps": [
+      "核交点和范围",
+      "确定真实切片",
+      "写体积微元",
+      "求体积",
+      "若有表面积问逐段列实际边界",
+      "若参数优化先求函数再完整判单调"
+    ],
+    "classification": "下列完整父题任务不同，分为示范和回接，不硬当同法独立闭环。"
+  },
+  "guidedExample": {
+    "parentId": "M2-2016-Q20",
+    "goal": "完整求旋转实体的体积及全部表面积。",
+    "firstWrittenLine": "x=\\cos^3t\\Longrightarrow y_i=(1-x^{2/3})^{3/2},\\quad y_o=\\sqrt{1-x^2},\\quad0\\le x\\le1.",
+    "blocks": [
+      {
+        "text": "① 两边界连接 $(0,1)$ 与 $(1,0)$。令x=cos³t，则圆上的y平方为1−cos⁶t，内边界y平方为sin⁶t，差为3sin²tcos²t≥0；故圆弧在上、参数弧在下。",
+        "latex": "1-\\cos^6t-\\sin^6t=3\\sin^2t\\cos^2t\\ge0"
+      },
+      {
+        "text": "② 区域在两曲线之间，绕x轴得圆环截面。",
+        "latex": "V=\\pi\\int_0^1\\left[1-x^2-(1-x^{2/3})^3\\right]dx"
+      },
+      {
+        "text": "③ 内半径平方的积分先展开，用幂函数积分。",
+        "latex": "\\int_0^1(1-x^{2/3})^3dx=1-\\frac95+\\frac97-\\frac13=\\frac{16}{105}"
+      },
+      {
+        "text": "④ 外圆部分积分为2/3，得到体积。",
+        "latex": "V=\\pi\\left(\\frac23-\\frac{16}{105}\\right)=\\frac{18\\pi}{35}"
+      },
+      {
+        "text": "⑤ 表面积要算外内两张曲面。外圆弧可令x=cosθ、y=sinθ，ds=dθ。",
+        "latex": "S_o=2\\pi\\int_0^{\\pi/2}\\sin\\theta d\\theta=2\\pi"
+      },
+      {
+        "text": "⑥ 参数弧先分别求x′和y′再合成非负长度因子。",
+        "latex": "x^\\prime=-3\\cos^2t\\sin t,\\quad y^\\prime=3\\sin^2t\\cos t,\\quad ds=3\\sin t\\cos tdt"
+      },
+      {
+        "text": "⑦ 内边界也是真实表面，乘其半径sin³t。令u=sin t，边界0到1。",
+        "latex": "S_i=6\\pi\\int_0^{\\pi/2}\\sin^4t\\cos tdt=6\\pi\\int_0^1u^4du=\\frac{6\\pi}{5}"
+      },
+      {
+        "text": "⑧ 两端没有额外正面积圆盘：x=0时上下半径都为1，x=1时都为0，两边界已相接。总表面积：",
+        "latex": "S=S_o+S_i=\\frac{16\\pi}{5}"
+      }
+    ],
+    "knowledge": [
+      "圆环体积",
+      "参数曲线",
+      "旋转面",
+      "真实边界"
+    ],
+    "difficulty": "只算外半球会漏掉内凹曲面；体积外减内而表面积外加内。",
+    "breakthrough": "同一个区域先列竖切片，再另列全部边界，不混用两种微元。",
+    "check": "体积小于半径1半球的2π/3；表面积大于外半球2π，符合内边界新增面积。",
+    "result": "V=18π/35，S=16π/5"
+  },
+  "returnLessons": [
+    {
+      "parentId": "M2-2023-Q19",
+      "goal": "完整求同一无界区域的面积与体积。",
+      "firstWrittenLine": "S_B=\\int_1^B\\frac{dx}{x\\sqrt{1+x^2}},\\quad V_B=\\pi\\int_1^B\\frac{dx}{x^2(1+x^2)}.",
+      "blocks": [
+        {
+          "text": "① 真实区域为x≥1、曲线与x轴之间。先有限截断。面积令u=1/x，dx=−du/u²，x>0保证根式化简不改号。",
+          "latex": "S_B=\\int_{1/B}^1\\frac{du}{\\sqrt{1+u^2}}"
+        },
+        {
+          "text": "② 可求导核验原函数 $\\ln(u+\\sqrt{1+u^2})$；令B趋无穷得到有限面积。",
+          "latex": "S=\\left[\\ln(u+\\sqrt{1+u^2})\\right]_0^1=\\ln(1+\\sqrt2)"
+        },
+        {
+          "text": "③ 体积用高度平方，拆成有理式，仍先在同一有限上限内算。",
+          "latex": "\\frac1{x^2(1+x^2)}=\\frac1{x^2}-\\frac1{1+x^2},\\quad V_B=\\pi[-1/x-\\arctan x]_1^B"
+        },
+        {
+          "text": "④ 取极限。",
+          "latex": "V=\\pi\\left(-\\frac\\pi2+1+\\frac\\pi4\\right)=\\pi\\left(1-\\frac\\pi4\\right)"
+        }
+      ],
+      "knowledge": [
+        "无界区域",
+        "反常积分",
+        "倒数换元",
+        "圆盘体积"
+      ],
+      "difficulty": "面积与体积都要检验，不能把高度积分直接当体积。",
+      "breakthrough": "对同一竖切片先写高度，再分别写面积微元与圆盘面积微元。",
+      "check": "两问均有限且正；原卷附答案已接触，不计盲审。",
+      "result": "S=ln(1+√2)，V=π(1−π/4)"
+    },
+    {
+      "parentId": "M2-2024-Q19",
+      "goal": "从区域建立V(t)，再求t>0上的最大值。",
+      "firstWrittenLine": "V(t)=\\pi\\int_t^{2t}(\\sqrt xe^{-x})^2dx=\\pi\\int_t^{2t}xe^{-2x}dx.",
+      "blocks": [
+        {
+          "text": "① 在每个t>0下，区间[t,2t]内曲线非负，旋转截面为无内孔圆盘；先平方整个半径。"
+        },
+        {
+          "text": "② 用VOL-B04逐端求导，上限2t带因子2。",
+          "latex": "V^\\prime(t)=\\pi[2(2t)e^{-4t}-te^{-2t}]=\\pi te^{-4t}(4-e^{2t})"
+        },
+        {
+          "text": "③ t>0时前面因子全正。指数严格增加，唯一零点为t=ln2；左正右负，所以在整个正半轴先增后减，取得唯一全局最大值。"
+        },
+        {
+          "text": "④ 为求最大值数值，对xe^{-2x}分部积分得到原函数−(2x+1)e^{-2x}/4。代入两个边界：",
+          "latex": "V(t)=\\frac\\pi4[(2t+1)e^{-2t}-(4t+1)e^{-4t}]"
+        },
+        {
+          "text": "⑤ 在t=ln2时指数因子分别1/4和1/16。",
+          "latex": "V(\\ln2)=\\frac\\pi4\\left[\\frac{2\\ln2+1}4-\\frac{4\\ln2+1}{16}\\right]=\\frac{\\pi(4\\ln2+3)}{64}"
+        }
+      ],
+      "knowledge": [
+        "圆盘体积",
+        "上下限链式导数",
+        "单调最大值",
+        "分部积分"
+      ],
+      "difficulty": "上端漏链式因子会改变极值位置。",
+      "breakthrough": "先把V写成积分，求导不必先把积分算完；最大值数值再算普通积分。",
+      "check": "原范围t>0内唯一变号点，且V在两端趋0，与唯一最大一致。",
+      "result": "Vmax=π(4ln2+3)/64，在t=ln2取到"
+    }
+  ],
+  "reservedAuthorLesson": {
+    "parentId": "M2-2026-Q20",
+    "goal": "先完整确认拐点，再求指定无界区域旋转体积。",
+    "firstWrittenLine": "f(x)=(1+x^2)^{-1},\\quad f^{\\prime\\prime}(x)=\\frac{6x^2-2}{(1+x^2)^3}.",
+    "blocks": [
+      {
+        "text": "① 在x≥0唯一二阶导零点a=1/√3。二阶导在a左负、右正，确实变凹凸，故M为拐点，不只解零点。",
+        "latex": "M=(1/\\sqrt3,3/4),\\quad OM:y=\\frac{3\\sqrt3}{4}x"
+      },
+      {
+        "text": "② 线段OM从原点到M，曲线从M继续向右形成无界上边界。竖切片在0≤x≤a上用线段，在x≥a上用曲线；下边界均x轴。",
+        "latex": "V=\\pi\\int_0^a\\left(\\frac{3\\sqrt3}4x\\right)^2dx+\\pi\\lim_{B\\to+\\infty}\\int_a^B\\frac{dx}{(1+x^2)^2}"
+      },
+      {
+        "text": "③ 第一段可视为圆锥或直接幂积分，结果一致。",
+        "latex": "V_1=\\frac\\pi3\\left(\\frac34\\right)^2\\frac1{\\sqrt3}=\\frac{\\sqrt3\\pi}{16}"
+      },
+      {
+        "text": "④ 第二段令x=tan u，u从π/6到arctan B，dx=sec²u du，分母变sec⁴u。",
+        "latex": "V_2=\\pi\\int_{\\pi/6}^{\\pi/2}\\cos^2u\\,du=\\frac\\pi2\\left[u+\\frac{\\sin2u}{2}\\right]_{\\pi/6}^{\\pi/2}=\\frac{\\pi^2}6-\\frac{\\sqrt3\\pi}8"
+      },
+      {
+        "text": "⑤ 两个有限体积相加。",
+        "latex": "V=V_1+V_2=\\frac{\\pi^2}6-\\frac{\\sqrt3\\pi}{16}"
+      }
+    ],
+    "knowledge": [
+      "拐点核变号",
+      "分段区域",
+      "圆盘体积",
+      "反常积分",
+      "三角换元"
+    ],
+    "difficulty": "不能把从x=0起的整条曲线下方都计入原区域。",
+    "breakthrough": "按真实边界的连接顺序O→M→无穷远拆为两段。",
+    "check": "预留全题仅作者；原卷x≥0保留，参考重抄为x≥x0只描述实际曲线边界，不倒改原题。",
+    "result": "V=π²/6−√3π/16"
+  },
+  "genericRemediation": [
+    {
+      "symptom": "体积半径未平方",
+      "returnAnchor": "VOL-B01",
+      "action": "先写圆盘/圆环截面积再乘dx。"
+    },
+    {
+      "symptom": "表面漏内边界",
+      "returnAnchor": "ARC-B03",
+      "action": "逐段列实体全部真实边界。"
+    },
+    {
+      "symptom": "无界直接代∞",
+      "returnAnchor": "VOL-B03",
+      "action": "先有限B再写极限。"
+    },
+    {
+      "symptom": "上下限导数漏系数",
+      "returnAnchor": "VOL-B04",
+      "action": "写成Q(β)−Q(α)逐层求导。"
+    }
+  ],
+  "studentFirstRelease": {
+    "include": [
+      "shortPrerequisites按前置分阶段开放",
+      "methodDefinition",
+      "guidedExample",
+      "returnLessons在相应前置教过后",
+      "genericRemediation"
+    ],
+    "exclude": [
+      "reservedAuthorLesson",
+      "questionRecords中预留题"
+    ],
+    "independentQuestionIds": []
+  },
+  "visualDesignRequirements": [
+    {
+      "id": "2016Q20-region",
+      "purpose": "明确圆弧与内参数弧之间区域、外内半径、两张旋转表面",
+      "widthCm": 16.6,
+      "status": "需要真实坐标区域图；不得用示意曲线替代指定曲线"
+    },
+    {
+      "id": "2023Q19-unbounded-region",
+      "purpose": "明确x≥1的无界曲线下方、有限截断与圆盘切片",
+      "widthCm": 16.6,
+      "status": "需要真实曲线区域图"
+    }
+  ],
+  "schemaVersion": "fullbook-unit-draft-v1",
+  "actualModel": "gpt-6.1-sol",
+  "reasoningEffort": "high (inherited dispatch)",
+  "status": "完整数学与教学作者候选，待主控审定；未发布",
+  "questionRecords": [
+    {
+      "parentId": "M2-2016-Q20",
+      "rangeIds": [
+        "M2-2016-Q20-WHOLE"
+      ],
+      "kind": "solution",
+      "score": 11,
+      "fullStem": "设 $D$ 是由曲线 $y=\\sqrt{1-x^2}$（$0\\le x\\le1$）与 $\\begin{cases}x=\\cos^3t,\\\\y=\\sin^3t\\end{cases}$（$0\\le t\\le\\dfrac\\pi2$）围成的平面区域，求 $D$ 绕 $x$ 轴旋转一周所得旋转体的体积和表面积。",
+      "options": null,
+      "sources": [
+        {
+          "sourceId": "src13",
+          "kind": "answer",
+          "relativePath": "资料/答案解析/数学二解析2016.pdf",
+          "physicalPage": 7,
+          "printedPage": null,
+          "sha256": "8b3ef1bb98131eae2841b6aebb7282a069a8f8113deb954f9eb2f1d39ee7b98e",
+          "pageVerification": "本轮已实看此物理页对应完整题面/题解段；原历史定位保留为来源身份，不再表示当前未读。"
+        },
+        {
+          "sourceId": "src0",
+          "kind": "paper",
+          "relativePath": "资料/真题原卷/2016年考研数学（二）真题.pdf",
+          "physicalPage": 3,
+          "printedPage": 3,
+          "sha256": "37c1683df5f7df67fa4396468a363dbb79cd1a1bd6c400b3c676acb3685b522c",
+          "pageVerification": "主控原页已核"
+        }
+      ],
+      "authorOnlyReserved": false,
+      "independentStatus": "此前已看2016解析p7，非盲审；从完整原题重新推导两项",
+      "answer": "V=18π/35，S=16π/5",
+      "independentFile": "geometry-physics-independent-before-comparison.json",
+      "referenceComparison": "完整原卷和对应参考段已实看，结果一致；所有原问保留。",
+      "completeParentTeaching": [
+        {
+          "parentId": "M2-2016-Q20",
+          "goal": "完整求旋转实体的体积及全部表面积。",
+          "firstWrittenLine": "x=\\cos^3t\\Longrightarrow y_i=(1-x^{2/3})^{3/2},\\quad y_o=\\sqrt{1-x^2},\\quad0\\le x\\le1.",
+          "blocks": [
+            {
+              "text": "① 两边界连接 $(0,1)$ 与 $(1,0)$。令x=cos³t，则圆上的y平方为1−cos⁶t，内边界y平方为sin⁶t，差为3sin²tcos²t≥0；故圆弧在上、参数弧在下。",
+              "latex": "1-\\cos^6t-\\sin^6t=3\\sin^2t\\cos^2t\\ge0"
+            },
+            {
+              "text": "② 区域在两曲线之间，绕x轴得圆环截面。",
+              "latex": "V=\\pi\\int_0^1\\left[1-x^2-(1-x^{2/3})^3\\right]dx"
+            },
+            {
+              "text": "③ 内半径平方的积分先展开，用幂函数积分。",
+              "latex": "\\int_0^1(1-x^{2/3})^3dx=1-\\frac95+\\frac97-\\frac13=\\frac{16}{105}"
+            },
+            {
+              "text": "④ 外圆部分积分为2/3，得到体积。",
+              "latex": "V=\\pi\\left(\\frac23-\\frac{16}{105}\\right)=\\frac{18\\pi}{35}"
+            },
+            {
+              "text": "⑤ 表面积要算外内两张曲面。外圆弧可令x=cosθ、y=sinθ，ds=dθ。",
+              "latex": "S_o=2\\pi\\int_0^{\\pi/2}\\sin\\theta d\\theta=2\\pi"
+            },
+            {
+              "text": "⑥ 参数弧先分别求x′和y′再合成非负长度因子。",
+              "latex": "x^\\prime=-3\\cos^2t\\sin t,\\quad y^\\prime=3\\sin^2t\\cos t,\\quad ds=3\\sin t\\cos tdt"
+            },
+            {
+              "text": "⑦ 内边界也是真实表面，乘其半径sin³t。令u=sin t，边界0到1。",
+              "latex": "S_i=6\\pi\\int_0^{\\pi/2}\\sin^4t\\cos tdt=6\\pi\\int_0^1u^4du=\\frac{6\\pi}{5}"
+            },
+            {
+              "text": "⑧ 两端没有额外正面积圆盘：x=0时上下半径都为1，x=1时都为0，两边界已相接。总表面积：",
+              "latex": "S=S_o+S_i=\\frac{16\\pi}{5}"
+            }
+          ],
+          "knowledge": [
+            "圆环体积",
+            "参数曲线",
+            "旋转面",
+            "真实边界"
+          ],
+          "difficulty": "只算外半球会漏掉内凹曲面；体积外减内而表面积外加内。",
+          "breakthrough": "同一个区域先列竖切片，再另列全部边界，不混用两种微元。",
+          "check": "体积小于半径1半球的2π/3；表面积大于外半球2π，符合内边界新增面积。",
+          "result": "V=18π/35，S=16π/5",
+          "selectionReason": "同一个区域先列竖切片，再另列全部边界，不混用两种微元。",
+          "conditionsAndUses": [
+            {
+              "condition": "$0\\le t\\le\\pi/2$",
+              "use": "正弦余弦非负，参数长度因子取正，边界不重描。"
+            },
+            {
+              "condition": "两曲线围成区域绕x轴",
+              "use": "同竖切片外减内求体积，全部真实边界的曲面相加求表面积。"
+            }
+          ],
+          "errorsAndRemediation": [
+            {
+              "wrong": "只算外半球",
+              "returnAnchor": "VOL-B01",
+              "action": "列出内外两条真实边界"
+            },
+            {
+              "wrong": "用dx代替ds算曲面",
+              "returnAnchor": "VOL-B02",
+              "action": "逐项求参数导数和非负长度"
+            }
+          ]
+        }
+      ],
+      "actualOriginalQuestions": [
+        {
+          "id": "M2-2016-Q20-WHOLE",
+          "originalMarker": null,
+          "rangeKind": "unnumbered-whole",
+          "text": "设 $D$ 是由曲线 $y=\\sqrt{1-x^2}$（$0\\le x\\le1$）与 $\\begin{cases}x=\\cos^3t,\\\\y=\\sin^3t\\end{cases}$（$0\\le t\\le\\dfrac\\pi2$）围成的平面区域，求 $D$ 绕 $x$ 轴旋转一周所得旋转体的体积和表面积。",
+          "sharedConditions": "设 $D$ 是由曲线 $y=\\sqrt{1-x^2}$（$0\\le x\\le1$）与 $\\begin{cases}x=\\cos^3t,\\\\y=\\sin^3t\\end{cases}$（$0\\le t\\le\\dfrac\\pi2$）围成的平面区域，求 $D$ 绕 $x$ 轴旋转一周所得旋转体的体积和表面积。",
+          "mathematics": {
+            "result": "V=18π/35，S=16π/5",
+            "connectedFullParentDerivationRef": "#/questionRecords/0/completeParentTeaching"
+          },
+          "teaching": {
+            "connectedFullParentLessonRef": "#/questionRecords/0/completeParentTeaching",
+            "retainAllOriginalPartsInOrder": true,
+            "notIndependentProblemCount": "原问不另计新父题，未编号多目标保持WHOLE。"
+          }
+        }
+      ],
+      "teaching": {
+        "parentId": "M2-2016-Q20",
+        "goal": "完整求旋转实体的体积及全部表面积。",
+        "firstWrittenLine": "x=\\cos^3t\\Longrightarrow y_i=(1-x^{2/3})^{3/2},\\quad y_o=\\sqrt{1-x^2},\\quad0\\le x\\le1.",
+        "blocks": [
+          {
+            "text": "① 两边界连接 $(0,1)$ 与 $(1,0)$。令x=cos³t，则圆上的y平方为1−cos⁶t，内边界y平方为sin⁶t，差为3sin²tcos²t≥0；故圆弧在上、参数弧在下。",
+            "latex": "1-\\cos^6t-\\sin^6t=3\\sin^2t\\cos^2t\\ge0"
+          },
+          {
+            "text": "② 区域在两曲线之间，绕x轴得圆环截面。",
+            "latex": "V=\\pi\\int_0^1\\left[1-x^2-(1-x^{2/3})^3\\right]dx"
+          },
+          {
+            "text": "③ 内半径平方的积分先展开，用幂函数积分。",
+            "latex": "\\int_0^1(1-x^{2/3})^3dx=1-\\frac95+\\frac97-\\frac13=\\frac{16}{105}"
+          },
+          {
+            "text": "④ 外圆部分积分为2/3，得到体积。",
+            "latex": "V=\\pi\\left(\\frac23-\\frac{16}{105}\\right)=\\frac{18\\pi}{35}"
+          },
+          {
+            "text": "⑤ 表面积要算外内两张曲面。外圆弧可令x=cosθ、y=sinθ，ds=dθ。",
+            "latex": "S_o=2\\pi\\int_0^{\\pi/2}\\sin\\theta d\\theta=2\\pi"
+          },
+          {
+            "text": "⑥ 参数弧先分别求x′和y′再合成非负长度因子。",
+            "latex": "x^\\prime=-3\\cos^2t\\sin t,\\quad y^\\prime=3\\sin^2t\\cos t,\\quad ds=3\\sin t\\cos tdt"
+          },
+          {
+            "text": "⑦ 内边界也是真实表面，乘其半径sin³t。令u=sin t，边界0到1。",
+            "latex": "S_i=6\\pi\\int_0^{\\pi/2}\\sin^4t\\cos tdt=6\\pi\\int_0^1u^4du=\\frac{6\\pi}{5}"
+          },
+          {
+            "text": "⑧ 两端没有额外正面积圆盘：x=0时上下半径都为1，x=1时都为0，两边界已相接。总表面积：",
+            "latex": "S=S_o+S_i=\\frac{16\\pi}{5}"
+          }
+        ],
+        "knowledge": [
+          "圆环体积",
+          "参数曲线",
+          "旋转面",
+          "真实边界"
+        ],
+        "difficulty": "只算外半球会漏掉内凹曲面；体积外减内而表面积外加内。",
+        "breakthrough": "同一个区域先列竖切片，再另列全部边界，不混用两种微元。",
+        "check": "体积小于半径1半球的2π/3；表面积大于外半球2π，符合内边界新增面积。",
+        "result": "V=18π/35，S=16π/5",
+        "selectionReason": "同一个区域先列竖切片，再另列全部边界，不混用两种微元。",
+        "conditionsAndUses": [
+          {
+            "condition": "$0\\le t\\le\\pi/2$",
+            "use": "正弦余弦非负，参数长度因子取正，边界不重描。"
+          },
+          {
+            "condition": "两曲线围成区域绕x轴",
+            "use": "同竖切片外减内求体积，全部真实边界的曲面相加求表面积。"
+          }
+        ],
+        "errorsAndRemediation": [
+          {
+            "wrong": "只算外半球",
+            "returnAnchor": "VOL-B01",
+            "action": "列出内外两条真实边界"
+          },
+          {
+            "wrong": "用dx代替ds算曲面",
+            "returnAnchor": "VOL-B02",
+            "action": "逐项求参数导数和非负长度"
+          }
+        ]
+      }
+    },
+    {
+      "parentId": "M2-2023-Q19",
+      "rangeIds": [
+        "M2-2023-Q19-P01",
+        "M2-2023-Q19-P02"
+      ],
+      "kind": "solution",
+      "score": 12,
+      "fullStem": "已知平面区域 $D=\\{(x,y)\\mid 0\\le y\\le\\dfrac{1}{x\\sqrt{1+x^2}},\\ x\\ge1\\}$。 （1）求平面区域 $D$ 的面积； （2）求 $D$ 绕 $x$ 轴旋转一周的旋转体体积。",
+      "options": null,
+      "sources": [
+        {
+          "sourceId": "src20",
+          "kind": "answer",
+          "relativePath": "资料/答案解析/数学二解析2023.pdf",
+          "physicalPage": 7,
+          "printedPage": null,
+          "sha256": "4c2b6092263b70befba9c18e5c71890faba90e0bef6b60ede08ca108d975c317",
+          "pageVerification": "本轮已实看此物理页对应完整题面/题解段；原历史定位保留为来源身份，不再表示当前未读。"
+        },
+        {
+          "sourceId": "src7",
+          "kind": "paper",
+          "relativePath": "资料/真题原卷/2023年考研数学（二）真题.pdf",
+          "physicalPage": 5,
+          "printedPage": null,
+          "sha256": "393af7b66b5cae23624d6fc1afa22e4545b88516938bfb20e184d8cd35e77505",
+          "pageVerification": "主控原页已核"
+        }
+      ],
+      "authorOnlyReserved": false,
+      "independentStatus": "原卷p5自带两问答案已看，非盲审；仍重新完整推导",
+      "answer": "S=ln(1+√2)，V=π(1−π/4)",
+      "independentFile": "geometry-physics-independent-before-comparison.json",
+      "referenceComparison": "完整原卷和对应参考段已实看，结果一致；所有原问保留。",
+      "completeParentTeaching": [
+        {
+          "parentId": "M2-2023-Q19",
+          "goal": "完整求同一无界区域的面积与体积。",
+          "firstWrittenLine": "S_B=\\int_1^B\\frac{dx}{x\\sqrt{1+x^2}},\\quad V_B=\\pi\\int_1^B\\frac{dx}{x^2(1+x^2)}.",
+          "blocks": [
+            {
+              "text": "① 真实区域为x≥1、曲线与x轴之间。先有限截断。面积令u=1/x，dx=−du/u²，x>0保证根式化简不改号。",
+              "latex": "S_B=\\int_{1/B}^1\\frac{du}{\\sqrt{1+u^2}}"
+            },
+            {
+              "text": "② 可求导核验原函数 $\\ln(u+\\sqrt{1+u^2})$；令B趋无穷得到有限面积。",
+              "latex": "S=\\left[\\ln(u+\\sqrt{1+u^2})\\right]_0^1=\\ln(1+\\sqrt2)"
+            },
+            {
+              "text": "③ 体积用高度平方，拆成有理式，仍先在同一有限上限内算。",
+              "latex": "\\frac1{x^2(1+x^2)}=\\frac1{x^2}-\\frac1{1+x^2},\\quad V_B=\\pi[-1/x-\\arctan x]_1^B"
+            },
+            {
+              "text": "④ 取极限。",
+              "latex": "V=\\pi\\left(-\\frac\\pi2+1+\\frac\\pi4\\right)=\\pi\\left(1-\\frac\\pi4\\right)"
+            }
+          ],
+          "knowledge": [
+            "无界区域",
+            "反常积分",
+            "倒数换元",
+            "圆盘体积"
+          ],
+          "difficulty": "面积与体积都要检验，不能把高度积分直接当体积。",
+          "breakthrough": "对同一竖切片先写高度，再分别写面积微元与圆盘面积微元。",
+          "check": "两问均有限且正；原卷附答案已接触，不计盲审。",
+          "result": "S=ln(1+√2)，V=π(1−π/4)",
+          "selectionReason": "对同一竖切片先写高度，再分别写面积微元与圆盘面积微元。",
+          "conditionsAndUses": [
+            {
+              "condition": "x≥1、曲线下方",
+              "use": "无界区域先有限截断；面积和体积分别取y与πy²。"
+            }
+          ],
+          "errorsAndRemediation": [
+            {
+              "wrong": "同一积分算面积和体积",
+              "returnAnchor": "VOL-B01",
+              "action": "分别写y与πy²"
+            },
+            {
+              "wrong": "直接代∞",
+              "returnAnchor": "VOL-B03",
+              "action": "先固定B后取极限"
+            }
+          ]
+        }
+      ],
+      "actualOriginalQuestions": [
+        {
+          "id": "M2-2023-Q19-P01",
+          "originalMarker": "（1）",
+          "rangeKind": "numbered",
+          "text": "（1）求平面区域 $D$ 的面积；",
+          "sharedConditions": "已知平面区域 $D=\\{(x,y)\\mid 0\\le y\\le\\dfrac{1}{x\\sqrt{1+x^2}},\\ x\\ge1\\}$。",
+          "mathematics": {
+            "result": "$S=\\ln(1+\\sqrt2)$。",
+            "connectedFullParentDerivationRef": "#/questionRecords/1/completeParentTeaching"
+          },
+          "teaching": {
+            "connectedFullParentLessonRef": "#/questionRecords/1/completeParentTeaching",
+            "retainAllOriginalPartsInOrder": true,
+            "notIndependentProblemCount": "原问不另计新父题，未编号多目标保持WHOLE。"
+          }
+        },
+        {
+          "id": "M2-2023-Q19-P02",
+          "originalMarker": "（2）",
+          "rangeKind": "numbered",
+          "text": "（2）求 $D$ 绕 $x$ 轴旋转一周的旋转体体积。",
+          "sharedConditions": "已知平面区域 $D=\\{(x,y)\\mid 0\\le y\\le\\dfrac{1}{x\\sqrt{1+x^2}},\\ x\\ge1\\}$。",
+          "mathematics": {
+            "result": "$V=\\pi(1-\\pi/4)$。",
+            "connectedFullParentDerivationRef": "#/questionRecords/1/completeParentTeaching"
+          },
+          "teaching": {
+            "connectedFullParentLessonRef": "#/questionRecords/1/completeParentTeaching",
+            "retainAllOriginalPartsInOrder": true,
+            "notIndependentProblemCount": "原问不另计新父题，未编号多目标保持WHOLE。"
+          }
+        }
+      ],
+      "teaching": {
+        "parentId": "M2-2023-Q19",
+        "goal": "完整求同一无界区域的面积与体积。",
+        "firstWrittenLine": "S_B=\\int_1^B\\frac{dx}{x\\sqrt{1+x^2}},\\quad V_B=\\pi\\int_1^B\\frac{dx}{x^2(1+x^2)}.",
+        "blocks": [
+          {
+            "text": "① 真实区域为x≥1、曲线与x轴之间。先有限截断。面积令u=1/x，dx=−du/u²，x>0保证根式化简不改号。",
+            "latex": "S_B=\\int_{1/B}^1\\frac{du}{\\sqrt{1+u^2}}"
+          },
+          {
+            "text": "② 可求导核验原函数 $\\ln(u+\\sqrt{1+u^2})$；令B趋无穷得到有限面积。",
+            "latex": "S=\\left[\\ln(u+\\sqrt{1+u^2})\\right]_0^1=\\ln(1+\\sqrt2)"
+          },
+          {
+            "text": "③ 体积用高度平方，拆成有理式，仍先在同一有限上限内算。",
+            "latex": "\\frac1{x^2(1+x^2)}=\\frac1{x^2}-\\frac1{1+x^2},\\quad V_B=\\pi[-1/x-\\arctan x]_1^B"
+          },
+          {
+            "text": "④ 取极限。",
+            "latex": "V=\\pi\\left(-\\frac\\pi2+1+\\frac\\pi4\\right)=\\pi\\left(1-\\frac\\pi4\\right)"
+          }
+        ],
+        "knowledge": [
+          "无界区域",
+          "反常积分",
+          "倒数换元",
+          "圆盘体积"
+        ],
+        "difficulty": "面积与体积都要检验，不能把高度积分直接当体积。",
+        "breakthrough": "对同一竖切片先写高度，再分别写面积微元与圆盘面积微元。",
+        "check": "两问均有限且正；原卷附答案已接触，不计盲审。",
+        "result": "S=ln(1+√2)，V=π(1−π/4)",
+        "selectionReason": "对同一竖切片先写高度，再分别写面积微元与圆盘面积微元。",
+        "conditionsAndUses": [
+          {
+            "condition": "x≥1、曲线下方",
+            "use": "无界区域先有限截断；面积和体积分别取y与πy²。"
+          }
+        ],
+        "errorsAndRemediation": [
+          {
+            "wrong": "同一积分算面积和体积",
+            "returnAnchor": "VOL-B01",
+            "action": "分别写y与πy²"
+          },
+          {
+            "wrong": "直接代∞",
+            "returnAnchor": "VOL-B03",
+            "action": "先固定B后取极限"
+          }
+        ]
+      }
+    },
+    {
+      "parentId": "M2-2024-Q19",
+      "rangeIds": [
+        "M2-2024-Q19-WHOLE"
+      ],
+      "kind": "solution",
+      "score": 12,
+      "fullStem": "设 $t>0$，平面有界区域 $D$ 由曲线 $y=\\sqrt{x}e^{-x}$，与直线 $x=t,x=2t$ 及 $x$ 轴围成，$D$ 绕 $x$ 轴旋转一周所得旋转体的体积为 $V(t)$，求 $V(t)$ 的最大值。",
+      "options": null,
+      "sources": [
+        {
+          "sourceId": "src8",
+          "kind": "paper",
+          "relativePath": "资料/真题原卷/2024年考研数学（二）真题.pdf",
+          "physicalPage": 4,
+          "printedPage": 3,
+          "sha256": "b359bba35eab0ba30433a0da2b3dbb85aa2b05ccaed9ade4a3b08b1933df2279",
+          "pageVerification": "主控已核"
+        },
+        {
+          "sourceId": "src21",
+          "kind": "answer",
+          "relativePath": "资料/答案解析/数学二解析2024.pdf",
+          "physicalPage": 6,
+          "printedPage": null,
+          "sha256": "97d7afcdb0a05562d5cba7612fa21e84b6c48fa1dab942c9dc06d5a81f7bd067",
+          "pageVerification": "本轮已实看此物理页对应完整题面/题解段；原历史定位保留为来源身份，不再表示当前未读。"
+        },
+        {
+          "sourceId": "src21",
+          "kind": "answer",
+          "relativePath": "资料/答案解析/数学二解析2024.pdf",
+          "physicalPage": 7,
+          "printedPage": null,
+          "sha256": "97d7afcdb0a05562d5cba7612fa21e84b6c48fa1dab942c9dc06d5a81f7bd067",
+          "pageVerification": "本轮已实看此物理页对应完整题面/题解段；原历史定位保留为来源身份，不再表示当前未读。"
+        }
+      ],
+      "authorOnlyReserved": false,
+      "independentStatus": "此前已看2024解析p6，非盲审",
+      "answer": "Vmax=π(4ln2+3)/64，在t=ln2取到",
+      "independentFile": "geometry-physics-independent-before-comparison.json",
+      "referenceComparison": "完整原卷和对应参考段已实看，结果一致；所有原问保留。",
+      "completeParentTeaching": [
+        {
+          "parentId": "M2-2024-Q19",
+          "goal": "从区域建立V(t)，再求t>0上的最大值。",
+          "firstWrittenLine": "V(t)=\\pi\\int_t^{2t}(\\sqrt xe^{-x})^2dx=\\pi\\int_t^{2t}xe^{-2x}dx.",
+          "blocks": [
+            {
+              "text": "① 在每个t>0下，区间[t,2t]内曲线非负，旋转截面为无内孔圆盘；先平方整个半径。"
+            },
+            {
+              "text": "② 用VOL-B04逐端求导，上限2t带因子2。",
+              "latex": "V^\\prime(t)=\\pi[2(2t)e^{-4t}-te^{-2t}]=\\pi te^{-4t}(4-e^{2t})"
+            },
+            {
+              "text": "③ t>0时前面因子全正。指数严格增加，唯一零点为t=ln2；左正右负，所以在整个正半轴先增后减，取得唯一全局最大值。"
+            },
+            {
+              "text": "④ 为求最大值数值，对xe^{-2x}分部积分得到原函数−(2x+1)e^{-2x}/4。代入两个边界：",
+              "latex": "V(t)=\\frac\\pi4[(2t+1)e^{-2t}-(4t+1)e^{-4t}]"
+            },
+            {
+              "text": "⑤ 在t=ln2时指数因子分别1/4和1/16。",
+              "latex": "V(\\ln2)=\\frac\\pi4\\left[\\frac{2\\ln2+1}4-\\frac{4\\ln2+1}{16}\\right]=\\frac{\\pi(4\\ln2+3)}{64}"
+            }
+          ],
+          "knowledge": [
+            "圆盘体积",
+            "上下限链式导数",
+            "单调最大值",
+            "分部积分"
+          ],
+          "difficulty": "上端漏链式因子会改变极值位置。",
+          "breakthrough": "先把V写成积分，求导不必先把积分算完；最大值数值再算普通积分。",
+          "check": "原范围t>0内唯一变号点，且V在两端趋0，与唯一最大一致。",
+          "result": "Vmax=π(4ln2+3)/64，在t=ln2取到",
+          "selectionReason": "先把V写成积分，求导不必先把积分算完；最大值数值再算普通积分。",
+          "conditionsAndUses": [
+            {
+              "condition": "t>0且左右边界t与2t",
+              "use": "每一t的体积是圆盘积分；求导上限有链式因子2，须在整个正半轴判单调。"
+            }
+          ],
+          "errorsAndRemediation": [
+            {
+              "wrong": "上端只代2t不乘2",
+              "returnAnchor": "VOL-B04",
+              "action": "分别对两端求导"
+            },
+            {
+              "wrong": "只报t=ln2",
+              "returnAnchor": "VOL-B04",
+              "action": "把最优t代回完整V求值"
+            }
+          ]
+        }
+      ],
+      "actualOriginalQuestions": [
+        {
+          "id": "M2-2024-Q19-WHOLE",
+          "originalMarker": null,
+          "rangeKind": "unnumbered-whole",
+          "text": "设 $t>0$，平面有界区域 $D$ 由曲线 $y=\\sqrt{x}e^{-x}$，与直线 $x=t,x=2t$ 及 $x$ 轴围成，$D$ 绕 $x$ 轴旋转一周所得旋转体的体积为 $V(t)$，求 $V(t)$ 的最大值。",
+          "sharedConditions": "题干原文 设 $t>0$，平面有界区域 $D$ 由曲线 $y=\\sqrt{x}e^{-x}$，与直线 $x=t,x=2t$ 及 $x$ 轴围成，$D$ 绕 $x$ 轴旋转一周所得旋转体的体积为 $V(t)$，求 $V(t)$ 的最大值。",
+          "mathematics": {
+            "result": "Vmax=π(4ln2+3)/64，在t=ln2取到",
+            "connectedFullParentDerivationRef": "#/questionRecords/2/completeParentTeaching"
+          },
+          "teaching": {
+            "connectedFullParentLessonRef": "#/questionRecords/2/completeParentTeaching",
+            "retainAllOriginalPartsInOrder": true,
+            "notIndependentProblemCount": "原问不另计新父题，未编号多目标保持WHOLE。"
+          }
+        }
+      ],
+      "teaching": {
+        "parentId": "M2-2024-Q19",
+        "goal": "从区域建立V(t)，再求t>0上的最大值。",
+        "firstWrittenLine": "V(t)=\\pi\\int_t^{2t}(\\sqrt xe^{-x})^2dx=\\pi\\int_t^{2t}xe^{-2x}dx.",
+        "blocks": [
+          {
+            "text": "① 在每个t>0下，区间[t,2t]内曲线非负，旋转截面为无内孔圆盘；先平方整个半径。"
+          },
+          {
+            "text": "② 用VOL-B04逐端求导，上限2t带因子2。",
+            "latex": "V^\\prime(t)=\\pi[2(2t)e^{-4t}-te^{-2t}]=\\pi te^{-4t}(4-e^{2t})"
+          },
+          {
+            "text": "③ t>0时前面因子全正。指数严格增加，唯一零点为t=ln2；左正右负，所以在整个正半轴先增后减，取得唯一全局最大值。"
+          },
+          {
+            "text": "④ 为求最大值数值，对xe^{-2x}分部积分得到原函数−(2x+1)e^{-2x}/4。代入两个边界：",
+            "latex": "V(t)=\\frac\\pi4[(2t+1)e^{-2t}-(4t+1)e^{-4t}]"
+          },
+          {
+            "text": "⑤ 在t=ln2时指数因子分别1/4和1/16。",
+            "latex": "V(\\ln2)=\\frac\\pi4\\left[\\frac{2\\ln2+1}4-\\frac{4\\ln2+1}{16}\\right]=\\frac{\\pi(4\\ln2+3)}{64}"
+          }
+        ],
+        "knowledge": [
+          "圆盘体积",
+          "上下限链式导数",
+          "单调最大值",
+          "分部积分"
+        ],
+        "difficulty": "上端漏链式因子会改变极值位置。",
+        "breakthrough": "先把V写成积分，求导不必先把积分算完；最大值数值再算普通积分。",
+        "check": "原范围t>0内唯一变号点，且V在两端趋0，与唯一最大一致。",
+        "result": "Vmax=π(4ln2+3)/64，在t=ln2取到",
+        "selectionReason": "先把V写成积分，求导不必先把积分算完；最大值数值再算普通积分。",
+        "conditionsAndUses": [
+          {
+            "condition": "t>0且左右边界t与2t",
+            "use": "每一t的体积是圆盘积分；求导上限有链式因子2，须在整个正半轴判单调。"
+          }
+        ],
+        "errorsAndRemediation": [
+          {
+            "wrong": "上端只代2t不乘2",
+            "returnAnchor": "VOL-B04",
+            "action": "分别对两端求导"
+          },
+          {
+            "wrong": "只报t=ln2",
+            "returnAnchor": "VOL-B04",
+            "action": "把最优t代回完整V求值"
+          }
+        ]
+      }
+    },
+    {
+      "parentId": "M2-2026-Q20",
+      "rangeIds": [
+        "M2-2026-Q20-WHOLE"
+      ],
+      "kind": "solution",
+      "score": 12,
+      "fullStem": "（本题满分12分）已知 $M(x_0,y_0)$ 是曲线 $y=\\dfrac1{1+x^2}$（$x\\ge0$）的拐点，$O$ 为坐标原点。记 $D$ 是第一象限中以曲线 $y=\\dfrac1{1+x^2}$（$x\\ge0$）、线段 $OM$ 及 $x$ 正半轴为边界的无界区域，求 $D$ 绕 $x$ 轴旋转体的体积。",
+      "options": null,
+      "sources": [
+        {
+          "sourceId": "src10",
+          "kind": "paper",
+          "relativePath": "资料/真题原卷/2026年考研数学（二）真题.pdf",
+          "physicalPage": 3,
+          "printedPage": 3,
+          "sha256": "e03b3d49673e86e69a7507b6f14e458da90384ec741f3ee7a8cc5c31f00ae19c",
+          "pageVerification": "主控已核"
+        },
+        {
+          "sourceId": "src23",
+          "kind": "answer",
+          "relativePath": "资料/答案解析/数学二解析2026.pdf",
+          "physicalPage": 9,
+          "printedPage": null,
+          "sha256": "273b783c615d9df1cd81c2cc337318d96055f50509ed1529d9d0969e12ccab3c",
+          "pageVerification": "完整对应参考段实看"
+        },
+        {
+          "sourceId": "src23",
+          "kind": "answer",
+          "relativePath": "资料/答案解析/数学二解析2026.pdf",
+          "physicalPage": 10,
+          "printedPage": null,
+          "sha256": "273b783c615d9df1cd81c2cc337318d96055f50509ed1529d9d0969e12ccab3c",
+          "pageVerification": "完整对应参考段实看"
+        }
+      ],
+      "authorOnlyReserved": true,
+      "independentStatus": "首次独推的历史状态见historicalIndependentStatus；当前已读完整参考段并比对，是否盲审仍按此前实际接触。",
+      "answer": "V=π²/6−√3π/16",
+      "independentFile": "geometry-physics-independent-before-comparison.json",
+      "referenceComparison": "完整原卷和对应参考段已实看，结果一致；所有原问保留。",
+      "historicalIndependentStatus": "作者预留；参考Q20尚未看，按原卷先完整独推",
+      "completeParentTeaching": [
+        {
+          "parentId": "M2-2026-Q20",
+          "goal": "先完整确认拐点，再求指定无界区域旋转体积。",
+          "firstWrittenLine": "f(x)=(1+x^2)^{-1},\\quad f^{\\prime\\prime}(x)=\\frac{6x^2-2}{(1+x^2)^3}.",
+          "blocks": [
+            {
+              "text": "① 在x≥0唯一二阶导零点a=1/√3。二阶导在a左负、右正，确实变凹凸，故M为拐点，不只解零点。",
+              "latex": "M=(1/\\sqrt3,3/4),\\quad OM:y=\\frac{3\\sqrt3}{4}x"
+            },
+            {
+              "text": "② 线段OM从原点到M，曲线从M继续向右形成无界上边界。竖切片在0≤x≤a上用线段，在x≥a上用曲线；下边界均x轴。",
+              "latex": "V=\\pi\\int_0^a\\left(\\frac{3\\sqrt3}4x\\right)^2dx+\\pi\\lim_{B\\to+\\infty}\\int_a^B\\frac{dx}{(1+x^2)^2}"
+            },
+            {
+              "text": "③ 第一段可视为圆锥或直接幂积分，结果一致。",
+              "latex": "V_1=\\frac\\pi3\\left(\\frac34\\right)^2\\frac1{\\sqrt3}=\\frac{\\sqrt3\\pi}{16}"
+            },
+            {
+              "text": "④ 第二段令x=tan u，u从π/6到arctan B，dx=sec²u du，分母变sec⁴u。",
+              "latex": "V_2=\\pi\\int_{\\pi/6}^{\\pi/2}\\cos^2u\\,du=\\frac\\pi2\\left[u+\\frac{\\sin2u}{2}\\right]_{\\pi/6}^{\\pi/2}=\\frac{\\pi^2}6-\\frac{\\sqrt3\\pi}8"
+            },
+            {
+              "text": "⑤ 两个有限体积相加。",
+              "latex": "V=V_1+V_2=\\frac{\\pi^2}6-\\frac{\\sqrt3\\pi}{16}"
+            }
+          ],
+          "knowledge": [
+            "拐点核变号",
+            "分段区域",
+            "圆盘体积",
+            "反常积分",
+            "三角换元"
+          ],
+          "difficulty": "不能把从x=0起的整条曲线下方都计入原区域。",
+          "breakthrough": "按真实边界的连接顺序O→M→无穷远拆为两段。",
+          "check": "预留全题仅作者；原卷x≥0保留，参考重抄为x≥x0只描述实际曲线边界，不倒改原题。",
+          "result": "V=π²/6−√3π/16",
+          "selectionReason": "按真实边界的连接顺序O→M→无穷远拆为两段。",
+          "conditionsAndUses": [
+            {
+              "condition": "M为拐点",
+              "use": "二阶导为0后还要核变号。"
+            },
+            {
+              "condition": "边界是OM线段加指定曲线及正半轴",
+              "use": "在M处切换半径函数，不能从0起全部按曲线。"
+            }
+          ]
+        }
+      ],
+      "actualOriginalQuestions": [
+        {
+          "id": "M2-2026-Q20-WHOLE",
+          "originalMarker": null,
+          "rangeKind": "unnumbered-whole",
+          "text": "（本题满分12分）已知 $M(x_0,y_0)$ 是曲线 $y=\\dfrac1{1+x^2}$（$x\\ge0$）的拐点，$O$ 为坐标原点。记 $D$ 是第一象限中以曲线 $y=\\dfrac1{1+x^2}$（$x\\ge0$）、线段 $OM$ 及 $x$ 正半轴为边界的无界区域，求 $D$ 绕 $x$ 轴旋转体的体积。",
+          "sharedConditions": "题干原文 （本题满分12分）已知 $M(x_0,y_0)$ 是曲线 $y=\\dfrac1{1+x^2}$（$x\\ge0$）的拐点，$O$ 为坐标原点。记 $D$ 是第一象限中以曲线 $y=\\dfrac1{1+x^2}$（$x\\ge0$）、线段 $OM$ 及 $x$ 正半轴为边界的无界区域，求 $D$ 绕 $x$ 轴旋转体的体积。",
+          "mathematics": {
+            "result": "V=π²/6−√3π/16",
+            "connectedFullParentDerivationRef": "#/questionRecords/3/completeParentTeaching"
+          },
+          "teaching": {
+            "connectedFullParentLessonRef": "#/questionRecords/3/completeParentTeaching",
+            "retainAllOriginalPartsInOrder": true,
+            "notIndependentProblemCount": "原问不另计新父题，未编号多目标保持WHOLE。"
+          }
+        }
+      ]
+    }
+  ],
+  "reviewLimits": [
+    "本代理多数题已接触旧解析，不冒称盲审",
+    "作者预留题面、方法、解析全部不导入学生初版",
+    "完整原题所有问连贯，不拆小问作独立新题",
+    "没有真实学生效果记录，未操作WPS桌面或正式源"
+  ]
+}

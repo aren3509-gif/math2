@@ -1,0 +1,277 @@
+{
+  "schemaVersion": "fullbook-unit-draft-v1",
+  "unitId": "U-INT-ABS-PARAM-draft",
+  "title": "绝对值积分含参数：先找变号点，再求导与最小值",
+  "actualModel": "gpt-6.1-sol",
+  "reasoningEffort": "high (inherited dispatch)",
+  "status": "完整作者教学源；主控与Astra已复核本题导数和全域最小值，分类/用途/成册仍待主控终裁。",
+  "dependsOn": [
+    "A01因式分解与分支",
+    "A02参数和变量",
+    "I01幂函数定积分",
+    "D01分段导数、连续与单调性"
+  ],
+  "learningOutcomes": [
+    "能判断绝对值内的变号点是否落在实际积分区间。",
+    "能把参数暂看成常数，准确完成分段定积分。",
+    "能核参数分段点处导数，再以全域符号变化证明最小值。"
+  ],
+  "shortPrerequisites": [
+    {
+      "anchor": "ABS-B01",
+      "title": "积分变量与参数分开",
+      "blocks": [
+        {
+          "text": "写 $\\int_0^1H(t,x)\\,dt$ 时，对 $t$ 积分；在这一步 $x$ 固定。积分完成后才把结果看成关于 $x$ 的函数。",
+          "latex": "\\int x^2\\,dt=x^2t+C\\quad(\\text{对 }t\\text{ 积分})"
+        }
+      ]
+    },
+    {
+      "anchor": "ABS-B02",
+      "title": "绝对值先按内部符号去掉",
+      "blocks": [
+        {
+          "text": "内部为负时取相反数，为非负时原样保留；先找零点，再判断零点在不在积分范围内。",
+          "latex": "|q|=\\begin{cases}-q,&q<0,\\\\q,&q\\ge0.\\end{cases}"
+        }
+      ]
+    },
+    {
+      "anchor": "ABS-B03",
+      "title": "从极小到全域最小要看整个定义域",
+      "blocks": [
+        {
+          "text": "导数在候选点左负右正只给局部极小。若该符号变化覆盖了整个定义域，且中间分段接点正确连接，才可据此给全域最小；不漏开放端点与其它分支。"
+        }
+      ]
+    }
+  ],
+  "methodDefinition": {
+    "candidateIds": [
+      "M-INTD",
+      "M-SHAPE"
+    ],
+    "input": "含参数绝对值的积分函数及导数/最值目标",
+    "firstWrittenLine": "写积分变量范围、参数范围与内部零点。",
+    "steps": [
+      "固定参数判零点位置",
+      "按符号拆积分区间",
+      "求出全部参数分支的函数式",
+      "片内求导并核接点差商",
+      "全域判符号并代值回答全部目标"
+    ],
+    "conditions": [
+      "拆点必须在当前积分区间内",
+      "去绝对值时符号正确",
+      "开放定义域端点不作为内部临界点"
+    ],
+    "classificationPending": "参数分段求积与导数符号最值串联候选；应另核变限积分直接求导是否构成合格单方法替代，不由教学分步数断言必需组合。"
+  },
+  "guidedExample": {
+    "parentId": "M2-2016-Q16",
+    "goal": "求整个正半轴上的导数，再求全域最小值。",
+    "why": "绝对值内的符号由积分变量位置决定。先把参数固定，判断变号点是否落在积分区间内，求出分段函数后再用普通求导最稳。",
+    "firstWrittenLine": "t^2-x^2=(t-x)(t+x),\\quad t\\in[0,1],\\ x>0\\Longrightarrow t+x>0.",
+    "blocks": [
+      {
+        "text": "① 先分清角色：积分是对 $t$ 做的，$x$ 暂时作为固定正数。因 $t+x>0$，符号只由 $t-x$ 决定。变号点 $t=x$ 是否在 $[0,1]$ 中，决定参数分支。"
+      },
+      {
+        "text": "② 当 $0<x<1$，在 $t<x$ 时原式为负、在 $t>x$ 时为正，必须于 $t=x$ 拆开再去绝对值。",
+        "latex": "f(x)=\\int_0^x(x^2-t^2)\\,dt+\\int_x^1(t^2-x^2)\\,dt"
+      },
+      {
+        "text": "对 $t$ 积分时 $x^2$ 是常数。逐段代上下限，保留所有项。",
+        "latex": "f(x)=\\left[x^2t-\\frac{t^3}{3}\\right]_0^x+\\left[\\frac{t^3}{3}-x^2t\\right]_x^1=\\frac43x^3-x^2+\\frac13"
+      },
+      {
+        "text": "③ 当 $x\\ge1$，积分范围内始终 $t\\le x$，故整个区间取相反数，不再在区间外硬拆。",
+        "latex": "f(x)=\\int_0^1(x^2-t^2)\\,dt=x^2-\\frac13\\qquad(x\\ge1)"
+      },
+      {
+        "text": "④ 两个公式在 $x=1$ 都给 $2/3$；内部导数分别是下式。接点需要另核，不能只代一个分段公式。",
+        "latex": "f^\\prime(x)=4x^2-2x\\ (0<x<1),\\qquad f^\\prime(x)=2x\\ (x>1)"
+      },
+      {
+        "text": "⑤ 用接点差商。设 $x=1+h$，将左右公式分别减去 $f(1)=2/3$ 再除以 $h$，两侧都趋二。",
+        "latex": "\\frac{f(1+h)-f(1)}h=\\begin{cases}2+3h+\\dfrac43h^2,&h<0,\\\\2+h,&h>0,\\end{cases}\\quad\\Longrightarrow f^\\prime(1)=2"
+      },
+      {
+        "text": "所以完整导数可以合并写成：",
+        "latex": "f^\\prime(x)=\\begin{cases}4x^2-2x,&0<x<1,\\\\2x,&x\\ge1.\\end{cases}"
+      },
+      {
+        "text": "⑥ 解导数为零时，$x=0$ 不在原定义域内，实际候选只有 $x=1/2$。逐段检查导数符号并考虑接点连接。",
+        "latex": "4x^2-2x=2x(2x-1),\\qquad f^\\prime<0\\ (0<x<1/2),\\quad f^\\prime>0\\ (x>1/2)"
+      },
+      {
+        "text": "⑦ 全正半轴上先严格减再严格增，所以候选给全域最小值，不只是某段局部极小。代回积分后得到的函数公式。",
+        "latex": "\\min_{x>0}f(x)=f(1/2)=\\frac16-\\frac14+\\frac13=\\frac{2-3+4}{12}=\\frac14"
+      }
+    ],
+    "knowledge": [
+      "参数与积分变量",
+      "绝对值变号点拆区间",
+      "幂函数积分",
+      "分段导数与接点",
+      "导数符号判断全域最小"
+    ],
+    "difficulty": "积分上下限固定，不代表可以把绝对值内的 $t$ 与参数 $x$ 混着求导；当变号点越出区间时拆法改变。",
+    "breakthrough": "先写 $t\\in[0,1]$ 与 $x>0$，在固定的 $t$ 区间内移动点 $t=x$，由是否越过 $1$ 得两类参数。",
+    "check": "积分非负；候选值 $1/4>0$。$x\\to0^+$ 时 $f\\to1/3$，大于所报最小值；$x=1$ 的值为 $2/3$，左右导数都为 $2$。"
+  },
+  "questionRecords": [
+    {
+      "parentId": "M2-2016-Q16",
+      "rangeIds": [
+        "M2-2016-Q16-WHOLE"
+      ],
+      "fullStem": "设函数 $f(x)=\\displaystyle\\int_0^1|t^2-x^2|\\,dt$（$x>0$），求 $f'(x)$，并求 $f(x)$ 的最小值。",
+      "kind": "solution",
+      "score": 10,
+      "sources": [
+        {
+          "sourceId": "src13",
+          "kind": "answer",
+          "relativePath": "资料/答案解析/数学二解析2016.pdf",
+          "physicalPage": 5,
+          "printedPage": null,
+          "sha256": "8b3ef1bb98131eae2841b6aebb7282a069a8f8113deb954f9eb2f1d39ee7b98e",
+          "pageVerification": "本轮对应完整题段已实看，页定位见physicalPage；参考结果已比较。"
+        },
+        {
+          "sourceId": "src0",
+          "kind": "paper",
+          "relativePath": "资料/真题原卷/2016年考研数学（二）真题.pdf",
+          "physicalPage": 2,
+          "printedPage": 2,
+          "sha256": "37c1683df5f7df67fa4396468a363dbb79cd1a1bd6c400b3c676acb3685b522c",
+          "pageVerification": "本轮对应完整题段已实看，页定位见physicalPage；参考结果已比较。"
+        }
+      ],
+      "allSourcePagesActuallyViewed": true,
+      "independentBeforeAnswerFile": "2016Q16-independent-before-answer.json",
+      "independence": "本题完整原卷题面先看，本题解析p5后看；独立推导先保存，未因前题解析同页就虚称本题接触。",
+      "answer": {
+        "derivative": "4x²−2x，0<x≤1；2x，x>1",
+        "minimum": "1/4 at x=1/2"
+      },
+      "answerComparison": "解析物理p5完整Q16段已看，导数与最小值一致；在x=1的导数式可归任一分支，数值均2。",
+      "authorOnlyReserved": false,
+      "audience": "作者待用途批准，作为带做候选；不拆成两道独立题",
+      "historicalIndependenceAtFirstDerivation": "本题完整原卷题面先看，本题解析p5后看；独立推导先保存，未因前题解析同页就虚称本题接触。",
+      "currentReferenceReadStatus": "对应完整解析已读并比对；主控与Astra本轮已复核数学，不抹去原来的先解/已接触历史。",
+      "completeParentTeaching": [
+        {
+          "parentId": "M2-2016-Q16",
+          "goal": "求整个正半轴上的导数，再求全域最小值。",
+          "why": "绝对值内的符号由积分变量位置决定。先把参数固定，判断变号点是否落在积分区间内，求出分段函数后再用普通求导最稳。",
+          "firstWrittenLine": "t^2-x^2=(t-x)(t+x),\\quad t\\in[0,1],\\ x>0\\Longrightarrow t+x>0.",
+          "blocks": [
+            {
+              "text": "① 先分清角色：积分是对 $t$ 做的，$x$ 暂时作为固定正数。因 $t+x>0$，符号只由 $t-x$ 决定。变号点 $t=x$ 是否在 $[0,1]$ 中，决定参数分支。"
+            },
+            {
+              "text": "② 当 $0<x<1$，在 $t<x$ 时原式为负、在 $t>x$ 时为正，必须于 $t=x$ 拆开再去绝对值。",
+              "latex": "f(x)=\\int_0^x(x^2-t^2)\\,dt+\\int_x^1(t^2-x^2)\\,dt"
+            },
+            {
+              "text": "对 $t$ 积分时 $x^2$ 是常数。逐段代上下限，保留所有项。",
+              "latex": "f(x)=\\left[x^2t-\\frac{t^3}{3}\\right]_0^x+\\left[\\frac{t^3}{3}-x^2t\\right]_x^1=\\frac43x^3-x^2+\\frac13"
+            },
+            {
+              "text": "③ 当 $x\\ge1$，积分范围内始终 $t\\le x$，故整个区间取相反数，不再在区间外硬拆。",
+              "latex": "f(x)=\\int_0^1(x^2-t^2)\\,dt=x^2-\\frac13\\qquad(x\\ge1)"
+            },
+            {
+              "text": "④ 两个公式在 $x=1$ 都给 $2/3$；内部导数分别是下式。接点需要另核，不能只代一个分段公式。",
+              "latex": "f^\\prime(x)=4x^2-2x\\ (0<x<1),\\qquad f^\\prime(x)=2x\\ (x>1)"
+            },
+            {
+              "text": "⑤ 用接点差商。设 $x=1+h$，将左右公式分别减去 $f(1)=2/3$ 再除以 $h$，两侧都趋二。",
+              "latex": "\\frac{f(1+h)-f(1)}h=\\begin{cases}2+3h+\\dfrac43h^2,&h<0,\\\\2+h,&h>0,\\end{cases}\\quad\\Longrightarrow f^\\prime(1)=2"
+            },
+            {
+              "text": "所以完整导数可以合并写成：",
+              "latex": "f^\\prime(x)=\\begin{cases}4x^2-2x,&0<x<1,\\\\2x,&x\\ge1.\\end{cases}"
+            },
+            {
+              "text": "⑥ 解导数为零时，$x=0$ 不在原定义域内，实际候选只有 $x=1/2$。逐段检查导数符号并考虑接点连接。",
+              "latex": "4x^2-2x=2x(2x-1),\\qquad f^\\prime<0\\ (0<x<1/2),\\quad f^\\prime>0\\ (x>1/2)"
+            },
+            {
+              "text": "⑦ 全正半轴上先严格减再严格增，所以候选给全域最小值，不只是某段局部极小。代回积分后得到的函数公式。",
+              "latex": "\\min_{x>0}f(x)=f(1/2)=\\frac16-\\frac14+\\frac13=\\frac{2-3+4}{12}=\\frac14"
+            }
+          ],
+          "knowledge": [
+            "参数与积分变量",
+            "绝对值变号点拆区间",
+            "幂函数积分",
+            "分段导数与接点",
+            "导数符号判断全域最小"
+          ],
+          "difficulty": "积分上下限固定，不代表可以把绝对值内的 $t$ 与参数 $x$ 混着求导；当变号点越出区间时拆法改变。",
+          "breakthrough": "先写 $t\\in[0,1]$ 与 $x>0$，在固定的 $t$ 区间内移动点 $t=x$，由是否越过 $1$ 得两类参数。",
+          "check": "积分非负；候选值 $1/4>0$。$x\\to0^+$ 时 $f\\to1/3$，大于所报最小值；$x=1$ 的值为 $2/3$，左右导数都为 $2$。",
+          "selectionReason": "绝对值内的符号由积分变量位置决定。先把参数固定，判断变号点是否落在积分区间内，求出分段函数后再用普通求导最稳。"
+        }
+      ],
+      "actualOriginalQuestions": [
+        {
+          "id": "M2-2016-Q16-WHOLE",
+          "originalMarker": null,
+          "rangeKind": "unnumbered-whole",
+          "text": "设函数 $f(x)=\\displaystyle\\int_0^1|t^2-x^2|\\,dt$（$x>0$），求 $f'(x)$，并求 $f(x)$ 的最小值。",
+          "sharedConditions": "设函数 $f(x)=\\displaystyle\\int_0^1|t^2-x^2|\\,dt$（$x>0$），求 $f'(x)$，并求 $f(x)$ 的最小值。",
+          "mathematics": {
+            "result": {
+              "derivative": "4x²−2x，0<x≤1；2x，x>1",
+              "minimum": "1/4 at x=1/2"
+            },
+            "connectedFullParentDerivationRef": "#/questionRecords/0/completeParentTeaching"
+          },
+          "teaching": {
+            "connectedFullParentLessonRef": "#/questionRecords/0/completeParentTeaching",
+            "retainAllOriginalPartsInOrder": true,
+            "notIndependentProblemCount": "原问不另计新父题，未编号多目标保持WHOLE。"
+          }
+        }
+      ]
+    }
+  ],
+  "genericRemediation": [
+    {
+      "symptom": "在积分中把参数当成积分变量",
+      "returnAnchor": "ABS-B01",
+      "action": "圈出微分符号所对应的字母，重做同一步积分。"
+    },
+    {
+      "symptom": "忽略变号点越出积分区间",
+      "returnAnchor": "ABS-B02",
+      "action": "把零点与上下限逐一比大小，返回分支判定。"
+    },
+    {
+      "symptom": "只求出驻点就报最小",
+      "returnAnchor": "ABS-B03",
+      "action": "补所有参数分支的导数符号和连接，返回全域比较。"
+    }
+  ],
+  "retentionAndPractice": {
+    "freshIndependent": "暂未核到另一道完全相同参数绝对值求导加全域最小的未暴露完整原题，保持缺口，不改参编题。",
+    "nextDay": "闭卷重建两类参数和接点差商，标保持。",
+    "oneWeek": "与已学分段求导题混合先判断是积分变量分段还是参数分段，不把片段冒充异题。"
+  },
+  "visualDecision": "本题仅一个变号点与一个端点比较，分支式和逐段积分已清楚；暂不画未知函数图或装饰图。",
+  "reviewLimits": [
+    "六父题已取得主控及Astra数学复核，分类终裁、用途与成册验收仍由主控；不代表学生效果。",
+    "实际独立性按首次推导历史保留，不把本轮读过解析重新称盲审。",
+    "本代理未操作WPS或修改正式文件/总账。"
+  ],
+  "authorReview24": {
+    "input": "work/agents/2023/fullbook-audit/batch24-root-unit-review.json",
+    "rootReview": "qa/全册-主控积分六题.json",
+    "scope": "六父题数学重算一致；本次据报告修术语、前置、完整备选及元数据。不是学生效果或最终教学批准。"
+  }
+}

@@ -1,0 +1,123 @@
+{
+  "date": "2026-11-02",
+  "plan": {
+    "path": "执行方案.md",
+    "version": "1.10",
+    "sha256": "6f1d519205ad05767611295f2da8147626c0e3a87142a99a2a807014b19e9a02"
+  },
+  "units": [
+    {
+      "unitId": "U20",
+      "path": "content/U20/学习正文.json",
+      "sha256": "7d9c3fdba1d43306d3fffca55358509439385e4831b1aa8e9e3becf8f237fb08",
+      "workedParentIds": [
+        "M2-2016-Q06",
+        "M2-2020-Q11"
+      ],
+      "originalRangeIds": [
+        "M2-2016-Q06-WHOLE",
+        "M2-2020-Q11-WHOLE"
+      ],
+      "status": "本范围作者侧正文教学审查通过；未授文档/发布通过",
+      "independentReview": "work/agents/main-supplement-review/chain-closure.json",
+      "rootReadFullBody": true,
+      "scopeLimit": "仅四题与本批复合求导、二阶通法前置，不代表多元微分全量完成"
+    },
+    {
+      "unitId": "U21",
+      "path": "content/U21/学习正文.json",
+      "sha256": "a73565d6222bd658735e6e9b9b8735040906d2484201e393e449f178a01edd5c",
+      "workedParentIds": [
+        "M2-2017-Q16"
+      ],
+      "originalRangeIds": [
+        "M2-2017-Q16-WHOLE"
+      ],
+      "status": "本范围作者侧正文教学审查通过；未授文档/发布通过",
+      "independentReview": "work/agents/main-supplement-review/chain-closure.json",
+      "rootReadFullBody": true,
+      "scopeLimit": "仅四题与本批复合求导、二阶通法前置，不代表多元微分全量完成"
+    },
+    {
+      "unitId": "U22",
+      "path": "content/U22/学习正文.json",
+      "sha256": "b871c8d9ba73ce34a127ee6bf74c4f78be3994c7596e3e0ab5fdb01c6d639b4b",
+      "workedParentIds": [
+        "M2-2023-Q13"
+      ],
+      "originalRangeIds": [
+        "M2-2023-Q13-WHOLE"
+      ],
+      "status": "本范围作者侧正文教学审查通过；未授文档/发布通过",
+      "independentReview": "work/agents/main-supplement-review/chain-closure.json",
+      "rootReadFullBody": true,
+      "scopeLimit": "仅四题与本批复合求导、二阶通法前置，不代表多元微分全量完成"
+    }
+  ],
+  "parents": 4,
+  "originalRanges": 4,
+  "rootChecks": [
+    "完整题面、所求和来源核同",
+    "2016负幂链式两符号、乘积两项及四选项完整排除",
+    "2020先算两系数再代点，全微分保留dx/dy",
+    "2017从未代点一阶式逐乘积展开；混合偏导连续条件和内层二阶项均保留，两结果完整",
+    "2023保留一阶恒等式再求导；通分多项式恒等式精确验证；D非零局部分支；原卷通式不替为解析点值"
+  ],
+  "methodComparison": {
+    "basis": "比较是否可靠完成全部原问、先备负担、易错项和回查难度；不宣称全数学绝对最优。",
+    "2016Q6": "将倒数写成负幂并分别求偏导，比一次堆入长商法则更易追踪两负号；求和抵消后再完整排项。",
+    "2020Q11": "先记单一内核h，降低重复抄写；两个显变量系数算完再代点，最后还原全微分。",
+    "2017Q16": "沿未代点一阶恒等式逐乘积展开，比只背五项/先代点更可靠；内层二阶项来源可逐项追查，最后取(1,1)减少取值混乱。",
+    "2023Q13": "保留Dzx+z=2后直接隐求导，较对复杂分式再次用商法则更易看见两个zx及平方项；一般恒等式便于回验且忠实原通式任务。"
+  },
+  "independentReview": "work/agents/main-supplement-review/chain-findings.json",
+  "closure": "work/agents/main-supplement-review/chain-closure.json",
+  "requiredFindings": 0,
+  "sameBytesAsReviewed": true,
+  "figure": {
+    "path": "work/agents/figures-typeset/astra-figures/figures/second-order-chain-paths.png",
+    "sha256": "07810c9cdc28d28f6a8bb58e0f3661325a6372e379f5e6afabdd7363d5a62fb6",
+    "actuallyViewedThisTurn": true,
+    "pixels": [
+      2400,
+      1500
+    ],
+    "sectionId": "CHAIN_FIRST",
+    "block0Based": 3,
+    "checks": [
+      "固定y只让x变化，两条箭头分别标u_x/f_u和v_x/f_v，一阶求和正确。",
+      "下方分别展开(f_u)_x及(f_v)_x，二阶合并式有2f_uv u_xv_x和f_u u_xx/f_v v_xx末两项。",
+      "图脚注明确f二阶连续可微、内层二阶可导，正文邻注同步；U21改为u/v仅依赖x后用同一规则合法。",
+      "下标、平方、箭头与文字无遮挡，层次可读，无不实原题图身份。"
+    ],
+    "issues": [],
+    "limit": "只验当前单图；实际DOCX插入尺寸、分页及原生可编辑数学待后续文档验收。"
+  },
+  "classification": "四范围已批准M-CHAIN/M-IMPL有效复用，不增加147批准数",
+  "planOnlyChange": "W043明确全册解法与表达优化；数学和来源输入未因策略说明改变",
+  "formalReleaseUnchanged": {
+    "version": "v0.5-20261102-累计U04",
+    "directory": "delivery/v0.5-20261102-累计U04",
+    "mainBook": {
+      "path": "delivery/v0.5-20261102-累计U04/考研数学二学习主册.docx",
+      "sha256": "0405eeecd5f4a10689807117cb7e09fe8665ad3ef0d0edeaf8c0561f91e6b262",
+      "pages": 26,
+      "nativeMaths": 250,
+      "internalLinks": 86
+    },
+    "practiceBook": {
+      "path": "delivery/v0.5-20261102-累计U04/考研数学二无提示练习与测评册.docx",
+      "sha256": "6dd427a863793d6bd2720491c82fe569d554e5b964ebc30b6d597ab5c3d52085",
+      "pages": 13,
+      "nativeMaths": 46,
+      "internalLinks": 12
+    },
+    "manifest": "delivery/v0.5-20261102-累计U04/release.json",
+    "manifestSHA256": "2c5aa59172e98da504f138e3c5a972c99b1aa10248e3fdeba1ed37ae51f2fa18",
+    "status": "本批G6通过；累计两册正式发布，全册未完成"
+  },
+  "G4": "本范围作者侧正文教学通过",
+  "G5": "实际文档全页待验",
+  "G6": "无新增发布",
+  "globalComplete": false
+}

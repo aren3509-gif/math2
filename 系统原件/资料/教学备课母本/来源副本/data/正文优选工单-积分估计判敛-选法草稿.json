@@ -1,0 +1,77 @@
+{
+  "stage": "P3先选法，待完整正文复核",
+  "decisions": [
+    {
+      "parentId": "M2-2017-Q15",
+      "originalRangeIds": [
+        "M2-2017-Q15-WHOLE"
+      ],
+      "completeTask": "求积分比值的右极限",
+      "selectedRoute": "原区间夹住指数，直接算权重积分",
+      "alternatives": [
+        "t=xu换元也可但会多一个积分极限交换步骤"
+      ],
+      "selectionReasons": [
+        "无需导积分或洛必达，端点根式不影响连续可积"
+      ],
+      "conditionsAndBranches": [
+        "x>0；权重非负；可除x^(3/2)"
+      ],
+      "checkAction": "上下界同时趋2/3"
+    },
+    {
+      "parentId": "M2-2020-Q01",
+      "originalRangeIds": [
+        "M2-2020-Q01-WHOLE"
+      ],
+      "completeTask": "比较四个无穷小量的阶并选择最高阶",
+      "selectedRoute": "先证明积分等价引理，再逐项核内核和上限",
+      "alternatives": [
+        "逐项洛必达也可但重复求导且容易漏复合上限"
+      ],
+      "selectionReasons": [
+        "统一条件减少四次独立记忆，不把积分等价当无条件替换"
+      ],
+      "conditionsAndBranches": [
+        "α>-1；上限正且趋0；c>0"
+      ],
+      "checkAction": "四项依次x³/3、2x^(5/2)/5、x³/3、x⁵/(5·2^(3/2))"
+    },
+    {
+      "parentId": "M2-2019-Q05",
+      "originalRangeIds": [
+        "M2-2019-Q05-WHOLE"
+      ],
+      "completeTask": "排序三个完整二重积分并选项",
+      "selectedRoute": "先约束半径，再比三个内核并交代严格性",
+      "alternatives": [
+        "实际求三个二重积分更长，非原问必要"
+      ],
+      "selectionReasons": [
+        "只用点态比较；不看区域对称就判严格"
+      ],
+      "conditionsAndBranches": [
+        "0≤r≤π/2；内部正面积子域严格"
+      ],
+      "checkAction": "1−cosr<sinr<r在内部成立"
+    },
+    {
+      "parentId": "M2-2024-Q07",
+      "originalRangeIds": [
+        "M2-2024-Q07-WHOLE"
+      ],
+      "completeTask": "判三个命题真伪并选真命题数",
+      "selectedRoute": "先教幂尾比较，再逐条证明或反例",
+      "alternatives": [
+        "只记幂函数反例不能覆盖第③的全部p，需对任意p证明"
+      ],
+      "selectionReasons": [
+        "逐条量词与有限极限标准清楚；反例算式仅作论证"
+      ],
+      "conditionsAndBranches": [
+        "连续非负；有限极限；存在p与对所有p区分"
+      ],
+      "checkAction": "①假②真③假，真命题1个"
+    }
+  ]
+}

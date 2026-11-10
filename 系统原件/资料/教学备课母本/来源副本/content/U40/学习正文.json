@@ -1,0 +1,547 @@
+{
+  "schemaVersion": "main-learning-body-v1",
+  "unitId": "U40",
+  "workedParentIds": [
+    "M2-2020-Q13",
+    "M2-2025-Q03"
+  ],
+  "sections": [
+    {
+      "id": "U40_START",
+      "title": "方程的解进入反常积分：初值与任一解",
+      "level": 2,
+      "blocks": [
+        {
+          "kind": "paragraph",
+          "text": "先会上一节的根型通解、反常积分定义。两种任务要分清：给初值就先确定那一条解；要求任一解都满足性质，就必须检查每一条基本解，不能只挑零解或某条衰减解。"
+        }
+      ]
+    },
+    {
+      "id": "INITIAL_INTEGRAL",
+      "title": "两个初值各定一个常数",
+      "level": 2,
+      "blocks": [
+        {
+          "kind": "question",
+          "parentId": "M2-2020-Q13",
+          "rangeIds": [
+            "M2-2020-Q13-WHOLE"
+          ],
+          "stem": "设 $y=y(x)$ 满足 $y''+2y'+y=0$，且 $y(0)=0$，$y'(0)=1$，则 $\\displaystyle\\int_0^{+\\infty}y(x)\\,dx=$ ______。",
+          "options": [],
+          "score": 4,
+          "sources": [
+            {
+              "sourceId": "src4",
+              "relativePath": "资料/真题原卷/2020年考研数学（二）真题.pdf",
+              "absolutePath": "D:\\ChatGPT\\数二手册\\数二手册word版\\资料\\真题原卷\\2020年考研数学（二）真题.pdf",
+              "physicalPage": 3,
+              "printedPage": "2",
+              "sha256": "16418550646092f294bc9e2987f405f26061270ffda0d731ff992c036ae96a69",
+              "historicalSHA256": "16418550646092f294bc9e2987f405f26061270ffda0d731ff992c036ae96a69",
+              "hashMatchesHistorical": true,
+              "imagePath": "work/agents/2023/fullbook-audit/2020-paper-p3.png",
+              "imageAbsolutePath": "D:\\ChatGPT\\数二手册\\数二手册word版\\work\\agents\\2023\\fullbook-audit\\2020-paper-p3.png",
+              "imageSHA256": "7a30a00f780d0320eff509f357888a0f790507dbf04d4f2b70fe87265b3cee0a",
+              "historicalActuallyViewed": true,
+              "actuallyViewedThisCompilation": false,
+              "viewingEvidenceFile": "work/agents/2023/fullbook-audit/batch13-review.json",
+              "viewingEvidenceFileSHA256": "e9b28997ffc0875b4e1459584855d8a9d1ae41882b60edf565e52f2652c22644"
+            },
+            {
+              "sourceId": "src17",
+              "relativePath": "资料/答案解析/数学二解析2020.pdf",
+              "absolutePath": "D:\\ChatGPT\\数二手册\\数二手册word版\\资料\\答案解析\\数学二解析2020.pdf",
+              "physicalPage": 4,
+              "printedPage": "182",
+              "sha256": "19bea13de6d530127921a3917f0dabdbd5e6f158d3ae6747426611de5b553f2c",
+              "historicalSHA256": "19bea13de6d530127921a3917f0dabdbd5e6f158d3ae6747426611de5b553f2c",
+              "hashMatchesHistorical": true,
+              "imagePath": "work/agents/2023/fullbook-audit/2020-answer-p4.png",
+              "imageAbsolutePath": "D:\\ChatGPT\\数二手册\\数二手册word版\\work\\agents\\2023\\fullbook-audit\\2020-answer-p4.png",
+              "imageSHA256": "97e8a15b5c0ae8fd2a3ec8d0e7eed857e2b119d0d263d02241fa9dadc868000c",
+              "historicalActuallyViewed": true,
+              "actuallyViewedThisCompilation": false,
+              "viewingEvidenceFile": "work/agents/2023/fullbook-audit/batch13-review.json",
+              "viewingEvidenceFileSHA256": "e9b28997ffc0875b4e1459584855d8a9d1ae41882b60edf565e52f2652c22644"
+            }
+          ],
+          "originalParts": []
+        },
+        {
+          "kind": "note",
+          "text": "考点：重根、初值与反常积分。突破：先把y确定，再在有限上限内求积分，最后验证尾项趋0。",
+          "styleRole": "旁注"
+        },
+        {
+          "kind": "equation",
+          "latex": "r^2+2r+1=(r+1)^2,\\qquad y=(C_1+C_2x)e^{-x}.",
+          "editable": true
+        },
+        {
+          "kind": "equation",
+          "latex": "y(0)=C_1=0,\\qquad y^{\\prime}=(C_2-C_1-C_2x)e^{-x},\\qquad y^{\\prime}(0)=C_2=1.",
+          "editable": true
+        },
+        {
+          "kind": "equation",
+          "latex": "y=xe^{-x}.",
+          "editable": true
+        },
+        {
+          "kind": "paragraph",
+          "text": "对 $xe^{-x}$ 可设原函数 $H=(Ax+B)e^{-x}$。其导数为 $[-Ax+(A-B)]e^{-x}$，与原式匹配得 $A=B=-1$，故直接验得 $H=-(x+1)e^{-x}$。"
+        },
+        {
+          "kind": "equation",
+          "latex": "I_R=\\int_0^Rxe^{-x}dx=1-(R+1)e^{-R}.",
+          "editable": true
+        },
+        {
+          "kind": "paragraph",
+          "text": "还要证明尾项消失。前文U11的“有限区间分部  完整保留边界项”已证明 $\\ln z/z\\to0$。于是 $\\ln(R+1)/R=[\\ln(R+1)/(R+1)]\\cdot[(R+1)/R]\\to0$，从而 $\\ln[(R+1)e^{-R}]=R[\\ln(R+1)/R-1]\\to-\\infty$。因此 $(R+1)e^{-R}\\to0$。"
+        },
+        {
+          "kind": "equation",
+          "latex": "\\boxed{\\int_0^{+\\infty}y(x)dx=1.}",
+          "editable": true
+        },
+        {
+          "kind": "note",
+          "text": "代回 $y^{\\prime}=(1-x)e^{-x}$、$y^{\\prime\\prime}=(x-2)e^{-x}$，原方程与两初值都成立；正积分值1相容。若只剩 $e^{-x}$，回第二个初值；若写完有限积分就停，回尾项极限。",
+          "styleRole": "旁注"
+        },
+        {
+          "kind": "note",
+          "text": "考场保留重根通解、两初值定常数、有限截断积分及尾项趋$0$的依据；原函数待定系数与对数尾项估计的展开可压缩。",
+          "styleRole": "旁注"
+        }
+      ]
+    },
+    {
+      "id": "ALL_MODES",
+      "title": "任一解：必要性与充分性各说清",
+      "level": 2,
+      "blocks": [
+        {
+          "kind": "question",
+          "parentId": "M2-2025-Q03",
+          "rangeIds": [
+            "M2-2025-Q03-WHOLE"
+          ],
+          "stem": "如果对微分方程 $y''-2ay'+(a+2)y=0$ 的任一解 $y(x)$，反常积分 $\\displaystyle\\int_0^{+\\infty}y(x)\\,dx$ 均收敛，那么 $a$ 的取值范围是（ ）。",
+          "options": [
+            {
+              "label": "A",
+              "latex": "(-2,-1]"
+            },
+            {
+              "label": "B",
+              "latex": "(-\\infty,-1]"
+            },
+            {
+              "label": "C",
+              "latex": "(-2,0)"
+            },
+            {
+              "label": "D",
+              "latex": "(-\\infty,0)"
+            }
+          ],
+          "score": 5,
+          "sources": [
+            {
+              "sourceId": "src9",
+              "relativePath": "资料/真题原卷/2025年考研数学（二）真题.pdf",
+              "absolutePath": "D:\\ChatGPT\\数二手册\\数二手册word版\\资料\\真题原卷\\2025年考研数学（二）真题.pdf",
+              "physicalPage": 2,
+              "printedPage": "2",
+              "sha256": "1830ccc34bd127f76b526222d501f11b63bee69a783a4c5984fd83e0f260fd51",
+              "historicalSHA256": "1830ccc34bd127f76b526222d501f11b63bee69a783a4c5984fd83e0f260fd51",
+              "hashMatchesHistorical": true,
+              "imagePath": "work/agents/2023/fullbook-audit/2025-paper-p2.png",
+              "imageAbsolutePath": "D:\\ChatGPT\\数二手册\\数二手册word版\\work\\agents\\2023\\fullbook-audit\\2025-paper-p2.png",
+              "imageSHA256": "87879cbc33c749d14d6747f6892f79ef0c7f9b095c2a36266118f46b6e706f08",
+              "historicalActuallyViewed": true,
+              "actuallyViewedThisCompilation": false,
+              "viewingEvidenceFile": "work/agents/2023/fullbook-audit/batch12-review.json",
+              "viewingEvidenceFileSHA256": "44a5179c380ce216884628785523862ca265691b230abeb460801e311f236035"
+            },
+            {
+              "sourceId": "src22",
+              "relativePath": "资料/答案解析/数学二解析2025.pdf",
+              "absolutePath": "D:\\ChatGPT\\数二手册\\数二手册word版\\资料\\答案解析\\数学二解析2025.pdf",
+              "physicalPage": 2,
+              "printedPage": "2",
+              "sha256": "0146c0edf822c6c9d857eb29a81b260f35a6c382340402b71610e893ceef1141",
+              "historicalSHA256": "0146c0edf822c6c9d857eb29a81b260f35a6c382340402b71610e893ceef1141",
+              "hashMatchesHistorical": true,
+              "imagePath": "work/agents/2023/fullbook-audit/2025-answer-p2.png",
+              "imageAbsolutePath": "D:\\ChatGPT\\数二手册\\数二手册word版\\work\\agents\\2023\\fullbook-audit\\2025-answer-p2.png",
+              "imageSHA256": "27dad3c240cd642e0fe811de58a331de6978203987016b102c8b18aa65d26aaa",
+              "historicalActuallyViewed": true,
+              "actuallyViewedThisCompilation": false,
+              "viewingEvidenceFile": "work/agents/2023/fullbook-audit/batch12-review.json",
+              "viewingEvidenceFileSHA256": "44a5179c380ce216884628785523862ca265691b230abeb460801e311f236035"
+            }
+          ],
+          "originalParts": []
+        },
+        {
+          "kind": "note",
+          "text": "考点：全体解、根型分支与积分收敛参数。难点：有界振荡不等于积分收敛；零解可积不代表所有解可积。",
+          "styleRole": "旁注"
+        },
+        {
+          "kind": "paragraph",
+          "text": "通解是两条基本解的任意线性组合。若任一解积分都收敛，取其中一个系数为1、另一个为0，便知每条基本解都必须可积。反过来，两条基本解积分各有有限极限，则它们的任意有限线性组合也有有限极限。"
+        },
+        {
+          "kind": "equation",
+          "latex": "r^2-2ar+(a+2)=0,\\qquad\\Delta=4(a-2)(a+1).",
+          "editable": true
+        },
+        {
+          "kind": "paragraph",
+          "text": "（一）$\\Delta>0$，即 $a<-1$ 或 $a>2$。基本解是两个实指数。对实数 $r$，$r\\ne0$ 时 $\\int_0^Re^{rx}dx=(e^{rR}-1)/r$，$r=0$ 时积分为R。因此收敛当且仅当 $r<0$。"
+        },
+        {
+          "kind": "equation",
+          "latex": "r_1+r_2=2a<0,\\qquad r_1r_2=a+2>0.",
+          "editable": true
+        },
+        {
+          "kind": "paragraph",
+          "text": "两实根的乘积正表示同号，和负排除同为正，恰好保证两根均负。与当前根型条件相交得到 $-2<a<-1$。"
+        },
+        {
+          "kind": "paragraph",
+          "text": "（二）$\\Delta=0$，即 $a=-1$ 或2。$a=-1$ 时两基本解 $e^{-x}$、$xe^{-x}$ 的积分分别为1、1，上题已逐限证明；故包含 $-1$。$a=2$ 时已有 $e^{2x}$ 积分发散，排除2。"
+        },
+        {
+          "kind": "paragraph",
+          "text": "（三）$\\Delta<0$，即 $-1<a<2$。记 $\\beta=\\sqrt{(2-a)(a+1)}>0$，两基本解为 $e^{ax}\\cos\\beta x$、$e^{ax}\\sin\\beta x$。先在有限区间内核两条原函数："
+        },
+        {
+          "kind": "equation",
+          "latex": "F_c(x)=\\frac{e^{ax}(a\\cos\\beta x+\\beta\\sin\\beta x)}{a^2+\\beta^2},\\qquad F_s(x)=\\frac{e^{ax}(a\\sin\\beta x-\\beta\\cos\\beta x)}{a^2+\\beta^2}.",
+          "editable": true
+        },
+        {
+          "kind": "paragraph",
+          "text": "逐导时交叉项相消，得到 $F_c^{\\prime}=e^{ax}\\cos\\beta x$、$F_s^{\\prime}=e^{ax}\\sin\\beta x$；分母始终正。$a<0$ 时，分子为趋0指数乘有界三角式，两原函数的无穷端都趋0，故两积分收敛。"
+        },
+        {
+          "kind": "paragraph",
+          "text": "$a=0$ 时余弦积分为 $\\sin(\\beta R)/\\beta$；沿 $R=2n\\pi/\\beta$ 为0，沿 $R=(2n\\pi+\\pi/2)/\\beta$ 为 $1/\\beta$，无统一极限。$a>0$ 时，沿 $R=2n\\pi/\\beta$，余弦截断积分等于 $a(e^{aR}-1)/(a^2+\\beta^2)\\to+\\infty$，也不收敛。这支恰给 $-1<a<0$。"
+        },
+        {
+          "kind": "equation",
+          "latex": "(-2,-1)\\cup\\{-1\\}\\cup(-1,0)=\\boxed{(-2,0),\\quad\\text{选C。}}",
+          "editable": true
+        },
+        {
+          "kind": "table",
+          "headers": [
+            "选项",
+            "核对"
+          ],
+          "rows": [
+            [
+              "A",
+              "漏掉 $(-1,0)$ 的衰减振荡解"
+            ],
+            [
+              "B",
+              "包含 $a\\le-2$ 的不合格实根，还漏掉 $(-1,0)$"
+            ],
+            [
+              "C",
+              "与三支合并完全一致"
+            ],
+            [
+              "D",
+              "错误包含 $a\\le-2$"
+            ]
+          ]
+        },
+        {
+          "kind": "note",
+          "text": "单查左端 $a=-2$：特征式 $r(r+4)$ 有零根，常数解的积分发散；右端 $a=0$ 的振荡积分已证不收敛。方法交接为根型求解输出基本解，再由反常积分逐条判定，最终合并参数。若答案只含 $-1$，返回复根支；若含0，返回两条上限数列。",
+          "styleRole": "旁注"
+        },
+        {
+          "kind": "note",
+          "text": "考场保留任一解等价每条基本解可积、判别式三根型分别求可行$a$、$a=-2$和$0$的排除及区间合并；逐导验两条三角原函数的常规运算可压缩，不跳过复根分支。",
+          "styleRole": "旁注"
+        }
+      ]
+    }
+  ],
+  "authorMetadata": {
+    "stage": "隔离审稿",
+    "sourceSnapshots": {
+      "M2-2020-Q13": {
+        "parentId": "M2-2020-Q13",
+        "year": 2020,
+        "kind": "fill",
+        "score": 4,
+        "authorOnlyReserved": false,
+        "fullOriginal": "设 $y=y(x)$ 满足 $y''+2y'+y=0$，且 $y(0)=0$，$y'(0)=1$，则 $\\displaystyle\\int_0^{+\\infty}y(x)\\,dx=$ ______。",
+        "options": [],
+        "originalTasks": [
+          {
+            "rangeId": "M2-2020-Q13-WHOLE",
+            "originalMarker": null,
+            "text": "设 $y=y(x)$ 满足 $y''+2y'+y=0$，且 $y(0)=0$，$y'(0)=1$，则 $\\displaystyle\\int_0^{+\\infty}y(x)\\,dx=$ ______。",
+            "sharedConditions": "设 $y=y(x)$ 满足 $y''+2y'+y=0$，且 $y(0)=0$，$y'(0)=1$，则 $\\displaystyle\\int_0^{+\\infty}y(x)\\,dx=$ ______。",
+            "sourceBlocked": false,
+            "teachingStepIds": [
+              "M2-2020-Q13-STEP-01",
+              "M2-2020-Q13-STEP-02",
+              "M2-2020-Q13-STEP-03",
+              "M2-2020-Q13-STEP-04"
+            ],
+            "priorPartOutputUsed": null
+          }
+        ],
+        "originalGraphics": {
+          "status": "主控已核无独立原题图",
+          "items": []
+        },
+        "teachingSource": {
+          "file": "work/agents/2023/fullbook-audit/batch13-teaching.json",
+          "pointer": "/lessons/1",
+          "sha256": "8890a411ab2090cb65f8be52ff6f039c250995fac086b1c01d216880607ecef4"
+        },
+        "mathSource": {
+          "file": "work/agents/2023/fullbook-audit/batch13-review.json",
+          "pointer": "/items/1",
+          "sha256": "e9b28997ffc0875b4e1459584855d8a9d1ae41882b60edf565e52f2652c22644"
+        },
+        "allHistoricalCoveragePointers": [
+          {
+            "rangeId": "M2-2020-Q13-WHOLE",
+            "originalMarker": null,
+            "text": "设 $y=y(x)$ 满足 $y''+2y'+y=0$，且 $y(0)=0$，$y'(0)=1$，则 $\\displaystyle\\int_0^{+\\infty}y(x)\\,dx=$ ______。",
+            "sharedConditions": "设 $y=y(x)$ 满足 $y''+2y'+y=0$，且 $y(0)=0$，$y'(0)=1$，则 $\\displaystyle\\int_0^{+\\infty}y(x)\\,dx=$ ______。",
+            "mathEvidence": [
+              {
+                "file": "work/agents/2023/fullbook-audit/batch13-review.json",
+                "pointer": "/items/1/stableMainSolution",
+                "basis": "实际完整作者主体字段存在；不是引用路径或旧规范草稿。"
+              },
+              {
+                "file": "work/agents/2023/fullbook-audit/batch13-review.json",
+                "pointer": "/items/1/independentDerivation",
+                "basis": "实际完整作者主体字段存在；不是引用路径或旧规范草稿。"
+              },
+              {
+                "file": "work/agents/2023/fullbook-audit/batch13-teaching.json",
+                "pointer": "/lessons/1/teachingSteps",
+                "basis": "实际完整作者主体字段存在；不是引用路径或旧规范草稿。"
+              }
+            ],
+            "teachingEvidence": [
+              {
+                "file": "work/agents/2023/fullbook-audit/batch13-teaching.json",
+                "pointer": "/lessons/1/teachingSteps",
+                "basis": "实际逐步作者正文；完整性为作者覆盖申报，不等于教学质量验收。"
+              }
+            ]
+          }
+        ],
+        "sources": [
+          {
+            "sourceId": "src4",
+            "relativePath": "资料/真题原卷/2020年考研数学（二）真题.pdf",
+            "absolutePath": "D:\\ChatGPT\\数二手册\\数二手册word版\\资料\\真题原卷\\2020年考研数学（二）真题.pdf",
+            "physicalPage": 3,
+            "printedPage": "2",
+            "sha256": "16418550646092f294bc9e2987f405f26061270ffda0d731ff992c036ae96a69",
+            "historicalSHA256": "16418550646092f294bc9e2987f405f26061270ffda0d731ff992c036ae96a69",
+            "hashMatchesHistorical": true,
+            "imagePath": "work/agents/2023/fullbook-audit/2020-paper-p3.png",
+            "imageAbsolutePath": "D:\\ChatGPT\\数二手册\\数二手册word版\\work\\agents\\2023\\fullbook-audit\\2020-paper-p3.png",
+            "imageSHA256": "7a30a00f780d0320eff509f357888a0f790507dbf04d4f2b70fe87265b3cee0a",
+            "historicalActuallyViewed": true,
+            "actuallyViewedThisCompilation": false,
+            "viewingEvidenceFile": "work/agents/2023/fullbook-audit/batch13-review.json",
+            "viewingEvidenceFileSHA256": "e9b28997ffc0875b4e1459584855d8a9d1ae41882b60edf565e52f2652c22644"
+          },
+          {
+            "sourceId": "src17",
+            "relativePath": "资料/答案解析/数学二解析2020.pdf",
+            "absolutePath": "D:\\ChatGPT\\数二手册\\数二手册word版\\资料\\答案解析\\数学二解析2020.pdf",
+            "physicalPage": 4,
+            "printedPage": "182",
+            "sha256": "19bea13de6d530127921a3917f0dabdbd5e6f158d3ae6747426611de5b553f2c",
+            "historicalSHA256": "19bea13de6d530127921a3917f0dabdbd5e6f158d3ae6747426611de5b553f2c",
+            "hashMatchesHistorical": true,
+            "imagePath": "work/agents/2023/fullbook-audit/2020-answer-p4.png",
+            "imageAbsolutePath": "D:\\ChatGPT\\数二手册\\数二手册word版\\work\\agents\\2023\\fullbook-audit\\2020-answer-p4.png",
+            "imageSHA256": "97e8a15b5c0ae8fd2a3ec8d0e7eed857e2b119d0d263d02241fa9dadc868000c",
+            "historicalActuallyViewed": true,
+            "actuallyViewedThisCompilation": false,
+            "viewingEvidenceFile": "work/agents/2023/fullbook-audit/batch13-review.json",
+            "viewingEvidenceFileSHA256": "e9b28997ffc0875b4e1459584855d8a9d1ae41882b60edf565e52f2652c22644"
+          }
+        ],
+        "priorExposure": "已阅历史原卷、解析及自己完整推导；本批复用已实看证据并重核字节哈希，不称再次看页或盲审。",
+        "sourceComparison": "原卷及解析一致；解析直接引用Γ(2)=1，本稿用有限上限分部积分给零基础可核的计算，不依赖Gamma函数。",
+        "candidateSingleAlternatives": {
+          "candidateExplanation": "常系数重根初值求解接反常积分；整体与分段方法粒度待裁。",
+          "completeMathematicalDiscussionRetainedAt": "M2-2020-Q13-FULL-MATH",
+          "formalDecision": null
+        },
+        "methodLibrarySnapshot": "candidate-v0.2-with-local-approvals",
+        "originalConditionsVersusInterpretation": "按fullOriginal保留原条件；区间有效性和定理前提在讲解中说明，来源歧义不补成原文。",
+        "finalClassification": null,
+        "finalTeachingApproval": null,
+        "sectionId": "M2-2020-Q13-AFTER"
+      },
+      "M2-2025-Q03": {
+        "parentId": "M2-2025-Q03",
+        "year": 2025,
+        "kind": "choice",
+        "score": 5,
+        "authorOnlyReserved": false,
+        "fullOriginal": "题干原文 如果对微分方程 $y''-2ay'+(a+2)y=0$ 的任一解 $y(x)$，反常积分 $\\displaystyle\\int_0^{+\\infty}y(x)\\,dx$ 均收敛，那么 $a$ 的取值范围是（ ）。 $(-2,-1]$ $(-\\infty,-1]$ $(-2,0)$ $(-\\infty,0)$",
+        "options": [
+          {
+            "label": "A",
+            "text": "(-2,-1]"
+          },
+          {
+            "label": "B",
+            "text": "(-∞,-1]"
+          },
+          {
+            "label": "C",
+            "text": "(-2,0)"
+          },
+          {
+            "label": "D",
+            "text": "(-∞,0)"
+          }
+        ],
+        "originalTasks": [
+          {
+            "rangeId": "M2-2025-Q03-WHOLE",
+            "originalMarker": null,
+            "text": "题干原文 如果对微分方程 $y''-2ay'+(a+2)y=0$ 的任一解 $y(x)$，反常积分 $\\displaystyle\\int_0^{+\\infty}y(x)\\,dx$ 均收敛，那么 $a$ 的取值范围是（ ）。 $(-2,-1]$ $(-\\infty,-1]$ $(-2,0)$ $(-\\infty,0)$",
+            "sharedConditions": "题干原文 如果对微分方程 $y''-2ay'+(a+2)y=0$ 的任一解 $y(x)$，反常积分 $\\displaystyle\\int_0^{+\\infty}y(x)\\,dx$ 均收敛，那么 $a$ 的取值范围是（ ）。 $(-2,-1]$ $(-\\infty,-1]$ $(-2,0)$ $(-\\infty,0)$",
+            "sourceBlocked": false,
+            "teachingStepIds": [
+              "M2-2025-Q03-STEP-01",
+              "M2-2025-Q03-STEP-02",
+              "M2-2025-Q03-STEP-03",
+              "M2-2025-Q03-STEP-04",
+              "M2-2025-Q03-STEP-05",
+              "M2-2025-Q03-STEP-06"
+            ],
+            "priorPartOutputUsed": null
+          }
+        ],
+        "originalGraphics": {
+          "status": "主控已核本题无独立题图",
+          "items": []
+        },
+        "teachingSource": {
+          "file": "work/agents/2023/fullbook-audit/batch12-teaching.json",
+          "pointer": "/lessons/3",
+          "sha256": "bc75d53032233974d2acaa16ed90b95b1fa15e8efadbda8e6b471dea414bb2a7"
+        },
+        "mathSource": {
+          "file": "work/agents/2023/fullbook-audit/batch12-review.json",
+          "pointer": "/items/3",
+          "sha256": "44a5179c380ce216884628785523862ca265691b230abeb460801e311f236035"
+        },
+        "allHistoricalCoveragePointers": [
+          {
+            "rangeId": "M2-2025-Q03-WHOLE",
+            "originalMarker": null,
+            "text": "题干原文 如果对微分方程 $y''-2ay'+(a+2)y=0$ 的任一解 $y(x)$，反常积分 $\\displaystyle\\int_0^{+\\infty}y(x)\\,dx$ 均收敛，那么 $a$ 的取值范围是（ ）。 $(-2,-1]$ $(-\\infty,-1]$ $(-2,0)$ $(-\\infty,0)$",
+            "sharedConditions": "题干原文 如果对微分方程 $y''-2ay'+(a+2)y=0$ 的任一解 $y(x)$，反常积分 $\\displaystyle\\int_0^{+\\infty}y(x)\\,dx$ 均收敛，那么 $a$ 的取值范围是（ ）。 $(-2,-1]$ $(-\\infty,-1]$ $(-2,0)$ $(-\\infty,0)$",
+            "mathEvidence": [
+              {
+                "file": "work/agents/2023/fullbook-audit/batch12-review.json",
+                "pointer": "/items/3/stableMainSolution",
+                "basis": "实际完整作者主体字段存在；不是引用路径或旧规范草稿。"
+              },
+              {
+                "file": "work/agents/2023/fullbook-audit/batch12-review.json",
+                "pointer": "/items/3/independentDerivation",
+                "basis": "实际完整作者主体字段存在；不是引用路径或旧规范草稿。"
+              },
+              {
+                "file": "work/agents/2023/fullbook-audit/batch12-teaching.json",
+                "pointer": "/lessons/3/teachingSteps",
+                "basis": "实际完整作者主体字段存在；不是引用路径或旧规范草稿。"
+              }
+            ],
+            "teachingEvidence": [
+              {
+                "file": "work/agents/2023/fullbook-audit/batch12-teaching.json",
+                "pointer": "/lessons/3/teachingSteps",
+                "basis": "实际逐步作者正文；完整性为作者覆盖申报，不等于教学质量验收。"
+              }
+            ]
+          }
+        ],
+        "sources": [
+          {
+            "sourceId": "src9",
+            "relativePath": "资料/真题原卷/2025年考研数学（二）真题.pdf",
+            "absolutePath": "D:\\ChatGPT\\数二手册\\数二手册word版\\资料\\真题原卷\\2025年考研数学（二）真题.pdf",
+            "physicalPage": 2,
+            "printedPage": "2",
+            "sha256": "1830ccc34bd127f76b526222d501f11b63bee69a783a4c5984fd83e0f260fd51",
+            "historicalSHA256": "1830ccc34bd127f76b526222d501f11b63bee69a783a4c5984fd83e0f260fd51",
+            "hashMatchesHistorical": true,
+            "imagePath": "work/agents/2023/fullbook-audit/2025-paper-p2.png",
+            "imageAbsolutePath": "D:\\ChatGPT\\数二手册\\数二手册word版\\work\\agents\\2023\\fullbook-audit\\2025-paper-p2.png",
+            "imageSHA256": "87879cbc33c749d14d6747f6892f79ef0c7f9b095c2a36266118f46b6e706f08",
+            "historicalActuallyViewed": true,
+            "actuallyViewedThisCompilation": false,
+            "viewingEvidenceFile": "work/agents/2023/fullbook-audit/batch12-review.json",
+            "viewingEvidenceFileSHA256": "44a5179c380ce216884628785523862ca265691b230abeb460801e311f236035"
+          },
+          {
+            "sourceId": "src22",
+            "relativePath": "资料/答案解析/数学二解析2025.pdf",
+            "absolutePath": "D:\\ChatGPT\\数二手册\\数二手册word版\\资料\\答案解析\\数学二解析2025.pdf",
+            "physicalPage": 2,
+            "printedPage": "2",
+            "sha256": "0146c0edf822c6c9d857eb29a81b260f35a6c382340402b71610e893ceef1141",
+            "historicalSHA256": "0146c0edf822c6c9d857eb29a81b260f35a6c382340402b71610e893ceef1141",
+            "hashMatchesHistorical": true,
+            "imagePath": "work/agents/2023/fullbook-audit/2025-answer-p2.png",
+            "imageAbsolutePath": "D:\\ChatGPT\\数二手册\\数二手册word版\\work\\agents\\2023\\fullbook-audit\\2025-answer-p2.png",
+            "imageSHA256": "27dad3c240cd642e0fe811de58a331de6978203987016b102c8b18aa65d26aaa",
+            "historicalActuallyViewed": true,
+            "actuallyViewedThisCompilation": false,
+            "viewingEvidenceFile": "work/agents/2023/fullbook-audit/batch12-review.json",
+            "viewingEvidenceFileSHA256": "44a5179c380ce216884628785523862ca265691b230abeb460801e311f236035"
+          }
+        ],
+        "priorExposure": "已阅历史原卷、解析及自己完整推导；本批复用已实看证据并重核字节哈希，不称再次看页或盲审。",
+        "sourceComparison": "原卷明确“任一解”和“均收敛”，解析按实根/重根/复根分支得到(-2,0)，与独推一致。本稿补复指数积分的必要性和a=-2、-1、0、2边界。",
+        "candidateSingleAlternatives": {
+          "candidateExplanation": "通解模态分类接反常积分判敛；完整模态性质模板能否作为单方法，需先定义输入输出再终裁。",
+          "completeMathematicalDiscussionRetainedAt": "M2-2025-Q03-FULL-MATH",
+          "formalDecision": null
+        },
+        "methodLibrarySnapshot": "candidate-v0.2-with-local-approvals",
+        "originalConditionsVersusInterpretation": "按fullOriginal保留原条件；区间有效性和定理前提在讲解中说明，来源歧义不补成原文。",
+        "finalClassification": null,
+        "finalTeachingApproval": null,
+        "sectionId": "M2-2025-Q03-AFTER"
+      }
+    },
+    "choiceDraft": "data/正文优选工单-线性方程积分-选法草稿.json",
+    "exportPolicy": "只导出sections",
+    "navigation": "后置"
+  }
+}

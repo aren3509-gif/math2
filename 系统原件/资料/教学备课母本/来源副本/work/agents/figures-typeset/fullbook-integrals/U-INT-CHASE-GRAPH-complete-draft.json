@@ -1,0 +1,318 @@
+{
+  "unitId": "U-INT-CHASE-GRAPH-draft",
+  "title": "速度差图的面积：先算领先距离，再判断首次追上",
+  "dependsOn": [
+    "定积分是有符号累积",
+    "速度与位移",
+    "读实线虚线及过点区间"
+  ],
+  "shortPrerequisites": [
+    {
+      "anchor": "CHASE-B01",
+      "title": "位置差包含初始差",
+      "blocks": [
+        {
+          "text": "速度积分给某段位移，位置还含起点。若甲起初领先d0，定义甲位置减乙位置，整个时刻的领先量为：",
+          "latex": "d(t)=d_0+\\int_0^t(v_1(u)-v_2(u))du"
+        },
+        {
+          "text": "追上条件d(t)=0。甲速度曲线在上时d增，乙曲线在上时d减；两曲线间几何面积始终正，放进速度差积分时须按上下关系取号。"
+        }
+      ]
+    }
+  ],
+  "methodDefinition": {
+    "id": "M-INT-MOTION",
+    "firstWrittenLine": "定义带初始差的位置差d(t)，按原图逐区间给速度差面积正负号。",
+    "steps": [
+      "核图例实线甲虚线乙",
+      "写初始领先量",
+      "逐区间判速度差号",
+      "累计到关键时刻",
+      "用区间单调核首次为零",
+      "选完整选项"
+    ],
+    "failureBoundary": "只看两条速度曲线相交是速度相同，不是位置相同。"
+  },
+  "guidedExample": {
+    "parentId": "M2-2017-Q06",
+    "goal": "由完整原图判断乙首次追上甲的时刻。",
+    "firstWrittenLine": "d(t)=10+\\int_0^t(v_1(u)-v_2(u))du.",
+    "blocks": [
+      {
+        "text": "① 原图0到10实线在虚线上方，甲速度较大，首块几何面积10在v1−v2里取正。甲原先就领先10，不能把这块当乙在追赶。",
+        "latex": "d(10)=10+10=20"
+      },
+      {
+        "text": "② 10到25虚线在上，乙较快，中间面积20在v1−v2里取负。因此到25时刚好用完领先的20。",
+        "latex": "d(25)=10+10-20=0"
+      },
+      {
+        "text": "③ 首次还需证明：0到10领先量增加且始终正；10到25领先量连续严格减少，直到25才累计完20，所以所有更早时刻仍为正。"
+      },
+      {
+        "text": "④ t0=25，对应C。A的10时甲仍领先20；B的15到20仍未追上；D把原图25的零点漏掉。最后面积3位于25之后，不影响已经确定的首次追上。"
+      }
+    ],
+    "knowledge": [
+      "初始位置差",
+      "速度差积分",
+      "有符号面积",
+      "首次零点"
+    ],
+    "difficulty": "速度相同与位置相同是两个条件；阴影数值要按v1−v2判号。",
+    "breakthrough": "固定“甲减乙”一种顺序，从头到尾不换号。",
+    "check": "把t25代回位置差确为零；用两段单调排除了更早追上，不只检查一个等式。",
+    "result": "C，t0=25"
+  },
+  "originalGraphic": {
+    "path": "work/agents/2023/source-audit-2016-2018/2017-Q06-figure.png",
+    "sourcePaperPhysicalPage": 1,
+    "status": "本代理已实看原卷整页及现有未改裁图；保持原字、实虚线、数值和交点，不重画拟合曲线。",
+    "newTeachingFigure": false
+  },
+  "genericRemediation": [
+    {
+      "symptom": "只积分速度差却丢初始10",
+      "returnAnchor": "CHASE-B01",
+      "action": "先写d0再累加，按同一顺序判号。"
+    },
+    {
+      "symptom": "速度曲线交点当追上",
+      "returnAnchor": "CHASE-B01",
+      "action": "检查追上条件是位置差0，先累积面积。"
+    }
+  ],
+  "studentFirstRelease": {
+    "include": [
+      "shortPrerequisites",
+      "methodDefinition",
+      "guidedExample",
+      "originalGraphic",
+      "genericRemediation"
+    ],
+    "independentQuestionIds": [],
+    "note": "未核到同任务新独立题，不计同题看图复做为首次达标。"
+  },
+  "visualDecision": "原题图本身提供全部数据，保留原图即可；不为教学重新拟合未知曲线。",
+  "schemaVersion": "fullbook-unit-draft-v1",
+  "actualModel": "gpt-6.1-sol",
+  "reasoningEffort": "high (inherited dispatch)",
+  "status": "完整作者教学候选，待主控审数学/用途/方法/成册，不授全域通过",
+  "questionRecords": [
+    {
+      "parentId": "M2-2017-Q06",
+      "rangeIds": [
+        "M2-2017-Q06-WHOLE"
+      ],
+      "kind": "choice",
+      "score": 4,
+      "fullStem": "甲、乙两人赛跑，计时开始时，甲在乙前方10（单位：\\(\\mathrm m\\)）处。图中实线表示甲的速度曲线 \\(v=v_1(t)\\)（单位：\\(\\frac{\\mathrm m}{\\mathrm s}\\)），虚线表示乙的速度曲线 \\(v=v_2(t)\\)，三块阴影部分面积的数值依次为10、20、3。计时开始后乙追上甲的时刻记为 \\(t_0\\)（单位：\\(\\mathrm s\\)），则（ ）。 \\(t_0=10\\) \\(15<t_0<20\\) \\(t_0=25\\) \\(t_0>25\\)",
+      "options": [
+        {
+          "label": "A",
+          "latex": "t_0=10"
+        },
+        {
+          "label": "B",
+          "latex": "15<t_0<20"
+        },
+        {
+          "label": "C",
+          "latex": "t_0=25"
+        },
+        {
+          "label": "D",
+          "latex": "t_0>25"
+        }
+      ],
+      "sources": [
+        {
+          "sourceId": "src14",
+          "kind": "answer",
+          "relativePath": "资料/答案解析/数学二解析2017.pdf",
+          "physicalPage": 1,
+          "printedPage": null,
+          "sha256": "1d3139cd551956372dec524156132f099a54f23eb05812d07feec9679000bb16",
+          "pageVerification": "本轮已实看此物理页对应完整题面/题解段；原历史定位保留为来源身份，不再表示当前未读。"
+        },
+        {
+          "sourceId": "src14",
+          "kind": "answer",
+          "relativePath": "资料/答案解析/数学二解析2017.pdf",
+          "physicalPage": 2,
+          "printedPage": null,
+          "sha256": "1d3139cd551956372dec524156132f099a54f23eb05812d07feec9679000bb16",
+          "pageVerification": "本轮已实看此物理页对应完整题面/题解段；原历史定位保留为来源身份，不再表示当前未读。"
+        },
+        {
+          "sourceId": "src1",
+          "kind": "paper",
+          "relativePath": "资料/真题原卷/2017年考研数学（二）真题.pdf",
+          "physicalPage": 1,
+          "printedPage": 1,
+          "sha256": "a9628443881a31ebeafa9b2e6599adb1e2cfff72c8fe01adc9547ff53663f839",
+          "pageVerification": "主控原页已核"
+        }
+      ],
+      "sourceGraphics": {
+        "status": "主控已核原题图",
+        "items": [
+          {
+            "physicalPage": 1,
+            "printedPage": 1,
+            "pageImage": "2017-paper-1.png",
+            "cropImage": "2017-Q06-figure.png",
+            "cropBox": [
+              680,
+              1100,
+              1055,
+              1345
+            ],
+            "description": "实线甲、虚线乙；面积10、20、3；横轴t(s)的5到30刻度、交点10与25，纵轴v(m/s)。",
+            "relativeDirectory": "work/agents/2023/source-audit-2016-2018"
+          }
+        ]
+      },
+      "authorOnlyReserved": false,
+      "historicalIndependentStatus": "此前已看2017解析p1/2，非盲审；原卷全图及未改裁图已实看",
+      "currentReferenceReadStatus": "完整对应原卷/解析段已读；结果与本稿独立重算一致，历史接触情况保留，不补称盲审。",
+      "answer": "C，t0=25",
+      "independentFile": "comparison-proofs-independent-before-comparison.json",
+      "completeParentTeaching": [
+        {
+          "parentId": "M2-2017-Q06",
+          "goal": "由完整原图判断乙首次追上甲的时刻。",
+          "firstWrittenLine": "d(t)=10+\\int_0^t(v_1(u)-v_2(u))du.",
+          "blocks": [
+            {
+              "text": "① 原图0到10实线在虚线上方，甲速度较大，首块几何面积10在v1−v2里取正。甲原先就领先10，不能把这块当乙在追赶。",
+              "latex": "d(10)=10+10=20"
+            },
+            {
+              "text": "② 10到25虚线在上，乙较快，中间面积20在v1−v2里取负。因此到25时刚好用完领先的20。",
+              "latex": "d(25)=10+10-20=0"
+            },
+            {
+              "text": "③ 首次还需证明：0到10领先量增加且始终正；10到25领先量连续严格减少，直到25才累计完20，所以所有更早时刻仍为正。"
+            },
+            {
+              "text": "④ t0=25，对应C。A的10时甲仍领先20；B的15到20仍未追上；D把原图25的零点漏掉。最后面积3位于25之后，不影响已经确定的首次追上。"
+            }
+          ],
+          "knowledge": [
+            "初始位置差",
+            "速度差积分",
+            "有符号面积",
+            "首次零点"
+          ],
+          "difficulty": "速度相同与位置相同是两个条件；阴影数值要按v1−v2判号。",
+          "breakthrough": "固定“甲减乙”一种顺序，从头到尾不换号。",
+          "check": "把t25代回位置差确为零；用两段单调排除了更早追上，不只检查一个等式。",
+          "result": "C，t0=25",
+          "selectionReason": "固定“甲减乙”一种顺序，从头到尾不换号。",
+          "conditionsAndUses": [
+            {
+              "condition": "起初甲领先10",
+              "use": "初始位置差须保留。"
+            },
+            {
+              "condition": "原图实线甲虚线乙及三块面积",
+              "use": "先按速度差定号，再累计并核首次为零。"
+            }
+          ],
+          "errorsAndRemediation": [
+            {
+              "wrong": "漏初始领先",
+              "returnAnchor": "CHASE-B01",
+              "action": "先写d0=10"
+            },
+            {
+              "wrong": "见一块面积10就判追上",
+              "returnAnchor": "CHASE-B01",
+              "action": "逐块定正负并找首次d=0"
+            }
+          ]
+        }
+      ],
+      "actualOriginalQuestions": [
+        {
+          "id": "M2-2017-Q06-WHOLE",
+          "originalMarker": null,
+          "rangeKind": "unnumbered-whole",
+          "text": "甲、乙两人赛跑，计时开始时，甲在乙前方10（单位：\\(\\mathrm m\\)）处。图中实线表示甲的速度曲线 \\(v=v_1(t)\\)（单位：\\(\\frac{\\mathrm m}{\\mathrm s}\\)），虚线表示乙的速度曲线 \\(v=v_2(t)\\)，三块阴影部分面积的数值依次为10、20、3。计时开始后乙追上甲的时刻记为 \\(t_0\\)（单位：\\(\\mathrm s\\)），则（ ）。 \\(t_0=10\\) \\(15<t_0<20\\) \\(t_0=25\\) \\(t_0>25\\)",
+          "sharedConditions": "甲、乙两人赛跑，计时开始时，甲在乙前方10（单位：\\(\\mathrm m\\)）处。图中实线表示甲的速度曲线 \\(v=v_1(t)\\)（单位：\\(\\frac{\\mathrm m}{\\mathrm s}\\)），虚线表示乙的速度曲线 \\(v=v_2(t)\\)，三块阴影部分面积的数值依次为10、20、3。计时开始后乙追上甲的时刻记为 \\(t_0\\)（单位：\\(\\mathrm s\\)），则（ ）。 \\(t_0=10\\) \\(15<t_0<20\\) \\(t_0=25\\) \\(t_0>25\\)",
+          "mathematics": {
+            "result": "C，t0=25",
+            "connectedFullParentDerivationRef": "#/questionRecords/0/completeParentTeaching"
+          },
+          "teaching": {
+            "connectedFullParentLessonRef": "#/questionRecords/0/completeParentTeaching",
+            "retainAllOriginalPartsInOrder": true,
+            "notIndependentProblemCount": "原问不另计新父题，未编号多目标保持WHOLE。"
+          }
+        }
+      ],
+      "teaching": {
+        "parentId": "M2-2017-Q06",
+        "goal": "由完整原图判断乙首次追上甲的时刻。",
+        "firstWrittenLine": "d(t)=10+\\int_0^t(v_1(u)-v_2(u))du.",
+        "blocks": [
+          {
+            "text": "① 原图0到10实线在虚线上方，甲速度较大，首块几何面积10在v1−v2里取正。甲原先就领先10，不能把这块当乙在追赶。",
+            "latex": "d(10)=10+10=20"
+          },
+          {
+            "text": "② 10到25虚线在上，乙较快，中间面积20在v1−v2里取负。因此到25时刚好用完领先的20。",
+            "latex": "d(25)=10+10-20=0"
+          },
+          {
+            "text": "③ 首次还需证明：0到10领先量增加且始终正；10到25领先量连续严格减少，直到25才累计完20，所以所有更早时刻仍为正。"
+          },
+          {
+            "text": "④ t0=25，对应C。A的10时甲仍领先20；B的15到20仍未追上；D把原图25的零点漏掉。最后面积3位于25之后，不影响已经确定的首次追上。"
+          }
+        ],
+        "knowledge": [
+          "初始位置差",
+          "速度差积分",
+          "有符号面积",
+          "首次零点"
+        ],
+        "difficulty": "速度相同与位置相同是两个条件；阴影数值要按v1−v2判号。",
+        "breakthrough": "固定“甲减乙”一种顺序，从头到尾不换号。",
+        "check": "把t25代回位置差确为零；用两段单调排除了更早追上，不只检查一个等式。",
+        "result": "C，t0=25",
+        "selectionReason": "固定“甲减乙”一种顺序，从头到尾不换号。",
+        "conditionsAndUses": [
+          {
+            "condition": "起初甲领先10",
+            "use": "初始位置差须保留。"
+          },
+          {
+            "condition": "原图实线甲虚线乙及三块面积",
+            "use": "先按速度差定号，再累计并核首次为零。"
+          }
+        ],
+        "errorsAndRemediation": [
+          {
+            "wrong": "漏初始领先",
+            "returnAnchor": "CHASE-B01",
+            "action": "先写d0=10"
+          },
+          {
+            "wrong": "见一块面积10就判追上",
+            "returnAnchor": "CHASE-B01",
+            "action": "逐块定正负并找首次d=0"
+          }
+        ]
+      }
+    }
+  ],
+  "reviewLimits": [
+    "独立性按先前实际接触如实记录",
+    "2021/2022/2026整题及标签解析全部仅作者",
+    "完整父题所有原问连贯，不拆成新独立题",
+    "无真实学生效果记录，未操作WPS/正式源/总账"
+  ]
+}

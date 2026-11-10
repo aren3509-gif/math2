@@ -1,0 +1,271 @@
+{
+  "schemaVersion": "main-learning-body-v1",
+  "unitId": "U58",
+  "workedParentIds": [
+    "M2-2018-Q14"
+  ],
+  "sections": [
+    {
+      "id": "U58_START",
+      "title": "给出对基向量的作用：按列写系数矩阵",
+      "level": 2,
+      "blocks": [
+        {
+          "kind": "paragraph",
+          "text": "先会U57的AP=PC及U50的行列式。三阶矩阵对三个独立向量的作用，已经提供一组基下的全部系数，无需求出这些基向量的具体坐标。"
+        }
+      ]
+    },
+    {
+      "id": "EIGEN_CHARACTERISTIC",
+      "title": "为什么可以换一组基来求特征值",
+      "level": 2,
+      "blocks": [
+        {
+          "kind": "paragraph",
+          "text": "对n阶方阵，$Av=\\lambda v$ 等价于 $(A-\\lambda E)v=0$ 有非零解。由秩与齐次解的关系，方阵出现非零齐次解恰好意味着不可逆，也就是行列式为0。因此："
+        },
+        {
+          "kind": "equation",
+          "latex": "\\lambda\\text{是特征值}\\iff |A-\\lambda E|=0.",
+          "editable": true
+        },
+        {
+          "kind": "paragraph",
+          "text": "若 $C=P^{-1}AP$，则 $C-\\lambda E=P^{-1}(A-\\lambda E)P$。P可逆，取行列式后两个P因子相消："
+        },
+        {
+          "kind": "equation",
+          "latex": "|C-\\lambda E|=|P^{-1}|\\,|A-\\lambda E|\\,|P|=|A-\\lambda E|.",
+          "editable": true
+        },
+        {
+          "kind": "paragraph",
+          "text": "所以相似矩阵的特征值相同。这里用同一P左乘逆、右乘原矩阵；一般的行列等价只保秩，不能直接据此断言特征值相同。"
+        }
+      ]
+    },
+    {
+      "id": "EIGEN_ACTION_MATRIX",
+      "title": "每条作用式的三个系数，放在同一列",
+      "level": 2,
+      "blocks": [
+        {
+          "kind": "question",
+          "parentId": "M2-2018-Q14",
+          "rangeIds": [
+            "M2-2018-Q14-WHOLE"
+          ],
+          "stem": "设 $A$ 为3阶矩阵，$\\alpha_1,\\alpha_2,\\alpha_3$ 为线性无关的向量组。若 $A\\alpha_1=2\\alpha_1+\\alpha_2+\\alpha_3$，$A\\alpha_2=\\alpha_2+2\\alpha_3$，$A\\alpha_3=-\\alpha_2+\\alpha_3$，则 $A$ 的实特征值为 ______。",
+          "options": [],
+          "score": 4,
+          "sources": [
+            {
+              "sourceId": "src15",
+              "kind": "answer",
+              "relativePath": "资料/答案解析/数学二解析2018.pdf",
+              "physicalPage": 4,
+              "printedPage": null,
+              "sha256": "8ae8abbeed79616d36038f5b70f7c69a6a5005c09377327f6b842d9267a4d501",
+              "pageVerification": "历史定位，待本轮逐页核对"
+            },
+            {
+              "sourceId": "src2",
+              "kind": "paper",
+              "relativePath": "资料/真题原卷/2018年考研数学（二）真题.pdf",
+              "physicalPage": 2,
+              "printedPage": 2,
+              "sha256": "c4d973842c720bc8fcbaf49cc5971dab307bdeafa4a58b181537c59f7dcaa22e",
+              "pageVerification": "主控原页已核"
+            }
+          ],
+          "originalParts": []
+        },
+        {
+          "kind": "note",
+          "text": "考点：基下矩阵与实特征值。突破：先写每个Aαj的系数列，避免把系数按行排列。",
+          "styleRole": "旁注"
+        },
+        {
+          "kind": "paragraph",
+          "text": "令 $P=(\\alpha_1,\\alpha_2,\\alpha_3)$，因三列独立，P可逆。题给第一条作用式的系数列为 $(2,1,1)^{\\mathrm T}$，第二条为 $(0,1,2)^{\\mathrm T}$，第三条为 $(0,-1,1)^{\\mathrm T}$，所以："
+        },
+        {
+          "kind": "equation",
+          "latex": "AP=PC,\\qquad C=\\begin{pmatrix}2&0&0\\\\1&1&-1\\\\1&2&1\\end{pmatrix},\\qquad P^{-1}AP=C.",
+          "editable": true
+        },
+        {
+          "kind": "paragraph",
+          "text": "沿第一行展开特征行列式，只留下第一项："
+        },
+        {
+          "kind": "equation",
+          "latex": "|C-\\lambda E|=(2-\\lambda)\\begin{vmatrix}1-\\lambda&-1\\\\2&1-\\lambda\\end{vmatrix}=(2-\\lambda)[(1-\\lambda)^2+2].",
+          "editable": true
+        },
+        {
+          "kind": "paragraph",
+          "text": "当λ为实数时，后一个因子始终大于0，因此实根只有2；题目只求实特征值。"
+        },
+        {
+          "kind": "equation",
+          "latex": "\\boxed{\\lambda=2.}",
+          "editable": true
+        },
+        {
+          "kind": "paragraph",
+          "text": "回查：$A(\\alpha_1+\\alpha_3)=2\\alpha_1+\\alpha_2+\\alpha_3-\\alpha_2+\\alpha_3=2(\\alpha_1+\\alpha_3)$；三列独立保证 $\\alpha_1+\\alpha_3\\ne0$，确实给出特征向量。"
+        },
+        {
+          "kind": "note",
+          "text": "不能直接把C的三个对角元都当作特征值，因为C不是三角矩阵。若系数矩阵抄错，按第j列乘回P，核是否恢复题给第j条作用式。",
+          "styleRole": "旁注"
+        },
+        {
+          "kind": "note",
+          "text": "考场保留 $P$ 的列独立、$AP=PC$ 中的具体系数矩阵，以及 $|C-\\lambda E|=(2-\\lambda)[(1-\\lambda)^2+2]$；说明后一个因子对实数严格为正，故实特征值只有2。逐个系数的读法可压缩，不能把系数按行排。",
+          "styleRole": "旁注"
+        }
+      ]
+    }
+  ],
+  "authorMetadata": {
+    "sourceSnapshots": {
+      "M2-2018-Q14": {
+        "id": "M2-2018-Q14",
+        "legacyKey": "2018:14",
+        "year": 2018,
+        "exam": "全国硕士研究生招生考试",
+        "subject": "数学（二）",
+        "paperIdentity": "用户提供本地题卷，不冒称官方全文逐字认证",
+        "questionNumber": 14,
+        "kind": "fill",
+        "score": 4,
+        "scoreEvidence": {
+          "kind": "pdf-section-heading",
+          "sourceId": "src2",
+          "page": 2,
+          "range": [
+            9,
+            14
+          ],
+          "each": 4,
+          "sectionScore": 24,
+          "exactText": "填空题，9—14题，每题4分，共24分"
+        },
+        "fullStem": "题干原文 设 $A$ 为3阶矩阵，$\\alpha_1,\\alpha_2,\\alpha_3$ 为线性无关的向量组。若 $A\\alpha_1=2\\alpha_1+\\alpha_2+\\alpha_3$，$A\\alpha_2=\\alpha_2+2\\alpha_3$，$A\\alpha_3=-\\alpha_2+\\alpha_3$，则 $A$ 的实特征值为 ______。",
+        "fullStemStatus": "原转录逐字保留；待本轮完整原页核验后形成核准题面",
+        "originalTranscriptions": [
+          {
+            "id": "new-t18-14",
+            "stem": "题干原文 设 $A$ 为3阶矩阵，$\\alpha_1,\\alpha_2,\\alpha_3$ 为线性无关的向量组。若 $A\\alpha_1=2\\alpha_1+\\alpha_2+\\alpha_3$，$A\\alpha_2=\\alpha_2+2\\alpha_3$，$A\\alpha_3=-\\alpha_2+\\alpha_3$，则 $A$ 的实特征值为 ______。",
+            "knowledge": "6 · 考查知识点 线性无关与可逆；矩阵按列乘法；基变换；相似矩阵特征值；特征行列式。",
+            "sourceLinks": [
+              {
+                "id": "src2",
+                "page": 2
+              },
+              {
+                "id": "src15",
+                "page": 4
+              }
+            ]
+          }
+        ],
+        "sourceRecordAliases": [
+          "new-t18-14"
+        ],
+        "sources": [
+          {
+            "sourceId": "src15",
+            "kind": "answer",
+            "relativePath": "资料/答案解析/数学二解析2018.pdf",
+            "physicalPage": 4,
+            "printedPage": null,
+            "sha256": "8ae8abbeed79616d36038f5b70f7c69a6a5005c09377327f6b842d9267a4d501",
+            "pageVerification": "历史定位，待本轮逐页核对"
+          },
+          {
+            "sourceId": "src2",
+            "kind": "paper",
+            "relativePath": "资料/真题原卷/2018年考研数学（二）真题.pdf",
+            "physicalPage": 2,
+            "printedPage": 2,
+            "sha256": "c4d973842c720bc8fcbaf49cc5971dab307bdeafa4a58b181537c59f7dcaa22e",
+            "pageVerification": "主控原页已核"
+          }
+        ],
+        "ranges": [
+          "M2-2018-Q14-WHOLE"
+        ],
+        "graphics": {
+          "status": "主控已核无独立原题图",
+          "items": []
+        },
+        "historicalAnalysis": {
+          "key": "2018:14",
+          "completeTarget": "由线性无关向量组上A的三个作用关系，求A的实特征值。",
+          "syllabusDomains": [
+            "L5",
+            "L3"
+          ],
+          "requiredAbilities": [
+            "把给定基上的线性作用写成矩阵",
+            "求其中的实特征值"
+          ],
+          "dependencyChain": [
+            "基向量的像给出相似代表矩阵→求其实特征值"
+          ],
+          "conditionTraps": [
+            "α1、α2、α3线性无关",
+            "题目只求实特征值"
+          ],
+          "reviewNotes": "",
+          "stemReadInFull": true,
+          "originalPdfReopened": false,
+          "agentDomainProposal": [
+            "L5",
+            "L3"
+          ],
+          "rootFullTranscriptionRead": true,
+          "rootTaskAndScopeReviewed": true,
+          "analysisStatus": "完整原题任务分析；非教学或原题全解验收"
+        },
+        "materialDifferences": [],
+        "wholeClassification": {
+          "decision": null,
+          "singleMethodAlternative": "待固定粒度并独立求解后审查"
+        },
+        "reviewStatus": {
+          "source": "主控原卷核读完成；材料差异仍按范围保留",
+          "mathematics": "待完整重算",
+          "classification": "候选待裁定",
+          "teaching": "待审",
+          "release": "未发布"
+        },
+        "verifiedStem": "设 $A$ 为3阶矩阵，$\\alpha_1,\\alpha_2,\\alpha_3$ 为线性无关的向量组。若 $A\\alpha_1=2\\alpha_1+\\alpha_2+\\alpha_3$，$A\\alpha_2=\\alpha_2+2\\alpha_3$，$A\\alpha_3=-\\alpha_2+\\alpha_3$，则 $A$ 的实特征值为 ______。",
+        "verifiedStemStatus": "主控已实看原卷全部题面核对；历史转录完整保留，作者旁注已与原题分开",
+        "paperReview": {
+          "actor": "/root",
+          "date": "2026-11-01",
+          "physicalPages": [
+            2
+          ],
+          "printedPages": [
+            2
+          ],
+          "images": [
+            "work/agents/2023/source-audit-2016-2018/2018-paper-2.png"
+          ],
+          "sourceHash": "c4d973842c720bc8fcbaf49cc5971dab307bdeafa4a58b181537c59f7dcaa22e",
+          "scope": "完整原题、选项、原问和图示；非数学分类教学验收",
+          "notes": []
+        }
+      }
+    },
+    "exportPolicy": "只导出sections",
+    "stage": "隔离审稿，状态以验收总表为准",
+    "navigation": "后置"
+  }
+}

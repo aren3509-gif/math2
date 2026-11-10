@@ -1,0 +1,192 @@
+{
+  "workflow": "data/正文优选工作流.json",
+  "workflowSHA256": "15d1ee91a1ced0b2e520845c78544d7791411eaedf6daf6ee412a2092365ed5d",
+  "bodies": [
+    {
+      "path": "content/U23/学习正文.json",
+      "reviewedPath": "work/ext-double-main-review/U23.json",
+      "candidatePath": "work/ext-double-main-review/U23.json",
+      "sha256": "d640907bf7955f31f4b05d97b5575b76c864c8bedf613dbc68175c51a841f24a"
+    },
+    {
+      "path": "content/U24/学习正文.json",
+      "reviewedPath": "work/ext-double-main-review/U24.json",
+      "candidatePath": "work/ext-double-main-review/U24.json",
+      "sha256": "477910ef7380bbbc312c2450281d22f0aeccbdf381848e318cc8d702081cea6c"
+    },
+    {
+      "path": "content/U25/学习正文.json",
+      "reviewedPath": "work/ext-double-main-review/U25.json",
+      "candidatePath": "work/ext-double-main-review/U25.json",
+      "sha256": "ecf0eb35f3d80d71ddca66b2f3ddf607fe8c1aaf308ae6a85cc56ad0cf0f4b0a"
+    }
+  ],
+  "evidence": [
+    {
+      "path": "work/agents/main-supplement-review/ext-double-findings.json",
+      "sha256": "a25aec75ef965589f605b9a3b4be2ac139b61ccd45c331372c53da935ead6505"
+    },
+    {
+      "path": "work/agents/main-supplement-review/ext-double-closure.json",
+      "sha256": "3174b7b2ca0dbf3797338dbdba7d865508575065785c19f1cad415b4988066e8"
+    },
+    {
+      "path": "qa/学习主册-极值二重主控内容核验.json",
+      "sha256": "737dc003ef939ca140f77bd12f0e26dc590e72ec8b21e3d45bf94e563e9463e3"
+    },
+    {
+      "path": "work/agents/main-supplement-review/ext-double-independent.json",
+      "sha256": "56397cf0ac9dfc273d5ddc61a67fc3b5f2ea4e375a96411b47f97dabcf309386"
+    },
+    {
+      "path": "qa/学习主册-极值二重最小修订.json",
+      "sha256": "2622cc2586d39092bf39bcc4b4bd25ebeaefaaa93b273a9f0f48255048f4fcff"
+    },
+    {
+      "path": "work/ext-double-main-review/assets/换序的同域两种切片.png",
+      "sha256": "106791c9e89cb059a454e0fea0fb99142962bf57cca6d06098fbb7bbb88dbc90"
+    },
+    {
+      "path": "work/ext-double-main-review/assets/换序的同域两种切片.svg",
+      "sha256": "00eaea75e3014c3d2b3917395f3dc0aeeda3d91a4a5bcd3d0a345599192a749e"
+    },
+    {
+      "path": "work/ext-double-main-review/assets/平移圆心的极坐标.png",
+      "sha256": "789faee881fb3e8c57644d0b91cbaeec3682cfae6027d58af919ca3b4db4a4d6"
+    },
+    {
+      "path": "work/ext-double-main-review/assets/平移圆心的极坐标.svg",
+      "sha256": "2d3d158652a698fd8cd70ec51cad9cc943f04576760b79adeaa11fc8599917bd"
+    }
+  ],
+  "closure": "work/agents/main-supplement-review/ext-double-closure.json",
+  "protected": {
+    "delivery/v0.5-20261102-累计U04/考研数学二学习主册.docx": "0405eeecd5f4a10689807117cb7e09fe8665ad3ef0d0edeaf8c0561f91e6b262",
+    "delivery/v0.5-20261102-累计U04/考研数学二无提示练习与测评册.docx": "6dd427a863793d6bd2720491c82fe569d554e5b964ebc30b6d597ab5c3d52085",
+    "delivery/v0.5-20261102-累计U04/release.json": "2c5aa59172e98da504f138e3c5a972c99b1aa10248e3fdeba1ed37ae51f2fa18",
+    "资料/真题原卷/2020年考研数学（二）真题.pdf": "16418550646092f294bc9e2987f405f26061270ffda0d731ff992c036ae96a69",
+    "work/agents/2023/fullbook-audit/2020-paper-p4.png": "0ff29439658aca6159427f9149dc332e10a217d4c4049a82527f129d61aea28b",
+    "work/agents/2023/fullbook-audit/batch19-review.json": "c15481b2d2c9cf07596d39901c457754da27dc5b2d9b0b49a2bee0041073a157",
+    "资料/答案解析/数学二解析2020.pdf": "19bea13de6d530127921a3917f0dabdbd5e6f158d3ae6747426611de5b553f2c",
+    "work/agents/2023/fullbook-audit/2020-answer-p5.png": "2de0a6c8bf9bb0a596a722cc459e15d968f39a16505be1000c3983f2a5894ae1",
+    "work/agents/2023/fullbook-audit/2020-answer-p6.png": "f8a664d8d91587c2244b673b4f7bcaae95107916bcdce8507f9ebf1ebaf996f2",
+    "资料/真题原卷/2017年考研数学（二）真题.pdf": "a9628443881a31ebeafa9b2e6599adb1e2cfff72c8fe01adc9547ff53663f839",
+    "work/agents/2023/fullbook-audit/2017-paper-p2.png": "04f520cfef6cd2dde00e9752e23e5871f1235b3cbbcee5583abc7000062a18bd",
+    "work/agents/2023/fullbook-audit/batch21-review.json": "adeb77c262f10c042b4fb1fd132218dd1bd4db594adb239e4cefe831d9ad381a",
+    "资料/答案解析/数学二解析2017.pdf": "1d3139cd551956372dec524156132f099a54f23eb05812d07feec9679000bb16",
+    "work/agents/2023/fullbook-audit/2017-answer-p3.png": "f3077b9dc4821c409e8b418568e8c11b688e56b7f12142d8e9454b9406476eda",
+    "work/agents/2023/fullbook-audit/2020-paper-p3.png": "7a30a00f780d0320eff509f357888a0f790507dbf04d4f2b70fe87265b3cee0a",
+    "work/agents/2023/fullbook-audit/2020-answer-p4.png": "97e8a15b5c0ae8fd2a3ec8d0e7eed857e2b119d0d263d02241fa9dadc868000c",
+    "work/agents/2023/fullbook-audit/2017-paper-p3.png": "54b4803b1d57cd3e5cdea3bafccd18b13a813b90cfec2cff860c338e11d7bcee",
+    "work/agents/2023/fullbook-audit/batch22-review.json": "c39c2aaba82597a4df08aa4984cae3a1ecc0eb8baf1b02ce5c49e8a33e4232a3",
+    "work/agents/2023/fullbook-audit/2017-answer-p5.png": "474743a30d7836129c98b0eb262cd053071e1a7557206302f143d9c9c2ec90a3",
+    "执行方案.md": "408856b513eb033c5080ee66957e698e5a440e63f8ebe4bc569d24d995035690",
+    "data/方法与组合总表.json": "a5a22e4b513e4f06e0649fff2cd7611b7c49da64d8e1b55c7732aa8d4b0eb2c7",
+    "资料/逐题分析/question-input.json": "a50592eff2cea02426ce9b47b5e85d3a134b7833d5c30c2cf4ab05beca5406b2",
+    "work/agents/2023/fullbook-audit/astra-remaining-compilation.json": "e8e20830f920022cbbfc38cf60fd86ef23468019336c5f4ae852c0b389f7e378"
+  },
+  "questionDecisions": [
+    {
+      "parentId": "M2-2020-Q17",
+      "completeTask": "求全部局部极值",
+      "selectedRoute": "解全梯度零方程，二阶判别，最后求函数值",
+      "alternatives": [
+        "也可在驻点处作精确增量展开判正负；展开更长，保留标准二阶判别主线"
+      ],
+      "selectionReasons": [
+        "候选完整可追踪",
+        "判别条件明确",
+        "函数值单列核符号"
+      ],
+      "conditionsAndBranches": [
+        "定义域为整个平面，无边界",
+        "二阶偏导连续",
+        "判别式为0时不得据此判定"
+      ],
+      "checkAction": "原点沿y=0排极值，极小值分三项代算",
+      "originalRangeIds": [
+        "M2-2020-Q17-WHOLE"
+      ],
+      "rootMathApproval": "qa/学习主册-极值二重主控内容核验.json",
+      "independentTeachingApproval": "work/agents/main-supplement-review/ext-double-findings.json",
+      "closure": "work/agents/main-supplement-review/ext-double-closure.json",
+      "status": "审定"
+    },
+    {
+      "parentId": "M2-2017-Q13",
+      "completeTask": "计算累次积分",
+      "selectedRoute": "先描述同一区域，再换成先积y",
+      "alternatives": [
+        "保持先积x不能直接套用本册基本积分表；不强求复杂原函数"
+      ],
+      "selectionReasons": [
+        "区间长度x消分母",
+        "连续补值使换序合法"
+      ],
+      "conditionsAndBranches": [
+        "0≤y≤x≤1",
+        "tan x/x在0可去补1",
+        "cos x在[0,1]为正"
+      ],
+      "checkAction": "正被积函数应得正值，积分域前后相同",
+      "originalRangeIds": [
+        "M2-2017-Q13-WHOLE"
+      ],
+      "rootMathApproval": "qa/学习主册-极值二重主控内容核验.json",
+      "independentTeachingApproval": "work/agents/main-supplement-review/ext-double-findings.json",
+      "closure": "work/agents/main-supplement-review/ext-double-closure.json",
+      "status": "审定"
+    },
+    {
+      "parentId": "M2-2020-Q10",
+      "completeTask": "计算累次积分",
+      "selectedRoute": "保留x非负条件，换序产生x²因子，再用复合幂表",
+      "alternatives": [
+        "保持原次序对根式先积x，基础表不直接匹配"
+      ],
+      "selectionReasons": [
+        "换序后正好出现内层导数",
+        "不引入负x分支"
+      ],
+      "conditionsAndBranches": [
+        "0≤x≤1",
+        "0≤y≤x²",
+        "连续内核"
+      ],
+      "checkAction": "核两种区域描述等价，原函数求导验回",
+      "originalRangeIds": [
+        "M2-2020-Q10-WHOLE"
+      ],
+      "rootMathApproval": "qa/学习主册-极值二重主控内容核验.json",
+      "independentTeachingApproval": "work/agents/main-supplement-review/ext-double-findings.json",
+      "closure": "work/agents/main-supplement-review/ext-double-closure.json",
+      "status": "审定"
+    },
+    {
+      "parentId": "M2-2017-Q20",
+      "completeTask": "求圆域二重积分",
+      "selectedRoute": "平移到圆心后用极坐标展开积分",
+      "alternatives": [
+        "原点极坐标也可：0≤θ≤π，0≤r≤2sinθ，但高次三角积分较长"
+      ],
+      "selectionReasons": [
+        "半径上限恒1",
+        "角域整周",
+        "三项积分易核"
+      ],
+      "conditionsAndBranches": [
+        "圆心(0,1)、半径1",
+        "面积元r",
+        "除原点和接缝外不重不漏"
+      ],
+      "checkAction": "常数项为面积π，平方项π/4，交叉项0",
+      "originalRangeIds": [
+        "M2-2017-Q20-WHOLE"
+      ],
+      "rootMathApproval": "qa/学习主册-极值二重主控内容核验.json",
+      "independentTeachingApproval": "work/agents/main-supplement-review/ext-double-findings.json",
+      "closure": "work/agents/main-supplement-review/ext-double-closure.json",
+      "status": "审定"
+    }
+  ]
+}

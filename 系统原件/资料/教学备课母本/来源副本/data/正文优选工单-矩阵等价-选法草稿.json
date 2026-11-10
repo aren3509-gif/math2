@@ -1,0 +1,42 @@
+{
+  "stage": "路线优选待完整独审",
+  "decisions": [
+    {
+      "parentId": "M2-2016-Q14",
+      "originalRangeIds": [
+        "M2-2016-Q14-WHOLE"
+      ],
+      "completeTask": "求两矩阵等价时的a",
+      "selectedRoute": "先用行列变换保持秩，将含参矩阵化为统一形式，逐一查−1、2及其余支",
+      "alternatives": [
+        "行列式加子式或特征值也可，但行列变换直接对应等价且不添前置"
+      ],
+      "selectionReasons": [
+        "无除参数、仅两个特殊值分支，逐行看独立性"
+      ],
+      "conditionsAndBranches": [
+        "同尺寸矩阵等价当且仅当秩相等；不能只列行列式为零"
+      ],
+      "checkAction": "右矩阵秩2，左秩为1/2/3全支覆盖，只有a2"
+    },
+    {
+      "parentId": "M2-2018-Q23",
+      "originalRangeIds": [
+        "M2-2018-Q23-P01",
+        "M2-2018-Q23-P02"
+      ],
+      "completeTask": "求a并给一个可逆P使AP=B",
+      "selectedRoute": "原行关系经右乘保持，先锁a；按列求AP再利用齐次方向避免P重列",
+      "alternatives": [
+        "先判两秩或写全部含参P也可，后者超出只求一个的任务，前者仍需回证列变换充分性"
+      ],
+      "selectionReasons": [
+        "同一矩阵等式贯通两问；构造为何可逆可从第三行与2阶式看清"
+      ],
+      "conditionsAndBranches": [
+        "只列变换比一般等价更强；P须可逆；两个相同右端不能直接选相同列解"
+      ],
+      "checkAction": "a2；P行列式1，逐列乘回，完整答两真小问"
+    }
+  ]
+}

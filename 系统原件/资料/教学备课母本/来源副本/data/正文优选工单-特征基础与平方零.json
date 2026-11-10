@@ -1,0 +1,186 @@
+{
+  "workflow": "data/正文优选工作流.json",
+  "workflowSHA256": "15d1ee91a1ced0b2e520845c78544d7791411eaedf6daf6ee412a2092365ed5d",
+  "bodies": [
+    {
+      "path": "content/U57/学习正文.json",
+      "candidatePath": "work/eigen-rank-main/U57.json",
+      "reviewedPath": "work/eigen-rank-main/U57.json",
+      "sha256": "30d25d23c0c4e9da289f104fdfb4e7faafefa3f5c16cc53ca1dff262102bccaf"
+    },
+    {
+      "path": "content/U58/学习正文.json",
+      "candidatePath": "work/eigen-rank-main/U58.json",
+      "reviewedPath": "work/eigen-rank-main/U58.json",
+      "sha256": "e8bdbb53c3a2b0ad780728f20dceb6e8a008910b09dbab439f802545516d83d0"
+    },
+    {
+      "path": "content/U59/学习正文.json",
+      "candidatePath": "work/eigen-rank-main/U59.json",
+      "reviewedPath": "work/eigen-rank-main/U59.json",
+      "sha256": "2428839dca3ea9fc423b3984ba953fc6e2cfe757450c7eaf74da4d7e162d56f0"
+    }
+  ],
+  "evidence": [
+    {
+      "path": "qa/学习主册-特征基础与平方零主控核验.json",
+      "sha256": "826009cb9aa6fe6a50863da94c4fa763e930f69447ccee9328cbf6318379398e"
+    },
+    {
+      "path": "qa/学习主册-特征基础与平方零分类复核.json",
+      "sha256": "93c91b161c7004397efc98bd930821818e9f8c6fd40a61612a4424c5d03f7946"
+    },
+    {
+      "path": "qa/学习主册-特征基础与平方零独审汇总.json",
+      "sha256": "f164f9ff30a2d8307998a2a19fcd1972b9f48c85e7dfaff79d98f243b3dcfbc5"
+    },
+    {
+      "path": "qa/学习主册-特征基础与平方零独审闭环.json",
+      "sha256": "e197f3239daeba606dde42365c7c528227b2963f9062cf4d77c5eb83a8e66944"
+    },
+    {
+      "path": "work/agents/eigen-basic-review/review.json",
+      "sha256": "31716753d657a6dc12a70c84539cd95da53a1c42583b60eb3de129e2b23595b6"
+    },
+    {
+      "path": "work/agents/eigen-basic-review/closure.json",
+      "sha256": "ce141e767dbeb8946cc751653eb6da4bac007bf27c73946c3ce5e74988ba7ede"
+    },
+    {
+      "path": "work/agents/eigen-basic-review/independent.json",
+      "sha256": "0fe81cd3ce1bf17b09c52b3210bafd8cb5c38bbbf31642fec496cb813d9a43c3"
+    },
+    {
+      "path": "work/agents/eigen-basic-review/source-classification.json",
+      "sha256": "6fe5b5a33574ad166b01625afc1d3d95ecf7a48bd00c51b51de5a5e1c54017c5"
+    },
+    {
+      "path": "work/agents/remaining-math/adj-square-review.json",
+      "sha256": "d688309d92122b4d79bd9ce5a3afa796afd533674fe98a91c733a4e2a6d7d4f7"
+    },
+    {
+      "path": "work/agents/remaining-math/adj-square-closure.json",
+      "sha256": "2a31ab988dc5d2374b9d1c37c603513ee3ebcef8bc87ed558deff7b2061b6791"
+    },
+    {
+      "path": "work/agents/remaining-math/adj-square-independent.json",
+      "sha256": "740ad2b178f55d0d070ed684e748477f78b6546303824c6febe278746219711c"
+    }
+  ],
+  "closure": "qa/学习主册-特征基础与平方零独审闭环.json",
+  "protected": {
+    "delivery/v0.5-20261102-累计U04/考研数学二学习主册.docx": "0405eeecd5f4a10689807117cb7e09fe8665ad3ef0d0edeaf8c0561f91e6b262",
+    "delivery/v0.5-20261102-累计U04/考研数学二无提示练习与测评册.docx": "6dd427a863793d6bd2720491c82fe569d554e5b964ebc30b6d597ab5c3d52085",
+    "delivery/v0.5-20261102-累计U04/release.json": "2c5aa59172e98da504f138e3c5a972c99b1aa10248e3fdeba1ed37ae51f2fa18",
+    "资料/答案解析/数学二解析2017.pdf": "1d3139cd551956372dec524156132f099a54f23eb05812d07feec9679000bb16",
+    "资料/真题原卷/2017年考研数学（二）真题.pdf": "a9628443881a31ebeafa9b2e6599adb1e2cfff72c8fe01adc9547ff53663f839",
+    "work/agents/2023/source-audit-2016-2018/2017-paper-2.png": "8762f403aea49dd80e49fcdff51cd2832b2742698776ca4ad58b1e9904315fb8",
+    "work/agents/2023/source-audit-2016-2018/2017-paper-1.png": "176624d330287553b80fe879c73718cd7ffab578a4cd9b434d7bd3ae733fe766",
+    "资料/答案解析/数学二解析2018.pdf": "8ae8abbeed79616d36038f5b70f7c69a6a5005c09377327f6b842d9267a4d501",
+    "资料/真题原卷/2018年考研数学（二）真题.pdf": "c4d973842c720bc8fcbaf49cc5971dab307bdeafa4a58b181537c59f7dcaa22e",
+    "work/agents/2023/source-audit-2016-2018/2018-paper-2.png": "afd86dbf643e3b347356626abf7db9d493a4ca912e303637af314aaca3d96397",
+    "资料/真题原卷/2024年考研数学（二）真题.pdf": "b359bba35eab0ba30433a0da2b3dbb85aa2b05ccaed9ade4a3b08b1933df2279",
+    "资料/答案解析/数学二解析2024.pdf": "97d7afcdb0a05562d5cba7612fa21e84b6c48fa1dab942c9dc06d5a81f7bd067",
+    "work/source-pages/2024-paper-p03.png": "99dcf0a2235e89157e438eea4d574bc4af3d5e6a634140a5abb1cb712ab58697",
+    "data/原题与小问总表.json": "cae2b2e01e9c5db8a18bcf2c160e4dab80563651e69e7f64b179fcd68dc246ce",
+    "work/eigen-rank-main/questions.json": "46e498bbf42df675f86902bed8c67d3705d130236f1f2638cc815ff64934cff2",
+    "work/eigen-rank-main/questions-only.json": "a887ecb73fe89ca306e900cb8548408cf364d6a910e626c67929afe9fe1de21e",
+    "content/U50/学习正文.json": "afb0e1c45e7f69e688bd68acf8f6e8d16625d37fe783892dd6850f4861c98a91",
+    "content/U51/学习正文.json": "306dfceba0bec1aa6036cee6c04f89ed8e370755b4472df3b023cd8615def633",
+    "content/U52/学习正文.json": "b166852687f074e7c764fd57f2a572ef847261ba7eca4ef6fcd6249f79da62a9",
+    "content/U53/学习正文.json": "6a00bfe75b58f95ee474b5d2eacc7f987f49f3ac3c10debcb63cf253f9d26f6f",
+    "执行方案.md": "408856b513eb033c5080ee66957e698e5a440e63f8ebe4bc569d24d995035690",
+    "data/方法与组合总表.json": "ae2c2bb9b1ece7f750608af3bc72ebf795501cb6bfb5f1f401171a865f923171",
+    "资料/逐题分析/question-input.json": "a50592eff2cea02426ce9b47b5e85d3a134b7833d5c30c2cf4ab05beca5406b2"
+  },
+  "questionDecisions": [
+    {
+      "parentId": "M2-2017-Q14",
+      "originalRangeIds": [
+        "M2-2017-Q14-WHOLE"
+      ],
+      "completeTask": "由给定特征向量求参数a",
+      "selectedRoute": "先乘Av，按同一λ逐分量比较",
+      "alternatives": [
+        "求完整特征多项式可行但多余；逐分量除法有零分量风险"
+      ],
+      "selectionReasons": [
+        "利用已知非零向量，第一分量立即定λ，最少运算"
+      ],
+      "conditionsAndBranches": [
+        "特征向量非零；同一λ满足全部分量；不将零分量作除数"
+      ],
+      "checkAction": "a−1时Av=(1,1,2)，所有分量同时符合",
+      "rootMathApproval": "qa/学习主册-特征基础与平方零主控核验.json",
+      "independentTeachingApproval": "work/agents/eigen-basic-review/review.json",
+      "closure": "qa/学习主册-特征基础与平方零独审闭环.json",
+      "status": "审定"
+    },
+    {
+      "parentId": "M2-2017-Q07",
+      "originalRangeIds": [
+        "M2-2017-Q07-WHOLE"
+      ],
+      "completeTask": "求A作用于三个给定列向量之和",
+      "selectedRoute": "先左乘P得AP=PΛ，按列对应，再线性相加",
+      "alternatives": [
+        "显式求P逆或A均无必要且P的数值也未给"
+      ],
+      "selectionReasons": [
+        "列顺序直接对应λ，不依赖新坐标或猜向量"
+      ],
+      "conditionsAndBranches": [
+        "P可逆，列独立；先乘A再线性相加"
+      ],
+      "checkAction": "列作用0/1/2对应位置固定，逐项排四选项",
+      "rootMathApproval": "qa/学习主册-特征基础与平方零主控核验.json",
+      "independentTeachingApproval": "work/agents/eigen-basic-review/review.json",
+      "closure": "qa/学习主册-特征基础与平方零独审闭环.json",
+      "status": "审定"
+    },
+    {
+      "parentId": "M2-2018-Q14",
+      "originalRangeIds": [
+        "M2-2018-Q14-WHOLE"
+      ],
+      "completeTask": "求完整实特征值",
+      "selectedRoute": "把三个作用系数按列排C，证明相似保特征值，再按第一行展开",
+      "alternatives": [
+        "直接设v为基向量组合并比较系数亦可；两路线同一系数关系"
+      ],
+      "selectionReasons": [
+        "无需恢复A原坐标，实根问题不引无关复数前置"
+      ],
+      "conditionsAndBranches": [
+        "三基向量独立使P可逆；对实λ二次因子始终正"
+      ],
+      "checkAction": "λ2回验非零向量α1+α3；不能把C对角元都当特征值",
+      "rootMathApproval": "qa/学习主册-特征基础与平方零主控核验.json",
+      "independentTeachingApproval": "work/agents/eigen-basic-review/review.json",
+      "closure": "qa/学习主册-特征基础与平方零独审闭环.json",
+      "status": "审定"
+    },
+    {
+      "parentId": "M2-2024-Q09",
+      "originalRangeIds": [
+        "M2-2024-Q09-WHOLE"
+      ],
+      "completeTask": "找全部可能秩并选项",
+      "selectedRoute": "先排可逆与零矩阵，由伴随恒等得A²0，以列空间包含核限秩，再给可达演示",
+      "alternatives": [
+        "按伴随秩三支逐一讨论也可但分支更多"
+      ],
+      "selectionReasons": [
+        "必要范围和实际取到分开验证；先用不等条件缩短讨论"
+      ],
+      "conditionsAndBranches": [
+        "四阶伴随；A≠A*同时排可逆与零；A²0不能推出A0"
+      ],
+      "checkAction": "块J演示秩1/2都可达且满足全部原条件",
+      "rootMathApproval": "qa/学习主册-特征基础与平方零主控核验.json",
+      "independentTeachingApproval": "work/agents/remaining-math/adj-square-review.json",
+      "closure": "qa/学习主册-特征基础与平方零独审闭环.json",
+      "status": "审定"
+    }
+  ]
+}

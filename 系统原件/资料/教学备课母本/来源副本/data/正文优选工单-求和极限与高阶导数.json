@@ -1,0 +1,293 @@
+{
+  "workflow": "data/正文优选工作流.json",
+  "workflowSHA256": "3a3dc440b8d44d4905c20bb18678ac32a2d7a25ab6ed77fbb2f7fb2b85f76deb",
+  "bodies": [
+    {
+      "unitId": "U79",
+      "path": "content/U79/学习正文.json",
+      "candidatePath": "work/agents/sums-author-20261103/U79.json",
+      "reviewedPath": "work/agents/sums-author-20261103/U79.json",
+      "sha256": "756a7fe992689ccf46601fab99130e63323fe8838656dd09a25b4487bb410976"
+    },
+    {
+      "unitId": "U80",
+      "path": "content/U80/学习正文.json",
+      "candidatePath": "work/agents/sums-author-20261103/U80.json",
+      "reviewedPath": "work/agents/sums-author-20261103/U80.json",
+      "sha256": "321d5a2733a258cbb1bfc461555e59309603bc3da9a3ae48e2d17cb4dcafc3ad"
+    },
+    {
+      "unitId": "U81",
+      "path": "content/U81/学习正文.json",
+      "candidatePath": "work/agents/highderiv-author-20261103/U81.json",
+      "reviewedPath": "work/agents/highderiv-author-20261103/U81.json",
+      "sha256": "83eb1beaf53459be5b08f44701ce24e7539e1300dd2c7bdcb1d308fffc54231b"
+    }
+  ],
+  "evidence": [
+    {
+      "path": "qa/求和极限与高阶导数-完整核源.json",
+      "sha256": "12ed8a540831975cb5f24d80cd6e34cfd87d49d6a9b5d1bbf3dbe41f9aa93758"
+    },
+    {
+      "path": "work/sums-highderivatives-20261103/root-independent-before-reference.json",
+      "sha256": "6173da0e2ebc3bd3d3c8849da2fc6e59e799ab7214c16f426117734b460541a5"
+    },
+    {
+      "path": "work/agents/sums-highderiv-independent-20261103/independent-before-comparison.json",
+      "sha256": "868710d76fd3d280ce39dd0c6107b3f485fd0d395b3e618d8a9d688bd6374b44"
+    },
+    {
+      "path": "work/agents/sums-highderiv-independent-20261103/teaching-review.json",
+      "sha256": "d68320fbbe290539086750714ee08a6ac64732ebadfec8306be8e3af97d6a6d4"
+    },
+    {
+      "path": "work/agents/sums-highderiv-closure-sol/final-closure.json",
+      "sha256": "fdaf1bea73c635e174740627e602ec98efb2c5422f38b601e2b4d3bcfa87db71"
+    },
+    {
+      "path": "qa/求和极限与高阶导数-分类主控终裁.json",
+      "sha256": "d83c0382dbacd95c0cad75104037a1eb7cf7f76171c61b13e904eb7d99c13bb2"
+    },
+    {
+      "path": "work/agents/sums-author-20261103/route-decisions.json",
+      "sha256": "f4ec977ec5d2ffbe5ddfa3f75414105fc25c610d7503ac488b419d589ad947e4"
+    },
+    {
+      "path": "work/agents/highderiv-author-20261103/route-decisions.json",
+      "sha256": "0f970aa4be15d5ebf5e79da4df5d0dd597919f6def7ec6841ef4a5f95ceccd46"
+    },
+    {
+      "path": "qa/学习主册-求和极限与高阶导数主控验收.json",
+      "sha256": "c91c7f5e0a2fc401808fb507a359116b0b2632fc8abc506a253b14edecf568cf"
+    }
+  ],
+  "closure": "qa/学习主册-求和极限与高阶导数独审闭环.json",
+  "questionDecisions": [
+    {
+      "parentId": "M2-2016-Q10",
+      "originalRangeIds": [
+        "M2-2016-Q10-WHOLE"
+      ],
+      "completeTask": "极限 $\\displaystyle\\lim_{n\\to\\infty}\\frac1{n^2}\\left(\\sin\\frac1n+2\\sin\\frac2n+\\cdots+n\\sin\\frac nn\\right)=$________。",
+      "selectedRoute": [
+        "M-RIEM",
+        "M-IPART"
+      ],
+      "alternatives": "有效可复用三角消项单法排除必要组合。主线积分可明确宽度、取点与分部，避免半格角和两轮加权移项负担。",
+      "selectionReasons": "有效可复用三角消项单法排除必要组合。主线积分可明确宽度、取点与分部，避免半格角和两轮加权移项负担。",
+      "conditionsAndBranches": "RIEM_BASE实际教宽度、取点、连续性；已学U11分部，并逐题写u,dv和边界。；['h=1/n，d=2sin(h/2)>0。d sin(kh)=cos((k−1/2)h)−cos((k+1/2)h)。', '乘k后从1加到n，移项得dΣk sin(kh)=Σcos((k−1/2)h)−n cos((n+1/2)h)。', '同一乘差规则给d cos((k−1/2)h)=sin(kh)−sin((k−1)h)，故dΣcos=sin1。', 'S_n=sin1/(n²d²)−cos(1+h/2)/(nd)。nd=sin(h/2)/(h/2)→1，结果sin1−cos1。']",
+      "checkAction": "RIEM_SIN末段验导/端点/低阶检查及具体补救",
+      "rootMathApproval": "qa/学习主册-求和极限与高阶导数主控验收.json",
+      "independentTeachingApproval": "work/agents/sums-highderiv-closure-sol/final-closure.json",
+      "status": "审定",
+      "classification": "单题型"
+    },
+    {
+      "parentId": "M2-2017-Q17",
+      "originalRangeIds": [
+        "M2-2017-Q17-WHOLE"
+      ],
+      "completeTask": "求 \\(\\lim\\limits_{n\\to\\infty}\\sum\\limits_{k=1}^n\\frac{k}{n^2}\\ln\\left(1+\\frac kn\\right)\\)。",
+      "selectedRoute": [
+        "M-RIEM",
+        "M-IPART"
+      ],
+      "alternatives": "已检查带常数v=(x²−1)/2，同属分部；给原函数验导仍需独立ANTI-CHECK，非基础表匹配。未找到本地合理范围内一法完整替代，非声称所有可能解法不存在。",
+      "selectionReasons": "已检查带常数v=(x²−1)/2，同属分部；给原函数验导仍需独立ANTI-CHECK，非基础表匹配。未找到本地合理范围内一法完整替代，非声称所有可能解法不存在。",
+      "conditionsAndBranches": "RIEM_BASE实际教宽度、取点、连续性；已学U11分部，并逐题写u,dv和边界。；['T_n=(1/n)Σ(k/n)ln(1+k/n)，核xln(1+x)在[0,1]连续，RIEM交付I=∫0^1xln(1+x)。', 'IPART以u=ln(1+x),dv=x dx给I=ln2/2−J/2；J=∫0^1[x−1+1/(1+x)]=ln2−1/2，所以I=1/4。']",
+      "checkAction": "RIEM_LOG1P末段验导/端点/低阶检查及具体补救",
+      "rootMathApproval": "qa/学习主册-求和极限与高阶导数主控验收.json",
+      "independentTeachingApproval": "work/agents/sums-highderiv-closure-sol/final-closure.json",
+      "status": "审定",
+      "classification": "组合题型"
+    },
+    {
+      "parentId": "M2-2025-Q13",
+      "originalRangeIds": [
+        "M2-2025-Q13-WHOLE"
+      ],
+      "completeTask": "$\\displaystyle\\lim_{n\\to\\infty}\\frac1{n^2}\\left[\\ln\\frac1n+2\\ln\\frac2n+\\cdots+(n-1)\\ln\\frac{n-1}n\\right]=$________。",
+      "selectedRoute": [
+        "M-RIEM",
+        "M-IPART"
+      ],
+      "alternatives": "Stolz完整见证一法成立，不因未教就假称必要组合。学生主线已教连续延拓、积分和、分部，前置少且可迁移，保留主线。",
+      "selectionReasons": "Stolz完整见证一法成立，不因未教就假称必要组合。学生主线已教连续延拓、积分和、分部，前置少且可迁移，保留主线。",
+      "conditionsAndBranches": "U79积分和；U11 PART_IMPROPER_WORKED已有ln y/y短补，本稿原位重述，先延拓再截断积分。；['A_n=Σ(k=1..n−1)kln k−n(n−1)ln n/2，原量=A_n/n²。', 'A_(n+1)−A_n=−n(n+1)ln(1+1/n)/2，Δ(n²)=2n+1>0。', 'n ln(1+1/n)→1，差商=−[(n+1)/(2(2n+1))]·nln(1+1/n)→−1/4。', 'n²严格递增无界，上述差分夹逼累加证明适用，原量→−1/4。']",
+      "checkAction": "RIEM_XLOGX末段验导/端点/低阶检查及具体补救",
+      "rootMathApproval": "qa/学习主册-求和极限与高阶导数主控验收.json",
+      "independentTeachingApproval": "work/agents/sums-highderiv-closure-sol/final-closure.json",
+      "status": "审定",
+      "classification": "单题型"
+    },
+    {
+      "parentId": "M2-2016-Q12",
+      "originalRangeIds": [
+        "M2-2016-Q12-WHOLE"
+      ],
+      "completeTask": "已知函数 $f(x)$ 在 $(-\\infty,+\\infty)$ 上连续，且 $f(x)=(x+1)^2+2\\displaystyle\\int_0^x f(t)\\,dt$，则当 $n\\ge2$ 时，$f^{(n)}(0)=$________。",
+      "selectedRoute": [
+        "M-DHIGH"
+      ],
+      "alternatives": "FTC是已批基础动作；导数递推单法已完整覆盖，解全函数微分方程再求导负担更高。",
+      "selectionReasons": "FTC是已批基础动作；导数递推单法已完整覆盖，解全函数微分方程再求导负担更高。",
+      "conditionsAndBranches": "HD_NOTATION教阶数阶乘和链积规则，HD_PRODUCT解释次数分配，HD_INTEGRAL先教FTC并建立任意阶存在性。；['f连续→B-I基本FTC：f′=2(x+1)+2f；若f∈C^m则右边∈C^m，逐阶得f∈C∞。', 'f(0)=1，f′(0)=4，f″(0)=10；n≥3，f^(n)=2f^(n−1)，故n≥2时f^(n)(0)=10·2^(n−2)。']",
+      "checkAction": "HD_INTEGRAL末段验导/端点/低阶检查及具体补救",
+      "rootMathApproval": "qa/学习主册-求和极限与高阶导数主控验收.json",
+      "independentTeachingApproval": "work/agents/sums-highderiv-closure-sol/final-closure.json",
+      "status": "审定",
+      "classification": "单题型"
+    },
+    {
+      "parentId": "M2-2020-Q04",
+      "originalRangeIds": [
+        "M2-2020-Q04-WHOLE"
+      ],
+      "completeTask": "已知函数 $f(x)=x^2\\ln(1-x)$，当 $n\\ge3$ 时，$f^{(n)}(0)=$（ ）。",
+      "selectedRoute": [
+        "M-DHIGH"
+      ],
+      "alternatives": "直接次数分配不依赖收敛幂级数；Taylor可交叉核对但不是更轻的首学主线。",
+      "selectionReasons": "直接次数分配不依赖收敛幂级数；Taylor可交叉核对但不是更轻的首学主线。",
+      "conditionsAndBranches": "HD_NOTATION教阶数阶乘和链积规则，HD_PRODUCT解释次数分配，HD_INTEGRAL先教FTC并建立任意阶存在性。；['ln(1−x)在x<1光滑，m≥1时h^(m)=−(m−1)!/(1−x)^m，初始m1及归纳成立。', 'Leibniz三项x²h^n+2nxh^(n−1)+n(n−1)h^(n−2)，先求导后代0，只余−n(n−1)(n−3)!=−n!/(n−2)，n≥3，选A。']",
+      "checkAction": "HD_LOG末段验导/端点/低阶检查及具体补救",
+      "rootMathApproval": "qa/学习主册-求和极限与高阶导数主控验收.json",
+      "independentTeachingApproval": "work/agents/sums-highderiv-closure-sol/final-closure.json",
+      "status": "审定",
+      "classification": "单题型"
+    },
+    {
+      "parentId": "M2-2024-Q14",
+      "originalRangeIds": [
+        "M2-2024-Q14-WHOLE"
+      ],
+      "completeTask": "已知函数 $f(x)=x^2(e^x+1)$，则 $f^{(5)}(1)=$________。",
+      "selectedRoute": [
+        "M-DHIGH"
+      ],
+      "alternatives": "主线次数分配先由二阶解释组合数；逐次P递推作为独立回查，避开过长机械五阶展开。",
+      "selectionReasons": "主线次数分配先由二阶解释组合数；逐次P递推作为独立回查，避开过长机械五阶展开。",
+      "conditionsAndBranches": "HD_NOTATION教阶数阶乘和链积规则，HD_PRODUCT解释次数分配，HD_INTEGRAL先教FTC并建立任意阶存在性。；['按原卷拆x²e^x+x²，后项五阶0。Leibniz仅保x²的0、1、2阶，(x²e^x)^(n)=e^x[x²+2nx+n(n−1)]。', 'n5x1给e(1+10+20)=31e；P_(j+1)=P_j+P_j′逐阶核得P5=x²+10x+20。']",
+      "checkAction": "HD_EXP末段验导/端点/低阶检查及具体补救",
+      "rootMathApproval": "qa/学习主册-求和极限与高阶导数主控验收.json",
+      "independentTeachingApproval": "work/agents/sums-highderiv-closure-sol/final-closure.json",
+      "status": "审定",
+      "classification": "单题型"
+    }
+  ],
+  "protected": {
+    "执行方案.md": "92f3ca33b58807781984827b465b1ff99199eec5aa37e6649608bd2bdd963fa5",
+    "qa/已有范围-本轮闭环.json": "4f4e0597f476fc55a34a586aa143391ccc858a4258c42d4c956ef86fc02028c3",
+    "content/U03/学习正文.json": "dc8e446d1d6f8121f896af639f618f3b84b19ac11118ba9401f270f4729a8b78",
+    "content/U05/学习正文.json": "cde0e62548d31c4e680144d7629d5e6e6da4c7d3dbf22cc3eaa908d1cdfd726c",
+    "content/U06/学习正文.json": "060cfb0fc0fcfa3f220072062ba76576869dcb8a349fadeda8ae20135e3cc974",
+    "content/U07/学习正文.json": "614ccfa351ed6c0bacee8eb3911c7b93aec40efe343c97418b1622a5217443cc",
+    "content/U08/学习正文.json": "e94954e3bc345eba5a936d98178f2f8e76fcbf0fb34bf987e64295a0d0d1adae",
+    "content/U12/学习正文.json": "26565b8dcd6cbbcc260cd64cfc28ffdd56cdfb940fed419dca9832c1b1090d6f",
+    "content/U13/学习正文.json": "756ec748125095d86a1c98fdb907768480525bc512390d4e650966acc86335d1",
+    "content/U09/学习正文.json": "b1593910f60a854f78fa69775e483b51eb0e9ba13a77c76b7129c12e3a105447",
+    "content/U10/学习正文.json": "d78ad7552d2fe05437985de73c39760fa5b9e6adf9bd096c3def3a54b460b6cb",
+    "content/U11/学习正文.json": "64524cf4bb496696609390d3c952a57ccf345fa5fd772ad818598f80bb73d737",
+    "content/U14/学习正文.json": "b7564134a6d3ccdd0a834fb0af97864c1c8d77fcd252026da17848f16b8d2b15",
+    "content/U15/学习正文.json": "ff47ba739456c86fda09fe9dd56bd94fbe2fb44b12266999d1afdfd1b5336079",
+    "content/U16/学习正文.json": "a59bae6f1284c8558a527f848dc0219c1ab9a366bca0eb090dad2aacbbcaef12",
+    "content/U17/学习正文.json": "0abdc29673d56459ea01f9cde715e0e24fec16a044e61d30b586fbb6e402af8a",
+    "content/U18/学习正文.json": "81086cd2d0efa713dbacaafc818ee2f8199f4a9fe45890c2a443db542489e95f",
+    "content/U19/学习正文.json": "e6b5ae843e70ea08568b3611012fdcd3f0b4a08e79fe102904d1480a679f0080",
+    "content/U20/学习正文.json": "90c440666e73c9891acd12d4ded2165d34f476eae6ebb23caffe50d3b81d3970",
+    "content/U21/学习正文.json": "92c3793cc9ca0e612eb6c80cb4ceb67bcca3182d4f80e1879814e6a7383e9c46",
+    "content/U22/学习正文.json": "eabed28ab8b14fde2ab7c2ba713baff571cd70169f671451b31d3dd7ca0229a3",
+    "content/U23/学习正文.json": "6111b8c9c5bbc5446e70711ee4656271a94f35130abde00ca8fe0ed1bbd0ffaa",
+    "content/U24/学习正文.json": "f4ac439cde1a5170356325192279e500b69cc21e31f74328f145b55cc17ab14a",
+    "content/U25/学习正文.json": "f921d3ddff85c05b3fcc6dbfc2dc6caca567a98bb58fd78ba53271fcdb73d41f",
+    "content/U26/学习正文.json": "200d39d60eb1495edfe4c6af2107bf4ecaa17a026920d15c8bceb78f9f42821f",
+    "content/U27/学习正文.json": "04a9d4e54b716ed5348c82ad97303a8efeb8b83d1fa2dc3808aaff1a115b07a9",
+    "content/U28/学习正文.json": "7297139fa821f652005ff2388794be91b832fe3f9d673161366cf2353ac51119",
+    "content/U29/学习正文.json": "399b6094f8b14a2063ea26759238f3e67dbd61721de27f7e2939a1744b3fd074",
+    "content/U30/学习正文.json": "98205e742d7a36507e65e7afdc607e15af7fe8d704b040a398655665f17e8c4b",
+    "content/U31/学习正文.json": "6b79278a8384b6adc9eb4bbf12a8bf98684eb84c3b221d8f95ad49406f2223d3",
+    "content/U32/学习正文.json": "10d6e5ee89cef395ee0885c6e9ee4583d3601731a697ca87fb4b948d2eb5e957",
+    "content/U33/学习正文.json": "d2500ff349d831c0bd1c719cd6fee8420a1cd7c0b31ee6ece2aeba0d84eec5a3",
+    "content/U34/学习正文.json": "a294a6741fa6dd7d672514a979bce3c2450bef5734132fe129d3f5825b20b43e",
+    "content/U35/学习正文.json": "c38d7a2b489ce47b8212de0651c0fdaad3f33e9b403147f0f227da8156c7449c",
+    "content/U36/学习正文.json": "63e6ab78a515ff3f492ed5868fcda7d0638eec830b96915bf5d5401162b08e08",
+    "content/U37/学习正文.json": "f41fd7238238276c28c02d560c1fffe708ad6a724e5b195011c05e67dfc17b51",
+    "content/U38/学习正文.json": "328feba34e9a1449b325a7f555671c11e9de48e89794f510a862896d6868b5a2",
+    "content/U39/学习正文.json": "c1a0740354affafdf897f361a22b6aea318d0a22e74727c3e482cf6a1a3005cb",
+    "content/U40/学习正文.json": "99f391d7bdd8b7e56eef0bf4873d6dbd231d45c4842604dd8ab30ab0e524221d",
+    "content/U41/学习正文.json": "64f9c50673bacd54d9d1a961baa7c909274540012920cdb4aa550dbb421fc59d",
+    "content/U42/学习正文.json": "a37462904512964403b8a11e68bd76fb48f03f0062c51c080fdb87c3553fcaec",
+    "content/U43/学习正文.json": "3074f808ba0efb0799393e874e0bcf5e6726cd7e47abccc6265f6f90d7b7e341",
+    "content/U44/学习正文.json": "719fe5cd0c3323cb818022d8144f9be6c950e0df8608d45e2c36c1b1d31811e2",
+    "content/U45/学习正文.json": "091b76adb90ba6dc61d8f4e63b5a3eb39bb244ea14d6e4489bd5eadfab7f8f3c",
+    "content/U46/学习正文.json": "e3a8ae499ed7a88f08d35cd6ededa1307a880780ec755548b158966643a73e7d",
+    "content/U47/学习正文.json": "4c9d15b4b37c91d80293e0baf3716f4535535f38ea5b66784f2191804f805de8",
+    "content/U48/学习正文.json": "cd1043a0c1d58e2ce4d0f6a66a7ada72d6e020f053c461f40ba9f3877ecf3bc7",
+    "content/U49/学习正文.json": "f101468eb2fbebd6b6a591203764fc8eff29e88bcf4db8bf02d90505c0bf8d49",
+    "content/U50/学习正文.json": "afb0e1c45e7f69e688bd68acf8f6e8d16625d37fe783892dd6850f4861c98a91",
+    "content/U51/学习正文.json": "bfbef9b01257fcce1a62a02ec4f40a6af686621d507bfe097873e1f7dd226e3e",
+    "content/U52/学习正文.json": "0b0bf106b824916cb584dc3b9e25bd37e82bec105ed5796e0bb25781764e5207",
+    "content/U53/学习正文.json": "c776864b6d8739dfe972406b964cb119236ae8f3ef67ed2a15d135b2fc29030a",
+    "content/U54/学习正文.json": "3f72925eb03a3ed28c1b928c0af0f2c2bcb1c3f616020985e8941a53ce1d6679",
+    "content/U55/学习正文.json": "2a588f0d40a65d20ae6208e6adeab99963852d68760416e237ad9f703fc3f255",
+    "content/U56/学习正文.json": "5fb217964c7ab688bee0007714ae63c7623667133e97bb48f709f6da670d4d83",
+    "content/U57/学习正文.json": "d2a1c23abccf052dec4c433faa33f2cd6b74c98da107656a6d5107ed14f76c7f",
+    "content/U58/学习正文.json": "c27333f589379926ce6e72d50684f7e1fa8b28e0952687e989e7fa0b1f96fefa",
+    "content/U59/学习正文.json": "34ed90888f0dd10d893db7dd67b6dfa27020aaa895f1142f07ab3240a049c6ce",
+    "content/U60/学习正文.json": "269a8002b6e56d3a82abf5fe5b2b8be938d53747d129961c3e1f1506e57f571d",
+    "content/U61/学习正文.json": "0c0da4e1c2eb2d84b2c2dec4d7ec98aac410561c37e318788a27f0003a059305",
+    "content/U62/学习正文.json": "34604d9e396fe86f13fcdce72a4f12c30bfe3b980cbc5090919b751110826c7b",
+    "content/U63/学习正文.json": "166390a84bf3ddc06a40abe2608b6318ee818b1c8ccc96d871511c48f124e4c3",
+    "content/U64/学习正文.json": "85cf5227cf9a593f0bb8e5a353352d5e0e89e4dcdf84ac1febcf4fc7a826628a",
+    "content/U65/学习正文.json": "d2fa24f855a8bad0f8c8adf868817dee36dcc9ffc5c5cd70d5e04cc6b47620e6",
+    "content/U66/学习正文.json": "f7a4b83ba99b3a9e7e38299546618d6c09e0c8074e3fd66776db55fa5f8511f0",
+    "content/U67/学习正文.json": "17b914ccf1548b6294d78233b4800beef92aa35a7c71919a0e9e6d0e99a697e7",
+    "content/U68/学习正文.json": "07056c48b931e1a682a02fbb0577f87b1b10804f1da2e1ec41745ba847e84c89",
+    "content/U69/学习正文.json": "9e5099d513a7b66d31e6989b967b69265fbbee15f3a70bf5cb7c589f8c9ce566",
+    "content/U70/学习正文.json": "78e2b4f3bc910d185dbc20801ca5375c0f65d03a4fabafb1f0f1e898e524946d",
+    "content/U71/学习正文.json": "0d561b7202dd3cd3357b976655228d934440f2d4d966ca98e4a9873cea377b54",
+    "content/U72/学习正文.json": "430dc9942d14c3be67e0163ab15ee6f89ffda3125b91a3436e6dbf6481844f4a",
+    "content/U73/学习正文.json": "15c67022a4344dff86933201eb38f9ef5d1804d437d265beabcf230970c0fdfe",
+    "content/U74/学习正文.json": "a8f3a7daf719a1f709533c37237d5b4cca403a003e4db4a27d88be2ae3bec5ca",
+    "content/U75/学习正文.json": "bb31430908bb7916eb105de18c702ed8be5c0ac3aab6515b6595e3a29e2216e0",
+    "content/U76/学习正文.json": "4044974347e8da7af480841f8483c5eca84329f518ed8715a825b794ed48d52c",
+    "content/U77/学习正文.json": "82d01746e32b5f184db8b4556b7225e381e1e89796bdfc38310549ec723320b0",
+    "content/U78/学习正文.json": "b3c51380f2d8d883b504195ee7739f8874fa971cecea95253e6ac6945088798b",
+    "content/U01/阅读修订正文.json": "34de591b8603c23273923f1be42d133b0800ea5cc4644994e642b34209c825e1",
+    "content/U04/正文源.json": "b66a7bde5caac64b586de234e73f4adcc38c69560b4865fd26614ffba0f523f3",
+    "content/U02/正文源.json": "f4b770fd35a9da04a6209ddec98123a165628909f4ab5ee744e4bfddb7e5718b",
+    "content/公共/每日学习安排.json": "5deb034fd3a596ae1df490d32d4878a3e3b6a9d311da18291fc82a848f2bffde",
+    "delivery/v0.11-20261103-已有范围验收补齐/考研数学二学习主册.docx": "a8ce58c4f82231381aaf4890c98a5232e551864216b6a16851188421cd32e788",
+    "delivery/v0.11-20261103-已有范围验收补齐/考研数学二无提示练习与测评册.docx": "20343d47548fae09ca2edab070c80645bc882cdbf7ec7b6b2d18dc79eb965e6d"
+  },
+  "acceptance": {
+    "path": "qa/学习主册-求和极限与高阶导数共同验收.json",
+    "sha256": "29d4508e819b58013d569835d7ef36a7cf07ce87f0eb6aebb123bd00de589cda"
+  },
+  "metadataUpdateScope": [
+    "本批六题总账、三单元前置与目录映射",
+    "数学及教学验收状态",
+    "未发布用途分配；不改接触史或真实测试"
+  ],
+  "formalReleaseUnchanged": {
+    "version": "v0.11-20261103-已有范围验收补齐",
+    "directory": "delivery/v0.11-20261103-已有范围验收补齐",
+    "manifest": "delivery/v0.11-20261103-已有范围验收补齐/release.json",
+    "manifestSHA256": "a9ea15238e74134407cfe1cb3030a41199b99b280c35fecf0f8aadbf9aecd4ea",
+    "status": "已有范围验收分流核清、使用说明补缺并WPS复验；导航后置，全册未完成",
+    "verification": "qa/已有范围-本轮闭环.json",
+    "mainBook": {
+      "path": "delivery/v0.11-20261103-已有范围验收补齐/考研数学二学习主册.docx",
+      "sha256": "a8ce58c4f82231381aaf4890c98a5232e551864216b6a16851188421cd32e788",
+      "pages": 250,
+      "nativeMaths": 3160
+    },
+    "practiceBook": {
+      "path": "delivery/v0.11-20261103-已有范围验收补齐/考研数学二无提示练习与测评册.docx",
+      "sha256": "20343d47548fae09ca2edab070c80645bc882cdbf7ec7b6b2d18dc79eb965e6d",
+      "pages": 120,
+      "nativeMaths": 583
+    }
+  }
+}

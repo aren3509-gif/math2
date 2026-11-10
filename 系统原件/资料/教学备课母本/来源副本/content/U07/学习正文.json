@@ -1,0 +1,399 @@
+{
+  "schemaVersion": "main-learning-body-v1",
+  "unitId": "U07",
+  "workedParentIds": [
+    "M2-2025-Q09"
+  ],
+  "sections": [
+    {
+      "id": "U07_START",
+      "title": "七  初等行变换与完整回查",
+      "level": 1,
+      "blocks": [
+        {
+          "kind": "question",
+          "id": "Q_M2_2025_Q09",
+          "parentId": "M2-2025-Q09",
+          "rangeIds": [
+            "M2-2025-Q09-WHOLE"
+          ],
+          "stem": "下列矩阵中，可以经过若干初等行变换得到矩阵 $\\begin{pmatrix}1&1&0&1\\\\0&0&1&2\\\\0&0&0&0\\end{pmatrix}$ 的是（ ）。",
+          "options": [
+            {
+              "label": "A",
+              "latex": "\\begin{pmatrix}1&1&0&1\\\\1&2&1&3\\\\2&3&1&4\\end{pmatrix}"
+            },
+            {
+              "label": "B",
+              "latex": "\\begin{pmatrix}1&1&0&1\\\\1&1&2&5\\\\1&1&1&3\\end{pmatrix}"
+            },
+            {
+              "label": "C",
+              "latex": "\\begin{pmatrix}1&0&0&1\\\\0&1&0&3\\\\0&1&0&0\\end{pmatrix}"
+            },
+            {
+              "label": "D",
+              "latex": "\\begin{pmatrix}1&1&2&3\\\\1&2&2&3\\\\2&3&4&6\\end{pmatrix}"
+            }
+          ],
+          "score": 5,
+          "originalParts": [],
+          "sources": [
+            {
+              "sourceId": "src9",
+              "path": "资料/真题原卷/2025年考研数学（二）真题.pdf",
+              "sha256": "1830ccc34bd127f76b526222d501f11b63bee69a783a4c5984fd83e0f260fd51",
+              "physicalPage": 3,
+              "printedPage": 3,
+              "agentViewed": true
+            },
+            {
+              "sourceId": "src22",
+              "path": "资料/答案解析/数学二解析2025.pdf",
+              "sha256": "0146c0edf822c6c9d857eb29a81b260f35a6c382340402b71610e893ceef1141",
+              "physicalPage": 5,
+              "printedPage": 5,
+              "agentViewed": true
+            }
+          ]
+        },
+        {
+          "kind": "heading",
+          "text": "学完要能做什么",
+          "id": null,
+          "level": 3
+        },
+        {
+          "kind": "paragraph",
+          "text": "只用题目允许的行操作，把矩阵变到指定目标；写出每一步，再逐个元素核对。排除某项时，要说明它为什么不可能。"
+        },
+        {
+          "kind": "note",
+          "text": "前置　认清行列、带负号的加减乘除。下面补三种合法行操作；不要求先学秩或方程组理论。",
+          "styleRole": "旁注"
+        },
+        {
+          "kind": "reference",
+          "text": "行操作与可逆性",
+          "target": "ROW_RULES",
+          "resolution": "正文定位；跳转阶段统一接线"
+        },
+        {
+          "kind": "reference",
+          "text": "跟着原题完整计算",
+          "target": "ROW_WORKED",
+          "resolution": "正文定位；跳转阶段统一接线"
+        },
+        {
+          "kind": "reference",
+          "text": "定点补救与回查",
+          "target": "ROW_REMEDY",
+          "resolution": "正文定位；跳转阶段统一接线"
+        }
+      ]
+    },
+    {
+      "id": "ROW_RULES",
+      "title": "三种合法操作  都能撤回",
+      "level": 2,
+      "blocks": [
+        {
+          "kind": "paragraph",
+          "text": "行是横着看的一排，列是竖着看的一排。原题只准初等行变换，所以每一步改变整行，列的位置保持。"
+        },
+        {
+          "kind": "table",
+          "headers": [
+            "操作",
+            "怎样写",
+            "怎样撤回"
+          ],
+          "rows": [
+            [
+              "交换两行",
+              "$R_i\\leftrightarrow R_j$",
+              "再交换一次"
+            ],
+            [
+              "某行乘非零数",
+              "$R_i\\leftarrow kR_i\\quad(k\\ne0)$",
+              "该行乘 $1/k$"
+            ],
+            [
+              "另一行的倍数加到本行",
+              "$R_i\\leftarrow R_i+kR_j\\quad(i\\ne j)$",
+              "$R_i\\leftarrow R_i-kR_j$"
+            ]
+          ]
+        },
+        {
+          "kind": "heading",
+          "text": "箭头左边的那行才被改动",
+          "id": null,
+          "level": 3
+        },
+        {
+          "kind": "paragraph",
+          "text": "$R_2\\leftarrow R_2-R_1$ 表示新第2行等于旧第2行减第1行；第1行不动。用原题B中的两行算一次："
+        },
+        {
+          "kind": "equation",
+          "latex": "(1,1,2,5)-(1,1,0,1)=(1-1,1-1,2-0,5-1)=(0,0,2,4).",
+          "editable": true
+        },
+        {
+          "kind": "paragraph",
+          "text": "每行有4个数，必须4个都算。先后操作时，后一步默认使用前一步已经更新的行；要在纸上保留中间矩阵。"
+        },
+        {
+          "kind": "note",
+          "text": "不能直接把一行乘0来造零行。两行本来相同，合法相减后得到零行，则没有问题。",
+          "styleRole": "旁注"
+        },
+        {
+          "kind": "note",
+          "text": "本题判断能否通过行变换到达目标，允许非零倍乘。若是在计算行列式的数值，倍乘对数值的影响还须同步记录；先看清当前所求。",
+          "styleRole": "旁注"
+        }
+      ]
+    },
+    {
+      "id": "ROW_WORKED",
+      "title": "先认目标  再写第一步",
+      "level": 2,
+      "blocks": [
+        {
+          "kind": "reference",
+          "text": "2025年第9题完整题面",
+          "target": "Q_M2_2025_Q09",
+          "resolution": "正文定位；跳转阶段统一接线"
+        },
+        {
+          "kind": "note",
+          "text": "考点　初等行变换、可逆性和行等价。难点是只改行，并分清当前使用的是旧行还是新行。",
+          "styleRole": "旁注"
+        },
+        {
+          "kind": "paragraph",
+          "text": "目标第一行已经和B相同。保留它，用它消去B的第2、3行首元。两次都使用不动的第1行，所以不会相互干扰。"
+        },
+        {
+          "kind": "equation",
+          "latex": "\\begin{pmatrix}1&1&0&1\\\\1&1&2&5\\\\1&1&1&3\\end{pmatrix}",
+          "editable": true
+        },
+        {
+          "kind": "paragraph",
+          "text": "第一笔：$R_2\\leftarrow R_2-R_1$，$R_3\\leftarrow R_3-R_1$。"
+        },
+        {
+          "kind": "equation",
+          "latex": "\\begin{pmatrix}1&1&0&1\\\\0&0&2&4\\\\0&0&1&2\\end{pmatrix}",
+          "editable": true
+        },
+        {
+          "kind": "paragraph",
+          "text": "第二行的后两个数都是第三行的2倍。先把第二行乘1/2，使它与目标的第二行相同："
+        },
+        {
+          "kind": "equation",
+          "latex": "R_2\\leftarrow\\tfrac12R_2:\\qquad\\begin{pmatrix}1&1&0&1\\\\0&0&1&2\\\\0&0&1&2\\end{pmatrix}",
+          "editable": true
+        },
+        {
+          "kind": "paragraph",
+          "text": "此时第3行与新第2行相同，再用它们相减："
+        },
+        {
+          "kind": "equation",
+          "latex": "R_3\\leftarrow R_3-R_2:\\qquad\\begin{pmatrix}1&1&0&1\\\\0&0&1&2\\\\0&0&0&0\\end{pmatrix}",
+          "editable": true
+        },
+        {
+          "kind": "paragraph",
+          "text": "B确实能到达目标。三步只改行，倍乘因子非零，所得12个元素都与原题目标相同。"
+        }
+      ]
+    },
+    {
+      "id": "ROW_EXCLUDE",
+      "title": "其余三项  为什么不可能",
+      "level": 2,
+      "blocks": [
+        {
+          "kind": "heading",
+          "text": "相同的两列，在可逆行操作前后都保持相同",
+          "id": null,
+          "level": 3
+        },
+        {
+          "kind": "paragraph",
+          "text": "若两列原来相同，一次行操作对这两列做完全相同的算术，它们仍相同。把全部操作倒着做也如此，因此最后两列相同，原来就必须相同。"
+        },
+        {
+          "kind": "paragraph",
+          "text": "目标第1列与第2列相同。A、D的这两列却都是下面这一对，显然不同："
+        },
+        {
+          "kind": "equation",
+          "latex": "\\begin{pmatrix}1\\\\1\\\\2\\end{pmatrix}\\ne\\begin{pmatrix}1\\\\2\\\\3\\end{pmatrix}",
+          "editable": true
+        },
+        {
+          "kind": "paragraph",
+          "text": "所以A、D不能变成目标。这里检查列里的数字关系，没有进行列变换。"
+        },
+        {
+          "kind": "heading",
+          "text": "全零列，行操作后仍是全零列",
+          "id": null,
+          "level": 3
+        },
+        {
+          "kind": "paragraph",
+          "text": "C的第3列全为0。三种行操作都只能把这一列的0变成0；目标第3列却不是全零列，因此C也不可能。"
+        },
+        {
+          "kind": "equation",
+          "latex": "\\text{C的第3列 }\\begin{pmatrix}0\\\\0\\\\0\\end{pmatrix}\\qquad\\text{目标第3列 }\\begin{pmatrix}0\\\\1\\\\0\\end{pmatrix}",
+          "editable": true
+        },
+        {
+          "kind": "paragraph",
+          "text": "唯一可行项是（B）。不能只看两个矩阵都有两条非零行就宣布相同；本题要求到达给定的完整矩阵。"
+        },
+        {
+          "kind": "reference",
+          "text": "回到B的完整行操作",
+          "target": "ROW_WORKED",
+          "resolution": "正文定位；跳转阶段统一接线"
+        },
+        {
+          "kind": "note",
+          "text": "考场保留B的行操作链和到达目标的中间矩阵；相减的逐元素说明可压缩。排除A、D时说明可逆行操作前后两列相等的关系保持；排除C时说明零列保持，不能只写“看起来不行”。",
+          "styleRole": "旁注"
+        }
+      ]
+    },
+    {
+      "id": "ROW_REMEDY",
+      "title": "行变换的回做与短补",
+      "level": 2,
+      "blocks": [
+        {
+          "kind": "paragraph",
+          "text": "到练习册闭卷回做2025年第9题。先写合法操作链，再解释A、C、D为何不能。该题已作带做，回做用于检查保持。"
+        },
+        {
+          "kind": "table",
+          "headers": [
+            "最早卡点",
+            "短补入口",
+            "回来做什么"
+          ],
+          "rows": [
+            [
+              "行列搞反",
+              {
+                "text": "三种行操作",
+                "target": "ROW_RULES"
+              },
+              "先圈原题“行”，箭头只写R"
+            ],
+            [
+              "相减漏掉末列",
+              {
+                "text": "逐元素相减",
+                "target": "ROW_RULES"
+              },
+              "把4个对应差全部写出"
+            ],
+            [
+              "第二步用了旧行",
+              {
+                "text": "完整中间矩阵",
+                "target": "ROW_WORKED"
+              },
+              "从上一个矩阵逐行抄算"
+            ],
+            [
+              "排除只有直觉",
+              {
+                "text": "可逆性与列关系",
+                "target": "ROW_EXCLUDE"
+              },
+              "说明逆操作为什么保持关系"
+            ]
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "text": "回查时从目标倒做：第3行加第2行，第2行乘2，再把第1行分别加回第2、3行。应恢复原题B。"
+        },
+        {
+          "kind": "note",
+          "text": "后续方程组单元会继续使用这些动作。",
+          "styleRole": "旁注"
+        },
+        {
+          "kind": "reference",
+          "text": "任务　变成给定矩阵",
+          "target": "ROW_WORKED",
+          "resolution": "正文定位；跳转阶段统一接线"
+        },
+        {
+          "kind": "reference",
+          "text": "知识　三种可逆操作",
+          "target": "ROW_RULES",
+          "resolution": "正文定位；跳转阶段统一接线"
+        },
+        {
+          "kind": "reference",
+          "text": "2025年第9题题面",
+          "target": "Q_M2_2025_Q09",
+          "resolution": "正文定位；跳转阶段统一接线"
+        }
+      ]
+    }
+  ],
+  "authorMetadata": {
+    "stage": "正文接续并补齐本批桥接；增量独审与页面验收分开记录",
+    "source": "content/U07/正文源.json",
+    "fullOriginalSnapshot": "题干原文 下列矩阵中，可以经过若干初等行变换得到矩阵 $\\begin{pmatrix}1&1&0&1\\\\0&0&1&2\\\\0&0&0&0\\end{pmatrix}$ 的是（ ）。 $\\begin{pmatrix}1&1&0&1\\\\1&2&1&3\\\\2&3&1&4\\end{pmatrix}$ $\\begin{pmatrix}1&1&0&1\\\\1&1&2&5\\\\1&1&1&3\\end{pmatrix}$ $\\begin{pmatrix}1&0&0&1\\\\0&1&0&3\\\\0&1&0&0\\end{pmatrix}$ $\\begin{pmatrix}1&1&2&3\\\\1&2&2&3\\\\2&3&4&6\\end{pmatrix}$",
+    "coveredOriginalRanges": [
+      "M2-2025-Q09-WHOLE"
+    ],
+    "classificationDecisions": [
+      {
+        "rangeId": "M2-2025-Q09-WHOLE",
+        "parentId": "M2-2025-Q09",
+        "decision": {
+          "classification": "单题型",
+          "methodIds": [
+            "M-ELIM"
+          ],
+          "methodVersion": "G3-U03-U11-local-v1.0",
+          "witness": [
+            "B矩阵R2−R1、R3−R1后，后两行为(0,0,2,4),(0,0,1,2)；R2乘1/2，再R3减R2，即目标。",
+            "A,D第一二列原不相同，若可逆行操作后相同则逆操作推出原同，矛盾。C第三列零不能变成非零。唯一B。"
+          ],
+          "alternativeReview": [
+            "亦可逐个化行最简形；不需秩定理另起方法。"
+          ],
+          "reason": "可行链与不可能保持关系均由同一可逆行操作核心给出。",
+          "rootAdditionalChecks": [],
+          "evidence": "qa/全册-U03至U11分类主控终裁.json",
+          "reviewer": "主控亲算与逐范围仲裁；Astra High 非盲独立重推对照",
+          "scopeLimit": "固定方法库与面向本册读者的合理路线范围；不宣称排除所有数学解法。",
+          "methodId": "M-ELIM"
+        },
+        "fullOriginalEvidence": "content/U07/正文源.json"
+      }
+    ],
+    "sourceMathEvidence": "qa/全册-主控线代六题.json",
+    "priorIndependentTeaching": "work/agents/figures-typeset/fullbook-integrals/review-linear-basics.json",
+    "visualReview": "实际DOCX未生成，不授G5/G6",
+    "exportPolicy": "只导出sections；原题重复显示不增加题量；作者管理说明不入学生正文",
+    "navigation": "本批保留定位，统一后验"
+  }
+}

@@ -1,0 +1,2475 @@
+{
+  "workflow": "data/正文优选工作流.json",
+  "workflowSHA256": "3a3dc440b8d44d4905c20bb18678ac32a2d7a25ab6ed77fbb2f7fb2b85f76deb",
+  "bodies": [
+    {
+      "unitId": "U08",
+      "path": "content/U08/学习正文.json",
+      "candidatePath": "work/alignment-corrections/U08.json",
+      "reviewedPath": "work/alignment-corrections/U08.json",
+      "replaceExpectedSHA256": "e7c0a73c1aefba3115a05894543da26151d52a5ababb2d4091953e6b08438930",
+      "sha256": "e94954e3bc345eba5a936d98178f2f8e76fcbf0fb34bf987e64295a0d0d1adae",
+      "edits": [
+        {
+          "unit": "U08",
+          "section": "MAT_WORKED",
+          "kind": "replace",
+          "before": "上一页的 $Q$",
+          "after": "前面“转置与求逆”一节构造的 $Q$"
+        }
+      ]
+    },
+    {
+      "unitId": "U20",
+      "path": "content/U20/学习正文.json",
+      "candidatePath": "work/alignment-corrections/U20.json",
+      "reviewedPath": "work/alignment-corrections/U20.json",
+      "replaceExpectedSHA256": "5519ba8a94652fde6fa12fdba0d86f6859104f0b7290bd46b13b082f7687fa3d",
+      "sha256": "90c440666e73c9891acd12d4ded2165d34f476eae6ebb23caffe50d3b81d3970",
+      "edits": [
+        {
+          "unit": "U20",
+          "section": "CHAIN_FIRST",
+          "kind": "replace",
+          "before": "下一节把每个乘积逐项展开，解释五项从哪里来。",
+          "after": "U21“从一阶式推完整二阶式”会逐项展开两个乘积，解释五项从哪里来。"
+        },
+        {
+          "unit": "U20",
+          "section": "CHAIN_RECIPROCAL",
+          "kind": "append",
+          "text": "考场保留 $x\\ne y$、两个完整偏导及其和等于 $f$，选D。固定变量的说明可压缩，乘积的两项及对y求倒数的双重负号不能漏。"
+        },
+        {
+          "unit": "U20",
+          "section": "CHAIN_DIFFERENTIAL",
+          "kind": "append",
+          "text": "考场先记 $h=xy+\\sin(x+y)$，写两条偏导通式，代点后交 $dz=(\\pi-1)dx-dy$。逐层口头解释可压缩，不能先代点再求导，也不能漏掉 $dx,dy$。"
+        }
+      ]
+    },
+    {
+      "unitId": "U21",
+      "path": "content/U21/学习正文.json",
+      "candidatePath": "work/alignment-corrections/U21.json",
+      "reviewedPath": "work/alignment-corrections/U21.json",
+      "replaceExpectedSHA256": "1dfbc624ac1acacb6f7fd509784ee6818985572f41dcb5f79e1fb6c8ca435f5b",
+      "sha256": "92c3793cc9ca0e612eb6c80cb4ceb67bcca3182d4f80e1879814e6a7383e9c46",
+      "edits": [
+        {
+          "unit": "U21",
+          "section": "CHAIN_SECOND_WORKED",
+          "kind": "append",
+          "text": "考场保留未代点的一阶式、两个乘积再求导的完整二阶式，以及在 $(u,v)=(1,1)$ 处的一、二阶结果。五项来源的重复解释可压缩，内层二阶导产生的 $f_u-f_v$ 不能省。"
+        }
+      ]
+    },
+    {
+      "unitId": "U22",
+      "path": "content/U22/学习正文.json",
+      "candidatePath": "work/alignment-corrections/U22.json",
+      "reviewedPath": "work/alignment-corrections/U22.json",
+      "replaceExpectedSHA256": "8fda67b5e66340141c377cd003d01a5b8faaf00ff2a05315ee968dc03ab83caf",
+      "sha256": "eabed28ab8b14fde2ab7c2ba713baff571cd70169f671451b31d3dd7ca0229a3",
+      "edits": [
+        {
+          "unit": "U22",
+          "section": "IMPLICIT_SECOND_RESULT",
+          "kind": "append",
+          "text": "考场先写 $D=e^z+x\\ne0$ 与 $Dz_x+z=2$，再写二阶恒等式并代入 $z_x$，交出原变量通式。通分和提公因子的说明可压缩，两个 $z_x$ 及分母条件不能漏。"
+        }
+      ]
+    },
+    {
+      "unitId": "U23",
+      "path": "content/U23/学习正文.json",
+      "candidatePath": "work/alignment-corrections/U23.json",
+      "reviewedPath": "work/alignment-corrections/U23.json",
+      "replaceExpectedSHA256": "d640907bf7955f31f4b05d97b5575b76c864c8bedf613dbc68175c51a841f24a",
+      "sha256": "6111b8c9c5bbc5446e70711ee4656271a94f35130abde00ca8fe0ed1bbd0ffaa",
+      "edits": [
+        {
+          "unit": "U23",
+          "section": "MEXT_VALUE",
+          "kind": "append",
+          "text": "考场保留两条驻点方程、未除x的因式分解、全部驻点及各点的 $A,B,C,\\Delta$，最后给局部极小值 $-1/216$ 并说明无极大值。定义与三项代值的口头说明可压缩，驻点不能直接当极值点。"
+        }
+      ]
+    },
+    {
+      "unitId": "U24",
+      "path": "content/U24/学习正文.json",
+      "candidatePath": "work/alignment-corrections/U24.json",
+      "reviewedPath": "work/alignment-corrections/U24.json",
+      "replaceExpectedSHA256": "477910ef7380bbbc312c2450281d22f0aeccbdf381848e318cc8d702081cea6c",
+      "sha256": "f4ac439cde1a5170356325192279e500b69cc21e31f74328f145b55cc17ab14a",
+      "edits": [
+        {
+          "unit": "U24",
+          "section": "DFUB_TRIANGLE",
+          "kind": "append",
+          "text": "考场保留原区域与换序后的范围、零端点可去的依据，再写换序积分和结果 $-\\ln(\\cos1)$。切片读图的重复解释可压缩，不能只交换积分次序符号而不改上下限。"
+        },
+        {
+          "unit": "U24",
+          "section": "DFUB_PARABOLA",
+          "kind": "append",
+          "text": "考场保留 $x\\ge0$ 与同域范围 $0\\le x\\le1,0\\le y\\le x^2$，写出换序后的单积分、复合幂原函数和结果。也可沿已学换元算同一余积分；不必重复两套核算，平方时的非负分支不能省。"
+        }
+      ]
+    },
+    {
+      "unitId": "U25",
+      "path": "content/U25/学习正文.json",
+      "candidatePath": "work/alignment-corrections/U25.json",
+      "reviewedPath": "work/alignment-corrections/U25.json",
+      "replaceExpectedSHA256": "ecf0eb35f3d80d71ddca66b2f3ddf607fe8c1aaf308ae6a85cc56ad0cf0f4b0a",
+      "sha256": "f921d3ddff85c05b3fcc6dbfc2dc6caca567a98bb58fd78ba53271fcdb73d41f",
+      "edits": [
+        {
+          "unit": "U25",
+          "section": "DPOL_WORKED",
+          "kind": "append",
+          "text": "考场保留配方后的圆心半径、平移极坐标及完整范围、面积元 $r$，再按三项算得 $5\\pi/4$。面积元来源和路线比较的长解释可压缩，平移后不能漏乘 $r$。"
+        }
+      ]
+    },
+    {
+      "unitId": "U26",
+      "path": "content/U26/学习正文.json",
+      "candidatePath": "work/alignment-corrections/U26.json",
+      "reviewedPath": "work/alignment-corrections/U26.json",
+      "replaceExpectedSHA256": "c0b849e8972b42a29aef6fa479dfc94a1dd45167091e48043b8f6af646481d5c",
+      "sha256": "200d39d60eb1495edfe4c6af2107bf4ecaa17a026920d15c8bceb78f9f42821f",
+      "edits": [
+        {
+          "unit": "U26",
+          "section": "POLY_EXT",
+          "kind": "replace",
+          "before": "回上一节二阶判别表",
+          "after": "回U23“二阶判别：写出条件再使用”的判别表"
+        },
+        {
+          "unit": "U26",
+          "section": "PERIODIC_EXT",
+          "kind": "append",
+          "text": "考场保留驻点方程、两族整数周期及各族的二阶判别，交出整族极小点与极小值 $-e^2/2$，并说明无局部极大。配方回查可简写，整数参数 $k\\in\\mathbb Z$ 不能丢。"
+        },
+        {
+          "unit": "U26",
+          "section": "POLY_EXT",
+          "kind": "append",
+          "text": "考场保留两条驻点方程、两个实驻点及二阶判别，最终写极值点只有 $(1,1)$。函数值23仅作回查，可不写；不能用函数值代替所求坐标。"
+        }
+      ]
+    },
+    {
+      "unitId": "U27",
+      "path": "content/U27/学习正文.json",
+      "candidatePath": "work/alignment-corrections/U27.json",
+      "reviewedPath": "work/alignment-corrections/U27.json",
+      "replaceExpectedSHA256": "f1ba5a45c4f65d4fbbb8849dacf0e04aacb7c6eccfbc9ad6ab64542a3c7b8bc0",
+      "sha256": "04a9d4e54b716ed5348c82ad97303a8efeb8b83d1fa2dc3808aaff1a115b07a9",
+      "edits": [
+        {
+          "unit": "U27",
+          "section": "IMPLICIT_EXT",
+          "kind": "append",
+          "text": "考场保留$z>0$与$F_z$非零、两条一阶等式、驻点回代唯一性、驻点二阶数据与判别结论；可压缩存在唯一的口头解释及常规整理，不省无其他驻点的依据。"
+        },
+        {
+          "unit": "U27",
+          "section": "RESTORE_EXT",
+          "kind": "append",
+          "text": "考场保留由$df$读两偏导、$f=-x^2e^{-y}+C(y)$、匹配$C^{\\prime}$与初值、全部驻点及二阶判别、函数和极值两个结果；系数匹配和常规求导可压缩。"
+        }
+      ]
+    },
+    {
+      "unitId": "U28",
+      "path": "content/U28/学习正文.json",
+      "candidatePath": "work/alignment-corrections/U28.json",
+      "reviewedPath": "work/alignment-corrections/U28.json",
+      "replaceExpectedSHA256": "cd84f41b11eabbe210a005da1e0bddb4eea801773b73cd91067e3f2e692a4371",
+      "sha256": "7297139fa821f652005ff2388794be91b832fe3f9d673161366cf2353ac51119",
+      "edits": [
+        {
+          "unit": "U28",
+          "section": "SYMMETRIC_INTEGRAL",
+          "kind": "append",
+          "text": "考场保留合并后的$D$、反射保持$D$与$xy$变号、常数项面积积分和选项；左右两支合成绝对值及基础积分运算可压缩。"
+        },
+        {
+          "unit": "U28",
+          "section": "ORDER_SIN",
+          "kind": "append",
+          "text": "考场保留原域条件、正弦在题给区间递增、换序后两层上下限和选项；图的口头读法可压缩。"
+        },
+        {
+          "unit": "U28",
+          "section": "ORDER_TWO_BRANCH",
+          "kind": "append",
+          "text": "考场保留$x^2\\ge4-y$的两支及两个正向横截线积分；不加偶性条件就不能加倍，常规平方不等式运算可压缩。"
+        }
+      ]
+    },
+    {
+      "unitId": "U29",
+      "path": "content/U29/学习正文.json",
+      "candidatePath": "work/alignment-corrections/U29.json",
+      "reviewedPath": "work/alignment-corrections/U29.json",
+      "replaceExpectedSHA256": "95d62b10dc548794feb947ce7c9c4c23a31c78e1e1b658053d73fc19d8c0e1ae",
+      "sha256": "399b6094f8b14a2063ea26759238f3e67dbd61721de27f7e2939a1744b3fd074",
+      "edits": [
+        {
+          "unit": "U29",
+          "section": "CHANGE_EXP",
+          "kind": "append",
+          "text": "考场保留$S$、$C$的定义和平方恒等式、$x=u$与$y=uS(v)$、新域、雅可比因子及换后积分；系数化简与基础指数积分可压缩，正根及覆盖一次的依据不省。"
+        },
+        {
+          "unit": "U29",
+          "section": "CHANGE_SCALE",
+          "kind": "append",
+          "text": "考场保留缩放坐标、$Y=X$给角域、$h>0$与两径界、面积元及径向对数差；$h$的常规代数展开可压缩。"
+        },
+        {
+          "unit": "U29",
+          "section": "CHANGE_PRODUCT_RATIO",
+          "kind": "append",
+          "text": "考场保留$u=xy$和$v=y/x$、第一象限正根逆映射、新矩形与面积元、根式项实际抵消及结果；四个偏导的常规计算可压缩。"
+        }
+      ]
+    },
+    {
+      "unitId": "U30",
+      "path": "content/U30/学习正文.json",
+      "candidatePath": "work/alignment-corrections/U30.json",
+      "reviewedPath": "work/alignment-corrections/U30.json",
+      "replaceExpectedSHA256": "7aaf1a84dbeba785ddf944f19123a336619098584a9d90c014e35e592a2cb792",
+      "sha256": "98205e742d7a36507e65e7afdc607e15af7fe8d704b040a398655665f17e8c4b",
+      "edits": [
+        {
+          "unit": "U30",
+          "section": "POLAR_TRIANGLE",
+          "kind": "append",
+          "text": "考场保留角域与径界、原点有界可积的依据、带$r$面积元的积分及结果；基础三角积分运算可压缩。"
+        },
+        {
+          "unit": "U30",
+          "section": "POLAR_NONCIRCLE",
+          "kind": "append",
+          "text": "考场保留$r=0$单列、$r>0$时区域不等式化简、原点有界说明、完整角域径界及结果；原函数的常规验导和代端点运算可压缩。"
+        },
+        {
+          "unit": "U30",
+          "section": "POLAR_INTERSECTION",
+          "kind": "append",
+          "text": "考场保留两圆盘共同条件、分界角$\\pi/4$、径界取较小者、两段积分及结果；降幂展开和代端点运算可压缩，不把交集改成整圆盘。"
+        }
+      ]
+    },
+    {
+      "unitId": "U31",
+      "path": "content/U31/学习正文.json",
+      "candidatePath": "work/alignment-corrections/U31.json",
+      "reviewedPath": "work/alignment-corrections/U31.json",
+      "replaceExpectedSHA256": "edf721bdb021d07a925ccfbfc42c1112c76640c82a9fa0365f2864ba396d8719",
+      "sha256": "6b79278a8384b6adc9eb4bbf12a8bf98684eb84c3b221d8f95ad49406f2223d3",
+      "edits": [
+        {
+          "unit": "U31",
+          "section": "CYCLOID_PAIR",
+          "kind": "append",
+          "text": "考场保留$x(t)$单调给覆盖一次、$y=v$与雅可比因子、整域换后积分、$W$反射不变的配对式及三项合回结果；三角幂展开和基础积分可压缩。"
+        }
+      ]
+    },
+    {
+      "unitId": "U32",
+      "path": "content/U32/学习正文.json",
+      "candidatePath": "work/alignment-corrections/U32.json",
+      "reviewedPath": "work/alignment-corrections/U32.json",
+      "replaceExpectedSHA256": "19d4415c98ec3eef5db477f13948795882e9592dc964008c1015759555643828",
+      "sha256": "10d6e5ee89cef395ee0885c6e9ee4583d3601731a697ca87fb4b948d2eb5e957",
+      "edits": [
+        {
+          "unit": "U32",
+          "section": "CMP_PI",
+          "kind": "append",
+          "text": "考场保留$M=\\pi$、$K>\\pi$、$e^x\\ge1+x$推出$N<\\pi$的完整比较链与选项；指数界和严格性论证可简写其关键理由，不能只给无依据大小次序。"
+        },
+        {
+          "unit": "U32",
+          "section": "PARITY_INTEGRALS",
+          "kind": "append",
+          "text": "考场保留$h$的奇性、$H(-u)$反射时的微分负号、$f$偶再推出$g$奇及选项；重复定义说明可压缩，不省积分方向。"
+        }
+      ]
+    },
+    {
+      "unitId": "U33",
+      "path": "content/U33/学习正文.json",
+      "candidatePath": "work/alignment-corrections/U33.json",
+      "reviewedPath": "work/alignment-corrections/U33.json",
+      "replaceExpectedSHA256": "2e514472763009985e086da5e4796526f58cadbca82d8b57337b16a09e655050",
+      "sha256": "d2500ff349d831c0bd1c719cd6fee8420a1cd7c0b31ee6ece2aeba0d84eec5a3",
+      "edits": [
+        {
+          "unit": "U33",
+          "section": "IMPROPER_EXP",
+          "kind": "append",
+          "text": "考场保留每个坏端分别截断、原函数$-e^{1/x}$、①两端有限而②零端发散及选项；常规代端点可压缩，不能把两个坏端一起抵消。"
+        },
+        {
+          "unit": "U33",
+          "section": "IMPROPER_CHAIN",
+          "kind": "append",
+          "text": "考场保留复合原函数及验导、分开两端后各自有限的极限和选项；链式乘积的口头解释可压缩，不直接把未定义端点当普通代值。"
+        }
+      ]
+    },
+    {
+      "unitId": "U34",
+      "path": "content/U34/学习正文.json",
+      "candidatePath": "work/alignment-corrections/U34.json",
+      "reviewedPath": "work/alignment-corrections/U34.json",
+      "replaceExpectedSHA256": "5f8121b27469acc9f4806ded8a422b8669c5ebe3dfb6e0d52f0dc8b7135b858e",
+      "sha256": "a294a6741fa6dd7d672514a979bce3c2450bef5734132fe129d3f5825b20b43e",
+      "edits": [
+        {
+          "unit": "U34",
+          "section": "RATIONAL_TAIL",
+          "kind": "append",
+          "text": "考场保留区间无极点、有限上限$B$下分式分解与合对数、取限结果；待定系数的联立求解可压缩，不拆成两个发散积分。"
+        },
+        {
+          "unit": "U34",
+          "section": "RATIONAL_PARAMETER",
+          "kind": "append",
+          "text": "考场保留$a\\le-2$的极点排除、$a>-2$下共同截断计算、解$a=2$及原条件回验；通分与对数合并的常规运算可压缩。"
+        }
+      ]
+    },
+    {
+      "unitId": "U35",
+      "path": "content/U35/学习正文.json",
+      "candidatePath": "work/alignment-corrections/U35.json",
+      "reviewedPath": "work/alignment-corrections/U35.json",
+      "replaceExpectedSHA256": "a3f71f0ea7f51e4bc669d4e46d4bd80cf71125bd4604de9681351ca016c510c3",
+      "sha256": "c38d7a2b489ce47b8212de0651c0fdaad3f33e9b403147f0f227da8156c7449c",
+      "edits": [
+        {
+          "unit": "U35",
+          "section": "UNBOUNDED_VOLUME",
+          "kind": "append",
+          "text": "考场（1）保留有限截断面积式、原函数与无穷端极限；（2）保留半径平方的圆盘式、分式分解与体积极限。常规验导和代端点可压缩，两问各交结果，不能用面积乘$\\pi$代体积。"
+        }
+      ]
+    },
+    {
+      "unitId": "U36",
+      "path": "content/U36/学习正文.json",
+      "candidatePath": "work/alignment-corrections/U36.json",
+      "reviewedPath": "work/alignment-corrections/U36.json",
+      "replaceExpectedSHA256": "7128eea9db4faa40d13c004f6cbb031bedf0843c1d38f532f69957183207a8d1",
+      "sha256": "63e6ab78a515ff3f492ed5868fcda7d0638eec830b96915bf5d5401162b08e08",
+      "edits": [
+        {
+          "unit": "U36",
+          "section": "U36_START",
+          "kind": "replace",
+          "before": "上一节比较大小时不必求出全部积分；这里用同一思路",
+          "after": "U32比较大小时不必求出全部积分；这里沿用积分比较的思路"
+        },
+        {
+          "unit": "U36",
+          "section": "CLAMP_EXP",
+          "kind": "append",
+          "text": "考场保留固定$x>0$下全区间$1\\le e^t\\le e^x$、非负权重积分夹逼、同除正分母与极限；基础幂积分运算可压缩。"
+        },
+        {
+          "unit": "U36",
+          "section": "FOUR_ORDERS",
+          "kind": "append",
+          "text": "考场保留积分等价适用条件、四个内核及其上限的等价、四个完整阶数和$D$与其余三项之比趋$0$；引理长证明可回查，不能只比原内核。"
+        },
+        {
+          "unit": "U36",
+          "section": "DOUBLE_ORDER",
+          "kind": "append",
+          "text": "考场保留半径取值范围、两条点态大小关系、正面积小域上的严格性与选项；半角恒等式的常规化简可压缩。"
+        }
+      ]
+    },
+    {
+      "unitId": "U37",
+      "path": "content/U37/学习正文.json",
+      "candidatePath": "work/alignment-corrections/U37.json",
+      "reviewedPath": "work/alignment-corrections/U37.json",
+      "replaceExpectedSHA256": "67984c077137db6489438e94579a17bacaed3f4557ab417a5e867865a357f82e",
+      "sha256": "f41fd7238238276c28c02d560c1fffe708ad6a724e5b195011c05e67dfc17b51",
+      "edits": [
+        {
+          "unit": "U37",
+          "section": "CONVERGENCE_LOGIC",
+          "kind": "append",
+          "text": "考场保留①满足前提的反例及两积分、②有限极限给全尾段幂上界、③对任意$p>1$的同一反例证明、真命题数与选项；幂比较的中间常规整理可压缩，不删任意$p$的量词。"
+        }
+      ]
+    },
+    {
+      "unitId": "U38",
+      "path": "content/U38/学习正文.json",
+      "candidatePath": "work/alignment-corrections/U38.json",
+      "reviewedPath": "work/alignment-corrections/U38.json",
+      "replaceExpectedSHA256": "329a2366d6265d800c7708a03db82eb3717f4794e2323bf3a70f4278973fcb4e",
+      "sha256": "328feba34e9a1449b325a7f555671c11e9de48e89794f510a862896d6868b5a2",
+      "edits": [
+        {
+          "unit": "U38",
+          "section": "TWO_SOLUTIONS",
+          "kind": "append",
+          "text": "考场保留一阶标准形、两特解代入相减定$p$、回代定$q$及原方程；重复口头解释可压缩，$e^x$非零保证除法合法。"
+        },
+        {
+          "unit": "U38",
+          "section": "GENERAL_BACKWARD",
+          "kind": "append",
+          "text": "考场保留齐次部分与非齐次特解的区分、两齐次解给两系数关系、特解定$c$及选项；重复求导运算可压缩。"
+        }
+      ]
+    },
+    {
+      "unitId": "U39",
+      "path": "content/U39/学习正文.json",
+      "candidatePath": "work/alignment-corrections/U39.json",
+      "reviewedPath": "work/alignment-corrections/U39.json",
+      "replaceExpectedSHA256": "5c5856051ec34138ce5be6d77b06ad0503489b7c74ecacc161bf19ac36990869",
+      "sha256": "c1a0740354affafdf897f361a22b6aea318d0a22e74727c3e482cf6a1a3005cb",
+      "edits": [
+        {
+          "unit": "U39",
+          "section": "RESONANCE",
+          "kind": "append",
+          "text": "考场保留$y=e^{2x}v$后的方程、常数与三角分量分别试探、三角共振须乘$x$及选项；既已核合法形式，实际系数的完整计算可作为检查压缩，不能把整式统一乘$x$。"
+        }
+      ]
+    },
+    {
+      "unitId": "U40",
+      "path": "content/U40/学习正文.json",
+      "candidatePath": "work/alignment-corrections/U40.json",
+      "reviewedPath": "work/alignment-corrections/U40.json",
+      "replaceExpectedSHA256": "b9264f3d998dd4415e9b4068dac1accdfd1ef53615fc233df5b99cc70664be02",
+      "sha256": "99f391d7bdd8b7e56eef0bf4873d6dbd231d45c4842604dd8ab30ab0e524221d",
+      "edits": [
+        {
+          "unit": "U40",
+          "section": "INITIAL_INTEGRAL",
+          "kind": "append",
+          "text": "考场保留重根通解、两初值定常数、有限截断积分及尾项趋$0$的依据；原函数待定系数与对数尾项估计的展开可压缩。"
+        },
+        {
+          "unit": "U40",
+          "section": "ALL_MODES",
+          "kind": "append",
+          "text": "考场保留任一解等价每条基本解可积、判别式三根型分别求可行$a$、$a=-2$和$0$的排除及区间合并；逐导验两条三角原函数的常规运算可压缩，不跳过复根分支。"
+        }
+      ]
+    },
+    {
+      "unitId": "U41",
+      "path": "content/U41/学习正文.json",
+      "candidatePath": "work/alignment-corrections/U41.json",
+      "reviewedPath": "work/alignment-corrections/U41.json",
+      "replaceExpectedSHA256": "c1c94061bb217d39eb6da62e4391a72eb536c624e5f30cdc8254944b599c55af",
+      "sha256": "64f9c50673bacd54d9d1a961baa7c909274540012920cdb4aa550dbb421fc59d",
+      "edits": [
+        {
+          "unit": "U41",
+          "section": "REDUCE_SINGULAR",
+          "kind": "append",
+          "text": "考场保留$ue^x$的乘积求导降阶、$x=\\frac12$分区、积分因子保持零支、两点定常数及$u$和通解；若声称全轴解，仍须保留奇点左右二阶可导迫使常数一致的论证，常规乘积展开可压缩。"
+        }
+      ]
+    },
+    {
+      "unitId": "U42",
+      "path": "content/U42/学习正文.json",
+      "candidatePath": "work/alignment-corrections/U42.json",
+      "reviewedPath": "work/alignment-corrections/U42.json",
+      "replaceExpectedSHA256": "12caf29d83bc575f7728b6f19d31a5684502275421bc250425cd9c6bff0c099f",
+      "sha256": "a37462904512964403b8a11e68bd76fb48f03f0062c51c080fdb87c3553fcaec",
+      "edits": [
+        {
+          "unit": "U42",
+          "section": "U42_START",
+          "kind": "replace",
+          "before": "先会复合求导、分离变量和反正切求导。",
+          "after": "先会复合求导和反正切求导；分离变量的动作在本题就地说明。"
+        },
+        {
+          "unit": "U42",
+          "section": "SUM_SUBSTITUTION",
+          "kind": "insertAfter",
+          "afterBlockIndex": 3,
+          "text": "这里 $u^{\\prime}=1+1/u^2>0$，所以可在当前正支上把 $u$ 作为自变量，逆函数的导数为 $dx/du=1/u^{\\prime}=u^2/(1+u^2)$。两边对 $u$ 积分，左边恢复 $x$，右边得到 $u-\\arctan u$ 再加常数。原式不允许 $u=0$，且本题 $u^{\\prime}$ 始终非零，这次取倒数不会漏掉常数解。"
+        },
+        {
+          "unit": "U42",
+          "section": "SUM_SUBSTITUTION",
+          "kind": "append",
+          "text": "若不会写分离式，先从 $u^{\\prime}=1+1/u^2$ 取倒数得到 $dx/du$，再返回本题积分式。"
+        },
+        {
+          "unit": "U42",
+          "section": "SUM_SUBSTITUTION",
+          "kind": "append",
+          "text": "考场保留$u=x+y$及$u^{\\prime}=1+y^{\\prime}$、$u\\ne0$与初值正支、分离积分和初值常数、隐式解及最大区间；基础反正切积分和单调性的口头展开可压缩。"
+        }
+      ]
+    },
+    {
+      "unitId": "U43",
+      "path": "content/U43/学习正文.json",
+      "candidatePath": "work/alignment-corrections/U43.json",
+      "reviewedPath": "work/alignment-corrections/U43.json",
+      "replaceExpectedSHA256": "a92a3fb323c4b692a4eac19f76b1150383efd8a8c46caf32ca07fe14dbd4a8a4",
+      "sha256": "3074f808ba0efb0799393e874e0bcf5e6726cd7e47abccc6265f6f90d7b7e341",
+      "edits": [
+        {
+          "unit": "U43",
+          "section": "ARC_LOGCOS",
+          "kind": "append",
+          "text": "考场保留弧长公式、余弦为正及根式绝对值化简、原函数和区间代值；三角记号解释及常规求导可压缩。"
+        },
+        {
+          "unit": "U43",
+          "section": "ARC_INTEGRAL",
+          "kind": "append",
+          "text": "考场保留自然实定义域、变限积分求导得到的斜率、完整弧长积分、三角换元的单调支及新上下限和结果；降幂与代端点运算可压缩，不省负半段。"
+        }
+      ]
+    },
+    {
+      "unitId": "U44",
+      "path": "content/U44/学习正文.json",
+      "candidatePath": "work/alignment-corrections/U44.json",
+      "reviewedPath": "work/alignment-corrections/U44.json",
+      "replaceExpectedSHA256": "923f5143136067f7b66fe5b3f25fa9b1f10bc43eee0d7a15866aeaddf1285a20",
+      "sha256": "719fe5cd0c3323cb818022d8144f9be6c950e0df8608d45e2c36c1b1d31811e2",
+      "edits": [
+        {
+          "unit": "U44",
+          "section": "ALL_SURFACES",
+          "kind": "append",
+          "text": "考场保留内外半径及次序依据、圆环体积；另逐条列外内旋转表面并说明无正面积端盖，交体积与表面积。常规幂积分可压缩，不能表面积作差。"
+        },
+        {
+          "unit": "U44",
+          "section": "PARAM_VOLUME_MAX",
+          "kind": "append",
+          "text": "考场保留$V(t)$模型与$t>0$、两端链式求导、全正域先增后减、最大位置代回$V$求最大值；原函数配系数的常规计算可压缩。"
+        }
+      ]
+    },
+    {
+      "unitId": "U51",
+      "path": "content/U51/学习正文.json",
+      "candidatePath": "work/alignment-corrections/U51.json",
+      "reviewedPath": "work/alignment-corrections/U51.json",
+      "replaceExpectedSHA256": "306dfceba0bec1aa6036cee6c04f89ed8e370755b4472df3b023cd8615def633",
+      "sha256": "bfbef9b01257fcce1a62a02ec4f40a6af686621d507bfe097873e1f7dd226e3e",
+      "edits": [
+        {
+          "unit": "U51",
+          "section": "ADJ_FOUNDATION",
+          "kind": "insertAfter",
+          "afterBlockIndex": 2,
+          "text": "反过来，若 $|A|\\ne0$，令 $X=A^*/|A|$。由这个恒等式同时得到 $AX=XA=E$，所以 $X$ 就是逆矩阵。结合下面的另一方向，方阵可逆与行列式非零等价；判断可逆时可以使用这个判据。"
+        }
+      ]
+    },
+    {
+      "unitId": "U52",
+      "path": "content/U52/学习正文.json",
+      "candidatePath": "work/alignment-corrections/U52.json",
+      "reviewedPath": "work/alignment-corrections/U52.json",
+      "replaceExpectedSHA256": "b166852687f074e7c764fd57f2a572ef847261ba7eca4ef6fcd6249f79da62a9",
+      "sha256": "0b0bf106b824916cb584dc3b9e25bd37e82bec105ed5796e0bb25781764e5207",
+      "edits": [
+        {
+          "unit": "U52",
+          "section": "RANK_PIVOTS",
+          "kind": "append",
+          "text": "对 $n$ 阶方阵，$n$ 列独立等价于有 $n$ 个主元。满主元时可以继续行化为单位矩阵 $E$。交换两行使行列式变号，一行乘非零数使行列式同乘这个数，倍加一行使行列式不变；这些操作都不改变行列式是否为零。由于 $|E|=1$，原行列式非零，再由U51的判据知矩阵可逆。因此列独立、秩为 $n$、可逆等价。反向也可直接查：若 $A$ 可逆，$Ax=0$ 两边左乘 $A^{-1}$ 后只有 $x=0$，正是各列独立的定义。"
+        },
+        {
+          "unit": "U52",
+          "section": "RANK_PIVOTS",
+          "kind": "append",
+          "text": "短回做（沿用U07的目标矩阵作教学演示）：第1、3列有主元，4个未知量中第2、4个自由。令 $x_2=s,x_4=t$，由两行依次得 $x_3=-2t,x_1=-s-t$；再分别取 $(s,t)=(1,0),(0,1)$ 写出两个方向向量，乘回U07的目标矩阵都应为零。参数个数错就返回本节主元与自由列；回乘不为零则只重算对应回代步。"
+        },
+        {
+          "unit": "U52",
+          "section": "RANK_BLOCK_WORKED",
+          "kind": "append",
+          "text": "考场保留 $AB$ 第 $j$ 列是 $A$ 各列线性组合的等式，以及拼接矩阵中仍保留 $A$ 全部列这两个理由，得到 $r(A,AB)=r(A)$。其余选项各保留一个可核反例；逐项乘法的口头说明可压缩。"
+        }
+      ]
+    },
+    {
+      "unitId": "U53",
+      "path": "content/U53/学习正文.json",
+      "candidatePath": "work/alignment-corrections/U53.json",
+      "reviewedPath": "work/alignment-corrections/U53.json",
+      "replaceExpectedSHA256": "6a00bfe75b58f95ee474b5d2eacc7f987f49f3ac3c10debcb63cf253f9d26f6f",
+      "sha256": "c776864b6d8739dfe972406b964cb119236ae8f3ef67ed2a15d135b2fc29030a",
+      "edits": [
+        {
+          "unit": "U53",
+          "section": "ADJ_RANK_WORKED",
+          "kind": "append",
+          "text": "考场保留 $4-r(A)=2$，得 $r(A)=2$；再写三阶子式全为零，所以 $A^*=O$，得到 $r(A^*)=0$。基础解系定义的重复说明可压缩，不能把两个不同的秩混写。"
+        },
+        {
+          "unit": "U53",
+          "section": "ADJ_KERNEL_WORKED",
+          "kind": "append",
+          "text": "考场保留非零 $A_{12}$ 对应第1、3、4列独立，以及 $r(A)=3$、$r(A^*)=1$；用 $A^*A=O$ 说明这三列都是解，再由解空间维数 $4-1=3$ 证明它们生成全部解。删行删列的口头说明可压缩，独立性和通解完整性的理由不能省。"
+        }
+      ]
+    },
+    {
+      "unitId": "U54",
+      "path": "content/U54/学习正文.json",
+      "candidatePath": "work/alignment-corrections/U54.json",
+      "reviewedPath": "work/alignment-corrections/U54.json",
+      "replaceExpectedSHA256": "1522e7d9c4ed419ee19f0c56f55e3f094b1e711071806bff6e174d4b8509903d",
+      "sha256": "3f72925eb03a3ed28c1b928c0af0f2c2bcb1c3f616020985e8941a53ce1d6679",
+      "edits": [
+        {
+          "unit": "U54",
+          "section": "COLUMN_SYSTEM_WORKED",
+          "kind": "append",
+          "text": "考场保留 $\\alpha_4=\\alpha_1+\\alpha_2-\\alpha_3$、由前三列独立得到的三条系数方程，以及令 $x_4=t$ 后的全部解。可直接交同一路线的特解加齐次方向，并写参数任取实数；两种参数写法之间的互换说明可压缩。"
+        }
+      ]
+    },
+    {
+      "unitId": "U55",
+      "path": "content/U55/学习正文.json",
+      "candidatePath": "work/alignment-corrections/U55.json",
+      "reviewedPath": "work/alignment-corrections/U55.json",
+      "replaceExpectedSHA256": "74e4fcbc6626173ba332a2fcbe6d68a51b0daab463bc195f0774612213323f6c",
+      "sha256": "2a588f0d40a65d20ae6208e6adeab99963852d68760416e237ad9f703fc3f255",
+      "edits": [
+        {
+          "unit": "U55",
+          "section": "EQUIVALENCE_PARAMETER",
+          "kind": "append",
+          "text": "考场保留 $r(B)=2$、$A$ 不除参数的变换结果，以及 $a=-1$、$a=2$、其余参数三支的秩，最后留下 $a=2$。等价标准形的一般原理说明可压缩，两个特殊参数不能只用行列式为零一起收下。"
+        }
+      ]
+    },
+    {
+      "unitId": "U56",
+      "path": "content/U56/学习正文.json",
+      "candidatePath": "work/alignment-corrections/U56.json",
+      "reviewedPath": "work/alignment-corrections/U56.json",
+      "replaceExpectedSHA256": "13557cb20f1ef9b194a5f63107d283377399f3039b4449af63b948fdeff73c1f",
+      "sha256": "5fb217964c7ab688bee0007714ae63c7623667133e97bb48f709f6da670d4d83",
+      "edits": [
+        {
+          "unit": "U56",
+          "section": "COLUMN_PARAM_PART1",
+          "kind": "append",
+          "text": "第Ⅰ问考场保留 $R_1(A)-3R_2(A)+R_3(A)=0$，把同一行关系用于 $B$ 得到 $a=2$。逐坐标核算的口头说明可压缩；此时先得到必要值，仍须接第Ⅱ问的可逆构造证明它确实可行。"
+        },
+        {
+          "unit": "U56",
+          "section": "COLUMN_PARAM_PART2",
+          "kind": "append",
+          "text": "第Ⅱ问考场保留三个列方程 $Ap_j=\\beta_j$、给第三列添加齐次解后所取的 $P$，以及 $|P|=1$ 和 $AP=B$ 的回乘。试选坐标、寻找简单系数的探索文字可压缩；不能只交一个满足等式却不可逆的矩阵。"
+        }
+      ]
+    },
+    {
+      "unitId": "U57",
+      "path": "content/U57/学习正文.json",
+      "candidatePath": "work/alignment-corrections/U57.json",
+      "reviewedPath": "work/alignment-corrections/U57.json",
+      "replaceExpectedSHA256": "30d25d23c0c4e9da289f104fdfb4e7faafefa3f5c16cc53ca1dff262102bccaf",
+      "sha256": "d2a1c23abccf052dec4c433faa33f2cd6b74c98da107656a6d5107ed14f76c7f",
+      "edits": [
+        {
+          "unit": "U57",
+          "section": "EIGEN_GIVEN_VECTOR",
+          "kind": "append",
+          "text": "考场保留 $Av=(1,3+2a,2)^{\\mathrm T}=\\lambda(1,1,2)^{\\mathrm T}$，由第一分量定 $\\lambda=1$，第二分量得 $a=-1$，并核第三分量一致。特征向量定义的重复说明可压缩，不能只核含参数的那一项。"
+        },
+        {
+          "unit": "U57",
+          "section": "EIGEN_SIMILAR_COLUMNS",
+          "kind": "append",
+          "text": "考场保留 $AP=P\\operatorname{diag}(0,1,2)$、三个对应的列作用，再相加得到 $A(\\alpha_1+\\alpha_2+\\alpha_3)=\\alpha_2+2\\alpha_3$。左右消去和乘法规则的口头说明可压缩，列的先后对应不能省。"
+        }
+      ]
+    },
+    {
+      "unitId": "U58",
+      "path": "content/U58/学习正文.json",
+      "candidatePath": "work/alignment-corrections/U58.json",
+      "reviewedPath": "work/alignment-corrections/U58.json",
+      "replaceExpectedSHA256": "e8bdbb53c3a2b0ad780728f20dceb6e8a008910b09dbab439f802545516d83d0",
+      "sha256": "c27333f589379926ce6e72d50684f7e1fa8b28e0952687e989e7fa0b1f96fefa",
+      "edits": [
+        {
+          "unit": "U58",
+          "section": "EIGEN_ACTION_MATRIX",
+          "kind": "append",
+          "text": "考场保留 $P$ 的列独立、$AP=PC$ 中的具体系数矩阵，以及 $|C-\\lambda E|=(2-\\lambda)[(1-\\lambda)^2+2]$；说明后一个因子对实数严格为正，故实特征值只有2。逐个系数的读法可压缩，不能把系数按行排。"
+        }
+      ]
+    },
+    {
+      "unitId": "U59",
+      "path": "content/U59/学习正文.json",
+      "candidatePath": "work/alignment-corrections/U59.json",
+      "reviewedPath": "work/alignment-corrections/U59.json",
+      "replaceExpectedSHA256": "2428839dca3ea9fc423b3984ba953fc6e2cfe757450c7eaf74da4d7e162d56f0",
+      "sha256": "34ed90888f0dd10d893db7dd67b6dfa27020aaa895f1142f07ab3240a049c6ce",
+      "edits": [
+        {
+          "unit": "U59",
+          "section": "SQUARE_ZERO_ATTAINABLE",
+          "kind": "append",
+          "text": "考场保留可逆与零矩阵两支的排除、$A^2=O$，再由列空间包含于 $Ax=0$ 的解空间得 $0<r(A)\\le2$。还须保留秩1和秩2的两个构造及其对全部原条件的回验；维数含义的重复说明可压缩，不能只交必要范围。"
+        }
+      ]
+    },
+    {
+      "unitId": "U64",
+      "path": "content/U64/学习正文.json",
+      "candidatePath": "work/alignment-corrections/U64.json",
+      "reviewedPath": "work/alignment-corrections/U64.json",
+      "replaceExpectedSHA256": "0031dddeda376bd077269a975afc14c717c9ca5faa3d39e030747551b1e2021e",
+      "sha256": "85cf5227cf9a593f0bb8e5a353352d5e0e89e4dcdf84ac1febcf4fc7a826628a",
+      "edits": [
+        {
+          "unit": "U64",
+          "section": "U64_START",
+          "kind": "replace",
+          "before": "U54的齐次方程",
+          "after": "U52“从消元看基础解系为什么有n−r个向量”的齐次求解"
+        }
+      ]
+    },
+    {
+      "unitId": "U66",
+      "path": "content/U66/学习正文.json",
+      "candidatePath": "work/alignment-corrections/U66.json",
+      "reviewedPath": "work/alignment-corrections/U66.json",
+      "replaceExpectedSHA256": "04401d24c08f4835bd6af9713dd5139c4b6ce98b7db304994f70d14e761a52f6",
+      "sha256": "f7a4b83ba99b3a9e7e38299546618d6c09e0c8074e3fd66776db55fa5f8511f0",
+      "edits": [
+        {
+          "unit": "U66",
+          "section": "U66_START",
+          "kind": "replace",
+          "before": "U54的方程求解",
+          "after": "U13“把常数列带着一起算”及自由变量部分的方程求解"
+        }
+      ]
+    },
+    {
+      "unitId": "U69",
+      "path": "content/U69/学习正文.json",
+      "candidatePath": "work/alignment-corrections/U69.json",
+      "reviewedPath": "work/alignment-corrections/U69.json",
+      "replaceExpectedSHA256": "0a16349ef4d9abb7966ce401ebfaebeeca95d5326cae63609d69e95f34a692bb",
+      "sha256": "9e5099d513a7b66d31e6989b967b69265fbbee15f3a70bf5cb7c589f8c9ce566",
+      "edits": [
+        {
+          "unit": "U69",
+          "section": "U69_START",
+          "kind": "replace",
+          "before": "U54的齐次解",
+          "after": "U52“从消元看基础解系为什么有n−r个向量”的齐次求解"
+        }
+      ]
+    },
+    {
+      "unitId": "U72",
+      "path": "content/U72/学习正文.json",
+      "candidatePath": "work/alignment-corrections/U72.json",
+      "reviewedPath": "work/alignment-corrections/U72.json",
+      "replaceExpectedSHA256": "2ff392256adaa35ea9fe9bc915ec76324e863030d5390ad3df7e32df8e5b92f7",
+      "sha256": "430dc9942d14c3be67e0163ab15ee6f89ffda3125b91a3436e6dbf6481844f4a",
+      "edits": [
+        {
+          "unit": "U72",
+          "section": "U72_START",
+          "kind": "replace",
+          "before": "U54的齐次通解",
+          "after": "U52“从消元看基础解系为什么有n−r个向量”的齐次通解"
+        }
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "path": "work/agents/alignment-early/audit.json",
+      "sha256": "8afd1dd1c8b5ff7d59667dbc3419adc70a6c2456fba4fff5ff6f000c36026404"
+    },
+    {
+      "path": "work/agents/alignment-late/audit.json",
+      "sha256": "f74f56b6c7351a28742ececcc7da35a0d40438b0a64709941a8278f3beb366e5"
+    },
+    {
+      "path": "work/agents/alignment-linear/audit.json",
+      "sha256": "bd706ecd54e2ee111be8002de44c7b74410454fd8379df718a83910672996236"
+    },
+    {
+      "path": "work/agents/alignment-early/closure.json",
+      "sha256": "8e422ef97e7c269a3cb6494eab737eecc9573dbf70f7f67e26b008a2ce6c0da9"
+    },
+    {
+      "path": "work/agents/alignment-late/closure.json",
+      "sha256": "e1f387c911d99388112cc230cd39ef1355a8b9b503029b2ceeb05f6b154de88e"
+    },
+    {
+      "path": "work/agents/alignment-linear/closure.json",
+      "sha256": "24a92c9d74ef8846dcbfc79dcb56d4db50a935103d0932d5e67bc244af2f2427"
+    },
+    {
+      "path": "work/existing_body_route.py",
+      "sha256": "8bd3320686a390ef6f5e9de4beb1be3cdd0614aea6ad910a1ed1aeeb37ddfe7b"
+    },
+    {
+      "path": "data/题目用途表.json",
+      "sha256": "7974ca4f5876df3c6865f48046015109fb9917923974d54e9853a71e307cedea"
+    },
+    {
+      "path": "qa/已有正文对齐-主控修正复核.json",
+      "sha256": "ff8c06c5c1065fefb4431a4b2b419ca4cf5af25bd8c870c3adc6425819358f12"
+    },
+    {
+      "path": "work/alignment-corrections/changes.json",
+      "sha256": "7509879e4fce3ba9fd6082c6677b003bfee50db9ae3fd11b7607751e64069cff"
+    }
+  ],
+  "closure": "qa/已有正文对齐-合入闭环.json",
+  "protected": {
+    "执行方案.md": "92f3ca33b58807781984827b465b1ff99199eec5aa37e6649608bd2bdd963fa5",
+    "data/方法与组合总表.json": "e1400284c5ba0f30331bba30f6bb65ebde5549135431e4b7e949e2a893cf3aec",
+    "data/题目用途表.json": "7974ca4f5876df3c6865f48046015109fb9917923974d54e9853a71e307cedea",
+    "资料/逐题分析/question-input.json": "a50592eff2cea02426ce9b47b5e85d3a134b7833d5c30c2cf4ab05beca5406b2",
+    "delivery/v0.5-20261102-累计U04/考研数学二学习主册.docx": "0405eeecd5f4a10689807117cb7e09fe8665ad3ef0d0edeaf8c0561f91e6b262",
+    "delivery/v0.5-20261102-累计U04/考研数学二无提示练习与测评册.docx": "6dd427a863793d6bd2720491c82fe569d554e5b964ebc30b6d597ab5c3d52085",
+    "delivery/v0.5-20261102-累计U04/release.json": "2c5aa59172e98da504f138e3c5a972c99b1aa10248e3fdeba1ed37ae51f2fa18"
+  },
+  "questionDecisions": [
+    {
+      "parentId": "M2-2016-Q03",
+      "originalRangeIds": [
+        "M2-2016-Q03-WHOLE"
+      ],
+      "completeTask": "分别判两个反常积分并核四选项",
+      "selectedRoute": "先验原函数，以内点把两个坏端分别检查",
+      "alternatives": [
+        "直接u=1/x也可，但多一次换限和方向"
+      ],
+      "selectionReasons": [
+        "分清0左右的指数行为，保留两坏端定义"
+      ],
+      "conditionsAndBranches": [
+        "每一坏端独立有限才收敛"
+      ],
+      "checkAction": "正积分各有限截断非负；第一值1",
+      "rootMathApproval": "qa/学习主册-反常与积分性质主控核验.json",
+      "independentTeachingApproval": "work/agents/main-supplement-review/improper-findings.json",
+      "closure": "work/agents/main-supplement-review/improper-closure.json",
+      "status": "审定"
+    },
+    {
+      "parentId": "M2-2016-Q06",
+      "originalRangeIds": [
+        "M2-2016-Q06-WHOLE"
+      ],
+      "completeTask": "求偏导组合，判断四个恒等式",
+      "selectedRoute": "负幂链式分别求偏导，再相加抵消",
+      "alternatives": [
+        "直接商法则也能完成，但分母偏导的两次负号更易漏"
+      ],
+      "selectionReasons": [
+        "逐项正负清楚",
+        "易用和与差回查"
+      ],
+      "conditionsAndBranches": [
+        "x≠y",
+        "每次固定另一个变量"
+      ],
+      "checkAction": "相加回原函数，其他项核非恒等",
+      "rootMathApproval": "qa/学习主册-复合二阶核后合入.json",
+      "independentTeachingApproval": "work/agents/main-supplement-review/chain-findings.json",
+      "closure": "work/agents/main-supplement-review/chain-workflow-closure.json",
+      "status": "审定"
+    },
+    {
+      "parentId": "M2-2016-Q11",
+      "originalRangeIds": [
+        "M2-2016-Q11-WHOLE"
+      ],
+      "completeTask": "由两特解反求方程",
+      "selectedRoute": "设标准形，代入两式，相减消右端再回代",
+      "alternatives": [
+        "先求某方程通解没有必要；除x²会引入无效零点分支"
+      ],
+      "selectionReasons": [
+        "只除始终非零的e^x，规范形唯一"
+      ],
+      "conditionsAndBranches": [
+        "两特解同一右端；标准形系数为1"
+      ],
+      "checkAction": "两条曲线分别代回",
+      "rootMathApproval": "qa/学习主册-线性方程积分主控核验.json",
+      "independentTeachingApproval": "work/agents/remaining-math/ode-review.json",
+      "closure": "work/agents/remaining-math/ode-closure.json",
+      "status": "审定"
+    },
+    {
+      "parentId": "M2-2016-Q14",
+      "originalRangeIds": [
+        "M2-2016-Q14-WHOLE"
+      ],
+      "completeTask": "求两矩阵等价时的a",
+      "selectedRoute": "先用行列变换保持秩，将含参矩阵化为统一形式，逐一查−1、2及其余支",
+      "alternatives": [
+        "行列式加子式或特征值也可，但行列变换直接对应等价且不添前置"
+      ],
+      "selectionReasons": [
+        "无除参数、仅两个特殊值分支，逐行看独立性"
+      ],
+      "conditionsAndBranches": [
+        "同尺寸矩阵等价当且仅当秩相等；不能只列行列式为零"
+      ],
+      "checkAction": "右矩阵秩2，左秩为1/2/3全支覆盖，只有a2",
+      "rootMathApproval": "qa/学习主册-矩阵等价主控核验.json",
+      "independentTeachingApproval": "work/agents/remaining-math/matrix-equivalence-review.json",
+      "closure": "work/agents/remaining-math/matrix-equivalence-closure.json",
+      "status": "审定"
+    },
+    {
+      "parentId": "M2-2016-Q17",
+      "completeTask": [
+        {
+          "rangeId": "M2-2016-Q17-WHOLE",
+          "originalMarker": null,
+          "text": "已知函数 $z=z(x,y)$ 由方程 $(x^2+y^2)z+\\ln z+2(x+y+1)=0$ 确定，求 $z=z(x,y)$ 的极值。",
+          "sharedConditions": "已知函数 $z=z(x,y)$ 由方程 $(x^2+y^2)z+\\ln z+2(x+y+1)=0$ 确定，求 $z=z(x,y)$ 的极值。",
+          "sourceBlocked": false,
+          "teachingStepIds": [
+            "M2-2016-Q17-STEP-01",
+            "M2-2016-Q17-STEP-02",
+            "M2-2016-Q17-STEP-03",
+            "M2-2016-Q17-STEP-04",
+            "M2-2016-Q17-STEP-05"
+          ],
+          "priorPartOutputUsed": null
+        }
+      ],
+      "selectedRoute": "核正解唯一及隐函数条件，再隐导接二阶极值判别",
+      "alternatives": [
+        "完整单M-OPT配方及邻域比较可行，另存作者见证；对初学者邻域向量构造较重"
+      ],
+      "selectionReasons": [
+        "复用已教隐导与驻点规则，连接明确；不因本主解用了两模块就断言必需组合"
+      ],
+      "conditionsAndBranches": [
+        "z>0；Fz>0；全平面存在唯一；驻点方程仅z=1"
+      ],
+      "checkAction": "F(x,y,1)为两平方之和回查最大值",
+      "originalRangeIds": [
+        "M2-2016-Q17-WHOLE"
+      ],
+      "rootMathApproval": "qa/学习主册-极值二重剩余主控核验.json",
+      "independentTeachingApproval": "work/agents/main-supplement-review/remaining-findings.json",
+      "closure": "work/agents/main-supplement-review/remaining-closure.json",
+      "status": "审定"
+    },
+    {
+      "parentId": "M2-2016-Q18",
+      "completeTask": [
+        {
+          "rangeId": "M2-2016-Q18-WHOLE",
+          "originalMarker": null,
+          "text": "设 $D$ 是由直线 $y=1$，$y=x$，$y=-x$ 围成的有界区域，计算二重积分 $\\displaystyle\\iint_D\\frac{x^2-xy-y^2}{x^2+y^2}\\,dx\\,dy$。",
+          "sharedConditions": "设 $D$ 是由直线 $y=1$，$y=x$，$y=-x$ 围成的有界区域，计算二重积分 $\\displaystyle\\iint_D\\frac{x^2-xy-y^2}{x^2+y^2}\\,dx\\,dy$。",
+          "sourceBlocked": false,
+          "teachingStepIds": [
+            "M2-2016-Q18-STEP-01",
+            "M2-2016-Q18-STEP-02",
+            "M2-2016-Q18-STEP-03",
+            "M2-2016-Q18-STEP-04"
+          ],
+          "priorPartOutputUsed": null
+        }
+      ],
+      "selectedRoute": "极坐标写扇形截线，径向积完只剩基础三角式",
+      "alternatives": [
+        "直角坐标也可，但要处理比例代换或有理式原函数"
+      ],
+      "selectionReasons": [
+        "一套极坐标就能全部完成；不把可选奇项消去计成必需"
+      ],
+      "conditionsAndBranches": [
+        "原点有界非连续可去点；θ∈[π/4,3π/4]；r≤cscθ"
+      ],
+      "checkAction": "对称配对后被积式净贡献不正，结果应负",
+      "originalRangeIds": [
+        "M2-2016-Q18-WHOLE"
+      ],
+      "rootMathApproval": "qa/学习主册-极值二重剩余主控核验.json",
+      "independentTeachingApproval": "work/agents/main-supplement-review/remaining-findings.json",
+      "closure": "work/agents/main-supplement-review/remaining-closure.json",
+      "status": "审定"
+    },
+    {
+      "parentId": "M2-2016-Q19",
+      "originalRangeIds": [
+        "M2-2016-Q19-WHOLE"
+      ],
+      "completeTask": "求u并给原方程完整通解",
+      "selectedRoute": "给定指数解作因子，降阶后解一阶线性式，回两点值并查奇点",
+      "alternatives": [
+        "直接猜原方程多项式解也可；只有猜解不保证完整性"
+      ],
+      "selectionReasons": [
+        "跟题给u结构一致；正规区间解完，再明确检查跨奇点二次可导拼接"
+      ],
+      "conditionsAndBranches": [
+        "e^x非零；2x−1不可跨零约；不除v丢零解"
+      ],
+      "checkAction": "通解两基代回，u两值，奇点左右二阶匹配",
+      "rootMathApproval": "qa/学习主册-降阶弧长旋转体主控核验.json",
+      "independentTeachingApproval": "work/agents/remaining-math/reduction-geometry-review.json",
+      "closure": "work/agents/remaining-math/reduction-geometry-closure.json",
+      "status": "审定"
+    },
+    {
+      "parentId": "M2-2016-Q20",
+      "originalRangeIds": [
+        "M2-2016-Q20-WHOLE"
+      ],
+      "completeTask": "求旋转实体体积与全部表面积",
+      "selectedRoute": "同x比较内外半径，圆环外减内；表面积逐边界相加",
+      "alternatives": [
+        "只算外半球遗漏内表面；全部转成x求表面积端点导数反而复杂"
+      ],
+      "selectionReasons": [
+        "体积用显式幂；曲面用参数弧长直接求积"
+      ],
+      "conditionsAndBranches": [
+        "0≤t≤π/2；两端半径相同无端盖；长度非负"
+      ],
+      "checkAction": "V小于半球体积、S大于外曲面",
+      "rootMathApproval": "qa/学习主册-降阶弧长旋转体主控核验.json",
+      "independentTeachingApproval": "work/agents/remaining-math/reduction-geometry-review.json",
+      "closure": "work/agents/remaining-math/reduction-geometry-closure.json",
+      "status": "审定"
+    },
+    {
+      "parentId": "M2-2017-Q04",
+      "originalRangeIds": [
+        "M2-2017-Q04-WHOLE"
+      ],
+      "completeTask": "选择可行特解形式",
+      "selectedRoute": "提出共同指数，分右端两项分别试探并验导",
+      "alternatives": [
+        "直接背共振表也可，初学易把整式都乘x"
+      ],
+      "selectionReasons": [
+        "同一因子化简直见三角项被齐次算子消掉"
+      ],
+      "conditionsAndBranches": [
+        "指数从不为0；只共振分量补x；线性叠加"
+      ],
+      "checkAction": "实际配出一组系数再排其余三项",
+      "rootMathApproval": "qa/学习主册-线性方程积分主控核验.json",
+      "independentTeachingApproval": "work/agents/remaining-math/ode-review.json",
+      "closure": "work/agents/remaining-math/ode-closure.json",
+      "status": "审定"
+    },
+    {
+      "parentId": "M2-2017-Q07",
+      "originalRangeIds": [
+        "M2-2017-Q07-WHOLE"
+      ],
+      "completeTask": "求A作用于三个给定列向量之和",
+      "selectedRoute": "先左乘P得AP=PΛ，按列对应，再线性相加",
+      "alternatives": [
+        "显式求P逆或A均无必要且P的数值也未给"
+      ],
+      "selectionReasons": [
+        "列顺序直接对应λ，不依赖新坐标或猜向量"
+      ],
+      "conditionsAndBranches": [
+        "P可逆，列独立；先乘A再线性相加"
+      ],
+      "checkAction": "列作用0/1/2对应位置固定，逐项排四选项",
+      "rootMathApproval": "qa/学习主册-特征基础与平方零主控核验.json",
+      "independentTeachingApproval": "work/agents/eigen-basic-review/review.json",
+      "closure": "qa/学习主册-特征基础与平方零独审闭环.json",
+      "status": "审定"
+    },
+    {
+      "parentId": "M2-2017-Q13",
+      "completeTask": "计算累次积分",
+      "selectedRoute": "先描述同一区域，再换成先积y",
+      "alternatives": [
+        "保持先积x不能直接套用本册基本积分表；不强求复杂原函数"
+      ],
+      "selectionReasons": [
+        "区间长度x消分母",
+        "连续补值使换序合法"
+      ],
+      "conditionsAndBranches": [
+        "0≤y≤x≤1",
+        "tan x/x在0可去补1",
+        "cos x在[0,1]为正"
+      ],
+      "checkAction": "正被积函数应得正值，积分域前后相同",
+      "originalRangeIds": [
+        "M2-2017-Q13-WHOLE"
+      ],
+      "rootMathApproval": "qa/学习主册-极值二重主控内容核验.json",
+      "independentTeachingApproval": "work/agents/main-supplement-review/ext-double-findings.json",
+      "closure": "work/agents/main-supplement-review/ext-double-closure.json",
+      "status": "审定"
+    },
+    {
+      "parentId": "M2-2017-Q14",
+      "originalRangeIds": [
+        "M2-2017-Q14-WHOLE"
+      ],
+      "completeTask": "由给定特征向量求参数a",
+      "selectedRoute": "先乘Av，按同一λ逐分量比较",
+      "alternatives": [
+        "求完整特征多项式可行但多余；逐分量除法有零分量风险"
+      ],
+      "selectionReasons": [
+        "利用已知非零向量，第一分量立即定λ，最少运算"
+      ],
+      "conditionsAndBranches": [
+        "特征向量非零；同一λ满足全部分量；不将零分量作除数"
+      ],
+      "checkAction": "a−1时Av=(1,1,2)，所有分量同时符合",
+      "rootMathApproval": "qa/学习主册-特征基础与平方零主控核验.json",
+      "independentTeachingApproval": "work/agents/eigen-basic-review/review.json",
+      "closure": "qa/学习主册-特征基础与平方零独审闭环.json",
+      "status": "审定"
+    },
+    {
+      "parentId": "M2-2017-Q15",
+      "originalRangeIds": [
+        "M2-2017-Q15-WHOLE"
+      ],
+      "completeTask": "求积分比值的右极限",
+      "selectedRoute": "原区间夹住指数，直接算权重积分",
+      "alternatives": [
+        "t=xu换元也可但会多一个积分极限交换步骤"
+      ],
+      "selectionReasons": [
+        "无需导积分或洛必达，端点根式不影响连续可积"
+      ],
+      "conditionsAndBranches": [
+        "x>0；权重非负；可除x^(3/2)"
+      ],
+      "checkAction": "上下界同时趋2/3",
+      "rootMathApproval": "qa/学习主册-积分估计判敛主控核验.json",
+      "independentTeachingApproval": "work/agents/remaining-math/estimate-review.json",
+      "closure": "work/agents/remaining-math/estimate-review.json",
+      "status": "审定"
+    },
+    {
+      "parentId": "M2-2017-Q16",
+      "originalRangeIds": [
+        "M2-2017-Q16-WHOLE"
+      ],
+      "completeTask": "求指定点一阶和二阶导数两个结果",
+      "selectedRoute": "保留未代点一阶恒等式，逐乘积再求导",
+      "alternatives": [
+        "直接套五项二阶公式是同主线速写，但初学易漏内层二阶项"
+      ],
+      "selectionReasons": [
+        "每项来源可追查",
+        "先推后代点减少漏项"
+      ],
+      "conditionsAndBranches": [
+        "f二阶连续偏导",
+        "混合偏导可交换",
+        "内层二阶可导"
+      ],
+      "checkAction": "按五项来源代x0，保留−fv",
+      "rootMathApproval": "qa/学习主册-复合二阶核后合入.json",
+      "independentTeachingApproval": "work/agents/main-supplement-review/chain-findings.json",
+      "closure": "work/agents/main-supplement-review/chain-workflow-closure.json",
+      "status": "审定"
+    },
+    {
+      "parentId": "M2-2017-Q20",
+      "completeTask": "求圆域二重积分",
+      "selectedRoute": "平移到圆心后用极坐标展开积分",
+      "alternatives": [
+        "原点极坐标也可：0≤θ≤π，0≤r≤2sinθ，但高次三角积分较长"
+      ],
+      "selectionReasons": [
+        "半径上限恒1",
+        "角域整周",
+        "三项积分易核"
+      ],
+      "conditionsAndBranches": [
+        "圆心(0,1)、半径1",
+        "面积元r",
+        "除原点和接缝外不重不漏"
+      ],
+      "checkAction": "常数项为面积π，平方项π/4，交叉项0",
+      "originalRangeIds": [
+        "M2-2017-Q20-WHOLE"
+      ],
+      "rootMathApproval": "qa/学习主册-极值二重主控内容核验.json",
+      "independentTeachingApproval": "work/agents/main-supplement-review/ext-double-findings.json",
+      "closure": "work/agents/main-supplement-review/ext-double-closure.json",
+      "status": "审定"
+    },
+    {
+      "parentId": "M2-2018-Q05",
+      "originalRangeIds": [
+        "M2-2018-Q05-WHOLE"
+      ],
+      "completeTask": "比较三个积分并核四选项",
+      "selectedRoute": "以π作标尺；M用对数端点算准，N用指数切线界，K用正性",
+      "alternatives": [
+        "反射配对可算M，但无需额外对称；精算N也可但分部更长"
+      ],
+      "selectionReasons": [
+        "避免计算非初等K，只比较原问所需大小"
+      ],
+      "conditionsAndBranches": [
+        "同区间；cos非负；除e^x正；严格性在子区间成立"
+      ],
+      "checkAction": "M=π、N<π、K>π",
+      "rootMathApproval": "qa/学习主册-反常与积分性质主控核验.json",
+      "independentTeachingApproval": "work/agents/main-supplement-review/improper-findings.json",
+      "closure": "work/agents/main-supplement-review/improper-closure.json",
+      "status": "审定"
+    },
+    {
+      "parentId": "M2-2018-Q06",
+      "completeTask": [
+        {
+          "rangeId": "M2-2018-Q06-WHOLE",
+          "originalMarker": null,
+          "text": "\\(\\displaystyle\\int_{-1}^{0}dx\\int_{-x}^{2-x^2}(1-xy)\\,dy+\\int_0^1dx\\int_x^{2-x^2}(1-xy)\\,dy=\\)（ ）。 \\(\\frac53\\) \\(\\frac56\\) \\(\\frac73\\) \\(\\frac76\\)",
+          "sharedConditions": "\\(\\displaystyle\\int_{-1}^{0}dx\\int_{-x}^{2-x^2}(1-xy)\\,dy+\\int_0^1dx\\int_x^{2-x^2}(1-xy)\\,dy=\\)（ ）。 \\(\\frac53\\) \\(\\frac56\\) \\(\\frac73\\) \\(\\frac76\\)",
+          "sourceBlocked": false,
+          "teachingStepIds": [
+            "M2-2018-Q06-STEP-01",
+            "M2-2018-Q06-STEP-02",
+            "M2-2018-Q06-STEP-03",
+            "M2-2018-Q06-STEP-04"
+          ],
+          "priorPartOutputUsed": null
+        }
+      ],
+      "selectedRoute": "合并区域，反射消去奇项，再算面积",
+      "alternatives": [
+        "原两重积分逐项直接算也可，但乘积项展开较多"
+      ],
+      "selectionReasons": [
+        "对称条件明确，内核只消xy不误消常量"
+      ],
+      "conditionsAndBranches": [
+        "区域关于y轴对称；积分可积；两块只在边界相接"
+      ],
+      "checkAction": "面积正值并逐项匹配四个数值选项",
+      "originalRangeIds": [
+        "M2-2018-Q06-WHOLE"
+      ],
+      "rootMathApproval": "qa/学习主册-极值二重剩余主控核验.json",
+      "independentTeachingApproval": "work/agents/main-supplement-review/remaining-findings.json",
+      "closure": "work/agents/main-supplement-review/remaining-closure.json",
+      "status": "审定"
+    },
+    {
+      "parentId": "M2-2018-Q08",
+      "originalRangeIds": [
+        "M2-2018-Q08-WHOLE"
+      ],
+      "completeTask": "判断四个秩等式何者恒真",
+      "selectedRoute": "按列组合证明AB不增加A的生成范围，逐项给反例",
+      "alternatives": [
+        "分块初等列变换亦可，但列组合直接说明为什么"
+      ],
+      "selectionReasons": [
+        "沿已教列组合、基础解系和伴随恒等，逐处给充分性与完整性，避免额外算法和记忆。"
+      ],
+      "conditionsAndBranches": [
+        "A、B均n阶；区分水平拼接后整体转置与分别转置再水平拼接"
+      ],
+      "checkAction": "A成立；B/C/D各给合法2阶反例",
+      "rootMathApproval": "qa/学习主册-秩与通解主控核验.json",
+      "independentTeachingApproval": "work/agents/remaining-math/rank-system-review.json",
+      "closure": "work/agents/remaining-math/rank-system-closure.json",
+      "status": "审定"
+    },
+    {
+      "parentId": "M2-2018-Q11",
+      "originalRangeIds": [
+        "M2-2018-Q11-WHOLE"
+      ],
+      "completeTask": "计算无穷上限有理式积分",
+      "selectedRoute": "同一有限截断内部分分式、合对数、再取限",
+      "alternatives": [
+        "直接猜对数比值可行，分式系数显解更可迁移"
+      ],
+      "selectionReasons": [
+        "不把两个发散反常积分相减"
+      ],
+      "conditionsAndBranches": [
+        "x≥5无极点；两项共用截断B"
+      ],
+      "checkAction": "比值趋1且积分为正",
+      "rootMathApproval": "qa/学习主册-反常与积分性质主控核验.json",
+      "independentTeachingApproval": "work/agents/main-supplement-review/improper-findings.json",
+      "closure": "work/agents/main-supplement-review/improper-closure.json",
+      "status": "审定"
+    },
+    {
+      "parentId": "M2-2018-Q14",
+      "originalRangeIds": [
+        "M2-2018-Q14-WHOLE"
+      ],
+      "completeTask": "求完整实特征值",
+      "selectedRoute": "把三个作用系数按列排C，证明相似保特征值，再按第一行展开",
+      "alternatives": [
+        "直接设v为基向量组合并比较系数亦可；两路线同一系数关系"
+      ],
+      "selectionReasons": [
+        "无需恢复A原坐标，实根问题不引无关复数前置"
+      ],
+      "conditionsAndBranches": [
+        "三基向量独立使P可逆；对实λ二次因子始终正"
+      ],
+      "checkAction": "λ2回验非零向量α1+α3；不能把C对角元都当特征值",
+      "rootMathApproval": "qa/学习主册-特征基础与平方零主控核验.json",
+      "independentTeachingApproval": "work/agents/eigen-basic-review/review.json",
+      "closure": "qa/学习主册-特征基础与平方零独审闭环.json",
+      "status": "审定"
+    },
+    {
+      "parentId": "M2-2018-Q17",
+      "completeTask": [
+        {
+          "rangeId": "M2-2018-Q17-WHOLE",
+          "originalMarker": null,
+          "text": "设平面区域D由曲线 \\(\\begin{cases}x=t-\\sin t,\\\\y=1-\\cos t\\end{cases}\\)（\\(0\\le t\\le2\\pi\\)）与x轴围成，计算二重积分 \\(\\iint_D(x+2y)\\,dxdy\\)。",
+          "sharedConditions": "设平面区域D由曲线 \\(\\begin{cases}x=t-\\sin t,\\\\y=1-\\cos t\\end{cases}\\)（\\(0\\le t\\le2\\pi\\)）与x轴围成，计算二重积分 \\(\\iint_D(x+2y)\\,dxdy\\)。",
+          "sourceBlocked": false,
+          "teachingStepIds": [
+            "M2-2018-Q17-STEP-01",
+            "M2-2018-Q17-STEP-02",
+            "M2-2018-Q17-STEP-03",
+            "M2-2018-Q17-STEP-04",
+            "M2-2018-Q17-STEP-05"
+          ],
+          "priorPartOutputUsed": null
+        }
+      ],
+      "selectedRoute": "二维参数变换展开纵切，再对t反射配对",
+      "alternatives": [
+        "参数后展开tcos kt再分部也可，但运算更长"
+      ],
+      "selectionReasons": [
+        "参数单调使整个区域一次覆盖；加权项用对称配对降低计算"
+      ],
+      "conditionsAndBranches": [
+        "x(t)严格递增；内部Jacobian1−cos t>0；反射保持权函数"
+      ],
+      "checkAction": "面积3π及纵向一阶矩5π/2逐项核对",
+      "originalRangeIds": [
+        "M2-2018-Q17-WHOLE"
+      ],
+      "rootMathApproval": "qa/学习主册-极值二重剩余主控核验.json",
+      "independentTeachingApproval": "work/agents/main-supplement-review/remaining-findings.json",
+      "closure": "work/agents/main-supplement-review/remaining-closure.json",
+      "status": "审定"
+    },
+    {
+      "parentId": "M2-2018-Q22",
+      "originalRangeIds": [
+        "M2-2018-Q22-P01",
+        "M2-2018-Q22-P02"
+      ],
+      "completeTask": "全部f0实解与各参数规范形",
+      "selectedRoute": "平方非负解括号，再按线性形式独立性配规范坐标",
+      "alternatives": [
+        "全展开三次求谱多余；QCON也可先规范形再反读零集合，存在全题单法替代"
+      ],
+      "selectionReasons": [
+        "原平方形式保留，a2独立性边界明确，不引额外谱计算"
+      ],
+      "conditionsAndBranches": [
+        "a实数；a≠2与a2两支；a2须补第三独立坐标"
+      ],
+      "checkAction": "零集合代回、detC a−2、退化支新坐标det√3",
+      "rootMathApproval": "qa/学习主册-二次型与正交变换主控核验.json",
+      "independentTeachingApproval": "work/agents/eigen-basic-review/quadratic-body-review.json",
+      "closure": "qa/学习主册-二次型与正交变换独审闭环.json",
+      "status": "审定"
+    },
+    {
+      "parentId": "M2-2018-Q23",
+      "originalRangeIds": [
+        "M2-2018-Q23-P01",
+        "M2-2018-Q23-P02"
+      ],
+      "completeTask": "求a并给一个可逆P使AP=B",
+      "selectedRoute": "原行关系经右乘保持，先锁a；按列求AP再利用齐次方向避免P重列",
+      "alternatives": [
+        "先判两秩或写全部含参P也可，后者超出只求一个的任务，前者仍需回证列变换充分性"
+      ],
+      "selectionReasons": [
+        "同一矩阵等式贯通两问；构造为何可逆可从第三行与2阶式看清"
+      ],
+      "conditionsAndBranches": [
+        "只列变换比一般等价更强；P须可逆；两个相同右端不能直接选相同列解"
+      ],
+      "checkAction": "a2；P行列式1，逐列乘回，完整答两真小问",
+      "rootMathApproval": "qa/学习主册-矩阵等价主控核验.json",
+      "independentTeachingApproval": "work/agents/remaining-math/matrix-equivalence-review.json",
+      "closure": "work/agents/remaining-math/matrix-equivalence-closure.json",
+      "status": "审定"
+    },
+    {
+      "parentId": "M2-2019-Q04",
+      "originalRangeIds": [
+        "M2-2019-Q04-WHOLE"
+      ],
+      "completeTask": "由通解反求a,b,c并选项",
+      "selectedRoute": "改变任意常数得到两齐次解，逐一代入配系数",
+      "alternatives": [
+        "识别重根−1可作考场缩写；先教任意常数为何给齐次解"
+      ],
+      "selectionReasons": [
+        "避免把非齐次特解当第三个特征根"
+      ],
+      "conditionsAndBranches": [
+        "恒等式对全部x成立；特解取常数全0"
+      ],
+      "checkAction": "两齐次项与e^x各自代回",
+      "rootMathApproval": "qa/学习主册-线性方程积分主控核验.json",
+      "independentTeachingApproval": "work/agents/remaining-math/ode-review.json",
+      "closure": "work/agents/remaining-math/ode-closure.json",
+      "status": "审定"
+    },
+    {
+      "parentId": "M2-2019-Q05",
+      "originalRangeIds": [
+        "M2-2019-Q05-WHOLE"
+      ],
+      "completeTask": "排序三个完整二重积分并选项",
+      "selectedRoute": "先约束半径，再比三个内核并交代严格性",
+      "alternatives": [
+        "实际求三个二重积分更长，非原问必要"
+      ],
+      "selectionReasons": [
+        "只用点态比较；不看区域对称就判严格"
+      ],
+      "conditionsAndBranches": [
+        "0≤r≤π/2；内部正面积子域严格"
+      ],
+      "checkAction": "1−cosr<sinr<r在内部成立",
+      "rootMathApproval": "qa/学习主册-积分估计判敛主控核验.json",
+      "independentTeachingApproval": "work/agents/remaining-math/estimate-review.json",
+      "closure": "work/agents/remaining-math/estimate-review.json",
+      "status": "审定"
+    },
+    {
+      "parentId": "M2-2019-Q07",
+      "originalRangeIds": [
+        "M2-2019-Q07-WHOLE"
+      ],
+      "completeTask": "求伴随矩阵的秩",
+      "selectedRoute": "基础解系个数→原矩阵秩→三阶子式全零→伴随为零",
+      "alternatives": [
+        "背三支结论可快捷判断，但正文先证明适用条件"
+      ],
+      "selectionReasons": [
+        "沿已教列组合、基础解系和伴随恒等，逐处给充分性与完整性，避免额外算法和记忆。"
+      ],
+      "conditionsAndBranches": [
+        "四阶、基础解系恰2；不是只有两个解"
+      ],
+      "checkAction": "核A秩2、三阶余子式均零，选A",
+      "rootMathApproval": "qa/学习主册-秩与通解主控核验.json",
+      "independentTeachingApproval": "work/agents/remaining-math/rank-system-review.json",
+      "closure": "work/agents/remaining-math/rank-system-closure.json",
+      "status": "审定"
+    },
+    {
+      "parentId": "M2-2019-Q12",
+      "originalRangeIds": [
+        "M2-2019-Q12-WHOLE"
+      ],
+      "completeTask": "求指定曲线弧长",
+      "selectedRoute": "先求斜率化ds，正余弦去绝对值，再验对数原函数",
+      "alternatives": [
+        "把lncos当高度积分是面积不是长度"
+      ],
+      "selectionReasons": [
+        "只一条标准弧长主线，所有符号可验"
+      ],
+      "conditionsAndBranches": [
+        "cos正；sec与tan先定义"
+      ],
+      "checkAction": "长度大于横向跨度，原函数逐导",
+      "rootMathApproval": "qa/学习主册-降阶弧长旋转体主控核验.json",
+      "independentTeachingApproval": "work/agents/remaining-math/reduction-geometry-review.json",
+      "closure": "work/agents/remaining-math/reduction-geometry-closure.json",
+      "status": "审定"
+    },
+    {
+      "parentId": "M2-2019-Q18",
+      "completeTask": [
+        {
+          "rangeId": "M2-2019-Q18-WHOLE",
+          "originalMarker": null,
+          "text": "（18）（本题满分10分）已知平面区域 \\(D=\\{(x,y)\\mid |x|\\le y,\\ (x^2+y^2)^3\\le y^4\\}\\)，计算二重积分 \\(\\iint_D\\frac{x+y}{\\sqrt{x^2+y^2}}\\,dxdy\\)。",
+          "sharedConditions": "（18）（本题满分10分）已知平面区域 \\(D=\\{(x,y)\\mid |x|\\le y,\\ (x^2+y^2)^3\\le y^4\\}\\)，计算二重积分 \\(\\iint_D\\frac{x+y}{\\sqrt{x^2+y^2}}\\,dxdy\\)。",
+          "sourceBlocked": false,
+          "teachingStepIds": [
+            "M2-2019-Q18-STEP-01",
+            "M2-2019-Q18-STEP-02",
+            "M2-2019-Q18-STEP-03",
+            "M2-2019-Q18-STEP-04",
+            "M2-2019-Q18-STEP-05"
+          ],
+          "priorPartOutputUsed": null
+        }
+      ],
+      "selectedRoute": "角域与径界一起极坐标化，再直接验导求积",
+      "alternatives": [
+        "先用关于y轴对称消x项也可，但无需加成必需方法"
+      ],
+      "selectionReasons": [
+        "原点另交代有界性，保留非圆径界sin²θ"
+      ],
+      "conditionsAndBranches": [
+        "r=0单独保留；θ∈[π/4,3π/4]；原点非连续补值"
+      ],
+      "checkAction": "五次三角幂的原函数求导验回",
+      "originalRangeIds": [
+        "M2-2019-Q18-WHOLE"
+      ],
+      "rootMathApproval": "qa/学习主册-极值二重剩余主控核验.json",
+      "independentTeachingApproval": "work/agents/main-supplement-review/remaining-findings.json",
+      "closure": "work/agents/main-supplement-review/remaining-closure.json",
+      "status": "审定"
+    },
+    {
+      "parentId": "M2-2019-Q23",
+      "originalRangeIds": [
+        "M2-2019-Q23-P01",
+        "M2-2019-Q23-P02"
+      ],
+      "completeTask": "求参数并构造P逆AP=B的可逆P",
+      "selectedRoute": "迹与行列式定参数，AP=PB按列先特征列再非齐次第二列",
+      "alternatives": [
+        "分别对角化A与B再拼两换基可行但双倍求解；直接九未知数冗余"
+      ],
+      "selectionReasons": [
+        "目标非对角但只有一个耦合，按列少算且容易验"
+      ],
+      "conditionsAndBranches": [
+        "相似不变量仅必要；第二列是p1−p2；P必须可逆"
+      ],
+      "checkAction": "参数回代，detP−8，完整三列AP=PB",
+      "rootMathApproval": "qa/学习主册-相似对角化与矩阵幂主控核验.json",
+      "independentTeachingApproval": "work/agents/remaining-math/similarity-power-review.json",
+      "closure": "qa/学习主册-相似对角化与矩阵幂独审闭环.json",
+      "status": "审定",
+      "sameRouteExamExpressionApproval": "work/agents/remaining-math/similarity-power-exam-expression-review.json"
+    },
+    {
+      "parentId": "M2-2020-Q01",
+      "originalRangeIds": [
+        "M2-2020-Q01-WHOLE"
+      ],
+      "completeTask": "比较四个无穷小量的阶并选择最高阶",
+      "selectedRoute": "先证明积分等价引理，再逐项核内核和上限",
+      "alternatives": [
+        "逐项洛必达也可但重复求导且容易漏复合上限"
+      ],
+      "selectionReasons": [
+        "统一条件减少四次独立记忆，不把积分等价当无条件替换"
+      ],
+      "conditionsAndBranches": [
+        "α>-1；上限正且趋0；c>0"
+      ],
+      "checkAction": "四项依次x³/3、2x^(5/2)/5、x³/3、x⁵/(5·2^(3/2))",
+      "rootMathApproval": "qa/学习主册-积分估计判敛主控核验.json",
+      "independentTeachingApproval": "work/agents/remaining-math/estimate-review.json",
+      "closure": "work/agents/remaining-math/estimate-review.json",
+      "status": "审定"
+    },
+    {
+      "parentId": "M2-2020-Q03",
+      "originalRangeIds": [
+        "M2-2020-Q03-WHOLE"
+      ],
+      "completeTask": "计算有端点缺定义的积分并核四选项",
+      "selectedRoute": "直接核(arcsin√x)²导数，分别取端点极限",
+      "alternatives": [
+        "设u=arcsin√x也可；不是必需额外方法"
+      ],
+      "selectionReasons": [
+        "微分链式正好匹配，避免换限遗漏1/2"
+      ],
+      "conditionsAndBranches": [
+        "内部0<x<1；两端分别；零端可补值，一端无界"
+      ],
+      "checkAction": "原函数求导验回，答案π²/4",
+      "rootMathApproval": "qa/学习主册-反常与积分性质主控核验.json",
+      "independentTeachingApproval": "work/agents/main-supplement-review/improper-findings.json",
+      "closure": "work/agents/main-supplement-review/improper-closure.json",
+      "status": "审定"
+    },
+    {
+      "parentId": "M2-2020-Q07",
+      "originalRangeIds": [
+        "M2-2020-Q07-WHOLE"
+      ],
+      "completeTask": "求伴随齐次方程全部解",
+      "selectedRoute": "非零余子式锁原秩3及指定独立列；伴随恒等给包含，三维补齐",
+      "alternatives": [
+        "可直接读伴随中的非零行解方程，但需恢复未知系数，不如列关系稳"
+      ],
+      "selectionReasons": [
+        "沿已教列组合、基础解系和伴随恒等，逐处给充分性与完整性，避免额外算法和记忆。"
+      ],
+      "conditionsAndBranches": [
+        "不可逆；删第1行、第2列留下列1/3/4；不能只验几个向量就是通解"
+      ],
+      "checkAction": "三个独立解且解维数3；用含零第2列的合法矩阵排三错项",
+      "rootMathApproval": "qa/学习主册-秩与通解主控核验.json",
+      "independentTeachingApproval": "work/agents/remaining-math/rank-system-review.json",
+      "closure": "work/agents/remaining-math/rank-system-closure.json",
+      "status": "审定"
+    },
+    {
+      "parentId": "M2-2020-Q10",
+      "completeTask": "计算累次积分",
+      "selectedRoute": "保留x非负条件，换序产生x²因子，再用复合幂表",
+      "alternatives": [
+        "保持原次序对根式先积x，基础表不直接匹配"
+      ],
+      "selectionReasons": [
+        "换序后正好出现内层导数",
+        "不引入负x分支"
+      ],
+      "conditionsAndBranches": [
+        "0≤x≤1",
+        "0≤y≤x²",
+        "连续内核"
+      ],
+      "checkAction": "核两种区域描述等价，原函数求导验回",
+      "originalRangeIds": [
+        "M2-2020-Q10-WHOLE"
+      ],
+      "rootMathApproval": "qa/学习主册-极值二重主控内容核验.json",
+      "independentTeachingApproval": "work/agents/main-supplement-review/ext-double-findings.json",
+      "closure": "work/agents/main-supplement-review/ext-double-closure.json",
+      "status": "审定"
+    },
+    {
+      "parentId": "M2-2020-Q11",
+      "originalRangeIds": [
+        "M2-2020-Q11-WHOLE"
+      ],
+      "completeTask": "求指定点的全微分",
+      "selectedRoute": "先记内核h，再求两个偏导系数，最后代点组成全微分",
+      "alternatives": [
+        "直接对长arctan整体分别求偏导也可，但重复抄写多"
+      ],
+      "selectionReasons": [
+        "中间量复用",
+        "不易把增量当坐标"
+      ],
+      "conditionsAndBranches": [
+        "复合函数可微",
+        "系数取(0,π)，dx/dy保留"
+      ],
+      "checkAction": "核h=0及两个偏导后再组装",
+      "rootMathApproval": "qa/学习主册-复合二阶核后合入.json",
+      "independentTeachingApproval": "work/agents/main-supplement-review/chain-findings.json",
+      "closure": "work/agents/main-supplement-review/chain-workflow-closure.json",
+      "status": "审定"
+    },
+    {
+      "parentId": "M2-2020-Q13",
+      "originalRangeIds": [
+        "M2-2020-Q13-WHOLE"
+      ],
+      "completeTask": "初值确定y并算其反常积分",
+      "selectedRoute": "重根通解定两常数，有限上限验原函数后取限",
+      "alternatives": [
+        "Gamma函数无必要；积分原方程仍要证明无穷端导数极限"
+      ],
+      "selectionReasons": [
+        "同已教根型和反常端点连接；配一次式原函数免重复分部"
+      ],
+      "conditionsAndBranches": [
+        "两个初值全部用；无穷端尾项需证明趋0"
+      ],
+      "checkAction": "原方程和两初值反代，积分有限且正",
+      "rootMathApproval": "qa/学习主册-线性方程积分主控核验.json",
+      "independentTeachingApproval": "work/agents/remaining-math/ode-review.json",
+      "closure": "work/agents/remaining-math/ode-closure.json",
+      "status": "审定"
+    },
+    {
+      "parentId": "M2-2020-Q17",
+      "completeTask": "求全部局部极值",
+      "selectedRoute": "解全梯度零方程，二阶判别，最后求函数值",
+      "alternatives": [
+        "也可在驻点处作精确增量展开判正负；展开更长，保留标准二阶判别主线"
+      ],
+      "selectionReasons": [
+        "候选完整可追踪",
+        "判别条件明确",
+        "函数值单列核符号"
+      ],
+      "conditionsAndBranches": [
+        "定义域为整个平面，无边界",
+        "二阶偏导连续",
+        "判别式为0时不得据此判定"
+      ],
+      "checkAction": "原点沿y=0排极值，极小值分三项代算",
+      "originalRangeIds": [
+        "M2-2020-Q17-WHOLE"
+      ],
+      "rootMathApproval": "qa/学习主册-极值二重主控内容核验.json",
+      "independentTeachingApproval": "work/agents/main-supplement-review/ext-double-findings.json",
+      "closure": "work/agents/main-supplement-review/ext-double-closure.json",
+      "status": "审定"
+    },
+    {
+      "parentId": "M2-2020-Q19",
+      "completeTask": [
+        {
+          "rangeId": "M2-2020-Q19-WHOLE",
+          "originalMarker": null,
+          "text": "（19）（本题满分10分）设平面区域 \\(D\\) 由直线 \\(x=1\\)，\\(x=2\\)，\\(y=x\\) 与 \\(x\\) 轴围成，计算 \\(\\iint_D\\frac{\\sqrt{x^2+y^2}}x\\,dxdy\\)。",
+          "sharedConditions": "（19）（本题满分10分）设平面区域 \\(D\\) 由直线 \\(x=1\\)，\\(x=2\\)，\\(y=x\\) 与 \\(x\\) 轴围成，计算 \\(\\iint_D\\frac{\\sqrt{x^2+y^2}}x\\,dxdy\\)。",
+          "sourceBlocked": false,
+          "teachingStepIds": [
+            "M2-2020-Q19-STEP-01",
+            "M2-2020-Q19-STEP-02",
+            "M2-2020-Q19-STEP-03",
+            "M2-2020-Q19-STEP-04",
+            "M2-2020-Q19-STEP-05"
+          ],
+          "priorPartOutputUsed": null
+        }
+      ],
+      "selectedRoute": "保留x，指数表达斜率，二维一次换元后基础求积",
+      "alternatives": [
+        "直角坐标y=xu后可接分部；标准极坐标会出现sec³需分部"
+      ],
+      "selectionReasons": [
+        "本节先讲一般换元，借C²−S²=1消根号，不再叠加分部积分"
+      ],
+      "conditionsAndBranches": [
+        "u∈[1,2]正；S严格增；v端点准确；Jacobian=uC>0"
+      ],
+      "checkAction": "C²展开积分，端点指数互为正倒数",
+      "originalRangeIds": [
+        "M2-2020-Q19-WHOLE"
+      ],
+      "rootMathApproval": "qa/学习主册-极值二重剩余主控核验.json",
+      "independentTeachingApproval": "work/agents/main-supplement-review/remaining-findings.json",
+      "closure": "work/agents/main-supplement-review/remaining-closure.json",
+      "status": "审定"
+    },
+    {
+      "parentId": "M2-2023-Q08",
+      "originalRangeIds": [
+        "M2-2023-Q08-WHOLE"
+      ],
+      "completeTask": "求完整分块伴随并对应四原选项",
+      "selectedRoute": "由TX=E逐块解逆，再用伴随等于行列式乘逆",
+      "alternatives": [
+        "直接验证D候选也完整，但初学先构造逆更容易说明乘法次序"
+      ],
+      "selectionReasons": [
+        "不背分块逆公式；逐块输入输出可回乘，复用U50展开基础"
+      ],
+      "conditionsAndBranches": [
+        "A、B可逆；块尺寸n；矩阵一般不交换；来源字母印误单列"
+      ],
+      "checkAction": "两侧乘回T*，对角为|A||B|E、非对角为O；选D而非参考段尾B",
+      "rootMathApproval": "qa/学习主册-行列式分块主控核验.json",
+      "independentTeachingApproval": "work/agents/remaining-math/det-block-review.json",
+      "closure": "work/agents/remaining-math/det-block-closure.json",
+      "status": "审定"
+    },
+    {
+      "parentId": "M2-2023-Q09",
+      "originalRangeIds": [
+        "M2-2023-Q09-WHOLE"
+      ],
+      "completeTask": "求规范形并核全选项",
+      "selectedRoute": "识别三个括号关系，和差配方并补独立坐标",
+      "alternatives": [
+        "展开完整矩阵求谱也可但多一次三次方程；直接数原平方正负错误"
+      ],
+      "selectionReasons": [
+        "二元和差立即得一正一负，新三坐标可逆独立核"
+      ],
+      "conditionsAndBranches": [
+        "原三线性形式相关，需补x1；零方向不删除"
+      ],
+      "checkAction": "新坐标det−√7、零方向代回、选项秩/符号",
+      "rootMathApproval": "qa/学习主册-二次型与正交变换主控核验.json",
+      "independentTeachingApproval": "work/agents/eigen-basic-review/quadratic-body-review.json",
+      "closure": "qa/学习主册-二次型与正交变换独审闭环.json",
+      "status": "审定"
+    },
+    {
+      "parentId": "M2-2023-Q12",
+      "originalRangeIds": [
+        "M2-2023-Q12-WHOLE"
+      ],
+      "completeTask": "求完整自然实定义域曲线弧长",
+      "selectedRoute": "先定域并FTC求斜率，再弧长积分三角换元",
+      "alternatives": [
+        "可用圆段面积等价求余积分，但与原曲线图像不可混淆"
+      ],
+      "selectionReasons": [
+        "三角换元给显式边界/分支，不猜原函数"
+      ],
+      "conditionsAndBranches": [
+        "x∈[−√3,√3]；u∈[−π/3,π/3]cos正"
+      ],
+      "checkAction": "两边全覆盖，长度至少2√3",
+      "rootMathApproval": "qa/学习主册-降阶弧长旋转体主控核验.json",
+      "independentTeachingApproval": "work/agents/remaining-math/reduction-geometry-review.json",
+      "closure": "work/agents/remaining-math/reduction-geometry-closure.json",
+      "status": "审定"
+    },
+    {
+      "parentId": "M2-2023-Q13",
+      "originalRangeIds": [
+        "M2-2023-Q13-WHOLE"
+      ],
+      "completeTask": "求二阶隐偏导通式",
+      "selectedRoute": "保留Dzx+z=2，再隐求导，最后代一阶导通分",
+      "alternatives": [
+        "对一阶导的复杂分式用商法则也可，但符号和乘积项更长"
+      ],
+      "selectionReasons": [
+        "两处zx来源明确",
+        "一般恒等式可回验"
+      ],
+      "conditionsAndBranches": [
+        "D=e^z+x≠0的局部分支",
+        "不能替换为解析额外点值"
+      ],
+      "checkAction": "代回Dzxx+e^z(zx)^2+2zx=0",
+      "rootMathApproval": "qa/学习主册-复合二阶核后合入.json",
+      "independentTeachingApproval": "work/agents/main-supplement-review/chain-findings.json",
+      "closure": "work/agents/main-supplement-review/chain-workflow-closure.json",
+      "status": "审定"
+    },
+    {
+      "parentId": "M2-2023-Q18",
+      "completeTask": [
+        {
+          "rangeId": "M2-2023-Q18-WHOLE",
+          "originalMarker": null,
+          "text": "求函数 $\\displaystyle f(x,y)=xe^{\\cos y}+\\frac{x^2}{2}$ 的极值。",
+          "sharedConditions": "求函数 $\\displaystyle f(x,y)=xe^{\\cos y}+\\frac{x^2}{2}$ 的极值。",
+          "sourceBlocked": false,
+          "teachingStepIds": [
+            "M2-2023-Q18-STEP-01",
+            "M2-2023-Q18-STEP-02",
+            "M2-2023-Q18-STEP-03",
+            "M2-2023-Q18-STEP-04",
+            "M2-2023-Q18-STEP-05"
+          ],
+          "priorPartOutputUsed": null
+        }
+      ],
+      "selectedRoute": "梯度全解，再按奇偶周期判别",
+      "alternatives": [
+        "逐周期画图较难保证不漏；配方可作全局下界回查"
+      ],
+      "selectionReasons": [
+        "保留所有整数周期，符号表统一"
+      ],
+      "conditionsAndBranches": [
+        "k∈Z；二阶连续；偶周期与奇周期均核"
+      ],
+      "checkAction": "配方回查全局下界及取等点",
+      "originalRangeIds": [
+        "M2-2023-Q18-WHOLE"
+      ],
+      "rootMathApproval": "qa/学习主册-极值二重剩余主控核验.json",
+      "independentTeachingApproval": "work/agents/main-supplement-review/remaining-findings.json",
+      "closure": "work/agents/main-supplement-review/remaining-closure.json",
+      "status": "审定"
+    },
+    {
+      "parentId": "M2-2023-Q19",
+      "originalRangeIds": [
+        "M2-2023-Q19-P01",
+        "M2-2023-Q19-P02"
+      ],
+      "completeTask": "求完整区域面积及绕x轴体积两问",
+      "selectedRoute": "同一有限截断分别建h和πh²，算原函数后取极限",
+      "alternatives": [
+        "面积倒数换元亦可；主线用已核对数根式原函数减少转变量"
+      ],
+      "selectionReasons": [
+        "两问连贯且微元差异清楚"
+      ],
+      "conditionsAndBranches": [
+        "x≥1高度正；不因趋0默认可积；分别有限极限"
+      ],
+      "checkAction": "体积与面积均正；h≤1/√2给V≤πS/√2",
+      "rootMathApproval": "qa/学习主册-反常与积分性质主控核验.json",
+      "independentTeachingApproval": "work/agents/main-supplement-review/improper-findings.json",
+      "closure": "work/agents/main-supplement-review/improper-closure.json",
+      "status": "审定"
+    },
+    {
+      "parentId": "M2-2023-Q20",
+      "completeTask": [
+        {
+          "rangeId": "M2-2023-Q20-WHOLE",
+          "originalMarker": null,
+          "text": "设平面有界区域 $D$ 位于第一象限，由曲线 $x^2+y^2-xy=1$，$x^2+y^2-xy=2$，$y=\\sqrt3x$，$y=0$ 围成，求 $\\displaystyle\\iint_D\\frac1{3x^2+y^2}\\,dx\\,dy$。",
+          "sharedConditions": "设平面有界区域 $D$ 位于第一象限，由曲线 $x^2+y^2-xy=1$，$x^2+y^2-xy=2$，$y=\\sqrt3x$，$y=0$ 围成，求 $\\displaystyle\\iint_D\\frac1{3x^2+y^2}\\,dx\\,dy$。",
+          "sourceBlocked": false,
+          "teachingStepIds": [
+            "M2-2023-Q20-STEP-01",
+            "M2-2023-Q20-STEP-02",
+            "M2-2023-Q20-STEP-03",
+            "M2-2023-Q20-STEP-04",
+            "M2-2023-Q20-STEP-05"
+          ],
+          "priorPartOutputUsed": null
+        }
+      ],
+      "selectedRoute": "按分母缩放横轴，再用极坐标",
+      "alternatives": [
+        "普通极坐标也能做，但余角积分需另换元"
+      ],
+      "selectionReasons": [
+        "径向两界之比恒√2，角积分变常量"
+      ],
+      "conditionsAndBranches": [
+        "新角φ∈[0,π/4]；h>0；面积因子r/√3"
+      ],
+      "checkAction": "原两二次曲线分别代回等于1和2",
+      "originalRangeIds": [
+        "M2-2023-Q20-WHOLE"
+      ],
+      "rootMathApproval": "qa/学习主册-极值二重剩余主控核验.json",
+      "independentTeachingApproval": "work/agents/main-supplement-review/remaining-findings.json",
+      "closure": "work/agents/main-supplement-review/remaining-closure.json",
+      "status": "审定"
+    },
+    {
+      "parentId": "M2-2023-Q22",
+      "originalRangeIds": [
+        "M2-2023-Q22-P01",
+        "M2-2023-Q22-P02"
+      ],
+      "completeTask": "恢复A，求一组可逆P和对角Λ",
+      "selectedRoute": "代单位列读A，展开特征方程，再解三个齐次方程配列",
+      "alternatives": [
+        "猜特征向量可作核验，不作为零基础主线"
+      ],
+      "selectionReasons": [
+        "步骤可复用且每个中间结果可逐列检查"
+      ],
+      "conditionsAndBranches": [
+        "题设对所有x；三个λ不同；列与对角序一致"
+      ],
+      "checkAction": "AP=PΛ、detP12，特征根和与积",
+      "rootMathApproval": "qa/学习主册-相似对角化与矩阵幂主控核验.json",
+      "independentTeachingApproval": "work/agents/remaining-math/similarity-power-review.json",
+      "closure": "qa/学习主册-相似对角化与矩阵幂独审闭环.json",
+      "status": "审定",
+      "sameRouteExamExpressionApproval": "work/agents/remaining-math/similarity-power-exam-expression-review.json"
+    },
+    {
+      "parentId": "M2-2024-Q03",
+      "originalRangeIds": [
+        "M2-2024-Q03-WHOLE"
+      ],
+      "completeTask": "判断f、g奇偶性并核四选项",
+      "selectedRoute": "给内层命名H，按负输入反射逐层核",
+      "alternatives": [
+        "只看内核奇性直接判f会漏积分反向负号"
+      ],
+      "selectionReasons": [
+        "每一层符号都有来源"
+      ],
+      "conditionsAndBranches": [
+        "h奇；积分方向；正弦奇；f非零"
+      ],
+      "checkAction": "小正x时f、g均正，排恒零的双重奇偶",
+      "rootMathApproval": "qa/学习主册-反常与积分性质主控核验.json",
+      "independentTeachingApproval": "work/agents/main-supplement-review/improper-findings.json",
+      "closure": "work/agents/main-supplement-review/improper-closure.json",
+      "status": "审定"
+    },
+    {
+      "parentId": "M2-2024-Q06",
+      "completeTask": [
+        {
+          "rangeId": "M2-2024-Q06-WHOLE",
+          "originalMarker": null,
+          "text": "题干原文 已知 $f(x,y)$ 连续，则 $\\displaystyle\\int_{\\pi/6}^{\\pi/2}\\!dx\\int_{\\sin x}^{1}f(x,y)\\,dy=$（ ）。 $\\displaystyle\\int_{1/2}^1\\!dy\\int_{\\pi/6}^{\\arcsin y}f(x,y)\\,dx$ $\\displaystyle\\int_{1/2}^1\\!dy\\int_{\\arcsin y}^{\\pi/2}f(x,y)\\,dx$ $\\displaystyle\\int_0^{1/2}\\!dy\\int_{\\pi/6}^{\\arcsin y}f(x,y)\\,dx$ $\\displaystyle\\int_0^{1/2}\\!dy\\int_{\\arcsin y}^{\\pi/2}f(x,y)\\,dx$",
+          "sharedConditions": "题干原文 已知 $f(x,y)$ 连续，则 $\\displaystyle\\int_{\\pi/6}^{\\pi/2}\\!dx\\int_{\\sin x}^{1}f(x,y)\\,dy=$（ ）。 $\\displaystyle\\int_{1/2}^1\\!dy\\int_{\\pi/6}^{\\arcsin y}f(x,y)\\,dx$ $\\displaystyle\\int_{1/2}^1\\!dy\\int_{\\arcsin y}^{\\pi/2}f(x,y)\\,dx$ $\\displaystyle\\int_0^{1/2}\\!dy\\int_{\\pi/6}^{\\arcsin y}f(x,y)\\,dx$ $\\displaystyle\\int_0^{1/2}\\!dy\\int_{\\arcsin y}^{\\pi/2}f(x,y)\\,dx$",
+          "sourceBlocked": false,
+          "teachingStepIds": [
+            "M2-2024-Q06-STEP-01",
+            "M2-2024-Q06-STEP-02",
+            "M2-2024-Q06-STEP-03",
+            "M2-2024-Q06-STEP-04"
+          ],
+          "priorPartOutputUsed": null
+        }
+      ],
+      "selectedRoute": "按正弦单调支读水平截线，逐项对照",
+      "alternatives": [
+        "只交换微分符号不改边界不可行"
+      ],
+      "selectionReasons": [
+        "先固定y再找两端，反函数支固定"
+      ],
+      "conditionsAndBranches": [
+        "x∈[π/6,π/2]；y∈[1/2,1]；连续"
+      ],
+      "checkAction": "新区域与原上下限双向核同",
+      "originalRangeIds": [
+        "M2-2024-Q06-WHOLE"
+      ],
+      "rootMathApproval": "qa/学习主册-极值二重剩余主控核验.json",
+      "independentTeachingApproval": "work/agents/main-supplement-review/remaining-findings.json",
+      "closure": "work/agents/main-supplement-review/remaining-closure.json",
+      "status": "审定"
+    },
+    {
+      "parentId": "M2-2024-Q07",
+      "originalRangeIds": [
+        "M2-2024-Q07-WHOLE"
+      ],
+      "completeTask": "判三个命题真伪并选真命题数",
+      "selectedRoute": "先教幂尾比较，再逐条证明或反例",
+      "alternatives": [
+        "只记幂函数反例不能覆盖第③的全部p，需对任意p证明"
+      ],
+      "selectionReasons": [
+        "逐条量词与有限极限标准清楚；反例算式仅作论证"
+      ],
+      "conditionsAndBranches": [
+        "连续非负；有限极限；存在p与对所有p区分"
+      ],
+      "checkAction": "①假②真③假，真命题1个",
+      "rootMathApproval": "qa/学习主册-积分估计判敛主控核验.json",
+      "independentTeachingApproval": "work/agents/remaining-math/estimate-review.json",
+      "closure": "work/agents/remaining-math/estimate-review.json",
+      "status": "审定"
+    },
+    {
+      "parentId": "M2-2024-Q08",
+      "originalRangeIds": [
+        "M2-2024-Q08-WHOLE"
+      ],
+      "completeTask": "设 $A$ 为三阶矩阵，$P=\\begin{pmatrix}1&0&0\\\\0&1&0\\\\1&0&1\\end{pmatrix}$，若 $P^{\\mathrm T}AP^2=\\begin{pmatrix}a+2c&0&c\\\\0&b&0\\\\2c&0&c\\end{pmatrix}$，则 $A=$（ ）。",
+      "selectedRoute": "构造并双侧回乘核Q=P逆；原式左右同侧消去得A=Q转置MQ平方，按顺序乘回全部位置",
+      "alternatives": [
+        "可逐元列九个线性关系；未知量更多且更易漏乘法次序，保留左右逆乘主线"
+      ],
+      "selectionReasons": [
+        "只求固定P的逆，不除a、b、c，零参数仍成立",
+        "每次乘法位置明确且可回乘全部九元核验"
+      ],
+      "conditionsAndBranches": [
+        "P的逆经PQ=QP=I确定",
+        "a、b、c任意，包括零；无额外非零假设"
+      ],
+      "checkAction": "P转置A P平方逐元回乘原M；核a+2c、c、2c三个位置和解唯一性",
+      "rootMathApproval": "qa/历史19单元-主控优选复验.json：U08保留原稿；本次仅稳定返回措辞",
+      "independentTeachingApproval": "work/agents/main-supplement-review/linear-findings.json及本轮alignment-linear完整实读与闭环",
+      "status": "审定"
+    },
+    {
+      "parentId": "M2-2024-Q09",
+      "originalRangeIds": [
+        "M2-2024-Q09-WHOLE"
+      ],
+      "completeTask": "找全部可能秩并选项",
+      "selectedRoute": "先排可逆与零矩阵，由伴随恒等得A²0，以列空间包含核限秩，再给可达演示",
+      "alternatives": [
+        "按伴随秩三支逐一讨论也可但分支更多"
+      ],
+      "selectionReasons": [
+        "必要范围和实际取到分开验证；先用不等条件缩短讨论"
+      ],
+      "conditionsAndBranches": [
+        "四阶伴随；A≠A*同时排可逆与零；A²0不能推出A0"
+      ],
+      "checkAction": "块J演示秩1/2都可达且满足全部原条件",
+      "rootMathApproval": "qa/学习主册-特征基础与平方零主控核验.json",
+      "independentTeachingApproval": "work/agents/remaining-math/adj-square-review.json",
+      "closure": "qa/学习主册-特征基础与平方零独审闭环.json",
+      "status": "审定"
+    },
+    {
+      "parentId": "M2-2024-Q12",
+      "completeTask": [
+        {
+          "rangeId": "M2-2024-Q12-WHOLE",
+          "originalMarker": null,
+          "text": "题干原文 函数 $f(x,y)=2x^3-9x^2-6y^4+12x+24y$ 的极值点是________。",
+          "sharedConditions": "题干原文 函数 $f(x,y)=2x^3-9x^2-6y^4+12x+24y$ 的极值点是________。",
+          "sourceBlocked": false,
+          "teachingStepIds": [
+            "M2-2024-Q12-STEP-01",
+            "M2-2024-Q12-STEP-02",
+            "M2-2024-Q12-STEP-03",
+            "M2-2024-Q12-STEP-04",
+            "M2-2024-Q12-STEP-05"
+          ],
+          "priorPartOutputUsed": null
+        }
+      ],
+      "selectedRoute": "偏导因式分解，判别两驻点，答极值点",
+      "alternatives": [
+        "分别画两个一元函数图也可，但仍要组合排鞍点"
+      ],
+      "selectionReasons": [
+        "原问只要点，避免以函数值代答"
+      ],
+      "conditionsAndBranches": [
+        "实数立方仅一根；两驻点全核"
+      ],
+      "checkAction": "答坐标，23仅旁注检查",
+      "originalRangeIds": [
+        "M2-2024-Q12-WHOLE"
+      ],
+      "rootMathApproval": "qa/学习主册-极值二重剩余主控核验.json",
+      "independentTeachingApproval": "work/agents/main-supplement-review/remaining-findings.json",
+      "closure": "work/agents/main-supplement-review/remaining-closure.json",
+      "status": "审定"
+    },
+    {
+      "parentId": "M2-2024-Q13",
+      "originalRangeIds": [
+        "M2-2024-Q13-WHOLE"
+      ],
+      "completeTask": "求经过初值的隐式解并说明有效支",
+      "selectedRoute": "令u=x+y，分离变量，按初值选u正支",
+      "alternatives": [
+        "直接在y上分离不成立；只交隐式关系会夹入另一支"
+      ],
+      "selectionReasons": [
+        "重复和式一次替换就分离；逆映射单调可核最大区间"
+      ],
+      "conditionsAndBranches": [
+        "x+y≠0；u初值1且不能穿0；H′正"
+      ],
+      "checkAction": "隐式求导还原，初值，x>π/4",
+      "rootMathApproval": "qa/学习主册-降阶弧长旋转体主控核验.json",
+      "independentTeachingApproval": "work/agents/remaining-math/reduction-geometry-review.json",
+      "closure": "work/agents/remaining-math/reduction-geometry-closure.json",
+      "status": "审定"
+    },
+    {
+      "parentId": "M2-2024-Q17",
+      "completeTask": [
+        {
+          "rangeId": "M2-2024-Q17-WHOLE",
+          "originalMarker": null,
+          "text": "题干原文 设平面有界区域 $D$ 位于第一象限，由曲线 $xy=\\dfrac13$，$xy=3$ 与直线 $y=\\dfrac13x$，$y=3x$ 围成，计算 $\\displaystyle\\iint_D(1+x-y)\\,dx\\,dy$。",
+          "sharedConditions": "题干原文 设平面有界区域 $D$ 位于第一象限，由曲线 $xy=\\dfrac13$，$xy=3$ 与直线 $y=\\dfrac13x$，$y=3x$ 围成，计算 $\\displaystyle\\iint_D(1+x-y)\\,dx\\,dy$。",
+          "sourceBlocked": false,
+          "teachingStepIds": [
+            "M2-2024-Q17-STEP-01",
+            "M2-2024-Q17-STEP-02",
+            "M2-2024-Q17-STEP-03",
+            "M2-2024-Q17-STEP-04",
+            "M2-2024-Q17-STEP-05"
+          ],
+          "priorPartOutputUsed": null
+        }
+      ],
+      "selectedRoute": "令u=xy,v=y/x，矩形域直接积分",
+      "alternatives": [
+        "原直角坐标可分段；极坐标也可但径界易倒置"
+      ],
+      "selectionReasons": [
+        "两组给定边界直接变常数，不另用对称法"
+      ],
+      "conditionsAndBranches": [
+        "第一象限唯一正根；u,v∈[1/3,3]；Jacobian=1/(2v)"
+      ],
+      "checkAction": "两根式积分端点相同消掉；面积项正",
+      "originalRangeIds": [
+        "M2-2024-Q17-WHOLE"
+      ],
+      "rootMathApproval": "qa/学习主册-极值二重剩余主控核验.json",
+      "independentTeachingApproval": "work/agents/main-supplement-review/remaining-findings.json",
+      "closure": "work/agents/main-supplement-review/remaining-closure.json",
+      "status": "审定"
+    },
+    {
+      "parentId": "M2-2024-Q19",
+      "originalRangeIds": [
+        "M2-2024-Q19-WHOLE"
+      ],
+      "completeTask": "求t>0上V的最大值",
+      "selectedRoute": "先建圆盘积分，FTC逐限求导判全域增减，最后算最大值",
+      "alternatives": [
+        "先积分再求导也可但抄写更多；成品分部公式无需额外引入"
+      ],
+      "selectionReasons": [
+        "最值定位不依赖长积分，值用待定一次式验原函数"
+      ],
+      "conditionsAndBranches": [
+        "t>0；上限2t导数2；先平方整个高度"
+      ],
+      "checkAction": "最优t代回完整V，不只报t",
+      "rootMathApproval": "qa/学习主册-降阶弧长旋转体主控核验.json",
+      "independentTeachingApproval": "work/agents/remaining-math/reduction-geometry-review.json",
+      "closure": "work/agents/remaining-math/reduction-geometry-closure.json",
+      "status": "审定"
+    },
+    {
+      "parentId": "M2-2024-Q22",
+      "originalRangeIds": [
+        "M2-2024-Q22-P01",
+        "M2-2024-Q22-P02"
+      ],
+      "completeTask": "求a,b并正交变换到标准形",
+      "selectedRoute": "全部kerA代Bt得参及严格包含，后算BA秩1基并单位化",
+      "alternatives": [
+        "仅零解不能给参；先一般a,b对BA求谱无谓且可能非对称；行空间包含亦可但抽象"
+      ],
+      "selectionReasons": [
+        "一个自由参数代入锁两参；秩1方向可直接看不用三次行列式"
+      ],
+      "conditionsAndBranches": [
+        "包含对所有t；不同解需另验；BA在确定参数后实对称；重复零根列需互相正交"
+      ],
+      "checkAction": "严格包含向量(1,−1,0)，Q转置Q与HQ=Qdiag6/0/0",
+      "rootMathApproval": "qa/学习主册-二次型与正交变换主控核验.json",
+      "independentTeachingApproval": "work/agents/remaining-math/quadratic-body-review.json",
+      "closure": "qa/学习主册-二次型与正交变换独审闭环.json",
+      "status": "审定"
+    },
+    {
+      "parentId": "M2-2025-Q03",
+      "originalRangeIds": [
+        "M2-2025-Q03-WHOLE"
+      ],
+      "completeTask": "求每个解积分均收敛的全部参数",
+      "selectedRoute": "按实根/重根/复根列基本解，逐个有限积分核必要充分",
+      "alternatives": [
+        "已证明后可缩写为根实部全负；先背口令会漏边界"
+      ],
+      "selectionReasons": [
+        "参数三支和所有常数可追查；直接指数三角原函数避免额外比较法"
+      ],
+      "conditionsAndBranches": [
+        "任一解非存在某解；a=−2/−1/0/2逐核"
+      ],
+      "checkAction": "区间并集及四选项逐项比较",
+      "rootMathApproval": "qa/学习主册-线性方程积分主控核验.json",
+      "independentTeachingApproval": "work/agents/remaining-math/ode-review.json",
+      "closure": "work/agents/remaining-math/ode-closure.json",
+      "status": "审定"
+    },
+    {
+      "parentId": "M2-2025-Q05",
+      "completeTask": [
+        {
+          "rangeId": "M2-2025-Q05-WHOLE",
+          "originalMarker": null,
+          "text": "题干原文 设函数 $f(x,y)$ 连续，则 $\\displaystyle\\int_{-2}^{2}\\!dx\\int_{4-x^2}^{4}f(x,y)\\,dy=$（ ）。 $\\displaystyle\\int_0^4\\left[\\int_{-2}^{-\\sqrt{4-y}}f(x,y)\\,dx+\\int_{\\sqrt{4-y}}^2 f(x,y)\\,dx\\right]dy$ $\\displaystyle\\int_0^4\\left[\\int_{-2}^{\\sqrt{4-y}}f(x,y)\\,dx+\\int_{\\sqrt{4-y}}^2 f(x,y)\\,dx\\right]dy$ $\\displaystyle\\int_0^4\\left[\\int_{-2}^{-\\sqrt{4-y}}f(x,y)\\,dx+\\int_2^{\\sqrt{4-y}} f(x,y)\\,dx\\right]dy$ $\\displaystyle2\\int_0^4\\!dy\\int_{\\sqrt{4-y}}^2f(x,y)\\,dx$",
+          "sharedConditions": "题干原文 设函数 $f(x,y)$ 连续，则 $\\displaystyle\\int_{-2}^{2}\\!dx\\int_{4-x^2}^{4}f(x,y)\\,dy=$（ ）。 $\\displaystyle\\int_0^4\\left[\\int_{-2}^{-\\sqrt{4-y}}f(x,y)\\,dx+\\int_{\\sqrt{4-y}}^2 f(x,y)\\,dx\\right]dy$ $\\displaystyle\\int_0^4\\left[\\int_{-2}^{\\sqrt{4-y}}f(x,y)\\,dx+\\int_{\\sqrt{4-y}}^2 f(x,y)\\,dx\\right]dy$ $\\displaystyle\\int_0^4\\left[\\int_{-2}^{-\\sqrt{4-y}}f(x,y)\\,dx+\\int_2^{\\sqrt{4-y}} f(x,y)\\,dx\\right]dy$ $\\displaystyle2\\int_0^4\\!dy\\int_{\\sqrt{4-y}}^2f(x,y)\\,dx$",
+          "sourceBlocked": false,
+          "teachingStepIds": [
+            "M2-2025-Q05-STEP-01",
+            "M2-2025-Q05-STEP-02",
+            "M2-2025-Q05-STEP-03",
+            "M2-2025-Q05-STEP-04"
+          ],
+          "priorPartOutputUsed": null
+        }
+      ],
+      "selectedRoute": "保留两端横截线，分段列界并核四选项",
+      "alternatives": [
+        "两端积分不能在未知f下擅自加倍"
+      ],
+      "selectionReasons": [
+        "画一条水平截线就能看出中间缺口和方向"
+      ],
+      "conditionsAndBranches": [
+        "y∈[0,4]；x有左右两支；f未给偶性"
+      ],
+      "checkAction": "检查负根、正根及每段从小到大",
+      "originalRangeIds": [
+        "M2-2025-Q05-WHOLE"
+      ],
+      "rootMathApproval": "qa/学习主册-极值二重剩余主控核验.json",
+      "independentTeachingApproval": "work/agents/main-supplement-review/remaining-findings.json",
+      "closure": "work/agents/main-supplement-review/remaining-closure.json",
+      "status": "审定"
+    },
+    {
+      "parentId": "M2-2025-Q11",
+      "originalRangeIds": [
+        "M2-2025-Q11-WHOLE"
+      ],
+      "completeTask": "求参数所有解并核积分合法域",
+      "selectedRoute": "先查移动极点，再共截断拆分并解参数",
+      "alternatives": [
+        "先算通式后筛域容易引入内部极点主值"
+      ],
+      "selectionReasons": [
+        "先限定a>-2；a0直接查，整个过程不除a"
+      ],
+      "conditionsAndBranches": [
+        "a=-2端点极点；a<-2内部极点；a0值0"
+      ],
+      "checkAction": "解a2回代为ln2且无极点",
+      "rootMathApproval": "qa/学习主册-反常与积分性质主控核验.json",
+      "independentTeachingApproval": "work/agents/main-supplement-review/improper-findings.json",
+      "closure": "work/agents/main-supplement-review/improper-closure.json",
+      "status": "审定"
+    },
+    {
+      "parentId": "M2-2025-Q16",
+      "originalRangeIds": [
+        "M2-2025-Q16-WHOLE"
+      ],
+      "completeTask": "求给定列关系的非齐次通解",
+      "selectedRoute": "把第4列换成前3列，独立列系数逐项比较，保留一自由参数",
+      "alternatives": [
+        "先特解加齐次通解也可，用于回查但不重复两套长解"
+      ],
+      "selectionReasons": [
+        "沿已教列组合、基础解系和伴随恒等，逐处给充分性与完整性，避免额外算法和记忆。"
+      ],
+      "conditionsAndBranches": [
+        "A仅给4列，不擅加行数；前3列独立使系数比较充要"
+      ],
+      "checkAction": "任意参数代回；每个解都被系数等式覆盖",
+      "rootMathApproval": "qa/学习主册-秩与通解主控核验.json",
+      "independentTeachingApproval": "work/agents/remaining-math/rank-system-review.json",
+      "closure": "work/agents/remaining-math/rank-system-closure.json",
+      "status": "审定"
+    },
+    {
+      "parentId": "M2-2025-Q19",
+      "completeTask": [
+        {
+          "rangeId": "M2-2025-Q19-WHOLE",
+          "originalMarker": null,
+          "text": "题干原文 设函数 $f(x,y)$ 可微且满足 $df(x,y)=-2xe^{-y}\\,dx+e^{-y}(x^2-y-1)\\,dy$，$f(0,0)=2$，求 $f(x,y)$，并求 $f(x,y)$ 的极值。",
+          "sharedConditions": "题干原文 设函数 $f(x,y)$ 可微且满足 $df(x,y)=-2xe^{-y}\\,dx+e^{-y}(x^2-y-1)\\,dy$，$f(0,0)=2$，求 $f(x,y)$，并求 $f(x,y)$ 的极值。",
+          "sourceBlocked": false,
+          "teachingStepIds": [
+            "M2-2025-Q19-STEP-01",
+            "M2-2025-Q19-STEP-02",
+            "M2-2025-Q19-STEP-03",
+            "M2-2025-Q19-STEP-04",
+            "M2-2025-Q19-STEP-05",
+            "M2-2025-Q19-STEP-06",
+            "M2-2025-Q19-STEP-07"
+          ],
+          "priorPartOutputUsed": null
+        }
+      ],
+      "selectedRoute": "对x恢复函数，保留C(y)，匹配另一偏导与初值，再判极值",
+      "alternatives": [
+        "可识别全微分或沿折线路径积分；直接丢C(y)不可行"
+      ],
+      "selectionReasons": [
+        "待定一次式求导匹配，避免额外分部积分；两个原任务连贯完成"
+      ],
+      "conditionsAndBranches": [
+        "全微分两系数都匹配；初值；光滑及驻点全解"
+      ],
+      "checkAction": "两偏导和初值分别代回，单变量上界复验",
+      "originalRangeIds": [
+        "M2-2025-Q19-WHOLE"
+      ],
+      "rootMathApproval": "qa/学习主册-极值二重剩余主控核验.json",
+      "independentTeachingApproval": "work/agents/main-supplement-review/remaining-findings.json",
+      "closure": "work/agents/main-supplement-review/remaining-closure.json",
+      "status": "审定"
+    },
+    {
+      "parentId": "M2-2025-Q20",
+      "completeTask": [
+        {
+          "rangeId": "M2-2025-Q20-WHOLE",
+          "originalMarker": null,
+          "text": "题干原文 已知平面有界区域 $D=\\{(x,y)\\mid x^2+y^2\\le4x,\\ x^2+y^2\\le4y\\}$，计算 $\\displaystyle\\iint_D(x-y)^2\\,dx\\,dy$。",
+          "sharedConditions": "题干原文 已知平面有界区域 $D=\\{(x,y)\\mid x^2+y^2\\le4x,\\ x^2+y^2\\le4y\\}$，计算 $\\displaystyle\\iint_D(x-y)^2\\,dx\\,dy$。",
+          "sourceBlocked": false,
+          "teachingStepIds": [
+            "M2-2025-Q20-STEP-01",
+            "M2-2025-Q20-STEP-02",
+            "M2-2025-Q20-STEP-03",
+            "M2-2025-Q20-STEP-04",
+            "M2-2025-Q20-STEP-05"
+          ],
+          "priorPartOutputUsed": null
+        }
+      ],
+      "selectedRoute": "极坐标取两半径上限的较小者，在π/4分段",
+      "alternatives": [
+        "按x=y对称配对可缩短；正文逐段给原函数回查，不另强加对称方法"
+      ],
+      "selectionReasons": [
+        "交集与分段来源直接可见，避免只积分一个圆盘"
+      ],
+      "conditionsAndBranches": [
+        "第一象限；两界同时满足；面积元r"
+      ],
+      "checkAction": "两段独立代端点得相同值，合计正",
+      "originalRangeIds": [
+        "M2-2025-Q20-WHOLE"
+      ],
+      "rootMathApproval": "qa/学习主册-极值二重剩余主控核验.json",
+      "independentTeachingApproval": "work/agents/main-supplement-review/remaining-findings.json",
+      "closure": "work/agents/main-supplement-review/remaining-closure.json",
+      "status": "审定"
+    }
+  ],
+  "acceptance": {
+    "path": "qa/已有正文对齐-修订共同验收.json",
+    "sha256": "5c4abe6b837bf3169ee8fcb7a5efd87e74bf6ac6ce8d069349cbcd52b5c65eb7"
+  }
+}

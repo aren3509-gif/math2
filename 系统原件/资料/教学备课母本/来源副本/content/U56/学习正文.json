@@ -1,0 +1,320 @@
+{
+  "schemaVersion": "main-learning-body-v1",
+  "unitId": "U56",
+  "workedParentIds": [
+    "M2-2018-Q23"
+  ],
+  "sections": [
+    {
+      "id": "U56_START",
+      "title": "只作列变换：右乘矩阵必须可逆",
+      "level": 2,
+      "blocks": [
+        {
+          "kind": "paragraph",
+          "text": "先会U51的矩阵乘法与逆、U54的按列解方程。一般等价允许行、列变换；只作列变换时，每个新列由原列组合得到，原列的生成空间保持不变。"
+        }
+      ]
+    },
+    {
+      "id": "COLUMN_RIGHT_MULTIPLY",
+      "title": "列变换为什么写成AP=B",
+      "level": 2,
+      "blocks": [
+        {
+          "kind": "paragraph",
+          "text": "对单位矩阵做一次初等列变换得到初等矩阵H，AH就是对A做同样列变换；因为该动作可逆，H也可逆。连续列变换的结果为AP，其中P是这些初等矩阵依次的乘积，因而可逆。"
+        },
+        {
+          "kind": "paragraph",
+          "text": "反过来，方阵P可逆时能经初等行变换化为单位矩阵，倒回去便知P是若干初等矩阵的乘积。行交换和非零倍乘所得初等矩阵，右乘时也分别作同号列交换和倍乘；由 $R_i\\leftarrow R_i+kR_j$ 得到的初等矩阵，右乘时作 $C_j\\leftarrow C_j+kC_i$。这些矩阵的逆也对应可逆的初等列动作。因此右乘这些矩阵，就能把A列变换成AP；只须构造可逆P并核AP=B。"
+        }
+      ]
+    },
+    {
+      "id": "COLUMN_PARAM_PART1",
+      "title": "第Ⅰ问：把原来的行关系带到B",
+      "level": 2,
+      "blocks": [
+        {
+          "kind": "question",
+          "parentId": "M2-2018-Q23",
+          "rangeIds": [
+            "M2-2018-Q23-P01",
+            "M2-2018-Q23-P02"
+          ],
+          "stem": "已知a是常数，且矩阵 $A=\\begin{pmatrix}1&2&a\\\\1&3&0\\\\2&7&-a\\end{pmatrix}$ 可经初等列变换化为矩阵 $B=\\begin{pmatrix}1&a&2\\\\0&1&1\\\\-1&1&1\\end{pmatrix}$。 （Ⅰ）求a； （Ⅱ）求满足AP=B的可逆矩阵P。",
+          "options": [],
+          "score": 11,
+          "sources": [
+            {
+              "sourceId": "src15",
+              "kind": "answer",
+              "relativePath": "资料/答案解析/数学二解析2018.pdf",
+              "physicalPage": 7,
+              "printedPage": null,
+              "sha256": "8ae8abbeed79616d36038f5b70f7c69a6a5005c09377327f6b842d9267a4d501",
+              "pageVerification": "历史定位，待本轮逐页核对"
+            },
+            {
+              "sourceId": "src2",
+              "kind": "paper",
+              "relativePath": "资料/真题原卷/2018年考研数学（二）真题.pdf",
+              "physicalPage": 4,
+              "printedPage": 4,
+              "sha256": "c4d973842c720bc8fcbaf49cc5971dab307bdeafa4a58b181537c59f7dcaa22e",
+              "pageVerification": "主控原页已核"
+            }
+          ],
+          "originalParts": [
+            {
+              "rangeId": "M2-2018-Q23-P01",
+              "originalMarker": "（Ⅰ）",
+              "text": "求a；"
+            },
+            {
+              "rangeId": "M2-2018-Q23-P02",
+              "originalMarker": "（Ⅱ）",
+              "text": "求满足AP=B的可逆矩阵P。"
+            }
+          ]
+        },
+        {
+          "kind": "note",
+          "text": "第Ⅰ问考点：右乘保持行关系；难点是不能把“同秩”直接当成“只列变换”。",
+          "styleRole": "旁注"
+        },
+        {
+          "kind": "paragraph",
+          "text": "在给定A中，第一行减去第二行的3倍，再加第三行，三个位置都为0："
+        },
+        {
+          "kind": "equation",
+          "latex": "R_1(A)-3R_2(A)+R_3(A)=(0,0,0).",
+          "editable": true
+        },
+        {
+          "kind": "paragraph",
+          "text": "右乘同一个P，行的这个线性关系仍为零。由于AP=B，同样组合B的三行也必须为零："
+        },
+        {
+          "kind": "equation",
+          "latex": "R_1(B)-3R_2(B)+R_3(B)=(0,a-2,0)=(0,0,0)\\Rightarrow\\boxed{a=2}.",
+          "editable": true
+        },
+        {
+          "kind": "paragraph",
+          "text": "这先给出必要值；下面构造可逆P，回证a=2确实能实现题给列变换。"
+        },
+        {
+          "kind": "note",
+          "text": "第Ⅰ问考场保留 $R_1(A)-3R_2(A)+R_3(A)=0$，把同一行关系用于 $B$ 得到 $a=2$。逐坐标核算的口头说明可压缩；此时先得到必要值，仍须接第Ⅱ问的可逆构造证明它确实可行。",
+          "styleRole": "旁注"
+        }
+      ]
+    },
+    {
+      "id": "COLUMN_PARAM_PART2",
+      "title": "第Ⅱ问：两个相同右端，要选不同的列解",
+      "level": 2,
+      "blocks": [
+        {
+          "kind": "note",
+          "text": "第Ⅱ问考点：按列解矩阵等式、齐次方向与可逆性。突破：先有每列的解，再选出一个整体可逆的组合。",
+          "styleRole": "旁注"
+        },
+        {
+          "kind": "paragraph",
+          "text": "代入 $a=2$，记 $A=(\\alpha_1,\\alpha_2,\\alpha_3)$、$B=(\\beta_1,\\beta_2,\\beta_3)$。要求某列z的表示 $c\\alpha_1+d\\alpha_2=z$，先取前两个坐标解系数："
+        },
+        {
+          "kind": "equation",
+          "latex": "c+2d=z_1,\\quad c+3d=z_2\\quad\\Rightarrow\\quad d=z_2-z_1,\\quad c=3z_1-2z_2.",
+          "editable": true
+        },
+        {
+          "kind": "paragraph",
+          "text": "再核第三坐标：A的前两列以及这里所需的 $\\alpha_3,\\beta_1,\\beta_2$ 都满足 $z_3=-z_1+3z_2$，所以前两坐标匹配后第三个也匹配。分别代入三列的前两坐标 $(2,0)$、$(1,0)$、$(2,1)$，得到系数对 $(6,-2)$、$(3,-1)$、$(4,-1)$；B的后两列相同，因此："
+        },
+        {
+          "kind": "equation",
+          "latex": "\\alpha_3=6\\alpha_1-2\\alpha_2,\\qquad\\beta_1=3\\alpha_1-\\alpha_2,\\qquad\\beta_2=\\beta_3=4\\alpha_1-\\alpha_2.",
+          "editable": true
+        },
+        {
+          "kind": "paragraph",
+          "text": "若 $P=(p_1,p_2,p_3)$，则AP=B恰是 $Ap_j=\\beta_j$ 三个列方程。前两列先取："
+        },
+        {
+          "kind": "equation",
+          "latex": "p_1=\\begin{pmatrix}3\\\\-1\\\\0\\end{pmatrix},\\qquad p_2=\\begin{pmatrix}4\\\\-1\\\\0\\end{pmatrix}.",
+          "editable": true
+        },
+        {
+          "kind": "paragraph",
+          "text": "第三列若照抄 $p_2$，P有两列相同就不可逆。由原列关系，$v=(-6,2,1)^{\\mathrm T}$ 满足Av=0；给第三列加这个齐次解，不改变它的右端："
+        },
+        {
+          "kind": "equation",
+          "latex": "p_3=p_2+v=\\begin{pmatrix}-2\\\\1\\\\1\\end{pmatrix},\\qquad\\boxed{P=\\begin{pmatrix}3&4&-2\\\\-1&-1&1\\\\0&0&1\\end{pmatrix}.}",
+          "editable": true
+        },
+        {
+          "kind": "paragraph",
+          "text": "沿第三行展开行列式，得到1；这个P确实可逆。再逐列回乘，确认所有列方程成立："
+        },
+        {
+          "kind": "equation",
+          "latex": "|P|=\\begin{vmatrix}3&4\\\\-1&-1\\end{vmatrix}=1,\\qquad AP=(\\beta_1,\\beta_2,\\beta_2)=B.",
+          "editable": true
+        },
+        {
+          "kind": "note",
+          "text": "题目求一个可逆P，满足条件的构造不唯一。若AP=B却行列式为0，返回第三列加齐次解的步骤；若只算出a，没有完成第Ⅱ问。第Ⅰ问必要值与这里的可逆构造一起，才完成两问。",
+          "styleRole": "旁注"
+        },
+        {
+          "kind": "note",
+          "text": "第Ⅱ问考场保留三个列方程 $Ap_j=\\beta_j$、给第三列添加齐次解后所取的 $P$，以及 $|P|=1$ 和 $AP=B$ 的回乘。试选坐标、寻找简单系数的探索文字可压缩；不能只交一个满足等式却不可逆的矩阵。",
+          "styleRole": "旁注"
+        }
+      ]
+    }
+  ],
+  "authorMetadata": {
+    "sourceSnapshots": {
+      "M2-2018-Q23": {
+        "id": "M2-2018-Q23",
+        "legacyKey": "2018:23",
+        "year": 2018,
+        "exam": "全国硕士研究生招生考试",
+        "subject": "数学（二）",
+        "paperIdentity": "用户提供本地题卷，不冒称官方全文逐字认证",
+        "questionNumber": 23,
+        "kind": "solution",
+        "score": 11,
+        "scoreEvidence": {
+          "kind": "previously-verified-complete-stem",
+          "recordId": "new-t18-23",
+          "sourceId": "src2",
+          "page": 4,
+          "exactText": "本题满分11分"
+        },
+        "fullStem": "题干原文 （23）（本题满分11分）已知a是常数，且矩阵 \\(A=\\begin{pmatrix}1&2&a\\\\1&3&0\\\\2&7&-a\\end{pmatrix}\\) 可经初等列变换化为矩阵 \\(B=\\begin{pmatrix}1&a&2\\\\0&1&1\\\\-1&1&1\\end{pmatrix}\\)。 （Ⅰ）求a； （Ⅱ）求满足AP=B的可逆矩阵P。",
+        "fullStemStatus": "原转录逐字保留；待本轮完整原页核验后形成核准题面",
+        "originalTranscriptions": [
+          {
+            "id": "new-t18-23",
+            "stem": "题干原文 （23）（本题满分11分）已知a是常数，且矩阵 \\(A=\\begin{pmatrix}1&2&a\\\\1&3&0\\\\2&7&-a\\end{pmatrix}\\) 可经初等列变换化为矩阵 \\(B=\\begin{pmatrix}1&a&2\\\\0&1&1\\\\-1&1&1\\end{pmatrix}\\)。 （Ⅰ）求a； （Ⅱ）求满足AP=B的可逆矩阵P。",
+            "knowledge": "6 · 考查知识点 初等列变换与右乘；秩不变性；行相关关系；子式判秩；含参消元。 6 · 考查知识点 不可逆矩阵方程；多个右端同时消元；列解与自由变量；零空间；参数行列式；AP=B代回。",
+            "sourceLinks": [
+              {
+                "id": "src2",
+                "page": 4
+              },
+              {
+                "id": "src15",
+                "page": 7
+              }
+            ]
+          }
+        ],
+        "sourceRecordAliases": [
+          "new-t18-23"
+        ],
+        "sources": [
+          {
+            "sourceId": "src15",
+            "kind": "answer",
+            "relativePath": "资料/答案解析/数学二解析2018.pdf",
+            "physicalPage": 7,
+            "printedPage": null,
+            "sha256": "8ae8abbeed79616d36038f5b70f7c69a6a5005c09377327f6b842d9267a4d501",
+            "pageVerification": "历史定位，待本轮逐页核对"
+          },
+          {
+            "sourceId": "src2",
+            "kind": "paper",
+            "relativePath": "资料/真题原卷/2018年考研数学（二）真题.pdf",
+            "physicalPage": 4,
+            "printedPage": 4,
+            "sha256": "c4d973842c720bc8fcbaf49cc5971dab307bdeafa4a58b181537c59f7dcaa22e",
+            "pageVerification": "主控原页已核"
+          }
+        ],
+        "ranges": [
+          "M2-2018-Q23-P01",
+          "M2-2018-Q23-P02"
+        ],
+        "graphics": {
+          "status": "主控已核无独立原题图",
+          "items": []
+        },
+        "historicalAnalysis": {
+          "key": "2018:23",
+          "completeTarget": "已知含参A可经初等列变换化为B，(Ⅰ)求a；(Ⅱ)求满足AP=B的一个可逆矩阵P。",
+          "syllabusDomains": [
+            "L2",
+            "L4"
+          ],
+          "requiredAbilities": [
+            "用列变换保持列空间的条件确定参数",
+            "求满足矩阵方程的可逆解",
+            "验证可逆性及AP=B"
+          ],
+          "dependencyChain": [
+            "列变换等价条件确定a→求该参数下的可逆右乘矩阵P"
+          ],
+          "conditionTraps": [
+            "只允许初等列变换",
+            "A与B均含a",
+            "P必须可逆"
+          ],
+          "reviewNotes": "",
+          "stemReadInFull": true,
+          "originalPdfReopened": false,
+          "agentDomainProposal": [
+            "L2",
+            "L4"
+          ],
+          "rootFullTranscriptionRead": true,
+          "rootTaskAndScopeReviewed": true,
+          "analysisStatus": "完整原题任务分析；非教学或原题全解验收"
+        },
+        "materialDifferences": [],
+        "wholeClassification": {
+          "decision": null,
+          "singleMethodAlternative": "待固定粒度并独立求解后审查"
+        },
+        "reviewStatus": {
+          "source": "主控原卷核读完成；材料差异仍按范围保留",
+          "mathematics": "待完整重算",
+          "classification": "候选待裁定",
+          "teaching": "待审",
+          "release": "未发布"
+        },
+        "verifiedStem": "已知a是常数，且矩阵 \\(A=\\begin{pmatrix}1&2&a\\\\1&3&0\\\\2&7&-a\\end{pmatrix}\\) 可经初等列变换化为矩阵 \\(B=\\begin{pmatrix}1&a&2\\\\0&1&1\\\\-1&1&1\\end{pmatrix}\\)。 （Ⅰ）求a； （Ⅱ）求满足AP=B的可逆矩阵P。",
+        "verifiedStemStatus": "主控已实看原卷全部题面核对；历史转录完整保留，作者旁注已与原题分开",
+        "paperReview": {
+          "actor": "/root",
+          "date": "2026-11-01",
+          "physicalPages": [
+            4
+          ],
+          "printedPages": [
+            4
+          ],
+          "images": [
+            "work/agents/2023/source-audit-2016-2018/2018-paper-4.png"
+          ],
+          "sourceHash": "c4d973842c720bc8fcbaf49cc5971dab307bdeafa4a58b181537c59f7dcaa22e",
+          "scope": "完整原题、选项、原问和图示；非数学分类教学验收",
+          "notes": []
+        }
+      }
+    },
+    "exportPolicy": "只导出sections",
+    "navigation": "后置",
+    "stage": "隔离待审"
+  }
+}

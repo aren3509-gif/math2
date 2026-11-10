@@ -1,0 +1,241 @@
+{
+  "reviewId": "main-supplement-review-ext-double-closure",
+  "date": "2026-11-02",
+  "actualModel": "gpt-6.1-sol",
+  "reasoningEffort": "high",
+  "scope": "仅核16块最小文字/表格替换、圆心标签移位及图引用哈希；完整JSON差异核未改原题/公式块/路线。不重算四题。",
+  "inputSHA256": {
+    "work/ext-double-main-review/U23.json": "d640907bf7955f31f4b05d97b5575b76c864c8bedf613dbc68175c51a841f24a",
+    "work/ext-double-main-review/U24.json": "477910ef7380bbbc312c2450281d22f0aeccbdf381848e318cc8d702081cea6c",
+    "work/ext-double-main-review/U25.json": "ecf0eb35f3d80d71ddca66b2f3ddf607fe8c1aaf308ae6a85cc56ad0cf0f4b0a",
+    "work/ext-double-main-review/assets/换序的同域两种切片.png": "106791c9e89cb059a454e0fea0fb99142962bf57cca6d06098fbb7bbb88dbc90",
+    "work/ext-double-main-review/assets/换序的同域两种切片.svg": "00eaea75e3014c3d2b3917395f3dc0aeeda3d91a4a5bcd3d0a345599192a749e",
+    "work/ext-double-main-review/assets/平移圆心的极坐标.png": "789faee881fb3e8c57644d0b91cbaeec3682cfae6027d58af919ca3b4db4a4d6",
+    "work/ext-double-main-review/assets/平移圆心的极坐标.svg": "2d3d158652a698fd8cd70ec51cad9cc943f04576760b79adeaa11fc8599917bd"
+  },
+  "requiredFindings": [],
+  "closedFindings": [
+    {
+      "id": "EXT-DOUBLE-MATH-MARKUP-01",
+      "status": "关闭",
+      "evidence": "16块内全部13个text值和4个表格cell与冻结报告最小替换逐字一致，数学标记成对。"
+    },
+    {
+      "id": "EXT-DOUBLE-FIGURE-LABEL-01",
+      "status": "关闭",
+      "evidence": "实看新PNG，C=(0,1)标签已移到圆盘左上空白，不再与圆弧相交；引线仍准确指向圆心，没有覆盖r/theta、角度起始射线或公式。"
+    }
+  ],
+  "JSONRegression": [
+    {
+      "file": "work/ext-double-main-review/U23.json",
+      "backup": "work\\ext-double-main-review\\pre-fix\\U23.json",
+      "backupSHA256MatchesReviewedInput": true,
+      "verifiedChanges": [
+        {
+          "sectionId": "MEXT_STATIONARY",
+          "block0Based": 2,
+          "textMatchesMinimalReplacement": true
+        },
+        {
+          "sectionId": "MEXT_TEST",
+          "block0Based": 4,
+          "tableCellsMatchingMinimalReplacement": [
+            [
+              1,
+              2
+            ]
+          ]
+        },
+        {
+          "sectionId": "MEXT_VALUE",
+          "block0Based": 1,
+          "textMatchesMinimalReplacement": true
+        },
+        {
+          "sectionId": "MEXT_VALUE",
+          "block0Based": 3,
+          "tableCellsMatchingMinimalReplacement": [
+            [
+              3,
+              1
+            ]
+          ]
+        }
+      ],
+      "allOtherJSONFieldsIdentical": true,
+      "questionsEquationsRoutesAndAuthorMetadataUnchanged": true
+    },
+    {
+      "file": "work/ext-double-main-review/U24.json",
+      "backup": "work\\ext-double-main-review\\pre-fix\\U24.json",
+      "backupSHA256MatchesReviewedInput": true,
+      "verifiedChanges": [
+        {
+          "sectionId": "DFUB_REGION",
+          "block0Based": 2,
+          "textMatchesMinimalReplacement": true
+        },
+        {
+          "sectionId": "DFUB_TRIANGLE",
+          "block0Based": 0,
+          "textMatchesMinimalReplacement": true
+        },
+        {
+          "sectionId": "DFUB_TRIANGLE",
+          "block0Based": 2,
+          "textMatchesMinimalReplacement": true
+        },
+        {
+          "sectionId": "DFUB_PARABOLA",
+          "block0Based": 2,
+          "textMatchesMinimalReplacement": true
+        },
+        {
+          "sectionId": "DFUB_PARABOLA",
+          "block0Based": 4,
+          "textMatchesMinimalReplacement": true
+        },
+        {
+          "sectionId": "DFUB_PARABOLA",
+          "block0Based": 6,
+          "textMatchesMinimalReplacement": true
+        },
+        {
+          "sectionId": "DFUB_PARABOLA",
+          "block0Based": 9,
+          "textMatchesMinimalReplacement": true
+        }
+      ],
+      "allOtherJSONFieldsIdentical": true,
+      "questionsEquationsRoutesAndAuthorMetadataUnchanged": true
+    },
+    {
+      "file": "work/ext-double-main-review/U25.json",
+      "backup": "work\\ext-double-main-review\\pre-fix\\U25.json",
+      "backupSHA256MatchesReviewedInput": true,
+      "verifiedChanges": [
+        {
+          "sectionId": "DPOL_BASIC",
+          "block0Based": 1,
+          "textMatchesMinimalReplacement": true
+        },
+        {
+          "sectionId": "DPOL_AREA",
+          "block0Based": 0,
+          "textMatchesMinimalReplacement": true
+        },
+        {
+          "sectionId": "DPOL_AREA",
+          "block0Based": 2,
+          "textMatchesMinimalReplacement": true
+        },
+        {
+          "sectionId": "DPOL_WORKED",
+          "block0Based": 6,
+          "textMatchesMinimalReplacement": true
+        },
+        {
+          "sectionId": "DPOL_REMEDY",
+          "block0Based": 1,
+          "tableCellsMatchingMinimalReplacement": [
+            [
+              0,
+              1
+            ],
+            [
+              3,
+              1
+            ]
+          ]
+        },
+        {
+          "sectionId": "DPOL_BASIC",
+          "block0Based": 3,
+          "field": "sha256",
+          "matchesNewPNG": true
+        }
+      ],
+      "allOtherJSONFieldsIdentical": true,
+      "questionsEquationsRoutesAndAuthorMetadataUnchanged": true
+    }
+  ],
+  "changeTotals": {
+    "specifiedBlocks": 16,
+    "textValues": 13,
+    "tableCells": 4,
+    "figureSHAFields": 1,
+    "otherJSONFieldsChanged": 0
+  },
+  "assetHashes": [
+    {
+      "file": "work/ext-double-main-review/assets/换序的同域两种切片.png",
+      "sha256": "106791c9e89cb059a454e0fea0fb99142962bf57cca6d06098fbb7bbb88dbc90",
+      "unchangedFromReviewedInput": true
+    },
+    {
+      "file": "work/ext-double-main-review/assets/换序的同域两种切片.svg",
+      "sha256": "00eaea75e3014c3d2b3917395f3dc0aeeda3d91a4a5bcd3d0a345599192a749e",
+      "unchangedFromReviewedInput": true
+    },
+    {
+      "file": "work/ext-double-main-review/assets/平移圆心的极坐标.png",
+      "sha256": "789faee881fb3e8c57644d0b91cbaeec3682cfae6027d58af919ca3b4db4a4d6",
+      "unchangedFromReviewedInput": false
+    },
+    {
+      "file": "work/ext-double-main-review/assets/平移圆心的极坐标.svg",
+      "sha256": "2d3d158652a698fd8cd70ec51cad9cc943f04576760b79adeaa11fc8599917bd",
+      "unchangedFromReviewedInput": false
+    }
+  ],
+  "figureNarrowReview": {
+    "PNGActuallyViewedThisTurn": true,
+    "changedFigure": "work/ext-double-main-review/assets/平移圆心的极坐标.png",
+    "sourceSVG": "work/ext-double-main-review/assets/平移圆心的极坐标.svg",
+    "meaningfulSVGChanges": [
+      {
+        "elementIndex": 120,
+        "tag": "path",
+        "attribute": "d",
+        "before": "M 147.398423 170.55717  Q 178.742723 177.682488 208.996803 184.559972  ",
+        "after": "M 124.505358 71.447296  Q 167.662276 127.555941 210.137553 182.778379  "
+      },
+      {
+        "elementIndex": 121,
+        "tag": "path",
+        "attribute": "d",
+        "before": "M 204.156793 180.588285  L 208.996803 184.559972  L 202.915447 186.048969  ",
+        "after": "M 208.942766 176.632447  L 210.137553 182.778379  L 204.503935 180.046649  "
+      },
+      {
+        "elementIndex": 123,
+        "tag": "g",
+        "attribute": "transform",
+        "before": "translate(89.270682 167.138259) scale(0.14 -0.14)",
+        "after": "translate(89.270682 64.495059) scale(0.14 -0.14)"
+      }
+    ],
+    "SVGComparisonNormalization": "仅忽略生成时间以及重建产生的内部ID/ref名称变化；全部节点、文字、其他几何属性保持。实际有意义变化仅标签transform及引线/箭头两个path。",
+    "sameDomainRadiusAngleFormulaAndAreaElement": true,
+    "otherFigurePNGAndSVGByteUnchanged": true,
+    "currentU25FigureSHAEqualsCurrentPNG": true,
+    "issues": [],
+    "limits": "仅单图复看，未授DOCX插入尺寸/分页/页面验收。"
+  },
+  "inheritedEvidence": {
+    "path": "work/agents/main-supplement-review/ext-double-findings.json",
+    "sha256": "a25aec75ef965589f605b9a3b4be2ac139b61ccd45c331372c53da935ead6505",
+    "frozenBackupSameBytes": true,
+    "scope": "继承未改四题数学、原问、条件与方法表达取舍核验。"
+  },
+  "conclusion": "两项问题已关闭，当前三稿及两幅PNG/SVG哈希已绑定，其他JSON字段和数学路线未变。可交主控执行准入检查与同字节接入。",
+  "notDone": [
+    "未重算四题或重渲染题源",
+    "未修改三稿/主源/总账/方案",
+    "未运行准入或接入工具",
+    "未生成或操作DOCX/WPS/导航",
+    "未授G5/G6、发布、全册完成或学生效果"
+  ],
+  "writesOnly": "work/agents/main-supplement-review/ext-double-closure.json"
+}

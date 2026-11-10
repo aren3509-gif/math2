@@ -1,0 +1,1023 @@
+{
+  "unitId": "U-DERIV-DEFINITION-SHAPE-draft",
+  "title": "点上可导先看差商：绝对值、接点与极值",
+  "domain": "一元微分；高级未知函数可导证明按Taylor前置回接",
+  "dependsOn": [
+    "L01基本极限",
+    "D01导数定义、普通求导与极值",
+    "2025Q18还需初等函数二阶Taylor前置"
+  ],
+  "shortPrerequisites": [
+    {
+      "anchor": "DDEF-B01",
+      "title": "差商不是把零直接代进分母",
+      "blocks": [
+        {
+          "text": "在点 $a$ 的导数是有正负增量 $h$ 的两侧差商极限。先算点值，再写分子，最后令增量趋零。必须是同一个有限实数。",
+          "latex": "f^\\prime(a)=\\lim_{h\\to0}\\frac{f(a+h)-f(a)}h"
+        },
+        {
+          "text": "左右极限不同，或其中一侧不为有限数，都没有通常意义的导数；连续只说明函数值靠近，不保证斜率极限。"
+        }
+      ]
+    },
+    {
+      "anchor": "DDEF-B02",
+      "title": "绝对值的符号要随增量两侧改变",
+      "blocks": [
+        {
+          "text": "当增量为正时绝对值不改号，为负时取相反数。不要把绝对值中的根式在零点单独求导，先对整个函数写差商。",
+          "latex": "\\frac{|h|}{h}=\\begin{cases}1,&h>0,\\\\-1,&h<0.\\end{cases}"
+        }
+      ]
+    },
+    {
+      "anchor": "DDEF-B03",
+      "title": "正弦极限与余弦恒等式",
+      "blocks": [
+        {
+          "text": "小变量的名字可以改变，但要明确它趋零。余弦差先用平方恒等式，再接基本正弦比值极限。",
+          "latex": "\\lim_{u\\to0}\\frac{\\sin u}{u}=1,\\qquad\\cos v-1=-2\\sin^2(v/2)"
+        }
+      ]
+    },
+    {
+      "anchor": "DDEF-B04",
+      "title": "幂指函数先改指数 接点仍用定义",
+      "blocks": [
+        {
+          "text": "底数和指数都变化时，在正底数区间改写成指数；普通幂函数规则不能把指数当常数。",
+          "latex": "x^{2x}=e^{2x\\ln x}\\quad(x>0)"
+        },
+        {
+          "text": "求全部极值的候选包括导数零点和定义域内部不可导点。连续连接点也可能取极值，不能只解导数等于零。"
+        }
+      ]
+    },
+    {
+      "anchor": "DDEF-B05",
+      "title": "高级回接：只展开已知初等函数",
+      "blocks": [
+        {
+          "text": "证明未知函数可导时不能先对它用洛必达或假设其导数存在。若需要二阶小量，可在Taylor前置已教后，对已知正弦、指数、对数使用有限展开。",
+          "latex": "e^u=1+u+\\tfrac12u^2+o(u^2),\\quad\\sin x=x+o(x^2),\\quad\\ln(1+u)=u+o(u)"
+        },
+        {
+          "text": "$R(x)=o(x^k)$ 的意思是 $R(x)/x^k\\to0$。除以非零x以后，$o(x^2)/x=o(x)$，不是把余项删成恒等式零。"
+        }
+      ]
+    }
+  ],
+  "methodDefinition": {
+    "firstWrittenLine": "先写点值和完整差商，普通分支求导与接点定义分开。",
+    "classification": "三个完整任务前置递进，不把2019全部极值题或2025可导证明当作2018选择题同任务新检验。"
+  },
+  "guidedExample": {
+    "parentId": "M2-2018-Q02",
+    "goal": "完整检查四个候选在零点的差商，选唯一不可导项。",
+    "conditionsAndUses": [
+      {
+        "condition": "只问 $x=0$",
+        "use": "先用定义；根号和绝对值在该点不适合直接套片内求导。"
+      },
+      {
+        "condition": "四个完整选项",
+        "use": "不能只发现D不可导就跳过A/B/C的合法性。"
+      }
+    ],
+    "selectionReason": "点处导数由整个函数的差商决定；用基本极限即可，不把Taylor或洛必达作必要前置。",
+    "firstWrittenLine": "Q(h)=\\frac{f(h)-f(0)}h,\\qquad h\\ne0;\\quad\\text{分别查 }h\\to0^-,\\ h\\to0^+.",
+    "blocks": [
+      {
+        "text": "① A的点值为0。差商中的 $|h|/h$ 虽两侧不同，但另一因子趋0，整体仍趋0；可用绝对值夹逼。",
+        "latex": "\\left|\\frac{|h|\\sin|h|}{h}\\right|=|\\sin|h||\\to0"
+      },
+      {
+        "text": "② B的点值也为0，同理不必在零点给根号求导。",
+        "latex": "\\left|\\frac{|h|\\sin\\sqrt{|h|}}h\\right|=|\\sin\\sqrt{|h|}|\\to0"
+      },
+      {
+        "text": "③ C的点值为1。因余弦偶性，$ \\cos|h|=\\cos h$，用恒等式把差商写出显式趋零因子。",
+        "latex": "\\frac{\\cos h-1}{h}=-\\frac h2\\left(\\frac{\\sin(h/2)}{h/2}\\right)^2\\to0"
+      },
+      {
+        "text": "④ D的点值为1。令 $u=\\sqrt{|h|}/2$，则 $|h|=4u^2$ 且两侧h趋零都使u趋0正侧。",
+        "latex": "\\frac{\\cos\\sqrt{|h|}-1}{h}=-\\frac{|h|}{2h}\\left(\\frac{\\sin u}{u}\\right)^2"
+      },
+      {
+        "text": "⑤ 分别代入绝对值比的两种符号，两个有限极限不同。",
+        "latex": "f^\\prime_-(0)=\\frac12,\\qquad f^\\prime_+(0)=-\\frac12"
+      },
+      {
+        "text": "⑥ A/B/C导数都是0，D不可导，选D。D仍连续，因为 $\\cos\\sqrt{|h|}\\to1=f(0)$；不可导的原因是两侧斜率不同，不是函数断开。"
+      }
+    ],
+    "knowledge": [
+      "导数定义",
+      "左右差商",
+      "绝对值",
+      "基本极限",
+      "连续与可导"
+    ],
+    "difficulty": "绝对值本身的不可导性不能直接搬到整个复合或乘积函数上。",
+    "breakthrough": "先把全部差商写出，再看趋零因子能否抵消符号差。",
+    "check": "D的左、右斜率分别正负1/2，与连续峰顶相符；前三项都是同一个有限极限0。",
+    "errorsAndRemediation": [
+      {
+        "wrong": "看到绝对值就断言不可导",
+        "returnAnchor": "DDEF-B01",
+        "action": "对整个选项重写差商。"
+      },
+      {
+        "wrong": "在零点把根号当作普通可导因子",
+        "returnAnchor": "DDEF-B02",
+        "action": "保留复合表达式，用整个差商。"
+      },
+      {
+        "wrong": "余弦差直接除零",
+        "returnAnchor": "DDEF-B03",
+        "action": "先套平方恒等式，再令小变量趋零。"
+      }
+    ]
+  },
+  "laterWholeShapeTask": {
+    "parentId": "M2-2019-Q15",
+    "goal": "完成原WHOLE的完整导函数和全部极值，连接点不漏。",
+    "conditionsAndUses": [
+      {
+        "condition": "$x>0$ 分支为 $x^{2x}$",
+        "use": "先改指数求导。"
+      },
+      {
+        "condition": "$x\\le0$ 分支给 $f(0)=1$",
+        "use": "接点值取原含等号分支，左右差商另查。"
+      },
+      {
+        "condition": "求全部极值",
+        "use": "把不可导内部点0也列候选。"
+      }
+    ],
+    "selectionReason": "普通点分段求导，接点回定义，再用全域分段符号判断所有局部极值。",
+    "firstWrittenLine": "f(0)=1,\\quad x^{2x}=e^{2x\\ln x}\\ (x>0),\\quad\\text{接点为 }x=0.",
+    "blocks": [
+      {
+        "text": "① 在两个开分支求导。正分支按链式法则，指数导数为 $2(\\ln x+1)$。",
+        "latex": "f^\\prime(x)=\\begin{cases}e^x(x+1),&x<0,\\\\2x^{2x}(\\ln x+1),&x>0.\\end{cases}"
+      },
+      {
+        "text": "② 接点先核连续。左式趋1；右式中 $x\\ln x\\to0$，所以指数趋0、函数趋1。对数增长结论可回已有对数/幂比较短补，不在这里先假设导数。"
+      },
+      {
+        "text": "③ 左差商直接约去非零h；右差商令 $u=2h\\ln h$，因u趋0且指数基本比值趋1，另一个因子趋负无穷。",
+        "latex": "\\frac{f(h)-1}{h}=\\begin{cases}e^h\\to1,&h\\to0^-,\\\\\\dfrac{e^u-1}{u}\\,2\\ln h\\to-\\infty,&h\\to0^+.\\end{cases}"
+      },
+      {
+        "text": "因此 $f^\\prime(0)$ 不存在，不能把右侧负无穷写成通常意义的导数；完整导函数只在两个开分支使用。"
+      },
+      {
+        "text": "④ 导数为零给 $x=-1$ 和 $x=e^{-1}$；加上内部不可导点0，分成四个开区间检查符号。",
+        "latex": "\\begin{array}{c|cccc}x&(-\\infty,-1)&(-1,0)&(0,e^{-1})&(e^{-1},+\\infty)\\\\\\hline f^\\prime&-&+&-&+\\end{array}"
+      },
+      {
+        "text": "⑤ 左负右正的两点是极小；0两侧函数先增后减且连续，为极大。也可直接看零附近两侧函数值都小于1。",
+        "latex": "f(-1)=1-e^{-1},\\quad f(0)=1,\\quad f(e^{-1})=e^{-2/e}"
+      },
+      {
+        "text": "⑥ 所以极小值有 $1-1/e$ 和 $e^{-2/e}$，极大值为1。其余各开段严格单调，无其他极值；原题没有编号，两项任务仍保持一个WHOLE。"
+      }
+    ],
+    "knowledge": [
+      "幂指求导",
+      "接点连续",
+      "单侧差商",
+      "不可导点极值",
+      "完整符号表"
+    ],
+    "difficulty": "零点不可导却是极大点，若只解f′=0会漏解。",
+    "breakthrough": "先完整核接点，再把它与导数零点放进同一张符号表。",
+    "check": "把各候选代回各自正确分支；0的连续性与局部左右函数值都独立核实。",
+    "errorsAndRemediation": [
+      {
+        "wrong": "把指数2x当常数",
+        "returnAnchor": "DDEF-B04",
+        "action": "改写指数并对2x ln x求导。"
+      },
+      {
+        "wrong": "把片内导数代入0",
+        "returnAnchor": "DDEF-B01",
+        "action": "回左右差商。"
+      },
+      {
+        "wrong": "不可导就不列极值候选",
+        "returnAnchor": "DDEF-B04",
+        "action": "用局部函数值或两侧单调补查0。"
+      }
+    ]
+  },
+  "advancedDerivativeProofReturn": {
+    "dependsOn": [
+      "DDEF-B05初等有限展开"
+    ],
+    "teaching": {
+      "parentId": "M2-2025-Q18",
+      "goal": "先证明零点可导，再给导数值；未知函数不预先求导。",
+      "conditionsAndUses": [
+        {
+          "condition": "只给f在0连续",
+          "use": "先从题给极限恢复f的极限值，再以连续性认定f(0)。"
+        },
+        {
+          "condition": "两个对数要求局部 $|x|<1$",
+          "use": "合并对数与极限运算有共同合法邻域。"
+        },
+        {
+          "condition": "可导性正待证明",
+          "use": "只能展开已知初等函数，不能先对f用洛必达。"
+        }
+      ],
+      "selectionReason": "把已知商转成分子的小量信息，再重组为导数定义；初等函数二阶展开要作为明确后置前置。",
+      "firstWrittenLine": "L(x)=\\ln(1+x)+\\ln(1-x)=\\ln(1-x^2),\\quad N(x)=xf(x)-e^{2\\sin x}+1.",
+      "blocks": [
+        {
+          "text": "① 在 $0<|x|<1$ 内，$L(x)=-x^2+o(x^2)$；题给 $N/L\\to-3$，所以：",
+          "latex": "N(x)=(-3+o(1))L(x)=3x^2+o(x^2)"
+        },
+        {
+          "text": "② 按DDEF-B05，只对已知初等复合展开。先写u=2sinx，再保留到二阶；u²的主项是4x²。",
+          "latex": "e^{2\\sin x}=1+2\\sin x+2\\sin^2x+o(x^2)=1+2x+2x^2+o(x^2)"
+        },
+        {
+          "text": "③ 把指数项移回N的定义，不漏原分子最后的常数1。",
+          "latex": "xf(x)=N(x)+e^{2\\sin x}-1=2x+5x^2+o(x^2)"
+        },
+        {
+          "text": "④ 对非零x除以x，再令x趋零，得到极限2。现在才使用连续性，把点值接上。",
+          "latex": "f(x)=2+5x+o(x)\\quad(x\\ne0),\\qquad f(0)=\\lim_{x\\to0}f(x)=2"
+        },
+        {
+          "text": "⑤ 写真正的差商极限，不把它当邻域每点的导数。",
+          "latex": "f^\\prime(0)=\\lim_{x\\to0}\\frac{f(x)-f(0)}x=\\lim_{x\\to0}\\frac{5x+o(x)}x=5"
+        },
+        {
+          "text": "由有限两侧差商极限证明f在0可导，并得 $f^\\prime(0)=5$；没有使用未知f′存在的假设。"
+        }
+      ],
+      "knowledge": [
+        "极限恢复小量",
+        "初等函数有限展开",
+        "连续点值",
+        "差商证明"
+      ],
+      "difficulty": "先有极限f(x)才能由连续性得到f(0)，先有差商极限才能宣告可导，顺序不能倒。",
+      "breakthrough": "把题给商记成N/L，先得到N的精度，再逐项移回到xf。",
+      "check": "把所得展开回代，N主项3x²，分母主项−x²，原商确趋−3。",
+      "errorsAndRemediation": [
+        {
+          "wrong": "先对题给商用洛必达含f′",
+          "returnAnchor": "DDEF-B01",
+          "action": "撤回未知导数，先恢复差商。"
+        },
+        {
+          "wrong": "忘用连续性接f(0)",
+          "returnAnchor": "DDEF-B01",
+          "action": "先算lim f再写f0。"
+        },
+        {
+          "wrong": "展开少到一次",
+          "returnAnchor": "DDEF-B05",
+          "action": "因为最后除x²，要保留已知初等部分二阶。"
+        }
+      ]
+    }
+  },
+  "studentFirstRelease": {
+    "include": [
+      "shortPrerequisites中B01至B04",
+      "guidedExample"
+    ],
+    "laterAfterPrerequisites": [
+      "laterWholeShapeTask",
+      "advancedDerivativeProofReturn"
+    ],
+    "independentQuestionIds": []
+  },
+  "visualDecision": "2018Q2可用真实D曲线及两条单侧切线说明连续尖点；不画断点或用V折线冒充原曲线。",
+  "schemaVersion": "fullbook-teaching-unit-v1",
+  "actualModel": "gpt-6.1-sol",
+  "reasoningEffort": "high (inherited dispatch)",
+  "status": "基于指定既有完整数学补教；可集成作者候选，不代表主控通过或学生效果",
+  "questionRecords": [
+    {
+      "parentId": "M2-2018-Q02",
+      "rangeIds": [
+        "M2-2018-Q02-WHOLE"
+      ],
+      "fullStem": "下列函数中，在 $x=0$ 处不可导的是（ ）。 $f(x)=|x|\\sin|x|$ $f(x)=|x|\\sin\\sqrt{|x|}$ $f(x)=\\cos|x|$ $f(x)=\\cos\\sqrt{|x|}$",
+      "kind": "choice",
+      "score": 4,
+      "sourceGraphics": {
+        "status": "主控已核无独立原题图",
+        "items": []
+      },
+      "sources": [
+        {
+          "sourceId": "src15",
+          "kind": "answer",
+          "relativePath": "资料/答案解析/数学二解析2018.pdf",
+          "physicalPage": 1,
+          "printedPage": null,
+          "sha256": "8ae8abbeed79616d36038f5b70f7c69a6a5005c09377327f6b842d9267a4d501",
+          "pageVerification": "本轮作者已实看完整原页；不等于主控验收。",
+          "thisAgentActuallyViewed": true,
+          "inheritedPageVerificationHistory": "历史定位，待本轮逐页核对",
+          "thisAgentVisualEvidence": "work/agents/figures-typeset/fullbook-derivative-teaching/source-pages/2018-answer-p01.png"
+        },
+        {
+          "sourceId": "src2",
+          "kind": "paper",
+          "relativePath": "资料/真题原卷/2018年考研数学（二）真题.pdf",
+          "physicalPage": 1,
+          "printedPage": 1,
+          "sha256": "c4d973842c720bc8fcbaf49cc5971dab307bdeafa4a58b181537c59f7dcaa22e",
+          "pageVerification": "本轮作者已实看完整原页；不等于主控验收。",
+          "thisAgentActuallyViewed": true,
+          "inheritedPageVerificationHistory": "主控原页已核",
+          "thisAgentVisualEvidence": "work/agents/figures-typeset/fullbook-derivative-teaching/source-pages/2018-paper-p01.png"
+        }
+      ],
+      "independence": "基于已经读取的Astra完整数学写教学，并作自身逐步核算；不计独立盲解，不冒称主控通过。",
+      "options": [
+        {
+          "label": "A",
+          "latex": "f(x)=|x|\\sin|x|"
+        },
+        {
+          "label": "B",
+          "latex": "f(x)=|x|\\sin\\sqrt{|x|}"
+        },
+        {
+          "label": "C",
+          "latex": "f(x)=\\cos|x|"
+        },
+        {
+          "label": "D",
+          "latex": "f(x)=\\cos\\sqrt{|x|}"
+        }
+      ],
+      "authorOnlyReserved": false,
+      "completeParentTeaching": [
+        {
+          "parentId": "M2-2018-Q02",
+          "goal": "完整检查四个候选在零点的差商，选唯一不可导项。",
+          "conditionsAndUses": [
+            {
+              "condition": "只问 $x=0$",
+              "use": "先用定义；根号和绝对值在该点不适合直接套片内求导。"
+            },
+            {
+              "condition": "四个完整选项",
+              "use": "不能只发现D不可导就跳过A/B/C的合法性。"
+            }
+          ],
+          "selectionReason": "点处导数由整个函数的差商决定；用基本极限即可，不把Taylor或洛必达作必要前置。",
+          "firstWrittenLine": "Q(h)=\\frac{f(h)-f(0)}h,\\qquad h\\ne0;\\quad\\text{分别查 }h\\to0^-,\\ h\\to0^+.",
+          "blocks": [
+            {
+              "text": "① A的点值为0。差商中的 $|h|/h$ 虽两侧不同，但另一因子趋0，整体仍趋0；可用绝对值夹逼。",
+              "latex": "\\left|\\frac{|h|\\sin|h|}{h}\\right|=|\\sin|h||\\to0"
+            },
+            {
+              "text": "② B的点值也为0，同理不必在零点给根号求导。",
+              "latex": "\\left|\\frac{|h|\\sin\\sqrt{|h|}}h\\right|=|\\sin\\sqrt{|h|}|\\to0"
+            },
+            {
+              "text": "③ C的点值为1。因余弦偶性，$ \\cos|h|=\\cos h$，用恒等式把差商写出显式趋零因子。",
+              "latex": "\\frac{\\cos h-1}{h}=-\\frac h2\\left(\\frac{\\sin(h/2)}{h/2}\\right)^2\\to0"
+            },
+            {
+              "text": "④ D的点值为1。令 $u=\\sqrt{|h|}/2$，则 $|h|=4u^2$ 且两侧h趋零都使u趋0正侧。",
+              "latex": "\\frac{\\cos\\sqrt{|h|}-1}{h}=-\\frac{|h|}{2h}\\left(\\frac{\\sin u}{u}\\right)^2"
+            },
+            {
+              "text": "⑤ 分别代入绝对值比的两种符号，两个有限极限不同。",
+              "latex": "f^\\prime_-(0)=\\frac12,\\qquad f^\\prime_+(0)=-\\frac12"
+            },
+            {
+              "text": "⑥ A/B/C导数都是0，D不可导，选D。D仍连续，因为 $\\cos\\sqrt{|h|}\\to1=f(0)$；不可导的原因是两侧斜率不同，不是函数断开。"
+            }
+          ],
+          "knowledge": [
+            "导数定义",
+            "左右差商",
+            "绝对值",
+            "基本极限",
+            "连续与可导"
+          ],
+          "difficulty": "绝对值本身的不可导性不能直接搬到整个复合或乘积函数上。",
+          "breakthrough": "先把全部差商写出，再看趋零因子能否抵消符号差。",
+          "check": "D的左、右斜率分别正负1/2，与连续峰顶相符；前三项都是同一个有限极限0。",
+          "errorsAndRemediation": [
+            {
+              "wrong": "把cos√abs(h)当光滑复合",
+              "returnAnchor": "DDEF-B01",
+              "action": "完整左右差商"
+            },
+            {
+              "wrong": "漏外层绝对值符号",
+              "returnAnchor": "DDEF-B02",
+              "action": "分h>0与h<0"
+            }
+          ]
+        }
+      ],
+      "teaching": {
+        "parentId": "M2-2018-Q02",
+        "goal": "完整检查四个候选在零点的差商，选唯一不可导项。",
+        "conditionsAndUses": [
+          {
+            "condition": "只问 $x=0$",
+            "use": "先用定义；根号和绝对值在该点不适合直接套片内求导。"
+          },
+          {
+            "condition": "四个完整选项",
+            "use": "不能只发现D不可导就跳过A/B/C的合法性。"
+          }
+        ],
+        "selectionReason": "点处导数由整个函数的差商决定；用基本极限即可，不把Taylor或洛必达作必要前置。",
+        "firstWrittenLine": "Q(h)=\\frac{f(h)-f(0)}h,\\qquad h\\ne0;\\quad\\text{分别查 }h\\to0^-,\\ h\\to0^+.",
+        "blocks": [
+          {
+            "text": "① A的点值为0。差商中的 $|h|/h$ 虽两侧不同，但另一因子趋0，整体仍趋0；可用绝对值夹逼。",
+            "latex": "\\left|\\frac{|h|\\sin|h|}{h}\\right|=|\\sin|h||\\to0"
+          },
+          {
+            "text": "② B的点值也为0，同理不必在零点给根号求导。",
+            "latex": "\\left|\\frac{|h|\\sin\\sqrt{|h|}}h\\right|=|\\sin\\sqrt{|h|}|\\to0"
+          },
+          {
+            "text": "③ C的点值为1。因余弦偶性，$ \\cos|h|=\\cos h$，用恒等式把差商写出显式趋零因子。",
+            "latex": "\\frac{\\cos h-1}{h}=-\\frac h2\\left(\\frac{\\sin(h/2)}{h/2}\\right)^2\\to0"
+          },
+          {
+            "text": "④ D的点值为1。令 $u=\\sqrt{|h|}/2$，则 $|h|=4u^2$ 且两侧h趋零都使u趋0正侧。",
+            "latex": "\\frac{\\cos\\sqrt{|h|}-1}{h}=-\\frac{|h|}{2h}\\left(\\frac{\\sin u}{u}\\right)^2"
+          },
+          {
+            "text": "⑤ 分别代入绝对值比的两种符号，两个有限极限不同。",
+            "latex": "f^\\prime_-(0)=\\frac12,\\qquad f^\\prime_+(0)=-\\frac12"
+          },
+          {
+            "text": "⑥ A/B/C导数都是0，D不可导，选D。D仍连续，因为 $\\cos\\sqrt{|h|}\\to1=f(0)$；不可导的原因是两侧斜率不同，不是函数断开。"
+          }
+        ],
+        "knowledge": [
+          "导数定义",
+          "左右差商",
+          "绝对值",
+          "基本极限",
+          "连续与可导"
+        ],
+        "difficulty": "绝对值本身的不可导性不能直接搬到整个复合或乘积函数上。",
+        "breakthrough": "先把全部差商写出，再看趋零因子能否抵消符号差。",
+        "check": "D的左、右斜率分别正负1/2，与连续峰顶相符；前三项都是同一个有限极限0。",
+        "errorsAndRemediation": [
+          {
+            "wrong": "把cos√abs(h)当光滑复合",
+            "returnAnchor": "DDEF-B01",
+            "action": "完整左右差商"
+          },
+          {
+            "wrong": "漏外层绝对值符号",
+            "returnAnchor": "DDEF-B02",
+            "action": "分h>0与h<0"
+          }
+        ]
+      },
+      "mathematicsInterface": {
+        "reportPath": "work/agents/2023/derivative-unit/independent-before-answer.md",
+        "reportSha256": "8fa74ece9f9b0f15d3fac3fee375c99766f1323bfd93c05839904f0dec46f689",
+        "result": "D",
+        "stableMainSolution": "# 2018Q2：本轮先核原题再独立计算\n\n执行配置沿用主控派工Astra High。已在前任务读过旧稿，不能称盲审；本轮重新实际看原卷物理第1页，以下计算先于本轮答案页查看及绘图。\n\n完整原问：下列函数中，在x=0处不可导的是（ ）。\nA：f(x)=|x|sin|x|；B：f(x)=|x|sin√|x|；C：f(x)=cos|x|；D：f(x)=cos√|x|。\n\n只在指定点用定义：[f(h)−f(0)]/h，h≠0，比较h→0−和h→0+的有限极限。不能因为有绝对值就一律判不可导，也不能把连续等同可导。\n\nA：f(0)=0。差商=(|h|/h)sin|h|。右侧是sin h→0；左侧是−sin(−h)→0。也可用绝对值不超过|sin|h||→0夹逼。因此f′(0)=0。\n\nB：f(0)=0。差商=(|h|/h)sin√|h|。右侧sin√h→0，左侧−sin√(−h)→0；两侧同为0。因此f′(0)=0。虽然√|h|的导数在0不直接可用，题目要求的是整个函数的差商，不能拆成各因子在0求导。\n\nC：f(0)=1。因cos|h|=cos h，差商=(cos h−1)/h=−(h/2)[sin(h/2)/(h/2)]²→0。故f′(0)=0。代入h=0制造0/0不是极限计算。\n\nD：f(0)=1。令u=√|h|/2，在h≠0时u>0且|h|=4u²。由cos(2u)−1=−2sin²u，差商=−(|h|/(2h))(sin u/u)²。h→0+时|h|/h=1，得右导数−1/2；h→0−时|h|/h=−1，得左导数+1/2。两侧有限但不同，所以f′(0)不存在，选D。\n\nD的连续性另核：h→0时√|h|→0、cos√|h|→1=f(0)。因此这是连续但不可导，图上应画峰顶尖点，而不是断点、竖直切线或空心点。两条单侧切线分别为y=1+x/2（仅用x≤0半射线说明左侧），y=1−x/2（仅用x≥0半射线说明右侧）。图线必须用实际cos√|x|采样，不用V形折线冒充原函数；V形只作为标明的单侧切线。\n\n基础前置：点值；h是有正负的横向增量；|h|/h分正负；sin v/v基本极限与1−cos v=2sin²(v/2)；常数与有限极限运算。没有Taylor、洛必达或在0对根号硬求导。\n\n导数几何图使用y=x²、P=(1/2,1/4)作明确教学示意，不是新增真题或练习。Q=(1/2+h,(1/2+h)²)，割线斜率=1+h（h≠0），h→0时趋1，故切线y=x−1/4。两面板h分别取0.8和0.2只是示意位置；不把有限h割线误标成切线。图注须说明左右逼近的共同极限由差商公式确认，图画右侧Q不足以单独证明两侧导数。\n",
+        "sourceComparison": "2018Q2已逐项差商重算；本次原卷与对应解析第1页复看。",
+        "actor": "Astra既有完整数学接口；本代理据此复算及写完整教学，不称盲解。"
+      },
+      "actualOriginalQuestions": [
+        {
+          "id": "M2-2018-Q02-WHOLE",
+          "originalMarker": null,
+          "rangeKind": "unnumbered-whole",
+          "text": "下列函数中，在 $x=0$ 处不可导的是（ ）。 $f(x)=|x|\\sin|x|$ $f(x)=|x|\\sin\\sqrt{|x|}$ $f(x)=\\cos|x|$ $f(x)=\\cos\\sqrt{|x|}$",
+          "sharedConditions": "下列函数中，在 $x=0$ 处不可导的是（ ）。 $f(x)=|x|\\sin|x|$ $f(x)=|x|\\sin\\sqrt{|x|}$ $f(x)=\\cos|x|$ $f(x)=\\cos\\sqrt{|x|}$",
+          "mathematics": {
+            "result": "D",
+            "connectedDerivationRef": "#/questionRecords/0/completeParentTeaching"
+          },
+          "teaching": {
+            "goal": "完整检查四个候选在零点的差商，选唯一不可导项。",
+            "conditionsAndUses": [
+              {
+                "condition": "只问 $x=0$",
+                "use": "先用定义；根号和绝对值在该点不适合直接套片内求导。"
+              },
+              {
+                "condition": "四个完整选项",
+                "use": "不能只发现D不可导就跳过A/B/C的合法性。"
+              }
+            ],
+            "selectionReason": "点处导数由整个函数的差商决定；用基本极限即可，不把Taylor或洛必达作必要前置。",
+            "firstWrittenLine": "Q(h)=\\frac{f(h)-f(0)}h,\\qquad h\\ne0;\\quad\\text{分别查 }h\\to0^-,\\ h\\to0^+.",
+            "completeLessonRef": "#/questionRecords/0/completeParentTeaching",
+            "retainAllPartsInOrder": true
+          }
+        }
+      ]
+    },
+    {
+      "parentId": "M2-2019-Q15",
+      "rangeIds": [
+        "M2-2019-Q15-WHOLE"
+      ],
+      "fullStem": "（本题满分10分）已知函数 $f(x)=\\begin{cases}x^{2x},&x>0,\\\\xe^x+1,&x\\le0,\\end{cases}$ 求 $f'(x)$，并求 $f(x)$ 的极值。",
+      "kind": "solution",
+      "score": 10,
+      "sourceGraphics": {
+        "status": "主控已核无独立原题图",
+        "items": []
+      },
+      "sources": [
+        {
+          "year": 2019,
+          "kind": "paper",
+          "sourceId": "src3",
+          "relativePath": "资料/真题原卷/2019年考研数学（二）真题.pdf",
+          "physicalPage": 2,
+          "sha256": "283a55598e5cc520eff263ae30ed5c5eaf3896bb46435ac720a07871a6cd01a9",
+          "image": "work\\agents\\2023\\fullbook-audit\\2019-paper-p2.png",
+          "rendered": true,
+          "actuallyViewed": true,
+          "printedPage": "2",
+          "thisAgentActuallyViewed": true,
+          "pageVerification": "本轮作者已实看完整原页；不等于主控验收。",
+          "thisAgentVisualEvidence": "work/agents/figures-typeset/fullbook-derivative-teaching/source-pages/2019-paper-p02.png"
+        },
+        {
+          "year": 2019,
+          "kind": "answer",
+          "sourceId": "src16",
+          "relativePath": "资料/答案解析/数学二解析2019.pdf",
+          "physicalPage": 3,
+          "sha256": "9b4d596acfa9e88c1ed468c0af0fbfa05b18d6053ee83da90e7ee01b2473516c",
+          "image": "work\\agents\\2023\\fullbook-audit\\2019-answer-p3.png",
+          "rendered": true,
+          "actuallyViewed": true,
+          "printedPage": "173",
+          "thisAgentActuallyViewed": true,
+          "pageVerification": "本轮作者已实看完整原页；不等于主控验收。",
+          "thisAgentVisualEvidence": "work/agents/figures-typeset/fullbook-derivative-teaching/source-pages/2019-answer-p03.png"
+        },
+        {
+          "year": 2019,
+          "kind": "answer",
+          "sourceId": "src16",
+          "relativePath": "资料/答案解析/数学二解析2019.pdf",
+          "physicalPage": 4,
+          "sha256": "9b4d596acfa9e88c1ed468c0af0fbfa05b18d6053ee83da90e7ee01b2473516c",
+          "image": "work\\agents\\2023\\fullbook-audit\\2019-answer-p4.png",
+          "rendered": true,
+          "actuallyViewed": true,
+          "printedPage": "174",
+          "thisAgentActuallyViewed": true,
+          "pageVerification": "本轮作者已实看完整原页；不等于主控验收。",
+          "thisAgentVisualEvidence": "work/agents/figures-typeset/fullbook-derivative-teaching/source-pages/2019-answer-p04.png"
+        }
+      ],
+      "independence": "基于已经读取的Astra完整数学写教学，并作自身逐步核算；不计独立盲解，不冒称主控通过。",
+      "options": [],
+      "authorOnlyReserved": false,
+      "completeParentTeaching": [
+        {
+          "parentId": "M2-2019-Q15",
+          "goal": "完成原WHOLE的完整导函数和全部极值，连接点不漏。",
+          "conditionsAndUses": [
+            {
+              "condition": "$x>0$ 分支为 $x^{2x}$",
+              "use": "先改指数求导。"
+            },
+            {
+              "condition": "$x\\le0$ 分支给 $f(0)=1$",
+              "use": "接点值取原含等号分支，左右差商另查。"
+            },
+            {
+              "condition": "求全部极值",
+              "use": "把不可导内部点0也列候选。"
+            }
+          ],
+          "selectionReason": "普通点分段求导，接点回定义，再用全域分段符号判断所有局部极值。",
+          "firstWrittenLine": "f(0)=1,\\quad x^{2x}=e^{2x\\ln x}\\ (x>0),\\quad\\text{接点为 }x=0.",
+          "blocks": [
+            {
+              "text": "① 在两个开分支求导。正分支按链式法则，指数导数为 $2(\\ln x+1)$。",
+              "latex": "f^\\prime(x)=\\begin{cases}e^x(x+1),&x<0,\\\\2x^{2x}(\\ln x+1),&x>0.\\end{cases}"
+            },
+            {
+              "text": "② 接点先核连续。左式趋1；右式中 $x\\ln x\\to0$，所以指数趋0、函数趋1。对数增长结论可回已有对数/幂比较短补，不在这里先假设导数。"
+            },
+            {
+              "text": "③ 左差商直接约去非零h；右差商令 $u=2h\\ln h$，因u趋0且指数基本比值趋1，另一个因子趋负无穷。",
+              "latex": "\\frac{f(h)-1}{h}=\\begin{cases}e^h\\to1,&h\\to0^-,\\\\\\dfrac{e^u-1}{u}\\,2\\ln h\\to-\\infty,&h\\to0^+.\\end{cases}"
+            },
+            {
+              "text": "因此 $f^\\prime(0)$ 不存在，不能把右侧负无穷写成通常意义的导数；完整导函数只在两个开分支使用。"
+            },
+            {
+              "text": "④ 导数为零给 $x=-1$ 和 $x=e^{-1}$；加上内部不可导点0，分成四个开区间检查符号。",
+              "latex": "\\begin{array}{c|cccc}x&(-\\infty,-1)&(-1,0)&(0,e^{-1})&(e^{-1},+\\infty)\\\\\\hline f^\\prime&-&+&-&+\\end{array}"
+            },
+            {
+              "text": "⑤ 左负右正的两点是极小；0两侧函数先增后减且连续，为极大。也可直接看零附近两侧函数值都小于1。",
+              "latex": "f(-1)=1-e^{-1},\\quad f(0)=1,\\quad f(e^{-1})=e^{-2/e}"
+            },
+            {
+              "text": "⑥ 所以极小值有 $1-1/e$ 和 $e^{-2/e}$，极大值为1。其余各开段严格单调，无其他极值；原题没有编号，两项任务仍保持一个WHOLE。"
+            }
+          ],
+          "knowledge": [
+            "幂指求导",
+            "接点连续",
+            "单侧差商",
+            "不可导点极值",
+            "完整符号表"
+          ],
+          "difficulty": "零点不可导却是极大点，若只解f′=0会漏解。",
+          "breakthrough": "先完整核接点，再把它与导数零点放进同一张符号表。",
+          "check": "把各候选代回各自正确分支；0的连续性与局部左右函数值都独立核实。",
+          "errorsAndRemediation": [
+            {
+              "wrong": "片内导数代0",
+              "returnAnchor": "DDEF-B01",
+              "action": "回真实点值差商"
+            },
+            {
+              "wrong": "只解f′=0",
+              "returnAnchor": "DDEF-B04",
+              "action": "把不可导0列候选"
+            }
+          ]
+        }
+      ],
+      "teaching": {
+        "parentId": "M2-2019-Q15",
+        "goal": "完成原WHOLE的完整导函数和全部极值，连接点不漏。",
+        "conditionsAndUses": [
+          {
+            "condition": "$x>0$ 分支为 $x^{2x}$",
+            "use": "先改指数求导。"
+          },
+          {
+            "condition": "$x\\le0$ 分支给 $f(0)=1$",
+            "use": "接点值取原含等号分支，左右差商另查。"
+          },
+          {
+            "condition": "求全部极值",
+            "use": "把不可导内部点0也列候选。"
+          }
+        ],
+        "selectionReason": "普通点分段求导，接点回定义，再用全域分段符号判断所有局部极值。",
+        "firstWrittenLine": "f(0)=1,\\quad x^{2x}=e^{2x\\ln x}\\ (x>0),\\quad\\text{接点为 }x=0.",
+        "blocks": [
+          {
+            "text": "① 在两个开分支求导。正分支按链式法则，指数导数为 $2(\\ln x+1)$。",
+            "latex": "f^\\prime(x)=\\begin{cases}e^x(x+1),&x<0,\\\\2x^{2x}(\\ln x+1),&x>0.\\end{cases}"
+          },
+          {
+            "text": "② 接点先核连续。左式趋1；右式中 $x\\ln x\\to0$，所以指数趋0、函数趋1。对数增长结论可回已有对数/幂比较短补，不在这里先假设导数。"
+          },
+          {
+            "text": "③ 左差商直接约去非零h；右差商令 $u=2h\\ln h$，因u趋0且指数基本比值趋1，另一个因子趋负无穷。",
+            "latex": "\\frac{f(h)-1}{h}=\\begin{cases}e^h\\to1,&h\\to0^-,\\\\\\dfrac{e^u-1}{u}\\,2\\ln h\\to-\\infty,&h\\to0^+.\\end{cases}"
+          },
+          {
+            "text": "因此 $f^\\prime(0)$ 不存在，不能把右侧负无穷写成通常意义的导数；完整导函数只在两个开分支使用。"
+          },
+          {
+            "text": "④ 导数为零给 $x=-1$ 和 $x=e^{-1}$；加上内部不可导点0，分成四个开区间检查符号。",
+            "latex": "\\begin{array}{c|cccc}x&(-\\infty,-1)&(-1,0)&(0,e^{-1})&(e^{-1},+\\infty)\\\\\\hline f^\\prime&-&+&-&+\\end{array}"
+          },
+          {
+            "text": "⑤ 左负右正的两点是极小；0两侧函数先增后减且连续，为极大。也可直接看零附近两侧函数值都小于1。",
+            "latex": "f(-1)=1-e^{-1},\\quad f(0)=1,\\quad f(e^{-1})=e^{-2/e}"
+          },
+          {
+            "text": "⑥ 所以极小值有 $1-1/e$ 和 $e^{-2/e}$，极大值为1。其余各开段严格单调，无其他极值；原题没有编号，两项任务仍保持一个WHOLE。"
+          }
+        ],
+        "knowledge": [
+          "幂指求导",
+          "接点连续",
+          "单侧差商",
+          "不可导点极值",
+          "完整符号表"
+        ],
+        "difficulty": "零点不可导却是极大点，若只解f′=0会漏解。",
+        "breakthrough": "先完整核接点，再把它与导数零点放进同一张符号表。",
+        "check": "把各候选代回各自正确分支；0的连续性与局部左右函数值都独立核实。",
+        "errorsAndRemediation": [
+          {
+            "wrong": "片内导数代0",
+            "returnAnchor": "DDEF-B01",
+            "action": "回真实点值差商"
+          },
+          {
+            "wrong": "只解f′=0",
+            "returnAnchor": "DDEF-B04",
+            "action": "把不可导0列候选"
+          }
+        ]
+      },
+      "mathematicsInterface": {
+        "reportPath": "work/agents/2023/fullbook-audit/batch05-review.json",
+        "reportSha256": "730f58b0b9a76e01dd215ed09d572bd1040beddd98aced63aaaf818b422e2894",
+        "result": "f′(0)不存在；极小值1-1/e、e^(-2/e)，极大值1",
+        "stableMainSolution": "f(x)=x^(2x)（x>0），xeˣ+1（x≤0）。对x<0，f′=eˣ(x+1)；对x>0写成exp(2x ln x)，f′=2x^(2x)(ln x+1)。连接点f(0)=1；右极限由x ln x→0给1，左极限也1，故连续。左差商=(xeˣ)/x=eˣ→1；右差商=[exp(2x ln x)-1]/x=[(eᵘ-1)/u]·2ln x→-∞（u=2x ln x→0），所以f′(0)不存在，不可把左式直接用于0。\n符号：f′在(-∞,-1)负，(-1,0)正，(0,e^-1)负，(e^-1,∞)正。因此x=-1极小值1-e^-1；x=0极大值1（虽不可导仍是极值点）；x=e^-1极小值e^(-2/e)。三处之外各开段严格单调，无其他极值。任务“求导函数、求全部极值”完整覆盖，原题无编号保持WHOLE。条件分段求导/连接点差商/符号判极值为完整流程；不给“求导次数=方法数”的自动组合结论。",
+        "sourceComparison": "原卷题面、选项与解析主结果一致；本次独解补全有效条件和全部原问任务。",
+        "actor": "Astra既有完整数学接口；本代理据此复算及写完整教学，不称盲解。"
+      },
+      "actualOriginalQuestions": [
+        {
+          "id": "M2-2019-Q15-WHOLE",
+          "originalMarker": null,
+          "rangeKind": "unnumbered-whole",
+          "text": "（本题满分10分）已知函数 $f(x)=\\begin{cases}x^{2x},&x>0,\\\\xe^x+1,&x\\le0,\\end{cases}$ 求 $f'(x)$，并求 $f(x)$ 的极值。",
+          "sharedConditions": "（本题满分10分）已知函数 $f(x)=\\begin{cases}x^{2x},&x>0,\\\\xe^x+1,&x\\le0,\\end{cases}$ 求 $f'(x)$，并求 $f(x)$ 的极值。",
+          "mathematics": {
+            "result": "f′(0)不存在；极小值1-1/e、e^(-2/e)，极大值1",
+            "connectedDerivationRef": "#/questionRecords/1/completeParentTeaching"
+          },
+          "teaching": {
+            "goal": "完成原WHOLE的完整导函数和全部极值，连接点不漏。",
+            "conditionsAndUses": [
+              {
+                "condition": "$x>0$ 分支为 $x^{2x}$",
+                "use": "先改指数求导。"
+              },
+              {
+                "condition": "$x\\le0$ 分支给 $f(0)=1$",
+                "use": "接点值取原含等号分支，左右差商另查。"
+              },
+              {
+                "condition": "求全部极值",
+                "use": "把不可导内部点0也列候选。"
+              }
+            ],
+            "selectionReason": "普通点分段求导，接点回定义，再用全域分段符号判断所有局部极值。",
+            "firstWrittenLine": "f(0)=1,\\quad x^{2x}=e^{2x\\ln x}\\ (x>0),\\quad\\text{接点为 }x=0.",
+            "completeLessonRef": "#/questionRecords/1/completeParentTeaching",
+            "retainAllPartsInOrder": true
+          }
+        }
+      ]
+    },
+    {
+      "parentId": "M2-2025-Q18",
+      "rangeIds": [
+        "M2-2025-Q18-WHOLE"
+      ],
+      "fullStem": "题干原文 设函数 $f(x)$ 在 $x=0$ 处连续，且 $\\displaystyle\\lim_{x\\to0}\\frac{xf(x)-e^{2\\sin x}+1}{\\ln(1+x)+\\ln(1-x)}=-3$，证明 $f(x)$ 在 $x=0$ 处可导，并求 $f'(0)$。",
+      "kind": "solution",
+      "score": 12,
+      "sourceGraphics": {
+        "status": "主控已核本题无独立题图",
+        "items": []
+      },
+      "sources": [
+        {
+          "year": 2025,
+          "kind": "paper",
+          "sourceId": "src9",
+          "relativePath": "资料/真题原卷/2025年考研数学（二）真题.pdf",
+          "physicalPage": 4,
+          "sha256": "1830ccc34bd127f76b526222d501f11b63bee69a783a4c5984fd83e0f260fd51",
+          "image": "work\\agents\\2023\\fullbook-audit\\2025-paper-p4.png",
+          "printedPage": "4",
+          "actuallyViewed": true,
+          "thisAgentActuallyViewed": true,
+          "pageVerification": "本轮作者已实看完整原页；不等于主控验收。",
+          "thisAgentVisualEvidence": "work/agents/figures-typeset/fullbook-derivative-teaching/source-pages/2025-paper-p04.png"
+        },
+        {
+          "year": 2025,
+          "kind": "answer",
+          "sourceId": "src22",
+          "relativePath": "资料/答案解析/数学二解析2025.pdf",
+          "physicalPage": 8,
+          "sha256": "0146c0edf822c6c9d857eb29a81b260f35a6c382340402b71610e893ceef1141",
+          "image": "work\\agents\\2023\\fullbook-audit\\2025-answer-p8.png",
+          "printedPage": "8",
+          "actuallyViewed": true,
+          "thisAgentActuallyViewed": true,
+          "pageVerification": "本轮作者已实看完整原页；不等于主控验收。",
+          "thisAgentVisualEvidence": "work/agents/figures-typeset/fullbook-derivative-teaching/source-pages/2025-answer-p08.png"
+        },
+        {
+          "year": 2025,
+          "kind": "answer",
+          "sourceId": "src22",
+          "relativePath": "资料/答案解析/数学二解析2025.pdf",
+          "physicalPage": 9,
+          "sha256": "0146c0edf822c6c9d857eb29a81b260f35a6c382340402b71610e893ceef1141",
+          "image": "work\\agents\\2023\\fullbook-audit\\2025-answer-p9.png",
+          "printedPage": "9",
+          "actuallyViewed": true,
+          "thisAgentActuallyViewed": true,
+          "pageVerification": "本轮作者已实看完整原页；不等于主控验收。",
+          "thisAgentVisualEvidence": "work/agents/figures-typeset/fullbook-derivative-teaching/source-pages/2025-answer-p09.png"
+        }
+      ],
+      "independence": "基于已经读取的Astra完整数学写教学，并作自身逐步核算；不计独立盲解，不冒称主控通过。",
+      "options": [],
+      "authorOnlyReserved": false,
+      "completeParentTeaching": [
+        {
+          "parentId": "M2-2025-Q18",
+          "goal": "先证明零点可导，再给导数值；未知函数不预先求导。",
+          "conditionsAndUses": [
+            {
+              "condition": "只给f在0连续",
+              "use": "先从题给极限恢复f的极限值，再以连续性认定f(0)。"
+            },
+            {
+              "condition": "两个对数要求局部 $|x|<1$",
+              "use": "合并对数与极限运算有共同合法邻域。"
+            },
+            {
+              "condition": "可导性正待证明",
+              "use": "只能展开已知初等函数，不能先对f用洛必达。"
+            }
+          ],
+          "selectionReason": "把已知商转成分子的小量信息，再重组为导数定义；初等函数二阶展开要作为明确后置前置。",
+          "firstWrittenLine": "L(x)=\\ln(1+x)+\\ln(1-x)=\\ln(1-x^2),\\quad N(x)=xf(x)-e^{2\\sin x}+1.",
+          "blocks": [
+            {
+              "text": "① 在 $0<|x|<1$ 内，$L(x)=-x^2+o(x^2)$；题给 $N/L\\to-3$，所以：",
+              "latex": "N(x)=(-3+o(1))L(x)=3x^2+o(x^2)"
+            },
+            {
+              "text": "② 按DDEF-B05，只对已知初等复合展开。先写u=2sinx，再保留到二阶；u²的主项是4x²。",
+              "latex": "e^{2\\sin x}=1+2\\sin x+2\\sin^2x+o(x^2)=1+2x+2x^2+o(x^2)"
+            },
+            {
+              "text": "③ 把指数项移回N的定义，不漏原分子最后的常数1。",
+              "latex": "xf(x)=N(x)+e^{2\\sin x}-1=2x+5x^2+o(x^2)"
+            },
+            {
+              "text": "④ 对非零x除以x，再令x趋零，得到极限2。现在才使用连续性，把点值接上。",
+              "latex": "f(x)=2+5x+o(x)\\quad(x\\ne0),\\qquad f(0)=\\lim_{x\\to0}f(x)=2"
+            },
+            {
+              "text": "⑤ 写真正的差商极限，不把它当邻域每点的导数。",
+              "latex": "f^\\prime(0)=\\lim_{x\\to0}\\frac{f(x)-f(0)}x=\\lim_{x\\to0}\\frac{5x+o(x)}x=5"
+            },
+            {
+              "text": "由有限两侧差商极限证明f在0可导，并得 $f^\\prime(0)=5$；没有使用未知f′存在的假设。"
+            }
+          ],
+          "knowledge": [
+            "极限恢复小量",
+            "初等函数有限展开",
+            "连续点值",
+            "差商证明"
+          ],
+          "difficulty": "先有极限f(x)才能由连续性得到f(0)，先有差商极限才能宣告可导，顺序不能倒。",
+          "breakthrough": "把题给商记成N/L，先得到N的精度，再逐项移回到xf。",
+          "check": "把所得展开回代，N主项3x²，分母主项−x²，原商确趋−3。",
+          "errorsAndRemediation": [
+            {
+              "wrong": "对原商洛必达引入f′",
+              "returnAnchor": "DDEF-B01",
+              "action": "只展开已知项"
+            },
+            {
+              "wrong": "直接删余项当恒等",
+              "returnAnchor": "DDEF-B05",
+              "action": "保留o(x²)/x=o(x)"
+            }
+          ]
+        }
+      ],
+      "teaching": {
+        "parentId": "M2-2025-Q18",
+        "goal": "先证明零点可导，再给导数值；未知函数不预先求导。",
+        "conditionsAndUses": [
+          {
+            "condition": "只给f在0连续",
+            "use": "先从题给极限恢复f的极限值，再以连续性认定f(0)。"
+          },
+          {
+            "condition": "两个对数要求局部 $|x|<1$",
+            "use": "合并对数与极限运算有共同合法邻域。"
+          },
+          {
+            "condition": "可导性正待证明",
+            "use": "只能展开已知初等函数，不能先对f用洛必达。"
+          }
+        ],
+        "selectionReason": "把已知商转成分子的小量信息，再重组为导数定义；初等函数二阶展开要作为明确后置前置。",
+        "firstWrittenLine": "L(x)=\\ln(1+x)+\\ln(1-x)=\\ln(1-x^2),\\quad N(x)=xf(x)-e^{2\\sin x}+1.",
+        "blocks": [
+          {
+            "text": "① 在 $0<|x|<1$ 内，$L(x)=-x^2+o(x^2)$；题给 $N/L\\to-3$，所以：",
+            "latex": "N(x)=(-3+o(1))L(x)=3x^2+o(x^2)"
+          },
+          {
+            "text": "② 按DDEF-B05，只对已知初等复合展开。先写u=2sinx，再保留到二阶；u²的主项是4x²。",
+            "latex": "e^{2\\sin x}=1+2\\sin x+2\\sin^2x+o(x^2)=1+2x+2x^2+o(x^2)"
+          },
+          {
+            "text": "③ 把指数项移回N的定义，不漏原分子最后的常数1。",
+            "latex": "xf(x)=N(x)+e^{2\\sin x}-1=2x+5x^2+o(x^2)"
+          },
+          {
+            "text": "④ 对非零x除以x，再令x趋零，得到极限2。现在才使用连续性，把点值接上。",
+            "latex": "f(x)=2+5x+o(x)\\quad(x\\ne0),\\qquad f(0)=\\lim_{x\\to0}f(x)=2"
+          },
+          {
+            "text": "⑤ 写真正的差商极限，不把它当邻域每点的导数。",
+            "latex": "f^\\prime(0)=\\lim_{x\\to0}\\frac{f(x)-f(0)}x=\\lim_{x\\to0}\\frac{5x+o(x)}x=5"
+          },
+          {
+            "text": "由有限两侧差商极限证明f在0可导，并得 $f^\\prime(0)=5$；没有使用未知f′存在的假设。"
+          }
+        ],
+        "knowledge": [
+          "极限恢复小量",
+          "初等函数有限展开",
+          "连续点值",
+          "差商证明"
+        ],
+        "difficulty": "先有极限f(x)才能由连续性得到f(0)，先有差商极限才能宣告可导，顺序不能倒。",
+        "breakthrough": "把题给商记成N/L，先得到N的精度，再逐项移回到xf。",
+        "check": "把所得展开回代，N主项3x²，分母主项−x²，原商确趋−3。",
+        "errorsAndRemediation": [
+          {
+            "wrong": "对原商洛必达引入f′",
+            "returnAnchor": "DDEF-B01",
+            "action": "只展开已知项"
+          },
+          {
+            "wrong": "直接删余项当恒等",
+            "returnAnchor": "DDEF-B05",
+            "action": "保留o(x²)/x=o(x)"
+          }
+        ]
+      },
+      "mathematicsInterface": {
+        "reportPath": "work/agents/2023/fullbook-audit/batch02-review.json",
+        "reportSha256": "75a0f0ef762766800110240ce767df52c282b338b2c8ddf3ed7d2976b0bde65b",
+        "result": "f(0)=2，f′(0)=5，已证可导",
+        "stableMainSolution": "设L(x)=ln(1+x)+ln(1-x)=ln(1-x²)=-x²+o(x²)，局部0<|x|<1合法。题设商趋于-3，所以N(x)=xf(x)-e^(2sin x)+1=(-3+o(1))L(x)=3x²+o(x²)。又sin x=x+o(x²)，e^(2sin x)=1+2x+2x²+o(x²)，故xf(x)=2x+5x²+o(x²)。对x≠0除x得f(x)=2+5x+o(x)。先用连续性得f(0)=limf=2，再代定义：[f(x)-f(0)]/x=5+o(1)→5，故0可导且f′(0)=5。不能先使用f′或洛必达法求导，因为可导性正待证明。可采用等价有限阶展开/极限恒等分解，核心是“由已知极限重组差商”；Taylor是已知初等函数的前置展开，是否视为另一方法需按教材已批准粒度裁，不按出现两个术语判组合。整题“证明可导并求值”无编号，仍一个WHOLE范围；两项任务均已完成。",
+        "sourceComparison": "原卷题面与历史完整转录一致；解析主结果与本次独立推导一致。主解补齐有效条件与易错边界。 解析末行把f′(0)排成f′(x)及差商未写lim；教材应改为f′(0)=lim差商=5，不能扩成邻域处处导数5。",
+        "actor": "Astra既有完整数学接口；本代理据此复算及写完整教学，不称盲解。"
+      },
+      "actualOriginalQuestions": [
+        {
+          "id": "M2-2025-Q18-WHOLE",
+          "originalMarker": null,
+          "rangeKind": "unnumbered-whole",
+          "text": "题干原文 设函数 $f(x)$ 在 $x=0$ 处连续，且 $\\displaystyle\\lim_{x\\to0}\\frac{xf(x)-e^{2\\sin x}+1}{\\ln(1+x)+\\ln(1-x)}=-3$，证明 $f(x)$ 在 $x=0$ 处可导，并求 $f'(0)$。",
+          "sharedConditions": "题干原文 设函数 $f(x)$ 在 $x=0$ 处连续，且 $\\displaystyle\\lim_{x\\to0}\\frac{xf(x)-e^{2\\sin x}+1}{\\ln(1+x)+\\ln(1-x)}=-3$，证明 $f(x)$ 在 $x=0$ 处可导，并求 $f'(0)$。",
+          "mathematics": {
+            "result": "f(0)=2，f′(0)=5，已证可导",
+            "connectedDerivationRef": "#/questionRecords/2/completeParentTeaching"
+          },
+          "teaching": {
+            "goal": "先证明零点可导，再给导数值；未知函数不预先求导。",
+            "conditionsAndUses": [
+              {
+                "condition": "只给f在0连续",
+                "use": "先从题给极限恢复f的极限值，再以连续性认定f(0)。"
+              },
+              {
+                "condition": "两个对数要求局部 $|x|<1$",
+                "use": "合并对数与极限运算有共同合法邻域。"
+              },
+              {
+                "condition": "可导性正待证明",
+                "use": "只能展开已知初等函数，不能先对f用洛必达。"
+              }
+            ],
+            "selectionReason": "把已知商转成分子的小量信息，再重组为导数定义；初等函数二阶展开要作为明确后置前置。",
+            "firstWrittenLine": "L(x)=\\ln(1+x)+\\ln(1-x)=\\ln(1-x^2),\\quad N(x)=xf(x)-e^{2\\sin x}+1.",
+            "completeLessonRef": "#/questionRecords/2/completeParentTeaching",
+            "retainAllPartsInOrder": true
+          }
+        }
+      ]
+    }
+  ],
+  "sourceAndIndependence": "完整原卷与参考段本代理已复看；指定数学已读后写教学，非独立盲解。数学作者逐题见mathematicsInterface.actor。",
+  "releaseLimits": [
+    "不修改正式内容、总账或用途。",
+    "非预留题首次独立与订正仍由主控终裁，已示范不能称首次独立。",
+    "不新建分单元DOCX；由主控统一两册。"
+  ]
+}

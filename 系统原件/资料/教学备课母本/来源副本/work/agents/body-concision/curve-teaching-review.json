@@ -1,0 +1,240 @@
+{
+  "actualModel": "gpt-6.1-sol",
+  "reasoningEffort": "high",
+  "role": "先独算六题后完整候选数学/教学审查",
+  "scope": {
+    "fullUnits": [
+      "U74",
+      "U75",
+      "U76",
+      "U78"
+    ],
+    "independentlySolvedParents": [
+      "M2-2017-Q10",
+      "M2-2020-Q09",
+      "M2-2019-Q10",
+      "M2-2023-Q14",
+      "M2-2016-Q13",
+      "M2-2018-Q10"
+    ],
+    "teachingOnlyParents": [
+      "M2-2025-Q14"
+    ],
+    "excluded": "U77整单元及其图，此次未读取或验图；2025Q14数学由Astra负责"
+  },
+  "independentEvidence": {
+    "path": "work/agents/body-concision/curve-independent.json",
+    "SHA": "b0eca6cae73ee588b9ab5e09389817909ffd64cd3d6196b3f384f30b26928176",
+    "savedBeforeBodiesRead": true,
+    "rootIndependentRead": false
+  },
+  "inputsSnapshot": {
+    "path": "work/agents/body-concision/curve-teaching-inputs.json",
+    "SHA": "7e5ccd6d79841a45132ad0a17c715e42de05ed6937b48ffcf72a63d5c978760e"
+  },
+  "units": [
+    {
+      "unitId": "U74",
+      "inputPath": "work/curve-main/U74.json",
+      "inputSHA": "b66f0353b0428c5a65af56a113a0571997bb050a11d2eba75ceb46f7535bcdfc",
+      "fullSectionsRead": [
+        "U74_START",
+        "CURVE_PARAM_RULE",
+        "PARAM_EXP_SIN",
+        "PARAM_ROOT_LOG"
+      ],
+      "identityChecks": [
+        {
+          "parentId": "M2-2017-Q10",
+          "completeStemMatchesFrozenQuestionInput": true,
+          "rangesAndSourcesMatch": true
+        },
+        {
+          "parentId": "M2-2020-Q09",
+          "completeStemMatchesFrozenQuestionInput": true,
+          "rangesAndSourcesMatch": true
+        }
+      ],
+      "mathematicsScope": "与本代理先独算记录逐式比对无数学分歧",
+      "status": "措辞必改待关闭"
+    },
+    {
+      "unitId": "U75",
+      "inputPath": "work/curve-main/U75.json",
+      "inputSHA": "6316059dd74170443edd0d0fddfa87d97cbdf35e453cca888af4717eaab2e08c",
+      "fullSectionsRead": [
+        "U75_START",
+        "TANGENT_NORMAL_RULE",
+        "CYCLOID_INTERCEPT",
+        "IMPLICIT_NORMAL",
+        "IMPLICIT_INTEGRAL_ENDPOINT"
+      ],
+      "identityChecks": [
+        {
+          "parentId": "M2-2019-Q10",
+          "completeStemMatchesFrozenQuestionInput": true,
+          "rangesAndSourcesMatch": true
+        },
+        {
+          "parentId": "M2-2023-Q14",
+          "completeStemMatchesFrozenQuestionInput": true,
+          "rangesAndSourcesMatch": true
+        },
+        {
+          "parentId": "M2-2025-Q14",
+          "completeStemMatchesFrozenQuestionInput": true,
+          "rangesAndSourcesMatch": true
+        }
+      ],
+      "mathematicsScope": "六先独算原题逐式比对通过；2025Q14不授数学通过",
+      "status": "本审查范围未见必改项"
+    },
+    {
+      "unitId": "U76",
+      "inputPath": "work/curve-main/U76.json",
+      "inputSHA": "8392fd4e652a9234490f9d5e3c8fb9dcc82a9b54035772706ff719cf81100d8c",
+      "fullSectionsRead": [
+        "U76_START",
+        "RELATED_RATE_RULE",
+        "DISTANCE_RATE"
+      ],
+      "identityChecks": [
+        {
+          "parentId": "M2-2016-Q13",
+          "completeStemMatchesFrozenQuestionInput": true,
+          "rangesAndSourcesMatch": true
+        }
+      ],
+      "mathematicsScope": "与本代理先独算记录逐式比对无数学分歧",
+      "status": "本审查范围未见必改项"
+    },
+    {
+      "unitId": "U78",
+      "inputPath": "work/curve-main/U78.json",
+      "inputSHA": "b1ed424cee8272e3b1ddf63058ee799aeb8fec742396b1f08443a8dbca9849fa",
+      "fullSectionsRead": [
+        "U78_START",
+        "INFLECTION_TANGENT_WORKED"
+      ],
+      "identityChecks": [
+        {
+          "parentId": "M2-2018-Q10",
+          "completeStemMatchesFrozenQuestionInput": true,
+          "rangesAndSourcesMatch": true
+        }
+      ],
+      "mathematicsScope": "与本代理先独算记录逐式比对无数学分歧",
+      "status": "措辞必改待关闭"
+    }
+  ],
+  "checks": [
+    {
+      "unitId": "U74",
+      "conditions": "二阶连续可导、横导非零、局部以x为变量，参数点最后代；2020题s>|t|和正对数真数完整，负t分支不混。",
+      "mainLine": "参数一阶斜率约简后再对t求导，除横导第二次。2017分母立方与−1/8、2020约简1/t后二阶−s/t³和−√2均吻合。",
+      "alternatives": "2017交叉公式仅作检查，2020消去t会增加正根支和长对数，原主线更稳。",
+      "teaching": "公式已由链式推得、表格列动作及检查，难点突破、−1/4漏除/对数约分短补、W064均有。末注随变量方向歧义需修。"
+    },
+    {
+      "unitId": "U75",
+      "conditions": "点斜式需有限m，法线负倒数需m≠0；水平/竖直例外有写。2023点唯一性正y单调论证与F_y=11≠0均在主流程，法线斜率−11/6正确。",
+      "mainLine": "2019先切点与横导再点斜式求截距3π/2+2；2023先点/正则再一次隐导、负倒数；与先独算一致。",
+      "sourceDifference": "2023原卷3x²、解析3x³已在学生必要来源注和作者材料差异保留；不改成解析条件或−11/9。",
+      "2025TeachingOnly": "先t=0由正内核积分为0确定y=1；就地给连续变限积分链式规则、非零F_y与参数除法，t>−1/2域明确。当前点→求y_t→除x_t的输入输出完整，检查/补救/W064都有；本代理不授该题数学通过。",
+      "prerequisiteJudgment": "前置U74为真实参数求导依赖；三题独立已说明，不硬串。积分规则在第三题就地补齐，无需先求高斯原函数。"
+    },
+    {
+      "unitId": "U76",
+      "conditions": "x、y、l都随t，先关系后求导最后代点；目标l=√2>0才除，v0正负零均未人为限制。",
+      "mainLine": "勾股l²=x²+y²→y_t=3x²v0→统一时间导数→点代2√2v0。直接根式复合求导作为核验，不把两次求导拆方法。",
+      "teaching": "变量含义、第一笔、每步演算、完整答案及符号/单位检查与漏v0/先代点补救具备；W064保留全部关键式，不额外增加无关要求。"
+    },
+    {
+      "unitId": "U78",
+      "conditions": "x>0，二阶导候选−1排域；x=1左右二阶异号且连续，才确认拐点；点值与一阶斜率独立求。",
+      "mainLine": "定义域→导数判凹凸→拐点(1,1)→m=4→y=4x−3，与先独算一致。",
+      "methodHandoff": "U02性态判别输出真实位置，再送U75点斜式；没有把解f″=0自动当拐点。",
+      "teaching": "考点难点突破、错把一阶斜率0的返回点、点与斜率回乘检查、同线W064具备；表格变化方向已知措辞修正必须落地。"
+    }
+  ],
+  "styleReview": {
+    "unrelatedAuthorAdministrationInSections": false,
+    "repetitionRequiringRemoval": false,
+    "retain": "正则性、对数域、分支、点唯一性、法线异常斜率、原卷解析差异、检查补救均属必要教学，不为精简删除。"
+  },
+  "requiredChanges": [
+    {
+      "id": "CURVE-SOL-01",
+      "priority": 2,
+      "unitId": "U74",
+      "sectionId": "PARAM_ROOT_LOG",
+      "blockIndex": 7,
+      "field": "text",
+      "quote": "斜率1/t随正t减小，所以二阶导为负。",
+      "requiredChange": "改为“在t=1附近，斜率1/t随t增加而减小，且横导x_t>0，所以斜率随x增加也减小，二阶导为负。”",
+      "reason": "需要明确自变量增加方向，并交代t变化怎样转换为x变化；当前可读成t减小时斜率也减小。",
+      "mathFormulaChangeRequired": false,
+      "status": "待主控修措辞并窄验"
+    },
+    {
+      "id": "CURVE-SOL-02",
+      "priority": 2,
+      "unitId": "U78",
+      "sectionId": "INFLECTION_TANGENT_WORKED",
+      "blockIndex": 4,
+      "field": "rows[0][2]及rows[2][2]",
+      "quote": "切线斜率随x减小 / 切线斜率随x增加",
+      "requiredChange": "负二阶行明确“切线斜率随x增加而减小”；正二阶行对称明确“切线斜率随x增加而增加”。",
+      "reason": "二阶导符号描述的是x增加时一阶斜率怎样变化，不能省成含糊的随x减小。这是首稿已知待修项，本次保留为未闭。",
+      "mathFormulaChangeRequired": false,
+      "status": "待主控修措辞并窄验"
+    }
+  ],
+  "remainingFindings": [
+    {
+      "id": "CURVE-SOL-01",
+      "priority": 2,
+      "unitId": "U74",
+      "sectionId": "PARAM_ROOT_LOG",
+      "blockIndex": 7,
+      "field": "text",
+      "quote": "斜率1/t随正t减小，所以二阶导为负。",
+      "requiredChange": "改为“在t=1附近，斜率1/t随t增加而减小，且横导x_t>0，所以斜率随x增加也减小，二阶导为负。”",
+      "reason": "需要明确自变量增加方向，并交代t变化怎样转换为x变化；当前可读成t减小时斜率也减小。",
+      "mathFormulaChangeRequired": false,
+      "status": "待主控修措辞并窄验"
+    },
+    {
+      "id": "CURVE-SOL-02",
+      "priority": 2,
+      "unitId": "U78",
+      "sectionId": "INFLECTION_TANGENT_WORKED",
+      "blockIndex": 4,
+      "field": "rows[0][2]及rows[2][2]",
+      "quote": "切线斜率随x减小 / 切线斜率随x增加",
+      "requiredChange": "负二阶行明确“切线斜率随x增加而减小”；正二阶行对称明确“切线斜率随x增加而增加”。",
+      "reason": "二阶导符号描述的是x增加时一阶斜率怎样变化，不能省成含糊的随x减小。这是首稿已知待修项，本次保留为未闭。",
+      "mathFormulaChangeRequired": false,
+      "status": "待主控修措辞并窄验"
+    }
+  ],
+  "optionalSuggestions": [
+    {
+      "unitId": "U75",
+      "sectionId": "IMPLICIT_NORMAL",
+      "suggestion": "可把F_y=11≠0的检查移到显示一般求导式之前，以便阅读次序与“求导前”一致；现正则条件明确、数学无缺，不另列阻断。"
+    },
+    {
+      "unitId": "U75",
+      "sectionId": "CYCLOID_INTERCEPT",
+      "suggestion": "“右边得到1”可明确为“代入展开式y=−x+3π/2+2，右边为1”，避免读者代入点斜式y−1时以为右边也应为1。现上下文有展开式，此项不算数学错误。"
+    }
+  ],
+  "finalDisposition": "六题计算与主要教学无分歧；先关闭两处变量方向措辞再冻结新SHA。本报告不覆盖Astra专责数学或U77图。",
+  "limitations": [
+    "未修改任何候选或正式源；仅保存本代理隔离报告和输入sections快照。",
+    "新候选SHA变化后不能直接沿用本次绑定；仅复验实际变化及上下文。",
+    "未打开PDF或渲染DOCX；来源实看复用已有证据，不冒称新查看。",
+    "不授正文最终接入、WPS文档、图示、跳转或发布通过。"
+  ]
+}

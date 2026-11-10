@@ -1,0 +1,76 @@
+{
+  "date": "2026-11-02",
+  "actor": "/root",
+  "actualModel": "gpt-6.1-sol",
+  "inputSHA256": {
+    "work/improper-sym-main/U32.json": "19d4415c98ec3eef5db477f13948795882e9592dc964008c1015759555643828",
+    "work/improper-sym-main/U33.json": "2e514472763009985e086da5e4796526f58cadbca82d8b57337b16a09e655050",
+    "work/improper-sym-main/U34.json": "5f8121b27469acc9f4806ded8a422b8669c5ebe3dfb6e0d52f0dc8b7135b858e",
+    "work/improper-sym-main/U35.json": "a3f71f0ea7f51e4bc669d4e46d4bd80cf71125bd4604de9681351ca016c510c3"
+  },
+  "fullSourceSHA256": {
+    "资料/答案解析/数学二解析2018.pdf": "8ae8abbeed79616d36038f5b70f7c69a6a5005c09377327f6b842d9267a4d501",
+    "资料/真题原卷/2018年考研数学（二）真题.pdf": "c4d973842c720bc8fcbaf49cc5971dab307bdeafa4a58b181537c59f7dcaa22e",
+    "work/agents/figures-typeset/fullbook-integrals/U-INT-COMPARISON-complete-draft.json": "7e4725833fef57dfd76c73bb4d007b94eb8e0f53f95c09f48ab7edd038476b29",
+    "资料/真题原卷/2024年考研数学（二）真题.pdf": "b359bba35eab0ba30433a0da2b3dbb85aa2b05ccaed9ade4a3b08b1933df2279",
+    "资料/答案解析/数学二解析2024.pdf": "97d7afcdb0a05562d5cba7612fa21e84b6c48fa1dab942c9dc06d5a81f7bd067",
+    "work/agents/figures-typeset/fullbook-integrals/U-INT-PROPERTIES-complete-draft.json": "1176aa11deb96bb9245f5a0e809ec4ab0f84b7d13cc2275ed70a32821748e574",
+    "资料/答案解析/数学二解析2016.pdf": "8b3ef1bb98131eae2841b6aebb7282a069a8f8113deb954f9eb2f1d39ee7b98e",
+    "资料/真题原卷/2016年考研数学（二）真题.pdf": "37c1683df5f7df67fa4396468a363dbb79cd1a1bd6c400b3c676acb3685b522c",
+    "work/agents/figures-typeset/fullbook-integrals/U-INT-IMPROPER-DEF-complete-draft.json": "682733412024950d0d7c453c07b17b7e525f65244fb1f4e1c62c23231e8d418a",
+    "资料/答案解析/数学二解析2020.pdf": "19bea13de6d530127921a3917f0dabdbd5e6f158d3ae6747426611de5b553f2c",
+    "资料/真题原卷/2020年考研数学（二）真题.pdf": "16418550646092f294bc9e2987f405f26061270ffda0d731ff992c036ae96a69",
+    "work/agents/figures-typeset/fullbook-integrals/U-INT-SUB-CHAIN-complete-draft.json": "ea5a403285fa64f745c053d31612870eb6d7d54794a2d8e849f089d11f6a9ed7",
+    "work/agents/figures-typeset/fullbook-integrals/U-INT-RATIONAL-complete-draft.json": "916eb1e46319b8e5f540b391ea56aa246b93b926fddcdfbe082c1647667dbd20",
+    "资料/真题原卷/2025年考研数学（二）真题.pdf": "1830ccc34bd127f76b526222d501f11b63bee69a783a4c5984fd83e0f260fd51",
+    "资料/答案解析/数学二解析2025.pdf": "0146c0edf822c6c9d857eb29a81b260f35a6c382340402b71610e893ceef1141",
+    "资料/答案解析/数学二解析2023.pdf": "4c2b6092263b70befba9c18e5c71890faba90e0bef6b60ede08ca108d975c317",
+    "资料/真题原卷/2023年考研数学（二）真题.pdf": "393af7b66b5cae23624d6fc1afa22e4545b88516938bfb20e184d8cd35e77505",
+    "work/agents/figures-typeset/fullbook-integrals/U-INT-VOLUME-BOUNDARIES-complete-draft.json": "9b5cb1b5b3eea9d8c690631fcdf9129702829ef3e31ae7e1b2d8fc1c337b2c89"
+  },
+  "completeDerivations": {
+    "M2-2018-Q05": [
+      "a=π/2，M拆1+2x/(1+x²)，对数端点同值得Mπ。",
+      "e^x−1−x=∫0^x(e^t−1)dt。x正区间核正；x负改∫x^0(1−e^t)dt也正；故除0外e^x>1+x，除正e^x给N<π。严格差值连续且在非零小区间正，积分严格。",
+      "cos在闭区间非负、内部正，√cos连续正的子区间给K>π，所以K>M>N选C，其他三真实选项逐一核。没有必要计算非初等K。"
+    ],
+    "M2-2024-Q03": [
+      "h=sin(t³)奇（保留原题幂在t上，不误成sin³t），H(-u)=−∫0^u h(-s)ds=H(u)偶。",
+      "f=H(sinx)因sin奇而H偶得f偶；g(-x)=−∫0^x f(-s)ds=−g(x)奇，D。小正x时f,g正，排恒零兼奇偶混淆。反射上下限与dt负号均保留。"
+    ],
+    "M2-2016-Q03": [
+      "原函数−e^(1/x)，逐导两负号正。负半轴以内点−1拆，尾段1−e^-1，零段e^-1，都有限，合1。",
+      "正半轴零段e^(1/ε)−e→+∞发散，尾段e−1有限也不补救。B，所有截断非负；各坏端独立检查不是相互抵消。"
+    ],
+    "M2-2020-Q03": [
+      "F=(arcsin√x)²在内部导数2arcsin√x·(1−x)^-1/2·(2√x)^-1正好内核。",
+      "以内点1/2分开，两个端段分别用原函数极限，F0+=0、F1−=π²/4，有限故Iπ²/4选A；零端内核趋1，一端内核无界，不混称两端连续。"
+    ],
+    "M2-2018-Q11": [
+      "分母(x−1)(x−3)，x≥5无极点；系数A1+A2=0,3A1+A2=−1给−1/2,1/2。",
+      "同一有限B对数比值(1/2)ln((B−3)/(B−1))，其极限0；下端(1/2)ln(1/2)，差ln2/2。两项各自发散，不分别作无穷积分差。"
+    ],
+    "M2-2025-Q11": [
+      "a≤−2则极点r=−a/2在端点或内部，分子非零，局部主项a/[2r(x−r)]=−1/(x−r)，对数单侧发散，普通积分非法。",
+      "a>−2时2x+a在x≥1正，恒等式a/[x(2x+a)]=1/x−2/(2x+a)无需除a。截断J_B=ln(B/(2B+a))+ln(a+2)，极限ln((a+2)/2)。",
+      "令等于ln2得a2，反代合法唯一。a0内核0及通式均0，不漏参数特殊值。"
+    ],
+    "M2-2023-Q19": [
+      "原两问h=1/[x√(1+x²)]，x≥1；同B截断但各建S_B=∫h、V_B=π∫h²，不混圆盘与侧面积。",
+      "面积原函数ln[x/(1+s)]，s=√(1+x²)，导数1/x−x/[s(1+s)]，合成分子s+s²−x²=s+1，得1/(xs)。对数内部正，B→∞比值→1，面积ln(1+√2)。",
+      "体积核1/[x²(1+x²)]=1/x²−1/(1+x²)，有限原函数−1/x−arctanx，上端−π/2、下端−1−π/4，差1−π/4，体积π(1−π/4)。两问各有限。",
+      "h正且≤1/√2，积分给V≤πS/√2交叉验，不凭图高趋0默认收敛。"
+    ]
+  },
+  "parentCount": 7,
+  "originalRangeCount": 8,
+  "sourceReuseLimit": "亲读本批完整题干选项与对应完整旧解析段；当前源PDF、旧完整教学来源哈希核同，沿用已核原页证据，不冒称新渲染/新全页实看。原题包原问对象含旧数学结果，代理独立性限制另如实记。",
+  "figure": {
+    "path": "work/agents/figures-typeset/improper-geometry/2023Q19-area-disk.png",
+    "sha256": "faac0f9a4d83f9d4a676c77bdbfc8b79cbdd7cdf6bad618ae936b4afab0b2a3f",
+    "rootActuallyViewed": true,
+    "result": "截断、无界方向、竖条高度及宽、圆盘半径/厚度和πh²全核，无遮挡；实际DOCX尺寸及分页后验"
+  },
+  "planSHA256": "408856b513eb033c5080ee66957e698e5a440e63f8ebe4bc569d24d995035690",
+  "limits": "仅本批数学与内容核验，不授新DOCX、全册完成或学生掌握"
+}

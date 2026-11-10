@@ -1,0 +1,516 @@
+{
+  "schemaVersion": "main-learning-body-v1",
+  "unitId": "U77",
+  "workedParentIds": [
+    "M2-2018-Q12",
+    "M2-2024-Q11"
+  ],
+  "sections": [
+    {
+      "id": "U77_START",
+      "title": "曲率与曲率圆：弯曲程度、半径、圆心要分开",
+      "level": 2,
+      "blocks": [
+        {
+          "kind": "paragraph",
+          "text": "先会U74的参数求导，以及U75的切线和法线。曲率告诉你曲线在一点弯得多快；求曲率圆时，还要把这个大小转成半径，并找到圆心的方向。"
+        }
+      ]
+    },
+    {
+      "id": "CURVATURE_RULE",
+      "title": "先判断哪一种公式合法",
+      "level": 2,
+      "blocks": [
+        {
+          "kind": "paragraph",
+          "text": "把曲线看成运动轨迹。弧长s是沿曲线走过的长度，切线方向角θ表示当时朝向；曲率κ=|dθ/ds|，即每走单位弧长方向改变多少。对二阶连续可导且速度不为零的参数曲线："
+        },
+        {
+          "kind": "equation",
+          "latex": "\\kappa=\\frac{|x_ty_{tt}-y_tx_{tt}|}{(x_t^2+y_t^2)^{3/2}},\\qquad x_t^2+y_t^2>0.",
+          "editable": true
+        },
+        {
+          "kind": "paragraph",
+          "text": "分母中的 $\\sqrt{x_t^2+y_t^2}$ 是沿曲线的速度大小。公式也可由切线方向角变化率 $\\theta_t=(x_ty_{tt}-y_tx_{tt})/(x_t^2+y_t^2)$ 再除以该速度得到。分子必须取绝对值，曲率不能为负。"
+        },
+        {
+          "kind": "paragraph",
+          "text": "若曲线可以写成y=f(x)，直接取参数x，以上公式成为图形公式；若更适合写x=φ(y)，则交换横纵角色："
+        },
+        {
+          "kind": "equation",
+          "latex": "\\kappa=\\frac{|f^{\\prime\\prime}(x)|}{[1+f^\\prime(x)^2]^{3/2}},\\qquad \\kappa=\\frac{|\\varphi^{\\prime\\prime}(y)|}{[1+\\varphi^\\prime(y)^2]^{3/2}}.",
+          "editable": true
+        },
+        {
+          "kind": "paragraph",
+          "text": "曲率 $\\kappa>0$ 时，曲率半径 $R=1/\\kappa$；曲率圆在该点与曲线相切，圆心位于法线上、朝曲线弯曲的一侧，距该点R。若κ=0，就没有这个有限半径的曲率圆。"
+        },
+        {
+          "kind": "table",
+          "headers": [
+            "原题要什么",
+            "需要交什么",
+            "最容易漏"
+          ],
+          "rows": [
+            [
+              "曲率κ",
+              "一个非负值",
+              "分子绝对值、分母三次方"
+            ],
+            [
+              "曲率半径R",
+              "κ的倒数",
+              "把κ直接当半径"
+            ],
+            [
+              "曲率圆",
+              "圆心、半径及圆方程",
+              "只求出κ就停；圆心方向反了"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ASTROID_CURVATURE",
+      "title": "2018年第12题：参数公式先分四项",
+      "level": 2,
+      "blocks": [
+        {
+          "kind": "question",
+          "id": "Q_M2_2018_Q12",
+          "parentId": "M2-2018-Q12",
+          "rangeIds": [
+            "M2-2018-Q12-WHOLE"
+          ],
+          "stem": "曲线 $\\begin{cases}x=\\cos^3t,\\\\y=\\sin^3t,\\end{cases}$ 在 $t=\\dfrac\\pi4$ 对应点处的曲率为 ______。",
+          "options": [],
+          "score": 4,
+          "sources": [
+            {
+              "sourceId": "src15",
+              "kind": "answer",
+              "relativePath": "资料/答案解析/数学二解析2018.pdf",
+              "physicalPage": 3,
+              "printedPage": null,
+              "sha256": "8ae8abbeed79616d36038f5b70f7c69a6a5005c09377327f6b842d9267a4d501",
+              "pageVerification": "历史定位，待本轮逐页核对"
+            },
+            {
+              "sourceId": "src2",
+              "kind": "paper",
+              "relativePath": "资料/真题原卷/2018年考研数学（二）真题.pdf",
+              "physicalPage": 2,
+              "printedPage": 2,
+              "sha256": "c4d973842c720bc8fcbaf49cc5971dab307bdeafa4a58b181537c59f7dcaa22e",
+              "pageVerification": "主控原页已核"
+            }
+          ],
+          "originalParts": []
+        },
+        {
+          "kind": "note",
+          "text": "考点：参数曲率。难点：一阶、二阶导混在一起代数易错。突破：四个参数导数单独列齐，再统一代同一参数点。",
+          "styleRole": "旁注"
+        },
+        {
+          "kind": "equation",
+          "latex": "x_t=-3\\cos^2t\\sin t,\\qquad y_t=3\\sin^2t\\cos t.",
+          "editable": true
+        },
+        {
+          "kind": "equation",
+          "latex": "x_{tt}=6\\cos t\\sin^2t-3\\cos^3t,\\qquad y_{tt}=6\\sin t\\cos^2t-3\\sin^3t.",
+          "editable": true
+        },
+        {
+          "kind": "paragraph",
+          "text": "t=π/4时，正弦余弦均为1/√2。用表分别记录符号："
+        },
+        {
+          "kind": "table",
+          "headers": [
+            "参数导数",
+            "该点数值"
+          ],
+          "rows": [
+            [
+              "$x_t$",
+              "$-3/(2\\sqrt2)$"
+            ],
+            [
+              "$y_t$",
+              "$3/(2\\sqrt2)$"
+            ],
+            [
+              "$x_{tt}$",
+              "$3/(2\\sqrt2)$"
+            ],
+            [
+              "$y_{tt}$",
+              "$3/(2\\sqrt2)$"
+            ]
+          ]
+        },
+        {
+          "kind": "equation",
+          "latex": "x_t^2+y_t^2=\\frac94>0,\\qquad |x_ty_{tt}-y_tx_{tt}|=\\left|-\\frac98-\\frac98\\right|=\\frac94.",
+          "editable": true
+        },
+        {
+          "kind": "equation",
+          "latex": "\\boxed{\\kappa=\\frac{9/4}{(9/4)^{3/2}}=\\frac{9/4}{27/8}=\\frac23.}",
+          "editable": true
+        },
+        {
+          "kind": "note",
+          "text": "回查：一阶斜率为−1，图形二阶导为4√2/3，代图形曲率式也得2/3。若分母算成9/4，返回三次方；若结果负，返回绝对值。考场保留四导数、速度非零、曲率分子分母及结果；无需背这条特殊曲线的专用公式。",
+          "styleRole": "旁注"
+        }
+      ]
+    },
+    {
+      "id": "PARABOLA_CURVATURE_CIRCLE",
+      "title": "2024年第11题：竖切线处改用y作自变量",
+      "level": 2,
+      "blocks": [
+        {
+          "kind": "question",
+          "id": "Q_M2_2024_Q11",
+          "parentId": "M2-2024-Q11",
+          "rangeIds": [
+            "M2-2024-Q11-WHOLE"
+          ],
+          "stem": "曲线 $y^2=x$ 在点 $(0,0)$ 处的曲率圆方程为________。",
+          "options": [],
+          "score": 5,
+          "sources": [
+            {
+              "sourceId": "src8",
+              "kind": "paper",
+              "relativePath": "资料/真题原卷/2024年考研数学（二）真题.pdf",
+              "physicalPage": 3,
+              "printedPage": 2,
+              "sha256": "b359bba35eab0ba30433a0da2b3dbb85aa2b05ccaed9ade4a3b08b1933df2279",
+              "pageVerification": "主控已核"
+            },
+            {
+              "sourceId": "src21",
+              "kind": "answer",
+              "relativePath": "资料/答案解析/数学二解析2024.pdf",
+              "physicalPage": 4,
+              "printedPage": null,
+              "sha256": "97d7afcdb0a05562d5cba7612fa21e84b6c48fa1dab942c9dc06d5a81f7bd067",
+              "pageVerification": "历史定位，待本轮逐页核对"
+            }
+          ],
+          "originalParts": []
+        },
+        {
+          "kind": "note",
+          "text": "考点：曲率半径与圆心。难点：原点处y不能当x的可导函数。突破：直接写x=φ(y)=y²，同时覆盖原点上下两侧。",
+          "styleRole": "旁注"
+        },
+        {
+          "kind": "equation",
+          "latex": "\\varphi^\\prime(y)=2y,\\qquad \\varphi^{\\prime\\prime}(y)=2,\\qquad \\kappa(0)=\\frac2{(1+0)^{3/2}}=2,\\quad R=\\frac12.",
+          "editable": true
+        },
+        {
+          "kind": "paragraph",
+          "text": "若用参数(x,y)=(t²,t)，原点速度为(0,1)，不为零；切线竖直，即x=0，法线水平，即y=0。因x=y²在顶点向右弯，圆心在原点右侧，距离为1/2："
+        },
+        {
+          "kind": "equation",
+          "latex": "C=\\left(\\frac12,0\\right),\\qquad \\boxed{\\left(x-\\frac12\\right)^2+y^2=\\frac14.}",
+          "editable": true
+        },
+        {
+          "kind": "figure",
+          "path": "work/curve-main/assets/曲率圆圆心方向.png",
+          "sha256": "3881917dd99fb4d999d2261bd662f59fb600de6e1fb4a54e6034da917e57291d",
+          "role": "解析示意",
+          "caption": "教学示意：曲线与曲率圆在原点有共同竖直切线；圆心在右侧水平法线上。"
+        },
+        {
+          "kind": "paragraph",
+          "text": "检查三件事：圆经过原点；该点半径水平，所以圆的切线竖直；圆半径为1/2，曲率恰为2。三个条件配合向右弯的方向，排除左侧圆心。"
+        },
+        {
+          "kind": "note",
+          "text": "若在原点写dy/dx=1/(2y)后硬代0，返回x=φ(y)；若只写R=1/2，继续补圆心和圆方程。考场保留自变量选择、曲率、半径、切法线方向与圆心，图可帮助判断方向，不能代替计算。",
+          "styleRole": "旁注"
+        }
+      ]
+    }
+  ],
+  "authorMetadata": {
+    "sourceSnapshots": {
+      "M2-2018-Q12": {
+        "id": "M2-2018-Q12",
+        "legacyKey": "2018:12",
+        "year": 2018,
+        "exam": "全国硕士研究生招生考试",
+        "subject": "数学（二）",
+        "paperIdentity": "用户提供本地题卷，不冒称官方全文逐字认证",
+        "questionNumber": 12,
+        "kind": "fill",
+        "score": 4,
+        "scoreEvidence": {
+          "kind": "pdf-section-heading",
+          "sourceId": "src2",
+          "page": 2,
+          "range": [
+            9,
+            14
+          ],
+          "each": 4,
+          "sectionScore": 24,
+          "exactText": "填空题，9—14题，每题4分，共24分"
+        },
+        "fullStem": "题干原文 曲线 $\\begin{cases}x=\\cos^3t,\\\\y=\\sin^3t,\\end{cases}$ 在 $t=\\dfrac\\pi4$ 对应点处的曲率为 ______。",
+        "fullStemStatus": "原转录逐字保留；待本轮完整原页核验后形成核准题面",
+        "originalTranscriptions": [
+          {
+            "id": "new-t18-12",
+            "stem": "题干原文 曲线 $\\begin{cases}x=\\cos^3t,\\\\y=\\sin^3t,\\end{cases}$ 在 $t=\\dfrac\\pi4$ 对应点处的曲率为 ______。",
+            "knowledge": "6 · 考查知识点 参数一阶与二阶求导；局部显函数表示；曲率公式；三角值代入。",
+            "sourceLinks": [
+              {
+                "id": "src2",
+                "page": 2
+              },
+              {
+                "id": "src15",
+                "page": 3
+              }
+            ]
+          }
+        ],
+        "sourceRecordAliases": [
+          "new-t18-12"
+        ],
+        "sources": [
+          {
+            "sourceId": "src15",
+            "kind": "answer",
+            "relativePath": "资料/答案解析/数学二解析2018.pdf",
+            "physicalPage": 3,
+            "printedPage": null,
+            "sha256": "8ae8abbeed79616d36038f5b70f7c69a6a5005c09377327f6b842d9267a4d501",
+            "pageVerification": "历史定位，待本轮逐页核对"
+          },
+          {
+            "sourceId": "src2",
+            "kind": "paper",
+            "relativePath": "资料/真题原卷/2018年考研数学（二）真题.pdf",
+            "physicalPage": 2,
+            "printedPage": 2,
+            "sha256": "c4d973842c720bc8fcbaf49cc5971dab307bdeafa4a58b181537c59f7dcaa22e",
+            "pageVerification": "主控原页已核"
+          }
+        ],
+        "ranges": [
+          "M2-2018-Q12-WHOLE"
+        ],
+        "graphics": {
+          "status": "主控已核无独立原题图",
+          "items": []
+        },
+        "historicalAnalysis": {
+          "key": "2018:12",
+          "completeTarget": "求参数曲线x=cos³t、y=sin³t在t=π/4对应点的曲率。",
+          "syllabusDomains": [
+            "G2"
+          ],
+          "requiredAbilities": [
+            "计算参数曲线的速度和二阶导",
+            "求指定点曲率"
+          ],
+          "dependencyChain": [],
+          "conditionTraps": [
+            "参数为t=π/4",
+            "所求为曲率而非曲率半径"
+          ],
+          "reviewNotes": "",
+          "stemReadInFull": true,
+          "originalPdfReopened": false,
+          "agentDomainProposal": [
+            "G2"
+          ],
+          "rootFullTranscriptionRead": true,
+          "rootTaskAndScopeReviewed": true,
+          "analysisStatus": "完整原题任务分析；非教学或原题全解验收"
+        },
+        "materialDifferences": [],
+        "wholeClassification": {
+          "decision": null,
+          "singleMethodAlternative": "待固定粒度并独立求解后审查"
+        },
+        "reviewStatus": {
+          "source": "主控原卷核读完成；材料差异仍按范围保留",
+          "mathematics": "待完整重算",
+          "classification": "候选待裁定",
+          "teaching": "待审",
+          "release": "未发布"
+        },
+        "verifiedStem": "曲线 $\\begin{cases}x=\\cos^3t,\\\\y=\\sin^3t,\\end{cases}$ 在 $t=\\dfrac\\pi4$ 对应点处的曲率为 ______。",
+        "verifiedStemStatus": "主控已实看原卷全部题面核对；历史转录完整保留，作者旁注已与原题分开",
+        "paperReview": {
+          "actor": "/root",
+          "date": "2026-11-01",
+          "physicalPages": [
+            2
+          ],
+          "printedPages": [
+            2
+          ],
+          "images": [
+            "work/agents/2023/source-audit-2016-2018/2018-paper-2.png"
+          ],
+          "sourceHash": "c4d973842c720bc8fcbaf49cc5971dab307bdeafa4a58b181537c59f7dcaa22e",
+          "scope": "完整原题、选项、原问和图示；非数学分类教学验收",
+          "notes": []
+        }
+      },
+      "M2-2024-Q11": {
+        "id": "M2-2024-Q11",
+        "legacyKey": "2024:11",
+        "year": 2024,
+        "exam": "全国硕士研究生招生考试",
+        "subject": "数学（二）",
+        "paperIdentity": "用户提供本地题卷，不冒称官方全文逐字认证",
+        "questionNumber": 11,
+        "kind": "fill",
+        "score": 5,
+        "scoreEvidence": {
+          "kind": "pdf-section-heading",
+          "sourceId": "src8",
+          "page": 3,
+          "range": [
+            11,
+            16
+          ],
+          "each": 5,
+          "sectionScore": 30,
+          "exactText": "填空题，11—16题，每题5分，共30分"
+        },
+        "fullStem": "题干原文 曲线 $y^2=x$ 在点 $(0,0)$ 处的曲率圆方程为________。",
+        "fullStemStatus": "原转录逐字保留；待本轮完整原页核验后形成核准题面",
+        "originalTranscriptions": [
+          {
+            "id": "new-t24-11",
+            "stem": "题干原文 曲线 $y^2=x$ 在点 $(0,0)$ 处的曲率圆方程为________。",
+            "knowledge": "6 · 考查知识点 曲率；曲率半径；切线与法线；曲率圆；交换自变量求导。",
+            "sourceLinks": [
+              {
+                "id": "src8",
+                "page": 3
+              },
+              {
+                "id": "src21",
+                "page": 4
+              }
+            ]
+          }
+        ],
+        "sourceRecordAliases": [
+          "new-t24-11"
+        ],
+        "sources": [
+          {
+            "sourceId": "src8",
+            "kind": "paper",
+            "relativePath": "资料/真题原卷/2024年考研数学（二）真题.pdf",
+            "physicalPage": 3,
+            "printedPage": 2,
+            "sha256": "b359bba35eab0ba30433a0da2b3dbb85aa2b05ccaed9ade4a3b08b1933df2279",
+            "pageVerification": "主控已核"
+          },
+          {
+            "sourceId": "src21",
+            "kind": "answer",
+            "relativePath": "资料/答案解析/数学二解析2024.pdf",
+            "physicalPage": 4,
+            "printedPage": null,
+            "sha256": "97d7afcdb0a05562d5cba7612fa21e84b6c48fa1dab942c9dc06d5a81f7bd067",
+            "pageVerification": "历史定位，待本轮逐页核对"
+          }
+        ],
+        "ranges": [
+          "M2-2024-Q11-WHOLE"
+        ],
+        "graphics": {
+          "status": "主控已核本题无独立题图",
+          "items": []
+        },
+        "historicalAnalysis": {
+          "key": "2024:11",
+          "completeTarget": "求曲线 y²=x 在原点处的曲率圆方程。",
+          "syllabusDomains": [
+            "G2"
+          ],
+          "requiredAbilities": [
+            "选择原点附近有效的曲线参数或交换自变量以求曲率",
+            "由曲率确定半径和法线方向上的圆心",
+            "写出通过原点的曲率圆方程"
+          ],
+          "dependencyChain": [],
+          "conditionTraps": [
+            "曲线在原点的切线竖直，不能直接把y当作原点处可导的单值函数",
+            "曲率圆圆心方向必须与曲线弯曲方向一致"
+          ],
+          "reviewNotes": [
+            "旧 tangent-curvature 合理；所求为曲率圆方程，不仅是曲率或半径。"
+          ],
+          "stemReadInFull": true,
+          "originalPdfReopened": false,
+          "agentDomainProposal": [
+            "G2"
+          ],
+          "rootFullTranscriptionRead": true,
+          "rootTaskAndScopeReviewed": true,
+          "analysisStatus": "完整原题任务分析；非教学或原题全解验收"
+        },
+        "materialDifferences": [],
+        "wholeClassification": {
+          "decision": null,
+          "singleMethodAlternative": "待固定粒度并独立求解后审查"
+        },
+        "reviewStatus": {
+          "source": "主控原卷核读完成",
+          "mathematics": "待完整重算",
+          "classification": "候选待裁定",
+          "teaching": "待审",
+          "release": "未发布"
+        },
+        "verifiedStem": "题干原文 曲线 $y^2=x$ 在点 $(0,0)$ 处的曲率圆方程为________。",
+        "verifiedStemStatus": "主控已对本地原卷完整题面核读；选项按原卷A/B/C/D顺序；仅有排版文字差异不改题意",
+        "paperReview": {
+          "actor": "/root",
+          "date": "2026-11-01",
+          "physicalPages": [
+            3
+          ],
+          "printedPages": [
+            2
+          ],
+          "images": [
+            "work/source-pages/2024-paper-p03.png"
+          ],
+          "sourceHash": "b359bba35eab0ba30433a0da2b3dbb85aa2b05ccaed9ade4a3b08b1933df2279",
+          "scope": "本题全部条件、选项、原问、图示与分值；不等于数学和教学通过",
+          "notes": []
+        }
+      }
+    },
+    "exportPolicy": "只导出sections",
+    "navigation": "保留定位，最后集中验收",
+    "stage": "完整教学候选，未授正文通过",
+    "pagePolicy": "单元另起新页；单元内自然续页，消除无效空白和孤句占页；段距适度，重点醒目，WPS字体需实测"
+  }
+}

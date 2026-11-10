@@ -1,0 +1,709 @@
+{
+  "workflow": "data/正文优选工作流.json",
+  "workflowSHA256": "15d1ee91a1ced0b2e520845c78544d7791411eaedf6daf6ee412a2092365ed5d",
+  "bodies": [
+    {
+      "path": "content/U26/学习正文.json",
+      "candidatePath": "work/ext-double-remaining/U26.json",
+      "reviewedPath": "work/ext-double-remaining/U26.json",
+      "sha256": "c0b849e8972b42a29aef6fa479dfc94a1dd45167091e48043b8f6af646481d5c"
+    },
+    {
+      "path": "content/U27/学习正文.json",
+      "candidatePath": "work/ext-double-remaining/U27.json",
+      "reviewedPath": "work/ext-double-remaining/U27.json",
+      "sha256": "f1ba5a45c4f65d4fbbb8849dacf0e04aacb7c6eccfbc9ad6ab64542a3c7b8bc0"
+    },
+    {
+      "path": "content/U28/学习正文.json",
+      "candidatePath": "work/ext-double-remaining/U28.json",
+      "reviewedPath": "work/ext-double-remaining/U28.json",
+      "sha256": "cd84f41b11eabbe210a005da1e0bddb4eea801773b73cd91067e3f2e692a4371"
+    },
+    {
+      "path": "content/U29/学习正文.json",
+      "candidatePath": "work/ext-double-remaining/U29.json",
+      "reviewedPath": "work/ext-double-remaining/U29.json",
+      "sha256": "95d62b10dc548794feb947ce7c9c4c23a31c78e1e1b658053d73fc19d8c0e1ae"
+    },
+    {
+      "path": "content/U30/学习正文.json",
+      "candidatePath": "work/ext-double-remaining/U30.json",
+      "reviewedPath": "work/ext-double-remaining/U30.json",
+      "sha256": "7aaf1a84dbeba785ddf944f19123a336619098584a9d90c014e35e592a2cb792"
+    },
+    {
+      "path": "content/U31/学习正文.json",
+      "candidatePath": "work/ext-double-remaining/U31.json",
+      "reviewedPath": "work/ext-double-remaining/U31.json",
+      "sha256": "edf721bdb021d07a925ccfbfc42c1112c76640c82a9fa0365f2864ba396d8719"
+    }
+  ],
+  "evidence": [
+    {
+      "path": "qa/学习主册-极值二重剩余主控核验.json",
+      "sha256": "cce0b76dc5ceacbf315e94bbe749e59cdab203d3d85681f3731f7f0df55f5233"
+    },
+    {
+      "path": "qa/学习主册-极值二重剩余分类主控终裁.json",
+      "sha256": "54bb0020010a8d9c5c948208c86500f36e38b67f378a3f8ed828b0f807a3b568"
+    },
+    {
+      "path": "work/agents/main-supplement-review/remaining-closure.json",
+      "sha256": "c6afeb182dda469b26ccb440e7d0a8fbb8c4ba2c3453ade927cf80b9a8d290ff"
+    },
+    {
+      "path": "work/agents/main-supplement-review/remaining-findings.json",
+      "sha256": "016163666fbd38286d3b86992fe60deffc16d4b39a7f191dd7ceee82c58d2da4"
+    },
+    {
+      "path": "work/agents/main-supplement-review/remaining-independent.json",
+      "sha256": "fc79fa9fafc04c98dddeb0cbb665c9ecd06aa4d6a00f92edaad6fee77ade002b"
+    },
+    {
+      "path": "work/agents/remaining-math/independent.json",
+      "sha256": "d9d51088b4ee629d3e90a900a7a5141140adff23df8ce45f8ec3e82eed2d07fe"
+    },
+    {
+      "path": "work/agents/remaining-math/findings.json",
+      "sha256": "d598bfcc8476ca6596a069c58be472453b29b2f84e95d91329430b9a64c73699"
+    },
+    {
+      "path": "work/agents/remaining-math/route-closure.json",
+      "sha256": "223e6cf2c4d2209f126b52739d2d924c51fa26b7c45b14fd059ed7a3916fb0c4"
+    },
+    {
+      "path": "work/agents/figures-typeset/remaining-regions/qa.json",
+      "sha256": "9f03f2c9544dec46b7f3f325d55c3e5c47dca2935562de3c78b72f979dbfd8f9"
+    },
+    {
+      "path": "archive/极值二重剩余分类-20261102/方法与组合总表.json",
+      "sha256": "a5a22e4b513e4f06e0649fff2cd7611b7c49da64d8e1b55c7732aa8d4b0eb2c7"
+    },
+    {
+      "path": "work/agents/figures-typeset/remaining-regions/01-change-order-two-panels.png",
+      "sha256": "2c0842752bde90228d21998b8f0badde909ce61b75eea7385985c9ee903d1a93"
+    },
+    {
+      "path": "work/agents/figures-typeset/remaining-regions/01-change-order-two-panels.svg",
+      "sha256": "b562bd09cada02135c4ceb04c9323ab7594af77868b0eda5ef8f43bfff286fd9"
+    },
+    {
+      "path": "work/agents/figures-typeset/remaining-regions/02-cycloid-one-arch.png",
+      "sha256": "c9f4aa16161cfdb5bd91c1f0f88ba38fe0220d635e9c7acda425a4e815ae9e20"
+    },
+    {
+      "path": "work/agents/figures-typeset/remaining-regions/02-cycloid-one-arch.svg",
+      "sha256": "1a1a16b0ef874c76068f6b0ea338ea03a2c6c3e2f0a260fc765a597446ad4f61"
+    },
+    {
+      "path": "work/agents/figures-typeset/remaining-regions/03-polar-two-panels.png",
+      "sha256": "c76800f905c2fc25ccdd32f45a75592e3f1f49d504803f6bafda8424672f4c65"
+    },
+    {
+      "path": "work/agents/figures-typeset/remaining-regions/03-polar-two-panels.svg",
+      "sha256": "2da2966e980ef8014a4a8860bbd8631d24cf115f6316764fb2551a3494061c1e"
+    },
+    {
+      "path": "work/agents/figures-typeset/remaining-regions/04-two-disks-intersection.png",
+      "sha256": "436a1223d181ed35914d3ec95770e2cbe600a4d80e0016c1d32fa13022c63bcd"
+    },
+    {
+      "path": "work/agents/figures-typeset/remaining-regions/04-two-disks-intersection.svg",
+      "sha256": "2e9b7f8581e498a2547c28ce34f014b32daefdc85423fcf5061e69fc054dbdec"
+    }
+  ],
+  "closure": "work/agents/main-supplement-review/remaining-closure.json",
+  "protected": {
+    "delivery/v0.5-20261102-累计U04/考研数学二学习主册.docx": "0405eeecd5f4a10689807117cb7e09fe8665ad3ef0d0edeaf8c0561f91e6b262",
+    "delivery/v0.5-20261102-累计U04/考研数学二无提示练习与测评册.docx": "6dd427a863793d6bd2720491c82fe569d554e5b964ebc30b6d597ab5c3d52085",
+    "delivery/v0.5-20261102-累计U04/release.json": "2c5aa59172e98da504f138e3c5a972c99b1aa10248e3fdeba1ed37ae51f2fa18",
+    "资料/真题原卷/2023年考研数学（二）真题.pdf": "393af7b66b5cae23624d6fc1afa22e4545b88516938bfb20e184d8cd35e77505",
+    "work/agents/2023/fullbook-audit/2023-paper-p4.png": "ddd9e73475e3872e147169c679fb581209a99a269980410058ca0d078edf896b",
+    "work/agents/2023/fullbook-audit/batch19-review.json": "c15481b2d2c9cf07596d39901c457754da27dc5b2d9b0b49a2bee0041073a157",
+    "资料/答案解析/数学二解析2023.pdf": "4c2b6092263b70befba9c18e5c71890faba90e0bef6b60ede08ca108d975c317",
+    "work/agents/2023/fullbook-audit/2023-answer-p7.png": "c14069a60c572bd302d2541977668d95687d637d0f68b78a15ff7ed9d8757594",
+    "work/agents/2023/fullbook-audit/batch19-teaching.json": "6f066ffd5b61eef2e9867538851f608e9520318e55825873fde9d25f30345bfc",
+    "资料/真题原卷/2024年考研数学（二）真题.pdf": "b359bba35eab0ba30433a0da2b3dbb85aa2b05ccaed9ade4a3b08b1933df2279",
+    "work/agents/2023/fullbook-audit/2024-paper-p3.png": "64fa83e45e64be0c2c239b325b2c2b517c57716c945b393f40e3b8db6bff2c63",
+    "资料/答案解析/数学二解析2024.pdf": "97d7afcdb0a05562d5cba7612fa21e84b6c48fa1dab942c9dc06d5a81f7bd067",
+    "work/agents/2023/fullbook-audit/2024-answer-p4.png": "695301ee202710858f0b37708659aa11b9b706c2427486c63f331614dbe7ce73",
+    "资料/真题原卷/2016年考研数学（二）真题.pdf": "37c1683df5f7df67fa4396468a363dbb79cd1a1bd6c400b3c676acb3685b522c",
+    "work/agents/2023/fullbook-audit/2016-paper-p2.png": "c32f87c0b6e80c00c5b77af93ac0d5e4d776de91b08e936019436462b2667aaa",
+    "work/agents/2023/fullbook-audit/batch16-review.json": "4ac27a016fa9871aaefd8754e2dcd43c09ea828828b0e10b62c01f73ab91dbbb",
+    "资料/答案解析/数学二解析2016.pdf": "8b3ef1bb98131eae2841b6aebb7282a069a8f8113deb954f9eb2f1d39ee7b98e",
+    "work/agents/2023/fullbook-audit/2016-answer-p5.png": "b551024be01237d392a72b2e73854bb8a78a7b83307017cf704bfdf3714ce8ae",
+    "work/agents/2023/fullbook-audit/2016-answer-p6.png": "f2ea1a2b8b7968eb2d94f75e83c7d7172cd971fc443e5b4088e7e09d028d8b65",
+    "work/agents/2023/fullbook-audit/batch16-teaching.json": "af6d059d0cbc5dc78581e34599aeb5bfaff06b7c954fede6e2f13c1e9613e8be",
+    "资料/真题原卷/2025年考研数学（二）真题.pdf": "1830ccc34bd127f76b526222d501f11b63bee69a783a4c5984fd83e0f260fd51",
+    "work/agents/2023/fullbook-audit/2025-paper-p4.png": "f2e660792adb8ccc63f09ecd254ed00a21e98981963578bfb1ce06fa46e1f197",
+    "资料/答案解析/数学二解析2025.pdf": "0146c0edf822c6c9d857eb29a81b260f35a6c382340402b71610e893ceef1141",
+    "work/agents/2023/fullbook-audit/2025-answer-p9.png": "6c397f4c79dfcab9d3ff42de36c01a4c2dbb9df9387626e2b7aa49aa76ebfa1b",
+    "资料/真题原卷/2018年考研数学（二）真题.pdf": "c4d973842c720bc8fcbaf49cc5971dab307bdeafa4a58b181537c59f7dcaa22e",
+    "work/agents/2023/fullbook-audit/2018-paper-p1.png": "6133225702a0aedf87fd27dda28bb6284d92436956c1bea3a7cb38ca2e437fc9",
+    "work/agents/2023/fullbook-audit/batch21-review.json": "adeb77c262f10c042b4fb1fd132218dd1bd4db594adb239e4cefe831d9ad381a",
+    "资料/答案解析/数学二解析2018.pdf": "8ae8abbeed79616d36038f5b70f7c69a6a5005c09377327f6b842d9267a4d501",
+    "work/agents/2023/fullbook-audit/2018-answer-p2.png": "a52c8bf3bc8365e46a7dbcb6a72187e8bc41bdd75691765152d618c490683cee",
+    "work/agents/2023/fullbook-audit/batch21-teaching.json": "9b1dda123355956afd25d05ff1fd530791751a984b4c7361166beeed8012097a",
+    "work/agents/2023/fullbook-audit/2024-paper-p2.png": "1b0f0bbb360dfc024483fcf6a50a9f54e3a155c6f506b58012f52796ab5753c6",
+    "work/agents/2023/fullbook-audit/2024-answer-p2.png": "c5aad886d70fca3fa1ff21efd78f1a9118d521fa91b3a314dddcf05da5661b69",
+    "work/agents/2023/fullbook-audit/2025-paper-p2.png": "87879cbc33c749d14d6747f6892f79ef0c7f9b095c2a36266118f46b6e706f08",
+    "work/agents/2023/fullbook-audit/2025-answer-p3.png": "360c0df7ea2762cd377ea95598dd20f3ddf0699fd2f26753ccee340b815cc9b1",
+    "资料/真题原卷/2020年考研数学（二）真题.pdf": "16418550646092f294bc9e2987f405f26061270ffda0d731ff992c036ae96a69",
+    "work/agents/2023/fullbook-audit/2020-paper-p4.png": "0ff29439658aca6159427f9149dc332e10a217d4c4049a82527f129d61aea28b",
+    "work/agents/2023/fullbook-audit/batch22-review.json": "c39c2aaba82597a4df08aa4984cae3a1ecc0eb8baf1b02ce5c49e8a33e4232a3",
+    "资料/答案解析/数学二解析2020.pdf": "19bea13de6d530127921a3917f0dabdbd5e6f158d3ae6747426611de5b553f2c",
+    "work/agents/2023/fullbook-audit/2020-answer-p6.png": "f8a664d8d91587c2244b673b4f7bcaae95107916bcdce8507f9ebf1ebaf996f2",
+    "work/agents/2023/fullbook-audit/batch22-teaching.json": "168de29ad407cadde77ef45645fed8c7bcd15e9440a2e723bba29cb35f958163",
+    "work/agents/2023/fullbook-audit/2023-paper-p5.png": "9da8a831eae881a5a9cd8b693437340b2eb85e9423f392cb70691229b347b656",
+    "work/agents/2023/fullbook-audit/batch23-review.json": "4e75c4efae4b3b55ecbf95bfc5d38685163075dafc1282212536283b897b19f4",
+    "work/agents/2023/fullbook-audit/2023-answer-p8.png": "bac1033de1d8b52bab7ee54bed96d6f53eeb32f68d97e7e2da7b7ddc4e779f2d",
+    "work/agents/2023/fullbook-audit/batch23-teaching.json": "71b6267e08d6aac9be2b2361efc290692b17dc980495ebf9077e86763cde6326",
+    "work/agents/2023/fullbook-audit/2024-paper-p4.png": "eccb9756f8b216f3fca698e874f27d7f83337084bddcd974fb2aece3d61f3d56",
+    "work/agents/2023/fullbook-audit/2024-answer-p6.png": "ad8005627a98d4b6c0c2e2f40d5e1bda8680f2508eb7e549882de3e8b1cce693",
+    "work/agents/2023/fullbook-audit/2016-paper-p3.png": "d8a71e102130b01af6ceefe30ef636de7098cfe67b3417ba5bbdd7a6d66ad697",
+    "资料/真题原卷/2019年考研数学（二）真题.pdf": "283a55598e5cc520eff263ae30ed5c5eaf3896bb46435ac720a07871a6cd01a9",
+    "work/agents/2023/fullbook-audit/2019-paper-p3.png": "b0a43b0965ab174474734d8f81e44c6dbd669bc1d0e6e187f9634ef2f83838ea",
+    "资料/答案解析/数学二解析2019.pdf": "9b4d596acfa9e88c1ed468c0af0fbfa05b18d6053ee83da90e7ee01b2473516c",
+    "work/agents/2023/fullbook-audit/2019-answer-p4.png": "fa01c85e070817180865db3324b107f03924bf2331d9b98900ede937867026b1",
+    "work/agents/2023/fullbook-audit/2025-answer-p10.png": "816d9a54252f64f2f259342fec2bb782b9cbf5f2361360c8370fd82d90c04e91",
+    "work/agents/2023/fullbook-audit/2018-paper-p3.png": "b6d3ed926f0fb37d3a4d14ee7bcd5233fe702162b77fcd4f4cdb2265a4f04d2a",
+    "work/agents/2023/fullbook-audit/2018-answer-p5.png": "7fceeae409b433f89f5097a1d83f9be32eea79ab5932bb70b248573187161af7",
+    "执行方案.md": "408856b513eb033c5080ee66957e698e5a440e63f8ebe4bc569d24d995035690",
+    "data/方法与组合总表.json": "42ee6118187ac0fe1d5ee2896899a87b517b2a5d319d5c3beec417286e28b954",
+    "资料/逐题分析/question-input.json": "a50592eff2cea02426ce9b47b5e85d3a134b7833d5c30c2cf4ab05beca5406b2",
+    "work/ext-double-remaining/source-questions.json": "4cfa474ace8a331ed8261b6c8c06de04f02fcc3e15feb3a934862d4af9bc6eb9"
+  },
+  "questionDecisions": [
+    {
+      "parentId": "M2-2016-Q17",
+      "completeTask": [
+        {
+          "rangeId": "M2-2016-Q17-WHOLE",
+          "originalMarker": null,
+          "text": "已知函数 $z=z(x,y)$ 由方程 $(x^2+y^2)z+\\ln z+2(x+y+1)=0$ 确定，求 $z=z(x,y)$ 的极值。",
+          "sharedConditions": "已知函数 $z=z(x,y)$ 由方程 $(x^2+y^2)z+\\ln z+2(x+y+1)=0$ 确定，求 $z=z(x,y)$ 的极值。",
+          "sourceBlocked": false,
+          "teachingStepIds": [
+            "M2-2016-Q17-STEP-01",
+            "M2-2016-Q17-STEP-02",
+            "M2-2016-Q17-STEP-03",
+            "M2-2016-Q17-STEP-04",
+            "M2-2016-Q17-STEP-05"
+          ],
+          "priorPartOutputUsed": null
+        }
+      ],
+      "selectedRoute": "核正解唯一及隐函数条件，再隐导接二阶极值判别",
+      "alternatives": [
+        "完整单M-OPT配方及邻域比较可行，另存作者见证；对初学者邻域向量构造较重"
+      ],
+      "selectionReasons": [
+        "复用已教隐导与驻点规则，连接明确；不因本主解用了两模块就断言必需组合"
+      ],
+      "conditionsAndBranches": [
+        "z>0；Fz>0；全平面存在唯一；驻点方程仅z=1"
+      ],
+      "checkAction": "F(x,y,1)为两平方之和回查最大值",
+      "originalRangeIds": [
+        "M2-2016-Q17-WHOLE"
+      ],
+      "rootMathApproval": "qa/学习主册-极值二重剩余主控核验.json",
+      "independentTeachingApproval": "work/agents/main-supplement-review/remaining-findings.json",
+      "closure": "work/agents/main-supplement-review/remaining-closure.json",
+      "status": "审定"
+    },
+    {
+      "parentId": "M2-2023-Q18",
+      "completeTask": [
+        {
+          "rangeId": "M2-2023-Q18-WHOLE",
+          "originalMarker": null,
+          "text": "求函数 $\\displaystyle f(x,y)=xe^{\\cos y}+\\frac{x^2}{2}$ 的极值。",
+          "sharedConditions": "求函数 $\\displaystyle f(x,y)=xe^{\\cos y}+\\frac{x^2}{2}$ 的极值。",
+          "sourceBlocked": false,
+          "teachingStepIds": [
+            "M2-2023-Q18-STEP-01",
+            "M2-2023-Q18-STEP-02",
+            "M2-2023-Q18-STEP-03",
+            "M2-2023-Q18-STEP-04",
+            "M2-2023-Q18-STEP-05"
+          ],
+          "priorPartOutputUsed": null
+        }
+      ],
+      "selectedRoute": "梯度全解，再按奇偶周期判别",
+      "alternatives": [
+        "逐周期画图较难保证不漏；配方可作全局下界回查"
+      ],
+      "selectionReasons": [
+        "保留所有整数周期，符号表统一"
+      ],
+      "conditionsAndBranches": [
+        "k∈Z；二阶连续；偶周期与奇周期均核"
+      ],
+      "checkAction": "配方回查全局下界及取等点",
+      "originalRangeIds": [
+        "M2-2023-Q18-WHOLE"
+      ],
+      "rootMathApproval": "qa/学习主册-极值二重剩余主控核验.json",
+      "independentTeachingApproval": "work/agents/main-supplement-review/remaining-findings.json",
+      "closure": "work/agents/main-supplement-review/remaining-closure.json",
+      "status": "审定"
+    },
+    {
+      "parentId": "M2-2024-Q12",
+      "completeTask": [
+        {
+          "rangeId": "M2-2024-Q12-WHOLE",
+          "originalMarker": null,
+          "text": "题干原文 函数 $f(x,y)=2x^3-9x^2-6y^4+12x+24y$ 的极值点是________。",
+          "sharedConditions": "题干原文 函数 $f(x,y)=2x^3-9x^2-6y^4+12x+24y$ 的极值点是________。",
+          "sourceBlocked": false,
+          "teachingStepIds": [
+            "M2-2024-Q12-STEP-01",
+            "M2-2024-Q12-STEP-02",
+            "M2-2024-Q12-STEP-03",
+            "M2-2024-Q12-STEP-04",
+            "M2-2024-Q12-STEP-05"
+          ],
+          "priorPartOutputUsed": null
+        }
+      ],
+      "selectedRoute": "偏导因式分解，判别两驻点，答极值点",
+      "alternatives": [
+        "分别画两个一元函数图也可，但仍要组合排鞍点"
+      ],
+      "selectionReasons": [
+        "原问只要点，避免以函数值代答"
+      ],
+      "conditionsAndBranches": [
+        "实数立方仅一根；两驻点全核"
+      ],
+      "checkAction": "答坐标，23仅旁注检查",
+      "originalRangeIds": [
+        "M2-2024-Q12-WHOLE"
+      ],
+      "rootMathApproval": "qa/学习主册-极值二重剩余主控核验.json",
+      "independentTeachingApproval": "work/agents/main-supplement-review/remaining-findings.json",
+      "closure": "work/agents/main-supplement-review/remaining-closure.json",
+      "status": "审定"
+    },
+    {
+      "parentId": "M2-2025-Q19",
+      "completeTask": [
+        {
+          "rangeId": "M2-2025-Q19-WHOLE",
+          "originalMarker": null,
+          "text": "题干原文 设函数 $f(x,y)$ 可微且满足 $df(x,y)=-2xe^{-y}\\,dx+e^{-y}(x^2-y-1)\\,dy$，$f(0,0)=2$，求 $f(x,y)$，并求 $f(x,y)$ 的极值。",
+          "sharedConditions": "题干原文 设函数 $f(x,y)$ 可微且满足 $df(x,y)=-2xe^{-y}\\,dx+e^{-y}(x^2-y-1)\\,dy$，$f(0,0)=2$，求 $f(x,y)$，并求 $f(x,y)$ 的极值。",
+          "sourceBlocked": false,
+          "teachingStepIds": [
+            "M2-2025-Q19-STEP-01",
+            "M2-2025-Q19-STEP-02",
+            "M2-2025-Q19-STEP-03",
+            "M2-2025-Q19-STEP-04",
+            "M2-2025-Q19-STEP-05",
+            "M2-2025-Q19-STEP-06",
+            "M2-2025-Q19-STEP-07"
+          ],
+          "priorPartOutputUsed": null
+        }
+      ],
+      "selectedRoute": "对x恢复函数，保留C(y)，匹配另一偏导与初值，再判极值",
+      "alternatives": [
+        "可识别全微分或沿折线路径积分；直接丢C(y)不可行"
+      ],
+      "selectionReasons": [
+        "待定一次式求导匹配，避免额外分部积分；两个原任务连贯完成"
+      ],
+      "conditionsAndBranches": [
+        "全微分两系数都匹配；初值；光滑及驻点全解"
+      ],
+      "checkAction": "两偏导和初值分别代回，单变量上界复验",
+      "originalRangeIds": [
+        "M2-2025-Q19-WHOLE"
+      ],
+      "rootMathApproval": "qa/学习主册-极值二重剩余主控核验.json",
+      "independentTeachingApproval": "work/agents/main-supplement-review/remaining-findings.json",
+      "closure": "work/agents/main-supplement-review/remaining-closure.json",
+      "status": "审定"
+    },
+    {
+      "parentId": "M2-2018-Q17",
+      "completeTask": [
+        {
+          "rangeId": "M2-2018-Q17-WHOLE",
+          "originalMarker": null,
+          "text": "设平面区域D由曲线 \\(\\begin{cases}x=t-\\sin t,\\\\y=1-\\cos t\\end{cases}\\)（\\(0\\le t\\le2\\pi\\)）与x轴围成，计算二重积分 \\(\\iint_D(x+2y)\\,dxdy\\)。",
+          "sharedConditions": "设平面区域D由曲线 \\(\\begin{cases}x=t-\\sin t,\\\\y=1-\\cos t\\end{cases}\\)（\\(0\\le t\\le2\\pi\\)）与x轴围成，计算二重积分 \\(\\iint_D(x+2y)\\,dxdy\\)。",
+          "sourceBlocked": false,
+          "teachingStepIds": [
+            "M2-2018-Q17-STEP-01",
+            "M2-2018-Q17-STEP-02",
+            "M2-2018-Q17-STEP-03",
+            "M2-2018-Q17-STEP-04",
+            "M2-2018-Q17-STEP-05"
+          ],
+          "priorPartOutputUsed": null
+        }
+      ],
+      "selectedRoute": "二维参数变换展开纵切，再对t反射配对",
+      "alternatives": [
+        "参数后展开tcos kt再分部也可，但运算更长"
+      ],
+      "selectionReasons": [
+        "参数单调使整个区域一次覆盖；加权项用对称配对降低计算"
+      ],
+      "conditionsAndBranches": [
+        "x(t)严格递增；内部Jacobian1−cos t>0；反射保持权函数"
+      ],
+      "checkAction": "面积3π及纵向一阶矩5π/2逐项核对",
+      "originalRangeIds": [
+        "M2-2018-Q17-WHOLE"
+      ],
+      "rootMathApproval": "qa/学习主册-极值二重剩余主控核验.json",
+      "independentTeachingApproval": "work/agents/main-supplement-review/remaining-findings.json",
+      "closure": "work/agents/main-supplement-review/remaining-closure.json",
+      "status": "审定"
+    },
+    {
+      "parentId": "M2-2024-Q06",
+      "completeTask": [
+        {
+          "rangeId": "M2-2024-Q06-WHOLE",
+          "originalMarker": null,
+          "text": "题干原文 已知 $f(x,y)$ 连续，则 $\\displaystyle\\int_{\\pi/6}^{\\pi/2}\\!dx\\int_{\\sin x}^{1}f(x,y)\\,dy=$（ ）。 $\\displaystyle\\int_{1/2}^1\\!dy\\int_{\\pi/6}^{\\arcsin y}f(x,y)\\,dx$ $\\displaystyle\\int_{1/2}^1\\!dy\\int_{\\arcsin y}^{\\pi/2}f(x,y)\\,dx$ $\\displaystyle\\int_0^{1/2}\\!dy\\int_{\\pi/6}^{\\arcsin y}f(x,y)\\,dx$ $\\displaystyle\\int_0^{1/2}\\!dy\\int_{\\arcsin y}^{\\pi/2}f(x,y)\\,dx$",
+          "sharedConditions": "题干原文 已知 $f(x,y)$ 连续，则 $\\displaystyle\\int_{\\pi/6}^{\\pi/2}\\!dx\\int_{\\sin x}^{1}f(x,y)\\,dy=$（ ）。 $\\displaystyle\\int_{1/2}^1\\!dy\\int_{\\pi/6}^{\\arcsin y}f(x,y)\\,dx$ $\\displaystyle\\int_{1/2}^1\\!dy\\int_{\\arcsin y}^{\\pi/2}f(x,y)\\,dx$ $\\displaystyle\\int_0^{1/2}\\!dy\\int_{\\pi/6}^{\\arcsin y}f(x,y)\\,dx$ $\\displaystyle\\int_0^{1/2}\\!dy\\int_{\\arcsin y}^{\\pi/2}f(x,y)\\,dx$",
+          "sourceBlocked": false,
+          "teachingStepIds": [
+            "M2-2024-Q06-STEP-01",
+            "M2-2024-Q06-STEP-02",
+            "M2-2024-Q06-STEP-03",
+            "M2-2024-Q06-STEP-04"
+          ],
+          "priorPartOutputUsed": null
+        }
+      ],
+      "selectedRoute": "按正弦单调支读水平截线，逐项对照",
+      "alternatives": [
+        "只交换微分符号不改边界不可行"
+      ],
+      "selectionReasons": [
+        "先固定y再找两端，反函数支固定"
+      ],
+      "conditionsAndBranches": [
+        "x∈[π/6,π/2]；y∈[1/2,1]；连续"
+      ],
+      "checkAction": "新区域与原上下限双向核同",
+      "originalRangeIds": [
+        "M2-2024-Q06-WHOLE"
+      ],
+      "rootMathApproval": "qa/学习主册-极值二重剩余主控核验.json",
+      "independentTeachingApproval": "work/agents/main-supplement-review/remaining-findings.json",
+      "closure": "work/agents/main-supplement-review/remaining-closure.json",
+      "status": "审定"
+    },
+    {
+      "parentId": "M2-2025-Q05",
+      "completeTask": [
+        {
+          "rangeId": "M2-2025-Q05-WHOLE",
+          "originalMarker": null,
+          "text": "题干原文 设函数 $f(x,y)$ 连续，则 $\\displaystyle\\int_{-2}^{2}\\!dx\\int_{4-x^2}^{4}f(x,y)\\,dy=$（ ）。 $\\displaystyle\\int_0^4\\left[\\int_{-2}^{-\\sqrt{4-y}}f(x,y)\\,dx+\\int_{\\sqrt{4-y}}^2 f(x,y)\\,dx\\right]dy$ $\\displaystyle\\int_0^4\\left[\\int_{-2}^{\\sqrt{4-y}}f(x,y)\\,dx+\\int_{\\sqrt{4-y}}^2 f(x,y)\\,dx\\right]dy$ $\\displaystyle\\int_0^4\\left[\\int_{-2}^{-\\sqrt{4-y}}f(x,y)\\,dx+\\int_2^{\\sqrt{4-y}} f(x,y)\\,dx\\right]dy$ $\\displaystyle2\\int_0^4\\!dy\\int_{\\sqrt{4-y}}^2f(x,y)\\,dx$",
+          "sharedConditions": "题干原文 设函数 $f(x,y)$ 连续，则 $\\displaystyle\\int_{-2}^{2}\\!dx\\int_{4-x^2}^{4}f(x,y)\\,dy=$（ ）。 $\\displaystyle\\int_0^4\\left[\\int_{-2}^{-\\sqrt{4-y}}f(x,y)\\,dx+\\int_{\\sqrt{4-y}}^2 f(x,y)\\,dx\\right]dy$ $\\displaystyle\\int_0^4\\left[\\int_{-2}^{\\sqrt{4-y}}f(x,y)\\,dx+\\int_{\\sqrt{4-y}}^2 f(x,y)\\,dx\\right]dy$ $\\displaystyle\\int_0^4\\left[\\int_{-2}^{-\\sqrt{4-y}}f(x,y)\\,dx+\\int_2^{\\sqrt{4-y}} f(x,y)\\,dx\\right]dy$ $\\displaystyle2\\int_0^4\\!dy\\int_{\\sqrt{4-y}}^2f(x,y)\\,dx$",
+          "sourceBlocked": false,
+          "teachingStepIds": [
+            "M2-2025-Q05-STEP-01",
+            "M2-2025-Q05-STEP-02",
+            "M2-2025-Q05-STEP-03",
+            "M2-2025-Q05-STEP-04"
+          ],
+          "priorPartOutputUsed": null
+        }
+      ],
+      "selectedRoute": "保留两端横截线，分段列界并核四选项",
+      "alternatives": [
+        "两端积分不能在未知f下擅自加倍"
+      ],
+      "selectionReasons": [
+        "画一条水平截线就能看出中间缺口和方向"
+      ],
+      "conditionsAndBranches": [
+        "y∈[0,4]；x有左右两支；f未给偶性"
+      ],
+      "checkAction": "检查负根、正根及每段从小到大",
+      "originalRangeIds": [
+        "M2-2025-Q05-WHOLE"
+      ],
+      "rootMathApproval": "qa/学习主册-极值二重剩余主控核验.json",
+      "independentTeachingApproval": "work/agents/main-supplement-review/remaining-findings.json",
+      "closure": "work/agents/main-supplement-review/remaining-closure.json",
+      "status": "审定"
+    },
+    {
+      "parentId": "M2-2019-Q18",
+      "completeTask": [
+        {
+          "rangeId": "M2-2019-Q18-WHOLE",
+          "originalMarker": null,
+          "text": "（18）（本题满分10分）已知平面区域 \\(D=\\{(x,y)\\mid |x|\\le y,\\ (x^2+y^2)^3\\le y^4\\}\\)，计算二重积分 \\(\\iint_D\\frac{x+y}{\\sqrt{x^2+y^2}}\\,dxdy\\)。",
+          "sharedConditions": "（18）（本题满分10分）已知平面区域 \\(D=\\{(x,y)\\mid |x|\\le y,\\ (x^2+y^2)^3\\le y^4\\}\\)，计算二重积分 \\(\\iint_D\\frac{x+y}{\\sqrt{x^2+y^2}}\\,dxdy\\)。",
+          "sourceBlocked": false,
+          "teachingStepIds": [
+            "M2-2019-Q18-STEP-01",
+            "M2-2019-Q18-STEP-02",
+            "M2-2019-Q18-STEP-03",
+            "M2-2019-Q18-STEP-04",
+            "M2-2019-Q18-STEP-05"
+          ],
+          "priorPartOutputUsed": null
+        }
+      ],
+      "selectedRoute": "角域与径界一起极坐标化，再直接验导求积",
+      "alternatives": [
+        "先用关于y轴对称消x项也可，但无需加成必需方法"
+      ],
+      "selectionReasons": [
+        "原点另交代有界性，保留非圆径界sin²θ"
+      ],
+      "conditionsAndBranches": [
+        "r=0单独保留；θ∈[π/4,3π/4]；原点非连续补值"
+      ],
+      "checkAction": "五次三角幂的原函数求导验回",
+      "originalRangeIds": [
+        "M2-2019-Q18-WHOLE"
+      ],
+      "rootMathApproval": "qa/学习主册-极值二重剩余主控核验.json",
+      "independentTeachingApproval": "work/agents/main-supplement-review/remaining-findings.json",
+      "closure": "work/agents/main-supplement-review/remaining-closure.json",
+      "status": "审定"
+    },
+    {
+      "parentId": "M2-2020-Q19",
+      "completeTask": [
+        {
+          "rangeId": "M2-2020-Q19-WHOLE",
+          "originalMarker": null,
+          "text": "（19）（本题满分10分）设平面区域 \\(D\\) 由直线 \\(x=1\\)，\\(x=2\\)，\\(y=x\\) 与 \\(x\\) 轴围成，计算 \\(\\iint_D\\frac{\\sqrt{x^2+y^2}}x\\,dxdy\\)。",
+          "sharedConditions": "（19）（本题满分10分）设平面区域 \\(D\\) 由直线 \\(x=1\\)，\\(x=2\\)，\\(y=x\\) 与 \\(x\\) 轴围成，计算 \\(\\iint_D\\frac{\\sqrt{x^2+y^2}}x\\,dxdy\\)。",
+          "sourceBlocked": false,
+          "teachingStepIds": [
+            "M2-2020-Q19-STEP-01",
+            "M2-2020-Q19-STEP-02",
+            "M2-2020-Q19-STEP-03",
+            "M2-2020-Q19-STEP-04",
+            "M2-2020-Q19-STEP-05"
+          ],
+          "priorPartOutputUsed": null
+        }
+      ],
+      "selectedRoute": "保留x，指数表达斜率，二维一次换元后基础求积",
+      "alternatives": [
+        "直角坐标y=xu后可接分部；标准极坐标会出现sec³需分部"
+      ],
+      "selectionReasons": [
+        "本节先讲一般换元，借C²−S²=1消根号，不再叠加分部积分"
+      ],
+      "conditionsAndBranches": [
+        "u∈[1,2]正；S严格增；v端点准确；Jacobian=uC>0"
+      ],
+      "checkAction": "C²展开积分，端点指数互为正倒数",
+      "originalRangeIds": [
+        "M2-2020-Q19-WHOLE"
+      ],
+      "rootMathApproval": "qa/学习主册-极值二重剩余主控核验.json",
+      "independentTeachingApproval": "work/agents/main-supplement-review/remaining-findings.json",
+      "closure": "work/agents/main-supplement-review/remaining-closure.json",
+      "status": "审定"
+    },
+    {
+      "parentId": "M2-2023-Q20",
+      "completeTask": [
+        {
+          "rangeId": "M2-2023-Q20-WHOLE",
+          "originalMarker": null,
+          "text": "设平面有界区域 $D$ 位于第一象限，由曲线 $x^2+y^2-xy=1$，$x^2+y^2-xy=2$，$y=\\sqrt3x$，$y=0$ 围成，求 $\\displaystyle\\iint_D\\frac1{3x^2+y^2}\\,dx\\,dy$。",
+          "sharedConditions": "设平面有界区域 $D$ 位于第一象限，由曲线 $x^2+y^2-xy=1$，$x^2+y^2-xy=2$，$y=\\sqrt3x$，$y=0$ 围成，求 $\\displaystyle\\iint_D\\frac1{3x^2+y^2}\\,dx\\,dy$。",
+          "sourceBlocked": false,
+          "teachingStepIds": [
+            "M2-2023-Q20-STEP-01",
+            "M2-2023-Q20-STEP-02",
+            "M2-2023-Q20-STEP-03",
+            "M2-2023-Q20-STEP-04",
+            "M2-2023-Q20-STEP-05"
+          ],
+          "priorPartOutputUsed": null
+        }
+      ],
+      "selectedRoute": "按分母缩放横轴，再用极坐标",
+      "alternatives": [
+        "普通极坐标也能做，但余角积分需另换元"
+      ],
+      "selectionReasons": [
+        "径向两界之比恒√2，角积分变常量"
+      ],
+      "conditionsAndBranches": [
+        "新角φ∈[0,π/4]；h>0；面积因子r/√3"
+      ],
+      "checkAction": "原两二次曲线分别代回等于1和2",
+      "originalRangeIds": [
+        "M2-2023-Q20-WHOLE"
+      ],
+      "rootMathApproval": "qa/学习主册-极值二重剩余主控核验.json",
+      "independentTeachingApproval": "work/agents/main-supplement-review/remaining-findings.json",
+      "closure": "work/agents/main-supplement-review/remaining-closure.json",
+      "status": "审定"
+    },
+    {
+      "parentId": "M2-2024-Q17",
+      "completeTask": [
+        {
+          "rangeId": "M2-2024-Q17-WHOLE",
+          "originalMarker": null,
+          "text": "题干原文 设平面有界区域 $D$ 位于第一象限，由曲线 $xy=\\dfrac13$，$xy=3$ 与直线 $y=\\dfrac13x$，$y=3x$ 围成，计算 $\\displaystyle\\iint_D(1+x-y)\\,dx\\,dy$。",
+          "sharedConditions": "题干原文 设平面有界区域 $D$ 位于第一象限，由曲线 $xy=\\dfrac13$，$xy=3$ 与直线 $y=\\dfrac13x$，$y=3x$ 围成，计算 $\\displaystyle\\iint_D(1+x-y)\\,dx\\,dy$。",
+          "sourceBlocked": false,
+          "teachingStepIds": [
+            "M2-2024-Q17-STEP-01",
+            "M2-2024-Q17-STEP-02",
+            "M2-2024-Q17-STEP-03",
+            "M2-2024-Q17-STEP-04",
+            "M2-2024-Q17-STEP-05"
+          ],
+          "priorPartOutputUsed": null
+        }
+      ],
+      "selectedRoute": "令u=xy,v=y/x，矩形域直接积分",
+      "alternatives": [
+        "原直角坐标可分段；极坐标也可但径界易倒置"
+      ],
+      "selectionReasons": [
+        "两组给定边界直接变常数，不另用对称法"
+      ],
+      "conditionsAndBranches": [
+        "第一象限唯一正根；u,v∈[1/3,3]；Jacobian=1/(2v)"
+      ],
+      "checkAction": "两根式积分端点相同消掉；面积项正",
+      "originalRangeIds": [
+        "M2-2024-Q17-WHOLE"
+      ],
+      "rootMathApproval": "qa/学习主册-极值二重剩余主控核验.json",
+      "independentTeachingApproval": "work/agents/main-supplement-review/remaining-findings.json",
+      "closure": "work/agents/main-supplement-review/remaining-closure.json",
+      "status": "审定"
+    },
+    {
+      "parentId": "M2-2025-Q20",
+      "completeTask": [
+        {
+          "rangeId": "M2-2025-Q20-WHOLE",
+          "originalMarker": null,
+          "text": "题干原文 已知平面有界区域 $D=\\{(x,y)\\mid x^2+y^2\\le4x,\\ x^2+y^2\\le4y\\}$，计算 $\\displaystyle\\iint_D(x-y)^2\\,dx\\,dy$。",
+          "sharedConditions": "题干原文 已知平面有界区域 $D=\\{(x,y)\\mid x^2+y^2\\le4x,\\ x^2+y^2\\le4y\\}$，计算 $\\displaystyle\\iint_D(x-y)^2\\,dx\\,dy$。",
+          "sourceBlocked": false,
+          "teachingStepIds": [
+            "M2-2025-Q20-STEP-01",
+            "M2-2025-Q20-STEP-02",
+            "M2-2025-Q20-STEP-03",
+            "M2-2025-Q20-STEP-04",
+            "M2-2025-Q20-STEP-05"
+          ],
+          "priorPartOutputUsed": null
+        }
+      ],
+      "selectedRoute": "极坐标取两半径上限的较小者，在π/4分段",
+      "alternatives": [
+        "按x=y对称配对可缩短；正文逐段给原函数回查，不另强加对称方法"
+      ],
+      "selectionReasons": [
+        "交集与分段来源直接可见，避免只积分一个圆盘"
+      ],
+      "conditionsAndBranches": [
+        "第一象限；两界同时满足；面积元r"
+      ],
+      "checkAction": "两段独立代端点得相同值，合计正",
+      "originalRangeIds": [
+        "M2-2025-Q20-WHOLE"
+      ],
+      "rootMathApproval": "qa/学习主册-极值二重剩余主控核验.json",
+      "independentTeachingApproval": "work/agents/main-supplement-review/remaining-findings.json",
+      "closure": "work/agents/main-supplement-review/remaining-closure.json",
+      "status": "审定"
+    },
+    {
+      "parentId": "M2-2016-Q18",
+      "completeTask": [
+        {
+          "rangeId": "M2-2016-Q18-WHOLE",
+          "originalMarker": null,
+          "text": "设 $D$ 是由直线 $y=1$，$y=x$，$y=-x$ 围成的有界区域，计算二重积分 $\\displaystyle\\iint_D\\frac{x^2-xy-y^2}{x^2+y^2}\\,dx\\,dy$。",
+          "sharedConditions": "设 $D$ 是由直线 $y=1$，$y=x$，$y=-x$ 围成的有界区域，计算二重积分 $\\displaystyle\\iint_D\\frac{x^2-xy-y^2}{x^2+y^2}\\,dx\\,dy$。",
+          "sourceBlocked": false,
+          "teachingStepIds": [
+            "M2-2016-Q18-STEP-01",
+            "M2-2016-Q18-STEP-02",
+            "M2-2016-Q18-STEP-03",
+            "M2-2016-Q18-STEP-04"
+          ],
+          "priorPartOutputUsed": null
+        }
+      ],
+      "selectedRoute": "极坐标写扇形截线，径向积完只剩基础三角式",
+      "alternatives": [
+        "直角坐标也可，但要处理比例代换或有理式原函数"
+      ],
+      "selectionReasons": [
+        "一套极坐标就能全部完成；不把可选奇项消去计成必需"
+      ],
+      "conditionsAndBranches": [
+        "原点有界非连续可去点；θ∈[π/4,3π/4]；r≤cscθ"
+      ],
+      "checkAction": "对称配对后被积式净贡献不正，结果应负",
+      "originalRangeIds": [
+        "M2-2016-Q18-WHOLE"
+      ],
+      "rootMathApproval": "qa/学习主册-极值二重剩余主控核验.json",
+      "independentTeachingApproval": "work/agents/main-supplement-review/remaining-findings.json",
+      "closure": "work/agents/main-supplement-review/remaining-closure.json",
+      "status": "审定"
+    },
+    {
+      "parentId": "M2-2018-Q06",
+      "completeTask": [
+        {
+          "rangeId": "M2-2018-Q06-WHOLE",
+          "originalMarker": null,
+          "text": "\\(\\displaystyle\\int_{-1}^{0}dx\\int_{-x}^{2-x^2}(1-xy)\\,dy+\\int_0^1dx\\int_x^{2-x^2}(1-xy)\\,dy=\\)（ ）。 \\(\\frac53\\) \\(\\frac56\\) \\(\\frac73\\) \\(\\frac76\\)",
+          "sharedConditions": "\\(\\displaystyle\\int_{-1}^{0}dx\\int_{-x}^{2-x^2}(1-xy)\\,dy+\\int_0^1dx\\int_x^{2-x^2}(1-xy)\\,dy=\\)（ ）。 \\(\\frac53\\) \\(\\frac56\\) \\(\\frac73\\) \\(\\frac76\\)",
+          "sourceBlocked": false,
+          "teachingStepIds": [
+            "M2-2018-Q06-STEP-01",
+            "M2-2018-Q06-STEP-02",
+            "M2-2018-Q06-STEP-03",
+            "M2-2018-Q06-STEP-04"
+          ],
+          "priorPartOutputUsed": null
+        }
+      ],
+      "selectedRoute": "合并区域，反射消去奇项，再算面积",
+      "alternatives": [
+        "原两重积分逐项直接算也可，但乘积项展开较多"
+      ],
+      "selectionReasons": [
+        "对称条件明确，内核只消xy不误消常量"
+      ],
+      "conditionsAndBranches": [
+        "区域关于y轴对称；积分可积；两块只在边界相接"
+      ],
+      "checkAction": "面积正值并逐项匹配四个数值选项",
+      "originalRangeIds": [
+        "M2-2018-Q06-WHOLE"
+      ],
+      "rootMathApproval": "qa/学习主册-极值二重剩余主控核验.json",
+      "independentTeachingApproval": "work/agents/main-supplement-review/remaining-findings.json",
+      "closure": "work/agents/main-supplement-review/remaining-closure.json",
+      "status": "审定"
+    }
+  ]
+}

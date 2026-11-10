@@ -1,0 +1,571 @@
+{
+  "schemaVersion": "main-learning-body-v1",
+  "unitId": "U60",
+  "workedParentIds": [
+    "M2-2016-Q07",
+    "M2-2017-Q08"
+  ],
+  "sections": [
+    {
+      "id": "U60_START",
+      "title": "相似判别：先用不变量排除，再给可逆变换",
+      "level": 2,
+      "blocks": [
+        {
+          "kind": "paragraph",
+          "text": "先会U57—U58的AP=PB、特征向量与特征方程，以及U55的可逆乘法保秩。相似矩阵必须有同一组特征值，但只有特征值相同还不能判定相似。"
+        }
+      ]
+    },
+    {
+      "id": "SIM_INVARIANTS",
+      "title": "把相似关系整体代进去",
+      "level": 2,
+      "blocks": [
+        {
+          "kind": "paragraph",
+          "text": "若 $B=P^{-1}AP$，其中P可逆，则对任意数λ："
+        },
+        {
+          "kind": "equation",
+          "latex": "B-\\lambda E=P^{-1}(A-\\lambda E)P,\\qquad r(B-\\lambda E)=r(A-\\lambda E).",
+          "editable": true
+        },
+        {
+          "kind": "paragraph",
+          "text": "特征方程相同、秩相同、移位后的秩相同，都是相似的必要条件。某一项不同就能排除；全部已查项目相同，仍须给出可逆P或其他充分理由。"
+        },
+        {
+          "kind": "paragraph",
+          "text": "乘积中相邻的 $PP^{-1}$ 会抵消，所以 $B^k=P^{-1}A^kP$。同一P对应的幂可以相加："
+        },
+        {
+          "kind": "equation",
+          "latex": "B+B^{-1}=P^{-1}(A+A^{-1})P\\qquad(A\\text{可逆}).",
+          "editable": true
+        },
+        {
+          "kind": "note",
+          "text": "相似用同一个P及其逆配对；不能把两条各自成立、使用不同变换矩阵的相似关系直接相加。",
+          "styleRole": "旁注"
+        }
+      ]
+    },
+    {
+      "id": "SIM_PRESERVATION",
+      "title": "2016年第7题：转置、求逆与相加的区别",
+      "level": 2,
+      "blocks": [
+        {
+          "kind": "question",
+          "parentId": "M2-2016-Q07",
+          "rangeIds": [
+            "M2-2016-Q07-WHOLE"
+          ],
+          "stem": "设 $A,B$ 是可逆矩阵，且 $A$ 与 $B$ 相似，则下列结论错误的是（ ）。",
+          "options": [
+            {
+              "label": "A",
+              "text": "$A^{\\mathrm T}$ 与 $B^{\\mathrm T}$ 相似。"
+            },
+            {
+              "label": "B",
+              "text": "$A^{-1}$ 与 $B^{-1}$ 相似。"
+            },
+            {
+              "label": "C",
+              "text": "$A+A^{\\mathrm T}$ 与 $B+B^{\\mathrm T}$ 相似。"
+            },
+            {
+              "label": "D",
+              "text": "$A+A^{-1}$ 与 $B+B^{-1}$ 相似。"
+            }
+          ],
+          "score": 4,
+          "sources": [
+            {
+              "sourceId": "src13",
+              "kind": "answer",
+              "relativePath": "资料/答案解析/数学二解析2016.pdf",
+              "physicalPage": 2,
+              "printedPage": null,
+              "sha256": "8b3ef1bb98131eae2841b6aebb7282a069a8f8113deb954f9eb2f1d39ee7b98e",
+              "pageVerification": "历史定位，待本轮逐页核对"
+            },
+            {
+              "sourceId": "src0",
+              "kind": "paper",
+              "relativePath": "资料/真题原卷/2016年考研数学（二）真题.pdf",
+              "physicalPage": 1,
+              "printedPage": 1,
+              "sha256": "37c1683df5f7df67fa4396468a363dbb79cd1a1bd6c400b3c676acb3685b522c",
+              "pageVerification": "主控原页已核"
+            }
+          ],
+          "originalParts": []
+        },
+        {
+          "kind": "note",
+          "text": "考点：相似的保持运算。难点：A与转置各自换基时，变换矩阵可能不同。突破：逐项写成完整相似等式；可疑项给反例。",
+          "styleRole": "旁注"
+        },
+        {
+          "kind": "paragraph",
+          "text": "取 $B=P^{-1}AP$。选项A中，转置会颠倒乘积顺序："
+        },
+        {
+          "kind": "equation",
+          "latex": "B^{\\mathrm T}=P^{\\mathrm T}A^{\\mathrm T}(P^{-1})^{\\mathrm T}=Q^{-1}A^{\\mathrm T}Q,\\qquad Q=(P^{-1})^{\\mathrm T}.",
+          "editable": true
+        },
+        {
+          "kind": "paragraph",
+          "text": "Q可逆，所以A项成立。B项对整个乘积求逆；D项则把同一P下的等式相加："
+        },
+        {
+          "kind": "equation",
+          "latex": "B^{-1}=P^{-1}A^{-1}P,\\qquad B+B^{-1}=P^{-1}(A+A^{-1})P.",
+          "editable": true
+        },
+        {
+          "kind": "paragraph",
+          "text": "C项未必成立。以下二阶矩阵是反例，A、B都可逆，且确实相似："
+        },
+        {
+          "kind": "equation",
+          "latex": "A=\\begin{pmatrix}1&0\\\\0&2\\end{pmatrix},\\quad P=\\begin{pmatrix}1&1\\\\0&1\\end{pmatrix},\\quad P^{-1}=\\begin{pmatrix}1&-1\\\\0&1\\end{pmatrix},\\quad B=P^{-1}AP=\\begin{pmatrix}1&-1\\\\0&2\\end{pmatrix}.",
+          "editable": true
+        },
+        {
+          "kind": "equation",
+          "latex": "A+A^{\\mathrm T}=\\begin{pmatrix}2&0\\\\0&4\\end{pmatrix},\\qquad B+B^{\\mathrm T}=\\begin{pmatrix}2&-1\\\\-1&4\\end{pmatrix}.",
+          "editable": true
+        },
+        {
+          "kind": "paragraph",
+          "text": "前者行列式为8，后者为7。相似矩阵行列式必须相同，因此两者不相似。"
+        },
+        {
+          "kind": "equation",
+          "latex": "\\boxed{\\text{错误结论为C}.}",
+          "editable": true
+        },
+        {
+          "kind": "note",
+          "text": "检查反例先核原条件：|A|=|B|=2且|P|=1，再核被反驳的结论。若只写“相似不能相加”，返回B项与D项，对照它们为何能使用同一个P。",
+          "styleRole": "旁注"
+        },
+        {
+          "kind": "note",
+          "text": "考场可压缩运算规则的口头说明，保留A、B、D三条相似等式；C项写出可逆反例及两和行列式8≠7，即得到选C。",
+          "styleRole": "旁注"
+        }
+      ]
+    },
+    {
+      "id": "SIM_REPEATED_EIGEN",
+      "title": "2017年第8题：特征值相同，还要看特征向量够不够",
+      "level": 2,
+      "blocks": [
+        {
+          "kind": "question",
+          "parentId": "M2-2017-Q08",
+          "rangeIds": [
+            "M2-2017-Q08-WHOLE"
+          ],
+          "stem": "已知矩阵 $A=\\begin{pmatrix}2&0&0\\\\0&2&1\\\\0&0&1\\end{pmatrix},\\quad B=\\begin{pmatrix}2&1&0\\\\0&2&0\\\\0&0&1\\end{pmatrix},\\quad C=\\begin{pmatrix}1&0&0\\\\0&2&0\\\\0&0&2\\end{pmatrix},$ 则（ ）。",
+          "options": [
+            {
+              "label": "A",
+              "text": "A与C相似，B与C相似。"
+            },
+            {
+              "label": "B",
+              "text": "A与C相似，B与C不相似。"
+            },
+            {
+              "label": "C",
+              "text": "A与C不相似，B与C相似。"
+            },
+            {
+              "label": "D",
+              "text": "A与C不相似，B与C不相似。"
+            }
+          ],
+          "score": 4,
+          "sources": [
+            {
+              "sourceId": "src14",
+              "kind": "answer",
+              "relativePath": "资料/答案解析/数学二解析2017.pdf",
+              "physicalPage": 2,
+              "printedPage": null,
+              "sha256": "1d3139cd551956372dec524156132f099a54f23eb05812d07feec9679000bb16",
+              "pageVerification": "历史定位，待本轮逐页核对"
+            },
+            {
+              "sourceId": "src1",
+              "kind": "paper",
+              "relativePath": "资料/真题原卷/2017年考研数学（二）真题.pdf",
+              "physicalPage": 2,
+              "printedPage": 2,
+              "sha256": "a9628443881a31ebeafa9b2e6599adb1e2cfff72c8fe01adc9547ff53663f839",
+              "pageVerification": "主控原页已核"
+            }
+          ],
+          "originalParts": []
+        },
+        {
+          "kind": "note",
+          "text": "考点：相似的充分见证与移位秩。突破：A直接凑出与C对角元配套的三列；B用一个移位秩排除。",
+          "styleRole": "旁注"
+        },
+        {
+          "kind": "paragraph",
+          "text": "C的对角顺序为1、2、2。设 $v=(x,y,z)^{\\mathrm T}$，按此顺序解 $(A-\\lambda E)v=0$，寻找对应特征向量。λ=1时，方程给x=0、y+z=0；λ=2时，方程给z=0，x、y任取。取："
+        },
+        {
+          "kind": "equation",
+          "latex": "p_1=\\begin{pmatrix}0\\\\-1\\\\1\\end{pmatrix},\\quad p_2=\\begin{pmatrix}1\\\\0\\\\0\\end{pmatrix},\\quad p_3=\\begin{pmatrix}0\\\\1\\\\0\\end{pmatrix},\\quad P=(p_1,p_2,p_3)=\\begin{pmatrix}0&1&0\\\\-1&0&1\\\\1&0&0\\end{pmatrix}.",
+          "editable": true
+        },
+        {
+          "kind": "paragraph",
+          "text": "有 $Ap_1=p_1$、$Ap_2=2p_2$、$Ap_3=2p_3$，且|P|=1。因此AP=PC，A与C相似。再比较B与C："
+        },
+        {
+          "kind": "equation",
+          "latex": "B-2E=\\begin{pmatrix}0&1&0\\\\0&0&0\\\\0&0&-1\\end{pmatrix},\\qquad C-2E=\\begin{pmatrix}-1&0&0\\\\0&0&0\\\\0&0&0\\end{pmatrix}.",
+          "editable": true
+        },
+        {
+          "kind": "paragraph",
+          "text": "两者秩分别为2与1，不相等，故B与C不相似。"
+        },
+        {
+          "kind": "equation",
+          "latex": "\\boxed{\\text{A与C相似，B与C不相似，选B}.}",
+          "editable": true
+        },
+        {
+          "kind": "note",
+          "text": "相同特征值2出现两次，不能自动提供两个独立特征向量。若只算出特征值便停下，返回移位秩；证明相似时，还要核P可逆及列顺序。",
+          "styleRole": "旁注"
+        },
+        {
+          "kind": "note",
+          "text": "考场保留所取P、|P|=1与AP=PC，再写两个移位秩2和1；寻找各特征向量时的自由变量解释可压缩。",
+          "styleRole": "旁注"
+        }
+      ]
+    }
+  ],
+  "authorMetadata": {
+    "sourceSnapshots": {
+      "M2-2016-Q07": {
+        "id": "M2-2016-Q07",
+        "legacyKey": "2016:7",
+        "year": 2016,
+        "exam": "全国硕士研究生招生考试",
+        "subject": "数学（二）",
+        "paperIdentity": "用户提供本地题卷，不冒称官方全文逐字认证",
+        "questionNumber": 7,
+        "kind": "choice",
+        "score": 4,
+        "scoreEvidence": {
+          "kind": "pdf-section-heading",
+          "sourceId": "src0",
+          "page": 1,
+          "range": [
+            1,
+            8
+          ],
+          "each": 4,
+          "sectionScore": 32,
+          "exactText": "选择题，1—8题，每题4分，共32分"
+        },
+        "fullStem": "题干原文 设 $A,B$ 是可逆矩阵，且 $A$ 与 $B$ 相似，则下列结论错误的是（ ）。 $A^{\\mathrm T}$ 与 $B^{\\mathrm T}$ 相似。 $A^{-1}$ 与 $B^{-1}$ 相似。 $A+A^{\\mathrm T}$ 与 $B+B^{\\mathrm T}$ 相似。 $A+A^{-1}$ 与 $B+B^{-1}$ 相似。",
+        "fullStemStatus": "原转录逐字保留；待本轮完整原页核验后形成核准题面",
+        "originalTranscriptions": [
+          {
+            "id": "t16-7",
+            "stem": "题干原文 设 $A,B$ 是可逆矩阵，且 $A$ 与 $B$ 相似，则下列结论错误的是（ ）。 $A^{\\mathrm T}$ 与 $B^{\\mathrm T}$ 相似。 $A^{-1}$ 与 $B^{-1}$ 相似。 $A+A^{\\mathrm T}$ 与 $B+B^{\\mathrm T}$ 相似。 $A+A^{-1}$ 与 $B+B^{-1}$ 相似。",
+            "knowledge": "6 · 考查知识点 相似不变量；反例",
+            "sourceLinks": [
+              {
+                "id": "src0",
+                "page": 1
+              },
+              {
+                "id": "src13",
+                "page": 2
+              }
+            ]
+          }
+        ],
+        "sourceRecordAliases": [
+          "t16-7"
+        ],
+        "sources": [
+          {
+            "sourceId": "src13",
+            "kind": "answer",
+            "relativePath": "资料/答案解析/数学二解析2016.pdf",
+            "physicalPage": 2,
+            "printedPage": null,
+            "sha256": "8b3ef1bb98131eae2841b6aebb7282a069a8f8113deb954f9eb2f1d39ee7b98e",
+            "pageVerification": "历史定位，待本轮逐页核对"
+          },
+          {
+            "sourceId": "src0",
+            "kind": "paper",
+            "relativePath": "资料/真题原卷/2016年考研数学（二）真题.pdf",
+            "physicalPage": 1,
+            "printedPage": 1,
+            "sha256": "37c1683df5f7df67fa4396468a363dbb79cd1a1bd6c400b3c676acb3685b522c",
+            "pageVerification": "主控原页已核"
+          }
+        ],
+        "ranges": [
+          "M2-2016-Q07-WHOLE"
+        ],
+        "graphics": {
+          "status": "主控已核无独立原题图",
+          "items": []
+        },
+        "historicalAnalysis": {
+          "key": "2016:7",
+          "completeTarget": "在A、B可逆且相似的条件下，找出转置、逆矩阵、矩阵与转置之和、矩阵与逆之和四类相似结论中错误的一项。",
+          "syllabusDomains": [
+            "L5",
+            "L2"
+          ],
+          "requiredAbilities": [
+            "检验相似关系经矩阵运算后是否保持",
+            "识别不成立的普遍命题"
+          ],
+          "dependencyChain": [],
+          "conditionTraps": [
+            "A与B可逆",
+            "已知仅为相似而非正交相似"
+          ],
+          "reviewNotes": "",
+          "stemReadInFull": true,
+          "originalPdfReopened": false,
+          "agentDomainProposal": [
+            "L5",
+            "L2"
+          ],
+          "rootFullTranscriptionRead": true,
+          "rootTaskAndScopeReviewed": true,
+          "analysisStatus": "完整原题任务分析；非教学或原题全解验收"
+        },
+        "materialDifferences": [],
+        "wholeClassification": {
+          "decision": null,
+          "singleMethodAlternative": "待固定粒度并独立求解后审查"
+        },
+        "reviewStatus": {
+          "source": "主控原卷核读完成；材料差异仍按范围保留",
+          "mathematics": "待完整重算",
+          "classification": "候选待裁定",
+          "teaching": "待审",
+          "release": "未发布"
+        },
+        "verifiedStem": "设 $A,B$ 是可逆矩阵，且 $A$ 与 $B$ 相似，则下列结论错误的是（ ）。 $A^{\\mathrm T}$ 与 $B^{\\mathrm T}$ 相似。 $A^{-1}$ 与 $B^{-1}$ 相似。 $A+A^{\\mathrm T}$ 与 $B+B^{\\mathrm T}$ 相似。 $A+A^{-1}$ 与 $B+B^{-1}$ 相似。",
+        "verifiedStemStatus": "主控已实看原卷全部题面核对；历史转录完整保留，作者旁注已与原题分开",
+        "options": [
+          {
+            "label": "A",
+            "text": "A^T与B^T相似",
+            "representation": "顺序核验用规范记法；完整公式仍见fullOriginalTextCandidate及页图"
+          },
+          {
+            "label": "B",
+            "text": "A^(-1)与B^(-1)相似",
+            "representation": "顺序核验用规范记法；完整公式仍见fullOriginalTextCandidate及页图"
+          },
+          {
+            "label": "C",
+            "text": "A+A^T与B+B^T相似",
+            "representation": "顺序核验用规范记法；完整公式仍见fullOriginalTextCandidate及页图"
+          },
+          {
+            "label": "D",
+            "text": "A+A^(-1)与B+B^(-1)相似",
+            "representation": "顺序核验用规范记法；完整公式仍见fullOriginalTextCandidate及页图"
+          }
+        ],
+        "paperReview": {
+          "actor": "/root",
+          "date": "2026-11-01",
+          "physicalPages": [
+            1
+          ],
+          "printedPages": [
+            1
+          ],
+          "images": [
+            "work/agents/2023/source-audit-2016-2018/2016-paper-1.png"
+          ],
+          "sourceHash": "37c1683df5f7df67fa4396468a363dbb79cd1a1bd6c400b3c676acb3685b522c",
+          "scope": "完整原题、选项、原问和图示；非数学分类教学验收",
+          "notes": []
+        }
+      },
+      "M2-2017-Q08": {
+        "id": "M2-2017-Q08",
+        "legacyKey": "2017:8",
+        "year": 2017,
+        "exam": "全国硕士研究生招生考试",
+        "subject": "数学（二）",
+        "paperIdentity": "用户提供本地题卷，不冒称官方全文逐字认证",
+        "questionNumber": 8,
+        "kind": "choice",
+        "score": 4,
+        "scoreEvidence": {
+          "kind": "pdf-section-heading",
+          "sourceId": "src1",
+          "page": 1,
+          "range": [
+            1,
+            8
+          ],
+          "each": 4,
+          "sectionScore": 32,
+          "exactText": "选择题，1—8题，每题4分，共32分"
+        },
+        "fullStem": "题干原文 已知矩阵 \\[A=\\begin{pmatrix}2&0&0\\\\0&2&1\\\\0&0&1\\end{pmatrix},\\quad B=\\begin{pmatrix}2&1&0\\\\0&2&0\\\\0&0&1\\end{pmatrix},\\quad C=\\begin{pmatrix}1&0&0\\\\0&2&0\\\\0&0&2\\end{pmatrix},\\] 则（ ）。 A与C相似，B与C相似。 A与C相似，B与C不相似。 A与C不相似，B与C相似。 A与C不相似，B与C不相似。",
+        "fullStemStatus": "原转录逐字保留；待本轮完整原页核验后形成核准题面",
+        "originalTranscriptions": [
+          {
+            "id": "new-t17-8",
+            "stem": "题干原文 已知矩阵 \\[A=\\begin{pmatrix}2&0&0\\\\0&2&1\\\\0&0&1\\end{pmatrix},\\quad B=\\begin{pmatrix}2&1&0\\\\0&2&0\\\\0&0&1\\end{pmatrix},\\quad C=\\begin{pmatrix}1&0&0\\\\0&2&0\\\\0&0&2\\end{pmatrix},\\] 则（ ）。 A与C相似，B与C相似。 A与C相似，B与C不相似。 A与C不相似，B与C相似。 A与C不相似，B与C不相似。",
+            "knowledge": "6 · 考查知识点 对应“相似与对角化”两个分支：解特征空间并凑齐独立向量、按列匹配指定对角元、减去标量单位矩阵后的秩保持，以及重特征值并不妨碍足够的独立特征向量。",
+            "sourceLinks": [
+              {
+                "id": "src1",
+                "page": 2
+              },
+              {
+                "id": "src14",
+                "page": 2
+              }
+            ]
+          }
+        ],
+        "sourceRecordAliases": [
+          "new-t17-8"
+        ],
+        "sources": [
+          {
+            "sourceId": "src14",
+            "kind": "answer",
+            "relativePath": "资料/答案解析/数学二解析2017.pdf",
+            "physicalPage": 2,
+            "printedPage": null,
+            "sha256": "1d3139cd551956372dec524156132f099a54f23eb05812d07feec9679000bb16",
+            "pageVerification": "历史定位，待本轮逐页核对"
+          },
+          {
+            "sourceId": "src1",
+            "kind": "paper",
+            "relativePath": "资料/真题原卷/2017年考研数学（二）真题.pdf",
+            "physicalPage": 2,
+            "printedPage": 2,
+            "sha256": "a9628443881a31ebeafa9b2e6599adb1e2cfff72c8fe01adc9547ff53663f839",
+            "pageVerification": "主控原页已核"
+          }
+        ],
+        "ranges": [
+          "M2-2017-Q08-WHOLE"
+        ],
+        "graphics": {
+          "status": "主控已核无独立原题图",
+          "items": []
+        },
+        "historicalAnalysis": {
+          "key": "2017:8",
+          "completeTarget": "对给定A、B、C，分别判断A与C、B与C是否相似，并选择对应组合。",
+          "syllabusDomains": [
+            "L5"
+          ],
+          "requiredAbilities": [
+            "比较特征值及对应特征空间维数",
+            "判断是否与给定对角矩阵相似"
+          ],
+          "dependencyChain": [],
+          "conditionTraps": [
+            "C是对角矩阵",
+            "A、B均有二重特征值2",
+            "需要分别判断两组相似关系"
+          ],
+          "reviewNotes": "",
+          "stemReadInFull": true,
+          "originalPdfReopened": false,
+          "agentDomainProposal": [
+            "L5"
+          ],
+          "rootFullTranscriptionRead": true,
+          "rootTaskAndScopeReviewed": true,
+          "analysisStatus": "完整原题任务分析；非教学或原题全解验收"
+        },
+        "materialDifferences": [],
+        "wholeClassification": {
+          "decision": null,
+          "singleMethodAlternative": "待固定粒度并独立求解后审查"
+        },
+        "reviewStatus": {
+          "source": "主控原卷核读完成；材料差异仍按范围保留",
+          "mathematics": "待完整重算",
+          "classification": "候选待裁定",
+          "teaching": "待审",
+          "release": "未发布"
+        },
+        "verifiedStem": "已知矩阵 \\[A=\\begin{pmatrix}2&0&0\\\\0&2&1\\\\0&0&1\\end{pmatrix},\\quad B=\\begin{pmatrix}2&1&0\\\\0&2&0\\\\0&0&1\\end{pmatrix},\\quad C=\\begin{pmatrix}1&0&0\\\\0&2&0\\\\0&0&2\\end{pmatrix},\\] 则（ ）。 A与C相似，B与C相似。 A与C相似，B与C不相似。 A与C不相似，B与C相似。 A与C不相似，B与C不相似。",
+        "verifiedStemStatus": "主控已实看原卷全部题面核对；历史转录完整保留，作者旁注已与原题分开",
+        "options": [
+          {
+            "label": "A",
+            "text": "A与C相似，B与C相似",
+            "representation": "顺序核验用规范记法；完整公式仍见fullOriginalTextCandidate及页图"
+          },
+          {
+            "label": "B",
+            "text": "A与C相似，B与C不相似",
+            "representation": "顺序核验用规范记法；完整公式仍见fullOriginalTextCandidate及页图"
+          },
+          {
+            "label": "C",
+            "text": "A与C不相似，B与C相似",
+            "representation": "顺序核验用规范记法；完整公式仍见fullOriginalTextCandidate及页图"
+          },
+          {
+            "label": "D",
+            "text": "A与C不相似，B与C不相似",
+            "representation": "顺序核验用规范记法；完整公式仍见fullOriginalTextCandidate及页图"
+          }
+        ],
+        "paperReview": {
+          "actor": "/root",
+          "date": "2026-11-01",
+          "physicalPages": [
+            2
+          ],
+          "printedPages": [
+            2
+          ],
+          "images": [
+            "work/agents/2023/source-audit-2016-2018/2017-paper-2.png"
+          ],
+          "sourceHash": "a9628443881a31ebeafa9b2e6599adb1e2cfff72c8fe01adc9547ff53663f839",
+          "scope": "完整原题、选项、原问和图示；非数学分类教学验收",
+          "notes": []
+        }
+      }
+    },
+    "exportPolicy": "只导出sections",
+    "stage": "隔离审稿，状态以验收总表为准",
+    "navigation": "后置"
+  }
+}

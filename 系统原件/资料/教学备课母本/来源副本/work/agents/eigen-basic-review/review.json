@@ -1,0 +1,85 @@
+{
+  "reviewer": "eigen_basic_review",
+  "actualModel": "gpt-6.1-sol",
+  "actualReasoningEffort": "high",
+  "date": "2026-11-02",
+  "scope": "U57/U58完整sections，三父题三WHOLE范围；不审U59，不改正式正文或状态，不做WPS排版/跳转验收。",
+  "inputs": [
+    {
+      "unitId": "U57",
+      "path": "work/eigen-rank-main/U57.json",
+      "sha256": "30d25d23c0c4e9da289f104fdfb4e7faafefa3f5c16cc53ca1dff262102bccaf"
+    },
+    {
+      "unitId": "U58",
+      "path": "work/eigen-rank-main/U58.json",
+      "sha256": "e8bdbb53c3a2b0ad780728f20dceb6e8a008910b09dbab439f802545516d83d0"
+    }
+  ],
+  "independentEvidence": {
+    "path": "work/agents/eigen-basic-review/independent.json",
+    "sha256": "0fe81cd3ce1bf17b09c52b3210bafd8cb5c38bbbf31642fec496cb813d9a43c3",
+    "actualOrder": "先题面自主完整推导并冻结，再读M-EIG既有尺度与原卷页图，最后读本次U57/U58新稿。派工预先给了列顺序、非零及实根风险提示，不冒称完全无提示盲审；独推检查向量的即时自纠已记在冻结文件。"
+  },
+  "sourceEvidence": {
+    "path": "work/agents/eigen-basic-review/source-classification.json",
+    "sha256": "6fe5b5a33574ad166b01625afc1d3d95ecf7a48bd00c51b51de5a5e1c54017c5",
+    "paperPagesViewed": [
+      "2017-paper-1.png",
+      "2017-paper-2.png",
+      "2018-paper-2.png"
+    ],
+    "limitation": "实看已有原卷页图；未新渲染、未查参考解析。"
+  },
+  "sectionReview": [
+    {
+      "sectionId": "U57_START",
+      "result": "通过",
+      "evidence": "列出矩阵乘列向量、线性组合、可逆等所需动作；后文在具体算式中给出第一笔，无需特征方程前置。"
+    },
+    {
+      "sectionId": "EIGEN_DEFINITION",
+      "result": "通过",
+      "evidence": "定义Av=λv，明确v非零、λ可为0，同一λ核全部分量；分量零不得相除，定义使用条件完整。"
+    },
+    {
+      "sectionId": "EIGEN_GIVEN_VECTOR",
+      "result": "通过",
+      "evidence": "2017Q14题干与原页全部一致；逐行Av=(1,3+2a,2)^T，不含参数分量λ=1，第三分量一致后第二分量求a=-1；回代核全部分量。初学推导清楚且无需绕道完整特征方程。短补救为返回逐坐标同一λ比较，不能只核含参分量。"
+    },
+    {
+      "sectionId": "EIGEN_SIMILAR_COLUMNS",
+      "result": "通过",
+      "evidence": "2017Q7完整跨页题干及A/B/C/D与原卷一致。P^-1AP=Λ左乘P得AP=PΛ，列序对应0、1、2正确；分配律得到α2+2α3。原生列等式给出实际操作；四选项表逐项指出成立或错误，P可逆保证系数表示唯一。短补救明确返回AP=PΛ逐列重核。"
+    },
+    {
+      "sectionId": "U58_START",
+      "result": "通过",
+      "evidence": "入口定位U57的列作用与U50行列式；三独立向量在三维构成基，不必求具体坐标，后文即令P为三列并核可逆。"
+    },
+    {
+      "sectionId": "EIGEN_CHARACTERISTIC",
+      "result": "通过",
+      "evidence": "从非零齐次解引出|A-λE|=0，排除零向量导致的伪定义；相似变换差λE的恒等式、行列式乘积与|P^-1||P|=1完整，证明同特征方程。不将一般等价误用为保谱。E的单位矩阵记号在已成稿U51学习正文已定义，本次未改该源。"
+    },
+    {
+      "sectionId": "EIGEN_ACTION_MATRIX",
+      "result": "通过",
+      "evidence": "2018Q14完整题面与原页一致。三个系数列(2,1,1)^T、(0,1,2)^T、(0,-1,1)^T按列写成C，AP=PC。沿第一行展开得(2-λ)[(1-λ)^2+2]；实数范围正因子排尽其他实根，答案只有2，未额外强塞复数前置。回查α1+α3非零且A作用为其2倍，不以单个向量回验替代实根唯一性证明。短补救按第j列乘回P恢复原作用式。"
+    }
+  ],
+  "classification": {
+    "methodId": "M-EIG",
+    "fixedDefinition": "G3-LA34-local-v1.0",
+    "result": "三原问各为现有局部尺度下单方法；既有定义明确吸收给定完整基按系数写特征方程，未改方法库。"
+  },
+  "routeChoice": {
+    "2017Q14": "给定向量直接代定义，比列全特征方程少计算和记忆负担。",
+    "2017Q7": "左乘P按列读取，比求出A或P^-1稳定。",
+    "2018Q14": "逐列系数矩阵和第一行展开前置已给，计算短；直接设基组合系数求特征向量需额外零分支，未更优。"
+  },
+  "expressionAndVisuals": "完整sections已逐项读完，无学生正文管理废话；必要条件、矩阵作用和回查未因精简删除。现有原生矩阵、列等式、选项表直接解释难点，无必要新增装饰图。公式实际DOCX呈现留文档阶段验收。",
+  "mustFix": [],
+  "optionalSuggestions": [],
+  "result": "通过：未发现必改数学、完整题面、分类或零基础教学断层。仅作者侧正文复核通过；不代表学生掌握或DOCX发布。"
+}

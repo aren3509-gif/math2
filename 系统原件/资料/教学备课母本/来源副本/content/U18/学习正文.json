@@ -1,0 +1,426 @@
+{
+  "schemaVersion": "main-learning-body-v1",
+  "unitId": "U18",
+  "workedParentIds": [
+    "M2-2018-Q21"
+  ],
+  "sections": [
+    {
+      "id": "U18_START",
+      "title": "递推数列：先证明收敛，再求值",
+      "level": 2,
+      "blocks": [
+        {
+          "kind": "question",
+          "parentId": "M2-2018-Q21",
+          "rangeIds": [
+            "M2-2018-Q21-WHOLE"
+          ],
+          "stem": "设数列 \\(\\{x_n\\}\\) 满足：\\(x_1>0\\)，\\(x_ne^{x_{n+1}}=e^{x_n}-1\\)（n=1，2，…）。证明 \\(\\{x_n\\}\\) 收敛，并求 \\(\\lim\\limits_{n\\to\\infty}x_n\\)。",
+          "options": null,
+          "score": 11,
+          "sources": [
+            {
+              "sourceId": "src15",
+              "kind": "answer",
+              "relativePath": "资料/答案解析/数学二解析2018.pdf",
+              "physicalPage": 6,
+              "printedPage": null,
+              "sha256": "8ae8abbeed79616d36038f5b70f7c69a6a5005c09377327f6b842d9267a4d501",
+              "pageVerification": "历史定位，待本轮逐页核对"
+            },
+            {
+              "sourceId": "src2",
+              "kind": "paper",
+              "relativePath": "资料/真题原卷/2018年考研数学（二）真题.pdf",
+              "physicalPage": 4,
+              "printedPage": 4,
+              "sha256": "c4d973842c720bc8fcbaf49cc5971dab307bdeafa4a58b181537c59f7dcaa22e",
+              "pageVerification": "主控原页已核"
+            }
+          ],
+          "originalParts": []
+        },
+        {
+          "kind": "note",
+          "text": "考点：递推合法性、数学归纳、单调有界、递推取极限。突破：用同一组指数界同时控制下一项的正性和大小。",
+          "styleRole": "旁注"
+        }
+      ]
+    },
+    {
+      "id": "SEQ_REC_BASIC",
+      "title": "先准备三个证明动作",
+      "level": 2,
+      "blocks": [
+        {
+          "kind": "table",
+          "headers": [
+            "动作",
+            "需要什么",
+            "可以得到什么"
+          ],
+          "rows": [
+            [
+              "数学归纳",
+              "首项成立；任意第n项成立能推第n+1项",
+              "性质对所有正整数项成立"
+            ],
+            [
+              "单调有界定理",
+              "数列递减且有统一下界",
+              "存在有限极限"
+            ],
+            [
+              "递推取极限",
+              "收敛已经证明，所用函数连续",
+              "极限满足的方程"
+            ]
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "text": "递减是 $x_{n+1}\\le x_n$；下界是同一个数对所有项都不超过它。正数递减列以下界0托住。极限可以等于0，即使每一项都严格大于0。"
+        }
+      ]
+    },
+    {
+      "id": "SEQ_EXP_BOUND",
+      "title": "指数比较为什么成立",
+      "level": 2,
+      "blocks": [
+        {
+          "kind": "paragraph",
+          "text": "对任意 $t>0$，指数函数在 $[0,t]$ 连续、在内部可导。中值定理给出某个 $c\\in(0,t)$："
+        },
+        {
+          "kind": "equation",
+          "latex": "e^t-1=t e^c,\\qquad 1<e^c<e^t.",
+          "editable": true
+        },
+        {
+          "kind": "equation",
+          "latex": "1<\\frac{e^t-1}{t}<e^t\\qquad(t>0).",
+          "editable": true
+        },
+        {
+          "kind": "paragraph",
+          "text": "中值定理把端点函数值之差，写成区间内某点的导数乘区间长度。这里指数函数严格递增，所以中间导数严格夹在两端。"
+        },
+        {
+          "kind": "equation",
+          "latex": "\\frac{e^t-1}{t}<e^t\\quad\\Longrightarrow\\quad 1-e^{-t}<t\\qquad(t>0).",
+          "editable": true
+        },
+        {
+          "kind": "note",
+          "text": "先有t>0才可除以t并保持不等号；指数恒正，所以乘除指数不改变方向。",
+          "styleRole": "旁注"
+        }
+      ]
+    },
+    {
+      "id": "SEQ_REC_HANDOFF",
+      "title": "先得到比较，再接收敛证明",
+      "level": 2,
+      "blocks": [
+        {
+          "kind": "table",
+          "headers": [
+            "这一步接收什么",
+            "使用什么规则",
+            "交出什么"
+          ],
+          "rows": [
+            [
+              "固定的任意正数t与指数函数",
+              "中值定理，保留中值点在(0,t)",
+              "对所有 $t>0$ 成立的指数夹界"
+            ],
+            [
+              "当前项正、上一步夹界",
+              "递推归纳，再用单调有界定理",
+              "所有项合法、正且递减，极限存在"
+            ],
+            [
+              "已证明收敛、原递推和一般夹界",
+              "取极限；只对L>0再次调用夹界",
+              "排除正分支，完整得到极限0"
+            ]
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "text": "本题先建立一个对任意正输入成立的比较，才把它交给递推证明。最后极限为正的分支也能使用这一一般比较；这里没有把原数列中的严格不等号直接传到极限。"
+        }
+      ]
+    },
+    {
+      "id": "SEQ_REC_WORKED",
+      "title": "合法性、归纳与有界收敛",
+      "level": 2,
+      "blocks": [
+        {
+          "kind": "paragraph",
+          "text": "已知 $x_1>0$。假设当前项 $x_n>0$，原递推可准确改写为："
+        },
+        {
+          "kind": "equation",
+          "latex": "e^{x_{n+1}}=\\frac{e^{x_n}-1}{x_n},\\qquad x_{n+1}=\\ln\\frac{e^{x_n}-1}{x_n}.",
+          "editable": true
+        },
+        {
+          "kind": "paragraph",
+          "text": "上一节的左界使对数真数大于1，因此下一项存在且为正；右界再配合对数的严格递增性，给出下一项比当前项小。"
+        },
+        {
+          "kind": "equation",
+          "latex": "1<e^{x_{n+1}}<e^{x_n}\\quad\\Longrightarrow\\quad0<x_{n+1}<x_n.",
+          "editable": true
+        },
+        {
+          "kind": "paragraph",
+          "text": "首项为正，而且任意正项都会产生一个更小的正项，归纳便得到 $0<x_{n+1}<x_n\\le x_1$ 对所有n成立。数列递减、下界为0，由单调有界定理收敛。现在才设极限 $L\\ge0$。"
+        }
+      ]
+    },
+    {
+      "id": "SEQ_REC_RESULT",
+      "title": "保留零分支，排除正分支",
+      "level": 2,
+      "blocks": [
+        {
+          "kind": "paragraph",
+          "text": "从第二项开始的数列只是删去首项，极限仍然相同。对原来的乘积等式取极限，指数连续、乘积也能取极限："
+        },
+        {
+          "kind": "equation",
+          "latex": "Le^L=e^L-1.",
+          "editable": true
+        },
+        {
+          "kind": "paragraph",
+          "text": "若 $L>0$，除以恒正的 $e^L$ 后，指数比较给出矛盾："
+        },
+        {
+          "kind": "equation",
+          "latex": "L=1-e^{-L}<L.",
+          "editable": true
+        },
+        {
+          "kind": "paragraph",
+          "text": "所以正分支不存在，只能 $L=0$。不在这里除以L；原极限方程代L=0为0=0，零分支合法。"
+        },
+        {
+          "kind": "equation",
+          "latex": "\\boxed{\\lim_{n\\to\\infty}x_n=0}.",
+          "editable": true
+        },
+        {
+          "kind": "note",
+          "text": "完整结果包含两件事：收敛的证明，以及极限的值。只把0代进递推得到0=0，不能倒过来证明原数列收敛。",
+          "styleRole": "旁注"
+        },
+        {
+          "kind": "note",
+          "text": "考场先由中值定理写出对所有t>0成立的指数夹界；据此归纳0<xₙ₊₁<xₙ，以下界0说明收敛，再对原递推取极限。最后只在L>0分支重用一般不等式，得L<L而排除，留下L=0。定义表与重复口头说明可压缩，收敛依据和零分支不能省。"
+        }
+      ]
+    },
+    {
+      "id": "SEQ_REC_REMEDY",
+      "title": "按最早缺失的依据补救",
+      "level": 2,
+      "blocks": [
+        {
+          "kind": "table",
+          "headers": [
+            "症状",
+            "短补位置",
+            "回来写什么"
+          ],
+          "rows": [
+            [
+              "先设极限再猜0",
+              "归纳与单调有界",
+              "补全正性、递减、下界"
+            ],
+            [
+              "对数真数未核",
+              "指数比较",
+              "写真数>1"
+            ],
+            [
+              "极限取等号后照搬严格号",
+              "正分支重新使用一般不等式",
+              "只在 $L>0$ 时应用 $1-e^{-L}<L$"
+            ],
+            [
+              "把极限也写成严格正",
+              "极限分支",
+              "只得L≥0，再分L=0与L>0"
+            ]
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "text": "闭卷重做先写证明顺序，再逐行填依据；已学同题的重做用于保持。"
+        }
+      ]
+    }
+  ],
+  "authorMetadata": {
+    "stage": "隔离审稿；分类及教学复核后接入",
+    "sourceFiles": [
+      "work/agents/figures-typeset/fullbook-limits/U-SEQ-COMP-complete-draft.json",
+      "work/agents/figures-typeset/fullbook-limits/U-SEQ-REC-complete-draft.json",
+      "work/agents/figures-typeset/fullbook-derivative-teaching/U-DERIV-PARTIAL-IMPLICIT-complete-draft.json"
+    ],
+    "originalSnapshots": {
+      "M2-2018-Q21": {
+        "parentId": "M2-2018-Q21",
+        "rangeIds": [
+          "M2-2018-Q21-WHOLE"
+        ],
+        "stem": "设数列 \\(\\{x_n\\}\\) 满足：\\(x_1>0\\)，\\(x_ne^{x_{n+1}}=e^{x_n}-1\\)（n=1，2，…）。证明 \\(\\{x_n\\}\\) 收敛，并求 \\(\\lim\\limits_{n\\to\\infty}x_n\\)。",
+        "options": null,
+        "score": 11,
+        "kind": "solution",
+        "sources": [
+          {
+            "sourceId": "src15",
+            "kind": "answer",
+            "relativePath": "资料/答案解析/数学二解析2018.pdf",
+            "physicalPage": 6,
+            "printedPage": null,
+            "sha256": "8ae8abbeed79616d36038f5b70f7c69a6a5005c09377327f6b842d9267a4d501",
+            "pageVerification": "历史定位，待本轮逐页核对"
+          },
+          {
+            "sourceId": "src2",
+            "kind": "paper",
+            "relativePath": "资料/真题原卷/2018年考研数学（二）真题.pdf",
+            "physicalPage": 4,
+            "printedPage": 4,
+            "sha256": "c4d973842c720bc8fcbaf49cc5971dab307bdeafa4a58b181537c59f7dcaa22e",
+            "pageVerification": "主控原页已核"
+          }
+        ],
+        "authorOnlyReserved": false,
+        "audience": "作者完整主解；独立题仅在完成尝试后导出订正",
+        "prerequisites": [
+          "A01",
+          "A02",
+          "L01",
+          "D01"
+        ],
+        "answer": "数列正且严格递减，极限0",
+        "independentDerivation": [
+          "t>0时e^t>1+t且1−e^(−t)<t，可由导数分别证明。",
+          "若x_n>0，则x_{n+1}=ln[(e^{x_n}−1)/x_n]>0，递推可在正实数内持续。",
+          "由1−e^(−x_n)<x_n得(e^{x_n}−1)/x_n<e^{x_n}，取对数得x_{n+1}<x_n。",
+          "由x1>0归纳得0<x_{n+1}<x_n≤x1，单调有下界，收敛。设L≥0。",
+          "若L>0，对原递推取极限得Le^L=e^L−1，即L=1−e^(−L)<L，矛盾；故L=0。"
+        ],
+        "check": "先正性和收敛，再设L；只解不动点不能当收敛证明。L=0在原递推极限等式也成立。",
+        "classificationCandidate": "M-SEQ单调有界完整路线，指数不等式为D01后局部短补，不提前授基础阶段通过",
+        "teaching": {
+          "first": "x_{n+1}=\\ln\\frac{e^{x_n}-1}{x_n}\\qquad(x_n>0).",
+          "steps": [
+            {
+              "text": "① 先补所需指数不等式。对t>0，P(t)=e^t−1−t有P(0)=0、P′(t)=e^t−1>0，所以P(t)>0；Q(t)=t−1+e^(−t)也有Q(0)=0、Q′(t)=1−e^(−t)>0。",
+              "math": "e^t>1+t,\\qquad 1-e^{-t}<t\\quad(t>0)"
+            },
+            {
+              "text": "② 已知x₁>0。若x_n>0，第一条不等式给对数真数>1，因此x_(n+1)>0，递推在正数内有定义。",
+              "math": "\\frac{e^{x_n}-1}{x_n}>1\\Longrightarrow x_{n+1}>0"
+            },
+            {
+              "text": "③ 用第二条不等式，比较真数与e^(x_n)，再由ln严格增推出递减。",
+              "math": "\\frac{e^{x_n}-1}{x_n}<e^{x_n}\\Longrightarrow x_{n+1}<x_n"
+            },
+            {
+              "text": "④ 归纳得全列正、严格递减且下界0，单调有界定理保证收敛；现在才能设极限L≥0。",
+              "math": "0<x_{n+1}<x_n\\le x_1"
+            },
+            {
+              "text": "⑤ 若L>0，对原递推取极限得到不可能等式。因此L=0。",
+              "math": "Le^L=e^L-1\\Longrightarrow L=1-e^{-L}<L\\quad(L>0)\\quad\\text{矛盾};\\qquad L=0"
+            }
+          ],
+          "goal": "证明递推数列收敛并求极限。",
+          "why": "递推给相邻项关系，指数不等式能同时给正性和递减；不是先假设极限存在。",
+          "difficulty": "必须先证明对数真数合法和下一项仍正，才能把递推用于所有n。",
+          "selectionReason": "先合法正性，再单调有界，最后递推取限",
+          "breakthrough": "固定点不等于实际迭代收敛；按本题第一笔依次落实，不转入本题未要求的其他任务。",
+          "errorsAndRemediation": [
+            {
+              "wrong": "先设L直接解0",
+              "returnAnchor": "SEQ-R01",
+              "action": "先归纳正性和递减"
+            },
+            {
+              "wrong": "对数真数未核",
+              "returnAnchor": "SEQ-R01",
+              "action": "由e^t>1+t得真数>1"
+            }
+          ]
+        },
+        "sourceAnswerComparison": "答案一致，已先独立落盘再实看对应解析",
+        "reviewStatus": "待主控独立复核与用途批准，不授发布",
+        "completeParentTeaching": [
+          {
+            "first": "x_{n+1}=\\ln\\frac{e^{x_n}-1}{x_n}\\qquad(x_n>0).",
+            "steps": [
+              {
+                "text": "① 先补所需指数不等式。对t>0，P(t)=e^t−1−t有P(0)=0、P′(t)=e^t−1>0，所以P(t)>0；Q(t)=t−1+e^(−t)也有Q(0)=0、Q′(t)=1−e^(−t)>0。",
+                "math": "e^t>1+t,\\qquad 1-e^{-t}<t\\quad(t>0)"
+              },
+              {
+                "text": "② 已知x₁>0。若x_n>0，第一条不等式给对数真数>1，因此x_(n+1)>0，递推在正数内有定义。",
+                "math": "\\frac{e^{x_n}-1}{x_n}>1\\Longrightarrow x_{n+1}>0"
+              },
+              {
+                "text": "③ 用第二条不等式，比较真数与e^(x_n)，再由ln严格增推出递减。",
+                "math": "\\frac{e^{x_n}-1}{x_n}<e^{x_n}\\Longrightarrow x_{n+1}<x_n"
+              },
+              {
+                "text": "④ 归纳得全列正、严格递减且下界0，单调有界定理保证收敛；现在才能设极限L≥0。",
+                "math": "0<x_{n+1}<x_n\\le x_1"
+              },
+              {
+                "text": "⑤ 若L>0，对原递推取极限得到不可能等式。因此L=0。",
+                "math": "Le^L=e^L-1\\Longrightarrow L=1-e^{-L}<L\\quad(L>0)\\quad\\text{矛盾};\\qquad L=0"
+              }
+            ],
+            "goal": "证明递推数列收敛并求极限。",
+            "why": "递推给相邻项关系，指数不等式能同时给正性和递减；不是先假设极限存在。",
+            "difficulty": "必须先证明对数真数合法和下一项仍正，才能把递推用于所有n。",
+            "selectionReason": "先合法正性，再单调有界，最后递推取限",
+            "breakthrough": "固定点不等于实际迭代收敛；按本题第一笔依次落实，不转入本题未要求的其他任务。",
+            "errorsAndRemediation": [
+              {
+                "wrong": "先设L直接解0",
+                "returnAnchor": "SEQ-R01",
+                "action": "先归纳正性和递减"
+              },
+              {
+                "wrong": "对数真数未核",
+                "returnAnchor": "SEQ-R01",
+                "action": "由e^t>1+t得真数>1"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "reservedIndependent": [
+      "M2-2023-Q03",
+      "M2-2024-Q04",
+      "M2-2020-Q05",
+      "M2-2024-Q05"
+    ],
+    "exportPolicy": "只导出sections；作者快照和独立题不导出",
+    "navigation": "后置"
+  }
+}

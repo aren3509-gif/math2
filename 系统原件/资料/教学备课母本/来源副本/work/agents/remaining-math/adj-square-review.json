@@ -1,0 +1,153 @@
+{
+  "schemaVersion": "adj-square-review-v2.0",
+  "actualModel": "gpt-6-astra",
+  "reasoningEffort": "high",
+  "stage": "完整U59数学教学审查完成",
+  "inputSHA256": {
+    "work/eigen-rank-main/U59.json": "2428839dca3ea9fc423b3984ba953fc6e2cfe757450c7eaf74da4d7e162d56f0"
+  },
+  "parentId": "M2-2024-Q09",
+  "rangeId": "M2-2024-Q09-WHOLE",
+  "requiredFindings": [],
+  "classification": {
+    "classification": "single",
+    "methodIds": [
+      "M-RANK"
+    ],
+    "preserveExisting": true,
+    "approvedDefinitionVersion": "G3-LA34-local-v1.0",
+    "evidence": "qa/全册-线代三十四题分类主控终裁.json",
+    "reason": "本范围已有局部RANK批准，核心直接包含秩/核维数界、伴随分支和充分性构造。可逆支左乘逆与伴随恒等式是必要结构前置，不另起MEQ；平方零矩阵构造不需谱/相似标准形，不额外EIG。",
+    "completeWitness": "可逆支⇒A=A*矛盾；奇异支⇒detA0⇒A²0⇒ImA⊆kerA⇒r≤4−r⇒r≤2；r0时A=A*=0违不等。分别用E12与E12+E34给四阶rank1/rank2平方零非零矩阵，伴随0，满足全部原条件。"
+  },
+  "allRankBranches": [
+    {
+      "rank": 0,
+      "possible": false,
+      "witness": "A0使全部3阶余子式0，A*=A，违反不等。"
+    },
+    {
+      "rank": 1,
+      "possible": true,
+      "witness": "N1只(1,2)元为1，其他0，列秩1、平方0、伴随0且非零。"
+    },
+    {
+      "rank": 2,
+      "possible": true,
+      "witness": "N2只(1,2)/(3,4)元为1，其他0，两列独立、平方0、伴随0且非零。"
+    },
+    {
+      "rank": 3,
+      "possible": false,
+      "witness": "奇异⇒平方0⇒r≤2，矛盾。"
+    },
+    {
+      "rank": 4,
+      "possible": false,
+      "witness": "可逆时左乘A^-1得到A=A*，矛盾。"
+    }
+  ],
+  "sourceReview": {
+    "actuallyViewed": true,
+    "image": "work/source-pages/2024-paper-p03.png",
+    "physicalPage": 3,
+    "printedPage": 2,
+    "scope": "只核第9题完整条件及A-D四选项，未另审页面其他题。",
+    "verifiedOptions": {
+      "A": "0或1",
+      "B": "1或3",
+      "C": "2或3",
+      "D": "1或2"
+    },
+    "correctLabel": "D",
+    "wording": "原题A(A−A*)=O且A≠A*均保留，无来源字母争议。",
+    "reuseStatus": "原图本批独推后实际看过，本次核同SHA复用，未重渲或重复阅读无关页题。"
+  },
+  "teachingReviewChecklist": [
+    "先引用U51伴随恒等式与U53四阶低秩时伴随零阵，不能用可逆支公式覆盖奇异支。",
+    "分支开头r4才乘逆；零乘积不能一般推出左因子或右因子0。",
+    "A²0后的列空间/像与核包含应给y=Ax⇒Ay0，结合已教基础解系4−r推出维数界。若使用Im/ker符号，需定义或直接用列空间/解空间中文。",
+    "必须显式排r0，不能只写r≤2就选项。",
+    "rank1/rank2两个实际4×4矩阵列明或明确定义元素，检查平方0、相应列独立、伴随0和不等条件；不只给必要性。",
+    "四选项解释只需对应已证不可行0/3和可行1/2，避免重复演算。",
+    "不引未教Jordan形，不把平方零矩阵都当零矩阵，不做同包其余题或管理备注。"
+  ],
+  "independence": "自主推导保存先于方法库和原页视看；派工包含风险和候选D提示，如实非无提示盲审。",
+  "studentStatus": "作者数学与教学审查通过；无WPS/跳转/学生实测或正式发布声明。",
+  "writeBoundary": "只更新adj-square-review.json及closure；未读审U57/U58，未改库/正文/状态。",
+  "status": "passed",
+  "priorInputSHA256": {
+    "work/eigen-rank-main/questions-only.json": "a887ecb73fe89ca306e900cb8548408cf364d6a910e626c67929afe9fe1de21e",
+    "work/agents/remaining-math/adj-square-independent.json": "740ad2b178f55d0d070ed684e748477f78b6546303824c6febe278746219711c",
+    "data/方法与组合总表.json": "ae2c2bb9b1ece7f750608af3bc72ebf795501cb6bfb5f1f401171a865f923171",
+    "work/source-pages/2024-paper-p03.png": "99dcf0a2235e89157e438eea4d574bc4af3d5e6a634140a5abb1cb712ab58697"
+  },
+  "prerequisiteSHA256": {
+    "content/U53/学习正文.json": "6a00bfe75b58f95ee474b5d2eacc7f987f49f3ac3c10debcb63cf253f9d26f6f"
+  },
+  "coverage": {
+    "unitId": "U59",
+    "parentIds": [
+      "M2-2024-Q09"
+    ],
+    "rangeIds": [
+      "M2-2024-Q09-WHOLE"
+    ],
+    "sections": [
+      "U59_START",
+      "SQUARE_ZERO_NECESSARY",
+      "SQUARE_ZERO_ATTAINABLE"
+    ],
+    "blockCount": 16,
+    "allSourceSnapshotRead": true,
+    "otherBatchUnitsReviewed": false
+  },
+  "fullReviewChecks": [
+    {
+      "scope": "原题与全部选项",
+      "status": "passed",
+      "evidence": "四阶、伴随、A(A−A*)=O与A≠A*均完整；stem加四option逐字匹配规范化快照；A/B/C/D顺序与本代理此前实看的原卷第3物理页一致。"
+    },
+    {
+      "scope": "前置",
+      "status": "passed",
+      "evidence": "实际窄读当前content/U53的RANK_MINORS及维数先例，SHA与已闭环版本相同；伴随恒等式、低秩时三阶余子式0和解空间维数可复用。U59用中文列空间/解空间，未新增未定义Im/ker符号。"
+    },
+    {
+      "scope": "可逆支和零支",
+      "status": "passed",
+      "evidence": "仅假设可逆时左乘逆，推出A=A*矛盾，故det0；原式加伴随恒等得A²0。零矩阵须单独检查其四阶伴随为0，从不等条件排除r0。未用零乘积错误消因子。"
+    },
+    {
+      "scope": "秩上界",
+      "status": "passed",
+      "evidence": "A²0使每列α满足Aα0，线性组合仍为齐次解，列空间包含解空间；维数r与4−r对照给r≤2，结合正整数r得到1或2，排r3/r4而不遗漏r0。"
+    },
+    {
+      "scope": "可达性",
+      "status": "passed",
+      "evidence": "J=[[0,1],[0,0]]平方0且秩1；A1=diag(J,O2)与A2=diag(J,J)为实际四阶矩阵，非零独立列分居不重叠坐标，秩分别1/2。块乘法给平方0，U53低秩支给伴随0，矩阵非零保证不等条件，原乘积亦0。全部原条件各自验证，无必要性冒充充分性。"
+    },
+    {
+      "scope": "选项与补救",
+      "status": "passed",
+      "evidence": "四选项同时按不可能0/3和可达1/2辨析，D正确。末检针对A²0误判A0、漏不等及漏可取性，均必要且短；没有作者管理信息混入sections。"
+    },
+    {
+      "scope": "表达与数学标记",
+      "status": "passed",
+      "evidence": "已对当前版显式尺寸补记窄核：J和O_2均2×2，拼成A1/A2均4×4；整体乘积与伴随等式用O_4并有中文说明。公式行分隔、成对数学定界符及花括号核过；矩阵例证足够直观，不需外图。"
+    }
+  ],
+  "closedInitialFinding": {
+    "id": "AS-BODY-PENDING",
+    "status": "closed",
+    "reason": "U59完整3节16块、题面快照及前置引用已核，无必改。"
+  },
+  "dimensionNotationFollowup": {
+    "status": "passed",
+    "scope": "SQUARE_ZERO_ATTAINABLE blocks0/1/2/3仅显式区分O_2块与O_4整体",
+    "verification": "本报告绑定的SHA已是主控此修订版；收到通知后再次实际读取上述4块，尺寸完全相容，原题O按四阶语境保留。",
+    "mathReuse": "所有未改数学与例证验证复用，不重算。"
+  }
+}

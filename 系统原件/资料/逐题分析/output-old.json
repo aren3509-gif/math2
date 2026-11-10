@@ -1,0 +1,2473 @@
+[
+  {
+    "key": "2016:1",
+    "completeTarget": "将给定α1、α2、α3在x→0+时按无穷小量从低阶到高阶排序，选出正确次序。",
+    "syllabusDomains": [
+      "G1"
+    ],
+    "requiredAbilities": [
+      "确定三个无穷小的主导阶",
+      "比较分数幂阶次"
+    ],
+    "dependencyChain": [],
+    "conditionTraps": [
+      "x→0+",
+      "α1含x乘以cos√x−1",
+      "α2含√x乘以ln(1+∛x)"
+    ],
+    "reviewNotes": "",
+    "stemReadInFull": true,
+    "originalPdfReopened": false
+  },
+  {
+    "key": "2016:2",
+    "completeTarget": "从四个分段表达式中选出给定分段函数f(x)在整个实轴上的一个原函数。",
+    "syllabusDomains": [
+      "G3",
+      "G2"
+    ],
+    "requiredAbilities": [
+      "检验各分段导数等于f",
+      "检验连接点处原函数可导"
+    ],
+    "dependencyChain": [],
+    "conditionTraps": [
+      "分界点为x=1",
+      "原函数须在连接点也有导数"
+    ],
+    "reviewNotes": "",
+    "stemReadInFull": true,
+    "originalPdfReopened": false
+  },
+  {
+    "key": "2016:3",
+    "completeTarget": "分别判断积分①∫从−∞到0的e^(1/x)/x²和②∫从0到+∞的e^(1/x)/x²的敛散性并选择对应结论。",
+    "syllabusDomains": [
+      "G3"
+    ],
+    "requiredAbilities": [
+      "识别反常积分全部反常端点",
+      "以端点极限判断收敛或发散"
+    ],
+    "dependencyChain": [],
+    "conditionTraps": [
+      "两个积分均有无穷端点",
+      "x=0两侧e^(1/x)行为不同"
+    ],
+    "reviewNotes": "",
+    "stemReadInFull": true,
+    "originalPdfReopened": false
+  },
+  {
+    "key": "2016:4",
+    "completeTarget": "根据原题所附导函数图形，判断f(x)极值点个数和曲线y=f(x)拐点个数，选出二者均正确的结论。",
+    "syllabusDomains": [
+      "G2"
+    ],
+    "requiredAbilities": [
+      "读取导数两侧符号变化",
+      "从导函数增减变化判断原函数凹凸变化"
+    ],
+    "dependencyChain": [],
+    "conditionTraps": [
+      "f在实轴连续",
+      "附图导函数在竖虚线处不连续",
+      "右侧与x轴相切处不改变导数符号"
+    ],
+    "reviewNotes": "已重开原卷PDF第1页核图：原函数有2个极值点、3个拐点。转录占位符不能替代此图。",
+    "stemReadInFull": true,
+    "originalPdfReopened": true,
+    "originalPageEvidence": [
+      {
+        "path": "D:\\ChatGPT\\数二手册\\数二历年真题\\2016年考研数学（二）真题.pdf",
+        "pdfPage": 1,
+        "imagePath": "D:\\ChatGPT\\数二手册\\content\\restructure-plan\\work\\exam-analysis-first\\old-evidence-2016-p1.png",
+        "finding": "核导函数完整图形和四项"
+      }
+    ]
+  },
+  {
+    "key": "2016:5",
+    "completeTarget": "由两曲线同点公切、二阶导数均负及曲率大小，选择x0某邻域内f1、f2、公切线g之间恒成立的大小次序。",
+    "syllabusDomains": [
+      "G2"
+    ],
+    "requiredAbilities": [
+      "将公切条件转成函数值和一阶导数相同",
+      "将曲率比较转成二阶局部弯曲比较",
+      "判断局部函数与切线的次序"
+    ],
+    "dependencyChain": [],
+    "conditionTraps": [
+      "二阶导数连续且fi''(x0)<0",
+      "两曲线在同一点有公切线",
+      "f1曲率严格大于f2"
+    ],
+    "reviewNotes": "",
+    "stemReadInFull": true,
+    "originalPdfReopened": false
+  },
+  {
+    "key": "2016:6",
+    "completeTarget": "对f(x,y)=e^x/(x−y)，判断fx、fy的和或差是否等于0或f，选出正确等式。",
+    "syllabusDomains": [
+      "G4"
+    ],
+    "requiredAbilities": [
+      "对二元商函数分别求偏导",
+      "比较指定偏导组合"
+    ],
+    "dependencyChain": [],
+    "conditionTraps": [
+      "分母要求x≠y",
+      "对x与y求偏导时分别固定另一变量"
+    ],
+    "reviewNotes": "",
+    "stemReadInFull": true,
+    "originalPdfReopened": false
+  },
+  {
+    "key": "2016:7",
+    "completeTarget": "在A、B可逆且相似的条件下，找出转置、逆矩阵、矩阵与转置之和、矩阵与逆之和四类相似结论中错误的一项。",
+    "syllabusDomains": [
+      "L5",
+      "L2"
+    ],
+    "requiredAbilities": [
+      "检验相似关系经矩阵运算后是否保持",
+      "识别不成立的普遍命题"
+    ],
+    "dependencyChain": [],
+    "conditionTraps": [
+      "A与B可逆",
+      "已知仅为相似而非正交相似"
+    ],
+    "reviewNotes": "",
+    "stemReadInFull": true,
+    "originalPdfReopened": false
+  },
+  {
+    "key": "2016:8",
+    "completeTarget": "由给定三元二次型的正、负惯性指数分别为1和2，确定参数a所属区间或取值并选择正确项。",
+    "syllabusDomains": [
+      "L6"
+    ],
+    "requiredAbilities": [
+      "把二次型系数转成对称矩阵",
+      "确定参数下的正负惯性指数"
+    ],
+    "dependencyChain": [],
+    "conditionTraps": [
+      "正惯性指数为1",
+      "负惯性指数为2",
+      "两个指数之和等于变量数3"
+    ],
+    "reviewNotes": "",
+    "stemReadInFull": true,
+    "originalPdfReopened": false
+  },
+  {
+    "key": "2016:9",
+    "completeTarget": "求曲线y=x³/(1+x²)+arctan(1+x²)的斜渐近线方程。",
+    "syllabusDomains": [
+      "G2",
+      "G1"
+    ],
+    "requiredAbilities": [
+      "识别无穷远处的线性主项和常数项",
+      "写出渐近线方程"
+    ],
+    "dependencyChain": [],
+    "conditionTraps": [
+      "x可趋于正负无穷",
+      "arctan的自变量为1+x²"
+    ],
+    "reviewNotes": "",
+    "stemReadInFull": true,
+    "originalPdfReopened": false
+  },
+  {
+    "key": "2016:10",
+    "completeTarget": "计算n→∞时n^−2乘以Σ(k=1到n)k sin(k/n)的极限。",
+    "syllabusDomains": [
+      "G1",
+      "G3"
+    ],
+    "requiredAbilities": [
+      "识别离散和的步长与取样点",
+      "计算对应连续极限"
+    ],
+    "dependencyChain": [
+      "求和式归一为定积分和→对应定积分的计算"
+    ],
+    "conditionTraps": [
+      "求和上限为n",
+      "每项同时含k和sin(k/n)"
+    ],
+    "reviewNotes": "",
+    "stemReadInFull": true,
+    "originalPdfReopened": false
+  },
+  {
+    "key": "2016:11",
+    "completeTarget": "写出同时以y=x²−e^x和y=x²为特解的一阶非齐次线性微分方程。",
+    "syllabusDomains": [
+      "G5"
+    ],
+    "requiredAbilities": [
+      "利用两个特解的约束确定一阶线性方程系数",
+      "验证两给定函数均满足所得方程"
+    ],
+    "dependencyChain": [],
+    "conditionTraps": [
+      "要求一阶非齐次线性方程",
+      "两个给定函数是同一方程的特解"
+    ],
+    "reviewNotes": "",
+    "stemReadInFull": true,
+    "originalPdfReopened": false
+  },
+  {
+    "key": "2016:12",
+    "completeTarget": "由连续函数满足f(x)=(x+1)²+2∫0到x f(t)dt，求任意n≥2时的f^(n)(0)。",
+    "syllabusDomains": [
+      "G3",
+      "G2"
+    ],
+    "requiredAbilities": [
+      "从积分恒等式确定初始导数和递推关系",
+      "求指定高阶导数值"
+    ],
+    "dependencyChain": [
+      "变上限积分恒等式的求导输出→高阶导数递推"
+    ],
+    "conditionTraps": [
+      "f在实轴连续",
+      "n为不小于2的整数",
+      "积分下限为0"
+    ],
+    "reviewNotes": "",
+    "stemReadInFull": true,
+    "originalPdfReopened": false
+  },
+  {
+    "key": "2016:13",
+    "completeTarget": "动点P沿y=x³运动且dx/dt=v0，求P到达(1,1)时原点到P的距离l关于时间的变化率。",
+    "syllabusDomains": [
+      "G2"
+    ],
+    "requiredAbilities": [
+      "建立距离与横坐标的关系",
+      "通过链式关系求相关变化率"
+    ],
+    "dependencyChain": [],
+    "conditionTraps": [
+      "运动点位于y=x³",
+      "给定的是横坐标变化率v0",
+      "求值位置为(1,1)"
+    ],
+    "reviewNotes": "",
+    "stemReadInFull": true,
+    "originalPdfReopened": false
+  },
+  {
+    "key": "2016:14",
+    "completeTarget": "由给定含参三阶矩阵与指定三阶矩阵等价，求a。",
+    "syllabusDomains": [
+      "L2"
+    ],
+    "requiredAbilities": [
+      "将矩阵等价转成秩相等",
+      "确定含参矩阵达到目标秩的参数"
+    ],
+    "dependencyChain": [],
+    "conditionTraps": [
+      "等价关系是矩阵等价",
+      "两个矩阵均为3阶"
+    ],
+    "reviewNotes": "",
+    "stemReadInFull": true,
+    "originalPdfReopened": false
+  },
+  {
+    "key": "2016:15",
+    "completeTarget": "计算x→0时(cos2x+2x sinx)^(1/x⁴)的极限。",
+    "syllabusDomains": [
+      "G1"
+    ],
+    "requiredAbilities": [
+      "处理底数趋于1的幂指极限",
+      "确定抵消后与x⁴匹配的首项"
+    ],
+    "dependencyChain": [],
+    "conditionTraps": [
+      "指数为1/x⁴",
+      "底数中的二阶项发生抵消"
+    ],
+    "reviewNotes": "",
+    "stemReadInFull": true,
+    "originalPdfReopened": false
+  },
+  {
+    "key": "2016:16",
+    "completeTarget": "对x>0的f(x)=∫0到1 ∣t²−x²∣dt，求完整的f'(x)并求f在x>0上的最小值。",
+    "syllabusDomains": [
+      "G3",
+      "G2"
+    ],
+    "requiredAbilities": [
+      "按参数位置处理绝对值积分",
+      "求导并处理分界点",
+      "在整个给定域上确定最小值"
+    ],
+    "dependencyChain": [
+      "绝对值积分给出分段函数→求导和全域最小值判断"
+    ],
+    "conditionTraps": [
+      "参数域为x>0",
+      "积分变量t∈[0,1]",
+      "x=1是积分表达式分界点"
+    ],
+    "reviewNotes": "",
+    "stemReadInFull": true,
+    "originalPdfReopened": false
+  },
+  {
+    "key": "2016:17",
+    "completeTarget": "求由(x²+y²)z+lnz+2(x+y+1)=0确定的二元隐函数z(x,y)的极值。",
+    "syllabusDomains": [
+      "G4"
+    ],
+    "requiredAbilities": [
+      "确定隐函数偏导及驻点",
+      "判别驻点是否产生极值并给出极值"
+    ],
+    "dependencyChain": [],
+    "conditionTraps": [
+      "lnz要求z>0",
+      "函数由方程隐式确定",
+      "求的是z的极值"
+    ],
+    "reviewNotes": "",
+    "stemReadInFull": true,
+    "originalPdfReopened": false
+  },
+  {
+    "key": "2016:18",
+    "completeTarget": "计算由y=1、y=x、y=−x所围有界区域D上的二重积分∬D (x²−xy−y²)/(x²+y²) dxdy。",
+    "syllabusDomains": [
+      "G4"
+    ],
+    "requiredAbilities": [
+      "把三条直线围成的区域表示为积分范围",
+      "利用区域与被积函数结构计算二重积分"
+    ],
+    "dependencyChain": [],
+    "conditionTraps": [
+      "D为指定有界三角区域",
+      "分母在原点为0而该点处于边界"
+    ],
+    "reviewNotes": "",
+    "stemReadInFull": true,
+    "originalPdfReopened": false
+  },
+  {
+    "key": "2016:19",
+    "completeTarget": "已知e^x与u(x)e^x为给定二阶方程的解且u(−1)=e、u(0)=−1，求u(x)，再写出原二阶微分方程的通解。",
+    "syllabusDomains": [
+      "G5"
+    ],
+    "requiredAbilities": [
+      "利用已知解确定未知解因子u",
+      "用两点条件定常数",
+      "判断所得解组能否组成原方程通解"
+    ],
+    "dependencyChain": [
+      "由已知解构造求得u→得到第二解并组成通解"
+    ],
+    "conditionTraps": [
+      "最高阶系数为2x−1",
+      "u给定的是两点函数值",
+      "原方程为二阶齐次线性方程"
+    ],
+    "reviewNotes": "",
+    "stemReadInFull": true,
+    "originalPdfReopened": false
+  },
+  {
+    "key": "2016:20",
+    "completeTarget": "求第一象限单位圆弧与x=cos³t、y=sin³t(t∈[0,π/2])所围区域绕x轴旋转一周所得旋转体的体积及表面积。",
+    "syllabusDomains": [
+      "G3",
+      "G2"
+    ],
+    "requiredAbilities": [
+      "识别封闭区域的内外边界",
+      "分别建立体积及曲面面积积分",
+      "计算参数曲线对应的弧长因素"
+    ],
+    "dependencyChain": [
+      "参数边界导数给出弧长因素→旋转曲面面积积分"
+    ],
+    "conditionTraps": [
+      "圆弧限制0≤x≤1",
+      "参数范围0≤t≤π/2",
+      "所求同时包含体积和表面积"
+    ],
+    "reviewNotes": "",
+    "stemReadInFull": true,
+    "originalPdfReopened": false
+  },
+  {
+    "key": "2016:21",
+    "completeTarget": "对题给原函数f，(Ⅰ)求f在[0,3π/2]上的平均值；(Ⅱ)证明f在(0,3π/2)内存在唯一零点。",
+    "syllabusDomains": [
+      "G3",
+      "G2",
+      "G1"
+    ],
+    "requiredAbilities": [
+      "用已知导函数与端点值确定积分信息",
+      "求区间平均值",
+      "结合符号和单调性证明零点存在且唯一"
+    ],
+    "dependencyChain": [
+      "导函数和端点值给出积分及单调信息→平均值计算与零点唯一性证明"
+    ],
+    "conditionTraps": [
+      "f在闭区间连续",
+      "原函数关系只在开区间成立",
+      "f(0)=0且待证零点在开区间"
+    ],
+    "reviewNotes": "输入含两条重复完整题干，已合并为同一道题。",
+    "stemReadInFull": true,
+    "originalPdfReopened": false
+  },
+  {
+    "key": "2016:22",
+    "completeTarget": "在Ax=β无解的前提下，(Ⅰ)求参数a；(Ⅱ)求AᵀAx=Aᵀβ的通解。",
+    "syllabusDomains": [
+      "L4",
+      "L2"
+    ],
+    "requiredAbilities": [
+      "用原方程组不相容条件确定参数",
+      "构造并求解指定新方程组",
+      "用特解与齐次解表达通解"
+    ],
+    "dependencyChain": [
+      "原方程组无解条件给出a→代入法方程求通解"
+    ],
+    "conditionTraps": [
+      "已知Ax=β无解",
+      "第二问求的是AᵀAx=Aᵀβ",
+      "A与β均依赖a"
+    ],
+    "reviewNotes": "输入含两条重复完整题干，已合并。",
+    "stemReadInFull": true,
+    "originalPdfReopened": false
+  },
+  {
+    "key": "2016:23",
+    "completeTarget": "对给定A，(Ⅰ)求A^99；(Ⅱ)若B=(α1,α2,α3)且B²=BA，将B^100的三列β1、β2、β3分别表示为α1、α2、α3的线性组合。",
+    "syllabusDomains": [
+      "L2",
+      "L3"
+    ],
+    "requiredAbilities": [
+      "计算指定矩阵高次幂",
+      "由B²=BA建立高幂关系",
+      "按列读出向量线性组合"
+    ],
+    "dependencyChain": [
+      "A^99与矩阵幂关系B^100=BA^99→B^100各列的线性表示"
+    ],
+    "conditionTraps": [
+      "B²=BA不意味着B=A",
+      "B未声明可逆",
+      "要求三个列向量分别表示"
+    ],
+    "reviewNotes": "",
+    "stemReadInFull": true,
+    "originalPdfReopened": false
+  },
+  {
+    "key": "2017:1",
+    "completeTarget": "使给定在x>0为(1−cos√x)/(ax)、在x≤0为b的分段函数在0处连续，选择a、b满足的关系。",
+    "syllabusDomains": [
+      "G1"
+    ],
+    "requiredAbilities": [
+      "计算右极限",
+      "使右极限等于左侧函数值"
+    ],
+    "dependencyChain": [],
+    "conditionTraps": [
+      "右侧表达式要求a≠0",
+      "函数在x≤0等于b"
+    ],
+    "reviewNotes": "",
+    "stemReadInFull": true,
+    "originalPdfReopened": false
+  },
+  {
+    "key": "2017:2",
+    "completeTarget": "在f(±1)=1、f(0)=−1、f''>0条件下，判断四个关于全区间积分符号及左右半区间积分大小的命题，选出必然成立者。",
+    "syllabusDomains": [
+      "G2",
+      "G3"
+    ],
+    "requiredAbilities": [
+      "把严格凹凸条件转成图形与弦的比较",
+      "由函数比较判断定积分关系"
+    ],
+    "dependencyChain": [
+      "二阶导数符号给出函数与分段弦的比较→积分符号判定"
+    ],
+    "conditionTraps": [
+      "f在区间内二阶可导",
+      "三个点值均已指定",
+      "f''严格为正"
+    ],
+    "reviewNotes": "",
+    "stemReadInFull": true,
+    "originalPdfReopened": false
+  },
+  {
+    "key": "2017:3",
+    "completeTarget": "已知数列xn收敛，在四个给定复合表达式极限为0的条件中，选出能推出lim xn=0的一个。",
+    "syllabusDomains": [
+      "G1"
+    ],
+    "requiredAbilities": [
+      "利用连续性将复合极限转成极限值方程",
+      "判断该方程是否只有零解"
+    ],
+    "dependencyChain": [],
+    "conditionTraps": [
+      "数列xn事先已知收敛",
+      "B含√∣xn∣",
+      "所求是蕴含命题而非计算某个指定数列"
+    ],
+    "reviewNotes": "",
+    "stemReadInFull": true,
+    "originalPdfReopened": false
+  },
+  {
+    "key": "2017:4",
+    "completeTarget": "对y''−4y'+8y=e^(2x)(1+cos2x)，选出特解的正确待定形式。",
+    "syllabusDomains": [
+      "G5"
+    ],
+    "requiredAbilities": [
+      "识别非齐次项组成",
+      "依据特征根重合情况确定特解形式"
+    ],
+    "dependencyChain": [],
+    "conditionTraps": [
+      "自由项同时含e^(2x)与e^(2x)cos2x",
+      "齐次特征根为复数"
+    ],
+    "reviewNotes": "",
+    "stemReadInFull": true,
+    "originalPdfReopened": false
+  },
+  {
+    "key": "2017:5",
+    "completeTarget": "在任意(x,y)均有fx>0、fy<0的条件下，从给定四个函数值比较中选出必然成立的一项。",
+    "syllabusDomains": [
+      "G4"
+    ],
+    "requiredAbilities": [
+      "把偏导符号转为各坐标方向的单调性",
+      "沿坐标变化比较指定点的函数值"
+    ],
+    "dependencyChain": [],
+    "conditionTraps": [
+      "偏导不等式对任意点成立",
+      "x方向增加而y方向减少"
+    ],
+    "reviewNotes": "",
+    "stemReadInFull": true,
+    "originalPdfReopened": false
+  },
+  {
+    "key": "2017:6",
+    "completeTarget": "根据甲乙速度图、三块有向速度差面积及甲最初领先10米，确定乙追上甲的时刻t0所属选项。",
+    "syllabusDomains": [
+      "G3"
+    ],
+    "requiredAbilities": [
+      "从速度差图累计相对位移",
+      "结合初始距离判定追及时间范围"
+    ],
+    "dependencyChain": [],
+    "conditionTraps": [
+      "甲初始领先10米",
+      "实线表示甲而虚线表示乙",
+      "三块面积依次10、20、3"
+    ],
+    "reviewNotes": "已重开原卷PDF第1页核图，时间交点为10、25，累计相对位移须先抵消前段差距；t0=25。",
+    "stemReadInFull": true,
+    "originalPdfReopened": true,
+    "originalPageEvidence": [
+      {
+        "path": "D:\\ChatGPT\\数二手册\\数二历年真题\\2017年考研数学（二）真题.pdf",
+        "pdfPage": 1,
+        "imagePath": "D:\\ChatGPT\\数二手册\\content\\restructure-plan\\work\\exam-analysis-first\\old-evidence-2017-p1.png",
+        "finding": "核实线虚线、面积10/20/3、时间刻度"
+      }
+    ]
+  },
+  {
+    "key": "2017:7",
+    "completeTarget": "由P=(α1,α2,α3)可逆且P^−1AP=diag(0,1,2)，求A(α1+α2+α3)的向量表达式。",
+    "syllabusDomains": [
+      "L5",
+      "L3"
+    ],
+    "requiredAbilities": [
+      "从相似对角关系逐列读取A的作用",
+      "利用线性性计算指定向量的像"
+    ],
+    "dependencyChain": [],
+    "conditionTraps": [
+      "P的列按0、1、2顺序对应",
+      "P可逆"
+    ],
+    "reviewNotes": "",
+    "stemReadInFull": true,
+    "originalPdfReopened": false
+  },
+  {
+    "key": "2017:8",
+    "completeTarget": "对给定A、B、C，分别判断A与C、B与C是否相似，并选择对应组合。",
+    "syllabusDomains": [
+      "L5"
+    ],
+    "requiredAbilities": [
+      "比较特征值及对应特征空间维数",
+      "判断是否与给定对角矩阵相似"
+    ],
+    "dependencyChain": [],
+    "conditionTraps": [
+      "C是对角矩阵",
+      "A、B均有二重特征值2",
+      "需要分别判断两组相似关系"
+    ],
+    "reviewNotes": "",
+    "stemReadInFull": true,
+    "originalPdfReopened": false
+  },
+  {
+    "key": "2017:9",
+    "completeTarget": "求曲线y=x(1+arcsin(2/x))的斜渐近线方程。",
+    "syllabusDomains": [
+      "G2",
+      "G1"
+    ],
+    "requiredAbilities": [
+      "求无穷远处线性主项与常数项",
+      "写出渐近线"
+    ],
+    "dependencyChain": [],
+    "conditionTraps": [
+      "反正弦的自变量为2/x",
+      "需考虑定义域的无穷远分支"
+    ],
+    "reviewNotes": "",
+    "stemReadInFull": true,
+    "originalPdfReopened": false
+  },
+  {
+    "key": "2017:10",
+    "completeTarget": "对x=t+e^t、y=sint确定的函数，求t=0处d²y/dx²。",
+    "syllabusDomains": [
+      "G2"
+    ],
+    "requiredAbilities": [
+      "计算参数曲线对x的一二阶导数",
+      "在有效参数点代入"
+    ],
+    "dependencyChain": [],
+    "conditionTraps": [
+      "求二阶导数的变量是x",
+      "t=0处dx/dt=2≠0"
+    ],
+    "reviewNotes": "",
+    "stemReadInFull": true,
+    "originalPdfReopened": false
+  },
+  {
+    "key": "2017:11",
+    "completeTarget": "计算反常积分∫0到+∞ ln(1+x)/(1+x)² dx。",
+    "syllabusDomains": [
+      "G3"
+    ],
+    "requiredAbilities": [
+      "求出积分并取无穷端点极限",
+      "检验极限收敛"
+    ],
+    "dependencyChain": [],
+    "conditionTraps": [
+      "上限为+∞",
+      "对数与平方分母都以1+x为自变量"
+    ],
+    "reviewNotes": "",
+    "stemReadInFull": true,
+    "originalPdfReopened": false
+  },
+  {
+    "key": "2017:12",
+    "completeTarget": "由df=ye^y dx+x(1+y)e^y dy且f(0,0)=0，求二元函数f(x,y)。",
+    "syllabusDomains": [
+      "G4"
+    ],
+    "requiredAbilities": [
+      "从全微分恢复函数",
+      "用给定点值确定常数"
+    ],
+    "dependencyChain": [],
+    "conditionTraps": [
+      "一阶偏导连续",
+      "给定的是完整全微分",
+      "f(0,0)=0"
+    ],
+    "reviewNotes": "",
+    "stemReadInFull": true,
+    "originalPdfReopened": false
+  },
+  {
+    "key": "2017:13",
+    "completeTarget": "计算累次积分∫0到1 dy∫y到1 (tanx)/x dx。",
+    "syllabusDomains": [
+      "G4"
+    ],
+    "requiredAbilities": [
+      "识别原累次积分对应区域",
+      "选择可计算的积分表达式并求值"
+    ],
+    "dependencyChain": [],
+    "conditionTraps": [
+      "区域为0≤y≤x≤1",
+      "内层被积函数含tanx/x"
+    ],
+    "reviewNotes": "",
+    "stemReadInFull": true,
+    "originalPdfReopened": false
+  },
+  {
+    "key": "2017:14",
+    "completeTarget": "已知指定三阶矩阵的一个特征向量为(1,1,2)ᵀ，求矩阵元素参数a。",
+    "syllabusDomains": [
+      "L5"
+    ],
+    "requiredAbilities": [
+      "把给定向量代入特征向量关系",
+      "联立一致的比例关系确定参数"
+    ],
+    "dependencyChain": [],
+    "conditionTraps": [
+      "特征值未给出",
+      "向量已指定且非零"
+    ],
+    "reviewNotes": "",
+    "stemReadInFull": true,
+    "originalPdfReopened": false
+  },
+  {
+    "key": "2017:15",
+    "completeTarget": "计算x→0+时[∫0到x √(x−t)e^t dt]/√(x³)的极限。",
+    "syllabusDomains": [
+      "G1",
+      "G3"
+    ],
+    "requiredAbilities": [
+      "处理积分变量与外参数共同出现的表达式",
+      "确定小区间积分的主导量"
+    ],
+    "dependencyChain": [],
+    "conditionTraps": [
+      "x从右侧趋于0",
+      "积分内根号为√(x−t)",
+      "分母为√(x³)"
+    ],
+    "reviewNotes": "",
+    "stemReadInFull": true,
+    "originalPdfReopened": false
+  },
+  {
+    "key": "2017:16",
+    "completeTarget": "对具有二阶连续偏导的f(u,v)，y=f(e^x,cosx)，分别求x=0处dy/dx和d²y/dx²。",
+    "syllabusDomains": [
+      "G4",
+      "G2"
+    ],
+    "requiredAbilities": [
+      "按复合函数链式关系求一阶导",
+      "完整求二阶导并在对应内变量点求值"
+    ],
+    "dependencyChain": [],
+    "conditionTraps": [
+      "内变量为e^x与cosx",
+      "x=0对应(u,v)=(1,1)",
+      "f具有二阶连续偏导"
+    ],
+    "reviewNotes": "",
+    "stemReadInFull": true,
+    "originalPdfReopened": false
+  },
+  {
+    "key": "2017:17",
+    "completeTarget": "计算n→∞时Σ(k=1到n)[k/n²]ln(1+k/n)的极限。",
+    "syllabusDomains": [
+      "G1",
+      "G3"
+    ],
+    "requiredAbilities": [
+      "识别积分和",
+      "计算得到的定积分"
+    ],
+    "dependencyChain": [
+      "离散和转为定积分→定积分计算"
+    ],
+    "conditionTraps": [
+      "求和取样点为k/n",
+      "每项权重为k/n²"
+    ],
+    "reviewNotes": "",
+    "stemReadInFull": true,
+    "originalPdfReopened": false
+  },
+  {
+    "key": "2017:18",
+    "completeTarget": "求由x³+y³−3x+3y−2=0确定的隐函数y(x)的极值。",
+    "syllabusDomains": [
+      "G2"
+    ],
+    "requiredAbilities": [
+      "求隐函数导数并确定驻点",
+      "判别极值并给出极值"
+    ],
+    "dependencyChain": [],
+    "conditionTraps": [
+      "y的方程系数使Fy=3y²+3>0",
+      "求的是y(x)的极值"
+    ],
+    "reviewNotes": "",
+    "stemReadInFull": true,
+    "originalPdfReopened": false
+  },
+  {
+    "key": "2017:19",
+    "completeTarget": "在f于[0,1]二阶可导、f(1)>0且lim(x→0+)f(x)/x<0时，(Ⅰ)证明f=0在(0,1)至少有一实根；(Ⅱ)证明ff''+(f')²=0在(0,1)至少有两个不同实根。",
+    "syllabusDomains": [
+      "G1",
+      "G2"
+    ],
+    "requiredAbilities": [
+      "由极限条件确定端点及近端符号",
+      "证明开区间零点存在",
+      "把目标表达式与辅助函数导数联系以证明两个不同零点"
+    ],
+    "dependencyChain": [
+      "极限条件与连续性给出f的端点及内点零值→利用这些零值证明组合导数有两个不同零点"
+    ],
+    "conditionTraps": [
+      "f在[0,1]二阶可导",
+      "右极限严格小于0",
+      "第二问要求两个不同且位于开区间的根"
+    ],
+    "reviewNotes": "输入含两条重复完整题干，已合并。",
+    "stemReadInFull": true,
+    "originalPdfReopened": false
+  },
+  {
+    "key": "2017:20",
+    "completeTarget": "计算圆盘D={(x,y):x²+y²≤2y}上的二重积分∬D(x+1)² dxdy。",
+    "syllabusDomains": [
+      "G4"
+    ],
+    "requiredAbilities": [
+      "识别偏心圆盘的几何范围",
+      "计算多项式在该区域上的二重积分"
+    ],
+    "dependencyChain": [],
+    "conditionTraps": [
+      "圆心为(0,1)、半径1",
+      "被积函数是(x+1)²而非x²+1"
+    ],
+    "reviewNotes": "",
+    "stemReadInFull": true,
+    "originalPdfReopened": false
+  },
+  {
+    "key": "2017:21",
+    "completeTarget": "对(0,3/2)内可导且y(1)=0的曲线，切线在y轴截距YP与法线在x轴截距XP恒相等，求曲线上点(x,y)满足的方程。",
+    "syllabusDomains": [
+      "G2",
+      "G5"
+    ],
+    "requiredAbilities": [
+      "把切线与法线截距条件转成微分关系",
+      "求满足初值的曲线方程并检验适用范围"
+    ],
+    "dependencyChain": [
+      "切线法线截距的几何条件→微分方程及初值→曲线方程"
+    ],
+    "conditionTraps": [
+      "定义区间为(0,3/2)",
+      "y(1)=0",
+      "比较的是法线x轴截距与切线y轴截距"
+    ],
+    "reviewNotes": "",
+    "stemReadInFull": true,
+    "originalPdfReopened": false
+  },
+  {
+    "key": "2017:22",
+    "completeTarget": "对三阶矩阵A有三个不同特征值且第三列α3=α1+2α2，(Ⅰ)证明r(A)=2；(Ⅱ)若β=α1+α2+α3，求Ax=β的通解。",
+    "syllabusDomains": [
+      "L5",
+      "L2",
+      "L3",
+      "L4"
+    ],
+    "requiredAbilities": [
+      "结合谱条件和列关系证明准确的秩",
+      "构造非齐次特解和齐次基础解",
+      "写出全部解"
+    ],
+    "dependencyChain": [
+      "三个不同特征值与列相关性给出r(A)=2→确定齐次解维数并组成非齐次通解"
+    ],
+    "conditionTraps": [
+      "A是3阶",
+      "三个特征值互异",
+      "第三列为前两列指定线性组合"
+    ],
+    "reviewNotes": "输入含两条重复完整题干，已合并。",
+    "stemReadInFull": true,
+    "originalPdfReopened": false
+  },
+  {
+    "key": "2017:23",
+    "completeTarget": "给定含参三元二次型在正交变换x=Qy下的标准形只有λ1y1²+λ2y2²，求参数a及一个符合要求的正交矩阵Q。",
+    "syllabusDomains": [
+      "L6",
+      "L5",
+      "L3"
+    ],
+    "requiredAbilities": [
+      "由标准形缺少一项确定参数约束",
+      "求适合的正交特征向量组",
+      "给出正交矩阵并对应标准形"
+    ],
+    "dependencyChain": [
+      "二次型的秩约束确定a→该参数下构造正交标准化矩阵"
+    ],
+    "conditionTraps": [
+      "变换必须正交",
+      "题中标准形未给出两个非零系数具体值",
+      "标准形不含y3²"
+    ],
+    "reviewNotes": "",
+    "stemReadInFull": true,
+    "originalPdfReopened": false
+  },
+  {
+    "key": "2018:1",
+    "completeTarget": "由lim(x→0)(e^x+ax²+bx)^(1/x²)=1，确定a、b并选择正确项。",
+    "syllabusDomains": [
+      "G1"
+    ],
+    "requiredAbilities": [
+      "将幂指极限约束转成底数的小量条件",
+      "确定相应系数"
+    ],
+    "dependencyChain": [],
+    "conditionTraps": [
+      "极限值为1",
+      "指数为1/x²",
+      "参数同时影响一次和二次项"
+    ],
+    "reviewNotes": "",
+    "stemReadInFull": true,
+    "originalPdfReopened": false
+  },
+  {
+    "key": "2018:2",
+    "completeTarget": "从∣x∣sin∣x∣、∣x∣sin√∣x∣、cos∣x∣、cos√∣x∣中找出在x=0不可导的函数。",
+    "syllabusDomains": [
+      "G2"
+    ],
+    "requiredAbilities": [
+      "用0处差商判定可导性",
+      "比较左右导数是否一致"
+    ],
+    "dependencyChain": [],
+    "conditionTraps": [
+      "四个函数均含绝对值",
+      "判定点为0",
+      "选的是不可导者"
+    ],
+    "reviewNotes": "",
+    "stemReadInFull": true,
+    "originalPdfReopened": false
+  },
+  {
+    "key": "2018:3",
+    "completeTarget": "对给定f和含参三段g，使f+g在整个实轴连续，确定a、b并选择正确项。",
+    "syllabusDomains": [
+      "G1"
+    ],
+    "requiredAbilities": [
+      "识别所有分段连接点",
+      "联立和函数的左右连续条件"
+    ],
+    "dependencyChain": [],
+    "conditionTraps": [
+      "连接点有−1和0",
+      "要求连续的是f+g",
+      "分段端点归属已指定"
+    ],
+    "reviewNotes": "",
+    "stemReadInFull": true,
+    "originalPdfReopened": false
+  },
+  {
+    "key": "2018:4",
+    "completeTarget": "已知f在[0,1]二阶可导且∫0到1 f=0，从一阶或二阶导数符号条件推出f(1/2)<0的四个命题中选出正确者。",
+    "syllabusDomains": [
+      "G2",
+      "G3"
+    ],
+    "requiredAbilities": [
+      "将凹凸性质与区间平均值联系",
+      "判断给定条件能否确定中点函数值符号"
+    ],
+    "dependencyChain": [
+      "二阶导数符号给出中点与积分平均值比较→结合积分为0确定符号"
+    ],
+    "conditionTraps": [
+      "定积分等于0",
+      "比较的是中点x=1/2",
+      "选项为带不同附加前提的命题"
+    ],
+    "reviewNotes": "",
+    "stemReadInFull": true,
+    "originalPdfReopened": false
+  },
+  {
+    "key": "2018:5",
+    "completeTarget": "比较题给三个定积分M、N、K的大小，选出正确排序。",
+    "syllabusDomains": [
+      "G3"
+    ],
+    "requiredAbilities": [
+      "利用对称区间与函数结构判断积分大小",
+      "给出三者完整次序"
+    ],
+    "dependencyChain": [],
+    "conditionTraps": [
+      "共同区间为[−π/2,π/2]",
+      "M分子为(1+x)²",
+      "K含√cosx"
+    ],
+    "reviewNotes": "",
+    "stemReadInFull": true,
+    "originalPdfReopened": false
+  },
+  {
+    "key": "2018:6",
+    "completeTarget": "计算两块指定累次积分之和：x从−1到0且y从−x到2−x²，以及x从0到1且y从x到2−x²，被积函数同为1−xy。",
+    "syllabusDomains": [
+      "G4"
+    ],
+    "requiredAbilities": [
+      "合并两段积分对应的对称区域",
+      "利用对称性或逐段计算得到积分值"
+    ],
+    "dependencyChain": [],
+    "conditionTraps": [
+      "下边界为y=∣x∣",
+      "上边界为2−x²",
+      "两段积分之和而非差"
+    ],
+    "reviewNotes": "",
+    "stemReadInFull": true,
+    "originalPdfReopened": false
+  },
+  {
+    "key": "2018:7",
+    "completeTarget": "从四个给定三阶矩阵中选择与上三角矩阵[[1,1,0],[0,1,1],[0,0,1]]相似者。",
+    "syllabusDomains": [
+      "L5",
+      "L2"
+    ],
+    "requiredAbilities": [
+      "识别相同特征值不能独自保证相似",
+      "用矩阵相似的有效条件区分候选矩阵"
+    ],
+    "dependencyChain": [],
+    "conditionTraps": [
+      "所有候选矩阵均为三阶上三角",
+      "共同对角元均为1",
+      "要求相似而非仅有相同特征值"
+    ],
+    "reviewNotes": "",
+    "stemReadInFull": true,
+    "originalPdfReopened": false
+  },
+  {
+    "key": "2018:8",
+    "completeTarget": "对任意n阶A、B，从四个有关分块矩阵(A,AB)、(A,BA)、(A,B)及转置拼接的秩等式中选择恒成立者。",
+    "syllabusDomains": [
+      "L2",
+      "L3"
+    ],
+    "requiredAbilities": [
+      "解释拼接矩阵列向量组的张成关系",
+      "判断秩等式的普遍有效性"
+    ],
+    "dependencyChain": [],
+    "conditionTraps": [
+      "(X,Y)表示横向拼接",
+      "A与B均为n阶",
+      "等式要求对任意A、B成立"
+    ],
+    "reviewNotes": "",
+    "stemReadInFull": true,
+    "originalPdfReopened": false
+  },
+  {
+    "key": "2018:9",
+    "completeTarget": "计算x→+∞时x²[arctan(x+1)−arctanx]的极限。",
+    "syllabusDomains": [
+      "G1"
+    ],
+    "requiredAbilities": [
+      "处理相邻自变量的反正切差",
+      "确定其无穷远尺度"
+    ],
+    "dependencyChain": [],
+    "conditionTraps": [
+      "x→+∞",
+      "差中两个自变量相差1"
+    ],
+    "reviewNotes": "",
+    "stemReadInFull": true,
+    "originalPdfReopened": false
+  },
+  {
+    "key": "2018:10",
+    "completeTarget": "求曲线y=x²+2lnx在其拐点处的切线方程。",
+    "syllabusDomains": [
+      "G2"
+    ],
+    "requiredAbilities": [
+      "确定拐点并检验凹凸改变",
+      "求该点切线"
+    ],
+    "dependencyChain": [],
+    "conditionTraps": [
+      "定义域x>0",
+      "要求切线位置为拐点"
+    ],
+    "reviewNotes": "",
+    "stemReadInFull": true,
+    "originalPdfReopened": false
+  },
+  {
+    "key": "2018:11",
+    "completeTarget": "计算反常积分∫5到+∞ 1/(x²−4x+3) dx。",
+    "syllabusDomains": [
+      "G3"
+    ],
+    "requiredAbilities": [
+      "计算有理函数积分",
+      "取无穷端点极限"
+    ],
+    "dependencyChain": [],
+    "conditionTraps": [
+      "有限下限为5",
+      "分母零点1、3不在积分区间内"
+    ],
+    "reviewNotes": "",
+    "stemReadInFull": true,
+    "originalPdfReopened": false
+  },
+  {
+    "key": "2018:12",
+    "completeTarget": "求参数曲线x=cos³t、y=sin³t在t=π/4对应点的曲率。",
+    "syllabusDomains": [
+      "G2"
+    ],
+    "requiredAbilities": [
+      "计算参数曲线的速度和二阶导",
+      "求指定点曲率"
+    ],
+    "dependencyChain": [],
+    "conditionTraps": [
+      "参数为t=π/4",
+      "所求为曲率而非曲率半径"
+    ],
+    "reviewNotes": "",
+    "stemReadInFull": true,
+    "originalPdfReopened": false
+  },
+  {
+    "key": "2018:13",
+    "completeTarget": "由lnz+e^(z−1)=xy确定z(x,y)，求(2,1/2)处∂z/∂x。",
+    "syllabusDomains": [
+      "G4"
+    ],
+    "requiredAbilities": [
+      "确定指定点的隐函数值",
+      "求并代入隐函数偏导"
+    ],
+    "dependencyChain": [],
+    "conditionTraps": [
+      "lnz要求z>0",
+      "求偏导时固定y",
+      "指定点的xy=1"
+    ],
+    "reviewNotes": "",
+    "stemReadInFull": true,
+    "originalPdfReopened": false
+  },
+  {
+    "key": "2018:14",
+    "completeTarget": "由线性无关向量组上A的三个作用关系，求A的实特征值。",
+    "syllabusDomains": [
+      "L5",
+      "L3"
+    ],
+    "requiredAbilities": [
+      "把给定基上的线性作用写成矩阵",
+      "求其中的实特征值"
+    ],
+    "dependencyChain": [
+      "基向量的像给出相似代表矩阵→求其实特征值"
+    ],
+    "conditionTraps": [
+      "α1、α2、α3线性无关",
+      "题目只求实特征值"
+    ],
+    "reviewNotes": "",
+    "stemReadInFull": true,
+    "originalPdfReopened": false
+  },
+  {
+    "key": "2018:15",
+    "completeTarget": "求不定积分∫e^(2x) arctan√(e^x−1) dx。",
+    "syllabusDomains": [
+      "G3"
+    ],
+    "requiredAbilities": [
+      "处理含指数与根式反正切的积分",
+      "给出带任意常数的原函数"
+    ],
+    "dependencyChain": [],
+    "conditionTraps": [
+      "实数范围要求x≥0",
+      "所求为不定积分"
+    ],
+    "reviewNotes": "",
+    "stemReadInFull": true,
+    "originalPdfReopened": false
+  },
+  {
+    "key": "2018:16",
+    "completeTarget": "对连续f满足∫0到x f(t)dt+∫0到x t f(x−t)dt=ax²，(Ⅰ)求f(x)；(Ⅱ)若f在[0,1]平均值为1，求a。",
+    "syllabusDomains": [
+      "G3",
+      "G5"
+    ],
+    "requiredAbilities": [
+      "把积分关系转成可解的函数约束",
+      "确定f的完整表达式",
+      "用区间平均值确定参数"
+    ],
+    "dependencyChain": [
+      "积分恒等式给出初值和一阶微分关系→求f→将平均值条件代入确定a"
+    ],
+    "conditionTraps": [
+      "f只预设连续",
+      "第二积分含t f(x−t)",
+      "平均值区间为[0,1]"
+    ],
+    "reviewNotes": "输入含两条重复完整题干，已合并。",
+    "stemReadInFull": true,
+    "originalPdfReopened": false
+  },
+  {
+    "key": "2018:17",
+    "completeTarget": "计算摆线x=t−sint、y=1−cost(0≤t≤2π)与x轴所围区域D上的二重积分∬D(x+2y) dxdy。",
+    "syllabusDomains": [
+      "G4",
+      "G2"
+    ],
+    "requiredAbilities": [
+      "识别参数曲线围成区域与对称性",
+      "将区域积分转成可计算表达式"
+    ],
+    "dependencyChain": [
+      "参数曲线给出边界及dx/dt→二重积分的边界代换计算"
+    ],
+    "conditionTraps": [
+      "参数覆盖一拱0≤t≤2π",
+      "D由曲线与x轴封闭",
+      "被积函数含x及2y"
+    ],
+    "reviewNotes": "",
+    "stemReadInFull": true,
+    "originalPdfReopened": false
+  },
+  {
+    "key": "2018:18",
+    "completeTarget": "已知常数k≥ln2−1，证明在表达式的实数定义域x>0内有(x−1)(x−ln²x+2klnx−1)≥0。",
+    "syllabusDomains": [
+      "G2"
+    ],
+    "requiredAbilities": [
+      "将乘积符号目标按x相对1的位置解释",
+      "利用参数下界证明函数符号关系"
+    ],
+    "dependencyChain": [],
+    "conditionTraps": [
+      "k的下界为ln2−1",
+      "lnx要求x>0",
+      "x=1时乘积为0"
+    ],
+    "reviewNotes": "转录未另写x>0，其为对数表达式固有实数定义域。",
+    "stemReadInFull": true,
+    "originalPdfReopened": false
+  },
+  {
+    "key": "2018:19",
+    "completeTarget": "将长2米铁丝分三段依次围成圆、正方形、正三角形，判断三个面积之和是否有最小值；若有求其最小值。",
+    "syllabusDomains": [
+      "G4"
+    ],
+    "requiredAbilities": [
+      "用三段周长建立面积和与总长约束",
+      "判断并求约束下全局最小值"
+    ],
+    "dependencyChain": [],
+    "conditionTraps": [
+      "总长为2米",
+      "三段分别围成三种指定图形",
+      "要求存在性及最小值"
+    ],
+    "reviewNotes": "",
+    "stemReadInFull": true,
+    "originalPdfReopened": false
+  },
+  {
+    "key": "2018:20",
+    "completeTarget": "给定L:y=4x²/9(x≥0)、O(0,0)、A(0,1)及动点P∈L，S为OA、AP、L围成面积，求P到(3,4)且dx/dt=4时dS/dt。",
+    "syllabusDomains": [
+      "G3",
+      "G2"
+    ],
+    "requiredAbilities": [
+      "把动边界区域面积写成位置函数",
+      "从位置变化率求面积变化率"
+    ],
+    "dependencyChain": [
+      "曲边区域面积积分给出S(xP)→链式求导得到dS/dt"
+    ],
+    "conditionTraps": [
+      "给定速度沿x轴正向",
+      "P到达(3,4)",
+      "S由直线OA、AP与曲线L围成"
+    ],
+    "reviewNotes": "",
+    "stemReadInFull": true,
+    "originalPdfReopened": false
+  },
+  {
+    "key": "2018:21",
+    "completeTarget": "对x1>0且xn e^(x(n+1))=e^(xn)−1的数列，证明数列收敛并求其极限。",
+    "syllabusDomains": [
+      "G1",
+      "G2"
+    ],
+    "requiredAbilities": [
+      "由递推约束建立有界性和单调性",
+      "证明收敛",
+      "用递推极限确定唯一可能值"
+    ],
+    "dependencyChain": [],
+    "conditionTraps": [
+      "x1>0",
+      "递推对所有正整数n成立",
+      "必须先证明收敛再求极限"
+    ],
+    "reviewNotes": "",
+    "stemReadInFull": true,
+    "originalPdfReopened": false
+  },
+  {
+    "key": "2018:22",
+    "completeTarget": "对平方和形式含参实二次型，(Ⅰ)求f(x1,x2,x3)=0的全部解；(Ⅱ)求随a变化的规范形。",
+    "syllabusDomains": [
+      "L6",
+      "L4"
+    ],
+    "requiredAbilities": [
+      "利用实平方和为0转成线性约束求全部解",
+      "按参数确定二次型秩和惯性",
+      "写规范形"
+    ],
+    "dependencyChain": [
+      "平方和零解对应的线性约束给出秩变化→二次型规范形"
+    ],
+    "conditionTraps": [
+      "变量及二次型为实数",
+      "a为参数",
+      "求的是规范形"
+    ],
+    "reviewNotes": "",
+    "stemReadInFull": true,
+    "originalPdfReopened": false
+  },
+  {
+    "key": "2018:23",
+    "completeTarget": "已知含参A可经初等列变换化为B，(Ⅰ)求a；(Ⅱ)求满足AP=B的一个可逆矩阵P。",
+    "syllabusDomains": [
+      "L2",
+      "L4"
+    ],
+    "requiredAbilities": [
+      "用列变换保持列空间的条件确定参数",
+      "求满足矩阵方程的可逆解",
+      "验证可逆性及AP=B"
+    ],
+    "dependencyChain": [
+      "列变换等价条件确定a→求该参数下的可逆右乘矩阵P"
+    ],
+    "conditionTraps": [
+      "只允许初等列变换",
+      "A与B均含a",
+      "P必须可逆"
+    ],
+    "reviewNotes": "",
+    "stemReadInFull": true,
+    "originalPdfReopened": false
+  },
+  {
+    "key": "2019:1",
+    "completeTarget": "当x→0时x−tanx与x^k同阶，确定选项中的k。",
+    "syllabusDomains": [
+      "G1"
+    ],
+    "requiredAbilities": [
+      "确定抵消后无穷小的阶次",
+      "按同阶定义选择指数"
+    ],
+    "dependencyChain": [],
+    "conditionTraps": [
+      "求的是同阶",
+      "x−tanx一次项抵消"
+    ],
+    "reviewNotes": "",
+    "stemReadInFull": true,
+    "originalPdfReopened": false
+  },
+  {
+    "key": "2019:2",
+    "completeTarget": "求曲线y=xsinx+2cosx在−π/2<x<2π范围内的拐点坐标并选出正确项。",
+    "syllabusDomains": [
+      "G2"
+    ],
+    "requiredAbilities": [
+      "确定二阶导零点及符号改变",
+      "计算实际拐点坐标"
+    ],
+    "dependencyChain": [],
+    "conditionTraps": [
+      "区间为开区间(−π/2,2π)",
+      "需检验凹凸改变"
+    ],
+    "reviewNotes": "",
+    "stemReadInFull": true,
+    "originalPdfReopened": false
+  },
+  {
+    "key": "2019:3",
+    "completeTarget": "逐一判断四个给定反常积分的敛散性并找出发散项；但本地原卷按其实际印刷C、D均发散，无法作为单选唯一作答。",
+    "syllabusDomains": [
+      "G3"
+    ],
+    "requiredAbilities": [
+      "判断无穷区间积分收敛性",
+      "识别原题选项导致的逻辑冲突"
+    ],
+    "dependencyChain": [],
+    "conditionTraps": [
+      "四项上限均为+∞",
+      "本地原卷C分母印为1+x",
+      "D为x/(1+x²)"
+    ],
+    "reviewNotes": "已核原卷PDF第1页，C确为arctanx/(1+x)，C与D均发散；解析PDF第1页(印刷171页)按C=arctanx/(1+x²)计算π²/8并判收敛、给D。两来源冲突，疑为原卷重排漏平方；不能把修正后C默认为原卷字面事实。",
+    "stemReadInFull": true,
+    "originalPdfReopened": true,
+    "originalPageEvidence": [
+      {
+        "path": "D:\\ChatGPT\\数二手册\\数二历年真题\\2019年考研数学（二）真题.pdf",
+        "pdfPage": 1,
+        "imagePath": "D:\\ChatGPT\\数二手册\\content\\restructure-plan\\work\\exam-analysis-first\\old-evidence-2019-p1.png",
+        "finding": "C印为arctanx/(1+x)，与D均发散"
+      },
+      {
+        "path": "D:\\ChatGPT\\数二手册\\数二历年真题\\数学二解析2019.pdf",
+        "pdfPage": 1,
+        "imagePath": "D:\\ChatGPT\\数二手册\\content\\restructure-plan\\work\\exam-analysis-first\\old-evidence-answer-2019-p1.png",
+        "finding": "印刷171页：按C分母1+x²计算并给D"
+      }
+    ]
+  },
+  {
+    "key": "2019:4",
+    "completeTarget": "由y''+ay'+by=ce^x的给定通解(C1+C2x)e^(−x)+e^x，确定a、b、c。",
+    "syllabusDomains": [
+      "G5"
+    ],
+    "requiredAbilities": [
+      "由齐次通解识别特征根重数",
+      "用特解确定非齐次系数"
+    ],
+    "dependencyChain": [],
+    "conditionTraps": [
+      "两个任意常数对应e^(−x)和xe^(−x)",
+      "e^x为一个特解"
+    ],
+    "reviewNotes": "",
+    "stemReadInFull": true,
+    "originalPdfReopened": false
+  },
+  {
+    "key": "2019:5",
+    "completeTarget": "在∣x∣+∣y∣≤π/2区域上，比较半径r、sinr、1−cosr的三个二重积分I1、I2、I3，选择正确排序。",
+    "syllabusDomains": [
+      "G4"
+    ],
+    "requiredAbilities": [
+      "利用区域限制确定半径取值",
+      "比较被积函数并推出严格积分次序"
+    ],
+    "dependencyChain": [],
+    "conditionTraps": [
+      "D为菱形",
+      "r在D中不超过π/2",
+      "比较的是三个不同被积函数在同一区域的积分"
+    ],
+    "reviewNotes": "",
+    "stemReadInFull": true,
+    "originalPdfReopened": false
+  },
+  {
+    "key": "2019:6",
+    "completeTarget": "判断lim(x→a)[f(x)−g(x)]/(x−a)²=0与两曲线在x=a处相切且曲率相等之间的充分必要关系。",
+    "syllabusDomains": [
+      "G2",
+      "G1"
+    ],
+    "requiredAbilities": [
+      "把二阶小量条件转成点值及导数约束",
+      "辨析曲率绝对值带来的反向推理限制",
+      "判断逻辑关系"
+    ],
+    "dependencyChain": [],
+    "conditionTraps": [
+      "f、g二阶可导且二阶导在a连续",
+      "曲率为非负量",
+      "要求判断充分性与必要性两方向"
+    ],
+    "reviewNotes": "",
+    "stemReadInFull": true,
+    "originalPdfReopened": false
+  },
+  {
+    "key": "2019:7",
+    "completeTarget": "已知四阶A的齐次方程Ax=0基础解系仅有两个向量，求其伴随矩阵A*的秩。",
+    "syllabusDomains": [
+      "L4",
+      "L2"
+    ],
+    "requiredAbilities": [
+      "由基础解系维数确定A的秩",
+      "由原矩阵秩判断伴随矩阵秩"
+    ],
+    "dependencyChain": [
+      "基础解系有2个向量→r(A)=2→伴随矩阵秩"
+    ],
+    "conditionTraps": [
+      "A为4阶",
+      "题中基础解系恰有2个向量"
+    ],
+    "reviewNotes": "",
+    "stemReadInFull": true,
+    "originalPdfReopened": false
+  },
+  {
+    "key": "2019:8",
+    "completeTarget": "对三阶实对称A满足A²+A=2E且∣A∣=4，求二次型xᵀAx的规范形并选择正确项。",
+    "syllabusDomains": [
+      "L5",
+      "L6"
+    ],
+    "requiredAbilities": [
+      "由矩阵多项式确定可能特征值",
+      "结合行列式确定正负个数",
+      "写出二次型规范形"
+    ],
+    "dependencyChain": [
+      "矩阵多项式及行列式给出特征值符号个数→二次型惯性及规范形"
+    ],
+    "conditionTraps": [
+      "A为实对称3阶矩阵",
+      "行列式为4",
+      "要求规范形"
+    ],
+    "reviewNotes": "",
+    "stemReadInFull": true,
+    "originalPdfReopened": false
+  },
+  {
+    "key": "2019:9",
+    "completeTarget": "计算x→0时(x+2^x)^(2/x)的极限。",
+    "syllabusDomains": [
+      "G1"
+    ],
+    "requiredAbilities": [
+      "处理底数趋于1的幂指极限",
+      "确定底数的一阶偏离"
+    ],
+    "dependencyChain": [],
+    "conditionTraps": [
+      "指数为2/x",
+      "底数为x+2^x"
+    ],
+    "reviewNotes": "",
+    "stemReadInFull": true,
+    "originalPdfReopened": false
+  },
+  {
+    "key": "2019:10",
+    "completeTarget": "求摆线x=t−sint、y=1−cost在t=3π/2处的切线在y轴上的截距。",
+    "syllabusDomains": [
+      "G2"
+    ],
+    "requiredAbilities": [
+      "计算参数点坐标与切线斜率",
+      "求切线的y轴截距"
+    ],
+    "dependencyChain": [],
+    "conditionTraps": [
+      "参数值为3π/2",
+      "求的是y轴截距而非斜率"
+    ],
+    "reviewNotes": "",
+    "stemReadInFull": true,
+    "originalPdfReopened": false
+  },
+  {
+    "key": "2019:11",
+    "completeTarget": "对可导f和z=y f(y²/x)，计算2x∂z/∂x+y∂z/∂y。",
+    "syllabusDomains": [
+      "G4"
+    ],
+    "requiredAbilities": [
+      "完整使用乘积与复合偏导法则",
+      "求指定偏导线性组合"
+    ],
+    "dependencyChain": [],
+    "conditionTraps": [
+      "x≠0",
+      "z前有外乘因子y",
+      "f仅假定一元可导"
+    ],
+    "reviewNotes": "",
+    "stemReadInFull": true,
+    "originalPdfReopened": false
+  },
+  {
+    "key": "2019:12",
+    "completeTarget": "求曲线y=lncosx在0≤x≤π/6上的弧长。",
+    "syllabusDomains": [
+      "G3",
+      "G2"
+    ],
+    "requiredAbilities": [
+      "由导数建立弧长积分",
+      "计算指定区间弧长"
+    ],
+    "dependencyChain": [
+      "曲线导数给出弧长微元→定积分计算"
+    ],
+    "conditionTraps": [
+      "区间为[0,π/6]",
+      "求弧长"
+    ],
+    "reviewNotes": "",
+    "stemReadInFull": true,
+    "originalPdfReopened": false
+  },
+  {
+    "key": "2019:13",
+    "completeTarget": "已知f(x)=x∫1到x (sin(t²))/t dt，计算∫0到1 f(x)dx。",
+    "syllabusDomains": [
+      "G3"
+    ],
+    "requiredAbilities": [
+      "处理外层积分与变上限积分的嵌套",
+      "正确计算所得定积分"
+    ],
+    "dependencyChain": [],
+    "conditionTraps": [
+      "内积分方向为从1到x",
+      "外积分区间为[0,1]",
+      "t=0处被积函数可延拓"
+    ],
+    "reviewNotes": "",
+    "stemReadInFull": true,
+    "originalPdfReopened": false
+  },
+  {
+    "key": "2019:14",
+    "completeTarget": "对给定四阶矩阵，Aij为行列式中(i,j)元的代数余子式，计算A11−A12。",
+    "syllabusDomains": [
+      "L1"
+    ],
+    "requiredAbilities": [
+      "识别代数余子式的符号",
+      "计算指定余子式组合"
+    ],
+    "dependencyChain": [],
+    "conditionTraps": [
+      "Aij表示代数余子式",
+      "所求为A11减A12"
+    ],
+    "reviewNotes": "",
+    "stemReadInFull": true,
+    "originalPdfReopened": false
+  },
+  {
+    "key": "2019:15",
+    "completeTarget": "对x>0时x^(2x)、x≤0时xe^x+1的分段函数，求完整f'(x)，并求f的极值。",
+    "syllabusDomains": [
+      "G2"
+    ],
+    "requiredAbilities": [
+      "分别求导并判定连接点导数是否存在",
+      "根据两侧函数变化判断所有极值"
+    ],
+    "dependencyChain": [],
+    "conditionTraps": [
+      "分界点为0",
+      "右侧为幂指函数",
+      "极值判定不能遗漏不可导连接点"
+    ],
+    "reviewNotes": "",
+    "stemReadInFull": true,
+    "originalPdfReopened": false
+  },
+  {
+    "key": "2019:16",
+    "completeTarget": "求不定积分∫(3x+6)/[(x−1)²(x²+x+1)] dx。",
+    "syllabusDomains": [
+      "G3"
+    ],
+    "requiredAbilities": [
+      "积分含重复实根因子和不可约二次因子的有理函数",
+      "给出完整原函数"
+    ],
+    "dependencyChain": [],
+    "conditionTraps": [
+      "x=1不在定义域",
+      "(x−1)为二重因子",
+      "不定积分须含常数"
+    ],
+    "reviewNotes": "",
+    "stemReadInFull": true,
+    "originalPdfReopened": false
+  },
+  {
+    "key": "2019:17",
+    "completeTarget": "对y'−xy=e^(x²/2)/(2√x)、y(1)=√e，(Ⅰ)求特解y(x)；(Ⅱ)求1≤x≤2、0≤y≤y(x)区域绕x轴旋转的体积。",
+    "syllabusDomains": [
+      "G5",
+      "G3"
+    ],
+    "requiredAbilities": [
+      "解指定一阶线性初值问题",
+      "用所得曲线建立旋转体体积积分并求值"
+    ],
+    "dependencyChain": [
+      "一阶微分方程初值解y(x)→旋转体体积积分"
+    ],
+    "conditionTraps": [
+      "微分方程定义要求x>0",
+      "初值在x=1",
+      "体积区间为[1,2]"
+    ],
+    "reviewNotes": "输入含两条重复完整题干，已合并。",
+    "stemReadInFull": true,
+    "originalPdfReopened": false
+  },
+  {
+    "key": "2019:18",
+    "completeTarget": "计算D={∣x∣≤y,(x²+y²)³≤y⁴}上的二重积分∬D (x+y)/√(x²+y²) dxdy。",
+    "syllabusDomains": [
+      "G4"
+    ],
+    "requiredAbilities": [
+      "由两组非线性不等式确定区域",
+      "处理对称性及坐标表达后计算积分"
+    ],
+    "dependencyChain": [],
+    "conditionTraps": [
+      "条件∣x∣≤y使y≥0",
+      "两不等式取交集",
+      "原点处被积式未定义但不影响积分"
+    ],
+    "reviewNotes": "",
+    "stemReadInFull": true,
+    "originalPdfReopened": false
+  },
+  {
+    "key": "2019:19",
+    "completeTarget": "对正整数n，求y=e^(−x)sinx在[0,nπ]内与x轴所围总面积Sn，并求n→∞时Sn的极限。",
+    "syllabusDomains": [
+      "G3",
+      "G1"
+    ],
+    "requiredAbilities": [
+      "按正负波段计算几何面积",
+      "形成有限项总面积",
+      "求无限波段面积极限"
+    ],
+    "dependencyChain": [
+      "逐段几何面积给出Sn→求n→∞极限"
+    ],
+    "conditionTraps": [
+      "n为正整数",
+      "求几何面积须取正负波段绝对贡献",
+      "区间含n个半周期"
+    ],
+    "reviewNotes": "",
+    "stemReadInFull": true,
+    "originalPdfReopened": false
+  },
+  {
+    "key": "2019:20",
+    "completeTarget": "对2uxx−2uyy+3ux+3uy=0，求a、b使代换u=v e^(ax+by)后关于v的等式不含一阶偏导数。",
+    "syllabusDomains": [
+      "G4"
+    ],
+    "requiredAbilities": [
+      "求乘积代换的一二阶偏导",
+      "收集v的一阶偏导系数并令其消失"
+    ],
+    "dependencyChain": [],
+    "conditionTraps": [
+      "代换指数为ax+by",
+      "只要求消去一阶偏导项",
+      "原式二阶项系数异号"
+    ],
+    "reviewNotes": "",
+    "stemReadInFull": true,
+    "originalPdfReopened": false
+  },
+  {
+    "key": "2019:21",
+    "completeTarget": "在f于[0,1]二阶可导且f(0)=0、f(1)=1、∫0到1 f=1时，(Ⅰ)证明某ξ∈(0,1)使f'(ξ)=0；(Ⅱ)证明某η∈(0,1)使f''(η)<−2。",
+    "syllabusDomains": [
+      "G2",
+      "G3"
+    ],
+    "requiredAbilities": [
+      "把端点和积分约束转成函数图形限制",
+      "证明一阶导数内点零值",
+      "证明严格二阶导数不等式的存在性"
+    ],
+    "dependencyChain": [
+      "积分及端点约束给出辅助函数的信息→导数存在性与二阶导数严格界证明"
+    ],
+    "conditionTraps": [
+      "三个约束同时成立",
+      "二阶导无需预设连续",
+      "第二问是严格小于−2"
+    ],
+    "reviewNotes": "",
+    "stemReadInFull": true,
+    "originalPdfReopened": false
+  },
+  {
+    "key": "2019:22",
+    "completeTarget": "由两组给定三维向量组Ⅰ、Ⅱ等价，求参数a全部取值，并将β3用α1、α2、α3线性表示。",
+    "syllabusDomains": [
+      "L3",
+      "L2",
+      "L4"
+    ],
+    "requiredAbilities": [
+      "按参数判断两组张成空间相等",
+      "求全部可行参数",
+      "在可行参数下解线性表示系数"
+    ],
+    "dependencyChain": [
+      "向量组等价约束确定a及秩分支→逐分支求β3的线性表示"
+    ],
+    "conditionTraps": [
+      "等价指张成空间相同",
+      "两组均含参数",
+      "需处理秩下降参数"
+    ],
+    "reviewNotes": "",
+    "stemReadInFull": true,
+    "originalPdfReopened": false
+  },
+  {
+    "key": "2019:23",
+    "completeTarget": "已知给定含参A与B相似，(Ⅰ)求x、y；(Ⅱ)求满足P^−1AP=B的一个可逆矩阵P。",
+    "syllabusDomains": [
+      "L5",
+      "L4",
+      "L2"
+    ],
+    "requiredAbilities": [
+      "用相似不变量确定参数",
+      "求解AP=PB并选可逆解",
+      "验证相似变换"
+    ],
+    "dependencyChain": [
+      "相似不变量确定x、y→在确定矩阵间构造相似矩阵P"
+    ],
+    "conditionTraps": [
+      "A与B含不同参数",
+      "B不是对角矩阵",
+      "P要求可逆"
+    ],
+    "reviewNotes": "",
+    "stemReadInFull": true,
+    "originalPdfReopened": false
+  },
+  {
+    "key": "2020:1",
+    "completeTarget": "当x→0+时，比较四个题给变上限积分无穷小量，选出最高阶者。",
+    "syllabusDomains": [
+      "G1",
+      "G3"
+    ],
+    "requiredAbilities": [
+      "同时确定被积函数及变上限的主导尺度",
+      "比较四个积分的阶次"
+    ],
+    "dependencyChain": [
+      "各积分上限及被积函数的小量信息→积分无穷小阶次比较"
+    ],
+    "conditionTraps": [
+      "x→0+",
+      "四项上限并不相同",
+      "选的是最高阶"
+    ],
+    "reviewNotes": "",
+    "stemReadInFull": true,
+    "originalPdfReopened": false
+  },
+  {
+    "key": "2020:2",
+    "completeTarget": "求题给分式函数e^[1/(x−1)]ln∣1+x∣/[(e^x−1)(x−2)]的第二类间断点个数。",
+    "syllabusDomains": [
+      "G1"
+    ],
+    "requiredAbilities": [
+      "找出全部可能间断点",
+      "检查双侧极限并分类计数"
+    ],
+    "dependencyChain": [],
+    "conditionTraps": [
+      "候选点为−1、0、1、2",
+      "对数含绝对值",
+      "只计第二类间断点"
+    ],
+    "reviewNotes": "",
+    "stemReadInFull": true,
+    "originalPdfReopened": false
+  },
+  {
+    "key": "2020:3",
+    "completeTarget": "计算∫0到1 arcsin√x/√[x(1−x)] dx并选择正确值。",
+    "syllabusDomains": [
+      "G3"
+    ],
+    "requiredAbilities": [
+      "处理带反三角及端点根式的定积分",
+      "计算完整积分值"
+    ],
+    "dependencyChain": [],
+    "conditionTraps": [
+      "区间为[0,1]",
+      "两个端点分母均趋于0",
+      "反正弦内为√x"
+    ],
+    "reviewNotes": "",
+    "stemReadInFull": true,
+    "originalPdfReopened": false
+  },
+  {
+    "key": "2020:4",
+    "completeTarget": "对f(x)=x²ln(1−x)，求整数n≥3时f^(n)(0)并选出正确通式。",
+    "syllabusDomains": [
+      "G2"
+    ],
+    "requiredAbilities": [
+      "确定一般阶导数与相应系数关系",
+      "给出依n而变的精确表达式"
+    ],
+    "dependencyChain": [],
+    "conditionTraps": [
+      "n≥3",
+      "对数为ln(1−x)",
+      "外乘x²"
+    ],
+    "reviewNotes": "",
+    "stemReadInFull": true,
+    "originalPdfReopened": false
+  },
+  {
+    "key": "2020:5",
+    "completeTarget": "对题给二元分段函数，分别判断原点x偏导=1、指定混合二阶偏导=1、二元极限=0、先x后y的累次极限=0四个命题，选择正确命题个数。",
+    "syllabusDomains": [
+      "G4"
+    ],
+    "requiredAbilities": [
+      "按定义计算轴上偏导及混合偏导",
+      "判定二元极限",
+      "区分二元极限与指定次序累次极限"
+    ],
+    "dependencyChain": [],
+    "conditionTraps": [
+      "轴外为xy、y=0时为x、x=0时为y",
+      "原点各段值相同",
+      "累次极限次序已给定"
+    ],
+    "reviewNotes": "",
+    "stemReadInFull": true,
+    "originalPdfReopened": false
+  },
+  {
+    "key": "2020:6",
+    "completeTarget": "已知f在[−2,2]可导且f'>f>0，从题给四个函数值比与指数的比较中选择必然成立项。",
+    "syllabusDomains": [
+      "G2"
+    ],
+    "requiredAbilities": [
+      "将微分不等式转成函数增长限制",
+      "比较不同点函数值之比"
+    ],
+    "dependencyChain": [],
+    "conditionTraps": [
+      "f与f'均严格为正",
+      "f'>f",
+      "定义区间为[−2,2]"
+    ],
+    "reviewNotes": "",
+    "stemReadInFull": true,
+    "originalPdfReopened": false
+  },
+  {
+    "key": "2020:7",
+    "completeTarget": "四阶不可逆A的代数余子式A12≠0，αi是A各列，求A*x=0的通解所对应的列向量组合选项。",
+    "syllabusDomains": [
+      "L2",
+      "L3",
+      "L4"
+    ],
+    "requiredAbilities": [
+      "由非零代数余子式确定秩及独立列",
+      "确定伴随矩阵核与原矩阵列空间的关系",
+      "写齐次通解"
+    ],
+    "dependencyChain": [
+      "不可逆与A12≠0给出r(A)=3及独立列→伴随矩阵齐次方程通解"
+    ],
+    "conditionTraps": [
+      "A为4阶且不可逆",
+      "非零的是代数余子式A12",
+      "选项均用A的列向量表达"
+    ],
+    "reviewNotes": "",
+    "stemReadInFull": true,
+    "originalPdfReopened": false
+  },
+  {
+    "key": "2020:8",
+    "completeTarget": "由α1、α2为特征值1的线性无关特征向量、α3为特征值−1的特征向量，选择使P^−1AP=diag(1,−1,1)的可逆矩阵P。",
+    "syllabusDomains": [
+      "L5",
+      "L3"
+    ],
+    "requiredAbilities": [
+      "识别同特征空间中的合法组合",
+      "按目标对角元顺序匹配矩阵列",
+      "检验列独立性"
+    ],
+    "dependencyChain": [],
+    "conditionTraps": [
+      "α1与α2线性无关",
+      "α3属于不同特征值",
+      "目标列顺序为1、−1、1"
+    ],
+    "reviewNotes": "",
+    "stemReadInFull": true,
+    "originalPdfReopened": false
+  },
+  {
+    "key": "2020:9",
+    "completeTarget": "对参数曲线x=√(t²+1)、y=ln(t+√(t²+1))，求t=1处d²y/dx²。",
+    "syllabusDomains": [
+      "G2"
+    ],
+    "requiredAbilities": [
+      "计算对x的参数曲线二阶导",
+      "在局部有效参数点求值"
+    ],
+    "dependencyChain": [],
+    "conditionTraps": [
+      "指定参数t=1",
+      "dx/dt在t=1非零",
+      "二阶导的自变量为x"
+    ],
+    "reviewNotes": "",
+    "stemReadInFull": true,
+    "originalPdfReopened": false
+  },
+  {
+    "key": "2020:10",
+    "completeTarget": "计算累次积分∫0到1 dy∫√y到1 √(x³+1) dx。",
+    "syllabusDomains": [
+      "G4"
+    ],
+    "requiredAbilities": [
+      "正确翻译累次积分区域",
+      "把积分化为可计算次序并求值"
+    ],
+    "dependencyChain": [],
+    "conditionTraps": [
+      "区域为0≤y≤x²、0≤x≤1",
+      "根式内为x³+1"
+    ],
+    "reviewNotes": "",
+    "stemReadInFull": true,
+    "originalPdfReopened": false
+  },
+  {
+    "key": "2020:11",
+    "completeTarget": "对z=arctan[xy+sin(x+y)]，求(0,π)处的全微分dz。",
+    "syllabusDomains": [
+      "G4"
+    ],
+    "requiredAbilities": [
+      "求二元复合函数一阶偏导",
+      "在给定点组成全微分"
+    ],
+    "dependencyChain": [],
+    "conditionTraps": [
+      "外层为arctan",
+      "求值点为(0,π)",
+      "输出应含dx、dy"
+    ],
+    "reviewNotes": "",
+    "stemReadInFull": true,
+    "originalPdfReopened": false
+  },
+  {
+    "key": "2020:12",
+    "completeTarget": "斜边长2a的等腰直角三角形平板竖直浸在水中且斜边齐水面，求平板一侧所受水压力，用ρ、g、a表示。",
+    "syllabusDomains": [
+      "G3"
+    ],
+    "requiredAbilities": [
+      "建立深度处横条宽度与压强",
+      "积分得到整个平板一侧的压力"
+    ],
+    "dependencyChain": [],
+    "conditionTraps": [
+      "斜边长为2a",
+      "斜边与水面相齐",
+      "所求为一侧压力"
+    ],
+    "reviewNotes": "",
+    "stemReadInFull": true,
+    "originalPdfReopened": false
+  },
+  {
+    "key": "2020:13",
+    "completeTarget": "对y''+2y'+y=0且y(0)=0、y'(0)=1的解，计算∫0到+∞ y(x)dx。",
+    "syllabusDomains": [
+      "G5",
+      "G3"
+    ],
+    "requiredAbilities": [
+      "确定二阶线性方程的初值解",
+      "计算该解的反常积分"
+    ],
+    "dependencyChain": [
+      "常系数齐次方程初值解→无穷区间积分"
+    ],
+    "conditionTraps": [
+      "两个初值均在0",
+      "方程特征根重复",
+      "积分上限为+∞"
+    ],
+    "reviewNotes": "",
+    "stemReadInFull": true,
+    "originalPdfReopened": false
+  },
+  {
+    "key": "2020:14",
+    "completeTarget": "计算题给含参四阶行列式，给出关于a的表达式。",
+    "syllabusDomains": [
+      "L1"
+    ],
+    "requiredAbilities": [
+      "利用行列式性质或展开计算含参行列式"
+    ],
+    "dependencyChain": [],
+    "conditionTraps": [
+      "阶数为4",
+      "a出现在全部对角元",
+      "非对角元的正负号按题给排列"
+    ],
+    "reviewNotes": "",
+    "stemReadInFull": true,
+    "originalPdfReopened": false
+  },
+  {
+    "key": "2020:15",
+    "completeTarget": "求x>0时曲线y=x^(1+x)/(1+x)^x的斜渐近线方程。",
+    "syllabusDomains": [
+      "G2",
+      "G1"
+    ],
+    "requiredAbilities": [
+      "确定无穷远处的线性增长斜率",
+      "在主项相消后求常数截距"
+    ],
+    "dependencyChain": [],
+    "conditionTraps": [
+      "定义域x>0",
+      "分子为x^(1+x)",
+      "分母为(1+x)^x"
+    ],
+    "reviewNotes": "",
+    "stemReadInFull": true,
+    "originalPdfReopened": false
+  },
+  {
+    "key": "2020:16",
+    "completeTarget": "对连续f且lim(x→0)f(x)/x=1，g(x)=∫0到1 f(xt)dt，求包含x=0的完整g'(x)，并证明g'在0连续。",
+    "syllabusDomains": [
+      "G3",
+      "G2",
+      "G1"
+    ],
+    "requiredAbilities": [
+      "在不假定f可导下处理含参积分",
+      "分别求非零点导数和0处导数",
+      "证明导函数极限等于0处导数"
+    ],
+    "dependencyChain": [
+      "含参积分改写为变上限积分→非零点导数",
+      "原极限条件→原点导数与导函数连续性"
+    ],
+    "conditionTraps": [
+      "f只假定连续",
+      "极限f(x)/x=1",
+      "要求证明g'而非g在0连续"
+    ],
+    "reviewNotes": "",
+    "stemReadInFull": true,
+    "originalPdfReopened": false
+  },
+  {
+    "key": "2020:17",
+    "completeTarget": "求二元函数f(x,y)=x³+8y³−xy的极值。",
+    "syllabusDomains": [
+      "G4"
+    ],
+    "requiredAbilities": [
+      "求全部驻点",
+      "逐一判别是否产生极值并给出极值"
+    ],
+    "dependencyChain": [],
+    "conditionTraps": [
+      "定义域未另限制",
+      "驻点不自动是极值点"
+    ],
+    "reviewNotes": "",
+    "stemReadInFull": true,
+    "originalPdfReopened": false
+  },
+  {
+    "key": "2020:18",
+    "completeTarget": "由(0,+∞)上2f(x)+x²f(1/x)=(x²+2x)/√(1+x²)，求f(x)；再求y=f(x)、y=1/2、y=√3/2及y轴所围区域绕x轴旋转的体积。",
+    "syllabusDomains": [
+      "G1",
+      "G3"
+    ],
+    "requiredAbilities": [
+      "从函数关系确定f",
+      "确定给定水平线之间的封闭区域",
+      "建立旋转体体积积分并计算"
+    ],
+    "dependencyChain": [
+      "函数方程求得f(x)→确定区域曲线边界→旋转体体积积分"
+    ],
+    "conditionTraps": [
+      "定义域为正半轴",
+      "区域有两条水平边界及y轴",
+      "绕x轴旋转"
+    ],
+    "reviewNotes": "",
+    "stemReadInFull": true,
+    "originalPdfReopened": false
+  },
+  {
+    "key": "2020:19",
+    "completeTarget": "计算x=1、x=2、y=x及x轴围成的区域D上的二重积分∬D √(x²+y²)/x dxdy。",
+    "syllabusDomains": [
+      "G4"
+    ],
+    "requiredAbilities": [
+      "把边界写成完整积分范围",
+      "计算含齐次结构根式的二重积分"
+    ],
+    "dependencyChain": [],
+    "conditionTraps": [
+      "1≤x≤2",
+      "0≤y≤x",
+      "分母x在区域上为正"
+    ],
+    "reviewNotes": "",
+    "stemReadInFull": true,
+    "originalPdfReopened": false
+  },
+  {
+    "key": "2020:20",
+    "completeTarget": "对f(x)=∫1到x e^(t²)dt，(Ⅰ)证明某ξ∈(1,2)使f(ξ)=(2−ξ)e^(ξ²)；(Ⅱ)证明某η∈(1,2)使f(2)=ln2·ηe^(η²)。",
+    "syllabusDomains": [
+      "G3",
+      "G2"
+    ],
+    "requiredAbilities": [
+      "识别积分函数可导及端点信息",
+      "为两条目标等式构造可应用中值定理的关系",
+      "验证存在点处于开区间"
+    ],
+    "dependencyChain": [
+      "变上限积分导数和端点值→两个中值存在性命题"
+    ],
+    "conditionTraps": [
+      "两点ξ与η均须在(1,2)",
+      "f的积分下限为1",
+      "第二问含系数ln2"
+    ],
+    "reviewNotes": "",
+    "stemReadInFull": true,
+    "originalPdfReopened": false
+  },
+  {
+    "key": "2020:21",
+    "completeTarget": "由曲线过原点、正向单调及曲边面积与切线三角形面积恒为3:2，求满足几何条件的曲线方程；需明示非退化点x>0的条件解释。",
+    "syllabusDomains": [
+      "G2",
+      "G3",
+      "G5"
+    ],
+    "requiredAbilities": [
+      "把切线三角形与曲边面积转成函数关系",
+      "解出曲线并保留参数限制",
+      "将所得曲线代回且检查端点"
+    ],
+    "dependencyChain": [
+      "切线几何与积分面积比→微分关系→曲线方程及条件回检"
+    ],
+    "conditionTraps": [
+      "原文写曲线x≥0且f'(x)>0",
+      "面积比为3:2",
+      "曲线过O"
+    ],
+    "reviewNotes": "已核原卷PDF第5页(印刷4页)确写x≥0、f'>0；解析PDF第7页(印刷185页)给y=Cx³(C>0)。其在0处导数为0，原点面积比亦退化；需把正导数与非退化面积比理解为x>0，否则字面条件存在端点冲突。",
+    "stemReadInFull": true,
+    "originalPdfReopened": true,
+    "originalPageEvidence": [
+      {
+        "path": "D:\\ChatGPT\\数二手册\\数二历年真题\\2020年考研数学（二）真题.pdf",
+        "pdfPage": 5,
+        "imagePath": "D:\\ChatGPT\\数二手册\\content\\restructure-plan\\work\\exam-analysis-first\\old-evidence-2020-p5.png",
+        "finding": "印刷4页：x≥0和f′>0的原文"
+      },
+      {
+        "path": "D:\\ChatGPT\\数二手册\\数二历年真题\\数学二解析2020.pdf",
+        "pdfPage": 7,
+        "imagePath": "D:\\ChatGPT\\数二手册\\content\\restructure-plan\\work\\exam-analysis-first\\old-evidence-answer-2020-p7.png",
+        "finding": "印刷185页：解析给y=Cx³(C>0)"
+      }
+    ]
+  },
+  {
+    "key": "2020:22",
+    "completeTarget": "给定含参二次型f经可逆变换x=Py化为y1²+y2²+4y3²+2y1y2，(Ⅰ)求a；(Ⅱ)求一个符合要求的可逆P。",
+    "syllabusDomains": [
+      "L6",
+      "L2"
+    ],
+    "requiredAbilities": [
+      "利用合同不变量确定参数",
+      "构造可逆合同变换",
+      "验证变换后完整二次型"
+    ],
+    "dependencyChain": [
+      "合同的秩与惯性约束确定a→构造该参数下的合同矩阵P"
+    ],
+    "conditionTraps": [
+      "要求可逆线性变换而非正交变换",
+      "目标二次型仍有交叉项",
+      "两个二次型必须合同"
+    ],
+    "reviewNotes": "",
+    "stemReadInFull": true,
+    "originalPdfReopened": false
+  },
+  {
+    "key": "2020:23",
+    "completeTarget": "对二阶A与非零且不是A特征向量的α，P=(α,Aα)，(Ⅰ)证明P可逆；(Ⅱ)若A²α+Aα−6α=0，求P^−1AP并判断A是否相似于对角阵。",
+    "syllabusDomains": [
+      "L3",
+      "L2",
+      "L5"
+    ],
+    "requiredAbilities": [
+      "从非特征向量条件证明两列独立",
+      "由基向量的像求相似表示",
+      "判断矩阵可对角化性"
+    ],
+    "dependencyChain": [
+      "α与Aα独立给出可逆基→由二次关系求基下矩阵→判断可对角化"
+    ],
+    "conditionTraps": [
+      "A为2阶",
+      "α非零且不是特征向量",
+      "二次关系只先给在α上"
+    ],
+    "reviewNotes": "",
+    "stemReadInFull": true,
+    "originalPdfReopened": false
+  }
+]

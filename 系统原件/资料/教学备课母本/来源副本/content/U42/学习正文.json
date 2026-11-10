@@ -1,0 +1,294 @@
+{
+  "schemaVersion": "main-learning-body-v1",
+  "unitId": "U42",
+  "workedParentIds": [
+    "M2-2024-Q13"
+  ],
+  "sections": [
+    {
+      "id": "U42_START",
+      "title": "和式代换：初值决定隐式解的分支",
+      "level": 2,
+      "blocks": [
+        {
+          "kind": "paragraph",
+          "text": "先会复合求导和反正切求导；分离变量的动作在本题就地说明。初值题不仅要得到一个等式，还要确认该等式哪一支经过初值，在哪个区间内满足原方程。"
+        }
+      ]
+    },
+    {
+      "id": "SUM_SUBSTITUTION",
+      "title": "让反复出现的x+y成为新函数",
+      "level": 2,
+      "blocks": [
+        {
+          "kind": "question",
+          "parentId": "M2-2024-Q13",
+          "rangeIds": [
+            "M2-2024-Q13-WHOLE"
+          ],
+          "stem": "微分方程 $y'=\\dfrac1{(x+y)^2}$ 满足 $y(1)=0$ 的解为________。",
+          "options": [],
+          "score": 5,
+          "sources": [
+            {
+              "sourceId": "src8",
+              "relativePath": "资料/真题原卷/2024年考研数学（二）真题.pdf",
+              "absolutePath": "D:\\ChatGPT\\数二手册\\数二手册word版\\资料\\真题原卷\\2024年考研数学（二）真题.pdf",
+              "physicalPage": 3,
+              "printedPage": "2",
+              "sha256": "b359bba35eab0ba30433a0da2b3dbb85aa2b05ccaed9ade4a3b08b1933df2279",
+              "historicalSHA256": "b359bba35eab0ba30433a0da2b3dbb85aa2b05ccaed9ade4a3b08b1933df2279",
+              "hashMatchesHistorical": true,
+              "imagePath": "work/agents/2023/fullbook-audit/2024-paper-p3.png",
+              "imageAbsolutePath": "D:\\ChatGPT\\数二手册\\数二手册word版\\work\\agents\\2023\\fullbook-audit\\2024-paper-p3.png",
+              "imageSHA256": "64fa83e45e64be0c2c239b325b2c2b517c57716c945b393f40e3b8db6bff2c63",
+              "historicalActuallyViewed": true,
+              "actuallyViewedThisCompilation": false,
+              "viewingEvidenceFile": "work/agents/2023/fullbook-audit/batch14-review.json",
+              "viewingEvidenceFileSHA256": "405bcf1ab9acce6b85a7e333719476e55ad38062c9dd7d288e56d677ac77a5a5"
+            },
+            {
+              "sourceId": "src21",
+              "relativePath": "资料/答案解析/数学二解析2024.pdf",
+              "absolutePath": "D:\\ChatGPT\\数二手册\\数二手册word版\\资料\\答案解析\\数学二解析2024.pdf",
+              "physicalPage": 4,
+              "printedPage": "4",
+              "sha256": "97d7afcdb0a05562d5cba7612fa21e84b6c48fa1dab942c9dc06d5a81f7bd067",
+              "historicalSHA256": "97d7afcdb0a05562d5cba7612fa21e84b6c48fa1dab942c9dc06d5a81f7bd067",
+              "hashMatchesHistorical": true,
+              "imagePath": "work/agents/2023/fullbook-audit/2024-answer-p4.png",
+              "imageAbsolutePath": "D:\\ChatGPT\\数二手册\\数二手册word版\\work\\agents\\2023\\fullbook-audit\\2024-answer-p4.png",
+              "imageSHA256": "695301ee202710858f0b37708659aa11b9b706c2427486c63f331614dbe7ce73",
+              "historicalActuallyViewed": true,
+              "actuallyViewedThisCompilation": false,
+              "viewingEvidenceFile": "work/agents/2023/fullbook-audit/batch14-review.json",
+              "viewingEvidenceFileSHA256": "405bcf1ab9acce6b85a7e333719476e55ad38062c9dd7d288e56d677ac77a5a5"
+            },
+            {
+              "sourceId": "src21",
+              "relativePath": "资料/答案解析/数学二解析2024.pdf",
+              "absolutePath": "D:\\ChatGPT\\数二手册\\数二手册word版\\资料\\答案解析\\数学二解析2024.pdf",
+              "physicalPage": 5,
+              "printedPage": "5",
+              "sha256": "97d7afcdb0a05562d5cba7612fa21e84b6c48fa1dab942c9dc06d5a81f7bd067",
+              "historicalSHA256": "97d7afcdb0a05562d5cba7612fa21e84b6c48fa1dab942c9dc06d5a81f7bd067",
+              "hashMatchesHistorical": true,
+              "imagePath": "work/agents/2023/fullbook-audit/2024-answer-p5.png",
+              "imageAbsolutePath": "D:\\ChatGPT\\数二手册\\数二手册word版\\work\\agents\\2023\\fullbook-audit\\2024-answer-p5.png",
+              "imageSHA256": "c5c351669c74a5314e640e9b303bb5a9b1f8759809ca092207301df65787e44a",
+              "historicalActuallyViewed": true,
+              "actuallyViewedThisCompilation": false,
+              "viewingEvidenceFile": "work/agents/2023/fullbook-audit/batch14-review.json",
+              "viewingEvidenceFileSHA256": "405bcf1ab9acce6b85a7e333719476e55ad38062c9dd7d288e56d677ac77a5a5"
+            }
+          ],
+          "originalParts": []
+        },
+        {
+          "kind": "note",
+          "text": "考点：结构代换、初值、隐式解与定义域。难点：新函数求导时不能漏掉x的导数1。",
+          "styleRole": "旁注"
+        },
+        {
+          "kind": "equation",
+          "latex": "u=x+y,\\quad u^{\\prime}=1+y^{\\prime}=1+\\frac1{u^2},\\quad u(1)=1.",
+          "editable": true
+        },
+        {
+          "kind": "paragraph",
+          "text": "原方程要求 $u\\ne0$。含初值的连通解支从正数1出发，连续性禁止不经过0就变负，所以先限定 $u>0$。这时 $u^{\\prime}>0$，分离变量："
+        },
+        {
+          "kind": "paragraph",
+          "text": "这里 $u^{\\prime}=1+1/u^2>0$，所以可在当前正支上把 $u$ 作为自变量，逆函数的导数为 $dx/du=1/u^{\\prime}=u^2/(1+u^2)$。两边对 $u$ 积分，左边恢复 $x$，右边得到 $u-\\arctan u$ 再加常数。原式不允许 $u=0$，且本题 $u^{\\prime}$ 始终非零，这次取倒数不会漏掉常数解。"
+        },
+        {
+          "kind": "equation",
+          "latex": "dx=\\frac{u^2}{1+u^2}du=\\left(1-\\frac1{1+u^2}\\right)du,\\qquad x=u-\\arctan u+C.",
+          "editable": true
+        },
+        {
+          "kind": "equation",
+          "latex": "x=1,u=1\\quad\\Longrightarrow\\quad C=\\frac\\pi4,\\qquad\\boxed{y=\\arctan(x+y)-\\frac\\pi4.}",
+          "editable": true
+        },
+        {
+          "kind": "paragraph",
+          "text": "它是隐式解，y同时出现在两边并不错误。再定有效区间：$H(u)=u-\\arctan u$ 在 $u>0$ 时有 $H^{\\prime}=u^2/(1+u^2)>0$，从 $0^+$ 到正无穷恰扫过 $(0,+\\infty)$。因此上式在正支上唯一确定y，最大初值区间为："
+        },
+        {
+          "kind": "equation",
+          "latex": "\\boxed{x>\\frac\\pi4,\\qquad x+y>0.}",
+          "editable": true
+        },
+        {
+          "kind": "paragraph",
+          "text": "左端 $x\\to\\pi/4^+$ 对应 $u\\to0^+$，原方程分母为0，不能纳入。另一条 $u<0$ 支不经过初值，不能混入答案。"
+        },
+        {
+          "kind": "note",
+          "text": "回验：隐式求导得 $y^{\\prime}=(1+y^{\\prime})/(1+u^2)$，即 $u^2y^{\\prime}=1$；再代 $x=1,y=0$ 成立。若算出u′=y′，返回 $u=x+y$；若将左端包含，返回原式分母非零。",
+          "styleRole": "旁注"
+        },
+        {
+          "kind": "note",
+          "text": "若不会写分离式，先从 $u^{\\prime}=1+1/u^2$ 取倒数得到 $dx/du$，再返回本题积分式。",
+          "styleRole": "旁注"
+        },
+        {
+          "kind": "note",
+          "text": "考场保留$u=x+y$及$u^{\\prime}=1+y^{\\prime}$、$u\\ne0$与初值正支、分离积分和初值常数、隐式解及最大区间；基础反正切积分和单调性的口头展开可压缩。",
+          "styleRole": "旁注"
+        }
+      ]
+    }
+  ],
+  "authorMetadata": {
+    "stage": "隔离审稿",
+    "sourceSnapshots": {
+      "M2-2024-Q13": {
+        "parentId": "M2-2024-Q13",
+        "year": 2024,
+        "kind": "fill",
+        "score": 5,
+        "authorOnlyReserved": false,
+        "fullOriginal": "题干原文 微分方程 $y'=\\dfrac1{(x+y)^2}$ 满足 $y(1)=0$ 的解为________。",
+        "options": [],
+        "originalTasks": [
+          {
+            "rangeId": "M2-2024-Q13-WHOLE",
+            "originalMarker": null,
+            "text": "题干原文 微分方程 $y'=\\dfrac1{(x+y)^2}$ 满足 $y(1)=0$ 的解为________。",
+            "sharedConditions": "题干原文 微分方程 $y'=\\dfrac1{(x+y)^2}$ 满足 $y(1)=0$ 的解为________。",
+            "sourceBlocked": false,
+            "teachingStepIds": [
+              "M2-2024-Q13-STEP-01",
+              "M2-2024-Q13-STEP-02",
+              "M2-2024-Q13-STEP-03",
+              "M2-2024-Q13-STEP-04",
+              "M2-2024-Q13-STEP-05",
+              "M2-2024-Q13-STEP-06"
+            ],
+            "priorPartOutputUsed": null
+          }
+        ],
+        "originalGraphics": {
+          "status": "主控已核本题无独立题图",
+          "items": []
+        },
+        "teachingSource": {
+          "file": "work/agents/2023/fullbook-audit/batch14-teaching.json",
+          "pointer": "/lessons/2",
+          "sha256": "4874fdf696a984c0542a4cd2ffc623bc95d9eae80e94b9b19a4ff13949bd49bf"
+        },
+        "mathSource": {
+          "file": "work/agents/2023/fullbook-audit/batch14-review.json",
+          "pointer": "/items/2",
+          "sha256": "405bcf1ab9acce6b85a7e333719476e55ad38062c9dd7d288e56d677ac77a5a5"
+        },
+        "allHistoricalCoveragePointers": [
+          {
+            "rangeId": "M2-2024-Q13-WHOLE",
+            "originalMarker": null,
+            "text": "题干原文 微分方程 $y'=\\dfrac1{(x+y)^2}$ 满足 $y(1)=0$ 的解为________。",
+            "sharedConditions": "题干原文 微分方程 $y'=\\dfrac1{(x+y)^2}$ 满足 $y(1)=0$ 的解为________。",
+            "mathEvidence": [
+              {
+                "file": "work/agents/2023/fullbook-audit/batch14-review.json",
+                "pointer": "/items/2/stableMainSolution",
+                "basis": "实际完整作者主体字段存在；不是引用路径或旧规范草稿。"
+              },
+              {
+                "file": "work/agents/2023/fullbook-audit/batch14-review.json",
+                "pointer": "/items/2/independentDerivation",
+                "basis": "实际完整作者主体字段存在；不是引用路径或旧规范草稿。"
+              },
+              {
+                "file": "work/agents/2023/fullbook-audit/batch14-teaching.json",
+                "pointer": "/lessons/2/teachingSteps",
+                "basis": "实际完整作者主体字段存在；不是引用路径或旧规范草稿。"
+              }
+            ],
+            "teachingEvidence": [
+              {
+                "file": "work/agents/2023/fullbook-audit/batch14-teaching.json",
+                "pointer": "/lessons/2/teachingSteps",
+                "basis": "实际逐步作者正文；完整性为作者覆盖申报，不等于教学质量验收。"
+              }
+            ]
+          }
+        ],
+        "sources": [
+          {
+            "sourceId": "src8",
+            "relativePath": "资料/真题原卷/2024年考研数学（二）真题.pdf",
+            "absolutePath": "D:\\ChatGPT\\数二手册\\数二手册word版\\资料\\真题原卷\\2024年考研数学（二）真题.pdf",
+            "physicalPage": 3,
+            "printedPage": "2",
+            "sha256": "b359bba35eab0ba30433a0da2b3dbb85aa2b05ccaed9ade4a3b08b1933df2279",
+            "historicalSHA256": "b359bba35eab0ba30433a0da2b3dbb85aa2b05ccaed9ade4a3b08b1933df2279",
+            "hashMatchesHistorical": true,
+            "imagePath": "work/agents/2023/fullbook-audit/2024-paper-p3.png",
+            "imageAbsolutePath": "D:\\ChatGPT\\数二手册\\数二手册word版\\work\\agents\\2023\\fullbook-audit\\2024-paper-p3.png",
+            "imageSHA256": "64fa83e45e64be0c2c239b325b2c2b517c57716c945b393f40e3b8db6bff2c63",
+            "historicalActuallyViewed": true,
+            "actuallyViewedThisCompilation": false,
+            "viewingEvidenceFile": "work/agents/2023/fullbook-audit/batch14-review.json",
+            "viewingEvidenceFileSHA256": "405bcf1ab9acce6b85a7e333719476e55ad38062c9dd7d288e56d677ac77a5a5"
+          },
+          {
+            "sourceId": "src21",
+            "relativePath": "资料/答案解析/数学二解析2024.pdf",
+            "absolutePath": "D:\\ChatGPT\\数二手册\\数二手册word版\\资料\\答案解析\\数学二解析2024.pdf",
+            "physicalPage": 4,
+            "printedPage": "4",
+            "sha256": "97d7afcdb0a05562d5cba7612fa21e84b6c48fa1dab942c9dc06d5a81f7bd067",
+            "historicalSHA256": "97d7afcdb0a05562d5cba7612fa21e84b6c48fa1dab942c9dc06d5a81f7bd067",
+            "hashMatchesHistorical": true,
+            "imagePath": "work/agents/2023/fullbook-audit/2024-answer-p4.png",
+            "imageAbsolutePath": "D:\\ChatGPT\\数二手册\\数二手册word版\\work\\agents\\2023\\fullbook-audit\\2024-answer-p4.png",
+            "imageSHA256": "695301ee202710858f0b37708659aa11b9b706c2427486c63f331614dbe7ce73",
+            "historicalActuallyViewed": true,
+            "actuallyViewedThisCompilation": false,
+            "viewingEvidenceFile": "work/agents/2023/fullbook-audit/batch14-review.json",
+            "viewingEvidenceFileSHA256": "405bcf1ab9acce6b85a7e333719476e55ad38062c9dd7d288e56d677ac77a5a5"
+          },
+          {
+            "sourceId": "src21",
+            "relativePath": "资料/答案解析/数学二解析2024.pdf",
+            "absolutePath": "D:\\ChatGPT\\数二手册\\数二手册word版\\资料\\答案解析\\数学二解析2024.pdf",
+            "physicalPage": 5,
+            "printedPage": "5",
+            "sha256": "97d7afcdb0a05562d5cba7612fa21e84b6c48fa1dab942c9dc06d5a81f7bd067",
+            "historicalSHA256": "97d7afcdb0a05562d5cba7612fa21e84b6c48fa1dab942c9dc06d5a81f7bd067",
+            "hashMatchesHistorical": true,
+            "imagePath": "work/agents/2023/fullbook-audit/2024-answer-p5.png",
+            "imageAbsolutePath": "D:\\ChatGPT\\数二手册\\数二手册word版\\work\\agents\\2023\\fullbook-audit\\2024-answer-p5.png",
+            "imageSHA256": "c5c351669c74a5314e640e9b303bb5a9b1f8759809ca092207301df65787e44a",
+            "historicalActuallyViewed": true,
+            "actuallyViewedThisCompilation": false,
+            "viewingEvidenceFile": "work/agents/2023/fullbook-audit/batch14-review.json",
+            "viewingEvidenceFileSHA256": "405bcf1ab9acce6b85a7e333719476e55ad38062c9dd7d288e56d677ac77a5a5"
+          }
+        ],
+        "priorExposure": "已阅历史原卷、解析及自己完整推导；本批复用已实看证据并重核字节哈希，不称再次看页或盲审。",
+        "sourceComparison": "原卷和解析隐式公式一致；解析省略最大初值分支，本稿补x>π/4、x+y>0，排除端点除零及另一支。",
+        "candidateSingleAlternatives": {
+          "candidateExplanation": "和式u=x+y替换成可分离方程；反正切积分与反代是内部动作。",
+          "completeMathematicalDiscussionRetainedAt": "M2-2024-Q13-FULL-MATH",
+          "formalDecision": null
+        },
+        "methodLibrarySnapshot": "candidate-v0.2-with-local-approvals",
+        "originalConditionsVersusInterpretation": "按fullOriginal保留原条件；区间有效性和定理前提在讲解中说明，来源歧义不补成原文。",
+        "finalClassification": null,
+        "finalTeachingApproval": null,
+        "sectionId": "M2-2024-Q13-AFTER"
+      }
+    },
+    "choiceDraft": "data/正文优选工单-降阶弧长旋转体-选法草稿.json",
+    "exportPolicy": "只导出sections",
+    "navigation": "后置",
+    "notationNormalization": "完整保留原题数学命令和cases行分隔；仅移除历史“题干原文 ”标签。禁止全局减反斜杠转义，原文快照与来源原字节保留。"
+  }
+}

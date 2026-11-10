@@ -1,0 +1,153 @@
+{
+  "stage": "完整题面与数学、候选选法完成，待全稿独审",
+  "decisions": [
+    {
+      "parentId": "M2-2016-Q08",
+      "originalRangeIds": [
+        "M2-2016-Q08-WHOLE"
+      ],
+      "completeTask": "求惯性指数限定的完整a范围并辨四项",
+      "selectedRoute": "结构拆阵读一维与二维特征方向，再查符号及端点",
+      "alternatives": [
+        "完整三次特征行列式可行但运算冗余；原式直接数正负无效"
+      ],
+      "selectionReasons": [
+        "重根按独立方向数两次，不漏零端点"
+      ],
+      "conditionsAndBranches": [
+        "实对称阵；a=−2/1时有零方向；不把不同根个数当惯性"
+      ],
+      "checkAction": "三个独立方向乘回、参数五区间与四选项"
+    },
+    {
+      "parentId": "M2-2017-Q23",
+      "originalRangeIds": [
+        "M2-2017-Q23-WHOLE"
+      ],
+      "completeTask": "求a及一组符合原标准形的正交Q",
+      "selectedRoute": "缺零平方使det0定a，解三个特征值及正交单位列",
+      "alternatives": [
+        "先一般a完整求谱增加参数三次式负担；一般配方只给可逆变换不满足正交"
+      ],
+      "selectionReasons": [
+        "先锁参数再求具体谱，向量整数小，回查易"
+      ],
+      "conditionsAndBranches": [
+        "原标准形第三系数0；Q各列需正交且单位，不仅可逆"
+      ],
+      "checkAction": "det0、Q转置Q、HQ=QΛ及标准6/−3/0"
+    },
+    {
+      "parentId": "M2-2018-Q22",
+      "originalRangeIds": [
+        "M2-2018-Q22-P01",
+        "M2-2018-Q22-P02"
+      ],
+      "completeTask": "全部f0实解与各参数规范形",
+      "selectedRoute": "平方非负解括号，再按线性形式独立性配规范坐标",
+      "alternatives": [
+        "全展开三次求谱多余；QCON也可先规范形再反读零集合，存在全题单法替代"
+      ],
+      "selectionReasons": [
+        "原平方形式保留，a2独立性边界明确，不引额外谱计算"
+      ],
+      "conditionsAndBranches": [
+        "a实数；a≠2与a2两支；a2须补第三独立坐标"
+      ],
+      "checkAction": "零集合代回、detC a−2、退化支新坐标det√3"
+    },
+    {
+      "parentId": "M2-2019-Q08",
+      "originalRangeIds": [
+        "M2-2019-Q08-WHOLE"
+      ],
+      "completeTask": "由矩阵多项式及det确定规范形并辨四项",
+      "selectedRoute": "作用非零特征向量得候选根，det定重数，按符号规范",
+      "alternatives": [
+        "直接求A未知元素不可行也无必要；矩阵因子零不能拆成某因子零"
+      ],
+      "selectionReasons": [
+        "候选标量方程稳定，重复次数由全部det条件锁定"
+      ],
+      "conditionsAndBranches": [
+        "A实对称保障完整实谱；v非零；m整数0至3"
+      ],
+      "checkAction": "乘积4与1正2负，四项逐个计惯性"
+    },
+    {
+      "parentId": "M2-2020-Q22",
+      "originalRangeIds": [
+        "M2-2020-Q22-P01",
+        "M2-2020-Q22-P02"
+      ],
+      "completeTask": "求a并给f(Py)=g的可逆P",
+      "selectedRoute": "目标rank2先缩参数，再公共两平方反解简单P",
+      "alternatives": [
+        "分别正交化两阵再拼换基需要额外归一化；全参数配方亦有单QCON替代见证"
+      ],
+      "selectionReasons": [
+        "利用既有结构方向与简单配方，P仅一个根式且易代回"
+      ],
+      "conditionsAndBranches": [
+        "a1 rank1排除；a−.5构造证明充分；不要求P正交或两矩阵同谱"
+      ],
+      "checkAction": "detP4/√3与平方输入代回g，保留全部两问"
+    },
+    {
+      "parentId": "M2-2023-Q09",
+      "originalRangeIds": [
+        "M2-2023-Q09-WHOLE"
+      ],
+      "completeTask": "求规范形并核全选项",
+      "selectedRoute": "识别三个括号关系，和差配方并补独立坐标",
+      "alternatives": [
+        "展开完整矩阵求谱也可但多一次三次方程；直接数原平方正负错误"
+      ],
+      "selectionReasons": [
+        "二元和差立即得一正一负，新三坐标可逆独立核"
+      ],
+      "conditionsAndBranches": [
+        "原三线性形式相关，需补x1；零方向不删除"
+      ],
+      "checkAction": "新坐标det−√7、零方向代回、选项秩/符号"
+    },
+    {
+      "parentId": "M2-2024-Q22",
+      "originalRangeIds": [
+        "M2-2024-Q22-P01",
+        "M2-2024-Q22-P02"
+      ],
+      "completeTask": "求a,b并正交变换到标准形",
+      "selectedRoute": "全部kerA代Bt得参及严格包含，后算BA秩1基并单位化",
+      "alternatives": [
+        "仅零解不能给参；先一般a,b对BA求谱无谓且可能非对称；行空间包含亦可但抽象"
+      ],
+      "selectionReasons": [
+        "一个自由参数代入锁两参；秩1方向可直接看不用三次行列式"
+      ],
+      "conditionsAndBranches": [
+        "包含对所有t；不同解需另验；BA在确定参数后实对称；重复零根列需互相正交"
+      ],
+      "checkAction": "严格包含向量(1,−1,0)，Q转置Q与HQ=Qdiag6/0/0"
+    },
+    {
+      "parentId": "M2-2025-Q22",
+      "originalRangeIds": [
+        "M2-2025-Q22-P01",
+        "M2-2025-Q22-P02"
+      ],
+      "completeTask": "给全部合同参数和正交时k,Q",
+      "selectedRoute": "det与秩锁a，配方规范形判k全部范围及充分；正交迹定k后按目标特征基",
+      "alternatives": [
+        "全题QORTH谱路线也可覆盖合同惯性与缩放，故整题不按本主线法数判必组合；一般参数谱计算冗余"
+      ],
+      "selectionReasons": [
+        "先低成本锁a再区分合同/正交，不混淆保号与保谱"
+      ],
+      "conditionsAndBranches": [
+        "k0由rank排，k负惯性不符，k正全部充分；Q列与3/6/0固定序"
+      ],
+      "checkAction": "配方独立性及规范形充分，Q转置Q与AQ=QB"
+    }
+  ]
+}

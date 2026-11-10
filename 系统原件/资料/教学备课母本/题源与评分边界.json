@@ -1,0 +1,64 @@
+{
+  "date": "2026-11-08",
+  "authority": "用户提供四张题图并要求以题目为准",
+  "sourceManifest": "资料/用户指定题面/20261108/来源.json",
+  "historicalBoundaryBeforeS1": {
+    "date": "2026-11-06",
+    "entries": [
+      {
+        "rangeId": "M2-2023-Q21-P02",
+        "boundary": "旧原问缺关系符及端点和/差冲突，仍隔离；公开对照CMP独立教学，不记旧范围完成。",
+        "standardScoringAllowed": false
+      },
+      {
+        "rangeId": "M2-2019-Q03-WHOLE",
+        "boundary": "原卷C分母1+x，C和D均发散；解析C分母1+x²，仅D发散。原单选无可靠唯一答案，原文与解析对照分别说明。",
+        "standardScoringAllowed": false
+      },
+      {
+        "rangeId": "M2-2020-Q21-WHOLE",
+        "boundary": "原点严格正导数条件与通常几何解释冲突；非退化x>0解释单列，不静默改题评分。",
+        "standardScoringAllowed": false
+      },
+      {
+        "rangeId": "M2-2023-Q06-WHOLE",
+        "boundary": "原问最大值不存在，解析最小值任务单列，不强行按改题给原单选分。",
+        "standardScoringAllowed": false
+      }
+    ],
+    "scope": "本轮复核发现的现有冲突；不是未来不会发现新冲突的保证。"
+  },
+  "entries": [
+    {
+      "rangeId": "M2-2023-Q21-P02",
+      "boundary": "用户指定题面已给出完整关系符与端点差；当前原问可正常讲练，旧损坏PDF只保留历史。",
+      "standardScoringAllowed": true,
+      "scoringMeaning": "可按当前用户题面核对数学正误；不宣称有官方逐步评分细则",
+      "sourceIssueResolvedForCurrentVersion": true
+    },
+    {
+      "rangeId": "M2-2019-Q03-WHOLE",
+      "boundary": "按用户指定题面可判唯一选项；没有官方逐步评分表时不编步骤分。",
+      "standardScoringAllowed": true,
+      "scoringMeaning": "可按当前用户题面核对数学正误；不宣称有官方逐步评分细则",
+      "sourceIssueResolvedForCurrentVersion": true
+    },
+    {
+      "rangeId": "M2-2020-Q21-WHOLE",
+      "boundary": "按用户题图的通常非退化几何解释在x>0建模、连续接到原点。原图文字不改；端点字面争议只留教师历史注，不列学生必须完成的争议裁决。",
+      "standardScoringAllowed": true,
+      "scoringMeaning": "可按当前用户题面核对数学正误；不宣称有官方逐步评分细则",
+      "sourceIssueResolvedForCurrentVersion": true
+    },
+    {
+      "rangeId": "M2-2023-Q06-WHOLE",
+      "boundary": "用户指定题面明确求最小值；旧最大值抄录仅为历史，不进入当前题面和评分。",
+      "standardScoringAllowed": true,
+      "scoringMeaning": "可按当前用户题面核对数学正误；不宣称有官方逐步评分细则",
+      "sourceIssueResolvedForCurrentVersion": true
+    }
+  ],
+  "currentMissingQuestionRanges": [],
+  "remainingOfficialStepScoringEvidence": "没有完整官方逐步评分表，不编官方步骤分；规范答案、数学批改和明确标为估分的判断照常提供。",
+  "officialSourceCertification": false
+}

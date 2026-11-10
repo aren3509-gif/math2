@@ -1,0 +1,104 @@
+{
+  "schemaVersion": 1,
+  "stage": "四题七原问完整数学教学审查，尚余一处正交选列教学桥接",
+  "actualModel": "gpt-6-astra",
+  "reasoningEffort": "high",
+  "createdAt": "2026-11-02T23:15:41.760328+08:00",
+  "inputSHA256": {
+    "work/quadratic-main/U67.json": "17b914ccf1548b6294d78233b4800beef92aa35a7c71919a0e9e6d0e99a697e7",
+    "work/quadratic-main/U68.json": "07056c48b931e1a682a02fbb0577f87b1b10804f1da2e1ec41745ba847e84c89",
+    "work/quadratic-main/U69.json": "6829e9f19d1ec500f74baaf60788e1e81da3379418eef539bcddae5486c77246",
+    "work/quadratic-main/U71.json": "0d561b7202dd3cd3357b976655228d934440f2d4d966ca98e4a9873cea377b54",
+    "work/quadratic-main/U72.json": "2ff392256adaa35ea9fe9bc915ec76324e863030d5390ad3df7e32df8e5b92f7",
+    "work/quadratic-main/U73.json": "15c67022a4344dff86933201eb38f9ef5d1804d437d265beabcf230970c0fdfe",
+    "work/quadratic-main/questions-only.json": "ce55dbc317a9995734d516cd7a2140b9bcdb7eb203c558dede012bafad6850b5",
+    "work/agents/remaining-math/quadratic-independent.json": "691211719ffc504aafe39af293b8ab7f4b0ead53c2f91223a7bb86f68c85042d",
+    "work/agents/remaining-math/quadratic-review.json": "4d454459857f714dee8c683cd14c2871c074e1f53fc6e7fdf82d47762b2a5b62",
+    "data/方法与组合总表.json": "ae2c2bb9b1ece7f750608af3bc72ebf795501cb6bfb5f1f401171a865f923171"
+  },
+  "scope": {
+    "U68": "2017Q23完整WHOLE及所有sections",
+    "U71": "2020Q22两个原问及所有sections",
+    "U72": "2024Q22两个原问及所有sections",
+    "U73": "2025Q22两个原问及所有sections",
+    "U67": "只核共同前置：二次型矩阵、合同、正交与惯性定义/定理、实际调用的J全1结构；原题教学归Sol",
+    "U69": "只定位平方配方与补第三坐标可逆性作为U71实际前置，不授其中题目新审通过"
+  },
+  "independence": "复用先题面独算冻结的quadratic-independent.json；其后已读库和初审。本轮不是再次盲审，未重派模型。",
+  "sourceAudit": {
+    "assignedFourRecords": "与初审assignedRecordSHA256逐条完全一致，未受2018Q22措辞修订影响。",
+    "questionBodies": "四稿学生题面与sourceSnapshot.verifiedStem、题面包逐一比对；只允许历史题干原文前缀、确证命令双转义的一层还原及数学定界符规范化，矩阵合法行分隔未删除；四题7范围相同。",
+    "originalTasks": "2017一完整WHOLE求a及正交Q；2020两问求a、可逆P；2024两问参数和正交标准形；2025两问a及k全范围、正交追加下k及Q，均未拆伪小问或漏任务。",
+    "sourcePages": "复用主控已有有效源页证据，本轮未重渲或冒称重新实看。"
+  },
+  "closedDuringReview": [
+    {
+      "id": "QB-FOUNDATION",
+      "location": "U67/NORMAL_INERTIA blocks[2],[4]",
+      "status": "closed",
+      "change": "零方向改成规范形零系数的坐标方向；半正定明确定义为对所有向量非负(q0)，另区分存在非零零方向与正定。",
+      "reason": "避免将不定型零锥混作核维数，避免将半正定错误限为退化。当前措辞及惯性条件正确。"
+    },
+    {
+      "id": "QB-STRUCTURE",
+      "location": "U71/U71_START及CONGRUENCE_TARGET blocks[3]",
+      "status": "closed",
+      "change": "START准确指向U67全1结构和U69配方；正文定义J作用，给和零平面的两个独立方向，并说明全部三个方向覆盖。",
+      "reason": "当前1+2a与双重1-a不再无来源；三方向独立也覆盖a0同根时，det/rank推导有效。"
+    }
+  ],
+  "unitReviews": [
+    {
+      "unitId": "U68",
+      "status": "pass",
+      "mathematics": "H交叉系数对半正确；det6-3a得a2；特征行列式首行三项与合并式均正确，根6/-3/0；方向、长度、Q^TQ和HQ均与冻结独推一致，a必要后Q证充分。",
+      "teaching": "从缺零平方到det，再求方向单位化稳定，已教U64消元可支撑表内行关系。即使题面未声明λ1λ2非零也不误加条件，后面全谱实际证明秩2。",
+      "W064": "保留a、谱、Q及正交/配列理由，只压缩展开口头说明，合格。"
+    },
+    {
+      "unitId": "U71",
+      "status": "pass after local bridge fixed",
+      "mathematics": "rankK2；完整结构谱给det=(1-a)^2(1+2a)，两个候选a1和-1/2中排rank1，后者由显式P证明充分。两个平方配方正确。新P=[[1,0,0],[0,-1,2/√3],[0,-1,-2/√3]]，det4/√3，f(Py)=g。",
+      "independentCheck": "将R=P diag(1,1,√3)作为整数阵，Fraction精确核R^THR=[[1,1,0],[1,1,0],[0,0,12]]，detR4；故P^THP=K。P与冻结独推不同但同样有效，而且更简。",
+      "teaching": "三条线性条件的选择说明给了每一平方的输入；反解所有x，方向x=Py无误。无需另求两个正交谱基。",
+      "classification": "保留整题QCON；现课堂采用结构谱判参不等于必需组合，纯全参数配方单法见证在quadratic-review.json完整保留。",
+      "W064": "候选参数排支、配方、P、代回均保留；省探索说明允许。"
+    },
+    {
+      "unitId": "U72",
+      "status": "math pass; teaching bridge required",
+      "mathematics": "全参数核t(-1,-a,1)，包含给唯一a1,b2；不同解以独立方程数及(1,-1,0)见证核准。代参数才得BA=uu^T，谱6/0/0及选定Q正确，Q^TQ和HQ均过，标准形6y1²保留正交尺度。",
+      "teaching": "ELIM输出a,b后QORTH才拿到确定对称H，必要串联清楚；仅需补重根平面中两条正交方向的选择入口，见唯一必改。",
+      "W064": "考场需留包含参数、严格见证、H/Q及回乘，均已说明；压缩挑向量说明须以完整学习稿先教该动作作前提。"
+    },
+    {
+      "unitId": "U73",
+      "status": "pass",
+      "mathematics": "det3(a-4)排a≠4，非零二阶子式锁rank2排k0；配方两独立正平方且补x3为可逆三坐标，给2正1零；惯性必要充分覆盖每个k>0。正交追加用迹得k3，再按3/6/0求Q与双验，未仅凭迹说可行。",
+      "teaching": "一般合同与正交合同分清，两个问真实依赖a4；λ3/6/0表内行关系正确，单位化次序对目标B。当前第Ⅰ问以已教惯性定理证全k>0充分，无需另强加显式所有P。",
+      "classification": "原问QCON/QORTH分别保留；整题已有完整QORTH谱→惯性→缩放充分性见证，不能机械判组合。",
+      "W064": "压缩配方探索和求方向口头说明，不省全部k范围、充分性、正交k、Q与回乘，合格。"
+    }
+  ],
+  "requiredFindings": [
+    {
+      "id": "QB-ORTH-PICK",
+      "severity": "required",
+      "file": "work/quadratic-main/U72.json",
+      "sectionId": "KERNEL_TO_QUAD",
+      "location": "blocks[8]与blocks[9]之间或blocks[8]末",
+      "issue": "首次在二维重零特征空间里选一对正交方向，目前仅说“取v,w”并验证。新动作的可执行来源未给；U67只提醒同根另选正交基，没有教授选法。W064还称探索挑v,w文字可压缩，学习稿须先交清该探索。",
+      "minimalRemedy": "补一短句：先取v3=0，由v1+v2=0选v=(1,-1,0)；再令w同时与u、v正交，得w1-w2=0、w1+w2+2w3=0，取w1=w2=1便得w3=-1。随后原v,w、长度与Q全部保留。",
+      "mathematicalImpact": "无数值、方法、题面或结果改动，只补同一QORTH路线的找方向步骤。",
+      "status": "open"
+    }
+  ],
+  "mathMarkup": "所审学生公式为正常LaTeX、矩阵行分隔和cases行分隔保留，equation保持editable。来源历史转义仅比较时识别，未全局改写。",
+  "visualNeed": "矩阵、方程关系表、内积/单位化及乘回已直接表达关键动作，无必要新增装饰图。",
+  "teachingApproved": false,
+  "nextAction": "仅补QB-ORTH-PICK后窄核该段与完整JSON差异，未变数学复用本审。",
+  "WPSLayoutApproved": false,
+  "navigationApproved": false,
+  "publicationApproved": false,
+  "studentOutcomeClaim": false
+}

@@ -1,0 +1,1263 @@
+{
+  "schemaVersion": "main-learning-body-v1",
+  "unitId": "U24",
+  "workedParentIds": [
+    "M2-2017-Q13",
+    "M2-2020-Q10"
+  ],
+  "sections": [
+    {
+      "id": "U24_START",
+      "title": "二重积分换序：换切法，区域保持",
+      "level": 2,
+      "blocks": [
+        {
+          "kind": "question",
+          "parentId": "M2-2017-Q13",
+          "rangeIds": [
+            "M2-2017-Q13-WHOLE"
+          ],
+          "stem": "$\\displaystyle\\int_0^1dy\\int_y^1\\dfrac{\\tan x}{x}\\,dx=$ ______。",
+          "options": [],
+          "score": 4,
+          "sources": [
+            {
+              "sourceId": "src1",
+              "relativePath": "资料/真题原卷/2017年考研数学（二）真题.pdf",
+              "absolutePath": "D:\\ChatGPT\\数二手册\\数二手册word版\\资料\\真题原卷\\2017年考研数学（二）真题.pdf",
+              "physicalPage": 2,
+              "printedPage": "2",
+              "sha256": "a9628443881a31ebeafa9b2e6599adb1e2cfff72c8fe01adc9547ff53663f839",
+              "historicalSHA256": "a9628443881a31ebeafa9b2e6599adb1e2cfff72c8fe01adc9547ff53663f839",
+              "hashMatchesHistorical": true,
+              "imagePath": "work/agents/2023/fullbook-audit/2017-paper-p2.png",
+              "imageAbsolutePath": "D:\\ChatGPT\\数二手册\\数二手册word版\\work\\agents\\2023\\fullbook-audit\\2017-paper-p2.png",
+              "imageSHA256": "04f520cfef6cd2dde00e9752e23e5871f1235b3cbbcee5583abc7000062a18bd",
+              "historicalActuallyViewed": true,
+              "actuallyViewedThisCompilation": false,
+              "viewingEvidenceFile": "work/agents/2023/fullbook-audit/batch21-review.json",
+              "viewingEvidenceFileSHA256": "adeb77c262f10c042b4fb1fd132218dd1bd4db594adb239e4cefe831d9ad381a"
+            },
+            {
+              "sourceId": "src14",
+              "relativePath": "资料/答案解析/数学二解析2017.pdf",
+              "absolutePath": "D:\\ChatGPT\\数二手册\\数二手册word版\\资料\\答案解析\\数学二解析2017.pdf",
+              "physicalPage": 3,
+              "printedPage": "160",
+              "sha256": "1d3139cd551956372dec524156132f099a54f23eb05812d07feec9679000bb16",
+              "historicalSHA256": "1d3139cd551956372dec524156132f099a54f23eb05812d07feec9679000bb16",
+              "hashMatchesHistorical": true,
+              "imagePath": "work/agents/2023/fullbook-audit/2017-answer-p3.png",
+              "imageAbsolutePath": "D:\\ChatGPT\\数二手册\\数二手册word版\\work\\agents\\2023\\fullbook-audit\\2017-answer-p3.png",
+              "imageSHA256": "f3077b9dc4821c409e8b418568e8c11b688e56b7f12142d8e9454b9406476eda",
+              "historicalActuallyViewed": true,
+              "actuallyViewedThisCompilation": false,
+              "viewingEvidenceFile": "work/agents/2023/fullbook-audit/batch21-review.json",
+              "viewingEvidenceFileSHA256": "adeb77c262f10c042b4fb1fd132218dd1bd4db594adb239e4cefe831d9ad381a"
+            }
+          ],
+          "originalParts": []
+        },
+        {
+          "kind": "note",
+          "text": "考点：累次积分、区域描述、换序和可去端点。突破：先积不出现在被积函数里的变量，让区间长度简化表达式。",
+          "styleRole": "旁注"
+        }
+      ]
+    },
+    {
+      "id": "DFUB_BASIC",
+      "title": "先学一片，再沿另一方向累计",
+      "level": 2,
+      "blocks": [
+        {
+          "kind": "paragraph",
+          "text": "二重积分 $\\iint_D g(x,y)\\,dx\\,dy$ 是把区域D内每一小块面积乘相应函数值后累加。g非负时可理解为曲面下的体积；有正负时是带符号累加。"
+        },
+        {
+          "kind": "equation",
+          "latex": "D=\\{(x,y):a\\le x\\le b,\\ \\phi(x)\\le y\\le\\psi(x)\\}.",
+          "editable": true
+        },
+        {
+          "kind": "equation",
+          "latex": "\\iint_Dg(x,y)\\,dx\\,dy=\\int_a^b dx\\int_{\\phi(x)}^{\\psi(x)}g(x,y)\\,dy.",
+          "editable": true
+        },
+        {
+          "kind": "paragraph",
+          "text": "内层先固定x，对y积分，再让x扫遍整个范围。这里D有界且由分段连续曲线围成，若g在D连续，就可用累次积分计算并在描述同一区域后换序。"
+        },
+        {
+          "kind": "note",
+          "text": "换序要先重新找每条截线的两端。某个新方向的截线若分成多段，需分别列出再相加；不能只交换dx、dy。",
+          "styleRole": "旁注"
+        }
+      ]
+    },
+    {
+      "id": "DFUB_REGION",
+      "title": "把两个上下限同时写出来",
+      "level": 2,
+      "blocks": [
+        {
+          "kind": "equation",
+          "latex": "0\\le y\\le1,\\quad y\\le x\\le1\\quad\\Longleftrightarrow\\quad0\\le x\\le1,\\quad0\\le y\\le x.",
+          "editable": true
+        },
+        {
+          "kind": "figure",
+          "path": "work/ext-double-main-review/assets/换序的同域两种切片.png",
+          "source": "work/ext-double-main-review/assets/换序的同域两种切片.svg",
+          "sha256": "106791c9e89cb059a454e0fea0fb99142962bf57cca6d06098fbb7bbb88dbc90",
+          "role": "教学示意",
+          "purpose": "同一三角形与同一抛物线域分别用水平和竖直截线读界"
+        },
+        {
+          "kind": "paragraph",
+          "text": "看图上排。原来固定 $y$，沿水平线从 $x=y$ 积到 $x=1$；换序后固定 $x$，沿竖直线从 $y=0$ 积到 $y=x$。两种切法扫过同一个三角形。"
+        }
+      ]
+    },
+    {
+      "id": "DFUB_TRIANGLE",
+      "title": "区间长度消去分母",
+      "level": 2,
+      "blocks": [
+        {
+          "kind": "paragraph",
+          "text": "先核零端点：$\\tan x/x=(\\sin x/x)/\\cos x\\to1$。补上 $x=0$ 处的值后，在闭区间上连续，单点补值不改变积分。"
+        },
+        {
+          "kind": "equation",
+          "latex": "I=\\int_0^1dx\\int_0^x\\frac{\\tan x}{x}\\,dy=\\int_0^1\\tan x\\,dx.",
+          "editable": true
+        },
+        {
+          "kind": "paragraph",
+          "text": "对 $y$ 积分时，把只含 $x$ 的因子看作常数，乘上 $y$ 区间长度 $x$；这个等式先在 $x>0$ 成立，再连续补零端。"
+        },
+        {
+          "kind": "equation",
+          "latex": "I=[-\\ln(\\cos x)]_0^1=\\boxed{-\\ln(\\cos1)}.",
+          "editable": true
+        },
+        {
+          "kind": "paragraph",
+          "text": "$1<\\pi/2$，所以 $\\cos x>0$ 在整个区间成立。结果为正，与被积函数非负相符。"
+        },
+        {
+          "kind": "note",
+          "text": "考场保留原区域与换序后的范围、零端点可去的依据，再写换序积分和结果 $-\\ln(\\cos1)$。切片读图的重复解释可压缩，不能只交换积分次序符号而不改上下限。",
+          "styleRole": "旁注"
+        }
+      ]
+    },
+    {
+      "id": "DFUB_PARABOLA",
+      "title": "第二个原题：先保留非负分支",
+      "level": 2,
+      "blocks": [
+        {
+          "kind": "question",
+          "parentId": "M2-2020-Q10",
+          "rangeIds": [
+            "M2-2020-Q10-WHOLE"
+          ],
+          "stem": "$\\displaystyle\\int_0^1dy\\int_{\\sqrt y}^{1}\\sqrt{x^3+1}\\,dx=$ ______。",
+          "options": [],
+          "score": 4,
+          "sources": [
+            {
+              "sourceId": "src4",
+              "relativePath": "资料/真题原卷/2020年考研数学（二）真题.pdf",
+              "absolutePath": "D:\\ChatGPT\\数二手册\\数二手册word版\\资料\\真题原卷\\2020年考研数学（二）真题.pdf",
+              "physicalPage": 3,
+              "printedPage": "2",
+              "sha256": "16418550646092f294bc9e2987f405f26061270ffda0d731ff992c036ae96a69",
+              "historicalSHA256": "16418550646092f294bc9e2987f405f26061270ffda0d731ff992c036ae96a69",
+              "hashMatchesHistorical": true,
+              "imagePath": "work/agents/2023/fullbook-audit/2020-paper-p3.png",
+              "imageAbsolutePath": "D:\\ChatGPT\\数二手册\\数二手册word版\\work\\agents\\2023\\fullbook-audit\\2020-paper-p3.png",
+              "imageSHA256": "7a30a00f780d0320eff509f357888a0f790507dbf04d4f2b70fe87265b3cee0a",
+              "historicalActuallyViewed": true,
+              "actuallyViewedThisCompilation": false,
+              "viewingEvidenceFile": "work/agents/2023/fullbook-audit/batch21-review.json",
+              "viewingEvidenceFileSHA256": "adeb77c262f10c042b4fb1fd132218dd1bd4db594adb239e4cefe831d9ad381a"
+            },
+            {
+              "sourceId": "src17",
+              "relativePath": "资料/答案解析/数学二解析2020.pdf",
+              "absolutePath": "D:\\ChatGPT\\数二手册\\数二手册word版\\资料\\答案解析\\数学二解析2020.pdf",
+              "physicalPage": 4,
+              "printedPage": "182",
+              "sha256": "19bea13de6d530127921a3917f0dabdbd5e6f158d3ae6747426611de5b553f2c",
+              "historicalSHA256": "19bea13de6d530127921a3917f0dabdbd5e6f158d3ae6747426611de5b553f2c",
+              "hashMatchesHistorical": true,
+              "imagePath": "work/agents/2023/fullbook-audit/2020-answer-p4.png",
+              "imageAbsolutePath": "D:\\ChatGPT\\数二手册\\数二手册word版\\work\\agents\\2023\\fullbook-audit\\2020-answer-p4.png",
+              "imageSHA256": "97e8a15b5c0ae8fd2a3ec8d0e7eed857e2b119d0d263d02241fa9dadc868000c",
+              "historicalActuallyViewed": true,
+              "actuallyViewedThisCompilation": false,
+              "viewingEvidenceFile": "work/agents/2023/fullbook-audit/batch21-review.json",
+              "viewingEvidenceFileSHA256": "adeb77c262f10c042b4fb1fd132218dd1bd4db594adb239e4cefe831d9ad381a"
+            }
+          ],
+          "originalParts": []
+        },
+        {
+          "kind": "equation",
+          "latex": "0\\le y\\le1,\\quad\\sqrt y\\le x\\le1.",
+          "editable": true
+        },
+        {
+          "kind": "paragraph",
+          "text": "平方以前先记 $x\\ge0$。于是同一区域可改写为："
+        },
+        {
+          "kind": "equation",
+          "latex": "0\\le x\\le1,\\qquad0\\le y\\le x^2.",
+          "editable": true
+        },
+        {
+          "kind": "paragraph",
+          "text": "看位置图下排。固定 $y$ 时从右半支 $x=\\sqrt y$ 扫到1；固定 $x$ 时从横轴扫到抛物线 $y=x^2$。负 $x$ 不属于原域。"
+        },
+        {
+          "kind": "equation",
+          "latex": "I=\\int_0^1dx\\int_0^{x^2}\\sqrt{1+x^3}\\,dy=\\int_0^1x^2\\sqrt{1+x^3}\\,dx.",
+          "editable": true
+        },
+        {
+          "kind": "paragraph",
+          "text": "换序给出的长度 $x^2$ 正好是内层 $1+x^3$ 导数的三分之一，直接按复合幂原函数计算："
+        },
+        {
+          "kind": "equation",
+          "latex": "\\left[\\frac29(1+x^3)^{3/2}\\right]^\\prime=x^2\\sqrt{1+x^3}.",
+          "editable": true
+        },
+        {
+          "kind": "equation",
+          "latex": "I=\\left[\\frac29(1+x^3)^{3/2}\\right]_0^1=\\boxed{\\frac{2(2\\sqrt2-1)}9}.",
+          "editable": true
+        },
+        {
+          "kind": "paragraph",
+          "text": "也可令 $u=1+x^3$，将微分和端点一起换成 $du=3x^2dx$、1到2，得到同一结果。"
+        },
+        {
+          "kind": "note",
+          "text": "考场保留 $x\\ge0$ 与同域范围 $0\\le x\\le1,0\\le y\\le x^2$，写出换序后的单积分、复合幂原函数和结果。也可沿已学换元算同一余积分；不必重复两套核算，平方时的非负分支不能省。",
+          "styleRole": "旁注"
+        }
+      ]
+    },
+    {
+      "id": "DFUB_REMEDY",
+      "title": "换序题的三步检查",
+      "level": 2,
+      "blocks": [
+        {
+          "kind": "table",
+          "headers": [
+            "检查",
+            "具体动作"
+          ],
+          "rows": [
+            [
+              "区域相同",
+              "把原式所有上下限联立，再读新方向截线"
+            ],
+            [
+              "变量固定正确",
+              "内积分时，另一个变量视作参数"
+            ],
+            [
+              "边界与结果",
+              "补可去点；看正负、大小与区域是否相容"
+            ]
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "text": "闭卷回做时先画边界和一条截线，再写积分。已知题的回做用于保持，不计新的异题迁移。"
+        }
+      ]
+    }
+  ],
+  "authorMetadata": {
+    "stage": "隔离审稿",
+    "sourcePackage": "work/agents/2023/fullbook-audit/astra-remaining-compilation.json",
+    "sourcePackageSHA256": "e8e20830f920022cbbfc38cf60fd86ef23468019336c5f4ae852c0b389f7e378",
+    "sourceSnapshots": {
+      "M2-2017-Q13": {
+        "parentId": "M2-2017-Q13",
+        "year": 2017,
+        "kind": "fill",
+        "score": 4,
+        "authorOnlyReserved": false,
+        "fullOriginal": "$\\displaystyle\\int_0^1dy\\int_y^1\\dfrac{\\tan x}{x}\\,dx=$ ______。",
+        "options": [],
+        "originalTasks": [
+          {
+            "rangeId": "M2-2017-Q13-WHOLE",
+            "originalMarker": null,
+            "text": "$\\displaystyle\\int_0^1dy\\int_y^1\\dfrac{\\tan x}{x}\\,dx=$ ______。",
+            "sharedConditions": "$\\displaystyle\\int_0^1dy\\int_y^1\\dfrac{\\tan x}{x}\\,dx=$ ______。",
+            "sourceBlocked": false,
+            "teachingStepIds": [
+              "M2-2017-Q13-STEP-01",
+              "M2-2017-Q13-STEP-02",
+              "M2-2017-Q13-STEP-03",
+              "M2-2017-Q13-STEP-04"
+            ],
+            "priorPartOutputUsed": null
+          }
+        ],
+        "originalGraphics": {
+          "status": "主控已核无独立原题图",
+          "items": []
+        },
+        "teachingSource": {
+          "file": "work/agents/2023/fullbook-audit/batch21-teaching.json",
+          "pointer": "/lessons/0",
+          "sha256": "9b1dda123355956afd25d05ff1fd530791751a984b4c7361166beeed8012097a"
+        },
+        "mathSource": {
+          "file": "work/agents/2023/fullbook-audit/batch21-review.json",
+          "pointer": "/items/0",
+          "sha256": "adeb77c262f10c042b4fb1fd132218dd1bd4db594adb239e4cefe831d9ad381a"
+        },
+        "allHistoricalCoveragePointers": [
+          {
+            "rangeId": "M2-2017-Q13-WHOLE",
+            "originalMarker": null,
+            "text": "$\\displaystyle\\int_0^1dy\\int_y^1\\dfrac{\\tan x}{x}\\,dx=$ ______。",
+            "sharedConditions": "$\\displaystyle\\int_0^1dy\\int_y^1\\dfrac{\\tan x}{x}\\,dx=$ ______。",
+            "mathEvidence": [
+              {
+                "file": "work/agents/2023/fullbook-audit/batch21-review.json",
+                "pointer": "/items/0/stableMainSolution",
+                "basis": "实际完整作者主体字段存在；不是引用路径或旧规范草稿。"
+              },
+              {
+                "file": "work/agents/2023/fullbook-audit/batch21-review.json",
+                "pointer": "/items/0/independentDerivation",
+                "basis": "实际完整作者主体字段存在；不是引用路径或旧规范草稿。"
+              },
+              {
+                "file": "work/agents/2023/fullbook-audit/batch21-teaching.json",
+                "pointer": "/lessons/0/teachingSteps",
+                "basis": "实际完整作者主体字段存在；不是引用路径或旧规范草稿。"
+              }
+            ],
+            "teachingEvidence": [
+              {
+                "file": "work/agents/2023/fullbook-audit/batch21-teaching.json",
+                "pointer": "/lessons/0/teachingSteps",
+                "basis": "实际逐步作者正文；完整性为作者覆盖申报，不等于教学质量验收。"
+              }
+            ]
+          }
+        ],
+        "sources": [
+          {
+            "sourceId": "src1",
+            "relativePath": "资料/真题原卷/2017年考研数学（二）真题.pdf",
+            "absolutePath": "D:\\ChatGPT\\数二手册\\数二手册word版\\资料\\真题原卷\\2017年考研数学（二）真题.pdf",
+            "physicalPage": 2,
+            "printedPage": "2",
+            "sha256": "a9628443881a31ebeafa9b2e6599adb1e2cfff72c8fe01adc9547ff53663f839",
+            "historicalSHA256": "a9628443881a31ebeafa9b2e6599adb1e2cfff72c8fe01adc9547ff53663f839",
+            "hashMatchesHistorical": true,
+            "imagePath": "work/agents/2023/fullbook-audit/2017-paper-p2.png",
+            "imageAbsolutePath": "D:\\ChatGPT\\数二手册\\数二手册word版\\work\\agents\\2023\\fullbook-audit\\2017-paper-p2.png",
+            "imageSHA256": "04f520cfef6cd2dde00e9752e23e5871f1235b3cbbcee5583abc7000062a18bd",
+            "historicalActuallyViewed": true,
+            "actuallyViewedThisCompilation": false,
+            "viewingEvidenceFile": "work/agents/2023/fullbook-audit/batch21-review.json",
+            "viewingEvidenceFileSHA256": "adeb77c262f10c042b4fb1fd132218dd1bd4db594adb239e4cefe831d9ad381a"
+          },
+          {
+            "sourceId": "src14",
+            "relativePath": "资料/答案解析/数学二解析2017.pdf",
+            "absolutePath": "D:\\ChatGPT\\数二手册\\数二手册word版\\资料\\答案解析\\数学二解析2017.pdf",
+            "physicalPage": 3,
+            "printedPage": "160",
+            "sha256": "1d3139cd551956372dec524156132f099a54f23eb05812d07feec9679000bb16",
+            "historicalSHA256": "1d3139cd551956372dec524156132f099a54f23eb05812d07feec9679000bb16",
+            "hashMatchesHistorical": true,
+            "imagePath": "work/agents/2023/fullbook-audit/2017-answer-p3.png",
+            "imageAbsolutePath": "D:\\ChatGPT\\数二手册\\数二手册word版\\work\\agents\\2023\\fullbook-audit\\2017-answer-p3.png",
+            "imageSHA256": "f3077b9dc4821c409e8b418568e8c11b688e56b7f12142d8e9454b9406476eda",
+            "historicalActuallyViewed": true,
+            "actuallyViewedThisCompilation": false,
+            "viewingEvidenceFile": "work/agents/2023/fullbook-audit/batch21-review.json",
+            "viewingEvidenceFileSHA256": "adeb77c262f10c042b4fb1fd132218dd1bd4db594adb239e4cefe831d9ad381a"
+          }
+        ],
+        "priorExposure": "已阅历史原卷、解析及自己完整推导；本批复用已实看证据并重核字节哈希，不称再次看页或盲审。",
+        "sourceComparison": "原卷与解析一致，解析完整换序结果−ln cos1。",
+        "candidateSingleAlternatives": {
+          "candidateExplanation": "交换积分次序作为候选主方法；积分公式为求值动作，不能仅因出现两个算式判组合。",
+          "completeMathematicalDiscussionRetainedAt": "M2-2017-Q13-FULL-MATH",
+          "formalDecision": null
+        },
+        "methodLibrarySnapshot": "candidate-v0.2-with-local-approvals",
+        "originalConditionsVersusInterpretation": "按fullOriginal保留原条件；区间有效性和定理前提在讲解中说明，来源歧义不补成原文。",
+        "finalClassification": null,
+        "finalTeachingApproval": null,
+        "sectionId": "M2-2017-Q13-AFTER"
+      },
+      "M2-2020-Q10": {
+        "parentId": "M2-2020-Q10",
+        "year": 2020,
+        "kind": "fill",
+        "score": 4,
+        "authorOnlyReserved": false,
+        "fullOriginal": "$\\displaystyle\\int_0^1dy\\int_{\\sqrt y}^{1}\\sqrt{x^3+1}\\,dx=$ ______。",
+        "options": [],
+        "originalTasks": [
+          {
+            "rangeId": "M2-2020-Q10-WHOLE",
+            "originalMarker": null,
+            "text": "$\\displaystyle\\int_0^1dy\\int_{\\sqrt y}^{1}\\sqrt{x^3+1}\\,dx=$ ______。",
+            "sharedConditions": "$\\displaystyle\\int_0^1dy\\int_{\\sqrt y}^{1}\\sqrt{x^3+1}\\,dx=$ ______。",
+            "sourceBlocked": false,
+            "teachingStepIds": [
+              "M2-2020-Q10-STEP-01",
+              "M2-2020-Q10-STEP-02",
+              "M2-2020-Q10-STEP-03",
+              "M2-2020-Q10-STEP-04"
+            ],
+            "priorPartOutputUsed": null
+          }
+        ],
+        "originalGraphics": {
+          "status": "主控已核无独立原题图",
+          "items": []
+        },
+        "teachingSource": {
+          "file": "work/agents/2023/fullbook-audit/batch21-teaching.json",
+          "pointer": "/lessons/3",
+          "sha256": "9b1dda123355956afd25d05ff1fd530791751a984b4c7361166beeed8012097a"
+        },
+        "mathSource": {
+          "file": "work/agents/2023/fullbook-audit/batch21-review.json",
+          "pointer": "/items/3",
+          "sha256": "adeb77c262f10c042b4fb1fd132218dd1bd4db594adb239e4cefe831d9ad381a"
+        },
+        "allHistoricalCoveragePointers": [
+          {
+            "rangeId": "M2-2020-Q10-WHOLE",
+            "originalMarker": null,
+            "text": "$\\displaystyle\\int_0^1dy\\int_{\\sqrt y}^{1}\\sqrt{x^3+1}\\,dx=$ ______。",
+            "sharedConditions": "$\\displaystyle\\int_0^1dy\\int_{\\sqrt y}^{1}\\sqrt{x^3+1}\\,dx=$ ______。",
+            "mathEvidence": [
+              {
+                "file": "work/agents/2023/fullbook-audit/batch21-review.json",
+                "pointer": "/items/3/stableMainSolution",
+                "basis": "实际完整作者主体字段存在；不是引用路径或旧规范草稿。"
+              },
+              {
+                "file": "work/agents/2023/fullbook-audit/batch21-review.json",
+                "pointer": "/items/3/independentDerivation",
+                "basis": "实际完整作者主体字段存在；不是引用路径或旧规范草稿。"
+              },
+              {
+                "file": "work/agents/2023/fullbook-audit/batch21-teaching.json",
+                "pointer": "/lessons/3/teachingSteps",
+                "basis": "实际完整作者主体字段存在；不是引用路径或旧规范草稿。"
+              }
+            ],
+            "teachingEvidence": [
+              {
+                "file": "work/agents/2023/fullbook-audit/batch21-teaching.json",
+                "pointer": "/lessons/3/teachingSteps",
+                "basis": "实际逐步作者正文；完整性为作者覆盖申报，不等于教学质量验收。"
+              }
+            ]
+          }
+        ],
+        "sources": [
+          {
+            "sourceId": "src4",
+            "relativePath": "资料/真题原卷/2020年考研数学（二）真题.pdf",
+            "absolutePath": "D:\\ChatGPT\\数二手册\\数二手册word版\\资料\\真题原卷\\2020年考研数学（二）真题.pdf",
+            "physicalPage": 3,
+            "printedPage": "2",
+            "sha256": "16418550646092f294bc9e2987f405f26061270ffda0d731ff992c036ae96a69",
+            "historicalSHA256": "16418550646092f294bc9e2987f405f26061270ffda0d731ff992c036ae96a69",
+            "hashMatchesHistorical": true,
+            "imagePath": "work/agents/2023/fullbook-audit/2020-paper-p3.png",
+            "imageAbsolutePath": "D:\\ChatGPT\\数二手册\\数二手册word版\\work\\agents\\2023\\fullbook-audit\\2020-paper-p3.png",
+            "imageSHA256": "7a30a00f780d0320eff509f357888a0f790507dbf04d4f2b70fe87265b3cee0a",
+            "historicalActuallyViewed": true,
+            "actuallyViewedThisCompilation": false,
+            "viewingEvidenceFile": "work/agents/2023/fullbook-audit/batch21-review.json",
+            "viewingEvidenceFileSHA256": "adeb77c262f10c042b4fb1fd132218dd1bd4db594adb239e4cefe831d9ad381a"
+          },
+          {
+            "sourceId": "src17",
+            "relativePath": "资料/答案解析/数学二解析2020.pdf",
+            "absolutePath": "D:\\ChatGPT\\数二手册\\数二手册word版\\资料\\答案解析\\数学二解析2020.pdf",
+            "physicalPage": 4,
+            "printedPage": "182",
+            "sha256": "19bea13de6d530127921a3917f0dabdbd5e6f158d3ae6747426611de5b553f2c",
+            "historicalSHA256": "19bea13de6d530127921a3917f0dabdbd5e6f158d3ae6747426611de5b553f2c",
+            "hashMatchesHistorical": true,
+            "imagePath": "work/agents/2023/fullbook-audit/2020-answer-p4.png",
+            "imageAbsolutePath": "D:\\ChatGPT\\数二手册\\数二手册word版\\work\\agents\\2023\\fullbook-audit\\2020-answer-p4.png",
+            "imageSHA256": "97e8a15b5c0ae8fd2a3ec8d0e7eed857e2b119d0d263d02241fa9dadc868000c",
+            "historicalActuallyViewed": true,
+            "actuallyViewedThisCompilation": false,
+            "viewingEvidenceFile": "work/agents/2023/fullbook-audit/batch21-review.json",
+            "viewingEvidenceFileSHA256": "adeb77c262f10c042b4fb1fd132218dd1bd4db594adb239e4cefe831d9ad381a"
+          }
+        ],
+        "priorExposure": "已阅历史原卷、解析及自己完整推导；本批复用已实看证据并重核字节哈希，不称再次看页或盲审。",
+        "sourceComparison": "原卷、解析换序和最终结果一致。",
+        "candidateSingleAlternatives": {
+          "candidateExplanation": "换序候选主方法，换元是末端求值；是否独立方法节点由固定粒度终裁。",
+          "completeMathematicalDiscussionRetainedAt": "M2-2020-Q10-FULL-MATH",
+          "formalDecision": null
+        },
+        "methodLibrarySnapshot": "candidate-v0.2-with-local-approvals",
+        "originalConditionsVersusInterpretation": "按fullOriginal保留原条件；区间有效性和定理前提在讲解中说明，来源歧义不补成原文。",
+        "finalClassification": null,
+        "finalTeachingApproval": null,
+        "sectionId": "M2-2020-Q10-AFTER"
+      }
+    },
+    "classificationDecisions": {
+      "M2-2017-Q13": {
+        "classification": "单题型",
+        "methodIds": [
+          "M-DFUB"
+        ],
+        "methodId": "M-DFUB",
+        "methodVersion": "G3-integrals14-root-v1.0",
+        "reason": "0≤y≤x≤1换序先积y，得∫₀¹tan x dx=−ln cos1；tan x/x在0连续补值，cos在[0,1]正。",
+        "alternativeReview": "log逆链是已固定B-I的p=−1分支，逐导核−ln cos x的导数为tan x，不另加ISUB。",
+        "nonBasicMethodCountUpperBound": 1,
+        "completeWitness": {
+          "sourceFile": "work/astra-87-root-reviewed-content.json",
+          "sha256": "648341a119165f08942578ed25bcf68300654fb777e3613cb41468304f5579f8",
+          "parentId": "M2-2017-Q13",
+          "stepIds": [
+            "M2-2017-Q13-STEP-01",
+            "M2-2017-Q13-STEP-02",
+            "M2-2017-Q13-STEP-03",
+            "M2-2017-Q13-STEP-04"
+          ],
+          "completeBlocks": [
+            {
+              "id": "M2-2017-Q13-STEP-01",
+              "stepNumber": 1,
+              "title": "先读出区域",
+              "blocks": [
+                {
+                  "type": "paragraph",
+                  "text": "内积分中$x$从$y$到$1$，外积分中$y$从$0$到$1$。因此同时成立的是$0\\le y\\le x\\le 1$。画单位正方形中直线$y=x$下方的三角形，原来用水平线扫过它。",
+                  "id": "M2-2017-Q13-STEP-01-body",
+                  "runs": [
+                    {
+                      "type": "text",
+                      "text": "内积分中"
+                    },
+                    {
+                      "type": "math",
+                      "source": "x",
+                      "latex": "x",
+                      "editable": true,
+                      "conversion": "reviewed-source-math-span"
+                    },
+                    {
+                      "type": "text",
+                      "text": "从"
+                    },
+                    {
+                      "type": "math",
+                      "source": "y",
+                      "latex": "y",
+                      "editable": true,
+                      "conversion": "reviewed-source-math-span"
+                    },
+                    {
+                      "type": "text",
+                      "text": "到"
+                    },
+                    {
+                      "type": "math",
+                      "source": "1",
+                      "latex": "1",
+                      "editable": true,
+                      "conversion": "reviewed-source-math-span"
+                    },
+                    {
+                      "type": "text",
+                      "text": "，外积分中"
+                    },
+                    {
+                      "type": "math",
+                      "source": "y",
+                      "latex": "y",
+                      "editable": true,
+                      "conversion": "reviewed-source-math-span"
+                    },
+                    {
+                      "type": "text",
+                      "text": "从"
+                    },
+                    {
+                      "type": "math",
+                      "source": "0",
+                      "latex": "0",
+                      "editable": true,
+                      "conversion": "reviewed-source-math-span"
+                    },
+                    {
+                      "type": "text",
+                      "text": "到"
+                    },
+                    {
+                      "type": "math",
+                      "source": "1",
+                      "latex": "1",
+                      "editable": true,
+                      "conversion": "reviewed-source-math-span"
+                    },
+                    {
+                      "type": "text",
+                      "text": "。因此同时成立的是"
+                    },
+                    {
+                      "type": "math",
+                      "source": "0≤y≤x≤1",
+                      "latex": "0\\le y\\le x\\le 1",
+                      "editable": true,
+                      "conversion": "reviewed-source-math-span"
+                    },
+                    {
+                      "type": "text",
+                      "text": "。画单位正方形中直线"
+                    },
+                    {
+                      "type": "math",
+                      "source": "y=x",
+                      "latex": "y=x",
+                      "editable": true,
+                      "conversion": "reviewed-source-math-span"
+                    },
+                    {
+                      "type": "text",
+                      "text": "下方的三角形，原来用水平线扫过它。"
+                    }
+                  ],
+                  "sourceText": "内积分中x从y到1，外积分中y从0到1。因此同时成立的是0≤y≤x≤1。画单位正方形中直线y=x下方的三角形，原来用水平线扫过它。",
+                  "mathTypesetting": "exact-span-normalized-candidate"
+                }
+              ]
+            },
+            {
+              "id": "M2-2017-Q13-STEP-02",
+              "stepNumber": 2,
+              "title": "说明换序为什么有用",
+              "blocks": [
+                {
+                  "type": "paragraph",
+                  "text": "被积函数只含$x$，直接对$x$求原函数不方便；若先积$y$，$\\tan x/x$可视为常数，乘上竖线段长度$x$就能消掉分母$x$。",
+                  "id": "M2-2017-Q13-STEP-02-body",
+                  "runs": [
+                    {
+                      "type": "text",
+                      "text": "被积函数只含"
+                    },
+                    {
+                      "type": "math",
+                      "source": "x",
+                      "latex": "x",
+                      "editable": true,
+                      "conversion": "reviewed-source-math-span"
+                    },
+                    {
+                      "type": "text",
+                      "text": "，直接对"
+                    },
+                    {
+                      "type": "math",
+                      "source": "x",
+                      "latex": "x",
+                      "editable": true,
+                      "conversion": "reviewed-source-math-span"
+                    },
+                    {
+                      "type": "text",
+                      "text": "求原函数不方便；若先积"
+                    },
+                    {
+                      "type": "math",
+                      "source": "y",
+                      "latex": "y",
+                      "editable": true,
+                      "conversion": "reviewed-source-math-span"
+                    },
+                    {
+                      "type": "text",
+                      "text": "，"
+                    },
+                    {
+                      "type": "math",
+                      "source": "tan x/x",
+                      "latex": "\\tan x/x",
+                      "editable": true,
+                      "conversion": "reviewed-source-math-span"
+                    },
+                    {
+                      "type": "text",
+                      "text": "可视为常数，乘上竖线段长度"
+                    },
+                    {
+                      "type": "math",
+                      "source": "x",
+                      "latex": "x",
+                      "editable": true,
+                      "conversion": "reviewed-source-math-span"
+                    },
+                    {
+                      "type": "text",
+                      "text": "就能消掉分母"
+                    },
+                    {
+                      "type": "math",
+                      "source": "x",
+                      "latex": "x",
+                      "editable": true,
+                      "conversion": "reviewed-source-math-span"
+                    },
+                    {
+                      "type": "text",
+                      "text": "。"
+                    }
+                  ],
+                  "sourceText": "被积函数只含x，直接对x求原函数不方便；若先积y，tan x/x可视为常数，乘上竖线段长度x就能消掉分母x。",
+                  "mathTypesetting": "exact-span-normalized-candidate"
+                }
+              ]
+            },
+            {
+              "id": "M2-2017-Q13-STEP-03",
+              "stepNumber": 3,
+              "title": "重写上下限并计算",
+              "blocks": [
+                {
+                  "type": "paragraph",
+                  "text": "固定$x$时，$y$从$0$走到$x$，而$x$本身从$0$到$1$。故原式$=\\int _{0}^{1}dx\\int _{0}^{x}(\\tan x/x)dy=\\int _{0}^{1}\\tan x dx=-\\ln (\\cos 1)$。$\\cos x$在$[0,1]$上为正，所以对数可去绝对值。",
+                  "id": "M2-2017-Q13-STEP-03-body",
+                  "runs": [
+                    {
+                      "type": "text",
+                      "text": "固定"
+                    },
+                    {
+                      "type": "math",
+                      "source": "x",
+                      "latex": "x",
+                      "editable": true,
+                      "conversion": "reviewed-source-math-span"
+                    },
+                    {
+                      "type": "text",
+                      "text": "时，"
+                    },
+                    {
+                      "type": "math",
+                      "source": "y",
+                      "latex": "y",
+                      "editable": true,
+                      "conversion": "reviewed-source-math-span"
+                    },
+                    {
+                      "type": "text",
+                      "text": "从"
+                    },
+                    {
+                      "type": "math",
+                      "source": "0",
+                      "latex": "0",
+                      "editable": true,
+                      "conversion": "reviewed-source-math-span"
+                    },
+                    {
+                      "type": "text",
+                      "text": "走到"
+                    },
+                    {
+                      "type": "math",
+                      "source": "x",
+                      "latex": "x",
+                      "editable": true,
+                      "conversion": "reviewed-source-math-span"
+                    },
+                    {
+                      "type": "text",
+                      "text": "，而"
+                    },
+                    {
+                      "type": "math",
+                      "source": "x",
+                      "latex": "x",
+                      "editable": true,
+                      "conversion": "reviewed-source-math-span"
+                    },
+                    {
+                      "type": "text",
+                      "text": "本身从"
+                    },
+                    {
+                      "type": "math",
+                      "source": "0",
+                      "latex": "0",
+                      "editable": true,
+                      "conversion": "reviewed-source-math-span"
+                    },
+                    {
+                      "type": "text",
+                      "text": "到"
+                    },
+                    {
+                      "type": "math",
+                      "source": "1",
+                      "latex": "1",
+                      "editable": true,
+                      "conversion": "reviewed-source-math-span"
+                    },
+                    {
+                      "type": "text",
+                      "text": "。故原式"
+                    },
+                    {
+                      "type": "math",
+                      "source": "=∫₀¹dx∫₀ˣ(tan x/x)dy=∫₀¹tan x dx=−ln(cos1)",
+                      "latex": "=\\int _{0}^{1}dx\\int _{0}^{x}(\\tan x/x)dy=\\int _{0}^{1}\\tan x dx=-\\ln (\\cos 1)",
+                      "editable": true,
+                      "conversion": "reviewed-source-math-span"
+                    },
+                    {
+                      "type": "text",
+                      "text": "。"
+                    },
+                    {
+                      "type": "math",
+                      "source": "cos x",
+                      "latex": "\\cos x",
+                      "editable": true,
+                      "conversion": "reviewed-source-math-span"
+                    },
+                    {
+                      "type": "text",
+                      "text": "在"
+                    },
+                    {
+                      "type": "math",
+                      "source": "[0,1]",
+                      "latex": "[0,1]",
+                      "editable": true,
+                      "conversion": "reviewed-source-math-span"
+                    },
+                    {
+                      "type": "text",
+                      "text": "上为正，所以对数可去绝对值。"
+                    }
+                  ],
+                  "sourceText": "固定x时，y从0走到x，而x本身从0到1。故原式=∫₀¹dx∫₀ˣ(tan x/x)dy=∫₀¹tan x dx=−ln(cos1)。cos x在[0,1]上为正，所以对数可去绝对值。",
+                  "mathTypesetting": "exact-span-normalized-candidate"
+                }
+              ]
+            },
+            {
+              "id": "M2-2017-Q13-STEP-04",
+              "stepNumber": 4,
+              "title": "检查端点",
+              "blocks": [
+                {
+                  "type": "paragraph",
+                  "text": "$\\tan x/x$在$0$处原式无定义，但极限为$1$，可补成连续函数；改变单点不影响积分。这不是发散的反常端点。结果为正，符合被积函数非负。",
+                  "id": "M2-2017-Q13-STEP-04-body",
+                  "runs": [
+                    {
+                      "type": "math",
+                      "source": "tan x/x",
+                      "latex": "\\tan x/x",
+                      "editable": true,
+                      "conversion": "reviewed-source-math-span"
+                    },
+                    {
+                      "type": "text",
+                      "text": "在"
+                    },
+                    {
+                      "type": "math",
+                      "source": "0",
+                      "latex": "0",
+                      "editable": true,
+                      "conversion": "reviewed-source-math-span"
+                    },
+                    {
+                      "type": "text",
+                      "text": "处原式无定义，但极限为"
+                    },
+                    {
+                      "type": "math",
+                      "source": "1",
+                      "latex": "1",
+                      "editable": true,
+                      "conversion": "reviewed-source-math-span"
+                    },
+                    {
+                      "type": "text",
+                      "text": "，可补成连续函数；改变单点不影响积分。这不是发散的反常端点。结果为正，符合被积函数非负。"
+                    }
+                  ],
+                  "sourceText": "tan x/x在0处原式无定义，但极限为1，可补成连续函数；改变单点不影响积分。这不是发散的反常端点。结果为正，符合被积函数非负。",
+                  "mathTypesetting": "exact-span-normalized-candidate"
+                }
+              ]
+            }
+          ]
+        },
+        "evidence": "qa/全册-积分与基本极限十四题分类主控终裁.json",
+        "scopeLimit": "审定尺度与合理路线范围；不代表全册教学或版式达标。"
+      },
+      "M2-2020-Q10": {
+        "classification": "单题型",
+        "methodIds": [
+          "M-DFUB"
+        ],
+        "methodId": "M-DFUB",
+        "methodVersion": "G3-integrals14-root-v1.0",
+        "reason": "原域等价0≤x≤1,0≤y≤x²；内积给x²√(1+x³)。F=2(1+x³)^(3/2)/9，F′恰为被积式，端差2(2√2−1)/9。",
+        "alternativeReview": "原稿给换元但并非必需；复合幂g′g^p表完整覆盖后半，单DFUB已经完成。",
+        "nonBasicMethodCountUpperBound": 1,
+        "completeWitness": {
+          "sourceFile": "work/astra-87-root-reviewed-content.json",
+          "sha256": "648341a119165f08942578ed25bcf68300654fb777e3613cb41468304f5579f8",
+          "parentId": "M2-2020-Q10",
+          "stepIds": [
+            "M2-2020-Q10-STEP-01",
+            "M2-2020-Q10-STEP-02",
+            "M2-2020-Q10-STEP-03",
+            "M2-2020-Q10-STEP-04"
+          ],
+          "completeBlocks": [
+            {
+              "id": "M2-2020-Q10-STEP-01",
+              "stepNumber": 1,
+              "title": "从原上下限写不等式",
+              "blocks": [
+                {
+                  "type": "paragraph",
+                  "text": "原式规定$0\\le y\\le 1$且$\\sqrt{y}\\le x\\le 1$，所以$x$非负。平方得到$y\\le x^{2}$；合起来等价$0\\le x\\le 1$、$0\\le y\\le x^{2}$，不能把负$x$分支加进去。",
+                  "id": "M2-2020-Q10-STEP-01-body",
+                  "runs": [
+                    {
+                      "type": "text",
+                      "text": "原式规定"
+                    },
+                    {
+                      "type": "math",
+                      "source": "0≤y≤1",
+                      "latex": "0\\le y\\le 1",
+                      "editable": true,
+                      "conversion": "reviewed-source-math-span"
+                    },
+                    {
+                      "type": "text",
+                      "text": "且"
+                    },
+                    {
+                      "type": "math",
+                      "source": "√y≤x≤1",
+                      "latex": "\\sqrt{y}\\le x\\le 1",
+                      "editable": true,
+                      "conversion": "reviewed-source-math-span"
+                    },
+                    {
+                      "type": "text",
+                      "text": "，所以"
+                    },
+                    {
+                      "type": "math",
+                      "source": "x",
+                      "latex": "x",
+                      "editable": true,
+                      "conversion": "reviewed-source-math-span"
+                    },
+                    {
+                      "type": "text",
+                      "text": "非负。平方得到"
+                    },
+                    {
+                      "type": "math",
+                      "source": "y≤x²",
+                      "latex": "y\\le x^{2}",
+                      "editable": true,
+                      "conversion": "reviewed-source-math-span"
+                    },
+                    {
+                      "type": "text",
+                      "text": "；合起来等价"
+                    },
+                    {
+                      "type": "math",
+                      "source": "0≤x≤1",
+                      "latex": "0\\le x\\le 1",
+                      "editable": true,
+                      "conversion": "reviewed-source-math-span"
+                    },
+                    {
+                      "type": "text",
+                      "text": "、"
+                    },
+                    {
+                      "type": "math",
+                      "source": "0≤y≤x²",
+                      "latex": "0\\le y\\le x^{2}",
+                      "editable": true,
+                      "conversion": "reviewed-source-math-span"
+                    },
+                    {
+                      "type": "text",
+                      "text": "，不能把负"
+                    },
+                    {
+                      "type": "math",
+                      "source": "x",
+                      "latex": "x",
+                      "editable": true,
+                      "conversion": "reviewed-source-math-span"
+                    },
+                    {
+                      "type": "text",
+                      "text": "分支加进去。"
+                    }
+                  ],
+                  "sourceText": "原式规定0≤y≤1且√y≤x≤1，所以x非负。平方得到y≤x²；合起来等价0≤x≤1、0≤y≤x²，不能把负x分支加进去。",
+                  "mathTypesetting": "exact-span-normalized-candidate"
+                }
+              ]
+            },
+            {
+              "id": "M2-2020-Q10-STEP-02",
+              "stepNumber": 2,
+              "title": "先积不出现的变量",
+              "blocks": [
+                {
+                  "type": "paragraph",
+                  "text": "换序得$\\int _{0}^{1}dx\\int _{0}^{x^2}\\sqrt{1+x^{3}}dy$。对$y$积分时根式是常数，乘上长度$x^{2}$，化成$\\int _{0}^{1}x^{2}\\sqrt{1+x^{3}}dx$。",
+                  "id": "M2-2020-Q10-STEP-02-body",
+                  "runs": [
+                    {
+                      "type": "text",
+                      "text": "换序得"
+                    },
+                    {
+                      "type": "math",
+                      "source": "∫₀¹dx∫₀ˣ²√(1+x³)dy",
+                      "latex": "\\int _{0}^{1}dx\\int _{0}^{x^2}\\sqrt{1+x^{3}}dy",
+                      "editable": true,
+                      "conversion": "reviewed-source-math-span"
+                    },
+                    {
+                      "type": "text",
+                      "text": "。对"
+                    },
+                    {
+                      "type": "math",
+                      "source": "y",
+                      "latex": "y",
+                      "editable": true,
+                      "conversion": "reviewed-source-math-span"
+                    },
+                    {
+                      "type": "text",
+                      "text": "积分时根式是常数，乘上长度"
+                    },
+                    {
+                      "type": "math",
+                      "source": "x²",
+                      "latex": "x^{2}",
+                      "editable": true,
+                      "conversion": "reviewed-source-math-span"
+                    },
+                    {
+                      "type": "text",
+                      "text": "，化成"
+                    },
+                    {
+                      "type": "math",
+                      "source": "∫₀¹x²√(1+x³)dx",
+                      "latex": "\\int _{0}^{1}x^{2}\\sqrt{1+x^{3}}dx",
+                      "editable": true,
+                      "conversion": "reviewed-source-math-span"
+                    },
+                    {
+                      "type": "text",
+                      "text": "。"
+                    }
+                  ],
+                  "sourceText": "换序得∫₀¹dx∫₀ˣ²√(1+x³)dy。对y积分时根式是常数，乘上长度x²，化成∫₀¹x²√(1+x³)dx。",
+                  "mathTypesetting": "exact-span-normalized-candidate"
+                }
+              ]
+            },
+            {
+              "id": "M2-2020-Q10-STEP-03",
+              "stepNumber": 3,
+              "title": "做带上下限的换元",
+              "blocks": [
+                {
+                  "type": "paragraph",
+                  "text": "设$u=1+x^{3}$，$du=3x^{2}dx$，$x=0,1$对应$u=1,2$，故为$(1/3)\\int _{1}^{2}\\sqrt{u} du=(2/9)[u^{3/2}]_{1}^{2}=2(2\\sqrt{2}-1)/9$。",
+                  "id": "M2-2020-Q10-STEP-03-body",
+                  "runs": [
+                    {
+                      "type": "text",
+                      "text": "设"
+                    },
+                    {
+                      "type": "math",
+                      "source": "u=1+x³",
+                      "latex": "u=1+x^{3}",
+                      "editable": true,
+                      "conversion": "reviewed-source-math-span"
+                    },
+                    {
+                      "type": "text",
+                      "text": "，"
+                    },
+                    {
+                      "type": "math",
+                      "source": "du=3x²dx",
+                      "latex": "du=3x^{2}dx",
+                      "editable": true,
+                      "conversion": "reviewed-source-math-span"
+                    },
+                    {
+                      "type": "text",
+                      "text": "，"
+                    },
+                    {
+                      "type": "math",
+                      "source": "x=0,1",
+                      "latex": "x=0,1",
+                      "editable": true,
+                      "conversion": "reviewed-source-math-span"
+                    },
+                    {
+                      "type": "text",
+                      "text": "对应"
+                    },
+                    {
+                      "type": "math",
+                      "source": "u=1,2",
+                      "latex": "u=1,2",
+                      "editable": true,
+                      "conversion": "reviewed-source-math-span"
+                    },
+                    {
+                      "type": "text",
+                      "text": "，故为"
+                    },
+                    {
+                      "type": "math",
+                      "source": "(1/3)∫₁²√u du=(2/9)[u^(3/2)]₁²=2(2√2−1)/9",
+                      "latex": "(1/3)\\int _{1}^{2}\\sqrt{u} du=(2/9)[u^{3/2}]_{1}^{2}=2(2\\sqrt{2}-1)/9",
+                      "editable": true,
+                      "conversion": "reviewed-source-math-span"
+                    },
+                    {
+                      "type": "text",
+                      "text": "。"
+                    }
+                  ],
+                  "sourceText": "设u=1+x³，du=3x²dx，x=0,1对应u=1,2，故为(1/3)∫₁²√u du=(2/9)[u^(3/2)]₁²=2(2√2−1)/9。",
+                  "mathTypesetting": "exact-span-normalized-candidate"
+                }
+              ]
+            },
+            {
+              "id": "M2-2020-Q10-STEP-04",
+              "stepNumber": 4,
+              "title": "核对区域与符号",
+              "blocks": [
+                {
+                  "type": "paragraph",
+                  "text": "区域在抛物线$y=x^{2}$下方、$x$轴上方。被积函数和区域面积皆正，结果应正；交换积分次序保留同一区域，不能只交换$dx$、$dy$。",
+                  "id": "M2-2020-Q10-STEP-04-body",
+                  "runs": [
+                    {
+                      "type": "text",
+                      "text": "区域在抛物线"
+                    },
+                    {
+                      "type": "math",
+                      "source": "y=x²",
+                      "latex": "y=x^{2}",
+                      "editable": true,
+                      "conversion": "reviewed-source-math-span"
+                    },
+                    {
+                      "type": "text",
+                      "text": "下方、"
+                    },
+                    {
+                      "type": "math",
+                      "source": "x",
+                      "latex": "x",
+                      "editable": true,
+                      "conversion": "reviewed-source-math-span"
+                    },
+                    {
+                      "type": "text",
+                      "text": "轴上方。被积函数和区域面积皆正，结果应正；交换积分次序保留同一区域，不能只交换"
+                    },
+                    {
+                      "type": "math",
+                      "source": "dx",
+                      "latex": "dx",
+                      "editable": true,
+                      "conversion": "reviewed-source-math-span"
+                    },
+                    {
+                      "type": "text",
+                      "text": "、"
+                    },
+                    {
+                      "type": "math",
+                      "source": "dy",
+                      "latex": "dy",
+                      "editable": true,
+                      "conversion": "reviewed-source-math-span"
+                    },
+                    {
+                      "type": "text",
+                      "text": "。"
+                    }
+                  ],
+                  "sourceText": "区域在抛物线y=x²下方、x轴上方。被积函数和区域面积皆正，结果应正；交换积分次序保留同一区域，不能只交换dx、dy。",
+                  "mathTypesetting": "exact-span-normalized-candidate"
+                }
+              ]
+            }
+          ]
+        },
+        "evidence": "qa/全册-积分与基本极限十四题分类主控终裁.json",
+        "scopeLimit": "审定尺度与合理路线范围；不代表全册教学或版式达标。"
+      }
+    },
+    "exportPolicy": "只导出sections；作者快照不导出",
+    "navigation": "后置"
+  }
+}

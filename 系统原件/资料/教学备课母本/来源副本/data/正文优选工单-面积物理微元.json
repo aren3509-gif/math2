@@ -1,0 +1,243 @@
+{
+  "workflow": "data/正文优选工作流.json",
+  "workflowSHA256": "15d1ee91a1ced0b2e520845c78544d7791411eaedf6daf6ee412a2092365ed5d",
+  "bodies": [
+    {
+      "path": "content/U45/学习正文.json",
+      "candidatePath": "work/area-physics-main/U45.json",
+      "reviewedPath": "work/area-physics-main/U45.json",
+      "sha256": "091b76adb90ba6dc61d8f4e63b5a3eb39bb244ea14d6e4489bd5eadfab7f8f3c"
+    },
+    {
+      "path": "content/U46/学习正文.json",
+      "candidatePath": "work/area-physics-main/U46.json",
+      "reviewedPath": "work/area-physics-main/U46.json",
+      "sha256": "e3a8ae499ed7a88f08d35cd6ededa1307a880780ec755548b158966643a73e7d"
+    },
+    {
+      "path": "content/U47/学习正文.json",
+      "candidatePath": "work/area-physics-main/U47.json",
+      "reviewedPath": "work/area-physics-main/U47.json",
+      "sha256": "4c9d15b4b37c91d80293e0baf3716f4535535f38ea5b66784f2191804f805de8"
+    },
+    {
+      "path": "content/U48/学习正文.json",
+      "candidatePath": "work/area-physics-main/U48.json",
+      "reviewedPath": "work/area-physics-main/U48.json",
+      "sha256": "cd1043a0c1d58e2ce4d0f6a66a7ada72d6e020f053c461f40ba9f3877ecf3bc7"
+    },
+    {
+      "path": "content/U49/学习正文.json",
+      "candidatePath": "work/area-physics-main/U49.json",
+      "reviewedPath": "work/area-physics-main/U49.json",
+      "sha256": "f101468eb2fbebd6b6a591203764fc8eff29e88bcf4db8bf02d90505c0bf8d49"
+    }
+  ],
+  "evidence": [
+    {
+      "path": "qa/学习主册-面积物理微元主控核验.json",
+      "sha256": "f14637d7b953397745b77f7f7f7ab25ed6e0e9e0b92a412fc2a9bbf9297fc33b"
+    },
+    {
+      "path": "qa/学习主册-面积物理微元分类终裁.json",
+      "sha256": "444bea1c733ab98db6093314b0114b81482181ac6061c2b16ed9770a02cf5e04"
+    },
+    {
+      "path": "work/agents/remaining-math/area-physics-review.json",
+      "sha256": "8bb4192db1dd6c3e0ea0502e4fb44ac43578ff76826e88dd49f49a6db5cb9bde"
+    },
+    {
+      "path": "work/agents/remaining-math/area-physics-closure.json",
+      "sha256": "02a4c17b421f7576fd49e6f558ad43f0da9b48d212a48b69ea732f5212e9e228"
+    },
+    {
+      "path": "work/agents/remaining-math/area-physics-independent.json",
+      "sha256": "3c5ddb371a541a8242b710da3ee2399c87491800d2419852f2b043406b20dfb8"
+    },
+    {
+      "path": "work/area-physics-main/figure-root-qa.json",
+      "sha256": "1b716bb216c28140ac515a84c007e674165dc09deb881531994af346579be41d"
+    }
+  ],
+  "closure": "work/agents/remaining-math/area-physics-closure.json",
+  "protected": {
+    "delivery/v0.5-20261102-累计U04/考研数学二学习主册.docx": "0405eeecd5f4a10689807117cb7e09fe8665ad3ef0d0edeaf8c0561f91e6b262",
+    "delivery/v0.5-20261102-累计U04/考研数学二无提示练习与测评册.docx": "6dd427a863793d6bd2720491c82fe569d554e5b964ebc30b6d597ab5c3d52085",
+    "delivery/v0.5-20261102-累计U04/release.json": "2c5aa59172e98da504f138e3c5a972c99b1aa10248e3fdeba1ed37ae51f2fa18",
+    "资料/答案解析/数学二解析2018.pdf": "8ae8abbeed79616d36038f5b70f7c69a6a5005c09377327f6b842d9267a4d501",
+    "资料/真题原卷/2018年考研数学（二）真题.pdf": "c4d973842c720bc8fcbaf49cc5971dab307bdeafa4a58b181537c59f7dcaa22e",
+    "work/agents/figures-typeset/calculus-compilation/calculus-remaining-compilation.json": "07620a216f93710bea62e77fc550678055c9c78a910aedfb13e81415387dba88",
+    "work/agents/figures-typeset/fullbook-integrals/U-INT-AREA-AND-RATE-complete-draft.json": "ca8e87ea9f1da525200791c8b0ee38c613855ea7168cb015ba0a522f765d1e13",
+    "资料/答案解析/数学二解析2019.pdf": "9b4d596acfa9e88c1ed468c0af0fbfa05b18d6053ee83da90e7ee01b2473516c",
+    "资料/真题原卷/2019年考研数学（二）真题.pdf": "283a55598e5cc520eff263ae30ed5c5eaf3896bb46435ac720a07871a6cd01a9",
+    "资料/答案解析/数学二解析2020.pdf": "19bea13de6d530127921a3917f0dabdbd5e6f158d3ae6747426611de5b553f2c",
+    "资料/真题原卷/2020年考研数学（二）真题.pdf": "16418550646092f294bc9e2987f405f26061270ffda0d731ff992c036ae96a69",
+    "work/agents/figures-typeset/fullbook-integrals/U-INT-FUNC-VOL-complete-draft.json": "4c9ccc7d6f1c724e85282e04fcd4ea9fbd53cf374f2a7e30da80c648f5e768e3",
+    "work/agents/figures-typeset/fullbook-integrals/U-INT-PHYSICS-ELEMENT-complete-draft.json": "8d26a489c72840db1f43ea9d16124159e30ed8e3aba0206228f3728706818db7",
+    "资料/真题原卷/2025年考研数学（二）真题.pdf": "1830ccc34bd127f76b526222d501f11b63bee69a783a4c5984fd83e0f260fd51",
+    "资料/答案解析/数学二解析2025.pdf": "0146c0edf822c6c9d857eb29a81b260f35a6c382340402b71610e893ceef1141",
+    "资料/答案解析/数学二解析2017.pdf": "1d3139cd551956372dec524156132f099a54f23eb05812d07feec9679000bb16",
+    "资料/真题原卷/2017年考研数学（二）真题.pdf": "a9628443881a31ebeafa9b2e6599adb1e2cfff72c8fe01adc9547ff53663f839",
+    "work/agents/figures-typeset/fullbook-integrals/U-INT-CHASE-GRAPH-complete-draft.json": "9cb44bb469a3a4f329d334e312384193ac49d10a1a72e6f7700bb9d48b8c3fcf",
+    "work/agents/2023/source-audit-2016-2018/2017-paper-1.png": "176624d330287553b80fe879c73718cd7ffab578a4cd9b434d7bd3ae733fe766",
+    "work/agents/2023/source-audit-2016-2018/2018-paper-3.png": "589152e163ae3aa395def5d329146821d60c911d535b8cf426f51a372ffc69d0",
+    "work/agents/2019/paper-3.png": "25829fd7ea7ef5233005cea7387df4646da81f31de37433766e6c0026ddf7a15",
+    "work/agents/2019/source-audit-2020-2021/paper-2020-3.png": "72ef40d485247335a6ee337711ef315e275625c6ef990a9c0a13115b40ad92d8",
+    "work/agents/2019/source-audit-2020-2021/paper-2020-4.png": "2d2d491ac3a7ede1c2b6b22d1ddbd6abf845a1645262900da7f9a74773f48067",
+    "work/source-pages/2025-paper-p02.png": "2e24c374e8026f31f4ff3dd80ac589b5f3f92120ee657df2ff9893686632094e",
+    "qa/T01-主控全量原卷核源.json": "0aa8cacdaa3ac4ac7ed96e9d49e757035b0ee65f16139d970c7c4f1ec1c87ecd",
+    "content/U44/学习正文.json": "923f5143136067f7b66fe5b3f25fa9b1f10bc43eee0d7a15866aeaddf1285a20",
+    "content/U15/学习正文.json": "2f4a984b033b3e92a44e74937dfc2287d7579178aa20cfec72d9aeaf5447fd40",
+    "work/area-physics-main/questions.json": "557778cdd6ed7355609b70eb1de99360943f94caf2493c6a240ea6ebaec55ec4",
+    "work/area-physics-main/questions-only.json": "41412d46e0ca6b524d6d89f0bff345942e34e1232c0c2d30804418124f4249d0",
+    "work/area-physics-main/questions-only-clean.json": "e791b20eaa97827c8a73d3a2a70f126ad7544e5096f96255be3dd2f398b85fda",
+    "work/area-physics-main/draw_figures.py": "a4b0fa418926a8d246dadfee1baf9043ec292397533007ab19ca144f6252386e",
+    "work/area-physics-main/figure-root-qa.json": "1b716bb216c28140ac515a84c007e674165dc09deb881531994af346579be41d",
+    "执行方案.md": "408856b513eb033c5080ee66957e698e5a440e63f8ebe4bc569d24d995035690",
+    "data/方法与组合总表.json": "ae2c2bb9b1ece7f750608af3bc72ebf795501cb6bfb5f1f401171a865f923171",
+    "资料/逐题分析/question-input.json": "a50592eff2cea02426ce9b47b5e85d3a134b7833d5c30c2cf4ab05beca5406b2",
+    "work/area-physics-main/figures/2018Q20-moving-area.png": "289cc6d45a91c004c2c1d2059528a850f2f224f9e51210381657a957d91534a8",
+    "work/area-physics-main/figures/2018Q20-moving-area.svg": "04cf831d91799f19a8b33d960220e4cd9dbf88ed45175507c6c2096d7f9bd887",
+    "work/agents/figures-typeset/fullbook-integrals/figures/2020Q18-region-washers.png": "b392cca4c0c75e4da777b3db79c70ddd53291fe54a2fb80ff203fa8d8d8bf103",
+    "work/agents/figures-typeset/fullbook-integrals/figures/2020Q18-region-washers.svg": "5ca7eb01f10a45d61cba0d391ee6c99b57e0a0dad1a79fca60f699ec771924cd",
+    "work/agents/figures-typeset/fullbook-integrals/figures/2020Q12-pressure-strip.png": "8c1f01b87f8d1c6f43743c2a4fcac04cd24e4773d4350a6d85f62b7898d84e25",
+    "work/agents/figures-typeset/fullbook-integrals/figures/2020Q12-pressure-strip.svg": "0bee7f7ce03cc2d5ac982ef1b9b79a4cb0e50eeccd46212e2dca8fdc7f43dc2b",
+    "work/area-physics-main/figures/2025Q06-force-projection.png": "f33d9a4d0f5ca2fac33bc6efd0cfea5bd6849e18c5bf58acafcc0e9ad1c24bbf",
+    "work/area-physics-main/figures/2025Q06-force-projection.svg": "a6c0582aefbe4fdc885eb36df482699339a8996ec4de0cef6b1d063f3b73e3fd",
+    "work/agents/2023/source-audit-2016-2018/2017-Q06-figure.png": "123db3f2c350e12ca9fc59ae4319499a6d4f034117bd5f99a1b599498aca42a0"
+  },
+  "questionDecisions": [
+    {
+      "parentId": "M2-2018-Q20",
+      "originalRangeIds": [
+        "M2-2018-Q20-WHOLE"
+      ],
+      "completeTask": "求指定时刻dS/dt",
+      "selectedRoute": "动点横坐标u与积分变量x分开，先上减下求S(u)，再有限链式求导",
+      "alternatives": [
+        "直接对变参数积分求导也可，但更易漏被积式中的u与上限两种依赖；先固定P=(3,4)会丢变化关系"
+      ],
+      "selectionReasons": [
+        "显式面积只有低次幂，先求积再求导最透明；不额外引参数积分求导定理"
+      ],
+      "conditionsAndBranches": [
+        "只需u=3附近u>0；直线上下次序先因式验证"
+      ],
+      "checkAction": "导数为正，与正横向速度导致区域扩大一致；交面积变化率10",
+      "rootMathApproval": "qa/学习主册-面积物理微元主控核验.json",
+      "independentTeachingApproval": "work/agents/remaining-math/area-physics-review.json",
+      "closure": "work/agents/remaining-math/area-physics-closure.json",
+      "status": "审定"
+    },
+    {
+      "parentId": "M2-2019-Q19",
+      "originalRangeIds": [
+        "M2-2019-Q19-WHOLE"
+      ],
+      "completeTask": "求全部n瓣面积Sn及n→∞极限",
+      "selectedRoute": "沿kπ切段，匹配验导原函数，逐端求一瓣面积后有限等比求和",
+      "alternatives": [
+        "逐瓣平移再积分可行但增加换元记号；两次分部也可但比有限两系数验导易错"
+      ],
+      "selectionReasons": [
+        "不引不必要换元或反常积分；符号、端点与有限求和都直接可核"
+      ],
+      "conditionsAndBranches": [
+        "n为正整数；第k瓣sin符号(−1)^k；q=e^−π严格在0与1之间"
+      ],
+      "checkAction": "n=1回首瓣，Sn递增并低于所算极限；两个所求都交",
+      "rootMathApproval": "qa/学习主册-面积物理微元主控核验.json",
+      "independentTeachingApproval": "work/agents/remaining-math/area-physics-review.json",
+      "closure": "work/agents/remaining-math/area-physics-closure.json",
+      "status": "审定"
+    },
+    {
+      "parentId": "M2-2020-Q18",
+      "originalRangeIds": [
+        "M2-2020-Q18-WHOLE"
+      ],
+      "completeTask": "求f(x)及旋转体体积",
+      "selectedRoute": "倒数替换联立消元求f，核正半轴；画域后分两段圆环求积",
+      "alternatives": [
+        "水平壳法只一个积分，但需额外壳层模型与三角换元；垫片分段沿已教主线"
+      ],
+      "selectionReasons": [
+        "两段边界容易从图核准，标准arctan求积，无额外根式换元"
+      ],
+      "conditionsAndBranches": [
+        "x>0保证√(1+1/x²)=√(1+x²)/x；纵轴边界不定义f(0)；内外半径先判"
+      ],
+      "checkAction": "原函数关系回代、半径平方差及完整体积π²/6",
+      "rootMathApproval": "qa/学习主册-面积物理微元主控核验.json",
+      "independentTeachingApproval": "work/agents/remaining-math/area-physics-review.json",
+      "closure": "work/agents/remaining-math/area-physics-closure.json",
+      "status": "审定"
+    },
+    {
+      "parentId": "M2-2020-Q12",
+      "originalRangeIds": [
+        "M2-2020-Q12-WHOLE"
+      ],
+      "completeTask": "求平板一侧静水压力合力大小",
+      "selectedRoute": "沿等压的水平条带切，深度h给压强，宽度由相似三角形给出",
+      "alternatives": [
+        "用重心深度乘面积也可，但会额外依赖静水合力定理，不作为初学主线"
+      ],
+      "selectionReasons": [
+        "把压强、面积和总力清楚分开；只积一个多项式"
+      ],
+      "conditionsAndBranches": [
+        "长度2a意味a>0；板高a；h从水面向下0到a"
+      ],
+      "checkAction": "宽度端点2a/0，力随ρ、g一次和a三次变化，结果ρga³/3",
+      "rootMathApproval": "qa/学习主册-面积物理微元主控核验.json",
+      "independentTeachingApproval": "work/agents/remaining-math/area-physics-review.json",
+      "closure": "work/agents/remaining-math/area-physics-closure.json",
+      "status": "审定"
+    },
+    {
+      "parentId": "M2-2025-Q06",
+      "originalRangeIds": [
+        "M2-2025-Q06-WHOLE"
+      ],
+      "completeTask": "选择克服引力所做功的正确积分",
+      "selectedRoute": "写距离、引力大小及水平投影；克服引力取反向，再沿位移积分",
+      "alternatives": [
+        "势能差可回验，但引力势能前置更多且不能直接解释各干扰选项"
+      ],
+      "selectionReasons": [
+        "按功的定义可清楚排除不投影、投错方向和乱加分量"
+      ],
+      "conditionsAndBranches": [
+        "两个质点质量为1；x从0到1；实际引力水平分量为负"
+      ],
+      "checkAction": "起点水平分量应为0，答案B；不把积分求值冒充原题额外所求",
+      "rootMathApproval": "qa/学习主册-面积物理微元主控核验.json",
+      "independentTeachingApproval": "work/agents/remaining-math/area-physics-review.json",
+      "closure": "work/agents/remaining-math/area-physics-closure.json",
+      "status": "审定"
+    },
+    {
+      "parentId": "M2-2017-Q06",
+      "originalRangeIds": [
+        "M2-2017-Q06-WHOLE"
+      ],
+      "completeTask": "按完整原图找乙首次追上甲的时刻并选项",
+      "selectedRoute": "固定甲减乙的位置差，保留初始10米，逐块有符号累计并证首次为0",
+      "alternatives": [
+        "只比速度交点会混淆位置；直接把第一块面积10抵初始领先会反号"
+      ],
+      "selectionReasons": [
+        "仅两段即可排除更早相遇，后第三块用于说明相遇不等于超过"
+      ],
+      "conditionsAndBranches": [
+        "实线甲虚线乙；三面积10、20、3；t10、25是速度交点"
+      ],
+      "checkAction": "d10=20、d25=0且之前始终正，选C；不宣称乙在25后超过甲",
+      "rootMathApproval": "qa/学习主册-面积物理微元主控核验.json",
+      "independentTeachingApproval": "work/agents/remaining-math/area-physics-review.json",
+      "closure": "work/agents/remaining-math/area-physics-closure.json",
+      "status": "审定"
+    }
+  ]
+}

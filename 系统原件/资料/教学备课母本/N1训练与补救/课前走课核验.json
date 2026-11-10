@@ -1,0 +1,156 @@
+{
+  "identity": "教师材料与判定走课，非正式试教、非学生学习证据；模糊图分支仅演练处理，不声称看过不存在的图片",
+  "version": "N1-20261107-训练执行2.0",
+  "ledgerSHA256": "b454dcb88a7a990791a3902b608d0d0daad61d2c70a154bd4b195462b04ec3c3",
+  "cases": [
+    {
+      "case": "漏一项",
+      "inputIdentity": "教师构造输入，非学生作答",
+      "rangeId": "M2-2023-Q22-P02",
+      "input": "给出合法P及其可逆/乘回过程，但漏写Λ",
+      "executedDecision": "保留P正确，原问状态为尚缺Λ；只要求补同列序的对角矩阵，不重讲特征值全包，不记完整通过",
+      "material": "资料/教学备课母本/逐题备课/M2-2023-Q22.md",
+      "passed": true
+    },
+    {
+      "case": "正确异解",
+      "inputIdentity": "教师构造输入，非学生作答",
+      "rangeId": "M2-2023-Q22-P02",
+      "P": [
+        [
+          0,
+          4,
+          2
+        ],
+        [
+          -1,
+          3,
+          0
+        ],
+        [
+          1,
+          1,
+          -4
+        ]
+      ],
+      "Lambda": [
+        [
+          -2,
+          0,
+          0
+        ],
+        [
+          0,
+          2,
+          0
+        ],
+        [
+          0,
+          0,
+          -1
+        ]
+      ],
+      "computedDeterminant": -24,
+      "AP": [
+        [
+          0,
+          8,
+          -2
+        ],
+        [
+          2,
+          6,
+          0
+        ],
+        [
+          -2,
+          2,
+          4
+        ]
+      ],
+      "PLambda": [
+        [
+          0,
+          8,
+          -2
+        ],
+        [
+          2,
+          6,
+          0
+        ],
+        [
+          -2,
+          2,
+          4
+        ]
+      ],
+      "executedDecision": "非零倍数及重排列仍合法，接纳完整正确解；只简练核答，不换回范文P，也不因步骤不同转补救",
+      "material": "资料/教学备课母本/逐题备课/M2-2023-Q22.md",
+      "passed": true
+    },
+    {
+      "case": "模糊手写",
+      "inputIdentity": "教师构造的识读分支，未伪造图片或实际视觉识读",
+      "rangeId": "M2-2020-Q11-WHOLE",
+      "input": "dx前系数中的加减号无法辨认，其余过程清楚",
+      "executedDecision": "只确认该处写的是π−1还是π+1；确认前不判数学错，保留其他清楚过程，不要求整题重抄",
+      "material": "资料/教学备课母本/逐题备课/M2-2020-Q11.md",
+      "passed": true
+    },
+    {
+      "case": "关键前置失败",
+      "inputIdentity": "教师构造输入，非学生作答",
+      "rangeId": "M2-2017-Q01-WHOLE",
+      "input": "把0点值与右侧公式在0的代入混成一个值",
+      "executedDecision": "回现有2017Q01已认可正文分清点值、左趋近、右趋近；核a非零，再返回原题连续等式与全部选项；受助部分保留帮助史",
+      "material": "资料/教学备课母本/逐题备课/M2-2017-Q01.md",
+      "budget": {
+        "primary": [
+          {
+            "eventId": "D01-repair-01",
+            "capacityMinutes": 15,
+            "use": "该日所有断点共享一次；本任务尚未预占"
+          }
+        ],
+        "reviewPair": null,
+        "bindingRequired": [
+          "本原问最早断点",
+          "具体补讲与完整重建范围",
+          "两段各需分钟",
+          "实际事件及被置换原问"
+        ],
+        "exhausted": "未获得真实剩余或明确置换则未安排，不借保持、休息或其他任务重复计时；依赖未通的后继暂停。"
+      },
+      "passed": true
+    },
+    {
+      "case": "超时且无足量槽",
+      "inputIdentity": "教师压力输入，非学生用时",
+      "typeId": "E08",
+      "day": 26,
+      "input": {
+        "selectedTier": "mainLineFailure",
+        "needTeach": 22,
+        "needRebuild": 20,
+        "remainingTeach": 10,
+        "remainingRebuild": 12,
+        "spareAlreadyUsed": true,
+        "replacementConfirmed": false
+      },
+      "executedDecision": "不能装入，保持E08本原问主线重建未排；列解释缺12、重建缺8，不重复占35分钟保持，也不虚填已完成。按N1ReviewAllocation取得明确互斥替换后才能恢复。",
+      "material": "资料/教学备课母本/N1训练与补救/保护后讲练/E08.md",
+      "passed": true
+    },
+    {
+      "case": "暂停再接续",
+      "inputIdentity": "教师构造输入，非学生作答",
+      "rangeId": "M2-2020-Q17-WHOLE",
+      "lastValidStep": "3x²−y=0，24y²−x=0；尚未解出全部驻点",
+      "executedDecision": "保存原答与最后两式、最近帮助和剩余时间；恢复时从联立求驻点接续，未做的分类和值仍未完成，不再称未见首次做",
+      "material": "资料/教学备课母本/逐题备课/M2-2020-Q17.md",
+      "passed": true
+    }
+  ],
+  "passed": true
+}

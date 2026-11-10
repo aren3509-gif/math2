@@ -1,0 +1,62 @@
+{
+  "reviewId": "main-supplement-review-chain-workflow-closure",
+  "date": "2026-11-02",
+  "actualModel": "gpt-6.1-sol",
+  "reasoningEffort": "high",
+  "scope": "仅核U22 IMPLICIT_SECOND_RESULT.blocks[2]本次公式标记补正及完整JSON单text差异；不重算或重审其他数学。",
+  "inputSHA256": {
+    "work/chain-main-review/U20.json": "7d9c3fdba1d43306d3fffca55358509439385e4831b1aa8e9e3becf8f237fb08",
+    "work/chain-main-review/U21.json": "a73565d6222bd658735e6e9b9b8735040906d2484201e393e449f178a01edd5c",
+    "work/chain-main-review/U22.json": "8fda67b5e66340141c377cd003d01a5b8faaf00ff2a05315ee968dc03ab83caf"
+  },
+  "requiredFindings": [],
+  "reviewHistoryDisclosure": "此前chain-findings扫描漏掉此段裸公式；主控新增可执行门槛实际拦截后，本次补作准确定位和窄复验。原chain-closure不作为本段当时已查出的证明。",
+  "verifiedChange": {
+    "file": "work/chain-main-review/U22.json",
+    "sectionId": "IMPLICIT_SECOND_RESULT",
+    "block0Based": 2,
+    "jsonPath": "/sections/3/blocks/2/text",
+    "before": "通分的分母是D³：平方的一阶导带来D²，外层再除D。分子先提取2−z，再把D=e^z+x代回，即得到完整通式。",
+    "after": "通分的分母是 $D^3$：平方的一阶导带来 $D^2$，外层再除 $D$。分子先提取 $2-z$，再把 $D=e^z+x$ 代回，即得到完整通式。",
+    "fiveFormulaFragments": [
+      "D^3",
+      "D^2",
+      "D",
+      "2-z",
+      "D=e^z+x"
+    ],
+    "allMathMarkersPaired": true,
+    "noCaretOrUnderscoreInOutsideMathText": true,
+    "meaningUnchanged": "分母由一阶导平方带来D²、外层除D得到D³；分子提2−z并代回D=e^z+x，与原已核通分公式完全一致。"
+  },
+  "differenceVerification": {
+    "backup": "archive/正文优选门槛拦截-20261102/U22.json",
+    "backupSHA256": "b871c8d9ba73ce34a127ee6bf74c4f78be3994c7596e3e0ab5fdb01c6d639b4b",
+    "backupMatchesPreviousClosureU22": true,
+    "restoreOnlyTextEqualsEntireBackupJSON": true,
+    "onlyChangedJSONField": "/sections/3/blocks/2/text",
+    "allOtherQuestionsFormulaBlocksFigureAndMetadataIdentical": true,
+    "U20U21HashesUnchangedFromPreviousClosure": true
+  },
+  "inheritedEvidence": [
+    {
+      "path": "work/agents/main-supplement-review/chain-findings.json",
+      "sha256": "4b1605de67198d8f29e7c15dc2c98a8f20ecaec19cd3a019fe27af3317a4c1e8",
+      "scope": "继承未改四题主解、条件、原问和图的增量核验。"
+    },
+    {
+      "path": "work/agents/main-supplement-review/chain-closure.json",
+      "sha256": "94cfa365a0e35ec148376a1238703a42e313e252e6d9daa0bcd571eb38840df7",
+      "scope": "继承此前指定3块的标记关闭及其余字段比较；本次另补漏检段。"
+    }
+  ],
+  "conclusion": "本次指定单段数学标记修正通过，必改项为空；可按当前U22哈希供主控同字节同步。",
+  "workflowBoundary": "本代理未核工作流整体、未运行门槛检查，canonical U22同步与门槛重跑仍由主控执行，不把此窄复验称作全册表达优化完成。",
+  "notDone": [
+    "未改canonical正文/总账/方案",
+    "未重算整批数学/题源",
+    "未生成或操作DOCX/WPS/导航",
+    "未授G5/G6、发布或学生效果"
+  ],
+  "writesOnly": "work/agents/main-supplement-review/chain-workflow-closure.json"
+}

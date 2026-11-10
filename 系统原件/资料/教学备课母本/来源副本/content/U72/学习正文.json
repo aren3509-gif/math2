@@ -1,0 +1,306 @@
+{
+  "schemaVersion": "main-learning-body-v1",
+  "unitId": "U72",
+  "workedParentIds": [
+    "M2-2024-Q22"
+  ],
+  "sections": [
+    {
+      "id": "U72_START",
+      "title": "先由解空间求参数，再做实对称正交变换",
+      "level": 2,
+      "blocks": [
+        {
+          "kind": "paragraph",
+          "text": "先会U52“从消元看基础解系为什么有n−r个向量”的齐次通解与U68的正交化。两问在这里有真实先后：第一问输出a、b，代入BA才得到第二问所需的确定二次型矩阵。"
+        }
+      ]
+    },
+    {
+      "id": "KERNEL_TO_QUAD",
+      "title": "2024年第22题：包含要逐个参数核，“不同解”还要另验",
+      "level": 2,
+      "blocks": [
+        {
+          "kind": "question",
+          "parentId": "M2-2024-Q22",
+          "rangeIds": [
+            "M2-2024-Q22-P01",
+            "M2-2024-Q22-P02"
+          ],
+          "stem": "设 $A=\\begin{pmatrix}0&1&a\\\\1&0&1\\end{pmatrix}$，$B=\\begin{pmatrix}1&1\\\\1&1\\\\b&2\\end{pmatrix}$，$f(x_1,x_2,x_3)=\\boldsymbol{x}^{\\mathrm T}BA\\boldsymbol{x}$，已知 $A\\boldsymbol{x}=\\boldsymbol0$ 的解均是 $B^{\\mathrm T}\\boldsymbol{x}=\\boldsymbol0$ 的解，但这两个方程组不同解。 （1）求 $a,b$ 的值； （2）用正交变换 $\\boldsymbol{x}=Q\\boldsymbol{y}$ 将 $f(x_1,x_2,x_3)$ 化为标准形。",
+          "options": [],
+          "score": 12,
+          "sources": [
+            {
+              "sourceId": "src8",
+              "kind": "paper",
+              "relativePath": "资料/真题原卷/2024年考研数学（二）真题.pdf",
+              "physicalPage": 5,
+              "printedPage": 4,
+              "sha256": "b359bba35eab0ba30433a0da2b3dbb85aa2b05ccaed9ade4a3b08b1933df2279",
+              "pageVerification": "主控已核"
+            },
+            {
+              "sourceId": "src21",
+              "kind": "answer",
+              "relativePath": "资料/答案解析/数学二解析2024.pdf",
+              "physicalPage": 8,
+              "printedPage": null,
+              "sha256": "97d7afcdb0a05562d5cba7612fa21e84b6c48fa1dab942c9dc06d5a81f7bd067",
+              "pageVerification": "历史定位，待本轮逐页核对"
+            },
+            {
+              "sourceId": "src21",
+              "kind": "answer",
+              "relativePath": "资料/答案解析/数学二解析2024.pdf",
+              "physicalPage": 9,
+              "printedPage": null,
+              "sha256": "97d7afcdb0a05562d5cba7612fa21e84b6c48fa1dab942c9dc06d5a81f7bd067",
+              "pageVerification": "历史定位，待本轮逐页核对"
+            }
+          ],
+          "originalParts": [
+            {
+              "rangeId": "M2-2024-Q22-P01",
+              "marker": "（1）"
+            },
+            {
+              "rangeId": "M2-2024-Q22-P02",
+              "marker": "（2）"
+            }
+          ]
+        },
+        {
+          "kind": "note",
+          "text": "第（1）问考点：齐次解集包含与参数。突破：先把Ax=0的全部解写出，代入B转置x=0，而不是仅代零解。",
+          "styleRole": "旁注"
+        },
+        {
+          "kind": "equation",
+          "latex": "Ax=0\\quad\\Longleftrightarrow\\quad x_2+ax_3=0,\\ x_1+x_3=0\\quad\\Longleftrightarrow\\quad x=t\\begin{pmatrix}-1\\\\-a\\\\1\\end{pmatrix},\\ t\\in\\mathbb R.",
+          "editable": true
+        },
+        {
+          "kind": "equation",
+          "latex": "B^{\\mathrm T}x=t\\begin{pmatrix}b-1-a\\\\1-a\\end{pmatrix}.",
+          "editable": true
+        },
+        {
+          "kind": "paragraph",
+          "text": "它必须对所有实数t都为零，所以b−1−a=0、1−a=0，得a=1、b=2。还要验证两组解并不相同：此时B转置x=0只有一条独立方程x1+x2+2x3=0；而Ax=0仍有两条独立方程。也可直接取(1,−1,0)，它满足前者却不满足Ax=0。"
+        },
+        {
+          "kind": "equation",
+          "latex": "\\boxed{a=1,\\quad b=2}. ",
+          "editable": true
+        },
+        {
+          "kind": "note",
+          "text": "第（2）问考点：乘积矩阵、秩1特征方向与正交基。输入是a=1、b=2；此时BA才成为下列实对称矩阵。",
+          "styleRole": "旁注"
+        },
+        {
+          "kind": "equation",
+          "latex": "H=BA=\\begin{pmatrix}1&1&2\\\\1&1&2\\\\2&2&4\\end{pmatrix}=uu^{\\mathrm T},\\qquad u=\\begin{pmatrix}1\\\\1\\\\2\\end{pmatrix}.",
+          "editable": true
+        },
+        {
+          "kind": "paragraph",
+          "text": "Hu=u(u转置u)=6u；凡与u正交的v，都有Hv=0。因此特征值为6、0、0。先在u的正交平面选v：令第三坐标为0，前两个坐标之和就应为0，取v=(1,−1,0)。再找同时与u、v正交的w，需满足w1−w2=0、w1+w2+2w3=0。取w1=w2=1便得w3=−1，于是："
+        },
+        {
+          "kind": "equation",
+          "latex": "v=\\begin{pmatrix}1\\\\-1\\\\0\\end{pmatrix},\\quad w=\\begin{pmatrix}1\\\\1\\\\-1\\end{pmatrix},\\quad u^{\\mathrm T}v=u^{\\mathrm T}w=v^{\\mathrm T}w=0.",
+          "editable": true
+        },
+        {
+          "kind": "paragraph",
+          "text": "三列的长度分别为√6、√2、√3，单位化后取："
+        },
+        {
+          "kind": "equation",
+          "latex": "\\boxed{Q=\\begin{pmatrix}\\frac1{\\sqrt6}&\\frac1{\\sqrt2}&\\frac1{\\sqrt3}\\\\\\frac1{\\sqrt6}&-\\frac1{\\sqrt2}&\\frac1{\\sqrt3}\\\\\\frac2{\\sqrt6}&0&-\\frac1{\\sqrt3}\\end{pmatrix}.}",
+          "editable": true
+        },
+        {
+          "kind": "equation",
+          "latex": "Q^{\\mathrm T}Q=E,\\qquad HQ=Q\\operatorname{diag}(6,0,0),\\qquad\\boxed{f(Qy)=6y_1^2}. ",
+          "editable": true
+        },
+        {
+          "kind": "note",
+          "text": "原问要求标准形，系数6须保留；若继续缩放为y1²，换元便不再是本题要求的正交Q。若两个零特征列不正交，返回u、v、w的内积检查。考场保留包含的参数方程、不同解见证、BA、Q与两项回乘检查，探索如何挑v、w的文字可压缩。",
+          "styleRole": "旁注"
+        }
+      ]
+    }
+  ],
+  "authorMetadata": {
+    "sourceSnapshots": {
+      "M2-2024-Q22": {
+        "id": "M2-2024-Q22",
+        "legacyKey": "2024:22",
+        "year": 2024,
+        "exam": "全国硕士研究生招生考试",
+        "subject": "数学（二）",
+        "paperIdentity": "用户提供本地题卷，不冒称官方全文逐字认证",
+        "questionNumber": 22,
+        "kind": "solution",
+        "score": 12,
+        "scoreEvidence": {
+          "kind": "pdf-question-heading",
+          "sourceId": "src8",
+          "page": 5,
+          "exactText": "22.（本题共12分）"
+        },
+        "fullStem": "题干原文 设 $A=\\begin{pmatrix}0&1&a\\\\1&0&1\\end{pmatrix}$，$B=\\begin{pmatrix}1&1\\\\1&1\\\\b&2\\end{pmatrix}$，$f(x_1,x_2,x_3)=\\boldsymbol{x}^{\\mathrm T}BA\\boldsymbol{x}$，已知 $A\\boldsymbol{x}=\\boldsymbol0$ 的解均是 $B^{\\mathrm T}\\boldsymbol{x}=\\boldsymbol0$ 的解，但这两个方程组不同解。 （1）求 $a,b$ 的值； （2）用正交变换 $\\boldsymbol{x}=Q\\boldsymbol{y}$ 将 $f(x_1,x_2,x_3)$ 化为标准形。",
+        "fullStemStatus": "原转录逐字保留；待本轮完整原页核验后形成核准题面",
+        "originalTranscriptions": [
+          {
+            "id": "new-t24-22a",
+            "stem": "题干原文 设 $A=\\begin{pmatrix}0&1&a\\\\1&0&1\\end{pmatrix}$，$B=\\begin{pmatrix}1&1\\\\1&1\\\\b&2\\end{pmatrix}$，$f(x_1,x_2,x_3)=\\boldsymbol{x}^{\\mathrm T}BA\\boldsymbol{x}$，已知 $A\\boldsymbol{x}=\\boldsymbol0$ 的解均是 $B^{\\mathrm T}\\boldsymbol{x}=\\boldsymbol0$ 的解，但这两个方程组不同解。 （1）求 $a,b$ 的值； （2）用正交变换 $\\boldsymbol{x}=Q\\boldsymbol{y}$ 将 $f(x_1,x_2,x_3)$ 化为标准形。",
+            "knowledge": "6 · 考查知识点 齐次线性方程组；自由变量与通解；解空间的包含与严格包含；转置；参数求解。",
+            "sourceLinks": [
+              {
+                "id": "src8",
+                "page": 5
+              },
+              {
+                "id": "src21",
+                "page": 8
+              }
+            ]
+          },
+          {
+            "id": "new-t24-22b",
+            "stem": "题干原文 设 $A=\\begin{pmatrix}0&1&a\\\\1&0&1\\end{pmatrix}$，$B=\\begin{pmatrix}1&1\\\\1&1\\\\b&2\\end{pmatrix}$，$f(x_1,x_2,x_3)=\\boldsymbol{x}^{\\mathrm T}BA\\boldsymbol{x}$，已知 $A\\boldsymbol{x}=\\boldsymbol0$ 的解均是 $B^{\\mathrm T}\\boldsymbol{x}=\\boldsymbol0$ 的解，但这两个方程组不同解。 （1）求 $a,b$ 的值； （2）用正交变换 $\\boldsymbol{x}=Q\\boldsymbol{y}$ 将 $f(x_1,x_2,x_3)$ 化为标准形。",
+            "knowledge": "6 · 考查知识点 二次型的对称矩阵；实对称矩阵正交对角化；秩一矩阵；特征向量；单位化；二次型标准形。",
+            "sourceLinks": [
+              {
+                "id": "src8",
+                "page": 5
+              },
+              {
+                "id": "src21",
+                "page": 9
+              }
+            ]
+          }
+        ],
+        "sourceRecordAliases": [
+          "new-t24-22a",
+          "new-t24-22b"
+        ],
+        "sources": [
+          {
+            "sourceId": "src8",
+            "kind": "paper",
+            "relativePath": "资料/真题原卷/2024年考研数学（二）真题.pdf",
+            "physicalPage": 5,
+            "printedPage": 4,
+            "sha256": "b359bba35eab0ba30433a0da2b3dbb85aa2b05ccaed9ade4a3b08b1933df2279",
+            "pageVerification": "主控已核"
+          },
+          {
+            "sourceId": "src21",
+            "kind": "answer",
+            "relativePath": "资料/答案解析/数学二解析2024.pdf",
+            "physicalPage": 8,
+            "printedPage": null,
+            "sha256": "97d7afcdb0a05562d5cba7612fa21e84b6c48fa1dab942c9dc06d5a81f7bd067",
+            "pageVerification": "历史定位，待本轮逐页核对"
+          },
+          {
+            "sourceId": "src21",
+            "kind": "answer",
+            "relativePath": "资料/答案解析/数学二解析2024.pdf",
+            "physicalPage": 9,
+            "printedPage": null,
+            "sha256": "97d7afcdb0a05562d5cba7612fa21e84b6c48fa1dab942c9dc06d5a81f7bd067",
+            "pageVerification": "历史定位，待本轮逐页核对"
+          }
+        ],
+        "ranges": [
+          "M2-2024-Q22-P01",
+          "M2-2024-Q22-P02"
+        ],
+        "graphics": {
+          "status": "主控已核本题无独立题图",
+          "items": []
+        },
+        "historicalAnalysis": {
+          "key": "2024:22",
+          "completeTarget": "（1）由两个齐次方程组解集严格包含关系求a,b；（2）求正交变换x=Qy及对应标准形，把xᵀBAx化为标准形。",
+          "syllabusDomains": [
+            "L4",
+            "L6",
+            "L5"
+          ],
+          "requiredAbilities": [
+            "把解集包含及不相同转成参数与秩的限制",
+            "求二次型的实对称矩阵及特征值、标准正交特征向量",
+            "按特征向量顺序构成Q并写出标准形"
+          ],
+          "dependencyChain": [
+            "L4：由严格解集包含确定a,b",
+            "L6：代入参数确定二次型矩阵BA",
+            "L5→L6：输出标准正交特征向量组成Q并得到标准形"
+          ],
+          "conditionTraps": [
+            "解集是包含而非相等，严格性不能丢",
+            "两矩阵A与Bᵀ的尺寸相同，但BA才是二次型中的三阶矩阵",
+            "要求正交变换，任意可逆合同变换不满足要求"
+          ],
+          "reviewNotes": [
+            "两个记录属同题两问，已合并；需同时交付Q和标准形，不能只列特征值。"
+          ],
+          "stemReadInFull": true,
+          "originalPdfReopened": false,
+          "agentDomainProposal": [
+            "L4",
+            "L6",
+            "L5"
+          ],
+          "rootFullTranscriptionRead": true,
+          "rootTaskAndScopeReviewed": true,
+          "analysisStatus": "完整原题任务分析；非教学或原题全解验收"
+        },
+        "materialDifferences": [],
+        "wholeClassification": {
+          "decision": null,
+          "singleMethodAlternative": "待固定粒度并独立求解后审查"
+        },
+        "reviewStatus": {
+          "source": "主控原卷核读完成",
+          "mathematics": "待完整重算",
+          "classification": "候选待裁定",
+          "teaching": "待审",
+          "release": "未发布"
+        },
+        "verifiedStem": "题干原文 设 $A=\\begin{pmatrix}0&1&a\\\\1&0&1\\end{pmatrix}$，$B=\\begin{pmatrix}1&1\\\\1&1\\\\b&2\\end{pmatrix}$，$f(x_1,x_2,x_3)=\\boldsymbol{x}^{\\mathrm T}BA\\boldsymbol{x}$，已知 $A\\boldsymbol{x}=\\boldsymbol0$ 的解均是 $B^{\\mathrm T}\\boldsymbol{x}=\\boldsymbol0$ 的解，但这两个方程组不同解。 （1）求 $a,b$ 的值； （2）用正交变换 $\\boldsymbol{x}=Q\\boldsymbol{y}$ 将 $f(x_1,x_2,x_3)$ 化为标准形。",
+        "verifiedStemStatus": "主控已对本地原卷完整题面核读；选项按原卷A/B/C/D顺序；仅有排版文字差异不改题意",
+        "paperReview": {
+          "actor": "/root",
+          "date": "2026-11-01",
+          "physicalPages": [
+            5
+          ],
+          "printedPages": [
+            4
+          ],
+          "images": [
+            "work/source-pages/2024-paper-p05.png"
+          ],
+          "sourceHash": "b359bba35eab0ba30433a0da2b3dbb85aa2b05ccaed9ade4a3b08b1933df2279",
+          "scope": "本题全部条件、选项、原问、图示与分值；不等于数学和教学通过",
+          "notes": []
+        }
+      }
+    },
+    "exportPolicy": "只导出sections",
+    "stage": "隔离完整审稿，不是正式DOCX",
+    "navigation": "后置",
+    "pagePolicy": "单元另起新页，单元内自然续页；段落与公式不挤排"
+  }
+}

@@ -1,0 +1,308 @@
+{
+  "unitId": "U-INT-IMPROPER-SOURCE-CONFLICT-draft",
+  "title": "作者隔离：两道反常积分原卷与解析重抄冲突",
+  "audience": "全部仅作者，未裁定前不纳入学生首册或独立检验",
+  "dependsOn": [
+    "IMP-B01至B03",
+    "ICOMP-B01至B02",
+    "函数极值的完整符号检查"
+  ],
+  "authorLessons": [
+    {
+      "parentId": "M2-2019-Q03",
+      "sourceStatus": "原卷C分母1+x；解析C分母1+x²，D两源均1+x²。原卷C/D均发散，不能强行单选。",
+      "firstWrittenLine": "\\text{按指定原卷逐项判断，不为匹配单选改分母。}",
+      "blocks": [
+        {
+          "text": "A有限截断分部积分，边界项 $Be^{-B}\\to0$，故收敛值为 $1$。B令 $u=x^2$ 后收敛值为 $1/2$。",
+          "latex": "\\int_0^Bxe^{-x}dx=1-(B+1)e^{-B},\\quad\\int_0^Bxe^{-x^2}dx=\\frac{1-e^{-B^2}}2"
+        },
+        {
+          "text": "原卷C在零附近连续，在无穷远与 $\\pi/(2x)$ 等价，所以发散。",
+          "latex": "\\lim_{x\\to+\\infty}\\frac{\\arctan x/(1+x)}{1/x}=\\frac\\pi2"
+        },
+        {
+          "text": "原卷D直接有限截断积分得到发散。",
+          "latex": "\\int_0^B\\frac{x}{1+x^2}dx=\\frac12\\ln(1+B^2)\\to+\\infty"
+        },
+        {
+          "text": "因此按提供的原卷有C、D两个发散项。解析重抄C为分母 $1+x^2$ 后，该版本C收敛为 $\\pi^2/8$、D发散，给D；这是另一题面版本，不可用答案覆盖原卷。",
+          "latex": "\\int_0^{+\\infty}\\frac{\\arctan x}{1+x^2}dx=\\frac12[(\\arctan x)^2]_0^{+\\infty}=\\frac{\\pi^2}{8}"
+        }
+      ],
+      "check": "原卷D仅x²，本代理曾误读为嵌套指数，已撤回且不用该错误版本。"
+    },
+    {
+      "parentId": "M2-2023-Q06",
+      "sourceStatus": "原卷物理第2页写最大值；解析物理第2页重抄最小值，物理第3页给A。A负号两源一致。",
+      "firstWrittenLine": "u=\\ln x,\\quad f(a)=\\int_{\\ln2}^{+\\infty}u^{-a-1}du.",
+      "blocks": [
+        {
+          "text": "① 先确定函数定义域。只有 $a>0$ 时上式收敛；$a=0$ 为对数发散，$a<0$ 的幂原函数在无穷处不趋有限数。",
+          "latex": "a>0:\\quad f(a)=\\frac{(\\ln2)^{-a}}a"
+        },
+        {
+          "text": "② 令 $c=-\\ln\\ln2>0$。把待求函数化成普通指数商，再求导。",
+          "latex": "f(a)=\\frac{e^{ca}}a,\\quad f^\\prime(a)=\\frac{e^{ca}}{a^2}(ca-1)"
+        },
+        {
+          "text": "③ 唯一驻点为 $a_*=1/c=-1/(\\ln\\ln2)$。正因子不改符号，导数在驻点左负右正，故该点是严格最小值。",
+          "latex": "0<a<a_*:\\ f^\\prime<0;\\qquad a>a_*:\\ f^\\prime>0"
+        },
+        {
+          "text": "④ 两端函数都趋无穷，故整个定义域上无最大值。按原卷所求不能选任一有限 $a_0$。解析版本若所求为最小值，则A正确；B只是常数 $c$，一般不等于 $1/c$；C/D也不是驻点。",
+          "latex": "\\lim_{a\\to0^+}f(a)=\\lim_{a\\to+\\infty}f(a)=+\\infty"
+        }
+      ],
+      "check": "不能仅令导数等于零就称最大，必须检查定义域和符号。保留原题而非把最大静默改成最小。"
+    }
+  ],
+  "sourceEvidence": {
+    "images": [
+      "source-pages/2019-paper-p01.png",
+      "source-pages/2019-Q03-CD-detail.png",
+      "source-pages/2019-answer-p01.png",
+      "source-pages/2023-paper-p02.png",
+      "source-pages/2023-Q06-detail.png",
+      "source-pages/2023-answer-p02.png",
+      "source-pages/2023-answer-p03.png"
+    ],
+    "adjudication": "待主控，不能给来源一致或全题正式通过"
+  },
+  "correctionHistory": [
+    {
+      "claim": "2019Q3D为x/(1+x^{x²})",
+      "status": "误读，撤回；D保持原卷x/(1+x²)。先前独推文件该条作废，现报告保留历史。"
+    },
+    {
+      "claim": "2023Q6A多负号",
+      "status": "低分辨率误读，撤回；两源A均−1/(lnln2)。"
+    },
+    {
+      "claim": "2024Q3应sin³t",
+      "status": "低分辨率误读，撤回；高分辨率原卷指数在t后，是sin(t³)，清单原式保留。"
+    },
+    {
+      "claim": "解析2023Q6也写最大",
+      "status": "撤回；解析第2页明确最小，属于最大/最小两源重抄差异。"
+    }
+  ],
+  "schemaVersion": "fullbook-unit-draft-v1",
+  "actualModel": "gpt-6.1-sol",
+  "reasoningEffort": "high (inherited dispatch)",
+  "status": "完整作者数学与教学候选，待主控审定；来源冲突题单独隔离",
+  "studentEvidence": "无真实学生效果记录，不授达标",
+  "questionRecords": [
+    {
+      "parentId": "M2-2019-Q03",
+      "rangeIds": [
+        "M2-2019-Q03-WHOLE"
+      ],
+      "kind": "choice",
+      "score": 4,
+      "fullStem": "下列反常积分发散的是（ ）。 (A)$\\int_0^{+\\infty}xe^{-x}dx$；(B)$\\int_0^{+\\infty}xe^{-x^2}dx$；(C)$\\int_0^{+\\infty}\\frac{\\arctan x}{1+x}dx$；(D)$\\int_0^{+\\infty}\\frac{x}{1+x^2}dx$。",
+      "options": [
+        {
+          "label": "A",
+          "latex": "\\int_0^{+\\infty}xe^{-x}dx"
+        },
+        {
+          "label": "B",
+          "latex": "\\int_0^{+\\infty}xe^{-x^2}dx"
+        },
+        {
+          "label": "C",
+          "latex": "\\int_0^{+\\infty}\\frac{\\arctan x}{1+x}dx"
+        },
+        {
+          "label": "D",
+          "latex": "\\int_0^{+\\infty}\\frac{x}{1+x^2}dx"
+        }
+      ],
+      "sources": [
+        {
+          "sourceId": "src16",
+          "kind": "answer",
+          "relativePath": "资料/答案解析/数学二解析2019.pdf",
+          "physicalPage": 1,
+          "printedPage": null,
+          "sha256": "9b4d596acfa9e88c1ed468c0af0fbfa05b18d6053ee83da90e7ee01b2473516c",
+          "pageVerification": "本轮已实看此物理页对应完整题面/题解段；原历史定位保留为来源身份，不再表示当前未读。"
+        },
+        {
+          "sourceId": "src3",
+          "kind": "paper",
+          "relativePath": "资料/真题原卷/2019年考研数学（二）真题.pdf",
+          "physicalPage": 1,
+          "printedPage": 1,
+          "sha256": "283a55598e5cc520eff263ae30ed5c5eaf3896bb46435ac720a07871a6cd01a9",
+          "pageVerification": "主控原页已核"
+        }
+      ],
+      "authorOnlyReserved": false,
+      "independentStatus": "此前看过2019解析第1页，非盲审；本次原卷D高分辨率确认后重算",
+      "priorIndependentFile": "improper-independent-before-comparison.json",
+      "allOriginalPartsRetained": true,
+      "completeParentTeaching": [
+        {
+          "parentId": "M2-2019-Q03",
+          "sourceStatus": "原卷C分母1+x；解析C分母1+x²，D两源均1+x²。原卷C/D均发散，不能强行单选。",
+          "firstWrittenLine": "\\text{按指定原卷逐项判断，不为匹配单选改分母。}",
+          "blocks": [
+            {
+              "text": "A有限截断分部积分，边界项 $Be^{-B}\\to0$，故收敛值为 $1$。B令 $u=x^2$ 后收敛值为 $1/2$。",
+              "latex": "\\int_0^Bxe^{-x}dx=1-(B+1)e^{-B},\\quad\\int_0^Bxe^{-x^2}dx=\\frac{1-e^{-B^2}}2"
+            },
+            {
+              "text": "原卷C在零附近连续，在无穷远与 $\\pi/(2x)$ 等价，所以发散。",
+              "latex": "\\lim_{x\\to+\\infty}\\frac{\\arctan x/(1+x)}{1/x}=\\frac\\pi2"
+            },
+            {
+              "text": "原卷D直接有限截断积分得到发散。",
+              "latex": "\\int_0^B\\frac{x}{1+x^2}dx=\\frac12\\ln(1+B^2)\\to+\\infty"
+            },
+            {
+              "text": "因此按提供的原卷有C、D两个发散项。解析重抄C为分母 $1+x^2$ 后，该版本C收敛为 $\\pi^2/8$、D发散，给D；这是另一题面版本，不可用答案覆盖原卷。",
+              "latex": "\\int_0^{+\\infty}\\frac{\\arctan x}{1+x^2}dx=\\frac12[(\\arctan x)^2]_0^{+\\infty}=\\frac{\\pi^2}{8}"
+            }
+          ],
+          "check": "原卷D仅x²，本代理曾误读为嵌套指数，已撤回且不用该错误版本。",
+          "selectionReason": "按所求与条件选择本段完整路线。"
+        }
+      ],
+      "answer": "指定原卷C、D均发散，原单选要求与该题面不一致；解析C改为平方分母后答案D，暂隔离。",
+      "actualOriginalQuestions": [
+        {
+          "id": "M2-2019-Q03-WHOLE",
+          "originalMarker": null,
+          "rangeKind": "unnumbered-whole",
+          "text": "下列反常积分发散的是（ ）。 (A)$\\int_0^{+\\infty}xe^{-x}dx$；(B)$\\int_0^{+\\infty}xe^{-x^2}dx$；(C)$\\int_0^{+\\infty}\\frac{\\arctan x}{1+x}dx$；(D)$\\int_0^{+\\infty}\\frac{x}{1+x^2}dx$。",
+          "sharedConditions": "下列反常积分发散的是（ ）。 \\(\\displaystyle\\int_0^{+\\infty}xe^{-x}\\,dx\\) \\(\\displaystyle\\int_0^{+\\infty}xe^{-x^2}\\,dx\\) \\(\\displaystyle\\int_0^{+\\infty}\\frac{\\arctan x}{1+x}\\,dx\\) \\(\\displaystyle\\int_0^{+\\infty}\\frac{x}{1+x^2}\\,dx\\)",
+          "mathematics": {
+            "result": "指定原卷C、D均发散，原单选要求与该题面不一致；解析C改为平方分母后答案D，暂隔离。",
+            "connectedFullParentDerivationRef": "#/questionRecords/0/completeParentTeaching"
+          },
+          "teaching": {
+            "connectedFullParentLessonRef": "#/questionRecords/0/completeParentTeaching",
+            "retainAllOriginalPartsInOrder": true,
+            "notIndependentProblemCount": "原问不另计新父题，未编号多目标保持WHOLE。"
+          }
+        }
+      ]
+    },
+    {
+      "parentId": "M2-2023-Q06",
+      "rangeIds": [
+        "M2-2023-Q06-WHOLE"
+      ],
+      "kind": "choice",
+      "score": 5,
+      "fullStem": "若函数 $f(a)=\\displaystyle\\int_2^{+\\infty}\\frac1{x(\\ln x)^{a+1}}\\,dx$ 在 $a=a_0$ 处取得最大值，则 $a_0$ 是（ ）。 $-\\dfrac1{\\ln\\ln2}$ $-\\ln\\ln2$ $\\dfrac1{\\ln2}$ $\\ln2$",
+      "options": [
+        {
+          "label": "A",
+          "latex": "-\\frac1{\\ln\\ln2}"
+        },
+        {
+          "label": "B",
+          "latex": "-\\ln\\ln2"
+        },
+        {
+          "label": "C",
+          "latex": "\\frac1{\\ln2}"
+        },
+        {
+          "label": "D",
+          "latex": "\\ln2"
+        }
+      ],
+      "sources": [
+        {
+          "sourceId": "src20",
+          "kind": "answer",
+          "relativePath": "资料/答案解析/数学二解析2023.pdf",
+          "physicalPage": 2,
+          "printedPage": null,
+          "sha256": "4c2b6092263b70befba9c18e5c71890faba90e0bef6b60ede08ca108d975c317",
+          "pageVerification": "本轮已实看此物理页对应完整题面/题解段；原历史定位保留为来源身份，不再表示当前未读。"
+        },
+        {
+          "sourceId": "src20",
+          "kind": "answer",
+          "relativePath": "资料/答案解析/数学二解析2023.pdf",
+          "physicalPage": 3,
+          "printedPage": null,
+          "sha256": "4c2b6092263b70befba9c18e5c71890faba90e0bef6b60ede08ca108d975c317",
+          "pageVerification": "本轮已实看此物理页对应完整题面/题解段；原历史定位保留为来源身份，不再表示当前未读。"
+        },
+        {
+          "sourceId": "src7",
+          "kind": "paper",
+          "relativePath": "资料/真题原卷/2023年考研数学（二）真题.pdf",
+          "physicalPage": 2,
+          "printedPage": null,
+          "sha256": "393af7b66b5cae23624d6fc1afa22e4545b88516938bfb20e184d8cd35e77505",
+          "pageVerification": "主控原页已核"
+        }
+      ],
+      "authorOnlyReserved": false,
+      "independentStatus": "首次独推的历史状态见historicalIndependentStatus；当前已读完整参考段并比对，是否盲审仍按此前实际接触。",
+      "priorIndependentFile": "improper-independent-before-comparison.json",
+      "allOriginalPartsRetained": true,
+      "historicalIndependentStatus": "此前解析第2页已接触，但第3页未读；本轮按原卷逐字核后独推",
+      "completeParentTeaching": [
+        {
+          "parentId": "M2-2023-Q06",
+          "sourceStatus": "原卷物理第2页写最大值；解析物理第2页重抄最小值，物理第3页给A。A负号两源一致。",
+          "firstWrittenLine": "u=\\ln x,\\quad f(a)=\\int_{\\ln2}^{+\\infty}u^{-a-1}du.",
+          "blocks": [
+            {
+              "text": "① 先确定函数定义域。只有 $a>0$ 时上式收敛；$a=0$ 为对数发散，$a<0$ 的幂原函数在无穷处不趋有限数。",
+              "latex": "a>0:\\quad f(a)=\\frac{(\\ln2)^{-a}}a"
+            },
+            {
+              "text": "② 令 $c=-\\ln\\ln2>0$。把待求函数化成普通指数商，再求导。",
+              "latex": "f(a)=\\frac{e^{ca}}a,\\quad f^\\prime(a)=\\frac{e^{ca}}{a^2}(ca-1)"
+            },
+            {
+              "text": "③ 唯一驻点为 $a_*=1/c=-1/(\\ln\\ln2)$。正因子不改符号，导数在驻点左负右正，故该点是严格最小值。",
+              "latex": "0<a<a_*:\\ f^\\prime<0;\\qquad a>a_*:\\ f^\\prime>0"
+            },
+            {
+              "text": "④ 两端函数都趋无穷，故整个定义域上无最大值。按原卷所求不能选任一有限 $a_0$。解析版本若所求为最小值，则A正确；B只是常数 $c$，一般不等于 $1/c$；C/D也不是驻点。",
+              "latex": "\\lim_{a\\to0^+}f(a)=\\lim_{a\\to+\\infty}f(a)=+\\infty"
+            }
+          ],
+          "check": "不能仅令导数等于零就称最大，必须检查定义域和符号。保留原题而非把最大静默改成最小。",
+          "selectionReason": "按所求与条件选择本段完整路线。"
+        }
+      ],
+      "answer": "原卷最大值不存在；解析所求改为最小值则A。保留源冲突，不静默改题。",
+      "actualOriginalQuestions": [
+        {
+          "id": "M2-2023-Q06-WHOLE",
+          "originalMarker": null,
+          "rangeKind": "unnumbered-whole",
+          "text": "若函数 $f(a)=\\displaystyle\\int_2^{+\\infty}\\frac1{x(\\ln x)^{a+1}}\\,dx$ 在 $a=a_0$ 处取得最大值，则 $a_0$ 是（ ）。 $-\\dfrac1{\\ln\\ln2}$ $-\\ln\\ln2$ $\\dfrac1{\\ln2}$ $\\ln2$",
+          "sharedConditions": "若函数 $f(a)=\\displaystyle\\int_2^{+\\infty}\\frac1{x(\\ln x)^{a+1}}\\,dx$ 在 $a=a_0$ 处取得最大值，则 $a_0$ 是（ ）。 $-\\dfrac1{\\ln\\ln2}$ $-\\ln\\ln2$ $\\dfrac1{\\ln2}$ $\\ln2$",
+          "mathematics": {
+            "result": "原卷最大值不存在；解析所求改为最小值则A。保留源冲突，不静默改题。",
+            "connectedFullParentDerivationRef": "#/questionRecords/1/completeParentTeaching"
+          },
+          "teaching": {
+            "connectedFullParentLessonRef": "#/questionRecords/1/completeParentTeaching",
+            "retainAllOriginalPartsInOrder": true,
+            "notIndependentProblemCount": "原问不另计新父题，未编号多目标保持WHOLE。"
+          }
+        }
+      ]
+    }
+  ],
+  "reviewLimits": [
+    "完整父题处理，不拆原问",
+    "预留年题面、方法标签、答案全部仅作者",
+    "首次独立题只完整中性题面，解答在尝试后开放",
+    "未WPS或正式发布，不授全域通过"
+  ],
+  "visualDecision": "本批关键是独立端点极限与正函数比较，用对齐公式展示，不为数量添图。"
+}

@@ -1,0 +1,53 @@
+{
+  "date": "2026-11-02",
+  "actor": "/root",
+  "actualModel": "gpt-6.1-sol",
+  "inputSHA256": {
+    "work/rank-system-main/U52.json": "b166852687f074e7c764fd57f2a572ef847261ba7eca4ef6fcd6249f79da62a9",
+    "work/rank-system-main/U53.json": "6a00bfe75b58f95ee474b5d2eacc7f987f49f3ac3c10debcb63cf253f9d26f6f",
+    "work/rank-system-main/U54.json": "1522e7d9c4ed419ee19f0c56f55e3f094b1e711071806bff6e174d4b8509903d"
+  },
+  "fullSourceSHA256": {
+    "资料/答案解析/数学二解析2018.pdf": "8ae8abbeed79616d36038f5b70f7c69a6a5005c09377327f6b842d9267a4d501",
+    "资料/真题原卷/2018年考研数学（二）真题.pdf": "c4d973842c720bc8fcbaf49cc5971dab307bdeafa4a58b181537c59f7dcaa22e",
+    "work/agents/2023/source-audit-2016-2018/2018-paper-2.png": "afd86dbf643e3b347356626abf7db9d493a4ca912e303637af314aaca3d96397",
+    "资料/答案解析/数学二解析2019.pdf": "9b4d596acfa9e88c1ed468c0af0fbfa05b18d6053ee83da90e7ee01b2473516c",
+    "资料/真题原卷/2019年考研数学（二）真题.pdf": "283a55598e5cc520eff263ae30ed5c5eaf3896bb46435ac720a07871a6cd01a9",
+    "work/agents/2019/paper-1.png": "c3ea7ba960380ccb9fb474e277885f6aa2436642f59fae1ba8ba2669847ae4b5",
+    "资料/答案解析/数学二解析2020.pdf": "19bea13de6d530127921a3917f0dabdbd5e6f158d3ae6747426611de5b553f2c",
+    "资料/真题原卷/2020年考研数学（二）真题.pdf": "16418550646092f294bc9e2987f405f26061270ffda0d731ff992c036ae96a69",
+    "work/agents/2019/source-audit-2020-2021/paper-2020-2.png": "5441cbd9f09d9c9d9604a6aa242d1669dde9952d58285d7ca371ecfa27aadda4",
+    "资料/真题原卷/2025年考研数学（二）真题.pdf": "1830ccc34bd127f76b526222d501f11b63bee69a783a4c5984fd83e0f260fd51",
+    "资料/答案解析/数学二解析2025.pdf": "0146c0edf822c6c9d857eb29a81b260f35a6c382340402b71610e893ceef1141",
+    "work/source-pages/2025-paper-p03.png": "fa62a9ab7e91f51fb81bb014c0e655355e99f96c70e90b4bc0d706b4e5daf5de",
+    "data/原题与小问总表.json": "cae2b2e01e9c5db8a18bcf2c160e4dab80563651e69e7f64b179fcd68dc246ce",
+    "work/rank-system-main/questions.json": "c0f791a18908aa429043e4cb60c828e3c4d1ee6779ff22cf6087156704cf0e73",
+    "work/rank-system-main/questions-only.json": "9113c12193d4e16b77d5447eb4c4169868c310374c559546594374c6fe38d40b",
+    "content/U50/学习正文.json": "afb0e1c45e7f69e688bd68acf8f6e8d16625d37fe783892dd6850f4861c98a91",
+    "content/U51/学习正文.json": "306dfceba0bec1aa6036cee6c04f89ed8e370755b4472df3b023cd8615def633"
+  },
+  "completeDerivations": {
+    "M2-2018-Q08": [
+      "AB第j列=sum_i b_ij αi，所以拼[A AB]列生成范围恰等A，r相等选A。B取A=diag(1,0),B=[0,0;1,0]，拼ABArank2 vs1；C取A diag(1,0),Bdiag(0,1)，拼rank2vsmax1；D取A diag(1,0),B[0,1;0,0]，水平拼rank1、分别转置水平拼rank2。三反例均合法n2，不擅用AB=BA。"
+    ],
+    "M2-2019-Q07": [
+      "4列齐次基础解系2，独立自由参数关系4−rA=2，rA2；全部3阶子式0，代数余子式0，A*0故rA*0选A。不是“只有2个解”。伴随秩n/1/0三支用可逆支、n−1阶非零下界与核维数1上界、所有n−1阶子式零完整证明（n≥2）。"
+    ],
+    "M2-2020-Q07": [
+      "A12非零→删行1列2的3阶子式非零→原列1、3、4独立→rA≥3；不可逆给rA≤3，故3。伴随秩1，kerA*维3。A*A0使每个A列是kerA*中的解；指定三列独立且总核维恰3，所以生成整个核，C。",
+      "其余项都含α2；取4列(e2,0,e3,e4)，首行零、rA3且A12−1，合法。三错项各只含2个非零独立方向，无法生成三维核。此为理论辨错演示，非新增真题。"
+    ],
+    "M2-2025-Q16": [
+      "α4=α1+α2−α3；Ax=(x1+x4)α1+(x2+x4)α2+(x3−x4)α3，右端5α1+4α2−4α3。前三列独立，系数等式充要，x4=t任意，其余5−t,4−t,t−4。换k=4−t，通解p+k v，p=(1,0,0,4),v=(1,1,−1,−1)。",
+      "Ap=α1+4α4；Av0，任意k满足；任意解由系数充要等式覆盖，非只验特解。A只有4列，未擅加4行；独立前三列和第四列关系给rank3及一自由变量，与核方向一致。"
+    ]
+  },
+  "parentCount": 4,
+  "originalRangeCount": 4,
+  "sourceReview": "本批主控实际查看四题完整原卷对应页图，核题干、选项顺序、全部条件和未编号WHOLE身份；本地PDF哈希核同，未新渲染PDF，未冒称本批实看全部解析。",
+  "classification": "原RANK/RANK/RANK/SOL四限定决定保留，不重复增加分类数。",
+  "continuity": "列组合→秩→消元自由变量→子式/伴随三支→核解完整性→非齐次系数比较；只在真实前置处相接。",
+  "figureDecision": "拼接矩阵及反例、删行删列表、分支表和向量通解承担可视化说明，无需把同一文字另画方框。",
+  "editorialRule": "正文保留必要术语、条件、演算、检查和定点补救；施工进度、模型、验收口径只进作者文件。",
+  "limit": "作者数学核源；完整独审闭环、正式WPS及学生效果分别验收"
+}

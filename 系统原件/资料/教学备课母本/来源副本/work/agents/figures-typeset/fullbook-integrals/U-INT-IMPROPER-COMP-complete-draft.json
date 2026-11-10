@@ -1,0 +1,565 @@
+{
+  "unitId": "U-INT-IMPROPER-COMP-draft",
+  "title": "不必求原函数：在每个问题端点与正函数比较",
+  "dependsOn": [
+    "IMP-B01至B03",
+    "无穷小等价与正函数比值",
+    "幂函数原函数",
+    "反证与命题的逆向不成立"
+  ],
+  "learningOutcomes": [
+    "会区分无穷远和有限端点的幂函数收敛条件。",
+    "会按正的有限比值传递敛散性。",
+    "知道比较收敛是充分条件，不能随意反推。"
+  ],
+  "shortPrerequisites": [
+    {
+      "anchor": "ICOMP-B01",
+      "title": "两个幂函数门槛 为什么方向不同",
+      "blocks": [
+        {
+          "text": "在无穷远，先算有限上限再取极限：",
+          "latex": "\\int_1^{+\\infty}x^{-q}dx\\text{ 收敛}\\Longleftrightarrow q>1"
+        },
+        {
+          "text": "在有限端点零附近：",
+          "latex": "\\int_0^1x^{-q}dx\\text{ 收敛}\\Longleftrightarrow q<1"
+        },
+        {
+          "text": "两式都由 $q\\ne1$ 时原函数 $x^{1-q}/(1-q)$，以及 $q=1$ 时 $\\ln x$ 验证。不要背成同一不等号。平移到有限端点 $a$ 时，用距离 $x-a$ 或 $a-x$ 代替 $x$。"
+        }
+      ]
+    },
+    {
+      "anchor": "ICOMP-B02",
+      "title": "比值趋正的有限数 才可直接同敛散",
+      "blocks": [
+        {
+          "text": "若在所查端点附近 $u,v\\ge0$ 且 $u/v\\to L\\in(0,+\\infty)$，则足够靠近端点有常数夹住：",
+          "latex": "\\frac L2v\\le u\\le\\frac{3L}{2}v"
+        },
+        {
+          "text": "把夹逼式在有限截断积分，比较后再取极限，得两者同敛散。仅有 $u/v\\to0$ 通常只能由较大的 $v$ 收敛推出 $u$ 收敛，不能无条件说同敛散。"
+        }
+      ]
+    },
+    {
+      "anchor": "ICOMP-B03",
+      "title": "带对数时先看临界幂次",
+      "blocks": [
+        {
+          "text": "对数因子会影响临界情况，不能把它当常数直接扔掉。令 $u=-\\ln x$ 可把零附近的幂乘对数化成指数尾积分。",
+          "latex": "\\int_0^c\\frac{-\\ln x}{x^p}dx=\\int_{-\\ln c}^{+\\infty}u e^{(p-1)u}du\\quad(0<c<1)"
+        },
+        {
+          "text": "若 $p<1$，令 $d=1-p>0$，原函数为 $-e^{-du}(u/d+1/d^2)$，尾极限有限；若 $p\\ge1$，被积函数至少为 $u$，尾积分发散。"
+        }
+      ]
+    },
+    {
+      "anchor": "ICOMP-B04",
+      "title": "证明一般命题 要查条件和方向",
+      "blocks": [
+        {
+          "text": "要证明“若条件成立则收敛”，应给出能覆盖所有允许函数的理由；要反驳，只需一个满足全部条件却不满足结论的连续非负函数。反例是逻辑论证的一部分，不计为新增原题或独立训练。极限“存在”按通常有限实数解释；无穷大不满足此条件。"
+        }
+      ]
+    }
+  ],
+  "methodDefinition": {
+    "id": "M-ICOMP",
+    "firstWrittenLine": "列出全部问题端点；每个端点单独写正的比较函数与比值极限。",
+    "steps": [
+      "核号并定位端点",
+      "分开端点",
+      "提取主导幂次和必要对数因子",
+      "验证比值为正有限常数或给单向界",
+      "逐端点列条件并取交集",
+      "检查临界值和反向推理"
+    ],
+    "failureBoundary": "不能把一个端点的比较式移到另一个端点；不能从某充分比较条件的结论倒推条件。"
+  },
+  "foundationWalkthrough": {
+    "title": "先把标准幂函数两张门槛表写在纸上",
+    "blocks": [
+      {
+        "text": "第一笔在每个问题端点分别写“趋于0”或“趋于无穷”。再把被积函数改写为某正幂函数乘一个趋正有限数的因子。只有这一步完成，才对照ICOMP-B01的相应门槛。"
+      },
+      {
+        "text": "若两端都可能有问题，各自得到的参数条件必须同时成立，用交集；等号临界往往对应 $\\int du/u$，需要单独写出发散理由。"
+      }
+    ]
+  },
+  "independentPractice": {
+    "neutralQuestionIds": [
+      "M2-2024-Q07"
+    ],
+    "usage": "综合逻辑检验作者候选；先教四段标准短补，首次题面不附针对三个命题的反例或真假数。"
+  },
+  "authorCorrectionAfterAttempt": {
+    "parentId": "M2-2024-Q07",
+    "firstWrittenLine": "\\text{对①③找满足连续非负条件的反例；对②写尾部比较界。}",
+    "blocks": [
+      {
+        "text": "① 取 $f(x)=1/(1+x)$。平方积分由倒数平方原函数得 $1$，原函数积分为对数发散，故①假。",
+        "latex": "\\int_0^{+\\infty}\\frac{dx}{(1+x)^2}=1,\\quad\\int_0^{+\\infty}\\frac{dx}{1+x}=+\\infty"
+      },
+      {
+        "text": "② 设有限实数极限为 $L$，非负性给出 $L\\ge0$。由极限定义，存在 $A\\ge1$，在 $x\\ge A$ 有如下界；右侧幂积分因 $p>1$ 收敛。有限首段由连续性可积，故②真。",
+        "latex": "0\\le x^pf(x)\\le L+1\\Longrightarrow0\\le f(x)\\le\\frac{L+1}{x^p}"
+      },
+      {
+        "text": "③ 取下面在整个非负半轴连续的函数。换元 $u=\\ln(x+e)$，总积分等于 $1$。但任意 $p>1$ 时幂次胜过对数，右式趋无穷，所以没有命题要求的有限极限，③假。",
+        "latex": "f(x)=\\frac1{(x+e)\\ln^2(x+e)},\\quad\\int_0^{+\\infty}f=\\int_1^{+\\infty}u^{-2}du=1,\\quad x^pf(x)\\sim\\frac{x^{p-1}}{\\ln^2x}\\to+\\infty"
+      },
+      {
+        "text": "四选项依次为0、1、2、3个真命题。仅②真，所以选B。"
+      }
+    ],
+    "check": "两个反例都连续、非负，首段无新增奇点。参考③反例用x+2，与本稿x+e同样合法；这是反驳同一命题，不是改原题参数。"
+  },
+  "reservedAuthorLessons": [
+    {
+      "parentId": "M2-2022-Q05",
+      "audience": "预留仅作者",
+      "firstWrittenLine": "\\int_0^1h=\\int_0^{1/2}h+\\int_{1/2}^1h,\\quad h=\\frac{\\ln x}{x^p(1-x)^{1-p}}<0.",
+      "blocks": [
+        {
+          "text": "先取绝对值；原函数恒负，所以敛散性和绝对值一致。零附近的附加因子趋1，故与带对数的幂函数同敛散，利用ICOMP-B03得 $p<1$。",
+          "latex": "|h(x)|\\sim\\frac{-\\ln x}{x^p}\\quad(x\\to0^+)"
+        },
+        {
+          "text": "一附近用基本极限 $-\\ln x/(1-x)\\to1$，其余因子趋1。与有限端点幂函数比较得到 $p>-1$。",
+          "latex": "|h(x)|\\sim(1-x)^p\\quad(x\\to1^-)"
+        },
+        {
+          "text": "两者取交集；$p=1$ 在零端有对数除以 $x$ 发散，$p=-1$ 在一端为倒数距离发散。结果 $-1<p<1$，选A；B上界2过宽，C/D都遗漏一端下界。"
+        }
+      ]
+    },
+    {
+      "parentId": "M2-2026-Q11",
+      "audience": "预留仅作者",
+      "firstWrittenLine": "h(x)=\\frac{\\arctan x}{x^p(x+1)}>0,\\quad\\text{分查 }0^+\\text{ 与 }+\\infty.",
+      "blocks": [
+        {
+          "text": "零附近 $\\arctan x\\sim x$ 且 $x+1\\to1$。有限端点门槛给 $p<2$。",
+          "latex": "h(x)\\sim x^{1-p}\\quad(x\\to0^+)"
+        },
+        {
+          "text": "无穷远反正切趋 $\\pi/2$，$x+1\\sim x$。无穷端门槛给 $p>0$。",
+          "latex": "h(x)\\sim\\frac\\pi2x^{-p-1}\\quad(x\\to+\\infty)"
+        },
+        {
+          "text": "取交集 $0<p<2$。两个边界值分别在一端成为调和型，因此都不取。参考解零附近曾写成 $1/x^{p+1}$，与其结论不一致，正确应为 $1/x^{p-1}$；本稿保留正确等价并记录该局部印误。"
+        }
+      ]
+    }
+  ],
+  "genericRemediation": [
+    {
+      "symptom": "无穷和零端门槛混淆",
+      "returnAnchor": "ICOMP-B01",
+      "action": "先写有限原函数再逐端取极限。"
+    },
+    {
+      "symptom": "比值为零仍称同敛散",
+      "returnAnchor": "ICOMP-B02",
+      "action": "写出所用不等式方向，仅作合法单向推理。"
+    },
+    {
+      "symptom": "临界对数漏查",
+      "returnAnchor": "ICOMP-B03",
+      "action": "先换成指数尾积分再判。"
+    }
+  ],
+  "studentFirstRelease": {
+    "include": [
+      "learningOutcomes",
+      "shortPrerequisites",
+      "methodDefinition",
+      "foundationWalkthrough",
+      "genericRemediation"
+    ],
+    "neutralIndependentQuestionIds": [
+      "M2-2024-Q07"
+    ],
+    "exclude": [
+      "authorCorrectionAfterAttempt",
+      "reservedAuthorLessons",
+      "questionRecords中全部预留题和该独立题特定答案"
+    ]
+  },
+  "sourceEvidence": {
+    "originalAndAnswerSegmentsViewed": true,
+    "answerResultsAgree": true,
+    "localAnswerError": {
+      "parentId": "M2-2026-Q11",
+      "page": 5,
+      "detail": "解析零端等价式指数p+1误，正确p−1；答案(0,2)与正确推导一致。"
+    }
+  },
+  "schemaVersion": "fullbook-unit-draft-v1",
+  "actualModel": "gpt-6.1-sol",
+  "reasoningEffort": "high (inherited dispatch)",
+  "status": "完整作者数学与教学候选，待主控审定；来源冲突题单独隔离",
+  "studentEvidence": "无真实学生效果记录，不授达标",
+  "questionRecords": [
+    {
+      "parentId": "M2-2024-Q07",
+      "rangeIds": [
+        "M2-2024-Q07-WHOLE"
+      ],
+      "kind": "choice",
+      "score": 5,
+      "fullStem": "设非负函数 $f(x)$ 在 $[0,+\\infty)$ 上连续，给出以下三个命题： ①若 $\\displaystyle\\int_0^{+\\infty}f^2(x)\\,dx$ 收敛，则 $\\displaystyle\\int_0^{+\\infty}f(x)\\,dx$ 收敛。 ②若存在 $p>1$，使得 $\\displaystyle\\lim_{x\\to+\\infty}x^pf(x)$ 存在，则 $\\displaystyle\\int_0^{+\\infty}f(x)\\,dx$ 收敛。 ③若 $\\displaystyle\\int_0^{+\\infty}f(x)\\,dx$ 收敛，则存在 $p>1$，使得 $\\displaystyle\\lim_{x\\to+\\infty}x^pf(x)$ 存在。 其中真命题的个数为（ ）。 0 1 2 3",
+      "options": [
+        {
+          "label": "A",
+          "latex": "0"
+        },
+        {
+          "label": "B",
+          "latex": "1"
+        },
+        {
+          "label": "C",
+          "latex": "2"
+        },
+        {
+          "label": "D",
+          "latex": "3"
+        }
+      ],
+      "sources": [
+        {
+          "sourceId": "src8",
+          "kind": "paper",
+          "relativePath": "资料/真题原卷/2024年考研数学（二）真题.pdf",
+          "physicalPage": 2,
+          "printedPage": 1,
+          "sha256": "b359bba35eab0ba30433a0da2b3dbb85aa2b05ccaed9ade4a3b08b1933df2279",
+          "pageVerification": "主控已核"
+        },
+        {
+          "sourceId": "src8",
+          "kind": "paper",
+          "relativePath": "资料/真题原卷/2024年考研数学（二）真题.pdf",
+          "physicalPage": 3,
+          "printedPage": 2,
+          "sha256": "b359bba35eab0ba30433a0da2b3dbb85aa2b05ccaed9ade4a3b08b1933df2279",
+          "pageVerification": "主控已核"
+        },
+        {
+          "sourceId": "src21",
+          "kind": "answer",
+          "relativePath": "资料/答案解析/数学二解析2024.pdf",
+          "physicalPage": 2,
+          "printedPage": null,
+          "sha256": "97d7afcdb0a05562d5cba7612fa21e84b6c48fa1dab942c9dc06d5a81f7bd067",
+          "pageVerification": "本轮已实看此物理页对应完整题面/题解段；原历史定位保留为来源身份，不再表示当前未读。"
+        },
+        {
+          "sourceId": "src21",
+          "kind": "answer",
+          "relativePath": "资料/答案解析/数学二解析2024.pdf",
+          "physicalPage": 3,
+          "printedPage": null,
+          "sha256": "97d7afcdb0a05562d5cba7612fa21e84b6c48fa1dab942c9dc06d5a81f7bd067",
+          "pageVerification": "本轮已实看此物理页对应完整题面/题解段；原历史定位保留为来源身份，不再表示当前未读。"
+        }
+      ],
+      "authorOnlyReserved": false,
+      "independentStatus": "此前看过2024解析第2页，非盲审；重建三个完整判断",
+      "priorIndependentFile": "improper-independent-before-comparison.json",
+      "allOriginalPartsRetained": true,
+      "completeParentTeaching": [
+        {
+          "parentId": "M2-2024-Q07",
+          "firstWrittenLine": "\\text{对①③找满足连续非负条件的反例；对②写尾部比较界。}",
+          "blocks": [
+            {
+              "text": "① 取 $f(x)=1/(1+x)$。平方积分由倒数平方原函数得 $1$，原函数积分为对数发散，故①假。",
+              "latex": "\\int_0^{+\\infty}\\frac{dx}{(1+x)^2}=1,\\quad\\int_0^{+\\infty}\\frac{dx}{1+x}=+\\infty"
+            },
+            {
+              "text": "② 设有限实数极限为 $L$，非负性给出 $L\\ge0$。由极限定义，存在 $A\\ge1$，在 $x\\ge A$ 有如下界；右侧幂积分因 $p>1$ 收敛。有限首段由连续性可积，故②真。",
+              "latex": "0\\le x^pf(x)\\le L+1\\Longrightarrow0\\le f(x)\\le\\frac{L+1}{x^p}"
+            },
+            {
+              "text": "③ 取下面在整个非负半轴连续的函数，换元后总积分为1。为证任意p>1时x^p f(x)都不趋有限数，下一行给出完整对数比较短证。",
+              "latex": "f(x)=\\frac1{(x+e)\\ln^2(x+e)},\\quad\\int_0^{+\\infty}f=\\int_1^{+\\infty}u^{-2}du=1,\\quad x^pf(x)\\sim\\frac{x^{p-1}}{\\ln^2x}\\to+\\infty"
+            },
+            {
+              "text": "③中不能仅断言“幂次胜过对数”。对任意 $p>1$，取 $a=(p-1)/4>0$。当 $x\\ge1$，$t^{a-1}\\ge1/t$，积分并以正数比较：",
+              "latex": "\\ln x=\\int_1^x\\frac{dt}{t}\\le\\int_1^xt^{a-1}dt=\\frac{x^a-1}{a}\\le\\frac{x^a}{a},\\quad \\frac{x^{p-1}}{\\ln^2x}\\ge a^2x^{(p-1)/2}\\to+\\infty."
+            },
+            {
+              "text": "四选项依次为0、1、2、3个真命题。仅②真，所以选B。"
+            }
+          ],
+          "check": "两个反例都连续、非负，首段无新增奇点。参考③反例用x+2，与本稿x+e同样合法；这是反驳同一命题，不是改原题参数。",
+          "selectionReason": "真命题写尾部幂控制，假命题给连续非负反例",
+          "goal": "判断三个反常积分命题并统计真命题数",
+          "difficulty": "收敛不必有幂阶有限极限；需证对数比较",
+          "breakthrough": "需证对数比较；按本题第一笔依次落实，不转入本题未要求的其他任务。",
+          "errorsAndRemediation": [
+            {
+              "wrong": "只说幂快过对数",
+              "returnAnchor": "ICOMP-B03",
+              "action": "用本题a=(p−1)/4积分界"
+            },
+            {
+              "wrong": "反例只在尾部有定义",
+              "returnAnchor": "ICOMP-B04",
+              "action": "用x+e核全半轴连续非负"
+            }
+          ]
+        }
+      ],
+      "answer": "B，仅②为真",
+      "actualOriginalQuestions": [
+        {
+          "id": "M2-2024-Q07-WHOLE",
+          "originalMarker": null,
+          "rangeKind": "unnumbered-whole",
+          "text": "设非负函数 $f(x)$ 在 $[0,+\\infty)$ 上连续，给出以下三个命题： ①若 $\\displaystyle\\int_0^{+\\infty}f^2(x)\\,dx$ 收敛，则 $\\displaystyle\\int_0^{+\\infty}f(x)\\,dx$ 收敛。 ②若存在 $p>1$，使得 $\\displaystyle\\lim_{x\\to+\\infty}x^pf(x)$ 存在，则 $\\displaystyle\\int_0^{+\\infty}f(x)\\,dx$ 收敛。 ③若 $\\displaystyle\\int_0^{+\\infty}f(x)\\,dx$ 收敛，则存在 $p>1$，使得 $\\displaystyle\\lim_{x\\to+\\infty}x^pf(x)$ 存在。 其中真命题的个数为（ ）。 0 1 2 3",
+          "sharedConditions": "题干原文 设非负函数 $f(x)$ 在 $[0,+\\infty)$ 上连续，给出以下三个命题： ①若 $\\displaystyle\\int_0^{+\\infty}f^2(x)\\,dx$ 收敛，则 $\\displaystyle\\int_0^{+\\infty}f(x)\\,dx$ 收敛。 ②若存在 $p>1$，使得 $\\displaystyle\\lim_{x\\to+\\infty}x^pf(x)$ 存在，则 $\\displaystyle\\int_0^{+\\infty}f(x)\\,dx$ 收敛。 ③若 $\\displaystyle\\int_0^{+\\infty}f(x)\\,dx$ 收敛，则存在 $p>1$，使得 $\\displaystyle\\lim_{x\\to+\\infty}x^pf(x)$ 存在。 其中真命题的个数为（ ）。 0 1 2 3",
+          "mathematics": {
+            "result": "B，仅②为真",
+            "connectedFullParentDerivationRef": "#/questionRecords/0/completeParentTeaching"
+          },
+          "teaching": {
+            "connectedFullParentLessonRef": "#/questionRecords/0/completeParentTeaching",
+            "retainAllOriginalPartsInOrder": true,
+            "notIndependentProblemCount": "原问不另计新父题，未编号多目标保持WHOLE。"
+          }
+        }
+      ],
+      "teaching": {
+        "parentId": "M2-2024-Q07",
+        "firstWrittenLine": "\\text{对①③找满足连续非负条件的反例；对②写尾部比较界。}",
+        "blocks": [
+          {
+            "text": "① 取 $f(x)=1/(1+x)$。平方积分由倒数平方原函数得 $1$，原函数积分为对数发散，故①假。",
+            "latex": "\\int_0^{+\\infty}\\frac{dx}{(1+x)^2}=1,\\quad\\int_0^{+\\infty}\\frac{dx}{1+x}=+\\infty"
+          },
+          {
+            "text": "② 设有限实数极限为 $L$，非负性给出 $L\\ge0$。由极限定义，存在 $A\\ge1$，在 $x\\ge A$ 有如下界；右侧幂积分因 $p>1$ 收敛。有限首段由连续性可积，故②真。",
+            "latex": "0\\le x^pf(x)\\le L+1\\Longrightarrow0\\le f(x)\\le\\frac{L+1}{x^p}"
+          },
+          {
+            "text": "③ 取下面在整个非负半轴连续的函数，换元后总积分为1。为证任意p>1时x^p f(x)都不趋有限数，下一行给出完整对数比较短证。",
+            "latex": "f(x)=\\frac1{(x+e)\\ln^2(x+e)},\\quad\\int_0^{+\\infty}f=\\int_1^{+\\infty}u^{-2}du=1,\\quad x^pf(x)\\sim\\frac{x^{p-1}}{\\ln^2x}\\to+\\infty"
+          },
+          {
+            "text": "③中不能仅断言“幂次胜过对数”。对任意 $p>1$，取 $a=(p-1)/4>0$。当 $x\\ge1$，$t^{a-1}\\ge1/t$，积分并以正数比较：",
+            "latex": "\\ln x=\\int_1^x\\frac{dt}{t}\\le\\int_1^xt^{a-1}dt=\\frac{x^a-1}{a}\\le\\frac{x^a}{a},\\quad \\frac{x^{p-1}}{\\ln^2x}\\ge a^2x^{(p-1)/2}\\to+\\infty."
+          },
+          {
+            "text": "四选项依次为0、1、2、3个真命题。仅②真，所以选B。"
+          }
+        ],
+        "check": "两个反例都连续、非负，首段无新增奇点。参考③反例用x+2，与本稿x+e同样合法；这是反驳同一命题，不是改原题参数。",
+        "selectionReason": "真命题写尾部幂控制，假命题给连续非负反例",
+        "goal": "判断三个反常积分命题并统计真命题数",
+        "difficulty": "收敛不必有幂阶有限极限；需证对数比较",
+        "breakthrough": "需证对数比较；按本题第一笔依次落实，不转入本题未要求的其他任务。",
+        "errorsAndRemediation": [
+          {
+            "wrong": "只说幂快过对数",
+            "returnAnchor": "ICOMP-B03",
+            "action": "用本题a=(p−1)/4积分界"
+          },
+          {
+            "wrong": "反例只在尾部有定义",
+            "returnAnchor": "ICOMP-B04",
+            "action": "用x+e核全半轴连续非负"
+          }
+        ]
+      }
+    },
+    {
+      "parentId": "M2-2022-Q05",
+      "rangeIds": [
+        "M2-2022-Q05-WHOLE"
+      ],
+      "kind": "choice",
+      "score": 5,
+      "fullStem": "设 $p$ 为常数，若反常积分 $\\displaystyle\\int_0^1\\frac{\\ln x}{x^p(1-x)^{1-p}}dx$ 收敛，则 $p$ 的取值范围是（ ）。 $(-1,1)$。 $(-1,2)$。 $(-\\infty,1)$。 $(-\\infty,2)$。",
+      "options": [
+        {
+          "label": "A",
+          "latex": "(-1,1)"
+        },
+        {
+          "label": "B",
+          "latex": "(-1,2)"
+        },
+        {
+          "label": "C",
+          "latex": "(-\\infty,1)"
+        },
+        {
+          "label": "D",
+          "latex": "(-\\infty,2)"
+        }
+      ],
+      "sources": [
+        {
+          "sourceId": "src19",
+          "kind": "answer",
+          "relativePath": "资料/答案解析/数学二解析2022.pdf",
+          "physicalPage": 5,
+          "printedPage": null,
+          "sha256": "48b64e28c1cc881231c846850acf9fd32e376becc5875f5055b570be949a7463",
+          "pageVerification": "本轮已实看此物理页对应完整题面/题解段；原历史定位保留为来源身份，不再表示当前未读。"
+        },
+        {
+          "sourceId": "src19",
+          "kind": "answer",
+          "relativePath": "资料/答案解析/数学二解析2022.pdf",
+          "physicalPage": 6,
+          "printedPage": null,
+          "sha256": "48b64e28c1cc881231c846850acf9fd32e376becc5875f5055b570be949a7463",
+          "pageVerification": "本轮已实看此物理页对应完整题面/题解段；原历史定位保留为来源身份，不再表示当前未读。"
+        },
+        {
+          "sourceId": "src6",
+          "kind": "paper",
+          "relativePath": "资料/真题原卷/2022年考研数学（二）真题.pdf",
+          "physicalPage": 1,
+          "printedPage": 1,
+          "sha256": "9a1648a23f18bf6670168262c113d7e007e5fa30b6dd6df5bcf5dd1ea39c259d",
+          "pageVerification": "主控原页已核"
+        }
+      ],
+      "authorOnlyReserved": true,
+      "independentStatus": "2022预留；此前看过相关解析第6页，按原卷重算，不计盲解",
+      "priorIndependentFile": "improper-independent-before-comparison.json",
+      "allOriginalPartsRetained": true,
+      "completeParentTeaching": [
+        {
+          "parentId": "M2-2022-Q05",
+          "audience": "预留仅作者",
+          "firstWrittenLine": "\\int_0^1h=\\int_0^{1/2}h+\\int_{1/2}^1h,\\quad h=\\frac{\\ln x}{x^p(1-x)^{1-p}}<0.",
+          "blocks": [
+            {
+              "text": "先取绝对值；原函数恒负，所以敛散性和绝对值一致。零附近的附加因子趋1，故与带对数的幂函数同敛散，利用ICOMP-B03得 $p<1$。",
+              "latex": "|h(x)|\\sim\\frac{-\\ln x}{x^p}\\quad(x\\to0^+)"
+            },
+            {
+              "text": "一附近用基本极限 $-\\ln x/(1-x)\\to1$，其余因子趋1。与有限端点幂函数比较得到 $p>-1$。",
+              "latex": "|h(x)|\\sim(1-x)^p\\quad(x\\to1^-)"
+            },
+            {
+              "text": "两者取交集；$p=1$ 在零端有对数除以 $x$ 发散，$p=-1$ 在一端为倒数距离发散。结果 $-1<p<1$，选A；B上界2过宽，C/D都遗漏一端下界。"
+            }
+          ],
+          "selectionReason": "按所求与条件选择本段完整路线。"
+        }
+      ],
+      "answer": "A，−1<p<1",
+      "actualOriginalQuestions": [
+        {
+          "id": "M2-2022-Q05-WHOLE",
+          "originalMarker": null,
+          "rangeKind": "unnumbered-whole",
+          "text": "设 $p$ 为常数，若反常积分 $\\displaystyle\\int_0^1\\frac{\\ln x}{x^p(1-x)^{1-p}}dx$ 收敛，则 $p$ 的取值范围是（ ）。 $(-1,1)$。 $(-1,2)$。 $(-\\infty,1)$。 $(-\\infty,2)$。",
+          "sharedConditions": "设 $p$ 为常数，若反常积分 $\\displaystyle\\int_0^1\\frac{\\ln x}{x^p(1-x)^{1-p}}dx$ 收敛，则 $p$ 的取值范围是（ ）。 $(-1,1)$。 $(-1,2)$。 $(-\\infty,1)$。 $(-\\infty,2)$。",
+          "mathematics": {
+            "result": "A，−1<p<1",
+            "connectedFullParentDerivationRef": "#/questionRecords/1/completeParentTeaching"
+          },
+          "teaching": {
+            "connectedFullParentLessonRef": "#/questionRecords/1/completeParentTeaching",
+            "retainAllOriginalPartsInOrder": true,
+            "notIndependentProblemCount": "原问不另计新父题，未编号多目标保持WHOLE。"
+          }
+        }
+      ]
+    },
+    {
+      "parentId": "M2-2026-Q11",
+      "rangeIds": [
+        "M2-2026-Q11-WHOLE"
+      ],
+      "kind": "fill",
+      "score": 5,
+      "fullStem": "设 $p$ 为常数，若反常积分 $\\displaystyle\\int_0^{+\\infty}\\frac{\\arctan x}{x^p(x+1)}\\,dx$ 收敛，则 $p$ 的取值范围是 $\\underline{\\qquad}$。",
+      "options": null,
+      "sources": [
+        {
+          "sourceId": "src10",
+          "kind": "paper",
+          "relativePath": "资料/真题原卷/2026年考研数学（二）真题.pdf",
+          "physicalPage": 2,
+          "printedPage": 2,
+          "sha256": "e03b3d49673e86e69a7507b6f14e458da90384ec741f3ee7a8cc5c31f00ae19c",
+          "pageVerification": "主控已核"
+        },
+        {
+          "sourceId": "src23",
+          "kind": "answer",
+          "relativePath": "资料/答案解析/数学二解析2026.pdf",
+          "physicalPage": 5,
+          "printedPage": null,
+          "sha256": "273b783c615d9df1cd81c2cc337318d96055f50509ed1529d9d0969e12ccab3c",
+          "pageVerification": "本轮完整对应参考段实看"
+        }
+      ],
+      "authorOnlyReserved": true,
+      "independentStatus": "首次独推的历史状态见historicalIndependentStatus；当前已读完整参考段并比对，是否盲审仍按此前实际接触。",
+      "priorIndependentFile": "improper-independent-before-comparison.json",
+      "allOriginalPartsRetained": true,
+      "historicalIndependentStatus": "2026作者预留；先独推，尚未核对应参考段",
+      "completeParentTeaching": [
+        {
+          "parentId": "M2-2026-Q11",
+          "audience": "预留仅作者",
+          "firstWrittenLine": "h(x)=\\frac{\\arctan x}{x^p(x+1)}>0,\\quad\\text{分查 }0^+\\text{ 与 }+\\infty.",
+          "blocks": [
+            {
+              "text": "零附近 $\\arctan x\\sim x$ 且 $x+1\\to1$。有限端点门槛给 $p<2$。",
+              "latex": "h(x)\\sim x^{1-p}\\quad(x\\to0^+)"
+            },
+            {
+              "text": "无穷远反正切趋 $\\pi/2$，$x+1\\sim x$。无穷端门槛给 $p>0$。",
+              "latex": "h(x)\\sim\\frac\\pi2x^{-p-1}\\quad(x\\to+\\infty)"
+            },
+            {
+              "text": "取交集 $0<p<2$。两个边界值分别在一端成为调和型，因此都不取。参考解零附近曾写成 $1/x^{p+1}$，与其结论不一致，正确应为 $1/x^{p-1}$；本稿保留正确等价并记录该局部印误。"
+            }
+          ],
+          "selectionReason": "按所求与条件选择本段完整路线。"
+        }
+      ],
+      "answer": "0<p<2",
+      "actualOriginalQuestions": [
+        {
+          "id": "M2-2026-Q11-WHOLE",
+          "originalMarker": null,
+          "rangeKind": "unnumbered-whole",
+          "text": "设 $p$ 为常数，若反常积分 $\\displaystyle\\int_0^{+\\infty}\\frac{\\arctan x}{x^p(x+1)}\\,dx$ 收敛，则 $p$ 的取值范围是 $\\underline{\\qquad}$。",
+          "sharedConditions": "题干原文 设 $p$ 为常数，若反常积分 $\\displaystyle\\int_0^{+\\infty}\\frac{\\arctan x}{x^p(x+1)}\\,dx$ 收敛，则 $p$ 的取值范围是 $\\underline{\\qquad}$。",
+          "mathematics": {
+            "result": "0<p<2",
+            "connectedFullParentDerivationRef": "#/questionRecords/2/completeParentTeaching"
+          },
+          "teaching": {
+            "connectedFullParentLessonRef": "#/questionRecords/2/completeParentTeaching",
+            "retainAllOriginalPartsInOrder": true,
+            "notIndependentProblemCount": "原问不另计新父题，未编号多目标保持WHOLE。"
+          }
+        }
+      ]
+    }
+  ],
+  "reviewLimits": [
+    "完整父题处理，不拆原问",
+    "预留年题面、方法标签、答案全部仅作者",
+    "首次独立题只完整中性题面，解答在尝试后开放",
+    "未WPS或正式发布，不授全域通过"
+  ],
+  "visualDecision": "本批关键是独立端点极限与正函数比较，用对齐公式展示，不为数量添图。"
+}

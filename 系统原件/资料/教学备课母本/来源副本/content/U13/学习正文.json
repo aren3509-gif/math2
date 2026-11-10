@@ -1,0 +1,594 @@
+{
+  "schemaVersion": "main-learning-body-v1",
+  "unitId": "U13",
+  "workedParentIds": [
+    "M2-2016-Q22"
+  ],
+  "sections": [
+    {
+      "id": "U13_START",
+      "title": "十三  含参数方程组与全部解",
+      "level": 1,
+      "blocks": [
+        {
+          "kind": "question",
+          "id": "Q_M2_2016_Q22",
+          "parentId": "M2-2016-Q22",
+          "rangeIds": [
+            "M2-2016-Q22-P01",
+            "M2-2016-Q22-P02"
+          ],
+          "stem": "设矩阵 $A=\\begin{pmatrix}1&1&1-a\\\\1&0&a\\\\a+1&1&a+1\\end{pmatrix}$，$\\beta=\\begin{pmatrix}0\\\\1\\\\2a-2\\end{pmatrix}$，且方程组 $Ax=\\beta$ 无解。 （Ⅰ）求 $a$ 的值； （Ⅱ）求方程组 $A^{\\mathrm T}Ax=A^{\\mathrm T}\\beta$ 的通解。",
+          "options": null,
+          "score": 11,
+          "originalParts": [
+            {
+              "rangeId": "M2-2016-Q22-P01",
+              "label": "（Ⅰ）",
+              "originalText": "求a的值；"
+            },
+            {
+              "rangeId": "M2-2016-Q22-P02",
+              "label": "（Ⅱ）",
+              "originalText": "求方程组AᵀAx=Aᵀβ的通解。"
+            }
+          ],
+          "sources": [
+            {
+              "sourceId": "src0",
+              "path": "资料/真题原卷/2016年考研数学（二）真题.pdf",
+              "sha256": "37c1683df5f7df67fa4396468a363dbb79cd1a1bd6c400b3c676acb3685b522c",
+              "physicalPage": 4,
+              "printedPage": 4,
+              "agentViewed": true
+            },
+            {
+              "sourceId": "src13",
+              "path": "资料/答案解析/数学二解析2016.pdf",
+              "sha256": "8b3ef1bb98131eae2841b6aebb7282a069a8f8113deb954f9eb2f1d39ee7b98e",
+              "physicalPage": 8,
+              "printedPage": 156,
+              "agentViewed": true
+            }
+          ]
+        },
+        {
+          "kind": "heading",
+          "text": "两问怎样连接",
+          "id": null,
+          "level": 3
+        },
+        {
+          "kind": "paragraph",
+          "text": "第Ⅰ问用原方程“无解”确定参数；第Ⅱ问把这个参数代入指定的新方程，再求全部解。新方程不一定与原方程同解。"
+        },
+        {
+          "kind": "note",
+          "text": "前置　初等行变换、转置和矩阵乘法。下面补增广矩阵、参数分支、自由变量与通解，不要求先背秩判据。",
+          "styleRole": "旁注"
+        },
+        {
+          "kind": "reference",
+          "text": "补保解的行变换",
+          "target": "ROW_RULES",
+          "resolution": "正文定位；跳转阶段统一接线"
+        },
+        {
+          "kind": "reference",
+          "text": "补转置与矩阵乘法",
+          "target": "MAT_PRODUCT",
+          "resolution": "正文定位；跳转阶段统一接线"
+        },
+        {
+          "kind": "reference",
+          "text": "补逆矩阵与约去的条件",
+          "target": "MAT_INVERSE",
+          "resolution": "正文定位；跳转阶段统一接线"
+        },
+        {
+          "kind": "note",
+          "text": "第Ⅰ问考点　参数消元与无解条件；突破是先保留未除的最后一行。第Ⅱ问考点　矩阵乘法与通解；突破是重算新方程，并用自由参数覆盖全部解。",
+          "styleRole": "旁注"
+        }
+      ]
+    },
+    {
+      "id": "ELIM_AUGMENT",
+      "title": "把常数列带着一起算",
+      "level": 2,
+      "blocks": [
+        {
+          "kind": "paragraph",
+          "text": "x是列向量$(x_1,x_2,x_3)^{\\mathrm T}$。$Ax=\\beta$等于三条普通一次方程，把右端常数接到系数矩阵后面，记为增广矩阵(A|β)。竖线只分隔系数和右端。"
+        },
+        {
+          "kind": "equation",
+          "latex": "(A\\mid\\beta)=\\left(\\begin{matrix}1&1&1-a\\\\1&0&a\\\\a+1&1&a+1\\end{matrix}\\middle|\\begin{matrix}0\\\\1\\\\2a-2\\end{matrix}\\right)",
+          "editable": true
+        },
+        {
+          "kind": "paragraph",
+          "text": "把一条等式的k倍加到另一条等式，两边同时做，得到的方程组与原来同解。反向减去同一倍数就能恢复，所以不会丢解。"
+        },
+        {
+          "kind": "heading",
+          "text": "行操作必须包括最右端",
+          "id": null,
+          "level": 3
+        },
+        {
+          "kind": "paragraph",
+          "text": "例如用第1行去消第2行首项，四个位置都要相减："
+        },
+        {
+          "kind": "equation",
+          "latex": "(1,0,a\\mid1)-(1,1,1-a\\mid0)=(0,-1,2a-1\\mid1).",
+          "editable": true
+        },
+        {
+          "kind": "heading",
+          "text": "零行先翻译回等式",
+          "id": null,
+          "level": 3
+        },
+        {
+          "kind": "table",
+          "headers": [
+            "一行表示的等式",
+            "含义"
+          ],
+          "rows": [
+            [
+              "$0=0$",
+              "没有新增限制；不能由此判无解"
+            ],
+            [
+              "$0=c,\\ c\\ne0$",
+              "出现矛盾；任何未知数都不可能满足"
+            ],
+            [
+              "$kx_j=c,\\ k\\ne0$",
+              "这一行可回代求 $x_j=c/k$"
+            ]
+          ]
+        },
+        {
+          "kind": "note",
+          "text": "带参数的系数可能为0。先检查是否为0，再决定能不能除；不要边除边补分支。",
+          "styleRole": "旁注"
+        }
+      ]
+    },
+    {
+      "id": "ELIM_REDUCE",
+      "title": "第Ⅰ问  只用倍加消元",
+      "level": 2,
+      "blocks": [
+        {
+          "kind": "reference",
+          "text": "2016年第22题完整题面",
+          "target": "Q_M2_2016_Q22",
+          "resolution": "正文定位；跳转阶段统一接线"
+        },
+        {
+          "kind": "paragraph",
+          "text": "第一笔做 $R_2\\leftarrow R_2-R_1$、$R_3\\leftarrow R_3-(a+1)R_1$。第1行始终不动："
+        },
+        {
+          "kind": "equation",
+          "latex": "\\left(\\begin{matrix}1&1&1-a\\\\0&-1&2a-1\\\\0&-a&a^2+a\\end{matrix}\\middle|\\begin{matrix}0\\\\1\\\\2a-2\\end{matrix}\\right)",
+          "editable": true
+        },
+        {
+          "kind": "paragraph",
+          "text": "第三行第3项要展开完整："
+        },
+        {
+          "kind": "equation",
+          "latex": "(a+1)-(a+1)(1-a)=a^2+a.",
+          "editable": true
+        },
+        {
+          "kind": "paragraph",
+          "text": "再用刚得到的新第2行，做 $R_3\\leftarrow R_3-aR_2$："
+        },
+        {
+          "kind": "equation",
+          "latex": "\\left(\\begin{matrix}1&1&1-a\\\\0&-1&2a-1\\\\0&0&a(2-a)\\end{matrix}\\middle|\\begin{matrix}0\\\\1\\\\a-2\\end{matrix}\\right)",
+          "editable": true
+        },
+        {
+          "kind": "heading",
+          "text": "最后一行两边分别核",
+          "id": null,
+          "level": 3
+        },
+        {
+          "kind": "equation",
+          "latex": "a^2+a-a(2a-1)=a(2-a),\\qquad2a-2-a=a-2.",
+          "editable": true
+        },
+        {
+          "kind": "paragraph",
+          "text": "到这里还没有除任何带参数的量，所有操作对每个实数a都合法。最后一行就是分支入口："
+        },
+        {
+          "kind": "equation",
+          "latex": "a(2-a)x_3=a-2.",
+          "editable": true
+        }
+      ]
+    },
+    {
+      "id": "ELIM_BRANCH",
+      "title": "先分三类  再决定是否回代",
+      "level": 2,
+      "blocks": [
+        {
+          "kind": "equation",
+          "latex": "a(2-a)x_3=a-2.",
+          "editable": true
+        },
+        {
+          "kind": "figure",
+          "path": "content/U13/assets/参数三分支.png",
+          "source": "content/U13/assets/参数三分支.svg",
+          "sha256": "0c9a9e1da69989db0cb0e55d339f76db7446977074a0368eb297b4c37c24770d",
+          "role": "教学示意",
+          "purpose": "对同一条未除参数的等式分三类，防止把零等式误当无解或先除参数漏解",
+          "altText": "a=0得到0=-2，无解；a=2得到0=0，结合前两行有无穷多解；a不等于0或2时逐行回代有唯一解。原题只保留a=0。",
+          "data": {
+            "kind": "table",
+            "headers": [
+              "参数",
+              "未除等式变成",
+              "结论"
+            ],
+            "rows": [
+              [
+                "$a=0$",
+                "$0=-2$",
+                "矛盾，无解"
+              ],
+              [
+                "$a=2$",
+                "$0=0$",
+                "没有新增限制；继续看前两行"
+              ],
+              [
+                "$a\\ne0,2$",
+                "$a(2-a)\\ne0$",
+                "从第3行往上回代，有唯一解"
+              ]
+            ]
+          }
+        },
+        {
+          "kind": "heading",
+          "text": "a=2时要给出有解的证据",
+          "id": null,
+          "level": 3
+        },
+        {
+          "kind": "equation",
+          "latex": "-x_2+3x_3=1,\\qquad x_1+x_2-x_3=0.",
+          "editable": true
+        },
+        {
+          "kind": "paragraph",
+          "text": "设$x_3=t$，t任取实数，按顺序得："
+        },
+        {
+          "kind": "equation",
+          "latex": "x_3=t,\\quad x_2=3t-1,\\quad x_1=1-2t.",
+          "editable": true
+        },
+        {
+          "kind": "paragraph",
+          "text": "所以这时有无穷多解，不符合原题。其余非0、2的a，三行分别能确定x₃、x₂、x₁，也不符合无解条件。"
+        },
+        {
+          "kind": "note",
+          "text": "其余分支的回查：仅当 $a\\ne0,2$，可在最后一行约去 $a-2$，先得 $x_3=-1/a$；再依次回代第二行、第一行。",
+          "styleRole": "旁注"
+        },
+        {
+          "kind": "equation",
+          "latex": "a\\ne0,2:\\quad x_3=-\\frac1a,\\qquad x_2=\\frac1a-3,\\qquad x_1=2.",
+          "editable": true
+        },
+        {
+          "kind": "paragraph",
+          "text": "这给出了其余参数确实有解的证据。不能把约分后的等式拿回被排除的参数处，代替原来的未除等式。"
+        },
+        {
+          "kind": "equation",
+          "latex": "\\boxed{a=0}.",
+          "editable": true
+        },
+        {
+          "kind": "note",
+          "text": "检查动作　写出0、2、其余三类，再对照原题只保留“无解”这一类。零等式和矛盾等式不能混为一谈。",
+          "styleRole": "旁注"
+        }
+      ]
+    },
+    {
+      "id": "ELIM_NEW",
+      "title": "第Ⅱ问  先重算新方程",
+      "level": 2,
+      "blocks": [
+        {
+          "kind": "paragraph",
+          "text": "把a=0代回原矩阵和右端："
+        },
+        {
+          "kind": "equation",
+          "latex": "A=\\left(\\;\\begin{matrix}1&1&1\\\\1&0&0\\\\1&1&1\\end{matrix}\\;\\right),\\qquad\\beta=\\left(\\;\\begin{matrix}0\\\\1\\\\-2\\end{matrix}\\;\\right).",
+          "editable": true
+        },
+        {
+          "kind": "paragraph",
+          "text": "由$Ax=\\beta$可以推出$A^{\\mathrm T}Ax=A^{\\mathrm T}\\beta$，反过来却需要额外条件。此时原方程无解，不能把Aᵀ当作可约掉的数；直接计算题目指定的新方程。"
+        },
+        {
+          "kind": "heading",
+          "text": "行乘列  系数和右端都要重算",
+          "id": null,
+          "level": 3
+        },
+        {
+          "kind": "paragraph",
+          "text": "AᵀA的第(i,j)项等于A的第i列与第j列对应相乘再相加。先示范两个位置："
+        },
+        {
+          "kind": "equation",
+          "latex": "(A^{\\mathrm T}A)_{11}=1^2+1^2+1^2=3,\\qquad(A^{\\mathrm T}A)_{12}=1\\cdot1+1\\cdot0+1\\cdot1=2.",
+          "editable": true
+        },
+        {
+          "kind": "equation",
+          "latex": "(A^{\\mathrm T}\\beta)_1=1\\cdot0+1\\cdot1+1\\cdot(-2)=-1.",
+          "editable": true
+        },
+        {
+          "kind": "paragraph",
+          "text": "第2、3列相同，所以对应计算也相同，完整结果为："
+        },
+        {
+          "kind": "equation",
+          "latex": "A^{\\mathrm T}A=\\left(\\;\\begin{matrix}3&2&2\\\\2&2&2\\\\2&2&2\\end{matrix}\\;\\right),\\qquad A^{\\mathrm T}\\beta=\\left(\\;\\begin{matrix}-1\\\\-2\\\\-2\\end{matrix}\\;\\right).",
+          "editable": true
+        }
+      ]
+    },
+    {
+      "id": "ELIM_FREE",
+      "title": "通解  一个参数收齐全部解",
+      "level": 2,
+      "blocks": [
+        {
+          "kind": "paragraph",
+          "text": "把新方程按行展开。第2、3式相同；第1式减第2式先得$x_1=1$，再代回第2式："
+        },
+        {
+          "kind": "equation",
+          "latex": "\\begin{cases}3x_1+2x_2+2x_3=-1,\\\\2x_1+2x_2+2x_3=-2,\\\\2x_1+2x_2+2x_3=-2\\end{cases}\\quad\\Longleftrightarrow\\quad\\begin{cases}x_1=1,\\\\x_2+x_3=-2.\\end{cases}",
+          "editable": true
+        },
+        {
+          "kind": "paragraph",
+          "text": "x₃没有被单独限制。设$x_3=t$，t是任意实数，就有$x_2=-2-t$。把它写成一个固定解加一个自由方向："
+        },
+        {
+          "kind": "equation",
+          "latex": "x=\\left(\\;\\begin{matrix}1\\\\-2\\\\0\\end{matrix}\\;\\right)+t\\left(\\;\\begin{matrix}0\\\\-1\\\\1\\end{matrix}\\;\\right),\\qquad t\\in\\mathbb R.",
+          "editable": true
+        },
+        {
+          "kind": "heading",
+          "text": "为什么这就是全部解",
+          "id": null,
+          "level": 3
+        },
+        {
+          "kind": "paragraph",
+          "text": "任意t代入两个简化等式都成立，所以参数式中的每个向量都是解。反过来，任何解都有自己的x₃，取$t=x_3$后，x₁、x₂只能是上面的值，所以没有漏解。"
+        },
+        {
+          "kind": "heading",
+          "text": "代回新式  再辨清旧式",
+          "id": null,
+          "level": 3
+        },
+        {
+          "kind": "equation",
+          "latex": "A^{\\mathrm T}Ax=\\left(\\;\\begin{matrix}-1\\\\-2\\\\-2\\end{matrix}\\;\\right)=A^{\\mathrm T}\\beta.",
+          "editable": true
+        },
+        {
+          "kind": "equation",
+          "latex": "Ax-\\beta=\\left(\\;\\begin{matrix}-1\\\\0\\\\1\\end{matrix}\\;\\right)\\ne0,\\qquad A^{\\mathrm T}(Ax-\\beta)=\\left(\\;\\begin{matrix}0\\\\0\\\\0\\end{matrix}\\;\\right).",
+          "editable": true
+        },
+        {
+          "kind": "paragraph",
+          "text": "原式的误差仍不为0，左乘后却成为0。这就解释了原方程无解而新方程有解，两者并不矛盾。"
+        }
+      ]
+    },
+    {
+      "id": "ELIM_REMEDY",
+      "title": "参数消元的回查与短补",
+      "level": 2,
+      "blocks": [
+        {
+          "kind": "table",
+          "headers": [
+            "症状",
+            "返回哪里",
+            "补完做什么"
+          ],
+          "rows": [
+            [
+              "常数列漏算",
+              {
+                "text": "增广矩阵",
+                "target": "ELIM_AUGMENT"
+              },
+              "每次连最右端一起倍加"
+            ],
+            [
+              "消元中间项变号",
+              {
+                "text": "两步消元",
+                "target": "ELIM_REDUCE"
+              },
+              "逐项重算第三行第3项和右端"
+            ],
+            [
+              "a=2也判无解",
+              {
+                "text": "三类分支",
+                "target": "ELIM_BRANCH"
+              },
+              "把末行写成0=0，再回前两行"
+            ],
+            [
+              "直接约掉Aᵀ",
+              {
+                "text": "重算新方程",
+                "target": "ELIM_NEW"
+              },
+              "分别算AᵀA和Aᵀβ"
+            ],
+            [
+              "只写一个特解",
+              {
+                "text": "通解覆盖",
+                "target": "ELIM_FREE"
+              },
+              "设自由变量t，写t∈R并反向覆盖"
+            ]
+          ]
+        },
+        {
+          "kind": "table",
+          "headers": [
+            "当前拿到什么",
+            "现在做什么",
+            "交给下一步什么"
+          ],
+          "rows": [
+            [
+              "原方程无解",
+              "保留参数消元，再查矛盾行",
+              "$a=0$"
+            ],
+            [
+              "$a=0$",
+              "代回原矩阵，重新做转置乘法",
+              "$A^{\\mathrm T}A$ 与 $A^{\\mathrm T}\\beta$"
+            ],
+            [
+              "新的系数与右端",
+              "消元并设自由变量",
+              "包含任意实参数的全部解"
+            ],
+            [
+              "通解",
+              "先代回新方程，再解释旧方程残差",
+              "两问完整，且没有把新旧方程混为一谈"
+            ]
+          ]
+        },
+        {
+          "kind": "heading",
+          "text": "连起完整两问",
+          "id": null,
+          "level": 3
+        },
+        {
+          "kind": "paragraph",
+          "text": "原方程消元 → 无解只留下a=0 → 代回重算新系数和右端 → 消元找自由变量 → 写全部解 → 代回检查。"
+        },
+        {
+          "kind": "paragraph",
+          "text": "练习册保留整题两问。回做时从第一笔开始，不把已看过的第二问当成另一道独立新题。"
+        },
+        {
+          "kind": "reference",
+          "text": "任务　由无解找参数",
+          "target": "ELIM_BRANCH",
+          "resolution": "正文定位；跳转阶段统一接线"
+        },
+        {
+          "kind": "reference",
+          "text": "知识　增广矩阵与保解操作",
+          "target": "ELIM_AUGMENT",
+          "resolution": "正文定位；跳转阶段统一接线"
+        },
+        {
+          "kind": "reference",
+          "text": "题号　2016年第22题",
+          "target": "Q_M2_2016_Q22",
+          "resolution": "正文定位；跳转阶段统一接线"
+        },
+        {
+          "kind": "note",
+          "text": "考场保留未除参数的最后一行，核a=0、a=2及其余三支后确定a=0；再写A转置A、A转置β和带任意实参数的通解。中间乘法的示范与残差解释可压缩，但不能把新方程约回原方程，也不能只写一个特解。"
+        }
+      ]
+    }
+  ],
+  "authorMetadata": {
+    "stage": "正文接续并补齐本批桥接；增量独审与页面验收分开记录",
+    "source": "content/U13/正文源.json",
+    "fullOriginalSnapshot": "题干原文 设矩阵 $A=\\begin{pmatrix}1&1&1-a\\\\1&0&a\\\\a+1&1&a+1\\end{pmatrix}$，$\\beta=\\begin{pmatrix}0\\\\1\\\\2a-2\\end{pmatrix}$，且方程组 $Ax=\\beta$ 无解。 （Ⅰ）求 $a$ 的值； （Ⅱ）求方程组 $A^{\\mathrm T}Ax=A^{\\mathrm T}\\beta$ 的通解。",
+    "coveredOriginalRanges": [
+      "M2-2016-Q22-P01",
+      "M2-2016-Q22-P02"
+    ],
+    "classificationDecisions": [
+      {
+        "parentId": "M2-2016-Q22",
+        "rangeId": "M2-2016-Q22-P01",
+        "decision": {
+          "classification": "单题型",
+          "methodId": "M-ELIM",
+          "methodIds": [
+            "M-ELIM"
+          ],
+          "methodVersion": "G3-U12-U13-local-v1.0",
+          "witness": "全参数合法倍加得到a(2−a)x3=a−2，先分a0/a2/其他再读矛盾或回代；无须行列式或秩定理。",
+          "alternativeReview": "Gram/最小二乘可解释正规方程相容性，但非完成本题所必需；不额外引入。detA=0只给必要条件，不能单独完成Ⅰ。",
+          "reason": "主控按原问全部所求亲算，存在完整单方法见证；未按公式或小问数分类。",
+          "evidence": "qa/全册-U12-U13分类主控终裁.json",
+          "scopeLimit": "固定现有方法核心与B-A/B-LA基础动作；只批准本批范围。"
+        }
+      },
+      {
+        "parentId": "M2-2016-Q22",
+        "rangeId": "M2-2016-Q22-P02",
+        "decision": {
+          "classification": "单题型",
+          "methodId": "M-ELIM",
+          "methodIds": [
+            "M-ELIM"
+          ],
+          "methodVersion": "G3-U12-U13-local-v1.0",
+          "witness": "用Ⅰ得a0，B-LA逐项构造新方程AᵀA与Aᵀβ，再消元给x1=1,x2+x3=−2，参数式双向覆盖全部解。",
+          "alternativeReview": "Gram/最小二乘可解释正规方程相容性，但非完成本题所必需；不额外引入。detA=0只给必要条件，不能单独完成Ⅰ。",
+          "reason": "主控按原问全部所求亲算，存在完整单方法见证；未按公式或小问数分类。",
+          "evidence": "qa/全册-U12-U13分类主控终裁.json",
+          "scopeLimit": "固定现有方法核心与B-A/B-LA基础动作；只批准本批范围。"
+        }
+      }
+    ],
+    "sourceMathEvidence": "qa/全册-主控线代六题.json",
+    "priorIndependentTeaching": "work/agents/2023/fullbook-audit/G3-U12-U13-recommendations.json",
+    "visualReview": "新分支图待实看；实际DOCX未生成，不授G5/G6",
+    "exportPolicy": "只导出sections；原题重复显示不增加题量；作者管理说明不入学生正文",
+    "navigation": "本批保留定位，统一后验"
+  }
+}

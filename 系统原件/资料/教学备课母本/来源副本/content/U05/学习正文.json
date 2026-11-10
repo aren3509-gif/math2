@@ -1,0 +1,601 @@
+{
+  "schemaVersion": "main-learning-body-v1",
+  "unitId": "U05",
+  "workedParentIds": [
+    "M2-2024-Q01"
+  ],
+  "sections": [
+    {
+      "id": "U05_START",
+      "title": "五  找全间断点并分类",
+      "level": 1,
+      "blocks": [
+        {
+          "kind": "question",
+          "id": "Q_M2_2024_Q01",
+          "parentId": "M2-2024-Q01",
+          "rangeIds": [
+            "M2-2024-Q01-WHOLE"
+          ],
+          "stem": "函数 $f(x)=|x|^{1/[(1-x)(x-2)]}$ 的第一类间断点的个数为（ ）。",
+          "options": [
+            {
+              "label": "A",
+              "text": "3"
+            },
+            {
+              "label": "B",
+              "text": "2"
+            },
+            {
+              "label": "C",
+              "text": "1"
+            },
+            {
+              "label": "D",
+              "text": "0"
+            }
+          ],
+          "score": 5,
+          "sources": [
+            {
+              "sourceId": "src8",
+              "kind": "paper",
+              "relativePath": "资料/真题原卷/2024年考研数学（二）真题.pdf",
+              "physicalPage": 2,
+              "printedPage": 1,
+              "sha256": "b359bba35eab0ba30433a0da2b3dbb85aa2b05ccaed9ade4a3b08b1933df2279",
+              "pageVerification": "主控已核"
+            },
+            {
+              "year": 2024,
+              "kind": "answer",
+              "relativePath": "资料/答案解析/数学二解析2024.pdf",
+              "sha256": "97d7afcdb0a05562d5cba7612fa21e84b6c48fa1dab942c9dc06d5a81f7bd067",
+              "sourceId": "src21",
+              "pages": 9,
+              "originalPath": "D:\\ChatGPT\\数二手册\\数二历年真题\\数学二解析2024.pdf",
+              "sourceVerification": "字节核同；完整题面与数学按工单验收",
+              "physicalPage": 1
+            }
+          ],
+          "originalParts": []
+        },
+        {
+          "kind": "heading",
+          "text": "学完要能做什么",
+          "id": null,
+          "level": 3
+        },
+        {
+          "kind": "paragraph",
+          "text": "找出表达式不能直接使用的位置；对每个位置分别求左、右极限，再判断类型。计数前先完成表格，避免漏点或重复。"
+        },
+        {
+          "kind": "note",
+          "text": "前置　连续与左右极限、对数与指数、基本比值极限。下面只补本题新增的正底数幂改写和无穷极限。",
+          "styleRole": "旁注"
+        },
+        {
+          "kind": "reference",
+          "text": "先分清第一类与第二类",
+          "target": "JUMP_KIND",
+          "resolution": "正文定位；跳转阶段统一接线"
+        },
+        {
+          "kind": "reference",
+          "text": "跟着原题逐点计算",
+          "target": "JUMP_WORKED",
+          "resolution": "正文定位；跳转阶段统一接线"
+        },
+        {
+          "kind": "reference",
+          "text": "定点补救与回查",
+          "target": "JUMP_REMEDY",
+          "resolution": "正文定位；跳转阶段统一接线"
+        }
+      ]
+    },
+    {
+      "id": "JUMP_KIND",
+      "title": "先看两侧是否有限",
+      "level": 2,
+      "blocks": [
+        {
+          "kind": "paragraph",
+          "text": "这里讨论该点左、右两侧都能沿定义域靠近的情形。先查连续；只有不连续时，才给间断点分类。左右极限记作 $L_-$、$L_+$。"
+        },
+        {
+          "kind": "table",
+          "headers": [
+            "左右极限",
+            "点值情况",
+            "结论"
+          ],
+          "rows": [
+            [
+              "都有限且相等",
+              "点值存在且等于共同极限",
+              "连续，不计间断点"
+            ],
+            [
+              "都有限且相等",
+              "点值缺失或不等于共同极限",
+              "可去间断点，属于第一类"
+            ],
+            [
+              "都有限但不相等",
+              "不论点值是否存在",
+              "跳跃间断点，属于第一类"
+            ],
+            [
+              "至少一侧无穷或不存在",
+              "不论另一侧是否有限",
+              "第二类间断点"
+            ]
+          ]
+        },
+        {
+          "kind": "heading",
+          "text": "“趋于无穷”不是一个有限数",
+          "id": null,
+          "level": 3
+        },
+        {
+          "kind": "paragraph",
+          "text": "$x\\to c^+$ 中的正号表示从右靠近；$f(x)\\to+\\infty$ 则表示函数值最终超过任意大的正数。方向与函数值的正负分别判断。"
+        },
+        {
+          "kind": "paragraph",
+          "text": "当函数一侧趋无穷时，不能把它填成有限极限，也不能因为另一侧趋0就判第一类。两侧都要有有限极限，才符合第一类的要求。"
+        },
+        {
+          "kind": "note",
+          "text": "定义域端点只按域内一侧讨论连续；本题的0、1、2都有左右邻近点，不存在这一限制。",
+          "styleRole": "旁注"
+        }
+      ]
+    },
+    {
+      "id": "JUMP_POWER",
+      "title": "正底数幂先改成指数函数",
+      "level": 2,
+      "blocks": [
+        {
+          "kind": "paragraph",
+          "text": "指数含变量时，不能把“底数趋1”直接看成结果1。对正底数 $u>0$，先用下面的准确恒等式："
+        },
+        {
+          "kind": "equation",
+          "latex": "u^v=e^{v\\ln u}.",
+          "editable": true
+        },
+        {
+          "kind": "paragraph",
+          "text": "先算整个指数 $v\\ln u$ 的极限，再用指数函数还原。指数趋有限数 $L$，结果趋 $e^L$；指数趋正无穷，结果趋正无穷；指数趋负无穷，结果趋0。"
+        },
+        {
+          "kind": "equation",
+          "latex": "t\\to L\\Rightarrow e^t\\to e^L,\\qquad t\\to+\\infty\\Rightarrow e^t\\to+\\infty,\\qquad t\\to-\\infty\\Rightarrow e^t\\to0.",
+          "editable": true
+        },
+        {
+          "kind": "heading",
+          "text": "对数与符号的短补",
+          "id": null,
+          "level": 3
+        },
+        {
+          "kind": "paragraph",
+          "text": "$\\ln u$ 只对 $u>0$ 有定义；当 $u\\to0^+$，$\\ln u\\to-\\infty$。当 $u>1$，对数为正。分母趋0时还要写清是 $0^+$ 还是 $0^-$，再判断商的符号。"
+        },
+        {
+          "kind": "equation",
+          "latex": "\\frac{\\text{正数}}{0^+}\\to+\\infty,\\qquad \\frac{\\text{正数}}{0^-}\\to-\\infty.",
+          "editable": true
+        },
+        {
+          "kind": "note",
+          "text": "上式是极限的方向提示，不是把0当分母做除法。分子必须趋向严格正的有限数；若分子也趋0，要先变形。",
+          "styleRole": "旁注"
+        },
+        {
+          "kind": "reference",
+          "text": "基本对数比值极限",
+          "target": "EQ_BASIC",
+          "resolution": "正文定位；跳转阶段统一接线"
+        },
+        {
+          "kind": "heading",
+          "text": "把两个步骤接起来",
+          "level": 3,
+          "id": null
+        },
+        {
+          "kind": "table",
+          "headers": [
+            "这一步拿到什么",
+            "完成什么",
+            "交给下一步什么"
+          ],
+          "rows": [
+            [
+              "定义域与候选点",
+              "只在能从左右靠近的位置计算",
+              "每个点的左、右两个方向"
+            ],
+            [
+              "正底数幂 $u^v$",
+              "先求 $v\\ln u$ 的极限，再用指数函数还原",
+              "原函数的左、右极限"
+            ],
+            [
+              "每个点的两侧极限及点值",
+              "按分类表逐点判断，再按题目所问计数",
+              "间断点类型与最终个数"
+            ]
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "text": "分类时接收的是原函数的极限。只算完指数，流程还没有走完。"
+        },
+        {
+          "kind": "heading",
+          "text": "0/0处要用的基本比值",
+          "level": 3,
+          "id": null
+        },
+        {
+          "kind": "equation",
+          "latex": "\\lim_{h\\to0}\\frac{\\ln(1+h)}h=1\\qquad(h\\ne0,\\ 1+h>0).",
+          "editable": true
+        },
+        {
+          "kind": "paragraph",
+          "text": "分母要和对数里的增量相同。先令增量为 h，再准确拆成这个比值；其他因子分别求极限。这里是基本极限，不能把分子、分母各代0后相除。"
+        }
+      ]
+    },
+    {
+      "id": "JUMP_POWER_COMPARE",
+      "title": "工具短补：比较幂与基本 e 极限",
+      "level": 2,
+      "blocks": [
+        {
+          "kind": "note",
+          "text": "本页用于理解另一条核算路线。第一次跟做可先用上一节的取对数路线；发生幂大小或变量指数判断错误时，再回本页。",
+          "styleRole": "旁注"
+        },
+        {
+          "kind": "heading",
+          "text": "固定底数，先看它在1的哪边",
+          "level": 3,
+          "id": null
+        },
+        {
+          "kind": "equation",
+          "latex": "0<b<1,\\ r\\le s\\ \\Rightarrow\\ b^r\\ge b^s;\\qquad b>1,\\ r\\le s\\ \\Rightarrow\\ b^r\\le b^s.",
+          "editable": true
+        },
+        {
+          "kind": "paragraph",
+          "text": "底数在0与1之间，指数越大，幂反而越小；底数大于1，指数越大，幂越大。比较前先写清底数范围，不能只照搬不等号。"
+        },
+        {
+          "kind": "heading",
+          "text": "固定指数，负指数会反向",
+          "level": 3,
+          "id": null
+        },
+        {
+          "kind": "equation",
+          "latex": "b\\ge c>0,\\ q>0\\Rightarrow b^q\\ge c^q;\\qquad b\\ge c>0,\\ q<0\\Rightarrow b^q\\le c^q.",
+          "editable": true
+        },
+        {
+          "kind": "paragraph",
+          "text": "负指数等于正指数的倒数。正数取倒数后，原来较大的数变得较小，这就是反向的原因。"
+        },
+        {
+          "kind": "heading",
+          "text": "底数趋1，指数变大，先配基本 e 极限",
+          "level": 3,
+          "id": null
+        },
+        {
+          "kind": "equation",
+          "latex": "\\lim_{h\\to0}(1+h)^{1/h}=e\\qquad(h\\ne0,\\ 1+h>0).",
+          "editable": true
+        },
+        {
+          "kind": "paragraph",
+          "text": "这里左右两侧都成立。先把底数写成1加同一个增量 h，再看指数中是否能配出它的倒数。底数和指数要一起看，不能先把底数换成1。"
+        },
+        {
+          "kind": "equation",
+          "latex": "(1+h)^{1/[h(1-h)]}=\\left[(1+h)^{1/h}\\right]^{1/(1-h)}\\longrightarrow e^1=e.",
+          "editable": true
+        },
+        {
+          "kind": "paragraph",
+          "text": "最后一步中，方括号内趋正数 e，外层指数趋1；正底数幂在这个有限值处连续，所以可以接着取极限。"
+        }
+      ]
+    },
+    {
+      "id": "JUMP_WORKED",
+      "title": "带做  定义域与0、1两点",
+      "level": 2,
+      "blocks": [
+        {
+          "kind": "reference",
+          "text": "2024年第1题完整题面",
+          "target": "Q_M2_2024_Q01",
+          "resolution": "正文定位；跳转阶段统一接线"
+        },
+        {
+          "kind": "note",
+          "text": "考点　定义域、基本极限、间断点分类。难点是先把变量幂的整体指数算清，再还原原函数。",
+          "styleRole": "旁注"
+        },
+        {
+          "kind": "paragraph",
+          "text": "第一笔先找失效点：0处底数为0而指数为负；1、2使指数中的分母为0。因此去掉0、1、2，其余位置原表达式是连续初等函数的复合。"
+        },
+        {
+          "kind": "equation",
+          "latex": "\\mathcal D=\\mathbb R\\setminus\\{0,1,2\\},\\qquad f(x)=e^{L(x)},\\quad L(x)=\\frac{\\ln|x|}{(1-x)(x-2)}.",
+          "editable": true
+        },
+        {
+          "kind": "heading",
+          "text": "0处：负无穷除以负常数",
+          "id": null,
+          "level": 3
+        },
+        {
+          "kind": "equation",
+          "latex": "\\ln|x|\\to-\\infty,\\quad(1-x)(x-2)\\to-2\\quad\\Rightarrow\\quad L(x)\\to+\\infty.",
+          "editable": true
+        },
+        {
+          "kind": "paragraph",
+          "text": "这对左、右两侧都成立，所以原函数两侧均趋正无穷，0是第二类间断点。"
+        },
+        {
+          "kind": "heading",
+          "text": "1处：先把0/0变成基本比值",
+          "id": null,
+          "level": 3
+        },
+        {
+          "kind": "paragraph",
+          "text": "在1附近 x>0。令 $h=x-1\\to0$，则 $1-x=-h$、$x-2=h-1$，分母准确等于 $h(1-h)$。"
+        },
+        {
+          "kind": "equation",
+          "latex": "L(x)=\\frac{\\ln(1+h)}{h(1-h)}=\\frac{\\ln(1+h)}h\\cdot\\frac1{1-h}\\to1\\cdot1=1.",
+          "editable": true
+        },
+        {
+          "kind": "paragraph",
+          "text": "所以原函数左右极限都是 e。原题在1没有定义，1是可去间断点，属于第一类。"
+        },
+        {
+          "kind": "note",
+          "text": "检查　这里得到的是 $L(x)\\to1$；原函数是 $f(x)=e^{L(x)}$，所以 $f(x)\\to e$，不能把1写成原函数的极限。",
+          "styleRole": "旁注"
+        }
+      ]
+    },
+    {
+      "id": "JUMP_RESULT",
+      "title": "带做  2处分左右，再计数",
+      "level": 2,
+      "blocks": [
+        {
+          "kind": "paragraph",
+          "text": "在2附近 $\\ln|x|\\to\\ln2>0$，而 $1-x<0$。左右唯一变化的是 $x-2$ 的符号。"
+        },
+        {
+          "kind": "table",
+          "headers": [
+            "方向",
+            "分母的符号",
+            "指数及原函数"
+          ],
+          "rows": [
+            [
+              "$x\\to2^-$",
+              "负数乘负数；由正侧趋0",
+              "$L(x)\\to+\\infty$，$f(x)\\to+\\infty$"
+            ],
+            [
+              "$x\\to2^+$",
+              "负数乘正数；由负侧趋0",
+              "$L(x)\\to-\\infty$，$f(x)\\to0$"
+            ]
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "text": "至少一侧不是有限极限，所以2是第二类。把全部候选点放回一张表："
+        },
+        {
+          "kind": "table",
+          "headers": [
+            "候选点",
+            "左极限",
+            "右极限",
+            "类型"
+          ],
+          "rows": [
+            [
+              "0",
+              "$+\\infty$",
+              "$+\\infty$",
+              "第二类"
+            ],
+            [
+              "1",
+              "$e$",
+              "$e$",
+              "可去，第一类"
+            ],
+            [
+              "2",
+              "$+\\infty$",
+              "0",
+              "第二类"
+            ]
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "text": "第一类只有1这个点，共1个，选（C）。A、B数量偏大，D漏掉可去间断点。"
+        },
+        {
+          "kind": "heading",
+          "text": "写完回查",
+          "id": null,
+          "level": 3
+        },
+        {
+          "kind": "paragraph",
+          "text": "先核0、1、2是否找全，再核每点的两侧，最后读清题目问“第一类”。不要把间断点总数3误填到本题。"
+        },
+        {
+          "kind": "reference",
+          "text": "返回1处的指数计算",
+          "target": "JUMP_WORKED",
+          "resolution": "正文定位；跳转阶段统一接线"
+        },
+        {
+          "kind": "note",
+          "text": "考场先列定义域和 $f=e^L$，保留1处的基本比值变形、2处的左右判号，再用三点分类表收齐极限与类型。可压缩指数还原规则的重复解释，不能只交指数极限或漏掉原函数左右极限。",
+          "styleRole": "旁注"
+        }
+      ]
+    },
+    {
+      "id": "JUMP_REMEDY",
+      "title": "间断分类练习与定点补救",
+      "level": 2,
+      "blocks": [
+        {
+          "kind": "paragraph",
+          "text": "先闭卷回做2024年第1题，再到练习册完成2020年第2题。题面之外暂不看方法、提示或解析，保留首次分类表。"
+        },
+        {
+          "kind": "table",
+          "headers": [
+            "最早卡点",
+            "短补入口",
+            "回来做什么"
+          ],
+          "rows": [
+            [
+              "漏掉表达式失效位置",
+              {
+                "text": "定义域检查",
+                "target": "JUMP_WORKED"
+              },
+              "分别列底数、对数、分母条件"
+            ],
+            [
+              "把一侧有限当第一类",
+              {
+                "text": "分类表",
+                "target": "JUMP_KIND"
+              },
+              "补齐另一侧极限"
+            ],
+            [
+              "变量幂直接代底数",
+              {
+                "text": "指数函数改写",
+                "target": "JUMP_POWER"
+              },
+              "先写完整指数"
+            ],
+            [
+              "左右无穷符号颠倒",
+              {
+                "text": "2处符号表",
+                "target": "JUMP_RESULT"
+              },
+              "逐因子写正负"
+            ]
+          ]
+        },
+        {
+          "kind": "note",
+          "text": "幂比较卡住：回“工具短补”先核底数范围和指数正负，再返回当前点；这项短补不代替逐点核两侧。",
+          "styleRole": "旁注"
+        },
+        {
+          "kind": "paragraph",
+          "text": "次日遮住结果，重写三个点的左右极限；一周后在已学题中混合回查。记录同题保持，不计作新的异题迁移。"
+        },
+        {
+          "kind": "reference",
+          "text": "任务　找全并分类",
+          "target": "JUMP_WORKED",
+          "resolution": "正文定位；跳转阶段统一接线"
+        },
+        {
+          "kind": "reference",
+          "text": "知识　两侧有限性",
+          "target": "JUMP_KIND",
+          "resolution": "正文定位；跳转阶段统一接线"
+        },
+        {
+          "kind": "reference",
+          "text": "2024年第1题题面",
+          "target": "Q_M2_2024_Q01",
+          "resolution": "正文定位；跳转阶段统一接线"
+        }
+      ]
+    }
+  ],
+  "authorMetadata": {
+    "stage": "正文已接续并补课；新增段待独立教学复核，未发布",
+    "previousSource": "content/U05/正文源.json",
+    "mathAndClassificationEvidence": "qa/全册-主控极限数列十三题.json",
+    "classificationDecision": {
+      "classification": "单题型",
+      "methodIds": [
+        "M-DISC"
+      ],
+      "methodVersion": "G3-U03-U11-local-v1.0",
+      "witness": [
+        "定义域R去0,1,2，其余连续。记q=1/[(1−x)(x−2)]。",
+        "0邻近0<|x|<1且q≤−1/4，f≥|x|^(−1/4)→∞，两侧第二类。",
+        "1处h=x−1，f=[(1+h)^(1/h)]^[1/(1−h)]→e，缺点值，第一类可去。",
+        "2邻近底数≥3/2；左q→+∞，f≥(3/2)^q→∞；右q→−∞，0<f≤(3/2)^q→0。第二类。第一类仅1个，C。"
+      ],
+      "alternativeReview": [
+        "完整取对数还原路线实际用M-POW；这不证明组合必需，因为无对数的上述完整见证存在。"
+      ],
+      "reason": "是新增M-DISC边界下的建议；绝不能冒用U01-M-CONT既有批准。基本e极限/幂单调比较须正式列入前置且教学补齐。",
+      "rootAdditionalChecks": [
+        "主控复核无对数路线：0附近负指数≤−1/4；1处正底幂的基本e极限及有限连续复合；2两侧分别与(3/2)^q比较。",
+        "保留学生正文取对数主解的实际方法连接；存在上述完整单方法路线，所以题型不能按所选讲解的工具数判组合。"
+      ],
+      "evidence": "qa/全册-U03至U11分类主控终裁.json",
+      "reviewer": "主控亲算与逐范围仲裁；Astra High 非盲独立重推对照",
+      "scopeLimit": "固定方法库与面向本册读者的合理路线范围；不宣称排除所有数学解法。",
+      "methodId": "M-DISC"
+    },
+    "exportPolicy": "仅sections进入学习主册；作者元数据不进学生正文；独立题原题及解答未转入本主册段",
+    "navigation": "保留逻辑定位，集中后验",
+    "visualReview": "只复用已有单图核看；新DOCX实际页未生成、未验",
+    "reviewReuse": "已核且未变的主解沿用既有独审；本次新增教学文字不冒称独立复核通过",
+    "methodConnection": {
+      "task": "M-DISC",
+      "chosenSubprocess": "M-POW",
+      "singleMethodAlternative": "现有终裁的完整无对数见证；本次补齐所需基本e极限与幂单调比较教学，不以选用工具数裁定组合。"
+    }
+  }
+}

@@ -1,0 +1,352 @@
+{
+  "schemaVersion": "fullbook-unit-draft-v1",
+  "actualModel": "gpt-6.1-sol",
+  "reasoningEffort": "high (inherited dispatch)",
+  "status": "完整作者数学与教学底稿，待主控复核/分类用途/合册实看",
+  "authorEvidence": {
+    "independentFile": "ode-integral-four-independent-before-answer.json",
+    "sourcePages": "source-pages/",
+    "allFourOriginalAndAnswerRead": true,
+    "answerComparison": "四题完整原问主结果与参考解析一致；未从旧mapping冒称已有主解"
+  },
+  "studentFirstReleasePolicy": "questionRecords和各parentLessons中标独立或预留的具体答案均是作者源；主控只有批准带做后才导出对应解。2022Q18的题面、方法、公式、答案均只作者，不进入学生阶段正文。",
+  "unitId": "U-INT-VOLTERRA-AVG-draft",
+  "title": "积分等式先变形：不偷加可导条件，再接平均值",
+  "dependsOn": [
+    "I01变限积分基本定理与换元",
+    "D01乘积求导",
+    "一阶线性方程短补ODE-I01"
+  ],
+  "learningOutcomes": [
+    "能在只知连续时合法地把卷积式换成可求导表达式。",
+    "能由积分式推出方程和初值，而非先假设未知函数可导。",
+    "能把解出的函数接入平均值定参数。"
+  ],
+  "shortPrerequisites": [
+    {
+      "anchor": "VOLT-B01",
+      "title": "连续性足够让变限积分可导",
+      "blocks": [
+        {
+          "text": "若 $f$ 连续，$F(x)=\\int_0^xf(t)\\,dt$ 的导数为 $f(x)$；不需要先知道 $f$ 有导数。但不能据此直接对未知复合函数 $f(x-t)$ 关于参数求导。",
+          "latex": "F^\\prime(x)=f(x)"
+        }
+      ]
+    },
+    {
+      "anchor": "ODE-I01",
+      "title": "一阶线性方程先凑成一个乘积导数",
+      "blocks": [
+        {
+          "text": "方程先化为 $y^\\prime+p(x)y=q(x)$。选一个始终非零的积分因子，使它的导数恰好补出左侧。常数因子任取一个即可。",
+          "latex": "\\mu(x)=e^{\\int p(x)\\,dx},\\quad\\mu^\\prime=p\\mu,\\quad(\\mu y)^\\prime=\\mu q"
+        },
+        {
+          "text": "于是只需积分，再用原初值确定常数；最后代回原方程与初值双重检查。前面除过的量必须在原区间非零，不能不核定义域就套公式。",
+          "latex": "\\mu y=\\int\\mu q\\,dx+C"
+        }
+      ]
+    },
+    {
+      "anchor": "VOLT-B02",
+      "title": "平均值把整体积分变成条件",
+      "blocks": [
+        {
+          "text": "在 $[a,b]$ 上平均值为 $m$ 就是积分等于区间长乘平均值。本题长度一，因此积分恰等于一。",
+          "latex": "\\int_a^bf(x)\\,dx=m(b-a)"
+        }
+      ]
+    }
+  ],
+  "methodDefinition": {
+    "candidateIds": [
+      "M-INTD",
+      "M-ODE1",
+      "M-AVG"
+    ],
+    "input": "连续未知函数的积分恒等式与平均值要求",
+    "firstWrittenLine": "u=x-t,\\quad\\int_0^xtf(x-t)\\,dt=\\int_0^x(x-u)f(u)\\,du.",
+    "connections": [
+      "换元输出变限积分表达式，连续性保证其可导",
+      "第一次求导输出初值和未知函数可导性，才可第二次求导",
+      "方程解输出平均值条件中待积分函数"
+    ],
+    "classificationPending": "两原问及整题需主控核单方法替代后终裁，不因术语个数机械判组合。"
+  },
+  "guidedExample": {
+    "goal": "从只知连续的函数所满足积分等式求出函数，再由平均值定参数。",
+    "why": "直接对含未知复合函数的积分求导会偷加可导条件；先换元把未知函数只留在积分变量位置，再用基本定理。",
+    "firstWrittenLine": "u=x-t,\\quad\\int_0^xtf(x-t)\\,dt=\\int_0^x(x-u)f(u)\\,du.",
+    "blocks": [
+      {
+        "text": "（Ⅰ）先准确换元：原下限 $t=0$ 对应 $u=x$，上限 $t=x$ 对应 $u=0$；$dt=-du$ 反转次序后得到第一笔的式子。"
+      },
+      {
+        "text": "把乘积拆开，让外面的参数与内部积分分离。设两个变限积分函数；已知连续性足够保证它们可导。",
+        "latex": "F(x)=\\int_0^xf(u)\\,du,\\quad G(x)=\\int_0^xu f(u)\\,du,\\qquad\\int_0^xtf(x-t)\\,dt=xF(x)-G(x)"
+      },
+      {
+        "text": "原等式成为下式；这时才对每项求导。乘积产生的两项准确相消。",
+        "latex": "F+xF-G=ax^2\\Longrightarrow f+F+xf-xf=2ax\\Longrightarrow f+F=2ax"
+      },
+      {
+        "text": "现在由 $f=2ax-F$ 可推出 $f$ 可导，而不是先假设它可导。在最后等式中令 $x=0$ 还得到初值。",
+        "latex": "f^\\prime+f=2a,\\qquad f(0)=0"
+      },
+      {
+        "text": "调用积分因子短补，取 $\\mu=e^x$，凑成乘积导数，再积分与代初值。",
+        "latex": "(e^xf)^\\prime=2ae^x\\Longrightarrow e^xf=2ae^x+C,\\quad C=-2a\\Longrightarrow f(x)=2a(1-e^{-x})"
+      },
+      {
+        "text": "（Ⅱ）区间长度为一，所以平均值等于这一段的定积分。",
+        "latex": "1=\\int_0^1f(x)\\,dx=2a[x+e^{-x}]_0^1=\\frac{2a}{e}\\Longrightarrow a=\\frac e2"
+      },
+      {
+        "text": "回验原积分式时，设原式两边的差为 $R$。由所得函数可知 $R^\\prime=0$，且零点处原积分和右端都为零，所以 $R=0$；不会因求导多出不满足原式的解。"
+      }
+    ],
+    "knowledge": [
+      "积分换元",
+      "连续变限积分可导",
+      "一阶线性方程",
+      "初值",
+      "平均值"
+    ],
+    "difficulty": "最初只给连续，不能直接把 $f^\\prime(x-t)$ 放进积分里。",
+    "breakthrough": "先把未知函数的自变量换为积分变量，把参数只留在积分外，才可用已有连续性。",
+    "check": "平均值公式除区间长度；积分方程求导后用原零点恒等式核常数，两个原问连贯回答。",
+    "remediation": [
+      {
+        "symptom": "第一行就对未知复合函数求导",
+        "returnAnchor": "VOLT-B01",
+        "action": "先换元和分离外参数，返回（Ⅰ）前两步。"
+      },
+      {
+        "symptom": "求出通解不定常数",
+        "returnAnchor": "ODE-I01",
+        "action": "从一次求导后的原等式在零点取值得初值，再回积分因子末行。"
+      },
+      {
+        "symptom": "平均值忘乘区间长度",
+        "returnAnchor": "VOLT-B02",
+        "action": "重新写平均值定义再用本题长度一，返回（Ⅱ）。"
+      }
+    ]
+  },
+  "questionRecords": [
+    {
+      "parentId": "M2-2018-Q16",
+      "rangeIds": [
+        "M2-2018-Q16-P01",
+        "M2-2018-Q16-P02"
+      ],
+      "fullStem": "已知连续函数 $f(x)$ 满足 $\\displaystyle\\int_0^xf(t)dt+\\int_0^xtf(x-t)dt=ax^2$。 （Ⅰ）求 $f(x)$； （Ⅱ）若 $f(x)$ 在区间 $[0,1]$ 上的平均值为1，求 $a$ 的值。",
+      "kind": "solution",
+      "score": 10,
+      "sources": [
+        {
+          "sourceId": "src15",
+          "kind": "answer",
+          "relativePath": "资料/答案解析/数学二解析2018.pdf",
+          "physicalPage": 4,
+          "printedPage": null,
+          "sha256": "8ae8abbeed79616d36038f5b70f7c69a6a5005c09377327f6b842d9267a4d501",
+          "pageVerification": "本轮已实看此物理页对应完整题面/题解段；原历史定位保留为来源身份，不再表示当前未读。"
+        },
+        {
+          "sourceId": "src15",
+          "kind": "answer",
+          "relativePath": "资料/答案解析/数学二解析2018.pdf",
+          "physicalPage": 5,
+          "printedPage": null,
+          "sha256": "8ae8abbeed79616d36038f5b70f7c69a6a5005c09377327f6b842d9267a4d501",
+          "pageVerification": "本轮已实看此物理页对应完整题面/题解段；原历史定位保留为来源身份，不再表示当前未读。"
+        },
+        {
+          "sourceId": "src2",
+          "kind": "paper",
+          "relativePath": "资料/真题原卷/2018年考研数学（二）真题.pdf",
+          "physicalPage": 2,
+          "printedPage": 2,
+          "sha256": "c4d973842c720bc8fcbaf49cc5971dab307bdeafa4a58b181537c59f7dcaa22e",
+          "pageVerification": "主控原页已核"
+        }
+      ],
+      "authorOnlyReserved": false,
+      "independentDerivation": [
+        "设F(x)=∫₀ˣf(u)du，G(x)=∫₀ˣu f(u)du。对原卷积积分作u=x−t换元，得K=∫₀ˣ(x−u)f(u)du=xF−G。只用已知f连续，不先假设f可导。",
+        "原式F+xF−G=ax²；由基本定理求导得f+F+xf−xf=2ax，即f+F=2ax。于是f=2ax−F可导，f′+f=2a；令x0于f+F=2ax得f(0)=0。",
+        "积分因子e^x： (e^x f)′=2ae^x，故f=2a+Ce^(−x)，f0=0给C=−2a。故f(x)=2a(1−e^(−x))。",
+        "II区间长1，平均值1即∫₀¹f=1。积分为2a[x+e^(−x)]₀¹=2a/e，故a=e/2。",
+        "回查原式残差R=F+xF−G−ax²有R′=f+F−2ax=0且R0=0，故原积分等式全程满足，不因求导丢常数条件。"
+      ],
+      "answer": "I f(x)=2a(1−e^(−x))；II a=e/2",
+      "risk": "不能直接对f(x−t)关于x求导，题设最初只给连续；先换元分离x再推出可导。",
+      "teaching": {
+        "goal": "从只知连续的函数所满足积分等式求出函数，再由平均值定参数。",
+        "why": "直接对含未知复合函数的积分求导会偷加可导条件；先换元把未知函数只留在积分变量位置，再用基本定理。",
+        "firstWrittenLine": "u=x-t,\\quad\\int_0^xtf(x-t)\\,dt=\\int_0^x(x-u)f(u)\\,du.",
+        "blocks": [
+          {
+            "text": "（Ⅰ）先准确换元：原下限 $t=0$ 对应 $u=x$，上限 $t=x$ 对应 $u=0$；$dt=-du$ 反转次序后得到第一笔的式子。"
+          },
+          {
+            "text": "把乘积拆开，让外面的参数与内部积分分离。设两个变限积分函数；已知连续性足够保证它们可导。",
+            "latex": "F(x)=\\int_0^xf(u)\\,du,\\quad G(x)=\\int_0^xu f(u)\\,du,\\qquad\\int_0^xtf(x-t)\\,dt=xF(x)-G(x)"
+          },
+          {
+            "text": "原等式成为下式；这时才对每项求导。乘积产生的两项准确相消。",
+            "latex": "F+xF-G=ax^2\\Longrightarrow f+F+xf-xf=2ax\\Longrightarrow f+F=2ax"
+          },
+          {
+            "text": "现在由 $f=2ax-F$ 可推出 $f$ 可导，而不是先假设它可导。在最后等式中令 $x=0$ 还得到初值。",
+            "latex": "f^\\prime+f=2a,\\qquad f(0)=0"
+          },
+          {
+            "text": "调用积分因子短补，取 $\\mu=e^x$，凑成乘积导数，再积分与代初值。",
+            "latex": "(e^xf)^\\prime=2ae^x\\Longrightarrow e^xf=2ae^x+C,\\quad C=-2a\\Longrightarrow f(x)=2a(1-e^{-x})"
+          },
+          {
+            "text": "（Ⅱ）区间长度为一，所以平均值等于这一段的定积分。",
+            "latex": "1=\\int_0^1f(x)\\,dx=2a[x+e^{-x}]_0^1=\\frac{2a}{e}\\Longrightarrow a=\\frac e2"
+          },
+          {
+            "text": "回验原积分式时，设原式两边的差为 $R$。由所得函数可知 $R^\\prime=0$，且零点处原积分和右端都为零，所以 $R=0$；不会因求导多出不满足原式的解。"
+          }
+        ],
+        "knowledge": [
+          "积分换元",
+          "连续变限积分可导",
+          "一阶线性方程",
+          "初值",
+          "平均值"
+        ],
+        "difficulty": "最初只给连续，不能直接把 $f^\\prime(x-t)$ 放进积分里。",
+        "breakthrough": "先把未知函数的自变量换为积分变量，把参数只留在积分外，才可用已有连续性。",
+        "check": "平均值公式除区间长度；积分方程求导后用原零点恒等式核常数，两个原问连贯回答。",
+        "remediation": [
+          {
+            "symptom": "第一行就对未知复合函数求导",
+            "returnAnchor": "VOLT-B01",
+            "action": "先换元和分离外参数，返回（Ⅰ）前两步。"
+          },
+          {
+            "symptom": "求出通解不定常数",
+            "returnAnchor": "ODE-I01",
+            "action": "从一次求导后的原等式在零点取值得初值，再回积分因子末行。"
+          },
+          {
+            "symptom": "平均值忘乘区间长度",
+            "returnAnchor": "VOLT-B02",
+            "action": "重新写平均值定义再用本题长度一，返回（Ⅱ）。"
+          }
+        ]
+      },
+      "answerComparison": "完整原页与解析段已看，主结果一致；独立推导先于本题解析段读取",
+      "status": "施工者自审，待主控独立复核",
+      "completeParentTeaching": [
+        {
+          "goal": "从只知连续的函数所满足积分等式求出函数，再由平均值定参数。",
+          "why": "直接对含未知复合函数的积分求导会偷加可导条件；先换元把未知函数只留在积分变量位置，再用基本定理。",
+          "firstWrittenLine": "u=x-t,\\quad\\int_0^xtf(x-t)\\,dt=\\int_0^x(x-u)f(u)\\,du.",
+          "blocks": [
+            {
+              "text": "（Ⅰ）先准确换元：原下限 $t=0$ 对应 $u=x$，上限 $t=x$ 对应 $u=0$；$dt=-du$ 反转次序后得到第一笔的式子。"
+            },
+            {
+              "text": "把乘积拆开，让外面的参数与内部积分分离。设两个变限积分函数；已知连续性足够保证它们可导。",
+              "latex": "F(x)=\\int_0^xf(u)\\,du,\\quad G(x)=\\int_0^xu f(u)\\,du,\\qquad\\int_0^xtf(x-t)\\,dt=xF(x)-G(x)"
+            },
+            {
+              "text": "原等式成为下式；这时才对每项求导。乘积产生的两项准确相消。",
+              "latex": "F+xF-G=ax^2\\Longrightarrow f+F+xf-xf=2ax\\Longrightarrow f+F=2ax"
+            },
+            {
+              "text": "现在由 $f=2ax-F$ 可推出 $f$ 可导，而不是先假设它可导。在最后等式中令 $x=0$ 还得到初值。",
+              "latex": "f^\\prime+f=2a,\\qquad f(0)=0"
+            },
+            {
+              "text": "调用积分因子短补，取 $\\mu=e^x$，凑成乘积导数，再积分与代初值。",
+              "latex": "(e^xf)^\\prime=2ae^x\\Longrightarrow e^xf=2ae^x+C,\\quad C=-2a\\Longrightarrow f(x)=2a(1-e^{-x})"
+            },
+            {
+              "text": "（Ⅱ）区间长度为一，所以平均值等于这一段的定积分。",
+              "latex": "1=\\int_0^1f(x)\\,dx=2a[x+e^{-x}]_0^1=\\frac{2a}{e}\\Longrightarrow a=\\frac e2"
+            },
+            {
+              "text": "回验原积分式时，设原式两边的差为 $R$。由所得函数可知 $R^\\prime=0$，且零点处原积分和右端都为零，所以 $R=0$；不会因求导多出不满足原式的解。"
+            }
+          ],
+          "knowledge": [
+            "积分换元",
+            "连续变限积分可导",
+            "一阶线性方程",
+            "初值",
+            "平均值"
+          ],
+          "difficulty": "最初只给连续，不能直接把 $f^\\prime(x-t)$ 放进积分里。",
+          "breakthrough": "先把未知函数的自变量换为积分变量，把参数只留在积分外，才可用已有连续性。",
+          "check": "平均值公式除区间长度；积分方程求导后用原零点恒等式核常数，两个原问连贯回答。",
+          "remediation": [
+            {
+              "symptom": "第一行就对未知复合函数求导",
+              "returnAnchor": "VOLT-B01",
+              "action": "先换元和分离外参数，返回（Ⅰ）前两步。"
+            },
+            {
+              "symptom": "求出通解不定常数",
+              "returnAnchor": "ODE-I01",
+              "action": "从一次求导后的原等式在零点取值得初值，再回积分因子末行。"
+            },
+            {
+              "symptom": "平均值忘乘区间长度",
+              "returnAnchor": "VOLT-B02",
+              "action": "重新写平均值定义再用本题长度一，返回（Ⅱ）。"
+            }
+          ],
+          "selectionReason": "直接对含未知复合函数的积分求导会偷加可导条件；先换元把未知函数只留在积分变量位置，再用基本定理。"
+        }
+      ],
+      "actualOriginalQuestions": [
+        {
+          "id": "M2-2018-Q16-P01",
+          "originalMarker": "（Ⅰ）",
+          "rangeKind": "numbered",
+          "text": "（Ⅰ）求 $f(x)$；",
+          "sharedConditions": "已知连续函数 $f(x)$ 满足 $\\displaystyle\\int_0^xf(t)dt+\\int_0^xtf(x-t)dt=ax^2$。",
+          "mathematics": {
+            "result": "$f(x)=2a(1-e^{-x})$。",
+            "connectedFullParentDerivationRef": "#/questionRecords/0/completeParentTeaching"
+          },
+          "teaching": {
+            "connectedFullParentLessonRef": "#/questionRecords/0/completeParentTeaching",
+            "retainAllOriginalPartsInOrder": true,
+            "notIndependentProblemCount": "原问不另计新父题，未编号多目标保持WHOLE。"
+          }
+        },
+        {
+          "id": "M2-2018-Q16-P02",
+          "originalMarker": "（Ⅱ）",
+          "rangeKind": "numbered",
+          "text": "（Ⅱ）若 $f(x)$ 在区间 $[0,1]$ 上的平均值为1，求 $a$ 的值。",
+          "sharedConditions": "已知连续函数 $f(x)$ 满足 $\\displaystyle\\int_0^xf(t)dt+\\int_0^xtf(x-t)dt=ax^2$。",
+          "mathematics": {
+            "result": "$a=e/2$。",
+            "connectedFullParentDerivationRef": "#/questionRecords/0/completeParentTeaching"
+          },
+          "teaching": {
+            "connectedFullParentLessonRef": "#/questionRecords/0/completeParentTeaching",
+            "retainAllOriginalPartsInOrder": true,
+            "notIndependentProblemCount": "原问不另计新父题，未编号多目标保持WHOLE。"
+          }
+        }
+      ]
+    }
+  ],
+  "practiceAndRetention": {
+    "freshIndependent": "当前只有该完整积分方程加平均值任务，暂不编题。",
+    "nextDay": "闭卷重建先换元后可导的链，标保持。",
+    "oneWeek": "与普通变限积分求导题混合辨条件，片段不冒称另一道同完整任务。"
+  },
+  "visualDecision": "换元前后用对齐积分上下限和外参数分离公式直接说明，暂不添框图。"
+}

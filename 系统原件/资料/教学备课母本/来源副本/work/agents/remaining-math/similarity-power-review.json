@@ -1,0 +1,294 @@
+{
+  "schemaVersion": 1,
+  "stage": "U62指定范围及U63-U66完整数学教学首审，待三项最小修正",
+  "actualModel": "gpt-6-astra",
+  "reasoningEffort": "high",
+  "createdAt": "2026-11-02T22:37:53.663294+08:00",
+  "inputSHA256": {
+    "work/similarity-power-main/questions-only.json": "924f8492766b22e990175803abbb5be06c365b3732ef31daace8f1bf0f786832",
+    "work/agents/remaining-math/similarity-power-independent.json": "935266e3d41612148ec2cca8f11b8dbd2655f1e910edb7594cf94a4debbaf661",
+    "data/方法与组合总表.json": "ae2c2bb9b1ece7f750608af3bc72ebf795501cb6bfb5f1f401171a865f923171",
+    "work/similarity-power-main/U62.json": "acaf3ecbc592f4e8986f633e130834e470e8935a25a18604b3cf3ec2ef38faac",
+    "work/similarity-power-main/U63.json": "6a97fab08732cf91b88360f65a1765ff810781b26c17ce0cffaaabba67bd01f7",
+    "work/similarity-power-main/U64.json": "890f18d9b439155c460c6b58aae9d565e1e542816ce9a7a3698b2dc908ee736f",
+    "work/similarity-power-main/U65.json": "4c1c37d9f08db31af734dbab2fc86c96c01cfdef4426eec8ecff02776b5951d3",
+    "work/similarity-power-main/U66.json": "fdc00006862557439cdef0d85bebe5827b0340edff5c909348108b4e19b1b42c",
+    "content/U57/学习正文.json": "30d25d23c0c4e9da289f104fdfb4e7faafefa3f5c16cc53ca1dff262102bccaf",
+    "content/U58/学习正文.json": "e8bdbb53c3a2b0ad780728f20dceb6e8a008910b09dbab439f802545516d83d0",
+    "work/similarity-power-main/U60.json": "b9f8f9ee6c3f411ff04db795fd373cf149d910ff108888dafd4a66f1a8a57a3e"
+  },
+  "independence": "先冻结independent.json，再读取方法库及其既有数学见证；未读取U62-U66。独推前仅读完整题面及派工提示，不称无提示盲审。",
+  "approvedScale": "G3-LA34-local-v1.0；B-A/B-LA及parents中已有局部whole裁定，保留有效原分类、不改正式库。",
+  "items": [
+    {
+      "parentId": "M2-2016-Q23",
+      "rangeDecisions": [
+        {
+          "range": "P01",
+          "methodIds": [
+            "M-MPOWER"
+          ]
+        },
+        {
+          "range": "P02",
+          "methodIds": [
+            "M-MPOWER"
+          ]
+        }
+      ],
+      "wholeDecision": {
+        "classification": "单题型",
+        "methodIds": [
+          "M-MPOWER"
+        ]
+      },
+      "witness": "冻结独推的A³=-3A²-2A、标量系数递推及B^m=BA^(m-1)归纳完整覆盖两问；九元素与三列组合均显式给出。",
+      "boundary": "M-MPOWER的短关系验证、递推及幂后列组合已局部批准；未隐去未知特征基搜索。",
+      "alternativeAudit": "对角化路线数学可行，确需求谱、求基及逆时作为教学路线显式教授，不能把完整未知基搜索硬称B-LA；整题单法有独立递推见证，不由课堂用了多少模块决定。",
+      "teachingFocus": [
+        "递推若采用须展示系数通式的来源或完整归纳验证，不只猜结果。",
+        "B幂左乘归纳不用AB=BA，不要求B可逆。",
+        "n≥1；0特征值幂及n=0不得混用。"
+      ]
+    },
+    {
+      "parentId": "M2-2017-Q22",
+      "rangeDecisions": [
+        {
+          "range": "P01",
+          "methodIds": [
+            "M-RANK"
+          ]
+        },
+        {
+          "range": "P02",
+          "methodIds": [
+            "M-SOL"
+          ]
+        }
+      ],
+      "wholeDecision": {
+        "classification": "单题型",
+        "methodIds": [
+          "M-SPAN"
+        ]
+      },
+      "witness": "α3=α1+2α2给rank≤2；两个不同非零特征值给两个独立像，rank≥2。故前两列独立、为全部列的基；β=2α1+3α2，按基坐标比较x1+x3=2、x2+2x3=3，任意解且全部解为(2-t,3-2t,t)。",
+      "boundary": "保留现parents条已经终裁的整题SPAN见证；method.approvedDefinitions.scope未重复列该父题不能抹掉该现存整题局部裁定。谱信息只提供给定候选基独立性证书，不执行新谱搜索。",
+      "alternativeAudit": "RANK→SOL为合格课堂主线，但不是必需两方法；独立列系数比较覆盖全题。不能把α列直接当特征向量；另命名v,w。",
+      "teachingFocus": [
+        "秩下界须解释不同非零特征值的特征向量独立，且v=A(v/λ)在列空间。",
+        "若使用核结构，须给核维数1并验非零方向，再说明任意解减特解属于核。",
+        "不额外假定三个特征值全为实数；必要时作者保留实秩复秩相同说明。"
+      ]
+    },
+    {
+      "parentId": "M2-2019-Q23",
+      "rangeDecisions": [
+        {
+          "range": "P01",
+          "methodIds": [
+            "M-SIM"
+          ]
+        },
+        {
+          "range": "P02",
+          "methodIds": [
+            "M-SIM"
+          ]
+        }
+      ],
+      "wholeDecision": {
+        "classification": "单题型",
+        "methodIds": [
+          "M-SIM"
+        ]
+      },
+      "witness": "迹/行列式给唯一x3,y-2；明确目标B的三列方程给P=[[1,-1,-1],[-2,0,2],[0,0,4]],det=-8；AP=PB已逐列和程序核实。",
+      "boundary": "SIM已批准明确目标B的逐列构造包含在本法内；不另计MEQ。",
+      "alternativeAudit": "分别对角化A、B再换基亦可，但显式列构造少一道中间变换。冻结P第三列与旧见证相反，两者均有效，不可按矩阵外观误判。",
+      "teachingFocus": [
+        "迹与行列式只给必要条件；P可逆及乘回证明充分性。",
+        "第二列必须Ap2=p1-p2；不能套-1特征向量。",
+        "不必真的求P逆，det非零和AP=PB足够。"
+      ]
+    },
+    {
+      "parentId": "M2-2020-Q23",
+      "rangeDecisions": [
+        {
+          "range": "P01",
+          "methodIds": [
+            "M-SPAN"
+          ]
+        },
+        {
+          "range": "P02",
+          "methodIds": [
+            "M-DIAG"
+          ]
+        }
+      ],
+      "wholeDecision": {
+        "classification": "单题型",
+        "methodIds": [
+          "M-DIAG"
+        ]
+      },
+      "witness": "先用非特征向量条件证给定两列独立；A²α=6α-Aα已明示列系数，读C=[[0,6],[1,-1]]；显式S=[[3,-2],[1,1]],det5，CS=Sdiag(2,-3)，Q=PS可逆。",
+      "boundary": "DIAG现行输入规范化允许核给定基有效性及直接读取已给组合系数；本题无一般未知坐标系统求解，保持原整题DIAG。",
+      "alternativeAudit": "ACT单法只能给固定C，不能包办可对角化判断；SPAN不能把谱/对角基搜索吞成表示。DIAG完整见证已足够，故无须组合。",
+      "teachingFocus": [
+        "P1只用α非零、非特征向量，不能借P2的额外关系。",
+        "原P下C固定且非对角；另用Q或S表示最终对角基，不改名覆盖原P。",
+        "P2既要求C，又要求判断，两项都必须明确回答。"
+      ]
+    },
+    {
+      "parentId": "M2-2023-Q22",
+      "rangeDecisions": [
+        {
+          "range": "P01",
+          "methodIds": [
+            "M-ACT"
+          ],
+          "minimumNonBasicMethods": 0,
+          "basicAlternative": "标准基代入或显式系数读取B-LA已足够；保留既有教学归属ACT。"
+        },
+        {
+          "range": "P02",
+          "methodIds": [
+            "M-DIAG"
+          ]
+        }
+      ],
+      "wholeDecision": {
+        "classification": "单题型",
+        "methodIds": [
+          "M-DIAG"
+        ]
+      },
+      "witness": "对所有x保证代三个标准单位向量唯一确定A；特征多项式(λ+1)(λ-2)(λ+2)，三方向(4,3,1),(1,0,-2),(0,1,-1)，Pdet12，AP=PΛ。",
+      "boundary": "DIAG既有局部定义及rootBasicBoundary已批准直接标准坐标读取作为输入规范化；不把一般未知基表示求解也当B-LA。",
+      "alternativeAudit": "独立原问P01按ACT讲解合理但最低非基本方法数0；不能由ACT/DIAG两标签机械判全题组合。",
+      "teachingFocus": [
+        "题目对所有x，不是某一个x的方程；读取行系数与列像须保持一致。",
+        "每个特征方向至少展现有效行方程与自由参数选取。",
+        "P列与Λ对角顺序一致；det和AP=PΛ均核。"
+      ]
+    }
+  ],
+  "classificationConclusion": "5个父题、10个真实原问各自完整核验；五题整题依次M-MPOWER、M-SPAN、M-SIM、M-DIAG、M-DIAG，均已有合格单方法见证，无需新增方法或调整官方计数。",
+  "requiredFindings": [
+    {
+      "id": "SP-C1",
+      "severity": "required",
+      "file": "work/similarity-power-main/U62.json",
+      "sectionId": "RANK_FROM_DISTINCT",
+      "blockIndex": 3,
+      "issue": "题面没有把三个不同特征值限定为实数。当前把λu、μv直接用于实列空间的维数下界，若两非零根为共轭复根，缺少域衔接；不能静默增加实特征值条件。",
+      "minimalRemedy": "保留主线，在该段补短句：即使λ、μ不是实数，也可先在复数域中作同样论证；实矩阵的实秩与复秩相同，因为判秩所用的非零子式不随数域改变。若书内已有明确通用域约定与秩不变证据，也可准确引用。",
+      "mathematicalBasis": "真实反例形态为实3阶矩阵谱0,i,-i，条件允许；原结论仍正确，只需补域桥接。",
+      "status": "open"
+    },
+    {
+      "id": "SP-C2",
+      "severity": "required",
+      "file": "work/similarity-power-main/U64.json",
+      "sectionId": "FULL_DIAGONALIZATION",
+      "blockIndex": 14,
+      "issue": "回查直接用根之和等于对角元和、根之积等于行列式；所列前置U50/U54/U63及已读U57/U58没有交代这一谱公式。零基础读者无法据此回查符号。",
+      "minimalRemedy": "保留简短可执行回查即可：先将2、-1、-2代入已写的行列式表达式核均为0，再直接核行列式常数项4及最高次项-λ³；或补一行由三次式与因式分解比较系数，说明本题和积关系。无需新增一般谱定理长段。",
+      "mathematicalBasis": "本题公式数值正确，问题为新回查规则的前置断层；用本题展开式即可就地闭合。",
+      "status": "open"
+    },
+    {
+      "id": "SP-C3",
+      "severity": "required",
+      "file": "work/similarity-power-main/U65.json",
+      "sectionId": "MATRIX_POWER",
+      "blockIndex": 12,
+      "issue": "“先证明Bn=BA的n−1次幂这一关系”未标幂，且自然语义可能被读成B^n=(BA)^(n-1)，与实际归纳目标不同。后面“若Bn”也把指数写成普通字符。",
+      "minimalRemedy": "整段改为明确行内公式：先证明 $B^n=BA^{n-1}$。n=1时为 $B=BE$；若 $B^n=BA^{n-1}$，左乘B后利用题给 $B^2=BA$： 后续等式与结果不改。",
+      "mathematicalBasis": "目标必须保持B仅一次、A幂n-1；归纳现有公式本身正确。",
+      "status": "open"
+    }
+  ],
+  "pendingReview": [
+    "仅返审SP-C1/SP-C2/SP-C3及完整JSON差异；未变数学不重算。"
+  ],
+  "teachingApproved": false,
+  "sourcePagesIndependentlyViewedInThisBatch": false,
+  "publicationApproved": false,
+  "studentOutcomeClaim": false,
+  "lastReviewedAt": "2026-11-02T22:40:37.981045+08:00",
+  "reviewedScope": {
+    "U62": [
+      "U62_START",
+      "DISTINCT_INDEPENDENCE",
+      "RANK_FROM_DISTINCT"
+    ],
+    "U63": "全部sections及本题sourceSnapshot",
+    "U64": "全部sections及本题sourceSnapshot",
+    "U65": "全部sections及本题sourceSnapshot",
+    "U66": "全部sections及本题sourceSnapshot",
+    "excluded": "U62 DIAG_COLUMN_ORDER/2020Q08由另一代理审，本代理不授其教学通过。"
+  },
+  "sourceAndOriginalRangeChecks": [
+    {
+      "parentId": "M2-2017-Q22",
+      "stem": "通过：题面包/学生题面/作者verifiedStem仅定界符转换，逐字一致",
+      "rangeIds": [
+        "M2-2017-Q22-P01",
+        "M2-2017-Q22-P02"
+      ],
+      "sourceSnapshots": "原完整快照保留，无范围或条件冲突；源页由主控另核，不冒充本代理重新实看"
+    },
+    {
+      "parentId": "M2-2020-Q23",
+      "stem": "通过：题面包/学生题面/作者verifiedStem仅定界符转换，逐字一致",
+      "rangeIds": [
+        "M2-2020-Q23-P01",
+        "M2-2020-Q23-P02"
+      ],
+      "sourceSnapshots": "原完整快照保留，无范围或条件冲突；源页由主控另核，不冒充本代理重新实看"
+    },
+    {
+      "parentId": "M2-2023-Q22",
+      "stem": "通过：题面包/学生题面/作者verifiedStem仅定界符转换，逐字一致",
+      "rangeIds": [
+        "M2-2023-Q22-P01",
+        "M2-2023-Q22-P02"
+      ],
+      "sourceSnapshots": "原完整快照保留，无范围或条件冲突；源页由主控另核，不冒充本代理重新实看"
+    },
+    {
+      "parentId": "M2-2016-Q23",
+      "stem": "通过：题面包/学生题面/作者verifiedStem仅定界符转换，逐字一致",
+      "rangeIds": [
+        "M2-2016-Q23-P01",
+        "M2-2016-Q23-P02"
+      ],
+      "sourceSnapshots": "原完整快照保留，无范围或条件冲突；源页由主控另核，不冒充本代理重新实看"
+    },
+    {
+      "parentId": "M2-2019-Q23",
+      "stem": "通过：题面包/学生题面/作者verifiedStem仅定界符转换，逐字一致",
+      "rangeIds": [
+        "M2-2019-Q23-P01",
+        "M2-2019-Q23-P02"
+      ],
+      "sourceSnapshots": "原完整快照保留，无范围或条件冲突；源页由主控另核，不冒充本代理重新实看"
+    }
+  ],
+  "teachingAudit": {
+    "mathematics": "全部指定原问的主结果、行列式、特征方向、P可逆性、乘回和幂序均与冻结独推一致。",
+    "U62": "互异谱独立性归纳有效；α列与特征向量u/v未混用；列基系数比较给全部通解。待域桥接。",
+    "U63": "第Ⅰ问不偷用第Ⅱ问；基有效→直接系数C→两个实根和明确Q→PQ对角化完整，原P与最终PQ分明。Q只是原问判断的显式复核，不必额外展开其求法。",
+    "U64": "三次式负号、三组方向、det12、乘回和列序均正确。标准基直接读取依先前矩阵乘列定义可执行。待回查规则补桥。",
+    "U65": "对角化主线合理，已共享U64前置；逐列找P、从Py=x求逆、两次乘积算A99均可跟写；不因课堂用对角化而否定完整MPOWER递推替代。B归纳正确，无交换性假设，三β完整。待文字幂歧义修正。",
+    "U66": "迹循环性有定义与推导；两标量方程给参数，按非对角目标逐列求解，det-8及AP=PB完整，未漏充分性。",
+    "visualNeed": "本批矩阵/特征方程表/逐列等式已直接显示操作，不要求装饰性图；未声称WPS排版通过。",
+    "mathMarkup": "所审equation均为正常LaTeX与可编辑字段，矩阵行分隔保留。U65 block12需明确数学幂。"
+  }
+}

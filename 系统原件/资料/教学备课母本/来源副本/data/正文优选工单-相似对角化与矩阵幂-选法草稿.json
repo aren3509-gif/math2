@@ -1,0 +1,172 @@
+{
+  "stage": "完整数学与选法已写，待完整独审",
+  "decisions": [
+    {
+      "parentId": "M2-2016-Q07",
+      "originalRangeIds": [
+        "M2-2016-Q07-WHOLE"
+      ],
+      "completeTask": "判四条相似保持结论并给错误项",
+      "selectedRoute": "相似等式逐项变换，C给满足全部前提的可逆反例",
+      "alternatives": [
+        "逐个求谱计算更长；只背结论不足以区分同P相加"
+      ],
+      "selectionReasons": [
+        "不变量用于反证，完整相似式用于正证"
+      ],
+      "conditionsAndBranches": [
+        "A,B可逆；Q=(P逆)转置；反例P可逆"
+      ],
+      "checkAction": "反例两和行列式8、7，其他三项完整等式"
+    },
+    {
+      "parentId": "M2-2017-Q08",
+      "originalRangeIds": [
+        "M2-2017-Q08-WHOLE"
+      ],
+      "completeTask": "分别裁定A与C及B与C相似性",
+      "selectedRoute": "A配列显式P；B用λ2移位秩排除",
+      "alternatives": [
+        "完整求两矩阵全部特征空间也可，但排B只需一个移位秩"
+      ],
+      "selectionReasons": [
+        "充分见证和必要排除各用最低风险计算"
+      ],
+      "conditionsAndBranches": [
+        "重复特征值不能自动产生足够特征向量"
+      ],
+      "checkAction": "AP=PC、detP1；移位秩2vs1"
+    },
+    {
+      "parentId": "M2-2018-Q07",
+      "originalRangeIds": [
+        "M2-2018-Q07-WHOLE"
+      ],
+      "completeTask": "核全部四选项且证明选中者相似",
+      "selectedRoute": "减E后平方排三项，A项链式列构造可逆P",
+      "alternatives": [
+        "特殊标准形理论可行但新增记忆；只排三项不作正证不完整"
+      ],
+      "selectionReasons": [
+        "不引Jordan前置；三条作用式直接构造见证"
+      ],
+      "conditionsAndBranches": [
+        "平方不同仅排除，平方相同不自动充分"
+      ],
+      "checkAction": "KP=PJ、detP1；BCD平方均0"
+    },
+    {
+      "parentId": "M2-2020-Q08",
+      "originalRangeIds": [
+        "M2-2020-Q08-WHOLE"
+      ],
+      "completeTask": "选择可逆P满足指定对角列序",
+      "selectedRoute": "逐列核λ1/−1/1，再用零组合证明列独立",
+      "alternatives": [
+        "显式求P逆无坐标不可行且无必要；只看列属特征值漏可逆性"
+      ],
+      "selectionReasons": [
+        "原给向量关系足以直接检查，不恢复A"
+      ],
+      "conditionsAndBranches": [
+        "同特征值组合须非零且整组独立"
+      ],
+      "checkAction": "四选项逐项排；D三列完整作用与零组合"
+    },
+    {
+      "parentId": "M2-2017-Q22",
+      "originalRangeIds": [
+        "M2-2017-Q22-P01",
+        "M2-2017-Q22-P02"
+      ],
+      "completeTask": "证明秩2并求非齐次完整通解",
+      "selectedRoute": "列依赖给上界，排秩0及rank1外积反证给下界；两独立列比较系数求解",
+      "alternatives": [
+        "用三独立特征列相似求秩也可但写矩阵冗余；任意猜参数化不能证完备"
+      ],
+      "selectionReasons": [
+        "不假定三个根均为实数，外积反证无需复数秩新前置；秩2结论直接接入基坐标唯一性"
+      ],
+      "conditionsAndBranches": [
+        "rank0则仅有零根；rank1则非零特征值至多一个，矛盾三个互异；前两列独立才可逐系数比较"
+      ],
+      "checkAction": "特解与方向代回、自由参数数3−rank1"
+    },
+    {
+      "parentId": "M2-2020-Q23",
+      "originalRangeIds": [
+        "M2-2020-Q23-P01",
+        "M2-2020-Q23-P02"
+      ],
+      "completeTask": "证明P可逆，求P逆AP并判断A对角化",
+      "selectedRoute": "相关反证再按作用列系数，2阶特征方程给完整特征基",
+      "alternatives": [
+        "直接推A的多项式也可但必须证明对全空间有效；按AP系数无需扩大条件"
+      ],
+      "selectionReasons": [
+        "不需要未知α坐标；可逆性与对角化证据分开"
+      ],
+      "conditionsAndBranches": [
+        "α非零且非特征向量；PQ作为A新特征基"
+      ],
+      "checkAction": "C各列还原Aα和A²α，CQ=Qdiag且detQ5"
+    },
+    {
+      "parentId": "M2-2023-Q22",
+      "originalRangeIds": [
+        "M2-2023-Q22-P01",
+        "M2-2023-Q22-P02"
+      ],
+      "completeTask": "恢复A，求一组可逆P和对角Λ",
+      "selectedRoute": "代单位列读A，展开特征方程，再解三个齐次方程配列",
+      "alternatives": [
+        "猜特征向量可作核验，不作为零基础主线"
+      ],
+      "selectionReasons": [
+        "步骤可复用且每个中间结果可逐列检查"
+      ],
+      "conditionsAndBranches": [
+        "题设对所有x；三个λ不同；列与对角序一致"
+      ],
+      "checkAction": "AP=PΛ、detP12，特征根和与积"
+    },
+    {
+      "parentId": "M2-2016-Q23",
+      "originalRangeIds": [
+        "M2-2016-Q23-P01",
+        "M2-2016-Q23-P02"
+      ],
+      "completeTask": "求A99并给B100全部三列线性组合",
+      "selectedRoute": "完整对角化算A99；由B²=BA左乘归纳Bⁿ=BAⁿ⁻¹再按列读取",
+      "alternatives": [
+        "低次多项式插值更短但需额外矩阵多项式等式或Cayley-Hamilton前置；直接99次乘法高风险"
+      ],
+      "selectionReasons": [
+        "复用已教对角化；大幂用t缩短算术；不假设交换性"
+      ],
+      "conditionsAndBranches": [
+        "正整数幂；99奇数；B不可约掉或交换；全部三列保留"
+      ],
+      "checkAction": "PP逆=E、AP=PΛ；归纳乘法顺序；列系数逐项"
+    },
+    {
+      "parentId": "M2-2019-Q23",
+      "originalRangeIds": [
+        "M2-2019-Q23-P01",
+        "M2-2019-Q23-P02"
+      ],
+      "completeTask": "求参数并构造P逆AP=B的可逆P",
+      "selectedRoute": "迹与行列式定参数，AP=PB按列先特征列再非齐次第二列",
+      "alternatives": [
+        "分别对角化A与B再拼两换基可行但双倍求解；直接九未知数冗余"
+      ],
+      "selectionReasons": [
+        "目标非对角但只有一个耦合，按列少算且容易验"
+      ],
+      "conditionsAndBranches": [
+        "相似不变量仅必要；第二列是p1−p2；P必须可逆"
+      ],
+      "checkAction": "参数回代，detP−8，完整三列AP=PB"
+    }
+  ]
+}

@@ -1,0 +1,349 @@
+{
+  "schemaVersion": "main-learning-body-v1",
+  "unitId": "U52",
+  "workedParentIds": [
+    "M2-2018-Q08"
+  ],
+  "sections": [
+    {
+      "id": "U52_START",
+      "title": "秩：到底有几列提供独立的信息",
+      "level": 2,
+      "blocks": [
+        {
+          "kind": "paragraph",
+          "text": "先会U51的矩阵乘法。本节从列向量和线性组合出发，判断新增列是否增加独立信息，再把秩连接到齐次方程的自由参数个数。"
+        }
+      ]
+    },
+    {
+      "id": "RANK_COLUMNS",
+      "title": "线性组合、独立与秩",
+      "level": 2,
+      "blocks": [
+        {
+          "kind": "paragraph",
+          "text": "列向量是竖排的一列数，同长度才能相加。$c_1\\alpha_1+\\cdots+c_s\\alpha_s$ 叫线性组合；所有这种组合形成的集合叫这组向量的生成空间。若 $c_1\\alpha_1+\\cdots+c_s\\alpha_s=0$ 只能有全零系数，向量组就线性无关，否则线性相关。"
+        },
+        {
+          "kind": "paragraph",
+          "text": "一组向量既线性无关，又能生成整个集合，叫这个空间的一组基；基中向量个数叫维数。矩阵的列空间由全部列生成，秩就是其维数，也等于最多能取出的独立列数。零矩阵的秩为0。"
+        },
+        {
+          "kind": "paragraph",
+          "text": "加入一列时，若它已能由原列组合得到，生成空间不变，秩不变；若不能，秩增加1。只看列的个数不能判断秩。"
+        }
+      ]
+    },
+    {
+      "id": "RANK_BLOCK_WORKED",
+      "title": "AB的每一列，都是A各列的组合",
+      "level": 2,
+      "blocks": [
+        {
+          "kind": "question",
+          "parentId": "M2-2018-Q08",
+          "rangeIds": [
+            "M2-2018-Q08-WHOLE"
+          ],
+          "stem": "设 $A,B$ 为 $n$ 阶矩阵，记 $r(X)$ 为矩阵 $X$ 的秩，$(X,Y)$ 表示分块矩阵，则（ ）。",
+          "options": [
+            {
+              "label": "A",
+              "text": "$r(A,AB)=r(A)$"
+            },
+            {
+              "label": "B",
+              "text": "$r(A,BA)=r(A)$"
+            },
+            {
+              "label": "C",
+              "text": "$r(A,B)=\\max\\{r(A),r(B)\\}$"
+            },
+            {
+              "label": "D",
+              "text": "$r(A,B)=r(A^{\\mathrm T},B^{\\mathrm T})$"
+            }
+          ],
+          "score": 4,
+          "sources": [
+            {
+              "sourceId": "src15",
+              "kind": "answer",
+              "relativePath": "资料/答案解析/数学二解析2018.pdf",
+              "physicalPage": 3,
+              "printedPage": null,
+              "sha256": "8ae8abbeed79616d36038f5b70f7c69a6a5005c09377327f6b842d9267a4d501",
+              "pageVerification": "历史定位，待本轮逐页核对"
+            },
+            {
+              "sourceId": "src2",
+              "kind": "paper",
+              "relativePath": "资料/真题原卷/2018年考研数学（二）真题.pdf",
+              "physicalPage": 2,
+              "printedPage": 2,
+              "sha256": "c4d973842c720bc8fcbaf49cc5971dab307bdeafa4a58b181537c59f7dcaa22e",
+              "pageVerification": "主控原页已核"
+            }
+          ],
+          "originalParts": []
+        },
+        {
+          "kind": "note",
+          "text": "考点：列组合与分块秩。突破：先问新增列是否超出原列的生成范围。",
+          "styleRole": "旁注"
+        },
+        {
+          "kind": "paragraph",
+          "text": "记 $A=(\\alpha_1,\\ldots,\\alpha_n)$、$B=(b_{ij})$。按矩阵乘法，AB的第j列是："
+        },
+        {
+          "kind": "equation",
+          "latex": "(AB)_j=b_{1j}\\alpha_1+\\cdots+b_{nj}\\alpha_n.",
+          "editable": true
+        },
+        {
+          "kind": "paragraph",
+          "text": "因此拼入AB没有增加A原来不能生成的向量；同时A全部列仍在拼接矩阵中，生成空间既没有扩大也没有缩小。"
+        },
+        {
+          "kind": "equation",
+          "latex": "\\boxed{r(A,AB)=r(A),\\qquad\\text{选A}.}",
+          "editable": true
+        },
+        {
+          "kind": "paragraph",
+          "text": "其余选项不能由已给条件保证。下面是辨错演示，各矩阵均为合法二阶矩阵："
+        },
+        {
+          "kind": "table",
+          "headers": [
+            "选项",
+            "反例与两边的秩"
+          ],
+          "rows": [
+            [
+              "B",
+              "$A=\\begin{pmatrix}1&0\\\\0&0\\end{pmatrix},B=\\begin{pmatrix}0&0\\\\1&0\\end{pmatrix}$。BA新增第二方向，$r(A,BA)=2$，$r(A)=1$。"
+            ],
+            [
+              "C",
+              "$A=\\begin{pmatrix}1&0\\\\0&0\\end{pmatrix},B=\\begin{pmatrix}0&0\\\\0&1\\end{pmatrix}$。两组方向合并后秩2，单独秩的最大值为1。"
+            ],
+            [
+              "D",
+              "$A=\\begin{pmatrix}1&0\\\\0&0\\end{pmatrix},B=\\begin{pmatrix}0&1\\\\0&0\\end{pmatrix}$。$r(A,B)=1$，而分别转置再拼接的秩为2。"
+            ]
+          ]
+        },
+        {
+          "kind": "note",
+          "text": "整矩阵转置保持秩，但 $(A,B)^{\\mathrm T}$ 是上下拼接，不是 $(A^{\\mathrm T},B^{\\mathrm T})$。若误选D，先画清拼接方向；若把BA当成AB，返回第j列的乘法式。",
+          "styleRole": "旁注"
+        },
+        {
+          "kind": "note",
+          "text": "考场保留 $AB$ 第 $j$ 列是 $A$ 各列线性组合的等式，以及拼接矩阵中仍保留 $A$ 全部列这两个理由，得到 $r(A,AB)=r(A)$。其余选项各保留一个可核反例；逐项乘法的口头说明可压缩。",
+          "styleRole": "旁注"
+        }
+      ]
+    },
+    {
+      "id": "RANK_PIVOTS",
+      "title": "从消元看基础解系为什么有n−r个向量",
+      "level": 2,
+      "blocks": [
+        {
+          "kind": "paragraph",
+          "text": "交换两行、某行乘非零数、某行加另一行的倍数，都是可逆的行变换，保持线性方程的解。找最左侧还有非零元素的列，换一条非零行上来，以这个非零数作主元，消去下方同列元素；再向右下重复，就得到阶梯形。只除已经确认非零的主元。"
+        },
+        {
+          "kind": "paragraph",
+          "text": "阶梯形的每个非零行有一个主元，主元逐行向右。若有r个主元，主元所在的r列独立，其余列可由它们组合；可逆行变换不改变列间的组合关系，所以原矩阵的秩也为r。这同时说明行秩与列秩相同。"
+        },
+        {
+          "kind": "paragraph",
+          "text": "对n个未知量的齐次方程 $Ax=0$，r个主元变量可以从下往上解出，其余 $n-r$ 个变量自由指定。依次把一个自由变量取1、其余自由变量取0，得到 $n-r$ 个解向量。任一解都由这些向量按自由变量的值组合；它们又独立，因而是一组基础解系。"
+        },
+        {
+          "kind": "equation",
+          "latex": "\\boxed{\\text{基础解系向量数}=n-r(A).}",
+          "editable": true
+        },
+        {
+          "kind": "note",
+          "text": "基础解系是能生成全部齐次解的一组独立解，不是全部解的数量。自由参数存在时通常有无穷多个解；没有自由参数时只有零解，基础解系含0个向量。",
+          "styleRole": "旁注"
+        },
+        {
+          "kind": "paragraph",
+          "text": "对 $n$ 阶方阵，$n$ 列独立等价于有 $n$ 个主元。满主元时可以继续行化为单位矩阵 $E$。交换两行使行列式变号，一行乘非零数使行列式同乘这个数，倍加一行使行列式不变；这些操作都不改变行列式是否为零。由于 $|E|=1$，原行列式非零，再由U51的判据知矩阵可逆。因此列独立、秩为 $n$、可逆等价。反向也可直接查：若 $A$ 可逆，$Ax=0$ 两边左乘 $A^{-1}$ 后只有 $x=0$，正是各列独立的定义。"
+        },
+        {
+          "kind": "note",
+          "text": "短回做（沿用U07的目标矩阵作教学演示）：第1、3列有主元，4个未知量中第2、4个自由。令 $x_2=s,x_4=t$，由两行依次得 $x_3=-2t,x_1=-s-t$；再分别取 $(s,t)=(1,0),(0,1)$ 写出两个方向向量，乘回U07的目标矩阵都应为零。参数个数错就返回本节主元与自由列；回乘不为零则只重算对应回代步。",
+          "styleRole": "旁注"
+        }
+      ]
+    }
+  ],
+  "authorMetadata": {
+    "sourceSnapshots": {
+      "M2-2018-Q08": {
+        "id": "M2-2018-Q08",
+        "legacyKey": "2018:8",
+        "year": 2018,
+        "exam": "全国硕士研究生招生考试",
+        "subject": "数学（二）",
+        "paperIdentity": "用户提供本地题卷，不冒称官方全文逐字认证",
+        "questionNumber": 8,
+        "kind": "choice",
+        "score": 4,
+        "scoreEvidence": {
+          "kind": "pdf-section-heading",
+          "sourceId": "src2",
+          "page": 1,
+          "range": [
+            1,
+            8
+          ],
+          "each": 4,
+          "sectionScore": 32,
+          "exactText": "选择题，1—8题，每题4分，共32分"
+        },
+        "fullStem": "题干原文 设 \\(A,B\\) 为 \\(n\\) 阶矩阵，记 \\(r(X)\\) 为矩阵 \\(X\\) 的秩，\\((X,Y)\\) 表示分块矩阵，则（ ）。 \\(r(A,AB)=r(A)\\) \\(r(A,BA)=r(A)\\) \\(r(A,B)=\\max\\{r(A),r(B)\\}\\) \\(r(A,B)=r(A^{\\mathrm T},B^{\\mathrm T})\\)",
+        "fullStemStatus": "原转录逐字保留；待本轮完整原页核验后形成核准题面",
+        "originalTranscriptions": [
+          {
+            "id": "new-t18-8",
+            "stem": "题干原文 设 \\(A,B\\) 为 \\(n\\) 阶矩阵，记 \\(r(X)\\) 为矩阵 \\(X\\) 的秩，\\((X,Y)\\) 表示分块矩阵，则（ ）。 \\(r(A,AB)=r(A)\\) \\(r(A,BA)=r(A)\\) \\(r(A,B)=\\max\\{r(A),r(B)\\}\\) \\(r(A,B)=r(A^{\\mathrm T},B^{\\mathrm T})\\)",
+            "knowledge": "6 · 考查知识点 对应“矩阵秩”的列空间分支：横向拼接秩、乘积的列空间包含关系、矩阵转置的块方向与反例检验一般等式。",
+            "sourceLinks": [
+              {
+                "id": "src2",
+                "page": 2
+              },
+              {
+                "id": "src15",
+                "page": 3
+              }
+            ]
+          }
+        ],
+        "sourceRecordAliases": [
+          "new-t18-8"
+        ],
+        "sources": [
+          {
+            "sourceId": "src15",
+            "kind": "answer",
+            "relativePath": "资料/答案解析/数学二解析2018.pdf",
+            "physicalPage": 3,
+            "printedPage": null,
+            "sha256": "8ae8abbeed79616d36038f5b70f7c69a6a5005c09377327f6b842d9267a4d501",
+            "pageVerification": "历史定位，待本轮逐页核对"
+          },
+          {
+            "sourceId": "src2",
+            "kind": "paper",
+            "relativePath": "资料/真题原卷/2018年考研数学（二）真题.pdf",
+            "physicalPage": 2,
+            "printedPage": 2,
+            "sha256": "c4d973842c720bc8fcbaf49cc5971dab307bdeafa4a58b181537c59f7dcaa22e",
+            "pageVerification": "主控原页已核"
+          }
+        ],
+        "ranges": [
+          "M2-2018-Q08-WHOLE"
+        ],
+        "graphics": {
+          "status": "主控已核无独立原题图",
+          "items": []
+        },
+        "historicalAnalysis": {
+          "key": "2018:8",
+          "completeTarget": "对任意n阶A、B，从四个有关分块矩阵(A,AB)、(A,BA)、(A,B)及转置拼接的秩等式中选择恒成立者。",
+          "syllabusDomains": [
+            "L2",
+            "L3"
+          ],
+          "requiredAbilities": [
+            "解释拼接矩阵列向量组的张成关系",
+            "判断秩等式的普遍有效性"
+          ],
+          "dependencyChain": [],
+          "conditionTraps": [
+            "(X,Y)表示横向拼接",
+            "A与B均为n阶",
+            "等式要求对任意A、B成立"
+          ],
+          "reviewNotes": "",
+          "stemReadInFull": true,
+          "originalPdfReopened": false,
+          "agentDomainProposal": [
+            "L2",
+            "L3"
+          ],
+          "rootFullTranscriptionRead": true,
+          "rootTaskAndScopeReviewed": true,
+          "analysisStatus": "完整原题任务分析；非教学或原题全解验收"
+        },
+        "materialDifferences": [],
+        "wholeClassification": {
+          "decision": null,
+          "singleMethodAlternative": "待固定粒度并独立求解后审查"
+        },
+        "reviewStatus": {
+          "source": "主控原卷核读完成；材料差异仍按范围保留",
+          "mathematics": "待完整重算",
+          "classification": "候选待裁定",
+          "teaching": "待审",
+          "release": "未发布"
+        },
+        "verifiedStem": "设 \\(A,B\\) 为 \\(n\\) 阶矩阵，记 \\(r(X)\\) 为矩阵 \\(X\\) 的秩，\\((X,Y)\\) 表示分块矩阵，则（ ）。 \\(r(A,AB)=r(A)\\) \\(r(A,BA)=r(A)\\) \\(r(A,B)=\\max\\{r(A),r(B)\\}\\) \\(r(A,B)=r(A^{\\mathrm T},B^{\\mathrm T})\\)",
+        "verifiedStemStatus": "主控已实看原卷全部题面核对；历史转录完整保留，作者旁注已与原题分开",
+        "options": [
+          {
+            "label": "A",
+            "text": "r(A,AB)=r(A)",
+            "representation": "顺序核验用规范记法；完整公式仍见fullOriginalTextCandidate及页图"
+          },
+          {
+            "label": "B",
+            "text": "r(A,BA)=r(A)",
+            "representation": "顺序核验用规范记法；完整公式仍见fullOriginalTextCandidate及页图"
+          },
+          {
+            "label": "C",
+            "text": "r(A,B)=max{r(A),r(B)}",
+            "representation": "顺序核验用规范记法；完整公式仍见fullOriginalTextCandidate及页图"
+          },
+          {
+            "label": "D",
+            "text": "r(A,B)=r(A^T,B^T)",
+            "representation": "顺序核验用规范记法；完整公式仍见fullOriginalTextCandidate及页图"
+          }
+        ],
+        "paperReview": {
+          "actor": "/root",
+          "date": "2026-11-01",
+          "physicalPages": [
+            2
+          ],
+          "printedPages": [
+            2
+          ],
+          "images": [
+            "work/agents/2023/source-audit-2016-2018/2018-paper-2.png"
+          ],
+          "sourceHash": "c4d973842c720bc8fcbaf49cc5971dab307bdeafa4a58b181537c59f7dcaa22e",
+          "scope": "完整原题、选项、原问和图示；非数学分类教学验收",
+          "notes": []
+        }
+      }
+    },
+    "exportPolicy": "只导出sections",
+    "navigation": "后置",
+    "stage": "隔离待审"
+  }
+}

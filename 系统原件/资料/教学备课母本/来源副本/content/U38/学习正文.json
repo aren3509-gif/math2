@@ -1,0 +1,532 @@
+{
+  "schemaVersion": "main-learning-body-v1",
+  "unitId": "U38",
+  "workedParentIds": [
+    "M2-2016-Q11",
+    "M2-2019-Q04"
+  ],
+  "sections": [
+    {
+      "id": "U38_START",
+      "title": "线性方程：从已知解反求系数",
+      "level": 2,
+      "blocks": [
+        {
+          "kind": "paragraph",
+          "text": "先会一阶、二阶导数和代入恒等式。本节已知曲线，不用先解未知方程；把已知解代入、相减，再求系数，步骤更短也便于检查。"
+        }
+      ]
+    },
+    {
+      "id": "LINEAR_STRUCTURE",
+      "title": "先分齐次与非齐次，再谈相加",
+      "level": 2,
+      "blocks": [
+        {
+          "kind": "paragraph",
+          "text": "线性方程中，$y,y^{\\prime},y^{\\prime\\prime}$ 只以一次相加的形式出现，系数只依赖自变量。记左边为 $L[y]$。线性性就是 $L[c_1u+c_2v]=c_1L[u]+c_2L[v]$。"
+        },
+        {
+          "kind": "paragraph",
+          "text": "右端为0叫齐次，齐次解任意线性组合仍为解；右端不是恒0叫非齐次。若 $L[y_1]=L[y_2]=q$，则 $L[y_1-y_2]=0$。非齐次解相加的右端变成 $2q$，通常不再是原方程的解。"
+        },
+        {
+          "kind": "paragraph",
+          "text": "特解是一条满足方程的具体函数；通解带任意常数，表示全部解。已给通解时，改变常数前后仍是同一非齐次方程的解，因此差是齐次解。"
+        }
+      ]
+    },
+    {
+      "id": "TWO_SOLUTIONS",
+      "title": "两条特解相减，先消去未知右端",
+      "level": 2,
+      "blocks": [
+        {
+          "kind": "question",
+          "parentId": "M2-2016-Q11",
+          "rangeIds": [
+            "M2-2016-Q11-WHOLE"
+          ],
+          "stem": "以 $y=x^2-e^x$ 和 $y=x^2$ 为特解的一阶非齐次线性微分方程为________。",
+          "options": [],
+          "score": 4,
+          "sources": [
+            {
+              "sourceId": "src0",
+              "relativePath": "资料/真题原卷/2016年考研数学（二）真题.pdf",
+              "absolutePath": "D:\\ChatGPT\\数二手册\\数二手册word版\\资料\\真题原卷\\2016年考研数学（二）真题.pdf",
+              "physicalPage": 2,
+              "printedPage": "2",
+              "sha256": "37c1683df5f7df67fa4396468a363dbb79cd1a1bd6c400b3c676acb3685b522c",
+              "historicalSHA256": "37c1683df5f7df67fa4396468a363dbb79cd1a1bd6c400b3c676acb3685b522c",
+              "hashMatchesHistorical": true,
+              "imagePath": "work/agents/2023/fullbook-audit/2016-paper-p2.png",
+              "imageAbsolutePath": "D:\\ChatGPT\\数二手册\\数二手册word版\\work\\agents\\2023\\fullbook-audit\\2016-paper-p2.png",
+              "imageSHA256": "c32f87c0b6e80c00c5b77af93ac0d5e4d776de91b08e936019436462b2667aaa",
+              "historicalActuallyViewed": true,
+              "actuallyViewedThisCompilation": false,
+              "viewingEvidenceFile": "work/agents/2023/fullbook-audit/batch13-review.json",
+              "viewingEvidenceFileSHA256": "e9b28997ffc0875b4e1459584855d8a9d1ae41882b60edf565e52f2652c22644"
+            },
+            {
+              "sourceId": "src13",
+              "relativePath": "资料/答案解析/数学二解析2016.pdf",
+              "absolutePath": "D:\\ChatGPT\\数二手册\\数二手册word版\\资料\\答案解析\\数学二解析2016.pdf",
+              "physicalPage": 3,
+              "printedPage": "151",
+              "sha256": "8b3ef1bb98131eae2841b6aebb7282a069a8f8113deb954f9eb2f1d39ee7b98e",
+              "historicalSHA256": "8b3ef1bb98131eae2841b6aebb7282a069a8f8113deb954f9eb2f1d39ee7b98e",
+              "hashMatchesHistorical": true,
+              "imagePath": "work/agents/2023/fullbook-audit/2016-answer-p3.png",
+              "imageAbsolutePath": "D:\\ChatGPT\\数二手册\\数二手册word版\\work\\agents\\2023\\fullbook-audit\\2016-answer-p3.png",
+              "imageSHA256": "cdaf8b417cfce0f476e17a968b38b14187b848904f8b95e96318296eb45c2191",
+              "historicalActuallyViewed": true,
+              "actuallyViewedThisCompilation": false,
+              "viewingEvidenceFile": "work/agents/2023/fullbook-audit/batch13-review.json",
+              "viewingEvidenceFileSHA256": "e9b28997ffc0875b4e1459584855d8a9d1ae41882b60edf565e52f2652c22644"
+            }
+          ],
+          "originalParts": []
+        },
+        {
+          "kind": "note",
+          "text": "考点：线性结构与反求系数。难点：不能把非齐次的两条特解分别当齐次解；突破：先设规范的一阶标准形。",
+          "styleRole": "旁注"
+        },
+        {
+          "kind": "equation",
+          "latex": "y^{\\prime}+p(x)y=q(x).",
+          "editable": true
+        },
+        {
+          "kind": "equation",
+          "latex": "2x-e^x+p(x)(x^2-e^x)=q(x),\\qquad2x+p(x)x^2=q(x).",
+          "editable": true
+        },
+        {
+          "kind": "paragraph",
+          "text": "两式相减给 $-e^x-p(x)e^x=0$。因为 $e^x$ 处处非零，得到 $p(x)=-1$。回第二式求右端："
+        },
+        {
+          "kind": "equation",
+          "latex": "\\boxed{y^{\\prime}-y=2x-x^2.}",
+          "editable": true
+        },
+        {
+          "kind": "note",
+          "text": "回查：两条曲线代左边都给 $2x-x^2$。这里不用除 $x^2$，因此没有漏掉 $x=0$。方程整体乘非零因子可有不同外观，写成导数系数为1的标准形后系数确定。",
+          "styleRole": "旁注"
+        },
+        {
+          "kind": "note",
+          "text": "考场保留一阶标准形、两特解代入相减定$p$、回代定$q$及原方程；重复口头解释可压缩，$e^x$非零保证除法合法。",
+          "styleRole": "旁注"
+        }
+      ]
+    },
+    {
+      "id": "GENERAL_BACKWARD",
+      "title": "任意常数告诉我们哪些是齐次解",
+      "level": 2,
+      "blocks": [
+        {
+          "kind": "question",
+          "parentId": "M2-2019-Q04",
+          "rangeIds": [
+            "M2-2019-Q04-WHOLE"
+          ],
+          "stem": "已知微分方程 \\(y''+ay'+by=ce^x\\) 的通解为 \\(y=(C_1+C_2x)e^{-x}+e^x\\)，则 \\(a,b,c\\) 依次为（ ）。",
+          "options": [
+            {
+              "label": "A",
+              "text": "1,0,1"
+            },
+            {
+              "label": "B",
+              "text": "1,0,2"
+            },
+            {
+              "label": "C",
+              "text": "2,1,3"
+            },
+            {
+              "label": "D",
+              "text": "2,1,4"
+            }
+          ],
+          "score": 4,
+          "sources": [
+            {
+              "sourceId": "src3",
+              "relativePath": "资料/真题原卷/2019年考研数学（二）真题.pdf",
+              "absolutePath": "D:\\ChatGPT\\数二手册\\数二手册word版\\资料\\真题原卷\\2019年考研数学（二）真题.pdf",
+              "physicalPage": 1,
+              "printedPage": "1",
+              "sha256": "283a55598e5cc520eff263ae30ed5c5eaf3896bb46435ac720a07871a6cd01a9",
+              "historicalSHA256": "283a55598e5cc520eff263ae30ed5c5eaf3896bb46435ac720a07871a6cd01a9",
+              "hashMatchesHistorical": true,
+              "imagePath": "work/agents/2023/fullbook-audit/2019-paper-p1.png",
+              "imageAbsolutePath": "D:\\ChatGPT\\数二手册\\数二手册word版\\work\\agents\\2023\\fullbook-audit\\2019-paper-p1.png",
+              "imageSHA256": "c3ea7ba960380ccb9fb474e277885f6aa2436642f59fae1ba8ba2669847ae4b5",
+              "historicalActuallyViewed": true,
+              "actuallyViewedThisCompilation": false,
+              "viewingEvidenceFile": "work/agents/2023/fullbook-audit/batch12-review.json",
+              "viewingEvidenceFileSHA256": "44a5179c380ce216884628785523862ca265691b230abeb460801e311f236035"
+            },
+            {
+              "sourceId": "src16",
+              "relativePath": "资料/答案解析/数学二解析2019.pdf",
+              "absolutePath": "D:\\ChatGPT\\数二手册\\数二手册word版\\资料\\答案解析\\数学二解析2019.pdf",
+              "physicalPage": 1,
+              "printedPage": "171",
+              "sha256": "9b4d596acfa9e88c1ed468c0af0fbfa05b18d6053ee83da90e7ee01b2473516c",
+              "historicalSHA256": "9b4d596acfa9e88c1ed468c0af0fbfa05b18d6053ee83da90e7ee01b2473516c",
+              "hashMatchesHistorical": true,
+              "imagePath": "work/agents/2023/fullbook-audit/2019-answer-p1.png",
+              "imageAbsolutePath": "D:\\ChatGPT\\数二手册\\数二手册word版\\work\\agents\\2023\\fullbook-audit\\2019-answer-p1.png",
+              "imageSHA256": "d9fea4d89f17ef74ee869c5f3af68347780b5049b9d7826a8b1bae8204f443f2",
+              "historicalActuallyViewed": true,
+              "actuallyViewedThisCompilation": false,
+              "viewingEvidenceFile": "work/agents/2023/fullbook-audit/batch12-review.json",
+              "viewingEvidenceFileSHA256": "44a5179c380ce216884628785523862ca265691b230abeb460801e311f236035"
+            }
+          ],
+          "originalParts": []
+        },
+        {
+          "kind": "note",
+          "text": "考点：通解结构、齐次解和配系数。突破：先取常数全0得到特解，再与改变一个常数的解相减。",
+          "styleRole": "旁注"
+        },
+        {
+          "kind": "paragraph",
+          "text": "$C_1=C_2=0$ 得特解 $e^x$；只把 $C_1$ 或 $C_2$ 改为1，再相减，分别得到齐次解 $e^{-x}$、$xe^{-x}$。"
+        },
+        {
+          "kind": "equation",
+          "latex": "L[e^{-x}]=(1-a+b)e^{-x}=0\\quad\\Longrightarrow\\quad1-a+b=0.",
+          "editable": true
+        },
+        {
+          "kind": "equation",
+          "latex": "(xe^{-x})^{\\prime}=(1-x)e^{-x},\\qquad(xe^{-x})^{\\prime\\prime}=(x-2)e^{-x}.",
+          "editable": true
+        },
+        {
+          "kind": "equation",
+          "latex": "L[xe^{-x}]=[x(1-a+b)+(a-2)]e^{-x}=0.",
+          "editable": true
+        },
+        {
+          "kind": "paragraph",
+          "text": "这是对全部 $x$ 成立的恒等式。第一关系已使 $x$ 的系数为0，常数项也必须为0，故 $a=2,b=1$。特解 $e^x$ 再代非齐次方程："
+        },
+        {
+          "kind": "equation",
+          "latex": "(1+a+b)e^x=ce^x\\quad\\Longrightarrow\\quad c=4.",
+          "editable": true
+        },
+        {
+          "kind": "equation",
+          "latex": "\\boxed{(a,b,c)=(2,1,4),\\quad\\text{选D。}}",
+          "editable": true
+        },
+        {
+          "kind": "table",
+          "headers": [
+            "选项",
+            "逐项检查"
+          ],
+          "rows": [
+            [
+              "A、B",
+              "$a=1,b=0$ 虽满足第一关系，但不满足 $a-2=0$"
+            ],
+            [
+              "C",
+              "$a,b$ 正确，$c=3$ 不符合特解代回"
+            ],
+            [
+              "D",
+              "三系数全部满足"
+            ]
+          ]
+        },
+        {
+          "kind": "note",
+          "text": "只看 $e^{-x}$ 会留下一个关系而不能定两个系数，必须再用 $xe^{-x}$。若把 $e^x$ 也当特征根，返回“通解=齐次部分+一个非齐次特解”的区别。",
+          "styleRole": "旁注"
+        },
+        {
+          "kind": "note",
+          "text": "考场保留齐次部分与非齐次特解的区分、两齐次解给两系数关系、特解定$c$及选项；重复求导运算可压缩。",
+          "styleRole": "旁注"
+        }
+      ]
+    }
+  ],
+  "authorMetadata": {
+    "stage": "隔离审稿",
+    "sourceSnapshots": {
+      "M2-2016-Q11": {
+        "parentId": "M2-2016-Q11",
+        "year": 2016,
+        "kind": "fill",
+        "score": 4,
+        "authorOnlyReserved": false,
+        "fullOriginal": "以 $y=x^2-e^x$ 和 $y=x^2$ 为特解的一阶非齐次线性微分方程为________。",
+        "options": [],
+        "originalTasks": [
+          {
+            "rangeId": "M2-2016-Q11-WHOLE",
+            "originalMarker": null,
+            "text": "以 $y=x^2-e^x$ 和 $y=x^2$ 为特解的一阶非齐次线性微分方程为________。",
+            "sharedConditions": "以 $y=x^2-e^x$ 和 $y=x^2$ 为特解的一阶非齐次线性微分方程为________。",
+            "sourceBlocked": false,
+            "teachingStepIds": [
+              "M2-2016-Q11-STEP-01",
+              "M2-2016-Q11-STEP-02",
+              "M2-2016-Q11-STEP-03",
+              "M2-2016-Q11-STEP-04"
+            ],
+            "priorPartOutputUsed": null
+          }
+        ],
+        "originalGraphics": {
+          "status": "主控已核无独立原题图",
+          "items": []
+        },
+        "teachingSource": {
+          "file": "work/agents/2023/fullbook-audit/batch13-teaching.json",
+          "pointer": "/lessons/0",
+          "sha256": "8890a411ab2090cb65f8be52ff6f039c250995fac086b1c01d216880607ecef4"
+        },
+        "mathSource": {
+          "file": "work/agents/2023/fullbook-audit/batch13-review.json",
+          "pointer": "/items/0",
+          "sha256": "e9b28997ffc0875b4e1459584855d8a9d1ae41882b60edf565e52f2652c22644"
+        },
+        "allHistoricalCoveragePointers": [
+          {
+            "rangeId": "M2-2016-Q11-WHOLE",
+            "originalMarker": null,
+            "text": "以 $y=x^2-e^x$ 和 $y=x^2$ 为特解的一阶非齐次线性微分方程为________。",
+            "sharedConditions": "以 $y=x^2-e^x$ 和 $y=x^2$ 为特解的一阶非齐次线性微分方程为________。",
+            "mathEvidence": [
+              {
+                "file": "work/agents/2023/fullbook-audit/batch13-review.json",
+                "pointer": "/items/0/stableMainSolution",
+                "basis": "实际完整作者主体字段存在；不是引用路径或旧规范草稿。"
+              },
+              {
+                "file": "work/agents/2023/fullbook-audit/batch13-review.json",
+                "pointer": "/items/0/independentDerivation",
+                "basis": "实际完整作者主体字段存在；不是引用路径或旧规范草稿。"
+              },
+              {
+                "file": "work/agents/2023/fullbook-audit/batch13-teaching.json",
+                "pointer": "/lessons/0/teachingSteps",
+                "basis": "实际完整作者主体字段存在；不是引用路径或旧规范草稿。"
+              }
+            ],
+            "teachingEvidence": [
+              {
+                "file": "work/agents/2023/fullbook-audit/batch13-teaching.json",
+                "pointer": "/lessons/0/teachingSteps",
+                "basis": "实际逐步作者正文；完整性为作者覆盖申报，不等于教学质量验收。"
+              }
+            ]
+          }
+        ],
+        "sources": [
+          {
+            "sourceId": "src0",
+            "relativePath": "资料/真题原卷/2016年考研数学（二）真题.pdf",
+            "absolutePath": "D:\\ChatGPT\\数二手册\\数二手册word版\\资料\\真题原卷\\2016年考研数学（二）真题.pdf",
+            "physicalPage": 2,
+            "printedPage": "2",
+            "sha256": "37c1683df5f7df67fa4396468a363dbb79cd1a1bd6c400b3c676acb3685b522c",
+            "historicalSHA256": "37c1683df5f7df67fa4396468a363dbb79cd1a1bd6c400b3c676acb3685b522c",
+            "hashMatchesHistorical": true,
+            "imagePath": "work/agents/2023/fullbook-audit/2016-paper-p2.png",
+            "imageAbsolutePath": "D:\\ChatGPT\\数二手册\\数二手册word版\\work\\agents\\2023\\fullbook-audit\\2016-paper-p2.png",
+            "imageSHA256": "c32f87c0b6e80c00c5b77af93ac0d5e4d776de91b08e936019436462b2667aaa",
+            "historicalActuallyViewed": true,
+            "actuallyViewedThisCompilation": false,
+            "viewingEvidenceFile": "work/agents/2023/fullbook-audit/batch13-review.json",
+            "viewingEvidenceFileSHA256": "e9b28997ffc0875b4e1459584855d8a9d1ae41882b60edf565e52f2652c22644"
+          },
+          {
+            "sourceId": "src13",
+            "relativePath": "资料/答案解析/数学二解析2016.pdf",
+            "absolutePath": "D:\\ChatGPT\\数二手册\\数二手册word版\\资料\\答案解析\\数学二解析2016.pdf",
+            "physicalPage": 3,
+            "printedPage": "151",
+            "sha256": "8b3ef1bb98131eae2841b6aebb7282a069a8f8113deb954f9eb2f1d39ee7b98e",
+            "historicalSHA256": "8b3ef1bb98131eae2841b6aebb7282a069a8f8113deb954f9eb2f1d39ee7b98e",
+            "hashMatchesHistorical": true,
+            "imagePath": "work/agents/2023/fullbook-audit/2016-answer-p3.png",
+            "imageAbsolutePath": "D:\\ChatGPT\\数二手册\\数二手册word版\\work\\agents\\2023\\fullbook-audit\\2016-answer-p3.png",
+            "imageSHA256": "cdaf8b417cfce0f476e17a968b38b14187b848904f8b95e96318296eb45c2191",
+            "historicalActuallyViewed": true,
+            "actuallyViewedThisCompilation": false,
+            "viewingEvidenceFile": "work/agents/2023/fullbook-audit/batch13-review.json",
+            "viewingEvidenceFileSHA256": "e9b28997ffc0875b4e1459584855d8a9d1ae41882b60edf565e52f2652c22644"
+          }
+        ],
+        "priorExposure": "已阅历史原卷、解析及自己完整推导；本批复用已实看证据并重核字节哈希，不称再次看页或盲审。",
+        "sourceComparison": "原卷及解析一致；两解代回与非零差函数约分均检查。",
+        "candidateSingleAlternatives": {
+          "candidateExplanation": "一阶线性算子代入配系数；不必再单列解结构方法。",
+          "completeMathematicalDiscussionRetainedAt": "M2-2016-Q11-FULL-MATH",
+          "formalDecision": null
+        },
+        "methodLibrarySnapshot": "candidate-v0.2-with-local-approvals",
+        "originalConditionsVersusInterpretation": "按fullOriginal保留原条件；区间有效性和定理前提在讲解中说明，来源歧义不补成原文。",
+        "finalClassification": null,
+        "finalTeachingApproval": null,
+        "sectionId": "M2-2016-Q11-AFTER"
+      },
+      "M2-2019-Q04": {
+        "parentId": "M2-2019-Q04",
+        "year": 2019,
+        "kind": "choice",
+        "score": 4,
+        "authorOnlyReserved": false,
+        "fullOriginal": "已知微分方程 \\(y''+ay'+by=ce^x\\) 的通解为 \\(y=(C_1+C_2x)e^{-x}+e^x\\)，则 \\(a,b,c\\) 依次为（ ）。 \\(1,0,1\\) \\(1,0,2\\) \\(2,1,3\\) \\(2,1,4\\)",
+        "options": [
+          {
+            "label": "A",
+            "text": "1,0,1"
+          },
+          {
+            "label": "B",
+            "text": "1,0,2"
+          },
+          {
+            "label": "C",
+            "text": "2,1,3"
+          },
+          {
+            "label": "D",
+            "text": "2,1,4"
+          }
+        ],
+        "originalTasks": [
+          {
+            "rangeId": "M2-2019-Q04-WHOLE",
+            "originalMarker": null,
+            "text": "已知微分方程 \\(y''+ay'+by=ce^x\\) 的通解为 \\(y=(C_1+C_2x)e^{-x}+e^x\\)，则 \\(a,b,c\\) 依次为（ ）。 \\(1,0,1\\) \\(1,0,2\\) \\(2,1,3\\) \\(2,1,4\\)",
+            "sharedConditions": "已知微分方程 \\(y''+ay'+by=ce^x\\) 的通解为 \\(y=(C_1+C_2x)e^{-x}+e^x\\)，则 \\(a,b,c\\) 依次为（ ）。 \\(1,0,1\\) \\(1,0,2\\) \\(2,1,3\\) \\(2,1,4\\)",
+            "sourceBlocked": false,
+            "teachingStepIds": [
+              "M2-2019-Q04-STEP-01",
+              "M2-2019-Q04-STEP-02",
+              "M2-2019-Q04-STEP-03",
+              "M2-2019-Q04-STEP-04",
+              "M2-2019-Q04-STEP-05"
+            ],
+            "priorPartOutputUsed": null
+          }
+        ],
+        "originalGraphics": {
+          "status": "主控已核无独立原题图",
+          "items": []
+        },
+        "teachingSource": {
+          "file": "work/agents/2023/fullbook-audit/batch12-teaching.json",
+          "pointer": "/lessons/1",
+          "sha256": "bc75d53032233974d2acaa16ed90b95b1fa15e8efadbda8e6b471dea414bb2a7"
+        },
+        "mathSource": {
+          "file": "work/agents/2023/fullbook-audit/batch12-review.json",
+          "pointer": "/items/1",
+          "sha256": "44a5179c380ce216884628785523862ca265691b230abeb460801e311f236035"
+        },
+        "allHistoricalCoveragePointers": [
+          {
+            "rangeId": "M2-2019-Q04-WHOLE",
+            "originalMarker": null,
+            "text": "已知微分方程 \\(y''+ay'+by=ce^x\\) 的通解为 \\(y=(C_1+C_2x)e^{-x}+e^x\\)，则 \\(a,b,c\\) 依次为（ ）。 \\(1,0,1\\) \\(1,0,2\\) \\(2,1,3\\) \\(2,1,4\\)",
+            "sharedConditions": "已知微分方程 \\(y''+ay'+by=ce^x\\) 的通解为 \\(y=(C_1+C_2x)e^{-x}+e^x\\)，则 \\(a,b,c\\) 依次为（ ）。 \\(1,0,1\\) \\(1,0,2\\) \\(2,1,3\\) \\(2,1,4\\)",
+            "mathEvidence": [
+              {
+                "file": "work/agents/2023/fullbook-audit/batch12-review.json",
+                "pointer": "/items/1/stableMainSolution",
+                "basis": "实际完整作者主体字段存在；不是引用路径或旧规范草稿。"
+              },
+              {
+                "file": "work/agents/2023/fullbook-audit/batch12-review.json",
+                "pointer": "/items/1/independentDerivation",
+                "basis": "实际完整作者主体字段存在；不是引用路径或旧规范草稿。"
+              },
+              {
+                "file": "work/agents/2023/fullbook-audit/batch12-teaching.json",
+                "pointer": "/lessons/1/teachingSteps",
+                "basis": "实际完整作者主体字段存在；不是引用路径或旧规范草稿。"
+              }
+            ],
+            "teachingEvidence": [
+              {
+                "file": "work/agents/2023/fullbook-audit/batch12-teaching.json",
+                "pointer": "/lessons/1/teachingSteps",
+                "basis": "实际逐步作者正文；完整性为作者覆盖申报，不等于教学质量验收。"
+              }
+            ]
+          }
+        ],
+        "sources": [
+          {
+            "sourceId": "src3",
+            "relativePath": "资料/真题原卷/2019年考研数学（二）真题.pdf",
+            "absolutePath": "D:\\ChatGPT\\数二手册\\数二手册word版\\资料\\真题原卷\\2019年考研数学（二）真题.pdf",
+            "physicalPage": 1,
+            "printedPage": "1",
+            "sha256": "283a55598e5cc520eff263ae30ed5c5eaf3896bb46435ac720a07871a6cd01a9",
+            "historicalSHA256": "283a55598e5cc520eff263ae30ed5c5eaf3896bb46435ac720a07871a6cd01a9",
+            "hashMatchesHistorical": true,
+            "imagePath": "work/agents/2023/fullbook-audit/2019-paper-p1.png",
+            "imageAbsolutePath": "D:\\ChatGPT\\数二手册\\数二手册word版\\work\\agents\\2023\\fullbook-audit\\2019-paper-p1.png",
+            "imageSHA256": "c3ea7ba960380ccb9fb474e277885f6aa2436642f59fae1ba8ba2669847ae4b5",
+            "historicalActuallyViewed": true,
+            "actuallyViewedThisCompilation": false,
+            "viewingEvidenceFile": "work/agents/2023/fullbook-audit/batch12-review.json",
+            "viewingEvidenceFileSHA256": "44a5179c380ce216884628785523862ca265691b230abeb460801e311f236035"
+          },
+          {
+            "sourceId": "src16",
+            "relativePath": "资料/答案解析/数学二解析2019.pdf",
+            "absolutePath": "D:\\ChatGPT\\数二手册\\数二手册word版\\资料\\答案解析\\数学二解析2019.pdf",
+            "physicalPage": 1,
+            "printedPage": "171",
+            "sha256": "9b4d596acfa9e88c1ed468c0af0fbfa05b18d6053ee83da90e7ee01b2473516c",
+            "historicalSHA256": "9b4d596acfa9e88c1ed468c0af0fbfa05b18d6053ee83da90e7ee01b2473516c",
+            "hashMatchesHistorical": true,
+            "imagePath": "work/agents/2023/fullbook-audit/2019-answer-p1.png",
+            "imageAbsolutePath": "D:\\ChatGPT\\数二手册\\数二手册word版\\work\\agents\\2023\\fullbook-audit\\2019-answer-p1.png",
+            "imageSHA256": "d9fea4d89f17ef74ee869c5f3af68347780b5049b9d7826a8b1bae8204f443f2",
+            "historicalActuallyViewed": true,
+            "actuallyViewedThisCompilation": false,
+            "viewingEvidenceFile": "work/agents/2023/fullbook-audit/batch12-review.json",
+            "viewingEvidenceFileSHA256": "44a5179c380ce216884628785523862ca265691b230abeb460801e311f236035"
+          }
+        ],
+        "priorExposure": "已阅历史原卷、解析及自己完整推导；本批复用已实看证据并重核字节哈希，不称再次看页或盲审。",
+        "sourceComparison": "原题和解析相符；补足通解任意常数为何给齐次解以及逐项代入核验。",
+        "candidateSingleAlternatives": {
+          "candidateExplanation": "整式代入按任意常数配系数足够；特征根读结构为替代。",
+          "completeMathematicalDiscussionRetainedAt": "M2-2019-Q04-FULL-MATH",
+          "formalDecision": null
+        },
+        "methodLibrarySnapshot": "candidate-v0.2-with-local-approvals",
+        "originalConditionsVersusInterpretation": "按fullOriginal保留原条件；区间有效性和定理前提在讲解中说明，来源歧义不补成原文。",
+        "finalClassification": null,
+        "finalTeachingApproval": null,
+        "sectionId": "M2-2019-Q04-AFTER"
+      }
+    },
+    "choiceDraft": "data/正文优选工单-线性方程积分-选法草稿.json",
+    "exportPolicy": "只导出sections",
+    "navigation": "后置"
+  }
+}

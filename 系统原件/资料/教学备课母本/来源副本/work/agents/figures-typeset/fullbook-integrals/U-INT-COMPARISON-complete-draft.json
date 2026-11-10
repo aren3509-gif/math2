@@ -1,0 +1,895 @@
+{
+  "unitId": "U-INT-COMPARISON-draft",
+  "title": "比较积分先找界：点值、弦线、切线与对称",
+  "dependsOn": [
+    "导数单调与中值定理",
+    "定积分保序/奇偶",
+    "基础指数与对数"
+  ],
+  "shortPrerequisites": [
+    {
+      "anchor": "ICMP-ORDER",
+      "title": "同区间点值比较何时给严格积分比较",
+      "blocks": [
+        {
+          "text": "连续函数在整个区间有u≤v，则积分同向；若至少一点严格，连续性会给附近一小段正的差，因此积分严格。只在孤立一点严格不够，不能不查连续就照搬。",
+          "latex": "u\\le v\\text{ 于 }[a,b]\\Longrightarrow\\int_a^bu\\le\\int_a^bv"
+        }
+      ]
+    },
+    {
+      "anchor": "ICMP-CHORD",
+      "title": "由二阶导号推出弦线界 完整理由",
+      "blocks": [
+        {
+          "text": "若h″≥0，中值定理先给h′非降。对a<x<b，分别在[a,x]和[x,b]用中值定理，得到左割线斜率不超过右割线斜率。乘正分母并移项：",
+          "latex": "\\frac{h(x)-h(a)}{x-a}\\le\\frac{h(b)-h(x)}{b-x}\\Longrightarrow h(x)\\le\\frac{b-x}{b-a}h(a)+\\frac{x-a}{b-a}h(b)"
+        },
+        {
+          "text": "h″>0时h′严格增加，内部不等号严格；h″≤0时全部方向反过来。这只使用二阶导存在，不另加二阶导连续。"
+        }
+      ]
+    },
+    {
+      "anchor": "ICMP-TANGENT",
+      "title": "同一导数单调也给切线界",
+      "blocks": [
+        {
+          "text": "固定m。x>m时，f(x)−f(m)=f′(c)(x−m)，若f′非降则f′(c)≥f′(m)。x<m时c<m且乘数x−m为负，不等号会再翻一次，因此两侧统一得到：",
+          "latex": "f^{\\prime\\prime}\\ge0\\Longrightarrow f(x)\\ge f(m)+f^\\prime(m)(x-m)"
+        },
+        {
+          "text": "二阶导严格正且x≠m时为严格大于；二阶导负时反向。不能把弦线界和切线界记成同一方向。"
+        }
+      ]
+    },
+    {
+      "anchor": "ICMP-EXP",
+      "title": "基础界也要知道从哪里来",
+      "blocks": [
+        {
+          "text": "令E(x)=e^x−1−x，E′=e^x−1在零左负、右正，E最小值E(0)=0。所以e^x≥1+x，除x0外严格。",
+          "latex": "e^x\\ge1+x"
+        },
+        {
+          "text": "对0<x≤1，考察ln(1+x)−x/2与x−ln(1+x)，分别从零值和导数号得x/2<ln(1+x)<x；端点x0取等号。"
+        }
+      ]
+    }
+  ],
+  "methodDefinition": {
+    "candidateIds": [
+      "M-ICOMP",
+      "M-SHAPE",
+      "M-ISYM"
+    ],
+    "firstWrittenLine": "先看目标是点值、积分号还是排序，选择能覆盖整段的合法界；不必先算每个原函数。",
+    "classification": "本组包含弦线/切线积分比较与基础点值界排序两种完整任务，独立题仅按主控批准的同任务粒度使用。",
+    "failureBoundary": "一个满足条件的例子可以反驳某全称选项，不能证明其余函数都成立；正确项仍需一般论证。"
+  },
+  "guidedExample": {
+    "parentId": "M2-2017-Q02",
+    "goal": "判断全部四选项，证明总积分的确定符号。",
+    "firstWrittenLine": "\\ell_-(x)=-2x-1\\ (-1\\le x\\le0),\\qquad\\ell_+(x)=2x-1\\ (0\\le x\\le1).",
+    "blocks": [
+      {
+        "text": "① 从原三个给定点写两条弦线，不把只连接最外两点的水平线当作最紧的界。f″>0，由ICMP-CHORD，曲线在各段内部严格低于相应弦线。",
+        "latex": "f(x)<\\ell_-(x)\\ (-1<x<0),\\quad f(x)<\\ell_+(x)\\ (0<x<1)"
+      },
+      {
+        "text": "② 分别积分，每条线都在相应半区间正负贡献抵消。",
+        "latex": "\\int_{-1}^0(-2x-1)dx=0,\\quad\\int_0^1(2x-1)dx=0"
+      },
+      {
+        "text": "③ 由连续性和内部严格不等，原总积分严格小于0，故B成立、A不成立。",
+        "latex": "\\int_{-1}^1f(x)dx<0"
+      },
+      {
+        "text": "④ 还要排除C/D的半区间严格大小断言。取满足全部原条件的f(x)=2x²−1，它是偶函数，两半积分相等，且都为−1/3，故两种严格排序都不是必然。该函数只用于反驳选项，不编作独立训练。"
+      }
+    ],
+    "knowledge": [
+      "二阶导号",
+      "弦线界",
+      "积分保序",
+      "反例排项"
+    ],
+    "difficulty": "只用一个二次函数选B会误把特殊例子当一般证明。",
+    "breakthrough": "先以两条弦线证明B对全部允许函数成立，再用允许反例排除C/D。",
+    "check": "一般证明与反例分工明确，所有原条件都保留。",
+    "result": "B"
+  },
+  "independentPractice": {
+    "neutralQuestionIds": [
+      "M2-2018-Q04"
+    ],
+    "usage": "作者同类比较选择候选；首次只完整题面，不提前出现其四个选项针对性反例或D结论。"
+  },
+  "authorCorrectionAfterAttempt": {
+    "parentId": "M2-2018-Q04",
+    "goal": "完整判断四种附加条件的推论。",
+    "firstWrittenLine": "m=\\frac12,\\qquad T(x)=f(m)+f^\\prime(m)(x-m).",
+    "blocks": [
+      {
+        "text": "① 在D条件下f″>0，除中点外曲线严格高于切线。把这一条覆盖整区间的不等式积分。",
+        "latex": "0=\\int_0^1f(x)dx>\\int_0^1T(x)dx=f(m)"
+      },
+      {
+        "text": "② 线性项的平均为零是因为中点两侧对称，不是因为f′(m)=0；原题没有给这个导数值。",
+        "latex": "\\int_0^1(x-\\tfrac12)dx=0"
+      },
+      {
+        "text": "③ D成立。A用f(x)=1/2−x反驳，C用f(x)=x−1/2反驳；二者均满足积分0与各自单调条件，但中点值等于0，不能推出严格负。"
+      },
+      {
+        "text": "④ B若f″<0，切线界反向，反会给f(m)>0。也可取f(x)=1/12−(x−1/2)²，它积分0、二阶导−2，而中点1/12为正。"
+      }
+    ],
+    "knowledge": [
+      "切线界",
+      "中点线性项抵消",
+      "严格积分比较",
+      "全选项辨析"
+    ],
+    "difficulty": "单调方向不决定中点相对平均值的位置，不能凭左右图像感觉判断。",
+    "breakthrough": "先核二阶导给的切线关系，再整体积分。",
+    "check": "A/C反例都完整满足原题二阶可导及积分0，不添加新条件。",
+    "result": "D"
+  },
+  "secondTaskTeaching": {
+    "parentId": "M2-2018-Q05",
+    "goal": "比较三个完整积分并排定四选项。",
+    "firstWrittenLine": "M=\\int_{-\\pi/2}^{\\pi/2}\\left(1+\\frac{2x}{1+x^2}\\right)dx.",
+    "blocks": [
+      {
+        "text": "① 第二项为奇函数，对称积分为0，区间长度π，所以M=π。"
+      },
+      {
+        "text": "② 在原区间cosx≥0，内部cosx>0，故K的被积函数内部严格大于1，K>π。",
+        "latex": "K=\\pi+\\int_{-\\pi/2}^{\\pi/2}\\sqrt{\\cos x}dx>\\pi"
+      },
+      {
+        "text": "③ 由ICMP-EXP，e^x≥1+x，除x0外严格。除以正数e^x合法，即使1+x为负也不改变不等方向。",
+        "latex": "\\frac{1+x}{e^x}\\le1,\\qquad N<\\pi"
+      },
+      {
+        "text": "④ 合并得到K>M>N，对应C。A/B把M放在K之前，D把N放在M之前，均不符。"
+      }
+    ],
+    "knowledge": [
+      "积分奇偶",
+      "指数切线界",
+      "同区间比较"
+    ],
+    "difficulty": "没有必要求K的非初等原函数；直接比较就能完成原任务。",
+    "breakthrough": "用π作公共标尺，一项精确等于π，两项分别在上下。",
+    "check": "N原卷分母为e^x；在x0点等号不妨碍整区间积分严格。",
+    "result": "C，K>M>N"
+  },
+  "reservedAuthorLesson": {
+    "parentId": "M2-2022-Q07",
+    "goal": "比较三个积分全部选项，仅作者预留。",
+    "firstWrittenLine": "0<x\\le1:\\quad \\frac x2<\\ln(1+x)<x.",
+    "blocks": [
+      {
+        "text": "① 三个分母均正，第一对相同分母，用对数下界得到I1<I2。",
+        "latex": "\\frac{x}{2(1+\\cos x)}<\\frac{\\ln(1+x)}{1+\\cos x}"
+      },
+      {
+        "text": "② 用对数上界和cosx>0可知中间被积函数小于x；而sinx<1给第三个被积函数大于x。",
+        "latex": "\\frac{\\ln(1+x)}{1+\\cos x}<x<\\frac{2x}{1+\\sin x}"
+      },
+      {
+        "text": "③ 对0到1积分，连续且内部严格，得到I1<I2<I3，对应A；B/C/D均与链式顺序冲突。"
+      }
+    ],
+    "knowledge": [
+      "对数界",
+      "正分母",
+      "点值比较",
+      "积分严格序"
+    ],
+    "difficulty": "不必直接计算任一个积分。",
+    "breakthrough": "先比较相同分母的I1/I2，再以x作I2/I3公共标尺。",
+    "check": "所有界覆盖整个原区间；仅作者预留。",
+    "result": "A，I1<I2<I3"
+  },
+  "genericRemediation": [
+    {
+      "symptom": "特殊例子当一般证明",
+      "returnAnchor": "ICMP-ORDER",
+      "action": "先写对全部允许函数成立的界，再作反例排项。"
+    },
+    {
+      "symptom": "切线与弦线方向混淆",
+      "returnAnchor": "ICMP-CHORD",
+      "action": "回两段割线斜率的MVT证明，再核切线方向。"
+    },
+    {
+      "symptom": "以为一点等号就不能严格积分",
+      "returnAnchor": "ICMP-ORDER",
+      "action": "找正长度内部区间上的连续严格差。"
+    }
+  ],
+  "studentFirstRelease": {
+    "include": [
+      "shortPrerequisites",
+      "methodDefinition",
+      "guidedExample",
+      "secondTaskTeaching",
+      "genericRemediation"
+    ],
+    "neutralIndependentQuestionIds": [
+      "M2-2018-Q04"
+    ],
+    "exclude": [
+      "authorCorrectionAfterAttempt",
+      "reservedAuthorLesson",
+      "questionRecords中独立题/预留题答案"
+    ]
+  },
+  "sourceEvidence": {
+    "referenceComparison": "所有最终选项相同；2018Q4本稿用切线界，不以未教Taylor作必要前置。"
+  },
+  "visualDecision": "原生两条弦线/切线不等式已给完整可推理证据；可按主控版面需要加真实辅助几何，但不画未知函数的任意外观。",
+  "schemaVersion": "fullbook-unit-draft-v1",
+  "actualModel": "gpt-6.1-sol",
+  "reasoningEffort": "high (inherited dispatch)",
+  "status": "完整作者教学候选，待主控审数学/用途/方法/成册，不授全域通过",
+  "questionRecords": [
+    {
+      "parentId": "M2-2017-Q02",
+      "rangeIds": [
+        "M2-2017-Q02-WHOLE"
+      ],
+      "kind": "choice",
+      "score": 4,
+      "fullStem": "设二阶可导函数 \\(f(x)\\) 满足 \\(f(1)=f(-1)=1\\)，\\(f(0)=-1\\) 且 \\(f''(x)>0\\)，则（ ）。 \\(\\int_{-1}^1f(x)\\,dx>0\\) \\(\\int_{-1}^1f(x)\\,dx<0\\) \\(\\int_{-1}^0f(x)\\,dx>\\int_0^1f(x)\\,dx\\) \\(\\int_{-1}^0f(x)\\,dx<\\int_0^1f(x)\\,dx\\)",
+      "options": [
+        {
+          "label": "A",
+          "latex": "\\int_{-1}^1f>0"
+        },
+        {
+          "label": "B",
+          "latex": "\\int_{-1}^1f<0"
+        },
+        {
+          "label": "C",
+          "latex": "\\int_{-1}^0f>\\int_0^1f"
+        },
+        {
+          "label": "D",
+          "latex": "\\int_{-1}^0f<\\int_0^1f"
+        }
+      ],
+      "sources": [
+        {
+          "sourceId": "src14",
+          "kind": "answer",
+          "relativePath": "资料/答案解析/数学二解析2017.pdf",
+          "physicalPage": 1,
+          "printedPage": null,
+          "sha256": "1d3139cd551956372dec524156132f099a54f23eb05812d07feec9679000bb16",
+          "pageVerification": "本轮已实看此物理页对应完整题面/题解段；原历史定位保留为来源身份，不再表示当前未读。"
+        },
+        {
+          "sourceId": "src1",
+          "kind": "paper",
+          "relativePath": "资料/真题原卷/2017年考研数学（二）真题.pdf",
+          "physicalPage": 1,
+          "printedPage": 1,
+          "sha256": "a9628443881a31ebeafa9b2e6599adb1e2cfff72c8fe01adc9547ff53663f839",
+          "pageVerification": "主控原页已核"
+        }
+      ],
+      "sourceGraphics": {
+        "status": "主控已核无独立原题图",
+        "items": []
+      },
+      "authorOnlyReserved": false,
+      "historicalIndependentStatus": "此前已看2017解析p1，非盲审，按完整原题重算",
+      "currentReferenceReadStatus": "完整对应原卷/解析段已读；结果与本稿独立重算一致，历史接触情况保留，不补称盲审。",
+      "answer": "B",
+      "independentFile": "comparison-proofs-independent-before-comparison.json",
+      "completeParentTeaching": [
+        {
+          "parentId": "M2-2017-Q02",
+          "goal": "判断全部四选项，证明总积分的确定符号。",
+          "firstWrittenLine": "\\ell_-(x)=-2x-1\\ (-1\\le x\\le0),\\qquad\\ell_+(x)=2x-1\\ (0\\le x\\le1).",
+          "blocks": [
+            {
+              "text": "① 从原三个给定点写两条弦线，不把只连接最外两点的水平线当作最紧的界。f″>0，由ICMP-CHORD，曲线在各段内部严格低于相应弦线。",
+              "latex": "f(x)<\\ell_-(x)\\ (-1<x<0),\\quad f(x)<\\ell_+(x)\\ (0<x<1)"
+            },
+            {
+              "text": "② 分别积分，每条线都在相应半区间正负贡献抵消。",
+              "latex": "\\int_{-1}^0(-2x-1)dx=0,\\quad\\int_0^1(2x-1)dx=0"
+            },
+            {
+              "text": "③ 由连续性和内部严格不等，原总积分严格小于0，故B成立、A不成立。",
+              "latex": "\\int_{-1}^1f(x)dx<0"
+            },
+            {
+              "text": "④ 还要排除C/D的半区间严格大小断言。取满足全部原条件的f(x)=2x²−1，它是偶函数，两半积分相等，且都为−1/3，故两种严格排序都不是必然。该函数只用于反驳选项，不编作独立训练。"
+            }
+          ],
+          "knowledge": [
+            "二阶导号",
+            "弦线界",
+            "积分保序",
+            "反例排项"
+          ],
+          "difficulty": "只用一个二次函数选B会误把特殊例子当一般证明。",
+          "breakthrough": "先以两条弦线证明B对全部允许函数成立，再用允许反例排除C/D。",
+          "check": "一般证明与反例分工明确，所有原条件都保留。",
+          "result": "B",
+          "selectionReason": "先以两条弦线证明B对全部允许函数成立，再用允许反例排除C/D。",
+          "conditionsAndUses": [
+            {
+              "condition": "三个给定点且f″>0",
+              "use": "分两段用弦线界覆盖全部函数，比较总积分。"
+            }
+          ],
+          "errorsAndRemediation": [
+            {
+              "wrong": "忽略f0=−1",
+              "returnAnchor": "ICMP-CHORD",
+              "action": "分别写两段弦"
+            },
+            {
+              "wrong": "把凸函数放弦上",
+              "returnAnchor": "ICMP-CHORD",
+              "action": "核f″正给弦下"
+            }
+          ]
+        }
+      ],
+      "actualOriginalQuestions": [
+        {
+          "id": "M2-2017-Q02-WHOLE",
+          "originalMarker": null,
+          "rangeKind": "unnumbered-whole",
+          "text": "设二阶可导函数 \\(f(x)\\) 满足 \\(f(1)=f(-1)=1\\)，\\(f(0)=-1\\) 且 \\(f''(x)>0\\)，则（ ）。 \\(\\int_{-1}^1f(x)\\,dx>0\\) \\(\\int_{-1}^1f(x)\\,dx<0\\) \\(\\int_{-1}^0f(x)\\,dx>\\int_0^1f(x)\\,dx\\) \\(\\int_{-1}^0f(x)\\,dx<\\int_0^1f(x)\\,dx\\)",
+          "sharedConditions": "设二阶可导函数 \\(f(x)\\) 满足 \\(f(1)=f(-1)=1\\)，\\(f(0)=-1\\) 且 \\(f''(x)>0\\)，则（ ）。 \\(\\int_{-1}^1f(x)\\,dx>0\\) \\(\\int_{-1}^1f(x)\\,dx<0\\) \\(\\int_{-1}^0f(x)\\,dx>\\int_0^1f(x)\\,dx\\) \\(\\int_{-1}^0f(x)\\,dx<\\int_0^1f(x)\\,dx\\)",
+          "mathematics": {
+            "result": "B",
+            "connectedFullParentDerivationRef": "#/questionRecords/0/completeParentTeaching"
+          },
+          "teaching": {
+            "connectedFullParentLessonRef": "#/questionRecords/0/completeParentTeaching",
+            "retainAllOriginalPartsInOrder": true,
+            "notIndependentProblemCount": "原问不另计新父题，未编号多目标保持WHOLE。"
+          }
+        }
+      ],
+      "teaching": {
+        "parentId": "M2-2017-Q02",
+        "goal": "判断全部四选项，证明总积分的确定符号。",
+        "firstWrittenLine": "\\ell_-(x)=-2x-1\\ (-1\\le x\\le0),\\qquad\\ell_+(x)=2x-1\\ (0\\le x\\le1).",
+        "blocks": [
+          {
+            "text": "① 从原三个给定点写两条弦线，不把只连接最外两点的水平线当作最紧的界。f″>0，由ICMP-CHORD，曲线在各段内部严格低于相应弦线。",
+            "latex": "f(x)<\\ell_-(x)\\ (-1<x<0),\\quad f(x)<\\ell_+(x)\\ (0<x<1)"
+          },
+          {
+            "text": "② 分别积分，每条线都在相应半区间正负贡献抵消。",
+            "latex": "\\int_{-1}^0(-2x-1)dx=0,\\quad\\int_0^1(2x-1)dx=0"
+          },
+          {
+            "text": "③ 由连续性和内部严格不等，原总积分严格小于0，故B成立、A不成立。",
+            "latex": "\\int_{-1}^1f(x)dx<0"
+          },
+          {
+            "text": "④ 还要排除C/D的半区间严格大小断言。取满足全部原条件的f(x)=2x²−1，它是偶函数，两半积分相等，且都为−1/3，故两种严格排序都不是必然。该函数只用于反驳选项，不编作独立训练。"
+          }
+        ],
+        "knowledge": [
+          "二阶导号",
+          "弦线界",
+          "积分保序",
+          "反例排项"
+        ],
+        "difficulty": "只用一个二次函数选B会误把特殊例子当一般证明。",
+        "breakthrough": "先以两条弦线证明B对全部允许函数成立，再用允许反例排除C/D。",
+        "check": "一般证明与反例分工明确，所有原条件都保留。",
+        "result": "B",
+        "selectionReason": "先以两条弦线证明B对全部允许函数成立，再用允许反例排除C/D。",
+        "conditionsAndUses": [
+          {
+            "condition": "三个给定点且f″>0",
+            "use": "分两段用弦线界覆盖全部函数，比较总积分。"
+          }
+        ],
+        "errorsAndRemediation": [
+          {
+            "wrong": "忽略f0=−1",
+            "returnAnchor": "ICMP-CHORD",
+            "action": "分别写两段弦"
+          },
+          {
+            "wrong": "把凸函数放弦上",
+            "returnAnchor": "ICMP-CHORD",
+            "action": "核f″正给弦下"
+          }
+        ]
+      }
+    },
+    {
+      "parentId": "M2-2018-Q04",
+      "rangeIds": [
+        "M2-2018-Q04-WHOLE"
+      ],
+      "kind": "choice",
+      "score": 4,
+      "fullStem": "设函数 \\(f(x)\\) 在 \\([0,1]\\) 上二阶可导，且 \\(\\displaystyle\\int_0^1f(x)\\,dx=0\\)，则（ ）。 当 \\(f'(x)<0\\) 时，\\(f(\\frac12)<0\\)。 当 \\(f''(x)<0\\) 时，\\(f(\\frac12)<0\\)。 当 \\(f'(x)>0\\) 时，\\(f(\\frac12)<0\\)。 当 \\(f''(x)>0\\) 时，\\(f(\\frac12)<0\\)。",
+      "options": [
+        {
+          "label": "A",
+          "latex": "f^\\prime<0\\Rightarrow f(1/2)<0"
+        },
+        {
+          "label": "B",
+          "latex": "f^{\\prime\\prime}<0\\Rightarrow f(1/2)<0"
+        },
+        {
+          "label": "C",
+          "latex": "f^\\prime>0\\Rightarrow f(1/2)<0"
+        },
+        {
+          "label": "D",
+          "latex": "f^{\\prime\\prime}>0\\Rightarrow f(1/2)<0"
+        }
+      ],
+      "sources": [
+        {
+          "sourceId": "src15",
+          "kind": "answer",
+          "relativePath": "资料/答案解析/数学二解析2018.pdf",
+          "physicalPage": 2,
+          "printedPage": null,
+          "sha256": "8ae8abbeed79616d36038f5b70f7c69a6a5005c09377327f6b842d9267a4d501",
+          "pageVerification": "本轮已实看此物理页对应完整题面/题解段；原历史定位保留为来源身份，不再表示当前未读。"
+        },
+        {
+          "sourceId": "src2",
+          "kind": "paper",
+          "relativePath": "资料/真题原卷/2018年考研数学（二）真题.pdf",
+          "physicalPage": 1,
+          "printedPage": 1,
+          "sha256": "c4d973842c720bc8fcbaf49cc5971dab307bdeafa4a58b181537c59f7dcaa22e",
+          "pageVerification": "主控原页已核"
+        }
+      ],
+      "sourceGraphics": {
+        "status": "主控已核无独立原题图",
+        "items": []
+      },
+      "authorOnlyReserved": false,
+      "historicalIndependentStatus": "此前已看2018解析p2，非盲审",
+      "currentReferenceReadStatus": "完整对应原卷/解析段已读；结果与本稿独立重算一致，历史接触情况保留，不补称盲审。",
+      "answer": "D",
+      "independentFile": "comparison-proofs-independent-before-comparison.json",
+      "completeParentTeaching": [
+        {
+          "parentId": "M2-2018-Q04",
+          "goal": "完整判断四种附加条件的推论。",
+          "firstWrittenLine": "m=\\frac12,\\qquad T(x)=f(m)+f^\\prime(m)(x-m).",
+          "blocks": [
+            {
+              "text": "① 在D条件下f″>0，除中点外曲线严格高于切线。把这一条覆盖整区间的不等式积分。",
+              "latex": "0=\\int_0^1f(x)dx>\\int_0^1T(x)dx=f(m)"
+            },
+            {
+              "text": "② 线性项的平均为零是因为中点两侧对称，不是因为f′(m)=0；原题没有给这个导数值。",
+              "latex": "\\int_0^1(x-\\tfrac12)dx=0"
+            },
+            {
+              "text": "③ D成立。A用f(x)=1/2−x反驳，C用f(x)=x−1/2反驳；二者均满足积分0与各自单调条件，但中点值等于0，不能推出严格负。"
+            },
+            {
+              "text": "④ B若f″<0，切线界反向，反会给f(m)>0。也可取f(x)=1/12−(x−1/2)²，它积分0、二阶导−2，而中点1/12为正。"
+            }
+          ],
+          "knowledge": [
+            "切线界",
+            "中点线性项抵消",
+            "严格积分比较",
+            "全选项辨析"
+          ],
+          "difficulty": "单调方向不决定中点相对平均值的位置，不能凭左右图像感觉判断。",
+          "breakthrough": "先核二阶导给的切线关系，再整体积分。",
+          "check": "A/C反例都完整满足原题二阶可导及积分0，不添加新条件。",
+          "result": "D",
+          "selectionReason": "先核二阶导给的切线关系，再整体积分。",
+          "conditionsAndUses": [
+            {
+              "condition": "定积分为0",
+              "use": "积分切线界后给中点值位置；不能由单调性独断中点。"
+            }
+          ],
+          "errorsAndRemediation": [
+            {
+              "wrong": "由递增直接断中点正负",
+              "returnAnchor": "ICMP-TANGENT",
+              "action": "保留反例排除"
+            },
+            {
+              "wrong": "凹切线方向反",
+              "returnAnchor": "ICMP-TANGENT",
+              "action": "先写f与切线的点态界"
+            }
+          ]
+        }
+      ],
+      "actualOriginalQuestions": [
+        {
+          "id": "M2-2018-Q04-WHOLE",
+          "originalMarker": null,
+          "rangeKind": "unnumbered-whole",
+          "text": "设函数 \\(f(x)\\) 在 \\([0,1]\\) 上二阶可导，且 \\(\\displaystyle\\int_0^1f(x)\\,dx=0\\)，则（ ）。 当 \\(f'(x)<0\\) 时，\\(f(\\frac12)<0\\)。 当 \\(f''(x)<0\\) 时，\\(f(\\frac12)<0\\)。 当 \\(f'(x)>0\\) 时，\\(f(\\frac12)<0\\)。 当 \\(f''(x)>0\\) 时，\\(f(\\frac12)<0\\)。",
+          "sharedConditions": "设函数 \\(f(x)\\) 在 \\([0,1]\\) 上二阶可导，且 \\(\\displaystyle\\int_0^1f(x)\\,dx=0\\)，则（ ）。 当 \\(f'(x)<0\\) 时，\\(f(\\frac12)<0\\)。 当 \\(f''(x)<0\\) 时，\\(f(\\frac12)<0\\)。 当 \\(f'(x)>0\\) 时，\\(f(\\frac12)<0\\)。 当 \\(f''(x)>0\\) 时，\\(f(\\frac12)<0\\)。",
+          "mathematics": {
+            "result": "D",
+            "connectedFullParentDerivationRef": "#/questionRecords/1/completeParentTeaching"
+          },
+          "teaching": {
+            "connectedFullParentLessonRef": "#/questionRecords/1/completeParentTeaching",
+            "retainAllOriginalPartsInOrder": true,
+            "notIndependentProblemCount": "原问不另计新父题，未编号多目标保持WHOLE。"
+          }
+        }
+      ],
+      "teaching": {
+        "parentId": "M2-2018-Q04",
+        "goal": "完整判断四种附加条件的推论。",
+        "firstWrittenLine": "m=\\frac12,\\qquad T(x)=f(m)+f^\\prime(m)(x-m).",
+        "blocks": [
+          {
+            "text": "① 在D条件下f″>0，除中点外曲线严格高于切线。把这一条覆盖整区间的不等式积分。",
+            "latex": "0=\\int_0^1f(x)dx>\\int_0^1T(x)dx=f(m)"
+          },
+          {
+            "text": "② 线性项的平均为零是因为中点两侧对称，不是因为f′(m)=0；原题没有给这个导数值。",
+            "latex": "\\int_0^1(x-\\tfrac12)dx=0"
+          },
+          {
+            "text": "③ D成立。A用f(x)=1/2−x反驳，C用f(x)=x−1/2反驳；二者均满足积分0与各自单调条件，但中点值等于0，不能推出严格负。"
+          },
+          {
+            "text": "④ B若f″<0，切线界反向，反会给f(m)>0。也可取f(x)=1/12−(x−1/2)²，它积分0、二阶导−2，而中点1/12为正。"
+          }
+        ],
+        "knowledge": [
+          "切线界",
+          "中点线性项抵消",
+          "严格积分比较",
+          "全选项辨析"
+        ],
+        "difficulty": "单调方向不决定中点相对平均值的位置，不能凭左右图像感觉判断。",
+        "breakthrough": "先核二阶导给的切线关系，再整体积分。",
+        "check": "A/C反例都完整满足原题二阶可导及积分0，不添加新条件。",
+        "result": "D",
+        "selectionReason": "先核二阶导给的切线关系，再整体积分。",
+        "conditionsAndUses": [
+          {
+            "condition": "定积分为0",
+            "use": "积分切线界后给中点值位置；不能由单调性独断中点。"
+          }
+        ],
+        "errorsAndRemediation": [
+          {
+            "wrong": "由递增直接断中点正负",
+            "returnAnchor": "ICMP-TANGENT",
+            "action": "保留反例排除"
+          },
+          {
+            "wrong": "凹切线方向反",
+            "returnAnchor": "ICMP-TANGENT",
+            "action": "先写f与切线的点态界"
+          }
+        ]
+      }
+    },
+    {
+      "parentId": "M2-2018-Q05",
+      "rangeIds": [
+        "M2-2018-Q05-WHOLE"
+      ],
+      "kind": "choice",
+      "score": 4,
+      "fullStem": "设 \\(M=\\displaystyle\\int_{-\\frac\\pi2}^{\\frac\\pi2}\\frac{(1+x)^2}{1+x^2}\\,dx\\)，\\(N=\\displaystyle\\int_{-\\frac\\pi2}^{\\frac\\pi2}\\frac{1+x}{e^x}\\,dx\\)，\\(K=\\displaystyle\\int_{-\\frac\\pi2}^{\\frac\\pi2}(1+\\sqrt{\\cos x})\\,dx\\)，则（ ）。 \\(M>N>K\\) \\(M>K>N\\) \\(K>M>N\\) \\(K>N>M\\)",
+      "options": [
+        {
+          "label": "A",
+          "latex": "M>N>K"
+        },
+        {
+          "label": "B",
+          "latex": "M>K>N"
+        },
+        {
+          "label": "C",
+          "latex": "K>M>N"
+        },
+        {
+          "label": "D",
+          "latex": "K>N>M"
+        }
+      ],
+      "sources": [
+        {
+          "sourceId": "src15",
+          "kind": "answer",
+          "relativePath": "资料/答案解析/数学二解析2018.pdf",
+          "physicalPage": 2,
+          "printedPage": null,
+          "sha256": "8ae8abbeed79616d36038f5b70f7c69a6a5005c09377327f6b842d9267a4d501",
+          "pageVerification": "本轮已实看此物理页对应完整题面/题解段；原历史定位保留为来源身份，不再表示当前未读。"
+        },
+        {
+          "sourceId": "src2",
+          "kind": "paper",
+          "relativePath": "资料/真题原卷/2018年考研数学（二）真题.pdf",
+          "physicalPage": 1,
+          "printedPage": 1,
+          "sha256": "c4d973842c720bc8fcbaf49cc5971dab307bdeafa4a58b181537c59f7dcaa22e",
+          "pageVerification": "主控原页已核"
+        }
+      ],
+      "sourceGraphics": {
+        "status": "主控已核无独立原题图",
+        "items": []
+      },
+      "authorOnlyReserved": false,
+      "historicalIndependentStatus": "此前已看2018解析p2，非盲审；原卷N分母确为e^x",
+      "currentReferenceReadStatus": "完整对应原卷/解析段已读；结果与本稿独立重算一致，历史接触情况保留，不补称盲审。",
+      "answer": "C，K>M>N",
+      "independentFile": "comparison-proofs-independent-before-comparison.json",
+      "completeParentTeaching": [
+        {
+          "parentId": "M2-2018-Q05",
+          "goal": "比较三个完整积分并排定四选项。",
+          "firstWrittenLine": "M=\\int_{-\\pi/2}^{\\pi/2}\\left(1+\\frac{2x}{1+x^2}\\right)dx.",
+          "blocks": [
+            {
+              "text": "① 第二项为奇函数，对称积分为0，区间长度π，所以M=π。"
+            },
+            {
+              "text": "② 在原区间cosx≥0，内部cosx>0，故K的被积函数内部严格大于1，K>π。",
+              "latex": "K=\\pi+\\int_{-\\pi/2}^{\\pi/2}\\sqrt{\\cos x}dx>\\pi"
+            },
+            {
+              "text": "③ 由ICMP-EXP，e^x≥1+x，除x0外严格。除以正数e^x合法，即使1+x为负也不改变不等方向。",
+              "latex": "\\frac{1+x}{e^x}\\le1,\\qquad N<\\pi"
+            },
+            {
+              "text": "④ 合并得到K>M>N，对应C。A/B把M放在K之前，D把N放在M之前，均不符。"
+            }
+          ],
+          "knowledge": [
+            "积分奇偶",
+            "指数切线界",
+            "同区间比较"
+          ],
+          "difficulty": "没有必要求K的非初等原函数；直接比较就能完成原任务。",
+          "breakthrough": "用π作公共标尺，一项精确等于π，两项分别在上下。",
+          "check": "N原卷分母为e^x；在x0点等号不妨碍整区间积分严格。",
+          "result": "C，K>M>N",
+          "selectionReason": "用π作公共标尺，一项精确等于π，两项分别在上下。",
+          "conditionsAndUses": [
+            {
+              "condition": "三项同一对称区间",
+              "use": "M用奇函数抵消，N/K用同一π标尺。"
+            }
+          ],
+          "errorsAndRemediation": [
+            {
+              "wrong": "把M奇部当偶部",
+              "returnAnchor": "IPROP-B03",
+              "action": "核2x/(1+x²)负输入"
+            },
+            {
+              "wrong": "N除e^x反向",
+              "returnAnchor": "ICMP-ORDER",
+              "action": "先标e^x>0再积分"
+            }
+          ]
+        }
+      ],
+      "actualOriginalQuestions": [
+        {
+          "id": "M2-2018-Q05-WHOLE",
+          "originalMarker": null,
+          "rangeKind": "unnumbered-whole",
+          "text": "设 \\(M=\\displaystyle\\int_{-\\frac\\pi2}^{\\frac\\pi2}\\frac{(1+x)^2}{1+x^2}\\,dx\\)，\\(N=\\displaystyle\\int_{-\\frac\\pi2}^{\\frac\\pi2}\\frac{1+x}{e^x}\\,dx\\)，\\(K=\\displaystyle\\int_{-\\frac\\pi2}^{\\frac\\pi2}(1+\\sqrt{\\cos x})\\,dx\\)，则（ ）。 \\(M>N>K\\) \\(M>K>N\\) \\(K>M>N\\) \\(K>N>M\\)",
+          "sharedConditions": "设 \\(M=\\displaystyle\\int_{-\\frac\\pi2}^{\\frac\\pi2}\\frac{(1+x)^2}{1+x^2}\\,dx\\)，\\(N=\\displaystyle\\int_{-\\frac\\pi2}^{\\frac\\pi2}\\frac{1+x}{e^x}\\,dx\\)，\\(K=\\displaystyle\\int_{-\\frac\\pi2}^{\\frac\\pi2}(1+\\sqrt{\\cos x})\\,dx\\)，则（ ）。 \\(M>N>K\\) \\(M>K>N\\) \\(K>M>N\\) \\(K>N>M\\)",
+          "mathematics": {
+            "result": "C，K>M>N",
+            "connectedFullParentDerivationRef": "#/questionRecords/2/completeParentTeaching"
+          },
+          "teaching": {
+            "connectedFullParentLessonRef": "#/questionRecords/2/completeParentTeaching",
+            "retainAllOriginalPartsInOrder": true,
+            "notIndependentProblemCount": "原问不另计新父题，未编号多目标保持WHOLE。"
+          }
+        }
+      ],
+      "teaching": {
+        "parentId": "M2-2018-Q05",
+        "goal": "比较三个完整积分并排定四选项。",
+        "firstWrittenLine": "M=\\int_{-\\pi/2}^{\\pi/2}\\left(1+\\frac{2x}{1+x^2}\\right)dx.",
+        "blocks": [
+          {
+            "text": "① 第二项为奇函数，对称积分为0，区间长度π，所以M=π。"
+          },
+          {
+            "text": "② 在原区间cosx≥0，内部cosx>0，故K的被积函数内部严格大于1，K>π。",
+            "latex": "K=\\pi+\\int_{-\\pi/2}^{\\pi/2}\\sqrt{\\cos x}dx>\\pi"
+          },
+          {
+            "text": "③ 由ICMP-EXP，e^x≥1+x，除x0外严格。除以正数e^x合法，即使1+x为负也不改变不等方向。",
+            "latex": "\\frac{1+x}{e^x}\\le1,\\qquad N<\\pi"
+          },
+          {
+            "text": "④ 合并得到K>M>N，对应C。A/B把M放在K之前，D把N放在M之前，均不符。"
+          }
+        ],
+        "knowledge": [
+          "积分奇偶",
+          "指数切线界",
+          "同区间比较"
+        ],
+        "difficulty": "没有必要求K的非初等原函数；直接比较就能完成原任务。",
+        "breakthrough": "用π作公共标尺，一项精确等于π，两项分别在上下。",
+        "check": "N原卷分母为e^x；在x0点等号不妨碍整区间积分严格。",
+        "result": "C，K>M>N",
+        "selectionReason": "用π作公共标尺，一项精确等于π，两项分别在上下。",
+        "conditionsAndUses": [
+          {
+            "condition": "三项同一对称区间",
+            "use": "M用奇函数抵消，N/K用同一π标尺。"
+          }
+        ],
+        "errorsAndRemediation": [
+          {
+            "wrong": "把M奇部当偶部",
+            "returnAnchor": "IPROP-B03",
+            "action": "核2x/(1+x²)负输入"
+          },
+          {
+            "wrong": "N除e^x反向",
+            "returnAnchor": "ICMP-ORDER",
+            "action": "先标e^x>0再积分"
+          }
+        ]
+      }
+    },
+    {
+      "parentId": "M2-2022-Q07",
+      "rangeIds": [
+        "M2-2022-Q07-WHOLE"
+      ],
+      "kind": "choice",
+      "score": 5,
+      "fullStem": "若 \\(I_1=\\displaystyle\\int_0^1\\frac{x}{2(1+\\cos x)}\\,dx\\)，\\(I_2=\\displaystyle\\int_0^1\\frac{\\ln(1+x)}{1+\\cos x}\\,dx\\)，\\(I_3=\\displaystyle\\int_0^1\\frac{2x}{1+\\sin x}\\,dx\\)，则（ ） \\(I_1\\lt I_2\\lt I_3\\)。 \\(I_2\\lt I_1\\lt I_3\\)。 \\(I_1\\lt I_3\\lt I_2\\)。 \\(I_3\\lt I_2\\lt I_1\\)。",
+      "options": [
+        {
+          "label": "A",
+          "latex": "I_1<I_2<I_3"
+        },
+        {
+          "label": "B",
+          "latex": "I_2<I_1<I_3"
+        },
+        {
+          "label": "C",
+          "latex": "I_1<I_3<I_2"
+        },
+        {
+          "label": "D",
+          "latex": "I_3<I_2<I_1"
+        }
+      ],
+      "sources": [
+        {
+          "sourceId": "src19",
+          "kind": "answer",
+          "relativePath": "资料/答案解析/数学二解析2022.pdf",
+          "physicalPage": 7,
+          "printedPage": null,
+          "sha256": "48b64e28c1cc881231c846850acf9fd32e376becc5875f5055b570be949a7463",
+          "pageVerification": "本轮已实看此物理页对应完整题面/题解段；原历史定位保留为来源身份，不再表示当前未读。"
+        },
+        {
+          "sourceId": "src19",
+          "kind": "answer",
+          "relativePath": "资料/答案解析/数学二解析2022.pdf",
+          "physicalPage": 8,
+          "printedPage": null,
+          "sha256": "48b64e28c1cc881231c846850acf9fd32e376becc5875f5055b570be949a7463",
+          "pageVerification": "本轮已实看此物理页对应完整题面/题解段；原历史定位保留为来源身份，不再表示当前未读。"
+        },
+        {
+          "sourceId": "src6",
+          "kind": "paper",
+          "relativePath": "资料/真题原卷/2022年考研数学（二）真题.pdf",
+          "physicalPage": 2,
+          "printedPage": 2,
+          "sha256": "9a1648a23f18bf6670168262c113d7e007e5fa30b6dd6df5bcf5dd1ea39c259d",
+          "pageVerification": "主控原页已核"
+        }
+      ],
+      "sourceGraphics": {
+        "status": "主控已核无独立原题图",
+        "items": []
+      },
+      "authorOnlyReserved": true,
+      "historicalIndependentStatus": "作者预留；此前已看2022解析p7，非盲审重算",
+      "currentReferenceReadStatus": "完整对应原卷/解析段已读；结果与本稿独立重算一致，历史接触情况保留，不补称盲审。",
+      "answer": "A，I1<I2<I3",
+      "independentFile": "comparison-proofs-independent-before-comparison.json",
+      "completeParentTeaching": [
+        {
+          "parentId": "M2-2022-Q07",
+          "goal": "比较三个积分全部选项，仅作者预留。",
+          "firstWrittenLine": "0<x\\le1:\\quad \\frac x2<\\ln(1+x)<x.",
+          "blocks": [
+            {
+              "text": "① 三个分母均正，第一对相同分母，用对数下界得到I1<I2。",
+              "latex": "\\frac{x}{2(1+\\cos x)}<\\frac{\\ln(1+x)}{1+\\cos x}"
+            },
+            {
+              "text": "② 用对数上界和cosx>0可知中间被积函数小于x；而sinx<1给第三个被积函数大于x。",
+              "latex": "\\frac{\\ln(1+x)}{1+\\cos x}<x<\\frac{2x}{1+\\sin x}"
+            },
+            {
+              "text": "③ 对0到1积分，连续且内部严格，得到I1<I2<I3，对应A；B/C/D均与链式顺序冲突。"
+            }
+          ],
+          "knowledge": [
+            "对数界",
+            "正分母",
+            "点值比较",
+            "积分严格序"
+          ],
+          "difficulty": "不必直接计算任一个积分。",
+          "breakthrough": "先比较相同分母的I1/I2，再以x作I2/I3公共标尺。",
+          "check": "所有界覆盖整个原区间；仅作者预留。",
+          "result": "A，I1<I2<I3",
+          "selectionReason": "先比较相同分母的I1/I2，再以x作I2/I3公共标尺。",
+          "conditionsAndUses": [
+            {
+              "condition": "0<x≤1",
+              "use": "三角分母为正，对数上下界覆盖整段。"
+            }
+          ]
+        }
+      ],
+      "actualOriginalQuestions": [
+        {
+          "id": "M2-2022-Q07-WHOLE",
+          "originalMarker": null,
+          "rangeKind": "unnumbered-whole",
+          "text": "若 \\(I_1=\\displaystyle\\int_0^1\\frac{x}{2(1+\\cos x)}\\,dx\\)，\\(I_2=\\displaystyle\\int_0^1\\frac{\\ln(1+x)}{1+\\cos x}\\,dx\\)，\\(I_3=\\displaystyle\\int_0^1\\frac{2x}{1+\\sin x}\\,dx\\)，则（ ） \\(I_1\\lt I_2\\lt I_3\\)。 \\(I_2\\lt I_1\\lt I_3\\)。 \\(I_1\\lt I_3\\lt I_2\\)。 \\(I_3\\lt I_2\\lt I_1\\)。",
+          "sharedConditions": "若 \\(I_1=\\displaystyle\\int_0^1\\frac{x}{2(1+\\cos x)}\\,dx\\)，\\(I_2=\\displaystyle\\int_0^1\\frac{\\ln(1+x)}{1+\\cos x}\\,dx\\)，\\(I_3=\\displaystyle\\int_0^1\\frac{2x}{1+\\sin x}\\,dx\\)，则（ ） \\(I_1\\lt I_2\\lt I_3\\)。 \\(I_2\\lt I_1\\lt I_3\\)。 \\(I_1\\lt I_3\\lt I_2\\)。 \\(I_3\\lt I_2\\lt I_1\\)。",
+          "mathematics": {
+            "result": "A，I1<I2<I3",
+            "connectedFullParentDerivationRef": "#/questionRecords/3/completeParentTeaching"
+          },
+          "teaching": {
+            "connectedFullParentLessonRef": "#/questionRecords/3/completeParentTeaching",
+            "retainAllOriginalPartsInOrder": true,
+            "notIndependentProblemCount": "原问不另计新父题，未编号多目标保持WHOLE。"
+          }
+        }
+      ]
+    }
+  ],
+  "reviewLimits": [
+    "独立性按先前实际接触如实记录",
+    "2021/2022/2026整题及标签解析全部仅作者",
+    "完整父题所有原问连贯，不拆成新独立题",
+    "无真实学生效果记录，未操作WPS/正式源/总账"
+  ]
+}

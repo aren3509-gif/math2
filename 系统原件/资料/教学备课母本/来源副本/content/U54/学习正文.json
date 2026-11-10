@@ -1,0 +1,288 @@
+{
+  "schemaVersion": "main-learning-body-v1",
+  "unitId": "U54",
+  "workedParentIds": [
+    "M2-2025-Q16"
+  ],
+  "sections": [
+    {
+      "id": "U54_START",
+      "title": "已知列关系：比较独立列的系数，直接写通解",
+      "level": 2,
+      "blocks": [
+        {
+          "kind": "paragraph",
+          "text": "先会U52的线性组合与独立性。对于非齐次方程，完整通解必须同时做到：所写每个向量都是解，任何解也都能写成它。"
+        }
+      ]
+    },
+    {
+      "id": "COLUMN_SYSTEM_WORKED",
+      "title": "将第4列换成前3列",
+      "level": 2,
+      "blocks": [
+        {
+          "kind": "question",
+          "parentId": "M2-2025-Q16",
+          "rangeIds": [
+            "M2-2025-Q16-WHOLE"
+          ],
+          "stem": "设矩阵 $A=(\\alpha_1,\\alpha_2,\\alpha_3,\\alpha_4)$，若 $\\alpha_1,\\alpha_2,\\alpha_3$ 线性无关，且 $\\alpha_1+\\alpha_2=\\alpha_3+\\alpha_4$，则方程组 $Ax=\\alpha_1+4\\alpha_4$ 的通解为 $x=$________。",
+          "options": [],
+          "score": 5,
+          "sources": [
+            {
+              "sourceId": "src9",
+              "kind": "paper",
+              "relativePath": "资料/真题原卷/2025年考研数学（二）真题.pdf",
+              "physicalPage": 3,
+              "printedPage": 3,
+              "sha256": "1830ccc34bd127f76b526222d501f11b63bee69a783a4c5984fd83e0f260fd51",
+              "pageVerification": "主控已核"
+            },
+            {
+              "sourceId": "src22",
+              "kind": "answer",
+              "relativePath": "资料/答案解析/数学二解析2025.pdf",
+              "physicalPage": 7,
+              "printedPage": null,
+              "sha256": "0146c0edf822c6c9d857eb29a81b260f35a6c382340402b71610e893ceef1141",
+              "pageVerification": "历史定位，待本轮逐页核对"
+            },
+            {
+              "sourceId": "src22",
+              "kind": "answer",
+              "relativePath": "资料/答案解析/数学二解析2025.pdf",
+              "physicalPage": 8,
+              "printedPage": null,
+              "sha256": "0146c0edf822c6c9d857eb29a81b260f35a6c382340402b71610e893ceef1141",
+              "pageVerification": "历史定位，待本轮逐页核对"
+            }
+          ],
+          "originalParts": []
+        },
+        {
+          "kind": "note",
+          "text": "考点：矩阵方程的列组合、独立列系数比较与自由参数。",
+          "styleRole": "旁注"
+        },
+        {
+          "kind": "paragraph",
+          "text": "A有4列，未知向量记为 $x=(x_1,x_2,x_3,x_4)^{\\mathrm T}$；题目没有指定A的行数，不把它额外当成四阶方阵。先由条件写："
+        },
+        {
+          "kind": "equation",
+          "latex": "\\alpha_4=\\alpha_1+\\alpha_2-\\alpha_3.",
+          "editable": true
+        },
+        {
+          "kind": "equation",
+          "latex": "Ax=(x_1+x_4)\\alpha_1+(x_2+x_4)\\alpha_2+(x_3-x_4)\\alpha_3,",
+          "editable": true
+        },
+        {
+          "kind": "equation",
+          "latex": "\\alpha_1+4\\alpha_4=5\\alpha_1+4\\alpha_2-4\\alpha_3.",
+          "editable": true
+        },
+        {
+          "kind": "paragraph",
+          "text": "前3列独立，同一个向量的组合系数唯一：两边作差为0，只能每个系数差为0。因此原方程等价于："
+        },
+        {
+          "kind": "equation",
+          "latex": "x_1+x_4=5,\\qquad x_2+x_4=4,\\qquad x_3-x_4=-4.",
+          "editable": true
+        },
+        {
+          "kind": "paragraph",
+          "text": "让 $x_4=t$ 自由取任意实数，其余变量逐一解出："
+        },
+        {
+          "kind": "equation",
+          "latex": "x=\\begin{pmatrix}5-t\\\\4-t\\\\t-4\\\\t\\end{pmatrix},\\quad t\\in\\mathbb R.",
+          "editable": true
+        },
+        {
+          "kind": "paragraph",
+          "text": "取 $k=4-t$，同一个通解可写成更便于检查的“特解＋齐次解”："
+        },
+        {
+          "kind": "equation",
+          "latex": "\\boxed{x=\\begin{pmatrix}1\\\\0\\\\0\\\\4\\end{pmatrix}+k\\begin{pmatrix}1\\\\1\\\\-1\\\\-1\\end{pmatrix},\\qquad k\\in\\mathbb R.}",
+          "editable": true
+        },
+        {
+          "kind": "paragraph",
+          "text": "第一向量乘A得到 $\\alpha_1+4\\alpha_4$；方向向量乘A得到 $\\alpha_1+\\alpha_2-\\alpha_3-\\alpha_4=0$，故任意k都是解。反过来，每个解都满足前面的三个系数等式，必能用某个t表示；$k=4-t$ 又遍历全部实数，所以没有漏解。"
+        },
+        {
+          "kind": "note",
+          "text": "若只交第一向量，只找到了一个特解；返回自由变量x4。若方向向量符号不一致，先乘A核是否为0。列系数比较是因为前3列独立，不能对任意相关列直接使用。",
+          "styleRole": "旁注"
+        },
+        {
+          "kind": "note",
+          "text": "考场保留 $\\alpha_4=\\alpha_1+\\alpha_2-\\alpha_3$、由前三列独立得到的三条系数方程，以及令 $x_4=t$ 后的全部解。可直接交同一路线的特解加齐次方向，并写参数任取实数；两种参数写法之间的互换说明可压缩。",
+          "styleRole": "旁注"
+        }
+      ]
+    }
+  ],
+  "authorMetadata": {
+    "sourceSnapshots": {
+      "M2-2025-Q16": {
+        "id": "M2-2025-Q16",
+        "legacyKey": "2025:16",
+        "year": 2025,
+        "exam": "全国硕士研究生招生考试",
+        "subject": "数学（二）",
+        "paperIdentity": "用户提供本地题卷，不冒称官方全文逐字认证",
+        "questionNumber": 16,
+        "kind": "fill",
+        "score": 5,
+        "scoreEvidence": {
+          "kind": "pdf-section-heading",
+          "sourceId": "src9",
+          "page": 3,
+          "range": [
+            11,
+            16
+          ],
+          "each": 5,
+          "sectionScore": 30,
+          "exactText": "填空题，11—16题，每题5分，共30分"
+        },
+        "fullStem": "题干原文 设矩阵 $A=(\\alpha_1,\\alpha_2,\\alpha_3,\\alpha_4)$，若 $\\alpha_1,\\alpha_2,\\alpha_3$ 线性无关，且 $\\alpha_1+\\alpha_2=\\alpha_3+\\alpha_4$，则方程组 $Ax=\\alpha_1+4\\alpha_4$ 的通解为 $x=$________。",
+        "fullStemStatus": "原转录逐字保留；待本轮完整原页核验后形成核准题面",
+        "originalTranscriptions": [
+          {
+            "id": "new-t25-16",
+            "stem": "题干原文 设矩阵 $A=(\\alpha_1,\\alpha_2,\\alpha_3,\\alpha_4)$，若 $\\alpha_1,\\alpha_2,\\alpha_3$ 线性无关，且 $\\alpha_1+\\alpha_2=\\alpha_3+\\alpha_4$，则方程组 $Ax=\\alpha_1+4\\alpha_4$ 的通解为 $x=$________。",
+            "knowledge": "6 · 考查知识点 列向量的线性相关；秩；基础解系；非齐次方程组解的结构。",
+            "sourceLinks": [
+              {
+                "id": "src9",
+                "page": 3
+              },
+              {
+                "id": "src22",
+                "page": 7
+              },
+              {
+                "id": "src22",
+                "page": 8
+              }
+            ]
+          }
+        ],
+        "sourceRecordAliases": [
+          "new-t25-16"
+        ],
+        "sources": [
+          {
+            "sourceId": "src9",
+            "kind": "paper",
+            "relativePath": "资料/真题原卷/2025年考研数学（二）真题.pdf",
+            "physicalPage": 3,
+            "printedPage": 3,
+            "sha256": "1830ccc34bd127f76b526222d501f11b63bee69a783a4c5984fd83e0f260fd51",
+            "pageVerification": "主控已核"
+          },
+          {
+            "sourceId": "src22",
+            "kind": "answer",
+            "relativePath": "资料/答案解析/数学二解析2025.pdf",
+            "physicalPage": 7,
+            "printedPage": null,
+            "sha256": "0146c0edf822c6c9d857eb29a81b260f35a6c382340402b71610e893ceef1141",
+            "pageVerification": "历史定位，待本轮逐页核对"
+          },
+          {
+            "sourceId": "src22",
+            "kind": "answer",
+            "relativePath": "资料/答案解析/数学二解析2025.pdf",
+            "physicalPage": 8,
+            "printedPage": null,
+            "sha256": "0146c0edf822c6c9d857eb29a81b260f35a6c382340402b71610e893ceef1141",
+            "pageVerification": "历史定位，待本轮逐页核对"
+          }
+        ],
+        "ranges": [
+          "M2-2025-Q16-WHOLE"
+        ],
+        "graphics": {
+          "status": "主控已核本题无独立题图",
+          "items": []
+        },
+        "historicalAnalysis": {
+          "key": "2025:16",
+          "completeTarget": "在三列无关及给定列关系下，求Ax=α₁+4α₄的完整通解。",
+          "syllabusDomains": [
+            "L3",
+            "L4"
+          ],
+          "requiredAbilities": [
+            "用已知列关系写出α₄的表示与齐次解关系",
+            "利用前三列无关确认秩及齐次解的自由度",
+            "构造特解并写为特解加齐次通解"
+          ],
+          "dependencyChain": [
+            "L3：由列关系和无关性输出唯一基本相关关系及秩3",
+            "L4：据此给出非齐次方程的特解及全部解"
+          ],
+          "conditionTraps": [
+            "A有4列而秩为3，通解须有一个自由参数",
+            "右端包含α₄，不能误读为第四个单位向量",
+            "题目要求通解，不能只给一个特解"
+          ],
+          "reviewNotes": [
+            "旧 linear-system 若不含向量关系输入会缺少来由；两部分构成真实交接。"
+          ],
+          "stemReadInFull": true,
+          "originalPdfReopened": false,
+          "agentDomainProposal": [
+            "L3",
+            "L4"
+          ],
+          "rootFullTranscriptionRead": true,
+          "rootTaskAndScopeReviewed": true,
+          "analysisStatus": "完整原题任务分析；非教学或原题全解验收"
+        },
+        "materialDifferences": [],
+        "wholeClassification": {
+          "decision": null,
+          "singleMethodAlternative": "待固定粒度并独立求解后审查"
+        },
+        "reviewStatus": {
+          "source": "主控原卷核读完成",
+          "mathematics": "待完整重算",
+          "classification": "候选待裁定",
+          "teaching": "待审",
+          "release": "未发布"
+        },
+        "verifiedStem": "题干原文 设矩阵 $A=(\\alpha_1,\\alpha_2,\\alpha_3,\\alpha_4)$，若 $\\alpha_1,\\alpha_2,\\alpha_3$ 线性无关，且 $\\alpha_1+\\alpha_2=\\alpha_3+\\alpha_4$，则方程组 $Ax=\\alpha_1+4\\alpha_4$ 的通解为 $x=$________。",
+        "verifiedStemStatus": "主控已对本地原卷完整题面核读；选项按原卷A/B/C/D顺序；仅有排版文字差异不改题意",
+        "paperReview": {
+          "actor": "/root",
+          "date": "2026-11-01",
+          "physicalPages": [
+            3
+          ],
+          "printedPages": [
+            3
+          ],
+          "images": [
+            "work/source-pages/2025-paper-p03.png"
+          ],
+          "sourceHash": "1830ccc34bd127f76b526222d501f11b63bee69a783a4c5984fd83e0f260fd51",
+          "scope": "本题全部条件、选项、原问、图示与分值；不等于数学和教学通过",
+          "notes": []
+        }
+      }
+    },
+    "exportPolicy": "只导出sections",
+    "navigation": "后置",
+    "stage": "隔离待审"
+  }
+}

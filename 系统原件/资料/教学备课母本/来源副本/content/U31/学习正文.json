@@ -1,0 +1,299 @@
+{
+  "schemaVersion": "main-learning-body-v1",
+  "unitId": "U31",
+  "workedParentIds": [
+    "M2-2018-Q17"
+  ],
+  "sections": [
+    {
+      "id": "U31_START",
+      "title": "参数曲线围成区域：参数变换接对称配对",
+      "level": 2,
+      "blocks": [
+        {
+          "kind": "paragraph",
+          "text": "先会一般换元的面积比例、二重积分纵切和对称积分。这里参数给的是上边界，不能把一条曲线的参数直接当成整个区域；还要补区域内部的第二个自由变量。"
+        }
+      ]
+    },
+    {
+      "id": "CYCLOID_DOMAIN",
+      "title": "先确认一拱没有回折",
+      "level": 2,
+      "blocks": [
+        {
+          "kind": "question",
+          "parentId": "M2-2018-Q17",
+          "rangeIds": [
+            "M2-2018-Q17-WHOLE"
+          ],
+          "stem": "设平面区域D由曲线 \\(\\begin{cases}x=t-\\sin t,\\\\y=1-\\cos t\\end{cases}\\)（\\(0\\le t\\le2\\pi\\)）与x轴围成，计算二重积分 \\(\\iint_D(x+2y)\\,dxdy\\)。",
+          "options": [],
+          "score": 10,
+          "sources": [
+            {
+              "sourceId": "src2",
+              "relativePath": "资料/真题原卷/2018年考研数学（二）真题.pdf",
+              "absolutePath": "D:\\ChatGPT\\数二手册\\数二手册word版\\资料\\真题原卷\\2018年考研数学（二）真题.pdf",
+              "physicalPage": 3,
+              "printedPage": "3",
+              "sha256": "c4d973842c720bc8fcbaf49cc5971dab307bdeafa4a58b181537c59f7dcaa22e",
+              "historicalSHA256": "c4d973842c720bc8fcbaf49cc5971dab307bdeafa4a58b181537c59f7dcaa22e",
+              "hashMatchesHistorical": true,
+              "imagePath": "work/agents/2023/fullbook-audit/2018-paper-p3.png",
+              "imageAbsolutePath": "D:\\ChatGPT\\数二手册\\数二手册word版\\work\\agents\\2023\\fullbook-audit\\2018-paper-p3.png",
+              "imageSHA256": "b6d3ed926f0fb37d3a4d14ee7bcd5233fe702162b77fcd4f4cdb2265a4f04d2a",
+              "historicalActuallyViewed": true,
+              "actuallyViewedThisCompilation": false,
+              "viewingEvidenceFile": "work/agents/2023/fullbook-audit/batch22-review.json",
+              "viewingEvidenceFileSHA256": "c39c2aaba82597a4df08aa4984cae3a1ecc0eb8baf1b02ce5c49e8a33e4232a3"
+            },
+            {
+              "sourceId": "src15",
+              "relativePath": "资料/答案解析/数学二解析2018.pdf",
+              "absolutePath": "D:\\ChatGPT\\数二手册\\数二手册word版\\资料\\答案解析\\数学二解析2018.pdf",
+              "physicalPage": 5,
+              "printedPage": "168",
+              "sha256": "8ae8abbeed79616d36038f5b70f7c69a6a5005c09377327f6b842d9267a4d501",
+              "historicalSHA256": "8ae8abbeed79616d36038f5b70f7c69a6a5005c09377327f6b842d9267a4d501",
+              "hashMatchesHistorical": true,
+              "imagePath": "work/agents/2023/fullbook-audit/2018-answer-p5.png",
+              "imageAbsolutePath": "D:\\ChatGPT\\数二手册\\数二手册word版\\work\\agents\\2023\\fullbook-audit\\2018-answer-p5.png",
+              "imageSHA256": "7fceeae409b433f89f5097a1d83f9be32eea79ab5932bb70b248573187161af7",
+              "historicalActuallyViewed": true,
+              "actuallyViewedThisCompilation": false,
+              "viewingEvidenceFile": "work/agents/2023/fullbook-audit/batch22-review.json",
+              "viewingEvidenceFileSHA256": "c39c2aaba82597a4df08aa4984cae3a1ecc0eb8baf1b02ce5c49e8a33e4232a3"
+            }
+          ],
+          "originalParts": []
+        },
+        {
+          "kind": "note",
+          "text": "考点：参数边界、区域换元、积分对称配对。难点是从边界参数读出整个域；突破是保留独立的纵坐标。",
+          "styleRole": "旁注"
+        },
+        {
+          "kind": "equation",
+          "latex": "x(t)=t-\\sin t,\\quad Y(t)=1-\\cos t,\\quad0\\le t\\le2\\pi.",
+          "editable": true
+        },
+        {
+          "kind": "paragraph",
+          "text": "$x^{\\prime}=1-\\cos t$ 在内部严格正，只在两端为0，所以横坐标从0严格增加到 $2\\pi$。每个横坐标只有一个上边界高度 $Y$，纵截线从0到这个高度。"
+        },
+        {
+          "kind": "figure",
+          "path": "work/agents/figures-typeset/remaining-regions/02-cycloid-one-arch.png",
+          "source": "work/agents/figures-typeset/remaining-regions/02-cycloid-one-arch.svg",
+          "sha256": "c9f4aa16161cfdb5bd91c1f0f88ba38fe0220d635e9c7acda425a4e815ae9e20",
+          "role": "解析示意",
+          "purpose": "参数单调性、纵截线及反射对称中心"
+        },
+        {
+          "kind": "equation",
+          "latex": "x=t-\\sin t,\\quad y=v,\\quad0\\le t\\le2\\pi,\\quad0\\le v\\le1-\\cos t,\\quad J=1-\\cos t.",
+          "editable": true
+        },
+        {
+          "kind": "paragraph",
+          "text": "内部横坐标唯一对应参数，纵坐标保持不变，因此区域覆盖一次；雅可比在内部正，两端退化只落在零面积边界上。被积式连续，故可换元。"
+        },
+        {
+          "kind": "equation",
+          "latex": "I=\\int_0^{2\\pi}dt\\int_0^{1-\\cos t}(t-\\sin t+2v)(1-\\cos t)dv.",
+          "editable": true
+        },
+        {
+          "kind": "equation",
+          "latex": "I=\\int_0^{2\\pi}\\left[(t-\\sin t)(1-\\cos t)^2+(1-\\cos t)^3\\right]dt.",
+          "editable": true
+        }
+      ]
+    },
+    {
+      "id": "CYCLOID_PAIR",
+      "title": "权函数反射不变，先把t配成常数",
+      "level": 2,
+      "blocks": [
+        {
+          "kind": "paragraph",
+          "text": "记 $W(t)=(1-\\cos t)^2$，满足 $W(2\\pi-t)=W(t)$。加权项 $H=\\int_0^{2\\pi}tW(t)dt$ 不直接展开长乘积，而作反射配对："
+        },
+        {
+          "kind": "equation",
+          "latex": "H=\\int_0^{2\\pi}(2\\pi-t)W(t)dt\\quad\\Longrightarrow\\quad2H=2\\pi\\int_0^{2\\pi}W(t)dt.",
+          "editable": true
+        },
+        {
+          "kind": "paragraph",
+          "text": "因为完整一周的 $\\cos t$ 积分为0、$\\cos^2t$ 积分为 $\\pi$，有 $\\int_0^{2\\pi}W(t)dt=3\\pi$，所以 $H=3\\pi^2$。另外两项分别计算："
+        },
+        {
+          "kind": "equation",
+          "latex": "\\int_0^{2\\pi}\\sin t(1-\\cos t)^2dt=\\left[\\frac{(1-\\cos t)^3}{3}\\right]_0^{2\\pi}=0,",
+          "editable": true
+        },
+        {
+          "kind": "equation",
+          "latex": "\\int_0^{2\\pi}(1-\\cos t)^3dt=\\int_0^{2\\pi}(1-3\\cos t+3\\cos^2t-\\cos^3t)dt=5\\pi.",
+          "editable": true
+        },
+        {
+          "kind": "paragraph",
+          "text": "最后一式中 $\\cos^3t=(3\\cos t+\\cos3t)/4$，整周积分也为0。于是原题完整结果为："
+        },
+        {
+          "kind": "equation",
+          "latex": "\\boxed{I=3\\pi^2+5\\pi.}",
+          "editable": true
+        },
+        {
+          "kind": "paragraph",
+          "text": "方法交接：参数变换先把整域积分化成三个单变量积分；其中加权项需先验证权函数反射不变，才交给对称配对求值。三个结果最终合回同一原积分，不能停在其中一个矩。"
+        },
+        {
+          "kind": "note",
+          "text": "回查：面积 $\\int_0^{2\\pi}Y(t)x^{\\prime}(t)dt=3\\pi$；区域关于 $x=\\pi$ 对称，故横坐标项贡献应为 $3\\pi^2$。若漏面积比例，返回 $J=1-\\cos t$；若加权项还含复杂 $t$，回 $W(2\\pi-t)=W(t)$ 的配对步骤。",
+          "styleRole": "旁注"
+        },
+        {
+          "kind": "note",
+          "text": "考场保留$x(t)$单调给覆盖一次、$y=v$与雅可比因子、整域换后积分、$W$反射不变的配对式及三项合回结果；三角幂展开和基础积分可压缩。",
+          "styleRole": "旁注"
+        }
+      ]
+    }
+  ],
+  "authorMetadata": {
+    "stage": "隔离审稿，不授合入",
+    "sourcePackage": "work/ext-double-remaining/source-questions.json",
+    "sourcePackageSHA256": "4cfa474ace8a331ed8261b6c8c06de04f02fcc3e15feb3a934862d4af9bc6eb9",
+    "sourceSnapshots": {
+      "M2-2018-Q17": {
+        "parentId": "M2-2018-Q17",
+        "year": 2018,
+        "kind": "solution",
+        "score": 10,
+        "authorOnlyReserved": false,
+        "fullOriginal": "设平面区域D由曲线 \\(\\begin{cases}x=t-\\sin t,\\\\y=1-\\cos t\\end{cases}\\)（\\(0\\le t\\le2\\pi\\)）与x轴围成，计算二重积分 \\(\\iint_D(x+2y)\\,dxdy\\)。",
+        "options": [],
+        "originalTasks": [
+          {
+            "rangeId": "M2-2018-Q17-WHOLE",
+            "originalMarker": null,
+            "text": "设平面区域D由曲线 \\(\\begin{cases}x=t-\\sin t,\\\\y=1-\\cos t\\end{cases}\\)（\\(0\\le t\\le2\\pi\\)）与x轴围成，计算二重积分 \\(\\iint_D(x+2y)\\,dxdy\\)。",
+            "sharedConditions": "设平面区域D由曲线 \\(\\begin{cases}x=t-\\sin t,\\\\y=1-\\cos t\\end{cases}\\)（\\(0\\le t\\le2\\pi\\)）与x轴围成，计算二重积分 \\(\\iint_D(x+2y)\\,dxdy\\)。",
+            "sourceBlocked": false,
+            "teachingStepIds": [
+              "M2-2018-Q17-STEP-01",
+              "M2-2018-Q17-STEP-02",
+              "M2-2018-Q17-STEP-03",
+              "M2-2018-Q17-STEP-04",
+              "M2-2018-Q17-STEP-05"
+            ],
+            "priorPartOutputUsed": null
+          }
+        ],
+        "originalGraphics": {
+          "status": "主控已核无独立原题图",
+          "items": []
+        },
+        "teachingSource": {
+          "file": "work/agents/2023/fullbook-audit/batch22-teaching.json",
+          "pointer": "/lessons/2",
+          "sha256": "168de29ad407cadde77ef45645fed8c7bcd15e9440a2e723bba29cb35f958163"
+        },
+        "mathSource": {
+          "file": "work/agents/2023/fullbook-audit/batch22-review.json",
+          "pointer": "/items/2",
+          "sha256": "c39c2aaba82597a4df08aa4984cae3a1ecc0eb8baf1b02ce5c49e8a33e4232a3"
+        },
+        "allHistoricalCoveragePointers": [
+          {
+            "rangeId": "M2-2018-Q17-WHOLE",
+            "originalMarker": null,
+            "text": "设平面区域D由曲线 \\(\\begin{cases}x=t-\\sin t,\\\\y=1-\\cos t\\end{cases}\\)（\\(0\\le t\\le2\\pi\\)）与x轴围成，计算二重积分 \\(\\iint_D(x+2y)\\,dxdy\\)。",
+            "sharedConditions": "设平面区域D由曲线 \\(\\begin{cases}x=t-\\sin t,\\\\y=1-\\cos t\\end{cases}\\)（\\(0\\le t\\le2\\pi\\)）与x轴围成，计算二重积分 \\(\\iint_D(x+2y)\\,dxdy\\)。",
+            "mathEvidence": [
+              {
+                "file": "work/agents/2023/fullbook-audit/batch22-review.json",
+                "pointer": "/items/2/stableMainSolution",
+                "basis": "实际完整作者主体字段存在；不是引用路径或旧规范草稿。"
+              },
+              {
+                "file": "work/agents/2023/fullbook-audit/batch22-review.json",
+                "pointer": "/items/2/independentDerivation",
+                "basis": "实际完整作者主体字段存在；不是引用路径或旧规范草稿。"
+              },
+              {
+                "file": "work/agents/2023/fullbook-audit/batch22-teaching.json",
+                "pointer": "/lessons/2/teachingSteps",
+                "basis": "实际完整作者主体字段存在；不是引用路径或旧规范草稿。"
+              }
+            ],
+            "teachingEvidence": [
+              {
+                "file": "work/agents/2023/fullbook-audit/batch22-teaching.json",
+                "pointer": "/lessons/2/teachingSteps",
+                "basis": "实际逐步作者正文；完整性为作者覆盖申报，不等于教学质量验收。"
+              }
+            ]
+          }
+        ],
+        "sources": [
+          {
+            "sourceId": "src2",
+            "relativePath": "资料/真题原卷/2018年考研数学（二）真题.pdf",
+            "absolutePath": "D:\\ChatGPT\\数二手册\\数二手册word版\\资料\\真题原卷\\2018年考研数学（二）真题.pdf",
+            "physicalPage": 3,
+            "printedPage": "3",
+            "sha256": "c4d973842c720bc8fcbaf49cc5971dab307bdeafa4a58b181537c59f7dcaa22e",
+            "historicalSHA256": "c4d973842c720bc8fcbaf49cc5971dab307bdeafa4a58b181537c59f7dcaa22e",
+            "hashMatchesHistorical": true,
+            "imagePath": "work/agents/2023/fullbook-audit/2018-paper-p3.png",
+            "imageAbsolutePath": "D:\\ChatGPT\\数二手册\\数二手册word版\\work\\agents\\2023\\fullbook-audit\\2018-paper-p3.png",
+            "imageSHA256": "b6d3ed926f0fb37d3a4d14ee7bcd5233fe702162b77fcd4f4cdb2265a4f04d2a",
+            "historicalActuallyViewed": true,
+            "actuallyViewedThisCompilation": false,
+            "viewingEvidenceFile": "work/agents/2023/fullbook-audit/batch22-review.json",
+            "viewingEvidenceFileSHA256": "c39c2aaba82597a4df08aa4984cae3a1ecc0eb8baf1b02ce5c49e8a33e4232a3"
+          },
+          {
+            "sourceId": "src15",
+            "relativePath": "资料/答案解析/数学二解析2018.pdf",
+            "absolutePath": "D:\\ChatGPT\\数二手册\\数二手册word版\\资料\\答案解析\\数学二解析2018.pdf",
+            "physicalPage": 5,
+            "printedPage": "168",
+            "sha256": "8ae8abbeed79616d36038f5b70f7c69a6a5005c09377327f6b842d9267a4d501",
+            "historicalSHA256": "8ae8abbeed79616d36038f5b70f7c69a6a5005c09377327f6b842d9267a4d501",
+            "hashMatchesHistorical": true,
+            "imagePath": "work/agents/2023/fullbook-audit/2018-answer-p5.png",
+            "imageAbsolutePath": "D:\\ChatGPT\\数二手册\\数二手册word版\\work\\agents\\2023\\fullbook-audit\\2018-answer-p5.png",
+            "imageSHA256": "7fceeae409b433f89f5097a1d83f9be32eea79ab5932bb70b248573187161af7",
+            "historicalActuallyViewed": true,
+            "actuallyViewedThisCompilation": false,
+            "viewingEvidenceFile": "work/agents/2023/fullbook-audit/batch22-review.json",
+            "viewingEvidenceFileSHA256": "c39c2aaba82597a4df08aa4984cae3a1ecc0eb8baf1b02ce5c49e8a33e4232a3"
+          }
+        ],
+        "priorExposure": "已阅历史原卷、解析及自己完整推导；本批复用已实看证据并重核字节哈希，不称再次看页或盲审。",
+        "sourceComparison": "原解步骤较压缩，但最后3π²+5π正确，无本题来源差异。",
+        "candidateSingleAlternatives": {
+          "candidateExplanation": "直角坐标累次积分加参数代换候选；对称不是必需额外节点。",
+          "completeMathematicalDiscussionRetainedAt": "M2-2018-Q17-FULL-MATH",
+          "formalDecision": null
+        },
+        "methodLibrarySnapshot": "candidate-v0.2-with-local-approvals",
+        "originalConditionsVersusInterpretation": "按fullOriginal保留原条件；区间有效性和定理前提在讲解中说明，来源歧义不补成原文。",
+        "finalClassification": null,
+        "finalTeachingApproval": null,
+        "sectionId": "M2-2018-Q17-AFTER"
+      }
+    },
+    "stemNormalization": "仅去作者前缀“题干原文 ”；选择题原选项由options完整显示，stem止于原题占位。未改数学条件；raw fullOriginal留快照。",
+    "choiceDraft": "data/正文优选工单-极值二重剩余-选法草稿.json",
+    "exportPolicy": "只导出sections",
+    "navigation": "后置"
+  }
+}

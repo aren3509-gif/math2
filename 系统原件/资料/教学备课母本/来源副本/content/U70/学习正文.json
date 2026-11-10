@@ -1,0 +1,302 @@
+{
+  "schemaVersion": "main-learning-body-v1",
+  "unitId": "U70",
+  "workedParentIds": [
+    "M2-2019-Q08"
+  ],
+  "sections": [
+    {
+      "id": "U70_START",
+      "title": "矩阵多项式条件：先限制特征值，再数符号",
+      "level": 2,
+      "blocks": [
+        {
+          "kind": "paragraph",
+          "text": "先会U57的特征向量定义、U67的实对称正交对角化。矩阵满足多项式关系时，作用到一个非零特征向量，就能把矩阵条件变成标量方程。"
+        }
+      ]
+    },
+    {
+      "id": "POLYNOMIAL_INERTIA",
+      "title": "2019年第8题：候选根还要核出现次数",
+      "level": 2,
+      "blocks": [
+        {
+          "kind": "question",
+          "parentId": "M2-2019-Q08",
+          "rangeIds": [
+            "M2-2019-Q08-WHOLE"
+          ],
+          "stem": "设 $A$ 是3阶实对称矩阵，$E$ 是3阶单位矩阵，若 $A^2+A=2E$，且 $|A|=4$，则二次型 $x^{\\mathrm T}Ax$ 的规范形为（ ）。",
+          "options": [
+            {
+              "label": "A",
+              "text": "$y_1^2+y_2^2+y_3^2$"
+            },
+            {
+              "label": "B",
+              "text": "$y_1^2+y_2^2-y_3^2$"
+            },
+            {
+              "label": "C",
+              "text": "$y_1^2-y_2^2-y_3^2$"
+            },
+            {
+              "label": "D",
+              "text": "$-y_1^2-y_2^2-y_3^2$"
+            }
+          ],
+          "score": 4,
+          "sources": [
+            {
+              "sourceId": "src16",
+              "kind": "answer",
+              "relativePath": "资料/答案解析/数学二解析2019.pdf",
+              "physicalPage": 2,
+              "printedPage": null,
+              "sha256": "9b4d596acfa9e88c1ed468c0af0fbfa05b18d6053ee83da90e7ee01b2473516c",
+              "pageVerification": "历史定位，待本轮逐页核对"
+            },
+            {
+              "sourceId": "src3",
+              "kind": "paper",
+              "relativePath": "资料/真题原卷/2019年考研数学（二）真题.pdf",
+              "physicalPage": 1,
+              "printedPage": 1,
+              "sha256": "283a55598e5cc520eff263ae30ed5c5eaf3896bb46435ac720a07871a6cd01a9",
+              "pageVerification": "主控原页已核"
+            }
+          ],
+          "originalParts": []
+        },
+        {
+          "kind": "note",
+          "text": "考点：矩阵多项式、行列式与惯性指数。难点：矩阵乘积为零不代表某个因子矩阵必为零。突破：对每个特征向量使用题给等式。",
+          "styleRole": "旁注"
+        },
+        {
+          "kind": "paragraph",
+          "text": "A为实对称阵，有三个实特征值，按重复次数计。若Av=λv且v非零，则A²v=λ²v，代题给条件得："
+        },
+        {
+          "kind": "equation",
+          "latex": "(\\lambda^2+\\lambda-2)v=0\\quad\\Rightarrow\\quad(\\lambda-1)(\\lambda+2)=0.",
+          "editable": true
+        },
+        {
+          "kind": "paragraph",
+          "text": "所以每个特征值只能是1或−2。A可正交对角化，行列式就是三个对角特征值的乘积。设其中有m个−2，其余3−m个为1："
+        },
+        {
+          "kind": "equation",
+          "latex": "|A|=(-2)^m=4,\\qquad m\\in\\{0,1,2,3\\}\\quad\\Rightarrow\\quad m=2.",
+          "editable": true
+        },
+        {
+          "kind": "paragraph",
+          "text": "于是有一个正特征值1、两个负特征值−2。先由正交变换得标准形z1²−2z2²−2z3²，再令y1=z1、y2=√2z2、y3=√2z3，缩放均非零："
+        },
+        {
+          "kind": "equation",
+          "latex": "\\boxed{\\text{规范形为 }y_1^2-y_2^2-y_3^2,\\qquad\\text{选C}.}",
+          "editable": true
+        },
+        {
+          "kind": "note",
+          "text": "A、B、D项的正负个数分别为(3,0)、(2,1)、(0,3)，均不符。回查特征值乘积1×(−2)×(−2)=4。若把(A−E)(A+2E)=O写成A=E或A=−2E，返回对非零特征向量的标量等式；考场保留根方程、次数m与规范形，具体缩放说明可压缩。",
+          "styleRole": "旁注"
+        }
+      ]
+    }
+  ],
+  "authorMetadata": {
+    "sourceSnapshots": {
+      "M2-2019-Q08": {
+        "id": "M2-2019-Q08",
+        "legacyKey": "2019:8",
+        "year": 2019,
+        "exam": "全国硕士研究生招生考试",
+        "subject": "数学（二）",
+        "paperIdentity": "用户提供本地题卷，不冒称官方全文逐字认证",
+        "questionNumber": 8,
+        "kind": "choice",
+        "score": 4,
+        "scoreEvidence": {
+          "kind": "pdf-section-heading",
+          "sourceId": "src3",
+          "page": 1,
+          "range": [
+            1,
+            8
+          ],
+          "each": 4,
+          "sectionScore": 32,
+          "exactText": "选择题，1—8题，每题4分，共32分"
+        },
+        "fullStem": "题干原文 设 \\(A\\) 是3阶实对称矩阵，\\(E\\) 是3阶单位矩阵，若 \\(A^2+A=2E\\)，且 \\(|A|=4\\)，则二次型 \\(x^{\\mathrm T}Ax\\) 的规范形为（ ）。 \\(y_1^2+y_2^2+y_3^2\\) \\(y_1^2+y_2^2-y_3^2\\) \\(y_1^2-y_2^2-y_3^2\\) \\(-y_1^2-y_2^2-y_3^2\\)",
+        "fullStemStatus": "原转录逐字保留；待本轮完整原页核验后形成核准题面",
+        "originalTranscriptions": [
+          {
+            "id": "new-t19-8",
+            "stem": "题干原文 设 \\(A\\) 是3阶实对称矩阵，\\(E\\) 是3阶单位矩阵，若 \\(A^2+A=2E\\)，且 \\(|A|=4\\)，则二次型 \\(x^{\\mathrm T}Ax\\) 的规范形为（ ）。 \\(y_1^2+y_2^2+y_3^2\\) \\(y_1^2+y_2^2-y_3^2\\) \\(y_1^2-y_2^2-y_3^2\\) \\(-y_1^2-y_2^2-y_3^2\\)",
+            "knowledge": "6 · 考查知识点 对应“二次型标准形与规范形”的谱分支：矩阵多项式限制特征值、行列式为特征值乘积、实对称矩阵正交标准形、可逆缩放到规范形与惯性指数。",
+            "sourceLinks": [
+              {
+                "id": "src3",
+                "page": 1
+              },
+              {
+                "id": "src16",
+                "page": 2
+              }
+            ]
+          }
+        ],
+        "sourceRecordAliases": [
+          "new-t19-8"
+        ],
+        "sources": [
+          {
+            "sourceId": "src16",
+            "kind": "answer",
+            "relativePath": "资料/答案解析/数学二解析2019.pdf",
+            "physicalPage": 2,
+            "printedPage": null,
+            "sha256": "9b4d596acfa9e88c1ed468c0af0fbfa05b18d6053ee83da90e7ee01b2473516c",
+            "pageVerification": "历史定位，待本轮逐页核对"
+          },
+          {
+            "sourceId": "src3",
+            "kind": "paper",
+            "relativePath": "资料/真题原卷/2019年考研数学（二）真题.pdf",
+            "physicalPage": 1,
+            "printedPage": 1,
+            "sha256": "283a55598e5cc520eff263ae30ed5c5eaf3896bb46435ac720a07871a6cd01a9",
+            "pageVerification": "主控原页已核"
+          }
+        ],
+        "ranges": [
+          "M2-2019-Q08-WHOLE"
+        ],
+        "graphics": {
+          "status": "主控已核无独立原题图",
+          "items": []
+        },
+        "historicalAnalysis": {
+          "key": "2019:8",
+          "completeTarget": "对三阶实对称A满足A²+A=2E且∣A∣=4，求二次型xᵀAx的规范形并选择正确项。",
+          "syllabusDomains": [
+            "L5",
+            "L6"
+          ],
+          "requiredAbilities": [
+            "由矩阵多项式确定可能特征值",
+            "结合行列式确定正负个数",
+            "写出二次型规范形"
+          ],
+          "dependencyChain": [
+            "矩阵多项式及行列式给出特征值符号个数→二次型惯性及规范形"
+          ],
+          "conditionTraps": [
+            "A为实对称3阶矩阵",
+            "行列式为4",
+            "要求规范形"
+          ],
+          "reviewNotes": "",
+          "stemReadInFull": true,
+          "originalPdfReopened": false,
+          "agentDomainProposal": [
+            "L5",
+            "L6"
+          ],
+          "rootFullTranscriptionRead": true,
+          "rootTaskAndScopeReviewed": true,
+          "analysisStatus": "完整原题任务分析；非教学或原题全解验收"
+        },
+        "materialDifferences": [],
+        "wholeClassification": {
+          "decision": null,
+          "singleMethodAlternative": "待固定粒度并独立求解后审查"
+        },
+        "reviewStatus": {
+          "source": "主控原卷核读完成；材料差异仍按范围保留",
+          "mathematics": "待完整重算",
+          "classification": "候选待裁定",
+          "teaching": "待审",
+          "release": "未发布"
+        },
+        "sourceAuditCandidate": {
+          "parentId": "M2-2019-Q08",
+          "paperPhysicalPages": [
+            1
+          ],
+          "answerPhysicalPages": [
+            2
+          ],
+          "paperPageImage": [
+            "work/agents/2019/paper-1.png"
+          ],
+          "answerPageImage": [
+            "work/agents/2019/answer-2.png"
+          ],
+          "visualReview": true,
+          "checkedItems": [
+            "题号与分值",
+            "完整条件与所求",
+            "选项字母和公式",
+            "上下标、区间、导数、积分界、矩阵全部分量",
+            "全部原编号",
+            "无独立图示"
+          ],
+          "rangeCount": 1,
+          "numbering": "无编号；保留WHOLE，不以多任务自造原问",
+          "transcriptionActions": [
+            "原输入无选项字母；本轮按原页补回A/B/C/D映射"
+          ],
+          "differences": [],
+          "comparison": "已对照解析；数学主控仍须独立重算，不能将本记录当教学通过。"
+        },
+        "verifiedStem": "设 \\(A\\) 是3阶实对称矩阵，\\(E\\) 是3阶单位矩阵，若 \\(A^2+A=2E\\)，且 \\(|A|=4\\)，则二次型 \\(x^{\\mathrm T}Ax\\) 的规范形为（ ）。 \\(y_1^2+y_2^2+y_3^2\\) \\(y_1^2+y_2^2-y_3^2\\) \\(y_1^2-y_2^2-y_3^2\\) \\(-y_1^2-y_2^2-y_3^2\\)",
+        "verifiedStemStatus": "主控已实看原卷全部题面核对；历史转录完整保留，作者旁注已与原题分开",
+        "options": [
+          {
+            "label": "A",
+            "text": "y₁²+y₂²+y₃²"
+          },
+          {
+            "label": "B",
+            "text": "y₁²+y₂²−y₃²"
+          },
+          {
+            "label": "C",
+            "text": "y₁²−y₂²−y₃²"
+          },
+          {
+            "label": "D",
+            "text": "−y₁²−y₂²−y₃²"
+          }
+        ],
+        "paperReview": {
+          "actor": "/root",
+          "date": "2026-11-01",
+          "physicalPages": [
+            1
+          ],
+          "printedPages": [
+            1
+          ],
+          "images": [
+            "work/agents/2019/paper-1.png"
+          ],
+          "sourceHash": "283a55598e5cc520eff263ae30ed5c5eaf3896bb46435ac720a07871a6cd01a9",
+          "scope": "完整原题、选项、原问和图示；非数学分类教学验收",
+          "notes": []
+        }
+      }
+    },
+    "exportPolicy": "只导出sections",
+    "stage": "隔离完整审稿，不是正式DOCX",
+    "navigation": "后置",
+    "pagePolicy": "单元另起新页，单元内自然续页；段落与公式不挤排"
+  }
+}

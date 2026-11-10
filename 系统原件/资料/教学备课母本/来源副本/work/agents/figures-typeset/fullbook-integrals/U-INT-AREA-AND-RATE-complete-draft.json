@@ -1,0 +1,631 @@
+{
+  "unitId": "U-INT-AREA-AND-RATE-draft",
+  "title": "面积取真实高度：分瓣相加与动点变化率",
+  "dependsOn": [
+    "积分保序与区间拆分",
+    "换元及分部积分",
+    "等比数列求和与极限",
+    "直线方程与链式求导"
+  ],
+  "shortPrerequisites": [
+    {
+      "anchor": "AREA-B01",
+      "title": "曲线在轴下方也贡献正面积",
+      "blocks": [
+        {
+          "text": "曲线与x轴围成的几何面积是高度绝对值的积分；过轴时先按零点拆段。",
+          "latex": "S=\\int_a^b|y(x)|dx"
+        },
+        {
+          "text": "两条曲线之间应先核哪条在上，以“上减下”作为非负高度；不能凭公式外观猜正负。"
+        }
+      ]
+    },
+    {
+      "anchor": "AREA-B02",
+      "title": "每瓣形状相同但大小按比例缩小",
+      "blocks": [
+        {
+          "text": "将第k瓣平移回第0瓣区间时，正弦绝对值恢复相同高度形状，指数留下一个只与k有关的倍数。等比求和从k=0到n−1共有n项。",
+          "latex": "1+q+\\cdots+q^{n-1}=\\frac{1-q^n}{1-q}\\quad(q\\ne1)"
+        }
+      ]
+    },
+    {
+      "anchor": "AREA-B03",
+      "title": "动点坐标与时间要分开命名",
+      "blocks": [
+        {
+          "text": "把动点横坐标记u，把积分里的横坐标记x，时间仍记t。先求S(u)，再利用给出的du/dt。",
+          "latex": "\\frac{dS}{dt}=\\frac{dS}{du}\\frac{du}{dt}"
+        }
+      ]
+    },
+    {
+      "anchor": "AREA-B04",
+      "title": "极坐标面积来自小扇形",
+      "blocks": [
+        {
+          "text": "极坐标为x=r cosθ、y=r sinθ。半径r、微小角dθ的小扇形面积为r²dθ/2；若一段r≥0的曲线只描一次封闭区域，则：",
+          "latex": "S=\\frac12\\int_\\alpha^\\beta r(\\theta)^2d\\theta"
+        },
+        {
+          "text": "先核描的是一瓣还是全部曲线，有无重复描线；不能凭名字随意乘对称倍数。"
+        }
+      ]
+    }
+  ],
+  "methodDefinition": {
+    "candidateIds": [
+      "M-AREA",
+      "M-ISUB",
+      "M-SEQ"
+    ],
+    "classification": "振荡面积、动点面积变化率、预留极坐标面积为不同完整任务，不计作彼此首次同法独立检验。",
+    "firstWrittenLine": "先画出真实边界或列曲线过轴点，按非负面积微元建立S，再处理求和或时间链式。"
+  },
+  "guidedExample": {
+    "parentId": "M2-2019-Q19",
+    "goal": "连贯求Sn并求它的极限，两项原问都完成。",
+    "firstWrittenLine": "S_n=\\sum_{k=0}^{n-1}\\int_{k\\pi}^{(k+1)\\pi}e^{-x}|\\sin x|dx.",
+    "blocks": [
+      {
+        "text": "① sinx的零点为kπ，每两个相邻零点之间是一瓣。在第k瓣令x=kπ+u，u从0到π。此时绝对值sin(kπ+u)等于sin u，指数留下e^{-kπ}。",
+        "latex": "S_n=\\sum_{k=0}^{n-1}e^{-k\\pi}\\int_0^\\pi e^{-u}\\sin udu"
+      },
+      {
+        "text": "② 对第一瓣积分，可用两次分部积分解回自身，也可先求导验证下面原函数。",
+        "latex": "\\frac d{du}\\left[-\\frac12e^{-u}(\\sin u+\\cos u)\\right]=e^{-u}\\sin u"
+      },
+      {
+        "text": "③ 代0与π。",
+        "latex": "\\int_0^\\pi e^{-u}\\sin udu=\\frac{1+e^{-\\pi}}2"
+      },
+      {
+        "text": "④ 设q=e^{-π}，0<q<1，n瓣为等比和。",
+        "latex": "S_n=\\frac{1+q}{2}\\frac{1-q^n}{1-q}"
+      },
+      {
+        "text": "⑤ q^n趋0，得到第二问。",
+        "latex": "\\lim_{n\\to\\infty}S_n=\\frac{1+q}{2(1-q)}=\\frac12+\\frac1{e^\\pi-1}"
+      }
+    ],
+    "knowledge": [
+      "几何面积绝对值",
+      "分瓣平移",
+      "分部积分",
+      "等比求和",
+      "极限"
+    ],
+    "difficulty": "将带符号积分当总面积会使正负瓣抵消，结果错误。",
+    "breakthrough": "先只算一瓣，其他瓣通过指数倍数相加。",
+    "check": "n=1回到首瓣面积；Sn随n增大而增大且有有限上界。",
+    "result": "Sn=(1+e^(−π))(1−e^(−nπ))/(2(1−e^(−π)))；极限(1+e^(−π))/(2(1−e^(−π)))"
+  },
+  "secondTaskTeaching": {
+    "parentId": "M2-2018-Q20",
+    "goal": "求指定时刻面积关于时间的变化率。",
+    "firstWrittenLine": "P=(u,4u^2/9),\\quad AP:y=1+\\left(\\frac{4u}{9}-\\frac1u\\right)x\\quad(u>0).",
+    "blocks": [
+      {
+        "text": "① AP经过A(0,1)与P，斜率为(4u²/9−1)/u。积分区间0到u，直线减抛物线是实际高度。",
+        "latex": "1+\\left(\\frac{4u}{9}-\\frac1u\\right)x-\\frac49x^2=(u-x)\\left(\\frac49x+\\frac1u\\right)\\ge0"
+      },
+      {
+        "text": "② 把u固定后对x积分，再化简成面积关于u的函数。",
+        "latex": "S(u)=\\int_0^u\\left[1+\\left(\\frac{4u}{9}-\\frac1u\\right)x-\\frac49x^2\\right]dx=\\frac u2+\\frac{2u^3}{27}"
+      },
+      {
+        "text": "③ 先对u求导，再乘动点横向速度。",
+        "latex": "\\frac{dS}{dt}=\\left(\\frac12+\\frac{2u^2}{9}\\right)\\frac{du}{dt}"
+      },
+      {
+        "text": "④ P到(3,4)时u=3、du/dt=4，故：",
+        "latex": "\\frac{dS}{dt}=\\left(\\frac12+2\\right)4=10"
+      }
+    ],
+    "knowledge": [
+      "直线方程",
+      "上减下面积",
+      "动点参数",
+      "链式变化率"
+    ],
+    "difficulty": "混淆动点横坐标u、积分变量x、时间t。",
+    "breakthrough": "先用u写完整几何模型，积分完才连接时间。",
+    "check": "u>0时面积及其对u导数均正；向x正向移动时面积增大，最终10为正。",
+    "result": "dS/dt=10"
+  },
+  "reservedAuthorLesson": {
+    "parentId": "M2-2022-Q15",
+    "goal": "求指定一瓣极坐标曲线围成的面积。",
+    "firstWrittenLine": "S=\\frac12\\int_0^{\\pi/3}\\sin^2(3\\theta)d\\theta.",
+    "blocks": [
+      {
+        "text": "① r在给定区间非负，两端为0，中间只描一次第一象限附近的一瓣。原题只给这一段，不把整朵三瓣都加上。"
+      },
+      {
+        "text": "② 半角公式中频率也要相应乘2。",
+        "latex": "S=\\frac14\\int_0^{\\pi/3}(1-\\cos6\\theta)d\\theta=\\frac14\\left[\\theta-\\frac{\\sin6\\theta}{6}\\right]_0^{\\pi/3}=\\frac\\pi{12}"
+      }
+    ],
+    "knowledge": [
+      "极坐标",
+      "扇形面积",
+      "描线范围",
+      "半角公式"
+    ],
+    "difficulty": "漏1/2或误乘3会改变面积。",
+    "breakthrough": "先确认一瓣范围，再写r²/2。",
+    "check": "仅作者预留，参考的完整三叶示意不能被当作原题要求求三瓣。",
+    "result": "π/12"
+  },
+  "genericRemediation": [
+    {
+      "symptom": "面积正负瓣抵消",
+      "returnAnchor": "AREA-B01",
+      "action": "在每个零点分段并取正高度。"
+    },
+    {
+      "symptom": "求和项数错",
+      "returnAnchor": "AREA-B02",
+      "action": "明确首项k0、末项k=n−1，共n项。"
+    },
+    {
+      "symptom": "把横向速度当面积变化率",
+      "returnAnchor": "AREA-B03",
+      "action": "先求dS/du再乘du/dt。"
+    }
+  ],
+  "studentFirstRelease": {
+    "include": [
+      "shortPrerequisites前三段",
+      "methodDefinition",
+      "guidedExample",
+      "secondTaskTeaching",
+      "genericRemediation"
+    ],
+    "exclude": [
+      "reservedAuthorLesson",
+      "AREA-B04若尚未安排极坐标前置",
+      "questionRecords中预留题"
+    ],
+    "independentQuestionIds": []
+  },
+  "visualDecision": "2019面积需正负瓣解释、2018需真实线与抛物线区域；可用主控原生坐标或后续有用区域图，不用虚构曲线替代数学。",
+  "schemaVersion": "fullbook-unit-draft-v1",
+  "actualModel": "gpt-6.1-sol",
+  "reasoningEffort": "high (inherited dispatch)",
+  "status": "完整数学与教学作者候选，待主控审定；未发布",
+  "questionRecords": [
+    {
+      "parentId": "M2-2019-Q19",
+      "rangeIds": [
+        "M2-2019-Q19-WHOLE"
+      ],
+      "kind": "solution",
+      "score": 10,
+      "fullStem": "（19）（本题满分10分）设n为正整数，记 \\(S_n\\) 为曲线 \\(y=e^{-x}\\sin x\\)（\\(0\\le x\\le n\\pi\\)）与x轴所围图形的面积，求 \\(S_n\\)，并求 \\(\\lim\\limits_{n\\to\\infty}S_n\\)。",
+      "options": null,
+      "sources": [
+        {
+          "sourceId": "src16",
+          "kind": "answer",
+          "relativePath": "资料/答案解析/数学二解析2019.pdf",
+          "physicalPage": 5,
+          "printedPage": null,
+          "sha256": "9b4d596acfa9e88c1ed468c0af0fbfa05b18d6053ee83da90e7ee01b2473516c",
+          "pageVerification": "本轮已实看此物理页对应完整题面/题解段；原历史定位保留为来源身份，不再表示当前未读。"
+        },
+        {
+          "sourceId": "src3",
+          "kind": "paper",
+          "relativePath": "资料/真题原卷/2019年考研数学（二）真题.pdf",
+          "physicalPage": 3,
+          "printedPage": 3,
+          "sha256": "283a55598e5cc520eff263ae30ed5c5eaf3896bb46435ac720a07871a6cd01a9",
+          "pageVerification": "主控原页已核"
+        }
+      ],
+      "authorOnlyReserved": false,
+      "independentStatus": "首次独推的历史状态见historicalIndependentStatus；当前已读完整参考段并比对，是否盲审仍按此前实际接触。",
+      "answer": "Sn=(1+e^(−π))(1−e^(−nπ))/(2(1−e^(−π)))；极限(1+e^(−π))/(2(1−e^(−π)))",
+      "independentFile": "geometry-physics-independent-before-comparison.json",
+      "referenceComparison": "完整原卷和对应参考段已实看，结果一致；所有原问保留。",
+      "historicalIndependentStatus": "对应参考p5尚未看，完整原卷无附答案，先落独推后比",
+      "completeParentTeaching": [
+        {
+          "parentId": "M2-2019-Q19",
+          "goal": "连贯求Sn并求它的极限，两项原问都完成。",
+          "firstWrittenLine": "S_n=\\sum_{k=0}^{n-1}\\int_{k\\pi}^{(k+1)\\pi}e^{-x}|\\sin x|dx.",
+          "blocks": [
+            {
+              "text": "① sinx的零点为kπ，每两个相邻零点之间是一瓣。在第k瓣令x=kπ+u，u从0到π。此时绝对值sin(kπ+u)等于sin u，指数留下e^{-kπ}。",
+              "latex": "S_n=\\sum_{k=0}^{n-1}e^{-k\\pi}\\int_0^\\pi e^{-u}\\sin udu"
+            },
+            {
+              "text": "② 对第一瓣积分，可用两次分部积分解回自身，也可先求导验证下面原函数。",
+              "latex": "\\frac d{du}\\left[-\\frac12e^{-u}(\\sin u+\\cos u)\\right]=e^{-u}\\sin u"
+            },
+            {
+              "text": "③ 代0与π。",
+              "latex": "\\int_0^\\pi e^{-u}\\sin udu=\\frac{1+e^{-\\pi}}2"
+            },
+            {
+              "text": "④ 设q=e^{-π}，0<q<1，n瓣为等比和。",
+              "latex": "S_n=\\frac{1+q}{2}\\frac{1-q^n}{1-q}"
+            },
+            {
+              "text": "⑤ q^n趋0，得到第二问。",
+              "latex": "\\lim_{n\\to\\infty}S_n=\\frac{1+q}{2(1-q)}=\\frac12+\\frac1{e^\\pi-1}"
+            }
+          ],
+          "knowledge": [
+            "几何面积绝对值",
+            "分瓣平移",
+            "分部积分",
+            "等比求和",
+            "极限"
+          ],
+          "difficulty": "将带符号积分当总面积会使正负瓣抵消，结果错误。",
+          "breakthrough": "先只算一瓣，其他瓣通过指数倍数相加。",
+          "check": "n=1回到首瓣面积；Sn随n增大而增大且有有限上界。",
+          "result": "Sn=(1+e^(−π))(1−e^(−nπ))/(2(1−e^(−π)))；极限(1+e^(−π))/(2(1−e^(−π)))",
+          "selectionReason": "先只算一瓣，其他瓣通过指数倍数相加。",
+          "conditionsAndUses": [
+            {
+              "condition": "n正整数且范围0至nπ",
+              "use": "正好分成n瓣，不能只积分带符号函数。"
+            }
+          ],
+          "errorsAndRemediation": [
+            {
+              "wrong": "直接积分sin不取正",
+              "returnAnchor": "AREA-B01",
+              "action": "在kπ处分瓣"
+            },
+            {
+              "wrong": "只给极限略Sn",
+              "returnAnchor": "AREA-B02",
+              "action": "先写有限等比和含q^n"
+            }
+          ]
+        }
+      ],
+      "actualOriginalQuestions": [
+        {
+          "id": "M2-2019-Q19-WHOLE",
+          "originalMarker": null,
+          "rangeKind": "unnumbered-whole",
+          "text": "（19）（本题满分10分）设n为正整数，记 \\(S_n\\) 为曲线 \\(y=e^{-x}\\sin x\\)（\\(0\\le x\\le n\\pi\\)）与x轴所围图形的面积，求 \\(S_n\\)，并求 \\(\\lim\\limits_{n\\to\\infty}S_n\\)。",
+          "sharedConditions": "（19）（本题满分10分）设n为正整数，记 \\(S_n\\) 为曲线 \\(y=e^{-x}\\sin x\\)（\\(0\\le x\\le n\\pi\\)）与x轴所围图形的面积，求 \\(S_n\\)，并求 \\(\\lim\\limits_{n\\to\\infty}S_n\\)。",
+          "mathematics": {
+            "result": "Sn=(1+e^(−π))(1−e^(−nπ))/(2(1−e^(−π)))；极限(1+e^(−π))/(2(1−e^(−π)))",
+            "connectedFullParentDerivationRef": "#/questionRecords/0/completeParentTeaching"
+          },
+          "teaching": {
+            "connectedFullParentLessonRef": "#/questionRecords/0/completeParentTeaching",
+            "retainAllOriginalPartsInOrder": true,
+            "notIndependentProblemCount": "原问不另计新父题，未编号多目标保持WHOLE。"
+          }
+        }
+      ],
+      "teaching": {
+        "parentId": "M2-2019-Q19",
+        "goal": "连贯求Sn并求它的极限，两项原问都完成。",
+        "firstWrittenLine": "S_n=\\sum_{k=0}^{n-1}\\int_{k\\pi}^{(k+1)\\pi}e^{-x}|\\sin x|dx.",
+        "blocks": [
+          {
+            "text": "① sinx的零点为kπ，每两个相邻零点之间是一瓣。在第k瓣令x=kπ+u，u从0到π。此时绝对值sin(kπ+u)等于sin u，指数留下e^{-kπ}。",
+            "latex": "S_n=\\sum_{k=0}^{n-1}e^{-k\\pi}\\int_0^\\pi e^{-u}\\sin udu"
+          },
+          {
+            "text": "② 对第一瓣积分，可用两次分部积分解回自身，也可先求导验证下面原函数。",
+            "latex": "\\frac d{du}\\left[-\\frac12e^{-u}(\\sin u+\\cos u)\\right]=e^{-u}\\sin u"
+          },
+          {
+            "text": "③ 代0与π。",
+            "latex": "\\int_0^\\pi e^{-u}\\sin udu=\\frac{1+e^{-\\pi}}2"
+          },
+          {
+            "text": "④ 设q=e^{-π}，0<q<1，n瓣为等比和。",
+            "latex": "S_n=\\frac{1+q}{2}\\frac{1-q^n}{1-q}"
+          },
+          {
+            "text": "⑤ q^n趋0，得到第二问。",
+            "latex": "\\lim_{n\\to\\infty}S_n=\\frac{1+q}{2(1-q)}=\\frac12+\\frac1{e^\\pi-1}"
+          }
+        ],
+        "knowledge": [
+          "几何面积绝对值",
+          "分瓣平移",
+          "分部积分",
+          "等比求和",
+          "极限"
+        ],
+        "difficulty": "将带符号积分当总面积会使正负瓣抵消，结果错误。",
+        "breakthrough": "先只算一瓣，其他瓣通过指数倍数相加。",
+        "check": "n=1回到首瓣面积；Sn随n增大而增大且有有限上界。",
+        "result": "Sn=(1+e^(−π))(1−e^(−nπ))/(2(1−e^(−π)))；极限(1+e^(−π))/(2(1−e^(−π)))",
+        "selectionReason": "先只算一瓣，其他瓣通过指数倍数相加。",
+        "conditionsAndUses": [
+          {
+            "condition": "n正整数且范围0至nπ",
+            "use": "正好分成n瓣，不能只积分带符号函数。"
+          }
+        ],
+        "errorsAndRemediation": [
+          {
+            "wrong": "直接积分sin不取正",
+            "returnAnchor": "AREA-B01",
+            "action": "在kπ处分瓣"
+          },
+          {
+            "wrong": "只给极限略Sn",
+            "returnAnchor": "AREA-B02",
+            "action": "先写有限等比和含q^n"
+          }
+        ]
+      }
+    },
+    {
+      "parentId": "M2-2018-Q20",
+      "rangeIds": [
+        "M2-2018-Q20-WHOLE"
+      ],
+      "kind": "solution",
+      "score": 11,
+      "fullStem": "已知曲线 \\(L:y=\\frac49x^2\\)（x≥0），点O(0,0)，点A(0,1)。设P是L上的动点，S是直线OA与直线AP及曲线L所围图形的面积。若P运动到点(3,4)时沿x轴正向的速度是4，求此时S关于时间t的变化率。",
+      "options": null,
+      "sources": [
+        {
+          "sourceId": "src15",
+          "kind": "answer",
+          "relativePath": "资料/答案解析/数学二解析2018.pdf",
+          "physicalPage": 6,
+          "printedPage": null,
+          "sha256": "8ae8abbeed79616d36038f5b70f7c69a6a5005c09377327f6b842d9267a4d501",
+          "pageVerification": "本轮已实看此物理页对应完整题面/题解段；原历史定位保留为来源身份，不再表示当前未读。"
+        },
+        {
+          "sourceId": "src2",
+          "kind": "paper",
+          "relativePath": "资料/真题原卷/2018年考研数学（二）真题.pdf",
+          "physicalPage": 3,
+          "printedPage": 3,
+          "sha256": "c4d973842c720bc8fcbaf49cc5971dab307bdeafa4a58b181537c59f7dcaa22e",
+          "pageVerification": "主控原页已核"
+        }
+      ],
+      "authorOnlyReserved": false,
+      "independentStatus": "此前已看2018解析p6，非盲审",
+      "answer": "dS/dt=10",
+      "independentFile": "geometry-physics-independent-before-comparison.json",
+      "referenceComparison": "完整原卷和对应参考段已实看，结果一致；所有原问保留。",
+      "completeParentTeaching": [
+        {
+          "parentId": "M2-2018-Q20",
+          "goal": "求指定时刻面积关于时间的变化率。",
+          "firstWrittenLine": "P=(u,4u^2/9),\\quad AP:y=1+\\left(\\frac{4u}{9}-\\frac1u\\right)x\\quad(u>0).",
+          "blocks": [
+            {
+              "text": "① AP经过A(0,1)与P，斜率为(4u²/9−1)/u。积分区间0到u，直线减抛物线是实际高度。",
+              "latex": "1+\\left(\\frac{4u}{9}-\\frac1u\\right)x-\\frac49x^2=(u-x)\\left(\\frac49x+\\frac1u\\right)\\ge0"
+            },
+            {
+              "text": "② 把u固定后对x积分，再化简成面积关于u的函数。",
+              "latex": "S(u)=\\int_0^u\\left[1+\\left(\\frac{4u}{9}-\\frac1u\\right)x-\\frac49x^2\\right]dx=\\frac u2+\\frac{2u^3}{27}"
+            },
+            {
+              "text": "③ 先对u求导，再乘动点横向速度。",
+              "latex": "\\frac{dS}{dt}=\\left(\\frac12+\\frac{2u^2}{9}\\right)\\frac{du}{dt}"
+            },
+            {
+              "text": "④ P到(3,4)时u=3、du/dt=4，故：",
+              "latex": "\\frac{dS}{dt}=\\left(\\frac12+2\\right)4=10"
+            }
+          ],
+          "knowledge": [
+            "直线方程",
+            "上减下面积",
+            "动点参数",
+            "链式变化率"
+          ],
+          "difficulty": "混淆动点横坐标u、积分变量x、时间t。",
+          "breakthrough": "先用u写完整几何模型，积分完才连接时间。",
+          "check": "u>0时面积及其对u导数均正；向x正向移动时面积增大，最终10为正。",
+          "result": "dS/dt=10",
+          "selectionReason": "先用u写完整几何模型，积分完才连接时间。",
+          "conditionsAndUses": [
+            {
+              "condition": "P在指定抛物线上",
+              "use": "用横坐标u表示P纵坐标和直线斜率。"
+            },
+            {
+              "condition": "给定横向速度4",
+              "use": "面积对u求导后再乘du/dt，不把它直接当面积变化率。"
+            }
+          ],
+          "errorsAndRemediation": [
+            {
+              "wrong": "用P横坐标作积分变量仍当常数",
+              "returnAnchor": "AREA-B03",
+              "action": "分开x与u"
+            },
+            {
+              "wrong": "把横向速度4当面积速度",
+              "returnAnchor": "AREA-B03",
+              "action": "算S′(u)后乘du/dt"
+            }
+          ]
+        }
+      ],
+      "actualOriginalQuestions": [
+        {
+          "id": "M2-2018-Q20-WHOLE",
+          "originalMarker": null,
+          "rangeKind": "unnumbered-whole",
+          "text": "已知曲线 \\(L:y=\\frac49x^2\\)（x≥0），点O(0,0)，点A(0,1)。设P是L上的动点，S是直线OA与直线AP及曲线L所围图形的面积。若P运动到点(3,4)时沿x轴正向的速度是4，求此时S关于时间t的变化率。",
+          "sharedConditions": "已知曲线 \\(L:y=\\frac49x^2\\)（x≥0），点O(0,0)，点A(0,1)。设P是L上的动点，S是直线OA与直线AP及曲线L所围图形的面积。若P运动到点(3,4)时沿x轴正向的速度是4，求此时S关于时间t的变化率。",
+          "mathematics": {
+            "result": "dS/dt=10",
+            "connectedFullParentDerivationRef": "#/questionRecords/1/completeParentTeaching"
+          },
+          "teaching": {
+            "connectedFullParentLessonRef": "#/questionRecords/1/completeParentTeaching",
+            "retainAllOriginalPartsInOrder": true,
+            "notIndependentProblemCount": "原问不另计新父题，未编号多目标保持WHOLE。"
+          }
+        }
+      ],
+      "teaching": {
+        "parentId": "M2-2018-Q20",
+        "goal": "求指定时刻面积关于时间的变化率。",
+        "firstWrittenLine": "P=(u,4u^2/9),\\quad AP:y=1+\\left(\\frac{4u}{9}-\\frac1u\\right)x\\quad(u>0).",
+        "blocks": [
+          {
+            "text": "① AP经过A(0,1)与P，斜率为(4u²/9−1)/u。积分区间0到u，直线减抛物线是实际高度。",
+            "latex": "1+\\left(\\frac{4u}{9}-\\frac1u\\right)x-\\frac49x^2=(u-x)\\left(\\frac49x+\\frac1u\\right)\\ge0"
+          },
+          {
+            "text": "② 把u固定后对x积分，再化简成面积关于u的函数。",
+            "latex": "S(u)=\\int_0^u\\left[1+\\left(\\frac{4u}{9}-\\frac1u\\right)x-\\frac49x^2\\right]dx=\\frac u2+\\frac{2u^3}{27}"
+          },
+          {
+            "text": "③ 先对u求导，再乘动点横向速度。",
+            "latex": "\\frac{dS}{dt}=\\left(\\frac12+\\frac{2u^2}{9}\\right)\\frac{du}{dt}"
+          },
+          {
+            "text": "④ P到(3,4)时u=3、du/dt=4，故：",
+            "latex": "\\frac{dS}{dt}=\\left(\\frac12+2\\right)4=10"
+          }
+        ],
+        "knowledge": [
+          "直线方程",
+          "上减下面积",
+          "动点参数",
+          "链式变化率"
+        ],
+        "difficulty": "混淆动点横坐标u、积分变量x、时间t。",
+        "breakthrough": "先用u写完整几何模型，积分完才连接时间。",
+        "check": "u>0时面积及其对u导数均正；向x正向移动时面积增大，最终10为正。",
+        "result": "dS/dt=10",
+        "selectionReason": "先用u写完整几何模型，积分完才连接时间。",
+        "conditionsAndUses": [
+          {
+            "condition": "P在指定抛物线上",
+            "use": "用横坐标u表示P纵坐标和直线斜率。"
+          },
+          {
+            "condition": "给定横向速度4",
+            "use": "面积对u求导后再乘du/dt，不把它直接当面积变化率。"
+          }
+        ],
+        "errorsAndRemediation": [
+          {
+            "wrong": "用P横坐标作积分变量仍当常数",
+            "returnAnchor": "AREA-B03",
+            "action": "分开x与u"
+          },
+          {
+            "wrong": "把横向速度4当面积速度",
+            "returnAnchor": "AREA-B03",
+            "action": "算S′(u)后乘du/dt"
+          }
+        ]
+      }
+    },
+    {
+      "parentId": "M2-2022-Q15",
+      "rangeIds": [
+        "M2-2022-Q15-WHOLE"
+      ],
+      "kind": "fill",
+      "score": 5,
+      "fullStem": "（15）已知曲线 $L$ 的极坐标方程为 $r=\\sin3\\theta$（$0\\le\\theta\\le\\frac\\pi3$），则 $L$ 围成的有界区域的面积为 ________。",
+      "options": null,
+      "sources": [
+        {
+          "sourceId": "src19",
+          "kind": "answer",
+          "relativePath": "资料/答案解析/数学二解析2022.pdf",
+          "physicalPage": 16,
+          "printedPage": null,
+          "sha256": "48b64e28c1cc881231c846850acf9fd32e376becc5875f5055b570be949a7463",
+          "pageVerification": "本轮已实看此物理页对应完整题面/题解段；原历史定位保留为来源身份，不再表示当前未读。"
+        },
+        {
+          "sourceId": "src6",
+          "kind": "paper",
+          "relativePath": "资料/真题原卷/2022年考研数学（二）真题.pdf",
+          "physicalPage": 2,
+          "printedPage": 2,
+          "sha256": "9a1648a23f18bf6670168262c113d7e007e5fa30b6dd6df5bcf5dd1ea39c259d",
+          "pageVerification": "主控原页已核"
+        }
+      ],
+      "authorOnlyReserved": true,
+      "independentStatus": "首次独推的历史状态见historicalIndependentStatus；当前已读完整参考段并比对，是否盲审仍按此前实际接触。",
+      "answer": "π/12",
+      "independentFile": "geometry-physics-independent-before-comparison.json",
+      "referenceComparison": "完整原卷和对应参考段已实看，结果一致；所有原问保留。",
+      "historicalIndependentStatus": "作者预留；对应参考p16未看，先独推后比",
+      "completeParentTeaching": [
+        {
+          "parentId": "M2-2022-Q15",
+          "goal": "求指定一瓣极坐标曲线围成的面积。",
+          "firstWrittenLine": "S=\\frac12\\int_0^{\\pi/3}\\sin^2(3\\theta)d\\theta.",
+          "blocks": [
+            {
+              "text": "① r在给定区间非负，两端为0，中间只描一次第一象限附近的一瓣。原题只给这一段，不把整朵三瓣都加上。"
+            },
+            {
+              "text": "② 半角公式中频率也要相应乘2。",
+              "latex": "S=\\frac14\\int_0^{\\pi/3}(1-\\cos6\\theta)d\\theta=\\frac14\\left[\\theta-\\frac{\\sin6\\theta}{6}\\right]_0^{\\pi/3}=\\frac\\pi{12}"
+            }
+          ],
+          "knowledge": [
+            "极坐标",
+            "扇形面积",
+            "描线范围",
+            "半角公式"
+          ],
+          "difficulty": "漏1/2或误乘3会改变面积。",
+          "breakthrough": "先确认一瓣范围，再写r²/2。",
+          "check": "仅作者预留，参考的完整三叶示意不能被当作原题要求求三瓣。",
+          "result": "π/12",
+          "selectionReason": "先确认一瓣范围，再写r²/2。",
+          "conditionsAndUses": [
+            {
+              "condition": "只给角度0至π/3",
+              "use": "只描一瓣，不能乘3当整朵。"
+            }
+          ]
+        }
+      ],
+      "actualOriginalQuestions": [
+        {
+          "id": "M2-2022-Q15-WHOLE",
+          "originalMarker": null,
+          "rangeKind": "unnumbered-whole",
+          "text": "（15）已知曲线 $L$ 的极坐标方程为 $r=\\sin3\\theta$（$0\\le\\theta\\le\\frac\\pi3$），则 $L$ 围成的有界区域的面积为 ________。",
+          "sharedConditions": "（15）已知曲线 $L$ 的极坐标方程为 $r=\\sin3\\theta$（$0\\le\\theta\\le\\frac\\pi3$），则 $L$ 围成的有界区域的面积为 ________。",
+          "mathematics": {
+            "result": "π/12",
+            "connectedFullParentDerivationRef": "#/questionRecords/2/completeParentTeaching"
+          },
+          "teaching": {
+            "connectedFullParentLessonRef": "#/questionRecords/2/completeParentTeaching",
+            "retainAllOriginalPartsInOrder": true,
+            "notIndependentProblemCount": "原问不另计新父题，未编号多目标保持WHOLE。"
+          }
+        }
+      ]
+    }
+  ],
+  "reviewLimits": [
+    "本代理多数题已接触旧解析，不冒称盲审",
+    "作者预留题面、方法、解析全部不导入学生初版",
+    "完整原题所有问连贯，不拆小问作独立新题",
+    "没有真实学生效果记录，未操作WPS桌面或正式源"
+  ]
+}

@@ -1,0 +1,432 @@
+{
+  "schemaVersion": "main-learning-body-v1",
+  "unitId": "U32",
+  "workedParentIds": [
+    "M2-2018-Q05",
+    "M2-2024-Q03"
+  ],
+  "sections": [
+    {
+      "id": "U32_START",
+      "title": "积分性质：先比较，不强求原函数",
+      "level": 2,
+      "blocks": [
+        {
+          "kind": "paragraph",
+          "text": "先会积分方向、复合函数和基础求导。本节分别练“比较大小”和“判断奇偶”；遇到没有简单原函数的式子，先看题目是否真的要求把积分算出来。"
+        }
+      ]
+    },
+    {
+      "id": "CMP_PI",
+      "title": "给三个积分找同一把标尺",
+      "level": 2,
+      "blocks": [
+        {
+          "kind": "question",
+          "parentId": "M2-2018-Q05",
+          "rangeIds": [
+            "M2-2018-Q05-WHOLE"
+          ],
+          "stem": "设 \\(M=\\displaystyle\\int_{-\\frac\\pi2}^{\\frac\\pi2}\\frac{(1+x)^2}{1+x^2}\\,dx\\)，\\(N=\\displaystyle\\int_{-\\frac\\pi2}^{\\frac\\pi2}\\frac{1+x}{e^x}\\,dx\\)，\\(K=\\displaystyle\\int_{-\\frac\\pi2}^{\\frac\\pi2}(1+\\sqrt{\\cos x})\\,dx\\)，则（ ）。",
+          "options": [
+            {
+              "label": "A",
+              "latex": "M>N>K"
+            },
+            {
+              "label": "B",
+              "latex": "M>K>N"
+            },
+            {
+              "label": "C",
+              "latex": "K>M>N"
+            },
+            {
+              "label": "D",
+              "latex": "K>N>M"
+            }
+          ],
+          "score": 4,
+          "sources": [
+            {
+              "sourceId": "src15",
+              "kind": "answer",
+              "relativePath": "资料/答案解析/数学二解析2018.pdf",
+              "physicalPage": 2,
+              "printedPage": null,
+              "sha256": "8ae8abbeed79616d36038f5b70f7c69a6a5005c09377327f6b842d9267a4d501",
+              "pageVerification": "本轮已实看此物理页对应完整题面/题解段；原历史定位保留为来源身份，不再表示当前未读。"
+            },
+            {
+              "sourceId": "src2",
+              "kind": "paper",
+              "relativePath": "资料/真题原卷/2018年考研数学（二）真题.pdf",
+              "physicalPage": 1,
+              "printedPage": 1,
+              "sha256": "c4d973842c720bc8fcbaf49cc5971dab307bdeafa4a58b181537c59f7dcaa22e",
+              "pageVerification": "主控原页已核"
+            }
+          ],
+          "originalParts": []
+        },
+        {
+          "kind": "note",
+          "text": "考点：定积分比较、严格不等式与对称端点。难点：其中一个积分不易直接求值；突破：以区间长度 $\\pi$ 作公共标尺。",
+          "styleRole": "旁注"
+        },
+        {
+          "kind": "paragraph",
+          "text": "记 $a=\\pi/2$。先把 $M$ 的分子展开，整体拆成常数和可直接验导的部分："
+        },
+        {
+          "kind": "equation",
+          "latex": "M=\\int_{-a}^a\\left(1+\\frac{2x}{1+x^2}\\right)dx=\\pi+[\\ln(1+x^2)]_{-a}^a=\\pi.",
+          "editable": true
+        },
+        {
+          "kind": "paragraph",
+          "text": "区间内 $\\cos x\\ge0$，内部严格正。因此 $\\sqrt{\\cos x}$ 在0附近连续且严格正，其积分严格大于0，得到 $K>\\pi$。这里只比较，不需要寻找根式余弦的原函数。"
+        },
+        {
+          "kind": "paragraph",
+          "text": "比较 $N$ 前补一条指数界。由微积分基本定理，$e^x-1-x=\\int_0^x(e^t-1)dt$。若 $x>0$，内核在内部为正；若 $x<0$，同式改成 $\\int_x^0(1-e^t)dt$，内核也在内部为正。因此除0外都有 $e^x>1+x$。"
+        },
+        {
+          "kind": "equation",
+          "latex": "e^x\\ge1+x,\\qquad\\frac{1+x}{e^x}\\le1.",
+          "editable": true
+        },
+        {
+          "kind": "paragraph",
+          "text": "分母 $e^x$ 始终正，所以即使 $1+x<0$ 也不改变不等号方向。除0外严格小于1，连续差值在一个小区间上严格正，故积分严格：$N<\\pi$。"
+        },
+        {
+          "kind": "equation",
+          "latex": "\\boxed{K>M>N,\\quad\\text{选C。}}",
+          "editable": true
+        },
+        {
+          "kind": "table",
+          "headers": [
+            "选项",
+            "核对"
+          ],
+          "rows": [
+            [
+              "A",
+              "把 $M$ 放在 $K$ 前，且 $N$ 与 $K$ 次序不对"
+            ],
+            [
+              "B",
+              "把 $M$ 放在 $K$ 前"
+            ],
+            [
+              "C",
+              "与 $K>M>N$ 一致"
+            ],
+            [
+              "D",
+              "把 $N$ 放在 $M$ 前"
+            ]
+          ]
+        },
+        {
+          "kind": "note",
+          "text": "若只得到“$\\le$”却不敢判严格，返回连续差值在小区间上严格正的论证；若求不出 $K$，返回目标“比较大小”，先与 $\\pi$ 比较。",
+          "styleRole": "旁注"
+        },
+        {
+          "kind": "note",
+          "text": "考场保留$M=\\pi$、$K>\\pi$、$e^x\\ge1+x$推出$N<\\pi$的完整比较链与选项；指数界和严格性论证可简写其关键理由，不能只给无依据大小次序。",
+          "styleRole": "旁注"
+        }
+      ]
+    },
+    {
+      "id": "PARITY_INTEGRALS",
+      "title": "负上限：每次反射都写出方向负号",
+      "level": 2,
+      "blocks": [
+        {
+          "kind": "question",
+          "parentId": "M2-2024-Q03",
+          "rangeIds": [
+            "M2-2024-Q03-WHOLE"
+          ],
+          "stem": "设函数 $f(x)=\\displaystyle\\int_0^{\\sin x}\\sin t^3\\,dt$，$g(x)=\\displaystyle\\int_0^xf(t)\\,dt$，则（ ）。",
+          "options": [
+            {
+              "label": "A",
+              "text": "$f(x)$ 是奇函数，$g(x)$ 是奇函数"
+            },
+            {
+              "label": "B",
+              "text": "$f(x)$ 是奇函数，$g(x)$ 是偶函数"
+            },
+            {
+              "label": "C",
+              "text": "$f(x)$ 是偶函数，$g(x)$ 是偶函数"
+            },
+            {
+              "label": "D",
+              "text": "$f(x)$ 是偶函数，$g(x)$ 是奇函数"
+            }
+          ],
+          "score": 5,
+          "sources": [
+            {
+              "sourceId": "src8",
+              "kind": "paper",
+              "relativePath": "资料/真题原卷/2024年考研数学（二）真题.pdf",
+              "physicalPage": 2,
+              "printedPage": 1,
+              "sha256": "b359bba35eab0ba30433a0da2b3dbb85aa2b05ccaed9ade4a3b08b1933df2279",
+              "pageVerification": "主控已核"
+            },
+            {
+              "sourceId": "src21",
+              "kind": "answer",
+              "relativePath": "资料/答案解析/数学二解析2024.pdf",
+              "physicalPage": 1,
+              "printedPage": null,
+              "sha256": "97d7afcdb0a05562d5cba7612fa21e84b6c48fa1dab942c9dc06d5a81f7bd067",
+              "pageVerification": "本轮完整对应题解段实看"
+            }
+          ],
+          "originalParts": []
+        },
+        {
+          "kind": "note",
+          "text": "考点：奇偶定义、积分方向和复合。难点：内核奇不表示积分函数也奇；先给内层积分命名，再逐层算负输入。",
+          "styleRole": "旁注"
+        },
+        {
+          "kind": "equation",
+          "latex": "h(t)=\\sin(t^3),\\qquad H(u)=\\int_0^u h(t)dt,\\qquad f(x)=H(\\sin x).",
+          "editable": true
+        },
+        {
+          "kind": "paragraph",
+          "text": "奇函数满足 $h(-t)=-h(t)$，偶函数满足 $h(-t)=h(t)$，都要求定义域关于0对称。本题的 $h$ 在全实轴连续，且："
+        },
+        {
+          "kind": "equation",
+          "latex": "h(-t)=\\sin((-t)^3)=-\\sin(t^3)=-h(t).",
+          "editable": true
+        },
+        {
+          "kind": "paragraph",
+          "text": "在 $H(-u)$ 中令 $t=-s$，微分为 $dt=-ds$。旧端点0、$-u$ 分别变成0、$u$："
+        },
+        {
+          "kind": "equation",
+          "latex": "H(-u)=-\\int_0^u h(-s)ds=\\int_0^u h(s)ds=H(u).",
+          "editable": true
+        },
+        {
+          "kind": "equation",
+          "latex": "f(-x)=H(-\\sin x)=H(\\sin x)=f(x).",
+          "editable": true
+        },
+        {
+          "kind": "paragraph",
+          "text": "$f$ 是偶函数，再对 $g$ 作同样反射，但此时内部函数不变号："
+        },
+        {
+          "kind": "equation",
+          "latex": "g(-x)=-\\int_0^x f(-s)ds=-\\int_0^x f(s)ds=-g(x).",
+          "editable": true
+        },
+        {
+          "kind": "equation",
+          "latex": "\\boxed{f\\text{偶、}g\\text{奇，选D。}}",
+          "editable": true
+        },
+        {
+          "kind": "table",
+          "headers": [
+            "选项",
+            "核对"
+          ],
+          "rows": [
+            [
+              "A",
+              "把 $f$ 判成奇函数有误；$g$ 为奇函数这一项正确"
+            ],
+            [
+              "B",
+              "把 $f$ 判奇、$g$ 判偶，均与结论不符"
+            ],
+            [
+              "C",
+              "$f$ 偶正确，但 $g$ 应奇"
+            ],
+            [
+              "D",
+              "$f$ 偶、$g$ 奇均正确"
+            ]
+          ]
+        },
+        {
+          "kind": "note",
+          "text": "原题是 $\\sin(t^3)$，不是 $\\sin^3t$。小正 $x$ 时，$0<t<\\sin x$ 上 $\\sin(t^3)>0$，故 $f(x)>0$；再积分得到 $g(x)>0$，二者均非恒零，不能以零函数兼有奇偶混淆选项。若负号乱，回每次 $dt=-ds$ 和新端点重写。",
+          "styleRole": "旁注"
+        },
+        {
+          "kind": "note",
+          "text": "考场保留$h$的奇性、$H(-u)$反射时的微分负号、$f$偶再推出$g$奇及选项；重复定义说明可压缩，不省积分方向。",
+          "styleRole": "旁注"
+        }
+      ]
+    }
+  ],
+  "authorMetadata": {
+    "stage": "隔离审稿",
+    "sourceSnapshots": {
+      "M2-2018-Q05": {
+        "parentId": "M2-2018-Q05",
+        "fullOriginal": "设 \\(M=\\displaystyle\\int_{-\\frac\\pi2}^{\\frac\\pi2}\\frac{(1+x)^2}{1+x^2}\\,dx\\)，\\(N=\\displaystyle\\int_{-\\frac\\pi2}^{\\frac\\pi2}\\frac{1+x}{e^x}\\,dx\\)，\\(K=\\displaystyle\\int_{-\\frac\\pi2}^{\\frac\\pi2}(1+\\sqrt{\\cos x})\\,dx\\)，则（ ）。 \\(M>N>K\\) \\(M>K>N\\) \\(K>M>N\\) \\(K>N>M\\)",
+        "options": [
+          {
+            "label": "A",
+            "latex": "M>N>K"
+          },
+          {
+            "label": "B",
+            "latex": "M>K>N"
+          },
+          {
+            "label": "C",
+            "latex": "K>M>N"
+          },
+          {
+            "label": "D",
+            "latex": "K>N>M"
+          }
+        ],
+        "score": 4,
+        "rangeIds": [
+          "M2-2018-Q05-WHOLE"
+        ],
+        "originalParts": [
+          {
+            "id": "M2-2018-Q05-WHOLE",
+            "originalMarker": null,
+            "rangeKind": "unnumbered-whole",
+            "text": "设 \\(M=\\displaystyle\\int_{-\\frac\\pi2}^{\\frac\\pi2}\\frac{(1+x)^2}{1+x^2}\\,dx\\)，\\(N=\\displaystyle\\int_{-\\frac\\pi2}^{\\frac\\pi2}\\frac{1+x}{e^x}\\,dx\\)，\\(K=\\displaystyle\\int_{-\\frac\\pi2}^{\\frac\\pi2}(1+\\sqrt{\\cos x})\\,dx\\)，则（ ）。 \\(M>N>K\\) \\(M>K>N\\) \\(K>M>N\\) \\(K>N>M\\)",
+            "sharedConditions": "设 \\(M=\\displaystyle\\int_{-\\frac\\pi2}^{\\frac\\pi2}\\frac{(1+x)^2}{1+x^2}\\,dx\\)，\\(N=\\displaystyle\\int_{-\\frac\\pi2}^{\\frac\\pi2}\\frac{1+x}{e^x}\\,dx\\)，\\(K=\\displaystyle\\int_{-\\frac\\pi2}^{\\frac\\pi2}(1+\\sqrt{\\cos x})\\,dx\\)，则（ ）。 \\(M>N>K\\) \\(M>K>N\\) \\(K>M>N\\) \\(K>N>M\\)",
+            "mathematics": {
+              "result": "C，K>M>N",
+              "connectedFullParentDerivationRef": "#/questionRecords/2/completeParentTeaching"
+            },
+            "teaching": {
+              "connectedFullParentLessonRef": "#/questionRecords/2/completeParentTeaching",
+              "retainAllOriginalPartsInOrder": true,
+              "notIndependentProblemCount": "原问不另计新父题，未编号多目标保持WHOLE。"
+            }
+          }
+        ],
+        "sources": [
+          {
+            "sourceId": "src15",
+            "kind": "answer",
+            "relativePath": "资料/答案解析/数学二解析2018.pdf",
+            "physicalPage": 2,
+            "printedPage": null,
+            "sha256": "8ae8abbeed79616d36038f5b70f7c69a6a5005c09377327f6b842d9267a4d501",
+            "pageVerification": "本轮已实看此物理页对应完整题面/题解段；原历史定位保留为来源身份，不再表示当前未读。"
+          },
+          {
+            "sourceId": "src2",
+            "kind": "paper",
+            "relativePath": "资料/真题原卷/2018年考研数学（二）真题.pdf",
+            "physicalPage": 1,
+            "printedPage": 1,
+            "sha256": "c4d973842c720bc8fcbaf49cc5971dab307bdeafa4a58b181537c59f7dcaa22e",
+            "pageVerification": "主控原页已核"
+          }
+        ],
+        "sourceReference": {
+          "path": "work/agents/figures-typeset/fullbook-integrals/U-INT-COMPARISON-complete-draft.json",
+          "sha256": "7e4725833fef57dfd76c73bb4d007b94eb8e0f53f95c09f48ab7edd038476b29",
+          "field": "questionRecords/2"
+        },
+        "authorOnlyReserved": false
+      },
+      "M2-2024-Q03": {
+        "parentId": "M2-2024-Q03",
+        "fullOriginal": "设函数 $f(x)=\\displaystyle\\int_0^{\\sin x}\\sin t^3\\,dt$，$g(x)=\\displaystyle\\int_0^xf(t)\\,dt$，则（ ）。 $f(x)$ 是奇函数，$g(x)$ 是奇函数。 $f(x)$ 是奇函数，$g(x)$ 是偶函数。 $f(x)$ 是偶函数，$g(x)$ 是偶函数。 $f(x)$ 是偶函数，$g(x)$ 是奇函数。",
+        "options": [
+          {
+            "label": "A",
+            "text": "f奇g奇"
+          },
+          {
+            "label": "B",
+            "text": "f奇g偶"
+          },
+          {
+            "label": "C",
+            "text": "f偶g偶"
+          },
+          {
+            "label": "D",
+            "text": "f偶g奇"
+          }
+        ],
+        "score": 5,
+        "rangeIds": [
+          "M2-2024-Q03-WHOLE"
+        ],
+        "originalParts": [
+          {
+            "id": "M2-2024-Q03-WHOLE",
+            "originalMarker": null,
+            "rangeKind": "unnumbered-whole",
+            "text": "设函数 $f(x)=\\displaystyle\\int_0^{\\sin x}\\sin t^3\\,dt$，$g(x)=\\displaystyle\\int_0^xf(t)\\,dt$，则（ ）。 $f(x)$ 是奇函数，$g(x)$ 是奇函数。 $f(x)$ 是奇函数，$g(x)$ 是偶函数。 $f(x)$ 是偶函数，$g(x)$ 是偶函数。 $f(x)$ 是偶函数，$g(x)$ 是奇函数。",
+            "sharedConditions": "题干原文 设函数 $f(x)=\\displaystyle\\int_0^{\\sin x}\\sin t^3\\,dt$，$g(x)=\\displaystyle\\int_0^xf(t)\\,dt$，则（ ）。 $f(x)$ 是奇函数，$g(x)$ 是奇函数。 $f(x)$ 是奇函数，$g(x)$ 是偶函数。 $f(x)$ 是偶函数，$g(x)$ 是偶函数。 $f(x)$ 是偶函数，$g(x)$ 是奇函数。",
+            "mathematics": {
+              "result": "D，f偶g奇",
+              "connectedFullParentDerivationRef": "#/questionRecords/1/completeParentTeaching"
+            },
+            "teaching": {
+              "connectedFullParentLessonRef": "#/questionRecords/1/completeParentTeaching",
+              "retainAllOriginalPartsInOrder": true,
+              "notIndependentProblemCount": "原问不另计新父题，未编号多目标保持WHOLE。"
+            }
+          }
+        ],
+        "sources": [
+          {
+            "sourceId": "src8",
+            "kind": "paper",
+            "relativePath": "资料/真题原卷/2024年考研数学（二）真题.pdf",
+            "physicalPage": 2,
+            "printedPage": 1,
+            "sha256": "b359bba35eab0ba30433a0da2b3dbb85aa2b05ccaed9ade4a3b08b1933df2279",
+            "pageVerification": "主控已核"
+          },
+          {
+            "sourceId": "src21",
+            "kind": "answer",
+            "relativePath": "资料/答案解析/数学二解析2024.pdf",
+            "physicalPage": 1,
+            "printedPage": null,
+            "sha256": "97d7afcdb0a05562d5cba7612fa21e84b6c48fa1dab942c9dc06d5a81f7bd067",
+            "pageVerification": "本轮完整对应题解段实看"
+          }
+        ],
+        "sourceReference": {
+          "path": "work/agents/figures-typeset/fullbook-integrals/U-INT-PROPERTIES-complete-draft.json",
+          "sha256": "1176aa11deb96bb9245f5a0e809ec4ab0f84b7d13cc2275ed70a32821748e574",
+          "field": "questionRecords/1"
+        },
+        "authorOnlyReserved": false
+      }
+    },
+    "choiceDraft": "data/正文优选工单-反常与积分性质-选法草稿.json",
+    "exportPolicy": "只导出sections",
+    "navigation": "最后统一处理"
+  }
+}

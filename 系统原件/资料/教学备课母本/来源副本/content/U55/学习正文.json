@@ -1,0 +1,271 @@
+{
+  "schemaVersion": "main-learning-body-v1",
+  "unitId": "U55",
+  "workedParentIds": [
+    "M2-2016-Q14"
+  ],
+  "sections": [
+    {
+      "id": "U55_START",
+      "title": "矩阵等价：按秩比较，参数零支单独看",
+      "level": 2,
+      "blocks": [
+        {
+          "kind": "paragraph",
+          "text": "先会U52的初等变换和秩。本节判断两个同尺寸矩阵能否经行、列变换互相得到。"
+        }
+      ]
+    },
+    {
+      "id": "EQUIVALENCE_RULE",
+      "title": "为什么同尺寸矩阵同秩就等价",
+      "level": 2,
+      "blocks": [
+        {
+          "kind": "paragraph",
+          "text": "交换两行、某行乘非零数、某行加另一行的倍数，叫初等行变换；列变换有对应的三种动作。它们可逆，均不改变秩。允许两类变换后能从一个矩阵得到另一个，就称两矩阵等价。"
+        },
+        {
+          "kind": "paragraph",
+          "text": "秩为r的矩阵先行消元，换列把主元列放到前面；再用行变换把主元化1并消去上方元素，最后用主元列消去剩余列。它能化为左上r阶单位块、其余为零的标准形。两个同尺寸矩阵若秩相同，都能化到这同一个标准形，再倒着走即可互相得到。"
+        },
+        {
+          "kind": "equation",
+          "latex": "\\boxed{A\\text{与}B\\text{等价}\\iff r(A)=r(B)}\\qquad(\\text{两矩阵尺寸相同}).",
+          "editable": true
+        }
+      ]
+    },
+    {
+      "id": "EQUIVALENCE_PARAMETER",
+      "title": "先化右边，再对左边列完整分支",
+      "level": 2,
+      "blocks": [
+        {
+          "kind": "question",
+          "parentId": "M2-2016-Q14",
+          "rangeIds": [
+            "M2-2016-Q14-WHOLE"
+          ],
+          "stem": "设矩阵 $\\begin{pmatrix}a&-1&-1\\\\-1&a&-1\\\\-1&-1&a\\end{pmatrix}$ 与矩阵 $\\begin{pmatrix}1&1&0\\\\0&-1&1\\\\1&0&1\\end{pmatrix}$ 等价，则 $a=$________。",
+          "options": [],
+          "score": 4,
+          "sources": [
+            {
+              "sourceId": "src13",
+              "kind": "answer",
+              "relativePath": "资料/答案解析/数学二解析2016.pdf",
+              "physicalPage": 4,
+              "printedPage": null,
+              "sha256": "8b3ef1bb98131eae2841b6aebb7282a069a8f8113deb954f9eb2f1d39ee7b98e",
+              "pageVerification": "历史定位，待本轮逐页核对"
+            },
+            {
+              "sourceId": "src0",
+              "kind": "paper",
+              "relativePath": "资料/真题原卷/2016年考研数学（二）真题.pdf",
+              "physicalPage": 2,
+              "printedPage": 2,
+              "sha256": "37c1683df5f7df67fa4396468a363dbb79cd1a1bd6c400b3c676acb3685b522c",
+              "pageVerification": "主控原页已核"
+            }
+          ],
+          "originalParts": []
+        },
+        {
+          "kind": "note",
+          "text": "考点：等价、保秩变换和参数分类。突破：先查目标秩，再用同一组不除参数的动作整理左矩阵。",
+          "styleRole": "旁注"
+        },
+        {
+          "kind": "paragraph",
+          "text": "将右边矩阵记为B，第三行减第一行和第二行得到零行，前两行各有不同主元，所以秩为2："
+        },
+        {
+          "kind": "equation",
+          "latex": "B\\sim\\begin{pmatrix}1&1&0\\\\0&-1&1\\\\0&0&0\\end{pmatrix},\\qquad r(B)=2.",
+          "editable": true
+        },
+        {
+          "kind": "paragraph",
+          "text": "左边记为A。先 $C_1\\leftarrow C_1+C_2+C_3$，再 $R_2\\leftarrow R_2-R_1$、$R_3\\leftarrow R_3-R_1$："
+        },
+        {
+          "kind": "equation",
+          "latex": "A\\sim\\begin{pmatrix}a-2&-1&-1\\\\0&a+1&0\\\\0&0&a+1\\end{pmatrix}.",
+          "editable": true
+        },
+        {
+          "kind": "table",
+          "headers": [
+            "参数",
+            "逐行判秩"
+          ],
+          "rows": [
+            [
+              "$a=-1$",
+              "仅第一行非零，秩1。"
+            ],
+            [
+              "$a=2$",
+              "第二、三行独立，第一行是它们的线性组合，秩2。"
+            ],
+            [
+              "$a\\ne-1,2$",
+              "三个对角位置均非零，按三主元消元，秩3。"
+            ]
+          ]
+        },
+        {
+          "kind": "equation",
+          "latex": "\\boxed{a=2.}",
+          "editable": true
+        },
+        {
+          "kind": "note",
+          "text": "上述变换没有除a−2或a+1，故特殊值没有被丢掉。不能对一般含零对角元的三角矩阵直接数非零对角元当秩；本题两个零支已逐行检查。若只列行列式为0，会把秩1的a=−1也收进来，须返回与目标秩2的比较。",
+          "styleRole": "旁注"
+        },
+        {
+          "kind": "note",
+          "text": "考场保留 $r(B)=2$、$A$ 不除参数的变换结果，以及 $a=-1$、$a=2$、其余参数三支的秩，最后留下 $a=2$。等价标准形的一般原理说明可压缩，两个特殊参数不能只用行列式为零一起收下。",
+          "styleRole": "旁注"
+        }
+      ]
+    }
+  ],
+  "authorMetadata": {
+    "sourceSnapshots": {
+      "M2-2016-Q14": {
+        "id": "M2-2016-Q14",
+        "legacyKey": "2016:14",
+        "year": 2016,
+        "exam": "全国硕士研究生招生考试",
+        "subject": "数学（二）",
+        "paperIdentity": "用户提供本地题卷，不冒称官方全文逐字认证",
+        "questionNumber": 14,
+        "kind": "fill",
+        "score": 4,
+        "scoreEvidence": {
+          "kind": "pdf-section-heading",
+          "sourceId": "src0",
+          "page": 2,
+          "range": [
+            9,
+            14
+          ],
+          "each": 4,
+          "sectionScore": 24,
+          "exactText": "填空题，9—14题，每题4分，共24分"
+        },
+        "fullStem": "题干原文 设矩阵 $\\begin{pmatrix}a&-1&-1\\\\-1&a&-1\\\\-1&-1&a\\end{pmatrix}$ 与矩阵 $\\begin{pmatrix}1&1&0\\\\0&-1&1\\\\1&0&1\\end{pmatrix}$ 等价，则 $a=$________。",
+        "fullStemStatus": "原转录逐字保留；待本轮完整原页核验后形成核准题面",
+        "originalTranscriptions": [
+          {
+            "id": "t16-14",
+            "stem": "题干原文 设矩阵 $\\begin{pmatrix}a&-1&-1\\\\-1&a&-1\\\\-1&-1&a\\end{pmatrix}$ 与矩阵 $\\begin{pmatrix}1&1&0\\\\0&-1&1\\\\1&0&1\\end{pmatrix}$ 等价，则 $a=$________。",
+            "knowledge": "6 · 考查知识点 矩阵等价与秩；线性无关；行列式的初等变换；通过非零子式和行之间的关系判断秩。",
+            "sourceLinks": [
+              {
+                "id": "src0",
+                "page": 2
+              },
+              {
+                "id": "src13",
+                "page": 4
+              }
+            ]
+          }
+        ],
+        "sourceRecordAliases": [
+          "t16-14"
+        ],
+        "sources": [
+          {
+            "sourceId": "src13",
+            "kind": "answer",
+            "relativePath": "资料/答案解析/数学二解析2016.pdf",
+            "physicalPage": 4,
+            "printedPage": null,
+            "sha256": "8b3ef1bb98131eae2841b6aebb7282a069a8f8113deb954f9eb2f1d39ee7b98e",
+            "pageVerification": "历史定位，待本轮逐页核对"
+          },
+          {
+            "sourceId": "src0",
+            "kind": "paper",
+            "relativePath": "资料/真题原卷/2016年考研数学（二）真题.pdf",
+            "physicalPage": 2,
+            "printedPage": 2,
+            "sha256": "37c1683df5f7df67fa4396468a363dbb79cd1a1bd6c400b3c676acb3685b522c",
+            "pageVerification": "主控原页已核"
+          }
+        ],
+        "ranges": [
+          "M2-2016-Q14-WHOLE"
+        ],
+        "graphics": {
+          "status": "主控已核无独立原题图",
+          "items": []
+        },
+        "historicalAnalysis": {
+          "key": "2016:14",
+          "completeTarget": "由给定含参三阶矩阵与指定三阶矩阵等价，求a。",
+          "syllabusDomains": [
+            "L2"
+          ],
+          "requiredAbilities": [
+            "将矩阵等价转成秩相等",
+            "确定含参矩阵达到目标秩的参数"
+          ],
+          "dependencyChain": [],
+          "conditionTraps": [
+            "等价关系是矩阵等价",
+            "两个矩阵均为3阶"
+          ],
+          "reviewNotes": "",
+          "stemReadInFull": true,
+          "originalPdfReopened": false,
+          "agentDomainProposal": [
+            "L2"
+          ],
+          "rootFullTranscriptionRead": true,
+          "rootTaskAndScopeReviewed": true,
+          "analysisStatus": "完整原题任务分析；非教学或原题全解验收"
+        },
+        "materialDifferences": [],
+        "wholeClassification": {
+          "decision": null,
+          "singleMethodAlternative": "待固定粒度并独立求解后审查"
+        },
+        "reviewStatus": {
+          "source": "主控原卷核读完成；材料差异仍按范围保留",
+          "mathematics": "待完整重算",
+          "classification": "候选待裁定",
+          "teaching": "待审",
+          "release": "未发布"
+        },
+        "verifiedStem": "设矩阵 $\\begin{pmatrix}a&-1&-1\\\\-1&a&-1\\\\-1&-1&a\\end{pmatrix}$ 与矩阵 $\\begin{pmatrix}1&1&0\\\\0&-1&1\\\\1&0&1\\end{pmatrix}$ 等价，则 $a=$________。",
+        "verifiedStemStatus": "主控已实看原卷全部题面核对；历史转录完整保留，作者旁注已与原题分开",
+        "paperReview": {
+          "actor": "/root",
+          "date": "2026-11-01",
+          "physicalPages": [
+            2
+          ],
+          "printedPages": [
+            2
+          ],
+          "images": [
+            "work/agents/2023/source-audit-2016-2018/2016-paper-2.png"
+          ],
+          "sourceHash": "37c1683df5f7df67fa4396468a363dbb79cd1a1bd6c400b3c676acb3685b522c",
+          "scope": "完整原题、选项、原问和图示；非数学分类教学验收",
+          "notes": []
+        }
+      }
+    },
+    "exportPolicy": "只导出sections",
+    "navigation": "后置",
+    "stage": "隔离待审"
+  }
+}

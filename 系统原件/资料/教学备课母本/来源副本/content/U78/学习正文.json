@@ -1,0 +1,252 @@
+{
+  "schemaVersion": "main-learning-body-v1",
+  "unitId": "U78",
+  "workedParentIds": [
+    "M2-2018-Q10"
+  ],
+  "sections": [
+    {
+      "id": "U78_START",
+      "title": "拐点处的切线：先定位拐点，再写直线",
+      "level": 2,
+      "blocks": [
+        {
+          "kind": "paragraph",
+          "text": "先会U02的二阶导数变号判拐点，以及U75的点斜式。这里先输出真实拐点位置，再把这个位置送入求切线的步骤；不能只解一个二阶导数为零的方程就结束。"
+        }
+      ]
+    },
+    {
+      "id": "INFLECTION_TANGENT_WORKED",
+      "title": "2018年第10题：定义域先排掉负根",
+      "level": 2,
+      "blocks": [
+        {
+          "kind": "question",
+          "id": "Q_M2_2018_Q10",
+          "parentId": "M2-2018-Q10",
+          "rangeIds": [
+            "M2-2018-Q10-WHOLE"
+          ],
+          "stem": "曲线 $y=x^2+2\\ln x$ 在其拐点处的切线方程是 ______。",
+          "options": [],
+          "score": 4,
+          "sources": [
+            {
+              "sourceId": "src15",
+              "kind": "answer",
+              "relativePath": "资料/答案解析/数学二解析2018.pdf",
+              "physicalPage": 3,
+              "printedPage": null,
+              "sha256": "8ae8abbeed79616d36038f5b70f7c69a6a5005c09377327f6b842d9267a4d501",
+              "pageVerification": "历史定位，待本轮逐页核对"
+            },
+            {
+              "sourceId": "src2",
+              "kind": "paper",
+              "relativePath": "资料/真题原卷/2018年考研数学（二）真题.pdf",
+              "physicalPage": 2,
+              "printedPage": 2,
+              "sha256": "c4d973842c720bc8fcbaf49cc5971dab307bdeafa4a58b181537c59f7dcaa22e",
+              "pageVerification": "主控原页已核"
+            }
+          ],
+          "originalParts": []
+        },
+        {
+          "kind": "note",
+          "text": "考点：凹凸变号、拐点与切线。难点：漏定义域，或把二阶导数为0直接当充分条件。突破：先列x>0，再分两侧判号。",
+          "styleRole": "旁注"
+        },
+        {
+          "kind": "equation",
+          "latex": "x>0,\\qquad f^\\prime(x)=2x+\\frac2x,\\qquad f^{\\prime\\prime}(x)=2-\\frac2{x^2}=\\frac{2(x-1)(x+1)}{x^2}.",
+          "editable": true
+        },
+        {
+          "kind": "paragraph",
+          "text": "在定义域里x+1和x²均为正，二阶导的符号只由x−1决定。x=−1不在定义域内，不是候选点。"
+        },
+        {
+          "kind": "table",
+          "headers": [
+            "x范围",
+            "二阶导符号",
+            "曲线弯曲"
+          ],
+          "rows": [
+            [
+              "$(0,1)$",
+              "负",
+              "随x增加，切线斜率减小"
+            ],
+            [
+              "$x=1$",
+              "零",
+              "检查两侧弯曲是否改变"
+            ],
+            [
+              "$(1,+\\infty)$",
+              "正",
+              "随x增加，切线斜率增加"
+            ]
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "text": "二阶导在x=1两侧由负变正，且函数在此连续，所以(1,f(1))是拐点。接下来取这个点和该点一阶斜率："
+        },
+        {
+          "kind": "equation",
+          "latex": "f(1)=1,\\qquad f^\\prime(1)=4,\\qquad y-1=4(x-1).",
+          "editable": true
+        },
+        {
+          "kind": "equation",
+          "latex": "\\boxed{\\text{拐点处切线为 }y=4x-3.}",
+          "editable": true
+        },
+        {
+          "kind": "note",
+          "text": "回查：直线经过(1,1)、斜率为4；二阶导两侧确实异号。若把斜率写成0，返回一阶导与二阶导的不同任务。考场保留定义域、变号依据、拐点坐标、一阶斜率与直线，常规求导演算可合并。",
+          "styleRole": "旁注"
+        }
+      ]
+    }
+  ],
+  "authorMetadata": {
+    "sourceSnapshots": {
+      "M2-2018-Q10": {
+        "id": "M2-2018-Q10",
+        "legacyKey": "2018:10",
+        "year": 2018,
+        "exam": "全国硕士研究生招生考试",
+        "subject": "数学（二）",
+        "paperIdentity": "用户提供本地题卷，不冒称官方全文逐字认证",
+        "questionNumber": 10,
+        "kind": "fill",
+        "score": 4,
+        "scoreEvidence": {
+          "kind": "pdf-section-heading",
+          "sourceId": "src2",
+          "page": 2,
+          "range": [
+            9,
+            14
+          ],
+          "each": 4,
+          "sectionScore": 24,
+          "exactText": "填空题，9—14题，每题4分，共24分"
+        },
+        "fullStem": "题干原文 曲线 $y=x^2+2\\ln x$ 在其拐点处的切线方程是 ______。",
+        "fullStemStatus": "原转录逐字保留；待本轮完整原页核验后形成核准题面",
+        "originalTranscriptions": [
+          {
+            "id": "new-t18-10",
+            "stem": "题干原文 曲线 $y=x^2+2\\ln x$ 在其拐点处的切线方程是 ______。",
+            "knowledge": "6 · 考查知识点 一阶与二阶求导；拐点判别；定义域；点斜式切线。",
+            "sourceLinks": [
+              {
+                "id": "src2",
+                "page": 2
+              },
+              {
+                "id": "src15",
+                "page": 3
+              }
+            ]
+          }
+        ],
+        "sourceRecordAliases": [
+          "new-t18-10"
+        ],
+        "sources": [
+          {
+            "sourceId": "src15",
+            "kind": "answer",
+            "relativePath": "资料/答案解析/数学二解析2018.pdf",
+            "physicalPage": 3,
+            "printedPage": null,
+            "sha256": "8ae8abbeed79616d36038f5b70f7c69a6a5005c09377327f6b842d9267a4d501",
+            "pageVerification": "历史定位，待本轮逐页核对"
+          },
+          {
+            "sourceId": "src2",
+            "kind": "paper",
+            "relativePath": "资料/真题原卷/2018年考研数学（二）真题.pdf",
+            "physicalPage": 2,
+            "printedPage": 2,
+            "sha256": "c4d973842c720bc8fcbaf49cc5971dab307bdeafa4a58b181537c59f7dcaa22e",
+            "pageVerification": "主控原页已核"
+          }
+        ],
+        "ranges": [
+          "M2-2018-Q10-WHOLE"
+        ],
+        "graphics": {
+          "status": "主控已核无独立原题图",
+          "items": []
+        },
+        "historicalAnalysis": {
+          "key": "2018:10",
+          "completeTarget": "求曲线y=x²+2lnx在其拐点处的切线方程。",
+          "syllabusDomains": [
+            "G2"
+          ],
+          "requiredAbilities": [
+            "确定拐点并检验凹凸改变",
+            "求该点切线"
+          ],
+          "dependencyChain": [],
+          "conditionTraps": [
+            "定义域x>0",
+            "要求切线位置为拐点"
+          ],
+          "reviewNotes": "",
+          "stemReadInFull": true,
+          "originalPdfReopened": false,
+          "agentDomainProposal": [
+            "G2"
+          ],
+          "rootFullTranscriptionRead": true,
+          "rootTaskAndScopeReviewed": true,
+          "analysisStatus": "完整原题任务分析；非教学或原题全解验收"
+        },
+        "materialDifferences": [],
+        "wholeClassification": {
+          "decision": null,
+          "singleMethodAlternative": "待固定粒度并独立求解后审查"
+        },
+        "reviewStatus": {
+          "source": "主控原卷核读完成；材料差异仍按范围保留",
+          "mathematics": "待完整重算",
+          "classification": "候选待裁定",
+          "teaching": "待审",
+          "release": "未发布"
+        },
+        "verifiedStem": "曲线 $y=x^2+2\\ln x$ 在其拐点处的切线方程是 ______。",
+        "verifiedStemStatus": "主控已实看原卷全部题面核对；历史转录完整保留，作者旁注已与原题分开",
+        "paperReview": {
+          "actor": "/root",
+          "date": "2026-11-01",
+          "physicalPages": [
+            2
+          ],
+          "printedPages": [
+            2
+          ],
+          "images": [
+            "work/agents/2023/source-audit-2016-2018/2018-paper-2.png"
+          ],
+          "sourceHash": "c4d973842c720bc8fcbaf49cc5971dab307bdeafa4a58b181537c59f7dcaa22e",
+          "scope": "完整原题、选项、原问和图示；非数学分类教学验收",
+          "notes": []
+        }
+      }
+    },
+    "exportPolicy": "只导出sections",
+    "navigation": "保留定位，最后集中验收",
+    "stage": "完整教学候选，未授正文通过",
+    "pagePolicy": "单元另起新页；单元内自然续页，消除无效空白和孤句占页；段距适度，重点醒目，WPS字体需实测"
+  }
+}

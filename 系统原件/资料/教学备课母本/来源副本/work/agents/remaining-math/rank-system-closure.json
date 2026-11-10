@@ -1,0 +1,70 @@
+{
+  "schemaVersion": "rank-system-closure-v1.0",
+  "actualModel": "gpt-6-astra",
+  "reasoningEffort": "high",
+  "status": "passed",
+  "inputSHA256": {
+    "work/rank-system-main/U52.json": "b166852687f074e7c764fd57f2a572ef847261ba7eca4ef6fcd6249f79da62a9",
+    "work/rank-system-main/U53.json": "6a00bfe75b58f95ee474b5d2eacc7f987f49f3ac3c10debcb63cf253f9d26f6f",
+    "work/rank-system-main/U54.json": "1522e7d9c4ed419ee19f0c56f55e3f094b1e711071806bff6e174d4b8509903d"
+  },
+  "requiredFindings": [],
+  "baseReview": {
+    "path": "work/agents/remaining-math/rank-system-review.json",
+    "sha256": "757352d92f3c0559c8e591e90fae6bccff3f6167d66801b2d5668ff18ec145e1",
+    "reuse": "上轮完整3单元4原题55块数学教学、全部选项、原问及分类；本次只核替换证明与三JSON整体差异。"
+  },
+  "diffEvidence": {
+    "path": "work/rank-system-main/fix-diff.json",
+    "sha256": "358cab53198745f897a12ccaf983e642eb3ddb8cfb416d5d1f2d85b3390b3781",
+    "independentlyComparedCompleteJSON": true,
+    "files": [
+      {
+        "file": "work/rank-system-main/U52.json",
+        "beforeSHA256": "b166852687f074e7c764fd57f2a572ef847261ba7eca4ef6fcd6249f79da62a9",
+        "change": "字节未变",
+        "sourceSnapshotsUnchanged": true
+      },
+      {
+        "file": "work/rank-system-main/U53.json",
+        "beforeSHA256": "fcb77b449fbef8e19a9d3bc70d0c7cdec65d78229d32f48151e2afdabea00f8d",
+        "change": "仅RANK_MINORS原blocks[1]替换4块，其中首段明确r为秩",
+        "sourceSnapshotsUnchanged": true
+      },
+      {
+        "file": "work/rank-system-main/U54.json",
+        "beforeSHA256": "1522e7d9c4ed419ee19f0c56f55e3f094b1e711071806bff6e174d4b8509903d",
+        "change": "字节未变",
+        "sourceSnapshotsUnchanged": true
+      }
+    ],
+    "unexpectedChanges": []
+  },
+  "closedFindings": [
+    {
+      "id": "RS-MINOR-CONVERSE-TRANSFER",
+      "status": "closed",
+      "location": "U53 RANK_MINORS 新blocks[1:5]",
+      "verification": [
+        "选最多r个独立列且明确r=r(A)，因此后述再加列相关有充分前提。",
+        "这r列消元后有r个主元，选相应行可得变换后非零r阶子式；文字明确不能照搬原行号。",
+        "单行线性性D(...u+kv...)=D(...u...)+kD(...v...)正确；若接收行不在所选行内，子式不变；在内时，源行v已被选则额外项重复行0，未被选则是换一行的原r阶子式至多差符号。正文已明确写“加进来的源行v”，消除与接收行u的歧义。",
+        "行交换和非零倍乘同样保持全部r阶子式为0，因此若原全0则任意消元后全0，与主元子式非零矛盾。",
+        "r为最大独立列数保证更高阶列组相关；限制到所选行仍有同一非零系数关系，故更高阶子式全0。结合正向证明得非零子式最高阶=r。零矩阵分支单列。"
+      ],
+      "quantifierFollowup": "本轮窄核指出r必须取最大独立列数，主控已就地明确；此限定现已核实，未扩大返审范围。"
+    }
+  ],
+  "classification": "维持既有RANK/RANK/RANK/SOL，不改库、不扩方法或重复计数。",
+  "approvalScope": "作者数学、条件/原问覆盖、前置与教学证明闭环通过；不等于WPS排版/跳转、正式发布或学生实测通过。",
+  "sourceReuse": "三稿所有authorMetadata/sourceSnapshots未改；原卷本批主控实看证据按上轮报告复用，本次未重渲。",
+  "writeBoundary": "仅隔离rank-system-closure.json，无正文/正式文件修改",
+  "wordingFollowup": {
+    "location": "U53 /sections/1/blocks/3/text",
+    "before": "若被加行已在所选行内",
+    "after": "若加进来的源行 $v$ 已在所选行内",
+    "priorU53SHA256": "abb82153403ea77f9d0c685d84c4069288ec76c2cd083066ba01f04877dd75e7",
+    "currentU53SHA256": "6a00bfe75b58f95ee474b5d2eacc7f987f49f3ac3c10debcb63cf253f9d26f6f",
+    "verification": "将当前文件唯一该短语逐字节还原后，SHA精确等于此前已闭环U53；另外两稿哈希不变。fix-diff同步文本已核。仅术语明确，不重审未改数学。"
+  }
+}

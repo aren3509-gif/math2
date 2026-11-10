@@ -1,0 +1,341 @@
+{
+  "reviewId": "main-supplement-review-extrema-double-U23-U24-U25",
+  "date": "2026-11-02",
+  "actualModel": "gpt-6.1-sol",
+  "reasoningEffort": "high",
+  "scope": "四题先仅提取完整原题自行求解落盘，再完整读三候选sections；实看两幅新区域示意。数学/教学/文字表格公式标记一次检查；复用既有G3，不重做分类。",
+  "inputSHA256": {
+    "work/agents/2023/fullbook-audit/astra-remaining-compilation.json": "e8e20830f920022cbbfc38cf60fd86ef23468019336c5f4ae852c0b389f7e378",
+    "work/ext-double-main-review/U23.json": "4c6a456766603e737948f5b78ee09c59dbc2abc987b90d92367f6882fa7f397e",
+    "work/ext-double-main-review/U24.json": "974d834eccaf243f240b84f3c2534849ff97808f4d305f39515af5bd973de267",
+    "work/ext-double-main-review/assets/换序的同域两种切片.png": "106791c9e89cb059a454e0fea0fb99142962bf57cca6d06098fbb7bbb88dbc90",
+    "work/ext-double-main-review/assets/换序的同域两种切片.svg": "00eaea75e3014c3d2b3917395f3dc0aeeda3d91a4a5bcd3d0a345599192a749e",
+    "work/ext-double-main-review/U25.json": "613e9aafc3e5fbc91c26c28289c489d9a84786f9b0971b149a0ea93b8389fe85",
+    "work/ext-double-main-review/assets/平移圆心的极坐标.png": "77aca1bd0393676c2d998d9defe8dafb1d0dc78a8a8a2b64a5a9cf94f3e73632",
+    "work/ext-double-main-review/assets/平移圆心的极坐标.svg": "1c4d131a5462a7dbff41eb7659231fa8d9a4b7ee5cea12bfe9729dbe58c83396",
+    "work/agents/2023/fullbook-audit/batch19-review.json": "c15481b2d2c9cf07596d39901c457754da27dc5b2d9b0b49a2bee0041073a157",
+    "work/agents/2023/fullbook-audit/batch21-review.json": "adeb77c262f10c042b4fb1fd132218dd1bd4db594adb239e4cefe831d9ad381a",
+    "work/agents/2023/fullbook-audit/batch22-review.json": "c39c2aaba82597a4df08aa4984cae3a1ecc0eb8baf1b02ce5c49e8a33e4232a3"
+  },
+  "independentCalculation": "work/agents/main-supplement-review/ext-double-independent.json",
+  "requiredFindings": [
+    {
+      "id": "EXT-DOUBLE-MATH-MARKUP-01",
+      "severity": "应统一正文数学标记，数学推导无误",
+      "issue": "文字和表格尚有裸等式/不等式、Unicode幂和根式、微分表达式及线性分式π/4；应置于行内数学标记，与已正确的公式块和图保持一致。",
+      "locations": [
+        {
+          "file": "work/ext-double-main-review/U23.json",
+          "sectionId": "MEXT_STATIONARY",
+          "block0Based": 2,
+          "before": "不要先除以x，否则会漏掉原点。分成x=0和另一个因子为0两支，再代回y：",
+          "minimalReplacement": "不要先除以 $x$，否则会漏掉原点。分成 $x=0$ 和另一个因子为0两支，再代回 $y$："
+        },
+        {
+          "file": "work/ext-double-main-review/U23.json",
+          "sectionId": "MEXT_TEST",
+          "block0Based": 4,
+          "tableCellReplacements": [
+            {
+              "row0Based": 1,
+              "column0Based": 2,
+              "before": "$\\Delta=3>0$ 且A>0，严格局部极小",
+              "after": "$\\Delta=3>0$ 且 $A>0$，严格局部极小"
+            }
+          ]
+        },
+        {
+          "file": "work/ext-double-main-review/U23.json",
+          "sectionId": "MEXT_VALUE",
+          "block0Based": 1,
+          "before": "全部驻点已查完，因此只有这一处局部极小，无局部极大。沿y=0，函数可向正、负无穷变化，所以也没有全局最大值或最小值。",
+          "minimalReplacement": "全部驻点已查完，因此只有这一处局部极小，无局部极大。沿 $y=0$，函数可向正、负无穷变化，所以也没有全局最大值或最小值。"
+        },
+        {
+          "file": "work/ext-double-main-review/U23.json",
+          "sectionId": "MEXT_VALUE",
+          "block0Based": 3,
+          "tableCellReplacements": [
+            {
+              "row0Based": 3,
+              "column0Based": 1,
+              "before": "区分附近与整个定义域，核y=0的行为",
+              "after": "区分附近与整个定义域，核 $y=0$ 的行为"
+            }
+          ]
+        },
+        {
+          "file": "work/ext-double-main-review/U24.json",
+          "sectionId": "DFUB_REGION",
+          "block0Based": 2,
+          "before": "看图上排。原来固定y，沿水平线从x=y积到x=1；换序后固定x，沿竖直线从y=0积到y=x。两种切法扫过同一个三角形。",
+          "minimalReplacement": "看图上排。原来固定 $y$，沿水平线从 $x=y$ 积到 $x=1$；换序后固定 $x$，沿竖直线从 $y=0$ 积到 $y=x$。两种切法扫过同一个三角形。"
+        },
+        {
+          "file": "work/ext-double-main-review/U24.json",
+          "sectionId": "DFUB_TRIANGLE",
+          "block0Based": 0,
+          "before": "先核零端点：$\\tan x/x=(\\sin x/x)/\\cos x\\to1$。补上x=0处的值后，在闭区间上连续，单点补值不改变积分。",
+          "minimalReplacement": "先核零端点：$\\tan x/x=(\\sin x/x)/\\cos x\\to1$。补上 $x=0$ 处的值后，在闭区间上连续，单点补值不改变积分。"
+        },
+        {
+          "file": "work/ext-double-main-review/U24.json",
+          "sectionId": "DFUB_TRIANGLE",
+          "block0Based": 2,
+          "before": "对y积分时，把只含x的因子看作常数，乘上y区间长度x；这个等式先在x>0成立，再连续补零端。",
+          "minimalReplacement": "对 $y$ 积分时，把只含 $x$ 的因子看作常数，乘上 $y$ 区间长度 $x$；这个等式先在 $x>0$ 成立，再连续补零端。"
+        },
+        {
+          "file": "work/ext-double-main-review/U24.json",
+          "sectionId": "DFUB_PARABOLA",
+          "block0Based": 2,
+          "before": "平方以前先记x非负。于是同一区域可改写为：",
+          "minimalReplacement": "平方以前先记 $x\\ge0$。于是同一区域可改写为："
+        },
+        {
+          "file": "work/ext-double-main-review/U24.json",
+          "sectionId": "DFUB_PARABOLA",
+          "block0Based": 4,
+          "before": "看位置图下排。固定y时从右半支x=√y扫到1；固定x时从横轴扫到抛物线y=x²。负x不属于原域。",
+          "minimalReplacement": "看位置图下排。固定 $y$ 时从右半支 $x=\\sqrt y$ 扫到1；固定 $x$ 时从横轴扫到抛物线 $y=x^2$。负 $x$ 不属于原域。"
+        },
+        {
+          "file": "work/ext-double-main-review/U24.json",
+          "sectionId": "DFUB_PARABOLA",
+          "block0Based": 6,
+          "before": "换序给出的长度x²正好是内层1+x³导数的三分之一，直接按复合幂原函数计算：",
+          "minimalReplacement": "换序给出的长度 $x^2$ 正好是内层 $1+x^3$ 导数的三分之一，直接按复合幂原函数计算："
+        },
+        {
+          "file": "work/ext-double-main-review/U24.json",
+          "sectionId": "DFUB_PARABOLA",
+          "block0Based": 9,
+          "before": "也可令u=1+x³，将微分和端点一起换成du=3x²dx、1到2，得到同一结果。",
+          "minimalReplacement": "也可令 $u=1+x^3$，将微分和端点一起换成 $du=3x^2dx$、1到2，得到同一结果。"
+        },
+        {
+          "file": "work/ext-double-main-review/U25.json",
+          "sectionId": "DPOL_BASIC",
+          "block0Based": 1,
+          "before": "圆心是(0,1)，半径1。先平移坐标：u=x、v=y−1。平移只换位置，不改变小块面积。然后从新圆心量r和θ：",
+          "minimalReplacement": "圆心是 $(0,1)$，半径1。先平移坐标：$u=x$、$v=y-1$。平移只换位置，不改变小块面积。然后从新圆心量 $r$ 和 $\\theta$："
+        },
+        {
+          "file": "work/ext-double-main-review/U25.json",
+          "sectionId": "DPOL_AREA",
+          "block0Based": 0,
+          "before": "一个很小的扇块，径向宽度约dr，沿圆弧的宽度约r dθ，因此面积元带r。用坐标变换求导也能精确给出同一因子：",
+          "minimalReplacement": "一个很小的扇块，径向宽度约 $dr$，沿圆弧的宽度约 $r\\,d\\theta$，因此面积元带 $r$。用坐标变换求导也能精确给出同一因子："
+        },
+        {
+          "file": "work/ext-double-main-review/U25.json",
+          "sectionId": "DPOL_AREA",
+          "block0Based": 2,
+          "before": "变换在r>0、去掉一条角度接缝后光滑且一一对应，面积比例取绝对值。本题r≥0，故因子就是r。原被积式是多项式，闭圆盘上连续，可使用这个变换。",
+          "minimalReplacement": "变换在 $r>0$、去掉一条角度接缝后光滑且一一对应，面积比例取绝对值。本题 $r\\ge0$，故因子就是 $r$。原被积式是多项式，闭圆盘上连续，可使用这个变换。"
+        },
+        {
+          "file": "work/ext-double-main-review/U25.json",
+          "sectionId": "DPOL_WORKED",
+          "block0Based": 6,
+          "before": "常数项贡献整个圆盘面积π，平方项非负且贡献π/4，交叉项在整周积分后为0。因此结果大于π，且各项来源可分别回查。",
+          "minimalReplacement": "常数项贡献整个圆盘面积 $\\pi$，平方项非负且贡献 $\\frac\\pi4$，交叉项在整周积分后为0。因此结果大于 $\\pi$，且各项来源可分别回查。"
+        },
+        {
+          "file": "work/ext-double-main-review/U25.json",
+          "sectionId": "DPOL_REMEDY",
+          "block0Based": 1,
+          "tableCellReplacements": [
+            {
+              "row0Based": 0,
+              "column0Based": 1,
+              "before": "先配成x²+(y−1)²≤1",
+              "after": "先配成 $x^2+(y-1)^2\\le1$"
+            },
+            {
+              "row0Based": 3,
+              "column0Based": 1,
+              "before": "检查平方展开的r³cos²项是否漏掉",
+              "after": "检查平方展开的 $r^3\\cos^2\\theta$ 项是否漏掉"
+            }
+          ]
+        }
+      ],
+      "affectedBlocks": 16,
+      "minimalAction": "按列出的完整text或指定cell最小替换；只处理实际数学表达式，不改正确推导、题面或图，不扩成所有孤立变量名的风格重写。",
+      "regressionScopeAfterFix": "仅这些字段及三稿完整JSON差异/新SHA；四题数学和已核图未受影响，无需重复重算。"
+    },
+    {
+      "id": "EXT-DOUBLE-FIGURE-LABEL-01",
+      "severity": "图中文字与曲线碰撞，应局部移位",
+      "file": "work/ext-double-main-review/assets/平移圆心的极坐标.png",
+      "source": "work/ext-double-main-review/assets/平移圆心的极坐标.svg",
+      "sectionId": "DPOL_BASIC",
+      "block0Based": 3,
+      "issue": "C=(0,1)标签横跨圆盘左弧，圆弧穿过开括号附近；标签能辨认但数学标注与图线未分离。",
+      "evidence": "本轮实看PNG；SVG的C=(0,1)文字组translate(89.270682 167.138259)，对应圆盘左弧附近，标签宽度跨过左边界。",
+      "minimalAction": "仅将圆心标签移至左上方空白处（如数据坐标约(-1.2,2.2)，最终以实看不碰撞为准），保留引线准确指向圆心(0,1)。圆域、r、theta、坐标和积分公式不改；同步重建该SVG/PNG并更新正文figure哈希。",
+      "regressionScopeAfterFix": "只复看该标签及邻接图线/文字，核新SVG/PNG哈希与正文对应；不重算题目。"
+    }
+  ],
+  "conclusion": "四题数学、条件和完整所求正确；待修2项：正文数学标记统一（16块）与圆心图标签移位。候选保持冻结，修后按改动窄复验。",
+  "perParentVerdicts": [
+    {
+      "parentId": "M2-2020-Q17",
+      "file": "work/ext-double-main-review/U23.json",
+      "sections": [
+        "MEXT_BASIC",
+        "MEXT_STATIONARY",
+        "MEXT_TEST",
+        "MEXT_VALUE"
+      ],
+      "mathematics": "正确。原问为无约束局部极值，f多项式C∞且全平面无边界；不先除x，完整解驻点(0,0)、(1/6,1/12)。Hessian的C2条件和Δ0不判明确；原点Δ−1鞍点，另一点A1、C4、Δ3严格局部极小。代值(1+1−3)/216=−1/216，正确保留参考解析漏掉的负号。沿y0的x³双向无界，未把局部极小误称全局最小；无遗漏局部极大候选。",
+      "methodChoice": "统一用驻点→Hessian→独立代值，前置和步骤稳定；原点再用y0的正负值作短回查，不用零散路径试验替代所有候选判断。"
+    },
+    {
+      "parentId": "M2-2017-Q13",
+      "file": "work/ext-double-main-review/U24.json",
+      "sections": [
+        "DFUB_BASIC",
+        "DFUB_REGION",
+        "DFUB_TRIANGLE"
+      ],
+      "mathematics": "正确。同一D为0≤y≤x≤1，水平切片[y,1]转竖片[0,x]；tanx/x在0补1后连续，cos在[0,1]正，交换积分有充分依据。先积y给长度x，x>0时抵消分母后连续补端，得到−ln cos1>0。",
+      "methodChoice": "换序让不含y的因子先乘切片长度，比直接处理原内层长积分更容易完成和核端点；可靠性来自同区域与连续性，而非只交换dx/dy。"
+    },
+    {
+      "parentId": "M2-2020-Q10",
+      "file": "work/ext-double-main-review/U24.json",
+      "sections": [
+        "DFUB_PARABOLA"
+      ],
+      "mathematics": "正确。先由sqrt y≤x推出x≥0再平方，转为0≤x≤1、0≤y≤x²，未引入负分支；固定x先积y后得x²sqrt(1+x³)，直接复合幂原函数给2(2sqrt2−1)/9。原被积式在紧区域连续，没有漏端点。",
+      "methodChoice": "同域换序是关键；余积分优先按已教逆链式完整算出，同时给u=1+x³的可选核算，不把可选新变量误说成必需新方法。"
+    },
+    {
+      "parentId": "M2-2017-Q20",
+      "file": "work/ext-double-main-review/U25.json",
+      "sections": [
+        "DPOL_BASIC",
+        "DPOL_AREA",
+        "DPOL_WORKED",
+        "DPOL_REMEDY"
+      ],
+      "mathematics": "正确。圆心(0,1)、半径1，x=r cosθ、y=1+r sinθ，径向0至1、整周0至2π覆盖整盘；中心/接缝仅零面积重复。Jacobian绝对值r已用行列式核出，积分含r不漏；三项径向/角积分给π/4+0+π=5π/4。",
+      "methodChoice": "实际对照原点极坐标r上限2sinθ和半周θ，平移路线使上限恒1并只留三个基础项，降低高次三角运算和角界风险；不宣称数学上绝对最佳。"
+    }
+  ],
+  "bodyChecks": [
+    {
+      "file": "work/ext-double-main-review/U23.json",
+      "sections": 5,
+      "blocks": 20,
+      "parentIds": [
+        "M2-2020-Q17"
+      ],
+      "completeQuestionSourcesOptionsAndWHOLEMatch": true,
+      "mathDelimiterIssues": []
+    },
+    {
+      "file": "work/ext-double-main-review/U24.json",
+      "sections": 6,
+      "blocks": 27,
+      "parentIds": [
+        "M2-2017-Q13",
+        "M2-2020-Q10"
+      ],
+      "completeQuestionSourcesOptionsAndWHOLEMatch": true,
+      "mathDelimiterIssues": []
+    },
+    {
+      "file": "work/ext-double-main-review/U25.json",
+      "sections": 5,
+      "blocks": 21,
+      "parentIds": [
+        "M2-2017-Q20"
+      ],
+      "completeQuestionSourcesOptionsAndWHOLEMatch": true,
+      "mathDelimiterIssues": []
+    }
+  ],
+  "totals": {
+    "sections": 16,
+    "blocks": 68,
+    "parents": 4,
+    "originalRanges": 4,
+    "equationBlocks": 23
+  },
+  "figureReviews": [
+    {
+      "path": "work/ext-double-main-review/assets/换序的同域两种切片.png",
+      "source": "work/ext-double-main-review/assets/换序的同域两种切片.svg",
+      "sha256": "106791c9e89cb059a454e0fea0fb99142962bf57cca6d06098fbb7bbb88dbc90",
+      "pixels": [
+        2160,
+        2280
+      ],
+      "actuallyViewedThisTurn": true,
+      "sectionId": "DFUB_REGION",
+      "block0Based": 1,
+      "issues": []
+    },
+    {
+      "path": "work/ext-double-main-review/assets/平移圆心的极坐标.png",
+      "source": "work/ext-double-main-review/assets/平移圆心的极坐标.svg",
+      "sha256": "77aca1bd0393676c2d998d9defe8dafb1d0dc78a8a8a2b64a5a9cf94f3e73632",
+      "pixels": [
+        2280,
+        1296
+      ],
+      "actuallyViewedThisTurn": true,
+      "sectionId": "DPOL_BASIC",
+      "block0Based": 3,
+      "issues": [
+        "EXT-DOUBLE-FIGURE-LABEL-01"
+      ]
+    }
+  ],
+  "figureVerdicts": {
+    "换序的同域两种切片.png": "上排同一三角域0≤y≤x≤1，水平片从对角线到x1、竖直片从y0到对角线；下排同一第一象限抛物线下方域，水平片从sqrt y到1、竖片从0到x²。标签和切片端点一致，未补负x。数学根式/平方正规，文字无遮挡，图注说明粗线仅为一次截线。",
+    "平移圆心的极坐标.png": "圆心、半径、角域、面积元、整盘覆盖及变量公式均正确；C=(0,1)标签与圆盘左弧碰撞，按EXT-DOUBLE-FIGURE-LABEL-01移位。其他theta/r箭头和正文公式无误。",
+    "limit": "只验单图数学与可读性；本轮有1处标签碰撞待修，不授实际DOCX尺寸、分页或整页验收。"
+  },
+  "sourceReuse": {
+    "verifiedPDFImageAndPriorReportSHA256": {
+      "资料/真题原卷/2020年考研数学（二）真题.pdf": "16418550646092f294bc9e2987f405f26061270ffda0d731ff992c036ae96a69",
+      "work/agents/2023/fullbook-audit/2020-paper-p4.png": "0ff29439658aca6159427f9149dc332e10a217d4c4049a82527f129d61aea28b",
+      "work/agents/2023/fullbook-audit/batch19-review.json": "c15481b2d2c9cf07596d39901c457754da27dc5b2d9b0b49a2bee0041073a157",
+      "资料/答案解析/数学二解析2020.pdf": "19bea13de6d530127921a3917f0dabdbd5e6f158d3ae6747426611de5b553f2c",
+      "work/agents/2023/fullbook-audit/2020-answer-p5.png": "2de0a6c8bf9bb0a596a722cc459e15d968f39a16505be1000c3983f2a5894ae1",
+      "work/agents/2023/fullbook-audit/2020-answer-p6.png": "f8a664d8d91587c2244b673b4f7bcaae95107916bcdce8507f9ebf1ebaf996f2",
+      "资料/真题原卷/2017年考研数学（二）真题.pdf": "a9628443881a31ebeafa9b2e6599adb1e2cfff72c8fe01adc9547ff53663f839",
+      "work/agents/2023/fullbook-audit/2017-paper-p2.png": "04f520cfef6cd2dde00e9752e23e5871f1235b3cbbcee5583abc7000062a18bd",
+      "work/agents/2023/fullbook-audit/batch21-review.json": "adeb77c262f10c042b4fb1fd132218dd1bd4db594adb239e4cefe831d9ad381a",
+      "资料/答案解析/数学二解析2017.pdf": "1d3139cd551956372dec524156132f099a54f23eb05812d07feec9679000bb16",
+      "work/agents/2023/fullbook-audit/2017-answer-p3.png": "f3077b9dc4821c409e8b418568e8c11b688e56b7f12142d8e9454b9406476eda",
+      "work/agents/2023/fullbook-audit/2020-paper-p3.png": "7a30a00f780d0320eff509f357888a0f790507dbf04d4f2b70fe87265b3cee0a",
+      "work/agents/2023/fullbook-audit/2020-answer-p4.png": "97e8a15b5c0ae8fd2a3ec8d0e7eed857e2b119d0d263d02241fa9dadc868000c",
+      "work/agents/2023/fullbook-audit/2017-paper-p3.png": "54b4803b1d57cd3e5cdea3bafccd18b13a813b90cfec2cff860c338e11d7bcee",
+      "work/agents/2023/fullbook-audit/batch22-review.json": "c39c2aaba82597a4df08aa4984cae3a1ecc0eb8baf1b02ce5c49e8a33e4232a3",
+      "work/agents/2023/fullbook-audit/2017-answer-p5.png": "474743a30d7836129c98b0eb262cd053071e1a7557206302f143d9c9c2ec90a3"
+    },
+    "priorReviewScope": "只读batch19/21/22本批4题的条件、来源差异与风险说明并核哈希；当前PDF/旧页图/报告字节匹配。",
+    "sourceDifferenceRetained": "2020Q17参考解析最终极小值漏负号，原题不改，当前正确值−1/216。",
+    "newPDFRendering": false,
+    "newBlindSourceReview": false
+  },
+  "classificationReuse": "4范围沿用既有M-MEXT、M-DFUB两题、M-DPOL；未重做G3或新增批准范围。",
+  "questionIntegrity": "各完整原题/来源/WHOLE逐字段与已核编译源匹配，四question块无重复无漏题；本批没有把同题回做记异题迁移或真实学生通过。",
+  "workflowLimit": "本代理只提供隔离证据，不运行或宣称check_body_admission.py/admit_reviewed_batch.py接入成功；主控修复后执行门槛与同字节接入。",
+  "notDone": [
+    "未改候选/主源/方案/总账",
+    "未生成或操作DOCX/WPS",
+    "未修导航",
+    "未授G5/G6、发布、全册完成或学生效果"
+  ],
+  "writesOnly": [
+    "work/agents/main-supplement-review/ext-double-independent.json",
+    "work/agents/main-supplement-review/ext-double-findings.json"
+  ],
+  "nextAction": "主控一次规范16块指定数学标记，并仅移开圆心图标签、重建图和更新引用哈希；按备份做差异比较及窄复验，再执行检查→同字节接入。"
+}

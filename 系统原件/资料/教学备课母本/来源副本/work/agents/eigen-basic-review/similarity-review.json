@@ -1,0 +1,117 @@
+{
+  "reviewer": "eigen_basic_review",
+  "actualModel": "gpt-6.1-sol",
+  "actualReasoningEffort": "high",
+  "date": "2026-11-02",
+  "inputs": [
+    {
+      "unitId": "U60",
+      "path": "work/similarity-power-main/U60.json",
+      "sha256": "b9f8f9ee6c3f411ff04db795fd373cf149d910ff108888dafd4a66f1a8a57a3e"
+    },
+    {
+      "unitId": "U61",
+      "path": "work/similarity-power-main/U61.json",
+      "sha256": "c2c9a9234e02cffbbd35f75f30366d09da68357cd9f7fc9999f2673679a5eca3"
+    },
+    {
+      "unitId": "U62",
+      "path": "work/similarity-power-main/U62.json",
+      "sha256": "acaf3ecbc592f4e8986f633e130834e470e8935a25a18604b3cf3ec2ef38faac"
+    }
+  ],
+  "scope": {
+    "U60": "完整全部sections，2016Q7与2017Q8",
+    "U61": "完整全部sections，2018Q7",
+    "U62": "U62_START、DISTINCT_INDEPENDENCE与DIAG_COLUMN_ORDER；2017Q22不属于本代理数学教学复核范围，由Astra负责。"
+  },
+  "independenceEvidence": {
+    "path": "work/agents/eigen-basic-review/similarity-independent.json",
+    "sha256": "f74c3fb029986aaa48cd9ce7335cff9b1abbe71855b534dbea42d1808340c0d3",
+    "limitations": "先自主求解再读既有尺度/本次新稿。派工事先提示充分见证、必要不变量、可逆和列序。2017Q8前批已看题面且检索扫到部分旧解，不称首次未见盲审；即时复乘自纠记在独推证据中。"
+  },
+  "sourceClassificationEvidence": {
+    "path": "work/agents/eigen-basic-review/similarity-source-classification.json",
+    "sha256": "af84963d1bdbb68a2bb9921afc4b48f619e41a6211515c63ca17173a8cbde06d"
+  },
+  "checks": [
+    {
+      "section": "U60_START / SIM_INVARIANTS",
+      "result": "通过",
+      "evidence": "入口明确依赖、相似必要非充分边界清楚；移位恒等式和保秩、相似保幂、同一P下可逆和成立，指出不同换基不能直接相加。"
+    },
+    {
+      "section": "SIM_PRESERVATION",
+      "result": "通过",
+      "evidence": "2016Q7完整题面与四选项忠实原卷。转置Q=P^-T可逆且方向正确，求逆与和沿同一P；可逆反例A=diag(1,2)、P上三角剪切、B=[[1,-1],[0,2]]确满足，转置和det8/7不能相似，C错误。回查先核原条件，补救返回B/D比对同一P。"
+    },
+    {
+      "section": "SIM_REPEATED_EIGEN",
+      "result": "通过（F1关闭后）",
+      "evidence": "2017Q8三矩阵与四选项齐全。特征向量齐次系统λ1给x0,y+z0；λ2给z0；P=[[0,1,0],[-1,0,1],[1,0,0]]行列式1，AP=PC。B-2E秩2，C-2E秩1，排除B~C，答案B及四项正误均由这两项判断完整覆盖。F1修后先定义v=(x,y,z)^T并准确称为求对应特征向量，术语与变量说明均清楚。"
+    },
+    {
+      "section": "U61_START / SIM_SHIFT_SQUARE",
+      "result": "通过",
+      "evidence": "2018Q7原J与A-D所有元素、选项顺序及跨页来源一致。J=T-E平方非零，B/C/D移位平方均零，必要不变量足以排除。A项K=Ma-E，p1=e1、p2=-e1+e2、p3=e3满足链关系，P行列式1，KP=PJ，两边加P得到MaP=PT，所以P^-1MaP=T；充分见证完整。由末列倒推提供实际构造动作，注明不凭平方相同判相似。"
+    },
+    {
+      "section": "U62_START / DISTINCT_INDEPENDENCE",
+      "result": "通过",
+      "evidence": "各特征向量非零、特征值两两不同明确；两向量用减λ2倍原式，归纳用减λm倍原式，已独立的前m-1组系数为零，非零特征值差保证原系数全零，最后剩余系数也为零。同值非零组合仍为特征向量但整组独立另核，表述准确。"
+    },
+    {
+      "section": "DIAG_COLUMN_ORDER",
+      "result": "通过",
+      "evidence": "2020Q8全部条件和四选项原符号/列序准确。目标1,-1,1列作用排除A/C混合第一列及B颠倒后两列。D每列作用正确；先以A减恒等操作证三α独立，再对D零组合比系数证明P可逆，双验完整。短补救回到零组合，不因逐列特征向量即判可逆。"
+    }
+  ],
+  "classification": {
+    "M2-2016-Q07": "M-SIM单方法",
+    "M2-2017-Q08": "M-SIM单方法；显式目标C的逐列构造已属于批准尺度，无需额外DIAG",
+    "M2-2018-Q07": "M-SIM单方法；不需Jordan分类",
+    "M2-2020-Q08": "M-DIAG单方法；已知作用与目标顺序排P并独立性回验",
+    "definition": "G3-LA34-local-v1.0，方法库未改"
+  },
+  "routeChoice": "四题主线与独推一致，必要反例、显式可逆P、移位秩或平方排除均保留；比背特殊标准形或强算P逆更易核查。",
+  "visualAndExpression": "原生矩阵、列等式和紧邻注释足够支持当前四题，无必要装饰图；DOCX呈现/导航后置，本次不授文档通过。管理元数据只在authorMetadata，不作学生正文评价。",
+  "mustFix": [
+    {
+      "id": "F1",
+      "unit": "U60",
+      "sectionId": "SIM_REPEATED_EIGEN",
+      "kind": "术语与变量先行说明",
+      "problem": "“先解A的对应特征方程”实际是在解(A-λE)v=0求特征向量，应与U58的行列式特征方程区分；随后使用x/y/z但未明确v坐标。",
+      "requiredChange": "将该起句改为：设v=(x,y,z)^T，按C的对角顺序解(A-λE)v=0，寻找对应特征向量。保留随后λ=1/2的计算。",
+      "mathChange": false,
+      "status": "已关闭",
+      "closureEvidence": "已实读修后整节，v坐标在使用前定义，改为解(A-λE)v=0寻找对应特征向量，保留λ=1/2的齐次系统、P构造、秩排除和补救；原字节逆替换核回旧SHA，确认U60仅该段改动。U61/U62 SHA保持不变。"
+    }
+  ],
+  "optionalSuggestions": [],
+  "result": "通过：分配四父题四原问及共享独立性前置无未闭必改项；U62的2017Q22仍由Astra负责，本代理不授其整题教学通过。",
+  "initialInputs": [
+    {
+      "unitId": "U60",
+      "path": "work/similarity-power-main/U60.json",
+      "sha256": "2ade75aa7d025b99d5fa55df8c05d085cadf5cacb73ec9eb1e592ea2ac359930"
+    },
+    {
+      "unitId": "U61",
+      "path": "work/similarity-power-main/U61.json",
+      "sha256": "c2c9a9234e02cffbbd35f75f30366d09da68357cd9f7fc9999f2673679a5eca3"
+    },
+    {
+      "unitId": "U62",
+      "path": "work/similarity-power-main/U62.json",
+      "sha256": "acaf3ecbc592f4e8986f633e130834e470e8935a25a18604b3cf3ec2ef38faac"
+    }
+  ],
+  "recheck": {
+    "type": "纯术语/变量说明窄验",
+    "onlySpecifiedParagraphChanged": true,
+    "U61U62Unchanged": true,
+    "mathematicsChanged": false,
+    "additionalMustFix": []
+  }
+}

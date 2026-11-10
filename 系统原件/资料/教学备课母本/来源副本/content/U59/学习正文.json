@@ -1,0 +1,309 @@
+{
+  "schemaVersion": "main-learning-body-v1",
+  "unitId": "U59",
+  "workedParentIds": [
+    "M2-2024-Q09"
+  ],
+  "sections": [
+    {
+      "id": "U59_START",
+      "title": "矩阵平方为零：先限秩，再证明范围可取",
+      "level": 2,
+      "blocks": [
+        {
+          "kind": "paragraph",
+          "text": "先会U53的伴随恒等式、伴随秩三分支及基础解系维数。本节从矩阵关系得到可能秩，再用简单矩阵核实每个候选确实能取到。"
+        }
+      ]
+    },
+    {
+      "id": "SQUARE_ZERO_NECESSARY",
+      "title": "不等条件先排可逆与零矩阵",
+      "level": 2,
+      "blocks": [
+        {
+          "kind": "question",
+          "parentId": "M2-2024-Q09",
+          "rangeIds": [
+            "M2-2024-Q09-WHOLE"
+          ],
+          "stem": "设 $A$ 为4阶矩阵，$A^*$ 为 $A$ 的伴随矩阵，若 $A(A-A^*)=O$，且 $A\\ne A^*$，则 $r(A)$ 取值为（ ）。",
+          "options": [
+            {
+              "label": "A",
+              "text": "0或1"
+            },
+            {
+              "label": "B",
+              "text": "1或3"
+            },
+            {
+              "label": "C",
+              "text": "2或3"
+            },
+            {
+              "label": "D",
+              "text": "1或2"
+            }
+          ],
+          "score": 5,
+          "sources": [
+            {
+              "sourceId": "src8",
+              "kind": "paper",
+              "relativePath": "资料/真题原卷/2024年考研数学（二）真题.pdf",
+              "physicalPage": 3,
+              "printedPage": 2,
+              "sha256": "b359bba35eab0ba30433a0da2b3dbb85aa2b05ccaed9ade4a3b08b1933df2279",
+              "pageVerification": "主控已核"
+            },
+            {
+              "sourceId": "src21",
+              "kind": "answer",
+              "relativePath": "资料/答案解析/数学二解析2024.pdf",
+              "physicalPage": 3,
+              "printedPage": null,
+              "sha256": "97d7afcdb0a05562d5cba7612fa21e84b6c48fa1dab942c9dc06d5a81f7bd067",
+              "pageVerification": "历史定位，待本轮逐页核对"
+            }
+          ],
+          "originalParts": []
+        },
+        {
+          "kind": "note",
+          "text": "考点：伴随恒等式、核空间维数与可取性。难点：找到必要范围之后，还要确认候选都能实现。",
+          "styleRole": "旁注"
+        },
+        {
+          "kind": "paragraph",
+          "text": "若A可逆，由 $A(A-A^*)=O$ 左乘 $A^{-1}$ 得 $A=A^*$，与题设矛盾。所以A不可逆，$|A|=0$。再用 $AA^*=|A|E$："
+        },
+        {
+          "kind": "equation",
+          "latex": "A^2=AA^*=|A|E=O.",
+          "editable": true
+        },
+        {
+          "kind": "paragraph",
+          "text": "若A为四阶零矩阵，它的全部三阶余子式都是0，故 $A^*=O=A$，仍与题设不等条件矛盾。因此 $r(A)>0$。"
+        },
+        {
+          "kind": "paragraph",
+          "text": "记 $r=r(A)$。由 $A^2=O$，A的每一列α都满足Aα=0，所以A的整个列空间都包含在齐次解空间内。前者维数为r，后者为4−r；一个空间里独立向量的个数不能超过它的维数，故："
+        },
+        {
+          "kind": "equation",
+          "latex": "\\text{列空间}(A)\\subseteq\\{x:Ax=0\\}\\quad\\Rightarrow\\quad r\\le4-r\\quad\\Rightarrow\\quad0<r\\le2.",
+          "editable": true
+        },
+        {
+          "kind": "paragraph",
+          "text": "秩是整数，必要范围只剩1、2。平方为零不等于矩阵本身为零，也不能仅凭这个范围就跳过可取性。"
+        }
+      ]
+    },
+    {
+      "id": "SQUARE_ZERO_ATTAINABLE",
+      "title": "两个候选都能满足原题全部条件",
+      "level": 2,
+      "blocks": [
+        {
+          "kind": "paragraph",
+          "text": "作可取性演示。取下面的二阶矩阵J，直接相乘有平方为零、秩为1；再拼成两个四阶矩阵，用 $O_2$ 表示二阶零矩阵："
+        },
+        {
+          "kind": "equation",
+          "latex": "J=\\begin{pmatrix}0&1\\\\0&0\\end{pmatrix},\\qquad A_1=\\begin{pmatrix}J&O_2\\\\O_2&O_2\\end{pmatrix},\\qquad A_2=\\begin{pmatrix}J&O_2\\\\O_2&J\\end{pmatrix}.",
+          "editable": true
+        },
+        {
+          "kind": "paragraph",
+          "text": "A1只有一个非零独立列，秩1；A2在互不重叠的两组坐标中各有一个独立列，秩2。两者平方都为零。又因四阶矩阵秩不超过2，它们的三阶余子式全为0，伴随均为零。等式整体的 $O_4$ 表示四阶零矩阵。"
+        },
+        {
+          "kind": "equation",
+          "latex": "A_i(A_i-A_i^*)=A_i^2=O_4,\\qquad A_i\\ne A_i^*=O_4\\quad(i=1,2).",
+          "editable": true
+        },
+        {
+          "kind": "equation",
+          "latex": "\\boxed{r(A)=1\\text{或}2,\\qquad\\text{选D}.}",
+          "editable": true
+        },
+        {
+          "kind": "table",
+          "headers": [
+            "选项",
+            "核对"
+          ],
+          "rows": [
+            [
+              "A：0或1",
+              "0被不等条件排除，且漏掉可取的2。"
+            ],
+            [
+              "B：1或3",
+              "3超过2的上界，且漏掉2。"
+            ],
+            [
+              "C：2或3",
+              "3不可能，且漏掉1。"
+            ],
+            [
+              "D：1或2",
+              "必要性与两种可取性均已证明。"
+            ]
+          ]
+        },
+        {
+          "kind": "note",
+          "text": "若把A²=O直接写成A=O，先乘J检查；若漏掉A≠A*，返回零矩阵与可逆两支。若只排出大秩就选答案，补上两个小块矩阵对全部原条件的回验。",
+          "styleRole": "旁注"
+        },
+        {
+          "kind": "note",
+          "text": "考场保留可逆与零矩阵两支的排除、$A^2=O$，再由列空间包含于 $Ax=0$ 的解空间得 $0<r(A)\\le2$。还须保留秩1和秩2的两个构造及其对全部原条件的回验；维数含义的重复说明可压缩，不能只交必要范围。",
+          "styleRole": "旁注"
+        }
+      ]
+    }
+  ],
+  "authorMetadata": {
+    "sourceSnapshots": {
+      "M2-2024-Q09": {
+        "id": "M2-2024-Q09",
+        "legacyKey": "2024:9",
+        "year": 2024,
+        "exam": "全国硕士研究生招生考试",
+        "subject": "数学（二）",
+        "paperIdentity": "用户提供本地题卷，不冒称官方全文逐字认证",
+        "questionNumber": 9,
+        "kind": "choice",
+        "score": 5,
+        "scoreEvidence": {
+          "kind": "pdf-section-heading",
+          "sourceId": "src8",
+          "page": 2,
+          "range": [
+            1,
+            10
+          ],
+          "each": 5,
+          "sectionScore": 50,
+          "exactText": "选择题，1—10题，每题5分，共50分"
+        },
+        "fullStem": "题干原文 设 $A$ 为4阶矩阵，$A^*$ 为 $A$ 的伴随矩阵，若 $A(A-A^*)=O$，且 $A\\ne A^*$，则 $r(A)$ 取值为（ ）。 0或1 1或3 2或3 1或2",
+        "fullStemStatus": "原转录逐字保留；待本轮完整原页核验后形成核准题面",
+        "originalTranscriptions": [
+          {
+            "id": "new-t24-9",
+            "stem": "题干原文 设 $A$ 为4阶矩阵，$A^*$ 为 $A$ 的伴随矩阵，若 $A(A-A^*)=O$，且 $A\\ne A^*$，则 $r(A)$ 取值为（ ）。 0或1 1或3 2或3 1或2",
+            "knowledge": "6 · 考查知识点 伴随矩阵恒等式；奇异矩阵；乘积秩不等式；平方为零的矩阵；参数取值可实现性。",
+            "sourceLinks": [
+              {
+                "id": "src8",
+                "page": 3
+              },
+              {
+                "id": "src21",
+                "page": 3
+              }
+            ]
+          }
+        ],
+        "sourceRecordAliases": [
+          "new-t24-9"
+        ],
+        "sources": [
+          {
+            "sourceId": "src8",
+            "kind": "paper",
+            "relativePath": "资料/真题原卷/2024年考研数学（二）真题.pdf",
+            "physicalPage": 3,
+            "printedPage": 2,
+            "sha256": "b359bba35eab0ba30433a0da2b3dbb85aa2b05ccaed9ade4a3b08b1933df2279",
+            "pageVerification": "主控已核"
+          },
+          {
+            "sourceId": "src21",
+            "kind": "answer",
+            "relativePath": "资料/答案解析/数学二解析2024.pdf",
+            "physicalPage": 3,
+            "printedPage": null,
+            "sha256": "97d7afcdb0a05562d5cba7612fa21e84b6c48fa1dab942c9dc06d5a81f7bd067",
+            "pageVerification": "历史定位，待本轮逐页核对"
+          }
+        ],
+        "ranges": [
+          "M2-2024-Q09-WHOLE"
+        ],
+        "graphics": {
+          "status": "主控已核本题无独立题图",
+          "items": []
+        },
+        "historicalAnalysis": {
+          "key": "2024:9",
+          "completeTarget": "由四阶矩阵的伴随矩阵关系和不等条件确定 r(A) 的所有可能取值并选项。",
+          "syllabusDomains": [
+            "L2"
+          ],
+          "requiredAbilities": [
+            "使用 AA*=|A|I 并区分可逆与奇异情形",
+            "从 A²=O 推出像空间包含于核空间及秩上界",
+            "结合 A≠A* 排除零秩并确认剩余秩可实现"
+          ],
+          "dependencyChain": [],
+          "conditionTraps": [
+            "A为4阶，秩上界由四维空间决定",
+            "A≠A*不能遗漏，否则零矩阵会被误纳入",
+            "题目问可能取值，要排除不可能也要确认可实现"
+          ],
+          "reviewNotes": [
+            "旧 adjugate 是关键关系；行列式恒等式并不等于独立的行列式计算任务。"
+          ],
+          "stemReadInFull": true,
+          "originalPdfReopened": false,
+          "agentDomainProposal": [
+            "L2"
+          ],
+          "rootFullTranscriptionRead": true,
+          "rootTaskAndScopeReviewed": true,
+          "analysisStatus": "完整原题任务分析；非教学或原题全解验收"
+        },
+        "materialDifferences": [],
+        "wholeClassification": {
+          "decision": null,
+          "singleMethodAlternative": "待固定粒度并独立求解后审查"
+        },
+        "reviewStatus": {
+          "source": "主控原卷核读完成",
+          "mathematics": "待完整重算",
+          "classification": "候选待裁定",
+          "teaching": "待审",
+          "release": "未发布"
+        },
+        "verifiedStem": "题干原文 设 $A$ 为4阶矩阵，$A^*$ 为 $A$ 的伴随矩阵，若 $A(A-A^*)=O$，且 $A\\ne A^*$，则 $r(A)$ 取值为（ ）。 0或1 1或3 2或3 1或2",
+        "verifiedStemStatus": "主控已对本地原卷完整题面核读；选项按原卷A/B/C/D顺序；仅有排版文字差异不改题意",
+        "paperReview": {
+          "actor": "/root",
+          "date": "2026-11-01",
+          "physicalPages": [
+            3
+          ],
+          "printedPages": [
+            2
+          ],
+          "images": [
+            "work/source-pages/2024-paper-p03.png"
+          ],
+          "sourceHash": "b359bba35eab0ba30433a0da2b3dbb85aa2b05ccaed9ade4a3b08b1933df2279",
+          "scope": "本题全部条件、选项、原问、图示与分值；不等于数学和教学通过",
+          "notes": []
+        }
+      }
+    },
+    "exportPolicy": "只导出sections",
+    "stage": "隔离审稿，状态以验收总表为准",
+    "navigation": "后置"
+  }
+}

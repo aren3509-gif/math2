@@ -1,0 +1,628 @@
+{
+  "unitId": "U-INT-PHYSICS-ELEMENT-draft",
+  "title": "物理量先找微元：局部压强、沿路分力与对称合力",
+  "dependsOn": [
+    "定积分累加意义",
+    "勾股距离",
+    "相似三角形",
+    "力的投影",
+    "牛顿引力定律及静水压强本节短补"
+  ],
+  "shortPrerequisites": [
+    {
+      "anchor": "PHYS-B01",
+      "title": "取小条带 写局部规律再累加",
+      "blocks": [
+        {
+          "text": "水深h处压强为p=ρgh，压强是单位面积上的力；面积微元dA受力dF=p dA。不同深度压强不同，所以先写每条薄带，不能统一用最深处压强。"
+        }
+      ]
+    },
+    {
+      "anchor": "PHYS-B02",
+      "title": "功只累计沿位移方向的分力",
+      "blocks": [
+        {
+          "text": "物体沿x轴移动，微小功为沿x方向的力分量乘dx。两单位质点相距r时引力大小G/r²；沿某方向投影还要乘方向对应的直角三角形边长除r。克服引力时，外力沿位移方向分量与引力该分量相反。",
+          "latex": "dW=F_xdx"
+        }
+      ]
+    },
+    {
+      "anchor": "PHYS-B03",
+      "title": "连续分布先取质量微元 再投影",
+      "blocks": [
+        {
+          "text": "线密度为1时长度dx的质量为dm=dx。对称位置的水平分力相反可相消，竖直分力同向相加。对称只能在先识别分力方向后使用，不能把力大小直接翻倍当合力。"
+        }
+      ]
+    }
+  ],
+  "methodDefinition": {
+    "candidateIds": [
+      "M-PHYS",
+      "M-AVG"
+    ],
+    "classification": "三种物理对象分别按本身局部规律建模，不把它们互当同任务独立题；共有微元思路仅为教学桥接。",
+    "firstWrittenLine": "先画物理位置、选微元坐标并标单位，写局部关系和所需方向分量，再积分。"
+  },
+  "guidedExample": {
+    "parentId": "M2-2020-Q12",
+    "goal": "求三角板一侧所受总水压力。",
+    "firstWrittenLine": "0\\le h\\le a,\\qquad w(h)=2(a-h),\\qquad dA=w(h)dh.",
+    "blocks": [
+      {
+        "text": "① 斜边2a为水平水面边，等腰直角三角形的顶点在水下。对称直角三角形可分成两个腰长a的直角等腰小三角形，所以总高为a。"
+      },
+      {
+        "text": "② 深度h处宽度由相似三角形从水面2a线性缩到深度a处的0，得w(h)=2(a−h)。取该深度薄水平条带。"
+      },
+      {
+        "text": "③ 压强ρgh乘条带面积，再对深度累加。",
+        "latex": "F=\\int_0^a\\rho gh\\,2(a-h)dh=2\\rho g\\left[\\frac{ah^2}{2}-\\frac{h^3}{3}\\right]_0^a=\\frac{\\rho ga^3}{3}"
+      }
+    ],
+    "knowledge": [
+      "静水压强",
+      "相似宽度",
+      "面积微元",
+      "定积分建模"
+    ],
+    "difficulty": "压强随深度增而条带宽度减，不能两个都取常数。",
+    "breakthrough": "选水平条带让同条带压强相同，再累加。",
+    "check": "板面积a²、重心深a/3，乘ρg得ρga³/3，可作作者回验；正文不必预先教静水合力定理。",
+    "result": "ρga³/3"
+  },
+  "secondTaskTeaching": {
+    "parentId": "M2-2025-Q06",
+    "goal": "完整选择克服引力做功的积分表达式。",
+    "firstWrittenLine": "r=\\sqrt{1+x^2},\\quad F_{\\mathrm{引},x}=-\\frac{G}{r^2}\\frac{x}{r}.",
+    "blocks": [
+      {
+        "text": "① 移动质点P在(x,0)，固定Q在(0,1)，距离r由勾股得出。引力指向Q，水平分量朝负x，投影比例x/r。"
+      },
+      {
+        "text": "② 克服该引力的外力沿正位移方向分量为相反数。",
+        "latex": "F_{\\mathrm{外},x}=\\frac{Gx}{(1+x^2)^{3/2}}"
+      },
+      {
+        "text": "③ 累计x从0到1的功，得到B。",
+        "latex": "W=\\int_0^1\\frac{Gx}{(1+x^2)^{3/2}}dx"
+      },
+      {
+        "text": "④ 排项：A只用引力大小未投影；C用竖直方向的1/r投影，不沿位移；D把无根据的x+1放入分子，均不符。作者可积分回验为G(1−1/√2)>0，但原问只要求选正确表达式。"
+      }
+    ],
+    "knowledge": [
+      "引力大小",
+      "方向投影",
+      "克服力做功",
+      "积分表达"
+    ],
+    "difficulty": "将引力大小直接乘水平位移会忽略夹角。",
+    "breakthrough": "先画连接两质点的直角三角形，水平边x、竖直边1，选择沿位移的x/r。",
+    "check": "x=0时引力水平分量应为0，B在起点为0，其他不满足该局部几何。",
+    "result": "B；功数值G(1−1/√2)仅作回验"
+  },
+  "reservedAuthorLesson": {
+    "parentId": "M2-2026-Q04",
+    "goal": "完整求线段所受引力的积分表达式。",
+    "firstWrittenLine": "dm=dx,\\quad r=\\sqrt{1+x^2},\\quad dF=\\frac{Gm\\,dx}{1+x^2}.",
+    "blocks": [
+      {
+        "text": "① 对称位置x与−x的水平分量互相抵消，总力沿竖直方向。竖直投影比例为1/r，不是x/r。",
+        "latex": "dF_y=\\frac{Gm\\,dx}{(1+x^2)^{3/2}}"
+      },
+      {
+        "text": "② 右半段积分再乘2，完整线段总力大小对应D。",
+        "latex": "F=2\\int_0^1\\frac{Gm}{(1+x^2)^{3/2}}dx"
+      },
+      {
+        "text": "③ A/B幂次1/2未含正确引力与投影合成；C分子x对应水平投影而水平总分量相消；D完整。原题说质点对线段的引力，方向朝质点向上；参考解用反作用线段对质点向下，其大小相同，题目版本和方向文字均保留。"
+      }
+    ],
+    "knowledge": [
+      "质量微元",
+      "对称合力",
+      "引力投影",
+      "积分表达"
+    ],
+    "difficulty": "对称消去方向与保留方向容易颠倒。",
+    "breakthrough": "先成对标力，再累计留下的竖直分量。",
+    "check": "原问求大小表达式；作用反作用大小相同，不能因此把方向文字混用。",
+    "result": "D"
+  },
+  "genericRemediation": [
+    {
+      "symptom": "用单一压强乘全板面积",
+      "returnAnchor": "PHYS-B01",
+      "action": "按同深度取条带，写p(h)dA。"
+    },
+    {
+      "symptom": "做功没有力的方向分量",
+      "returnAnchor": "PHYS-B02",
+      "action": "先投影到位移方向再乘dx。"
+    },
+    {
+      "symptom": "对称翻倍的是全部力大小",
+      "returnAnchor": "PHYS-B03",
+      "action": "先配对画水平抵消和竖直相加。"
+    }
+  ],
+  "studentFirstRelease": {
+    "include": [
+      "shortPrerequisites",
+      "methodDefinition",
+      "guidedExample",
+      "secondTaskTeaching",
+      "genericRemediation"
+    ],
+    "exclude": [
+      "reservedAuthorLesson",
+      "questionRecords中预留题"
+    ],
+    "independentQuestionIds": []
+  },
+  "visualDesignRequirements": [
+    {
+      "id": "2020Q12-pressure-strip",
+      "purpose": "真实等腰直角三角板，水面斜边2a，深度h处宽2(a−h)，薄条带及总高a",
+      "widthCm": 16.6,
+      "status": "需要简洁真实坐标几何图"
+    }
+  ],
+  "schemaVersion": "fullbook-unit-draft-v1",
+  "actualModel": "gpt-6.1-sol",
+  "reasoningEffort": "high (inherited dispatch)",
+  "status": "完整数学与教学作者候选，待主控审定；未发布",
+  "questionRecords": [
+    {
+      "parentId": "M2-2020-Q12",
+      "rangeIds": [
+        "M2-2020-Q12-WHOLE"
+      ],
+      "kind": "fill",
+      "score": 4,
+      "fullStem": "斜边长为 $2a$ 的等腰直角三角形平板铅直地沉没在水中，且斜边与水面相齐。记重力加速度为 $g$，水的密度为 $\\rho$，则该平板一侧所受的水压力为 ______。",
+      "options": null,
+      "sources": [
+        {
+          "sourceId": "src17",
+          "kind": "answer",
+          "relativePath": "资料/答案解析/数学二解析2020.pdf",
+          "physicalPage": 4,
+          "printedPage": null,
+          "sha256": "19bea13de6d530127921a3917f0dabdbd5e6f158d3ae6747426611de5b553f2c",
+          "pageVerification": "本轮已实看此物理页对应完整题面/题解段；原历史定位保留为来源身份，不再表示当前未读。"
+        },
+        {
+          "sourceId": "src4",
+          "kind": "paper",
+          "relativePath": "资料/真题原卷/2020年考研数学（二）真题.pdf",
+          "physicalPage": 3,
+          "printedPage": 2,
+          "sha256": "16418550646092f294bc9e2987f405f26061270ffda0d731ff992c036ae96a69",
+          "pageVerification": "主控原页已核"
+        }
+      ],
+      "authorOnlyReserved": false,
+      "independentStatus": "此前已看2020解析p4，非盲审",
+      "answer": "ρga³/3",
+      "independentFile": "geometry-physics-independent-before-comparison.json",
+      "referenceComparison": "完整原卷和对应参考段已实看，结果一致；所有原问保留。",
+      "completeParentTeaching": [
+        {
+          "parentId": "M2-2020-Q12",
+          "goal": "求三角板一侧所受总水压力。",
+          "firstWrittenLine": "0\\le h\\le a,\\qquad w(h)=2(a-h),\\qquad dA=w(h)dh.",
+          "blocks": [
+            {
+              "text": "① 斜边2a为水平水面边，等腰直角三角形的顶点在水下。对称直角三角形可分成两个腰长a的直角等腰小三角形，所以总高为a。"
+            },
+            {
+              "text": "② 深度h处宽度由相似三角形从水面2a线性缩到深度a处的0，得w(h)=2(a−h)。取该深度薄水平条带。"
+            },
+            {
+              "text": "③ 压强ρgh乘条带面积，再对深度累加。",
+              "latex": "F=\\int_0^a\\rho gh\\,2(a-h)dh=2\\rho g\\left[\\frac{ah^2}{2}-\\frac{h^3}{3}\\right]_0^a=\\frac{\\rho ga^3}{3}"
+            }
+          ],
+          "knowledge": [
+            "静水压强",
+            "相似宽度",
+            "面积微元",
+            "定积分建模"
+          ],
+          "difficulty": "压强随深度增而条带宽度减，不能两个都取常数。",
+          "breakthrough": "选水平条带让同条带压强相同，再累加。",
+          "check": "板面积a²、重心深a/3，乘ρg得ρga³/3，可作作者回验；正文不必预先教静水合力定理。",
+          "result": "ρga³/3",
+          "selectionReason": "选水平条带让同条带压强相同，再累加。",
+          "conditionsAndUses": [
+            {
+              "condition": "斜边2a与水面齐",
+              "use": "板总高a，深度h处宽2(a−h)。"
+            },
+            {
+              "condition": "求一侧水压力",
+              "use": "每条带用ρgh乘面积再积分。"
+            }
+          ],
+          "errorsAndRemediation": [
+            {
+              "wrong": "全板用同一压强",
+              "returnAnchor": "PHYS-B01",
+              "action": "写p(h)=ρgh"
+            },
+            {
+              "wrong": "把板高取2a",
+              "returnAnchor": "PHYS-B01",
+              "action": "由等腰直角几何核高a和宽2(a−h)"
+            }
+          ]
+        }
+      ],
+      "actualOriginalQuestions": [
+        {
+          "id": "M2-2020-Q12-WHOLE",
+          "originalMarker": null,
+          "rangeKind": "unnumbered-whole",
+          "text": "斜边长为 $2a$ 的等腰直角三角形平板铅直地沉没在水中，且斜边与水面相齐。记重力加速度为 $g$，水的密度为 $\\rho$，则该平板一侧所受的水压力为 ______。",
+          "sharedConditions": "斜边长为 $2a$ 的等腰直角三角形平板铅直地沉没在水中，且斜边与水面相齐。记重力加速度为 $g$，水的密度为 $\\rho$，则该平板一侧所受的水压力为 ______。",
+          "mathematics": {
+            "result": "ρga³/3",
+            "connectedFullParentDerivationRef": "#/questionRecords/0/completeParentTeaching"
+          },
+          "teaching": {
+            "connectedFullParentLessonRef": "#/questionRecords/0/completeParentTeaching",
+            "retainAllOriginalPartsInOrder": true,
+            "notIndependentProblemCount": "原问不另计新父题，未编号多目标保持WHOLE。"
+          }
+        }
+      ],
+      "teaching": {
+        "parentId": "M2-2020-Q12",
+        "goal": "求三角板一侧所受总水压力。",
+        "firstWrittenLine": "0\\le h\\le a,\\qquad w(h)=2(a-h),\\qquad dA=w(h)dh.",
+        "blocks": [
+          {
+            "text": "① 斜边2a为水平水面边，等腰直角三角形的顶点在水下。对称直角三角形可分成两个腰长a的直角等腰小三角形，所以总高为a。"
+          },
+          {
+            "text": "② 深度h处宽度由相似三角形从水面2a线性缩到深度a处的0，得w(h)=2(a−h)。取该深度薄水平条带。"
+          },
+          {
+            "text": "③ 压强ρgh乘条带面积，再对深度累加。",
+            "latex": "F=\\int_0^a\\rho gh\\,2(a-h)dh=2\\rho g\\left[\\frac{ah^2}{2}-\\frac{h^3}{3}\\right]_0^a=\\frac{\\rho ga^3}{3}"
+          }
+        ],
+        "knowledge": [
+          "静水压强",
+          "相似宽度",
+          "面积微元",
+          "定积分建模"
+        ],
+        "difficulty": "压强随深度增而条带宽度减，不能两个都取常数。",
+        "breakthrough": "选水平条带让同条带压强相同，再累加。",
+        "check": "板面积a²、重心深a/3，乘ρg得ρga³/3，可作作者回验；正文不必预先教静水合力定理。",
+        "result": "ρga³/3",
+        "selectionReason": "选水平条带让同条带压强相同，再累加。",
+        "conditionsAndUses": [
+          {
+            "condition": "斜边2a与水面齐",
+            "use": "板总高a，深度h处宽2(a−h)。"
+          },
+          {
+            "condition": "求一侧水压力",
+            "use": "每条带用ρgh乘面积再积分。"
+          }
+        ],
+        "errorsAndRemediation": [
+          {
+            "wrong": "全板用同一压强",
+            "returnAnchor": "PHYS-B01",
+            "action": "写p(h)=ρgh"
+          },
+          {
+            "wrong": "把板高取2a",
+            "returnAnchor": "PHYS-B01",
+            "action": "由等腰直角几何核高a和宽2(a−h)"
+          }
+        ]
+      }
+    },
+    {
+      "parentId": "M2-2025-Q06",
+      "rangeIds": [
+        "M2-2025-Q06-WHOLE"
+      ],
+      "kind": "choice",
+      "score": 5,
+      "fullStem": "设单位质点 $P,Q$ 分别位于点 $(0,0)$ 和 $(0,1)$ 处，$P$ 从点 $(0,0)$ 出发沿 $x$ 轴移动，记 $G$ 为引力常量，则当质点 $P$ 移动到点 $(1,0)$ 时，克服质点 $Q$ 的引力所做的功为（ ）。 $\\displaystyle\\int_0^1\\frac G{x^2+1}\\,dx$ $\\displaystyle\\int_0^1\\frac{Gx}{(x^2+1)^{3/2}}\\,dx$ $\\displaystyle\\int_0^1\\frac G{(x^2+1)^{3/2}}\\,dx$ $\\displaystyle\\int_0^1\\frac{G(x+1)}{(x^2+1)^{3/2}}\\,dx$",
+      "options": [
+        {
+          "label": "A",
+          "latex": "\\int_0^1\\frac G{x^2+1}dx"
+        },
+        {
+          "label": "B",
+          "latex": "\\int_0^1\\frac{Gx}{(x^2+1)^{3/2}}dx"
+        },
+        {
+          "label": "C",
+          "latex": "\\int_0^1\\frac G{(x^2+1)^{3/2}}dx"
+        },
+        {
+          "label": "D",
+          "latex": "\\int_0^1\\frac{G(x+1)}{(x^2+1)^{3/2}}dx"
+        }
+      ],
+      "sources": [
+        {
+          "sourceId": "src9",
+          "kind": "paper",
+          "relativePath": "资料/真题原卷/2025年考研数学（二）真题.pdf",
+          "physicalPage": 2,
+          "printedPage": 2,
+          "sha256": "1830ccc34bd127f76b526222d501f11b63bee69a783a4c5984fd83e0f260fd51",
+          "pageVerification": "主控已核"
+        },
+        {
+          "sourceId": "src22",
+          "kind": "answer",
+          "relativePath": "资料/答案解析/数学二解析2025.pdf",
+          "physicalPage": 2,
+          "printedPage": null,
+          "sha256": "0146c0edf822c6c9d857eb29a81b260f35a6c382340402b71610e893ceef1141",
+          "pageVerification": "完整对应参考段实看"
+        }
+      ],
+      "authorOnlyReserved": false,
+      "independentStatus": "此前2025解析p2已看，非盲审",
+      "answer": "B；功数值G(1−1/√2)仅作回验",
+      "independentFile": "geometry-physics-independent-before-comparison.json",
+      "referenceComparison": "完整原卷和对应参考段已实看，结果一致；所有原问保留。",
+      "completeParentTeaching": [
+        {
+          "parentId": "M2-2025-Q06",
+          "goal": "完整选择克服引力做功的积分表达式。",
+          "firstWrittenLine": "r=\\sqrt{1+x^2},\\quad F_{\\mathrm{引},x}=-\\frac{G}{r^2}\\frac{x}{r}.",
+          "blocks": [
+            {
+              "text": "① 移动质点P在(x,0)，固定Q在(0,1)，距离r由勾股得出。引力指向Q，水平分量朝负x，投影比例x/r。"
+            },
+            {
+              "text": "② 克服该引力的外力沿正位移方向分量为相反数。",
+              "latex": "F_{\\mathrm{外},x}=\\frac{Gx}{(1+x^2)^{3/2}}"
+            },
+            {
+              "text": "③ 累计x从0到1的功，得到B。",
+              "latex": "W=\\int_0^1\\frac{Gx}{(1+x^2)^{3/2}}dx"
+            },
+            {
+              "text": "④ 排项：A只用引力大小未投影；C用竖直方向的1/r投影，不沿位移；D把无根据的x+1放入分子，均不符。作者可积分回验为G(1−1/√2)>0，但原问只要求选正确表达式。"
+            }
+          ],
+          "knowledge": [
+            "引力大小",
+            "方向投影",
+            "克服力做功",
+            "积分表达"
+          ],
+          "difficulty": "将引力大小直接乘水平位移会忽略夹角。",
+          "breakthrough": "先画连接两质点的直角三角形，水平边x、竖直边1，选择沿位移的x/r。",
+          "check": "x=0时引力水平分量应为0，B在起点为0，其他不满足该局部几何。",
+          "result": "B；功数值G(1−1/√2)仅作回验",
+          "selectionReason": "先画连接两质点的直角三角形，水平边x、竖直边1，选择沿位移的x/r。",
+          "conditionsAndUses": [
+            {
+              "condition": "两质点均单位质量",
+              "use": "引力大小G/r²，不额外带质量。"
+            },
+            {
+              "condition": "P沿x方向移动且克服引力",
+              "use": "只取引力水平分量的相反数作外力功。"
+            }
+          ],
+          "errorsAndRemediation": [
+            {
+              "wrong": "直接积G/r²",
+              "returnAnchor": "PHYS-B02",
+              "action": "再乘x/r投影"
+            },
+            {
+              "wrong": "把引力功当克服功",
+              "returnAnchor": "PHYS-B02",
+              "action": "标水平引力负、外力正"
+            }
+          ]
+        }
+      ],
+      "actualOriginalQuestions": [
+        {
+          "id": "M2-2025-Q06-WHOLE",
+          "originalMarker": null,
+          "rangeKind": "unnumbered-whole",
+          "text": "设单位质点 $P,Q$ 分别位于点 $(0,0)$ 和 $(0,1)$ 处，$P$ 从点 $(0,0)$ 出发沿 $x$ 轴移动，记 $G$ 为引力常量，则当质点 $P$ 移动到点 $(1,0)$ 时，克服质点 $Q$ 的引力所做的功为（ ）。 $\\displaystyle\\int_0^1\\frac G{x^2+1}\\,dx$ $\\displaystyle\\int_0^1\\frac{Gx}{(x^2+1)^{3/2}}\\,dx$ $\\displaystyle\\int_0^1\\frac G{(x^2+1)^{3/2}}\\,dx$ $\\displaystyle\\int_0^1\\frac{G(x+1)}{(x^2+1)^{3/2}}\\,dx$",
+          "sharedConditions": "题干原文 设单位质点 $P,Q$ 分别位于点 $(0,0)$ 和 $(0,1)$ 处，$P$ 从点 $(0,0)$ 出发沿 $x$ 轴移动，记 $G$ 为引力常量，则当质点 $P$ 移动到点 $(1,0)$ 时，克服质点 $Q$ 的引力所做的功为（ ）。 $\\displaystyle\\int_0^1\\frac G{x^2+1}\\,dx$ $\\displaystyle\\int_0^1\\frac{Gx}{(x^2+1)^{3/2}}\\,dx$ $\\displaystyle\\int_0^1\\frac G{(x^2+1)^{3/2}}\\,dx$ $\\displaystyle\\int_0^1\\frac{G(x+1)}{(x^2+1)^{3/2}}\\,dx$",
+          "mathematics": {
+            "result": "B；功数值G(1−1/√2)仅作回验",
+            "connectedFullParentDerivationRef": "#/questionRecords/1/completeParentTeaching"
+          },
+          "teaching": {
+            "connectedFullParentLessonRef": "#/questionRecords/1/completeParentTeaching",
+            "retainAllOriginalPartsInOrder": true,
+            "notIndependentProblemCount": "原问不另计新父题，未编号多目标保持WHOLE。"
+          }
+        }
+      ],
+      "teaching": {
+        "parentId": "M2-2025-Q06",
+        "goal": "完整选择克服引力做功的积分表达式。",
+        "firstWrittenLine": "r=\\sqrt{1+x^2},\\quad F_{\\mathrm{引},x}=-\\frac{G}{r^2}\\frac{x}{r}.",
+        "blocks": [
+          {
+            "text": "① 移动质点P在(x,0)，固定Q在(0,1)，距离r由勾股得出。引力指向Q，水平分量朝负x，投影比例x/r。"
+          },
+          {
+            "text": "② 克服该引力的外力沿正位移方向分量为相反数。",
+            "latex": "F_{\\mathrm{外},x}=\\frac{Gx}{(1+x^2)^{3/2}}"
+          },
+          {
+            "text": "③ 累计x从0到1的功，得到B。",
+            "latex": "W=\\int_0^1\\frac{Gx}{(1+x^2)^{3/2}}dx"
+          },
+          {
+            "text": "④ 排项：A只用引力大小未投影；C用竖直方向的1/r投影，不沿位移；D把无根据的x+1放入分子，均不符。作者可积分回验为G(1−1/√2)>0，但原问只要求选正确表达式。"
+          }
+        ],
+        "knowledge": [
+          "引力大小",
+          "方向投影",
+          "克服力做功",
+          "积分表达"
+        ],
+        "difficulty": "将引力大小直接乘水平位移会忽略夹角。",
+        "breakthrough": "先画连接两质点的直角三角形，水平边x、竖直边1，选择沿位移的x/r。",
+        "check": "x=0时引力水平分量应为0，B在起点为0，其他不满足该局部几何。",
+        "result": "B；功数值G(1−1/√2)仅作回验",
+        "selectionReason": "先画连接两质点的直角三角形，水平边x、竖直边1，选择沿位移的x/r。",
+        "conditionsAndUses": [
+          {
+            "condition": "两质点均单位质量",
+            "use": "引力大小G/r²，不额外带质量。"
+          },
+          {
+            "condition": "P沿x方向移动且克服引力",
+            "use": "只取引力水平分量的相反数作外力功。"
+          }
+        ],
+        "errorsAndRemediation": [
+          {
+            "wrong": "直接积G/r²",
+            "returnAnchor": "PHYS-B02",
+            "action": "再乘x/r投影"
+          },
+          {
+            "wrong": "把引力功当克服功",
+            "returnAnchor": "PHYS-B02",
+            "action": "标水平引力负、外力正"
+          }
+        ]
+      }
+    },
+    {
+      "parentId": "M2-2026-Q04",
+      "rangeIds": [
+        "M2-2026-Q04-WHOLE"
+      ],
+      "kind": "choice",
+      "score": 5,
+      "fullStem": "线密度为1的线段，$x$ 在 $(-1,0)$ 和 $(1,0)$ 之间，质量为 $m$ 的质点在 $(0,1)$ 点，设 $G$ 为引力系数，求质点对线段的引力（ ）。 $\\displaystyle\\int_0^1\\frac{2Gmx}{(1+x^2)^{1/2}}\\,dx$ $\\displaystyle\\int_0^1\\frac{2Gm}{(1+x^2)^{1/2}}\\,dx$ $\\displaystyle\\int_0^1\\frac{2Gmx}{(1+x^2)^{3/2}}\\,dx$ $\\displaystyle\\int_0^1\\frac{2Gm}{(1+x^2)^{3/2}}\\,dx$",
+      "options": [
+        {
+          "label": "A",
+          "latex": "\\int_0^1\\frac{2Gmx}{(1+x^2)^{1/2}}dx"
+        },
+        {
+          "label": "B",
+          "latex": "\\int_0^1\\frac{2Gm}{(1+x^2)^{1/2}}dx"
+        },
+        {
+          "label": "C",
+          "latex": "\\int_0^1\\frac{2Gmx}{(1+x^2)^{3/2}}dx"
+        },
+        {
+          "label": "D",
+          "latex": "\\int_0^1\\frac{2Gm}{(1+x^2)^{3/2}}dx"
+        }
+      ],
+      "sources": [
+        {
+          "sourceId": "src10",
+          "kind": "paper",
+          "relativePath": "资料/真题原卷/2026年考研数学（二）真题.pdf",
+          "physicalPage": 1,
+          "printedPage": 1,
+          "sha256": "e03b3d49673e86e69a7507b6f14e458da90384ec741f3ee7a8cc5c31f00ae19c",
+          "pageVerification": "主控已核"
+        },
+        {
+          "sourceId": "src23",
+          "kind": "answer",
+          "relativePath": "资料/答案解析/数学二解析2026.pdf",
+          "physicalPage": 2,
+          "printedPage": null,
+          "sha256": "273b783c615d9df1cd81c2cc337318d96055f50509ed1529d9d0969e12ccab3c",
+          "pageVerification": "完整对应参考段实看"
+        }
+      ],
+      "authorOnlyReserved": true,
+      "independentStatus": "作者预留；此前参考p1有接触，逐题不计严格盲审",
+      "answer": "D",
+      "independentFile": "geometry-physics-independent-before-comparison.json",
+      "referenceComparison": "完整原卷和对应参考段已实看，结果一致；所有原问保留。",
+      "completeParentTeaching": [
+        {
+          "parentId": "M2-2026-Q04",
+          "goal": "完整求线段所受引力的积分表达式。",
+          "firstWrittenLine": "dm=dx,\\quad r=\\sqrt{1+x^2},\\quad dF=\\frac{Gm\\,dx}{1+x^2}.",
+          "blocks": [
+            {
+              "text": "① 对称位置x与−x的水平分量互相抵消，总力沿竖直方向。竖直投影比例为1/r，不是x/r。",
+              "latex": "dF_y=\\frac{Gm\\,dx}{(1+x^2)^{3/2}}"
+            },
+            {
+              "text": "② 右半段积分再乘2，完整线段总力大小对应D。",
+              "latex": "F=2\\int_0^1\\frac{Gm}{(1+x^2)^{3/2}}dx"
+            },
+            {
+              "text": "③ A/B幂次1/2未含正确引力与投影合成；C分子x对应水平投影而水平总分量相消；D完整。原题说质点对线段的引力，方向朝质点向上；参考解用反作用线段对质点向下，其大小相同，题目版本和方向文字均保留。"
+            }
+          ],
+          "knowledge": [
+            "质量微元",
+            "对称合力",
+            "引力投影",
+            "积分表达"
+          ],
+          "difficulty": "对称消去方向与保留方向容易颠倒。",
+          "breakthrough": "先成对标力，再累计留下的竖直分量。",
+          "check": "原问求大小表达式；作用反作用大小相同，不能因此把方向文字混用。",
+          "result": "D",
+          "selectionReason": "先成对标力，再累计留下的竖直分量。",
+          "conditionsAndUses": [
+            {
+              "condition": "线密度1且左右对称",
+              "use": "dm=dx，水平分量抵消、竖直分量加倍。"
+            }
+          ]
+        }
+      ],
+      "actualOriginalQuestions": [
+        {
+          "id": "M2-2026-Q04-WHOLE",
+          "originalMarker": null,
+          "rangeKind": "unnumbered-whole",
+          "text": "线密度为1的线段，$x$ 在 $(-1,0)$ 和 $(1,0)$ 之间，质量为 $m$ 的质点在 $(0,1)$ 点，设 $G$ 为引力系数，求质点对线段的引力（ ）。 $\\displaystyle\\int_0^1\\frac{2Gmx}{(1+x^2)^{1/2}}\\,dx$ $\\displaystyle\\int_0^1\\frac{2Gm}{(1+x^2)^{1/2}}\\,dx$ $\\displaystyle\\int_0^1\\frac{2Gmx}{(1+x^2)^{3/2}}\\,dx$ $\\displaystyle\\int_0^1\\frac{2Gm}{(1+x^2)^{3/2}}\\,dx$",
+          "sharedConditions": "题干原文 线密度为1的线段，$x$ 在 $(-1,0)$ 和 $(1,0)$ 之间，质量为 $m$ 的质点在 $(0,1)$ 点，设 $G$ 为引力系数，求质点对线段的引力（ ）。 $\\displaystyle\\int_0^1\\frac{2Gmx}{(1+x^2)^{1/2}}\\,dx$ $\\displaystyle\\int_0^1\\frac{2Gm}{(1+x^2)^{1/2}}\\,dx$ $\\displaystyle\\int_0^1\\frac{2Gmx}{(1+x^2)^{3/2}}\\,dx$ $\\displaystyle\\int_0^1\\frac{2Gm}{(1+x^2)^{3/2}}\\,dx$",
+          "mathematics": {
+            "result": "D",
+            "connectedFullParentDerivationRef": "#/questionRecords/2/completeParentTeaching"
+          },
+          "teaching": {
+            "connectedFullParentLessonRef": "#/questionRecords/2/completeParentTeaching",
+            "retainAllOriginalPartsInOrder": true,
+            "notIndependentProblemCount": "原问不另计新父题，未编号多目标保持WHOLE。"
+          }
+        }
+      ]
+    }
+  ],
+  "reviewLimits": [
+    "本代理多数题已接触旧解析，不冒称盲审",
+    "作者预留题面、方法、解析全部不导入学生初版",
+    "完整原题所有问连贯，不拆小问作独立新题",
+    "没有真实学生效果记录，未操作WPS桌面或正式源"
+  ]
+}

@@ -1,0 +1,248 @@
+{
+  "actualModel": "gpt-6.1-sol",
+  "reasoningEffort": "high",
+  "scope": [
+    "U03",
+    "U05",
+    "U06",
+    "U07",
+    "U08",
+    "U09",
+    "U10"
+  ],
+  "coverage": {
+    "units": 7,
+    "parents": 7,
+    "originalRanges": 7,
+    "fullBodyReviewed": 7,
+    "changedCandidates": 6,
+    "unchangedUnits": [
+      "U08"
+    ]
+  },
+  "purpose": "历史完整解法与表达优选，已对完整题面重新推算，比较合理替代并实际修订缺口。",
+  "independence": "本代理此前已读这些单元；本次先单独按完整题面重新推算再重读当前完整解析，不宣称首次盲解或代替主控/独立数学复核。",
+  "workflow": [
+    "完整题面与来源/用途核对",
+    "先保存按题面重推记录，再读当前完整正文与既有数学分类证据",
+    "逐题比较前置、条件、计算稳定性、易错项与回查",
+    "仅对实际缺口形成隔离候选；主控后续独算/独审与唯一接入"
+  ],
+  "inputs": {
+    "执行方案.md": "408856b513eb033c5080ee66957e698e5a440e63f8ebe4bc569d24d995035690",
+    "data/正文优选工作流.json": "15d1ee91a1ced0b2e520845c78544d7791411eaedf6daf6ee412a2092365ed5d",
+    "work\\agents\\body-concision\\historical-route-review\\inputs.json": "f47e3a3b3f18bed260deb900d7129a828eddbaa4094085f52926d09dee58d032"
+  },
+  "evidence": {
+    "independent-derivations.json": "2294fd50f5630e9fedd6fe09dfc00c6ab0c710b5a0de0ba3fe740b519c5777d4",
+    "route-comparison-addendum.json": "a4f4849eb879432742088223853bf87fc21c1cb351ea1e850158132611ab873f",
+    "source-and-evidence-reuse.json": "cdb0d76097e2f51e33669d6bc02d230e2383080fd4540560e394ab45e219a1d3",
+    "changes.json": "2b525080cfaf44637ff93c4533a319b82f4dd20875ff3c94befabf238250eaac",
+    "exact-checks.json": "8cc73348b32b0e6ddec0c7f878d919140bea70d7c0a239cab5e9554c9661549e",
+    "validation.json": "e4bba982b98bac3005046584cfd1946a016fa3d5ea2d26652ce218bb867cd927"
+  },
+  "sourcePolicy": {
+    "allQuestionAndAnswerPDFHashesMatch": true,
+    "existingRootSourceReviewReused": true,
+    "newPDFPagesOpenedThisTask": 0,
+    "reason": "题干选项与原问保持不变；现有原页实看证据和当前PDF哈希有效，无新增来源歧义，不重渲染原页。U08解析中间逆系数差异继续保留。"
+  },
+  "units": [
+    {
+      "unitId": "U03",
+      "inputPath": "content/U03/学习正文.json",
+      "inputSHA": "8636638cc213ea7237b6040ead79a9493328d27af247fe9eabb5ca4cef31a8d2",
+      "candidatePath": "work/agents/body-concision/historical-route-review/U03.json",
+      "candidateSHA": "930efdbed0bf31456a07c14ebd0deb4a568a4712fe15c650bc1dd1e0c69b9320",
+      "status": "修订候选待主控独算/复核",
+      "rederivedResult": "-4",
+      "routeComparison": "分别算两个代数余子式也仅需展开，但重复两个三阶式及位置符号，保留识别一次整行展开的主线。",
+      "selectedRoute": "R3两次倍加后连续沿(3,3)展开，4(1−2)=−4；替换原主线",
+      "W061toW070Review": {
+        "learningTargetAndFirstAction": "已核现sections明确交代",
+        "conditionsAndBranches": "已逐题核完整定义域、端点/接点或非零/可逆；不增题设",
+        "fullDerivationAndAllRequests": "已对7个WHOLE逐项重推；U10保留导数及最小值两所求",
+        "knowledgeDifficultyCommonErrors": "已核各题具体标签与出错位置",
+        "checksAndRemedy": "已有逐题实际回查及表格补救；保留原定位",
+        "W064": "已有紧凑式已随新主线同步，并明确保留两次倍加、展开系数和二阶计算。"
+      },
+      "diffCount": 4,
+      "classificationChanged": false
+    },
+    {
+      "unitId": "U05",
+      "inputPath": "content/U05/学习正文.json",
+      "inputSHA": "11a1dbb2f465bbf82e715884420b56b281f68027a58b6e98308d2df227f0d768",
+      "candidatePath": "work/agents/body-concision/historical-route-review/U05.json",
+      "candidateSHA": "cde0e62548d31c4e680144d7629d5e6e6da4c7d3dbf22cc3eaa908d1cdfd726c",
+      "status": "修订候选待主控独算/复核",
+      "rederivedResult": "C",
+      "routeComparison": "1附近可用(1+h)^(1/[h(1-h)])配基本e极限，0和2仍要判号；取对数统一所有点且条件透明。洛必达引入不必要前置。",
+      "selectedRoute": "保留原主线；已比较替代而非照抄",
+      "W061toW070Review": {
+        "learningTargetAndFirstAction": "已核现sections明确交代",
+        "conditionsAndBranches": "已逐题核完整定义域、端点/接点或非零/可逆；不增题设",
+        "fullDerivationAndAllRequests": "已对7个WHOLE逐项重推；U10保留导数及最小值两所求",
+        "knowledgeDifficultyCommonErrors": "已核各题具体标签与出错位置",
+        "checksAndRemedy": "已有逐题实际回查及表格补救；保留原定位",
+        "W064": "新增JUMP_RESULT末尾同线压缩说明。"
+      },
+      "diffCount": 2,
+      "classificationChanged": false
+    },
+    {
+      "unitId": "U06",
+      "inputPath": "content/U06/学习正文.json",
+      "inputSHA": "59ac0eded863a76ea51e1256047b1afebe857602d8c4fb24f4f4d78c40dc5cda",
+      "candidatePath": "work/agents/body-concision/historical-route-review/U06.json",
+      "candidateSHA": "060cfb0fc0fcfa3f220072062ba76576869dcb8a349fadeda8ae20135e3cc974",
+      "status": "修订候选待主控独算/复核",
+      "rederivedResult": "y=x+π/2（两端）",
+      "routeComparison": "准确拆式后直接写f=x+π/2+o(1)较短，但初学读者仍需解释斜率截距与差趋0。原k、b框架更可迁移，不必洛必达。",
+      "selectedRoute": "保留原主线；已比较替代而非照抄",
+      "W061toW070Review": {
+        "learningTargetAndFirstAction": "已核现sections明确交代",
+        "conditionsAndBranches": "已逐题核完整定义域、端点/接点或非零/可逆；不增题设",
+        "fullDerivationAndAllRequests": "已对7个WHOLE逐项重推；U10保留导数及最小值两所求",
+        "knowledgeDifficultyCommonErrors": "已核各题具体标签与出错位置",
+        "checksAndRemedy": "已有逐题实际回查及表格补救；保留原定位",
+        "W064": "已有ASY_CHECK紧凑k±、b±及两端说明，完整可保留。"
+      },
+      "diffCount": 1,
+      "classificationChanged": false
+    },
+    {
+      "unitId": "U07",
+      "inputPath": "content/U07/学习正文.json",
+      "inputSHA": "428cf19f4af45aea75d3ce96c0ed56b1861e7bacfeb04be90546cbeb2011a48f",
+      "candidatePath": "work/agents/body-concision/historical-route-review/U07.json",
+      "candidateSHA": "614ccfa351ed6c0bacee8eb3911c7b93aec40efe343c97418b1622a5217443cc",
+      "status": "修订候选待主控独算/复核",
+      "rederivedResult": "B",
+      "routeComparison": "把四项都行化简也能做，但增加多轮算术；按列关系筛除三项再核B不要求秩，现主线已兼顾可达与不可能。",
+      "selectedRoute": "保留原主线；已比较替代而非照抄",
+      "W061toW070Review": {
+        "learningTargetAndFirstAction": "已核现sections明确交代",
+        "conditionsAndBranches": "已逐题核完整定义域、端点/接点或非零/可逆；不增题设",
+        "fullDerivationAndAllRequests": "已对7个WHOLE逐项重推；U10保留导数及最小值两所求",
+        "knowledgeDifficultyCommonErrors": "已核各题具体标签与出错位置",
+        "checksAndRemedy": "已有逐题实际回查及表格补救；保留原定位",
+        "W064": "新增ROW_EXCLUDE末尾同线压缩说明。"
+      },
+      "diffCount": 1,
+      "classificationChanged": false
+    },
+    {
+      "unitId": "U08",
+      "inputPath": "content/U08/学习正文.json",
+      "inputSHA": "e7c0a73c1aefba3115a05894543da26151d52a5ababb2d4091953e6b08438930",
+      "candidatePath": null,
+      "candidateSHA": null,
+      "status": "全量比较后保留原正文，不强改",
+      "rederivedResult": "C",
+      "routeComparison": "直接对未知九元使用P的加行加列效果可解，但更易混列位置及平方倍数；逐选项验证会重复乘法。现明确左右逆乘更稳定。",
+      "selectedRoute": "保留原主线；已比较替代而非照抄",
+      "W061toW070Review": {
+        "learningTargetAndFirstAction": "已核现sections明确交代",
+        "conditionsAndBranches": "已逐题核完整定义域、端点/接点或非零/可逆；不增题设",
+        "fullDerivationAndAllRequests": "已对7个WHOLE逐项重推；U10保留导数及最小值两所求",
+        "knowledgeDifficultyCommonErrors": "已核各题具体标签与出错位置",
+        "checksAndRemedy": "已有逐题实际回查及表格补救；保留原定位",
+        "W064": "已有MAT_CHECK紧凑逆乘式并要求实际中间乘积，不需修改。"
+      },
+      "diffCount": 0,
+      "classificationChanged": false
+    },
+    {
+      "unitId": "U09",
+      "inputPath": "content/U09/学习正文.json",
+      "inputSHA": "1e67d98ad5f85f5ae74a813fb0883e8c4c3b144ad670b526f123ac336dbe5efb",
+      "candidatePath": "work/agents/body-concision/historical-route-review/U09.json",
+      "candidateSHA": "b1593910f60a854f78fa69775e483b51eb0e9ba13a77c76b7129c12e3a105447",
+      "status": "修订候选待主控独算/复核",
+      "rederivedResult": "D",
+      "routeComparison": "分段积分再调常数也可，但需引入积分算法，且最终仍要验证接点可导；已给候选时求导+连续筛选+差商最省前置。",
+      "selectedRoute": "保留原主线；已比较替代而非照抄",
+      "W061toW070Review": {
+        "learningTargetAndFirstAction": "已核现sections明确交代",
+        "conditionsAndBranches": "已逐题核完整定义域、端点/接点或非零/可逆；不增题设",
+        "fullDerivationAndAllRequests": "已对7个WHOLE逐项重推；U10保留导数及最小值两所求",
+        "knowledgeDifficultyCommonErrors": "已核各题具体标签与出错位置",
+        "checksAndRemedy": "已有逐题实际回查及表格补救；保留原定位",
+        "W064": "新增ANTI_JOIN末尾同线压缩说明。"
+      },
+      "diffCount": 1,
+      "classificationChanged": false
+    },
+    {
+      "unitId": "U10",
+      "inputPath": "content/U10/学习正文.json",
+      "inputSHA": "c583b5fdf6b5fcf67f0a87e1625f05c2f7fd6a378c656027c334c76ccde5923f",
+      "candidatePath": "work/agents/body-concision/historical-route-review/U10.json",
+      "candidateSHA": "d78ad7552d2fe05437985de73c39760fa5b9e6adf9bd096c3def3a54b460b6cb",
+      "status": "修订候选待主控独算/复核",
+      "rederivedResult": "f′分段如上；min f=1/4",
+      "routeComparison": "直接在积分内对x求导需证明变号点与求导换序合法；以x²看绝对偏差的中位数原理也增加新定理且仍须交f′。保留先显式分段、接点差商、全域导数符号。",
+      "selectedRoute": "保留原主线；已比较替代而非照抄",
+      "W061toW070Review": {
+        "learningTargetAndFirstAction": "已核现sections明确交代",
+        "conditionsAndBranches": "已逐题核完整定义域、端点/接点或非零/可逆；不增题设",
+        "fullDerivationAndAllRequests": "已对7个WHOLE逐项重推；U10保留导数及最小值两所求",
+        "knowledgeDifficultyCommonErrors": "已核各题具体标签与出错位置",
+        "checksAndRemedy": "已有逐题实际回查及表格补救；保留原定位",
+        "W064": "新增ABS_MIN末尾同线压缩说明。"
+      },
+      "diffCount": 1,
+      "classificationChanged": false
+    }
+  ],
+  "allIssuesAndActions": [
+    {
+      "unitId": "U03",
+      "issue": "原主线C2倍加后须算两个二阶子式并相减，展开和外层相减的负号较多。另有“不另乘系数”可误导展开步骤及a_ij裸记号。",
+      "action": "改用两次第3行倍加，再连续沿(3,3)展开，只算一个二阶式；初学与考场版同步。明确倍加保值、展开仍乘元素及符号，规范下标。",
+      "mathChange": "计算路线变化；结论−4、方法M-DET和题面不变，须主控独算/另审。"
+    },
+    {
+      "unitId": "U05",
+      "issue": "双侧分类开头称“内点”不够精确；缺明确同线考场压缩指导。",
+      "action": "改为左右都能沿定义域靠近，补取对数—逐点极限—分类同线保留项。",
+      "mathChange": "无主解路线、定理条件或结论变化。"
+    },
+    {
+      "unitId": "U06",
+      "issue": "“半个圆周角”不直接支持下行π/2夹逼常数。",
+      "action": "从反正切值域明确绝对值<π/2。",
+      "mathChange": "数学解释边界表达精确化；原夹逼式、主解与结论不变。"
+    },
+    {
+      "unitId": "U07",
+      "issue": "缺明确考场可压缩动作。",
+      "action": "保留行操作链和目标矩阵，压缩逐元素口头说明；排除项的可逆性/零列理由保留。",
+      "mathChange": "无。"
+    },
+    {
+      "unitId": "U09",
+      "issue": "缺明确考场可压缩动作。",
+      "action": "各段导数及选项排除可合写，D左右差商必须保留。",
+      "mathChange": "无。"
+    },
+    {
+      "unitId": "U10",
+      "issue": "缺明确考场可压缩动作。",
+      "action": "明确两段函数、接点差商、完整导数、全域符号和最小值均保留，常规幂积分可合并。",
+      "mathChange": "无。"
+    }
+  ],
+  "remainingFindings": [],
+  "pendingBeforeAdmission": [
+    "主控独算U03新主线并核U06准确边界表达，按影响范围完成独立数学/教学审查。",
+    "主控核各候选新增W064段及邻接，按现行P5—P8冻结新哈希后唯一受控接入。"
+  ],
+  "limitations": [
+    "未改content、状态、总账、delivery、HTML、831或学生真实记录。",
+    "候选原作者元数据作为历史记录原样保留，不将旧数学审查哈希冒充新候选审定。",
+    "未创建/打开/渲染DOCX，不授WPS排版、跳转或发布通过。",
+    "选法是在已比较合理路线中面向零基础的取舍，不宣称绝对最优。"
+  ]
+}

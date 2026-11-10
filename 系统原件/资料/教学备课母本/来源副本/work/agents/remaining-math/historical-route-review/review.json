@@ -1,0 +1,144 @@
+{
+  "schemaVersion": 1,
+  "kind": "historical-five-unit-math-route-and-teaching-review",
+  "actualModel": "gpt-6-astra",
+  "reasoningEffort": "high",
+  "createdAt": "2026-11-03T00:11:43.475117+08:00",
+  "inputSHA256": {
+    "work/agents/remaining-math/historical-route-review/independent.json": "75432793ae61775d66b3e460b5ac0085cb293f7f25d5baeaf5246ec75dc16d35",
+    "work/agents/remaining-math/historical-route-review/diff.json": "eaa46d3ce09e068e4ea1cf9e707e2bd33f093cfdf710479202e903f73e121486",
+    "work/agents/remaining-math/historical-route-review/route-alternatives.json": "59f05b00460e8c21366cd405bbe0f1934d112242137aa103df2c62fa62913e6e",
+    "content/U12/学习正文.json": "4899837d8eb6bc522fe5b2f999e9ff2e17c352b0fbd538838c6261caf95f85fd",
+    "work/agents/remaining-math/historical-route-review/U12.json": "26565b8dcd6cbbcc260cd64cfc28ffdd56cdfb940fed419dca9832c1b1090d6f",
+    "content/U13/学习正文.json": "c3a766ce4f6c444f44f50f189a18acfad6982b7d19e7ade2b776c33db69ce34c",
+    "work/agents/remaining-math/historical-route-review/U13.json": "756ec748125095d86a1c98fdb907768480525bc512390d4e650966acc86335d1",
+    "content/U18/学习正文.json": "44a3e14f7243d389095f809c4412ae4b20e72db142324905dbefadf11c557745",
+    "work/agents/remaining-math/historical-route-review/U18.json": "3aa62d1a14db8a6c521015d33c22e6cf13f3da8d00a8afb87055cf0dd1222ff1",
+    "content/U19/学习正文.json": "6468ca192a7d10d4265becac4178c88bd79c1d588abb92f8da441fbf2de5f692",
+    "work/agents/remaining-math/historical-route-review/U19.json": "e6b5ae843e70ea08568b3611012fdcd3f0b4a08e79fe102904d1480a679f0080",
+    "content/U02/正文源.json": "f4b770fd35a9da04a6209ddec98123a165628909f4ab5ee744e4bfddb7e5718b",
+    "work/agents/remaining-math/historical-route-review/U02.json": "f4b770fd35a9da04a6209ddec98123a165628909f4ab5ee744e4bfddb7e5718b",
+    "content/U03/学习正文.json": "8636638cc213ea7237b6040ead79a9493328d27af247fe9eabb5ca4cef31a8d2",
+    "content/U07/学习正文.json": "428cf19f4af45aea75d3ce96c0ed56b1861e7bacfeb04be90546cbeb2011a48f",
+    "content/U08/学习正文.json": "e7c0a73c1aefba3115a05894543da26151d52a5ababb2d4091953e6b08438930",
+    "content/U13/assets/参数三分支.png": "0c9a9e1da69989db0cb0e55d339f76db7446977074a0368eb297b4c37c24770d",
+    "content/U13/assets/参数三分支.svg": "a3794dd6b0d64f4084a85b2b286dfa50bd9d76e5336ccee4b060d6023acdd10d",
+    "content/U02/assets/一阶因子三种情况.png": "f4f97e5da6ae88872ff815c0d20a83bf6dbd50e048f26619019d3fa54e35e31e",
+    "content/U02/assets/一阶因子三种情况.svg": "9026ad326f05158fdd6e2d5c2feb8860d1c84b4d9c1338afcd8049e2edc39797",
+    "content/U02/assets/二阶因子三种情况.png": "b8a1f3861cc845cdaaa19e6540787f3c8a1a6f0fa26e1a431bbaf3454ff94642",
+    "content/U02/assets/二阶因子三种情况.svg": "7b7158b5ab7c745c1eb7124df8a1dcdc64755ddb9cd71bd2457ddd2f990889af",
+    "work/build_u02.py": "fb140013c22f5e878d6f93475943ca6772ffcdf3ff30e3971cd74b1903f89064"
+  },
+  "scope": "U12/U13/U18/U19全部sections及U02/main；6父题7原问。仅隔离候选和证据，不修改正式content/方法库/总账/状态。",
+  "independence": "先仅题面自主重推并冻结independent.json，再审完整现稿。中断后核五正式输入哈希仍与冻结一致，复用有效独推，不重复计算。候选为本代理本次表达修订与自核，不能冒充另一个独立模型对本次编辑的二次验收。",
+  "sourcePreservation": "原题、全部原问、选项、来源元数据、数学主解均保持；原卷有效证据复用，未重渲/重新实看原卷，图核明确仅教学资产。",
+  "items": [
+    {
+      "unitId": "U12",
+      "parentIds": [
+        "M2-2023-Q16"
+      ],
+      "completeTasks": "原题只求指定三阶行列式，结果8；没有凭空增加求a,b为原问。",
+      "independentEvidence": "independent.json/items[0]；另以行基表示推8，与正文增广四阶行列式路线一致。",
+      "routeDecision": "保持原列组合→零四阶行列式→沿常数列两项展开。只需已有列倍加和余子式符号；行基表示需要基及表示唯一的后置前置，不换为主线。",
+      "allConditionsAndCalculation": "“有解”提供同一组x同时满足四方程；列关系不需实际解出x，也不除a,b。第四列的(1,4)为负、(4,4)为正，删行后不再换序，0=-D+2×4。所有符合题意参数统一覆盖。",
+      "alternativeReview": "原备用参数路线a2,b-4及a-1,b7/2全算正确，重根未漏；但它要求额外三次因式分解及两套相容计算，无须放学生主流程再走完整一遍。已完整保留route-alternatives.json，作者可据此交叉验证。",
+      "prerequisites": "U03 LADET_COFACTOR、LADET_TRANSFORM真实存在；列向量及“同一个解”的含义在本单元当场讲解。",
+      "remedy": "保留DEP_REMEDY四条症状→返回动作表，以及DEP_WORKED位置符号/行顺序回查；无需通过完整解参才能自检。",
+      "W064": "在DEP_WORKED末新增同线考场提示，保留列关系、零行列式、两位置符号、目标值；不另解参数。",
+      "candidateChanges": "仅新增1 note，移出DEP_REMEDY前6块备用长解并改节标题，主线公式和原题完全不动。",
+      "mathematicsChanged": false
+    },
+    {
+      "unitId": "U13",
+      "parentIds": [
+        "M2-2016-Q22"
+      ],
+      "completeTasks": "两原问：无解给a0；指定新方程通解(1,-2,0)^T+t(0,-1,1)^T，t∈R。",
+      "independentEvidence": "independent.json/items[1]，用另一合法首行选取独算得到同一未除参数末行及通解。",
+      "routeDecision": "保持原两次整行倍加，不先算det再另查相容；第二问直接乘出新方程，不引最小二乘/伪逆。",
+      "allConditionsAndCalculation": "未除参末行a(2-a)x3=a-2；a0矛盾、a2为0=0且前两行实际有无穷解、其余明确唯一解(2,1/a-3,-1/a)。A^TA与A^Tβ全元素正确；反向覆盖证明任意解都由自由x3取得。残差(-1,0,1)非零而A^T残差0，解释新旧不同解。",
+      "prerequisites": "U07 ROW_RULES、U08 MAT_PRODUCT/MAT_INVERSE真实存在；本单元另教增广阵、零行翻译、参数分支和自由元，不需先背秩。",
+      "remedy": "全部6节中的常数列、最新行、除参分支、转置不可约、通解覆盖都有短补入口；不需另加重复计算。",
+      "figure": "实际view_image参数三分支PNG；a0/2/其余三枝及不约参警示与正文相符，无遮挡影响含义，PNG/SVG哈希绑定。",
+      "W064": "ELIM_REMEDY追加1 note，明确保留三参数支、新系数/右端和任意参数通解；仅压缩示范乘法与残差解释。",
+      "candidateChanges": "仅新增1 note，数学公式/题面/图/元数据不改。",
+      "mathematicsChanged": false
+    },
+    {
+      "unitId": "U18",
+      "parentIds": [
+        "M2-2018-Q21"
+      ],
+      "completeTasks": "先完整证明收敛，再求极限0；未以候选根代替收敛。",
+      "independentEvidence": "independent.json/items[2]，LMVT中值点直接为下一项的独推与现夹界归纳等价。",
+      "routeDecision": "保留现一般指数夹界→递推正性递减→单调有界→正极限反证。可缩为下一项就是中值点，但现式只多一行夹界，且能复用同一一般不等式处理末尾L>0，更易检查合法性；无必要重写主线。",
+      "allConditionsAndCalculation": "LMVT区间[0,t]连续及内部可导、t>0后才除t；真数>1保证后项存在为正；指数/对数严格单调得0<x(n+1)<xn。L≥0而非L>0；移位同极限，原乘积式连续取极限，仅L>0重用1-e^-L<L，保留L0。未把数列严格号直接传极限。",
+      "prerequisites": "本单元表说明归纳、单调有界和取极限；中值定理的条件、式与含义现地给出，指数/对数单调为初等函数前置。",
+      "remedy": "四个常见断点均有定点返回：先设极限、对数域、严格号传极限、漏零分支。",
+      "W064": "SEQ_REC_RESULT末追加1 note，按同一链条保留夹界、归纳、下界、原式取极限与正支矛盾；定义表可省。",
+      "candidateChanges": "仅新增1 note，未更换方法或数学推导。",
+      "mathematicsChanged": false
+    },
+    {
+      "unitId": "U19",
+      "parentIds": [
+        "M2-2018-Q13",
+        "M2-2025-Q01"
+      ],
+      "completeTasks": "2018定点偏导1/4；2025一般两偏导之和z/(z+1)(e^-x²-e^-y²)，选A，四选项完整。",
+      "independentEvidence": "independent.json/items[3:5]；分别核h严格增、隐函数系数和上下限符号。",
+      "routeDecision": "保持先点值后回一般式隐导；第二题先两条偏导再相加。直接用隐函数商公式亦可，但容易混淆F的偏导与z的偏导，当前逐项链式更适合初学。",
+      "allConditionsAndCalculation": "lnz域z>0，第一题h′=1/z+e^(z−1)>0使点上正解z1唯一且可微，不能先置z1再求导。第二题h=z+lnz跨全实值且h′>0，积分有限无需x≥y；连续内核基本定理可用，不需e^-t²显式原函数；下限负号、z/(z+1)非零系数均正确。",
+      "prerequisites": "偏导定义、可微线性近似与充分条件、隐函数正则条件、链式规则、原函数差全部有实际正文，所用条件完整而未声称仅偏导存在即可微。",
+      "options": "A正确；B下限号错；C整体反号；D两号错，结合zx正/zy负的解释可操作。",
+      "remedy": "保留z不可当常数、一般式先导后代点、非零系数、下限负号四类短补。两道独立题共享前置但不硬造数值依赖。",
+      "W064": "两题各追加1 note：第一题保留域/点值唯一性/一般隐导与代点；第二题保留域/系数非零/两偏导/相加，压缩定义级说明。",
+      "candidateChanges": "仅新增2 note，所有原题选项和计算保持。",
+      "mathematicsChanged": false
+    },
+    {
+      "unitId": "U02",
+      "parentIds": [
+        "M2-2023-Q07"
+      ],
+      "completeTasks": "只审正文源main学生区。无极值且有拐点求a范围[1,2)，选C；practice中2016Q4不读取解答、不授本轮数学审查。",
+      "independentEvidence": "independent.json/items[5]，全参数f′/f″变号及边界1/2独推。",
+      "routeDecision": "保持双导数→配方→各三分支→交集。判别式捷径需额外讲根型与变号，没有降低错误率；本稿已有同线紧凑考场段main[69:74]，不重复新增。",
+      "allConditionsAndCalculation": "全实轴光滑、e^x>0；a1驻点不变号故无极值，a2二阶导重零点不变号故无拐点。a<1两极值，a<2两拐点，条件交集正确；拐点位置只作判定，无需纵坐标。四选项由范围充分排除。",
+      "prerequisites": "导数/二阶导、乘积法则、配方、两根符号、函数连续和变号适用条件均当场讲；读导函数图时区分高低与升降，相关理论说明不冒充另一题的完整解。",
+      "figure": "实际view_image两个因子三分支PNG，首图a0/1/2零点-2,0/-1/无，次图a1/2/3零点-3,-1/-2/无，与公式及符号一致；图明说画的是除正指数后的因子而非原函数，并提醒代表值不替代全参数证明。SVG文本也核二阶为f″。",
+      "W064": "已有两行导数加两个条件/边界的完整紧凑写法，合格。",
+      "candidateChanges": "U02.json是整个正式源的逐字节复制；main、practice、builder、scope均不改，不由本轮触碰练习/发布内容。",
+      "mathematicsChanged": false
+    }
+  ],
+  "changesSummary": {
+    "addedExamNotes": 5,
+    "movedAlternativeBlocks": 6,
+    "movedFrom": "U12/DEP_REMEDY原前6块，完整转存route-alternatives.json与diff.json",
+    "U02": "无需修改，候选与正式源SHA相同",
+    "mathematicalChanges": [],
+    "classificationChanges": []
+  },
+  "validation": {
+    "formalInputs": "5个正式源SHA均保持冻结值。",
+    "reverseDiff": "对每个候选逆向应用diff.json，完整JSON与原文件完全相等；U02逐字节相等。",
+    "preservedFields": "全部question块、原题选项、原问身份、authorMetadata及其它非sections字段相同；主线equation字段逐一相同。",
+    "prerequisiteTargets": "U03 LADET_COFACTOR/LADET_TRANSFORM；U07 ROW_RULES；U08 MAT_PRODUCT/MAT_INVERSE均实际定位。跳转接线与WPS另验，本报告不宣称已实现。",
+    "mathChecks": "复用完整独推，另核原备用参数两分支正确；新增note仅描述原动作，没有新增假设或删必要证明。",
+    "figuresActuallyViewed": [
+      "content/U13/assets/参数三分支.png",
+      "content/U02/assets/一阶因子三种情况.png",
+      "content/U02/assets/二阶因子三种情况.png"
+    ],
+    "figureSourceFilesBound": true
+  },
+  "requiredFindings": [],
+  "status": "历史五单元指定范围审查完成；隔离候选待主控复核与受控合入",
+  "authorTeachingReview": "本范围数学正确，前置/完整推导/条件/补救及W064已齐；未授权代理写正式件。",
+  "WPSLayoutApproved": false,
+  "navigationApproved": false,
+  "publicationApproved": false,
+  "studentOutcomeClaim": false
+}

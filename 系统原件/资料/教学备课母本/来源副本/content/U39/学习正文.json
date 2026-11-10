@@ -1,0 +1,368 @@
+{
+  "schemaVersion": "main-learning-body-v1",
+  "unitId": "U39",
+  "workedParentIds": [
+    "M2-2017-Q04"
+  ],
+  "sections": [
+    {
+      "id": "U39_START",
+      "title": "常系数二阶方程：根型与共振",
+      "level": 2,
+      "blocks": [
+        {
+          "kind": "paragraph",
+          "text": "先会乘积求导、指数及正弦余弦导数、二次方程。本节先交代齐次通解三种根型，再用实际非齐次题说明：何时原试探项被消掉，为什么只给相应分量补乘x。"
+        }
+      ]
+    },
+    {
+      "id": "ROOT_FORMS",
+      "title": "指数代入给特征方程",
+      "level": 2,
+      "blocks": [
+        {
+          "kind": "equation",
+          "latex": "y^{\\prime\\prime}+py^{\\prime}+qy=0,\\quad y=e^{rx}\\quad\\Longrightarrow\\quad r^2+pr+q=0.",
+          "editable": true
+        },
+        {
+          "kind": "paragraph",
+          "text": "$p,q$ 为实常数，二次方程叫特征方程。两条线性无关的齐次解给通解 $C_1y_1+C_2y_2$；二阶线性初值解的存在唯一性保证两个自由常数已足够，不能再漏一条独立解。"
+        },
+        {
+          "kind": "table",
+          "headers": [
+            "根型",
+            "通解"
+          ],
+          "rows": [
+            [
+              "两个不同实根 $r_1,r_2$",
+              "$C_1e^{r_1x}+C_2e^{r_2x}$"
+            ],
+            [
+              "重实根 $r$",
+              "$(C_1+C_2x)e^{rx}$"
+            ],
+            [
+              "共轭复根 $\\alpha\\pm i\\beta,\\ \\beta>0$",
+              "$e^{\\alpha x}(C_1\\cos\\beta x+C_2\\sin\\beta x)$"
+            ]
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "text": "复数记号中 $i^2=-1$，$\\alpha$ 为实部，$\\beta$ 为振荡频率；最终通解仍为实函数。可直接求导核表："
+        },
+        {
+          "kind": "equation",
+          "latex": "L[e^{sx}v]=e^{sx}\\left[v^{\\prime\\prime}+(2s+p)v^{\\prime}+(s^2+ps+q)v\\right].",
+          "editable": true
+        },
+        {
+          "kind": "paragraph",
+          "text": "重根时 $2r+p=0$ 且 $r^2+pr+q=0$，上式变为 $v^{\\prime\\prime}=0$，故 $v=C_1+C_2x$。复根时取 $s=\\alpha=-p/2$，余式是 $v^{\\prime\\prime}+\\beta^2v=0$，正弦余弦逐导满足。"
+        },
+        {
+          "kind": "note",
+          "text": "别把重根的一条指数重复写两次；常数倍仍是同一条解，第二条必须带x。给初值时，先写完整通解再定常数。",
+          "styleRole": "旁注"
+        }
+      ]
+    },
+    {
+      "id": "RESONANCE",
+      "title": "试探项被消掉，才给该分量补乘x",
+      "level": 2,
+      "blocks": [
+        {
+          "kind": "question",
+          "parentId": "M2-2017-Q04",
+          "rangeIds": [
+            "M2-2017-Q04-WHOLE"
+          ],
+          "stem": "微分方程 \\(y''-4y'+8y=e^{2x}(1+\\cos2x)\\) 的特解可设为 \\(y^*=\\)（ ）。",
+          "options": [
+            {
+              "label": "A",
+              "latex": "Ae^{2x}+e^{2x}(B\\cos2x+C\\sin2x)"
+            },
+            {
+              "label": "B",
+              "latex": "Axe^{2x}+e^{2x}(B\\cos2x+C\\sin2x)"
+            },
+            {
+              "label": "C",
+              "latex": "Ae^{2x}+xe^{2x}(B\\cos2x+C\\sin2x)"
+            },
+            {
+              "label": "D",
+              "latex": "Axe^{2x}+xe^{2x}(B\\cos2x+C\\sin2x)"
+            }
+          ],
+          "score": 4,
+          "sources": [
+            {
+              "sourceId": "src1",
+              "relativePath": "资料/真题原卷/2017年考研数学（二）真题.pdf",
+              "absolutePath": "D:\\ChatGPT\\数二手册\\数二手册word版\\资料\\真题原卷\\2017年考研数学（二）真题.pdf",
+              "physicalPage": 1,
+              "printedPage": "1",
+              "sha256": "a9628443881a31ebeafa9b2e6599adb1e2cfff72c8fe01adc9547ff53663f839",
+              "historicalSHA256": "a9628443881a31ebeafa9b2e6599adb1e2cfff72c8fe01adc9547ff53663f839",
+              "hashMatchesHistorical": true,
+              "imagePath": "work/agents/2023/fullbook-audit/2017-paper-p1.png",
+              "imageAbsolutePath": "D:\\ChatGPT\\数二手册\\数二手册word版\\work\\agents\\2023\\fullbook-audit\\2017-paper-p1.png",
+              "imageSHA256": "ea437ed4402c75b33b6c4910f244b50e21870ce2f3c0289d32b4a24b8c65702a",
+              "historicalActuallyViewed": true,
+              "actuallyViewedThisCompilation": false,
+              "viewingEvidenceFile": "work/agents/2023/fullbook-audit/batch12-review.json",
+              "viewingEvidenceFileSHA256": "44a5179c380ce216884628785523862ca265691b230abeb460801e311f236035"
+            },
+            {
+              "sourceId": "src14",
+              "relativePath": "资料/答案解析/数学二解析2017.pdf",
+              "absolutePath": "D:\\ChatGPT\\数二手册\\数二手册word版\\资料\\答案解析\\数学二解析2017.pdf",
+              "physicalPage": 1,
+              "printedPage": "158",
+              "sha256": "1d3139cd551956372dec524156132f099a54f23eb05812d07feec9679000bb16",
+              "historicalSHA256": "1d3139cd551956372dec524156132f099a54f23eb05812d07feec9679000bb16",
+              "hashMatchesHistorical": true,
+              "imagePath": "work/agents/2023/fullbook-audit/2017-answer-p1.png",
+              "imageAbsolutePath": "D:\\ChatGPT\\数二手册\\数二手册word版\\work\\agents\\2023\\fullbook-audit\\2017-answer-p1.png",
+              "imageSHA256": "747edfad6dea4fff788bfe3a28412af59419cdc343de2caf984aed963275bc92",
+              "historicalActuallyViewed": true,
+              "actuallyViewedThisCompilation": false,
+              "viewingEvidenceFile": "work/agents/2023/fullbook-audit/batch12-review.json",
+              "viewingEvidenceFileSHA256": "44a5179c380ce216884628785523862ca265691b230abeb460801e311f236035"
+            }
+          ],
+          "originalParts": []
+        },
+        {
+          "kind": "note",
+          "text": "考点：待定系数、共振与叠加。难点：常数分量和三角分量的处理不同，不能整个右端一起乘x。",
+          "styleRole": "旁注"
+        },
+        {
+          "kind": "paragraph",
+          "text": "右端共同含 $e^{2x}$，令 $y=e^{2x}v$，用上一行乘积公式逐项约简："
+        },
+        {
+          "kind": "equation",
+          "latex": "y^{\\prime}=e^{2x}(v^{\\prime}+2v),\\quad y^{\\prime\\prime}=e^{2x}(v^{\\prime\\prime}+4v^{\\prime}+4v),\\quad v^{\\prime\\prime}+4v=1+\\cos2x.",
+          "editable": true
+        },
+        {
+          "kind": "paragraph",
+          "text": "线性性允许分别处理右端1和 $\\cos2x$ 再相加。常数试 $v_1=A$，给 $4A=1$，所以 $A=1/4$。三角式若试 $w=B\\cos2x+C\\sin2x$，其 $w^{\\prime\\prime}+4w=0$，不能产生非零右端。"
+        },
+        {
+          "kind": "paragraph",
+          "text": "原试探式落在齐次解里，这种情况叫共振。改试 $v_2=xw$，先写乘积导数再配系数："
+        },
+        {
+          "kind": "equation",
+          "latex": "(xw)^{\\prime\\prime}+4xw=2w^{\\prime}+x(w^{\\prime\\prime}+4w)=-4B\\sin2x+4C\\cos2x.",
+          "editable": true
+        },
+        {
+          "kind": "equation",
+          "latex": "B=0,\\quad C=\\frac14,\\qquad y^*=\\frac14e^{2x}(1+x\\sin2x).",
+          "editable": true
+        },
+        {
+          "kind": "equation",
+          "latex": "\\boxed{\\text{所求形式为C。}}",
+          "editable": true
+        },
+        {
+          "kind": "table",
+          "headers": [
+            "选项",
+            "为什么能/不能成立"
+          ],
+          "rows": [
+            [
+              "A",
+              "三角项被消掉，缺非零余弦右端"
+            ],
+            [
+              "B",
+              "三角项仍被消掉；常数分量还被误乘x"
+            ],
+            [
+              "C",
+              "常数分量无需乘x，共振三角分量乘x，已配出实际系数"
+            ],
+            [
+              "D",
+              "常数分量变为 $4Ax$，三角分量只产生正弦余弦项，不能补出恒定1"
+            ]
+          ]
+        },
+        {
+          "kind": "note",
+          "text": "回查实际特解代简化方程得到 $1+\\cos2x$。若所有项都乘x，返回右端拆分；若只背“重根乘x²”，先核本题真正共振的是哪一个分量，不把根型口令套到整式。",
+          "styleRole": "旁注"
+        },
+        {
+          "kind": "note",
+          "text": "考场保留$y=e^{2x}v$后的方程、常数与三角分量分别试探、三角共振须乘$x$及选项；既已核合法形式，实际系数的完整计算可作为检查压缩，不能把整式统一乘$x$。",
+          "styleRole": "旁注"
+        }
+      ]
+    }
+  ],
+  "authorMetadata": {
+    "stage": "隔离审稿",
+    "sourceSnapshots": {
+      "M2-2017-Q04": {
+        "parentId": "M2-2017-Q04",
+        "year": 2017,
+        "kind": "choice",
+        "score": 4,
+        "authorOnlyReserved": false,
+        "fullOriginal": "微分方程 \\(y''-4y'+8y=e^{2x}(1+\\cos2x)\\) 的特解可设为 \\(y^*=\\)（ ）。 \\(Ae^{2x}+e^{2x}(B\\cos2x+C\\sin2x)\\) \\(Axe^{2x}+e^{2x}(B\\cos2x+C\\sin2x)\\) \\(Ae^{2x}+xe^{2x}(B\\cos2x+C\\sin2x)\\) \\(Axe^{2x}+xe^{2x}(B\\cos2x+C\\sin2x)\\)",
+        "options": [
+          {
+            "label": "A",
+            "text": "Ae^(2x)+e^(2x)(Bcos2x+Csin2x)",
+            "representation": "顺序核验用规范记法；完整公式仍见fullOriginalTextCandidate及页图"
+          },
+          {
+            "label": "B",
+            "text": "Axe^(2x)+e^(2x)(Bcos2x+Csin2x)",
+            "representation": "顺序核验用规范记法；完整公式仍见fullOriginalTextCandidate及页图"
+          },
+          {
+            "label": "C",
+            "text": "Ae^(2x)+xe^(2x)(Bcos2x+Csin2x)",
+            "representation": "顺序核验用规范记法；完整公式仍见fullOriginalTextCandidate及页图"
+          },
+          {
+            "label": "D",
+            "text": "Axe^(2x)+xe^(2x)(Bcos2x+Csin2x)",
+            "representation": "顺序核验用规范记法；完整公式仍见fullOriginalTextCandidate及页图"
+          }
+        ],
+        "originalTasks": [
+          {
+            "rangeId": "M2-2017-Q04-WHOLE",
+            "originalMarker": null,
+            "text": "微分方程 \\(y''-4y'+8y=e^{2x}(1+\\cos2x)\\) 的特解可设为 \\(y^*=\\)（ ）。 \\(Ae^{2x}+e^{2x}(B\\cos2x+C\\sin2x)\\) \\(Axe^{2x}+e^{2x}(B\\cos2x+C\\sin2x)\\) \\(Ae^{2x}+xe^{2x}(B\\cos2x+C\\sin2x)\\) \\(Axe^{2x}+xe^{2x}(B\\cos2x+C\\sin2x)\\)",
+            "sharedConditions": "微分方程 \\(y''-4y'+8y=e^{2x}(1+\\cos2x)\\) 的特解可设为 \\(y^*=\\)（ ）。 \\(Ae^{2x}+e^{2x}(B\\cos2x+C\\sin2x)\\) \\(Axe^{2x}+e^{2x}(B\\cos2x+C\\sin2x)\\) \\(Ae^{2x}+xe^{2x}(B\\cos2x+C\\sin2x)\\) \\(Axe^{2x}+xe^{2x}(B\\cos2x+C\\sin2x)\\)",
+            "sourceBlocked": false,
+            "teachingStepIds": [
+              "M2-2017-Q04-STEP-01",
+              "M2-2017-Q04-STEP-02",
+              "M2-2017-Q04-STEP-03",
+              "M2-2017-Q04-STEP-04",
+              "M2-2017-Q04-STEP-05",
+              "M2-2017-Q04-STEP-06"
+            ],
+            "priorPartOutputUsed": null
+          }
+        ],
+        "originalGraphics": {
+          "status": "主控已核无独立原题图",
+          "items": []
+        },
+        "teachingSource": {
+          "file": "work/agents/2023/fullbook-audit/batch12-teaching.json",
+          "pointer": "/lessons/0",
+          "sha256": "bc75d53032233974d2acaa16ed90b95b1fa15e8efadbda8e6b471dea414bb2a7"
+        },
+        "mathSource": {
+          "file": "work/agents/2023/fullbook-audit/batch12-review.json",
+          "pointer": "/items/0",
+          "sha256": "44a5179c380ce216884628785523862ca265691b230abeb460801e311f236035"
+        },
+        "allHistoricalCoveragePointers": [
+          {
+            "rangeId": "M2-2017-Q04-WHOLE",
+            "originalMarker": null,
+            "text": "微分方程 \\(y''-4y'+8y=e^{2x}(1+\\cos2x)\\) 的特解可设为 \\(y^*=\\)（ ）。 \\(Ae^{2x}+e^{2x}(B\\cos2x+C\\sin2x)\\) \\(Axe^{2x}+e^{2x}(B\\cos2x+C\\sin2x)\\) \\(Ae^{2x}+xe^{2x}(B\\cos2x+C\\sin2x)\\) \\(Axe^{2x}+xe^{2x}(B\\cos2x+C\\sin2x)\\)",
+            "sharedConditions": "微分方程 \\(y''-4y'+8y=e^{2x}(1+\\cos2x)\\) 的特解可设为 \\(y^*=\\)（ ）。 \\(Ae^{2x}+e^{2x}(B\\cos2x+C\\sin2x)\\) \\(Axe^{2x}+e^{2x}(B\\cos2x+C\\sin2x)\\) \\(Ae^{2x}+xe^{2x}(B\\cos2x+C\\sin2x)\\) \\(Axe^{2x}+xe^{2x}(B\\cos2x+C\\sin2x)\\)",
+            "mathEvidence": [
+              {
+                "file": "work/agents/2023/fullbook-audit/batch12-review.json",
+                "pointer": "/items/0/stableMainSolution",
+                "basis": "实际完整作者主体字段存在；不是引用路径或旧规范草稿。"
+              },
+              {
+                "file": "work/agents/2023/fullbook-audit/batch12-review.json",
+                "pointer": "/items/0/independentDerivation",
+                "basis": "实际完整作者主体字段存在；不是引用路径或旧规范草稿。"
+              },
+              {
+                "file": "work/agents/2023/fullbook-audit/batch12-teaching.json",
+                "pointer": "/lessons/0/teachingSteps",
+                "basis": "实际完整作者主体字段存在；不是引用路径或旧规范草稿。"
+              }
+            ],
+            "teachingEvidence": [
+              {
+                "file": "work/agents/2023/fullbook-audit/batch12-teaching.json",
+                "pointer": "/lessons/0/teachingSteps",
+                "basis": "实际逐步作者正文；完整性为作者覆盖申报，不等于教学质量验收。"
+              }
+            ]
+          }
+        ],
+        "sources": [
+          {
+            "sourceId": "src1",
+            "relativePath": "资料/真题原卷/2017年考研数学（二）真题.pdf",
+            "absolutePath": "D:\\ChatGPT\\数二手册\\数二手册word版\\资料\\真题原卷\\2017年考研数学（二）真题.pdf",
+            "physicalPage": 1,
+            "printedPage": "1",
+            "sha256": "a9628443881a31ebeafa9b2e6599adb1e2cfff72c8fe01adc9547ff53663f839",
+            "historicalSHA256": "a9628443881a31ebeafa9b2e6599adb1e2cfff72c8fe01adc9547ff53663f839",
+            "hashMatchesHistorical": true,
+            "imagePath": "work/agents/2023/fullbook-audit/2017-paper-p1.png",
+            "imageAbsolutePath": "D:\\ChatGPT\\数二手册\\数二手册word版\\work\\agents\\2023\\fullbook-audit\\2017-paper-p1.png",
+            "imageSHA256": "ea437ed4402c75b33b6c4910f244b50e21870ce2f3c0289d32b4a24b8c65702a",
+            "historicalActuallyViewed": true,
+            "actuallyViewedThisCompilation": false,
+            "viewingEvidenceFile": "work/agents/2023/fullbook-audit/batch12-review.json",
+            "viewingEvidenceFileSHA256": "44a5179c380ce216884628785523862ca265691b230abeb460801e311f236035"
+          },
+          {
+            "sourceId": "src14",
+            "relativePath": "资料/答案解析/数学二解析2017.pdf",
+            "absolutePath": "D:\\ChatGPT\\数二手册\\数二手册word版\\资料\\答案解析\\数学二解析2017.pdf",
+            "physicalPage": 1,
+            "printedPage": "158",
+            "sha256": "1d3139cd551956372dec524156132f099a54f23eb05812d07feec9679000bb16",
+            "historicalSHA256": "1d3139cd551956372dec524156132f099a54f23eb05812d07feec9679000bb16",
+            "hashMatchesHistorical": true,
+            "imagePath": "work/agents/2023/fullbook-audit/2017-answer-p1.png",
+            "imageAbsolutePath": "D:\\ChatGPT\\数二手册\\数二手册word版\\work\\agents\\2023\\fullbook-audit\\2017-answer-p1.png",
+            "imageSHA256": "747edfad6dea4fff788bfe3a28412af59419cdc343de2caf984aed963275bc92",
+            "historicalActuallyViewed": true,
+            "actuallyViewedThisCompilation": false,
+            "viewingEvidenceFile": "work/agents/2023/fullbook-audit/batch12-review.json",
+            "viewingEvidenceFileSHA256": "44a5179c380ce216884628785523862ca265691b230abeb460801e311f236035"
+          }
+        ],
+        "priorExposure": "已阅历史原卷、解析及自己完整推导；本批复用已实看证据并重核字节哈希，不称再次看页或盲审。",
+        "sourceComparison": "原卷完整四项与解析一致；解析只列特解形式，本稿给实际系数并逐一排除其他形式。",
+        "candidateSingleAlternatives": {
+          "candidateExplanation": "指数替换后的待定系数；共振规则为等价表达，不强制组合。",
+          "completeMathematicalDiscussionRetainedAt": "M2-2017-Q04-FULL-MATH",
+          "formalDecision": null
+        },
+        "methodLibrarySnapshot": "candidate-v0.2-with-local-approvals",
+        "originalConditionsVersusInterpretation": "按fullOriginal保留原条件；区间有效性和定理前提在讲解中说明，来源歧义不补成原文。",
+        "finalClassification": null,
+        "finalTeachingApproval": null,
+        "sectionId": "M2-2017-Q04-AFTER"
+      }
+    },
+    "choiceDraft": "data/正文优选工单-线性方程积分-选法草稿.json",
+    "exportPolicy": "只导出sections",
+    "navigation": "后置"
+  }
+}

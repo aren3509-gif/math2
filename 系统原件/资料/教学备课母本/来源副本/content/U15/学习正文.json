@@ -1,0 +1,350 @@
+{
+  "schemaVersion": "main-learning-body-v1",
+  "unitId": "U15",
+  "workedParentIds": [
+    "M2-2019-Q17"
+  ],
+  "sections": [
+    {
+      "id": "U15_START",
+      "title": "十五  解出曲线  再求旋转体体积",
+      "level": 1,
+      "blocks": [
+        {
+          "kind": "question",
+          "id": "Q_M2_2019_Q17",
+          "parentId": "M2-2019-Q17",
+          "rangeIds": [
+            "M2-2019-Q17-P01",
+            "M2-2019-Q17-P02"
+          ],
+          "stem": "（17）（本题满分10分）设函数 \\(y(x)\\) 是微分方程 \\(y'-xy=\\frac1{2\\sqrt x}e^{x^2/2}\\) 满足条件 \\(y(1)=\\sqrt e\\) 的特解。 （Ⅰ）求y(x)； （Ⅱ）设平面区域 \\(D=\\{(x,y)\\mid1\\le x\\le2,\\ 0\\le y\\le y(x)\\}\\)，求D绕x轴旋转所成旋转体的体积。",
+          "options": null,
+          "score": 10,
+          "sources": [
+            {
+              "sourceId": "src16",
+              "kind": "answer",
+              "relativePath": "资料/答案解析/数学二解析2019.pdf",
+              "physicalPage": 4,
+              "printedPage": null,
+              "sha256": "9b4d596acfa9e88c1ed468c0af0fbfa05b18d6053ee83da90e7ee01b2473516c",
+              "pageVerification": "本轮已实看此物理页对应完整题面/题解段；原历史定位保留为来源身份，不再表示当前未读。"
+            },
+            {
+              "sourceId": "src3",
+              "kind": "paper",
+              "relativePath": "资料/真题原卷/2019年考研数学（二）真题.pdf",
+              "physicalPage": 2,
+              "printedPage": 2,
+              "sha256": "283a55598e5cc520eff263ae30ed5c5eaf3896bb46435ac720a07871a6cd01a9",
+              "pageVerification": "主控原页已核"
+            }
+          ],
+          "originalParts": [
+            {
+              "rangeId": "M2-2019-Q17-P01",
+              "label": "（Ⅰ）",
+              "originalText": "（Ⅰ）求y(x)；"
+            },
+            {
+              "rangeId": "M2-2019-Q17-P02",
+              "label": "（Ⅱ）",
+              "originalText": "（Ⅱ）设平面区域 \\(D=\\{(x,y)\\mid1\\le x\\le2,\\ 0\\le y\\le y(x)\\}\\)，求D绕x轴旋转所成旋转体的体积。"
+            }
+          ]
+        },
+        {
+          "kind": "heading",
+          "text": "本题要完成什么",
+          "id": null,
+          "level": 3
+        },
+        {
+          "kind": "paragraph",
+          "text": "第Ⅰ问求满足初值的曲线，第Ⅱ问用曲线的高度作为旋转圆盘的半径。先把函数算准，再核区域、旋转轴和半径。"
+        },
+        {
+          "kind": "note",
+          "text": "第Ⅰ问考点　积分因子与初值；难点是指数符号。第Ⅱ问考点　圆盘体积；突破是画一条连到x轴的竖直线段，明确半径。",
+          "styleRole": "旁注"
+        },
+        {
+          "kind": "reference",
+          "text": "短补：一阶线性方程怎样凑乘积",
+          "target": "ODE_I01",
+          "resolution": "正文定位；跳转阶段统一接线"
+        }
+      ]
+    },
+    {
+      "id": "OGEO_SOLVE",
+      "title": "第Ⅰ问  指数相消后直接积分",
+      "level": 2,
+      "blocks": [
+        {
+          "kind": "paragraph",
+          "text": "原右端有√x在分母，所求解在含x=1的正半轴内。方程中p(x)=−x，先取它的原函数−x²/2，再写积分因子："
+        },
+        {
+          "kind": "equation",
+          "latex": "\\mu(x)=e^{-x^2/2}.",
+          "editable": true
+        },
+        {
+          "kind": "paragraph",
+          "text": "先展开一次乘积导数检查符号："
+        },
+        {
+          "kind": "equation",
+          "latex": "(e^{-x^2/2}y)^\\prime=e^{-x^2/2}(y^\\prime-xy).",
+          "editable": true
+        },
+        {
+          "kind": "paragraph",
+          "text": "所以原方程两边同乘积分因子，右边两个指数相消，得到："
+        },
+        {
+          "kind": "equation",
+          "latex": "(e^{-x^2/2}y)^\\prime=\\frac1{2\\sqrt x}.",
+          "editable": true
+        },
+        {
+          "kind": "equation",
+          "latex": "e^{-x^2/2}y=\\sqrt x+C.",
+          "editable": true
+        },
+        {
+          "kind": "paragraph",
+          "text": "在这一式里代 $x=1$、$y(1)=\\sqrt e$。左边 $e^{-1/2}\\sqrt e=1$，所以 $1=1+C$，$C=0$。"
+        },
+        {
+          "kind": "equation",
+          "latex": "\\boxed{y(x)=\\sqrt x\\,e^{x^2/2}},\\qquad x>0.",
+          "editable": true
+        },
+        {
+          "kind": "note",
+          "text": "易错检查　积分因子里的指数是负的；除回去以后，答案里的指数是正的。用μ′/μ=−x核一次。",
+          "styleRole": "旁注"
+        },
+        {
+          "kind": "note",
+          "text": "考场保留积分因子及乘积导数、含C的积分式，再代y(1)=√e确定C；展开核符号的口头说明可压缩，初值不能省。",
+          "styleRole": "旁注"
+        }
+      ]
+    },
+    {
+      "id": "OGEO_DISK",
+      "title": "第Ⅱ问  一条竖线转成一个圆盘",
+      "level": 2,
+      "blocks": [
+        {
+          "kind": "paragraph",
+          "text": "在固定横坐标x处，原区域从y=0一直到y=y(x)。这条线段绕x轴旋转，扫出半径y(x)的整个圆盘，内半径为0。"
+        },
+        {
+          "kind": "figure",
+          "path": "content/U15/assets/旋转圆盘.png",
+          "sha256": "89e513d1a4b0b1ee701be7e457dc8b09fadb2e748ea85d0a08f8447c7705db67",
+          "role": "教学示意"
+        },
+        {
+          "kind": "paragraph",
+          "text": "圆盘面积A(x)=π[y(x)]²。把薄片厚度写成dx，再沿横坐标从1累加到2，就是体积："
+        },
+        {
+          "kind": "equation",
+          "latex": "V=\\int_1^2 A(x)\\,dx=\\pi\\int_1^2[y(x)]^2\\,dx.",
+          "editable": true
+        },
+        {
+          "kind": "note",
+          "text": "这条公式适用于本题连续且非负的曲线下方区域。若区域没有接到旋转轴，截面会有孔，需另减内圆面积。",
+          "styleRole": "旁注"
+        }
+      ]
+    },
+    {
+      "id": "OGEO_VOLUME",
+      "title": "先平方半径  再算定积分",
+      "level": 2,
+      "blocks": [
+        {
+          "kind": "equation",
+          "latex": "[y(x)]^2=(\\sqrt x\\,e^{x^2/2})^2=xe^{x^2}.",
+          "editable": true
+        },
+        {
+          "kind": "paragraph",
+          "text": "平方时两个因子都平方，指数x²/2也乘2，变成x²。于是："
+        },
+        {
+          "kind": "equation",
+          "latex": "V=\\pi\\int_1^2xe^{x^2}\\,dx.",
+          "editable": true
+        },
+        {
+          "kind": "paragraph",
+          "text": "被积式中x正好与x²的导数相差常数2。取u=x²，du=2x dx，端点x=1、2分别对应u=1、4："
+        },
+        {
+          "kind": "equation",
+          "latex": "V=\\frac\\pi2\\int_1^4e^u\\,du=\\frac\\pi2[e^u]_1^4.",
+          "editable": true
+        },
+        {
+          "kind": "equation",
+          "latex": "\\boxed{V=\\frac\\pi2(e^4-e)}.",
+          "editable": true
+        },
+        {
+          "kind": "heading",
+          "text": "从方程、初值和几何各核一次",
+          "id": null,
+          "level": 3
+        },
+        {
+          "kind": "equation",
+          "latex": "y^\\prime=\\frac{e^{x^2/2}}{2\\sqrt x}+x\\sqrt x\\,e^{x^2/2}.",
+          "editable": true
+        },
+        {
+          "kind": "paragraph",
+          "text": "减去xy，第二项恰好抵消，只剩原右端；代x=1得到√e。体积式含π、半径平方和正确区间[1,2]，最后$e^4-e>0$，体积为正。"
+        },
+        {
+          "kind": "heading",
+          "text": "也可直接用原函数核算",
+          "level": 3,
+          "id": null
+        },
+        {
+          "kind": "equation",
+          "latex": "\\left(\\frac12e^{x^2}\\right)^\\prime=xe^{x^2},\\qquad V=\\frac\\pi2\\left[e^{x^2}\\right]_1^2=\\frac\\pi2(e^4-e).",
+          "editable": true
+        },
+        {
+          "kind": "paragraph",
+          "text": "这给出了不另设新变量的完整核算。体积建模的关键仍是区域、旋转轴和半径平方。"
+        },
+        {
+          "kind": "note",
+          "text": "考场先由区域和旋转轴写 $V=\\pi\\int_1^2y^2\\,dx$，再写 $y^2=xe^{x^2}$ 及同线原函数或换元，交出 $\\pi(e^4-e)/2$。圆盘半径的解释熟练后可压缩，半径平方、π和上下限均须保留。",
+          "styleRole": "旁注"
+        }
+      ]
+    },
+    {
+      "id": "OGEO_REMEDY",
+      "title": "初值方程接几何  回查入口",
+      "level": 2,
+      "blocks": [
+        {
+          "kind": "table",
+          "headers": [
+            "卡点",
+            "回到哪一步"
+          ],
+          "rows": [
+            [
+              "积分因子不知选谁",
+              {
+                "text": "先读p=−x，再积成−x²/2",
+                "target": "OGEO_SOLVE"
+              }
+            ],
+            [
+              "求出通解忘初值",
+              {
+                "text": "把x=1代到未除因子的式子",
+                "target": "OGEO_SOLVE"
+              }
+            ],
+            [
+              "分不清半径和面积",
+              {
+                "text": "看竖直线段与圆盘的对应",
+                "target": "OGEO_DISK"
+              }
+            ],
+            [
+              "指数平方仍留1/2",
+              {
+                "text": "完整平方两个因子",
+                "target": "OGEO_VOLUME"
+              }
+            ],
+            [
+              "换元后仍用1到2",
+              {
+                "text": "逐个端点代u=x²",
+                "target": "OGEO_VOLUME"
+              }
+            ]
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "text": "一阶方程的输入是原方程和初值，输出是y(x)。区域与旋转轴将这个输出变成半径，再得到截面积和体积。前问函数正确只是完成了连接的第一段。"
+        },
+        {
+          "kind": "reference",
+          "text": "任务　旋转区域的体积",
+          "target": "OGEO_DISK",
+          "resolution": "正文定位；跳转阶段统一接线"
+        },
+        {
+          "kind": "reference",
+          "text": "知识　积分因子",
+          "target": "ODE_I01",
+          "resolution": "正文定位；跳转阶段统一接线"
+        },
+        {
+          "kind": "reference",
+          "text": "题号　2019年第17题",
+          "target": "Q_M2_2019_Q17",
+          "resolution": "正文定位；跳转阶段统一接线"
+        }
+      ]
+    }
+  ],
+  "authorMetadata": {
+    "stage": "隔离审查稿，未接入主册",
+    "source": "content/U15/正文源.json",
+    "classificationDecisions": [
+      {
+        "rangeId": "M2-2019-Q17-P01",
+        "decision": {
+          "classification": "单题型",
+          "methodIds": [
+            "M-ODE1"
+          ],
+          "methodId": "M-ODE1",
+          "methodVersion": "G3-U14-U16-local-v1.0",
+          "reason": "在x>0系数连续，积分因子e^(−x²/2)将右端化1/(2√x)，基础原函数√x及初值给完整特解。",
+          "alternativeReview": "一阶积分因子贯穿全问，成立。",
+          "evidence": "qa/全册-U14-U16分类主控终裁.json"
+        }
+      },
+      {
+        "rangeId": "M2-2019-Q17-P02",
+        "decision": {
+          "classification": "单题型",
+          "methodIds": [
+            "M-VOL"
+          ],
+          "methodId": "M-VOL",
+          "methodVersion": "G3-U14-U16-local-v1.0",
+          "reason": "D接x轴且高度正，圆盘半径y，V=π∫y²。积分xe^(x²)可直接认e^(x²)/2的导数。B-I虽枚举复合幂/三角，也包含已教指数表与有限逆链核验；此处直接求导验原函数不需要设计额外区域或分支。",
+          "alternativeReview": "圆盘建模加明确基础原函数足够。主稿写u=x²是可选演算表示，不能因此宣称必需第二方法。",
+          "evidence": "qa/全册-U14-U16分类主控终裁.json"
+        }
+      }
+    ],
+    "rootSourceMathEvidence": "qa/全册-主控方程积分四题.json",
+    "navigation": "后置",
+    "exportPolicy": "只导出sections；预留题2022Q18不导出"
+  }
+}

@@ -1,0 +1,508 @@
+{
+  "unitId": "U-INT-PROPERTIES-draft",
+  "title": "不求全部原函数：拆区间、平移与奇偶",
+  "dependsOn": [
+    "积分线性与区间可加",
+    "定积分换元",
+    "函数奇偶定义"
+  ],
+  "shortPrerequisites": [
+    {
+      "anchor": "IPROP-B01",
+      "title": "积分变量是局部名字 区间才决定累计范围",
+      "blocks": [
+        {
+          "text": "只要对应积分存在，区间可在内点拆开。被积式中的积分变量是局部名字，改名不改值。",
+          "latex": "\\int_a^cf(t)dt=\\int_a^bf(t)dt+\\int_b^cf(t)dt"
+        },
+        {
+          "text": "平移 $u=x-h$ 时 $dx=du$，上下限同时减 $h$。先列表，再把题给函数关系代入。",
+          "latex": "\\int_{a+h}^{b+h}f(x)dx=\\int_a^bf(u+h)du"
+        }
+      ]
+    },
+    {
+      "anchor": "IPROP-B02",
+      "title": "反向区间带负号",
+      "blocks": [
+        {
+          "text": "积分上限小于下限时，符号反向；这条对负上限同样有效。",
+          "latex": "\\int_a^bf=-\\int_b^af,\\quad t=-s:\\ \\int_0^{-u}h(t)dt=-\\int_0^uh(-s)ds"
+        }
+      ]
+    },
+    {
+      "anchor": "IPROP-B03",
+      "title": "奇偶要用负输入核 复合后再判断",
+      "blocks": [
+        {
+          "text": "偶函数满足 $h(-x)=h(x)$；奇函数满足 $h(-x)=-h(x)$，定义域须对称。$h$ 为奇时，$H(u)=\\int_0^uh$ 为偶；$h$ 为偶时，$H$ 为奇，证明都直接用IPROP-B02。"
+        },
+        {
+          "text": "复合函数不要只看最外面的名称。例如先独立确定 $H$ 的奇偶，再把 $-\\sin x$ 代进去，不能把“上限有正弦”直接当成奇函数。"
+        }
+      ]
+    }
+  ],
+  "methodDefinition": {
+    "candidateIds": [
+      "M-ISUB",
+      "M-ISYM"
+    ],
+    "classification": "本单元是积分性质的两个不同任务，不把奇偶选择题作为平移求值题的同法独立检验。",
+    "firstWrittenLine": "把目标区间与已知区间写出，再选拆区间平移；若问奇偶，先写负输入并把积分上下限完整换元。"
+  },
+  "guidedExample": {
+    "parentId": "M2-2023-Q15",
+    "goal": "只用已给函数差与积分值，求目标积分。",
+    "conditions": [
+      {
+        "given": "f(x+2)−f(x)=x",
+        "use": "把平移2后的函数化为原函数加x，不是周期"
+      },
+      {
+        "given": "∫0²f=0",
+        "use": "把目标拆分后重新凑成0到2"
+      }
+    ],
+    "selectionReason": "目标区间[1,3]与已知[0,2]相互平移但重叠，先在2拆开，把[2,3]平移回[0,1]即可相接。",
+    "firstWrittenLine": "\\int_1^3f(x)dx=\\int_1^2f(x)dx+\\int_2^3f(x)dx.",
+    "blocks": [
+      {
+        "text": "① 只在第二段令 $u=x-2$，所以旧边界 $2,3$ 对应新边界 $0,1$；$dx=du$。",
+        "latex": "\\int_2^3f(x)dx=\\int_0^1f(u+2)du"
+      },
+      {
+        "text": "② 由原关系 $f(u+2)=f(u)+u$，代入整个第二段。",
+        "latex": "\\int_1^3f=\\int_1^2f+\\int_0^1f(u)du+\\int_0^1u\\,du"
+      },
+      {
+        "text": "③ 前两项相接成已知积分。变量名字不同不影响它们相加。",
+        "latex": "\\int_1^2f+\\int_0^1f=\\int_0^2f=0,\\qquad\\int_0^1u\\,du=\\frac12"
+      },
+      {
+        "text": "④ 因而目标积分为 $1/2$。题给原关系不唯一确定全部函数，但已足够确定所求，不必额外猜函数表达式。"
+      }
+    ],
+    "knowledge": [
+      "区间可加",
+      "平移换元",
+      "积分变量改名"
+    ],
+    "difficulty": "平移边界与函数关系同步处理；不能把f(x+2)误当成f(x)。",
+    "breakthrough": "只处理超出已知区间的[2,3]，把它拉回[0,1]。",
+    "check": "最后原函数积分部分只用已知∫0²f，不引入未知新量。"
+  },
+  "secondTaskTeaching": {
+    "parentId": "M2-2024-Q03",
+    "role": "另一个任务的完整示范候选，非首次独立检验",
+    "firstWrittenLine": "h(t)=\\sin(t^3),\\quad H(u)=\\int_0^uh(t)dt,\\quad f(x)=H(\\sin x).",
+    "blocks": [
+      {
+        "text": "① 原卷写的是 $\\sin(t^3)$。立方和正弦都对负输入变号，所以 $h$ 为奇函数。",
+        "latex": "h(-t)=\\sin((-t)^3)=-\\sin(t^3)=-h(t)"
+      },
+      {
+        "text": "② 先核 $H$，令 $t=-s$，边界 $0,-u$ 变为 $0,u$，微分带一个负号。再用 $h$ 的奇性。",
+        "latex": "H(-u)=-\\int_0^uh(-s)ds=\\int_0^uh(s)ds=H(u)"
+      },
+      {
+        "text": "③ $H$ 偶，代入正弦的负输入。",
+        "latex": "f(-x)=H(-\\sin x)=H(\\sin x)=f(x)"
+      },
+      {
+        "text": "④ $f$ 偶，再对 $g$ 的负输入换元。",
+        "latex": "g(-x)=-\\int_0^xf(-s)ds=-\\int_0^xf(s)ds=-g(x)"
+      },
+      {
+        "text": "⑤ 因此 $f$ 偶、$g$ 奇，对应D。A/B误判f，C误判g。函数不是恒零，故不能用零函数兼有奇偶来混淆题意：小正x时被积函数为正，f(x)>0，继而g(x)>0。"
+      }
+    ],
+    "knowledge": [
+      "奇偶定义",
+      "反向区间",
+      "复合函数",
+      "变限积分"
+    ],
+    "difficulty": "积分负上限的换元负号；先核H再复合。",
+    "breakthrough": "给内层积分起名H，避免把三层运算一口气凭感觉判断。",
+    "check": "逐步仅使用h奇→H偶→f偶→g奇，无需写不存在初等表达的H原函数。"
+  },
+  "genericRemediation": [
+    {
+      "symptom": "平移后边界仍用旧数",
+      "returnAnchor": "IPROP-B01",
+      "action": "逐端换算，再代函数关系。"
+    },
+    {
+      "symptom": "负上限符号混乱",
+      "returnAnchor": "IPROP-B02",
+      "action": "列t=−s的边界与dt符号，只取一次负号。"
+    },
+    {
+      "symptom": "复合函数凭外层名称猜奇偶",
+      "returnAnchor": "IPROP-B03",
+      "action": "从负输入逐层代入。"
+    }
+  ],
+  "studentFirstRelease": {
+    "include": [
+      "shortPrerequisites",
+      "methodDefinition",
+      "guidedExample",
+      "secondTaskTeaching",
+      "genericRemediation"
+    ],
+    "independentQuestionIds": [],
+    "note": "两题均若获准示范则不再计首次独立题。"
+  },
+  "sourceEvidence": {
+    "M2-2023-Q15": "原卷未明写连续，解析p5重抄加入连续；本稿按原卷，所需相关积分由给定存在及函数平移关系保证，不擅加连续。",
+    "M2-2024-Q03": "原卷与解析均sin(t³)；曾误看sin³t提议已撤回并保留历史。"
+  },
+  "schemaVersion": "fullbook-unit-draft-v1",
+  "actualModel": "gpt-6.1-sol",
+  "reasoningEffort": "high (inherited dispatch)",
+  "status": "完整作者教学候选，待主控审数学/用途/方法及合册；不授全域通过",
+  "questionRecords": [
+    {
+      "parentId": "M2-2023-Q15",
+      "rangeIds": [
+        "M2-2023-Q15-WHOLE"
+      ],
+      "kind": "fill",
+      "score": 5,
+      "fullStem": "函数 $f(x)$ 满足 $f(x+2)-f(x)=x$，$\\displaystyle\\int_0^2f(x)\\,dx=0$，则 $\\displaystyle\\int_1^3f(x)\\,dx=$________。",
+      "options": null,
+      "sources": [
+        {
+          "sourceId": "src20",
+          "kind": "answer",
+          "relativePath": "资料/答案解析/数学二解析2023.pdf",
+          "physicalPage": 5,
+          "printedPage": null,
+          "sha256": "4c2b6092263b70befba9c18e5c71890faba90e0bef6b60ede08ca108d975c317",
+          "pageVerification": "本轮已实看此物理页对应完整题面/题解段；原历史定位保留为来源身份，不再表示当前未读。"
+        },
+        {
+          "sourceId": "src7",
+          "kind": "paper",
+          "relativePath": "资料/真题原卷/2023年考研数学（二）真题.pdf",
+          "physicalPage": 4,
+          "printedPage": null,
+          "sha256": "393af7b66b5cae23624d6fc1afa22e4545b88516938bfb20e184d8cd35e77505",
+          "pageVerification": "主控原页已核"
+        }
+      ],
+      "authorOnlyReserved": false,
+      "independentStatus": "此前解析第5页未实看，先独立落盘后比较",
+      "answer": "1/2",
+      "independentFile": "substitution-properties-independent-before-comparison.json",
+      "sourceComparison": "完整原卷及对应参考段实看；答案结果一致，题面用原卷，不按解析增添条件。",
+      "completeParentTeaching": [
+        {
+          "parentId": "M2-2023-Q15",
+          "goal": "只用已给函数差与积分值，求目标积分。",
+          "conditions": [
+            {
+              "given": "f(x+2)−f(x)=x",
+              "use": "把平移2后的函数化为原函数加x，不是周期"
+            },
+            {
+              "given": "∫0²f=0",
+              "use": "把目标拆分后重新凑成0到2"
+            }
+          ],
+          "selectionReason": "目标区间[1,3]与已知[0,2]相互平移但重叠，先在2拆开，把[2,3]平移回[0,1]即可相接。",
+          "firstWrittenLine": "\\int_1^3f(x)dx=\\int_1^2f(x)dx+\\int_2^3f(x)dx.",
+          "blocks": [
+            {
+              "text": "① 只在第二段令 $u=x-2$，所以旧边界 $2,3$ 对应新边界 $0,1$；$dx=du$。",
+              "latex": "\\int_2^3f(x)dx=\\int_0^1f(u+2)du"
+            },
+            {
+              "text": "② 由原关系 $f(u+2)=f(u)+u$，代入整个第二段。",
+              "latex": "\\int_1^3f=\\int_1^2f+\\int_0^1f(u)du+\\int_0^1u\\,du"
+            },
+            {
+              "text": "③ 前两项相接成已知积分。变量名字不同不影响它们相加。",
+              "latex": "\\int_1^2f+\\int_0^1f=\\int_0^2f=0,\\qquad\\int_0^1u\\,du=\\frac12"
+            },
+            {
+              "text": "④ 因而目标积分为 $1/2$。题给原关系不唯一确定全部函数，但已足够确定所求，不必额外猜函数表达式。"
+            }
+          ],
+          "knowledge": [
+            "区间可加",
+            "平移换元",
+            "积分变量改名"
+          ],
+          "difficulty": "平移边界与函数关系同步处理；不能把f(x+2)误当成f(x)。",
+          "breakthrough": "只处理超出已知区间的[2,3]，把它拉回[0,1]。",
+          "check": "最后原函数积分部分只用已知∫0²f，不引入未知新量。",
+          "errorsAndRemediation": [
+            {
+              "wrong": "由差式认定周期2",
+              "returnAnchor": "IPROP-B01",
+              "action": "保留增加的x"
+            },
+            {
+              "wrong": "平移后端点不变",
+              "returnAnchor": "IPROP-B01",
+              "action": "同时换新端点与内核"
+            }
+          ]
+        }
+      ],
+      "actualOriginalQuestions": [
+        {
+          "id": "M2-2023-Q15-WHOLE",
+          "originalMarker": null,
+          "rangeKind": "unnumbered-whole",
+          "text": "函数 $f(x)$ 满足 $f(x+2)-f(x)=x$，$\\displaystyle\\int_0^2f(x)\\,dx=0$，则 $\\displaystyle\\int_1^3f(x)\\,dx=$________。",
+          "sharedConditions": "函数 $f(x)$ 满足 $f(x+2)-f(x)=x$，$\\displaystyle\\int_0^2f(x)\\,dx=0$，则 $\\displaystyle\\int_1^3f(x)\\,dx=$________。",
+          "mathematics": {
+            "result": "1/2",
+            "connectedFullParentDerivationRef": "#/questionRecords/0/completeParentTeaching"
+          },
+          "teaching": {
+            "connectedFullParentLessonRef": "#/questionRecords/0/completeParentTeaching",
+            "retainAllOriginalPartsInOrder": true,
+            "notIndependentProblemCount": "原问不另计新父题，未编号多目标保持WHOLE。"
+          }
+        }
+      ],
+      "teaching": {
+        "parentId": "M2-2023-Q15",
+        "goal": "只用已给函数差与积分值，求目标积分。",
+        "conditions": [
+          {
+            "given": "f(x+2)−f(x)=x",
+            "use": "把平移2后的函数化为原函数加x，不是周期"
+          },
+          {
+            "given": "∫0²f=0",
+            "use": "把目标拆分后重新凑成0到2"
+          }
+        ],
+        "selectionReason": "目标区间[1,3]与已知[0,2]相互平移但重叠，先在2拆开，把[2,3]平移回[0,1]即可相接。",
+        "firstWrittenLine": "\\int_1^3f(x)dx=\\int_1^2f(x)dx+\\int_2^3f(x)dx.",
+        "blocks": [
+          {
+            "text": "① 只在第二段令 $u=x-2$，所以旧边界 $2,3$ 对应新边界 $0,1$；$dx=du$。",
+            "latex": "\\int_2^3f(x)dx=\\int_0^1f(u+2)du"
+          },
+          {
+            "text": "② 由原关系 $f(u+2)=f(u)+u$，代入整个第二段。",
+            "latex": "\\int_1^3f=\\int_1^2f+\\int_0^1f(u)du+\\int_0^1u\\,du"
+          },
+          {
+            "text": "③ 前两项相接成已知积分。变量名字不同不影响它们相加。",
+            "latex": "\\int_1^2f+\\int_0^1f=\\int_0^2f=0,\\qquad\\int_0^1u\\,du=\\frac12"
+          },
+          {
+            "text": "④ 因而目标积分为 $1/2$。题给原关系不唯一确定全部函数，但已足够确定所求，不必额外猜函数表达式。"
+          }
+        ],
+        "knowledge": [
+          "区间可加",
+          "平移换元",
+          "积分变量改名"
+        ],
+        "difficulty": "平移边界与函数关系同步处理；不能把f(x+2)误当成f(x)。",
+        "breakthrough": "只处理超出已知区间的[2,3]，把它拉回[0,1]。",
+        "check": "最后原函数积分部分只用已知∫0²f，不引入未知新量。",
+        "errorsAndRemediation": [
+          {
+            "wrong": "由差式认定周期2",
+            "returnAnchor": "IPROP-B01",
+            "action": "保留增加的x"
+          },
+          {
+            "wrong": "平移后端点不变",
+            "returnAnchor": "IPROP-B01",
+            "action": "同时换新端点与内核"
+          }
+        ]
+      }
+    },
+    {
+      "parentId": "M2-2024-Q03",
+      "rangeIds": [
+        "M2-2024-Q03-WHOLE"
+      ],
+      "kind": "choice",
+      "score": 5,
+      "fullStem": "设函数 $f(x)=\\displaystyle\\int_0^{\\sin x}\\sin t^3\\,dt$，$g(x)=\\displaystyle\\int_0^xf(t)\\,dt$，则（ ）。 $f(x)$ 是奇函数，$g(x)$ 是奇函数。 $f(x)$ 是奇函数，$g(x)$ 是偶函数。 $f(x)$ 是偶函数，$g(x)$ 是偶函数。 $f(x)$ 是偶函数，$g(x)$ 是奇函数。",
+      "options": [
+        {
+          "label": "A",
+          "text": "f奇g奇"
+        },
+        {
+          "label": "B",
+          "text": "f奇g偶"
+        },
+        {
+          "label": "C",
+          "text": "f偶g偶"
+        },
+        {
+          "label": "D",
+          "text": "f偶g奇"
+        }
+      ],
+      "sources": [
+        {
+          "sourceId": "src8",
+          "kind": "paper",
+          "relativePath": "资料/真题原卷/2024年考研数学（二）真题.pdf",
+          "physicalPage": 2,
+          "printedPage": 1,
+          "sha256": "b359bba35eab0ba30433a0da2b3dbb85aa2b05ccaed9ade4a3b08b1933df2279",
+          "pageVerification": "主控已核"
+        },
+        {
+          "sourceId": "src21",
+          "kind": "answer",
+          "relativePath": "资料/答案解析/数学二解析2024.pdf",
+          "physicalPage": 1,
+          "printedPage": null,
+          "sha256": "97d7afcdb0a05562d5cba7612fa21e84b6c48fa1dab942c9dc06d5a81f7bd067",
+          "pageVerification": "本轮完整对应题解段实看"
+        }
+      ],
+      "authorOnlyReserved": false,
+      "independentStatus": "此前2024解析第1页已实看，非盲审；原卷被积按sin(t³)保真，非sin³t",
+      "answer": "D，f偶g奇",
+      "independentFile": "substitution-properties-independent-before-comparison.json",
+      "sourceComparison": "完整原卷及对应参考段实看；答案结果一致，题面用原卷，不按解析增添条件。",
+      "completeParentTeaching": [
+        {
+          "parentId": "M2-2024-Q03",
+          "role": "另一个任务的完整示范候选，非首次独立检验",
+          "firstWrittenLine": "h(t)=\\sin(t^3),\\quad H(u)=\\int_0^uh(t)dt,\\quad f(x)=H(\\sin x).",
+          "blocks": [
+            {
+              "text": "① 原卷写的是 $\\sin(t^3)$。立方和正弦都对负输入变号，所以 $h$ 为奇函数。",
+              "latex": "h(-t)=\\sin((-t)^3)=-\\sin(t^3)=-h(t)"
+            },
+            {
+              "text": "② 先核 $H$，令 $t=-s$，边界 $0,-u$ 变为 $0,u$，微分带一个负号。再用 $h$ 的奇性。",
+              "latex": "H(-u)=-\\int_0^uh(-s)ds=\\int_0^uh(s)ds=H(u)"
+            },
+            {
+              "text": "③ $H$ 偶，代入正弦的负输入。",
+              "latex": "f(-x)=H(-\\sin x)=H(\\sin x)=f(x)"
+            },
+            {
+              "text": "④ $f$ 偶，再对 $g$ 的负输入换元。",
+              "latex": "g(-x)=-\\int_0^xf(-s)ds=-\\int_0^xf(s)ds=-g(x)"
+            },
+            {
+              "text": "⑤ 因此 $f$ 偶、$g$ 奇，对应D。A/B误判f，C误判g。函数不是恒零，故不能用零函数兼有奇偶来混淆题意：小正x时被积函数为正，f(x)>0，继而g(x)>0。"
+            }
+          ],
+          "knowledge": [
+            "奇偶定义",
+            "反向区间",
+            "复合函数",
+            "变限积分"
+          ],
+          "difficulty": "积分负上限的换元负号；先核H再复合。",
+          "breakthrough": "给内层积分起名H，避免把三层运算一口气凭感觉判断。",
+          "check": "逐步仅使用h奇→H偶→f偶→g奇，无需写不存在初等表达的H原函数。",
+          "selectionReason": "给内层积分起名H，避免把三层运算一口气凭感觉判断。",
+          "goal": "判断两个变上限积分函数的奇偶",
+          "errorsAndRemediation": [
+            {
+              "wrong": "把内核奇直接判f奇",
+              "returnAnchor": "IPROP-B03",
+              "action": "先算H(−u)"
+            },
+            {
+              "wrong": "下限0反向不改号",
+              "returnAnchor": "IPROP-B02",
+              "action": "逐次换限"
+            }
+          ]
+        }
+      ],
+      "actualOriginalQuestions": [
+        {
+          "id": "M2-2024-Q03-WHOLE",
+          "originalMarker": null,
+          "rangeKind": "unnumbered-whole",
+          "text": "设函数 $f(x)=\\displaystyle\\int_0^{\\sin x}\\sin t^3\\,dt$，$g(x)=\\displaystyle\\int_0^xf(t)\\,dt$，则（ ）。 $f(x)$ 是奇函数，$g(x)$ 是奇函数。 $f(x)$ 是奇函数，$g(x)$ 是偶函数。 $f(x)$ 是偶函数，$g(x)$ 是偶函数。 $f(x)$ 是偶函数，$g(x)$ 是奇函数。",
+          "sharedConditions": "题干原文 设函数 $f(x)=\\displaystyle\\int_0^{\\sin x}\\sin t^3\\,dt$，$g(x)=\\displaystyle\\int_0^xf(t)\\,dt$，则（ ）。 $f(x)$ 是奇函数，$g(x)$ 是奇函数。 $f(x)$ 是奇函数，$g(x)$ 是偶函数。 $f(x)$ 是偶函数，$g(x)$ 是偶函数。 $f(x)$ 是偶函数，$g(x)$ 是奇函数。",
+          "mathematics": {
+            "result": "D，f偶g奇",
+            "connectedFullParentDerivationRef": "#/questionRecords/1/completeParentTeaching"
+          },
+          "teaching": {
+            "connectedFullParentLessonRef": "#/questionRecords/1/completeParentTeaching",
+            "retainAllOriginalPartsInOrder": true,
+            "notIndependentProblemCount": "原问不另计新父题，未编号多目标保持WHOLE。"
+          }
+        }
+      ],
+      "teaching": {
+        "parentId": "M2-2024-Q03",
+        "role": "另一个任务的完整示范候选，非首次独立检验",
+        "firstWrittenLine": "h(t)=\\sin(t^3),\\quad H(u)=\\int_0^uh(t)dt,\\quad f(x)=H(\\sin x).",
+        "blocks": [
+          {
+            "text": "① 原卷写的是 $\\sin(t^3)$。立方和正弦都对负输入变号，所以 $h$ 为奇函数。",
+            "latex": "h(-t)=\\sin((-t)^3)=-\\sin(t^3)=-h(t)"
+          },
+          {
+            "text": "② 先核 $H$，令 $t=-s$，边界 $0,-u$ 变为 $0,u$，微分带一个负号。再用 $h$ 的奇性。",
+            "latex": "H(-u)=-\\int_0^uh(-s)ds=\\int_0^uh(s)ds=H(u)"
+          },
+          {
+            "text": "③ $H$ 偶，代入正弦的负输入。",
+            "latex": "f(-x)=H(-\\sin x)=H(\\sin x)=f(x)"
+          },
+          {
+            "text": "④ $f$ 偶，再对 $g$ 的负输入换元。",
+            "latex": "g(-x)=-\\int_0^xf(-s)ds=-\\int_0^xf(s)ds=-g(x)"
+          },
+          {
+            "text": "⑤ 因此 $f$ 偶、$g$ 奇，对应D。A/B误判f，C误判g。函数不是恒零，故不能用零函数兼有奇偶来混淆题意：小正x时被积函数为正，f(x)>0，继而g(x)>0。"
+          }
+        ],
+        "knowledge": [
+          "奇偶定义",
+          "反向区间",
+          "复合函数",
+          "变限积分"
+        ],
+        "difficulty": "积分负上限的换元负号；先核H再复合。",
+        "breakthrough": "给内层积分起名H，避免把三层运算一口气凭感觉判断。",
+        "check": "逐步仅使用h奇→H偶→f偶→g奇，无需写不存在初等表达的H原函数。",
+        "selectionReason": "给内层积分起名H，避免把三层运算一口气凭感觉判断。",
+        "goal": "判断两个变上限积分函数的奇偶",
+        "errorsAndRemediation": [
+          {
+            "wrong": "把内核奇直接判f奇",
+            "returnAnchor": "IPROP-B03",
+            "action": "先算H(−u)"
+          },
+          {
+            "wrong": "下限0反向不改号",
+            "returnAnchor": "IPROP-B02",
+            "action": "逐次换限"
+          }
+        ]
+      }
+    }
+  ],
+  "visualDecision": "理解关键由对齐边界与公式体现，本批不强配图。",
+  "independentEvidence": "本单元若未配另一道已核同任务独立真题，不把同题重做、预留题或另一任务题计作首次独立达标。",
+  "reviewLimits": [
+    "非学生效果记录",
+    "来源与答案接触历史逐题明示",
+    "预留年全部仅作者",
+    "未修改正式源、总账或桌面"
+  ]
+}

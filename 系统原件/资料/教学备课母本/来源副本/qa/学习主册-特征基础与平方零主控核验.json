@@ -1,0 +1,52 @@
+{
+  "date": "2026-11-02",
+  "actor": "/root",
+  "actualModel": "gpt-6.1-sol",
+  "inputSHA256": {
+    "work/eigen-rank-main/U57.json": "30d25d23c0c4e9da289f104fdfb4e7faafefa3f5c16cc53ca1dff262102bccaf",
+    "work/eigen-rank-main/U58.json": "e8bdbb53c3a2b0ad780728f20dceb6e8a008910b09dbab439f802545516d83d0",
+    "work/eigen-rank-main/U59.json": "2428839dca3ea9fc423b3984ba953fc6e2cfe757450c7eaf74da4d7e162d56f0"
+  },
+  "fullSourceSHA256": {
+    "资料/答案解析/数学二解析2017.pdf": "1d3139cd551956372dec524156132f099a54f23eb05812d07feec9679000bb16",
+    "资料/真题原卷/2017年考研数学（二）真题.pdf": "a9628443881a31ebeafa9b2e6599adb1e2cfff72c8fe01adc9547ff53663f839",
+    "work/agents/2023/source-audit-2016-2018/2017-paper-2.png": "8762f403aea49dd80e49fcdff51cd2832b2742698776ca4ad58b1e9904315fb8",
+    "work/agents/2023/source-audit-2016-2018/2017-paper-1.png": "176624d330287553b80fe879c73718cd7ffab578a4cd9b434d7bd3ae733fe766",
+    "资料/答案解析/数学二解析2018.pdf": "8ae8abbeed79616d36038f5b70f7c69a6a5005c09377327f6b842d9267a4d501",
+    "资料/真题原卷/2018年考研数学（二）真题.pdf": "c4d973842c720bc8fcbaf49cc5971dab307bdeafa4a58b181537c59f7dcaa22e",
+    "work/agents/2023/source-audit-2016-2018/2018-paper-2.png": "afd86dbf643e3b347356626abf7db9d493a4ca912e303637af314aaca3d96397",
+    "资料/真题原卷/2024年考研数学（二）真题.pdf": "b359bba35eab0ba30433a0da2b3dbb85aa2b05ccaed9ade4a3b08b1933df2279",
+    "资料/答案解析/数学二解析2024.pdf": "97d7afcdb0a05562d5cba7612fa21e84b6c48fa1dab942c9dc06d5a81f7bd067",
+    "work/source-pages/2024-paper-p03.png": "99dcf0a2235e89157e438eea4d574bc4af3d5e6a634140a5abb1cb712ab58697",
+    "data/原题与小问总表.json": "cae2b2e01e9c5db8a18bcf2c160e4dab80563651e69e7f64b179fcd68dc246ce",
+    "work/eigen-rank-main/questions.json": "46e498bbf42df675f86902bed8c67d3705d130236f1f2638cc815ff64934cff2",
+    "work/eigen-rank-main/questions-only.json": "a887ecb73fe89ca306e900cb8548408cf364d6a910e626c67929afe9fe1de21e",
+    "content/U50/学习正文.json": "afb0e1c45e7f69e688bd68acf8f6e8d16625d37fe783892dd6850f4861c98a91",
+    "content/U51/学习正文.json": "306dfceba0bec1aa6036cee6c04f89ed8e370755b4472df3b023cd8615def633",
+    "content/U52/学习正文.json": "b166852687f074e7c764fd57f2a572ef847261ba7eca4ef6fcd6249f79da62a9",
+    "content/U53/学习正文.json": "6a00bfe75b58f95ee474b5d2eacc7f987f49f3ac3c10debcb63cf253f9d26f6f"
+  },
+  "completeDerivations": {
+    "M2-2017-Q14": [
+      "v=(1,1,2)非零，Av=(1,3+2a,2)。与λv逐分量比较，第一分量λ1，第三分量2=2λ一致；第二3+2a1给a−1。代回整个Av=v，不求非所需特征多项式，不除零分量。"
+    ],
+    "M2-2017-Q07": [
+      "P^-1AP=diag(0,1,2)，左乘P得AP=PΛ；逐列Aα1=0,Aα2=α2,Aα3=2α3，线性相加输出α2+2α3选B。P可逆使3列独立，故四选项系数不同不能抵消，所有错项按0/1/2配列逐一核。"
+    ],
+    "M2-2018-Q14": [
+      "P=(α1,α2,α3)可逆，给定作用逐列系数C=[[2,0,0],[1,1,−1],[1,2,1]]，AP=PC。det(C−λI)=det(P^-1)det(A−λI)detP=det(A−λI)保全部根。",
+      "按C−λI第一行展开得(2−λ)[(1−λ)^2+2]；实λ二次因子严格正，唯一实特征值2。A(α1+α3)=2(α1+α3)且此组合非0，独立回验存在；不把非三角C的对角元1当成根。"
+    ],
+    "M2-2024-Q09": [
+      "若A可逆，左乘逆给A=A*违不等条件，故detA0；原式A²=AA*=detA I=0。若rank0则A0且四阶伴随亦0，再违不等，故r>0。",
+      "A²0使每个原列在kerA，列空间维r≤kerA维4−r，故r≤2；排完0/3/4，仅候选1/2。构造n1=E12,n2=E12+E34（均4阶），平方精确0，独立非零列数分别1/2；其r≤2使三阶子式全0、伴随0，原条件A(A−A*)0及A≠A*均满足。四选项只有D等于全部可取秩集合。"
+    ]
+  },
+  "parentCount": 4,
+  "originalRangeCount": 4,
+  "rootSourceReview": "本批实际查看2017原卷物理1/2页、2018原卷2页、2024原卷3页中各题完整条件与全部选项；PDF核同字节，未新渲染或冒称实看全部解析。",
+  "modelAssignments": "普通特征值三题由Sol High先推后审；秩必要性/可达性证明由Astra High先推后审；主控独立重算、核源及唯一合入。",
+  "classification": "既有EIG/EIG/EIG/RANK四范围决定保留，不增加计数。",
+  "figureDecision": "矩阵作用列式和块矩阵直接展示结构，选项表辅助核对；无需要另绘的空间图，不加装饰图。",
+  "limit": "仅作者数学、核源与正文源审查；WPS排版/跳转、正式发布和学生效果另验"
+}

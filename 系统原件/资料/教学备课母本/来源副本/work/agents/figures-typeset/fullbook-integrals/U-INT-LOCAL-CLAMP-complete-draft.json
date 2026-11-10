@@ -1,0 +1,278 @@
+{
+  "unitId": "U-INT-LOCAL-CLAMP-draft",
+  "title": "积分里有小量：用整个区间上的上下界夹住",
+  "dependsOn": [
+    "极限夹逼",
+    "积分保序",
+    "基本幂函数积分"
+  ],
+  "shortPrerequisites": [
+    {
+      "anchor": "ICLAMP-B01",
+      "title": "必须在整段积分区间成立",
+      "blocks": [
+        {
+          "text": "若在整个积分区间上 $m(t)\\le h(t)\\le M(t)$，积分保序给出对应积分不等式。若还要乘一个权 $w(t)$，先核 $w(t)\\ge0$ 才能保持不等号。不把固定 $t$ 的逐点极限直接当成积分极限交换定理。"
+        }
+      ]
+    },
+    {
+      "anchor": "ICLAMP-B02",
+      "title": "正数除法与分数幂",
+      "blocks": [
+        {
+          "text": "$x>0$ 时 $\\sqrt{x^3}=x^{3/2}>0$，可以把不等式三边除它且方向不变。$\\int_0^x\\sqrt{x-t}dt$ 中把当前 $x$ 固定，令 $u=x-t$，边界反向带来的负号一起处理。"
+        }
+      ]
+    }
+  ],
+  "methodDefinition": {
+    "candidateIds": [
+      "M-SQUEEZE",
+      "M-ICOMP"
+    ],
+    "classification": "本题完整夹逼路线，无需洛必达或含参积分求导；方法分类待主控，不按原方法标签硬套。",
+    "firstWrittenLine": "先确定积分变量t在当前x对应的整段范围，再给变化不大的因子作统一上下界。"
+  },
+  "guidedExample": {
+    "parentId": "M2-2017-Q15",
+    "goal": "求完整右侧积分比值极限。",
+    "conditions": [
+      {
+        "given": "x→0+且0≤t≤x",
+        "use": "根式非负，e^t被1与e^x统一夹住"
+      },
+      {
+        "given": "分母√x³",
+        "use": "正数可除，恰与幂积分同阶"
+      }
+    ],
+    "selectionReason": "e^t在整个缩小区间内变化小，保留可积根式，直接夹逼比去求含参积分导数更短且前置更少。",
+    "firstWrittenLine": "0\\le t\\le x,\\ x>0\\Longrightarrow1\\le e^t\\le e^x.",
+    "blocks": [
+      {
+        "text": "① 乘以非负根式，再对 $t$ 从0到x积分。",
+        "latex": "\\int_0^x\\sqrt{x-t}dt\\le\\int_0^x\\sqrt{x-t}e^tdt\\le e^x\\int_0^x\\sqrt{x-t}dt"
+      },
+      {
+        "text": "② 计算两边同一个简单积分。固定x，令u=x−t，新边界从x到0且dt=−du。",
+        "latex": "\\int_0^x\\sqrt{x-t}dt=\\int_x^0\\sqrt u(-du)=\\int_0^x\\sqrt u\\,du=\\frac23x^{3/2}"
+      },
+      {
+        "text": "③ 三边除以正数 $x^{3/2}$。",
+        "latex": "\\frac23\\le\\frac{\\int_0^x\\sqrt{x-t}e^tdt}{\\sqrt{x^3}}\\le\\frac23e^x"
+      },
+      {
+        "text": "④ 当 $x\\to0^+$，左右两边都趋 $2/3$，夹逼得到所求极限 $2/3$。"
+      }
+    ],
+    "knowledge": [
+      "积分保序",
+      "统一界",
+      "幂函数积分",
+      "夹逼极限"
+    ],
+    "difficulty": "区分参数x与积分变量t；界必须覆盖0≤t≤x全区间。",
+    "breakthrough": "不求复杂积分，先把指数因子整体夹在两个与t无关的数之间。",
+    "check": "当x充分小时比值确实不小于2/3且上界趋2/3，方向与非负被积函数一致。"
+  },
+  "genericRemediation": [
+    {
+      "symptom": "只写e^t→1就交换积分",
+      "returnAnchor": "ICLAMP-B01",
+      "action": "补出覆盖全区间的两边界。"
+    },
+    {
+      "symptom": "换元后幂积分号错",
+      "returnAnchor": "ICLAMP-B02",
+      "action": "同时列新上下限和dt负号。"
+    }
+  ],
+  "studentFirstRelease": {
+    "include": [
+      "shortPrerequisites",
+      "methodDefinition",
+      "guidedExample",
+      "genericRemediation"
+    ],
+    "independentQuestionIds": [],
+    "note": "无另一已核同任务新题，不声称独立达标。"
+  },
+  "schemaVersion": "fullbook-unit-draft-v1",
+  "actualModel": "gpt-6.1-sol",
+  "reasoningEffort": "high (inherited dispatch)",
+  "status": "完整作者教学候选，待主控审数学/用途/方法及合册；不授全域通过",
+  "questionRecords": [
+    {
+      "parentId": "M2-2017-Q15",
+      "rangeIds": [
+        "M2-2017-Q15-WHOLE"
+      ],
+      "kind": "solution",
+      "score": 10,
+      "fullStem": "求 $\\displaystyle\\lim\\limits_{x\\to0^+}\\dfrac{\\int_0^x\\sqrt{x-t}\\,e^t dt}{\\sqrt{x^3}}$。",
+      "options": null,
+      "sources": [
+        {
+          "sourceId": "src14",
+          "kind": "answer",
+          "relativePath": "资料/答案解析/数学二解析2017.pdf",
+          "physicalPage": 3,
+          "printedPage": null,
+          "sha256": "1d3139cd551956372dec524156132f099a54f23eb05812d07feec9679000bb16",
+          "pageVerification": "本轮已实看此物理页对应完整题面/题解段；原历史定位保留为来源身份，不再表示当前未读。"
+        },
+        {
+          "sourceId": "src1",
+          "kind": "paper",
+          "relativePath": "资料/真题原卷/2017年考研数学（二）真题.pdf",
+          "physicalPage": 2,
+          "printedPage": 2,
+          "sha256": "a9628443881a31ebeafa9b2e6599adb1e2cfff72c8fe01adc9547ff53663f839",
+          "pageVerification": "主控原页已核"
+        }
+      ],
+      "authorOnlyReserved": false,
+      "independentStatus": "此前实看2017解析第3页，非盲审；本次独立重算选零基础夹逼路线",
+      "answer": "2/3",
+      "independentFile": "substitution-properties-independent-before-comparison.json",
+      "sourceComparison": "完整原卷及对应参考段实看；答案结果一致，题面用原卷，不按解析增添条件。",
+      "completeParentTeaching": [
+        {
+          "parentId": "M2-2017-Q15",
+          "goal": "求完整右侧积分比值极限。",
+          "conditions": [
+            {
+              "given": "x→0+且0≤t≤x",
+              "use": "根式非负，e^t被1与e^x统一夹住"
+            },
+            {
+              "given": "分母√x³",
+              "use": "正数可除，恰与幂积分同阶"
+            }
+          ],
+          "selectionReason": "e^t在整个缩小区间内变化小，保留可积根式，直接夹逼比去求含参积分导数更短且前置更少。",
+          "firstWrittenLine": "0\\le t\\le x,\\ x>0\\Longrightarrow1\\le e^t\\le e^x.",
+          "blocks": [
+            {
+              "text": "① 乘以非负根式，再对 $t$ 从0到x积分。",
+              "latex": "\\int_0^x\\sqrt{x-t}dt\\le\\int_0^x\\sqrt{x-t}e^tdt\\le e^x\\int_0^x\\sqrt{x-t}dt"
+            },
+            {
+              "text": "② 计算两边同一个简单积分。固定x，令u=x−t，新边界从x到0且dt=−du。",
+              "latex": "\\int_0^x\\sqrt{x-t}dt=\\int_x^0\\sqrt u(-du)=\\int_0^x\\sqrt u\\,du=\\frac23x^{3/2}"
+            },
+            {
+              "text": "③ 三边除以正数 $x^{3/2}$。",
+              "latex": "\\frac23\\le\\frac{\\int_0^x\\sqrt{x-t}e^tdt}{\\sqrt{x^3}}\\le\\frac23e^x"
+            },
+            {
+              "text": "④ 当 $x\\to0^+$，左右两边都趋 $2/3$，夹逼得到所求极限 $2/3$。"
+            }
+          ],
+          "knowledge": [
+            "积分保序",
+            "统一界",
+            "幂函数积分",
+            "夹逼极限"
+          ],
+          "difficulty": "区分参数x与积分变量t；界必须覆盖0≤t≤x全区间。",
+          "breakthrough": "不求复杂积分，先把指数因子整体夹在两个与t无关的数之间。",
+          "check": "当x充分小时比值确实不小于2/3且上界趋2/3，方向与非负被积函数一致。",
+          "errorsAndRemediation": [
+            {
+              "wrong": "只在端点夹e^t",
+              "returnAnchor": "ICLAMP-B01",
+              "action": "写1≤e^t≤e^x"
+            },
+            {
+              "wrong": "分数幂相除错",
+              "returnAnchor": "ICLAMP-B02",
+              "action": "先算根式幂积分再除x^(3/2)"
+            }
+          ]
+        }
+      ],
+      "actualOriginalQuestions": [
+        {
+          "id": "M2-2017-Q15-WHOLE",
+          "originalMarker": null,
+          "rangeKind": "unnumbered-whole",
+          "text": "求 $\\displaystyle\\lim\\limits_{x\\to0^+}\\dfrac{\\int_0^x\\sqrt{x-t}\\,e^t dt}{\\sqrt{x^3}}$。",
+          "sharedConditions": "求 $\\displaystyle\\lim\\limits_{x\\to0^+}\\dfrac{\\int_0^x\\sqrt{x-t}\\,e^t dt}{\\sqrt{x^3}}$。",
+          "mathematics": {
+            "result": "2/3",
+            "connectedFullParentDerivationRef": "#/questionRecords/0/completeParentTeaching"
+          },
+          "teaching": {
+            "connectedFullParentLessonRef": "#/questionRecords/0/completeParentTeaching",
+            "retainAllOriginalPartsInOrder": true,
+            "notIndependentProblemCount": "原问不另计新父题，未编号多目标保持WHOLE。"
+          }
+        }
+      ],
+      "teaching": {
+        "parentId": "M2-2017-Q15",
+        "goal": "求完整右侧积分比值极限。",
+        "conditions": [
+          {
+            "given": "x→0+且0≤t≤x",
+            "use": "根式非负，e^t被1与e^x统一夹住"
+          },
+          {
+            "given": "分母√x³",
+            "use": "正数可除，恰与幂积分同阶"
+          }
+        ],
+        "selectionReason": "e^t在整个缩小区间内变化小，保留可积根式，直接夹逼比去求含参积分导数更短且前置更少。",
+        "firstWrittenLine": "0\\le t\\le x,\\ x>0\\Longrightarrow1\\le e^t\\le e^x.",
+        "blocks": [
+          {
+            "text": "① 乘以非负根式，再对 $t$ 从0到x积分。",
+            "latex": "\\int_0^x\\sqrt{x-t}dt\\le\\int_0^x\\sqrt{x-t}e^tdt\\le e^x\\int_0^x\\sqrt{x-t}dt"
+          },
+          {
+            "text": "② 计算两边同一个简单积分。固定x，令u=x−t，新边界从x到0且dt=−du。",
+            "latex": "\\int_0^x\\sqrt{x-t}dt=\\int_x^0\\sqrt u(-du)=\\int_0^x\\sqrt u\\,du=\\frac23x^{3/2}"
+          },
+          {
+            "text": "③ 三边除以正数 $x^{3/2}$。",
+            "latex": "\\frac23\\le\\frac{\\int_0^x\\sqrt{x-t}e^tdt}{\\sqrt{x^3}}\\le\\frac23e^x"
+          },
+          {
+            "text": "④ 当 $x\\to0^+$，左右两边都趋 $2/3$，夹逼得到所求极限 $2/3$。"
+          }
+        ],
+        "knowledge": [
+          "积分保序",
+          "统一界",
+          "幂函数积分",
+          "夹逼极限"
+        ],
+        "difficulty": "区分参数x与积分变量t；界必须覆盖0≤t≤x全区间。",
+        "breakthrough": "不求复杂积分，先把指数因子整体夹在两个与t无关的数之间。",
+        "check": "当x充分小时比值确实不小于2/3且上界趋2/3，方向与非负被积函数一致。",
+        "errorsAndRemediation": [
+          {
+            "wrong": "只在端点夹e^t",
+            "returnAnchor": "ICLAMP-B01",
+            "action": "写1≤e^t≤e^x"
+          },
+          {
+            "wrong": "分数幂相除错",
+            "returnAnchor": "ICLAMP-B02",
+            "action": "先算根式幂积分再除x^(3/2)"
+          }
+        ]
+      }
+    }
+  ],
+  "visualDecision": "理解关键由对齐边界与公式体现，本批不强配图。",
+  "independentEvidence": "本单元若未配另一道已核同任务独立真题，不把同题重做、预留题或另一任务题计作首次独立达标。",
+  "reviewLimits": [
+    "非学生效果记录",
+    "来源与答案接触历史逐题明示",
+    "预留年全部仅作者",
+    "未修改正式源、总账或桌面"
+  ]
+}

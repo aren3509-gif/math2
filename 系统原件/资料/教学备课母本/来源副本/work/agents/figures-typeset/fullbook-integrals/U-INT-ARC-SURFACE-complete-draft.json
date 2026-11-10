@@ -1,0 +1,629 @@
+{
+  "unitId": "U-INT-ARC-SURFACE-draft",
+  "title": "弧长不是纵向增量：先求局部长度因子",
+  "dependsOn": [
+    "一元求导",
+    "定积分",
+    "三角恒等与换元",
+    "对数标准原函数"
+  ],
+  "shortPrerequisites": [
+    {
+      "anchor": "ARC-B01",
+      "title": "由小直角三角形到弧长",
+      "blocks": [
+        {
+          "text": "小段横向变化为 $dx$，纵向近似为 $y^\\prime dx$，由勾股得长度因子。对连续可导曲线，累加小段长度的极限为：",
+          "latex": "ds=\\sqrt{1+(y^\\prime)^2}dx,\\qquad s=\\int_a^b\\sqrt{1+(y^\\prime)^2}dx"
+        },
+        {
+          "text": "根号恒非负，$\\sqrt{q^2}=|q|$，不能不查符号直接写q。弧长至少为两端横坐标之差。"
+        }
+      ]
+    },
+    {
+      "anchor": "ARC-B02",
+      "title": "定义域决定完整实曲线的范围",
+      "blocks": [
+        {
+          "text": "题目如果只给一个带根式的变限积分定义，需要先由被积函数的实定义域核x的允许范围。再用变限积分求导得到曲线斜率，不必先积分求出整个函数。"
+        }
+      ]
+    },
+    {
+      "anchor": "ARC-B03",
+      "title": "曲线旋转的曲面面积多一个周长因子",
+      "blocks": [
+        {
+          "text": "一小段曲线绕x轴旋转近似形成窄圆台带，面积为圆周长乘斜长。因此曲线旋转所得曲面面积为下式；半径是到转轴距离，取绝对值。它不同于体积的圆盘截面积。",
+          "latex": "A=\\int 2\\pi|y|\\,ds"
+        },
+        {
+          "text": "若题目只问曲线旋转所得曲面，不自行添加两个端面。若问整个实体表面积，要重新列出实际全部边界。"
+        }
+      ]
+    }
+  ],
+  "methodDefinition": {
+    "id": "M-ARC",
+    "firstWrittenLine": "先写所求曲线的x范围和y′，再写ds；若还求旋转面，再乘对应圆周长。",
+    "steps": [
+      "核完整范围",
+      "求导",
+      "化简根号并核符号",
+      "积分弧长",
+      "有曲面问则乘2π半径再积分",
+      "核长度/面积量纲及端面含义"
+    ]
+  },
+  "guidedExample": {
+    "parentId": "M2-2019-Q12",
+    "goal": "求原题完整曲线弧长。",
+    "firstWrittenLine": "y^\\prime=-\\tan x,\\quad0\\le x\\le\\pi/6.",
+    "blocks": [
+      {
+        "text": "① 代入弧长因子，用 $1+\\tan^2x=\\sec^2x$。该区间余弦为正，所以绝对值可去掉。",
+        "latex": "ds=\\sqrt{1+\\tan^2x}dx=|\\sec x|dx=\\sec xdx"
+      },
+      {
+        "text": "② 标准原函数可直接求导验回；内部和为正，无需再加绝对值。",
+        "latex": "\\frac{d}{dx}\\ln(\\sec x+\\tan x)=\\frac{\\sec x\\tan x+\\sec^2x}{\\sec x+\\tan x}=\\sec x"
+      },
+      {
+        "text": "③ 代入两端。",
+        "latex": "s=[\\ln(\\sec x+\\tan x)]_0^{\\pi/6}=\\ln\\left(\\frac2{\\sqrt3}+\\frac1{\\sqrt3}\\right)=\\frac12\\ln3"
+      }
+    ],
+    "knowledge": [
+      "弧长因子",
+      "三角恒等",
+      "根号绝对值",
+      "对数积分"
+    ],
+    "difficulty": "把根号平方去绝对值前必须确认余弦正号。",
+    "breakthrough": "先化简ds，再做一项标准积分。",
+    "check": "$s\\approx0.5493>\\pi/6\\approx0.5236$，与长度至少为横向跨度一致。",
+    "result": "ln3/2"
+  },
+  "independentPractice": {
+    "neutralQuestionIds": [
+      "M2-2023-Q12"
+    ],
+    "usage": "弧长同目标的不同原题候选，含变限积分求导和三角换元前置；首次只完整题面，不能预示根号化圆面积。"
+  },
+  "authorCorrectionAfterAttempt": {
+    "parentId": "M2-2023-Q12",
+    "goal": "按完整实定义域求弧长。",
+    "firstWrittenLine": "-\\sqrt3\\le x\\le\\sqrt3,\\quad y^\\prime(x)=\\sqrt{3-x^2}.",
+    "blocks": [
+      {
+        "text": "① 积分起点已在被积根式允许区间左端；完整曲线的实x范围是 $[-\\sqrt3,\\sqrt3]$，不是只取非负半边。斜率由连续被积函数的变限积分求导。",
+        "latex": "s=\\int_{-\\sqrt3}^{\\sqrt3}\\sqrt{1+3-x^2}dx"
+      },
+      {
+        "text": "② 长度因子为偶函数，可取正半轴再乘2。令 $x=2\\sin u$，在正半轴u从0到π/3且余弦为正。",
+        "latex": "s=2\\int_0^{\\sqrt3}\\sqrt{4-x^2}dx=8\\int_0^{\\pi/3}\\cos^2u\\,du"
+      },
+      {
+        "text": "③ 用半角公式完成积分。",
+        "latex": "s=4\\left[u+\\frac{\\sin2u}{2}\\right]_0^{\\pi/3}=\\frac{4\\pi}{3}+\\sqrt3"
+      }
+    ],
+    "knowledge": [
+      "变限积分求导",
+      "完整定义域",
+      "弧长",
+      "根式三角换元"
+    ],
+    "difficulty": "漏负半轴会把结果减半。",
+    "breakthrough": "先写范围再写ds，最后才用偶性。",
+    "check": "ds至少1，结果约5.921大于总横跨2√3；无需求y的原函数。",
+    "result": "4π/3+√3"
+  },
+  "reservedAuthorLesson": {
+    "parentId": "M2-2021-Q19",
+    "goal": "求完整原题弧长与曲面面积两项。",
+    "firstWrittenLine": "\\frac{f(x)}{\\sqrt x}=\\left(\\frac{x^2}{6}-x+C\\right)^\\prime=\\frac x3-1.",
+    "blocks": [
+      {
+        "text": "① 由给定原函数关系求导，常数项导数为零；不要把它当成要再积分一次。",
+        "latex": "f(x)=\\frac{x^{3/2}}3-\\sqrt x,\\quad f^\\prime(x)=\\frac{x-1}{2\\sqrt x}"
+      },
+      {
+        "text": "② 根号内通分成完全平方。区间x≥4，分子分母都正。",
+        "latex": "ds=\\sqrt{1+\\frac{(x-1)^2}{4x}}dx=\\frac{x+1}{2\\sqrt x}dx"
+      },
+      {
+        "text": "③ 弧长积分逐项化成幂函数。",
+        "latex": "s=\\frac12\\int_4^9(\\sqrt x+x^{-1/2})dx=\\left[\\frac{x^{3/2}}3+\\sqrt x\\right]_4^9=\\frac{22}{3}"
+      },
+      {
+        "text": "④ 区间内f(x)>0，到x轴的半径为f。旋转面面积把ds乘圆周长。",
+        "latex": "A=2\\pi\\int_4^9f(x)ds=\\frac\\pi3\\int_4^9(x-3)(x+1)dx"
+      },
+      {
+        "text": "⑤ 展开后积分并代两端。",
+        "latex": "A=\\frac\\pi3\\left[\\frac{x^3}{3}-x^2-3x\\right]_4^9=\\frac{425\\pi}{9}"
+      }
+    ],
+    "knowledge": [
+      "原函数反向求导",
+      "弧长",
+      "旋转曲面",
+      "完全平方"
+    ],
+    "difficulty": "题目要两种量，不能把弧长积分直接乘某个固定半径。",
+    "breakthrough": "先把ds化简，两问共用同一个ds但第二问还要乘随x变的圆周长。",
+    "check": "本题仅作者；半径正、曲面公式不含额外端面。",
+    "result": "s=22/3，A=425π/9"
+  },
+  "genericRemediation": [
+    {
+      "symptom": "ds写成1+y′",
+      "returnAnchor": "ARC-B01",
+      "action": "由勾股恢复平方和开根。"
+    },
+    {
+      "symptom": "完整区间漏一半",
+      "returnAnchor": "ARC-B02",
+      "action": "先写根式定义域，再核原曲线范围。"
+    },
+    {
+      "symptom": "弧长与曲面积分混用",
+      "returnAnchor": "ARC-B03",
+      "action": "检查积分因子是否还需2π半径。"
+    }
+  ],
+  "studentFirstRelease": {
+    "include": [
+      "shortPrerequisites",
+      "methodDefinition",
+      "guidedExample",
+      "genericRemediation"
+    ],
+    "neutralIndependentQuestionIds": [
+      "M2-2023-Q12"
+    ],
+    "exclude": [
+      "authorCorrectionAfterAttempt",
+      "reservedAuthorLesson",
+      "questionRecords中独立题/预留题答案"
+    ]
+  },
+  "visualDecision": "两道弧长示例难点为ds化简，已用对齐公式桥接，不强配无必要曲线图。",
+  "schemaVersion": "fullbook-unit-draft-v1",
+  "actualModel": "gpt-6.1-sol",
+  "reasoningEffort": "high (inherited dispatch)",
+  "status": "完整数学与教学作者候选，待主控审定；未发布",
+  "questionRecords": [
+    {
+      "parentId": "M2-2019-Q12",
+      "rangeIds": [
+        "M2-2019-Q12-WHOLE"
+      ],
+      "kind": "fill",
+      "score": 4,
+      "fullStem": "曲线 $y=\\ln\\cos x$（$0\\le x\\le\\dfrac\\pi6$）的弧长为 ______。",
+      "options": null,
+      "sources": [
+        {
+          "sourceId": "src16",
+          "kind": "answer",
+          "relativePath": "资料/答案解析/数学二解析2019.pdf",
+          "physicalPage": 3,
+          "printedPage": null,
+          "sha256": "9b4d596acfa9e88c1ed468c0af0fbfa05b18d6053ee83da90e7ee01b2473516c",
+          "pageVerification": "本轮已实看此物理页对应完整题面/题解段；原历史定位保留为来源身份，不再表示当前未读。"
+        },
+        {
+          "sourceId": "src3",
+          "kind": "paper",
+          "relativePath": "资料/真题原卷/2019年考研数学（二）真题.pdf",
+          "physicalPage": 2,
+          "printedPage": 2,
+          "sha256": "283a55598e5cc520eff263ae30ed5c5eaf3896bb46435ac720a07871a6cd01a9",
+          "pageVerification": "主控原页已核"
+        }
+      ],
+      "authorOnlyReserved": false,
+      "independentStatus": "此前已看2019解析p3，非盲审",
+      "answer": "ln3/2",
+      "independentFile": "geometry-physics-independent-before-comparison.json",
+      "referenceComparison": "完整原卷和对应参考段已实看，结果一致；所有原问保留。",
+      "completeParentTeaching": [
+        {
+          "parentId": "M2-2019-Q12",
+          "goal": "求原题完整曲线弧长。",
+          "firstWrittenLine": "y^\\prime=-\\tan x,\\quad0\\le x\\le\\pi/6.",
+          "blocks": [
+            {
+              "text": "① 代入弧长因子，用 $1+\\tan^2x=\\sec^2x$。该区间余弦为正，所以绝对值可去掉。",
+              "latex": "ds=\\sqrt{1+\\tan^2x}dx=|\\sec x|dx=\\sec xdx"
+            },
+            {
+              "text": "② 标准原函数可直接求导验回；内部和为正，无需再加绝对值。",
+              "latex": "\\frac{d}{dx}\\ln(\\sec x+\\tan x)=\\frac{\\sec x\\tan x+\\sec^2x}{\\sec x+\\tan x}=\\sec x"
+            },
+            {
+              "text": "③ 代入两端。",
+              "latex": "s=[\\ln(\\sec x+\\tan x)]_0^{\\pi/6}=\\ln\\left(\\frac2{\\sqrt3}+\\frac1{\\sqrt3}\\right)=\\frac12\\ln3"
+            }
+          ],
+          "knowledge": [
+            "弧长因子",
+            "三角恒等",
+            "根号绝对值",
+            "对数积分"
+          ],
+          "difficulty": "把根号平方去绝对值前必须确认余弦正号。",
+          "breakthrough": "先化简ds，再做一项标准积分。",
+          "check": "$s\\approx0.5493>\\pi/6\\approx0.5236$，与长度至少为横向跨度一致。",
+          "result": "ln3/2",
+          "selectionReason": "先化简ds，再做一项标准积分。",
+          "conditionsAndUses": [
+            {
+              "condition": "$0\\le x\\le\\pi/6$",
+              "use": "余弦正，去掉长度因子的绝对值。"
+            }
+          ],
+          "errorsAndRemediation": [
+            {
+              "wrong": "长度写∫y",
+              "returnAnchor": "ARC-B01",
+              "action": "写sqrt(1+y′²)"
+            },
+            {
+              "wrong": "开方丢绝对值",
+              "returnAnchor": "ARC-B02",
+              "action": "用cos x>0去符号"
+            }
+          ]
+        }
+      ],
+      "actualOriginalQuestions": [
+        {
+          "id": "M2-2019-Q12-WHOLE",
+          "originalMarker": null,
+          "rangeKind": "unnumbered-whole",
+          "text": "曲线 $y=\\ln\\cos x$（$0\\le x\\le\\dfrac\\pi6$）的弧长为 ______。",
+          "sharedConditions": "曲线 $y=\\ln\\cos x$（$0\\le x\\le\\dfrac\\pi6$）的弧长为 ______。",
+          "mathematics": {
+            "result": "ln3/2",
+            "connectedFullParentDerivationRef": "#/questionRecords/0/completeParentTeaching"
+          },
+          "teaching": {
+            "connectedFullParentLessonRef": "#/questionRecords/0/completeParentTeaching",
+            "retainAllOriginalPartsInOrder": true,
+            "notIndependentProblemCount": "原问不另计新父题，未编号多目标保持WHOLE。"
+          }
+        }
+      ],
+      "teaching": {
+        "parentId": "M2-2019-Q12",
+        "goal": "求原题完整曲线弧长。",
+        "firstWrittenLine": "y^\\prime=-\\tan x,\\quad0\\le x\\le\\pi/6.",
+        "blocks": [
+          {
+            "text": "① 代入弧长因子，用 $1+\\tan^2x=\\sec^2x$。该区间余弦为正，所以绝对值可去掉。",
+            "latex": "ds=\\sqrt{1+\\tan^2x}dx=|\\sec x|dx=\\sec xdx"
+          },
+          {
+            "text": "② 标准原函数可直接求导验回；内部和为正，无需再加绝对值。",
+            "latex": "\\frac{d}{dx}\\ln(\\sec x+\\tan x)=\\frac{\\sec x\\tan x+\\sec^2x}{\\sec x+\\tan x}=\\sec x"
+          },
+          {
+            "text": "③ 代入两端。",
+            "latex": "s=[\\ln(\\sec x+\\tan x)]_0^{\\pi/6}=\\ln\\left(\\frac2{\\sqrt3}+\\frac1{\\sqrt3}\\right)=\\frac12\\ln3"
+          }
+        ],
+        "knowledge": [
+          "弧长因子",
+          "三角恒等",
+          "根号绝对值",
+          "对数积分"
+        ],
+        "difficulty": "把根号平方去绝对值前必须确认余弦正号。",
+        "breakthrough": "先化简ds，再做一项标准积分。",
+        "check": "$s\\approx0.5493>\\pi/6\\approx0.5236$，与长度至少为横向跨度一致。",
+        "result": "ln3/2",
+        "selectionReason": "先化简ds，再做一项标准积分。",
+        "conditionsAndUses": [
+          {
+            "condition": "$0\\le x\\le\\pi/6$",
+            "use": "余弦正，去掉长度因子的绝对值。"
+          }
+        ],
+        "errorsAndRemediation": [
+          {
+            "wrong": "长度写∫y",
+            "returnAnchor": "ARC-B01",
+            "action": "写sqrt(1+y′²)"
+          },
+          {
+            "wrong": "开方丢绝对值",
+            "returnAnchor": "ARC-B02",
+            "action": "用cos x>0去符号"
+          }
+        ]
+      }
+    },
+    {
+      "parentId": "M2-2023-Q12",
+      "rangeIds": [
+        "M2-2023-Q12-WHOLE"
+      ],
+      "kind": "fill",
+      "score": 5,
+      "fullStem": "设 $y(x)=\\displaystyle\\int_{-\\sqrt3}^{x}\\sqrt{3-t^2}\\,dt$，则此曲线的弧长为________。",
+      "options": null,
+      "sources": [
+        {
+          "sourceId": "src20",
+          "kind": "answer",
+          "relativePath": "资料/答案解析/数学二解析2023.pdf",
+          "physicalPage": 4,
+          "printedPage": null,
+          "sha256": "4c2b6092263b70befba9c18e5c71890faba90e0bef6b60ede08ca108d975c317",
+          "pageVerification": "本轮已实看此物理页对应完整题面/题解段；原历史定位保留为来源身份，不再表示当前未读。"
+        },
+        {
+          "sourceId": "src20",
+          "kind": "answer",
+          "relativePath": "资料/答案解析/数学二解析2023.pdf",
+          "physicalPage": 5,
+          "printedPage": null,
+          "sha256": "4c2b6092263b70befba9c18e5c71890faba90e0bef6b60ede08ca108d975c317",
+          "pageVerification": "本轮已实看此物理页对应完整题面/题解段；原历史定位保留为来源身份，不再表示当前未读。"
+        },
+        {
+          "sourceId": "src7",
+          "kind": "paper",
+          "relativePath": "资料/真题原卷/2023年考研数学（二）真题.pdf",
+          "physicalPage": 4,
+          "printedPage": null,
+          "sha256": "393af7b66b5cae23624d6fc1afa22e4545b88516938bfb20e184d8cd35e77505",
+          "pageVerification": "主控原页已核"
+        }
+      ],
+      "authorOnlyReserved": false,
+      "independentStatus": "此前看过2023解析p5完整弧长段，非盲审",
+      "answer": "4π/3+√3",
+      "independentFile": "geometry-physics-independent-before-comparison.json",
+      "referenceComparison": "完整原卷和对应参考段已实看，结果一致；所有原问保留。",
+      "completeParentTeaching": [
+        {
+          "parentId": "M2-2023-Q12",
+          "goal": "按完整实定义域求弧长。",
+          "firstWrittenLine": "-\\sqrt3\\le x\\le\\sqrt3,\\quad y^\\prime(x)=\\sqrt{3-x^2}.",
+          "blocks": [
+            {
+              "text": "① 积分起点已在被积根式允许区间左端；完整曲线的实x范围是 $[-\\sqrt3,\\sqrt3]$，不是只取非负半边。斜率由连续被积函数的变限积分求导。",
+              "latex": "s=\\int_{-\\sqrt3}^{\\sqrt3}\\sqrt{1+3-x^2}dx"
+            },
+            {
+              "text": "② 长度因子为偶函数，可取正半轴再乘2。令 $x=2\\sin u$，在正半轴u从0到π/3且余弦为正。",
+              "latex": "s=2\\int_0^{\\sqrt3}\\sqrt{4-x^2}dx=8\\int_0^{\\pi/3}\\cos^2u\\,du"
+            },
+            {
+              "text": "③ 用半角公式完成积分。",
+              "latex": "s=4\\left[u+\\frac{\\sin2u}{2}\\right]_0^{\\pi/3}=\\frac{4\\pi}{3}+\\sqrt3"
+            }
+          ],
+          "knowledge": [
+            "变限积分求导",
+            "完整定义域",
+            "弧长",
+            "根式三角换元"
+          ],
+          "difficulty": "漏负半轴会把结果减半。",
+          "breakthrough": "先写范围再写ds，最后才用偶性。",
+          "check": "ds至少1，结果约5.921大于总横跨2√3；无需求y的原函数。",
+          "result": "4π/3+√3",
+          "selectionReason": "先写范围再写ds，最后才用偶性。",
+          "conditionsAndUses": [
+            {
+              "condition": "被积根式为√(3−t²)",
+              "use": "先核曲线完整实定义域，再由基本定理求斜率。"
+            }
+          ],
+          "errorsAndRemediation": [
+            {
+              "wrong": "只积0到√3",
+              "returnAnchor": "ARC-B02",
+              "action": "原完整域为[−√3,√3]"
+            },
+            {
+              "wrong": "弧长用∫y′",
+              "returnAnchor": "ARC-B01",
+              "action": "使用sqrt(1+y′²)"
+            }
+          ]
+        }
+      ],
+      "actualOriginalQuestions": [
+        {
+          "id": "M2-2023-Q12-WHOLE",
+          "originalMarker": null,
+          "rangeKind": "unnumbered-whole",
+          "text": "设 $y(x)=\\displaystyle\\int_{-\\sqrt3}^{x}\\sqrt{3-t^2}\\,dt$，则此曲线的弧长为________。",
+          "sharedConditions": "设 $y(x)=\\displaystyle\\int_{-\\sqrt3}^{x}\\sqrt{3-t^2}\\,dt$，则此曲线的弧长为________。",
+          "mathematics": {
+            "result": "4π/3+√3",
+            "connectedFullParentDerivationRef": "#/questionRecords/1/completeParentTeaching"
+          },
+          "teaching": {
+            "connectedFullParentLessonRef": "#/questionRecords/1/completeParentTeaching",
+            "retainAllOriginalPartsInOrder": true,
+            "notIndependentProblemCount": "原问不另计新父题，未编号多目标保持WHOLE。"
+          }
+        }
+      ],
+      "teaching": {
+        "parentId": "M2-2023-Q12",
+        "goal": "按完整实定义域求弧长。",
+        "firstWrittenLine": "-\\sqrt3\\le x\\le\\sqrt3,\\quad y^\\prime(x)=\\sqrt{3-x^2}.",
+        "blocks": [
+          {
+            "text": "① 积分起点已在被积根式允许区间左端；完整曲线的实x范围是 $[-\\sqrt3,\\sqrt3]$，不是只取非负半边。斜率由连续被积函数的变限积分求导。",
+            "latex": "s=\\int_{-\\sqrt3}^{\\sqrt3}\\sqrt{1+3-x^2}dx"
+          },
+          {
+            "text": "② 长度因子为偶函数，可取正半轴再乘2。令 $x=2\\sin u$，在正半轴u从0到π/3且余弦为正。",
+            "latex": "s=2\\int_0^{\\sqrt3}\\sqrt{4-x^2}dx=8\\int_0^{\\pi/3}\\cos^2u\\,du"
+          },
+          {
+            "text": "③ 用半角公式完成积分。",
+            "latex": "s=4\\left[u+\\frac{\\sin2u}{2}\\right]_0^{\\pi/3}=\\frac{4\\pi}{3}+\\sqrt3"
+          }
+        ],
+        "knowledge": [
+          "变限积分求导",
+          "完整定义域",
+          "弧长",
+          "根式三角换元"
+        ],
+        "difficulty": "漏负半轴会把结果减半。",
+        "breakthrough": "先写范围再写ds，最后才用偶性。",
+        "check": "ds至少1，结果约5.921大于总横跨2√3；无需求y的原函数。",
+        "result": "4π/3+√3",
+        "selectionReason": "先写范围再写ds，最后才用偶性。",
+        "conditionsAndUses": [
+          {
+            "condition": "被积根式为√(3−t²)",
+            "use": "先核曲线完整实定义域，再由基本定理求斜率。"
+          }
+        ],
+        "errorsAndRemediation": [
+          {
+            "wrong": "只积0到√3",
+            "returnAnchor": "ARC-B02",
+            "action": "原完整域为[−√3,√3]"
+          },
+          {
+            "wrong": "弧长用∫y′",
+            "returnAnchor": "ARC-B01",
+            "action": "使用sqrt(1+y′²)"
+          }
+        ]
+      }
+    },
+    {
+      "parentId": "M2-2021-Q19",
+      "rangeIds": [
+        "M2-2021-Q19-WHOLE"
+      ],
+      "kind": "solution",
+      "score": 12,
+      "fullStem": "（19）（本题满分12分） 设函数 $f(x)$ 满足 $\\int\\frac{f(x)}{\\sqrt{x}}\\,dx=\\frac16x^2-x+C$，$L$ 为曲线 $y=f(x)$（$4\\le x\\le9$），$L$ 的弧长为 $s$，$L$ 绕 $x$ 轴旋转一周所形成的曲面面积为 $A$，求 $s$ 与 $A$。",
+      "options": null,
+      "sources": [
+        {
+          "sourceId": "src18",
+          "kind": "answer",
+          "relativePath": "资料/答案解析/数学二解析2021.pdf",
+          "physicalPage": 5,
+          "printedPage": null,
+          "sha256": "a5821a1a4905fea0de7f59d04eae4c0b2a2b32f64a689e7b980c36fdebee3556",
+          "pageVerification": "本轮已实看此物理页对应完整题面/题解段；原历史定位保留为来源身份，不再表示当前未读。"
+        },
+        {
+          "sourceId": "src18",
+          "kind": "answer",
+          "relativePath": "资料/答案解析/数学二解析2021.pdf",
+          "physicalPage": 6,
+          "printedPage": null,
+          "sha256": "a5821a1a4905fea0de7f59d04eae4c0b2a2b32f64a689e7b980c36fdebee3556",
+          "pageVerification": "本轮已实看此物理页对应完整题面/题解段；原历史定位保留为来源身份，不再表示当前未读。"
+        },
+        {
+          "sourceId": "src5",
+          "kind": "paper",
+          "relativePath": "资料/真题原卷/2021年考研数学（二）真题.pdf",
+          "physicalPage": 3,
+          "printedPage": 3,
+          "sha256": "c037c1d5ed1ede7c476ecb8a739b88634552dd65adf9018b2fe4ca44ebc9f09f",
+          "pageVerification": "主控原页已核"
+        }
+      ],
+      "authorOnlyReserved": true,
+      "independentStatus": "作者预留；此前已看2021解析p5，非盲审",
+      "answer": "s=22/3，A=425π/9",
+      "independentFile": "geometry-physics-independent-before-comparison.json",
+      "referenceComparison": "完整原卷和对应参考段已实看，结果一致；所有原问保留。",
+      "completeParentTeaching": [
+        {
+          "parentId": "M2-2021-Q19",
+          "goal": "求完整原题弧长与曲面面积两项。",
+          "firstWrittenLine": "\\frac{f(x)}{\\sqrt x}=\\left(\\frac{x^2}{6}-x+C\\right)^\\prime=\\frac x3-1.",
+          "blocks": [
+            {
+              "text": "① 由给定原函数关系求导，常数项导数为零；不要把它当成要再积分一次。",
+              "latex": "f(x)=\\frac{x^{3/2}}3-\\sqrt x,\\quad f^\\prime(x)=\\frac{x-1}{2\\sqrt x}"
+            },
+            {
+              "text": "② 根号内通分成完全平方。区间x≥4，分子分母都正。",
+              "latex": "ds=\\sqrt{1+\\frac{(x-1)^2}{4x}}dx=\\frac{x+1}{2\\sqrt x}dx"
+            },
+            {
+              "text": "③ 弧长积分逐项化成幂函数。",
+              "latex": "s=\\frac12\\int_4^9(\\sqrt x+x^{-1/2})dx=\\left[\\frac{x^{3/2}}3+\\sqrt x\\right]_4^9=\\frac{22}{3}"
+            },
+            {
+              "text": "④ 区间内f(x)>0，到x轴的半径为f。旋转面面积把ds乘圆周长。",
+              "latex": "A=2\\pi\\int_4^9f(x)ds=\\frac\\pi3\\int_4^9(x-3)(x+1)dx"
+            },
+            {
+              "text": "⑤ 展开后积分并代两端。",
+              "latex": "A=\\frac\\pi3\\left[\\frac{x^3}{3}-x^2-3x\\right]_4^9=\\frac{425\\pi}{9}"
+            }
+          ],
+          "knowledge": [
+            "原函数反向求导",
+            "弧长",
+            "旋转曲面",
+            "完全平方"
+          ],
+          "difficulty": "题目要两种量，不能把弧长积分直接乘某个固定半径。",
+          "breakthrough": "先把ds化简，两问共用同一个ds但第二问还要乘随x变的圆周长。",
+          "check": "本题仅作者；半径正、曲面公式不含额外端面。",
+          "result": "s=22/3，A=425π/9",
+          "selectionReason": "先把ds化简，两问共用同一个ds但第二问还要乘随x变的圆周长。",
+          "conditionsAndUses": [
+            {
+              "condition": "给定一个原函数等式",
+              "use": "两边求导恢复f，再接两项几何量。"
+            },
+            {
+              "condition": "x从4到9",
+              "use": "f为正，旋转半径为f。"
+            }
+          ]
+        }
+      ],
+      "actualOriginalQuestions": [
+        {
+          "id": "M2-2021-Q19-WHOLE",
+          "originalMarker": null,
+          "rangeKind": "unnumbered-whole",
+          "text": "（19）（本题满分12分） 设函数 $f(x)$ 满足 $\\int\\frac{f(x)}{\\sqrt{x}}\\,dx=\\frac16x^2-x+C$，$L$ 为曲线 $y=f(x)$（$4\\le x\\le9$），$L$ 的弧长为 $s$，$L$ 绕 $x$ 轴旋转一周所形成的曲面面积为 $A$，求 $s$ 与 $A$。",
+          "sharedConditions": "（19）（本题满分12分） 设函数 $f(x)$ 满足 $\\int\\frac{f(x)}{\\sqrt{x}}\\,dx=\\frac16x^2-x+C$，$L$ 为曲线 $y=f(x)$（$4\\le x\\le9$），$L$ 的弧长为 $s$，$L$ 绕 $x$ 轴旋转一周所形成的曲面面积为 $A$，求 $s$ 与 $A$。",
+          "mathematics": {
+            "result": "s=22/3，A=425π/9",
+            "connectedFullParentDerivationRef": "#/questionRecords/2/completeParentTeaching"
+          },
+          "teaching": {
+            "connectedFullParentLessonRef": "#/questionRecords/2/completeParentTeaching",
+            "retainAllOriginalPartsInOrder": true,
+            "notIndependentProblemCount": "原问不另计新父题，未编号多目标保持WHOLE。"
+          }
+        }
+      ]
+    }
+  ],
+  "reviewLimits": [
+    "本代理多数题已接触旧解析，不冒称盲审",
+    "作者预留题面、方法、解析全部不导入学生初版",
+    "完整原题所有问连贯，不拆小问作独立新题",
+    "没有真实学生效果记录，未操作WPS桌面或正式源"
+  ]
+}

@@ -1,0 +1,864 @@
+{
+  "unitId": "U-DERIV-GEOMETRY-ODE-draft",
+  "title": "由切法线条件反求曲线，再接截距面积最值",
+  "domain": "一元微分几何与常微分方程回接；数学基于Astra已核接口",
+  "dependsOn": [
+    "D01点斜式、乘积/商导数与极值",
+    "I01对数反正切标准积分",
+    "ODE一阶分离或商导数解法（本节短补）"
+  ],
+  "shortPrerequisites": [
+    {
+      "anchor": "DGEO-B01",
+      "title": "区分曲线点与直线上的一般点",
+      "blocks": [
+        {
+          "text": "固定曲线上的一点P=(x,y)，m=y′(x)是该点切线斜率。用大写X/Y写直线上的一般点，切线为：",
+          "latex": "Y-y=m(X-x)"
+        },
+        {
+          "text": "令X0得纵截距Y_P=y−mx；点P的纵坐标y通常不是切线纵截距。点到y轴距离是|x|，在本组正横坐标范围内才等于x。"
+        }
+      ]
+    },
+    {
+      "anchor": "DGEO-B02",
+      "title": "法线不用除以斜率的统一式",
+      "blocks": [
+        {
+          "text": "切线方向向量为(1,m)，法线上任意位移与它点积为0。因此下式同时覆盖m0时的竖直法线。",
+          "latex": "(X-x)+m(Y-y)=0"
+        },
+        {
+          "text": "要找法线与x轴交点，令Y0，直接得X_P=x+my。这个过程没有除m，所以不会漏掉水平切线。"
+        }
+      ]
+    },
+    {
+      "anchor": "DGEO-B03",
+      "title": "求曲线要把几何等式改写成导数关系",
+      "blocks": [
+        {
+          "text": "截距、距离等几何量一旦写成x/y/y′，就得到待求函数应满足的微分方程。接着认出商的导数或设y/x作新函数，积分后用初始点定常数。",
+          "latex": "\\left(\\frac yx\\right)^\\prime=\\frac{xy^\\prime-y}{x^2}\\quad(x\\ne0)"
+        }
+      ]
+    },
+    {
+      "anchor": "DGEO-B04",
+      "title": "比值换元及分离后的两个标准原函数",
+      "blocks": [
+        {
+          "text": "x>0时令u=y/x，故y=xu，乘积求导给y′=u+xu′。分离变量要先核被除的因子不会为0，再把等式看成链式原函数导数积分。",
+          "latex": "\\int\\frac{1+u}{1+u^2}du=\\arctan u+\\frac12\\ln(1+u^2)+C"
+        },
+        {
+          "text": "其中对数项来自分子u与分母导数2u；常数项是反正切原函数。x正时∫dx/x=lnx+C。"
+        }
+      ]
+    },
+    {
+      "anchor": "DGEO-B05",
+      "title": "切线与坐标轴三角形须先求两个截距",
+      "blocks": [
+        {
+          "text": "两截距均正时，坐标轴上的底与高直接为其值，面积为乘积的一半；不能拿P点的高度代替纵截距。一般情形先查截距符号后取相应绝对长度。",
+          "latex": "S=\\frac12\\,(\\text{横截距})(\\text{纵截距})\\quad(\\text{两者均正})"
+        }
+      ]
+    }
+  ],
+  "methodDefinition": {
+    "firstWrittenLine": "先把曲线点、直线一般点和截距符号各自命名，几何条件逐字转成导数关系。",
+    "steps": [
+      "写切线/法线统一式",
+      "求所需轴截距",
+      "按原范围处理距离和符号",
+      "变成商导数或y/x方程",
+      "核被除因子",
+      "积分与初值",
+      "保留有效分支",
+      "有后问则继续建立全部目标函数并完成输出"
+    ],
+    "classification": "两题完整父题核心规则及不同后问都保留，几何建模/ODE/最值的单方法替代由主控按批准粒度终裁，不按教学步骤数判组合。"
+  },
+  "guidedExample": {
+    "parentId": "M2-2017-Q21",
+    "goal": "保留水平切线/竖直法线情形，求经过初始点的完整曲线方程与分支。",
+    "conditionsAndUses": [
+      {
+        "condition": "$0<x<3/2$",
+        "use": "可用u=y/x、lnx，且到y轴的横坐标解释及除x合法。"
+      },
+      {
+        "condition": "y可导",
+        "use": "每一点切线斜率有限，但允许斜率为0。"
+      },
+      {
+        "condition": "$y(1)=0$",
+        "use": "积分后定常数，并确定连续分支。"
+      },
+      {
+        "condition": "$X_P=Y_P$",
+        "use": "将法线横截距与切线纵截距相等，不混成两个距离绝对值。"
+      }
+    ],
+    "selectionReason": "先用不除斜率的法线式把截距关系完整建模，再用y/x比值换元分离求解。",
+    "firstWrittenLine": "m=y^\\prime(x),\\quad Y_P=y-mx,\\quad X_P=x+my,\\quad y-mx=x+my.",
+    "blocks": [
+      {
+        "text": "① 切线由点斜式得到Y_P。法线由DGEO-B02统一式令Y0得到X_P，即使m0也成立。整理原相等条件：",
+        "latex": "(x+y)y^\\prime=y-x"
+      },
+      {
+        "text": "② 先核将要用的分母。若x+y0，则右边y−x=−2x，而左边0；x>0使之矛盾，故x+y不能为0。它连续且在初始点为1，因此在原连通区间始终x+y>0。"
+      },
+      {
+        "text": "③ 设u=y/x，写出y′=u+xu′后代入，不把u当常数。",
+        "latex": "(1+u)(u+xu^\\prime)=u-1\\Longrightarrow x(1+u)u^\\prime=-(1+u^2)"
+      },
+      {
+        "text": "④ 由x+y>0可知1+u>0；1+u²也正。分离后按链式原函数积分。",
+        "latex": "\\frac{1+u}{1+u^2}du=-\\frac{dx}{x}\\Longrightarrow\\arctan u+\\frac12\\ln(1+u^2)=-\\ln x+C"
+      },
+      {
+        "text": "⑤ 初始点x1/y0对应u0，代入得C0。因x>0，可把对数合并为x²+y²的对数。",
+        "latex": "\\ln(x^2+y^2)+2\\arctan\\frac yx=0"
+      },
+      {
+        "text": "⑥ 所求是此方程经过(1,0)、满足x+y>0的分支，横坐标仍限制在原区间(0,3/2)。并非把同一隐式方程的所有分支都宣称为同一个y(x)。"
+      },
+      {
+        "text": "⑦ 回验：对最后隐式方程求导，分母x²+y²>0；合并后正好回原截距关系。",
+        "latex": "\\frac{2x+2yy^\\prime+2(xy^\\prime-y)}{x^2+y^2}=0\\Longrightarrow(x+y)y^\\prime=y-x"
+      }
+    ],
+    "knowledge": [
+      "切线截距",
+      "法线统一式",
+      "齐次比值换元",
+      "分离积分",
+      "初始分支"
+    ],
+    "difficulty": "用−1/y′写法线会在水平切线处丢掉实际曲线点；积分后还须选初始分支。",
+    "breakthrough": "从几何阶段就采用不用除y′的式子，后面只除已经证明非零的x及1+u²。",
+    "check": "初始点代最终式为0；回导得到原关系。水平切线确存在于x=y=e^(−π/4)/√2处，统一法线式仍给X=x，所以此情形不是可以无视的空分支。",
+    "errorsAndRemediation": [
+      {
+        "wrong": "写法线斜率−1/m后不查m0",
+        "returnAnchor": "DGEO-B02",
+        "action": "改用点积统一式覆盖竖直法线。"
+      },
+      {
+        "wrong": "先除x+y而未核",
+        "returnAnchor": "DGEO-B04",
+        "action": "先用原关系反证x+y不能0。"
+      },
+      {
+        "wrong": "令u=y/x却写y′=u′",
+        "returnAnchor": "DGEO-B04",
+        "action": "对y=xu用乘积法则。"
+      },
+      {
+        "wrong": "隐式方程不选分支",
+        "returnAnchor": "DGEO-B03",
+        "action": "由初始点及连续非零量x+y确定分支。"
+      }
+    ]
+  },
+  "authorBranchCheck": {
+    "parentId": "M2-2017-Q21",
+    "audience": "作者完整区间覆盖检查；主控可决定是否作旁注，不替换主正文逐步解",
+    "blocks": [
+      {
+        "text": "取θ=arctan(y/x)，因x>0，θ在(−π/2,π/2)。由x+y>0进一步得θ>−π/4。令r=√(x²+y²)，隐式式给r=e^{−θ}。",
+        "latex": "x=e^{-\\theta}\\cos\\theta,\\quad y=e^{-\\theta}\\sin\\theta,\\quad-\\pi/4<\\theta<\\pi/2"
+      },
+      {
+        "text": "该区间内cosθ+sinθ>0，所以x随θ严格递减。左端横坐标上极限e^{π/4}/√2约1.551，大于原上端3/2；右端横坐标趋0。故初始分支能唯一覆盖整个题给区间，并且内部x_θ不为0。",
+        "latex": "x_\\theta=-e^{-\\theta}(\\cos\\theta+\\sin\\theta)<0"
+      }
+    ],
+    "normalZeroCheck": "y^\\prime=0\\Longleftrightarrow y=x\\Longrightarrow x=y=e^{-\\pi/4}/\\sqrt2\\in(0,3/2)."
+  },
+  "secondCompleteParent": {
+    "parentId": "M2-2023-Q17",
+    "goal": "连贯求y(x)，再求使切线坐标轴三角形面积最小的完整点坐标及面积。",
+    "conditionsAndUses": [
+      {
+        "condition": "$x>e$",
+        "use": "点到y轴距离为x，且后续斜率1−lnx为负、三角形两截距均正。"
+      },
+      {
+        "condition": "经过 $(e^2,0)$",
+        "use": "曲线方程中的积分常数由它定为2。"
+      },
+      {
+        "condition": "截距等于距离",
+        "use": "题意给有向纵截距等于正x，不把它擅改为绝对值的另一方程。"
+      },
+      {
+        "condition": "第二问求一点和最小面积",
+        "use": "不能只报最优横坐标或只报面积。"
+      }
+    ],
+    "selectionReason": "从切线纵截距建立关于y/x导数的等式，第一问解后继续读切线两截距建立完整面积函数。",
+    "firstWrittenLine": "Y_P=y-xy^\\prime=x\\Longrightarrow xy^\\prime-y=-x.",
+    "blocks": [
+      {
+        "text": "（1）先除正x²，左边识别为商y/x的导数，而非逐项猜解。",
+        "latex": "\\left(\\frac yx\\right)^\\prime=-\\frac1x"
+      },
+      {
+        "text": "积分后乘回x，用原初始点定常数。",
+        "latex": "\\frac yx=-\\ln x+C,\\quad0=e^2(C-2)\\Longrightarrow C=2,\\quad y=x(2-\\ln x)"
+      },
+      {
+        "text": "把y′=1−lnx回代，纵截距y−xy′确为x，第一问全部几何条件已满足。"
+      },
+      {
+        "text": "（2）用a表示曲线点横坐标，P=(a,a(2−lna))且a>e。切线整理为一般点形式，两个截距一眼可读。",
+        "latex": "Y=(1-\\ln a)X+a,\\qquad A=(0,a),\\quad B=\\left(\\frac a{\\ln a-1},0\\right)"
+      },
+      {
+        "text": "两截距均正，所以三角形面积是二者乘积的一半。P本身可以在x轴下方，但其高度不是切线纵截距，仍应按A/B算。",
+        "latex": "S(a)=\\frac{a^2}{2(\\ln a-1)}\\quad(a>e)"
+      },
+      {
+        "text": "求导后，在原参数范围内分母正、a正，只须看2lna−3。",
+        "latex": "S^\\prime(a)=\\frac{a(2\\ln a-3)}{2(\\ln a-1)^2}"
+      },
+      {
+        "text": "唯一驻点a=e^{3/2}。原全区间(e,e^{3/2})导数负，(e^{3/2},∞)正，故这是全局最小，不只局部极小。"
+      },
+      {
+        "text": "最后回代两项原问输出：纵坐标也必须写出。",
+        "latex": "P=\\left(e^{3/2},\\frac12e^{3/2}\\right),\\qquad S_{\\min}=\\frac{e^3}{2(3/2-1)}=e^3"
+      }
+    ],
+    "knowledge": [
+      "切线有向截距",
+      "商导数解一阶关系",
+      "初值",
+      "三角形面积",
+      "全域最值"
+    ],
+    "difficulty": "曲线点高度、纵截距与到轴距离三者不同；第二问的坐标输出容易只写横坐标。",
+    "breakthrough": "始终用大写直线一般点X/Y，再从两个轴交点读面积，避免把P高度塞进三角形面积。",
+    "check": "初始点(e²,0)代y式成立；最优点与最小面积都回代。参考原卷p4夹印第二问答案必须隔离，学生题面只留正式两问。",
+    "errorsAndRemediation": [
+      {
+        "wrong": "把|y−xy′|=x当原条件",
+        "returnAnchor": "DGEO-B01",
+        "action": "按有向截距等于正距离x列式。"
+      },
+      {
+        "wrong": "把P纵坐标当三角形高",
+        "returnAnchor": "DGEO-B05",
+        "action": "先求切线与两轴交点。"
+      },
+      {
+        "wrong": "只报a=e^(3/2)",
+        "returnAnchor": "DGEO-B05",
+        "action": "回曲线方程补y和S。"
+      },
+      {
+        "wrong": "由驻点直接宣告全局最小",
+        "returnAnchor": "DGEO-B05",
+        "action": "把原整个区间导数符号写全。"
+      }
+    ]
+  },
+  "authorCompleteAlternative": {
+    "parentId": "M2-2023-Q17",
+    "audience": "作者第二问完整备选，不新增题",
+    "dependsOn": [
+      "已证e^u≥1+u"
+    ],
+    "blocks": [
+      {
+        "text": "令u=2lna−3。因a>e，u>−1，因此1+u为正。面积函数成为：",
+        "latex": "S=e^3\\frac{e^u}{1+u}"
+      },
+      {
+        "text": "指数切线界给e^u≥1+u，除正分母得S≥e³，等号仅u0，即a=e^{3/2}。再代y=a(2−lna)给a/2，得到同一完整点坐标与最小面积。"
+      }
+    ],
+    "classification": "最值部分可由指数界取代求S′；第一问的几何建模和曲线求解仍不可删除，整父题分类由主控终裁。"
+  },
+  "studentFirstRelease": {
+    "include": [
+      "shortPrerequisites",
+      "guidedExample"
+    ],
+    "laterAfterPrerequisites": [
+      "secondCompleteParent"
+    ],
+    "exclude": [
+      "authorBranchCheck",
+      "authorCompleteAlternative"
+    ],
+    "independentQuestionIds": [],
+    "note": "两父题原任务不同且已建议示范，不声称是彼此的同任务首次独立题。"
+  },
+  "sourceDifferences": {
+    "M2-2017-Q21": "解析用−1/y′写法线，未核实际存在的y′0情形；本稿用统一式覆盖并保留原结论分支。",
+    "M2-2023-Q17": "原卷p4夹印第二问答案，题面导出必须隔离；参考最终未明确P纵坐标，本稿补全。"
+  },
+  "visualDecision": "当前原生点斜式与截距A/B坐标已能准确桥接；若主控需要图，只可绘真实y=x(2−lnx)及对应切线，不能任意拟合未知曲线。",
+  "schemaVersion": "fullbook-teaching-unit-v1",
+  "actualModel": "gpt-6.1-sol",
+  "reasoningEffort": "high (inherited dispatch)",
+  "status": "基于指定既有完整数学补教；可集成作者候选，不代表主控通过或学生效果",
+  "questionRecords": [
+    {
+      "parentId": "M2-2017-Q21",
+      "rangeIds": [
+        "M2-2017-Q21-WHOLE"
+      ],
+      "fullStem": "设 $y(x)$ 是区间 $\\left(0,\\dfrac32\\right)$ 内的可导函数，且 $y(1)=0$。点 $P$ 是曲线 $l:y=y(x)$ 上的任意一点，$l$ 在点 $P$ 处的切线与 $y$ 轴相交于点 $(0,Y_P)$，法线与 $x$ 轴相交于点 $(X_P,0)$，若 $X_P=Y_P$，求 $l$ 上点的坐标 $(x,y)$ 满足的方程。",
+      "kind": "solution",
+      "score": 11,
+      "sourceGraphics": {
+        "status": "主控已核无独立原题图",
+        "items": []
+      },
+      "sources": [
+        {
+          "year": 2017,
+          "kind": "paper",
+          "sourceId": "src1",
+          "relativePath": "资料/真题原卷/2017年考研数学（二）真题.pdf",
+          "physicalPage": 4,
+          "sha256": "a9628443881a31ebeafa9b2e6599adb1e2cfff72c8fe01adc9547ff53663f839",
+          "image": "work\\agents\\2023\\fullbook-audit\\2017-paper-p4.png",
+          "actuallyViewed": true,
+          "printedPage": "4",
+          "thisAgentActuallyViewed": true,
+          "pageVerification": "本轮作者已实看完整原页；不等于主控验收。",
+          "thisAgentVisualEvidence": "work/agents/figures-typeset/fullbook-derivative-teaching/source-pages/2017-paper-p04.png"
+        },
+        {
+          "year": 2017,
+          "kind": "answer",
+          "sourceId": "src14",
+          "relativePath": "资料/答案解析/数学二解析2017.pdf",
+          "physicalPage": 5,
+          "sha256": "1d3139cd551956372dec524156132f099a54f23eb05812d07feec9679000bb16",
+          "image": "work\\agents\\2023\\fullbook-audit\\2017-answer-p5.png",
+          "actuallyViewed": true,
+          "printedPage": "162",
+          "thisAgentActuallyViewed": true,
+          "pageVerification": "本轮作者已实看完整原页；不等于主控验收。",
+          "thisAgentVisualEvidence": "work/agents/figures-typeset/fullbook-derivative-teaching/source-pages/2017-answer-p05.png"
+        }
+      ],
+      "independence": "基于已经读取的Astra完整数学写教学，并作自身逐步核算；不计独立盲解，不冒称主控通过。",
+      "options": [],
+      "authorOnlyReserved": false,
+      "completeParentTeaching": [
+        {
+          "parentId": "M2-2017-Q21",
+          "goal": "保留水平切线/竖直法线情形，求经过初始点的完整曲线方程与分支。",
+          "conditionsAndUses": [
+            {
+              "condition": "$0<x<3/2$",
+              "use": "可用u=y/x、lnx，且到y轴的横坐标解释及除x合法。"
+            },
+            {
+              "condition": "y可导",
+              "use": "每一点切线斜率有限，但允许斜率为0。"
+            },
+            {
+              "condition": "$y(1)=0$",
+              "use": "积分后定常数，并确定连续分支。"
+            },
+            {
+              "condition": "$X_P=Y_P$",
+              "use": "将法线横截距与切线纵截距相等，不混成两个距离绝对值。"
+            }
+          ],
+          "selectionReason": "先用不除斜率的法线式把截距关系完整建模，再用y/x比值换元分离求解。",
+          "firstWrittenLine": "m=y^\\prime(x),\\quad Y_P=y-mx,\\quad X_P=x+my,\\quad y-mx=x+my.",
+          "blocks": [
+            {
+              "text": "① 切线由点斜式得到Y_P。法线由DGEO-B02统一式令Y0得到X_P，即使m0也成立。整理原相等条件：",
+              "latex": "(x+y)y^\\prime=y-x"
+            },
+            {
+              "text": "② 先核将要用的分母。若x+y0，则右边y−x=−2x，而左边0；x>0使之矛盾，故x+y不能为0。它连续且在初始点为1，因此在原连通区间始终x+y>0。"
+            },
+            {
+              "text": "③ 设u=y/x，写出y′=u+xu′后代入，不把u当常数。",
+              "latex": "(1+u)(u+xu^\\prime)=u-1\\Longrightarrow x(1+u)u^\\prime=-(1+u^2)"
+            },
+            {
+              "text": "④ 由x+y>0可知1+u>0；1+u²也正。分离后按链式原函数积分。",
+              "latex": "\\frac{1+u}{1+u^2}du=-\\frac{dx}{x}\\Longrightarrow\\arctan u+\\frac12\\ln(1+u^2)=-\\ln x+C"
+            },
+            {
+              "text": "⑤ 初始点x1/y0对应u0，代入得C0。因x>0，可把对数合并为x²+y²的对数。",
+              "latex": "\\ln(x^2+y^2)+2\\arctan\\frac yx=0"
+            },
+            {
+              "text": "⑥ 所求是此方程经过(1,0)、满足x+y>0的分支，横坐标仍限制在原区间(0,3/2)。并非把同一隐式方程的所有分支都宣称为同一个y(x)。"
+            },
+            {
+              "text": "⑦ 回验：对最后隐式方程求导，分母x²+y²>0；合并后正好回原截距关系。",
+              "latex": "\\frac{2x+2yy^\\prime+2(xy^\\prime-y)}{x^2+y^2}=0\\Longrightarrow(x+y)y^\\prime=y-x"
+            }
+          ],
+          "knowledge": [
+            "切线截距",
+            "法线统一式",
+            "齐次比值换元",
+            "分离积分",
+            "初始分支"
+          ],
+          "difficulty": "用−1/y′写法线会在水平切线处丢掉实际曲线点；积分后还须选初始分支。",
+          "breakthrough": "从几何阶段就采用不用除y′的式子，后面只除已经证明非零的x及1+u²。",
+          "check": "初始点代最终式为0；回导得到原关系。水平切线确存在于x=y=e^(−π/4)/√2处，统一法线式仍给X=x，所以此情形不是可以无视的空分支。",
+          "errorsAndRemediation": [
+            {
+              "wrong": "用−1/y′不查零",
+              "returnAnchor": "DGEO-B02",
+              "action": "采用统一法线式"
+            },
+            {
+              "wrong": "隐式全支当唯一y",
+              "returnAnchor": "DGEO-B04",
+              "action": "由初值和x+y>0选支"
+            }
+          ]
+        }
+      ],
+      "teaching": {
+        "parentId": "M2-2017-Q21",
+        "goal": "保留水平切线/竖直法线情形，求经过初始点的完整曲线方程与分支。",
+        "conditionsAndUses": [
+          {
+            "condition": "$0<x<3/2$",
+            "use": "可用u=y/x、lnx，且到y轴的横坐标解释及除x合法。"
+          },
+          {
+            "condition": "y可导",
+            "use": "每一点切线斜率有限，但允许斜率为0。"
+          },
+          {
+            "condition": "$y(1)=0$",
+            "use": "积分后定常数，并确定连续分支。"
+          },
+          {
+            "condition": "$X_P=Y_P$",
+            "use": "将法线横截距与切线纵截距相等，不混成两个距离绝对值。"
+          }
+        ],
+        "selectionReason": "先用不除斜率的法线式把截距关系完整建模，再用y/x比值换元分离求解。",
+        "firstWrittenLine": "m=y^\\prime(x),\\quad Y_P=y-mx,\\quad X_P=x+my,\\quad y-mx=x+my.",
+        "blocks": [
+          {
+            "text": "① 切线由点斜式得到Y_P。法线由DGEO-B02统一式令Y0得到X_P，即使m0也成立。整理原相等条件：",
+            "latex": "(x+y)y^\\prime=y-x"
+          },
+          {
+            "text": "② 先核将要用的分母。若x+y0，则右边y−x=−2x，而左边0；x>0使之矛盾，故x+y不能为0。它连续且在初始点为1，因此在原连通区间始终x+y>0。"
+          },
+          {
+            "text": "③ 设u=y/x，写出y′=u+xu′后代入，不把u当常数。",
+            "latex": "(1+u)(u+xu^\\prime)=u-1\\Longrightarrow x(1+u)u^\\prime=-(1+u^2)"
+          },
+          {
+            "text": "④ 由x+y>0可知1+u>0；1+u²也正。分离后按链式原函数积分。",
+            "latex": "\\frac{1+u}{1+u^2}du=-\\frac{dx}{x}\\Longrightarrow\\arctan u+\\frac12\\ln(1+u^2)=-\\ln x+C"
+          },
+          {
+            "text": "⑤ 初始点x1/y0对应u0，代入得C0。因x>0，可把对数合并为x²+y²的对数。",
+            "latex": "\\ln(x^2+y^2)+2\\arctan\\frac yx=0"
+          },
+          {
+            "text": "⑥ 所求是此方程经过(1,0)、满足x+y>0的分支，横坐标仍限制在原区间(0,3/2)。并非把同一隐式方程的所有分支都宣称为同一个y(x)。"
+          },
+          {
+            "text": "⑦ 回验：对最后隐式方程求导，分母x²+y²>0；合并后正好回原截距关系。",
+            "latex": "\\frac{2x+2yy^\\prime+2(xy^\\prime-y)}{x^2+y^2}=0\\Longrightarrow(x+y)y^\\prime=y-x"
+          }
+        ],
+        "knowledge": [
+          "切线截距",
+          "法线统一式",
+          "齐次比值换元",
+          "分离积分",
+          "初始分支"
+        ],
+        "difficulty": "用−1/y′写法线会在水平切线处丢掉实际曲线点；积分后还须选初始分支。",
+        "breakthrough": "从几何阶段就采用不用除y′的式子，后面只除已经证明非零的x及1+u²。",
+        "check": "初始点代最终式为0；回导得到原关系。水平切线确存在于x=y=e^(−π/4)/√2处，统一法线式仍给X=x，所以此情形不是可以无视的空分支。",
+        "errorsAndRemediation": [
+          {
+            "wrong": "用−1/y′不查零",
+            "returnAnchor": "DGEO-B02",
+            "action": "采用统一法线式"
+          },
+          {
+            "wrong": "隐式全支当唯一y",
+            "returnAnchor": "DGEO-B04",
+            "action": "由初值和x+y>0选支"
+          }
+        ]
+      },
+      "mathematicsInterface": {
+        "reportPath": "work/agents/2023/fullbook-audit/batch04-review.json",
+        "reportSha256": "cdda0cc10915ac66776b672cecf45d5f833861c4ee70055a6677cb7a32c25330",
+        "result": "ln(x²+y²)+2arctan(y/x)=0，经过(1,0)且x+y>0的分支",
+        "stableMainSolution": "设P=(x,y)，m=y′(x)有限。切线与y轴交点纵坐标Y=y-mx。法线用不除m的式子X-x+m(Y-y)=0表示，故与x轴交点横坐标X=x+my；即使m=0（法线竖直）仍成立。由X=Y得(x+y)y′=y-x。x>0，所以若x+y=0会推出0=-2x，矛盾；故分母非零。令u=y/x（x∈(0,3/2)>0），y′=u+xu′，则x(1+u)u′=-(1+u²)，分离为(1+u)/(1+u²)du=-dx/x。积分得arctan u+(1/2)ln(1+u²)=-ln x+C，即ln(x²+y²)+2arctan(y/x)=2C。由y(1)=0得C=0，所求曲线方程为ln(x²+y²)+2arctan(y/x)=0，取经过(1,0)的分支。\n分支补全：x+y连续、从(1,0)为正且不可能过0，所以应取x+y>0。令θ=arctan(y/x)∈(-π/2,π/2)，方程给r=e^-θ，x=e^-θcosθ，y=e^-θsinθ；初值所在分支θ∈(-π/4,π/2)，其x严格递减，最大横坐标e^(π/4)/√2>3/2，故确能覆盖题给(0,3/2)，且局部导数有限。教材可把完整分支检查放作者注，不把未经选择的隐式多支当唯一y。回代隐式微分：(2x+2yy′)/(x²+y²)+2(xy′-y)/(x²+y²)=0⇒(x+y)y′=y-x。分类候选：切法线截距建模后齐次微分方程；完整单方法替代未找到，不仅因多术语而判组合。通常需两项核心规则，终裁留主控。",
+        "sourceComparison": "原卷和解析题意相符；解析用-1/y′写法线，漏了y′=0情形。该情形实际在x=e^(-π/4)/√2时出现，必须用不除y′的法线式补全。最终隐式方程等价，但解析未说明分支。",
+        "actor": "Astra既有完整数学接口；本代理据此复算及写完整教学，不称盲解。"
+      },
+      "actualOriginalQuestions": [
+        {
+          "id": "M2-2017-Q21-WHOLE",
+          "originalMarker": null,
+          "rangeKind": "unnumbered-whole",
+          "text": "设 $y(x)$ 是区间 $\\left(0,\\dfrac32\\right)$ 内的可导函数，且 $y(1)=0$。点 $P$ 是曲线 $l:y=y(x)$ 上的任意一点，$l$ 在点 $P$ 处的切线与 $y$ 轴相交于点 $(0,Y_P)$，法线与 $x$ 轴相交于点 $(X_P,0)$，若 $X_P=Y_P$，求 $l$ 上点的坐标 $(x,y)$ 满足的方程。",
+          "sharedConditions": "设 $y(x)$ 是区间 $\\left(0,\\dfrac32\\right)$ 内的可导函数，且 $y(1)=0$。点 $P$ 是曲线 $l:y=y(x)$ 上的任意一点，$l$ 在点 $P$ 处的切线与 $y$ 轴相交于点 $(0,Y_P)$，法线与 $x$ 轴相交于点 $(X_P,0)$，若 $X_P=Y_P$，求 $l$ 上点的坐标 $(x,y)$ 满足的方程。",
+          "mathematics": {
+            "result": "ln(x²+y²)+2arctan(y/x)=0，经过(1,0)且x+y>0的分支",
+            "connectedDerivationRef": "#/questionRecords/0/completeParentTeaching"
+          },
+          "teaching": {
+            "goal": "保留水平切线/竖直法线情形，求经过初始点的完整曲线方程与分支。",
+            "conditionsAndUses": [
+              {
+                "condition": "$0<x<3/2$",
+                "use": "可用u=y/x、lnx，且到y轴的横坐标解释及除x合法。"
+              },
+              {
+                "condition": "y可导",
+                "use": "每一点切线斜率有限，但允许斜率为0。"
+              },
+              {
+                "condition": "$y(1)=0$",
+                "use": "积分后定常数，并确定连续分支。"
+              },
+              {
+                "condition": "$X_P=Y_P$",
+                "use": "将法线横截距与切线纵截距相等，不混成两个距离绝对值。"
+              }
+            ],
+            "selectionReason": "先用不除斜率的法线式把截距关系完整建模，再用y/x比值换元分离求解。",
+            "firstWrittenLine": "m=y^\\prime(x),\\quad Y_P=y-mx,\\quad X_P=x+my,\\quad y-mx=x+my.",
+            "completeLessonRef": "#/questionRecords/0/completeParentTeaching",
+            "retainAllPartsInOrder": true
+          }
+        }
+      ]
+    },
+    {
+      "parentId": "M2-2023-Q17",
+      "rangeIds": [
+        "M2-2023-Q17-P01",
+        "M2-2023-Q17-P02"
+      ],
+      "fullStem": "设曲线 $L:y=y(x)$（$x>e$）经过点 $(e^2,0)$，$L$ 上任一点 $P(x,y)$ 到 $y$ 轴距离等于该点处的切线在 $y$ 轴上的截距。 （1）求 $y(x)$； （2）在 $L$ 上求一点使该点处的切线与两坐标轴所围三角形的面积最小并求此最小面积。",
+      "kind": "solution",
+      "score": 10,
+      "sourceGraphics": {
+        "status": "主控已核无独立原题图",
+        "items": []
+      },
+      "sources": [
+        {
+          "year": 2023,
+          "kind": "paper",
+          "sourceId": "src7",
+          "relativePath": "资料/真题原卷/2023年考研数学（二）真题.pdf",
+          "physicalPage": 4,
+          "sha256": "393af7b66b5cae23624d6fc1afa22e4545b88516938bfb20e184d8cd35e77505",
+          "image": "work\\agents\\2023\\fullbook-audit\\2023-paper-p4.png",
+          "actuallyViewed": true,
+          "printedPage": "未印页脚码",
+          "thisAgentActuallyViewed": true,
+          "pageVerification": "本轮作者已实看完整原页；不等于主控验收。",
+          "thisAgentVisualEvidence": "work/agents/figures-typeset/fullbook-derivative-teaching/source-pages/2023-paper-p04.png"
+        },
+        {
+          "year": 2023,
+          "kind": "answer",
+          "sourceId": "src20",
+          "relativePath": "资料/答案解析/数学二解析2023.pdf",
+          "physicalPage": 6,
+          "sha256": "4c2b6092263b70befba9c18e5c71890faba90e0bef6b60ede08ca108d975c317",
+          "image": "work\\agents\\2023\\fullbook-audit\\2023-answer-p6.png",
+          "actuallyViewed": true,
+          "printedPage": "6",
+          "thisAgentActuallyViewed": true,
+          "pageVerification": "本轮作者已实看完整原页；不等于主控验收。",
+          "thisAgentVisualEvidence": "work/agents/figures-typeset/fullbook-derivative-teaching/source-pages/2023-answer-p06.png"
+        },
+        {
+          "year": 2023,
+          "kind": "answer",
+          "sourceId": "src20",
+          "relativePath": "资料/答案解析/数学二解析2023.pdf",
+          "physicalPage": 7,
+          "sha256": "4c2b6092263b70befba9c18e5c71890faba90e0bef6b60ede08ca108d975c317",
+          "image": "work\\agents\\2023\\fullbook-audit\\2023-answer-p7.png",
+          "actuallyViewed": true,
+          "printedPage": "7",
+          "thisAgentActuallyViewed": true,
+          "pageVerification": "本轮作者已实看完整原页；不等于主控验收。",
+          "thisAgentVisualEvidence": "work/agents/figures-typeset/fullbook-derivative-teaching/source-pages/2023-answer-p07.png"
+        }
+      ],
+      "independence": "基于已经读取的Astra完整数学写教学，并作自身逐步核算；不计独立盲解，不冒称主控通过。",
+      "options": [],
+      "authorOnlyReserved": false,
+      "completeParentTeaching": [
+        {
+          "parentId": "M2-2023-Q17",
+          "goal": "连贯求y(x)，再求使切线坐标轴三角形面积最小的完整点坐标及面积。",
+          "conditionsAndUses": [
+            {
+              "condition": "$x>e$",
+              "use": "点到y轴距离为x，且后续斜率1−lnx为负、三角形两截距均正。"
+            },
+            {
+              "condition": "经过 $(e^2,0)$",
+              "use": "曲线方程中的积分常数由它定为2。"
+            },
+            {
+              "condition": "截距等于距离",
+              "use": "题意给有向纵截距等于正x，不把它擅改为绝对值的另一方程。"
+            },
+            {
+              "condition": "第二问求一点和最小面积",
+              "use": "不能只报最优横坐标或只报面积。"
+            }
+          ],
+          "selectionReason": "从切线纵截距建立关于y/x导数的等式，第一问解后继续读切线两截距建立完整面积函数。",
+          "firstWrittenLine": "Y_P=y-xy^\\prime=x\\Longrightarrow xy^\\prime-y=-x.",
+          "blocks": [
+            {
+              "text": "（1）先除正x²，左边识别为商y/x的导数，而非逐项猜解。",
+              "latex": "\\left(\\frac yx\\right)^\\prime=-\\frac1x"
+            },
+            {
+              "text": "积分后乘回x，用原初始点定常数。",
+              "latex": "\\frac yx=-\\ln x+C,\\quad0=e^2(C-2)\\Longrightarrow C=2,\\quad y=x(2-\\ln x)"
+            },
+            {
+              "text": "把y′=1−lnx回代，纵截距y−xy′确为x，第一问全部几何条件已满足。"
+            },
+            {
+              "text": "（2）用a表示曲线点横坐标，P=(a,a(2−lna))且a>e。切线整理为一般点形式，两个截距一眼可读。",
+              "latex": "Y=(1-\\ln a)X+a,\\qquad A=(0,a),\\quad B=\\left(\\frac a{\\ln a-1},0\\right)"
+            },
+            {
+              "text": "两截距均正，所以三角形面积是二者乘积的一半。P本身可以在x轴下方，但其高度不是切线纵截距，仍应按A/B算。",
+              "latex": "S(a)=\\frac{a^2}{2(\\ln a-1)}\\quad(a>e)"
+            },
+            {
+              "text": "求导后，在原参数范围内分母正、a正，只须看2lna−3。",
+              "latex": "S^\\prime(a)=\\frac{a(2\\ln a-3)}{2(\\ln a-1)^2}"
+            },
+            {
+              "text": "唯一驻点a=e^{3/2}。原全区间(e,e^{3/2})导数负，(e^{3/2},∞)正，故这是全局最小，不只局部极小。"
+            },
+            {
+              "text": "最后回代两项原问输出：纵坐标也必须写出。",
+              "latex": "P=\\left(e^{3/2},\\frac12e^{3/2}\\right),\\qquad S_{\\min}=\\frac{e^3}{2(3/2-1)}=e^3"
+            }
+          ],
+          "knowledge": [
+            "切线有向截距",
+            "商导数解一阶关系",
+            "初值",
+            "三角形面积",
+            "全域最值"
+          ],
+          "difficulty": "曲线点高度、纵截距与到轴距离三者不同；第二问的坐标输出容易只写横坐标。",
+          "breakthrough": "始终用大写直线一般点X/Y，再从两个轴交点读面积，避免把P高度塞进三角形面积。",
+          "check": "初始点(e²,0)代y式成立；最优点与最小面积都回代。参考原卷p4夹印第二问答案必须隔离，学生题面只留正式两问。",
+          "errorsAndRemediation": [
+            {
+              "wrong": "把截距换成绝对值",
+              "returnAnchor": "DGEO-B01",
+              "action": "按有向条件列式"
+            },
+            {
+              "wrong": "只给最优横坐标",
+              "returnAnchor": "DGEO-B05",
+              "action": "补纵坐标与最小面积"
+            }
+          ]
+        }
+      ],
+      "teaching": {
+        "parentId": "M2-2023-Q17",
+        "goal": "连贯求y(x)，再求使切线坐标轴三角形面积最小的完整点坐标及面积。",
+        "conditionsAndUses": [
+          {
+            "condition": "$x>e$",
+            "use": "点到y轴距离为x，且后续斜率1−lnx为负、三角形两截距均正。"
+          },
+          {
+            "condition": "经过 $(e^2,0)$",
+            "use": "曲线方程中的积分常数由它定为2。"
+          },
+          {
+            "condition": "截距等于距离",
+            "use": "题意给有向纵截距等于正x，不把它擅改为绝对值的另一方程。"
+          },
+          {
+            "condition": "第二问求一点和最小面积",
+            "use": "不能只报最优横坐标或只报面积。"
+          }
+        ],
+        "selectionReason": "从切线纵截距建立关于y/x导数的等式，第一问解后继续读切线两截距建立完整面积函数。",
+        "firstWrittenLine": "Y_P=y-xy^\\prime=x\\Longrightarrow xy^\\prime-y=-x.",
+        "blocks": [
+          {
+            "text": "（1）先除正x²，左边识别为商y/x的导数，而非逐项猜解。",
+            "latex": "\\left(\\frac yx\\right)^\\prime=-\\frac1x"
+          },
+          {
+            "text": "积分后乘回x，用原初始点定常数。",
+            "latex": "\\frac yx=-\\ln x+C,\\quad0=e^2(C-2)\\Longrightarrow C=2,\\quad y=x(2-\\ln x)"
+          },
+          {
+            "text": "把y′=1−lnx回代，纵截距y−xy′确为x，第一问全部几何条件已满足。"
+          },
+          {
+            "text": "（2）用a表示曲线点横坐标，P=(a,a(2−lna))且a>e。切线整理为一般点形式，两个截距一眼可读。",
+            "latex": "Y=(1-\\ln a)X+a,\\qquad A=(0,a),\\quad B=\\left(\\frac a{\\ln a-1},0\\right)"
+          },
+          {
+            "text": "两截距均正，所以三角形面积是二者乘积的一半。P本身可以在x轴下方，但其高度不是切线纵截距，仍应按A/B算。",
+            "latex": "S(a)=\\frac{a^2}{2(\\ln a-1)}\\quad(a>e)"
+          },
+          {
+            "text": "求导后，在原参数范围内分母正、a正，只须看2lna−3。",
+            "latex": "S^\\prime(a)=\\frac{a(2\\ln a-3)}{2(\\ln a-1)^2}"
+          },
+          {
+            "text": "唯一驻点a=e^{3/2}。原全区间(e,e^{3/2})导数负，(e^{3/2},∞)正，故这是全局最小，不只局部极小。"
+          },
+          {
+            "text": "最后回代两项原问输出：纵坐标也必须写出。",
+            "latex": "P=\\left(e^{3/2},\\frac12e^{3/2}\\right),\\qquad S_{\\min}=\\frac{e^3}{2(3/2-1)}=e^3"
+          }
+        ],
+        "knowledge": [
+          "切线有向截距",
+          "商导数解一阶关系",
+          "初值",
+          "三角形面积",
+          "全域最值"
+        ],
+        "difficulty": "曲线点高度、纵截距与到轴距离三者不同；第二问的坐标输出容易只写横坐标。",
+        "breakthrough": "始终用大写直线一般点X/Y，再从两个轴交点读面积，避免把P高度塞进三角形面积。",
+        "check": "初始点(e²,0)代y式成立；最优点与最小面积都回代。参考原卷p4夹印第二问答案必须隔离，学生题面只留正式两问。",
+        "errorsAndRemediation": [
+          {
+            "wrong": "把截距换成绝对值",
+            "returnAnchor": "DGEO-B01",
+            "action": "按有向条件列式"
+          },
+          {
+            "wrong": "只给最优横坐标",
+            "returnAnchor": "DGEO-B05",
+            "action": "补纵坐标与最小面积"
+          }
+        ]
+      },
+      "mathematicsInterface": {
+        "reportPath": "work/agents/2023/fullbook-audit/batch04-review.json",
+        "reportSha256": "cdda0cc10915ac66776b672cecf45d5f833861c4ee70055a6677cb7a32c25330",
+        "result": "I y=x(2-ln x)；II P=(e^(3/2),e^(3/2)/2)，S_min=e³",
+        "stableMainSolution": "(I) x>e，P到y轴距离为x。切线y轴截距为y-xy′，题设等于x（是有向截距，不能改为|y-xy′|）。故xy′-y=-x，(y/x)′=-1/x，积分得y=x(C-ln x)。由y(e²)=0得C2，即y=x(2-ln x)。检查y-xy′=x，符合全部几何条件。\n(II) 切线斜率1-ln x<0；y轴截距x>0，x轴截距x/(ln x-1)>0，三角形面积S=x²/[2(ln x-1)]。S′=x(2ln x-3)/[2(ln x-1)²]，在(e,e^(3/2))负，在(e^(3/2),∞)正；因此全局最小点x=e^(3/2)，y=e^(3/2)/2，S_min=e³。原问“求一点且求面积”两项均完成。不要把P点高度y当作切线纵截距；尤其P在x>e²时y为负，但三角形截距仍全正。\n替代：令u=2ln x-3>-1，则S=e³·eᵘ/(1+u)≥e³，利用eᵘ≥1+u，等号u0。可用标准指数切线界取代求S′；但仍依赖已学指数不等式，本题完整两问通常候选为几何建模/一阶线性方程+最值。不可因前问结果可以引用就把后问任务删除。原卷物理4夹印的(2)坐标和S_min是答案，应在学生题面隔离，作者证据原图保留。",
+        "sourceComparison": "题面两问一致；原卷p4夹印第二问答案需隔离。解析p7给横坐标和面积，但未明确再代回写P纵坐标；教材须补完整点坐标。",
+        "actor": "Astra既有完整数学接口；本代理据此复算及写完整教学，不称盲解。"
+      },
+      "actualOriginalQuestions": [
+        {
+          "id": "M2-2023-Q17-P01",
+          "originalMarker": "（1）",
+          "rangeKind": "numbered",
+          "text": "（1）求 $y(x)$；",
+          "sharedConditions": "设曲线 $L:y=y(x)$（$x>e$）经过点 $(e^2,0)$，$L$ 上任一点 $P(x,y)$ 到 $y$ 轴距离等于该点处的切线在 $y$ 轴上的截距。",
+          "mathematics": {
+            "result": "$y=x(2-\\ln x)$，$x>e$。",
+            "connectedDerivationRef": "#/questionRecords/1/completeParentTeaching"
+          },
+          "teaching": {
+            "goal": "连贯求y(x)，再求使切线坐标轴三角形面积最小的完整点坐标及面积。",
+            "conditionsAndUses": [
+              {
+                "condition": "$x>e$",
+                "use": "点到y轴距离为x，且后续斜率1−lnx为负、三角形两截距均正。"
+              },
+              {
+                "condition": "经过 $(e^2,0)$",
+                "use": "曲线方程中的积分常数由它定为2。"
+              },
+              {
+                "condition": "截距等于距离",
+                "use": "题意给有向纵截距等于正x，不把它擅改为绝对值的另一方程。"
+              },
+              {
+                "condition": "第二问求一点和最小面积",
+                "use": "不能只报最优横坐标或只报面积。"
+              }
+            ],
+            "selectionReason": "从切线纵截距建立关于y/x导数的等式，第一问解后继续读切线两截距建立完整面积函数。",
+            "firstWrittenLine": "Y_P=y-xy^\\prime=x\\Longrightarrow xy^\\prime-y=-x.",
+            "completeLessonRef": "#/questionRecords/1/completeParentTeaching",
+            "retainAllPartsInOrder": true
+          }
+        },
+        {
+          "id": "M2-2023-Q17-P02",
+          "originalMarker": "（2）",
+          "rangeKind": "numbered",
+          "text": "（2）在 $L$ 上求一点使该点处的切线与两坐标轴所围三角形的面积最小并求此最小面积。",
+          "sharedConditions": "设曲线 $L:y=y(x)$（$x>e$）经过点 $(e^2,0)$，$L$ 上任一点 $P(x,y)$ 到 $y$ 轴距离等于该点处的切线在 $y$ 轴上的截距。",
+          "mathematics": {
+            "result": "$P=(e^{3/2},e^{3/2}/2)$，$S_{\\min}=e^3$。",
+            "connectedDerivationRef": "#/questionRecords/1/completeParentTeaching"
+          },
+          "teaching": {
+            "goal": "连贯求y(x)，再求使切线坐标轴三角形面积最小的完整点坐标及面积。",
+            "conditionsAndUses": [
+              {
+                "condition": "$x>e$",
+                "use": "点到y轴距离为x，且后续斜率1−lnx为负、三角形两截距均正。"
+              },
+              {
+                "condition": "经过 $(e^2,0)$",
+                "use": "曲线方程中的积分常数由它定为2。"
+              },
+              {
+                "condition": "截距等于距离",
+                "use": "题意给有向纵截距等于正x，不把它擅改为绝对值的另一方程。"
+              },
+              {
+                "condition": "第二问求一点和最小面积",
+                "use": "不能只报最优横坐标或只报面积。"
+              }
+            ],
+            "selectionReason": "从切线纵截距建立关于y/x导数的等式，第一问解后继续读切线两截距建立完整面积函数。",
+            "firstWrittenLine": "Y_P=y-xy^\\prime=x\\Longrightarrow xy^\\prime-y=-x.",
+            "completeLessonRef": "#/questionRecords/1/completeParentTeaching",
+            "retainAllPartsInOrder": true
+          }
+        }
+      ]
+    }
+  ],
+  "sourceAndIndependence": "完整原卷与参考段本代理已复看；指定数学已读后写教学，非独立盲解。数学作者逐题见mathematicsInterface.actor。",
+  "releaseLimits": [
+    "不修改正式内容、总账或用途。",
+    "非预留题首次独立与订正仍由主控终裁，已示范不能称首次独立。",
+    "不新建分单元DOCX；由主控统一两册。"
+  ]
+}

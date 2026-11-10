@@ -1,0 +1,216 @@
+{
+  "reviewId": "main-supplement-review-chain-U20-U21-U22",
+  "date": "2026-11-02",
+  "actualModel": "gpt-6.1-sol",
+  "reasoningEffort": "high",
+  "scope": "先仅提取4题完整原题/选项/来源自行求解落盘，再完整审3份新正文；实看复用链式图。按既有G3固定尺度核教学，不重新分类、不请Astra重复数学。",
+  "inputSHA256": {
+    "work/agents/2023/fullbook-audit/astra-remaining-compilation.json": "e8e20830f920022cbbfc38cf60fd86ef23468019336c5f4ae852c0b389f7e378",
+    "work/chain-main-review/U20.json": "093f181fb8c0488fe914170d6d55c7e348acef19326eb58e20218a57bce415dd",
+    "work/chain-main-review/U21.json": "a73565d6222bd658735e6e9b9b8735040906d2484201e393e449f178a01edd5c",
+    "work/chain-main-review/U22.json": "a8c23ea0398e7b1a0e4131d82268d1d13c42f1b976bb4a4a518fe904add46187",
+    "qa/学习主册-复合二阶隔离施工.json": "2951172887a4ffb3f28b1f4afeb963cb2e7621dacf8e5cbfe2d65e6826bec99f",
+    "qa/全册-微分三十题分类主控终裁.json": "c22e0dc93453469941ebf6f15fa4b6aad5de53ea650c82cd86df2ba15d350238",
+    "qa/全册-主控Astra八十七题.json": "cc5ba8121dde95b5adf4f28957bd66b9201f29106000112864e87c1bbc421e6e",
+    "work/agents/2023/fullbook-audit/batch17-review.json": "a34c5b39397cd25fc8383ef48a161194b36ea166e2142fcd0bcb8cddb2d02973",
+    "work/agents/2023/fullbook-audit/batch15-review.json": "306d7f0342b5c3cba996195f898621610218b4e59fa41721aae9c849bf9a16bb",
+    "work/agents/figures-typeset/astra-figures/figures/second-order-chain-paths.png": "07810c9cdc28d28f6a8bb58e0f3661325a6372e379f5e6afabdd7363d5a62fb6",
+    "work/agents/figures-typeset/astra-figures/figures/second-order-chain-paths.svg": "e66fdb8f869ec983aacfc40cf6c4c2e2a483251556c45a7b8a7a40cd67004988"
+  },
+  "independentCalculation": "work/agents/main-supplement-review/chain-independent.json",
+  "requiredFindings": [
+    {
+      "id": "CHAIN-MATH-MARKUP-01",
+      "severity": "局部数学标记应修；主解正确",
+      "issue": "U20旁注声称下标但实际写普通fx/fy；U22回查式及补救表仍含e^z、D_x原始输入字符串及zx/zxx，不能按当前text原样作为正规数学公式显示。",
+      "locations": [
+        {
+          "file": "work/chain-main-review/U20.json",
+          "sectionId": "U20_START",
+          "block0Based": 1,
+          "observed": "原卷的一阶偏导记号在本节演算中简写为fx、fy，下标分别表示对哪个变量求偏导。",
+          "minimalReplacement": "原卷的一阶偏导记号在本节演算中简写为 $f_x$、$f_y$，下标分别表示对哪个变量求偏导。"
+        },
+        {
+          "file": "work/chain-main-review/U22.json",
+          "sectionId": "IMPLICIT_SECOND_RESULT",
+          "block0Based": 3,
+          "observed": "可把结果代回二阶恒等式检查：Dzxx+e^z(zx)²+2zx应为0。这里检查的是一般关系，不补造原题没有给的点。",
+          "minimalReplacement": "可把结果代回二阶恒等式检查：$Dz_{xx}+e^z(z_x)^2+2z_x=0$。这里检查的是一般关系，不补造原题没有给的点。"
+        },
+        {
+          "file": "work/chain-main-review/U22.json",
+          "sectionId": "IMPLICIT_SECOND_REMEDY",
+          "block0Based": 0,
+          "tableCellReplacements": [
+            {
+              "row0Based": 0,
+              "column0Based": 0,
+              "before": "e^z只写成e^z",
+              "after": "对 $e^z$ 求导只写成 $e^z$"
+            },
+            {
+              "row0Based": 0,
+              "column0Based": 1,
+              "before": "固定y的第一次链式求导，补zx",
+              "after": "固定 $y$ 的第一次链式求导，补 $z_x$"
+            },
+            {
+              "row0Based": 1,
+              "column0Based": 0,
+              "before": "xz只求一项",
+              "after": "$xz$ 只求一项"
+            },
+            {
+              "row0Based": 1,
+              "column0Based": 1,
+              "before": "先写z+xzx两项",
+              "after": "先写 $z+xz_x$ 两项"
+            },
+            {
+              "row0Based": 2,
+              "column0Based": 0,
+              "before": "二阶只出现一个zx",
+              "after": "二阶只出现一个 $z_x$"
+            },
+            {
+              "row0Based": 2,
+              "column0Based": 1,
+              "before": "回D_x与一阶式末尾的z，逐项求导",
+              "after": "回 $D_x$ 与一阶式末尾的 $z$，逐项求导"
+            }
+          ]
+        }
+      ],
+      "minimalAction": "仅规范这3个blocks中的指定数学片段，保留全部题面、正确演算和其他块；不用重算或改方法。"
+    }
+  ],
+  "conclusion": "四父题四WHOLE的数学主解、条件、全部所求与新图均正确；1项局部数学标记待修。修后仅需窄复验指定片段和新哈希。",
+  "verifiedSections": [
+    {
+      "file": "work/chain-main-review/U20.json",
+      "sectionId": "CHAIN_FIRST / CHAIN_RECIPROCAL",
+      "evidence": "可微外层、可微内层及偏导固定y条件明确，两条路径、偏导取值点均清楚。2016Q6定义域x≠y，fy的两负相乘为正、fx保留乘积两项，求和为f。完整四项按定义域非零及合法点(1,0)排除，不只报D。"
+    },
+    {
+      "file": "work/chain-main-review/U20.json",
+      "sectionId": "CHAIN_DIFFERENTIAL",
+      "evidence": "内核h=xy+sin(x+y)光滑、atan全实域光滑，先求hx、hy和完整系数再代(0,pi)。h0、cosπ=−1给zx=pi−1、zy=−1；完整全微分保留dx、dy而非只交两偏导或点坐标。"
+    },
+    {
+      "file": "work/chain-main-review/U21.json",
+      "sectionId": "CHAIN_SECOND_RULE / CHAIN_SECOND_WORKED / CHAIN_SECOND_REMEDY",
+      "evidence": "f在内层点邻域C2、u/v二阶可导足够；f_uv顺序明确定义，按给定C2充分条件交换混合偏导再合并。未合并式保留4类路径及两个内层二阶项，五项完整。两个乘积逐项推导均正确，x0后只消含sin项，v″0=−1贡献−fv；y′0=fu(1,1)，y″0=fuu(1,1)+fu(1,1)−fv(1,1)，两项原所求均保留，未造编号小问。"
+    },
+    {
+      "file": "work/chain-main-review/U22.json",
+      "sectionId": "IMPLICIT_SECOND_REGULAR / IMPLICIT_SECOND_WORKED / IMPLICIT_SECOND_RESULT",
+      "evidence": "光滑F=e^z+xz−2x+y，只有D=e^z+x非零时IFT给局部光滑分支。未错误称D恒正；对可微二元分支求y偏导给Dzy=−1，D0不可能。固定y先得Dzx+z=2，再求D_x=e^z zx+1并展开整式，合成e^z zx²+2zx。通分/提因子后的一般公式−(2−z)[(4−z)e^z+2x]/D³正确且条件紧邻；没用解析额外点替换通式。"
+    }
+  ],
+  "methodChoiceReview": {
+    "basis": "比较是否可靠完成全部原问、先备负担、易错项和回查难度；不宣称全数学绝对最优。",
+    "2016Q6": "将倒数写成负幂并分别求偏导，比一次堆入长商法则更易追踪两负号；求和抵消后再完整排项。",
+    "2020Q11": "先记单一内核h，降低重复抄写；两个显变量系数算完再代点，最后还原全微分。",
+    "2017Q16": "沿未代点一阶恒等式逐乘积展开，比只背五项/先代点更可靠；内层二阶项来源可逐项追查，最后取(1,1)减少取值混乱。",
+    "2023Q13": "保留Dzx+z=2后直接隐求导，较对复杂分式再次用商法则更易看见两个zx及平方项；一般恒等式便于回验且忠实原通式任务。"
+  },
+  "bodyChecks": [
+    {
+      "file": "work/chain-main-review/U20.json",
+      "sections": 5,
+      "blocks": 26,
+      "parentIds": [
+        "M2-2016-Q06",
+        "M2-2020-Q11"
+      ],
+      "completeQuestionSourcesAndWHOLEMatch": true,
+      "mathDelimiterIssues": []
+    },
+    {
+      "file": "work/chain-main-review/U21.json",
+      "sections": 4,
+      "blocks": 22,
+      "parentIds": [
+        "M2-2017-Q16"
+      ],
+      "completeQuestionSourcesAndWHOLEMatch": true,
+      "mathDelimiterIssues": []
+    },
+    {
+      "file": "work/chain-main-review/U22.json",
+      "sections": 5,
+      "blocks": 21,
+      "parentIds": [
+        "M2-2023-Q13"
+      ],
+      "completeQuestionSourcesAndWHOLEMatch": true,
+      "mathDelimiterIssues": []
+    }
+  ],
+  "totals": {
+    "sections": 14,
+    "blocks": 69,
+    "parents": 4,
+    "originalRanges": 4,
+    "equationBlocks": 27
+  },
+  "figureReview": {
+    "path": "work/agents/figures-typeset/astra-figures/figures/second-order-chain-paths.png",
+    "sha256": "07810c9cdc28d28f6a8bb58e0f3661325a6372e379f5e6afabdd7363d5a62fb6",
+    "actuallyViewedThisTurn": true,
+    "pixels": [
+      2400,
+      1500
+    ],
+    "sectionId": "CHAIN_FIRST",
+    "block0Based": 3,
+    "checks": [
+      "固定y只让x变化，两条箭头分别标u_x/f_u和v_x/f_v，一阶求和正确。",
+      "下方分别展开(f_u)_x及(f_v)_x，二阶合并式有2f_uv u_xv_x和f_u u_xx/f_v v_xx末两项。",
+      "图脚注明确f二阶连续可微、内层二阶可导，正文邻注同步；U21改为u/v仅依赖x后用同一规则合法。",
+      "下标、平方、箭头与文字无遮挡，层次可读，无不实原题图身份。"
+    ],
+    "issues": [],
+    "limit": "只验当前单图；实际DOCX插入尺寸、分页及原生可编辑数学待后续文档验收。"
+  },
+  "sourceReuse": {
+    "verifiedHistoricalHashes": {
+      "资料/真题原卷/2023年考研数学（二）真题.pdf": "393af7b66b5cae23624d6fc1afa22e4545b88516938bfb20e184d8cd35e77505",
+      "work/agents/2023/fullbook-audit/2023-paper-p4.png": "ddd9e73475e3872e147169c679fb581209a99a269980410058ca0d078edf896b",
+      "work/agents/2023/fullbook-audit/batch15-review.json": "306d7f0342b5c3cba996195f898621610218b4e59fa41721aae9c849bf9a16bb",
+      "资料/答案解析/数学二解析2023.pdf": "4c2b6092263b70befba9c18e5c71890faba90e0bef6b60ede08ca108d975c317",
+      "work/agents/2023/fullbook-audit/2023-answer-p5.png": "b496c551cd8165b8ed90a3dd16a4ffe6ba5420b965ec96d5e77c3d7b07c0326e",
+      "资料/真题原卷/2016年考研数学（二）真题.pdf": "37c1683df5f7df67fa4396468a363dbb79cd1a1bd6c400b3c676acb3685b522c",
+      "work/agents/2023/fullbook-audit/2016-paper-p1.png": "ec5381a4898338b1adf1460bbb8212cc6033ecfd480157af9b508215db65b66c",
+      "work/agents/2023/fullbook-audit/batch17-review.json": "a34c5b39397cd25fc8383ef48a161194b36ea166e2142fcd0bcb8cddb2d02973",
+      "资料/答案解析/数学二解析2016.pdf": "8b3ef1bb98131eae2841b6aebb7282a069a8f8113deb954f9eb2f1d39ee7b98e",
+      "work/agents/2023/fullbook-audit/2016-answer-p2.png": "950d8c886a76dcf2db0b04984cc54c802e11cebd824f99e859e726c530147d58",
+      "资料/真题原卷/2020年考研数学（二）真题.pdf": "16418550646092f294bc9e2987f405f26061270ffda0d731ff992c036ae96a69",
+      "work/agents/2023/fullbook-audit/2020-paper-p3.png": "7a30a00f780d0320eff509f357888a0f790507dbf04d4f2b70fe87265b3cee0a",
+      "资料/答案解析/数学二解析2020.pdf": "19bea13de6d530127921a3917f0dabdbd5e6f158d3ae6747426611de5b553f2c",
+      "work/agents/2023/fullbook-audit/2020-answer-p4.png": "97e8a15b5c0ae8fd2a3ec8d0e7eed857e2b119d0d263d02241fa9dadc868000c",
+      "资料/真题原卷/2017年考研数学（二）真题.pdf": "a9628443881a31ebeafa9b2e6599adb1e2cfff72c8fe01adc9547ff53663f839",
+      "work/agents/2023/fullbook-audit/2017-paper-p2.png": "04f520cfef6cd2dde00e9752e23e5871f1235b3cbbcee5583abc7000062a18bd",
+      "资料/答案解析/数学二解析2017.pdf": "1d3139cd551956372dec524156132f099a54f23eb05812d07feec9679000bb16",
+      "work/agents/2023/fullbook-audit/2017-answer-p4.png": "e6f9b127f57493edd642293bbb8969a303416b8f6d1fa24714f9522bd1148ca4"
+    },
+    "PDFCount": 8,
+    "figureHashMatchesBody": true,
+    "priorReviews": "只复用batch17与batch15本批4条原题、条件/版本差异和教学风险；未重渲染或亲看源PDF。",
+    "newBlindReview": false
+  },
+  "classificationReuse": "四范围按qa/全册-微分三十题分类主控终裁.json既有批准：前三M-CHAIN、2023Q13 M-IMPL。没有增加题量或批准范围，不重做G3。",
+  "questionIntegrity": "4个question块对应4父题4WHOLE，各出现一次；2016选项单独数组A至D完整且stem无重复。2017两个所求同属一个无编号WHOLE；2023没有添(1,1)点，旁注保留原卷与参考解析任务差别。",
+  "limits": [
+    "未生成或操作DOCX/WPS，未修导航",
+    "未改正文、方案、总账或分类",
+    "未写真实学生接触/掌握事实",
+    "未授G5/G6、发布或全册完成"
+  ],
+  "writesOnly": [
+    "work/agents/main-supplement-review/chain-independent.json",
+    "work/agents/main-supplement-review/chain-findings.json"
+  ],
+  "nextAction": "主控一次规范CHAIN-MATH-MARKUP-01指定3块后，绑定修后哈希并仅核差异；未受影响数学/源PDF不重审。"
+}

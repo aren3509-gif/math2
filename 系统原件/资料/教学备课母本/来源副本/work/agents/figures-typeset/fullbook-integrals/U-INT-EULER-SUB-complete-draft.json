@@ -1,0 +1,338 @@
+{
+  "schemaVersion": "fullbook-unit-draft-v1",
+  "actualModel": "gpt-6.1-sol",
+  "reasoningEffort": "high (inherited dispatch)",
+  "status": "完整作者数学与教学底稿，待主控复核/分类用途/合册实看",
+  "authorEvidence": {
+    "independentFile": "ode-integral-four-independent-before-answer.json",
+    "sourcePages": "source-pages/",
+    "allFourOriginalAndAnswerRead": true,
+    "answerComparison": "四题完整原问主结果与参考解析一致；未从旧mapping冒称已有主解"
+  },
+  "studentFirstReleasePolicy": "questionRecords和各parentLessons中标独立或预留的具体答案均是作者源；主控只有批准带做后才导出对应解。2022Q18的题面、方法、公式、答案均只作者，不进入学生阶段正文。",
+  "unitId": "U-INT-EULER-SUB-draft",
+  "title": "按指定变量变换解Euler方程，再做根式定积分",
+  "dependsOn": [
+    "D01二阶链式求导",
+    "常系数二阶齐次方程",
+    "I01幂函数积分和换元"
+  ],
+  "learningOutcomes": [
+    "能完成题目明确指定的变量变换，而非只试出一个解。",
+    "转换函数的一二阶导数与初值。",
+    "将方程解连贯代入后问，完整更换积分变量与上下限。"
+  ],
+  "shortPrerequisites": [
+    {
+      "anchor": "EULER-B01",
+      "title": "明确导数所对的变量",
+      "blocks": [
+        {
+          "text": "定义 $Y(t)=y(e^t)$ 后，对 $t$ 求导。第一次多一个因子 $x$，第二次必须对两个因子都求导。",
+          "latex": "Y^\\prime=xy^\\prime,\\quad Y^{\\prime\\prime}=xy^\\prime+x^2y^{\\prime\\prime}"
+        },
+        {
+          "text": "二阶常系数齐次方程可用指数解导出特征方程；两个不同实根时，其线性组合给通解，再用两条初值解常数。本短补只调用该已学规则，不冒称整章ODE已经完成。",
+          "latex": "Y^{\\prime\\prime}-9Y=0\\Longrightarrow Y=C_1e^{3t}+C_2e^{-3t}"
+        }
+      ]
+    },
+    {
+      "anchor": "EULER-B02",
+      "title": "定积分换元连边界一起换",
+      "blocks": [
+        {
+          "text": "令 $u=g(x)$，微分与上下限必须同时更新。写出原端点对应的新值，负微分可通过交换新上下限消去，不能只换被积式保留旧边界。"
+        }
+      ]
+    }
+  ],
+  "methodDefinition": {
+    "candidateIds": [
+      "M-ODEE",
+      "M-ODEC",
+      "M-ISUB"
+    ],
+    "input": "指定指数变换的方程与后续根式积分",
+    "firstWrittenLine": "x=e^t>0,\\quad Y(t)=y(e^t),\\quad Y^\\prime=xy^\\prime,\\quad Y^{\\prime\\prime}=xy^\\prime+x^2y^{\\prime\\prime}.",
+    "connections": [
+      "指定变量变换输出常系数方程与转换后的初值",
+      "初值方程输出原曲线函数",
+      "原曲线代入积分后按根式内部换元"
+    ],
+    "classificationPending": "两原问与完整整题分别核方法粒度；指定变换是原任务必须交付，不能省略。"
+  },
+  "guidedExample": {
+    "goal": "按指定指数变量变换解方程，再完整求含根式的定积分。",
+    "why": "Euler型系数中的 $x$ 和 $x^2$ 正好被 $x=e^t$ 的链式导数吸收；第二问以根式内部作换元。",
+    "firstWrittenLine": "x=e^t>0,\\quad Y(t)=y(e^t),\\quad Y^\\prime=xy^\\prime,\\quad Y^{\\prime\\prime}=xy^\\prime+x^2y^{\\prime\\prime}.",
+    "blocks": [
+      {
+        "text": "（1）先把题目指定的变换实际完成。由第一笔两条链式导数关系，原方程正好化成常系数方程。",
+        "latex": "x^2y^{\\prime\\prime}+xy^\\prime-9y=0\\Longrightarrow Y^{\\prime\\prime}-9Y=0"
+      },
+      {
+        "text": "初值也要转换：$x=1$ 对应 $t=0$，而新函数的一阶导数为 $xy^\\prime$。",
+        "latex": "Y(0)=2,\\qquad Y^\\prime(0)=1\\cdot y^\\prime(1)=6"
+      },
+      {
+        "text": "试指数函数导出特征方程；不同实根对应的二阶齐次通解如下，再解两条初值方程。",
+        "latex": "r^2-9=0\\Longrightarrow r=\\pm3,\\quad Y=C_1e^{3t}+C_2e^{-3t},\\quad C_1+C_2=2,\\ 3C_1-3C_2=6"
+      },
+      {
+        "text": "得到常数后还原为原自变量。",
+        "latex": "C_1=2,\\ C_2=0\\Longrightarrow Y=2e^{3t}\\Longrightarrow y(x)=2x^3\\quad(x>0)"
+      },
+      {
+        "text": "（2）先代入前问函数。根式内部为 $4-x^2$，而外面含 $2x^3dx=x^2(2x\\,dx)$，适合令 $u=4-x^2$。",
+        "latex": "I=\\int_1^22x^3\\sqrt{4-x^2}\\,dx,\\quad u=4-x^2,\\quad du=-2x\\,dx,\\quad x^2=4-u"
+      },
+      {
+        "text": "上下限从 $x=1,2$ 变为 $u=3,0$；用负号反转次序后成为幂积分。",
+        "latex": "I=\\int_0^3(4-u)\\sqrt u\\,du"
+      },
+      {
+        "text": "逐项积分，保留分数系数后代入。",
+        "latex": "I=\\left[\\frac83u^{3/2}-\\frac25u^{5/2}\\right]_0^3=8\\sqrt3-\\frac{18\\sqrt3}{5}=\\frac{22\\sqrt3}{5}"
+      }
+    ],
+    "knowledge": [
+      "Euler变量变换",
+      "链式二阶导数",
+      "常系数齐次方程",
+      "初值转换",
+      "根式换元定积分"
+    ],
+    "difficulty": "$y^{\\prime\\prime}$ 变换不等于简单除一个 $x^2$，还会出现一阶项；第二问要换边界。",
+    "breakthrough": "把新函数明确命名为 $Y(t)$，先算 $Y^\\prime,Y^{\\prime\\prime}$ 后消去旧变量，避免导数所对变量混乱。",
+    "check": "将 $y=2x^3$ 代回原式及两初值；换元上限根式为零，不是无穷奇性，不误作反常积分。",
+    "remediation": [
+      {
+        "symptom": "忽略题目指定变换只试幂",
+        "returnAnchor": "EULER-B01",
+        "action": "补完整新旧导数关系与初值，返回第一问。"
+      },
+      {
+        "symptom": "二阶变换漏一阶导数项",
+        "returnAnchor": "EULER-B01",
+        "action": "重新对 $xy^\\prime$ 关于 $t$ 求导，返回第一笔。"
+      },
+      {
+        "symptom": "换元后仍用原上下限",
+        "returnAnchor": "EULER-B02",
+        "action": "列 $x=1,2$ 分别对应 $u=3,0$，返回积分。"
+      }
+    ]
+  },
+  "questionRecords": [
+    {
+      "parentId": "M2-2024-Q18",
+      "rangeIds": [
+        "M2-2024-Q18-P01",
+        "M2-2024-Q18-P02"
+      ],
+      "fullStem": "设 $y(x)$ 为微分方程 $x^2y''+xy'-9y=0$ 满足条件 $y(1)=2,y'(1)=6$ 的解。 （1）利用变换 $x=e^t$ 将上述方程化为常系数线性方程，并求 $y(x)$； （2）计算 $\\displaystyle\\int_1^2y(x)\\sqrt{4-x^2}\\,dx$。",
+      "kind": "solution",
+      "score": 12,
+      "sources": [
+        {
+          "sourceId": "src8",
+          "kind": "paper",
+          "relativePath": "资料/真题原卷/2024年考研数学（二）真题.pdf",
+          "physicalPage": 4,
+          "printedPage": 3,
+          "sha256": "b359bba35eab0ba30433a0da2b3dbb85aa2b05ccaed9ade4a3b08b1933df2279",
+          "pageVerification": "主控已核"
+        },
+        {
+          "sourceId": "src21",
+          "kind": "answer",
+          "relativePath": "资料/答案解析/数学二解析2024.pdf",
+          "physicalPage": 6,
+          "printedPage": null,
+          "sha256": "97d7afcdb0a05562d5cba7612fa21e84b6c48fa1dab942c9dc06d5a81f7bd067",
+          "pageVerification": "本轮已实看此物理页对应完整题面/题解段；原历史定位保留为来源身份，不再表示当前未读。"
+        }
+      ],
+      "authorOnlyReserved": false,
+      "independentDerivation": [
+        "按原题指定变换x=e^t，设Y(t)=y(e^t)。Y′=xy′，Y″=xy′+x²y″，故原式化为Y″−9Y=0。",
+        "原初值在t0：Y0=2，Y′0=e⁰y′1=6。特征根±3，Y=C1e^(3t)+C2e^(−3t)，由C1+C2=2、3C1−3C2=6得C1=2,C2=0。故y=2x³（x>0）。",
+        "II I=∫₁²2x³√(4−x²)dx。u=4−x²，du=−2x dx，x²=4−u，上下限3→0，得I=∫₀³(4−u)√u du。",
+        "I=[(8/3)u^(3/2)−(2/5)u^(5/2)]₀³=8√3−18√3/5=22√3/5。",
+        "回代Euler式：x²·12x+x·6x²−9·2x³=0；y1=2,y′1=6。积分换元终点根式0无奇性，不误写成反常积分。"
+      ],
+      "answer": "I Y″−9Y=0，y=2x³；II 22√3/5",
+      "risk": "必须完成指定x=e^t变换及初值转换，不能只试幂函数替代题目要求；两原问连贯完整。",
+      "teaching": {
+        "goal": "按指定指数变量变换解方程，再完整求含根式的定积分。",
+        "why": "Euler型系数中的 $x$ 和 $x^2$ 正好被 $x=e^t$ 的链式导数吸收；第二问以根式内部作换元。",
+        "firstWrittenLine": "x=e^t>0,\\quad Y(t)=y(e^t),\\quad Y^\\prime=xy^\\prime,\\quad Y^{\\prime\\prime}=xy^\\prime+x^2y^{\\prime\\prime}.",
+        "blocks": [
+          {
+            "text": "（1）先把题目指定的变换实际完成。由第一笔两条链式导数关系，原方程正好化成常系数方程。",
+            "latex": "x^2y^{\\prime\\prime}+xy^\\prime-9y=0\\Longrightarrow Y^{\\prime\\prime}-9Y=0"
+          },
+          {
+            "text": "初值也要转换：$x=1$ 对应 $t=0$，而新函数的一阶导数为 $xy^\\prime$。",
+            "latex": "Y(0)=2,\\qquad Y^\\prime(0)=1\\cdot y^\\prime(1)=6"
+          },
+          {
+            "text": "试指数函数导出特征方程；不同实根对应的二阶齐次通解如下，再解两条初值方程。",
+            "latex": "r^2-9=0\\Longrightarrow r=\\pm3,\\quad Y=C_1e^{3t}+C_2e^{-3t},\\quad C_1+C_2=2,\\ 3C_1-3C_2=6"
+          },
+          {
+            "text": "得到常数后还原为原自变量。",
+            "latex": "C_1=2,\\ C_2=0\\Longrightarrow Y=2e^{3t}\\Longrightarrow y(x)=2x^3\\quad(x>0)"
+          },
+          {
+            "text": "（2）先代入前问函数。根式内部为 $4-x^2$，而外面含 $2x^3dx=x^2(2x\\,dx)$，适合令 $u=4-x^2$。",
+            "latex": "I=\\int_1^22x^3\\sqrt{4-x^2}\\,dx,\\quad u=4-x^2,\\quad du=-2x\\,dx,\\quad x^2=4-u"
+          },
+          {
+            "text": "上下限从 $x=1,2$ 变为 $u=3,0$；用负号反转次序后成为幂积分。",
+            "latex": "I=\\int_0^3(4-u)\\sqrt u\\,du"
+          },
+          {
+            "text": "逐项积分，保留分数系数后代入。",
+            "latex": "I=\\left[\\frac83u^{3/2}-\\frac25u^{5/2}\\right]_0^3=8\\sqrt3-\\frac{18\\sqrt3}{5}=\\frac{22\\sqrt3}{5}"
+          }
+        ],
+        "knowledge": [
+          "Euler变量变换",
+          "链式二阶导数",
+          "常系数齐次方程",
+          "初值转换",
+          "根式换元定积分"
+        ],
+        "difficulty": "$y^{\\prime\\prime}$ 变换不等于简单除一个 $x^2$，还会出现一阶项；第二问要换边界。",
+        "breakthrough": "把新函数明确命名为 $Y(t)$，先算 $Y^\\prime,Y^{\\prime\\prime}$ 后消去旧变量，避免导数所对变量混乱。",
+        "check": "将 $y=2x^3$ 代回原式及两初值；换元上限根式为零，不是无穷奇性，不误作反常积分。",
+        "remediation": [
+          {
+            "symptom": "忽略题目指定变换只试幂",
+            "returnAnchor": "EULER-B01",
+            "action": "补完整新旧导数关系与初值，返回第一问。"
+          },
+          {
+            "symptom": "二阶变换漏一阶导数项",
+            "returnAnchor": "EULER-B01",
+            "action": "重新对 $xy^\\prime$ 关于 $t$ 求导，返回第一笔。"
+          },
+          {
+            "symptom": "换元后仍用原上下限",
+            "returnAnchor": "EULER-B02",
+            "action": "列 $x=1,2$ 分别对应 $u=3,0$，返回积分。"
+          }
+        ]
+      },
+      "answerComparison": "完整原页与解析段已看，主结果一致；独立推导先于本题解析段读取",
+      "status": "施工者自审，待主控独立复核",
+      "completeParentTeaching": [
+        {
+          "goal": "按指定指数变量变换解方程，再完整求含根式的定积分。",
+          "why": "Euler型系数中的 $x$ 和 $x^2$ 正好被 $x=e^t$ 的链式导数吸收；第二问以根式内部作换元。",
+          "firstWrittenLine": "x=e^t>0,\\quad Y(t)=y(e^t),\\quad Y^\\prime=xy^\\prime,\\quad Y^{\\prime\\prime}=xy^\\prime+x^2y^{\\prime\\prime}.",
+          "blocks": [
+            {
+              "text": "（1）先把题目指定的变换实际完成。由第一笔两条链式导数关系，原方程正好化成常系数方程。",
+              "latex": "x^2y^{\\prime\\prime}+xy^\\prime-9y=0\\Longrightarrow Y^{\\prime\\prime}-9Y=0"
+            },
+            {
+              "text": "初值也要转换：$x=1$ 对应 $t=0$，而新函数的一阶导数为 $xy^\\prime$。",
+              "latex": "Y(0)=2,\\qquad Y^\\prime(0)=1\\cdot y^\\prime(1)=6"
+            },
+            {
+              "text": "试指数函数导出特征方程；不同实根对应的二阶齐次通解如下，再解两条初值方程。",
+              "latex": "r^2-9=0\\Longrightarrow r=\\pm3,\\quad Y=C_1e^{3t}+C_2e^{-3t},\\quad C_1+C_2=2,\\ 3C_1-3C_2=6"
+            },
+            {
+              "text": "得到常数后还原为原自变量。",
+              "latex": "C_1=2,\\ C_2=0\\Longrightarrow Y=2e^{3t}\\Longrightarrow y(x)=2x^3\\quad(x>0)"
+            },
+            {
+              "text": "（2）先代入前问函数。根式内部为 $4-x^2$，而外面含 $2x^3dx=x^2(2x\\,dx)$，适合令 $u=4-x^2$。",
+              "latex": "I=\\int_1^22x^3\\sqrt{4-x^2}\\,dx,\\quad u=4-x^2,\\quad du=-2x\\,dx,\\quad x^2=4-u"
+            },
+            {
+              "text": "上下限从 $x=1,2$ 变为 $u=3,0$；用负号反转次序后成为幂积分。",
+              "latex": "I=\\int_0^3(4-u)\\sqrt u\\,du"
+            },
+            {
+              "text": "逐项积分，保留分数系数后代入。",
+              "latex": "I=\\left[\\frac83u^{3/2}-\\frac25u^{5/2}\\right]_0^3=8\\sqrt3-\\frac{18\\sqrt3}{5}=\\frac{22\\sqrt3}{5}"
+            }
+          ],
+          "knowledge": [
+            "Euler变量变换",
+            "链式二阶导数",
+            "常系数齐次方程",
+            "初值转换",
+            "根式换元定积分"
+          ],
+          "difficulty": "$y^{\\prime\\prime}$ 变换不等于简单除一个 $x^2$，还会出现一阶项；第二问要换边界。",
+          "breakthrough": "把新函数明确命名为 $Y(t)$，先算 $Y^\\prime,Y^{\\prime\\prime}$ 后消去旧变量，避免导数所对变量混乱。",
+          "check": "将 $y=2x^3$ 代回原式及两初值；换元上限根式为零，不是无穷奇性，不误作反常积分。",
+          "remediation": [
+            {
+              "symptom": "忽略题目指定变换只试幂",
+              "returnAnchor": "EULER-B01",
+              "action": "补完整新旧导数关系与初值，返回第一问。"
+            },
+            {
+              "symptom": "二阶变换漏一阶导数项",
+              "returnAnchor": "EULER-B01",
+              "action": "重新对 $xy^\\prime$ 关于 $t$ 求导，返回第一笔。"
+            },
+            {
+              "symptom": "换元后仍用原上下限",
+              "returnAnchor": "EULER-B02",
+              "action": "列 $x=1,2$ 分别对应 $u=3,0$，返回积分。"
+            }
+          ],
+          "selectionReason": "Euler型系数中的 $x$ 和 $x^2$ 正好被 $x=e^t$ 的链式导数吸收；第二问以根式内部作换元。"
+        }
+      ],
+      "actualOriginalQuestions": [
+        {
+          "id": "M2-2024-Q18-P01",
+          "originalMarker": "（1）",
+          "rangeKind": "numbered",
+          "text": "（1）利用变换 $x=e^t$ 将上述方程化为常系数线性方程，并求 $y(x)$；",
+          "sharedConditions": "题干原文 设 $y(x)$ 为微分方程 $x^2y''+xy'-9y=0$ 满足条件 $y(1)=2,y'(1)=6$ 的解。",
+          "mathematics": {
+            "result": "按指定 $x=e^t$ 化常系数并求 $y=2x^3$。",
+            "connectedFullParentDerivationRef": "#/questionRecords/0/completeParentTeaching"
+          },
+          "teaching": {
+            "connectedFullParentLessonRef": "#/questionRecords/0/completeParentTeaching",
+            "retainAllOriginalPartsInOrder": true,
+            "notIndependentProblemCount": "原问不另计新父题，未编号多目标保持WHOLE。"
+          }
+        },
+        {
+          "id": "M2-2024-Q18-P02",
+          "originalMarker": "（2）",
+          "rangeKind": "numbered",
+          "text": "（2）计算 $\\displaystyle\\int_1^2y(x)\\sqrt{4-x^2}\\,dx$。",
+          "sharedConditions": "题干原文 设 $y(x)$ 为微分方程 $x^2y''+xy'-9y=0$ 满足条件 $y(1)=2,y'(1)=6$ 的解。",
+          "mathematics": {
+            "result": "$I=22\\sqrt3/5$。",
+            "connectedFullParentDerivationRef": "#/questionRecords/0/completeParentTeaching"
+          },
+          "teaching": {
+            "connectedFullParentLessonRef": "#/questionRecords/0/completeParentTeaching",
+            "retainAllOriginalPartsInOrder": true,
+            "notIndependentProblemCount": "原问不另计新父题，未编号多目标保持WHOLE。"
+          }
+        }
+      ]
+    }
+  ],
+  "practiceAndRetention": {
+    "freshIndependent": "暂未核另一道同指定变换加根式积分的完整独立题，不改参凑题。",
+    "nextDay": "闭卷重写二阶变量关系和新上下限，标保持。",
+    "oneWeek": "与已做一阶方程几何题混合先辨方程阶数和最终输出，不把重复同题算新证据。"
+  },
+  "visualDecision": "本积分只做内变量替换，无额外几何区域所求；对齐导数变换与端点表足够，不强画区域。"
+}

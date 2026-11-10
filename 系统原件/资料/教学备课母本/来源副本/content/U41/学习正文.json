@@ -1,0 +1,333 @@
+{
+  "schemaVersion": "main-learning-body-v1",
+  "unitId": "U41",
+  "workedParentIds": [
+    "M2-2016-Q19"
+  ],
+  "sections": [
+    {
+      "id": "U41_START",
+      "title": "已知一个解：降阶后别漏零支和奇点",
+      "level": 2,
+      "blocks": [
+        {
+          "kind": "paragraph",
+          "text": "先会乘积求导、一阶线性方程与初值代入。降阶的目的不是少写一个导数，而是利用已知解使未知函数本身的项相消。遇到最高阶系数为0，要把正规区间求解和原方程的奇点检查分开。"
+        }
+      ]
+    },
+    {
+      "id": "REDUCE_PRODUCT",
+      "title": "先展开乘积，再把u的导数记成新变量",
+      "level": 2,
+      "blocks": [
+        {
+          "kind": "question",
+          "parentId": "M2-2016-Q19",
+          "rangeIds": [
+            "M2-2016-Q19-WHOLE"
+          ],
+          "stem": "已知 $y_1(x)=e^x$，$y_2(x)=u(x)e^x$ 是二阶微分方程 $(2x-1)y''-(2x+1)y'+2y=0$ 的两个解，若 $u(-1)=e$，$u(0)=-1$，求 $u(x)$，并写出该微分方程的通解。",
+          "options": [],
+          "score": 10,
+          "sources": [
+            {
+              "sourceId": "src0",
+              "relativePath": "资料/真题原卷/2016年考研数学（二）真题.pdf",
+              "absolutePath": "D:\\ChatGPT\\数二手册\\数二手册word版\\资料\\真题原卷\\2016年考研数学（二）真题.pdf",
+              "physicalPage": 3,
+              "printedPage": "3",
+              "sha256": "37c1683df5f7df67fa4396468a363dbb79cd1a1bd6c400b3c676acb3685b522c",
+              "historicalSHA256": "37c1683df5f7df67fa4396468a363dbb79cd1a1bd6c400b3c676acb3685b522c",
+              "hashMatchesHistorical": true,
+              "imagePath": "work/agents/2023/fullbook-audit/2016-paper-p3.png",
+              "imageAbsolutePath": "D:\\ChatGPT\\数二手册\\数二手册word版\\work\\agents\\2023\\fullbook-audit\\2016-paper-p3.png",
+              "imageSHA256": "d8a71e102130b01af6ceefe30ef636de7098cfe67b3417ba5bbdd7a6d66ad697",
+              "historicalActuallyViewed": true,
+              "actuallyViewedThisCompilation": false,
+              "viewingEvidenceFile": "work/agents/2023/fullbook-audit/batch14-review.json",
+              "viewingEvidenceFileSHA256": "405bcf1ab9acce6b85a7e333719476e55ad38062c9dd7d288e56d677ac77a5a5"
+            },
+            {
+              "sourceId": "src13",
+              "relativePath": "资料/答案解析/数学二解析2016.pdf",
+              "absolutePath": "D:\\ChatGPT\\数二手册\\数二手册word版\\资料\\答案解析\\数学二解析2016.pdf",
+              "physicalPage": 6,
+              "printedPage": "154",
+              "sha256": "8b3ef1bb98131eae2841b6aebb7282a069a8f8113deb954f9eb2f1d39ee7b98e",
+              "historicalSHA256": "8b3ef1bb98131eae2841b6aebb7282a069a8f8113deb954f9eb2f1d39ee7b98e",
+              "hashMatchesHistorical": true,
+              "imagePath": "work/agents/2023/fullbook-audit/2016-answer-p6.png",
+              "imageAbsolutePath": "D:\\ChatGPT\\数二手册\\数二手册word版\\work\\agents\\2023\\fullbook-audit\\2016-answer-p6.png",
+              "imageSHA256": "f2ea1a2b8b7968eb2d94f75e83c7d7172cd971fc443e5b4088e7e09d028d8b65",
+              "historicalActuallyViewed": true,
+              "actuallyViewedThisCompilation": false,
+              "viewingEvidenceFile": "work/agents/2023/fullbook-audit/batch14-review.json",
+              "viewingEvidenceFileSHA256": "405bcf1ab9acce6b85a7e333719476e55ad38062c9dd7d288e56d677ac77a5a5"
+            },
+            {
+              "sourceId": "src13",
+              "relativePath": "资料/答案解析/数学二解析2016.pdf",
+              "absolutePath": "D:\\ChatGPT\\数二手册\\数二手册word版\\资料\\答案解析\\数学二解析2016.pdf",
+              "physicalPage": 7,
+              "printedPage": "155",
+              "sha256": "8b3ef1bb98131eae2841b6aebb7282a069a8f8113deb954f9eb2f1d39ee7b98e",
+              "historicalSHA256": "8b3ef1bb98131eae2841b6aebb7282a069a8f8113deb954f9eb2f1d39ee7b98e",
+              "hashMatchesHistorical": true,
+              "imagePath": "work/agents/2023/fullbook-audit/2016-answer-p7.png",
+              "imageAbsolutePath": "D:\\ChatGPT\\数二手册\\数二手册word版\\work\\agents\\2023\\fullbook-audit\\2016-answer-p7.png",
+              "imageSHA256": "01e85558f5a00a2f6e5fa10fca53261ef9473a79b6246f9cd4e5d5c06c664ad9",
+              "historicalActuallyViewed": true,
+              "actuallyViewedThisCompilation": false,
+              "viewingEvidenceFile": "work/agents/2023/fullbook-audit/batch14-review.json",
+              "viewingEvidenceFileSHA256": "405bcf1ab9acce6b85a7e333719476e55ad38062c9dd7d288e56d677ac77a5a5"
+            }
+          ],
+          "originalParts": []
+        },
+        {
+          "kind": "note",
+          "text": "考点：降阶、一阶线性、两点条件与奇点。难点：除以最高阶系数只在非零区间合法；不能据此宣称全实轴通解已证。",
+          "styleRole": "旁注"
+        },
+        {
+          "kind": "equation",
+          "latex": "y_2=ue^x,\\quad y_2^{\\prime}=(u^{\\prime}+u)e^x,\\quad y_2^{\\prime\\prime}=(u^{\\prime\\prime}+2u^{\\prime}+u)e^x.",
+          "editable": true
+        },
+        {
+          "kind": "equation",
+          "latex": "(2x-1)u^{\\prime\\prime}+(2x-3)u^{\\prime}=0.",
+          "editable": true
+        },
+        {
+          "kind": "paragraph",
+          "text": "令 $v=u^{\\prime}$。在不跨 $x=1/2$ 的区间内，方程是一阶线性式："
+        },
+        {
+          "kind": "equation",
+          "latex": "v^{\\prime}+\\left(1-\\frac2{2x-1}\\right)v=0.",
+          "editable": true
+        },
+        {
+          "kind": "paragraph",
+          "text": "取积分因子 $\\mu=e^x/(2x-1)$；它在当前区间非零，且 $\\mu^{\\prime}/\\mu=1-2/(2x-1)$。所以 $(\\mu v)^{\\prime}=0$，得到 $v=C(2x-1)e^{-x}$。整个过程没有除以 $v$，常数 $C=0$ 已包含零解。"
+        },
+        {
+          "kind": "equation",
+          "latex": "\\left[-(2x+1)e^{-x}\\right]^{\\prime}=(2x-1)e^{-x},\\qquad u=-C(2x+1)e^{-x}+D.",
+          "editable": true
+        },
+        {
+          "kind": "paragraph",
+          "text": "两点 $-1,0$ 都在 $(-\\infty,1/2)$，可在同一解表达式中使用："
+        },
+        {
+          "kind": "equation",
+          "latex": "Ce+D=e,\\qquad-C+D=-1\\quad\\Longrightarrow\\quad C=1,\\quad D=0.",
+          "editable": true
+        },
+        {
+          "kind": "equation",
+          "latex": "\\boxed{u(x)=-(2x+1)e^{-x},\\qquad y=Ae^x+B(2x+1).}",
+          "editable": true
+        },
+        {
+          "kind": "paragraph",
+          "text": "后一式是原方程通解：把 $y_2=-(2x+1)$ 的负号吸收到任意常数B中。两条基函数在任一不跨奇点的开区间不成固定比例，两个任意常数都要保留。"
+        }
+      ]
+    },
+    {
+      "id": "REDUCE_SINGULAR",
+      "title": "跨x=1/2时，二次可导条件怎样拼接",
+      "level": 2,
+      "blocks": [
+        {
+          "kind": "paragraph",
+          "text": "原方程在 $x_0=1/2$ 仍有意义，只是最高阶项消失。显式表达式 $Ae^x+B(2x+1)$ 光滑，逐导代回恒成立，所以它确能延拓过去。要证明没有额外的全实轴二次可导解，还须核左右常数。"
+        },
+        {
+          "kind": "paragraph",
+          "text": "设奇点左右各为 $A_\\pm e^x+B_\\pm(2x+1)$。全轴二次可导意味着 $y$、$y^{\\prime}$ 在奇点连续；由两侧 $y$ 的极限先得："
+        },
+        {
+          "kind": "equation",
+          "latex": "e^{1/2}(A_+-A_-)+2(B_+-B_-)=0.",
+          "editable": true
+        },
+        {
+          "kind": "paragraph",
+          "text": "两侧 $y^{\\prime}=A_\\pm e^x+2B_\\pm$ 在奇点的极限恰为同一关系，尚不能定两常数。再核 $y^{\\prime}$ 在该点的左右导数；二阶导数存在要求："
+        },
+        {
+          "kind": "equation",
+          "latex": "e^{1/2}A_+=e^{1/2}A_-\\quad\\Longrightarrow\\quad A_+=A_-,\\quad B_+=B_-.",
+          "editable": true
+        },
+        {
+          "kind": "paragraph",
+          "text": "因此全轴二次可导解也只用同一组常数；题给两点值确定的u可按上式光滑延拓到全实轴。这里没有把正规方程的存在唯一性定理跨奇点套用。"
+        },
+        {
+          "kind": "note",
+          "text": "回查 $y=e^x$ 与 $y=2x+1$ 各自代原式为0；$u(-1)=e,u(0)=-1$。若常数在奇点两侧不同，检查二阶导数是否仍存在；若漏常数解u，返回从未除v的积分因子一行。",
+          "styleRole": "旁注"
+        },
+        {
+          "kind": "note",
+          "text": "考场保留$ue^x$的乘积求导降阶、$x=\\frac12$分区、积分因子保持零支、两点定常数及$u$和通解；若声称全轴解，仍须保留奇点左右二阶可导迫使常数一致的论证，常规乘积展开可压缩。",
+          "styleRole": "旁注"
+        }
+      ]
+    }
+  ],
+  "authorMetadata": {
+    "stage": "隔离审稿",
+    "sourceSnapshots": {
+      "M2-2016-Q19": {
+        "parentId": "M2-2016-Q19",
+        "year": 2016,
+        "kind": "solution",
+        "score": 10,
+        "authorOnlyReserved": false,
+        "fullOriginal": "已知 $y_1(x)=e^x$，$y_2(x)=u(x)e^x$ 是二阶微分方程 $(2x-1)y''-(2x+1)y'+2y=0$ 的两个解，若 $u(-1)=e$，$u(0)=-1$，求 $u(x)$，并写出该微分方程的通解。",
+        "options": [],
+        "originalTasks": [
+          {
+            "rangeId": "M2-2016-Q19-WHOLE",
+            "originalMarker": null,
+            "text": "已知 $y_1(x)=e^x$，$y_2(x)=u(x)e^x$ 是二阶微分方程 $(2x-1)y''-(2x+1)y'+2y=0$ 的两个解，若 $u(-1)=e$，$u(0)=-1$，求 $u(x)$，并写出该微分方程的通解。",
+            "sharedConditions": "已知 $y_1(x)=e^x$，$y_2(x)=u(x)e^x$ 是二阶微分方程 $(2x-1)y''-(2x+1)y'+2y=0$ 的两个解，若 $u(-1)=e$，$u(0)=-1$，求 $u(x)$，并写出该微分方程的通解。",
+            "sourceBlocked": false,
+            "teachingStepIds": [
+              "M2-2016-Q19-STEP-01",
+              "M2-2016-Q19-STEP-02",
+              "M2-2016-Q19-STEP-03",
+              "M2-2016-Q19-STEP-04",
+              "M2-2016-Q19-STEP-05",
+              "M2-2016-Q19-STEP-06",
+              "M2-2016-Q19-STEP-07"
+            ],
+            "priorPartOutputUsed": null
+          }
+        ],
+        "originalGraphics": {
+          "status": "主控已核无独立原题图",
+          "items": []
+        },
+        "teachingSource": {
+          "file": "work/agents/2023/fullbook-audit/batch14-teaching.json",
+          "pointer": "/lessons/0",
+          "sha256": "4874fdf696a984c0542a4cd2ffc623bc95d9eae80e94b9b19a4ff13949bd49bf"
+        },
+        "mathSource": {
+          "file": "work/agents/2023/fullbook-audit/batch14-review.json",
+          "pointer": "/items/0",
+          "sha256": "405bcf1ab9acce6b85a7e333719476e55ad38062c9dd7d288e56d677ac77a5a5"
+        },
+        "allHistoricalCoveragePointers": [
+          {
+            "rangeId": "M2-2016-Q19-WHOLE",
+            "originalMarker": null,
+            "text": "已知 $y_1(x)=e^x$，$y_2(x)=u(x)e^x$ 是二阶微分方程 $(2x-1)y''-(2x+1)y'+2y=0$ 的两个解，若 $u(-1)=e$，$u(0)=-1$，求 $u(x)$，并写出该微分方程的通解。",
+            "sharedConditions": "已知 $y_1(x)=e^x$，$y_2(x)=u(x)e^x$ 是二阶微分方程 $(2x-1)y''-(2x+1)y'+2y=0$ 的两个解，若 $u(-1)=e$，$u(0)=-1$，求 $u(x)$，并写出该微分方程的通解。",
+            "mathEvidence": [
+              {
+                "file": "work/agents/2023/fullbook-audit/batch14-review.json",
+                "pointer": "/items/0/stableMainSolution",
+                "basis": "实际完整作者主体字段存在；不是引用路径或旧规范草稿。"
+              },
+              {
+                "file": "work/agents/2023/fullbook-audit/batch14-review.json",
+                "pointer": "/items/0/independentDerivation",
+                "basis": "实际完整作者主体字段存在；不是引用路径或旧规范草稿。"
+              },
+              {
+                "file": "work/agents/2023/fullbook-audit/batch14-teaching.json",
+                "pointer": "/lessons/0/teachingSteps",
+                "basis": "实际完整作者主体字段存在；不是引用路径或旧规范草稿。"
+              }
+            ],
+            "teachingEvidence": [
+              {
+                "file": "work/agents/2023/fullbook-audit/batch14-teaching.json",
+                "pointer": "/lessons/0/teachingSteps",
+                "basis": "实际逐步作者正文；完整性为作者覆盖申报，不等于教学质量验收。"
+              }
+            ]
+          }
+        ],
+        "sources": [
+          {
+            "sourceId": "src0",
+            "relativePath": "资料/真题原卷/2016年考研数学（二）真题.pdf",
+            "absolutePath": "D:\\ChatGPT\\数二手册\\数二手册word版\\资料\\真题原卷\\2016年考研数学（二）真题.pdf",
+            "physicalPage": 3,
+            "printedPage": "3",
+            "sha256": "37c1683df5f7df67fa4396468a363dbb79cd1a1bd6c400b3c676acb3685b522c",
+            "historicalSHA256": "37c1683df5f7df67fa4396468a363dbb79cd1a1bd6c400b3c676acb3685b522c",
+            "hashMatchesHistorical": true,
+            "imagePath": "work/agents/2023/fullbook-audit/2016-paper-p3.png",
+            "imageAbsolutePath": "D:\\ChatGPT\\数二手册\\数二手册word版\\work\\agents\\2023\\fullbook-audit\\2016-paper-p3.png",
+            "imageSHA256": "d8a71e102130b01af6ceefe30ef636de7098cfe67b3417ba5bbdd7a6d66ad697",
+            "historicalActuallyViewed": true,
+            "actuallyViewedThisCompilation": false,
+            "viewingEvidenceFile": "work/agents/2023/fullbook-audit/batch14-review.json",
+            "viewingEvidenceFileSHA256": "405bcf1ab9acce6b85a7e333719476e55ad38062c9dd7d288e56d677ac77a5a5"
+          },
+          {
+            "sourceId": "src13",
+            "relativePath": "资料/答案解析/数学二解析2016.pdf",
+            "absolutePath": "D:\\ChatGPT\\数二手册\\数二手册word版\\资料\\答案解析\\数学二解析2016.pdf",
+            "physicalPage": 6,
+            "printedPage": "154",
+            "sha256": "8b3ef1bb98131eae2841b6aebb7282a069a8f8113deb954f9eb2f1d39ee7b98e",
+            "historicalSHA256": "8b3ef1bb98131eae2841b6aebb7282a069a8f8113deb954f9eb2f1d39ee7b98e",
+            "hashMatchesHistorical": true,
+            "imagePath": "work/agents/2023/fullbook-audit/2016-answer-p6.png",
+            "imageAbsolutePath": "D:\\ChatGPT\\数二手册\\数二手册word版\\work\\agents\\2023\\fullbook-audit\\2016-answer-p6.png",
+            "imageSHA256": "f2ea1a2b8b7968eb2d94f75e83c7d7172cd971fc443e5b4088e7e09d028d8b65",
+            "historicalActuallyViewed": true,
+            "actuallyViewedThisCompilation": false,
+            "viewingEvidenceFile": "work/agents/2023/fullbook-audit/batch14-review.json",
+            "viewingEvidenceFileSHA256": "405bcf1ab9acce6b85a7e333719476e55ad38062c9dd7d288e56d677ac77a5a5"
+          },
+          {
+            "sourceId": "src13",
+            "relativePath": "资料/答案解析/数学二解析2016.pdf",
+            "absolutePath": "D:\\ChatGPT\\数二手册\\数二手册word版\\资料\\答案解析\\数学二解析2016.pdf",
+            "physicalPage": 7,
+            "printedPage": "155",
+            "sha256": "8b3ef1bb98131eae2841b6aebb7282a069a8f8113deb954f9eb2f1d39ee7b98e",
+            "historicalSHA256": "8b3ef1bb98131eae2841b6aebb7282a069a8f8113deb954f9eb2f1d39ee7b98e",
+            "hashMatchesHistorical": true,
+            "imagePath": "work/agents/2023/fullbook-audit/2016-answer-p7.png",
+            "imageAbsolutePath": "D:\\ChatGPT\\数二手册\\数二手册word版\\work\\agents\\2023\\fullbook-audit\\2016-answer-p7.png",
+            "imageSHA256": "01e85558f5a00a2f6e5fa10fca53261ef9473a79b6246f9cd4e5d5c06c664ad9",
+            "historicalActuallyViewed": true,
+            "actuallyViewedThisCompilation": false,
+            "viewingEvidenceFile": "work/agents/2023/fullbook-audit/batch14-review.json",
+            "viewingEvidenceFileSHA256": "405bcf1ab9acce6b85a7e333719476e55ad38062c9dd7d288e56d677ac77a5a5"
+          }
+        ],
+        "priorExposure": "已阅历史原卷、解析及自己完整推导；本批复用已实看证据并重核字节哈希，不称再次看页或盲审。",
+        "sourceComparison": "完整题面与解析结果一致，解析在除以2x-1时未说明x=1/2奇点；本稿补正规区间、显式延拓及全实轴二次可导拼接理由。题目无编号的两个任务合为WHOLE，不造小问。",
+        "candidateSingleAlternatives": {
+          "candidateExplanation": "已知解作乘子降阶至一阶；常数恢复、线性独立性和奇点核验都属于完整输出。",
+          "completeMathematicalDiscussionRetainedAt": "M2-2016-Q19-FULL-MATH",
+          "formalDecision": null
+        },
+        "methodLibrarySnapshot": "candidate-v0.2-with-local-approvals",
+        "originalConditionsVersusInterpretation": "按fullOriginal保留原条件；区间有效性和定理前提在讲解中说明，来源歧义不补成原文。",
+        "finalClassification": null,
+        "finalTeachingApproval": null,
+        "sectionId": "M2-2016-Q19-AFTER"
+      }
+    },
+    "choiceDraft": "data/正文优选工单-降阶弧长旋转体-选法草稿.json",
+    "exportPolicy": "只导出sections",
+    "navigation": "后置",
+    "notationNormalization": "完整保留原题数学命令和cases行分隔；仅移除历史“题干原文 ”标签。禁止全局减反斜杠转义，原文快照与来源原字节保留。"
+  }
+}

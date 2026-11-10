@@ -1,0 +1,314 @@
+{
+  "schemaVersion": "main-learning-body-v1",
+  "unitId": "U61",
+  "workedParentIds": [
+    "M2-2018-Q07"
+  ],
+  "sections": [
+    {
+      "id": "U61_START",
+      "title": "同一特征值的相似判别：减去单位阵再看平方",
+      "level": 2,
+      "blocks": [
+        {
+          "kind": "paragraph",
+          "text": "先会U60的相似保持矩阵幂与移位秩。本节用平方先排除，再按列构造可逆P，不需要记忆特殊标准形。"
+        }
+      ]
+    },
+    {
+      "id": "SIM_SHIFT_SQUARE",
+      "title": "2018年第7题：非零平方与零平方不能相似",
+      "level": 2,
+      "blocks": [
+        {
+          "kind": "question",
+          "parentId": "M2-2018-Q07",
+          "rangeIds": [
+            "M2-2018-Q07-WHOLE"
+          ],
+          "stem": "下列矩阵中，与矩阵 $\\begin{pmatrix}1&1&0\\\\0&1&1\\\\0&0&1\\end{pmatrix}$ 相似的为（ ）。",
+          "options": [
+            {
+              "label": "A",
+              "text": "$\\begin{pmatrix}1&1&-1\\\\0&1&1\\\\0&0&1\\end{pmatrix}$"
+            },
+            {
+              "label": "B",
+              "text": "$\\begin{pmatrix}1&0&-1\\\\0&1&1\\\\0&0&1\\end{pmatrix}$"
+            },
+            {
+              "label": "C",
+              "text": "$\\begin{pmatrix}1&1&-1\\\\0&1&0\\\\0&0&1\\end{pmatrix}$"
+            },
+            {
+              "label": "D",
+              "text": "$\\begin{pmatrix}1&0&-1\\\\0&1&0\\\\0&0&1\\end{pmatrix}$"
+            }
+          ],
+          "score": 4,
+          "sources": [
+            {
+              "sourceId": "src15",
+              "kind": "answer",
+              "relativePath": "资料/答案解析/数学二解析2018.pdf",
+              "physicalPage": 2,
+              "printedPage": null,
+              "sha256": "8ae8abbeed79616d36038f5b70f7c69a6a5005c09377327f6b842d9267a4d501",
+              "pageVerification": "历史定位，待本轮逐页核对"
+            },
+            {
+              "sourceId": "src2",
+              "kind": "paper",
+              "relativePath": "资料/真题原卷/2018年考研数学（二）真题.pdf",
+              "physicalPage": 1,
+              "printedPage": 1,
+              "sha256": "c4d973842c720bc8fcbaf49cc5971dab307bdeafa4a58b181537c59f7dcaa22e",
+              "pageVerification": "主控原页已核"
+            },
+            {
+              "sourceId": "src2",
+              "kind": "paper",
+              "relativePath": "资料/真题原卷/2018年考研数学（二）真题.pdf",
+              "physicalPage": 2,
+              "printedPage": 2,
+              "sha256": "c4d973842c720bc8fcbaf49cc5971dab307bdeafa4a58b181537c59f7dcaa22e",
+              "pageVerification": "主控原页已核"
+            }
+          ],
+          "originalParts": []
+        },
+        {
+          "kind": "note",
+          "text": "考点：相似保持移位矩阵的幂。难点：各矩阵特征值都为1，特征值不能区分。突破：统一减E，再比较平方。",
+          "styleRole": "旁注"
+        },
+        {
+          "kind": "paragraph",
+          "text": "记题干矩阵为T。选项矩阵记作Ma、Mb、Mc、Md，避免与选项字母混淆。先算："
+        },
+        {
+          "kind": "equation",
+          "latex": "J=T-E=\\begin{pmatrix}0&1&0\\\\0&0&1\\\\0&0&0\\end{pmatrix},\\qquad J^2=\\begin{pmatrix}0&0&1\\\\0&0&0\\\\0&0&0\\end{pmatrix}\\ne O.",
+          "editable": true
+        },
+        {
+          "kind": "paragraph",
+          "text": "B、C、D三项减E后的非零元，分别只位于第三列、第一行、第一行第三列；直接相乘均得到 $(M-E)^2=O$。若M与T相似，就应有 $(M-E)^2=P^{-1}J^2P$，不可能为零，所以这三项排除。"
+        },
+        {
+          "kind": "paragraph",
+          "text": "还须核实A项确实相似。记K=Ma−E。寻找三列，使K作用后依次成为0、前一列："
+        },
+        {
+          "kind": "equation",
+          "latex": "p_1=\\begin{pmatrix}1\\\\0\\\\0\\end{pmatrix},\\quad p_2=\\begin{pmatrix}-1\\\\1\\\\0\\end{pmatrix},\\quad p_3=\\begin{pmatrix}0\\\\0\\\\1\\end{pmatrix};\\qquad Kp_1=0,\\quad Kp_2=p_1,\\quad Kp_3=p_2.",
+          "editable": true
+        },
+        {
+          "kind": "paragraph",
+          "text": "这组列可以从后往前找：取p3=e3，则Kp3=(−1,1,0)作为p2，再乘K得到e1作为p1。"
+        },
+        {
+          "kind": "equation",
+          "latex": "P=(p_1,p_2,p_3)=\\begin{pmatrix}1&-1&0\\\\0&1&0\\\\0&0&1\\end{pmatrix},\\quad |P|=1,\\quad KP=PJ.",
+          "editable": true
+        },
+        {
+          "kind": "paragraph",
+          "text": "两边加P得MaP=PT；因P可逆，P逆乘Ma再乘P等于T，证明A项成立。"
+        },
+        {
+          "kind": "equation",
+          "latex": "\\boxed{\\text{选A}.}",
+          "editable": true
+        },
+        {
+          "kind": "note",
+          "text": "检查两步不能互相替代：平方不同足以排除；平方相同本身尚不足以证明相似。若P的列不好找，先写KP=PJ的三条列等式，再从p3倒推。",
+          "styleRole": "旁注"
+        },
+        {
+          "kind": "note",
+          "text": "考场保留J²≠O、其余三项移位平方为O，再给P及|P|=1、KP=PJ；从p3倒推各列的说明可压缩，构造与核验不能省。",
+          "styleRole": "旁注"
+        }
+      ]
+    }
+  ],
+  "authorMetadata": {
+    "sourceSnapshots": {
+      "M2-2018-Q07": {
+        "id": "M2-2018-Q07",
+        "legacyKey": "2018:7",
+        "year": 2018,
+        "exam": "全国硕士研究生招生考试",
+        "subject": "数学（二）",
+        "paperIdentity": "用户提供本地题卷，不冒称官方全文逐字认证",
+        "questionNumber": 7,
+        "kind": "choice",
+        "score": 4,
+        "scoreEvidence": {
+          "kind": "pdf-section-heading",
+          "sourceId": "src2",
+          "page": 1,
+          "range": [
+            1,
+            8
+          ],
+          "each": 4,
+          "sectionScore": 32,
+          "exactText": "选择题，1—8题，每题4分，共32分"
+        },
+        "fullStem": "题干原文 下列矩阵中，与矩阵 \\(\\begin{pmatrix}1&1&0\\\\0&1&1\\\\0&0&1\\end{pmatrix}\\) 相似的为（ ）。 \\(\\begin{pmatrix}1&1&-1\\\\0&1&1\\\\0&0&1\\end{pmatrix}\\) \\(\\begin{pmatrix}1&0&-1\\\\0&1&1\\\\0&0&1\\end{pmatrix}\\) \\(\\begin{pmatrix}1&1&-1\\\\0&1&0\\\\0&0&1\\end{pmatrix}\\) \\(\\begin{pmatrix}1&0&-1\\\\0&1&0\\\\0&0&1\\end{pmatrix}\\)",
+        "fullStemStatus": "原转录逐字保留；待本轮完整原页核验后形成核准题面",
+        "originalTranscriptions": [
+          {
+            "id": "new-t18-7",
+            "stem": "题干原文 下列矩阵中，与矩阵 \\(\\begin{pmatrix}1&1&0\\\\0&1&1\\\\0&0&1\\end{pmatrix}\\) 相似的为（ ）。 \\(\\begin{pmatrix}1&1&-1\\\\0&1&1\\\\0&0&1\\end{pmatrix}\\) \\(\\begin{pmatrix}1&0&-1\\\\0&1&1\\\\0&0&1\\end{pmatrix}\\) \\(\\begin{pmatrix}1&1&-1\\\\0&1&0\\\\0&0&1\\end{pmatrix}\\) \\(\\begin{pmatrix}1&0&-1\\\\0&1&0\\\\0&0&1\\end{pmatrix}\\)",
+            "knowledge": "6 · 考查知识点 对应本题型的“判断相似”分支：上三角特征值、\\(A-\\lambda I\\) 的秩在相似变换下不变、可逆矩阵与相似定义核验。本题 \\(\\lambda=1\\)。",
+            "sourceLinks": [
+              {
+                "id": "src2",
+                "page": 1
+              },
+              {
+                "id": "src2",
+                "page": 2
+              },
+              {
+                "id": "src15",
+                "page": 2
+              }
+            ]
+          }
+        ],
+        "sourceRecordAliases": [
+          "new-t18-7"
+        ],
+        "sources": [
+          {
+            "sourceId": "src15",
+            "kind": "answer",
+            "relativePath": "资料/答案解析/数学二解析2018.pdf",
+            "physicalPage": 2,
+            "printedPage": null,
+            "sha256": "8ae8abbeed79616d36038f5b70f7c69a6a5005c09377327f6b842d9267a4d501",
+            "pageVerification": "历史定位，待本轮逐页核对"
+          },
+          {
+            "sourceId": "src2",
+            "kind": "paper",
+            "relativePath": "资料/真题原卷/2018年考研数学（二）真题.pdf",
+            "physicalPage": 1,
+            "printedPage": 1,
+            "sha256": "c4d973842c720bc8fcbaf49cc5971dab307bdeafa4a58b181537c59f7dcaa22e",
+            "pageVerification": "主控原页已核"
+          },
+          {
+            "sourceId": "src2",
+            "kind": "paper",
+            "relativePath": "资料/真题原卷/2018年考研数学（二）真题.pdf",
+            "physicalPage": 2,
+            "printedPage": 2,
+            "sha256": "c4d973842c720bc8fcbaf49cc5971dab307bdeafa4a58b181537c59f7dcaa22e",
+            "pageVerification": "主控原页已核"
+          }
+        ],
+        "ranges": [
+          "M2-2018-Q07-WHOLE"
+        ],
+        "graphics": {
+          "status": "主控已核无独立原题图",
+          "items": []
+        },
+        "historicalAnalysis": {
+          "key": "2018:7",
+          "completeTarget": "从四个给定三阶矩阵中选择与上三角矩阵[[1,1,0],[0,1,1],[0,0,1]]相似者。",
+          "syllabusDomains": [
+            "L5",
+            "L2"
+          ],
+          "requiredAbilities": [
+            "识别相同特征值不能独自保证相似",
+            "用矩阵相似的有效条件区分候选矩阵"
+          ],
+          "dependencyChain": [],
+          "conditionTraps": [
+            "所有候选矩阵均为三阶上三角",
+            "共同对角元均为1",
+            "要求相似而非仅有相同特征值"
+          ],
+          "reviewNotes": "",
+          "stemReadInFull": true,
+          "originalPdfReopened": false,
+          "agentDomainProposal": [
+            "L5",
+            "L2"
+          ],
+          "rootFullTranscriptionRead": true,
+          "rootTaskAndScopeReviewed": true,
+          "analysisStatus": "完整原题任务分析；非教学或原题全解验收"
+        },
+        "materialDifferences": [],
+        "wholeClassification": {
+          "decision": null,
+          "singleMethodAlternative": "待固定粒度并独立求解后审查"
+        },
+        "reviewStatus": {
+          "source": "主控原卷核读完成；材料差异仍按范围保留",
+          "mathematics": "待完整重算",
+          "classification": "候选待裁定",
+          "teaching": "待审",
+          "release": "未发布"
+        },
+        "verifiedStem": "下列矩阵中，与矩阵 \\(\\begin{pmatrix}1&1&0\\\\0&1&1\\\\0&0&1\\end{pmatrix}\\) 相似的为（ ）。 \\(\\begin{pmatrix}1&1&-1\\\\0&1&1\\\\0&0&1\\end{pmatrix}\\) \\(\\begin{pmatrix}1&0&-1\\\\0&1&1\\\\0&0&1\\end{pmatrix}\\) \\(\\begin{pmatrix}1&1&-1\\\\0&1&0\\\\0&0&1\\end{pmatrix}\\) \\(\\begin{pmatrix}1&0&-1\\\\0&1&0\\\\0&0&1\\end{pmatrix}\\)",
+        "verifiedStemStatus": "主控已实看原卷全部题面核对；历史转录完整保留，作者旁注已与原题分开",
+        "options": [
+          {
+            "label": "A",
+            "text": "[[1,1,−1],[0,1,1],[0,0,1]]",
+            "representation": "顺序核验用规范记法；完整公式仍见fullOriginalTextCandidate及页图"
+          },
+          {
+            "label": "B",
+            "text": "[[1,0,−1],[0,1,1],[0,0,1]]",
+            "representation": "顺序核验用规范记法；完整公式仍见fullOriginalTextCandidate及页图"
+          },
+          {
+            "label": "C",
+            "text": "[[1,1,−1],[0,1,0],[0,0,1]]",
+            "representation": "顺序核验用规范记法；完整公式仍见fullOriginalTextCandidate及页图"
+          },
+          {
+            "label": "D",
+            "text": "[[1,0,−1],[0,1,0],[0,0,1]]",
+            "representation": "顺序核验用规范记法；完整公式仍见fullOriginalTextCandidate及页图"
+          }
+        ],
+        "paperReview": {
+          "actor": "/root",
+          "date": "2026-11-01",
+          "physicalPages": [
+            1,
+            2
+          ],
+          "printedPages": [
+            1,
+            2
+          ],
+          "images": [
+            "work/agents/2023/source-audit-2016-2018/2018-paper-1.png",
+            "work/agents/2023/source-audit-2016-2018/2018-paper-2.png"
+          ],
+          "sourceHash": "c4d973842c720bc8fcbaf49cc5971dab307bdeafa4a58b181537c59f7dcaa22e",
+          "scope": "完整原题、选项、原问和图示；非数学分类教学验收",
+          "notes": []
+        }
+      }
+    },
+    "exportPolicy": "只导出sections",
+    "stage": "隔离审稿，状态以验收总表为准",
+    "navigation": "后置"
+  }
+}

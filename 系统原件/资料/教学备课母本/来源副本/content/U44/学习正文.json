@@ -1,0 +1,373 @@
+{
+  "schemaVersion": "main-learning-body-v1",
+  "unitId": "U44",
+  "workedParentIds": [
+    "M2-2016-Q20",
+    "M2-2024-Q19"
+  ],
+  "sections": [
+    {
+      "id": "U44_START",
+      "title": "旋转体：体积作差，边界表面相加",
+      "level": 2,
+      "blocks": [
+        {
+          "kind": "paragraph",
+          "text": "先会圆盘体积、参数弧长和定积分。本节把同一截线上的外半径、内半径分清，再列出所有真实表面；最后接一个含参数体积的全局最大值问题。"
+        }
+      ]
+    },
+    {
+      "id": "WASHER_MODEL",
+      "title": "先确认哪条曲线在上方",
+      "level": 2,
+      "blocks": [
+        {
+          "kind": "question",
+          "parentId": "M2-2016-Q20",
+          "rangeIds": [
+            "M2-2016-Q20-WHOLE"
+          ],
+          "stem": "设 $D$ 是由曲线 $y=\\sqrt{1-x^2}$（$0\\le x\\le1$）与 $\\begin{cases}x=\\cos^3t,\\\\y=\\sin^3t\\end{cases}$（$0\\le t\\le\\dfrac\\pi2$）围成的平面区域，求 $D$ 绕 $x$ 轴旋转一周所得旋转体的体积和表面积。",
+          "options": [],
+          "score": 11,
+          "sources": [
+            {
+              "sourceId": "src13",
+              "kind": "answer",
+              "relativePath": "资料/答案解析/数学二解析2016.pdf",
+              "physicalPage": 7,
+              "printedPage": null,
+              "sha256": "8b3ef1bb98131eae2841b6aebb7282a069a8f8113deb954f9eb2f1d39ee7b98e",
+              "pageVerification": "本轮已实看此物理页对应完整题面/题解段；原历史定位保留为来源身份，不再表示当前未读。"
+            },
+            {
+              "sourceId": "src0",
+              "kind": "paper",
+              "relativePath": "资料/真题原卷/2016年考研数学（二）真题.pdf",
+              "physicalPage": 3,
+              "printedPage": 3,
+              "sha256": "37c1683df5f7df67fa4396468a363dbb79cd1a1bd6c400b3c676acb3685b522c",
+              "pageVerification": "主控原页已核"
+            }
+          ],
+          "originalParts": []
+        },
+        {
+          "kind": "note",
+          "text": "考点：圆环体积、参数曲面面积和完整边界。难点：旋转体内部凹面也是真实表面；体积作差，表面积作和。",
+          "styleRole": "旁注"
+        },
+        {
+          "kind": "equation",
+          "latex": "R(x)=\\sqrt{1-x^2},\\qquad r(x)=(1-x^{2/3})^{3/2},\\qquad0\\le x\\le1.",
+          "editable": true
+        },
+        {
+          "kind": "paragraph",
+          "text": "内曲线来自 $x=\\cos^3t$、$y=\\sin^3t$，本参数段两三角函数非负。对同一x取 $x=\\cos^3t$，有："
+        },
+        {
+          "kind": "equation",
+          "latex": "R^2-r^2=1-\\cos^6t-\\sin^6t=3\\sin^2t\\cos^2t\\ge0.",
+          "editable": true
+        },
+        {
+          "kind": "figure",
+          "path": "work/agents/figures-typeset/washers-surfaces/2016Q20-washer-surfaces.png",
+          "source": "work/agents/figures-typeset/washers-surfaces/2016Q20-washer-surfaces.svg",
+          "sha256": "4945a24a9fdf15ec76bd7a333ac429043327cd9b981802eb0ccb1af88d52ed7d",
+          "role": "解析示意",
+          "purpose": "同x内外半径、圆环面积与两条真实旋转边界",
+          "targetWidthCm": 16.6
+        },
+        {
+          "kind": "equation",
+          "latex": "V=\\pi\\int_0^1(R^2-r^2)dx=\\pi\\int_0^1\\left[1-x^2-(1-x^{2/3})^3\\right]dx.",
+          "editable": true
+        },
+        {
+          "kind": "equation",
+          "latex": "\\int_0^1(1-x^{2/3})^3dx=1-\\frac95+\\frac97-\\frac13=\\frac{16}{105},\\qquad V=\\pi\\left(\\frac23-\\frac{16}{105}\\right)=\\boxed{\\frac{18\\pi}{35}}.",
+          "editable": true
+        }
+      ]
+    },
+    {
+      "id": "ALL_SURFACES",
+      "title": "表面积逐条边界列，不沿用体积减法",
+      "level": 2,
+      "blocks": [
+        {
+          "kind": "paragraph",
+          "text": "细小边界弧段长度为 $ds$，绕x轴扫出的窄圆台侧面积在极限下为 $dS=2\\pi y\\,ds$，其中y为到轴的距离，本题非负。参数段连续可微且不重描时："
+        },
+        {
+          "kind": "equation",
+          "latex": "S=2\\pi\\int y(t)\\sqrt{x^{\\prime}(t)^2+y^{\\prime}(t)^2}\\,dt.",
+          "editable": true
+        },
+        {
+          "kind": "paragraph",
+          "text": "外圆弧取 $x=\\cos\\theta,y=\\sin\\theta$，$0\\le\\theta\\le\\pi/2$，参数速度为1。它绕x轴生成外半球面："
+        },
+        {
+          "kind": "equation",
+          "latex": "S_o=2\\pi\\int_0^{\\pi/2}\\sin\\theta\\,d\\theta=2\\pi.",
+          "editable": true
+        },
+        {
+          "kind": "paragraph",
+          "text": "内参数曲线也要算表面。先分别求参数导数，再合成非负弧长因子："
+        },
+        {
+          "kind": "equation",
+          "latex": "x^{\\prime}=-3\\cos^2t\\sin t,\\quad y^{\\prime}=3\\sin^2t\\cos t,\\quad ds=3\\sin t\\cos t\\,dt.",
+          "editable": true
+        },
+        {
+          "kind": "equation",
+          "latex": "S_i=6\\pi\\int_0^{\\pi/2}\\sin^4t\\cos t\\,dt=\\frac{6\\pi}{5}[\\sin^5t]_0^{\\pi/2}=\\frac{6\\pi}{5}.",
+          "editable": true
+        },
+        {
+          "kind": "paragraph",
+          "text": "两端没有额外正面积端盖：$x=0$ 时内外半径同为1，圆环宽度为0；$x=1$ 时都为0。内外两面在端部已汇合。因此："
+        },
+        {
+          "kind": "equation",
+          "latex": "\\boxed{S=S_o+S_i=\\frac{16\\pi}{5}.}",
+          "editable": true
+        },
+        {
+          "kind": "note",
+          "text": "回查：$V<2\\pi/3$，小于完整半球体积；$S>2\\pi$，因为比外半球面多了内凹面。若只交其中一个结果，回原问“体积和表面积”；若表面积相减，回真实边界列表，不沿用圆环体积公式。",
+          "styleRole": "旁注"
+        },
+        {
+          "kind": "note",
+          "text": "考场保留内外半径及次序依据、圆环体积；另逐条列外内旋转表面并说明无正面积端盖，交体积与表面积。常规幂积分可压缩，不能表面积作差。",
+          "styleRole": "旁注"
+        }
+      ]
+    },
+    {
+      "id": "PARAM_VOLUME_MAX",
+      "title": "参数先进入上下限，再判全域最大值",
+      "level": 2,
+      "blocks": [
+        {
+          "kind": "question",
+          "parentId": "M2-2024-Q19",
+          "rangeIds": [
+            "M2-2024-Q19-WHOLE"
+          ],
+          "stem": "设 $t>0$，平面有界区域 $D$ 由曲线 $y=\\sqrt{x}e^{-x}$，与直线 $x=t,x=2t$ 及 $x$ 轴围成，$D$ 绕 $x$ 轴旋转一周所得旋转体的体积为 $V(t)$，求 $V(t)$ 的最大值。",
+          "options": [],
+          "score": 12,
+          "sources": [
+            {
+              "sourceId": "src8",
+              "kind": "paper",
+              "relativePath": "资料/真题原卷/2024年考研数学（二）真题.pdf",
+              "physicalPage": 4,
+              "printedPage": 3,
+              "sha256": "b359bba35eab0ba30433a0da2b3dbb85aa2b05ccaed9ade4a3b08b1933df2279",
+              "pageVerification": "主控已核"
+            },
+            {
+              "sourceId": "src21",
+              "kind": "answer",
+              "relativePath": "资料/答案解析/数学二解析2024.pdf",
+              "physicalPage": 6,
+              "printedPage": null,
+              "sha256": "97d7afcdb0a05562d5cba7612fa21e84b6c48fa1dab942c9dc06d5a81f7bd067",
+              "pageVerification": "本轮已实看此物理页对应完整题面/题解段；原历史定位保留为来源身份，不再表示当前未读。"
+            },
+            {
+              "sourceId": "src21",
+              "kind": "answer",
+              "relativePath": "资料/答案解析/数学二解析2024.pdf",
+              "physicalPage": 7,
+              "printedPage": null,
+              "sha256": "97d7afcdb0a05562d5cba7612fa21e84b6c48fa1dab942c9dc06d5a81f7bd067",
+              "pageVerification": "本轮已实看此物理页对应完整题面/题解段；原历史定位保留为来源身份，不再表示当前未读。"
+            }
+          ],
+          "originalParts": []
+        },
+        {
+          "kind": "note",
+          "text": "考点：圆盘体积、上下限链式求导、全局最值。突破：先用FTC找最优参数，确定位置后再求体积数值。",
+          "styleRole": "旁注"
+        },
+        {
+          "kind": "equation",
+          "latex": "V(t)=\\pi\\int_t^{2t}xe^{-2x}dx,\\qquad t>0.",
+          "editable": true
+        },
+        {
+          "kind": "paragraph",
+          "text": "半径为 $\\sqrt{x}e^{-x}$，平方整个半径得到 $xe^{-2x}$。设原函数为F，则 $V(t)=\\pi[F(2t)-F(t)]$，所以两端分别求导时，上端带系数2："
+        },
+        {
+          "kind": "equation",
+          "latex": "V^{\\prime}(t)=\\pi[4te^{-4t}-te^{-2t}]=\\pi te^{-4t}(4-e^{2t}).",
+          "editable": true
+        },
+        {
+          "kind": "paragraph",
+          "text": "前两个因子在 $t>0$ 恒正，$e^{2t}$ 严格增加，唯一零点为 $t=\\ln2$。左边导数正，右边负，所以体积在整个正半轴先增后减，唯一全局最大值就在此处。"
+        },
+        {
+          "kind": "paragraph",
+          "text": "求最大值数值还须计算V。设 $H=(Ax+B)e^{-2x}$，求导得 $[-2Ax+(A-2B)]e^{-2x}$，匹配 $xe^{-2x}$ 得 $A=-1/2,B=-1/4$，因此："
+        },
+        {
+          "kind": "equation",
+          "latex": "V(t)=\\frac\\pi4[(2t+1)e^{-2t}-(4t+1)e^{-4t}].",
+          "editable": true
+        },
+        {
+          "kind": "equation",
+          "latex": "\\boxed{V_{\\max}=V(\\ln2)=\\frac\\pi4\\left[\\frac{2\\ln2+1}{4}-\\frac{4\\ln2+1}{16}\\right]=\\frac{\\pi(4\\ln2+3)}{64}.}",
+          "editable": true
+        },
+        {
+          "kind": "note",
+          "text": "检查 $e^{-2\\ln2}=1/4$、$e^{-4\\ln2}=1/16$。方法交接：圆盘模型提供V的积分表达，导数符号提供全域最大位置，最后回原V求最大值。若只交 $t=\\ln2$，返回题目所问“最大值”；若位置变了，回上限 $2t$ 的链式系数2。",
+          "styleRole": "旁注"
+        },
+        {
+          "kind": "note",
+          "text": "考场保留$V(t)$模型与$t>0$、两端链式求导、全正域先增后减、最大位置代回$V$求最大值；原函数配系数的常规计算可压缩。",
+          "styleRole": "旁注"
+        }
+      ]
+    }
+  ],
+  "authorMetadata": {
+    "stage": "隔离审稿",
+    "sourceSnapshots": {
+      "M2-2016-Q20": {
+        "parentId": "M2-2016-Q20",
+        "fullOriginal": "设 $D$ 是由曲线 $y=\\sqrt{1-x^2}$（$0\\le x\\le1$）与 $\\begin{cases}x=\\cos^3t,\\\\y=\\sin^3t\\end{cases}$（$0\\le t\\le\\dfrac\\pi2$）围成的平面区域，求 $D$ 绕 $x$ 轴旋转一周所得旋转体的体积和表面积。",
+        "options": [],
+        "score": 11,
+        "sources": [
+          {
+            "sourceId": "src13",
+            "kind": "answer",
+            "relativePath": "资料/答案解析/数学二解析2016.pdf",
+            "physicalPage": 7,
+            "printedPage": null,
+            "sha256": "8b3ef1bb98131eae2841b6aebb7282a069a8f8113deb954f9eb2f1d39ee7b98e",
+            "pageVerification": "本轮已实看此物理页对应完整题面/题解段；原历史定位保留为来源身份，不再表示当前未读。"
+          },
+          {
+            "sourceId": "src0",
+            "kind": "paper",
+            "relativePath": "资料/真题原卷/2016年考研数学（二）真题.pdf",
+            "physicalPage": 3,
+            "printedPage": 3,
+            "sha256": "37c1683df5f7df67fa4396468a363dbb79cd1a1bd6c400b3c676acb3685b522c",
+            "pageVerification": "主控原页已核"
+          }
+        ],
+        "rangeIds": [
+          "M2-2016-Q20-WHOLE"
+        ],
+        "authorOnlyReserved": false,
+        "sourceReference": {
+          "path": "work/agents/figures-typeset/fullbook-integrals/U-INT-VOLUME-BOUNDARIES-complete-draft.json",
+          "sha256": "9b5cb1b5b3eea9d8c690631fcdf9129702829ef3e31ae7e1b2d8fc1c337b2c89",
+          "field": "questionRecords/0"
+        },
+        "originalParts": [
+          {
+            "id": "M2-2016-Q20-WHOLE",
+            "originalMarker": null,
+            "rangeKind": "unnumbered-whole",
+            "text": "设 $D$ 是由曲线 $y=\\sqrt{1-x^2}$（$0\\le x\\le1$）与 $\\begin{cases}x=\\cos^3t,\\\\y=\\sin^3t\\end{cases}$（$0\\le t\\le\\dfrac\\pi2$）围成的平面区域，求 $D$ 绕 $x$ 轴旋转一周所得旋转体的体积和表面积。",
+            "sharedConditions": "设 $D$ 是由曲线 $y=\\sqrt{1-x^2}$（$0\\le x\\le1$）与 $\\begin{cases}x=\\cos^3t,\\\\y=\\sin^3t\\end{cases}$（$0\\le t\\le\\dfrac\\pi2$）围成的平面区域，求 $D$ 绕 $x$ 轴旋转一周所得旋转体的体积和表面积。",
+            "mathematics": {
+              "result": "V=18π/35，S=16π/5",
+              "connectedFullParentDerivationRef": "#/questionRecords/0/completeParentTeaching"
+            },
+            "teaching": {
+              "connectedFullParentLessonRef": "#/questionRecords/0/completeParentTeaching",
+              "retainAllOriginalPartsInOrder": true,
+              "notIndependentProblemCount": "原问不另计新父题，未编号多目标保持WHOLE。"
+            }
+          }
+        ]
+      },
+      "M2-2024-Q19": {
+        "parentId": "M2-2024-Q19",
+        "fullOriginal": "设 $t>0$，平面有界区域 $D$ 由曲线 $y=\\sqrt{x}e^{-x}$，与直线 $x=t,x=2t$ 及 $x$ 轴围成，$D$ 绕 $x$ 轴旋转一周所得旋转体的体积为 $V(t)$，求 $V(t)$ 的最大值。",
+        "options": [],
+        "score": 12,
+        "sources": [
+          {
+            "sourceId": "src8",
+            "kind": "paper",
+            "relativePath": "资料/真题原卷/2024年考研数学（二）真题.pdf",
+            "physicalPage": 4,
+            "printedPage": 3,
+            "sha256": "b359bba35eab0ba30433a0da2b3dbb85aa2b05ccaed9ade4a3b08b1933df2279",
+            "pageVerification": "主控已核"
+          },
+          {
+            "sourceId": "src21",
+            "kind": "answer",
+            "relativePath": "资料/答案解析/数学二解析2024.pdf",
+            "physicalPage": 6,
+            "printedPage": null,
+            "sha256": "97d7afcdb0a05562d5cba7612fa21e84b6c48fa1dab942c9dc06d5a81f7bd067",
+            "pageVerification": "本轮已实看此物理页对应完整题面/题解段；原历史定位保留为来源身份，不再表示当前未读。"
+          },
+          {
+            "sourceId": "src21",
+            "kind": "answer",
+            "relativePath": "资料/答案解析/数学二解析2024.pdf",
+            "physicalPage": 7,
+            "printedPage": null,
+            "sha256": "97d7afcdb0a05562d5cba7612fa21e84b6c48fa1dab942c9dc06d5a81f7bd067",
+            "pageVerification": "本轮已实看此物理页对应完整题面/题解段；原历史定位保留为来源身份，不再表示当前未读。"
+          }
+        ],
+        "rangeIds": [
+          "M2-2024-Q19-WHOLE"
+        ],
+        "authorOnlyReserved": false,
+        "sourceReference": {
+          "path": "work/agents/figures-typeset/fullbook-integrals/U-INT-VOLUME-BOUNDARIES-complete-draft.json",
+          "sha256": "9b5cb1b5b3eea9d8c690631fcdf9129702829ef3e31ae7e1b2d8fc1c337b2c89",
+          "field": "questionRecords/2"
+        },
+        "originalParts": [
+          {
+            "id": "M2-2024-Q19-WHOLE",
+            "originalMarker": null,
+            "rangeKind": "unnumbered-whole",
+            "text": "设 $t>0$，平面有界区域 $D$ 由曲线 $y=\\sqrt{x}e^{-x}$，与直线 $x=t,x=2t$ 及 $x$ 轴围成，$D$ 绕 $x$ 轴旋转一周所得旋转体的体积为 $V(t)$，求 $V(t)$ 的最大值。",
+            "sharedConditions": "题干原文 设 $t>0$，平面有界区域 $D$ 由曲线 $y=\\sqrt{x}e^{-x}$，与直线 $x=t,x=2t$ 及 $x$ 轴围成，$D$ 绕 $x$ 轴旋转一周所得旋转体的体积为 $V(t)$，求 $V(t)$ 的最大值。",
+            "mathematics": {
+              "result": "Vmax=π(4ln2+3)/64，在t=ln2取到",
+              "connectedFullParentDerivationRef": "#/questionRecords/2/completeParentTeaching"
+            },
+            "teaching": {
+              "connectedFullParentLessonRef": "#/questionRecords/2/completeParentTeaching",
+              "retainAllOriginalPartsInOrder": true,
+              "notIndependentProblemCount": "原问不另计新父题，未编号多目标保持WHOLE。"
+            }
+          }
+        ]
+      }
+    },
+    "choiceDraft": "data/正文优选工单-降阶弧长旋转体-选法草稿.json",
+    "exportPolicy": "只导出sections",
+    "navigation": "后置",
+    "notationNormalization": "完整保留原题数学命令和cases行分隔；仅移除历史“题干原文 ”标签。禁止全局减反斜杠转义，原文快照与来源原字节保留。"
+  }
+}

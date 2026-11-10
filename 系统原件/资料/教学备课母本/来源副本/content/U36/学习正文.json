@@ -1,0 +1,560 @@
+{
+  "schemaVersion": "main-learning-body-v1",
+  "unitId": "U36",
+  "workedParentIds": [
+    "M2-2017-Q15",
+    "M2-2020-Q01",
+    "M2-2019-Q05"
+  ],
+  "sections": [
+    {
+      "id": "U36_START",
+      "title": "积分估计：夹逼、等价与严格大小",
+      "level": 2,
+      "blocks": [
+        {
+          "kind": "paragraph",
+          "text": "先会基本极限、非负权重下的积分比较和幂函数积分。U32比较大小时不必求出全部积分；这里沿用积分比较的思路求积分极限，并说明积分内替换等价量需要什么条件。"
+        }
+      ]
+    },
+    {
+      "id": "CLAMP_EXP",
+      "title": "先夹住容易变化的因子",
+      "level": 2,
+      "blocks": [
+        {
+          "kind": "question",
+          "parentId": "M2-2017-Q15",
+          "rangeIds": [
+            "M2-2017-Q15-WHOLE"
+          ],
+          "stem": "求 $\\displaystyle\\lim\\limits_{x\\to0^+}\\dfrac{\\int_0^x\\sqrt{x-t}\\,e^t dt}{\\sqrt{x^3}}$。",
+          "options": [],
+          "score": 10,
+          "sources": [
+            {
+              "sourceId": "src14",
+              "kind": "answer",
+              "relativePath": "资料/答案解析/数学二解析2017.pdf",
+              "physicalPage": 3,
+              "printedPage": null,
+              "sha256": "1d3139cd551956372dec524156132f099a54f23eb05812d07feec9679000bb16",
+              "pageVerification": "本轮已实看此物理页对应完整题面/题解段；原历史定位保留为来源身份，不再表示当前未读。"
+            },
+            {
+              "sourceId": "src1",
+              "kind": "paper",
+              "relativePath": "资料/真题原卷/2017年考研数学（二）真题.pdf",
+              "physicalPage": 2,
+              "printedPage": 2,
+              "sha256": "a9628443881a31ebeafa9b2e6599adb1e2cfff72c8fe01adc9547ff53663f839",
+              "pageVerification": "主控原页已核"
+            }
+          ],
+          "originalParts": []
+        },
+        {
+          "kind": "note",
+          "text": "考点：加权积分比较与夹逼。难点：根号同时含x和积分变量；突破：固定正x后，在整个积分区间夹住指数。",
+          "styleRole": "旁注"
+        },
+        {
+          "kind": "paragraph",
+          "text": "固定 $x>0$，当 $0\\le t\\le x$ 时，$1\\le e^t\\le e^x$，且权重 $\\sqrt{x-t}\\ge0$，可同时乘权重再积分："
+        },
+        {
+          "kind": "equation",
+          "latex": "\\int_0^x\\sqrt{x-t}\\,dt\\le\\int_0^x\\sqrt{x-t}e^t dt\\le e^x\\int_0^x\\sqrt{x-t}\\,dt.",
+          "editable": true
+        },
+        {
+          "kind": "equation",
+          "latex": "\\int_0^x\\sqrt{x-t}\\,dt=\\left[-\\frac23(x-t)^{3/2}\\right]_0^x=\\frac23x^{3/2}.",
+          "editable": true
+        },
+        {
+          "kind": "paragraph",
+          "text": "原分母 $\\sqrt{x^3}=x^{3/2}>0$，可以保序相除："
+        },
+        {
+          "kind": "equation",
+          "latex": "\\frac23\\le\\frac{\\int_0^x\\sqrt{x-t}e^t dt}{\\sqrt{x^3}}\\le\\frac23e^x\\ \\longrightarrow\\ \\frac23.",
+          "editable": true
+        },
+        {
+          "kind": "equation",
+          "latex": "\\boxed{\\text{原极限}=\\frac23.}",
+          "editable": true
+        },
+        {
+          "kind": "note",
+          "text": "没有交换积分与极限，也不用对含参根式强行求导。若上下界不是同一个极限，回指数在 $[0,x]$ 上的范围；若出现负权重，先停用保序相乘。",
+          "styleRole": "旁注"
+        },
+        {
+          "kind": "note",
+          "text": "考场保留固定$x>0$下全区间$1\\le e^t\\le e^x$、非负权重积分夹逼、同除正分母与极限；基础幂积分运算可压缩。",
+          "styleRole": "旁注"
+        }
+      ]
+    },
+    {
+      "id": "EQUIV_INTEGRAL",
+      "title": "什么时候可以把小量等价搬进积分",
+      "level": 2,
+      "blocks": [
+        {
+          "kind": "paragraph",
+          "text": "设 $a\\to0^+$，$q(t)/t^\\alpha\\to c>0$，其中 $\\alpha>-1$，且 $q$ 在每个远离0的小区间可积。要证明的是："
+        },
+        {
+          "kind": "equation",
+          "latex": "\\int_0^a q(t)dt\\sim\\frac{c}{\\alpha+1}a^{\\alpha+1}.",
+          "editable": true
+        },
+        {
+          "kind": "paragraph",
+          "text": "给任意 $0<\\varepsilon<c$，由极限定义可选 $\\delta>0$，让所有 $0<t<\\delta$ 都满足 $(c-\\varepsilon)t^\\alpha\\le q(t)\\le(c+\\varepsilon)t^\\alpha$。当 $a<\\delta$ 时，整个积分区间都受这两条界控制。先从正下限积分，再令下限趋0："
+        },
+        {
+          "kind": "equation",
+          "latex": "\\frac{c-\\varepsilon}{\\alpha+1}a^{\\alpha+1}\\le\\int_0^a q(t)dt\\le\\frac{c+\\varepsilon}{\\alpha+1}a^{\\alpha+1}.",
+          "editable": true
+        },
+        {
+          "kind": "paragraph",
+          "text": "$\\alpha>-1$ 保证两边在0端可积；再除以正的 $a^{\\alpha+1}/(\\alpha+1)$，让 $a\\to0^+$，最后令 $\\varepsilon\\to0^+$，就得到上式。这里上下界覆盖所有足够小的 $t$，不是只比较某一个点。"
+        },
+        {
+          "kind": "note",
+          "text": "若积分上限也含复合函数，先确认它从正侧趋0，再把这个上限代入引理的a位置。不能把任意异号积分或发散端点也照此替换。",
+          "styleRole": "旁注"
+        }
+      ]
+    },
+    {
+      "id": "FOUR_ORDERS",
+      "title": "四项都核内核和上限，最后比较指数",
+      "level": 2,
+      "blocks": [
+        {
+          "kind": "question",
+          "parentId": "M2-2020-Q01",
+          "rangeIds": [
+            "M2-2020-Q01-WHOLE"
+          ],
+          "stem": "当 $x\\to0^+$ 时，下列无穷小量中最高阶的是（ ）。",
+          "options": [
+            {
+              "label": "A",
+              "text": "$\\displaystyle\\int_0^x(e^{t^2}-1)\\,dt$"
+            },
+            {
+              "label": "B",
+              "text": "$\\displaystyle\\int_0^x\\ln(1+\\sqrt{t^3})\\,dt$"
+            },
+            {
+              "label": "C",
+              "text": "$\\displaystyle\\int_0^{\\sin x}\\sin t^2\\,dt$"
+            },
+            {
+              "label": "D",
+              "text": "$\\displaystyle\\int_0^{1-\\cos x}\\sqrt{\\sin^3t}\\,dt$"
+            }
+          ],
+          "score": 4,
+          "sources": [
+            {
+              "sourceId": "src4",
+              "kind": "paper",
+              "relativePath": "资料/真题原卷/2020年考研数学（二）真题.pdf",
+              "physicalPage": 2,
+              "printedPage": 1,
+              "sha256": "16418550646092f294bc9e2987f405f26061270ffda0d731ff992c036ae96a69",
+              "pageVerification": "主控原页已核"
+            },
+            {
+              "kind": "answer",
+              "relativePath": "资料/答案解析/数学二解析2020.pdf",
+              "physicalPage": 1,
+              "sha256": "19bea13de6d530127921a3917f0dabdbd5e6f158d3ae6747426611de5b553f2c",
+              "verification": "本代理在先存独立推导后实看原解析页，答案一致"
+            }
+          ],
+          "originalParts": []
+        },
+        {
+          "kind": "note",
+          "text": "考点：积分等价、复合上限与无穷小阶。难点：最高阶表示趋零更快；不能看原式长短。",
+          "styleRole": "旁注"
+        },
+        {
+          "kind": "paragraph",
+          "text": "A：$e^{t^2}-1\\sim t^2$，用 $c=1,\\alpha=2,a=x$。B：$\\sqrt{t^3}=t^{3/2}$（$t\\ge0$），$\\ln(1+t^{3/2})\\sim t^{3/2}$，用 $\\alpha=3/2$。"
+        },
+        {
+          "kind": "equation",
+          "latex": "A\\sim\\frac{x^3}{3},\\qquad B\\sim\\frac25x^{5/2}.",
+          "editable": true
+        },
+        {
+          "kind": "paragraph",
+          "text": "C的内核是 $\\sin(t^2)\\sim t^2$，上限 $\\sin x\\sim x$ 且在充分小的正 $x$ 时为正。D的内核在小正 $t$ 上为 $(\\sin t)^{3/2}\\sim t^{3/2}$，上限 $1-\\cos x\\sim x^2/2>0$。"
+        },
+        {
+          "kind": "equation",
+          "latex": "C\\sim\\frac{(\\sin x)^3}{3}\\sim\\frac{x^3}{3},\\qquad D\\sim\\frac25(1-\\cos x)^{5/2}\\sim\\frac{x^5}{5\\cdot2^{3/2}}.",
+          "editable": true
+        },
+        {
+          "kind": "paragraph",
+          "text": "四项系数都正，幂指数依次为 $3,5/2,3,5$。对于 $x\\to0^+$，指数较大的正幂趋零更快。D除以A、B、C分别为正系数乘 $x^2,x^{5/2},x^2$，都趋0。"
+        },
+        {
+          "kind": "equation",
+          "latex": "\\boxed{\\text{最高阶为D。}}",
+          "editable": true
+        },
+        {
+          "kind": "note",
+          "text": "若把B选成最高阶，回“幂的指数大则零得快”；若D算成 $x^{5/2}$，回上限还要代入 $x^2/2$；若C写成三次正弦，回原题的 $\\sin(t^2)$。",
+          "styleRole": "旁注"
+        },
+        {
+          "kind": "note",
+          "text": "考场保留积分等价适用条件、四个内核及其上限的等价、四个完整阶数和$D$与其余三项之比趋$0$；引理长证明可回查，不能只比原内核。",
+          "styleRole": "旁注"
+        }
+      ]
+    },
+    {
+      "id": "DOUBLE_ORDER",
+      "title": "同域积分先比内核，不急着画极坐标",
+      "level": 2,
+      "blocks": [
+        {
+          "kind": "question",
+          "parentId": "M2-2019-Q05",
+          "rangeIds": [
+            "M2-2019-Q05-WHOLE"
+          ],
+          "stem": "已知平面区域 \\(D=\\{(x,y)\\mid |x|+|y|\\le\\frac\\pi2\\}\\)，\\(I_1=\\iint_D\\sqrt{x^2+y^2}\\,dx\\,dy\\)，\\(I_2=\\iint_D\\sin\\sqrt{x^2+y^2}\\,dx\\,dy\\)，\\(I_3=\\iint_D(1-\\cos\\sqrt{x^2+y^2})\\,dx\\,dy\\)，则（ ）。",
+          "options": [
+            {
+              "label": "A",
+              "latex": "I_3<I_2<I_1"
+            },
+            {
+              "label": "B",
+              "latex": "I_2<I_1<I_3"
+            },
+            {
+              "label": "C",
+              "latex": "I_1<I_2<I_3"
+            },
+            {
+              "label": "D",
+              "latex": "I_2<I_3<I_1"
+            }
+          ],
+          "score": 4,
+          "sources": [
+            {
+              "sourceId": "src3",
+              "relativePath": "资料/真题原卷/2019年考研数学（二）真题.pdf",
+              "absolutePath": "D:\\ChatGPT\\数二手册\\数二手册word版\\资料\\真题原卷\\2019年考研数学（二）真题.pdf",
+              "physicalPage": 1,
+              "printedPage": "1",
+              "sha256": "283a55598e5cc520eff263ae30ed5c5eaf3896bb46435ac720a07871a6cd01a9",
+              "historicalSHA256": "283a55598e5cc520eff263ae30ed5c5eaf3896bb46435ac720a07871a6cd01a9",
+              "hashMatchesHistorical": true,
+              "imagePath": "work/agents/2023/fullbook-audit/2019-paper-p1.png",
+              "imageAbsolutePath": "D:\\ChatGPT\\数二手册\\数二手册word版\\work\\agents\\2023\\fullbook-audit\\2019-paper-p1.png",
+              "imageSHA256": "c3ea7ba960380ccb9fb474e277885f6aa2436642f59fae1ba8ba2669847ae4b5",
+              "historicalActuallyViewed": true,
+              "actuallyViewedThisCompilation": false,
+              "viewingEvidenceFile": "work/agents/2023/fullbook-audit/batch21-review.json",
+              "viewingEvidenceFileSHA256": "adeb77c262f10c042b4fb1fd132218dd1bd4db594adb239e4cefe831d9ad381a"
+            },
+            {
+              "sourceId": "src16",
+              "relativePath": "资料/答案解析/数学二解析2019.pdf",
+              "absolutePath": "D:\\ChatGPT\\数二手册\\数二手册word版\\资料\\答案解析\\数学二解析2019.pdf",
+              "physicalPage": 1,
+              "printedPage": "171",
+              "sha256": "9b4d596acfa9e88c1ed468c0af0fbfa05b18d6053ee83da90e7ee01b2473516c",
+              "historicalSHA256": "9b4d596acfa9e88c1ed468c0af0fbfa05b18d6053ee83da90e7ee01b2473516c",
+              "hashMatchesHistorical": true,
+              "imagePath": "work/agents/2023/fullbook-audit/2019-answer-p1.png",
+              "imageAbsolutePath": "D:\\ChatGPT\\数二手册\\数二手册word版\\work\\agents\\2023\\fullbook-audit\\2019-answer-p1.png",
+              "imageSHA256": "d9fea4d89f17ef74ee869c5f3af68347780b5049b9d7826a8b1bae8204f443f2",
+              "historicalActuallyViewed": true,
+              "actuallyViewedThisCompilation": false,
+              "viewingEvidenceFile": "work/agents/2023/fullbook-audit/batch21-review.json",
+              "viewingEvidenceFileSHA256": "adeb77c262f10c042b4fb1fd132218dd1bd4db594adb239e4cefe831d9ad381a"
+            },
+            {
+              "sourceId": "src16",
+              "relativePath": "资料/答案解析/数学二解析2019.pdf",
+              "absolutePath": "D:\\ChatGPT\\数二手册\\数二手册word版\\资料\\答案解析\\数学二解析2019.pdf",
+              "physicalPage": 2,
+              "printedPage": "172",
+              "sha256": "9b4d596acfa9e88c1ed468c0af0fbfa05b18d6053ee83da90e7ee01b2473516c",
+              "historicalSHA256": "9b4d596acfa9e88c1ed468c0af0fbfa05b18d6053ee83da90e7ee01b2473516c",
+              "hashMatchesHistorical": true,
+              "imagePath": "work/agents/2023/fullbook-audit/2019-answer-p2.png",
+              "imageAbsolutePath": "D:\\ChatGPT\\数二手册\\数二手册word版\\work\\agents\\2023\\fullbook-audit\\2019-answer-p2.png",
+              "imageSHA256": "4f8318d36812a26b8fe2c16d78036d7dbbb85c954d5a66e0fd94e70c9f113765",
+              "historicalActuallyViewed": true,
+              "actuallyViewedThisCompilation": false,
+              "viewingEvidenceFile": "work/agents/2023/fullbook-audit/batch21-review.json",
+              "viewingEvidenceFileSHA256": "adeb77c262f10c042b4fb1fd132218dd1bd4db594adb239e4cefe831d9ad381a"
+            }
+          ],
+          "originalParts": []
+        },
+        {
+          "kind": "note",
+          "text": "考点：区域约束、三角不等式与严格积分序。突破：把半径当一个数，先确定它的取值范围。",
+          "styleRole": "旁注"
+        },
+        {
+          "kind": "equation",
+          "latex": "r=\\sqrt{x^2+y^2}\\le |x|+|y|\\le\\frac\\pi2.",
+          "editable": true
+        },
+        {
+          "kind": "paragraph",
+          "text": "当 $0<r<\\pi/2$，先用 $r-\\sin r=\\int_0^r(1-\\cos t)dt>0$ 得 $\\sin r<r$。另一对由半角恒等式："
+        },
+        {
+          "kind": "equation",
+          "latex": "\\sin r-(1-\\cos r)=2\\sin\\frac r2\\left(\\cos\\frac r2-\\sin\\frac r2\\right)>0.",
+          "editable": true
+        },
+        {
+          "kind": "paragraph",
+          "text": "因为 $0<r/2<\\pi/4$，正弦正，且 $\\cos(r/2)>\\sin(r/2)$（二者平方差为 $\\cos r>0$）。原点及边界允许等号，不妨碍非严格点态序。"
+        },
+        {
+          "kind": "paragraph",
+          "text": "区域内可取一个满足 $0<r<\\pi/2$ 的内点及其小圆邻域；两个连续差值都严格正，且该邻域有正面积，因此积分差严格正："
+        },
+        {
+          "kind": "equation",
+          "latex": "\\boxed{I_3<I_2<I_1,\\quad\\text{选A。}}",
+          "editable": true
+        },
+        {
+          "kind": "table",
+          "headers": [
+            "选项",
+            "核对"
+          ],
+          "rows": [
+            [
+              "A",
+              "与三重严格序一致"
+            ],
+            [
+              "B",
+              "把 $I_3$ 放到最大"
+            ],
+            [
+              "C",
+              "把 $I_1$ 放到最小"
+            ],
+            [
+              "D",
+              "把 $I_2$ 与 $I_3$ 颠倒"
+            ]
+          ]
+        },
+        {
+          "kind": "note",
+          "text": "严格积分序不能只凭一个点严格，必须有正面积区域上的严格差。若把区域全当半径固定，回最前一行的半径范围，而不是等式。",
+          "styleRole": "旁注"
+        },
+        {
+          "kind": "note",
+          "text": "考场保留半径取值范围、两条点态大小关系、正面积小域上的严格性与选项；半角恒等式的常规化简可压缩。",
+          "styleRole": "旁注"
+        }
+      ]
+    }
+  ],
+  "authorMetadata": {
+    "stage": "隔离审稿",
+    "sourceSnapshots": {
+      "M2-2017-Q15": {
+        "parentId": "M2-2017-Q15",
+        "fullOriginal": "求 $\\displaystyle\\lim\\limits_{x\\to0^+}\\dfrac{\\int_0^x\\sqrt{x-t}\\,e^t dt}{\\sqrt{x^3}}$。",
+        "options": [],
+        "score": 10,
+        "sources": [
+          {
+            "sourceId": "src14",
+            "kind": "answer",
+            "relativePath": "资料/答案解析/数学二解析2017.pdf",
+            "physicalPage": 3,
+            "printedPage": null,
+            "sha256": "1d3139cd551956372dec524156132f099a54f23eb05812d07feec9679000bb16",
+            "pageVerification": "本轮已实看此物理页对应完整题面/题解段；原历史定位保留为来源身份，不再表示当前未读。"
+          },
+          {
+            "sourceId": "src1",
+            "kind": "paper",
+            "relativePath": "资料/真题原卷/2017年考研数学（二）真题.pdf",
+            "physicalPage": 2,
+            "printedPage": 2,
+            "sha256": "a9628443881a31ebeafa9b2e6599adb1e2cfff72c8fe01adc9547ff53663f839",
+            "pageVerification": "主控原页已核"
+          }
+        ],
+        "authorOnlyReserved": false,
+        "rangeIds": [
+          "M2-2017-Q15-WHOLE"
+        ],
+        "sourceReference": {
+          "path": "work/agents/figures-typeset/fullbook-integrals/U-INT-LOCAL-CLAMP-complete-draft.json",
+          "sha256": "cc37b512a02e8b549b6226f8080d34cadfa5ea20034540ea67ba31daecf8ae7b",
+          "field": "questionRecords/0"
+        }
+      },
+      "M2-2020-Q01": {
+        "parentId": "M2-2020-Q01",
+        "fullOriginal": "当 $x\\to0^+$ 时，下列无穷小量中最高阶的是（ ）。",
+        "options": [
+          {
+            "label": "A",
+            "text": "$\\displaystyle\\int_0^x(e^{t^2}-1)\\,dt$"
+          },
+          {
+            "label": "B",
+            "text": "$\\displaystyle\\int_0^x\\ln(1+\\sqrt{t^3})\\,dt$"
+          },
+          {
+            "label": "C",
+            "text": "$\\displaystyle\\int_0^{\\sin x}\\sin t^2\\,dt$"
+          },
+          {
+            "label": "D",
+            "text": "$\\displaystyle\\int_0^{1-\\cos x}\\sqrt{\\sin^3t}\\,dt$"
+          }
+        ],
+        "score": 4,
+        "sources": [
+          {
+            "sourceId": "src4",
+            "kind": "paper",
+            "relativePath": "资料/真题原卷/2020年考研数学（二）真题.pdf",
+            "physicalPage": 2,
+            "printedPage": 1,
+            "sha256": "16418550646092f294bc9e2987f405f26061270ffda0d731ff992c036ae96a69",
+            "pageVerification": "主控原页已核"
+          },
+          {
+            "kind": "answer",
+            "relativePath": "资料/答案解析/数学二解析2020.pdf",
+            "physicalPage": 1,
+            "sha256": "19bea13de6d530127921a3917f0dabdbd5e6f158d3ae6747426611de5b553f2c",
+            "verification": "本代理在先存独立推导后实看原解析页，答案一致"
+          }
+        ],
+        "authorOnlyReserved": false,
+        "rangeIds": [
+          "M2-2020-Q01-WHOLE"
+        ],
+        "sourceReference": {
+          "path": "work/agents/figures-typeset/fullbook-limits/U-LIM-EQ-complete-draft.json",
+          "sha256": "1e6123474ea6d024bee7a61045116e317d6600047247c0414146d7d4c5b04722",
+          "field": "questionRecords/1"
+        }
+      },
+      "M2-2019-Q05": {
+        "parentId": "M2-2019-Q05",
+        "fullOriginal": "已知平面区域 \\(D=\\{(x,y)\\mid |x|+|y|\\le\\frac\\pi2\\}\\)，\\(I_1=\\iint_D\\sqrt{x^2+y^2}\\,dx\\,dy\\)，\\(I_2=\\iint_D\\sin\\sqrt{x^2+y^2}\\,dx\\,dy\\)，\\(I_3=\\iint_D(1-\\cos\\sqrt{x^2+y^2})\\,dx\\,dy\\)，则（ ）。 \\(I_3<I_2<I_1\\) \\(I_2<I_1<I_3\\) \\(I_1<I_2<I_3\\) \\(I_2<I_3<I_1\\)",
+        "options": [
+          {
+            "label": "A",
+            "text": "I₃<I₂<I₁"
+          },
+          {
+            "label": "B",
+            "text": "I₂<I₁<I₃"
+          },
+          {
+            "label": "C",
+            "text": "I₁<I₂<I₃"
+          },
+          {
+            "label": "D",
+            "text": "I₂<I₃<I₁"
+          }
+        ],
+        "score": 4,
+        "sources": [
+          {
+            "sourceId": "src3",
+            "relativePath": "资料/真题原卷/2019年考研数学（二）真题.pdf",
+            "absolutePath": "D:\\ChatGPT\\数二手册\\数二手册word版\\资料\\真题原卷\\2019年考研数学（二）真题.pdf",
+            "physicalPage": 1,
+            "printedPage": "1",
+            "sha256": "283a55598e5cc520eff263ae30ed5c5eaf3896bb46435ac720a07871a6cd01a9",
+            "historicalSHA256": "283a55598e5cc520eff263ae30ed5c5eaf3896bb46435ac720a07871a6cd01a9",
+            "hashMatchesHistorical": true,
+            "imagePath": "work/agents/2023/fullbook-audit/2019-paper-p1.png",
+            "imageAbsolutePath": "D:\\ChatGPT\\数二手册\\数二手册word版\\work\\agents\\2023\\fullbook-audit\\2019-paper-p1.png",
+            "imageSHA256": "c3ea7ba960380ccb9fb474e277885f6aa2436642f59fae1ba8ba2669847ae4b5",
+            "historicalActuallyViewed": true,
+            "actuallyViewedThisCompilation": false,
+            "viewingEvidenceFile": "work/agents/2023/fullbook-audit/batch21-review.json",
+            "viewingEvidenceFileSHA256": "adeb77c262f10c042b4fb1fd132218dd1bd4db594adb239e4cefe831d9ad381a"
+          },
+          {
+            "sourceId": "src16",
+            "relativePath": "资料/答案解析/数学二解析2019.pdf",
+            "absolutePath": "D:\\ChatGPT\\数二手册\\数二手册word版\\资料\\答案解析\\数学二解析2019.pdf",
+            "physicalPage": 1,
+            "printedPage": "171",
+            "sha256": "9b4d596acfa9e88c1ed468c0af0fbfa05b18d6053ee83da90e7ee01b2473516c",
+            "historicalSHA256": "9b4d596acfa9e88c1ed468c0af0fbfa05b18d6053ee83da90e7ee01b2473516c",
+            "hashMatchesHistorical": true,
+            "imagePath": "work/agents/2023/fullbook-audit/2019-answer-p1.png",
+            "imageAbsolutePath": "D:\\ChatGPT\\数二手册\\数二手册word版\\work\\agents\\2023\\fullbook-audit\\2019-answer-p1.png",
+            "imageSHA256": "d9fea4d89f17ef74ee869c5f3af68347780b5049b9d7826a8b1bae8204f443f2",
+            "historicalActuallyViewed": true,
+            "actuallyViewedThisCompilation": false,
+            "viewingEvidenceFile": "work/agents/2023/fullbook-audit/batch21-review.json",
+            "viewingEvidenceFileSHA256": "adeb77c262f10c042b4fb1fd132218dd1bd4db594adb239e4cefe831d9ad381a"
+          },
+          {
+            "sourceId": "src16",
+            "relativePath": "资料/答案解析/数学二解析2019.pdf",
+            "absolutePath": "D:\\ChatGPT\\数二手册\\数二手册word版\\资料\\答案解析\\数学二解析2019.pdf",
+            "physicalPage": 2,
+            "printedPage": "172",
+            "sha256": "9b4d596acfa9e88c1ed468c0af0fbfa05b18d6053ee83da90e7ee01b2473516c",
+            "historicalSHA256": "9b4d596acfa9e88c1ed468c0af0fbfa05b18d6053ee83da90e7ee01b2473516c",
+            "hashMatchesHistorical": true,
+            "imagePath": "work/agents/2023/fullbook-audit/2019-answer-p2.png",
+            "imageAbsolutePath": "D:\\ChatGPT\\数二手册\\数二手册word版\\work\\agents\\2023\\fullbook-audit\\2019-answer-p2.png",
+            "imageSHA256": "4f8318d36812a26b8fe2c16d78036d7dbbb85c954d5a66e0fd94e70c9f113765",
+            "historicalActuallyViewed": true,
+            "actuallyViewedThisCompilation": false,
+            "viewingEvidenceFile": "work/agents/2023/fullbook-audit/batch21-review.json",
+            "viewingEvidenceFileSHA256": "adeb77c262f10c042b4fb1fd132218dd1bd4db594adb239e4cefe831d9ad381a"
+          }
+        ],
+        "authorOnlyReserved": false,
+        "rangeIds": [
+          "M2-2019-Q05-WHOLE"
+        ]
+      }
+    },
+    "choiceDraft": "data/正文优选工单-积分估计判敛-选法草稿.json",
+    "exportPolicy": "只导出sections",
+    "navigation": "后置"
+  }
+}

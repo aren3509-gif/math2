@@ -1,0 +1,287 @@
+{
+  "schemaVersion": "main-learning-body-v1",
+  "unitId": "U50",
+  "workedParentIds": [
+    "M2-2020-Q14"
+  ],
+  "sections": [
+    {
+      "id": "U50_START",
+      "title": "行列式：先造零，再沿最省的一行展开",
+      "level": 2,
+      "blocks": [
+        {
+          "kind": "paragraph",
+          "text": "本节从二阶算起，学会计算含参四阶行列式。先会有符号四则运算、分配律和按位置抄数；行列式与矩阵不是同一个对象：矩阵是一张数表，行列式是由方阵算出的一个数。"
+        }
+      ]
+    },
+    {
+      "id": "DET_FOUNDATION",
+      "title": "余子式、代数余子式与展开的位置",
+      "level": 2,
+      "blocks": [
+        {
+          "kind": "equation",
+          "latex": "\\begin{vmatrix}p&q\\\\r&s\\end{vmatrix}=ps-qr.",
+          "editable": true
+        },
+        {
+          "kind": "paragraph",
+          "text": "一般n阶行列式的每个乘积项，从每行每列各取一个数，按列次序的排列奇偶带符号后相加。实际计算不必列尽这些项。删去第i行、第j列后剩下的行列式叫余子式 $M_{ij}$；再乘位置符号叫代数余子式 $C_{ij}=(-1)^{i+j}M_{ij}$。它与原元素 $a_{ij}$ 是不同对象。 把所选列号按行顺序记为 $j_1,\\ldots,j_n$；前面的列号比后面的大，叫一个逆序对。逆序对总数为偶数时该项取正号，为奇数时取负号。实际展开计算用位置符号即可，不必逐项数逆序对。"
+        },
+        {
+          "kind": "equation",
+          "latex": "D=\\sum_{j=1}^n a_{ij}C_{ij}\\quad(\\text{固定第}i\\text{行}),\\qquad D=\\sum_{i=1}^n a_{ij}C_{ij}\\quad(\\text{固定第}j\\text{列}).",
+          "editable": true
+        },
+        {
+          "kind": "paragraph",
+          "text": "这叫按一行或一列展开。零元素的乘积项直接消失，所以先找零最多的一行或一列。代数余子式已经带位置符号，不要重复乘负号。"
+        },
+        {
+          "kind": "table",
+          "headers": [
+            "操作",
+            "行列式怎样变"
+          ],
+          "rows": [
+            [
+              "某一行加另一行的k倍",
+              "不变。列倍加也一样。"
+            ],
+            [
+              "交换两行或两列",
+              "变号。"
+            ],
+            [
+              "把一行或一列的公因子k提到外面",
+              "若原某一行等于新行的k倍，则 $D=kD^{\\prime}$。若n行各含一个因子k并全部提出，总因子才是 $k^n$。列同理。"
+            ],
+            [
+              "两行相同或成比例",
+              "为0。"
+            ]
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "text": "下面只用保持值不变的倍加和展开。行用R记，列用C记；每个箭头都说明替换哪一行或列。涉及参数时，优先避免除参数，便不用另补被除零的分支。"
+        }
+      ]
+    },
+    {
+      "id": "DET_FOUR_WORKED",
+      "title": "成对倍加，把四阶缩成二阶",
+      "level": 2,
+      "blocks": [
+        {
+          "kind": "question",
+          "parentId": "M2-2020-Q14",
+          "rangeIds": [
+            "M2-2020-Q14-WHOLE"
+          ],
+          "stem": "行列式 $\\begin{vmatrix}a&0&-1&1\\\\0&a&1&-1\\\\-1&1&a&0\\\\1&-1&0&a\\end{vmatrix}=$ ______。",
+          "options": [],
+          "score": 4,
+          "sources": [
+            {
+              "sourceId": "src17",
+              "kind": "answer",
+              "relativePath": "资料/答案解析/数学二解析2020.pdf",
+              "physicalPage": 4,
+              "printedPage": null,
+              "sha256": "19bea13de6d530127921a3917f0dabdbd5e6f158d3ae6747426611de5b553f2c",
+              "pageVerification": "历史定位，待本轮逐页核对"
+            },
+            {
+              "sourceId": "src4",
+              "kind": "paper",
+              "relativePath": "资料/真题原卷/2020年考研数学（二）真题.pdf",
+              "physicalPage": 3,
+              "printedPage": 2,
+              "sha256": "16418550646092f294bc9e2987f405f26061270ffda0d731ff992c036ae96a69",
+              "pageVerification": "主控原页已核"
+            }
+          ],
+          "originalParts": []
+        },
+        {
+          "kind": "note",
+          "text": "考点：行列倍加、代数余子式展开、全参数有效性。难点：行操作与列操作不可抄混；展开时检查行号加列号的奇偶。",
+          "styleRole": "旁注"
+        },
+        {
+          "kind": "paragraph",
+          "text": "记所求为D。先做 $R_2\\leftarrow R_2+R_1$、$R_4\\leftarrow R_4+R_3$；本步其他行保持："
+        },
+        {
+          "kind": "equation",
+          "latex": "D=\\begin{vmatrix}a&0&-1&1\\\\a&a&0&0\\\\-1&1&a&0\\\\0&0&a&a\\end{vmatrix}.",
+          "editable": true
+        },
+        {
+          "kind": "paragraph",
+          "text": "再做 $C_2\\leftarrow C_2-C_1$、$C_4\\leftarrow C_4-C_3$。列1和列3未改，因此两个列操作使用的基准列明确："
+        },
+        {
+          "kind": "equation",
+          "latex": "D=\\begin{vmatrix}a&-a&-1&2\\\\a&0&0&0\\\\-1&2&a&-a\\\\0&0&a&0\\end{vmatrix}.",
+          "editable": true
+        },
+        {
+          "kind": "paragraph",
+          "text": "第二行只有第一列可能非零，按该行展开，位置符号 $(-1)^{2+1}=-1$。剩下三阶再按第三行第二列展开，符号仍是负的："
+        },
+        {
+          "kind": "equation",
+          "latex": "D=-a\\begin{vmatrix}-a&-1&2\\\\2&a&-a\\\\0&a&0\\end{vmatrix}=(-a)(-a)\\begin{vmatrix}-a&2\\\\2&-a\\end{vmatrix}=\\boxed{a^2(a^2-4)}.",
+          "editable": true
+        },
+        {
+          "kind": "paragraph",
+          "text": "这条等式没有除a，也不要求唯一非零位置的数真的非零；a=0时展开系数为0，展开公式仍成立。因此结果对全部实参数有效。"
+        },
+        {
+          "kind": "note",
+          "text": "回查：a=0时原前两行相反，值为0。a=2时向第一行依次加第二行的负数、第三行、第四行的负数，第一行变为全0；a=−2时向第一行依次加第二行的负数、第三行的负数、第四行，也得到零行。零行行列式为0，与结果一致。这些特例只作检查，不能替代全参数推导。若差一个负号，返回两个展开位置；若漏a=0，返回未除参数的倍加路线。考场保留两个变换后的行列式和展开系数，常规二阶计算可合并。",
+          "styleRole": "旁注"
+        }
+      ]
+    }
+  ],
+  "authorMetadata": {
+    "sourceSnapshots": {
+      "M2-2020-Q14": {
+        "id": "M2-2020-Q14",
+        "legacyKey": "2020:14",
+        "year": 2020,
+        "exam": "全国硕士研究生招生考试",
+        "subject": "数学（二）",
+        "paperIdentity": "用户提供本地题卷，不冒称官方全文逐字认证",
+        "questionNumber": 14,
+        "kind": "fill",
+        "score": 4,
+        "scoreEvidence": {
+          "kind": "pdf-section-heading",
+          "sourceId": "src4",
+          "page": 3,
+          "range": [
+            9,
+            14
+          ],
+          "each": 4,
+          "sectionScore": 24,
+          "exactText": "填空题，9—14题，每题4分，共24分"
+        },
+        "fullStem": "题干原文 行列式 $\\begin{vmatrix}a&0&-1&1\\\\0&a&1&-1\\\\-1&1&a&0\\\\1&-1&0&a\\end{vmatrix}=$ ______。",
+        "fullStemStatus": "原转录逐字保留；待本轮完整原页核验后形成核准题面",
+        "originalTranscriptions": [
+          {
+            "id": "new-t20-14",
+            "stem": "题干原文 行列式 $\\begin{vmatrix}a&0&-1&1\\\\0&a&1&-1\\\\-1&1&a&0\\\\1&-1&0&a\\end{vmatrix}=$ ______。",
+            "knowledge": "6 · 考查知识点 行列式列交换；加倍数行；按列展开；提取公因子；二阶行列式计算。",
+            "sourceLinks": [
+              {
+                "id": "src4",
+                "page": 3
+              },
+              {
+                "id": "src17",
+                "page": 4
+              }
+            ]
+          }
+        ],
+        "sourceRecordAliases": [
+          "new-t20-14"
+        ],
+        "sources": [
+          {
+            "sourceId": "src17",
+            "kind": "answer",
+            "relativePath": "资料/答案解析/数学二解析2020.pdf",
+            "physicalPage": 4,
+            "printedPage": null,
+            "sha256": "19bea13de6d530127921a3917f0dabdbd5e6f158d3ae6747426611de5b553f2c",
+            "pageVerification": "历史定位，待本轮逐页核对"
+          },
+          {
+            "sourceId": "src4",
+            "kind": "paper",
+            "relativePath": "资料/真题原卷/2020年考研数学（二）真题.pdf",
+            "physicalPage": 3,
+            "printedPage": 2,
+            "sha256": "16418550646092f294bc9e2987f405f26061270ffda0d731ff992c036ae96a69",
+            "pageVerification": "主控原页已核"
+          }
+        ],
+        "ranges": [
+          "M2-2020-Q14-WHOLE"
+        ],
+        "graphics": {
+          "status": "主控已核无独立原题图",
+          "items": []
+        },
+        "historicalAnalysis": {
+          "key": "2020:14",
+          "completeTarget": "计算题给含参四阶行列式，给出关于a的表达式。",
+          "syllabusDomains": [
+            "L1"
+          ],
+          "requiredAbilities": [
+            "利用行列式性质或展开计算含参行列式"
+          ],
+          "dependencyChain": [],
+          "conditionTraps": [
+            "阶数为4",
+            "a出现在全部对角元",
+            "非对角元的正负号按题给排列"
+          ],
+          "reviewNotes": "",
+          "stemReadInFull": true,
+          "originalPdfReopened": false,
+          "agentDomainProposal": [
+            "L1"
+          ],
+          "rootFullTranscriptionRead": true,
+          "rootTaskAndScopeReviewed": true,
+          "analysisStatus": "完整原题任务分析；非教学或原题全解验收"
+        },
+        "materialDifferences": [],
+        "wholeClassification": {
+          "decision": null,
+          "singleMethodAlternative": "待固定粒度并独立求解后审查"
+        },
+        "reviewStatus": {
+          "source": "主控原卷核读完成；材料差异仍按范围保留",
+          "mathematics": "待完整重算",
+          "classification": "候选待裁定",
+          "teaching": "待审",
+          "release": "未发布"
+        },
+        "verifiedStem": "行列式 $\\begin{vmatrix}a&0&-1&1\\\\0&a&1&-1\\\\-1&1&a&0\\\\1&-1&0&a\\end{vmatrix}=$ ______。",
+        "verifiedStemStatus": "主控已实看原卷全部题面核对；历史转录完整保留，作者旁注已与原题分开",
+        "paperReview": {
+          "actor": "/root",
+          "date": "2026-11-01",
+          "physicalPages": [
+            3
+          ],
+          "printedPages": [
+            2
+          ],
+          "images": [
+            "work/agents/2019/source-audit-2020-2021/paper-2020-3.png"
+          ],
+          "sourceHash": "16418550646092f294bc9e2987f405f26061270ffda0d731ff992c036ae96a69",
+          "scope": "完整原题、选项、原问和图示；非数学分类教学验收",
+          "notes": []
+        }
+      }
+    },
+    "exportPolicy": "只导出sections",
+    "stage": "隔离待审",
+    "navigation": "后置"
+  }
+}

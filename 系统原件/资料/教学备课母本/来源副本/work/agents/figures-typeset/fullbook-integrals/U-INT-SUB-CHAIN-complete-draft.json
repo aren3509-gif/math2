@@ -1,0 +1,305 @@
+{
+  "unitId": "U-INT-SUB-CHAIN-draft",
+  "title": "把复合表达式整体作新变量：微分系数和上下限一起换",
+  "dependsOn": [
+    "链式求导",
+    "普通定积分基本定理",
+    "反常积分有限截断定义"
+  ],
+  "shortPrerequisites": [
+    {
+      "anchor": "ISUB-B01",
+      "title": "换元是链式法则反着用",
+      "blocks": [
+        {
+          "text": "若 $u=\\phi(x)$，则 $du=\\phi^\\prime(x)dx$。必须把被积函数和微分一起换成同一个新变量，再把原边界逐个代入求新边界。换元不是只改函数里一个字母。",
+          "latex": "\\int_a^bH(\\phi(x))\\phi^\\prime(x)dx=\\int_{\\phi(a)}^{\\phi(b)}H(u)du"
+        },
+        {
+          "text": "如果换元导数在原端点无界，先取不含该端点的有限闭区间换元，再按反常定义取极限。"
+        }
+      ]
+    },
+    {
+      "anchor": "ISUB-B02",
+      "title": "反正弦的范围与复合导数",
+      "blocks": [
+        {
+          "text": "$\\arcsin z$ 表示取值在 $[-\\pi/2,\\pi/2]$ 的反函数。对 $0<x<1$ 先令 $z=\\sqrt x$，逐层求导：",
+          "latex": "\\frac{d}{dx}\\arcsin\\sqrt x=\\frac1{\\sqrt{1-x}}\\cdot\\frac1{2\\sqrt x}=\\frac1{2\\sqrt{x(1-x)}}"
+        }
+      ]
+    }
+  ],
+  "methodDefinition": {
+    "id": "M-ISUB",
+    "firstWrittenLine": "找复合层及其导数，写新变量和完整du，再做边界表。",
+    "steps": [
+      "核定义域及端点",
+      "写新变量",
+      "链式求du并补系数",
+      "列新上下限",
+      "只用新变量积分",
+      "回查常数因子与方向"
+    ],
+    "failureBoundary": "若剩余仍混着x和u，换元尚未完成。"
+  },
+  "guidedExample": {
+    "parentId": "M2-2020-Q03",
+    "goal": "求完整定积分并核四选项。",
+    "conditions": [
+      {
+        "given": "根式x(1−x)",
+        "use": "内部0<x<1且端点要按极限处理"
+      },
+      {
+        "given": "分子arcsin√x",
+        "use": "其导数与分母正好差常数2"
+      }
+    ],
+    "selectionReason": "直接把分子整体设为u，分母与微分同时消去，得到一次幂积分。",
+    "firstWrittenLine": "u=\\arcsin\\sqrt x,\\qquad du=\\frac{dx}{2\\sqrt{x(1-x)}}.",
+    "blocks": [
+      {
+        "text": "① 对 $0<\\varepsilon<b<1$ 先做普通积分。边界必须由所设变量计算，不沿用 $0,1$。",
+        "latex": "x=\\varepsilon\\Rightarrow u=\\arcsin\\sqrt\\varepsilon,\\quad x=b\\Rightarrow u=\\arcsin\\sqrt b"
+      },
+      {
+        "text": "② 由 $dx/\\sqrt{x(1-x)}=2du$，整个有限积分成为：",
+        "latex": "I_{\\varepsilon,b}=2\\int_{\\arcsin\\sqrt\\varepsilon}^{\\arcsin\\sqrt b}u\\,du=[u^2]_{\\arcsin\\sqrt\\varepsilon}^{\\arcsin\\sqrt b}"
+      },
+      {
+        "text": "③ 两端分别取极限。新变量趋 $0,\\pi/2$，两个极限都有限，所以原反常积分收敛。",
+        "latex": "I=\\left(\\frac\\pi2\\right)^2-0=\\frac{\\pi^2}{4}"
+      },
+      {
+        "text": "④ 四选项中A等于结果；B少一倍，C/D没有平方，均不符。"
+      }
+    ],
+    "knowledge": [
+      "复合换元",
+      "链式微分",
+      "新边界",
+      "反常端点合法性"
+    ],
+    "difficulty": "漏掉du中的1/2，会使答案少一倍。",
+    "breakthrough": "先把微分关系解成原分母微分那一整块，再代入。",
+    "check": "在内部求导核 $u^2=(\\arcsin\\sqrt x)^2$ 的导数，确为原被积函数；终值非负。"
+  },
+  "genericRemediation": [
+    {
+      "symptom": "系数2丢失",
+      "returnAnchor": "ISUB-B02",
+      "action": "逐层写链式导数，再把du解回原微分块。"
+    },
+    {
+      "symptom": "上下限没换",
+      "returnAnchor": "ISUB-B01",
+      "action": "逐端列x→u边界表。"
+    }
+  ],
+  "studentFirstRelease": {
+    "include": [
+      "shortPrerequisites",
+      "methodDefinition",
+      "guidedExample",
+      "genericRemediation"
+    ],
+    "independentQuestionIds": [],
+    "note": "只有完整示范候选，不声称已有独立练习闭环。"
+  },
+  "schemaVersion": "fullbook-unit-draft-v1",
+  "actualModel": "gpt-6.1-sol",
+  "reasoningEffort": "high (inherited dispatch)",
+  "status": "完整作者教学候选，待主控审数学/用途/方法及合册；不授全域通过",
+  "questionRecords": [
+    {
+      "parentId": "M2-2020-Q03",
+      "rangeIds": [
+        "M2-2020-Q03-WHOLE"
+      ],
+      "kind": "choice",
+      "score": 4,
+      "fullStem": "\\(\\displaystyle\\int_0^1\\frac{\\arcsin\\sqrt{x}}{\\sqrt{x(1-x)}}\\,dx=\\)（ ）。 \\(\\frac{\\pi^2}{4}\\) \\(\\frac{\\pi^2}{8}\\) \\(\\frac{\\pi}{4}\\) \\(\\frac{\\pi}{8}\\)",
+      "options": [
+        {
+          "label": "A",
+          "latex": "\\pi^2/4"
+        },
+        {
+          "label": "B",
+          "latex": "\\pi^2/8"
+        },
+        {
+          "label": "C",
+          "latex": "\\pi/4"
+        },
+        {
+          "label": "D",
+          "latex": "\\pi/8"
+        }
+      ],
+      "sources": [
+        {
+          "sourceId": "src17",
+          "kind": "answer",
+          "relativePath": "资料/答案解析/数学二解析2020.pdf",
+          "physicalPage": 2,
+          "printedPage": null,
+          "sha256": "19bea13de6d530127921a3917f0dabdbd5e6f158d3ae6747426611de5b553f2c",
+          "pageVerification": "本轮已实看此物理页对应完整题面/题解段；原历史定位保留为来源身份，不再表示当前未读。"
+        },
+        {
+          "sourceId": "src4",
+          "kind": "paper",
+          "relativePath": "资料/真题原卷/2020年考研数学（二）真题.pdf",
+          "physicalPage": 2,
+          "printedPage": 1,
+          "sha256": "16418550646092f294bc9e2987f405f26061270ffda0d731ff992c036ae96a69",
+          "pageVerification": "主控原页已核"
+        }
+      ],
+      "authorOnlyReserved": false,
+      "independentStatus": "此前实看2020解析第2页，非盲审；重算换元并检查端点",
+      "answer": "A，π²/4",
+      "independentFile": "substitution-properties-independent-before-comparison.json",
+      "sourceComparison": "完整原卷及对应参考段实看；答案结果一致，题面用原卷，不按解析增添条件。",
+      "completeParentTeaching": [
+        {
+          "parentId": "M2-2020-Q03",
+          "goal": "求完整定积分并核四选项。",
+          "conditions": [
+            {
+              "given": "根式x(1−x)",
+              "use": "内部0<x<1且端点要按极限处理"
+            },
+            {
+              "given": "分子arcsin√x",
+              "use": "其导数与分母正好差常数2"
+            }
+          ],
+          "selectionReason": "直接把分子整体设为u，分母与微分同时消去，得到一次幂积分。",
+          "firstWrittenLine": "u=\\arcsin\\sqrt x,\\qquad du=\\frac{dx}{2\\sqrt{x(1-x)}}.",
+          "blocks": [
+            {
+              "text": "① 对 $0<\\varepsilon<b<1$ 先做普通积分。边界必须由所设变量计算，不沿用 $0,1$。",
+              "latex": "x=\\varepsilon\\Rightarrow u=\\arcsin\\sqrt\\varepsilon,\\quad x=b\\Rightarrow u=\\arcsin\\sqrt b"
+            },
+            {
+              "text": "② 由 $dx/\\sqrt{x(1-x)}=2du$，整个有限积分成为：",
+              "latex": "I_{\\varepsilon,b}=2\\int_{\\arcsin\\sqrt\\varepsilon}^{\\arcsin\\sqrt b}u\\,du=[u^2]_{\\arcsin\\sqrt\\varepsilon}^{\\arcsin\\sqrt b}"
+            },
+            {
+              "text": "③ 两端分别取极限。新变量趋 $0,\\pi/2$，两个极限都有限，所以原反常积分收敛。",
+              "latex": "I=\\left(\\frac\\pi2\\right)^2-0=\\frac{\\pi^2}{4}"
+            },
+            {
+              "text": "④ 四选项中A等于结果；B少一倍，C/D没有平方，均不符。"
+            }
+          ],
+          "knowledge": [
+            "复合换元",
+            "链式微分",
+            "新边界",
+            "反常端点合法性"
+          ],
+          "difficulty": "漏掉du中的1/2，会使答案少一倍。",
+          "breakthrough": "先把微分关系解成原分母微分那一整块，再代入。",
+          "check": "在内部求导核 $u^2=(\\arcsin\\sqrt x)^2$ 的导数，确为原被积函数；终值非负。",
+          "errorsAndRemediation": [
+            {
+              "wrong": "漏du的一半",
+              "returnAnchor": "ISUB-B01",
+              "action": "先解原dx/根式=2du"
+            },
+            {
+              "wrong": "新变量仍用0与1",
+              "returnAnchor": "ISUB-B02",
+              "action": "计算新端点0与π/2"
+            }
+          ]
+        }
+      ],
+      "actualOriginalQuestions": [
+        {
+          "id": "M2-2020-Q03-WHOLE",
+          "originalMarker": null,
+          "rangeKind": "unnumbered-whole",
+          "text": "\\(\\displaystyle\\int_0^1\\frac{\\arcsin\\sqrt{x}}{\\sqrt{x(1-x)}}\\,dx=\\)（ ）。 \\(\\frac{\\pi^2}{4}\\) \\(\\frac{\\pi^2}{8}\\) \\(\\frac{\\pi}{4}\\) \\(\\frac{\\pi}{8}\\)",
+          "sharedConditions": "\\(\\displaystyle\\int_0^1\\frac{\\arcsin\\sqrt{x}}{\\sqrt{x(1-x)}}\\,dx=\\)（ ）。 \\(\\frac{\\pi^2}{4}\\) \\(\\frac{\\pi^2}{8}\\) \\(\\frac{\\pi}{4}\\) \\(\\frac{\\pi}{8}\\)",
+          "mathematics": {
+            "result": "A，π²/4",
+            "connectedFullParentDerivationRef": "#/questionRecords/0/completeParentTeaching"
+          },
+          "teaching": {
+            "connectedFullParentLessonRef": "#/questionRecords/0/completeParentTeaching",
+            "retainAllOriginalPartsInOrder": true,
+            "notIndependentProblemCount": "原问不另计新父题，未编号多目标保持WHOLE。"
+          }
+        }
+      ],
+      "teaching": {
+        "parentId": "M2-2020-Q03",
+        "goal": "求完整定积分并核四选项。",
+        "conditions": [
+          {
+            "given": "根式x(1−x)",
+            "use": "内部0<x<1且端点要按极限处理"
+          },
+          {
+            "given": "分子arcsin√x",
+            "use": "其导数与分母正好差常数2"
+          }
+        ],
+        "selectionReason": "直接把分子整体设为u，分母与微分同时消去，得到一次幂积分。",
+        "firstWrittenLine": "u=\\arcsin\\sqrt x,\\qquad du=\\frac{dx}{2\\sqrt{x(1-x)}}.",
+        "blocks": [
+          {
+            "text": "① 对 $0<\\varepsilon<b<1$ 先做普通积分。边界必须由所设变量计算，不沿用 $0,1$。",
+            "latex": "x=\\varepsilon\\Rightarrow u=\\arcsin\\sqrt\\varepsilon,\\quad x=b\\Rightarrow u=\\arcsin\\sqrt b"
+          },
+          {
+            "text": "② 由 $dx/\\sqrt{x(1-x)}=2du$，整个有限积分成为：",
+            "latex": "I_{\\varepsilon,b}=2\\int_{\\arcsin\\sqrt\\varepsilon}^{\\arcsin\\sqrt b}u\\,du=[u^2]_{\\arcsin\\sqrt\\varepsilon}^{\\arcsin\\sqrt b}"
+          },
+          {
+            "text": "③ 两端分别取极限。新变量趋 $0,\\pi/2$，两个极限都有限，所以原反常积分收敛。",
+            "latex": "I=\\left(\\frac\\pi2\\right)^2-0=\\frac{\\pi^2}{4}"
+          },
+          {
+            "text": "④ 四选项中A等于结果；B少一倍，C/D没有平方，均不符。"
+          }
+        ],
+        "knowledge": [
+          "复合换元",
+          "链式微分",
+          "新边界",
+          "反常端点合法性"
+        ],
+        "difficulty": "漏掉du中的1/2，会使答案少一倍。",
+        "breakthrough": "先把微分关系解成原分母微分那一整块，再代入。",
+        "check": "在内部求导核 $u^2=(\\arcsin\\sqrt x)^2$ 的导数，确为原被积函数；终值非负。",
+        "errorsAndRemediation": [
+          {
+            "wrong": "漏du的一半",
+            "returnAnchor": "ISUB-B01",
+            "action": "先解原dx/根式=2du"
+          },
+          {
+            "wrong": "新变量仍用0与1",
+            "returnAnchor": "ISUB-B02",
+            "action": "计算新端点0与π/2"
+          }
+        ]
+      }
+    }
+  ],
+  "visualDecision": "理解关键由对齐边界与公式体现，本批不强配图。",
+  "independentEvidence": "本单元若未配另一道已核同任务独立真题，不把同题重做、预留题或另一任务题计作首次独立达标。",
+  "reviewLimits": [
+    "非学生效果记录",
+    "来源与答案接触历史逐题明示",
+    "预留年全部仅作者",
+    "未修改正式源、总账或桌面"
+  ]
+}

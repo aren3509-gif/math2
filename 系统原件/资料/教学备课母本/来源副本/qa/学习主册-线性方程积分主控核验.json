@@ -1,0 +1,51 @@
+{
+  "date": "2026-11-02",
+  "actor": "/root",
+  "actualModel": "gpt-6.1-sol",
+  "inputSHA256": {
+    "work/linear-ode-main/U38.json": "329a2366d6265d800c7708a03db82eb3717f4794e2323bf3a70f4278973fcb4e",
+    "work/linear-ode-main/U39.json": "5c5856051ec34138ce5be6d77b06ad0503489b7c74ecacc161bf19ac36990869",
+    "work/linear-ode-main/U40.json": "8026852fc7b438007669a4060089eef005332f41d0fb01f0fd1fe93640ba2dcc"
+  },
+  "fullSourceSHA256": {
+    "资料/真题原卷/2016年考研数学（二）真题.pdf": "37c1683df5f7df67fa4396468a363dbb79cd1a1bd6c400b3c676acb3685b522c",
+    "work/agents/2023/fullbook-audit/2016-paper-p2.png": "c32f87c0b6e80c00c5b77af93ac0d5e4d776de91b08e936019436462b2667aaa",
+    "work/agents/2023/fullbook-audit/batch13-review.json": "e9b28997ffc0875b4e1459584855d8a9d1ae41882b60edf565e52f2652c22644",
+    "资料/答案解析/数学二解析2016.pdf": "8b3ef1bb98131eae2841b6aebb7282a069a8f8113deb954f9eb2f1d39ee7b98e",
+    "work/agents/2023/fullbook-audit/2016-answer-p3.png": "cdaf8b417cfce0f476e17a968b38b14187b848904f8b95e96318296eb45c2191",
+    "work/agents/2023/fullbook-audit/batch13-teaching.json": "8890a411ab2090cb65f8be52ff6f039c250995fac086b1c01d216880607ecef4",
+    "资料/真题原卷/2019年考研数学（二）真题.pdf": "283a55598e5cc520eff263ae30ed5c5eaf3896bb46435ac720a07871a6cd01a9",
+    "work/agents/2023/fullbook-audit/2019-paper-p1.png": "c3ea7ba960380ccb9fb474e277885f6aa2436642f59fae1ba8ba2669847ae4b5",
+    "work/agents/2023/fullbook-audit/batch12-review.json": "44a5179c380ce216884628785523862ca265691b230abeb460801e311f236035",
+    "资料/答案解析/数学二解析2019.pdf": "9b4d596acfa9e88c1ed468c0af0fbfa05b18d6053ee83da90e7ee01b2473516c",
+    "work/agents/2023/fullbook-audit/2019-answer-p1.png": "d9fea4d89f17ef74ee869c5f3af68347780b5049b9d7826a8b1bae8204f443f2",
+    "work/agents/2023/fullbook-audit/batch12-teaching.json": "bc75d53032233974d2acaa16ed90b95b1fa15e8efadbda8e6b471dea414bb2a7",
+    "资料/真题原卷/2017年考研数学（二）真题.pdf": "a9628443881a31ebeafa9b2e6599adb1e2cfff72c8fe01adc9547ff53663f839",
+    "work/agents/2023/fullbook-audit/2017-paper-p1.png": "ea437ed4402c75b33b6c4910f244b50e21870ce2f3c0289d32b4a24b8c65702a",
+    "资料/答案解析/数学二解析2017.pdf": "1d3139cd551956372dec524156132f099a54f23eb05812d07feec9679000bb16",
+    "work/agents/2023/fullbook-audit/2017-answer-p1.png": "747edfad6dea4fff788bfe3a28412af59419cdc343de2caf984aed963275bc92",
+    "资料/真题原卷/2020年考研数学（二）真题.pdf": "16418550646092f294bc9e2987f405f26061270ffda0d731ff992c036ae96a69",
+    "work/agents/2023/fullbook-audit/2020-paper-p3.png": "7a30a00f780d0320eff509f357888a0f790507dbf04d4f2b70fe87265b3cee0a",
+    "资料/答案解析/数学二解析2020.pdf": "19bea13de6d530127921a3917f0dabdbd5e6f158d3ae6747426611de5b553f2c",
+    "work/agents/2023/fullbook-audit/2020-answer-p4.png": "97e8a15b5c0ae8fd2a3ec8d0e7eed857e2b119d0d263d02241fa9dadc868000c",
+    "资料/真题原卷/2025年考研数学（二）真题.pdf": "1830ccc34bd127f76b526222d501f11b63bee69a783a4c5984fd83e0f260fd51",
+    "work/agents/2023/fullbook-audit/2025-paper-p2.png": "87879cbc33c749d14d6747f6892f79ef0c7f9b095c2a36266118f46b6e706f08",
+    "资料/答案解析/数学二解析2025.pdf": "0146c0edf822c6c9d857eb29a81b260f35a6c382340402b71610e893ceef1141",
+    "work/agents/2023/fullbook-audit/2025-answer-p2.png": "27dad3c240cd642e0fe811de58a331de6978203987016b102c8b18aa65d26aaa",
+    "content/U11/学习正文.json": "06c6fa7c02a07493bcd3da140cedc9d30c89a3d3df30fac2283fbafd95877291"
+  },
+  "completeDerivations": {
+    "M2-2016-Q11": "y′+p y=q，代两特解相减−e^x(1+p)=0，指数处处非零，p−1；回x²解q=2x−x²，双代回验证。无需先求通解或除有零点的x²。",
+    "M2-2019-Q04": "任意C取值两非齐次解作差提供e^-x、xe^-x齐次解；代前者1−a+b0，代后者[x(1−a+b)+a−2]e^-x0，故a2b1。特解e^x给c=1+a+b4，D；不是第三个齐次根。",
+    "M2-2017-Q04": "y=e2xv化v″+4v=1+cos2x，常量v1=1/4，三角w=Bcos2x+Csin2x被v″+4v消掉；试xw得到2w′=−4Bsin+4Ccos，B0C1/4，C。A/B缺余弦；D常量误乘x给4Ax，不能生恒定1；两分量分别共振，不盲乘。",
+    "M2-2020-Q13": "P(r)=(r+1)²，齐次通解(C1+C2x)e^-x。两初值给C1=0C2=1。设H=(Ax+B)e^-x并求导匹配x项，−A=1且A−B=0，所以A=B=−1，H=−(x+1)e^-x。有限积分1−(R+1)e^-R，尾项用已教lnz/z→0：ln(R+1)/R→0，ln尾项=R[o(1)−1]→−∞，尾项0，积分1。原ODE及两初值反代。",
+    "M2-2025-Q03": "任一解等价各基本解分别可积（特选常数必要、有限线性组合充分）。P(r)=r²−2ar+a+2，Δ4(a−2)(a+1)。实异根支a<−1或a>2，每个指数积分有限恰r<0，和2a负且积a+2正，交支得(−2,−1)。重根a−1时e^-x、xe^-x均已证积1；a2时e2x发散。复根−1<a<2，β²=(2−a)(a+1)>0，Fc=e^ax(acosβx+βsinβx)/(a²+β²)，Fs=e^ax(asinβx−βcosβx)/(a²+β²)逐导为两基，a<0两端0故可积；a0余弦截断有0及1/β两子列；a>0沿2nπ/β截断趋∞。合(−2,0)C；a−2有常数模态，a0未衰减振荡均排，a−1包含，a2排。"
+  },
+  "parentCount": 5,
+  "originalRangeCount": 5,
+  "sourceReuseLimit": "完整原题、各选项和完整旧对应解析已亲读，原PDF/页图/历史实看报告同字节核验；不冒称新全页渲染。",
+  "notationNormalization": "2017Q4四个指数三角选项恢复正规数学源，2025Q3无穷区间恢复latex；完整顺序逐项核原fullOriginal，不改参数或条件。",
+  "excluded": "2023Q4仅写“的解”而缺量词，来源歧义保留，不纳本批完整通过，也不从选项C反造任一解。",
+  "figureDecision": "根型与分支、候选表直接说明本批关键困难，不增加装饰图。",
+  "limit": "仅本批数学与正文审查；未授DOCX/学生通过"
+}

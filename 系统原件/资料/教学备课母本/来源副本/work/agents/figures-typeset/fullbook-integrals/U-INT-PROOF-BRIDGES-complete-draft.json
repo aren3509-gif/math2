@@ -1,0 +1,1017 @@
+{
+  "unitId": "U-INT-PROOF-BRIDGES-draft",
+  "title": "积分证明的桥：积分值变点值，端点等值变导数，曲率界变误差界",
+  "dependsOn": [
+    "闭区间连续极值定理",
+    "Fermat极值必要条件",
+    "Rolle与Cauchy中值定理（本节短补）",
+    "ICMP-CHORD及ICMP-TANGENT完整证明",
+    "定积分保序与绝对值界"
+  ],
+  "shortPrerequisites": [
+    {
+      "anchor": "IPROOF-B01",
+      "title": "先把“存在导数点”翻译成可用条件",
+      "blocks": [
+        {
+          "text": "Rolle需要闭区间连续、内部可导、两端相等；结论为内部某点导数0。先构造两端等值的辅助函数，再逐项核条件。",
+          "latex": "H(a)=H(b)\\Longrightarrow\\exists c\\in(a,b):H^\\prime(c)=0"
+        }
+      ]
+    },
+    {
+      "anchor": "IPROOF-B02",
+      "title": "出现两个端点增量的比值 用Cauchy中值定理",
+      "blocks": [
+        {
+          "text": "F/G均闭区间连续、内部可导且G′不为零时，两端增量比等于同一内部点的导数比。该条件还保证分母端点增量非零。",
+          "latex": "\\frac{F(b)-F(a)}{G(b)-G(a)}=\\frac{F^\\prime(c)}{G^\\prime(c)}\\quad(c\\in(a,b))"
+        }
+      ]
+    },
+    {
+      "anchor": "IPROOF-B03",
+      "title": "不存在某严格小值 要正确否定",
+      "blocks": [
+        {
+          "text": "否定“存在η使f″(η)<−2”得到“每个内部点都有f″≥−2”，不是得到严格大于。给f加x²会把这个下界变成非负二阶导，从而接回已证明的弦线性质。"
+        }
+      ]
+    },
+    {
+      "anchor": "IPROOF-B04",
+      "title": "先把端点直线减掉 再看误差函数",
+      "blocks": [
+        {
+          "text": "连接端点的线性函数在a到b间只有一次项，二阶导为0。把它从f中减去，误差函数的两端变成0而二阶导不变。这样可用弦线界0控制误差。"
+        },
+        {
+          "text": "从逐点绝对值界到积分绝对值界：先用负|q|≤q≤|q|积分，得到|∫q|≤∫|q|。不能把它写成普遍等号。"
+        }
+      ]
+    }
+  ],
+  "methodDefinition": {
+    "candidateIds": [
+      "M-ZERO",
+      "M-MVT",
+      "M-ICOMP",
+      "M-SHAPE"
+    ],
+    "classification": "下列完整证明任务分别有各自路线；辅助函数、定理条件和子目标连接逐题说明，不按证明分几步机械判组合，终裁由主控。",
+    "firstWrittenLine": "明确所求的点/不等式，把题给积分或端点条件写成某个定理可以接收的对象，再列合法性。"
+  },
+  "guidedExample": {
+    "parentId": "M2-2019-Q21",
+    "goal": "保持完整两问：先证明内部导数零点，再证明二阶导小于−2的点。",
+    "firstWrittenLine": "\\int_0^1f(x)dx=1,\\quad f(0)=0,\\ f(1)=1.\\quad\\text{先检查是否可能全程 }f\\le1.",
+    "blocks": [
+      {
+        "text": "（Ⅰ）若整个区间f≤1，因f(0)=0与连续性，零点附近一小段严格低于1且有固定正差，所以总积分严格小于区间长1，矛盾。因此存在点f>1。"
+      },
+      {
+        "text": "连续函数在闭区间取最大值；最大值>1，而两端只有0与1，所以最大点ξ在内部。由可导函数内部极大点的必要条件，f′(ξ)=0。不是仅由平均值直接断言导数0。"
+      },
+      {
+        "text": "（Ⅱ）反设没有f″<−2点，于是所有内部点f″≥−2。令h=f+x²，正好消去二阶导下界。",
+        "latex": "h^{\\prime\\prime}=f^{\\prime\\prime}+2\\ge0,\\quad h(0)=0,\\quad h(1)=2"
+      },
+      {
+        "text": "ICMP-CHORD给h在连接(0,0)、(1,2)的弦线下方。",
+        "latex": "h(x)\\le2x\\Longrightarrow f(x)\\le2x-x^2"
+      },
+      {
+        "text": "对0到1积分得到与原积分值矛盾的上界。",
+        "latex": "1=\\int_0^1f(x)dx\\le\\int_0^1(2x-x^2)dx=\\frac23"
+      },
+      {
+        "text": "所以反设不成立，存在η∈(0,1)使f″(η)<−2。两个点均在原要求的开区间，不额外假设f″连续。"
+      }
+    ],
+    "knowledge": [
+      "连续极值",
+      "Fermat必要条件",
+      "量词否定",
+      "加二次函数",
+      "弦线积分界"
+    ],
+    "difficulty": "第一问需要把积分大小转成内部高点，第二问则把否定的曲率界转成与积分矛盾。",
+    "breakthrough": "辅助函数只加能抵消−2的x²，先核两端再用弦线。",
+    "check": "每个所用条件都来自原题；只要求二阶导存在，MVT弦线论证足够。",
+    "result": "两问都成立"
+  },
+  "secondTaskTeaching": {
+    "parentId": "M2-2020-Q20",
+    "goal": "完整证明两个存在性式子。",
+    "firstWrittenLine": "H(x)=(2-x)f(x),\\qquad f^\\prime(x)=e^{x^2}.",
+    "blocks": [
+      {
+        "text": "（Ⅰ）被积函数连续，所以f连续可导，H也满足闭区间连续、内部可导。f(1)=0，乘子在2为0，故H两端都0。",
+        "latex": "H(1)=H(2)=0"
+      },
+      {
+        "text": "Rolle给内部ξ使H′ξ=0。用乘积求导后移项，恰为第一问。",
+        "latex": "H^\\prime(x)=-f(x)+(2-x)e^{x^2},\\quad f(\\xi)=(2-\\xi)e^{\\xi^2}"
+      },
+      {
+        "text": "（Ⅱ）目标含ln2，想到G(x)=lnx的端点增量。F=f、G=lnx都闭区间连续/内部可导，G′=1/x在[1,2]内不为0。"
+      },
+      {
+        "text": "Cauchy定理给同一个内部点η的导数比，不能分别使用两个不同中值点。",
+        "latex": "\\frac{f(2)-f(1)}{\\ln2-\\ln1}=\\frac{e^{\\eta^2}}{1/\\eta}=\\eta e^{\\eta^2}"
+      },
+      {
+        "text": "代f(1)=0、ln1=0，乘回正数ln2。",
+        "latex": "f(2)=\\ln2\\cdot\\eta e^{\\eta^2}"
+      }
+    ],
+    "knowledge": [
+      "变限积分导数",
+      "乘积辅助函数",
+      "Rolle",
+      "Cauchy中值"
+    ],
+    "difficulty": "第二问的同一点η不能由两个各自中值定理硬拼。",
+    "breakthrough": "先从目标辨认端点差ln2，再选定配对函数。",
+    "check": "两次定理的区间条件均完整，η/ξ都在(1,2)。",
+    "result": "两问都成立"
+  },
+  "thirdTaskTeaching": {
+    "parentId": "M2-2024-Q21",
+    "goal": "由二阶导绝对值界证明逐点插值误差界，再证明完整积分误差界。",
+    "firstWrittenLine": "q(x)=f(x)-f(0)(1-x)-f(1)x,\\qquad w(x)=\\frac{x(1-x)}2.",
+    "blocks": [
+      {
+        "text": "（1）端点插值直线减掉后q两端0，q″=f″；比较函数w两端也0且w″=−1。先分别控制q的上下界，不直接对绝对值求导。"
+      },
+      {
+        "text": "令g=q−w，则g两端0且g″=f″+1≥0，ICMP-CHORD给g≤0，故q≤w。",
+        "latex": "(q-w)^{\\prime\\prime}=f^{\\prime\\prime}+1\\ge0\\Longrightarrow q\\le w"
+      },
+      {
+        "text": "令h=q+w，则h两端0且h″=f″−1≤0，反向弦线界给h≥0，故q≥−w。",
+        "latex": "(q+w)^{\\prime\\prime}=f^{\\prime\\prime}-1\\le0\\Longrightarrow q\\ge-w"
+      },
+      {
+        "text": "合并两边为绝对值界，得到第一问。",
+        "latex": "|q(x)|\\le w(x)=\\frac{x(1-x)}2"
+      },
+      {
+        "text": "（2）先计算被减掉的直线积分，正好是两端值算术平均。",
+        "latex": "\\int_0^1[f(0)(1-x)+f(1)x]dx=\\frac{f(0)+f(1)}2"
+      },
+      {
+        "text": "再用积分绝对值不等式及第一问；端点处同样取等号0，不影响积分。",
+        "latex": "\\left|\\int_0^1f(x)dx-\\frac{f(0)+f(1)}2\\right|=\\left|\\int_0^1q(x)dx\\right|\\le\\int_0^1|q(x)|dx\\le\\int_0^1\\frac{x(1-x)}2dx=\\frac1{12}"
+      },
+      {
+        "text": "原题还给f′(0)=f′(1)，本证明没有使用它；这表明上述两界在更弱条件下仍成立，不能据此从原题题面删掉它。"
+      }
+    ],
+    "knowledge": [
+      "插值误差",
+      "二阶导上下界",
+      "弦线比较",
+      "积分绝对值界"
+    ],
+    "difficulty": "选择w需要同时满足端点0与二阶导常数−1，才能把曲率界转成可比较函数。",
+    "breakthrough": "先清零端点，再加减同一个简单二次函数分开处理两侧。",
+    "check": "原所有条件与两问保留；未给f″连续也无需新增该条件。",
+    "result": "两问界分别x(1−x)/2与1/12"
+  },
+  "reservedAuthorLesson": {
+    "parentId": "M2-2022-Q21",
+    "goal": "完整证明全称积分不等式与全局二阶导非负的两个方向。",
+    "firstWrittenLine": "a<b,\\quad m=\\frac{a+b}2.\\quad\\text{先证二阶导非负}\\Longrightarrow\\text{积分不等式}.",
+    "blocks": [
+      {
+        "text": "正向：f″≥0时由ICMP-TANGENT，f在中点切线上方。先用一般x不等式，再对原区间积分。",
+        "latex": "f(x)\\ge f(m)+f^\\prime(m)(x-m)"
+      },
+      {
+        "text": "对称中点线性项积分0，除以正长度b−a。",
+        "latex": "\\frac1{b-a}\\int_a^bf(x)dx\\ge f(m)+\\frac{f^\\prime(m)}{b-a}\\int_a^b(x-m)dx=f(m)"
+      },
+      {
+        "text": "反向：假设所有不同a/b都满足给定平均值不等式，却某点m有f″m<0。这里实质使用二阶导连续性：存在δ>0，在[m−δ,m+δ]二阶导全负。"
+      },
+      {
+        "text": "在这个对称小区间，严格切线界反向：除了中点外，函数严格在中点切线下方。积分后线性项仍消失，得到与全称假设矛盾的严格反向。",
+        "latex": "\\frac1{2\\delta}\\int_{m-\\delta}^{m+\\delta}f(x)dx<f(m)"
+      },
+      {
+        "text": "所以不存在负二阶导点，f″在全实轴非负。若a>b，调换两端同时改变积分和分母符号，平均值不变，故覆盖任意不同实数a/b。"
+      }
+    ],
+    "knowledge": [
+      "充分必要方向",
+      "切线积分界",
+      "连续性局部保号",
+      "反证",
+      "全称区间选择"
+    ],
+    "difficulty": "必要性要利用“任意区间”选小邻域，不能只在一个固定区间比较。",
+    "breakthrough": "负二阶导连续保号后制造局部严格反向，直接矛盾，不强行增加Taylor前置。",
+    "check": "作者预留整题隔离；两方向分别明确，a>b也已覆盖。",
+    "result": "充分必要均成立"
+  },
+  "genericRemediation": [
+    {
+      "symptom": "辅助函数两端不同却套Rolle",
+      "returnAnchor": "IPROOF-B01",
+      "action": "分别代入端点后再核定理。"
+    },
+    {
+      "symptom": "用两个不同中值点拼成一个",
+      "returnAnchor": "IPROOF-B02",
+      "action": "把两个函数放进同一Cauchy公式。"
+    },
+    {
+      "symptom": "否定存在式的严格号写错",
+      "returnAnchor": "IPROOF-B03",
+      "action": "写出完整对所有点的非严格反向。"
+    },
+    {
+      "symptom": "对误差绝对值直接求二阶导",
+      "returnAnchor": "IPROOF-B04",
+      "action": "先用两个光滑辅助函数分别给上下界。"
+    }
+  ],
+  "studentFirstRelease": {
+    "include": [
+      "shortPrerequisites",
+      "methodDefinition",
+      "guidedExample",
+      "secondTaskTeaching",
+      "thirdTaskTeaching",
+      "genericRemediation"
+    ],
+    "exclude": [
+      "reservedAuthorLesson",
+      "questionRecords中预留题"
+    ],
+    "independentQuestionIds": [],
+    "note": "各任务没有新同目标未暴露异题证据，不能用不同证明任务强凑独立达标。"
+  },
+  "sourceEvidence": {
+    "referenceResultsAgree": true,
+    "differentCompleteRoutes": [
+      "2019Q21本稿用极值与曲率反证，参考用积分中值点及连续三次中值。",
+      "2022Q21本稿用切线界；参考Taylor推导对依赖x的中间点ξ及积分后取值解释较省略，不沿用其未说明步骤。"
+    ],
+    "noSilentExtraConditions": "2019/2024只需二阶导存在；2022题本来给二阶连续，必要性按其条件使用。"
+  },
+  "visualDecision": "未知函数的证明依靠一般界，不用任意示意曲线冒充数学。",
+  "schemaVersion": "fullbook-unit-draft-v1",
+  "actualModel": "gpt-6.1-sol",
+  "reasoningEffort": "high (inherited dispatch)",
+  "status": "完整作者教学候选，待主控审数学/用途/方法/成册，不授全域通过",
+  "questionRecords": [
+    {
+      "parentId": "M2-2019-Q21",
+      "rangeIds": [
+        "M2-2019-Q21-P01",
+        "M2-2019-Q21-P02"
+      ],
+      "kind": "solution",
+      "score": 11,
+      "fullStem": "（21）（本题满分11分）已知函数f(x)在[0,1]上具有2阶导数，且 \\(f(0)=0\\)，\\(f(1)=1\\)，\\(\\int_0^1f(x)\\,dx=1\\)，证明： （Ⅰ）存在 \\(\\xi\\in(0,1)\\)，使得 \\(f'(\\xi)=0\\)； （Ⅱ）存在 \\(\\eta\\in(0,1)\\)，使得 \\(f''(\\eta)<-2\\)。",
+      "options": null,
+      "sources": [
+        {
+          "sourceId": "src16",
+          "kind": "answer",
+          "relativePath": "资料/答案解析/数学二解析2019.pdf",
+          "physicalPage": 5,
+          "printedPage": null,
+          "sha256": "9b4d596acfa9e88c1ed468c0af0fbfa05b18d6053ee83da90e7ee01b2473516c",
+          "pageVerification": "本轮已实看此物理页对应完整题面/题解段；原历史定位保留为来源身份，不再表示当前未读。"
+        },
+        {
+          "sourceId": "src16",
+          "kind": "answer",
+          "relativePath": "资料/答案解析/数学二解析2019.pdf",
+          "physicalPage": 6,
+          "printedPage": null,
+          "sha256": "9b4d596acfa9e88c1ed468c0af0fbfa05b18d6053ee83da90e7ee01b2473516c",
+          "pageVerification": "本轮已实看此物理页对应完整题面/题解段；原历史定位保留为来源身份，不再表示当前未读。"
+        },
+        {
+          "sourceId": "src3",
+          "kind": "paper",
+          "relativePath": "资料/真题原卷/2019年考研数学（二）真题.pdf",
+          "physicalPage": 4,
+          "printedPage": 4,
+          "sha256": "283a55598e5cc520eff263ae30ed5c5eaf3896bb46435ac720a07871a6cd01a9",
+          "pageVerification": "主控原页已核"
+        }
+      ],
+      "sourceGraphics": {
+        "status": "主控已核无独立原题图",
+        "items": []
+      },
+      "authorOnlyReserved": false,
+      "historicalIndependentStatus": "刚为前批实看2019解析p5已接触本题证明，非盲审；重新给极值/反证路线",
+      "currentReferenceReadStatus": "完整对应原卷/解析段已读；结果与本稿独立重算一致，历史接触情况保留，不补称盲审。",
+      "answer": "两问都成立",
+      "independentFile": "comparison-proofs-independent-before-comparison.json",
+      "completeParentTeaching": [
+        {
+          "parentId": "M2-2019-Q21",
+          "goal": "保持完整两问：先证明内部导数零点，再证明二阶导小于−2的点。",
+          "firstWrittenLine": "\\int_0^1f(x)dx=1,\\quad f(0)=0,\\ f(1)=1.\\quad\\text{先检查是否可能全程 }f\\le1.",
+          "blocks": [
+            {
+              "text": "（Ⅰ）若整个区间f≤1，因f(0)=0与连续性，零点附近一小段严格低于1且有固定正差，所以总积分严格小于区间长1，矛盾。因此存在点f>1。"
+            },
+            {
+              "text": "连续函数在闭区间取最大值；最大值>1，而两端只有0与1，所以最大点ξ在内部。由可导函数内部极大点的必要条件，f′(ξ)=0。不是仅由平均值直接断言导数0。"
+            },
+            {
+              "text": "（Ⅱ）反设没有f″<−2点，于是所有内部点f″≥−2。令h=f+x²，正好消去二阶导下界。",
+              "latex": "h^{\\prime\\prime}=f^{\\prime\\prime}+2\\ge0,\\quad h(0)=0,\\quad h(1)=2"
+            },
+            {
+              "text": "ICMP-CHORD给h在连接(0,0)、(1,2)的弦线下方。",
+              "latex": "h(x)\\le2x\\Longrightarrow f(x)\\le2x-x^2"
+            },
+            {
+              "text": "对0到1积分得到与原积分值矛盾的上界。",
+              "latex": "1=\\int_0^1f(x)dx\\le\\int_0^1(2x-x^2)dx=\\frac23"
+            },
+            {
+              "text": "所以反设不成立，存在η∈(0,1)使f″(η)<−2。两个点均在原要求的开区间，不额外假设f″连续。"
+            }
+          ],
+          "knowledge": [
+            "连续极值",
+            "Fermat必要条件",
+            "量词否定",
+            "加二次函数",
+            "弦线积分界"
+          ],
+          "difficulty": "第一问需要把积分大小转成内部高点，第二问则把否定的曲率界转成与积分矛盾。",
+          "breakthrough": "辅助函数只加能抵消−2的x²，先核两端再用弦线。",
+          "check": "每个所用条件都来自原题；只要求二阶导存在，MVT弦线论证足够。",
+          "result": "两问都成立",
+          "selectionReason": "辅助函数只加能抵消−2的x²，先核两端再用弦线。",
+          "conditionsAndUses": [
+            {
+              "condition": "闭区间连续可导、端点0和1、积分1",
+              "use": "先逼出高于两端的内部最大点。"
+            },
+            {
+              "condition": "仅给二阶导存在",
+              "use": "曲率反证用MVT弦线界，不添二阶导连续。"
+            }
+          ],
+          "errorsAndRemediation": [
+            {
+              "wrong": "由积分直接断导数0",
+              "returnAnchor": "IPROOF-B01",
+              "action": "先证内部最大值>1"
+            },
+            {
+              "wrong": "否定严格不等式写错",
+              "returnAnchor": "IPROOF-B03",
+              "action": "写处处f″≥−2"
+            }
+          ]
+        }
+      ],
+      "actualOriginalQuestions": [
+        {
+          "id": "M2-2019-Q21-P01",
+          "originalMarker": "（Ⅰ）",
+          "rangeKind": "numbered",
+          "text": "（Ⅰ）存在 \\(\\xi\\in(0,1)\\)，使得 \\(f'(\\xi)=0\\)；",
+          "sharedConditions": "（21）（本题满分11分）已知函数f(x)在[0,1]上具有2阶导数，且 \\(f(0)=0\\)，\\(f(1)=1\\)，\\(\\int_0^1f(x)\\,dx=1\\)，证明：",
+          "mathematics": {
+            "result": "存在 $\\xi\\in(0,1)$ 使 $f^\\prime(\\xi)=0$。",
+            "connectedFullParentDerivationRef": "#/questionRecords/0/completeParentTeaching"
+          },
+          "teaching": {
+            "connectedFullParentLessonRef": "#/questionRecords/0/completeParentTeaching",
+            "retainAllOriginalPartsInOrder": true,
+            "notIndependentProblemCount": "原问不另计新父题，未编号多目标保持WHOLE。"
+          }
+        },
+        {
+          "id": "M2-2019-Q21-P02",
+          "originalMarker": "（Ⅱ）",
+          "rangeKind": "numbered",
+          "text": "（Ⅱ）存在 \\(\\eta\\in(0,1)\\)，使得 \\(f''(\\eta)<-2\\)。",
+          "sharedConditions": "（21）（本题满分11分）已知函数f(x)在[0,1]上具有2阶导数，且 \\(f(0)=0\\)，\\(f(1)=1\\)，\\(\\int_0^1f(x)\\,dx=1\\)，证明：",
+          "mathematics": {
+            "result": "存在 $\\eta\\in(0,1)$ 使 $f^{\\prime\\prime}(\\eta)<-2$。",
+            "connectedFullParentDerivationRef": "#/questionRecords/0/completeParentTeaching"
+          },
+          "teaching": {
+            "connectedFullParentLessonRef": "#/questionRecords/0/completeParentTeaching",
+            "retainAllOriginalPartsInOrder": true,
+            "notIndependentProblemCount": "原问不另计新父题，未编号多目标保持WHOLE。"
+          }
+        }
+      ],
+      "teaching": {
+        "parentId": "M2-2019-Q21",
+        "goal": "保持完整两问：先证明内部导数零点，再证明二阶导小于−2的点。",
+        "firstWrittenLine": "\\int_0^1f(x)dx=1,\\quad f(0)=0,\\ f(1)=1.\\quad\\text{先检查是否可能全程 }f\\le1.",
+        "blocks": [
+          {
+            "text": "（Ⅰ）若整个区间f≤1，因f(0)=0与连续性，零点附近一小段严格低于1且有固定正差，所以总积分严格小于区间长1，矛盾。因此存在点f>1。"
+          },
+          {
+            "text": "连续函数在闭区间取最大值；最大值>1，而两端只有0与1，所以最大点ξ在内部。由可导函数内部极大点的必要条件，f′(ξ)=0。不是仅由平均值直接断言导数0。"
+          },
+          {
+            "text": "（Ⅱ）反设没有f″<−2点，于是所有内部点f″≥−2。令h=f+x²，正好消去二阶导下界。",
+            "latex": "h^{\\prime\\prime}=f^{\\prime\\prime}+2\\ge0,\\quad h(0)=0,\\quad h(1)=2"
+          },
+          {
+            "text": "ICMP-CHORD给h在连接(0,0)、(1,2)的弦线下方。",
+            "latex": "h(x)\\le2x\\Longrightarrow f(x)\\le2x-x^2"
+          },
+          {
+            "text": "对0到1积分得到与原积分值矛盾的上界。",
+            "latex": "1=\\int_0^1f(x)dx\\le\\int_0^1(2x-x^2)dx=\\frac23"
+          },
+          {
+            "text": "所以反设不成立，存在η∈(0,1)使f″(η)<−2。两个点均在原要求的开区间，不额外假设f″连续。"
+          }
+        ],
+        "knowledge": [
+          "连续极值",
+          "Fermat必要条件",
+          "量词否定",
+          "加二次函数",
+          "弦线积分界"
+        ],
+        "difficulty": "第一问需要把积分大小转成内部高点，第二问则把否定的曲率界转成与积分矛盾。",
+        "breakthrough": "辅助函数只加能抵消−2的x²，先核两端再用弦线。",
+        "check": "每个所用条件都来自原题；只要求二阶导存在，MVT弦线论证足够。",
+        "result": "两问都成立",
+        "selectionReason": "辅助函数只加能抵消−2的x²，先核两端再用弦线。",
+        "conditionsAndUses": [
+          {
+            "condition": "闭区间连续可导、端点0和1、积分1",
+            "use": "先逼出高于两端的内部最大点。"
+          },
+          {
+            "condition": "仅给二阶导存在",
+            "use": "曲率反证用MVT弦线界，不添二阶导连续。"
+          }
+        ],
+        "errorsAndRemediation": [
+          {
+            "wrong": "由积分直接断导数0",
+            "returnAnchor": "IPROOF-B01",
+            "action": "先证内部最大值>1"
+          },
+          {
+            "wrong": "否定严格不等式写错",
+            "returnAnchor": "IPROOF-B03",
+            "action": "写处处f″≥−2"
+          }
+        ]
+      }
+    },
+    {
+      "parentId": "M2-2020-Q20",
+      "rangeIds": [
+        "M2-2020-Q20-P01",
+        "M2-2020-Q20-P02"
+      ],
+      "kind": "solution",
+      "score": 11,
+      "fullStem": "（20）（本题满分11分）设函数 \\(f(x)=\\int_1^x e^{t^2}\\,dt\\)。 （Ⅰ）证明：存在 \\(\\xi\\in(1,2)\\)，使得 \\(f(\\xi)=(2-\\xi)e^{\\xi^2}\\)； （Ⅱ）证明：存在 \\(\\eta\\in(1,2)\\)，使得 \\(f(2)=\\ln2\\cdot\\eta e^{\\eta^2}\\)。",
+      "options": null,
+      "sources": [
+        {
+          "sourceId": "src17",
+          "kind": "answer",
+          "relativePath": "资料/答案解析/数学二解析2020.pdf",
+          "physicalPage": 6,
+          "printedPage": null,
+          "sha256": "19bea13de6d530127921a3917f0dabdbd5e6f158d3ae6747426611de5b553f2c",
+          "pageVerification": "本轮已实看此物理页对应完整题面/题解段；原历史定位保留为来源身份，不再表示当前未读。"
+        },
+        {
+          "sourceId": "src4",
+          "kind": "paper",
+          "relativePath": "资料/真题原卷/2020年考研数学（二）真题.pdf",
+          "physicalPage": 4,
+          "printedPage": 3,
+          "sha256": "16418550646092f294bc9e2987f405f26061270ffda0d731ff992c036ae96a69",
+          "pageVerification": "主控原页已核"
+        }
+      ],
+      "sourceGraphics": {
+        "status": "主控已核无独立原题图",
+        "items": []
+      },
+      "authorOnlyReserved": false,
+      "historicalIndependentStatus": "此前已实看2020解析p6，非盲审",
+      "currentReferenceReadStatus": "完整对应原卷/解析段已读；结果与本稿独立重算一致，历史接触情况保留，不补称盲审。",
+      "answer": "两问都成立",
+      "independentFile": "comparison-proofs-independent-before-comparison.json",
+      "completeParentTeaching": [
+        {
+          "parentId": "M2-2020-Q20",
+          "goal": "完整证明两个存在性式子。",
+          "firstWrittenLine": "H(x)=(2-x)f(x),\\qquad f^\\prime(x)=e^{x^2}.",
+          "blocks": [
+            {
+              "text": "（Ⅰ）被积函数连续，所以f连续可导，H也满足闭区间连续、内部可导。f(1)=0，乘子在2为0，故H两端都0。",
+              "latex": "H(1)=H(2)=0"
+            },
+            {
+              "text": "Rolle给内部ξ使H′ξ=0。用乘积求导后移项，恰为第一问。",
+              "latex": "H^\\prime(x)=-f(x)+(2-x)e^{x^2},\\quad f(\\xi)=(2-\\xi)e^{\\xi^2}"
+            },
+            {
+              "text": "（Ⅱ）目标含ln2，想到G(x)=lnx的端点增量。F=f、G=lnx都闭区间连续/内部可导，G′=1/x在[1,2]内不为0。"
+            },
+            {
+              "text": "Cauchy定理给同一个内部点η的导数比，不能分别使用两个不同中值点。",
+              "latex": "\\frac{f(2)-f(1)}{\\ln2-\\ln1}=\\frac{e^{\\eta^2}}{1/\\eta}=\\eta e^{\\eta^2}"
+            },
+            {
+              "text": "代f(1)=0、ln1=0，乘回正数ln2。",
+              "latex": "f(2)=\\ln2\\cdot\\eta e^{\\eta^2}"
+            }
+          ],
+          "knowledge": [
+            "变限积分导数",
+            "乘积辅助函数",
+            "Rolle",
+            "Cauchy中值"
+          ],
+          "difficulty": "第二问的同一点η不能由两个各自中值定理硬拼。",
+          "breakthrough": "先从目标辨认端点差ln2，再选定配对函数。",
+          "check": "两次定理的区间条件均完整，η/ξ都在(1,2)。",
+          "result": "两问都成立",
+          "selectionReason": "先从目标辨认端点差ln2，再选定配对函数。",
+          "conditionsAndUses": [
+            {
+              "condition": "f为连续内核的变限积分",
+              "use": "合法求导得到e^(x²)，构造两端相等辅助函数。"
+            },
+            {
+              "condition": "目标ln2及同一点η",
+              "use": "用f和lnx的同一次Cauchy定理，不拼两个不同中值点。"
+            }
+          ],
+          "errorsAndRemediation": [
+            {
+              "wrong": "直接把两个中值点相等",
+              "returnAnchor": "IPROOF-B02",
+              "action": "一次Cauchy同时给比值"
+            },
+            {
+              "wrong": "硬求∫e^(t²)初等式",
+              "returnAnchor": "PART-B02",
+              "action": "只用连续内核求导"
+            }
+          ]
+        }
+      ],
+      "actualOriginalQuestions": [
+        {
+          "id": "M2-2020-Q20-P01",
+          "originalMarker": "（Ⅰ）",
+          "rangeKind": "numbered",
+          "text": "（Ⅰ）证明：存在 \\(\\xi\\in(1,2)\\)，使得 \\(f(\\xi)=(2-\\xi)e^{\\xi^2}\\)；",
+          "sharedConditions": "（20）（本题满分11分）设函数 \\(f(x)=\\int_1^x e^{t^2}\\,dt\\)。",
+          "mathematics": {
+            "result": "存在 $\\xi\\in(1,2)$ 使 $f(\\xi)=(2-\\xi)e^{\\xi^2}$。",
+            "connectedFullParentDerivationRef": "#/questionRecords/1/completeParentTeaching"
+          },
+          "teaching": {
+            "connectedFullParentLessonRef": "#/questionRecords/1/completeParentTeaching",
+            "retainAllOriginalPartsInOrder": true,
+            "notIndependentProblemCount": "原问不另计新父题，未编号多目标保持WHOLE。"
+          }
+        },
+        {
+          "id": "M2-2020-Q20-P02",
+          "originalMarker": "（Ⅱ）",
+          "rangeKind": "numbered",
+          "text": "（Ⅱ）证明：存在 \\(\\eta\\in(1,2)\\)，使得 \\(f(2)=\\ln2\\cdot\\eta e^{\\eta^2}\\)。",
+          "sharedConditions": "（20）（本题满分11分）设函数 \\(f(x)=\\int_1^x e^{t^2}\\,dt\\)。",
+          "mathematics": {
+            "result": "存在 $\\eta\\in(1,2)$ 使 $f(2)=\\ln2\\cdot\\eta e^{\\eta^2}$。",
+            "connectedFullParentDerivationRef": "#/questionRecords/1/completeParentTeaching"
+          },
+          "teaching": {
+            "connectedFullParentLessonRef": "#/questionRecords/1/completeParentTeaching",
+            "retainAllOriginalPartsInOrder": true,
+            "notIndependentProblemCount": "原问不另计新父题，未编号多目标保持WHOLE。"
+          }
+        }
+      ],
+      "teaching": {
+        "parentId": "M2-2020-Q20",
+        "goal": "完整证明两个存在性式子。",
+        "firstWrittenLine": "H(x)=(2-x)f(x),\\qquad f^\\prime(x)=e^{x^2}.",
+        "blocks": [
+          {
+            "text": "（Ⅰ）被积函数连续，所以f连续可导，H也满足闭区间连续、内部可导。f(1)=0，乘子在2为0，故H两端都0。",
+            "latex": "H(1)=H(2)=0"
+          },
+          {
+            "text": "Rolle给内部ξ使H′ξ=0。用乘积求导后移项，恰为第一问。",
+            "latex": "H^\\prime(x)=-f(x)+(2-x)e^{x^2},\\quad f(\\xi)=(2-\\xi)e^{\\xi^2}"
+          },
+          {
+            "text": "（Ⅱ）目标含ln2，想到G(x)=lnx的端点增量。F=f、G=lnx都闭区间连续/内部可导，G′=1/x在[1,2]内不为0。"
+          },
+          {
+            "text": "Cauchy定理给同一个内部点η的导数比，不能分别使用两个不同中值点。",
+            "latex": "\\frac{f(2)-f(1)}{\\ln2-\\ln1}=\\frac{e^{\\eta^2}}{1/\\eta}=\\eta e^{\\eta^2}"
+          },
+          {
+            "text": "代f(1)=0、ln1=0，乘回正数ln2。",
+            "latex": "f(2)=\\ln2\\cdot\\eta e^{\\eta^2}"
+          }
+        ],
+        "knowledge": [
+          "变限积分导数",
+          "乘积辅助函数",
+          "Rolle",
+          "Cauchy中值"
+        ],
+        "difficulty": "第二问的同一点η不能由两个各自中值定理硬拼。",
+        "breakthrough": "先从目标辨认端点差ln2，再选定配对函数。",
+        "check": "两次定理的区间条件均完整，η/ξ都在(1,2)。",
+        "result": "两问都成立",
+        "selectionReason": "先从目标辨认端点差ln2，再选定配对函数。",
+        "conditionsAndUses": [
+          {
+            "condition": "f为连续内核的变限积分",
+            "use": "合法求导得到e^(x²)，构造两端相等辅助函数。"
+          },
+          {
+            "condition": "目标ln2及同一点η",
+            "use": "用f和lnx的同一次Cauchy定理，不拼两个不同中值点。"
+          }
+        ],
+        "errorsAndRemediation": [
+          {
+            "wrong": "直接把两个中值点相等",
+            "returnAnchor": "IPROOF-B02",
+            "action": "一次Cauchy同时给比值"
+          },
+          {
+            "wrong": "硬求∫e^(t²)初等式",
+            "returnAnchor": "PART-B02",
+            "action": "只用连续内核求导"
+          }
+        ]
+      }
+    },
+    {
+      "parentId": "M2-2024-Q21",
+      "rangeIds": [
+        "M2-2024-Q21-P01",
+        "M2-2024-Q21-P02"
+      ],
+      "kind": "solution",
+      "score": 12,
+      "fullStem": "设函数 $f(x)$ 具有二阶导数，且 $f'(0)=f'(1)$，$|f''(x)|\\le1$，证明： （1）当 $x\\in(0,1)$ 时，$\\displaystyle|f(x)-f(0)(1-x)-f(1)x|\\le\\frac{x(1-x)}2$； （2）$\\displaystyle\\left|\\int_0^1f(x)\\,dx-\\frac{f(0)+f(1)}2\\right|\\le\\frac1{12}$。",
+      "options": null,
+      "sources": [
+        {
+          "sourceId": "src8",
+          "kind": "paper",
+          "relativePath": "资料/真题原卷/2024年考研数学（二）真题.pdf",
+          "physicalPage": 5,
+          "printedPage": 4,
+          "sha256": "b359bba35eab0ba30433a0da2b3dbb85aa2b05ccaed9ade4a3b08b1933df2279",
+          "pageVerification": "主控已核"
+        },
+        {
+          "sourceId": "src21",
+          "kind": "answer",
+          "relativePath": "资料/答案解析/数学二解析2024.pdf",
+          "physicalPage": 7,
+          "printedPage": null,
+          "sha256": "97d7afcdb0a05562d5cba7612fa21e84b6c48fa1dab942c9dc06d5a81f7bd067",
+          "pageVerification": "本轮已实看此物理页对应完整题面/题解段；原历史定位保留为来源身份，不再表示当前未读。"
+        },
+        {
+          "sourceId": "src21",
+          "kind": "answer",
+          "relativePath": "资料/答案解析/数学二解析2024.pdf",
+          "physicalPage": 8,
+          "printedPage": null,
+          "sha256": "97d7afcdb0a05562d5cba7612fa21e84b6c48fa1dab942c9dc06d5a81f7bd067",
+          "pageVerification": "本轮已实看此物理页对应完整题面/题解段；原历史定位保留为来源身份，不再表示当前未读。"
+        }
+      ],
+      "sourceGraphics": {
+        "status": "主控已核本题无独立题图",
+        "items": []
+      },
+      "authorOnlyReserved": false,
+      "historicalIndependentStatus": "前批实看2024解析p7的本题第一问开头，非盲审；补完整两问重推",
+      "currentReferenceReadStatus": "完整对应原卷/解析段已读；结果与本稿独立重算一致，历史接触情况保留，不补称盲审。",
+      "answer": "两问界分别x(1−x)/2与1/12",
+      "independentFile": "comparison-proofs-independent-before-comparison.json",
+      "completeParentTeaching": [
+        {
+          "parentId": "M2-2024-Q21",
+          "goal": "由二阶导绝对值界证明逐点插值误差界，再证明完整积分误差界。",
+          "firstWrittenLine": "q(x)=f(x)-f(0)(1-x)-f(1)x,\\qquad w(x)=\\frac{x(1-x)}2.",
+          "blocks": [
+            {
+              "text": "（1）端点插值直线减掉后q两端0，q″=f″；比较函数w两端也0且w″=−1。先分别控制q的上下界，不直接对绝对值求导。"
+            },
+            {
+              "text": "令g=q−w，则g两端0且g″=f″+1≥0，ICMP-CHORD给g≤0，故q≤w。",
+              "latex": "(q-w)^{\\prime\\prime}=f^{\\prime\\prime}+1\\ge0\\Longrightarrow q\\le w"
+            },
+            {
+              "text": "令h=q+w，则h两端0且h″=f″−1≤0，反向弦线界给h≥0，故q≥−w。",
+              "latex": "(q+w)^{\\prime\\prime}=f^{\\prime\\prime}-1\\le0\\Longrightarrow q\\ge-w"
+            },
+            {
+              "text": "合并两边为绝对值界，得到第一问。",
+              "latex": "|q(x)|\\le w(x)=\\frac{x(1-x)}2"
+            },
+            {
+              "text": "（2）先计算被减掉的直线积分，正好是两端值算术平均。",
+              "latex": "\\int_0^1[f(0)(1-x)+f(1)x]dx=\\frac{f(0)+f(1)}2"
+            },
+            {
+              "text": "再用积分绝对值不等式及第一问；端点处同样取等号0，不影响积分。",
+              "latex": "\\left|\\int_0^1f(x)dx-\\frac{f(0)+f(1)}2\\right|=\\left|\\int_0^1q(x)dx\\right|\\le\\int_0^1|q(x)|dx\\le\\int_0^1\\frac{x(1-x)}2dx=\\frac1{12}"
+            },
+            {
+              "text": "原题还给f′(0)=f′(1)，本证明没有使用它；这表明上述两界在更弱条件下仍成立，不能据此从原题题面删掉它。"
+            }
+          ],
+          "knowledge": [
+            "插值误差",
+            "二阶导上下界",
+            "弦线比较",
+            "积分绝对值界"
+          ],
+          "difficulty": "选择w需要同时满足端点0与二阶导常数−1，才能把曲率界转成可比较函数。",
+          "breakthrough": "先清零端点，再加减同一个简单二次函数分开处理两侧。",
+          "check": "原所有条件与两问保留；未给f″连续也无需新增该条件。",
+          "result": "两问界分别x(1−x)/2与1/12",
+          "selectionReason": "先清零端点，再加减同一个简单二次函数分开处理两侧。",
+          "conditionsAndUses": [
+            {
+              "condition": "二阶导绝对值≤1",
+              "use": "加减同一端点归零二次函数，控制误差两侧。"
+            },
+            {
+              "condition": "f′(0)=f′(1)",
+              "use": "完整题面保留；所给更强证明不需这一附加条件，不能因此删题。"
+            }
+          ],
+          "errorsAndRemediation": [
+            {
+              "wrong": "只证q≤w",
+              "returnAnchor": "IPROOF-B04",
+              "action": "同时考q+w与q−w"
+            },
+            {
+              "wrong": "把abs(∫q)写∫abs(q)等号",
+              "returnAnchor": "IPROOF-B04",
+              "action": "先写不等式再积分"
+            }
+          ]
+        }
+      ],
+      "actualOriginalQuestions": [
+        {
+          "id": "M2-2024-Q21-P01",
+          "originalMarker": "（1）",
+          "rangeKind": "numbered",
+          "text": "（1）当 $x\\in(0,1)$ 时，$\\displaystyle|f(x)-f(0)(1-x)-f(1)x|\\le\\frac{x(1-x)}2$；",
+          "sharedConditions": "题干原文 设函数 $f(x)$ 具有二阶导数，且 $f'(0)=f'(1)$，$|f''(x)|\\le1$，证明：",
+          "mathematics": {
+            "result": "逐点绝对值误差不超过 $x(1-x)/2$。",
+            "connectedFullParentDerivationRef": "#/questionRecords/2/completeParentTeaching"
+          },
+          "teaching": {
+            "connectedFullParentLessonRef": "#/questionRecords/2/completeParentTeaching",
+            "retainAllOriginalPartsInOrder": true,
+            "notIndependentProblemCount": "原问不另计新父题，未编号多目标保持WHOLE。"
+          }
+        },
+        {
+          "id": "M2-2024-Q21-P02",
+          "originalMarker": "（2）",
+          "rangeKind": "numbered",
+          "text": "（2）$\\displaystyle\\left|\\int_0^1f(x)\\,dx-\\frac{f(0)+f(1)}2\\right|\\le\\frac1{12}$。",
+          "sharedConditions": "题干原文 设函数 $f(x)$ 具有二阶导数，且 $f'(0)=f'(1)$，$|f''(x)|\\le1$，证明：",
+          "mathematics": {
+            "result": "积分绝对值误差不超过 $1/12$。",
+            "connectedFullParentDerivationRef": "#/questionRecords/2/completeParentTeaching"
+          },
+          "teaching": {
+            "connectedFullParentLessonRef": "#/questionRecords/2/completeParentTeaching",
+            "retainAllOriginalPartsInOrder": true,
+            "notIndependentProblemCount": "原问不另计新父题，未编号多目标保持WHOLE。"
+          }
+        }
+      ],
+      "teaching": {
+        "parentId": "M2-2024-Q21",
+        "goal": "由二阶导绝对值界证明逐点插值误差界，再证明完整积分误差界。",
+        "firstWrittenLine": "q(x)=f(x)-f(0)(1-x)-f(1)x,\\qquad w(x)=\\frac{x(1-x)}2.",
+        "blocks": [
+          {
+            "text": "（1）端点插值直线减掉后q两端0，q″=f″；比较函数w两端也0且w″=−1。先分别控制q的上下界，不直接对绝对值求导。"
+          },
+          {
+            "text": "令g=q−w，则g两端0且g″=f″+1≥0，ICMP-CHORD给g≤0，故q≤w。",
+            "latex": "(q-w)^{\\prime\\prime}=f^{\\prime\\prime}+1\\ge0\\Longrightarrow q\\le w"
+          },
+          {
+            "text": "令h=q+w，则h两端0且h″=f″−1≤0，反向弦线界给h≥0，故q≥−w。",
+            "latex": "(q+w)^{\\prime\\prime}=f^{\\prime\\prime}-1\\le0\\Longrightarrow q\\ge-w"
+          },
+          {
+            "text": "合并两边为绝对值界，得到第一问。",
+            "latex": "|q(x)|\\le w(x)=\\frac{x(1-x)}2"
+          },
+          {
+            "text": "（2）先计算被减掉的直线积分，正好是两端值算术平均。",
+            "latex": "\\int_0^1[f(0)(1-x)+f(1)x]dx=\\frac{f(0)+f(1)}2"
+          },
+          {
+            "text": "再用积分绝对值不等式及第一问；端点处同样取等号0，不影响积分。",
+            "latex": "\\left|\\int_0^1f(x)dx-\\frac{f(0)+f(1)}2\\right|=\\left|\\int_0^1q(x)dx\\right|\\le\\int_0^1|q(x)|dx\\le\\int_0^1\\frac{x(1-x)}2dx=\\frac1{12}"
+          },
+          {
+            "text": "原题还给f′(0)=f′(1)，本证明没有使用它；这表明上述两界在更弱条件下仍成立，不能据此从原题题面删掉它。"
+          }
+        ],
+        "knowledge": [
+          "插值误差",
+          "二阶导上下界",
+          "弦线比较",
+          "积分绝对值界"
+        ],
+        "difficulty": "选择w需要同时满足端点0与二阶导常数−1，才能把曲率界转成可比较函数。",
+        "breakthrough": "先清零端点，再加减同一个简单二次函数分开处理两侧。",
+        "check": "原所有条件与两问保留；未给f″连续也无需新增该条件。",
+        "result": "两问界分别x(1−x)/2与1/12",
+        "selectionReason": "先清零端点，再加减同一个简单二次函数分开处理两侧。",
+        "conditionsAndUses": [
+          {
+            "condition": "二阶导绝对值≤1",
+            "use": "加减同一端点归零二次函数，控制误差两侧。"
+          },
+          {
+            "condition": "f′(0)=f′(1)",
+            "use": "完整题面保留；所给更强证明不需这一附加条件，不能因此删题。"
+          }
+        ],
+        "errorsAndRemediation": [
+          {
+            "wrong": "只证q≤w",
+            "returnAnchor": "IPROOF-B04",
+            "action": "同时考q+w与q−w"
+          },
+          {
+            "wrong": "把abs(∫q)写∫abs(q)等号",
+            "returnAnchor": "IPROOF-B04",
+            "action": "先写不等式再积分"
+          }
+        ]
+      }
+    },
+    {
+      "parentId": "M2-2022-Q21",
+      "rangeIds": [
+        "M2-2022-Q21-WHOLE"
+      ],
+      "kind": "solution",
+      "score": 12,
+      "fullStem": "（本题满分12分）设函数 $f(x)$ 在 $(-\\infty,+\\infty)$ 上有二阶连续导数，证明：$f^{\\prime\\prime}(x)\\ge0$ 的充分必要条件是对任意不同的实数 $a,b$，都有 $f\\left(\\frac{a+b}{2}\\right)\\le\\frac1{b-a}\\int_a^bf(x)\\,dx$ 成立。",
+      "options": null,
+      "sources": [
+        {
+          "sourceId": "src19",
+          "kind": "answer",
+          "relativePath": "资料/答案解析/数学二解析2022.pdf",
+          "physicalPage": 21,
+          "printedPage": null,
+          "sha256": "48b64e28c1cc881231c846850acf9fd32e376becc5875f5055b570be949a7463",
+          "pageVerification": "本轮已实看此物理页对应完整题面/题解段；原历史定位保留为来源身份，不再表示当前未读。"
+        },
+        {
+          "sourceId": "src19",
+          "kind": "answer",
+          "relativePath": "资料/答案解析/数学二解析2022.pdf",
+          "physicalPage": 22,
+          "printedPage": null,
+          "sha256": "48b64e28c1cc881231c846850acf9fd32e376becc5875f5055b570be949a7463",
+          "pageVerification": "本轮已实看此物理页对应完整题面/题解段；原历史定位保留为来源身份，不再表示当前未读。"
+        },
+        {
+          "sourceId": "src19",
+          "kind": "answer",
+          "relativePath": "资料/答案解析/数学二解析2022.pdf",
+          "physicalPage": 23,
+          "printedPage": null,
+          "sha256": "48b64e28c1cc881231c846850acf9fd32e376becc5875f5055b570be949a7463",
+          "pageVerification": "本轮已实看此物理页对应完整题面/题解段；原历史定位保留为来源身份，不再表示当前未读。"
+        },
+        {
+          "sourceId": "src6",
+          "kind": "paper",
+          "relativePath": "资料/真题原卷/2022年考研数学（二）真题.pdf",
+          "physicalPage": 4,
+          "printedPage": 4,
+          "sha256": "9a1648a23f18bf6670168262c113d7e007e5fa30b6dd6df5bcf5dd1ea39c259d",
+          "pageVerification": "主控原页已核"
+        }
+      ],
+      "sourceGraphics": {
+        "status": "主控已核无独立原题图",
+        "items": []
+      },
+      "authorOnlyReserved": true,
+      "historicalIndependentStatus": "作者预留；对应解析p21至23未读，先完整独推后比",
+      "currentReferenceReadStatus": "完整对应原卷/解析段已读；结果与本稿独立重算一致，历史接触情况保留，不补称盲审。",
+      "answer": "充分必要均成立",
+      "independentFile": "comparison-proofs-independent-before-comparison.json",
+      "completeParentTeaching": [
+        {
+          "parentId": "M2-2022-Q21",
+          "goal": "完整证明全称积分不等式与全局二阶导非负的两个方向。",
+          "firstWrittenLine": "a<b,\\quad m=\\frac{a+b}2.\\quad\\text{先证二阶导非负}\\Longrightarrow\\text{积分不等式}.",
+          "blocks": [
+            {
+              "text": "正向：f″≥0时由ICMP-TANGENT，f在中点切线上方。先用一般x不等式，再对原区间积分。",
+              "latex": "f(x)\\ge f(m)+f^\\prime(m)(x-m)"
+            },
+            {
+              "text": "对称中点线性项积分0，除以正长度b−a。",
+              "latex": "\\frac1{b-a}\\int_a^bf(x)dx\\ge f(m)+\\frac{f^\\prime(m)}{b-a}\\int_a^b(x-m)dx=f(m)"
+            },
+            {
+              "text": "反向：假设所有不同a/b都满足给定平均值不等式，却某点m有f″m<0。这里实质使用二阶导连续性：存在δ>0，在[m−δ,m+δ]二阶导全负。"
+            },
+            {
+              "text": "在这个对称小区间，严格切线界反向：除了中点外，函数严格在中点切线下方。积分后线性项仍消失，得到与全称假设矛盾的严格反向。",
+              "latex": "\\frac1{2\\delta}\\int_{m-\\delta}^{m+\\delta}f(x)dx<f(m)"
+            },
+            {
+              "text": "所以不存在负二阶导点，f″在全实轴非负。若a>b，调换两端同时改变积分和分母符号，平均值不变，故覆盖任意不同实数a/b。"
+            }
+          ],
+          "knowledge": [
+            "充分必要方向",
+            "切线积分界",
+            "连续性局部保号",
+            "反证",
+            "全称区间选择"
+          ],
+          "difficulty": "必要性要利用“任意区间”选小邻域，不能只在一个固定区间比较。",
+          "breakthrough": "负二阶导连续保号后制造局部严格反向，直接矛盾，不强行增加Taylor前置。",
+          "check": "作者预留整题隔离；两方向分别明确，a>b也已覆盖。",
+          "result": "充分必要均成立",
+          "selectionReason": "负二阶导连续保号后制造局部严格反向，直接矛盾，不强行增加Taylor前置。",
+          "conditionsAndUses": [
+            {
+              "condition": "二阶导连续且对任意不同a,b成立",
+              "use": "反向可选负二阶导的对称小邻域制造矛盾。"
+            }
+          ]
+        }
+      ],
+      "actualOriginalQuestions": [
+        {
+          "id": "M2-2022-Q21-WHOLE",
+          "originalMarker": null,
+          "rangeKind": "unnumbered-whole",
+          "text": "（本题满分12分）设函数 $f(x)$ 在 $(-\\infty,+\\infty)$ 上有二阶连续导数，证明：$f^{\\prime\\prime}(x)\\ge0$ 的充分必要条件是对任意不同的实数 $a,b$，都有 $f\\left(\\frac{a+b}{2}\\right)\\le\\frac1{b-a}\\int_a^bf(x)\\,dx$ 成立。",
+          "sharedConditions": "（本题满分12分）设函数 $f(x)$ 在 $(-\\infty,+\\infty)$ 上有二阶连续导数，证明：$f^{\\prime\\prime}(x)\\ge0$ 的充分必要条件是对任意不同的实数 $a,b$，都有 $f\\left(\\frac{a+b}{2}\\right)\\le\\frac1{b-a}\\int_a^bf(x)\\,dx$ 成立。",
+          "mathematics": {
+            "result": "充分必要均成立",
+            "connectedFullParentDerivationRef": "#/questionRecords/3/completeParentTeaching"
+          },
+          "teaching": {
+            "connectedFullParentLessonRef": "#/questionRecords/3/completeParentTeaching",
+            "retainAllOriginalPartsInOrder": true,
+            "notIndependentProblemCount": "原问不另计新父题，未编号多目标保持WHOLE。"
+          }
+        }
+      ]
+    }
+  ],
+  "reviewLimits": [
+    "独立性按先前实际接触如实记录",
+    "2021/2022/2026整题及标签解析全部仅作者",
+    "完整父题所有原问连贯，不拆成新独立题",
+    "无真实学生效果记录，未操作WPS/正式源/总账"
+  ]
+}

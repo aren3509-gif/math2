@@ -1,0 +1,383 @@
+{
+  "schemaVersion": "main-learning-body-v1",
+  "unitId": "U46",
+  "workedParentIds": [
+    "M2-2019-Q19"
+  ],
+  "sections": [
+    {
+      "id": "U46_START",
+      "title": "多瓣面积：先消除正负抵消，再作有限求和",
+      "level": 2,
+      "blocks": [
+        {
+          "kind": "paragraph",
+          "text": "本节要算前n瓣的真实面积及其极限。先会正弦的符号与周期、乘积求导、有限定积分和等比数列。需要的等比求和会就地推出，不把无限积分当作已知前置。"
+        }
+      ]
+    },
+    {
+      "id": "LOBES_SIGNS",
+      "title": "面积取绝对值，不能把负半波减掉",
+      "level": 2,
+      "blocks": [
+        {
+          "kind": "question",
+          "parentId": "M2-2019-Q19",
+          "rangeIds": [
+            "M2-2019-Q19-WHOLE"
+          ],
+          "stem": "（19）（本题满分10分）设n为正整数，记 $S_n$ 为曲线 $y=e^{-x}\\sin x$（$0\\le x\\le n\\pi$）与x轴所围图形的面积，求 $S_n$，并求 $\\lim\\limits_{n\\to\\infty}S_n$。",
+          "options": [],
+          "score": 10,
+          "sources": [
+            {
+              "sourceId": "src16",
+              "kind": "answer",
+              "relativePath": "资料/答案解析/数学二解析2019.pdf",
+              "physicalPage": 5,
+              "printedPage": null,
+              "sha256": "9b4d596acfa9e88c1ed468c0af0fbfa05b18d6053ee83da90e7ee01b2473516c",
+              "pageVerification": "本轮已实看此物理页对应完整题面/题解段；原历史定位保留为来源身份，不再表示当前未读。"
+            },
+            {
+              "sourceId": "src3",
+              "kind": "paper",
+              "relativePath": "资料/真题原卷/2019年考研数学（二）真题.pdf",
+              "physicalPage": 3,
+              "printedPage": 3,
+              "sha256": "283a55598e5cc520eff263ae30ed5c5eaf3896bb46435ac720a07871a6cd01a9",
+              "pageVerification": "主控原页已核"
+            }
+          ],
+          "originalParts": [],
+          "originalGraphics": null
+        },
+        {
+          "kind": "note",
+          "text": "考点：有符号积分与面积区别、逐瓣累加、数列极限。突破：在每个零点切段，所有面积保持非负。",
+          "styleRole": "旁注"
+        },
+        {
+          "kind": "paragraph",
+          "text": "零点是 $x=k\\pi$。令 $k=0,1,\\ldots,n-1$，在第k段 $[k\\pi,(k+1)\\pi]$ 内，正弦符号为 $(-1)^k$；端点为0不影响积分。所以："
+        },
+        {
+          "kind": "equation",
+          "latex": "S_n=\\sum_{k=0}^{n-1}A_k,\\qquad A_k=(-1)^k\\int_{k\\pi}^{(k+1)\\pi}e^{-x}\\sin x\\,dx.",
+          "editable": true
+        },
+        {
+          "kind": "paragraph",
+          "text": "求一次原函数即可复用于每段。指数乘正弦求导会同时出现正弦与余弦，故设 $F=e^{-x}(A\\sin x+B\\cos x)$，求导并匹配系数："
+        },
+        {
+          "kind": "equation",
+          "latex": "F^{\\prime}=e^{-x}[(-A-B)\\sin x+(A-B)\\cos x],\\qquad -A-B=1,\\quad A-B=0.",
+          "editable": true
+        },
+        {
+          "kind": "equation",
+          "latex": "A=B=-\\frac12,\\qquad F(x)=-\\frac12e^{-x}(\\sin x+\\cos x).",
+          "editable": true
+        },
+        {
+          "kind": "paragraph",
+          "text": "记 $q=e^{-\\pi}$，则 $0<q<1$。整数端点的正弦为0、余弦为 $(-1)^k$，从而："
+        },
+        {
+          "kind": "equation",
+          "latex": "F(k\\pi)=-\\frac12(-1)^kq^k,\\qquad A_k=(-1)^k[F((k+1)\\pi)-F(k\\pi)]=\\frac{1+q}{2}q^k.",
+          "editable": true
+        }
+      ]
+    },
+    {
+      "id": "LOBES_SUM_LIMIT",
+      "title": "先交Sn，再交它的极限",
+      "level": 2,
+      "blocks": [
+        {
+          "kind": "paragraph",
+          "text": "令 $T_n=1+q+\\cdots+q^{n-1}$。把它乘q再相减，中间项一一抵消，$(1-q)T_n=1-q^n$；分母非零因为q小于1。所以："
+        },
+        {
+          "kind": "equation",
+          "latex": "\\boxed{S_n=\\frac{1+q}{2}\\frac{1-q^n}{1-q}=\\frac{(1+e^{-\\pi})(1-e^{-n\\pi})}{2(1-e^{-\\pi})}.}",
+          "editable": true
+        },
+        {
+          "kind": "paragraph",
+          "text": "固定 $0<q<1$，等比幂 $q^n\\to0$。将这个基本数列极限代入已求的有限面积式："
+        },
+        {
+          "kind": "equation",
+          "latex": "\\boxed{\\lim_{n\\to\\infty}S_n=\\frac{1+q}{2(1-q)}=\\frac{1+e^{-\\pi}}{2(1-e^{-\\pi})}.}",
+          "editable": true
+        },
+        {
+          "kind": "note",
+          "text": "检查n=1应回到 $(1+q)/2$；增加一瓣后 $S_{n+1}-S_n=(1+q)q^n/2>0$，且有限Sn应小于极限。若出现正负瓣抵消，返回 $A_k$ 中的 $(-1)^k$；若有 $1+q$ 作求和分母，返回T与qT相减，不把几何面积当交错和。考场保留分段符号、原函数验导、端点差及有限等比和，常规系数匹配可压缩。",
+          "styleRole": "旁注"
+        }
+      ]
+    }
+  ],
+  "authorMetadata": {
+    "stage": "隔离审稿",
+    "sourceSnapshots": {
+      "M2-2019-Q19": {
+        "parentId": "M2-2019-Q19",
+        "fullOriginal": "（19）（本题满分10分）设n为正整数，记 \\(S_n\\) 为曲线 \\(y=e^{-x}\\sin x\\)（\\(0\\le x\\le n\\pi\\)）与x轴所围图形的面积，求 \\(S_n\\)，并求 \\(\\lim\\limits_{n\\to\\infty}S_n\\)。",
+        "options": [],
+        "originalParts": [
+          {
+            "label": null,
+            "rangeId": "M2-2019-Q19-WHOLE",
+            "originalText": "（19）（本题满分10分）设n为正整数，记 \\(S_n\\) 为曲线 \\(y=e^{-x}\\sin x\\)（\\(0\\le x\\le n\\pi\\)）与x轴所围图形的面积，求 \\(S_n\\)，并求 \\(\\lim\\limits_{n\\to\\infty}S_n\\)。",
+            "sharedConditions": "（19）（本题满分10分）设n为正整数，记 \\(S_n\\) 为曲线 \\(y=e^{-x}\\sin x\\)（\\(0\\le x\\le n\\pi\\)）与x轴所围图形的面积，求 \\(S_n\\)，并求 \\(\\lim\\limits_{n\\to\\infty}S_n\\)。",
+            "rangeKind": "unnumbered-whole",
+            "mathematics": {
+              "result": "Sn=(1+e^(−π))(1−e^(−nπ))/(2(1−e^(−π)))；极限(1+e^(−π))/(2(1−e^(−π)))",
+              "connectedFullParentDerivationRef": "#/questionRecords/0/completeParentTeaching"
+            },
+            "teaching": {
+              "connectedFullParentLessonRef": "#/questionRecords/0/completeParentTeaching",
+              "retainAllOriginalPartsInOrder": true,
+              "notIndependentProblemCount": "原问不另计新父题，未编号多目标保持WHOLE。"
+            }
+          }
+        ],
+        "originalGraphics": null,
+        "score": 10,
+        "kind": "solution",
+        "rangeIds": [
+          "M2-2019-Q19-WHOLE"
+        ],
+        "authorOnlyReserved": false,
+        "sources": [
+          {
+            "sourceId": "src16",
+            "kind": "answer",
+            "relativePath": "资料/答案解析/数学二解析2019.pdf",
+            "physicalPage": 5,
+            "printedPage": null,
+            "sha256": "9b4d596acfa9e88c1ed468c0af0fbfa05b18d6053ee83da90e7ee01b2473516c",
+            "pageVerification": "本轮已实看此物理页对应完整题面/题解段；原历史定位保留为来源身份，不再表示当前未读。"
+          },
+          {
+            "sourceId": "src3",
+            "kind": "paper",
+            "relativePath": "资料/真题原卷/2019年考研数学（二）真题.pdf",
+            "physicalPage": 3,
+            "printedPage": 3,
+            "sha256": "283a55598e5cc520eff263ae30ed5c5eaf3896bb46435ac720a07871a6cd01a9",
+            "pageVerification": "主控原页已核"
+          }
+        ],
+        "sourceReference": {
+          "path": "work/agents/figures-typeset/calculus-compilation/calculus-remaining-compilation.json",
+          "sha256": "07620a216f93710bea62e77fc550678055c9c78a910aedfb13e81415387dba88",
+          "field": "questionBank/M2-2019-Q19"
+        },
+        "sourceRecord": {
+          "parentId": "M2-2019-Q19",
+          "rangeIds": [
+            "M2-2019-Q19-WHOLE"
+          ],
+          "kind": "solution",
+          "score": 10,
+          "fullStem": "（19）（本题满分10分）设n为正整数，记 \\(S_n\\) 为曲线 \\(y=e^{-x}\\sin x\\)（\\(0\\le x\\le n\\pi\\)）与x轴所围图形的面积，求 \\(S_n\\)，并求 \\(\\lim\\limits_{n\\to\\infty}S_n\\)。",
+          "options": null,
+          "sources": [
+            {
+              "sourceId": "src16",
+              "kind": "answer",
+              "relativePath": "资料/答案解析/数学二解析2019.pdf",
+              "physicalPage": 5,
+              "printedPage": null,
+              "sha256": "9b4d596acfa9e88c1ed468c0af0fbfa05b18d6053ee83da90e7ee01b2473516c",
+              "pageVerification": "本轮已实看此物理页对应完整题面/题解段；原历史定位保留为来源身份，不再表示当前未读。"
+            },
+            {
+              "sourceId": "src3",
+              "kind": "paper",
+              "relativePath": "资料/真题原卷/2019年考研数学（二）真题.pdf",
+              "physicalPage": 3,
+              "printedPage": 3,
+              "sha256": "283a55598e5cc520eff263ae30ed5c5eaf3896bb46435ac720a07871a6cd01a9",
+              "pageVerification": "主控原页已核"
+            }
+          ],
+          "authorOnlyReserved": false,
+          "independentStatus": "首次独推的历史状态见historicalIndependentStatus；当前已读完整参考段并比对，是否盲审仍按此前实际接触。",
+          "answer": "Sn=(1+e^(−π))(1−e^(−nπ))/(2(1−e^(−π)))；极限(1+e^(−π))/(2(1−e^(−π)))",
+          "independentFile": "geometry-physics-independent-before-comparison.json",
+          "referenceComparison": "完整原卷和对应参考段已实看，结果一致；所有原问保留。",
+          "historicalIndependentStatus": "对应参考p5尚未看，完整原卷无附答案，先落独推后比",
+          "completeParentTeaching": [
+            {
+              "parentId": "M2-2019-Q19",
+              "goal": "连贯求Sn并求它的极限，两项原问都完成。",
+              "firstWrittenLine": "S_n=\\sum_{k=0}^{n-1}\\int_{k\\pi}^{(k+1)\\pi}e^{-x}|\\sin x|dx.",
+              "blocks": [
+                {
+                  "text": "① sinx的零点为kπ，每两个相邻零点之间是一瓣。在第k瓣令x=kπ+u，u从0到π。此时绝对值sin(kπ+u)等于sin u，指数留下e^{-kπ}。",
+                  "latex": "S_n=\\sum_{k=0}^{n-1}e^{-k\\pi}\\int_0^\\pi e^{-u}\\sin udu"
+                },
+                {
+                  "text": "② 对第一瓣积分，可用两次分部积分解回自身，也可先求导验证下面原函数。",
+                  "latex": "\\frac d{du}\\left[-\\frac12e^{-u}(\\sin u+\\cos u)\\right]=e^{-u}\\sin u"
+                },
+                {
+                  "text": "③ 代0与π。",
+                  "latex": "\\int_0^\\pi e^{-u}\\sin udu=\\frac{1+e^{-\\pi}}2"
+                },
+                {
+                  "text": "④ 设q=e^{-π}，0<q<1，n瓣为等比和。",
+                  "latex": "S_n=\\frac{1+q}{2}\\frac{1-q^n}{1-q}"
+                },
+                {
+                  "text": "⑤ q^n趋0，得到第二问。",
+                  "latex": "\\lim_{n\\to\\infty}S_n=\\frac{1+q}{2(1-q)}=\\frac12+\\frac1{e^\\pi-1}"
+                }
+              ],
+              "knowledge": [
+                "几何面积绝对值",
+                "分瓣平移",
+                "分部积分",
+                "等比求和",
+                "极限"
+              ],
+              "difficulty": "将带符号积分当总面积会使正负瓣抵消，结果错误。",
+              "breakthrough": "先只算一瓣，其他瓣通过指数倍数相加。",
+              "check": "n=1回到首瓣面积；Sn随n增大而增大且有有限上界。",
+              "result": "Sn=(1+e^(−π))(1−e^(−nπ))/(2(1−e^(−π)))；极限(1+e^(−π))/(2(1−e^(−π)))",
+              "selectionReason": "先只算一瓣，其他瓣通过指数倍数相加。",
+              "conditionsAndUses": [
+                {
+                  "condition": "n正整数且范围0至nπ",
+                  "use": "正好分成n瓣，不能只积分带符号函数。"
+                }
+              ],
+              "errorsAndRemediation": [
+                {
+                  "wrong": "直接积分sin不取正",
+                  "returnAnchor": "AREA-B01",
+                  "action": "在kπ处分瓣"
+                },
+                {
+                  "wrong": "只给极限略Sn",
+                  "returnAnchor": "AREA-B02",
+                  "action": "先写有限等比和含q^n"
+                }
+              ]
+            }
+          ],
+          "actualOriginalQuestions": [
+            {
+              "id": "M2-2019-Q19-WHOLE",
+              "originalMarker": null,
+              "rangeKind": "unnumbered-whole",
+              "text": "（19）（本题满分10分）设n为正整数，记 \\(S_n\\) 为曲线 \\(y=e^{-x}\\sin x\\)（\\(0\\le x\\le n\\pi\\)）与x轴所围图形的面积，求 \\(S_n\\)，并求 \\(\\lim\\limits_{n\\to\\infty}S_n\\)。",
+              "sharedConditions": "（19）（本题满分10分）设n为正整数，记 \\(S_n\\) 为曲线 \\(y=e^{-x}\\sin x\\)（\\(0\\le x\\le n\\pi\\)）与x轴所围图形的面积，求 \\(S_n\\)，并求 \\(\\lim\\limits_{n\\to\\infty}S_n\\)。",
+              "mathematics": {
+                "result": "Sn=(1+e^(−π))(1−e^(−nπ))/(2(1−e^(−π)))；极限(1+e^(−π))/(2(1−e^(−π)))",
+                "connectedFullParentDerivationRef": "#/questionRecords/0/completeParentTeaching"
+              },
+              "teaching": {
+                "connectedFullParentLessonRef": "#/questionRecords/0/completeParentTeaching",
+                "retainAllOriginalPartsInOrder": true,
+                "notIndependentProblemCount": "原问不另计新父题，未编号多目标保持WHOLE。"
+              }
+            }
+          ],
+          "teaching": {
+            "parentId": "M2-2019-Q19",
+            "goal": "连贯求Sn并求它的极限，两项原问都完成。",
+            "firstWrittenLine": "S_n=\\sum_{k=0}^{n-1}\\int_{k\\pi}^{(k+1)\\pi}e^{-x}|\\sin x|dx.",
+            "blocks": [
+              {
+                "text": "① sinx的零点为kπ，每两个相邻零点之间是一瓣。在第k瓣令x=kπ+u，u从0到π。此时绝对值sin(kπ+u)等于sin u，指数留下e^{-kπ}。",
+                "latex": "S_n=\\sum_{k=0}^{n-1}e^{-k\\pi}\\int_0^\\pi e^{-u}\\sin udu"
+              },
+              {
+                "text": "② 对第一瓣积分，可用两次分部积分解回自身，也可先求导验证下面原函数。",
+                "latex": "\\frac d{du}\\left[-\\frac12e^{-u}(\\sin u+\\cos u)\\right]=e^{-u}\\sin u"
+              },
+              {
+                "text": "③ 代0与π。",
+                "latex": "\\int_0^\\pi e^{-u}\\sin udu=\\frac{1+e^{-\\pi}}2"
+              },
+              {
+                "text": "④ 设q=e^{-π}，0<q<1，n瓣为等比和。",
+                "latex": "S_n=\\frac{1+q}{2}\\frac{1-q^n}{1-q}"
+              },
+              {
+                "text": "⑤ q^n趋0，得到第二问。",
+                "latex": "\\lim_{n\\to\\infty}S_n=\\frac{1+q}{2(1-q)}=\\frac12+\\frac1{e^\\pi-1}"
+              }
+            ],
+            "knowledge": [
+              "几何面积绝对值",
+              "分瓣平移",
+              "分部积分",
+              "等比求和",
+              "极限"
+            ],
+            "difficulty": "将带符号积分当总面积会使正负瓣抵消，结果错误。",
+            "breakthrough": "先只算一瓣，其他瓣通过指数倍数相加。",
+            "check": "n=1回到首瓣面积；Sn随n增大而增大且有有限上界。",
+            "result": "Sn=(1+e^(−π))(1−e^(−nπ))/(2(1−e^(−π)))；极限(1+e^(−π))/(2(1−e^(−π)))",
+            "selectionReason": "先只算一瓣，其他瓣通过指数倍数相加。",
+            "conditionsAndUses": [
+              {
+                "condition": "n正整数且范围0至nπ",
+                "use": "正好分成n瓣，不能只积分带符号函数。"
+              }
+            ],
+            "errorsAndRemediation": [
+              {
+                "wrong": "直接积分sin不取正",
+                "returnAnchor": "AREA-B01",
+                "action": "在kπ处分瓣"
+              },
+              {
+                "wrong": "只给极限略Sn",
+                "returnAnchor": "AREA-B02",
+                "action": "先写有限等比和含q^n"
+              }
+            ]
+          }
+        },
+        "sourceRefs": [
+          {
+            "path": "资料/答案解析/数学二解析2019.pdf",
+            "sha256": "9b4d596acfa9e88c1ed468c0af0fbfa05b18d6053ee83da90e7ee01b2473516c",
+            "physicalPage": 5,
+            "printedPage": null,
+            "kind": "answer",
+            "sourceId": "src16"
+          },
+          {
+            "path": "资料/真题原卷/2019年考研数学（二）真题.pdf",
+            "sha256": "283a55598e5cc520eff263ae30ed5c5eaf3896bb46435ac720a07871a6cd01a9",
+            "physicalPage": 3,
+            "printedPage": 3,
+            "kind": "paper",
+            "sourceId": "src3"
+          }
+        ],
+        "source": {
+          "path": "work/agents/figures-typeset/fullbook-integrals/U-INT-AREA-AND-RATE-complete-draft.json",
+          "sha256": "ca8e87ea9f1da525200791c8b0ee38c613855ea7168cb015ba0a522f765d1e13",
+          "field": "questionRecords/0"
+        }
+      }
+    },
+    "choiceDraft": "data/正文优选工单-面积物理微元-选法草稿.json",
+    "exportPolicy": "只导出sections",
+    "notationNormalization": "只将行内数学定界符\\(和\\)替为成对$；选择题从完整原文中拆出题干和原顺序四选项，不改数学命令或cases行分隔。",
+    "navigation": "后置"
+  }
+}

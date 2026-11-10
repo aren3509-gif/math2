@@ -1,0 +1,440 @@
+{
+  "schemaVersion": "main-learning-body-v1",
+  "unitId": "U47",
+  "workedParentIds": [
+    "M2-2020-Q18"
+  ],
+  "sections": [
+    {
+      "id": "U47_START",
+      "title": "函数关系接旋转体：先求边界，再列截面",
+      "level": 2,
+      "blocks": [
+        {
+          "kind": "paragraph",
+          "text": "本节要完整交付函数与体积。先会正数根式、联立消元、单调性及U44的圆环截面。函数关系的输出只确定曲线；还须结合水平线与纵轴，才能确定旋转区域。"
+        }
+      ]
+    },
+    {
+      "id": "RECIPROCAL_FUNCTION",
+      "title": "把同一关系在倒数点再写一次",
+      "level": 2,
+      "blocks": [
+        {
+          "kind": "question",
+          "parentId": "M2-2020-Q18",
+          "rangeIds": [
+            "M2-2020-Q18-WHOLE"
+          ],
+          "stem": "（18）（本题满分10分）设函数 $f(x)$ 的定义域为 $(0,+\\infty)$ 且满足 $2f(x)+x^2f\\left(\\frac1x\\right)=\\frac{x^2+2x}{\\sqrt{1+x^2}}$。求 $f(x)$，并求曲线 $y=f(x)$，$y=\\frac12$，$y=\\frac{\\sqrt3}{2}$ 及 $y$ 轴所围图形绕 $x$ 轴旋转所成旋转体的体积。",
+          "options": [],
+          "score": 10,
+          "sources": [
+            {
+              "sourceId": "src17",
+              "kind": "answer",
+              "relativePath": "资料/答案解析/数学二解析2020.pdf",
+              "physicalPage": 6,
+              "printedPage": null,
+              "sha256": "19bea13de6d530127921a3917f0dabdbd5e6f158d3ae6747426611de5b553f2c",
+              "pageVerification": "本轮已实看此物理页对应完整题面/题解段；原历史定位保留为来源身份，不再表示当前未读。"
+            },
+            {
+              "sourceId": "src4",
+              "kind": "paper",
+              "relativePath": "资料/真题原卷/2020年考研数学（二）真题.pdf",
+              "physicalPage": 4,
+              "printedPage": 3,
+              "sha256": "16418550646092f294bc9e2987f405f26061270ffda0d731ff992c036ae96a69",
+              "pageVerification": "主控原页已核"
+            }
+          ],
+          "originalParts": [],
+          "originalGraphics": null
+        },
+        {
+          "kind": "note",
+          "text": "考点：函数方程、正数根式、分段圆环体积。难点：倒数替换后要把系数和根式全部同步变换。",
+          "styleRole": "旁注"
+        },
+        {
+          "kind": "paragraph",
+          "text": "定义域是 $x>0$，所以倒数 $1/x$ 仍在定义域内；且 $\\sqrt{1+1/x^2}=\\sqrt{1+x^2}/x$，不能漏掉正数条件。对原关系以 $1/x$ 代x，再整体乘 $x^2$："
+        },
+        {
+          "kind": "equation",
+          "latex": "f(x)+2x^2f(1/x)=\\frac{x+2x^2}{\\sqrt{1+x^2}}.",
+          "editable": true
+        },
+        {
+          "kind": "paragraph",
+          "text": "原关系乘2再减这条式子，倒数点的函数值消掉："
+        },
+        {
+          "kind": "equation",
+          "latex": "3f(x)=\\frac{2(x^2+2x)-(x+2x^2)}{\\sqrt{1+x^2}}=\\frac{3x}{\\sqrt{1+x^2}},\\qquad\\boxed{f(x)=\\frac{x}{\\sqrt{1+x^2}}\\ (x>0).}",
+          "editable": true
+        },
+        {
+          "kind": "paragraph",
+          "text": "回代时 $f(1/x)=1/\\sqrt{1+x^2}$，故原左端恰为 $(2x+x^2)/\\sqrt{1+x^2}$。函数关系已满足，但原题后面的体积还没有完成。"
+        }
+      ]
+    },
+    {
+      "id": "RECIPROCAL_REGION",
+      "title": "区域在水平线之间，竖直截线要分两段",
+      "level": 2,
+      "blocks": [
+        {
+          "kind": "equation",
+          "latex": "f^{\\prime}(x)=\\frac1{(1+x^2)^{3/2}}>0,\\qquad f(x)=\\frac12\\Rightarrow x=\\frac1{\\sqrt3},\\qquad f(x)=\\frac{\\sqrt3}{2}\\Rightarrow x=\\sqrt3.",
+          "editable": true
+        },
+        {
+          "kind": "paragraph",
+          "text": "两交点求解均取正根。区域的上边是较高水平线，左边是纵轴；下边先由较低水平线提供，越过第一个交点后才由曲线提供。"
+        },
+        {
+          "kind": "figure",
+          "path": "work/agents/figures-typeset/fullbook-integrals/figures/2020Q18-region-washers.png",
+          "source": "work/agents/figures-typeset/fullbook-integrals/figures/2020Q18-region-washers.svg",
+          "sha256": "b392cca4c0c75e4da777b3db79c70ddd53291fe54a2fb80ff203fa8d8d8bf103",
+          "role": "解析示意",
+          "purpose": "同一区域的两类竖直截线，避免把整个x区间都用曲线作内半径",
+          "targetWidthCm": 16.6
+        },
+        {
+          "kind": "table",
+          "headers": [
+            "横坐标范围",
+            "外半径R",
+            "内半径r"
+          ],
+          "rows": [
+            [
+              "$0\\le x\\le1/\\sqrt3$",
+              "$\\sqrt3/2$",
+              "$1/2$"
+            ],
+            [
+              "$1/\\sqrt3\\le x\\le\\sqrt3$",
+              "$\\sqrt3/2$",
+              "$f(x)$"
+            ]
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "text": "纵轴是区域的边界，并不要求原函数在0有定义；左侧这一段的截线两端本来就是水平线。两段都绕x轴形成圆环，用外圆面积减内圆面积："
+        },
+        {
+          "kind": "equation",
+          "latex": "V=\\pi\\int_0^{1/\\sqrt3}\\left(\\frac34-\\frac14\\right)dx+\\pi\\int_{1/\\sqrt3}^{\\sqrt3}\\left(\\frac34-\\frac{x^2}{1+x^2}\\right)dx.",
+          "editable": true
+        },
+        {
+          "kind": "equation",
+          "latex": "\\frac34-\\frac{x^2}{1+x^2}=\\frac1{1+x^2}-\\frac14,\\qquad V=\\frac\\pi{2\\sqrt3}+\\pi\\left[\\arctan x-\\frac x4\\right]_{1/\\sqrt3}^{\\sqrt3}.",
+          "editable": true
+        },
+        {
+          "kind": "equation",
+          "latex": "V=\\frac\\pi{2\\sqrt3}+\\pi\\left[\\frac\\pi3-\\frac\\pi6-\\frac14\\left(\\sqrt3-\\frac1{\\sqrt3}\\right)\\right]=\\boxed{\\frac{\\pi^2}{6}.}",
+          "editable": true
+        },
+        {
+          "kind": "note",
+          "text": "回查每段 $R\\ge r\\ge0$，第一段的内半径不是f(x)。若从头到尾用同一曲线作下边，返回图与截线表；若只交f，返回原题第二项所求。考场压缩保留倒数替换式、消元结果、分段半径和两段体积式，不省实际分段。",
+          "styleRole": "旁注"
+        }
+      ]
+    }
+  ],
+  "authorMetadata": {
+    "stage": "隔离审稿",
+    "sourceSnapshots": {
+      "M2-2020-Q18": {
+        "parentId": "M2-2020-Q18",
+        "fullOriginal": "（18）（本题满分10分）设函数 \\(f(x)\\) 的定义域为 \\((0,+\\infty)\\) 且满足 \\(2f(x)+x^2f\\left(\\frac1x\\right)=\\frac{x^2+2x}{\\sqrt{1+x^2}}\\)。求 \\(f(x)\\)，并求曲线 \\(y=f(x)\\)，\\(y=\\frac12\\)，\\(y=\\frac{\\sqrt3}{2}\\) 及 \\(y\\) 轴所围图形绕 \\(x\\) 轴旋转所成旋转体的体积。",
+        "options": [],
+        "originalParts": [
+          {
+            "label": null,
+            "rangeId": "M2-2020-Q18-WHOLE",
+            "originalText": "（18）（本题满分10分）设函数 \\(f(x)\\) 的定义域为 \\((0,+\\infty)\\) 且满足 \\(2f(x)+x^2f\\left(\\frac1x\\right)=\\frac{x^2+2x}{\\sqrt{1+x^2}}\\)。求 \\(f(x)\\)，并求曲线 \\(y=f(x)\\)，\\(y=\\frac12\\)，\\(y=\\frac{\\sqrt3}{2}\\) 及 \\(y\\) 轴所围图形绕 \\(x\\) 轴旋转所成旋转体的体积。",
+            "sharedConditions": "（18）（本题满分10分）设函数 \\(f(x)\\) 的定义域为 \\((0,+\\infty)\\) 且满足 \\(2f(x)+x^2f\\left(\\frac1x\\right)=\\frac{x^2+2x}{\\sqrt{1+x^2}}\\)。求 \\(f(x)\\)，并求曲线 \\(y=f(x)\\)，\\(y=\\frac12\\)，\\(y=\\frac{\\sqrt3}{2}\\) 及 \\(y\\) 轴所围图形绕 \\(x\\) 轴旋转所成旋转体的体积。",
+            "rangeKind": "unnumbered-whole",
+            "mathematics": {
+              "result": "f=x/√(1+x²)，体积π²/6。",
+              "connectedFullParentDerivationRef": "#/questionRecords/0/completeParentTeaching"
+            },
+            "teaching": {
+              "connectedFullParentLessonRef": "#/questionRecords/0/completeParentTeaching",
+              "retainAllOriginalPartsInOrder": true,
+              "notIndependentProblemCount": "原问不另计新父题，未编号多目标保持WHOLE。"
+            }
+          }
+        ],
+        "originalGraphics": null,
+        "score": 10,
+        "kind": "solution",
+        "rangeIds": [
+          "M2-2020-Q18-WHOLE"
+        ],
+        "authorOnlyReserved": false,
+        "sources": [
+          {
+            "sourceId": "src17",
+            "kind": "answer",
+            "relativePath": "资料/答案解析/数学二解析2020.pdf",
+            "physicalPage": 6,
+            "printedPage": null,
+            "sha256": "19bea13de6d530127921a3917f0dabdbd5e6f158d3ae6747426611de5b553f2c",
+            "pageVerification": "本轮已实看此物理页对应完整题面/题解段；原历史定位保留为来源身份，不再表示当前未读。"
+          },
+          {
+            "sourceId": "src4",
+            "kind": "paper",
+            "relativePath": "资料/真题原卷/2020年考研数学（二）真题.pdf",
+            "physicalPage": 4,
+            "printedPage": 3,
+            "sha256": "16418550646092f294bc9e2987f405f26061270ffda0d731ff992c036ae96a69",
+            "pageVerification": "主控原页已核"
+          }
+        ],
+        "sourceReference": {
+          "path": "work/agents/figures-typeset/calculus-compilation/calculus-remaining-compilation.json",
+          "sha256": "07620a216f93710bea62e77fc550678055c9c78a910aedfb13e81415387dba88",
+          "field": "questionBank/M2-2020-Q18"
+        },
+        "sourceRecord": {
+          "parentId": "M2-2020-Q18",
+          "rangeIds": [
+            "M2-2020-Q18-WHOLE"
+          ],
+          "kind": "solution",
+          "score": 10,
+          "fullStem": "（18）（本题满分10分）设函数 \\(f(x)\\) 的定义域为 \\((0,+\\infty)\\) 且满足 \\(2f(x)+x^2f\\left(\\frac1x\\right)=\\frac{x^2+2x}{\\sqrt{1+x^2}}\\)。求 \\(f(x)\\)，并求曲线 \\(y=f(x)\\)，\\(y=\\frac12\\)，\\(y=\\frac{\\sqrt3}{2}\\) 及 \\(y\\) 轴所围图形绕 \\(x\\) 轴旋转所成旋转体的体积。",
+          "sources": [
+            {
+              "sourceId": "src17",
+              "kind": "answer",
+              "relativePath": "资料/答案解析/数学二解析2020.pdf",
+              "physicalPage": 6,
+              "printedPage": null,
+              "sha256": "19bea13de6d530127921a3917f0dabdbd5e6f158d3ae6747426611de5b553f2c",
+              "pageVerification": "本轮已实看此物理页对应完整题面/题解段；原历史定位保留为来源身份，不再表示当前未读。"
+            },
+            {
+              "sourceId": "src4",
+              "kind": "paper",
+              "relativePath": "资料/真题原卷/2020年考研数学（二）真题.pdf",
+              "physicalPage": 4,
+              "printedPage": 3,
+              "sha256": "16418550646092f294bc9e2987f405f26061270ffda0d731ff992c036ae96a69",
+              "pageVerification": "主控原页已核"
+            }
+          ],
+          "allSourcePagesActuallyViewed": true,
+          "authorOnlyReserved": false,
+          "completeMainExplanation": "见本单元guidedExample，全部原问连贯保留",
+          "rootMathematicalInput": {
+            "parentId": "M2-2020-Q18",
+            "independentSteps": [
+              "x>0确保1/x仍在定义域，sqrt(1+1/x²)=sqrt(1+x²)/x。原式2f(x)+x²f(1/x)=(x²+2x)/sqrt(1+x²)。代1/x后乘x²得f(x)+2x²f(1/x)=(x+2x²)/sqrt(1+x²)。两倍原式减后式：3f(x)=3x/sqrt(1+x²)，故f=x/sqrt(1+x²)。",
+              "回代：f(1/x)=1/sqrt(1+x²)，所以2f+x²f(1/x)=(2x+x²)/sqrt(1+x²)，满足。f从0到1严格增，解x=y/sqrt(1-y²)，y∈[1/2,sqrt3/2]。围成区域D={(x,y):1/2≤y≤sqrt3/2,0≤x≤y/sqrt(1-y²)}。",
+              "横向薄条绕x轴形成圆柱壳，半径y、壳高x(y)、厚度dy，所以V=2π∫(1/2到sqrt3/2)y²/sqrt(1-y²)dy。令y=sinθ，θ∈[π/6,π/3]，cosθ>0，根式=cosθ，dy=cosθdθ，得V=2π∫sin²θdθ=π[θ−sin2θ/2]边界=π²/6。",
+              "独立回查用垂直截面圆环：x∈[0,1/sqrt3]内外半径固定1/2、sqrt3/2；x∈[1/sqrt3,sqrt3]内半径f(x)，外半径sqrt3/2。V=π/(2sqrt3)+π∫(1/sqrt3到sqrt3)[−1/4+1/(1+x²)]dx=π²/6。"
+            ],
+            "checks": "绕x轴壳半径是y；不能误用y轴旋转。平方后反解须保留x>0、y>0分支，x=0仅为封闭边界，不改变f原定义域。",
+            "result": "f(x)=x/sqrt(1+x²)，x>0；V=π²/6",
+            "classificationPending": "方程联立消元输出f，再作为体积建模输入；壳法需要三角换元，圆环法有直接标准原函数可减少独立积分方法，整题至少核此合格替代后裁定。"
+          },
+          "independence": "基于主控已完成独立推导写教学；代理后读原卷完整题与解析复验，不另冒称盲解",
+          "answerComparison": "主结果与主控推导及参考解析一致；端点/定义域/不同根定位由正文补齐",
+          "status": "完整教学源待主控审，不是正式发布",
+          "completeParentTeaching": [
+            {
+              "parentId": "M2-2020-Q18",
+              "goal": "求定义域内的函数，并求指定区域绕指定横轴的体积。",
+              "firstWrittenLine": "2f(x)+x^2f(1/x)=\\frac{x^2+2x}{\\sqrt{1+x^2}},\\qquad x>0.",
+              "blocks": [
+                {
+                  "text": "① 代入倒数并乘 $x^2$，利用正数条件准确化简根式，得到第二条等式。",
+                  "latex": "f(x)+2x^2f(1/x)=\\frac{x+2x^2}{\\sqrt{1+x^2}}"
+                },
+                {
+                  "text": "② 两倍原式减新式，消去倒数点的函数值。",
+                  "latex": "3f(x)=\\frac{3x}{\\sqrt{1+x^2}}\\Longrightarrow f(x)=\\frac{x}{\\sqrt{1+x^2}}\\quad(x>0)"
+                },
+                {
+                  "text": "③ 回代验证函数关系：",
+                  "latex": "f(1/x)=\\frac1{\\sqrt{1+x^2}},\\quad2f(x)+x^2f(1/x)=\\frac{2x+x^2}{\\sqrt{1+x^2}}"
+                },
+                {
+                  "text": "④ 找水平线与曲线交点。函数在正半轴严格增；解方程时保留正分支。",
+                  "latex": "f^\\prime(x)=\\frac1{(1+x^2)^{3/2}}>0,\\qquad f(x)=\\frac12\\Longrightarrow x=\\frac1{\\sqrt3},\\quad f(x)=\\frac{\\sqrt3}{2}\\Longrightarrow x=\\sqrt3"
+                },
+                {
+                  "text": "⑤ 看解析示意：在左段，区域竖直线段上下端都是水平线；在右段，下端改为曲线。纵轴只作为封闭边界，不把原函数定义域改成含零。",
+                  "latex": "\\begin{array}{c|c|c}x\\text{范围}&R&r\\\\[2pt]0\\le x\\le1/\\sqrt3&\\sqrt3/2&1/2\\\\[2pt]1/\\sqrt3\\le x\\le\\sqrt3&\\sqrt3/2&f(x)\\end{array}"
+                },
+                {
+                  "text": "⑥ 以外圆面积减内圆面积，按分段写完整定积分。",
+                  "latex": "V=\\pi\\int_0^{1/\\sqrt3}\\left(\\frac34-\\frac14\\right)dx+\\pi\\int_{1/\\sqrt3}^{\\sqrt3}\\left(\\frac34-\\frac{x^2}{1+x^2}\\right)dx"
+                },
+                {
+                  "text": "⑦ 化为标准原函数。",
+                  "latex": "V=\\frac\\pi{2\\sqrt3}+\\pi\\left[\\arctan x-\\frac x4\\right]_{1/\\sqrt3}^{\\sqrt3}"
+                },
+                {
+                  "text": "⑧ 两个反正切值分别是 $\\pi/6$ 和 $\\pi/3$；代入后非圆周率项相消。",
+                  "latex": "V=\\frac\\pi{2\\sqrt3}+\\pi\\left[\\frac\\pi3-\\frac\\pi6-\\frac14\\left(\\sqrt3-\\frac1{\\sqrt3}\\right)\\right]=\\frac{\\pi^2}{6}"
+                },
+                {
+                  "text": "完整结果是上述正半轴函数与体积，不能只交函数表达式而略掉后面的旋转任务。"
+                }
+              ],
+              "knowledge": [
+                "函数关系联立",
+                "正根式分支",
+                "区域交点",
+                "圆环体积",
+                "反正切定积分"
+              ],
+              "difficulty": "函数的输出必须转成区域的实际上下边界；同一外半径下内半径会变。",
+              "breakthrough": "先画旋转前的平面区域，沿横坐标走一遍，找下端从水平线切换成曲线的位置。",
+              "check": "正半轴代回函数关系；体积用平方半径差且为正；主控另用水平壳法独算同值作作者核验，不给初学者重复两套完整长解。",
+              "selectionReason": "先画旋转前的平面区域，沿横坐标走一遍，找下端从水平线切换成曲线的位置。",
+              "errorsAndRemediation": [
+                {
+                  "wrong": "误认f(x)=f(1/x)",
+                  "returnAnchor": "VOL-B01",
+                  "action": "另写变换后的恒等式"
+                },
+                {
+                  "wrong": "整段内半径同一条",
+                  "returnAnchor": "VOL-B02",
+                  "action": "先标x=1/√3切换点"
+                }
+              ]
+            }
+          ],
+          "answer": "f=x/√(1+x²)，体积π²/6。",
+          "actualOriginalQuestions": [
+            {
+              "id": "M2-2020-Q18-WHOLE",
+              "originalMarker": null,
+              "rangeKind": "unnumbered-whole",
+              "text": "（18）（本题满分10分）设函数 \\(f(x)\\) 的定义域为 \\((0,+\\infty)\\) 且满足 \\(2f(x)+x^2f\\left(\\frac1x\\right)=\\frac{x^2+2x}{\\sqrt{1+x^2}}\\)。求 \\(f(x)\\)，并求曲线 \\(y=f(x)\\)，\\(y=\\frac12\\)，\\(y=\\frac{\\sqrt3}{2}\\) 及 \\(y\\) 轴所围图形绕 \\(x\\) 轴旋转所成旋转体的体积。",
+              "sharedConditions": "（18）（本题满分10分）设函数 \\(f(x)\\) 的定义域为 \\((0,+\\infty)\\) 且满足 \\(2f(x)+x^2f\\left(\\frac1x\\right)=\\frac{x^2+2x}{\\sqrt{1+x^2}}\\)。求 \\(f(x)\\)，并求曲线 \\(y=f(x)\\)，\\(y=\\frac12\\)，\\(y=\\frac{\\sqrt3}{2}\\) 及 \\(y\\) 轴所围图形绕 \\(x\\) 轴旋转所成旋转体的体积。",
+              "mathematics": {
+                "result": "f=x/√(1+x²)，体积π²/6。",
+                "connectedFullParentDerivationRef": "#/questionRecords/0/completeParentTeaching"
+              },
+              "teaching": {
+                "connectedFullParentLessonRef": "#/questionRecords/0/completeParentTeaching",
+                "retainAllOriginalPartsInOrder": true,
+                "notIndependentProblemCount": "原问不另计新父题，未编号多目标保持WHOLE。"
+              }
+            }
+          ],
+          "teaching": {
+            "parentId": "M2-2020-Q18",
+            "goal": "求定义域内的函数，并求指定区域绕指定横轴的体积。",
+            "firstWrittenLine": "2f(x)+x^2f(1/x)=\\frac{x^2+2x}{\\sqrt{1+x^2}},\\qquad x>0.",
+            "blocks": [
+              {
+                "text": "① 代入倒数并乘 $x^2$，利用正数条件准确化简根式，得到第二条等式。",
+                "latex": "f(x)+2x^2f(1/x)=\\frac{x+2x^2}{\\sqrt{1+x^2}}"
+              },
+              {
+                "text": "② 两倍原式减新式，消去倒数点的函数值。",
+                "latex": "3f(x)=\\frac{3x}{\\sqrt{1+x^2}}\\Longrightarrow f(x)=\\frac{x}{\\sqrt{1+x^2}}\\quad(x>0)"
+              },
+              {
+                "text": "③ 回代验证函数关系：",
+                "latex": "f(1/x)=\\frac1{\\sqrt{1+x^2}},\\quad2f(x)+x^2f(1/x)=\\frac{2x+x^2}{\\sqrt{1+x^2}}"
+              },
+              {
+                "text": "④ 找水平线与曲线交点。函数在正半轴严格增；解方程时保留正分支。",
+                "latex": "f^\\prime(x)=\\frac1{(1+x^2)^{3/2}}>0,\\qquad f(x)=\\frac12\\Longrightarrow x=\\frac1{\\sqrt3},\\quad f(x)=\\frac{\\sqrt3}{2}\\Longrightarrow x=\\sqrt3"
+              },
+              {
+                "text": "⑤ 看解析示意：在左段，区域竖直线段上下端都是水平线；在右段，下端改为曲线。纵轴只作为封闭边界，不把原函数定义域改成含零。",
+                "latex": "\\begin{array}{c|c|c}x\\text{范围}&R&r\\\\[2pt]0\\le x\\le1/\\sqrt3&\\sqrt3/2&1/2\\\\[2pt]1/\\sqrt3\\le x\\le\\sqrt3&\\sqrt3/2&f(x)\\end{array}"
+              },
+              {
+                "text": "⑥ 以外圆面积减内圆面积，按分段写完整定积分。",
+                "latex": "V=\\pi\\int_0^{1/\\sqrt3}\\left(\\frac34-\\frac14\\right)dx+\\pi\\int_{1/\\sqrt3}^{\\sqrt3}\\left(\\frac34-\\frac{x^2}{1+x^2}\\right)dx"
+              },
+              {
+                "text": "⑦ 化为标准原函数。",
+                "latex": "V=\\frac\\pi{2\\sqrt3}+\\pi\\left[\\arctan x-\\frac x4\\right]_{1/\\sqrt3}^{\\sqrt3}"
+              },
+              {
+                "text": "⑧ 两个反正切值分别是 $\\pi/6$ 和 $\\pi/3$；代入后非圆周率项相消。",
+                "latex": "V=\\frac\\pi{2\\sqrt3}+\\pi\\left[\\frac\\pi3-\\frac\\pi6-\\frac14\\left(\\sqrt3-\\frac1{\\sqrt3}\\right)\\right]=\\frac{\\pi^2}{6}"
+              },
+              {
+                "text": "完整结果是上述正半轴函数与体积，不能只交函数表达式而略掉后面的旋转任务。"
+              }
+            ],
+            "knowledge": [
+              "函数关系联立",
+              "正根式分支",
+              "区域交点",
+              "圆环体积",
+              "反正切定积分"
+            ],
+            "difficulty": "函数的输出必须转成区域的实际上下边界；同一外半径下内半径会变。",
+            "breakthrough": "先画旋转前的平面区域，沿横坐标走一遍，找下端从水平线切换成曲线的位置。",
+            "check": "正半轴代回函数关系；体积用平方半径差且为正；主控另用水平壳法独算同值作作者核验，不给初学者重复两套完整长解。",
+            "selectionReason": "先画旋转前的平面区域，沿横坐标走一遍，找下端从水平线切换成曲线的位置。",
+            "errorsAndRemediation": [
+              {
+                "wrong": "误认f(x)=f(1/x)",
+                "returnAnchor": "VOL-B01",
+                "action": "另写变换后的恒等式"
+              },
+              {
+                "wrong": "整段内半径同一条",
+                "returnAnchor": "VOL-B02",
+                "action": "先标x=1/√3切换点"
+              }
+            ]
+          }
+        },
+        "sourceRefs": [
+          {
+            "path": "资料/答案解析/数学二解析2020.pdf",
+            "sha256": "19bea13de6d530127921a3917f0dabdbd5e6f158d3ae6747426611de5b553f2c",
+            "physicalPage": 6,
+            "printedPage": null,
+            "kind": "answer",
+            "sourceId": "src17"
+          },
+          {
+            "path": "资料/真题原卷/2020年考研数学（二）真题.pdf",
+            "sha256": "16418550646092f294bc9e2987f405f26061270ffda0d731ff992c036ae96a69",
+            "physicalPage": 4,
+            "printedPage": 3,
+            "kind": "paper",
+            "sourceId": "src4"
+          }
+        ],
+        "source": {
+          "path": "work/agents/figures-typeset/fullbook-integrals/U-INT-FUNC-VOL-complete-draft.json",
+          "sha256": "4c9ccc7d6f1c724e85282e04fcd4ea9fbd53cf374f2a7e30da80c648f5e768e3",
+          "field": "questionRecords/0"
+        }
+      }
+    },
+    "choiceDraft": "data/正文优选工单-面积物理微元-选法草稿.json",
+    "exportPolicy": "只导出sections",
+    "notationNormalization": "只将行内数学定界符\\(和\\)替为成对$；选择题从完整原文中拆出题干和原顺序四选项，不改数学命令或cases行分隔。",
+    "navigation": "后置"
+  }
+}

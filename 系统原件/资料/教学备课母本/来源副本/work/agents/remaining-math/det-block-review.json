@@ -1,0 +1,184 @@
+{
+  "schemaVersion": "det-block-review-v2.0",
+  "actualModel": "gpt-6-astra",
+  "reasoningEffort": "high",
+  "stage": "完整两节及来源争议已审，三处零基础前置/措辞待最小修正",
+  "inputSHA256": {
+    "work/determinant-block-main/U50.json": "ddc362f653e83d2d7ebd35db031e7869ddbbd8fe84c62fb9545b10affec8e00b",
+    "work/determinant-block-main/U51.json": "306dfceba0bec1aa6036cee6c04f89ed8e370755b4472df3b023cd8615def633"
+  },
+  "requiredFindings": [
+    {
+      "id": "DB-PERMUTATION-PARITY",
+      "status": "open",
+      "severity": "required-teaching-prerequisite",
+      "file": "work/determinant-block-main/U50.json",
+      "sectionId": "DET_FOUNDATION",
+      "blockIndex": 1,
+      "field": "text",
+      "problem": "本节声明只需有符号四则/分配律，但一般行列式定义首次使用“排列奇偶”而未定义，零基础读者不能判每个乘积项的正负。U51分块行列式原理又回用这一定义。",
+      "requiredChange": "最小补一句：按行号1到n列出所取列号，前面列号大于后面列号的一对叫逆序对，逆序对总数偶数取正、奇数取负；可顺便明确n阶指n行n列。或改为不依赖未解释术语的等价定义，但须保证U51后续引用可理解。"
+    },
+    {
+      "id": "DB-FACTOR-WORDING",
+      "status": "open",
+      "severity": "required-clarity",
+      "file": "work/determinant-block-main/U50.json",
+      "sectionId": "DET_FOUNDATION",
+      "blockIndex": 4,
+      "field": "rows[2][1]",
+      "problem": "“外面乘k；不是把整个n阶行列式都乘k”歧义：从一行提出k恰得到原D=k·新D，确实是k乘整个剩余行列式；应区别一行整体倍乘与所有元素倍乘，而非否定外部标量乘法。",
+      "requiredChange": "改成“只从这一行（列）提出一个k，所以D=kD′；若n行都各提出k，才有D=k^nD′。不把只改一行误当整张矩阵每个元素都乘k。”也可更简洁等价表述。"
+    },
+    {
+      "id": "DB-EARLY-NULLVECTOR-CHECK",
+      "status": "open",
+      "severity": "required-teaching-prerequisite",
+      "file": "work/determinant-block-main/U50.json",
+      "sectionId": "DET_FOUR_WORKED",
+      "blockIndex": 9,
+      "field": "text",
+      "problem": "回查a=±2首次使用矩阵乘列向量及“存在非零零空间向量⇒行列式0”判据；矩阵乘法要到U51才就地教，零空间判据当前两节未教，与U50自列零基础前置不符。数值见证本身正确。",
+      "requiredChange": "最小改用已教行倍加/零行回查：a=2时R1←R1−R2+R3−R4得到零行；a=−2时R1←R1−R2−R3+R4得到零行，故D=0。说明这是依次倍加即可。也可删去这两项可选回查，保留a0与全参数推导，不必为检查提前引入新判据。"
+    }
+  ],
+  "classifications": [
+    {
+      "parentId": "M2-2020-Q14",
+      "rangeId": "M2-2020-Q14-WHOLE",
+      "classification": "single",
+      "methodIds": [
+        "M-DET"
+      ],
+      "preserveExisting": true,
+      "approvedDefinitionVersion": "G3-U03-U11-local-v1.0",
+      "completeWitness": "R1+=R2，C2−=C1后首行(a,0,0,0)；沿首行展开a倍三阶，再展开为a(a³−4a)=a²(a²−4)。每步倍加不变和代数余子式符号清楚；全过程无除参数，含全部参数支。",
+      "basicBoundary": "行列式倍加/展开为DET核心，末尾有限多项式代数为B-A；不因执行行列操作另计其他方法，也不引特征值或分块逆。",
+      "alternatives": "可用显式和差基分离a,a,a±2的结构求乘积，但对初学前置更多；现成完整DET见证足够，无需为计数换方法。"
+    },
+    {
+      "parentId": "M2-2023-Q08",
+      "rangeId": "M2-2023-Q08-WHOLE",
+      "classification": "single",
+      "methodIds": [
+        "M-MEQ"
+      ],
+      "preserveExisting": true,
+      "approvedDefinitionVersion": "G3-LA34-local-v1.0",
+      "definitionEvidence": "qa/全册-线代三十四题分类主控终裁.json",
+      "completeWitness": "T=[[A,E],[O,B]]，Z=[[A^-1,−A^-1B^-1],[O,B^-1]]双侧乘回给单位阵；detT=|A||B|；T*=detT·Z并以A*=|A|A^-1及B*=|B|B^-1化成第4项。",
+      "basicBoundary": "当前已批准范围明确把“伴随=det乘逆、分块三角det恒等式”作为已教结构关系，并把分块逆纳入同一矩阵等式流程，故不得因出现det公式机械加DET；非本轮扩B-LA。",
+      "singleAlternatives": [
+        "设四个未知块由TZ=I依次解出，同一MEQ核心，展示右上为什么必为−A^-1B^-1。",
+        "直接验证候选伴随X满足TX=detT·I，再利用T可逆确定唯一，也属MEQ路线。"
+      ],
+      "failedShortcut": "把右上换为−B* A*一般错误；n1/可交换特例不能验证普遍恒等式。冻结独推已给两2阶可逆矩阵反证。",
+      "scopeLimit": "不允许MEQ吞任意行列式计算/全谱/正交基，现分类沿已局部批准的本题结构关系。"
+    }
+  ],
+  "teachingPrerequisiteReviewPlan": {
+    "U50": [
+      "行列式和矩阵的记号区别",
+      "二阶定义及余子式/代数余子式的符号棋盘",
+      "沿一行展开各项的元素/符号/剩余行列",
+      "倍加不变与交换/倍乘影响的区分",
+      "行列操作同步作用整行/列，先行后列保留中间矩阵",
+      "参数可为0，禁止无分支约除"
+    ],
+    "U51": [
+      "矩阵乘法尺寸/非交换与单位块、零块",
+      "行列式非零与可逆条件",
+      "伴随是代数余子式矩阵的转置，不是逐元素倒数",
+      "MM*=detM·I及可逆时M*=detM M^-1",
+      "分块矩阵乘法次序与三角块行列式结构",
+      "解逆方程必须正确侧乘：AY=−B^-1给Y=−A^-1B^-1",
+      "把标量det移位与矩阵块换序严格区别",
+      "四选项对角与右上顺序分别核，不靠字母记忆"
+    ]
+  },
+  "sourceStatus": "本轮实际查看三张既有2023页图，不重新渲染PDF；2020原页按主控已看同哈希证据复用。sourceSnapshots中的历史待审字段原样保留，不当作本次新事实。",
+  "independence": "完整题面先自主求解保存，再读方法库；未见旧解析或正文。实际派工已提示方法及风险，非无提示盲审。",
+  "studentStatus": "当前3项待修，不授整批教学通过；无学生实测/WPS验收声明",
+  "writeBoundary": "只写本隔离目录det-block-*，不改正式库/正文/状态",
+  "status": "pending-required-findings",
+  "priorInputSHA256": {
+    "work/determinant-block-main/questions-only.json": "70644efce9ead9c2ade8d2dc68b1e011fa9d3b404b9b2f2e2d67230d81dca0b1",
+    "work/agents/remaining-math/det-block-independent.json": "7e568a8cd77f6e9b2c6dabe495992d4d68b45ae104dc4b71f872d2616504e485",
+    "data/方法与组合总表.json": "ae2c2bb9b1ece7f750608af3bc72ebf795501cb6bfb5f1f401171a865f923171"
+  },
+  "sourceEvidenceSHA256": {
+    "work/agents/2019/fullbook-linear/paper-2023-2.png": "9e290d6c28fb76fe32846df690300762f2c0d0329f21f514d87892246ad1139b",
+    "work/agents/2019/fullbook-linear/paper-2023-3.png": "f2f46fc580918e5357ffbd0cc9a3f8ebb56c910a937b54dc98d79665d48961e4",
+    "work/agents/2019/fullbook-linear/answer-2023-3.png": "4a550d3e28da7b109215b4f82b70cdf10e4c37173dfe0a98a1e6a1a06c67006a"
+  },
+  "closedInitialFindings": [
+    {
+      "id": "DB-OPTION-LABEL-SOURCE",
+      "status": "closed",
+      "reason": "实际view_image原卷2、3页与解析3页：A/B在原卷2页，C/D在3页，正确第4公式明确标D；解析同式但末尾印故选(B)，正文旁注忠实。"
+    },
+    {
+      "id": "DB-BODY-PENDING",
+      "status": "closed-review-completed",
+      "reason": "U50与U51全部sections/blocks及sourceSnapshots已完整读并审；数学通过，零基础/措辞3项另列。"
+    }
+  ],
+  "coverage": {
+    "U50": {
+      "sections": [
+        "U50_START",
+        "DET_FOUNDATION",
+        "DET_FOUR_WORKED"
+      ],
+      "blockCount": 17
+    },
+    "U51": {
+      "sections": [
+        "U51_START",
+        "BLOCK_MULTIPLY",
+        "ADJ_FOUNDATION",
+        "BLOCK_ADJ_WORKED",
+        "BLOCK_DETERMINANT"
+      ],
+      "blockCount": 25
+    }
+  },
+  "perQuestionReview": [
+    {
+      "parentId": "M2-2020-Q14",
+      "mathematics": "passed",
+      "teaching": "pending-local-fix",
+      "checks": [
+        "原4×4题面逐元/正负号与题包verifiedStem一致，完整单填空WHOLE无增问。",
+        "R2+=R1及R4+=R3后两对行正确，C2−=C1及C4−=C3的基准列未改；两变换后矩阵均逐项核对。",
+        "先在4阶(2,1)展开得−a，再在3阶(3,2)展开得−a，剩余2阶[[-a,2],[2,−a]]正确，结果a²(a²−4)。",
+        "a可能0且未除参数，两处展开即使系数0也合法，覆盖全部实参数；所给a±2零向量见证正确但前置不足，需换回已教操作。",
+        "余子式删行列、代数余子式符号和防重复负号已讲；行倍加/列倍加合法性与参数策略说明清楚。"
+      ]
+    },
+    {
+      "parentId": "M2-2023-Q08",
+      "mathematics": "passed",
+      "teaching": "passed-subject-to-U50-prerequisite-fix",
+      "checks": [
+        "原卷跨页A-D已实看，题干与四选项完整保留、数学结构及标签无错位，解析误标B旁注准确。",
+        "一般m×n乘n×p及全n×n小块尺寸说明完整，大矩阵自然为2n阶；分块乘积四块顺序准确。",
+        "单位/零矩阵、双侧逆定义、乘逆须正确侧均就地给出。",
+        "伴随为代数余子式表转置；AA*元素∑a_ik C_jk的对角展开及异行重复为0理由成立，另一方向可由列展开得到。",
+        "det乘积性质说明为基本性质，A可逆⇒detA非零有证明；伴随det乘逆只用于可逆支，n1零阶余子式约定完整。",
+        "由TX=I先解BW0、BZE，继而AU+W=E、AV+Z0，得右上−A^-1B^-1；XT回验及时补齐双侧逆。",
+        "块三角det=detA detB的排列分组论证正确，不需矩阵块交换；将标量乘入各块得正确伴随。",
+        "n1 A2 B3核前两项对角错，C项非交换反例(1,1)元2/1正确；特殊交换情形与普遍恒等式区分清楚。",
+        "末尾双侧乘回右上为0且对角detA detB E完整；补救指向正确侧乘逆及原卷选项。"
+      ]
+    }
+  ],
+  "notationChecks": {
+    "twoJSONParsed": true,
+    "matrixRowSeparators": "实际题面与公式均保留双反斜杠分行，未见全局减转义损坏",
+    "allOriginalOptions": "A/B/C/D完整且顺序匹配跨页原卷",
+    "extraFigures": "不需要；原生矩阵、逐块等式及表格足以表达，本轮无附加示意图"
+  },
+  "classificationDecision": "保持原批准单DET与单MEQ；上述修改仅前置与措辞，不改变数学路线或尺度，不增加支持题计数。",
+  "nextReviewScope": "只核U50三处原位修正及两JSON完整差异；U51/来源若未变复用本审，不重算未改推导。"
+}

@@ -1,0 +1,118 @@
+{
+  "reviewer": "eigen_basic_review",
+  "actualModel": "gpt-6.1-sol",
+  "actualReasoningEffort": "high",
+  "date": "2026-11-02",
+  "inputs": [
+    {
+      "unitId": "U67",
+      "path": "work/quadratic-main/U67.json",
+      "inputSHA256": "ea611c1469e81b7d349cf9f3275900c510f5f93f062f26522b16da4d33f4aaaa"
+    },
+    {
+      "unitId": "U69",
+      "path": "work/quadratic-main/U69.json",
+      "inputSHA256": "6829e9f19d1ec500f74baaf60788e1e81da3379418eef539bcddae5486c77246"
+    },
+    {
+      "unitId": "U70",
+      "path": "work/quadratic-main/U70.json",
+      "inputSHA256": "78e2b4f3bc910d185dbc20801ca5375c0f65d03a4fabafb1f0f1e898e524946d"
+    }
+  ],
+  "scope": "U67/U69/U70全部sections；四父题五真实原问及全部必要基础，不扩至历史19单元。",
+  "independentEvidence": {
+    "path": "work/agents/eigen-basic-review/quadratic-independent.json",
+    "sha256": "48a50d64c212a9d0a1bf6ed21c5a129bcc590d89db7becdae91ea48bd17081f1",
+    "preserved": true,
+    "limitation": "先独推冻结再读固定方法尺度、源页和本稿；派工有参数/定义等风险提示，2016Q8此前整页已见，不冒称完全无提示或首次盲审。"
+  },
+  "sourceClassificationEvidence": {
+    "path": "work/agents/eigen-basic-review/quadratic-source-classification.json",
+    "sha256": "1259777b8ce33575dce014ffc6d8644db521fadb3da8505e4eb857c603854b41",
+    "preserved": true
+  },
+  "correctedQuestionPackage": {
+    "path": "work/quadratic-main/questions-only.json",
+    "inputSHA256": "ce55dbc317a9995734d516cd7a2140b9bcdb7eb203c558dede012bafad6850b5",
+    "change": "2018Q22由“其中a是参数”按实看原卷恢复“其中a是实数”；与独推冻结时旧输入哈希不同，不覆盖旧证据。数学解已按实数处理，此来源措辞修正不改变已独推数学。",
+    "bodyVerified": "U69完整题面正确保留实数原文。"
+  },
+  "checks": [
+    {
+      "sectionId": "U67_START / QUAD_MATRIX",
+      "result": "通过",
+      "evidence": "前置明确；实对称矩阵表示交叉项系数对半、x=Py得到P^T HP正确，合同可逆条件和保秩不一般保谱准确。"
+    },
+    {
+      "sectionId": "ORTHOGONAL_FOUNDATION",
+      "result": "通过",
+      "evidence": "内积、长度、正交、单位化先定义；Q^TQ=E推出Q^-1=Q^T，正交合同同时相似；实对称谱定理明确实数域，异根正交用对称性等式推出，同根多列另选正交基，避免仅独立即误当正交。"
+    },
+    {
+      "sectionId": "NORMAL_INERTIA",
+      "result": "规范形与惯性主结论正确；两处定义表述待改",
+      "evidence": "标准形不限系数、规范形±1/0且缩放非零，秩p+q、合同充要同惯性正确；以最大正子空间维数解释惯性保持有因果链。F1精确零系数坐标与一般零值向量，F2半正定定义及退化支，见必改。"
+    },
+    {
+      "sectionId": "INERTIA_PARAMETER",
+      "result": "通过",
+      "evidence": "2016Q8题干与四选项原页一致。H=(a-1)E+J，u=(1,1,1)、v=(1,-1,0)、w=(1,1,-2)提供三个独立特征方向，谱a+2一次及a-1两次完整。五参数区间/端点表逐项正确，惯性1/2得-2<a<1，A/B/D均排除。W064保留拆阵/完整重数/符号，表可省。"
+    },
+    {
+      "sectionId": "U69_START / SQUARES_ZERO",
+      "result": "通过",
+      "evidence": "2018Q22原题恢复a实数，两原问完整连贯。平方非负给三个括号同时0，t参数得到(a-2)t=0，a≠2仅零解、a=2全部t(-2,-1,1)，不漏零向量或参数支。规范形部分C行列式a-2：非退化三正；退化L3=L1+L2再配2(u+v/2)^2+3v²/2，补y3=x3，坐标阵上三角对角sqrt2/sqrt(3/2)/1，det√3≠0，完整可逆且两正一零。回验零方向一致。W064保留参数/配方/可逆。"
+    },
+    {
+      "sectionId": "DEPENDENT_SQUARES",
+      "result": "通过",
+      "evidence": "2023Q9题干与四选项一致，u/v相关性明确，f=(u+v)²/2-7(u-v)²/2。新y1、y2、y3=x1坐标行列式-√7，非零，规范形1正1负1零选B。A无负项、C/D秩3均排除；回查t(1,-1,-1)只是明确可选零值方向，没有误称全部零集合。补救和考场保留项完整。"
+    },
+    {
+      "sectionId": "U70_START / POLYNOMIAL_INERTIA",
+      "result": "通过",
+      "evidence": "2019Q8题干四选项忠实原卷，实对称给实谱；非零v上多项式推出λ只为1/-2，按重复次数m计det=(-2)^m=4，m=2。正交标准形1,-2,-2后非零缩放到规范形1,-1,-1，正交与一般缩放区分，C正确，其余惯性各排除。提醒矩阵乘积为0不能断某因子为0有效，回验det及W064齐全。"
+    }
+  ],
+  "classificationReview": {
+    "M2-2016-Q08-WHOLE": "M-QORTH单方法；完整结构谱后比较符号，端点零值完整。",
+    "M2-2018-Q22-P01": "已有M-ELIM单方法主解有效，QCON通过完整可逆规范坐标后读零平方/有限反解也给单法替代见证。",
+    "M2-2018-Q22-P02": "M-QCON单方法；不需额外求谱。",
+    "M2-2018-Q22整题": "存在完整M-QCON单方法替代，两原问不能仅因当前主解标签不同即断言必需组合；见已冻结source-classification的完整坐标见证，归属由主控终裁，不改库。",
+    "M2-2019-Q08-WHOLE": "M-QORTH单方法，多项式/行列式求谱属完整谱流程内部。",
+    "M2-2023-Q09-WHOLE": "M-QCON单方法，补第三坐标并核可逆后完整交规范形。",
+    "definitionVersion": "G3-LA34-local-v1.0"
+  },
+  "expressionAndVisuals": "现有原生公式、矩阵及端点表直接支撑理解；不需装饰图。没有删必要参数支或可逆证明，单题末尾检查/定点补救及W064具体可压缩动作均保留。DOCX公式视觉呈现、WPS全页及导航仍后置。",
+  "requiredFindings": [
+    {
+      "id": "F1",
+      "unitId": "U67",
+      "sectionId": "NORMAL_INERTIA",
+      "blockIndex": 2,
+      "kind": "零系数坐标与零值向量区分",
+      "problem": "“零方向有n−p−q个”未明确其指规范形的零系数坐标方向，容易与不定二次型的非零零值向量混淆。后者即使秩满也可能存在，不能用n−p−q计。",
+      "requiredChange": "改为“规范形中零系数对应n−p−q个坐标方向”（或等价准确表述）。",
+      "mathematicsCalculationChanged": false,
+      "status": "待修"
+    },
+    {
+      "id": "F2",
+      "unitId": "U67",
+      "sectionId": "NORMAL_INERTIA",
+      "blockIndex": 4,
+      "kind": "半正定定义与退化情形分开",
+      "problem": "将半正定定义成始终非负且存在非零零值向量，并对应q=0且秩<n，把非负定义和退化分支混在一起。",
+      "requiredChange": "明确“对所有向量均非负叫半正定，对应q=0；若还存在非零向量使其为0，则秩<n。正定要求每个非零向量都使它严格为正，对应p=n。”或采用等价文字，保留非负不能推出正定的辨别。",
+      "mathematicsCalculationChanged": false,
+      "status": "待修"
+    }
+  ],
+  "result": "待F1/F2定义表述修复后窄验并绑定最终SHA；其余分配数学/完整题面/分类见证及逐题教学无必改。",
+  "limits": [
+    "仅作者侧审查，非真实学生掌握或得分证明",
+    "本次无WPS、文档排版、链接或DOCX发布验收",
+    "未改正式正文、库、状态或总账，旧独推/来源证据不覆盖"
+  ]
+}

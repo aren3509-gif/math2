@@ -1,0 +1,370 @@
+{
+  "schemaVersion": "fullbook-unit-draft-v1",
+  "actualModel": "gpt-6.1-sol",
+  "reasoningEffort": "high (inherited dispatch)",
+  "status": "完整原题教学底稿，待主控分类/教学/用途及合册验收",
+  "sourceEvidence": {
+    "rootInput": "qa/全册-主控跨域三题独立推导.json",
+    "rootInputSha256": "c54781a297047ff795946a900fcb089780309f40e1a1ab28142ad39d0ea34c14",
+    "independence": "主控先解，本代理写教学并核原卷/原解析，不冒称代理盲审"
+  },
+  "firstAttemptPolicy": "以下guidedExample是带做候选，须主控先批准用途；不能把某小问另计新题。尚未批准时全稿仅作者。预留2021/2022/2026不进入本三题源。",
+  "unitId": "U-INT-AVG-ZERO-draft",
+  "title": "用积分整体信息连接平均值与唯一零点",
+  "dependsOn": [
+    "D01导数与单调",
+    "I01定积分与分部积分",
+    "U01连续",
+    "介值定理"
+  ],
+  "learningOutcomes": [
+    "能写函数平均值的积分公式。",
+    "会根据边界选择分部积分的原函数常数，消去未知端点值。",
+    "把积分为正、导数符号和介值定理连接为存在且唯一的完整证明。"
+  ],
+  "shortPrerequisites": [
+    {
+      "anchor": "AVG-B01",
+      "title": "平均值不是只看两个端点",
+      "blocks": [
+        {
+          "text": "连续函数在区间 $[a,b]$ 上的平均值，是函数值对区间均匀累积后再除以区间长度；不等于端点值的简单平均。",
+          "latex": "\\bar f=\\frac1{b-a}\\int_a^b f(x)\\,dx"
+        }
+      ]
+    },
+    {
+      "anchor": "AVG-B02",
+      "title": "分部积分可自由选积分常数以配合边界",
+      "blocks": [
+        {
+          "text": "从乘积求导积分得到分部积分。给 $dv=dx$ 选 $v=x-c$ 与选 $x$ 的导数都为一，但边界项不同，可用合适的 $c$ 消掉未知端点值。",
+          "latex": "\\int_a^b u(x)v^\\prime(x)\\,dx=[u(x)v(x)]_a^b-\\int_a^b u^\\prime(x)v(x)\\,dx"
+        }
+      ]
+    },
+    {
+      "anchor": "AVG-B03",
+      "title": "正积分只保证某处为正",
+      "blocks": [
+        {
+          "text": "若连续函数处处不大于零，积分不可能为正；所以正积分能保证存在函数值为正的点，却不能说明处处为正。"
+        },
+        {
+          "text": "要证明内零点，用连续函数在两点严格异号；要证明唯一，再找能覆盖候选区间的严格单调性。"
+        }
+      ]
+    }
+  ],
+  "methodDefinition": {
+    "candidateIds": [
+      "M-AVG",
+      "M-IPART",
+      "M-ZERO",
+      "M-SHAPE"
+    ],
+    "input": "已知导数/原函数关系、端点值和两项完整所求",
+    "firstWrittenLine": "L=\\frac{3\\pi}{2},\\quad f^\\prime(x)=\\frac{\\cos x}{2(x-L)}\\ (0<x<L),\\quad\\bar f=\\frac1L\\int_0^Lf(x)\\,dx.",
+    "connections": [
+      "分部积分输出积分为1/2，再作为后问存在正点的输入。",
+      "导数符号输出先减后增，圈定零点只能在后半段并保证至多一个。",
+      "介值定理将异号两点变为存在内零点，与至多一个汇合。"
+    ],
+    "classificationPending": "原两问及整题分别裁定，不因两问自动判组合；平均值公式与单调/介值的实质作用应在方法粒度审查中保留。"
+  },
+  "guidedExample": {
+    "parentId": "M2-2016-Q21",
+    "goal": "先求平均值，再证明整个开区间内有且仅有一个零点。",
+    "firstWrittenLine": "L=\\frac{3\\pi}{2},\\quad f^\\prime(x)=\\frac{\\cos x}{2(x-L)},\\quad f(0)=0.",
+    "blocks": [
+      {
+        "text": "① 先处理导数表达式在右端的表面缺口。设 $g(x)=\\cos x/[2(x-L)]$，令 $h=x-L$，用基本三角极限得有限延拓值。",
+        "latex": "\\cos(L+h)=\\sin h,\\qquad\\lim_{x\\to L^-}g(x)=\\lim_{h\\to0^-}\\frac{\\sin h}{2h}=\\frac12"
+      },
+      {
+        "text": "把 $g(L)$ 定为 $1/2$ 后，$g$ 在闭区间连续。令 $F(x)=\\int_0^xg(t)\\,dt$，则内部 $f-F$ 的导数为零；由零点处连续和同值，常数为零，所以 $f=F$，端点也由连续性延拓。这保证下面的定积分与分部积分合法。"
+      },
+      {
+        "text": "（Ⅰ）先求积分。为消去未知的 $f(L)$，在分部积分中选 $v=x-L$。",
+        "latex": "\\int_0^L f(x)\\,dx=[(x-L)f(x)]_0^L-\\int_0^L(x-L)f^\\prime(x)\\,dx"
+      },
+      {
+        "text": "上端因 $x-L=0$ 为零；下端因 $f(0)=0$ 为零。余下分母准确约去。",
+        "latex": "\\int_0^Lf(x)\\,dx=-\\frac12\\int_0^L\\cos x\\,dx=-\\frac12\\sin\\frac{3\\pi}{2}=\\frac12"
+      },
+      {
+        "text": "平均值再除以区间长度，不能把积分本身当平均值。",
+        "latex": "\\bar f=\\frac1L\\cdot\\frac12=\\frac1{3\\pi}"
+      },
+      {
+        "text": "（Ⅱ）先用导数符号找零点可能在哪。分母在整个内部为负；余弦前半正、后半负。",
+        "latex": "f^\\prime(x)<0\\ (0<x<\\pi/2),\\qquad f^\\prime(x)>0\\ (\\pi/2<x<L)"
+      },
+      {
+        "text": "因此 $f$ 从 $f(0)=0$ 严格减小，前半段没有内零点，且 $f(\\pi/2)<0$；后半段严格增加，至多有一个零点。"
+      },
+      {
+        "text": "由前问积分为正，连续函数不可能在整个内部都不大于零，故存在内点 $c$ 使 $f(c)>0$。前半段均负，所以这个点必在后半段。",
+        "latex": "c\\in(\\pi/2,L),\\qquad f(\\pi/2)<0<f(c)"
+      },
+      {
+        "text": "在闭区间 $[\\pi/2,c]$ 用介值定理，得到严格内部的一个零点。后半段严格递增保证它唯一，前半段又没有零点，故原开区间内恰有一个。",
+        "latex": "\\exists!\\,\\xi\\in(0,L):\\quad f(\\xi)=0"
+      }
+    ],
+    "check": "两个边界项分别用不同已知量消去；存在和唯一各有一条理由；端点零不计作题目要求的内零点。",
+    "knowledge": [
+      "平均值",
+      "分部积分",
+      "连续延拓",
+      "单调性与零点"
+    ],
+    "difficulty": "前问给的是整体积分，后问需要局部异号；必须显式完成“正积分→某内点正”。",
+    "breakthrough": "先把未知右端值的系数设计成零，再让正积分与导数符号共同定位异号点。"
+  },
+  "remediation": [
+    {
+      "symptom": "积分分部后出现未知右端值",
+      "returnAnchor": "AVG-B02",
+      "action": "把原函数从 $x$ 改选为 $x-L$，返回（Ⅰ）边界项。"
+    },
+    {
+      "symptom": "说平均值为正所以处处为正",
+      "returnAnchor": "AVG-B03",
+      "action": "只推出存在一点正，再用导数符号圈定位置，返回（Ⅱ）。"
+    },
+    {
+      "symptom": "只证明有零点没证唯一",
+      "returnAnchor": "AVG-B03",
+      "action": "补前半段无内零点和后半段严格增，返回最终汇合。"
+    }
+  ],
+  "practiceAndRetention": {
+    "freshIndependent": "本单元只有这一个完全匹配双任务原题；不把两个小问计成两道独立题。",
+    "nextDay": "闭卷重建边界项选择与存在/唯一的两条链，标保持。",
+    "oneWeek": "与已学零点证明混合时按完整任务记录，未审异题不伪称迁移。"
+  },
+  "visualDecision": "本题关键在逻辑连接而非未知函数形状，不按导数符号虚构原函数曲线；用符号区间与证明链即可。",
+  "questionRecords": [
+    {
+      "parentId": "M2-2016-Q21",
+      "rangeIds": [
+        "M2-2016-Q21-P01",
+        "M2-2016-Q21-P02"
+      ],
+      "kind": "solution",
+      "score": 11,
+      "fullStem": "已知函数 $f(x)$ 在 $\\left[0,\\dfrac{3\\pi}{2}\\right]$ 上连续，在 $\\left(0,\\dfrac{3\\pi}{2}\\right)$ 内是函数 $\\dfrac{\\cos x}{2x-3\\pi}$ 的一个原函数，且 $f(0)=0$。 （Ⅰ）求 $f(x)$ 在区间 $\\left[0,\\dfrac{3\\pi}{2}\\right]$ 上的平均值； （Ⅱ）证明 $f(x)$ 在区间 $\\left(0,\\dfrac{3\\pi}{2}\\right)$ 内存在唯一零点。",
+      "sources": [
+        {
+          "sourceId": "src13",
+          "kind": "answer",
+          "relativePath": "资料/答案解析/数学二解析2016.pdf",
+          "physicalPage": 7,
+          "printedPage": null,
+          "sha256": "8b3ef1bb98131eae2841b6aebb7282a069a8f8113deb954f9eb2f1d39ee7b98e",
+          "pageVerification": "本轮已实看此物理页对应完整题面/题解段；原历史定位保留为来源身份，不再表示当前未读。"
+        },
+        {
+          "sourceId": "src13",
+          "kind": "answer",
+          "relativePath": "资料/答案解析/数学二解析2016.pdf",
+          "physicalPage": 8,
+          "printedPage": null,
+          "sha256": "8b3ef1bb98131eae2841b6aebb7282a069a8f8113deb954f9eb2f1d39ee7b98e",
+          "pageVerification": "本轮已实看此物理页对应完整题面/题解段；原历史定位保留为来源身份，不再表示当前未读。"
+        },
+        {
+          "sourceId": "src0",
+          "kind": "paper",
+          "relativePath": "资料/真题原卷/2016年考研数学（二）真题.pdf",
+          "physicalPage": 4,
+          "printedPage": 4,
+          "sha256": "37c1683df5f7df67fa4396468a363dbb79cd1a1bd6c400b3c676acb3685b522c",
+          "pageVerification": "主控原页已核"
+        }
+      ],
+      "allSourcePagesActuallyViewed": true,
+      "authorOnlyReserved": false,
+      "completeMainExplanation": "见本单元guidedExample，全部原问连贯保留",
+      "rootMathematicalInput": {
+        "parentId": "M2-2016-Q21",
+        "independentSteps": [
+          "令L=3π/2，f′(x)=cos x/[2(x-L)]。分子分母在L同趋0，cos(L+h)=sin h，所以端点可去延拓g(L)=1/2；g(0)=-1/(3π)。g在[0,L]连续，积分F(x)=∫0^xg(t)dt和f在内点导数相同且0点值相同，故f=F，允许用延拓后的基本定理/分部积分。",
+          "I：平均值=(1/L)∫0^L f(x)dx。选v=x-L而不是x，使未知f(L)的系数为0。分部积分得∫f=[(x-L)f]0^L-∫(x-L)f′=0-(1/2)∫cos x dx=-(1/2)sinL=1/2。因此平均值1/(3π)。",
+          "II：x∈(0,π/2)时cosx>0、分母<0，f′<0，故由f0=0得f(x)<0，特别f(π/2)<0。x∈(π/2,L)时cosx<0、分母<0，f′>0，故该段严格递增。",
+          "由I的∫f=1/2>0，连续函数f必有某内点c∈(π/2,L)满足f(c)>0（若仅端点正，连续性也给内点正）。在[π/2,c]由介值定理存在零点；严格递增保证此区间及整个后段至多一个，前段无零点，故整个(0,L)唯一。"
+        ],
+        "checks": "边界项下端用f0=0，上端用x-L=0，二者分别说明；平均值正不能直接推出全区间函数为正。",
+        "result": "I平均值1/(3π)，II唯一内零点已证",
+        "classificationPending": "平均值微元/分部积分/导数符号与介值证明的连接待方法粒度终裁；整题不能因两问就机械判组合。"
+      },
+      "independence": "基于主控已完成独立推导写教学；代理后读原卷完整题与解析复验，不另冒称盲解",
+      "answerComparison": "主结果与主控推导及参考解析一致；端点/定义域/不同根定位由正文补齐",
+      "status": "完整教学源待主控审，不是正式发布",
+      "completeParentTeaching": [
+        {
+          "parentId": "M2-2016-Q21",
+          "goal": "先求平均值，再证明整个开区间内有且仅有一个零点。",
+          "firstWrittenLine": "L=\\frac{3\\pi}{2},\\quad f^\\prime(x)=\\frac{\\cos x}{2(x-L)},\\quad f(0)=0.",
+          "blocks": [
+            {
+              "text": "① 先处理导数表达式在右端的表面缺口。设 $g(x)=\\cos x/[2(x-L)]$，令 $h=x-L$，用基本三角极限得有限延拓值。",
+              "latex": "\\cos(L+h)=\\sin h,\\qquad\\lim_{x\\to L^-}g(x)=\\lim_{h\\to0^-}\\frac{\\sin h}{2h}=\\frac12"
+            },
+            {
+              "text": "把 $g(L)$ 定为 $1/2$ 后，$g$ 在闭区间连续。令 $F(x)=\\int_0^xg(t)\\,dt$，则内部 $f-F$ 的导数为零；由零点处连续和同值，常数为零，所以 $f=F$，端点也由连续性延拓。这保证下面的定积分与分部积分合法。"
+            },
+            {
+              "text": "（Ⅰ）先求积分。为消去未知的 $f(L)$，在分部积分中选 $v=x-L$。",
+              "latex": "\\int_0^L f(x)\\,dx=[(x-L)f(x)]_0^L-\\int_0^L(x-L)f^\\prime(x)\\,dx"
+            },
+            {
+              "text": "上端因 $x-L=0$ 为零；下端因 $f(0)=0$ 为零。余下分母准确约去。",
+              "latex": "\\int_0^Lf(x)\\,dx=-\\frac12\\int_0^L\\cos x\\,dx=-\\frac12\\sin\\frac{3\\pi}{2}=\\frac12"
+            },
+            {
+              "text": "平均值再除以区间长度，不能把积分本身当平均值。",
+              "latex": "\\bar f=\\frac1L\\cdot\\frac12=\\frac1{3\\pi}"
+            },
+            {
+              "text": "（Ⅱ）先用导数符号找零点可能在哪。分母在整个内部为负；余弦前半正、后半负。",
+              "latex": "f^\\prime(x)<0\\ (0<x<\\pi/2),\\qquad f^\\prime(x)>0\\ (\\pi/2<x<L)"
+            },
+            {
+              "text": "因此 $f$ 从 $f(0)=0$ 严格减小，前半段没有内零点，且 $f(\\pi/2)<0$；后半段严格增加，至多有一个零点。"
+            },
+            {
+              "text": "由前问积分为正，连续函数不可能在整个内部都不大于零，故存在内点 $c$ 使 $f(c)>0$。前半段均负，所以这个点必在后半段。",
+              "latex": "c\\in(\\pi/2,L),\\qquad f(\\pi/2)<0<f(c)"
+            },
+            {
+              "text": "在闭区间 $[\\pi/2,c]$ 用介值定理，得到严格内部的一个零点。后半段严格递增保证它唯一，前半段又没有零点，故原开区间内恰有一个。",
+              "latex": "\\exists!\\,\\xi\\in(0,L):\\quad f(\\xi)=0"
+            }
+          ],
+          "check": "两个边界项分别用不同已知量消去；存在和唯一各有一条理由；端点零不计作题目要求的内零点。",
+          "knowledge": [
+            "平均值",
+            "分部积分",
+            "连续延拓",
+            "单调性与零点"
+          ],
+          "difficulty": "前问给的是整体积分，后问需要局部异号；必须显式完成“正积分→某内点正”。",
+          "breakthrough": "先把未知右端值的系数设计成零，再让正积分与导数符号共同定位异号点。",
+          "selectionReason": "先把未知右端值的系数设计成零，再让正积分与导数符号共同定位异号点。",
+          "errorsAndRemediation": [
+            {
+              "wrong": "把积分1/2当均值",
+              "returnAnchor": "AVG-B01",
+              "action": "再除3π/2"
+            },
+            {
+              "wrong": "只证至多一根",
+              "returnAnchor": "AVG-B03",
+              "action": "由正积分找正点再介值"
+            }
+          ]
+        }
+      ],
+      "answer": "平均值1/(3π)，且开区间恰有一个零点。",
+      "actualOriginalQuestions": [
+        {
+          "id": "M2-2016-Q21-P01",
+          "originalMarker": "（Ⅰ）",
+          "rangeKind": "numbered",
+          "text": "（Ⅰ）求 $f(x)$ 在区间 $\\left[0,\\dfrac{3\\pi}{2}\\right]$ 上的平均值；",
+          "sharedConditions": "已知函数 $f(x)$ 在 $\\left[0,\\dfrac{3\\pi}{2}\\right]$ 上连续，在 $\\left(0,\\dfrac{3\\pi}{2}\\right)$ 内是函数 $\\dfrac{\\cos x}{2x-3\\pi}$ 的一个原函数，且 $f(0)=0$。",
+          "mathematics": {
+            "result": "平均值为 $1/(3\\pi)$。",
+            "connectedFullParentDerivationRef": "#/questionRecords/0/completeParentTeaching"
+          },
+          "teaching": {
+            "connectedFullParentLessonRef": "#/questionRecords/0/completeParentTeaching",
+            "retainAllOriginalPartsInOrder": true,
+            "notIndependentProblemCount": "原问不另计新父题，未编号多目标保持WHOLE。"
+          }
+        },
+        {
+          "id": "M2-2016-Q21-P02",
+          "originalMarker": "（Ⅱ）",
+          "rangeKind": "numbered",
+          "text": "（Ⅱ）证明 $f(x)$ 在区间 $\\left(0,\\dfrac{3\\pi}{2}\\right)$ 内存在唯一零点。",
+          "sharedConditions": "已知函数 $f(x)$ 在 $\\left[0,\\dfrac{3\\pi}{2}\\right]$ 上连续，在 $\\left(0,\\dfrac{3\\pi}{2}\\right)$ 内是函数 $\\dfrac{\\cos x}{2x-3\\pi}$ 的一个原函数，且 $f(0)=0$。",
+          "mathematics": {
+            "result": "在开区间内恰有一个零点。",
+            "connectedFullParentDerivationRef": "#/questionRecords/0/completeParentTeaching"
+          },
+          "teaching": {
+            "connectedFullParentLessonRef": "#/questionRecords/0/completeParentTeaching",
+            "retainAllOriginalPartsInOrder": true,
+            "notIndependentProblemCount": "原问不另计新父题，未编号多目标保持WHOLE。"
+          }
+        }
+      ],
+      "teaching": {
+        "parentId": "M2-2016-Q21",
+        "goal": "先求平均值，再证明整个开区间内有且仅有一个零点。",
+        "firstWrittenLine": "L=\\frac{3\\pi}{2},\\quad f^\\prime(x)=\\frac{\\cos x}{2(x-L)},\\quad f(0)=0.",
+        "blocks": [
+          {
+            "text": "① 先处理导数表达式在右端的表面缺口。设 $g(x)=\\cos x/[2(x-L)]$，令 $h=x-L$，用基本三角极限得有限延拓值。",
+            "latex": "\\cos(L+h)=\\sin h,\\qquad\\lim_{x\\to L^-}g(x)=\\lim_{h\\to0^-}\\frac{\\sin h}{2h}=\\frac12"
+          },
+          {
+            "text": "把 $g(L)$ 定为 $1/2$ 后，$g$ 在闭区间连续。令 $F(x)=\\int_0^xg(t)\\,dt$，则内部 $f-F$ 的导数为零；由零点处连续和同值，常数为零，所以 $f=F$，端点也由连续性延拓。这保证下面的定积分与分部积分合法。"
+          },
+          {
+            "text": "（Ⅰ）先求积分。为消去未知的 $f(L)$，在分部积分中选 $v=x-L$。",
+            "latex": "\\int_0^L f(x)\\,dx=[(x-L)f(x)]_0^L-\\int_0^L(x-L)f^\\prime(x)\\,dx"
+          },
+          {
+            "text": "上端因 $x-L=0$ 为零；下端因 $f(0)=0$ 为零。余下分母准确约去。",
+            "latex": "\\int_0^Lf(x)\\,dx=-\\frac12\\int_0^L\\cos x\\,dx=-\\frac12\\sin\\frac{3\\pi}{2}=\\frac12"
+          },
+          {
+            "text": "平均值再除以区间长度，不能把积分本身当平均值。",
+            "latex": "\\bar f=\\frac1L\\cdot\\frac12=\\frac1{3\\pi}"
+          },
+          {
+            "text": "（Ⅱ）先用导数符号找零点可能在哪。分母在整个内部为负；余弦前半正、后半负。",
+            "latex": "f^\\prime(x)<0\\ (0<x<\\pi/2),\\qquad f^\\prime(x)>0\\ (\\pi/2<x<L)"
+          },
+          {
+            "text": "因此 $f$ 从 $f(0)=0$ 严格减小，前半段没有内零点，且 $f(\\pi/2)<0$；后半段严格增加，至多有一个零点。"
+          },
+          {
+            "text": "由前问积分为正，连续函数不可能在整个内部都不大于零，故存在内点 $c$ 使 $f(c)>0$。前半段均负，所以这个点必在后半段。",
+            "latex": "c\\in(\\pi/2,L),\\qquad f(\\pi/2)<0<f(c)"
+          },
+          {
+            "text": "在闭区间 $[\\pi/2,c]$ 用介值定理，得到严格内部的一个零点。后半段严格递增保证它唯一，前半段又没有零点，故原开区间内恰有一个。",
+            "latex": "\\exists!\\,\\xi\\in(0,L):\\quad f(\\xi)=0"
+          }
+        ],
+        "check": "两个边界项分别用不同已知量消去；存在和唯一各有一条理由；端点零不计作题目要求的内零点。",
+        "knowledge": [
+          "平均值",
+          "分部积分",
+          "连续延拓",
+          "单调性与零点"
+        ],
+        "difficulty": "前问给的是整体积分，后问需要局部异号；必须显式完成“正积分→某内点正”。",
+        "breakthrough": "先把未知右端值的系数设计成零，再让正积分与导数符号共同定位异号点。",
+        "selectionReason": "先把未知右端值的系数设计成零，再让正积分与导数符号共同定位异号点。",
+        "errorsAndRemediation": [
+          {
+            "wrong": "把积分1/2当均值",
+            "returnAnchor": "AVG-B01",
+            "action": "再除3π/2"
+          },
+          {
+            "wrong": "只证至多一根",
+            "returnAnchor": "AVG-B03",
+            "action": "由正积分找正点再介值"
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,178 @@
+{
+  "date": "2026-11-03",
+  "actor": "/root",
+  "scope": "历史19单元合理解法与表达优选；15改4不强改",
+  "reused": "原题、未变数学及整稿既有主控/独审证据按旧SHA复用；本轮亲核三个改主线与全部差异及邻接；不声称重新逐页打开所有历史PDF。",
+  "rootProofs": {
+    "U03": "第一行展开即目标；R3加R2得(1,−1,1,0)，再减R1得(0,0,1,0)。两次(3,3)展开正号，4(1−2)=−4；原A11=−3、A12=1。新主线与考场段一致，旧列路线保留替代身份。",
+    "U11": "直接分部U′=1/(2√(e^x−1)),V=e^(2x)/2；余积分=v′(v^.5+v^−.5)，已教复合幂表给2v^1.5/3+2v^.5。乘−1/4还原与完整答案求导吻合。另两完整任务保持：(cos1−1)/4及反常积分1；端点连续补、边界项、有限截断和ln z/z界未删。",
+    "U17": "题设收敛先设有限L，前三反例π、−1、−1合法。D方程L=−sinL给|L|≤1；区间非零L与sinL同号，所以和不可能0，唯一0。减少原全轴分支而未丢根。",
+    "U06": "arctan实值域(−π/2,π/2)，绝对值界π/2准确支持两端夹逼；原k=1、b=π/2未动。",
+    "otherChanges": "逐项复核所有新增同线考场提示及邻接原计算。U12移出的解参长路线仅备用独立回查，目标行列式的原零四阶展开证明和短补保留；原备用两参数分支完整存作者证据。U14连续性→可导理由必须保留；U15初值及半径平方；U16指定换元/两常数/负号换限；U18先收敛再取极限；U19非零隐式系数/上下限符号均保留。"
+  },
+  "fullUnchangedFormalRead": "本轮完整读取U01实际main117条、U02 main96条及U04实际学生builder带做/前置/补救段；作者wrapper绝不整包导出。",
+  "changedRows": [
+    {
+      "unitId": "U03",
+      "path": "content/U03/学习正文.json",
+      "candidatePath": "work/historical-main/U03.json",
+      "reviewedPath": "work/historical-main/U03.json",
+      "sha256": "dc8e446d1d6f8121f896af639f618f3b84b19ac11118ba9401f270f4729a8b78",
+      "replaceExpectedSHA256": "8636638cc213ea7237b6040ead79a9493328d27af247fe9eabb5ca4cef31a8d2",
+      "authorReview": "work/agents/body-concision/historical-route-review/review.json"
+    },
+    {
+      "unitId": "U05",
+      "path": "content/U05/学习正文.json",
+      "candidatePath": "work/agents/body-concision/historical-route-review/U05.json",
+      "reviewedPath": "work/agents/body-concision/historical-route-review/U05.json",
+      "sha256": "cde0e62548d31c4e680144d7629d5e6e6da4c7d3dbf22cc3eaa908d1cdfd726c",
+      "replaceExpectedSHA256": "11a1dbb2f465bbf82e715884420b56b281f68027a58b6e98308d2df227f0d768",
+      "authorReview": "work/agents/body-concision/historical-route-review/review.json"
+    },
+    {
+      "unitId": "U06",
+      "path": "content/U06/学习正文.json",
+      "candidatePath": "work/agents/body-concision/historical-route-review/U06.json",
+      "reviewedPath": "work/agents/body-concision/historical-route-review/U06.json",
+      "sha256": "060cfb0fc0fcfa3f220072062ba76576869dcb8a349fadeda8ae20135e3cc974",
+      "replaceExpectedSHA256": "59ac0eded863a76ea51e1256047b1afebe857602d8c4fb24f4f4d78c40dc5cda",
+      "authorReview": "work/agents/body-concision/historical-route-review/review.json"
+    },
+    {
+      "unitId": "U07",
+      "path": "content/U07/学习正文.json",
+      "candidatePath": "work/agents/body-concision/historical-route-review/U07.json",
+      "reviewedPath": "work/agents/body-concision/historical-route-review/U07.json",
+      "sha256": "614ccfa351ed6c0bacee8eb3911c7b93aec40efe343c97418b1622a5217443cc",
+      "replaceExpectedSHA256": "428cf19f4af45aea75d3ce96c0ed56b1861e7bacfeb04be90546cbeb2011a48f",
+      "authorReview": "work/agents/body-concision/historical-route-review/review.json"
+    },
+    {
+      "unitId": "U09",
+      "path": "content/U09/学习正文.json",
+      "candidatePath": "work/agents/body-concision/historical-route-review/U09.json",
+      "reviewedPath": "work/agents/body-concision/historical-route-review/U09.json",
+      "sha256": "b1593910f60a854f78fa69775e483b51eb0e9ba13a77c76b7129c12e3a105447",
+      "replaceExpectedSHA256": "1e67d98ad5f85f5ae74a813fb0883e8c4c3b144ad670b526f123ac336dbe5efb",
+      "authorReview": "work/agents/body-concision/historical-route-review/review.json"
+    },
+    {
+      "unitId": "U10",
+      "path": "content/U10/学习正文.json",
+      "candidatePath": "work/agents/body-concision/historical-route-review/U10.json",
+      "reviewedPath": "work/agents/body-concision/historical-route-review/U10.json",
+      "sha256": "d78ad7552d2fe05437985de73c39760fa5b9e6adf9bd096c3def3a54b460b6cb",
+      "replaceExpectedSHA256": "c583b5fdf6b5fcf67f0a87e1625f05c2f7fd6a378c656027c334c76ccde5923f",
+      "authorReview": "work/agents/body-concision/historical-route-review/review.json"
+    },
+    {
+      "unitId": "U11",
+      "path": "content/U11/学习正文.json",
+      "candidatePath": "work/historical-main/U11.json",
+      "reviewedPath": "work/historical-main/U11.json",
+      "sha256": "64524cf4bb496696609390d3c952a57ccf345fa5fd772ad818598f80bb73d737",
+      "replaceExpectedSHA256": "bb1da6d59e33d29d25262cd37bcf8c8797ede898dd4bf855efa6eda070da8961",
+      "authorReview": "work/agents/eigen-basic-review/historical-route-review/review.json"
+    },
+    {
+      "unitId": "U14",
+      "path": "content/U14/学习正文.json",
+      "candidatePath": "work/agents/eigen-basic-review/historical-route-review/U14.json",
+      "reviewedPath": "work/agents/eigen-basic-review/historical-route-review/U14.json",
+      "sha256": "b7564134a6d3ccdd0a834fb0af97864c1c8d77fcd252026da17848f16b8d2b15",
+      "replaceExpectedSHA256": "0086b07ece0a6cfb006efd52e59887f2be2060d1c6458683b34ff6e483390279",
+      "authorReview": "work/agents/eigen-basic-review/historical-route-review/review.json"
+    },
+    {
+      "unitId": "U15",
+      "path": "content/U15/学习正文.json",
+      "candidatePath": "work/agents/eigen-basic-review/historical-route-review/U15.json",
+      "reviewedPath": "work/agents/eigen-basic-review/historical-route-review/U15.json",
+      "sha256": "ff47ba739456c86fda09fe9dd56bd94fbe2fb44b12266999d1afdfd1b5336079",
+      "replaceExpectedSHA256": "2f4a984b033b3e92a44e74937dfc2287d7579178aa20cfec72d9aeaf5447fd40",
+      "authorReview": "work/agents/eigen-basic-review/historical-route-review/review.json"
+    },
+    {
+      "unitId": "U16",
+      "path": "content/U16/学习正文.json",
+      "candidatePath": "work/agents/eigen-basic-review/historical-route-review/U16.json",
+      "reviewedPath": "work/agents/eigen-basic-review/historical-route-review/U16.json",
+      "sha256": "a59bae6f1284c8558a527f848dc0219c1ab9a366bca0eb090dad2aacbbcaef12",
+      "replaceExpectedSHA256": "98af697fc415ac6c10e3ea410225f6a45f5873e2a695bc6bf89ed9538222813f",
+      "authorReview": "work/agents/eigen-basic-review/historical-route-review/review.json"
+    },
+    {
+      "unitId": "U17",
+      "path": "content/U17/学习正文.json",
+      "candidatePath": "work/agents/eigen-basic-review/historical-route-review/U17.json",
+      "reviewedPath": "work/agents/eigen-basic-review/historical-route-review/U17.json",
+      "sha256": "0abdc29673d56459ea01f9cde715e0e24fec16a044e61d30b586fbb6e402af8a",
+      "replaceExpectedSHA256": "5373029c8237fd3320a3802608c3e97adc4debb151b2bad50877142784e24438",
+      "authorReview": "work/agents/eigen-basic-review/historical-route-review/review.json"
+    },
+    {
+      "unitId": "U12",
+      "path": "content/U12/学习正文.json",
+      "candidatePath": "work/agents/remaining-math/historical-route-review/U12.json",
+      "reviewedPath": "work/agents/remaining-math/historical-route-review/U12.json",
+      "sha256": "26565b8dcd6cbbcc260cd64cfc28ffdd56cdfb940fed419dca9832c1b1090d6f",
+      "replaceExpectedSHA256": "4899837d8eb6bc522fe5b2f999e9ff2e17c352b0fbd538838c6261caf95f85fd",
+      "authorReview": "work/agents/remaining-math/historical-route-review/review.json"
+    },
+    {
+      "unitId": "U13",
+      "path": "content/U13/学习正文.json",
+      "candidatePath": "work/agents/remaining-math/historical-route-review/U13.json",
+      "reviewedPath": "work/agents/remaining-math/historical-route-review/U13.json",
+      "sha256": "756ec748125095d86a1c98fdb907768480525bc512390d4e650966acc86335d1",
+      "replaceExpectedSHA256": "c3a766ce4f6c444f44f50f189a18acfad6982b7d19e7ade2b776c33db69ce34c",
+      "authorReview": "work/agents/remaining-math/historical-route-review/review.json"
+    },
+    {
+      "unitId": "U18",
+      "path": "content/U18/学习正文.json",
+      "candidatePath": "work/historical-main/U18.json",
+      "reviewedPath": "work/historical-main/U18.json",
+      "sha256": "81086cd2d0efa713dbacaafc818ee2f8199f4a9fe45890c2a443db542489e95f",
+      "replaceExpectedSHA256": "44a3e14f7243d389095f809c4412ae4b20e72db142324905dbefadf11c557745",
+      "authorReview": "work/agents/remaining-math/historical-route-review/review.json"
+    },
+    {
+      "unitId": "U19",
+      "path": "content/U19/学习正文.json",
+      "candidatePath": "work/agents/remaining-math/historical-route-review/U19.json",
+      "reviewedPath": "work/agents/remaining-math/historical-route-review/U19.json",
+      "sha256": "e6b5ae843e70ea08568b3611012fdcd3f0b4a08e79fe102904d1480a679f0080",
+      "replaceExpectedSHA256": "6468ca192a7d10d4265becac4178c88bd79c1d588abb92f8da441fbf2de5f692",
+      "authorReview": "work/agents/remaining-math/historical-route-review/review.json"
+    }
+  ],
+  "unchangedRows": [
+    {
+      "unitId": "U08",
+      "path": "content/U08/学习正文.json",
+      "sha256": "e7c0a73c1aefba3115a05894543da26151d52a5ababb2d4091953e6b08438930"
+    },
+    {
+      "unitId": "U01",
+      "path": "content/U01/阅读修订正文.json",
+      "sha256": "34de591b8603c23273923f1be42d133b0800ea5cc4644994e642b34209c825e1"
+    },
+    {
+      "unitId": "U04",
+      "path": "content/U04/正文源.json",
+      "sha256": "b66a7bde5caac64b586de234e73f4adcc38c69560b4865fd26614ffba0f523f3"
+    },
+    {
+      "unitId": "U02",
+      "path": "content/U02/正文源.json",
+      "sha256": "f4b770fd35a9da04a6209ddec98123a165628909f4ab5ee744e4bfddb7e5718b"
+    }
+  ],
+  "sourceAndQuestionBlocksUnchanged": true,
+  "classificationUnchanged": true,
+  "requiredFindings": [],
+  "rootDecision": "允许这15稿按本次新SHA受控替换；历史19回查关闭不增加完整题量",
+  "WPS": "未新生成，正式入口后续集中更新"
+}

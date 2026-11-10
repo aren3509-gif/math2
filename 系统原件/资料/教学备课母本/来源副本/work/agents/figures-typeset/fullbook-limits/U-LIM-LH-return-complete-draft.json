@@ -1,0 +1,223 @@
+{
+  "schemaVersion": "fullbook-unit-draft-v1",
+  "status": "完整可审底稿，非正式发布",
+  "actualModel": "gpt-6.1-sol",
+  "reasoningEffort": "high (inherited dispatch)",
+  "studentFirstReleasePolicy": "questionRecords为作者主解源；独立题仅给中性题号与完整原文，答后才给订正。预留2021/2022/2026所有题面标签解析均不得导出阶段正文。",
+  "authorEvidence": {
+    "independentFile": "independent-remainder-before-comparison.json",
+    "blindAuditLimit": "2020Q2与2021Q2/Q5/Q17已见答案后独立重算，不称独立盲审；其余四题本轮先解后比。",
+    "sourcePages": "source-pages/",
+    "answerComparison": "八题答案均一致",
+    "limitations": "仍待主控来源数学分类教学及正式WPS实看，不授全册或学生效果通过。"
+  },
+  "unitId": "U-LIM-LH-return-draft",
+  "title": "导数学完后回接极限：洛必达先核条件",
+  "dependsOn": [
+    "D01",
+    "L01",
+    "M-EQ"
+  ],
+  "learningOutcomes": [
+    "能辨认0/0或∞/∞并核可导与分母导数非零。",
+    "每次使用前重核条件，不把乘积相减幂式直接当商套。",
+    "会在求导后结合基本极限及时停止。"
+  ],
+  "shortPrerequisites": [
+    {
+      "id": "LH-R01",
+      "title": "本手册使用的充分条件版本",
+      "body": [
+        {
+          "text": "可讨论有限点、无穷远或单侧方向。分子分母在相应去心区间内可导，分母导数在该区间不为0，原商为0/0或∞/∞型；若导数商沿同方向极限存在（有限或±∞），则可用洛必达得到原商极限。这里只陈述本书够用的充分条件，不能从导数商无极限反推原商也无极限。",
+          "math": "\\lim\\frac{F(x)}{G(x)}=\\lim\\frac{F^\\prime(x)}{G^\\prime(x)}"
+        },
+        {
+          "text": "每再求导一次都重新核是否仍是允许的不定式、可导及新分母导数非零。导数求完后能用恒等式或基本极限就及时停。"
+        }
+      ],
+      "returnTo": "2019Q1步骤①"
+    }
+  ],
+  "method": {
+    "id": "M-LH-candidate",
+    "relationshipToMap": "正式62方法候选未单列洛必达，本回接底稿提请主控决定粒度，不私改方法库。",
+    "input": "极限商与明确趋近方向",
+    "firstWrittenLine": "标原商类型和分母导数非零，再写一次洛必达等式。",
+    "steps": [
+      "核前提",
+      "只求一次分子分母导数",
+      "重查新商并尽快用基本极限",
+      "回到原所求值或阶数"
+    ],
+    "output": "原商极限与可用条件",
+    "failureBoundary": "连续不代表可导；导数商无极限时本充分条件版不能给原商结论。"
+  },
+  "guidedExampleId": "M2-2019-Q01",
+  "guidedExample": {
+    "goal": "确定同阶无穷小的幂k。",
+    "why": "x与tan x一阶相消，基本等价不足；用一次洛必达即可找非零三阶系数。",
+    "first": "\\lim_{x\\to0}\\frac{x-\\tan x}{x^3}\\quad\\text{为 }0/0\\text{型。}",
+    "steps": [
+      {
+        "text": "① 在小去心邻域内tan x可导、3x²非零；满足一次洛必达条件。",
+        "math": "\\lim_{x\\to0}\\frac{x-\\tan x}{x^3}=\\lim_{x\\to0}\\frac{1-\\sec^2x}{3x^2}"
+      },
+      {
+        "text": "② 使用sec²x−1=tan²x及tan x/x→1，保留非零系数。",
+        "math": "\\lim\\frac{1-\\sec^2x}{3x^2}=-\\frac13\\lim\\left(\\frac{\\tan x}{x}\\right)^2=-\\frac13"
+      },
+      {
+        "text": "③ 非零有限商说明与x³同阶，k=3选C。其它幂1、2得到商0，幂4不产生非零有限商。"
+      }
+    ],
+    "difficulty": "同阶系数可以为负；真正重要的是不为零且有限。",
+    "error": "tan x∼x直接相减得0。",
+    "repair": "回LH-R01核0/0及导数条件，返回步骤①。"
+  },
+  "independentPractice": {
+    "neutralQuestionIds": [
+      "M2-2016-Q15"
+    ],
+    "scope": "必须已学M-POW，属恒等式、洛必达、指数还原的连接检验；若此前已见完整解只能记保持，不能再称首次未见。"
+  },
+  "questionRecords": [
+    {
+      "parentId": "M2-2019-Q01",
+      "rangeIds": [
+        "M2-2019-Q01-WHOLE"
+      ],
+      "stem": "当 \\(x\\to0\\) 时，若 \\(x-\\tan x\\) 与 \\(x^k\\) 是同阶无穷小，则 \\(k=\\)（ ）。",
+      "options": [
+        {
+          "label": "A",
+          "text": "1"
+        },
+        {
+          "label": "B",
+          "text": "2"
+        },
+        {
+          "label": "C",
+          "text": "3"
+        },
+        {
+          "label": "D",
+          "text": "4"
+        }
+      ],
+      "score": 4,
+      "kind": "choice",
+      "sources": [
+        {
+          "sourceId": "src16",
+          "kind": "answer",
+          "relativePath": "资料/答案解析/数学二解析2019.pdf",
+          "physicalPage": 1,
+          "printedPage": null,
+          "sha256": "9b4d596acfa9e88c1ed468c0af0fbfa05b18d6053ee83da90e7ee01b2473516c",
+          "pageVerification": "历史定位，待本轮逐页核对"
+        },
+        {
+          "sourceId": "src3",
+          "kind": "paper",
+          "relativePath": "资料/真题原卷/2019年考研数学（二）真题.pdf",
+          "physicalPage": 1,
+          "printedPage": 1,
+          "sha256": "283a55598e5cc520eff263ae30ed5c5eaf3896bb46435ac720a07871a6cd01a9",
+          "pageVerification": "主控原页已核"
+        }
+      ],
+      "authorOnlyReserved": false,
+      "audience": "作者审查及完成尝试后订正；预留年全部仅作者",
+      "answer": "C：k=3",
+      "prerequisites": [
+        "A01",
+        "L01",
+        "D01"
+      ],
+      "independentStatus": "尚未读本题解析段",
+      "independentDerivation": [
+        "x−tanx与x³的商为0/0；去心邻域可导，分母导数3x²非零。洛必达得(1−sec²x)/(3x²)=−(tanx/x)²/3→−1/3。",
+        "因此与x³同阶，k=3选C。其余k=1,2给商趋0不属同阶，k=4给商无有限非零极限。"
+      ],
+      "teaching": {
+        "goal": "确定同阶无穷小的幂k。",
+        "why": "x与tan x一阶相消，基本等价不足；用一次洛必达即可找非零三阶系数。",
+        "first": "\\lim_{x\\to0}\\frac{x-\\tan x}{x^3}\\quad\\text{为 }0/0\\text{型。}",
+        "steps": [
+          {
+            "text": "① 在小去心邻域内tan x可导、3x²非零；满足一次洛必达条件。",
+            "math": "\\lim_{x\\to0}\\frac{x-\\tan x}{x^3}=\\lim_{x\\to0}\\frac{1-\\sec^2x}{3x^2}"
+          },
+          {
+            "text": "② 使用sec²x−1=tan²x及tan x/x→1，保留非零系数。",
+            "math": "\\lim\\frac{1-\\sec^2x}{3x^2}=-\\frac13\\lim\\left(\\frac{\\tan x}{x}\\right)^2=-\\frac13"
+          },
+          {
+            "text": "③ 非零有限商说明与x³同阶，k=3选C。其它幂1、2得到商0，幂4不产生非零有限商。"
+          }
+        ],
+        "difficulty": "同阶系数可以为负；真正重要的是不为零且有限。",
+        "selectionReason": "一次洛必达后接基本三角极限",
+        "breakthrough": "负非零系数仍为同阶；按本题第一笔依次落实，不转入本题未要求的其他任务。",
+        "errorsAndRemediation": [
+          {
+            "wrong": "用tan x∼x相减",
+            "returnAnchor": "LH-R01",
+            "action": "保留相消商"
+          },
+          {
+            "wrong": "负系数判非同阶",
+            "returnAnchor": "EQ-B01",
+            "action": "看非零有限商"
+          }
+        ]
+      },
+      "check": "保留负系数−1/3；同阶不要求系数为1。",
+      "classificationCandidate": "D01后一次洛必达与基本比值；Taylor为可选替代，不能断言Taylor必要",
+      "answerComparison": "对应完整解析段已实看，答案一致；先见答案者不计盲解",
+      "reviewStatus": "待主控独立复核、教学/用途批准，不授发布",
+      "completeParentTeaching": [
+        {
+          "goal": "确定同阶无穷小的幂k。",
+          "why": "x与tan x一阶相消，基本等价不足；用一次洛必达即可找非零三阶系数。",
+          "first": "\\lim_{x\\to0}\\frac{x-\\tan x}{x^3}\\quad\\text{为 }0/0\\text{型。}",
+          "steps": [
+            {
+              "text": "① 在小去心邻域内tan x可导、3x²非零；满足一次洛必达条件。",
+              "math": "\\lim_{x\\to0}\\frac{x-\\tan x}{x^3}=\\lim_{x\\to0}\\frac{1-\\sec^2x}{3x^2}"
+            },
+            {
+              "text": "② 使用sec²x−1=tan²x及tan x/x→1，保留非零系数。",
+              "math": "\\lim\\frac{1-\\sec^2x}{3x^2}=-\\frac13\\lim\\left(\\frac{\\tan x}{x}\\right)^2=-\\frac13"
+            },
+            {
+              "text": "③ 非零有限商说明与x³同阶，k=3选C。其它幂1、2得到商0，幂4不产生非零有限商。"
+            }
+          ],
+          "difficulty": "同阶系数可以为负；真正重要的是不为零且有限。",
+          "selectionReason": "一次洛必达后接基本三角极限",
+          "breakthrough": "负非零系数仍为同阶；按本题第一笔依次落实，不转入本题未要求的其他任务。",
+          "errorsAndRemediation": [
+            {
+              "wrong": "用tan x∼x相减",
+              "returnAnchor": "LH-R01",
+              "action": "保留相消商"
+            },
+            {
+              "wrong": "负系数判非同阶",
+              "returnAnchor": "EQ-B01",
+              "action": "看非零有限商"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "delayedPlan": {
+    "nextDay": "闭卷重写一次用法的三个条件和原题首项。",
+    "oneWeek": "与基本极限题混合先判是否真的需要求导，已见题按保持记录。"
+  },
+  "visualPlan": "本小节关键是可核前提及一行商转换，文字加公式足够，不添框图。"
+}

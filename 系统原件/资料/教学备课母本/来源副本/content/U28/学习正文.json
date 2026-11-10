@@ -1,0 +1,807 @@
+{
+  "schemaVersion": "main-learning-body-v1",
+  "unitId": "U28",
+  "workedParentIds": [
+    "M2-2018-Q06",
+    "M2-2024-Q06",
+    "M2-2025-Q05"
+  ],
+  "sections": [
+    {
+      "id": "U28_START",
+      "title": "换序分段与对称：先核条件再简化",
+      "level": 2,
+      "blocks": [
+        {
+          "kind": "paragraph",
+          "text": "先会从累次上下限还原区域，并会对固定变量作基础积分。换序解决截线方向；对称解决积分之间的关系，两者不能只凭图形外观混用。"
+        }
+      ]
+    },
+    {
+      "id": "SYMMETRIC_INTEGRAL",
+      "title": "两块区域先合在同一张条件表",
+      "level": 2,
+      "blocks": [
+        {
+          "kind": "question",
+          "parentId": "M2-2018-Q06",
+          "rangeIds": [
+            "M2-2018-Q06-WHOLE"
+          ],
+          "stem": "\\(\\displaystyle\\int_{-1}^{0}dx\\int_{-x}^{2-x^2}(1-xy)\\,dy+\\int_0^1dx\\int_x^{2-x^2}(1-xy)\\,dy=\\)（ ）。",
+          "options": [
+            {
+              "label": "A",
+              "text": "5/3",
+              "representation": "顺序核验用规范记法；完整公式仍见fullOriginalTextCandidate及页图"
+            },
+            {
+              "label": "B",
+              "text": "5/6",
+              "representation": "顺序核验用规范记法；完整公式仍见fullOriginalTextCandidate及页图"
+            },
+            {
+              "label": "C",
+              "text": "7/3",
+              "representation": "顺序核验用规范记法；完整公式仍见fullOriginalTextCandidate及页图"
+            },
+            {
+              "label": "D",
+              "text": "7/6",
+              "representation": "顺序核验用规范记法；完整公式仍见fullOriginalTextCandidate及页图"
+            }
+          ],
+          "score": 4,
+          "sources": [
+            {
+              "sourceId": "src2",
+              "relativePath": "资料/真题原卷/2018年考研数学（二）真题.pdf",
+              "absolutePath": "D:\\ChatGPT\\数二手册\\数二手册word版\\资料\\真题原卷\\2018年考研数学（二）真题.pdf",
+              "physicalPage": 1,
+              "printedPage": "1",
+              "sha256": "c4d973842c720bc8fcbaf49cc5971dab307bdeafa4a58b181537c59f7dcaa22e",
+              "historicalSHA256": "c4d973842c720bc8fcbaf49cc5971dab307bdeafa4a58b181537c59f7dcaa22e",
+              "hashMatchesHistorical": true,
+              "imagePath": "work/agents/2023/fullbook-audit/2018-paper-p1.png",
+              "imageAbsolutePath": "D:\\ChatGPT\\数二手册\\数二手册word版\\work\\agents\\2023\\fullbook-audit\\2018-paper-p1.png",
+              "imageSHA256": "6133225702a0aedf87fd27dda28bb6284d92436956c1bea3a7cb38ca2e437fc9",
+              "historicalActuallyViewed": true,
+              "actuallyViewedThisCompilation": false,
+              "viewingEvidenceFile": "work/agents/2023/fullbook-audit/batch21-review.json",
+              "viewingEvidenceFileSHA256": "adeb77c262f10c042b4fb1fd132218dd1bd4db594adb239e4cefe831d9ad381a"
+            },
+            {
+              "sourceId": "src15",
+              "relativePath": "资料/答案解析/数学二解析2018.pdf",
+              "absolutePath": "D:\\ChatGPT\\数二手册\\数二手册word版\\资料\\答案解析\\数学二解析2018.pdf",
+              "physicalPage": 2,
+              "printedPage": "165",
+              "sha256": "8ae8abbeed79616d36038f5b70f7c69a6a5005c09377327f6b842d9267a4d501",
+              "historicalSHA256": "8ae8abbeed79616d36038f5b70f7c69a6a5005c09377327f6b842d9267a4d501",
+              "hashMatchesHistorical": true,
+              "imagePath": "work/agents/2023/fullbook-audit/2018-answer-p2.png",
+              "imageAbsolutePath": "D:\\ChatGPT\\数二手册\\数二手册word版\\work\\agents\\2023\\fullbook-audit\\2018-answer-p2.png",
+              "imageSHA256": "a52c8bf3bc8365e46a7dbcb6a72187e8bc41bdd75691765152d618c490683cee",
+              "historicalActuallyViewed": true,
+              "actuallyViewedThisCompilation": false,
+              "viewingEvidenceFile": "work/agents/2023/fullbook-audit/batch21-review.json",
+              "viewingEvidenceFileSHA256": "adeb77c262f10c042b4fb1fd132218dd1bd4db594adb239e4cefe831d9ad381a"
+            }
+          ],
+          "originalParts": []
+        },
+        {
+          "kind": "note",
+          "text": "考点：区域合并与奇项消去。难点：被积式整体不为奇函数；只能消掉其中随反射变号的那一项。",
+          "styleRole": "旁注"
+        },
+        {
+          "kind": "equation",
+          "latex": "D=\\{(x,y):-1\\le x\\le1,\\ |x|\\le y\\le2-x^2\\}.",
+          "editable": true
+        },
+        {
+          "kind": "paragraph",
+          "text": "反射 $(x,y)\\mapsto(-x,y)$ 保持区域不变，面积比例为1。$xy$ 变为 $-xy$，故它的积分等于自身的负数，只能为0；常数1保留。所有函数在这个有界闭域上连续，可以作此变换。"
+        },
+        {
+          "kind": "equation",
+          "latex": "I=\\iint_D1\\,dxdy=2\\int_0^1(2-x^2-x)\\,dx=2\\left(2-\\frac13-\\frac12\\right)=\\frac73.",
+          "editable": true
+        },
+        {
+          "kind": "paragraph",
+          "text": "因此选C。A、B、D给出的三个数都与这个完整积分值不同。"
+        },
+        {
+          "kind": "note",
+          "text": "检查先核边界 $|x|$ 的左右两支，不能把整个 $1-xy$ 都消掉。若算成0，返回“反射前后每一项怎样变”的比较。",
+          "styleRole": "旁注"
+        },
+        {
+          "kind": "note",
+          "text": "考场保留合并后的$D$、反射保持$D$与$xy$变号、常数项面积积分和选项；左右两支合成绝对值及基础积分运算可压缩。",
+          "styleRole": "旁注"
+        }
+      ]
+    },
+    {
+      "id": "ORDER_SIN",
+      "title": "反函数只用题给的单调支",
+      "level": 2,
+      "blocks": [
+        {
+          "kind": "question",
+          "parentId": "M2-2024-Q06",
+          "rangeIds": [
+            "M2-2024-Q06-WHOLE"
+          ],
+          "stem": "已知 $f(x,y)$ 连续，则 $\\displaystyle\\int_{\\pi/6}^{\\pi/2}\\!dx\\int_{\\sin x}^{1}f(x,y)\\,dy=$（ ）。",
+          "options": [
+            {
+              "label": "A",
+              "text": "\\displaystyle\\int_{1/2}^1\\!dy\\int_{\\pi/6}^{\\arcsin y}f(x,y)\\,dx"
+            },
+            {
+              "label": "B",
+              "text": "\\displaystyle\\int_{1/2}^1\\!dy\\int_{\\arcsin y}^{\\pi/2}f(x,y)\\,dx"
+            },
+            {
+              "label": "C",
+              "text": "\\displaystyle\\int_0^{1/2}\\!dy\\int_{\\pi/6}^{\\arcsin y}f(x,y)\\,dx"
+            },
+            {
+              "label": "D",
+              "text": "\\displaystyle\\int_0^{1/2}\\!dy\\int_{\\arcsin y}^{\\pi/2}f(x,y)\\,dx"
+            }
+          ],
+          "score": 5,
+          "sources": [
+            {
+              "sourceId": "src8",
+              "relativePath": "资料/真题原卷/2024年考研数学（二）真题.pdf",
+              "absolutePath": "D:\\ChatGPT\\数二手册\\数二手册word版\\资料\\真题原卷\\2024年考研数学（二）真题.pdf",
+              "physicalPage": 2,
+              "printedPage": "1",
+              "sha256": "b359bba35eab0ba30433a0da2b3dbb85aa2b05ccaed9ade4a3b08b1933df2279",
+              "historicalSHA256": "b359bba35eab0ba30433a0da2b3dbb85aa2b05ccaed9ade4a3b08b1933df2279",
+              "hashMatchesHistorical": true,
+              "imagePath": "work/agents/2023/fullbook-audit/2024-paper-p2.png",
+              "imageAbsolutePath": "D:\\ChatGPT\\数二手册\\数二手册word版\\work\\agents\\2023\\fullbook-audit\\2024-paper-p2.png",
+              "imageSHA256": "1b0f0bbb360dfc024483fcf6a50a9f54e3a155c6f506b58012f52796ab5753c6",
+              "historicalActuallyViewed": true,
+              "actuallyViewedThisCompilation": false,
+              "viewingEvidenceFile": "work/agents/2023/fullbook-audit/batch21-review.json",
+              "viewingEvidenceFileSHA256": "adeb77c262f10c042b4fb1fd132218dd1bd4db594adb239e4cefe831d9ad381a"
+            },
+            {
+              "sourceId": "src21",
+              "relativePath": "资料/答案解析/数学二解析2024.pdf",
+              "absolutePath": "D:\\ChatGPT\\数二手册\\数二手册word版\\资料\\答案解析\\数学二解析2024.pdf",
+              "physicalPage": 2,
+              "printedPage": "2",
+              "sha256": "97d7afcdb0a05562d5cba7612fa21e84b6c48fa1dab942c9dc06d5a81f7bd067",
+              "historicalSHA256": "97d7afcdb0a05562d5cba7612fa21e84b6c48fa1dab942c9dc06d5a81f7bd067",
+              "hashMatchesHistorical": true,
+              "imagePath": "work/agents/2023/fullbook-audit/2024-answer-p2.png",
+              "imageAbsolutePath": "D:\\ChatGPT\\数二手册\\数二手册word版\\work\\agents\\2023\\fullbook-audit\\2024-answer-p2.png",
+              "imageSHA256": "c5aad886d70fca3fa1ff21efd78f1a9118d521fa91b3a314dddcf05da5661b69",
+              "historicalActuallyViewed": true,
+              "actuallyViewedThisCompilation": false,
+              "viewingEvidenceFile": "work/agents/2023/fullbook-audit/batch21-review.json",
+              "viewingEvidenceFileSHA256": "adeb77c262f10c042b4fb1fd132218dd1bd4db594adb239e4cefe831d9ad381a"
+            }
+          ],
+          "originalParts": []
+        },
+        {
+          "kind": "note",
+          "text": "考点：换序与反函数分支。突破：在给定区间内正弦递增，先固定高度再找截线的右端。",
+          "styleRole": "旁注"
+        },
+        {
+          "kind": "equation",
+          "latex": "\\frac\\pi6\\le x\\le\\frac\\pi2,\\quad\\sin x\\le y\\le1\\quad\\Longleftrightarrow\\quad\\frac12\\le y\\le1,\\quad\\frac\\pi6\\le x\\le\\arcsin y.",
+          "editable": true
+        },
+        {
+          "kind": "figure",
+          "path": "work/agents/figures-typeset/remaining-regions/01-change-order-two-panels.png",
+          "source": "work/agents/figures-typeset/remaining-regions/01-change-order-two-panels.svg",
+          "sha256": "2c0842752bde90228d21998b8f0badde909ce61b75eea7385985c9ee903d1a93",
+          "role": "解析示意",
+          "purpose": "左图读正弦域单段截线，右图对照另一题两端截线"
+        },
+        {
+          "kind": "equation",
+          "latex": "I=\\int_{1/2}^1dy\\int_{\\pi/6}^{\\arcsin y}f(x,y)\\,dx.",
+          "editable": true
+        },
+        {
+          "kind": "table",
+          "headers": [
+            "选项",
+            "逐项核对"
+          ],
+          "rows": [
+            [
+              "A",
+              "与同域新上下限一致，正确"
+            ],
+            [
+              "B",
+              "把 $x\\ge\\arcsin y$ 当成区域，实际落到曲线另一侧"
+            ],
+            [
+              "C",
+              "$y$ 低于 $1/2$，不在原域；部分内限还反向"
+            ],
+            [
+              "D",
+              "$y$ 低于 $1/2$，且横截线方向、端点均不对应原域"
+            ]
+          ]
+        },
+        {
+          "kind": "note",
+          "text": "连续性保证在这个紧域可换序。若反函数方向写反，返回 $\\sin x\\le y$：在这段递增区间应推出 $x\\le\\arcsin y$。",
+          "styleRole": "旁注"
+        },
+        {
+          "kind": "note",
+          "text": "考场保留原域条件、正弦在题给区间递增、换序后两层上下限和选项；图的口头读法可压缩。",
+          "styleRole": "旁注"
+        }
+      ]
+    },
+    {
+      "id": "ORDER_TWO_BRANCH",
+      "title": "横截线有两段，就保留两段",
+      "level": 2,
+      "blocks": [
+        {
+          "kind": "question",
+          "parentId": "M2-2025-Q05",
+          "rangeIds": [
+            "M2-2025-Q05-WHOLE"
+          ],
+          "stem": "设函数 $f(x,y)$ 连续，则 $\\displaystyle\\int_{-2}^{2}\\!dx\\int_{4-x^2}^{4}f(x,y)\\,dy=$（ ）。",
+          "options": [
+            {
+              "label": "A",
+              "text": "\\displaystyle\\int_0^4\\left[\\int_{-2}^{-\\sqrt{4-y}}f(x,y)\\,dx+\\int_{\\sqrt{4-y}}^2 f(x,y)\\,dx\\right]dy"
+            },
+            {
+              "label": "B",
+              "text": "\\displaystyle\\int_0^4\\left[\\int_{-2}^{\\sqrt{4-y}}f(x,y)\\,dx+\\int_{\\sqrt{4-y}}^2 f(x,y)\\,dx\\right]dy"
+            },
+            {
+              "label": "C",
+              "text": "\\displaystyle\\int_0^4\\left[\\int_{-2}^{-\\sqrt{4-y}}f(x,y)\\,dx+\\int_2^{\\sqrt{4-y}} f(x,y)\\,dx\\right]dy"
+            },
+            {
+              "label": "D",
+              "text": "\\displaystyle2\\int_0^4\\!dy\\int_{\\sqrt{4-y}}^2f(x,y)\\,dx"
+            }
+          ],
+          "score": 5,
+          "sources": [
+            {
+              "sourceId": "src9",
+              "relativePath": "资料/真题原卷/2025年考研数学（二）真题.pdf",
+              "absolutePath": "D:\\ChatGPT\\数二手册\\数二手册word版\\资料\\真题原卷\\2025年考研数学（二）真题.pdf",
+              "physicalPage": 2,
+              "printedPage": "2",
+              "sha256": "1830ccc34bd127f76b526222d501f11b63bee69a783a4c5984fd83e0f260fd51",
+              "historicalSHA256": "1830ccc34bd127f76b526222d501f11b63bee69a783a4c5984fd83e0f260fd51",
+              "hashMatchesHistorical": true,
+              "imagePath": "work/agents/2023/fullbook-audit/2025-paper-p2.png",
+              "imageAbsolutePath": "D:\\ChatGPT\\数二手册\\数二手册word版\\work\\agents\\2023\\fullbook-audit\\2025-paper-p2.png",
+              "imageSHA256": "87879cbc33c749d14d6747f6892f79ef0c7f9b095c2a36266118f46b6e706f08",
+              "historicalActuallyViewed": true,
+              "actuallyViewedThisCompilation": false,
+              "viewingEvidenceFile": "work/agents/2023/fullbook-audit/batch21-review.json",
+              "viewingEvidenceFileSHA256": "adeb77c262f10c042b4fb1fd132218dd1bd4db594adb239e4cefe831d9ad381a"
+            },
+            {
+              "sourceId": "src22",
+              "relativePath": "资料/答案解析/数学二解析2025.pdf",
+              "absolutePath": "D:\\ChatGPT\\数二手册\\数二手册word版\\资料\\答案解析\\数学二解析2025.pdf",
+              "physicalPage": 3,
+              "printedPage": "3",
+              "sha256": "0146c0edf822c6c9d857eb29a81b260f35a6c382340402b71610e893ceef1141",
+              "historicalSHA256": "0146c0edf822c6c9d857eb29a81b260f35a6c382340402b71610e893ceef1141",
+              "hashMatchesHistorical": true,
+              "imagePath": "work/agents/2023/fullbook-audit/2025-answer-p3.png",
+              "imageAbsolutePath": "D:\\ChatGPT\\数二手册\\数二手册word版\\work\\agents\\2023\\fullbook-audit\\2025-answer-p3.png",
+              "imageSHA256": "360c0df7ea2762cd377ea95598dd20f3ddf0699fd2f26753ccee340b815cc9b1",
+              "historicalActuallyViewed": true,
+              "actuallyViewedThisCompilation": false,
+              "viewingEvidenceFile": "work/agents/2023/fullbook-audit/batch21-review.json",
+              "viewingEvidenceFileSHA256": "adeb77c262f10c042b4fb1fd132218dd1bd4db594adb239e4cefe831d9ad381a"
+            }
+          ],
+          "originalParts": []
+        },
+        {
+          "kind": "note",
+          "text": "考点：换序分段、负根分支与条件辨别。难点：截线中间是空的；不能用一条跨过空隙的区间代替两端。",
+          "styleRole": "旁注"
+        },
+        {
+          "kind": "equation",
+          "latex": "-2\\le x\\le2,\\quad4-x^2\\le y\\le4.",
+          "editable": true
+        },
+        {
+          "kind": "paragraph",
+          "text": "固定 $y$ 后，$x^2\\ge4-y$。令 $s=\\sqrt{4-y}$，则 $0\\le y\\le4$ 时横截线是 $[-2,-s]\\cup[s,2]$，正是上图右侧两段。"
+        },
+        {
+          "kind": "equation",
+          "latex": "I=\\int_0^4\\left[\\int_{-2}^{-\\sqrt{4-y}}f(x,y)\\,dx+\\int_{\\sqrt{4-y}}^2f(x,y)\\,dx\\right]dy.",
+          "editable": true
+        },
+        {
+          "kind": "table",
+          "headers": [
+            "选项",
+            "逐项核对"
+          ],
+          "rows": [
+            [
+              "A",
+              "两段均从小端到大端，正确"
+            ],
+            [
+              "B",
+              "两段合起来成 $[-2,2]$，错误填进了中间空隙"
+            ],
+            [
+              "C",
+              "右段上下限颠倒，改变积分符号"
+            ],
+            [
+              "D",
+              "把两端改成右端两倍，需要额外的 $f(-x,y)=f(x,y)$；题目只给连续，没有给偶性"
+            ]
+          ]
+        },
+        {
+          "kind": "note",
+          "text": "若漏负根，回平方不等式的两支；若想加倍，先把函数也代入反射，不能只看区域对称。",
+          "styleRole": "旁注"
+        },
+        {
+          "kind": "note",
+          "text": "考场保留$x^2\\ge4-y$的两支及两个正向横截线积分；不加偶性条件就不能加倍，常规平方不等式运算可压缩。",
+          "styleRole": "旁注"
+        }
+      ]
+    }
+  ],
+  "authorMetadata": {
+    "stage": "隔离审稿，不授合入",
+    "sourcePackage": "work/ext-double-remaining/source-questions.json",
+    "sourcePackageSHA256": "4cfa474ace8a331ed8261b6c8c06de04f02fcc3e15feb3a934862d4af9bc6eb9",
+    "sourceSnapshots": {
+      "M2-2018-Q06": {
+        "parentId": "M2-2018-Q06",
+        "year": 2018,
+        "kind": "choice",
+        "score": 4,
+        "authorOnlyReserved": false,
+        "fullOriginal": "\\(\\displaystyle\\int_{-1}^{0}dx\\int_{-x}^{2-x^2}(1-xy)\\,dy+\\int_0^1dx\\int_x^{2-x^2}(1-xy)\\,dy=\\)（ ）。 \\(\\frac53\\) \\(\\frac56\\) \\(\\frac73\\) \\(\\frac76\\)",
+        "options": [
+          {
+            "label": "A",
+            "text": "5/3",
+            "representation": "顺序核验用规范记法；完整公式仍见fullOriginalTextCandidate及页图"
+          },
+          {
+            "label": "B",
+            "text": "5/6",
+            "representation": "顺序核验用规范记法；完整公式仍见fullOriginalTextCandidate及页图"
+          },
+          {
+            "label": "C",
+            "text": "7/3",
+            "representation": "顺序核验用规范记法；完整公式仍见fullOriginalTextCandidate及页图"
+          },
+          {
+            "label": "D",
+            "text": "7/6",
+            "representation": "顺序核验用规范记法；完整公式仍见fullOriginalTextCandidate及页图"
+          }
+        ],
+        "originalTasks": [
+          {
+            "rangeId": "M2-2018-Q06-WHOLE",
+            "originalMarker": null,
+            "text": "\\(\\displaystyle\\int_{-1}^{0}dx\\int_{-x}^{2-x^2}(1-xy)\\,dy+\\int_0^1dx\\int_x^{2-x^2}(1-xy)\\,dy=\\)（ ）。 \\(\\frac53\\) \\(\\frac56\\) \\(\\frac73\\) \\(\\frac76\\)",
+            "sharedConditions": "\\(\\displaystyle\\int_{-1}^{0}dx\\int_{-x}^{2-x^2}(1-xy)\\,dy+\\int_0^1dx\\int_x^{2-x^2}(1-xy)\\,dy=\\)（ ）。 \\(\\frac53\\) \\(\\frac56\\) \\(\\frac73\\) \\(\\frac76\\)",
+            "sourceBlocked": false,
+            "teachingStepIds": [
+              "M2-2018-Q06-STEP-01",
+              "M2-2018-Q06-STEP-02",
+              "M2-2018-Q06-STEP-03",
+              "M2-2018-Q06-STEP-04"
+            ],
+            "priorPartOutputUsed": null
+          }
+        ],
+        "originalGraphics": {
+          "status": "主控已核无独立原题图",
+          "items": []
+        },
+        "teachingSource": {
+          "file": "work/agents/2023/fullbook-audit/batch21-teaching.json",
+          "pointer": "/lessons/1",
+          "sha256": "9b1dda123355956afd25d05ff1fd530791751a984b4c7361166beeed8012097a"
+        },
+        "mathSource": {
+          "file": "work/agents/2023/fullbook-audit/batch21-review.json",
+          "pointer": "/items/1",
+          "sha256": "adeb77c262f10c042b4fb1fd132218dd1bd4db594adb239e4cefe831d9ad381a"
+        },
+        "allHistoricalCoveragePointers": [
+          {
+            "rangeId": "M2-2018-Q06-WHOLE",
+            "originalMarker": null,
+            "text": "\\(\\displaystyle\\int_{-1}^{0}dx\\int_{-x}^{2-x^2}(1-xy)\\,dy+\\int_0^1dx\\int_x^{2-x^2}(1-xy)\\,dy=\\)（ ）。 \\(\\frac53\\) \\(\\frac56\\) \\(\\frac73\\) \\(\\frac76\\)",
+            "sharedConditions": "\\(\\displaystyle\\int_{-1}^{0}dx\\int_{-x}^{2-x^2}(1-xy)\\,dy+\\int_0^1dx\\int_x^{2-x^2}(1-xy)\\,dy=\\)（ ）。 \\(\\frac53\\) \\(\\frac56\\) \\(\\frac73\\) \\(\\frac76\\)",
+            "mathEvidence": [
+              {
+                "file": "work/agents/2023/fullbook-audit/batch21-review.json",
+                "pointer": "/items/1/stableMainSolution",
+                "basis": "实际完整作者主体字段存在；不是引用路径或旧规范草稿。"
+              },
+              {
+                "file": "work/agents/2023/fullbook-audit/batch21-review.json",
+                "pointer": "/items/1/independentDerivation",
+                "basis": "实际完整作者主体字段存在；不是引用路径或旧规范草稿。"
+              },
+              {
+                "file": "work/agents/2023/fullbook-audit/batch21-teaching.json",
+                "pointer": "/lessons/1/teachingSteps",
+                "basis": "实际完整作者主体字段存在；不是引用路径或旧规范草稿。"
+              }
+            ],
+            "teachingEvidence": [
+              {
+                "file": "work/agents/2023/fullbook-audit/batch21-teaching.json",
+                "pointer": "/lessons/1/teachingSteps",
+                "basis": "实际逐步作者正文；完整性为作者覆盖申报，不等于教学质量验收。"
+              }
+            ]
+          }
+        ],
+        "sources": [
+          {
+            "sourceId": "src2",
+            "relativePath": "资料/真题原卷/2018年考研数学（二）真题.pdf",
+            "absolutePath": "D:\\ChatGPT\\数二手册\\数二手册word版\\资料\\真题原卷\\2018年考研数学（二）真题.pdf",
+            "physicalPage": 1,
+            "printedPage": "1",
+            "sha256": "c4d973842c720bc8fcbaf49cc5971dab307bdeafa4a58b181537c59f7dcaa22e",
+            "historicalSHA256": "c4d973842c720bc8fcbaf49cc5971dab307bdeafa4a58b181537c59f7dcaa22e",
+            "hashMatchesHistorical": true,
+            "imagePath": "work/agents/2023/fullbook-audit/2018-paper-p1.png",
+            "imageAbsolutePath": "D:\\ChatGPT\\数二手册\\数二手册word版\\work\\agents\\2023\\fullbook-audit\\2018-paper-p1.png",
+            "imageSHA256": "6133225702a0aedf87fd27dda28bb6284d92436956c1bea3a7cb38ca2e437fc9",
+            "historicalActuallyViewed": true,
+            "actuallyViewedThisCompilation": false,
+            "viewingEvidenceFile": "work/agents/2023/fullbook-audit/batch21-review.json",
+            "viewingEvidenceFileSHA256": "adeb77c262f10c042b4fb1fd132218dd1bd4db594adb239e4cefe831d9ad381a"
+          },
+          {
+            "sourceId": "src15",
+            "relativePath": "资料/答案解析/数学二解析2018.pdf",
+            "absolutePath": "D:\\ChatGPT\\数二手册\\数二手册word版\\资料\\答案解析\\数学二解析2018.pdf",
+            "physicalPage": 2,
+            "printedPage": "165",
+            "sha256": "8ae8abbeed79616d36038f5b70f7c69a6a5005c09377327f6b842d9267a4d501",
+            "historicalSHA256": "8ae8abbeed79616d36038f5b70f7c69a6a5005c09377327f6b842d9267a4d501",
+            "hashMatchesHistorical": true,
+            "imagePath": "work/agents/2023/fullbook-audit/2018-answer-p2.png",
+            "imageAbsolutePath": "D:\\ChatGPT\\数二手册\\数二手册word版\\work\\agents\\2023\\fullbook-audit\\2018-answer-p2.png",
+            "imageSHA256": "a52c8bf3bc8365e46a7dbcb6a72187e8bc41bdd75691765152d618c490683cee",
+            "historicalActuallyViewed": true,
+            "actuallyViewedThisCompilation": false,
+            "viewingEvidenceFile": "work/agents/2023/fullbook-audit/batch21-review.json",
+            "viewingEvidenceFileSHA256": "adeb77c262f10c042b4fb1fd132218dd1bd4db594adb239e4cefe831d9ad381a"
+          }
+        ],
+        "priorExposure": "已阅历史原卷、解析及自己完整推导；本批复用已实看证据并重核字节哈希，不称再次看页或盲审。",
+        "sourceComparison": "原卷和解析同为C；解析以y轴对称消去xy，数学正确。",
+        "candidateSingleAlternatives": {
+          "candidateExplanation": "对称约简候选；直接累次积分可以完成，不能把对称性与面积计算武断算成必需组合。",
+          "completeMathematicalDiscussionRetainedAt": "M2-2018-Q06-FULL-MATH",
+          "formalDecision": null
+        },
+        "methodLibrarySnapshot": "candidate-v0.2-with-local-approvals",
+        "originalConditionsVersusInterpretation": "按fullOriginal保留原条件；区间有效性和定理前提在讲解中说明，来源歧义不补成原文。",
+        "finalClassification": null,
+        "finalTeachingApproval": null,
+        "sectionId": "M2-2018-Q06-AFTER"
+      },
+      "M2-2024-Q06": {
+        "parentId": "M2-2024-Q06",
+        "year": 2024,
+        "kind": "choice",
+        "score": 5,
+        "authorOnlyReserved": false,
+        "fullOriginal": "题干原文 已知 $f(x,y)$ 连续，则 $\\displaystyle\\int_{\\pi/6}^{\\pi/2}\\!dx\\int_{\\sin x}^{1}f(x,y)\\,dy=$（ ）。 $\\displaystyle\\int_{1/2}^1\\!dy\\int_{\\pi/6}^{\\arcsin y}f(x,y)\\,dx$ $\\displaystyle\\int_{1/2}^1\\!dy\\int_{\\arcsin y}^{\\pi/2}f(x,y)\\,dx$ $\\displaystyle\\int_0^{1/2}\\!dy\\int_{\\pi/6}^{\\arcsin y}f(x,y)\\,dx$ $\\displaystyle\\int_0^{1/2}\\!dy\\int_{\\arcsin y}^{\\pi/2}f(x,y)\\,dx$",
+        "options": [
+          {
+            "label": "A",
+            "text": "\\displaystyle\\int_{1/2}^1\\!dy\\int_{\\pi/6}^{\\arcsin y}f(x,y)\\,dx"
+          },
+          {
+            "label": "B",
+            "text": "\\displaystyle\\int_{1/2}^1\\!dy\\int_{\\arcsin y}^{\\pi/2}f(x,y)\\,dx"
+          },
+          {
+            "label": "C",
+            "text": "\\displaystyle\\int_0^{1/2}\\!dy\\int_{\\pi/6}^{\\arcsin y}f(x,y)\\,dx"
+          },
+          {
+            "label": "D",
+            "text": "\\displaystyle\\int_0^{1/2}\\!dy\\int_{\\arcsin y}^{\\pi/2}f(x,y)\\,dx"
+          }
+        ],
+        "originalTasks": [
+          {
+            "rangeId": "M2-2024-Q06-WHOLE",
+            "originalMarker": null,
+            "text": "题干原文 已知 $f(x,y)$ 连续，则 $\\displaystyle\\int_{\\pi/6}^{\\pi/2}\\!dx\\int_{\\sin x}^{1}f(x,y)\\,dy=$（ ）。 $\\displaystyle\\int_{1/2}^1\\!dy\\int_{\\pi/6}^{\\arcsin y}f(x,y)\\,dx$ $\\displaystyle\\int_{1/2}^1\\!dy\\int_{\\arcsin y}^{\\pi/2}f(x,y)\\,dx$ $\\displaystyle\\int_0^{1/2}\\!dy\\int_{\\pi/6}^{\\arcsin y}f(x,y)\\,dx$ $\\displaystyle\\int_0^{1/2}\\!dy\\int_{\\arcsin y}^{\\pi/2}f(x,y)\\,dx$",
+            "sharedConditions": "题干原文 已知 $f(x,y)$ 连续，则 $\\displaystyle\\int_{\\pi/6}^{\\pi/2}\\!dx\\int_{\\sin x}^{1}f(x,y)\\,dy=$（ ）。 $\\displaystyle\\int_{1/2}^1\\!dy\\int_{\\pi/6}^{\\arcsin y}f(x,y)\\,dx$ $\\displaystyle\\int_{1/2}^1\\!dy\\int_{\\arcsin y}^{\\pi/2}f(x,y)\\,dx$ $\\displaystyle\\int_0^{1/2}\\!dy\\int_{\\pi/6}^{\\arcsin y}f(x,y)\\,dx$ $\\displaystyle\\int_0^{1/2}\\!dy\\int_{\\arcsin y}^{\\pi/2}f(x,y)\\,dx$",
+            "sourceBlocked": false,
+            "teachingStepIds": [
+              "M2-2024-Q06-STEP-01",
+              "M2-2024-Q06-STEP-02",
+              "M2-2024-Q06-STEP-03",
+              "M2-2024-Q06-STEP-04"
+            ],
+            "priorPartOutputUsed": null
+          }
+        ],
+        "originalGraphics": {
+          "status": "主控已核本题无独立题图",
+          "items": []
+        },
+        "teachingSource": {
+          "file": "work/agents/2023/fullbook-audit/batch21-teaching.json",
+          "pointer": "/lessons/4",
+          "sha256": "9b1dda123355956afd25d05ff1fd530791751a984b4c7361166beeed8012097a"
+        },
+        "mathSource": {
+          "file": "work/agents/2023/fullbook-audit/batch21-review.json",
+          "pointer": "/items/5",
+          "sha256": "adeb77c262f10c042b4fb1fd132218dd1bd4db594adb239e4cefe831d9ad381a"
+        },
+        "allHistoricalCoveragePointers": [
+          {
+            "rangeId": "M2-2024-Q06-WHOLE",
+            "originalMarker": null,
+            "text": "题干原文 已知 $f(x,y)$ 连续，则 $\\displaystyle\\int_{\\pi/6}^{\\pi/2}\\!dx\\int_{\\sin x}^{1}f(x,y)\\,dy=$（ ）。 $\\displaystyle\\int_{1/2}^1\\!dy\\int_{\\pi/6}^{\\arcsin y}f(x,y)\\,dx$ $\\displaystyle\\int_{1/2}^1\\!dy\\int_{\\arcsin y}^{\\pi/2}f(x,y)\\,dx$ $\\displaystyle\\int_0^{1/2}\\!dy\\int_{\\pi/6}^{\\arcsin y}f(x,y)\\,dx$ $\\displaystyle\\int_0^{1/2}\\!dy\\int_{\\arcsin y}^{\\pi/2}f(x,y)\\,dx$",
+            "sharedConditions": "题干原文 已知 $f(x,y)$ 连续，则 $\\displaystyle\\int_{\\pi/6}^{\\pi/2}\\!dx\\int_{\\sin x}^{1}f(x,y)\\,dy=$（ ）。 $\\displaystyle\\int_{1/2}^1\\!dy\\int_{\\pi/6}^{\\arcsin y}f(x,y)\\,dx$ $\\displaystyle\\int_{1/2}^1\\!dy\\int_{\\arcsin y}^{\\pi/2}f(x,y)\\,dx$ $\\displaystyle\\int_0^{1/2}\\!dy\\int_{\\pi/6}^{\\arcsin y}f(x,y)\\,dx$ $\\displaystyle\\int_0^{1/2}\\!dy\\int_{\\arcsin y}^{\\pi/2}f(x,y)\\,dx$",
+            "mathEvidence": [
+              {
+                "file": "work/agents/2023/fullbook-audit/batch21-review.json",
+                "pointer": "/items/5/stableMainSolution",
+                "basis": "实际完整作者主体字段存在；不是引用路径或旧规范草稿。"
+              },
+              {
+                "file": "work/agents/2023/fullbook-audit/batch21-review.json",
+                "pointer": "/items/5/independentDerivation",
+                "basis": "实际完整作者主体字段存在；不是引用路径或旧规范草稿。"
+              },
+              {
+                "file": "work/agents/2023/fullbook-audit/batch21-teaching.json",
+                "pointer": "/lessons/4/teachingSteps",
+                "basis": "实际完整作者主体字段存在；不是引用路径或旧规范草稿。"
+              }
+            ],
+            "teachingEvidence": [
+              {
+                "file": "work/agents/2023/fullbook-audit/batch21-teaching.json",
+                "pointer": "/lessons/4/teachingSteps",
+                "basis": "实际逐步作者正文；完整性为作者覆盖申报，不等于教学质量验收。"
+              }
+            ]
+          }
+        ],
+        "sources": [
+          {
+            "sourceId": "src8",
+            "relativePath": "资料/真题原卷/2024年考研数学（二）真题.pdf",
+            "absolutePath": "D:\\ChatGPT\\数二手册\\数二手册word版\\资料\\真题原卷\\2024年考研数学（二）真题.pdf",
+            "physicalPage": 2,
+            "printedPage": "1",
+            "sha256": "b359bba35eab0ba30433a0da2b3dbb85aa2b05ccaed9ade4a3b08b1933df2279",
+            "historicalSHA256": "b359bba35eab0ba30433a0da2b3dbb85aa2b05ccaed9ade4a3b08b1933df2279",
+            "hashMatchesHistorical": true,
+            "imagePath": "work/agents/2023/fullbook-audit/2024-paper-p2.png",
+            "imageAbsolutePath": "D:\\ChatGPT\\数二手册\\数二手册word版\\work\\agents\\2023\\fullbook-audit\\2024-paper-p2.png",
+            "imageSHA256": "1b0f0bbb360dfc024483fcf6a50a9f54e3a155c6f506b58012f52796ab5753c6",
+            "historicalActuallyViewed": true,
+            "actuallyViewedThisCompilation": false,
+            "viewingEvidenceFile": "work/agents/2023/fullbook-audit/batch21-review.json",
+            "viewingEvidenceFileSHA256": "adeb77c262f10c042b4fb1fd132218dd1bd4db594adb239e4cefe831d9ad381a"
+          },
+          {
+            "sourceId": "src21",
+            "relativePath": "资料/答案解析/数学二解析2024.pdf",
+            "absolutePath": "D:\\ChatGPT\\数二手册\\数二手册word版\\资料\\答案解析\\数学二解析2024.pdf",
+            "physicalPage": 2,
+            "printedPage": "2",
+            "sha256": "97d7afcdb0a05562d5cba7612fa21e84b6c48fa1dab942c9dc06d5a81f7bd067",
+            "historicalSHA256": "97d7afcdb0a05562d5cba7612fa21e84b6c48fa1dab942c9dc06d5a81f7bd067",
+            "hashMatchesHistorical": true,
+            "imagePath": "work/agents/2023/fullbook-audit/2024-answer-p2.png",
+            "imageAbsolutePath": "D:\\ChatGPT\\数二手册\\数二手册word版\\work\\agents\\2023\\fullbook-audit\\2024-answer-p2.png",
+            "imageSHA256": "c5aad886d70fca3fa1ff21efd78f1a9118d521fa91b3a314dddcf05da5661b69",
+            "historicalActuallyViewed": true,
+            "actuallyViewedThisCompilation": false,
+            "viewingEvidenceFile": "work/agents/2023/fullbook-audit/batch21-review.json",
+            "viewingEvidenceFileSHA256": "adeb77c262f10c042b4fb1fd132218dd1bd4db594adb239e4cefe831d9ad381a"
+          }
+        ],
+        "priorExposure": "已阅历史原卷、解析及自己完整推导；本批复用已实看证据并重核字节哈希，不称再次看页或盲审。",
+        "sourceComparison": "原卷与解析物理2页全文一致，答案A。",
+        "candidateSingleAlternatives": {
+          "candidateExplanation": "交换次序，反三角函数是解边界动作。",
+          "completeMathematicalDiscussionRetainedAt": "M2-2024-Q06-FULL-MATH",
+          "formalDecision": null
+        },
+        "methodLibrarySnapshot": "candidate-v0.2-with-local-approvals",
+        "originalConditionsVersusInterpretation": "按fullOriginal保留原条件；区间有效性和定理前提在讲解中说明，来源歧义不补成原文。",
+        "finalClassification": null,
+        "finalTeachingApproval": null,
+        "sectionId": "M2-2024-Q06-AFTER"
+      },
+      "M2-2025-Q05": {
+        "parentId": "M2-2025-Q05",
+        "year": 2025,
+        "kind": "choice",
+        "score": 5,
+        "authorOnlyReserved": false,
+        "fullOriginal": "题干原文 设函数 $f(x,y)$ 连续，则 $\\displaystyle\\int_{-2}^{2}\\!dx\\int_{4-x^2}^{4}f(x,y)\\,dy=$（ ）。 $\\displaystyle\\int_0^4\\left[\\int_{-2}^{-\\sqrt{4-y}}f(x,y)\\,dx+\\int_{\\sqrt{4-y}}^2 f(x,y)\\,dx\\right]dy$ $\\displaystyle\\int_0^4\\left[\\int_{-2}^{\\sqrt{4-y}}f(x,y)\\,dx+\\int_{\\sqrt{4-y}}^2 f(x,y)\\,dx\\right]dy$ $\\displaystyle\\int_0^4\\left[\\int_{-2}^{-\\sqrt{4-y}}f(x,y)\\,dx+\\int_2^{\\sqrt{4-y}} f(x,y)\\,dx\\right]dy$ $\\displaystyle2\\int_0^4\\!dy\\int_{\\sqrt{4-y}}^2f(x,y)\\,dx$",
+        "options": [
+          {
+            "label": "A",
+            "text": "\\displaystyle\\int_0^4\\left[\\int_{-2}^{-\\sqrt{4-y}}f(x,y)\\,dx+\\int_{\\sqrt{4-y}}^2 f(x,y)\\,dx\\right]dy"
+          },
+          {
+            "label": "B",
+            "text": "\\displaystyle\\int_0^4\\left[\\int_{-2}^{\\sqrt{4-y}}f(x,y)\\,dx+\\int_{\\sqrt{4-y}}^2 f(x,y)\\,dx\\right]dy"
+          },
+          {
+            "label": "C",
+            "text": "\\displaystyle\\int_0^4\\left[\\int_{-2}^{-\\sqrt{4-y}}f(x,y)\\,dx+\\int_2^{\\sqrt{4-y}} f(x,y)\\,dx\\right]dy"
+          },
+          {
+            "label": "D",
+            "text": "\\displaystyle2\\int_0^4\\!dy\\int_{\\sqrt{4-y}}^2f(x,y)\\,dx"
+          }
+        ],
+        "originalTasks": [
+          {
+            "rangeId": "M2-2025-Q05-WHOLE",
+            "originalMarker": null,
+            "text": "题干原文 设函数 $f(x,y)$ 连续，则 $\\displaystyle\\int_{-2}^{2}\\!dx\\int_{4-x^2}^{4}f(x,y)\\,dy=$（ ）。 $\\displaystyle\\int_0^4\\left[\\int_{-2}^{-\\sqrt{4-y}}f(x,y)\\,dx+\\int_{\\sqrt{4-y}}^2 f(x,y)\\,dx\\right]dy$ $\\displaystyle\\int_0^4\\left[\\int_{-2}^{\\sqrt{4-y}}f(x,y)\\,dx+\\int_{\\sqrt{4-y}}^2 f(x,y)\\,dx\\right]dy$ $\\displaystyle\\int_0^4\\left[\\int_{-2}^{-\\sqrt{4-y}}f(x,y)\\,dx+\\int_2^{\\sqrt{4-y}} f(x,y)\\,dx\\right]dy$ $\\displaystyle2\\int_0^4\\!dy\\int_{\\sqrt{4-y}}^2f(x,y)\\,dx$",
+            "sharedConditions": "题干原文 设函数 $f(x,y)$ 连续，则 $\\displaystyle\\int_{-2}^{2}\\!dx\\int_{4-x^2}^{4}f(x,y)\\,dy=$（ ）。 $\\displaystyle\\int_0^4\\left[\\int_{-2}^{-\\sqrt{4-y}}f(x,y)\\,dx+\\int_{\\sqrt{4-y}}^2 f(x,y)\\,dx\\right]dy$ $\\displaystyle\\int_0^4\\left[\\int_{-2}^{\\sqrt{4-y}}f(x,y)\\,dx+\\int_{\\sqrt{4-y}}^2 f(x,y)\\,dx\\right]dy$ $\\displaystyle\\int_0^4\\left[\\int_{-2}^{-\\sqrt{4-y}}f(x,y)\\,dx+\\int_2^{\\sqrt{4-y}} f(x,y)\\,dx\\right]dy$ $\\displaystyle2\\int_0^4\\!dy\\int_{\\sqrt{4-y}}^2f(x,y)\\,dx$",
+            "sourceBlocked": false,
+            "teachingStepIds": [
+              "M2-2025-Q05-STEP-01",
+              "M2-2025-Q05-STEP-02",
+              "M2-2025-Q05-STEP-03",
+              "M2-2025-Q05-STEP-04"
+            ],
+            "priorPartOutputUsed": null
+          }
+        ],
+        "originalGraphics": {
+          "status": "主控已核本题无独立题图",
+          "items": []
+        },
+        "teachingSource": {
+          "file": "work/agents/2023/fullbook-audit/batch21-teaching.json",
+          "pointer": "/lessons/5",
+          "sha256": "9b1dda123355956afd25d05ff1fd530791751a984b4c7361166beeed8012097a"
+        },
+        "mathSource": {
+          "file": "work/agents/2023/fullbook-audit/batch21-review.json",
+          "pointer": "/items/6",
+          "sha256": "adeb77c262f10c042b4fb1fd132218dd1bd4db594adb239e4cefe831d9ad381a"
+        },
+        "allHistoricalCoveragePointers": [
+          {
+            "rangeId": "M2-2025-Q05-WHOLE",
+            "originalMarker": null,
+            "text": "题干原文 设函数 $f(x,y)$ 连续，则 $\\displaystyle\\int_{-2}^{2}\\!dx\\int_{4-x^2}^{4}f(x,y)\\,dy=$（ ）。 $\\displaystyle\\int_0^4\\left[\\int_{-2}^{-\\sqrt{4-y}}f(x,y)\\,dx+\\int_{\\sqrt{4-y}}^2 f(x,y)\\,dx\\right]dy$ $\\displaystyle\\int_0^4\\left[\\int_{-2}^{\\sqrt{4-y}}f(x,y)\\,dx+\\int_{\\sqrt{4-y}}^2 f(x,y)\\,dx\\right]dy$ $\\displaystyle\\int_0^4\\left[\\int_{-2}^{-\\sqrt{4-y}}f(x,y)\\,dx+\\int_2^{\\sqrt{4-y}} f(x,y)\\,dx\\right]dy$ $\\displaystyle2\\int_0^4\\!dy\\int_{\\sqrt{4-y}}^2f(x,y)\\,dx$",
+            "sharedConditions": "题干原文 设函数 $f(x,y)$ 连续，则 $\\displaystyle\\int_{-2}^{2}\\!dx\\int_{4-x^2}^{4}f(x,y)\\,dy=$（ ）。 $\\displaystyle\\int_0^4\\left[\\int_{-2}^{-\\sqrt{4-y}}f(x,y)\\,dx+\\int_{\\sqrt{4-y}}^2 f(x,y)\\,dx\\right]dy$ $\\displaystyle\\int_0^4\\left[\\int_{-2}^{\\sqrt{4-y}}f(x,y)\\,dx+\\int_{\\sqrt{4-y}}^2 f(x,y)\\,dx\\right]dy$ $\\displaystyle\\int_0^4\\left[\\int_{-2}^{-\\sqrt{4-y}}f(x,y)\\,dx+\\int_2^{\\sqrt{4-y}} f(x,y)\\,dx\\right]dy$ $\\displaystyle2\\int_0^4\\!dy\\int_{\\sqrt{4-y}}^2f(x,y)\\,dx$",
+            "mathEvidence": [
+              {
+                "file": "work/agents/2023/fullbook-audit/batch21-review.json",
+                "pointer": "/items/6/stableMainSolution",
+                "basis": "实际完整作者主体字段存在；不是引用路径或旧规范草稿。"
+              },
+              {
+                "file": "work/agents/2023/fullbook-audit/batch21-review.json",
+                "pointer": "/items/6/independentDerivation",
+                "basis": "实际完整作者主体字段存在；不是引用路径或旧规范草稿。"
+              },
+              {
+                "file": "work/agents/2023/fullbook-audit/batch21-teaching.json",
+                "pointer": "/lessons/5/teachingSteps",
+                "basis": "实际完整作者主体字段存在；不是引用路径或旧规范草稿。"
+              }
+            ],
+            "teachingEvidence": [
+              {
+                "file": "work/agents/2023/fullbook-audit/batch21-teaching.json",
+                "pointer": "/lessons/5/teachingSteps",
+                "basis": "实际逐步作者正文；完整性为作者覆盖申报，不等于教学质量验收。"
+              }
+            ]
+          }
+        ],
+        "sources": [
+          {
+            "sourceId": "src9",
+            "relativePath": "资料/真题原卷/2025年考研数学（二）真题.pdf",
+            "absolutePath": "D:\\ChatGPT\\数二手册\\数二手册word版\\资料\\真题原卷\\2025年考研数学（二）真题.pdf",
+            "physicalPage": 2,
+            "printedPage": "2",
+            "sha256": "1830ccc34bd127f76b526222d501f11b63bee69a783a4c5984fd83e0f260fd51",
+            "historicalSHA256": "1830ccc34bd127f76b526222d501f11b63bee69a783a4c5984fd83e0f260fd51",
+            "hashMatchesHistorical": true,
+            "imagePath": "work/agents/2023/fullbook-audit/2025-paper-p2.png",
+            "imageAbsolutePath": "D:\\ChatGPT\\数二手册\\数二手册word版\\work\\agents\\2023\\fullbook-audit\\2025-paper-p2.png",
+            "imageSHA256": "87879cbc33c749d14d6747f6892f79ef0c7f9b095c2a36266118f46b6e706f08",
+            "historicalActuallyViewed": true,
+            "actuallyViewedThisCompilation": false,
+            "viewingEvidenceFile": "work/agents/2023/fullbook-audit/batch21-review.json",
+            "viewingEvidenceFileSHA256": "adeb77c262f10c042b4fb1fd132218dd1bd4db594adb239e4cefe831d9ad381a"
+          },
+          {
+            "sourceId": "src22",
+            "relativePath": "资料/答案解析/数学二解析2025.pdf",
+            "absolutePath": "D:\\ChatGPT\\数二手册\\数二手册word版\\资料\\答案解析\\数学二解析2025.pdf",
+            "physicalPage": 3,
+            "printedPage": "3",
+            "sha256": "0146c0edf822c6c9d857eb29a81b260f35a6c382340402b71610e893ceef1141",
+            "historicalSHA256": "0146c0edf822c6c9d857eb29a81b260f35a6c382340402b71610e893ceef1141",
+            "hashMatchesHistorical": true,
+            "imagePath": "work/agents/2023/fullbook-audit/2025-answer-p3.png",
+            "imageAbsolutePath": "D:\\ChatGPT\\数二手册\\数二手册word版\\work\\agents\\2023\\fullbook-audit\\2025-answer-p3.png",
+            "imageSHA256": "360c0df7ea2762cd377ea95598dd20f3ddf0699fd2f26753ccee340b815cc9b1",
+            "historicalActuallyViewed": true,
+            "actuallyViewedThisCompilation": false,
+            "viewingEvidenceFile": "work/agents/2023/fullbook-audit/batch21-review.json",
+            "viewingEvidenceFileSHA256": "adeb77c262f10c042b4fb1fd132218dd1bd4db594adb239e4cefe831d9ad381a"
+          }
+        ],
+        "priorExposure": "已阅历史原卷、解析及自己完整推导；本批复用已实看证据并重核字节哈希，不称再次看页或盲审。",
+        "sourceComparison": "原卷与解析物理3页含区域图一致，答案A。",
+        "candidateSingleAlternatives": {
+          "candidateExplanation": "换序与分块可按同一可复用区域算法候选；无需额外对称方法。",
+          "completeMathematicalDiscussionRetainedAt": "M2-2025-Q05-FULL-MATH",
+          "formalDecision": null
+        },
+        "methodLibrarySnapshot": "candidate-v0.2-with-local-approvals",
+        "originalConditionsVersusInterpretation": "按fullOriginal保留原条件；区间有效性和定理前提在讲解中说明，来源歧义不补成原文。",
+        "finalClassification": null,
+        "finalTeachingApproval": null,
+        "sectionId": "M2-2025-Q05-AFTER"
+      }
+    },
+    "stemNormalization": "仅去作者前缀“题干原文 ”；选择题原选项由options完整显示，stem止于原题占位。未改数学条件；raw fullOriginal留快照。",
+    "choiceDraft": "data/正文优选工单-极值二重剩余-选法草稿.json",
+    "exportPolicy": "只导出sections",
+    "navigation": "后置"
+  }
+}

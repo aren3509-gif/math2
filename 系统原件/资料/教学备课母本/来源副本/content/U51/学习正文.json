@@ -1,0 +1,396 @@
+{
+  "schemaVersion": "main-learning-body-v1",
+  "unitId": "U51",
+  "workedParentIds": [
+    "M2-2023-Q08"
+  ],
+  "sections": [
+    {
+      "id": "U51_START",
+      "title": "分块矩阵的伴随：先保乘法次序，再回乘检查",
+      "level": 2,
+      "blocks": [
+        {
+          "kind": "paragraph",
+          "text": "本节要把分块伴随问题变成可核的矩阵等式。先会U50的行列式、代数余子式与展开；矩阵乘法和逆的必要动作在下面就地说明。整块矩阵像一张分格表，但每格是矩阵，不能把乘法当成可交换的数字乘法。"
+        }
+      ]
+    },
+    {
+      "id": "BLOCK_MULTIPLY",
+      "title": "一行对一列：方块顺序跟位置走",
+      "level": 2,
+      "blocks": [
+        {
+          "kind": "paragraph",
+          "text": "若A为 $m\\times n$、B为 $n\\times p$，AB才可相乘；结果为 $m\\times p$，第(i,j)元为A第i行与B第j列对应相乘再求和。分块乘法沿用这条规则，必须同时满足块尺寸。本节所有小块都是 $n\\times n$："
+        },
+        {
+          "kind": "equation",
+          "latex": "\\begin{pmatrix}A&B\\\\C&D\\end{pmatrix}\\begin{pmatrix}U&V\\\\W&Z\\end{pmatrix}=\\begin{pmatrix}AU+BW&AV+BZ\\\\CU+DW&CV+DZ\\end{pmatrix}.",
+          "editable": true
+        },
+        {
+          "kind": "paragraph",
+          "text": "单位矩阵E的主对角元为1、其他为0，$AE=EA=A$；零矩阵O各元为0。若 $AX=XA=E$，X叫A的逆矩阵，记 $A^{-1}$。逆矩阵可以在等式同一侧相乘消去A，但不能擅自移到另一侧。"
+        }
+      ]
+    },
+    {
+      "id": "ADJ_FOUNDATION",
+      "title": "伴随不是原矩阵转置：先余子式，再转置",
+      "level": 2,
+      "blocks": [
+        {
+          "kind": "paragraph",
+          "text": "对方阵A，把每个位置的代数余子式 $C_{ij}$ 排成表，再转置，得到伴随 $A^*=(C_{ji})$。转置就是行列互换。因此 $AA^*$ 的第(i,j)元是 $\\sum_k a_{ik}C_{jk}$："
+        },
+        {
+          "kind": "paragraph",
+          "text": "i=j时，它是按第i行展开的行列式；i与j不同，等价于把第j行换成第i行再按第j行展开，此时有两行相同，值为0。列展开给另一方向的同样结论："
+        },
+        {
+          "kind": "equation",
+          "latex": "AA^*=A^*A=|A|E.",
+          "editable": true
+        },
+        {
+          "kind": "paragraph",
+          "text": "反过来，若 $|A|\\ne0$，令 $X=A^*/|A|$。由这个恒等式同时得到 $AX=XA=E$，所以 $X$ 就是逆矩阵。结合下面的另一方向，方阵可逆与行列式非零等价；判断可逆时可以使用这个判据。"
+        },
+        {
+          "kind": "paragraph",
+          "text": "另有行列式乘积性质 $|AB|=|A||B|$。若A可逆，由 $|AA^{-1}|=|E|=1$ 知 $|A|\\ne0$。将上式左乘逆，得到本题会用的关系："
+        },
+        {
+          "kind": "equation",
+          "latex": "\\boxed{A^*=|A|A^{-1}}\\qquad(\\text{只在A可逆时采用这个写法}).",
+          "editable": true
+        },
+        {
+          "kind": "paragraph",
+          "text": "基础伴随恒等式对不可逆方阵也成立；不可逆时却不能写其逆。n=1时约定零阶余子式为1，伴随为(1)，上述关系仍一致。"
+        }
+      ]
+    },
+    {
+      "id": "BLOCK_ADJ_WORKED",
+      "title": "把原矩阵记为T，逐块构造它的逆",
+      "level": 2,
+      "blocks": [
+        {
+          "kind": "question",
+          "parentId": "M2-2023-Q08",
+          "rangeIds": [
+            "M2-2023-Q08-WHOLE"
+          ],
+          "stem": "设 $A,B$ 为 $n$ 阶可逆矩阵，$E$ 为 $n$ 阶单位矩阵，$M^*$ 为矩阵 $M$ 的伴随矩阵，则 $\\begin{pmatrix}A&E\\\\O&B\\end{pmatrix}^*=$（ ）。",
+          "options": [
+            {
+              "label": "A",
+              "latex": "\\begin{pmatrix}|A|B^*&-B^*A^*\\\\O&|B|A^*\\end{pmatrix}"
+            },
+            {
+              "label": "B",
+              "latex": "\\begin{pmatrix}|A|B^*&-A^*B^*\\\\O&|B|A^*\\end{pmatrix}"
+            },
+            {
+              "label": "C",
+              "latex": "\\begin{pmatrix}|B|A^*&-B^*A^*\\\\O&|A|B^*\\end{pmatrix}"
+            },
+            {
+              "label": "D",
+              "latex": "\\begin{pmatrix}|B|A^*&-A^*B^*\\\\O&|A|B^*\\end{pmatrix}"
+            }
+          ],
+          "score": 5,
+          "sources": [
+            {
+              "sourceId": "src20",
+              "kind": "answer",
+              "relativePath": "资料/答案解析/数学二解析2023.pdf",
+              "physicalPage": 3,
+              "printedPage": null,
+              "sha256": "4c2b6092263b70befba9c18e5c71890faba90e0bef6b60ede08ca108d975c317",
+              "pageVerification": "历史定位，待本轮逐页核对"
+            },
+            {
+              "sourceId": "src7",
+              "kind": "paper",
+              "relativePath": "资料/真题原卷/2023年考研数学（二）真题.pdf",
+              "physicalPage": 2,
+              "printedPage": null,
+              "sha256": "393af7b66b5cae23624d6fc1afa22e4545b88516938bfb20e184d8cd35e77505",
+              "pageVerification": "主控原页已核"
+            },
+            {
+              "sourceId": "src7",
+              "kind": "paper",
+              "relativePath": "资料/真题原卷/2023年考研数学（二）真题.pdf",
+              "physicalPage": 3,
+              "printedPage": null,
+              "sha256": "393af7b66b5cae23624d6fc1afa22e4545b88516938bfb20e184d8cd35e77505",
+              "pageVerification": "主控原页已核"
+            }
+          ],
+          "originalParts": []
+        },
+        {
+          "kind": "note",
+          "text": "考点：分块乘法、可逆矩阵伴随与乘法顺序。来源提示：原解析给出的表达式对应原卷D，但段尾误写B；以完整原选项和演算为准。",
+          "styleRole": "旁注"
+        },
+        {
+          "kind": "equation",
+          "latex": "T=\\begin{pmatrix}A&E\\\\O&B\\end{pmatrix},\\qquad X=\\begin{pmatrix}U&V\\\\W&Z\\end{pmatrix},\\qquad TX=\\begin{pmatrix}E&O\\\\O&E\\end{pmatrix}.",
+          "editable": true
+        },
+        {
+          "kind": "paragraph",
+          "text": "按一行对一列写出四块等式。先解下行，再返回上行；可逆条件保证每次消去都合法："
+        },
+        {
+          "kind": "equation",
+          "latex": "BW=O\\Rightarrow W=O,\\qquad BZ=E\\Rightarrow Z=B^{-1},",
+          "editable": true
+        },
+        {
+          "kind": "equation",
+          "latex": "AU+W=E\\Rightarrow U=A^{-1},\\qquad AV+Z=O\\Rightarrow V=-A^{-1}B^{-1}.",
+          "editable": true
+        },
+        {
+          "kind": "equation",
+          "latex": "T^{-1}=\\begin{pmatrix}A^{-1}&-A^{-1}B^{-1}\\\\O&B^{-1}\\end{pmatrix}.",
+          "editable": true
+        },
+        {
+          "kind": "paragraph",
+          "text": "再核XT：右上块为 $A^{-1}-A^{-1}B^{-1}B=O$，其他三块为E、O、E，故它确是双侧逆。这个构造不用背分块逆公式。"
+        }
+      ]
+    },
+    {
+      "id": "BLOCK_DETERMINANT",
+      "title": "行列式是标量，乘进每个逆矩阵块",
+      "level": 2,
+      "blocks": [
+        {
+          "kind": "paragraph",
+          "text": "T是分块上三角，下面左块为零。在行列式按每行每列取元素的展开中，最后n行必须选最后n列，否则会选到零；前n行只能选前n列。两组内部排列分别给A与B的行列式，因此："
+        },
+        {
+          "kind": "equation",
+          "latex": "|T|=|A||B|\\ne0.",
+          "editable": true
+        },
+        {
+          "kind": "paragraph",
+          "text": "这不是把两个方块直接相乘得到AB，而是两个数相乘。将标量乘进逆矩阵的每一块，用伴随与逆的关系替换："
+        },
+        {
+          "kind": "equation",
+          "latex": "T^*=|T|T^{-1}=\\boxed{\\begin{pmatrix}|B|A^*&-A^*B^*\\\\O&|A|B^*\\end{pmatrix}},\\qquad\\text{选D}.",
+          "editable": true
+        },
+        {
+          "kind": "table",
+          "headers": [
+            "原选项",
+            "核对方法"
+          ],
+          "rows": [
+            [
+              "A、B",
+              "两个对角块配错。辨错演示：n=1、A=(2)、B=(3)时，应得到对角元3、2，两项却给2、3。"
+            ],
+            [
+              "C",
+              "右上块颠倒A*与B*的次序，不能对一般可逆矩阵保证成立。"
+            ],
+            [
+              "D",
+              "对角块及右上块次序均与构造结果一致。"
+            ]
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "text": "辨错演示：取 $A=\\begin{pmatrix}1&1\\\\0&1\\end{pmatrix}$、$B=\\begin{pmatrix}1&0\\\\1&1\\end{pmatrix}$，两者行列式为1。直接计算 $A^*B^*$ 的(1,1)元为2，而 $B^*A^*$ 的(1,1)元为1，说明交换次序会改变结果。特殊可交换情形可能重合，但选择题要求在所给一般条件下恒成立。"
+        },
+        {
+          "kind": "note",
+          "text": "末检：用 $AA^*=|A|E$、$BB^*=|B|E$ 回乘，$TT^*$ 的右上块为 $-AA^*B^*+|A|B^*=O$，$T^*T$ 的右上块为 $|B|A^*-A^*B^*B=O$；两方向对角块均为 $|A||B|E$。若字母仍写B，返回原卷完整四选项；若次序颠倒，返回AV+Z=O并在左侧乘A的逆。考场保留构造的逆、行列式乘积及乘入标量后的伴随，不省可逆前提和次序。",
+          "styleRole": "旁注"
+        }
+      ]
+    }
+  ],
+  "authorMetadata": {
+    "sourceSnapshots": {
+      "M2-2023-Q08": {
+        "id": "M2-2023-Q08",
+        "legacyKey": "2023:8",
+        "year": 2023,
+        "exam": "全国硕士研究生招生考试",
+        "subject": "数学（二）",
+        "paperIdentity": "用户提供本地题卷，不冒称官方全文逐字认证",
+        "questionNumber": 8,
+        "kind": "choice",
+        "score": 5,
+        "scoreEvidence": {
+          "kind": "pdf-section-heading",
+          "sourceId": "src20",
+          "page": 1,
+          "range": [
+            1,
+            10
+          ],
+          "each": 5,
+          "sectionScore": 50,
+          "exactText": "选择题，1—10题，每题5分，共50分"
+        },
+        "fullStem": "题干原文 设 $A,B$ 为 $n$ 阶可逆矩阵，$E$ 为 $n$ 阶单位矩阵，$M^*$ 为矩阵 $M$ 的伴随矩阵，则 $\\begin{pmatrix}A&E\\\\O&B\\end{pmatrix}^*=$（ ）。 $\\begin{pmatrix}|A|B^*&-B^*A^*\\\\O&|B|A^*\\end{pmatrix}$ $\\begin{pmatrix}|A|B^*&-A^*B^*\\\\O&|B|A^*\\end{pmatrix}$ $\\begin{pmatrix}|B|A^*&-B^*A^*\\\\O&|A|B^*\\end{pmatrix}$ $\\begin{pmatrix}|B|A^*&-A^*B^*\\\\O&|A|B^*\\end{pmatrix}$",
+        "fullStemStatus": "原转录逐字保留；待本轮完整原页核验后形成核准题面",
+        "originalTranscriptions": [
+          {
+            "id": "new-t23-8",
+            "stem": "题干原文 设 $A,B$ 为 $n$ 阶可逆矩阵，$E$ 为 $n$ 阶单位矩阵，$M^*$ 为矩阵 $M$ 的伴随矩阵，则 $\\begin{pmatrix}A&E\\\\O&B\\end{pmatrix}^*=$（ ）。 $\\begin{pmatrix}|A|B^*&-B^*A^*\\\\O&|B|A^*\\end{pmatrix}$ $\\begin{pmatrix}|A|B^*&-A^*B^*\\\\O&|B|A^*\\end{pmatrix}$ $\\begin{pmatrix}|B|A^*&-B^*A^*\\\\O&|A|B^*\\end{pmatrix}$ $\\begin{pmatrix}|B|A^*&-A^*B^*\\\\O&|A|B^*\\end{pmatrix}$",
+            "knowledge": "6 · 考查知识点 伴随矩阵与逆矩阵的关系；分块三角矩阵的行列式；分块求逆；矩阵乘法的顺序。",
+            "sourceLinks": [
+              {
+                "id": "src7",
+                "page": 2
+              },
+              {
+                "id": "src7",
+                "page": 3
+              },
+              {
+                "id": "src20",
+                "page": 3
+              }
+            ]
+          }
+        ],
+        "sourceRecordAliases": [
+          "new-t23-8"
+        ],
+        "sources": [
+          {
+            "sourceId": "src20",
+            "kind": "answer",
+            "relativePath": "资料/答案解析/数学二解析2023.pdf",
+            "physicalPage": 3,
+            "printedPage": null,
+            "sha256": "4c2b6092263b70befba9c18e5c71890faba90e0bef6b60ede08ca108d975c317",
+            "pageVerification": "历史定位，待本轮逐页核对"
+          },
+          {
+            "sourceId": "src7",
+            "kind": "paper",
+            "relativePath": "资料/真题原卷/2023年考研数学（二）真题.pdf",
+            "physicalPage": 2,
+            "printedPage": null,
+            "sha256": "393af7b66b5cae23624d6fc1afa22e4545b88516938bfb20e184d8cd35e77505",
+            "pageVerification": "主控原页已核"
+          },
+          {
+            "sourceId": "src7",
+            "kind": "paper",
+            "relativePath": "资料/真题原卷/2023年考研数学（二）真题.pdf",
+            "physicalPage": 3,
+            "printedPage": null,
+            "sha256": "393af7b66b5cae23624d6fc1afa22e4545b88516938bfb20e184d8cd35e77505",
+            "pageVerification": "主控原页已核"
+          }
+        ],
+        "ranges": [
+          "M2-2023-Q08-WHOLE"
+        ],
+        "graphics": {
+          "status": "主控已核无独立原题图",
+          "items": []
+        },
+        "historicalAnalysis": {
+          "key": "2023:8",
+          "completeTarget": "求由可逆A、B构成的2n阶上三角分块矩阵[[A,E],[O,B]]的伴随矩阵，并选择正确分块表达式。",
+          "syllabusDomains": [
+            "L2",
+            "L1"
+          ],
+          "requiredAbilities": [
+            "使用伴随与行列式、逆矩阵的关系",
+            "完成上三角分块矩阵的逆与矩阵乘法顺序核对"
+          ],
+          "dependencyChain": [],
+          "conditionTraps": [
+            "A、B均为n阶可逆矩阵",
+            "A、B及其伴随一般不可交换",
+            "大矩阵为2n阶，E为n阶单位块"
+          ],
+          "reviewNotes": [
+            "旧adjugate只给出主题；可用乘积校验或分块求逆，不强制唯一方法。",
+            "已核原题src7 PDF第2—3页的全部A—D选项及解析src20 PDF第3页：正确公式为[[|B|A*,−A*B*],[O,|A|B*]]，原卷对应D；解析推导公式也是这一式，但末句确印“故选(B)”，属于答案字母误标，不能靠答案字母归类。",
+            "页证据：middle-original2023-2.png、middle-original2023-3.png、middle-solution2023-3.png。"
+          ],
+          "stemReadInFull": true,
+          "originalPdfReopened": true,
+          "agentDomainProposal": [
+            "L2",
+            "L1"
+          ],
+          "rootFullTranscriptionRead": true,
+          "rootTaskAndScopeReviewed": true,
+          "analysisStatus": "完整原题任务分析；非教学或原题全解验收"
+        },
+        "materialDifferences": [
+          {
+            "questionKey": "2023:8",
+            "kind": "解析答案字母误标",
+            "finding": "正确块伴随公式与题卷D一致；解析推导同该公式，末句却写选B。",
+            "handling": "按完整公式和运算顺序分析，不能靠答案字母归类。题卷2—3页、解析3页。",
+            "formalPageErrorAsserted": false
+          }
+        ],
+        "wholeClassification": {
+          "decision": null,
+          "singleMethodAlternative": "待固定粒度并独立求解后审查"
+        },
+        "reviewStatus": {
+          "source": "主控原卷核读完成；材料差异仍按范围保留",
+          "mathematics": "待完整重算",
+          "classification": "候选待裁定",
+          "teaching": "待审",
+          "release": "未发布"
+        },
+        "verifiedStem": "设 $A,B$ 为 $n$ 阶可逆矩阵，$E$ 为 $n$ 阶单位矩阵，$M^*$ 为矩阵 $M$ 的伴随矩阵，则 $\\begin{pmatrix}A&E\\\\O&B\\end{pmatrix}^*=$（ ）。 $\\begin{pmatrix}|A|B^*&-B^*A^*\\\\O&|B|A^*\\end{pmatrix}$ $\\begin{pmatrix}|A|B^*&-A^*B^*\\\\O&|B|A^*\\end{pmatrix}$ $\\begin{pmatrix}|B|A^*&-B^*A^*\\\\O&|A|B^*\\end{pmatrix}$ $\\begin{pmatrix}|B|A^*&-A^*B^*\\\\O&|A|B^*\\end{pmatrix}$",
+        "verifiedStemStatus": "主控已实看原卷全部题面核对；历史转录完整保留，作者旁注已与原题分开",
+        "paperReview": {
+          "actor": "/root",
+          "date": "2026-11-01",
+          "physicalPages": [
+            2,
+            3
+          ],
+          "printedPages": [
+            null,
+            null
+          ],
+          "images": [
+            "work/agents/2023/paper-2.png",
+            "work/agents/2023/paper-3.png"
+          ],
+          "sourceHash": "393af7b66b5cae23624d6fc1afa22e4545b88516938bfb20e184d8cd35e77505",
+          "scope": "完整原题、选项、原问和图示；非数学分类教学验收",
+          "notes": [
+            "解析公式对应D但末句B；按乘回确认D。"
+          ]
+        }
+      }
+    },
+    "exportPolicy": "只导出sections",
+    "stage": "隔离待审",
+    "navigation": "后置"
+  }
+}

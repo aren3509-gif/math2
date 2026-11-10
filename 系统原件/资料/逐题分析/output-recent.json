@@ -1,0 +1,1606 @@
+[
+  {
+    "key": "2024:1",
+    "completeTarget": "确定 |x|^{1/[(1-x)(x-2)]} 的第一类间断点个数并选项。",
+    "syllabusDomains": [
+      "G1"
+    ],
+    "requiredAbilities": [
+      "定位定义域缺点并分别考查左右极限",
+      "把正底数幂写成指数形式以判别有限极限与无穷极限",
+      "按左右有限极限判别第一类间断点并计数"
+    ],
+    "dependencyChain": [],
+    "conditionTraps": [
+      "候选点包括0、1、2，不能只看指数分母为零处",
+      "第一类要求两侧极限都有限，函数在该点未定义并不排除可去间断"
+    ],
+    "reviewNotes": [
+      "旧 continuity 标签与任务相符；幂指形式是计算手段，不应因此另立一类完整任务。"
+    ],
+    "stemReadInFull": true,
+    "originalPdfReopened": false
+  },
+  {
+    "key": "2024:2",
+    "completeTarget": "求 x→+∞ 时 x[f(2+2/x)-f(2)] 的极限，其中 f 由指定参数方程确定。",
+    "syllabusDomains": [
+      "G1",
+      "G2"
+    ],
+    "requiredAbilities": [
+      "把趋于无穷的表达式识别为自变量2附近的增量比",
+      "由参数方程在对应参数处求 dy/dx",
+      "正确保留增量2/x对应的倍数"
+    ],
+    "dependencyChain": [
+      "G2：由 x=1+t³ 在 x=2 对应 t=1，输出 f′(2)",
+      "G1：将原极限转成2倍导数增量比并代入所得值"
+    ],
+    "conditionTraps": [
+      "外层x趋于无穷，函数自变量却趋于2",
+      "参数导数要在t=1计算，且 dx/dt 在此非零"
+    ],
+    "reviewNotes": [
+      "旧 implicit-param 只表示局部工具，完整目标是一个导数定义型极限。"
+    ],
+    "stemReadInFull": true,
+    "originalPdfReopened": false
+  },
+  {
+    "key": "2024:3",
+    "completeTarget": "同时判断 f(x)=∫₀^{sin x}sin(t³)dt 与 g(x)=∫₀ˣf(t)dt 的奇偶性并选项。",
+    "syllabusDomains": [
+      "G3",
+      "G1"
+    ],
+    "requiredAbilities": [
+      "由被积函数奇偶性和变上限方向判断积分函数的奇偶性",
+      "把 sin x 的奇性用于复合后的 f",
+      "继续判断以 f 为被积函数的 g 的奇偶性"
+    ],
+    "dependencyChain": [],
+    "conditionTraps": [
+      "sin(t³)是奇函数，但从0积分所得函数不是同样的奇性",
+      "两次积分函数必须顺序判断，不能只判断f"
+    ],
+    "reviewNotes": [
+      "旧 primitive 不是本题最终任务；没有要求求出原函数的初等表达式。"
+    ],
+    "stemReadInFull": true,
+    "originalPdfReopened": false
+  },
+  {
+    "key": "2024:4",
+    "completeTarget": "在 aₙ≠0 且数列{aₙ}发散的前提下，从四个变换数列中选出必然发散者。",
+    "syllabusDomains": [
+      "G1"
+    ],
+    "requiredAbilities": [
+      "区分必然性命题与存在反例",
+      "利用连续可逆变换将变换数列收敛反推原数列收敛",
+      "以振荡或无穷情形检验其他变换能否隐藏发散"
+    ],
+    "dependencyChain": [],
+    "conditionTraps": [
+      "发散既可能无界，也可能有界振荡",
+      "aₙ≠0保证倒数表达式有定义，不能把发散直接等同于趋于无穷"
+    ],
+    "reviewNotes": [
+      "旧 sequence 合理；逆函数的连续性足以完成论证，求导不是题干必需。"
+    ],
+    "stemReadInFull": true,
+    "originalPdfReopened": false
+  },
+  {
+    "key": "2024:5",
+    "completeTarget": "在(0,0)处同时判定偏导 fₓ 的连续性与 f 的可微性并选项。",
+    "syllabusDomains": [
+      "G4"
+    ],
+    "requiredAbilities": [
+      "按定义求原点偏导数及线性主部",
+      "估计函数余项相对于 √(x²+y²) 的阶以判可微",
+      "在 xy≠0 的邻近点求偏导并检验其极限行为"
+    ],
+    "dependencyChain": [],
+    "conditionTraps": [
+      "xy=0与xy≠0必须分开处理",
+      "可微不蕴含偏导连续",
+      "偏导在原点存在不代表邻近坐标轴处也存在"
+    ],
+    "reviewNotes": [
+      "旧 multilimit 遗漏题目要求的偏导连续与可微双重判定；路径仅用于反驳连续，不是可微性的定义。"
+    ],
+    "stemReadInFull": true,
+    "originalPdfReopened": false
+  },
+  {
+    "key": "2024:6",
+    "completeTarget": "将指定累次积分换成先对x积分、后对y积分的等价表达式并选项。",
+    "syllabusDomains": [
+      "G4"
+    ],
+    "requiredAbilities": [
+      "从原积分上下限还原平面区域",
+      "在指定区间反解 y=sin x 得 x=arcsin y",
+      "按水平截线写出换序后的完整上下限"
+    ],
+    "dependencyChain": [],
+    "conditionTraps": [
+      "x∈[π/6,π/2]使sin x单调，反解分支唯一",
+      "区域为sin x≤y≤1，因此x位于π/6与arcsin y之间"
+    ],
+    "reviewNotes": [
+      "旧 double-order 与目标一致；题目不要求算出积分值。"
+    ],
+    "stemReadInFull": true,
+    "originalPdfReopened": false
+  },
+  {
+    "key": "2024:7",
+    "completeTarget": "对所给三个关于非负连续函数反常积分收敛的命题分别判真伪，确定真命题个数并选项。",
+    "syllabusDomains": [
+      "G3"
+    ],
+    "requiredAbilities": [
+      "用比较判别法判断具有幂次衰减控制时的收敛性",
+      "构造满足非负连续条件的反例检验平方可积与可积的关系",
+      "检验可积是否必然具有某个p>1的幂次衰减极限"
+    ],
+    "dependencyChain": [],
+    "conditionTraps": [
+      "区间是[0,+∞)，不能套有限区间上由平方可积推出可积的结论",
+      "第二、三命题的量词是存在p>1",
+      "“极限存在”按有限实极限理解，不能把+∞也作为这里的存在"
+    ],
+    "reviewNotes": [
+      "旧 improper 合理；须合并阅读①②③，不能将其中一条单独算成一道题。"
+    ],
+    "stemReadInFull": true,
+    "originalPdfReopened": false
+  },
+  {
+    "key": "2024:8",
+    "completeTarget": "由 PᵀAP² 的给定值与给定P确定三阶矩阵A并选项。",
+    "syllabusDomains": [
+      "L2"
+    ],
+    "requiredAbilities": [
+      "保持矩阵乘法顺序解矩阵方程",
+      "求P的逆或利用其结构直接验证A",
+      "区分转置Pᵀ与平方P²的作用"
+    ],
+    "dependencyChain": [],
+    "conditionTraps": [
+      "左侧是Pᵀ，右侧是P²，既不是通常相似变换也不是通常合同变换",
+      "矩阵乘法不可任意交换顺序"
+    ],
+    "reviewNotes": [
+      "旧 matrix-algebra 与目标一致；不能因出现Pᵀ就归为二次型合同题。"
+    ],
+    "stemReadInFull": true,
+    "originalPdfReopened": false
+  },
+  {
+    "key": "2024:9",
+    "completeTarget": "由四阶矩阵的伴随矩阵关系和不等条件确定 r(A) 的所有可能取值并选项。",
+    "syllabusDomains": [
+      "L2"
+    ],
+    "requiredAbilities": [
+      "使用 AA*=|A|I 并区分可逆与奇异情形",
+      "从 A²=O 推出像空间包含于核空间及秩上界",
+      "结合 A≠A* 排除零秩并确认剩余秩可实现"
+    ],
+    "dependencyChain": [],
+    "conditionTraps": [
+      "A为4阶，秩上界由四维空间决定",
+      "A≠A*不能遗漏，否则零矩阵会被误纳入",
+      "题目问可能取值，要排除不可能也要确认可实现"
+    ],
+    "reviewNotes": [
+      "旧 adjugate 是关键关系；行列式恒等式并不等于独立的行列式计算任务。"
+    ],
+    "stemReadInFull": true,
+    "originalPdfReopened": false
+  },
+  {
+    "key": "2024:10",
+    "completeTarget": "在AB=BA条件下，判断“A有两个不相等特征值”相对于“B可对角化”的充分必要关系并选项。",
+    "syllabusDomains": [
+      "L5"
+    ],
+    "requiredAbilities": [
+      "利用可交换性说明B保持A的一维特征子空间",
+      "由A的不同特征值构成共同特征向量基来判断充分性",
+      "用反例检验必要性"
+    ],
+    "dependencyChain": [],
+    "conditionTraps": [
+      "AB=BA是把A的特征信息传给B的前提",
+      "须分别检查充分与必要，不能只证明一个方向"
+    ],
+    "reviewNotes": [
+      "按数二题目所用实特征值语境解释；未将本题推成任意复谱情形的额外讨论。旧 diagonal 与目标一致。"
+    ],
+    "stemReadInFull": true,
+    "originalPdfReopened": false
+  },
+  {
+    "key": "2024:11",
+    "completeTarget": "求曲线 y²=x 在原点处的曲率圆方程。",
+    "syllabusDomains": [
+      "G2"
+    ],
+    "requiredAbilities": [
+      "选择原点附近有效的曲线参数或交换自变量以求曲率",
+      "由曲率确定半径和法线方向上的圆心",
+      "写出通过原点的曲率圆方程"
+    ],
+    "dependencyChain": [],
+    "conditionTraps": [
+      "曲线在原点的切线竖直，不能直接把y当作原点处可导的单值函数",
+      "曲率圆圆心方向必须与曲线弯曲方向一致"
+    ],
+    "reviewNotes": [
+      "旧 tangent-curvature 合理；所求为曲率圆方程，不仅是曲率或半径。"
+    ],
+    "stemReadInFull": true,
+    "originalPdfReopened": false
+  },
+  {
+    "key": "2024:12",
+    "completeTarget": "求给定二元多项式函数的全部极值点。",
+    "syllabusDomains": [
+      "G4"
+    ],
+    "requiredAbilities": [
+      "联立一阶偏导为零找全驻点",
+      "计算二阶偏导并区分极值点与鞍点"
+    ],
+    "dependencyChain": [],
+    "conditionTraps": [
+      "驻点不一定是极值点",
+      "题目要极值点坐标，不只是极值大小"
+    ],
+    "reviewNotes": [
+      "旧 multiextrema 与目标一致。"
+    ],
+    "stemReadInFull": true,
+    "originalPdfReopened": false
+  },
+  {
+    "key": "2024:13",
+    "completeTarget": "求微分方程 y′=1/(x+y)² 满足 y(1)=0 的解。",
+    "syllabusDomains": [
+      "G5"
+    ],
+    "requiredAbilities": [
+      "通过x+y的整体代换化为可分离方程",
+      "积分得到隐式解并由初值确定常数",
+      "保留经过初值点且原方程有意义的解支"
+    ],
+    "dependencyChain": [],
+    "conditionTraps": [
+      "原方程要求x+y≠0",
+      "整体代换的导数含额外的1",
+      "初值是x=1、y=0，不是原点初值"
+    ],
+    "reviewNotes": [
+      "旧 ode-first 合理；反正切积分是求解工具，非另一道独立任务。"
+    ],
+    "stemReadInFull": true,
+    "originalPdfReopened": false
+  },
+  {
+    "key": "2024:14",
+    "completeTarget": "求 f(x)=x²(eˣ+1) 在x=1处的五阶导数值。",
+    "syllabusDomains": [
+      "G2"
+    ],
+    "requiredAbilities": [
+      "求多项式与指数函数乘积的指定高阶导数",
+      "利用多项式三阶以上导数为零精简计算并代入x=1"
+    ],
+    "dependencyChain": [],
+    "conditionTraps": [
+      "求的是五阶导数在1处的值",
+      "单独的x²项五阶导数为零，但x²eˣ的乘积求导各项仍需计入"
+    ],
+    "reviewNotes": [
+      "莱布尼茨公式是高效方法，逐次求导也能完成；不将指定公式本身列作题干强制要求。"
+    ],
+    "stemReadInFull": true,
+    "originalPdfReopened": false
+  },
+  {
+    "key": "2024:15",
+    "completeTarget": "由物体在[0,3]内平均速度为5/2确定速度函数中的参数k。",
+    "syllabusDomains": [
+      "G3"
+    ],
+    "requiredAbilities": [
+      "将平均速度写为位移积分除以时间长度",
+      "计算含参数的速度积分并解出k"
+    ],
+    "dependencyChain": [],
+    "conditionTraps": [
+      "平均速度是位移除时间，不是速率绝对值的平均",
+      "时间区间长度为3，不能只把积分设为5/2"
+    ],
+    "reviewNotes": [
+      "旧 physics 合理；最终目标是参数而不是单独的位移。"
+    ],
+    "stemReadInFull": true,
+    "originalPdfReopened": false
+  },
+  {
+    "key": "2024:16",
+    "completeTarget": "由三向量整体相关且任意两向量无关的条件确定ab。",
+    "syllabusDomains": [
+      "L3"
+    ],
+    "requiredAbilities": [
+      "把三向量相关转成非平凡线性关系或秩条件",
+      "结合任意两向量无关排除退化参数情形",
+      "由各分量关系确定所需参数乘积"
+    ],
+    "dependencyChain": [],
+    "conditionTraps": [
+      "三向量相关与任意两向量无关必须同时满足",
+      "a=1会使第一、第三向量相同，不能保留该退化分支"
+    ],
+    "reviewNotes": [
+      "旧 vectors 合理；题目要ab而非任意一组使三向量相关的参数。"
+    ],
+    "stemReadInFull": true,
+    "originalPdfReopened": false
+  },
+  {
+    "key": "2024:17",
+    "completeTarget": "计算第一象限中由两条双曲线与两条直线围成区域上的二重积分 ∫∫D(1+x−y)dxdy。",
+    "syllabusDomains": [
+      "G4"
+    ],
+    "requiredAbilities": [
+      "根据乘积边界与比值边界确定第一象限积分区域",
+      "利用区域关于y=x的对称性处理x−y项",
+      "用合法坐标或分段累次积分计算剩余面积积分"
+    ],
+    "dependencyChain": [],
+    "conditionTraps": [
+      "第一象限限制排除了其他双曲线分支",
+      "区域同时受xy与y/x的上下界约束",
+      "用对称性须同时核对区域及被积函数"
+    ],
+    "reviewNotes": [
+      "原题不强制一般二重积分变量替换；直角坐标分段或极坐标均可，不将超出大纲列出的通用雅可比换元列为必需。"
+    ],
+    "stemReadInFull": true,
+    "originalPdfReopened": false
+  },
+  {
+    "key": "2024:18",
+    "completeTarget": "（1）按指定变换x=eᵗ把方程化为常系数线性方程，并求满足两初值的y(x)；（2）计算 ∫₁²y(x)√(4−x²)dx。",
+    "syllabusDomains": [
+      "G5",
+      "G3"
+    ],
+    "requiredAbilities": [
+      "准确变换一、二阶导数并求变换后的常系数方程初值解",
+      "将所得y(x)用于第二问的定积分",
+      "计算含根式的多项式积分"
+    ],
+    "dependencyChain": [
+      "G5：按x=eᵗ解原微分方程并输出y(x)",
+      "G3：把该解代入第二问并计算定积分"
+    ],
+    "conditionTraps": [
+      "第一问明确要求使用x=eᵗ，不能只写另法所得答案",
+      "二阶导数变换不能遗漏一阶导数修正项",
+      "第二问使用同一初值解，不能以通解代入"
+    ],
+    "reviewNotes": [
+      "两个记录是同题两问，已合并；旧方法标签不能把它拆成两道独立试题。"
+    ],
+    "stemReadInFull": true,
+    "originalPdfReopened": false
+  },
+  {
+    "key": "2024:19",
+    "completeTarget": "求由指定区域旋转得到的体积函数V(t)在t>0上的最大值。",
+    "syllabusDomains": [
+      "G3",
+      "G2"
+    ],
+    "requiredAbilities": [
+      "根据绕x轴旋转建立参数体积积分",
+      "对移动上下限的体积函数求导并找候选极值",
+      "检查t>0上的变化及端点极限以确定最大值"
+    ],
+    "dependencyChain": [
+      "G3：输出 V(t)=π∫ₜ^{2t}x e^(−2x)dx",
+      "G2：对所得体积函数在t>0上作全局最大值判定"
+    ],
+    "conditionTraps": [
+      "旋转半径平方会把√x e^(−x)变为x e^(−2x)",
+      "上下限均随t变化，求导上限项含系数2",
+      "最大值需覆盖整个t>0，不能只报驻点"
+    ],
+    "reviewNotes": [
+      "旧 geometry 仅覆盖建模前半；完整任务以体积函数的最大值收尾。"
+    ],
+    "stemReadInFull": true,
+    "originalPdfReopened": false
+  },
+  {
+    "key": "2024:20",
+    "completeTarget": "（1）由g的二阶偏导关系求fᵤᵥ；（2）结合fᵤ(u,0)=ue^(−u)及f(0,v)=v²/50−1求f(u,v)完整表达式。",
+    "syllabusDomains": [
+      "G4",
+      "G3"
+    ],
+    "requiredAbilities": [
+      "对线性内层复合函数准确计算二阶偏导并消去纯二阶项",
+      "由已知混合偏导逐次积分恢复函数并保留任意单变量函数",
+      "用两条不同边界信息确定剩余函数与常数"
+    ],
+    "dependencyChain": [
+      "G4：把给定偏微分组合化为25fᵤᵥ并输出fᵤᵥ",
+      "G3：对所得混合偏导积分，结合边界信息恢复f(u,v)"
+    ],
+    "conditionTraps": [
+      "二阶连续偏导保证混合偏导可交换",
+      "积分常数在对一个变量积分时可为另一个变量的函数",
+      "边界给的是fᵤ(u,0)与f(0,v)，不能都当作f的值"
+    ],
+    "reviewNotes": [
+      "旧 partial-chain 仅覆盖第一问；第二问是由导数信息恢复函数。"
+    ],
+    "stemReadInFull": true,
+    "originalPdfReopened": false
+  },
+  {
+    "key": "2024:21",
+    "completeTarget": "（1）对任意x∈(0,1)证明函数与端点连线的误差绝对值不超过x(1−x)/2；（2）证明积分与端点梯形值之差的绝对值不超过1/12。",
+    "syllabusDomains": [
+      "G2",
+      "G3"
+    ],
+    "requiredAbilities": [
+      "由二阶导数界建立相对于端点连线的双侧误差界",
+      "对第一问不等式积分并使用绝对值积分不等式",
+      "明确给定正则性下所用中值或辅助函数论证的适用条件"
+    ],
+    "dependencyChain": [
+      "G2：输出第一问端点连线误差的逐点上界",
+      "G3：积分该上界并得到第二问积分误差界"
+    ],
+    "conditionTraps": [
+      "原题给f具有二阶导数，不能额外假设f″连续",
+      "绝对值在积分外，须通过不等式处理而非交换为相等",
+      "原题另有f′(0)=f′(1)，应保留，即使所选证明可以不使用"
+    ],
+    "reviewNotes": [
+      "两个记录属同题两问，已合并；端点导数相等不是转录错误，见本题亲核页证据。"
+    ],
+    "stemReadInFull": true,
+    "originalPdfReopened": true,
+    "originalPageEvidence": {
+      "pdf": "D:\\ChatGPT\\数二手册\\数二历年真题\\2024年考研数学（二）真题.pdf",
+      "pdfPage": 5,
+      "image": "D:\\ChatGPT\\数二手册\\content\\restructure-plan\\work\\exam-analysis-first\\recent-check-2024-p5.png",
+      "finding": "原页确有f′(0)=f′(1)，两问右侧分别为x(1−x)/2及1/12。",
+      "scope": "仅为本题疑点重开并核读，不宣称同页全部其他题已逐题复核"
+    }
+  },
+  {
+    "key": "2024:22",
+    "completeTarget": "（1）由两个齐次方程组解集严格包含关系求a,b；（2）求正交变换x=Qy及对应标准形，把xᵀBAx化为标准形。",
+    "syllabusDomains": [
+      "L4",
+      "L6",
+      "L5"
+    ],
+    "requiredAbilities": [
+      "把解集包含及不相同转成参数与秩的限制",
+      "求二次型的实对称矩阵及特征值、标准正交特征向量",
+      "按特征向量顺序构成Q并写出标准形"
+    ],
+    "dependencyChain": [
+      "L4：由严格解集包含确定a,b",
+      "L6：代入参数确定二次型矩阵BA",
+      "L5→L6：输出标准正交特征向量组成Q并得到标准形"
+    ],
+    "conditionTraps": [
+      "解集是包含而非相等，严格性不能丢",
+      "两矩阵A与Bᵀ的尺寸相同，但BA才是二次型中的三阶矩阵",
+      "要求正交变换，任意可逆合同变换不满足要求"
+    ],
+    "reviewNotes": [
+      "两个记录属同题两问，已合并；需同时交付Q和标准形，不能只列特征值。"
+    ],
+    "stemReadInFull": true,
+    "originalPdfReopened": false
+  },
+  {
+    "key": "2025:1",
+    "completeTarget": "由指定积分隐方程确定的z(x,y)，求zₓ+zᵧ的表达式并选项。",
+    "syllabusDomains": [
+      "G3",
+      "G4"
+    ],
+    "requiredAbilities": [
+      "对积分的上下限分别求偏导并保留符号",
+      "对含ln z的隐方程求偏导",
+      "合并两偏导并确认除法条件"
+    ],
+    "dependencyChain": [
+      "G3：输出∫ᵧˣe^(−t²)dt关于x、y的偏导",
+      "G4：将上述导数用于隐函数求偏导并相加"
+    ],
+    "conditionTraps": [
+      "ln z要求z>0，从而1+1/z非零",
+      "积分的下限求导带负号，方程前又有一个负号"
+    ],
+    "reviewNotes": [
+      "旧 multiimplicit 能描述主体；不能忽略积分上下限求导提供的输入。"
+    ],
+    "stemReadInFull": true,
+    "originalPdfReopened": false
+  },
+  {
+    "key": "2025:2",
+    "completeTarget": "在给出的四个命题中，判定x=0对f、g的极值性质以及原点对两条曲线的拐点性质。",
+    "syllabusDomains": [
+      "G3",
+      "G2"
+    ],
+    "requiredAbilities": [
+      "由积分上限函数求导或局部积分性质得到f、g附近的变化信息",
+      "区别极值与拐点并在原点两侧作符号判定",
+      "同时核对选项涉及的两个函数"
+    ],
+    "dependencyChain": [
+      "G3：从给定积分函数输出可用于局部判断的导数或局部性质",
+      "G2：据此判断极值及曲线凹凸变化并选项"
+    ],
+    "conditionTraps": [
+      "g是积分上限函数与sin²x的乘积，sin²x不在积分号内",
+      "某阶导数为零本身不能推出极值或拐点"
+    ],
+    "reviewNotes": [
+      "旧标签若仅记积分或极值都不完整；题目不要求算出∫e^(t²)dt的初等原函数。"
+    ],
+    "stemReadInFull": true,
+    "originalPdfReopened": false
+  },
+  {
+    "key": "2025:3",
+    "completeTarget": "确定使所给二阶常系数齐次方程每一个解在[0,+∞)上反常积分均收敛的全部a值并选项。",
+    "syllabusDomains": [
+      "G5",
+      "G3"
+    ],
+    "requiredAbilities": [
+      "按特征根类型描述方程解的基本模式",
+      "判断各指数或振荡模式在无穷区间上积分收敛所需条件",
+      "把“任一解”转成全部模式均满足的参数范围"
+    ],
+    "dependencyChain": [
+      "G5：输出含a的特征根及全部基本解模式",
+      "G3：要求每个模式积分收敛并合并得到a的范围"
+    ],
+    "conditionTraps": [
+      "条件是任一解而非存在一个收敛解",
+      "边界出现零实部时不能把纯振荡积分当作收敛",
+      "实根、复根、重根应被统一条件覆盖"
+    ],
+    "reviewNotes": [
+      "常微分方程与反常积分存在实质输出交接，不能只按题干出现微分方程归为G5。"
+    ],
+    "stemReadInFull": true,
+    "originalPdfReopened": false
+  },
+  {
+    "key": "2025:4",
+    "completeTarget": "由f是g的高阶无穷小，判断四个小o关系中必然成立者并选项。",
+    "syllabusDomains": [
+      "G1"
+    ],
+    "requiredAbilities": [
+      "使用高阶无穷小的比值定义与极限代数",
+      "利用g趋零时eᵍ−1与g的等价关系",
+      "通过比值检验排除把小o阶数任意提高的推断"
+    ],
+    "dependencyChain": [],
+    "conditionTraps": [
+      "高阶无穷小条件包含所比较的量为无穷小，不只是任意函数比值趋零",
+      "去心邻域内恒非零保障相关比值有意义",
+      "f=o(g)不能自动推出f=o(g²)"
+    ],
+    "reviewNotes": [
+      "未把泰勒展开或洛必达当作必需能力；这是无穷小关系判断。"
+    ],
+    "stemReadInFull": true,
+    "originalPdfReopened": false
+  },
+  {
+    "key": "2025:5",
+    "completeTarget": "为给定累次积分选出正确的换序表达式。",
+    "syllabusDomains": [
+      "G4"
+    ],
+    "requiredAbilities": [
+      "从抛物线与水平线确定积分区域",
+      "用水平截线识别区域分成的左右两段",
+      "写出两段积分的正确方向及上下限"
+    ],
+    "dependencyChain": [],
+    "conditionTraps": [
+      "固定y时x分成两段，而不是一整段",
+      "f未给出关于x的偶性，不能把右半区域积分直接乘2",
+      "内层积分上下限不能反向"
+    ],
+    "reviewNotes": [
+      "旧 double-order 合理；区域对称不意味着任意被积函数可按一半乘2。"
+    ],
+    "stemReadInFull": true,
+    "originalPdfReopened": false
+  },
+  {
+    "key": "2025:6",
+    "completeTarget": "选出单位质点P沿x正向从原点到(1,0)时，克服固定质点Q引力所做功的定积分。",
+    "syllabusDomains": [
+      "G3"
+    ],
+    "requiredAbilities": [
+      "由两质点间距建立引力大小",
+      "将引力投影到运动方向并确定克服引力的正功",
+      "按运动区间累加微元功"
+    ],
+    "dependencyChain": [],
+    "conditionTraps": [
+      "P与Q都是单位质量，G已是引力常量",
+      "引力不沿运动方向，要乘方向投影因子",
+      "问题问克服引力做功，符号与引力自身做功相反"
+    ],
+    "reviewNotes": [
+      "旧 physics 合理；不要求进一步把积分算为数值。"
+    ],
+    "stemReadInFull": true,
+    "originalPdfReopened": false
+  },
+  {
+    "key": "2025:7",
+    "completeTarget": "逐一判断四个给定极限存在条件能否推出f在0处可导，求有效条件的个数并选项。",
+    "syllabusDomains": [
+      "G2",
+      "G1"
+    ],
+    "requiredAbilities": [
+      "用连续性识别f(0)的符号及零值情形",
+      "把绝对值差商与原函数差商分情况联系",
+      "对每条条件分别完成可导性的充分性判断"
+    ],
+    "dependencyChain": [],
+    "conditionTraps": [
+      "f(0)≠0时连续性才能保证邻域内符号稳定",
+      "f(0)=0时|f(x)|/x左右符号约束不能忽略",
+      "①②④的常数项不同，不能视作同一差商"
+    ],
+    "reviewNotes": [
+      "四条件属于一题，结论要计数；不能因看见绝对值便直接判不可导。"
+    ],
+    "stemReadInFull": true,
+    "originalPdfReopened": false
+  },
+  {
+    "key": "2025:8",
+    "completeTarget": "确定给定实对称三阶矩阵恰有一个正特征值、两个负特征值时参数a,b满足的条件并选项。",
+    "syllabusDomains": [
+      "L5"
+    ],
+    "requiredAbilities": [
+      "利用分块结构把特征值符号判断拆成二阶块与标量b",
+      "用二阶块的行列式与已知正方向判断其正负特征值数量",
+      "匹配全部参数条件而非只检验某个主子式"
+    ],
+    "dependencyChain": [],
+    "conditionTraps": [
+      "恰好一个正、两个负，不允许零特征值",
+      "二阶块左上角为1使其不可能有两个负特征值",
+      "原卷B、C选项文字重复，不能擅自替换原干"
+    ],
+    "reviewNotes": [
+      "旧 quadratic 是可选惯性解法，不是唯一或题干强制能力；本题直接目标是特征值正负数目，主归L5。",
+      "原卷选项重复已亲核；输入中关于解析C项不同的说明未在本轮重开解析核实。"
+    ],
+    "stemReadInFull": true,
+    "originalPdfReopened": true,
+    "originalPageEvidence": {
+      "pdf": "D:\\ChatGPT\\数二手册\\数二历年真题\\2025年考研数学（二）真题.pdf",
+      "pdfPage": 3,
+      "image": "D:\\ChatGPT\\数二手册\\content\\restructure-plan\\work\\exam-analysis-first\\recent-check-2025-p3.png",
+      "finding": "原题B、C均为a<4,b>0；D为a<4,b<0。未在本轮重开解析纠正版。",
+      "scope": "仅为本题疑点重开并核读，不宣称同页全部其他题已逐题复核"
+    }
+  },
+  {
+    "key": "2025:9",
+    "completeTarget": "在四个给定矩阵中选出可只经初等行变换化为指定阶梯矩阵者。",
+    "syllabusDomains": [
+      "L2"
+    ],
+    "requiredAbilities": [
+      "利用初等行变换保持行空间及唯一行最简形的事实",
+      "比较候选矩阵与目标矩阵的行关系或行最简形"
+    ],
+    "dependencyChain": [],
+    "conditionTraps": [
+      "只允许初等行变换，不能用列变换",
+      "相同秩是必要条件但不是行等价的充分条件"
+    ],
+    "reviewNotes": [
+      "旧 matrix-algebra 或rank均只覆盖工具；实际要判定行等价。"
+    ],
+    "stemReadInFull": true,
+    "originalPdfReopened": false
+  },
+  {
+    "key": "2025:10",
+    "completeTarget": "由r(AB)=r(BA)+1判断四个齐次方程组解的陈述中必然成立者并选项。",
+    "syllabusDomains": [
+      "L2",
+      "L4"
+    ],
+    "requiredAbilities": [
+      "利用乘积秩限制排除A或B可逆并确定可用秩界",
+      "估计ABA与BAB的叠置系数矩阵的秩",
+      "把秩小于未知数个数转成存在公共非零解"
+    ],
+    "dependencyChain": [
+      "L2：由秩差条件输出ABA、BAB及其叠置矩阵的秩上界",
+      "L4：据三未知量齐次系统的秩条件判断公共非零解"
+    ],
+    "conditionTraps": [
+      "AB与BA的秩一般可不同，不能当作总相等",
+      "公共非零解需要同时满足两个系统，不能只分别证明各有非零解",
+      "矩阵阶数是3，秩界必须与未知量数比较"
+    ],
+    "reviewNotes": [
+      "旧 linear-system 合理但不完整，乘积秩到公共解的交接是主体。"
+    ],
+    "stemReadInFull": true,
+    "originalPdfReopened": false
+  },
+  {
+    "key": "2025:11",
+    "completeTarget": "由指定反常积分的值为ln2求参数a。",
+    "syllabusDomains": [
+      "G3"
+    ],
+    "requiredAbilities": [
+      "检查含参数分母在积分区间内的奇点及收敛条件",
+      "分解有理函数并按反常积分定义计算",
+      "由积分值解参数并回查合法性"
+    ],
+    "dependencyChain": [],
+    "conditionTraps": [
+      "若2x+a在[1,+∞)有零点须先判合法性，不能直接套对数端值",
+      "无穷端点是极限，不能分别把两个发散对数当有限量相减"
+    ],
+    "reviewNotes": [
+      "旧 improper 合理；题目是给积分值反求参数。"
+    ],
+    "stemReadInFull": true,
+    "originalPdfReopened": false
+  },
+  {
+    "key": "2025:12",
+    "completeTarget": "求实曲线 y=∛(x³−3x²+1) 的全部渐近线方程。",
+    "syllabusDomains": [
+      "G2"
+    ],
+    "requiredAbilities": [
+      "按定义检查函数在有限点和正负无穷处的渐近行为",
+      "计算斜渐近线的斜率及截距并核对两端"
+    ],
+    "dependencyChain": [],
+    "conditionTraps": [
+      "立方根在负数处取实值，不是平方根的定义域",
+      "需覆盖正、负无穷并检查是否存在有限奇点，而非只求一个方向"
+    ],
+    "reviewNotes": [
+      "渐近线直接列在一元微分大纲，尽管计算可只用代数极限；不把某个求极限工具列成必需。"
+    ],
+    "stemReadInFull": true,
+    "originalPdfReopened": false
+  },
+  {
+    "key": "2025:13",
+    "completeTarget": "求给定带权对数数列和除以n²后的极限。",
+    "syllabusDomains": [
+      "G3"
+    ],
+    "requiredAbilities": [
+      "把各项与权重整理为x ln x的积分和",
+      "处理x ln x在0处的连续延拓",
+      "用定积分定义求极限并计算积分"
+    ],
+    "dependencyChain": [],
+    "conditionTraps": [
+      "外层1/n²与项前整数共同给出函数值及网格宽度",
+      "原和到n−1，不应把ln0写入求和",
+      "x ln x在0可延拓为0"
+    ],
+    "reviewNotes": [
+      "旧 riemann 与目标一致；不能仅按lim符号归为普通函数极限。"
+    ],
+    "stemReadInFull": true,
+    "originalPdfReopened": false
+  },
+  {
+    "key": "2025:14",
+    "completeTarget": "由给定参数—积分隐式关系求t=0时dy/dx。",
+    "syllabusDomains": [
+      "G3",
+      "G2"
+    ],
+    "requiredAbilities": [
+      "由t=0的积分等式确定对应y值",
+      "对变上限积分隐式关系沿参数t求导",
+      "以dy/dt除以非零dx/dt并在对应点取值"
+    ],
+    "dependencyChain": [
+      "G3：从积分关系输出t=0时y及对t求导所需的变上限导数",
+      "G2：结合x(t)的导数形成dy/dx并取值"
+    ],
+    "conditionTraps": [
+      "t=0时y不等于0，应由积分关系求出",
+      "积分上限为y+t²，求导要覆盖整体上限",
+      "要除以dx/dt，不能把dy/dt直接作答案"
+    ],
+    "reviewNotes": [
+      "旧 implicit-param 合理；积分隐式关系是真实输入，不能略去对应点求解。"
+    ],
+    "stemReadInFull": true,
+    "originalPdfReopened": false
+  },
+  {
+    "key": "2025:15",
+    "completeTarget": "求微分方程(2y−3x)dx+(2x−5y)dy=0满足y(1)=1的解。",
+    "syllabusDomains": [
+      "G5"
+    ],
+    "requiredAbilities": [
+      "识别并求解给定一阶方程",
+      "利用初始条件确定积分常数及经过初值点的解支"
+    ],
+    "dependencyChain": [],
+    "conditionTraps": [
+      "初值为(1,1)，隐式解的常数必须据此确定",
+      "若使用y/x代换或除法，要核查被除量及遗漏解"
+    ],
+    "reviewNotes": [
+      "可用齐次方程法，亦可识别全微分；不把任一可选解法硬列作唯一必需。"
+    ],
+    "stemReadInFull": true,
+    "originalPdfReopened": false
+  },
+  {
+    "key": "2025:16",
+    "completeTarget": "在三列无关及给定列关系下，求Ax=α₁+4α₄的完整通解。",
+    "syllabusDomains": [
+      "L3",
+      "L4"
+    ],
+    "requiredAbilities": [
+      "用已知列关系写出α₄的表示与齐次解关系",
+      "利用前三列无关确认秩及齐次解的自由度",
+      "构造特解并写为特解加齐次通解"
+    ],
+    "dependencyChain": [
+      "L3：由列关系和无关性输出唯一基本相关关系及秩3",
+      "L4：据此给出非齐次方程的特解及全部解"
+    ],
+    "conditionTraps": [
+      "A有4列而秩为3，通解须有一个自由参数",
+      "右端包含α₄，不能误读为第四个单位向量",
+      "题目要求通解，不能只给一个特解"
+    ],
+    "reviewNotes": [
+      "旧 linear-system 若不含向量关系输入会缺少来由；两部分构成真实交接。"
+    ],
+    "stemReadInFull": true,
+    "originalPdfReopened": false
+  },
+  {
+    "key": "2025:17",
+    "completeTarget": "计算 ∫₀¹1/[(x+1)(x²−2x+2)]dx。",
+    "syllabusDomains": [
+      "G3"
+    ],
+    "requiredAbilities": [
+      "对一次因子与不可约二次因子的有理函数作可积拆分",
+      "计算对数和反正切型积分并代入上下限"
+    ],
+    "dependencyChain": [],
+    "conditionTraps": [
+      "二次因子为(x−1)²+1，在区间无零点",
+      "拆分后的二次分子一般同时含一次项及常数，不能漏项"
+    ],
+    "reviewNotes": [
+      "旧 substitution 是手段标签，完整目标就是有理函数定积分。"
+    ],
+    "stemReadInFull": true,
+    "originalPdfReopened": false
+  },
+  {
+    "key": "2025:18",
+    "completeTarget": "从给定极限与f在0连续出发，证明f在0可导，并求f′(0)。",
+    "syllabusDomains": [
+      "G1",
+      "G2"
+    ],
+    "requiredAbilities": [
+      "由已知极限和连续性确定f(0)",
+      "在已知极限中提取[f(x)−f(0)]/x的极限",
+      "按导数定义完成存在性证明并求值"
+    ],
+    "dependencyChain": [
+      "G1：利用给定极限及连续性输出f(0)和所需差商极限",
+      "G2：按导数定义证明可导并输出f′(0)"
+    ],
+    "conditionTraps": [
+      "不能在证明可导前先对含f的式子用洛必达",
+      "先确定f(0)才能构造正确差商",
+      "题目同时要求证明存在与求数值，不能只猜导数值"
+    ],
+    "reviewNotes": [
+      "泰勒、等价分解或中值工具可用于初等部分；未把可选展开法认定为原题强制。"
+    ],
+    "stemReadInFull": true,
+    "originalPdfReopened": false
+  },
+  {
+    "key": "2025:19",
+    "completeTarget": "由全微分表达式与f(0,0)=2求f(x,y)，并求该函数的全部极值。",
+    "syllabusDomains": [
+      "G4"
+    ],
+    "requiredAbilities": [
+      "从全微分读取偏导并恢复函数且保留单变量函数",
+      "用另一偏导和初值补全函数",
+      "对所得函数求驻点并完成极值判别及值的计算"
+    ],
+    "dependencyChain": [
+      "G4：由全微分和初值输出完整函数f(x,y)",
+      "G4：将所得函数交给驻点与极值判别，输出极值点及极值"
+    ],
+    "conditionTraps": [
+      "对x积分时的常数可为y的函数",
+      "初值决定最终加法常数",
+      "题目要极值，驻点列表本身不构成答案"
+    ],
+    "reviewNotes": [
+      "两个记录是同题两阶段，已合并；此处同属G4但存在明确前一任务输出函数、后一任务使用该函数的交接，非普通代数整理。"
+    ],
+    "stemReadInFull": true,
+    "originalPdfReopened": false
+  },
+  {
+    "key": "2025:20",
+    "completeTarget": "计算两圆盘交集区域D上的二重积分 ∫∫D(x−y)²dxdy。",
+    "syllabusDomains": [
+      "G4"
+    ],
+    "requiredAbilities": [
+      "将两个圆盘的不等式转换成正确的交集区域",
+      "建立分段极坐标上限或等价合法积分区域",
+      "利用合适对称性并计算二重积分"
+    ],
+    "dependencyChain": [],
+    "conditionTraps": [
+      "区域是同时满足两个圆盘条件的交集",
+      "极坐标径向上界取两者较小值并在π/4处分段",
+      "(x−y)²关于交换x,y为偶，不会因对称性积分为零"
+    ],
+    "reviewNotes": [
+      "旧 double-polar 合理；对称性是简化选项，必须先满足被积函数与区域条件。"
+    ],
+    "stemReadInFull": true,
+    "originalPdfReopened": false
+  },
+  {
+    "key": "2025:21",
+    "completeTarget": "证明：在(a,b)可导的前提下，f′严格递增与任意x₁<x₂<x₃的相邻两段割线斜率严格递增互为充要条件。",
+    "syllabusDomains": [
+      "G2"
+    ],
+    "requiredAbilities": [
+      "用中值定理及导数严格单调性证明必要性",
+      "由割线不等式取极限先获得导数的非严格比较",
+      "排除导数两点相等导致区间线性以证明严格性"
+    ],
+    "dependencyChain": [],
+    "conditionTraps": [
+      "只给可导，不能额外假设f″存在或f′连续",
+      "充分与必要两个方向都必须证明",
+      "从严格不等式取极限一般只能先得非严格不等式，严格性需另证"
+    ],
+    "reviewNotes": [
+      "旧 mvt或inequality只描述部分工具；完整目标是严格单调与割线条件的等价证明。"
+    ],
+    "stemReadInFull": true,
+    "originalPdfReopened": false
+  },
+  {
+    "key": "2025:22",
+    "completeTarget": "（1）由A与B合同求a及k的全部范围；（2）在正交矩阵Q使QᵀAQ=B的附加要求下，求k及一个满足条件的Q。",
+    "syllabusDomains": [
+      "L6",
+      "L5"
+    ],
+    "requiredAbilities": [
+      "利用合同保持秩与惯性指数确定a和k范围",
+      "在正交合同条件下利用实对称矩阵特征值确定k",
+      "按B的对角顺序构造标准正交特征向量矩阵Q"
+    ],
+    "dependencyChain": [
+      "L6：由合同与惯性信息确定a及k范围",
+      "L5：在确定的A上求特征值与标准正交特征向量",
+      "L6：按B的固定顺序写出Q并核对QᵀAQ=B"
+    ],
+    "conditionTraps": [
+      "一般合同不保持特征值，第一问不能直接令A、B特征值相同",
+      "第二问额外给正交，才可把合同关系同时视为相似关系",
+      "Q的列顺序须匹配B的k、6、0顺序"
+    ],
+    "reviewNotes": [
+      "两个记录属同题两问，已合并；必须保留一般合同与正交合同两个条件层次。"
+    ],
+    "stemReadInFull": true,
+    "originalPdfReopened": false
+  },
+  {
+    "key": "2026:1",
+    "completeTarget": "确定使ax²+bx+arcsin x与∛(1+x²)−1在x→0时等价的参数a,b并选项。",
+    "syllabusDomains": [
+      "G1"
+    ],
+    "requiredAbilities": [
+      "比较两无穷小的首个非零阶",
+      "先消去一次项再匹配二次项系数",
+      "通过比值趋于1确认参数"
+    ],
+    "dependencyChain": [],
+    "conditionTraps": [
+      "等价要求比值趋于1，不只是同阶",
+      "一次项若未消除，就不可能与二阶无穷小等价"
+    ],
+    "reviewNotes": [
+      "旧 taylor若存在只是可选计算工具；题干要求是等价无穷小参数匹配。"
+    ],
+    "stemReadInFull": true,
+    "originalPdfReopened": false
+  },
+  {
+    "key": "2026:2",
+    "completeTarget": "由两组特解线性组合分别为非齐次解与对应齐次解的条件，求λ,μ并选项。",
+    "syllabusDomains": [
+      "G5"
+    ],
+    "requiredAbilities": [
+      "使用线性微分算子的叠加规律",
+      "把非齐次解与齐次解条件分别转成系数约束",
+      "联立求解两个常数"
+    ],
+    "dependencyChain": [],
+    "conditionTraps": [
+      "原方程非齐次，非齐次特解线性组合不自动仍是解",
+      "两个组合的系数分别是2λ、μ与λ、−2μ"
+    ],
+    "reviewNotes": [
+      "无需求出y₁、y₂或方程具体系数；旧 ode-structure 对应本题本质。"
+    ],
+    "stemReadInFull": true,
+    "originalPdfReopened": false
+  },
+  {
+    "key": "2026:3",
+    "completeTarget": "由x−az=e^(y+az)确定的隐函数，判断zₓ、zᵧ的给定线性关系并选项。",
+    "syllabusDomains": [
+      "G4"
+    ],
+    "requiredAbilities": [
+      "对两个自变量分别求隐函数偏导",
+      "利用指数关系消去公共项并组合偏导",
+      "核对除数非零"
+    ],
+    "dependencyChain": [],
+    "conditionTraps": [
+      "a≠0是解出偏导的必要条件之一",
+      "指数内部也含az，链式求导不能漏z的偏导",
+      "指数为正使1+e^(y+az)非零"
+    ],
+    "reviewNotes": [
+      "旧 multiimplicit 合理；题目未要求求出z的显式表达式。"
+    ],
+    "stemReadInFull": true,
+    "originalPdfReopened": false
+  },
+  {
+    "key": "2026:4",
+    "completeTarget": "为位于(0,1)的质量m质点对x轴上端点为(−1,0)、(1,0)且线密度为1的线段的总引力选择正确积分。",
+    "syllabusDomains": [
+      "G3"
+    ],
+    "requiredAbilities": [
+      "由距离建立质点对线元的引力大小",
+      "分解方向并利用左右对称性消去水平分量",
+      "对竖直分量累加形成引力大小的定积分"
+    ],
+    "dependencyChain": [],
+    "conditionTraps": [
+      "不能直接把引力大小标量相加，须先处理方向",
+      "线密度为1意味着质量微元为dx",
+      "对称后积分区间0到1对应倍数2"
+    ],
+    "reviewNotes": [
+      "原卷措辞“线段，x在(−1,0)和(1,0)之间”不够规范；本轮亲核确认原页如此，按坐标端点理解，不伪造更正原文。"
+    ],
+    "stemReadInFull": true,
+    "originalPdfReopened": true,
+    "originalPageEvidence": {
+      "pdf": "D:\\ChatGPT\\数二手册\\数二历年真题\\2026年考研数学（二）真题.pdf",
+      "pdfPage": 1,
+      "image": "D:\\ChatGPT\\数二手册\\content\\restructure-plan\\work\\exam-analysis-first\\recent-check-2026-p1.png",
+      "finding": "核对线段端点、线密度1、点(0,1)质量m及四个积分选项。原页措辞确有“x在…之间”。",
+      "scope": "仅为本题疑点重开并核读，不宣称同页全部其他题已逐题复核"
+    }
+  },
+  {
+    "key": "2026:5",
+    "completeTarget": "在只假定f于[−1,1]有定义的前提下，判断关于零点极小值、两侧单调性、凹性与固定右端点割线斜率单调性的四个命题并选项。",
+    "syllabusDomains": [
+      "G2",
+      "G1"
+    ],
+    "requiredAbilities": [
+      "区分两侧开区间单调性与中间函数值所需条件",
+      "用割线斜率性质判断图形凹性提供的必然结论",
+      "以适用条件或反例检验各逆命题"
+    ],
+    "dependencyChain": [],
+    "conditionTraps": [
+      "未假设连续，不能由两侧单调直接控制f(0)",
+      "极小值不要求整个左右区间分别单调",
+      "原卷割线商的单调区间是[−1,1)，x=1不在商的定义区间内"
+    ],
+    "reviewNotes": [
+      "输入记录把C、D中割线商的[−1,1)误转为[−1,1]；亲核原PDF第1页确认右端为圆括号。",
+      "不能额外假设可导来代替原题仅有定义的条件；凹性用割线性质处理。"
+    ],
+    "stemReadInFull": true,
+    "originalPdfReopened": true,
+    "originalPageEvidence": {
+      "pdf": "D:\\ChatGPT\\数二手册\\数二历年真题\\2026年考研数学（二）真题.pdf",
+      "pdfPage": 1,
+      "image": "D:\\ChatGPT\\数二手册\\content\\restructure-plan\\work\\exam-analysis-first\\recent-check-2026-p1.png",
+      "finding": "C、D割线商单调区间均印作[−1,1)，输入转录末端闭括号错误。",
+      "scope": "仅为本题疑点重开并核读，不宣称同页全部其他题已逐题复核"
+    }
+  },
+  {
+    "key": "2026:6",
+    "completeTarget": "对给定积分上限函数f及其反函数g，确定正确的g函数值和对应导数值并选项。",
+    "syllabusDomains": [
+      "G3",
+      "G2"
+    ],
+    "requiredAbilities": [
+      "由积分上下限相等确定f的已知点值及其反函数点",
+      "对积分上限函数求导",
+      "在对应点使用反函数求导关系"
+    ],
+    "dependencyChain": [
+      "G3：输出f(1)=0和f′(1)",
+      "G2：由反函数对应关系输出g(0)及g′(0)"
+    ],
+    "conditionTraps": [
+      "反函数交换的是自变量和函数值，不能把g(0)与g(1)混淆",
+      "反函数导数是对应点f导数的倒数",
+      "要先确认对应点的f导数非零"
+    ],
+    "reviewNotes": [
+      "旧 derivative-rules 仅覆盖求导；变上限积分到反函数点值、导数存在实质交接。"
+    ],
+    "stemReadInFull": true,
+    "originalPdfReopened": false
+  },
+  {
+    "key": "2026:7",
+    "completeTarget": "将单位正方形上满足f(x,y)=f(y,x)的连续函数的二重积分，与给出的四种二重求和极限进行匹配并选项。",
+    "syllabusDomains": [
+      "G4"
+    ],
+    "requiredAbilities": [
+      "依据二重积分定义识别网格面积与采样点",
+      "从双重求和下标还原三角形或正方形区域",
+      "仅在y=x交换对称允许时把三角区域积分加倍"
+    ],
+    "dependencyChain": [],
+    "conditionTraps": [
+      "f(x,y)=f(y,x)对应关于y=x对称，不对应x+y=1反射",
+      "采样点网格1/(2n)对应面积1/(4n²)，不是1/n²",
+      "求和区域与前面的倍数必须同时核对"
+    ],
+    "reviewNotes": [
+      "旧 double-symmetry 不足以覆盖积分定义及网格尺度；不能只看对称区域便忽略求和权重。"
+    ],
+    "stemReadInFull": true,
+    "originalPdfReopened": false
+  },
+  {
+    "key": "2026:8",
+    "completeTarget": "由置换矩阵的定义，判断其伴随矩阵、逆矩阵及两者带符号关系中必然成立者并选项。",
+    "syllabusDomains": [
+      "L2"
+    ],
+    "requiredAbilities": [
+      "从行互换理解置换矩阵及其可逆性",
+      "说明逆置换仍为置换矩阵",
+      "结合行列式为±1区分伴随矩阵与逆矩阵"
+    ],
+    "dependencyChain": [],
+    "conditionTraps": [
+      "若干次行互换的奇偶性未定，行列式可为1或−1",
+      "伴随矩阵满足A*=|A|A⁻¹，不总等于A⁻¹或其相反数"
+    ],
+    "reviewNotes": [
+      "旧 matrix-algebra 合理；无需单独计算一般n阶行列式。"
+    ],
+    "stemReadInFull": true,
+    "originalPdfReopened": false
+  },
+  {
+    "key": "2026:9",
+    "completeTarget": "由存在B满足AB=C的条件确定a,b并选项。",
+    "syllabusDomains": [
+      "L4"
+    ],
+    "requiredAbilities": [
+      "把矩阵方程逐列理解为具有共同系数矩阵的非齐次方程组",
+      "利用系数矩阵行依赖关系检验右端一致性",
+      "求出使全部列均相容的参数"
+    ],
+    "dependencyChain": [],
+    "conditionTraps": [
+      "B存在要求C的两列都落在A的列空间内",
+      "A为4×3矩阵，不能使用可逆方阵公式",
+      "同一行依赖关系必须在C对应各列同时满足"
+    ],
+    "reviewNotes": [
+      "旧 linear-system 合理；最终不要求求B，只要求存在条件对应的a,b。"
+    ],
+    "stemReadInFull": true,
+    "originalPdfReopened": false
+  },
+  {
+    "key": "2026:10",
+    "completeTarget": "从四条关于A−B及A、B的结论中选出错误者。",
+    "syllabusDomains": [
+      "L2",
+      "L5"
+    ],
+    "requiredAbilities": [
+      "由给定矩阵恒等式推出N=A−B满足N²=O且N≠O",
+      "把幂零条件转成特征值及核空间维数信息",
+      "核查对角矩阵情形与线性无关特征向量个数"
+    ],
+    "dependencyChain": [
+      "L2：输出N²=O、N≠O及三阶情况下的秩限制",
+      "L5：据此判别特征值、特征空间维数与相关结论"
+    ],
+    "conditionTraps": [
+      "题目选错误结论，不是选择一个正确性质",
+      "N≠O不能遗漏",
+      "仅有一个特征值与仅有一个线性无关特征向量不是同一回事"
+    ],
+    "reviewNotes": [
+      "旧 eigen 只写了输出端；平方为零矩阵的秩限制为判断特征空间提供必要输入。"
+    ],
+    "stemReadInFull": true,
+    "originalPdfReopened": false
+  },
+  {
+    "key": "2026:11",
+    "completeTarget": "求使 ∫₀^{+∞}arctan x/[xᵖ(x+1)]dx 收敛的全部实参数p。",
+    "syllabusDomains": [
+      "G3"
+    ],
+    "requiredAbilities": [
+      "分别识别0端与无穷端的主导幂次",
+      "使用正函数比较或极限比较判断两端收敛",
+      "取两组参数限制的交集并检查临界值"
+    ],
+    "dependencyChain": [],
+    "conditionTraps": [
+      "0与+∞都是需检查的反常端点",
+      "arctan x在0与无穷处的量级不同",
+      "临界幂次产生对数发散，端点不应取等"
+    ],
+    "reviewNotes": [
+      "旧 improper 与目标一致；不能只检查无穷端。"
+    ],
+    "stemReadInFull": true,
+    "originalPdfReopened": false
+  },
+  {
+    "key": "2026:12",
+    "completeTarget": "求 x→0 时 [1/x−ln(1+x)/(x sin x)] 的极限。",
+    "syllabusDomains": [
+      "G1"
+    ],
+    "requiredAbilities": [
+      "把发散项之差改写成同一商并识别抵消阶次",
+      "保留足够阶的初等差值信息求有限极限"
+    ],
+    "dependencyChain": [],
+    "conditionTraps": [
+      "两项各自发散，不能分别取极限后相减",
+      "仅把ln(1+x)与sin x都替换为x会丢失决定答案的下一阶差值"
+    ],
+    "reviewNotes": [
+      "旧 taylor 可作为解法选项，但题干没有要求泰勒；洛必达或其他合法差值处理也可。"
+    ],
+    "stemReadInFull": true,
+    "originalPdfReopened": false
+  },
+  {
+    "key": "2026:13",
+    "completeTarget": "求给定隐式曲线在(0,1)处的曲率半径。",
+    "syllabusDomains": [
+      "G2"
+    ],
+    "requiredAbilities": [
+      "在指定点对隐式曲线求一阶及二阶导数",
+      "将导数代入曲率半径公式"
+    ],
+    "dependencyChain": [],
+    "conditionTraps": [
+      "隐函数导数的分母在指定点需非零",
+      "所求为曲率半径而非曲率",
+      "二阶隐式求导含交叉项及一阶导数平方项"
+    ],
+    "reviewNotes": [
+      "旧 tangent-curvature 合理；不能仅求切线斜率。"
+    ],
+    "stemReadInFull": true,
+    "originalPdfReopened": false
+  },
+  {
+    "key": "2026:14",
+    "completeTarget": "由原点全微分系数求 g(x)=f(ln x,sin πx) 在x=1处的一阶导数。",
+    "syllabusDomains": [
+      "G4"
+    ],
+    "requiredAbilities": [
+      "从给定全微分读取原点的两偏导值",
+      "确认复合路径在x=1经过原点",
+      "使用多元复合链式法则求g′(1)"
+    ],
+    "dependencyChain": [],
+    "conditionTraps": [
+      "sin πx的导数是π cos πx，在x=1为−π",
+      "全微分只给原点信息，必须先核内层映到原点"
+    ],
+    "reviewNotes": [
+      "旧 partial-chain 与目标一致。"
+    ],
+    "stemReadInFull": true,
+    "originalPdfReopened": false
+  },
+  {
+    "key": "2026:15",
+    "completeTarget": "求 ln(2+x) 在[0,2]上的函数平均值。",
+    "syllabusDomains": [
+      "G3"
+    ],
+    "requiredAbilities": [
+      "按区间长度归一定积分以表示平均值",
+      "计算对数函数的定积分"
+    ],
+    "dependencyChain": [],
+    "conditionTraps": [
+      "函数平均值不是两端函数值的算术平均",
+      "区间长度为2，积分后还须除以2"
+    ],
+    "reviewNotes": [
+      "旧 riemann较宽；具体任务是函数平均值与定积分计算，分部积分是可选实现方式。"
+    ],
+    "stemReadInFull": true,
+    "originalPdfReopened": false
+  },
+  {
+    "key": "2026:16",
+    "completeTarget": "由xᵀ(AAᵀ)x的规范型为y₁²确定矩阵参数a+b。",
+    "syllabusDomains": [
+      "L6",
+      "L2"
+    ],
+    "requiredAbilities": [
+      "由规范型读取二次型的秩与正惯性指数",
+      "利用r(AAᵀ)=r(A)把二次型秩转为矩阵秩条件",
+      "结合非零行比例关系求参数"
+    ],
+    "dependencyChain": [
+      "L6：从规范型输出AAᵀ的秩为1且半正定",
+      "L2：由秩等式确定A秩为1并求a,b"
+    ],
+    "conditionTraps": [
+      "规范型y₁²表示秩1，不表示AAᵀ本身等于diag(1,0)",
+      "A的第一行必非零，另一行须与其成比例",
+      "AAᵀ天然半正定，不能把规范型误当特征值列表"
+    ],
+    "reviewNotes": [
+      "旧 positive若被理解为正定会误导，本题矩阵AAᵀ为半正定且奇异。"
+    ],
+    "stemReadInFull": true,
+    "originalPdfReopened": false
+  },
+  {
+    "key": "2026:17",
+    "completeTarget": "计算给定由|x|与上半圆为边界的累次二重积分I。",
+    "syllabusDomains": [
+      "G4"
+    ],
+    "requiredAbilities": [
+      "由累次积分识别圆内扇形区域及正确角度范围",
+      "用极坐标转换被积函数与面积微元",
+      "完成所得角向与径向积分"
+    ],
+    "dependencyChain": [],
+    "conditionTraps": [
+      "y≥|x|使角度为π/4到3π/4，不是整个上半圆",
+      "被积函数中的y和面积微元各提供一个r因子",
+      "径向上界是√2"
+    ],
+    "reviewNotes": [
+      "旧 double-polar 与目标一致；分部积分只是径向计算所用技术。"
+    ],
+    "stemReadInFull": true,
+    "originalPdfReopened": false
+  },
+  {
+    "key": "2026:18",
+    "completeTarget": "在仅假设g连续下，求f(x)=∫₀^{x²}g(xt)dt在全部x处的导数表达式，并判定f′在0处的连续性。",
+    "syllabusDomains": [
+      "G3",
+      "G2",
+      "G1"
+    ],
+    "requiredAbilities": [
+      "通过换元把x≠0时的含参数被积函数化为单一变上限积分",
+      "对非零x求导并在0处按导数定义另算",
+      "估计积分平均量的极限以判断f′在0处连续性"
+    ],
+    "dependencyChain": [
+      "G3：对x≠0输出 f(x)=x⁻¹∫₀^{x³}g(u)du",
+      "G2：输出x≠0的导数公式及定义所得f′(0)",
+      "G1：用g连续性比较导数极限与f′(0)"
+    ],
+    "conditionTraps": [
+      "g只连续，不可直接对g(xt)求导并假设g′存在",
+      "换元除以x的公式不能直接在0处代入",
+      "负x时积分上下限及有向积分仍须正确处理"
+    ],
+    "reviewNotes": [
+      "旧 integral-derivative不足以表示完整任务；可导性及导函数连续性均为明确所求。"
+    ],
+    "stemReadInFull": true,
+    "originalPdfReopened": false
+  },
+  {
+    "key": "2026:19",
+    "completeTarget": "求 f(x,y)=(2x²−y²)eˣ 的全部极值，包括极值点及对应极值。",
+    "syllabusDomains": [
+      "G4"
+    ],
+    "requiredAbilities": [
+      "求一阶偏导并找全驻点",
+      "用二阶偏导或等价局部判定排除鞍点",
+      "计算实际极值并区分局部极值与全局最值"
+    ],
+    "dependencyChain": [],
+    "conditionTraps": [
+      "eˣ恒正但对x求导仍须使用乘积法则",
+      "驻点需逐一分类",
+      "题目只求极值，不应擅自把局部极值称为全局最大值"
+    ],
+    "reviewNotes": [
+      "旧 multiextrema 与目标一致；不能只报驻点或只报Hessian判别式。"
+    ],
+    "stemReadInFull": true,
+    "originalPdfReopened": false
+  },
+  {
+    "key": "2026:20",
+    "completeTarget": "先由指定曲线在x≥0的拐点M确定区域边界，再求第一象限无界区域D绕x轴旋转所得体积。",
+    "syllabusDomains": [
+      "G2",
+      "G3"
+    ],
+    "requiredAbilities": [
+      "由二阶导数变号求拐点及OM直线",
+      "按拐点横坐标分段确定无界区域的旋转半径",
+      "建立并计算含无穷上限的旋转体积积分"
+    ],
+    "dependencyChain": [
+      "G2：输出拐点坐标和线段OM所在直线",
+      "G3：据此分段建立体积积分并计算反常积分"
+    ],
+    "conditionTraps": [
+      "区域明确为无界且位于第一象限，不能误选曲线与OM之间的小块有界区域",
+      "线段OM只用于0到拐点横坐标，后段沿曲线延伸至无穷",
+      "半径是分段边界函数，旋转体积要平方"
+    ],
+    "reviewNotes": [
+      "旧 geometry只标明应用外形；拐点定位是体积建模实际依赖的前置输出。"
+    ],
+    "stemReadInFull": true,
+    "originalPdfReopened": false
+  },
+  {
+    "key": "2026:21",
+    "completeTarget": "求在x>2上满足y(3)=1/2与y′(3)=−9的给定二阶非线性微分方程解。",
+    "syllabusDomains": [
+      "G5"
+    ],
+    "requiredAbilities": [
+      "利用不显含y将方程降为关于y′的一阶方程",
+      "通过合适代换解出y′并利用导数初值",
+      "积分恢复y并使用函数值初值确定常数"
+    ],
+    "dependencyChain": [],
+    "conditionTraps": [
+      "两条初值分别确定降阶方程常数与积分常数，不能只用一条",
+      "若令1/y′，须说明初值解邻域内y′非零及零导数支为何不符初值",
+      "解的表达式及对数分支须服从x>2"
+    ],
+    "reviewNotes": [
+      "旧 ode-reduce与目标一致；降阶到一阶再积分仍为同一个方程初值求解模块，不为普通内部步骤虚构跨模块依赖。"
+    ],
+    "stemReadInFull": true,
+    "originalPdfReopened": false
+  },
+  {
+    "key": "2026:22",
+    "completeTarget": "（1）证明α₁、α₂构成四列向量的极大线性无关组；（2）求满足A=GH的H，并求A¹⁰。",
+    "syllabusDomains": [
+      "L3",
+      "L2"
+    ],
+    "requiredAbilities": [
+      "证明前两列无关且将其余列表示为它们的线性组合",
+      "将列表示系数组成H以验证A=GH",
+      "用降维乘积幂或等价矩阵结构计算A¹⁰"
+    ],
+    "dependencyChain": [
+      "L3：输出前两列无关及其余两列的表示系数",
+      "L2：将系数组成H并利用A=GH、较小矩阵HG计算A¹⁰"
+    ],
+    "conditionTraps": [
+      "极大无关组既须证明自身无关，又须证明能表示全组",
+      "G为4×2、H为2×4，GH与HG的尺寸及次序不可交换",
+      "题目明确求H和A¹⁰，两项都要交付"
+    ],
+    "reviewNotes": [
+      "两个记录属同题两问，已合并；旧 matrix-power不应自动对应L5相似对角化，本题直接用低秩分解即可。"
+    ],
+    "stemReadInFull": true,
+    "originalPdfReopened": false
+  }
+]

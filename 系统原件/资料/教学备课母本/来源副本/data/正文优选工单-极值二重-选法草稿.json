@@ -1,0 +1,79 @@
+{
+  "stage": "P3先选路线，尚未审定不得入册",
+  "decisions": [
+    {
+      "parentId": "M2-2020-Q17",
+      "completeTask": "求全部局部极值",
+      "selectedRoute": "解全梯度零方程，二阶判别，最后求函数值",
+      "alternatives": [
+        "也可在驻点处作精确增量展开判正负；展开更长，保留标准二阶判别主线"
+      ],
+      "selectionReasons": [
+        "候选完整可追踪",
+        "判别条件明确",
+        "函数值单列核符号"
+      ],
+      "conditionsAndBranches": [
+        "定义域为整个平面，无边界",
+        "二阶偏导连续",
+        "判别式为0时不得据此判定"
+      ],
+      "checkAction": "原点沿y=0排极值，极小值分三项代算"
+    },
+    {
+      "parentId": "M2-2017-Q13",
+      "completeTask": "计算累次积分",
+      "selectedRoute": "先描述同一区域，再换成先积y",
+      "alternatives": [
+        "保持先积x不能直接套用本册基本积分表；不强求复杂原函数"
+      ],
+      "selectionReasons": [
+        "区间长度x消分母",
+        "连续补值使换序合法"
+      ],
+      "conditionsAndBranches": [
+        "0≤y≤x≤1",
+        "tan x/x在0可去补1",
+        "cos x在[0,1]为正"
+      ],
+      "checkAction": "正被积函数应得正值，积分域前后相同"
+    },
+    {
+      "parentId": "M2-2020-Q10",
+      "completeTask": "计算累次积分",
+      "selectedRoute": "保留x非负条件，换序产生x²因子，再用复合幂表",
+      "alternatives": [
+        "保持原次序对根式先积x，基础表不直接匹配"
+      ],
+      "selectionReasons": [
+        "换序后正好出现内层导数",
+        "不引入负x分支"
+      ],
+      "conditionsAndBranches": [
+        "0≤x≤1",
+        "0≤y≤x²",
+        "连续内核"
+      ],
+      "checkAction": "核两种区域描述等价，原函数求导验回"
+    },
+    {
+      "parentId": "M2-2017-Q20",
+      "completeTask": "求圆域二重积分",
+      "selectedRoute": "平移到圆心后用极坐标展开积分",
+      "alternatives": [
+        "原点极坐标也可：0≤θ≤π，0≤r≤2sinθ，但高次三角积分较长"
+      ],
+      "selectionReasons": [
+        "半径上限恒1",
+        "角域整周",
+        "三项积分易核"
+      ],
+      "conditionsAndBranches": [
+        "圆心(0,1)、半径1",
+        "面积元r",
+        "除原点和接缝外不重不漏"
+      ],
+      "checkAction": "常数项为面积π，平方项π/4，交叉项0"
+    }
+  ]
+}

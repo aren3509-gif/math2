@@ -1,0 +1,512 @@
+{
+  "schemaVersion": "main-learning-body-v1",
+  "unitId": "U08",
+  "workedParentIds": [
+    "M2-2024-Q08"
+  ],
+  "sections": [
+    {
+      "id": "U08_START",
+      "title": "八  矩阵乘法与左右消去",
+      "level": 1,
+      "blocks": [
+        {
+          "kind": "question",
+          "id": "Q_M2_2024_Q08",
+          "parentId": "M2-2024-Q08",
+          "rangeIds": [
+            "M2-2024-Q08-WHOLE"
+          ],
+          "stem": "设 $A$ 为三阶矩阵，$P=\\begin{pmatrix}1&0&0\\\\0&1&0\\\\1&0&1\\end{pmatrix}$，若 $P^{\\mathrm T}AP^2=\\begin{pmatrix}a+2c&0&c\\\\0&b&0\\\\2c&0&c\\end{pmatrix}$，则 $A=$（ ）。",
+          "options": [
+            {
+              "label": "A",
+              "latex": "\\begin{pmatrix}c&0&0\\\\0&a&0\\\\0&0&b\\end{pmatrix}"
+            },
+            {
+              "label": "B",
+              "latex": "\\begin{pmatrix}b&0&0\\\\0&c&0\\\\0&0&a\\end{pmatrix}"
+            },
+            {
+              "label": "C",
+              "latex": "\\begin{pmatrix}a&0&0\\\\0&b&0\\\\0&0&c\\end{pmatrix}"
+            },
+            {
+              "label": "D",
+              "latex": "\\begin{pmatrix}c&0&0\\\\0&b&0\\\\0&0&a\\end{pmatrix}"
+            }
+          ],
+          "score": 5,
+          "originalParts": [],
+          "sources": [
+            {
+              "sourceId": "src8",
+              "path": "资料/真题原卷/2024年考研数学（二）真题.pdf",
+              "sha256": "b359bba35eab0ba30433a0da2b3dbb85aa2b05ccaed9ade4a3b08b1933df2279",
+              "physicalPage": 3,
+              "printedPage": 2,
+              "agentViewed": true
+            },
+            {
+              "sourceId": "src21",
+              "path": "资料/答案解析/数学二解析2024.pdf",
+              "sha256": "97d7afcdb0a05562d5cba7612fa21e84b6c48fa1dab942c9dc06d5a81f7bd067",
+              "physicalPage": 3,
+              "printedPage": 3,
+              "agentViewed": true
+            }
+          ]
+        },
+        {
+          "kind": "heading",
+          "text": "学完要能做什么",
+          "id": null,
+          "level": 3
+        },
+        {
+          "kind": "paragraph",
+          "text": "按行乘列算矩阵；分清平方、转置与逆；从正确一侧消掉已知系数，求出未知矩阵并乘回原式检查。"
+        },
+        {
+          "kind": "note",
+          "text": "前置　行列定位、对应数相乘再相加。以下直接用本题的矩阵补齐，不要求先会特征值。",
+          "styleRole": "旁注"
+        },
+        {
+          "kind": "reference",
+          "text": "先学行乘列",
+          "target": "MAT_PRODUCT",
+          "resolution": "正文定位；跳转阶段统一接线"
+        },
+        {
+          "kind": "reference",
+          "text": "转置、单位矩阵与逆",
+          "target": "MAT_INVERSE",
+          "resolution": "正文定位；跳转阶段统一接线"
+        },
+        {
+          "kind": "reference",
+          "text": "跟着原题左右消去",
+          "target": "MAT_WORKED",
+          "resolution": "正文定位；跳转阶段统一接线"
+        }
+      ]
+    },
+    {
+      "id": "MAT_PRODUCT",
+      "title": "行乘列  决定乘积的一个位置",
+      "level": 2,
+      "blocks": [
+        {
+          "kind": "paragraph",
+          "text": "左矩阵有 $n$ 列，右矩阵有 $n$ 行，才可相乘。结果的行数取左边，列数取右边："
+        },
+        {
+          "kind": "equation",
+          "latex": "(m\\times n)(n\\times p)\\longrightarrow m\\times p.",
+          "editable": true
+        },
+        {
+          "kind": "paragraph",
+          "text": "乘积第 $i$ 行第 $j$ 列，取左矩阵第 $i$ 行与右矩阵第 $j$ 列，对应相乘后相加。用本题 $P\\times P$ 的第(3,1)位置看："
+        },
+        {
+          "kind": "table",
+          "headers": [
+            "取哪一条",
+            "第1个数",
+            "第2个数",
+            "第3个数"
+          ],
+          "rows": [
+            [
+              "左边P的第3行",
+              "1",
+              "0",
+              "1"
+            ],
+            [
+              "右边P的第1列",
+              "1",
+              "0",
+              "1"
+            ],
+            [
+              "对应乘积",
+              "$1\\cdot1$",
+              "$0\\cdot0$",
+              "$1\\cdot1$"
+            ]
+          ]
+        },
+        {
+          "kind": "equation",
+          "latex": "(P^2)_{31}=1\\cdot1+0\\cdot0+1\\cdot1=2.",
+          "editable": true
+        },
+        {
+          "kind": "paragraph",
+          "text": "对其余8个位置同样算，得到："
+        },
+        {
+          "kind": "equation",
+          "latex": "P^2=\\begin{pmatrix}1&0&0\\\\0&1&0\\\\1&0&1\\end{pmatrix}\\begin{pmatrix}1&0&0\\\\0&1&0\\\\1&0&1\\end{pmatrix}=\\begin{pmatrix}1&0&0\\\\0&1&0\\\\2&0&1\\end{pmatrix}",
+          "editable": true
+        },
+        {
+          "kind": "paragraph",
+          "text": "$P^2$ 是 $P$ 乘 $P$，不是每个元素分别平方。例如左下角由1变成2；(1,3)位置仍为 $1\\cdot0+0\\cdot0+0\\cdot1=0$。"
+        },
+        {
+          "kind": "note",
+          "text": "矩阵相乘通常不能交换顺序。结合律允许改括号，不能把某个矩阵跨过另一个矩阵。",
+          "styleRole": "旁注"
+        }
+      ]
+    },
+    {
+      "id": "MAT_INVERSE",
+      "title": "转置与求逆  是不同动作",
+      "level": 2,
+      "blocks": [
+        {
+          "kind": "heading",
+          "text": "转置：原来的列，抄成新的行",
+          "id": null,
+          "level": 3
+        },
+        {
+          "kind": "equation",
+          "latex": "P^{\\mathrm T}=\\begin{pmatrix}1&0&1\\\\0&1&0\\\\0&0&1\\end{pmatrix}",
+          "editable": true
+        },
+        {
+          "kind": "paragraph",
+          "text": "原第1列是 $(1,0,1)^{\\mathrm T}$，所以新第1行是 $(1,0,1)$。转置记号 $\\mathrm T$ 不表示平方或倒数。"
+        },
+        {
+          "kind": "heading",
+          "text": "单位矩阵：乘上去不改变原矩阵",
+          "id": null,
+          "level": 3
+        },
+        {
+          "kind": "equation",
+          "latex": "I=\\begin{pmatrix}1&0&0\\\\0&1&0\\\\0&0&1\\end{pmatrix},\\qquad IA=AI=A.",
+          "editable": true
+        },
+        {
+          "kind": "heading",
+          "text": "逆：两边乘回去都得到单位矩阵",
+          "id": null,
+          "level": 3
+        },
+        {
+          "kind": "paragraph",
+          "text": "若 $PQ=QP=I$，就把 $Q$ 记作 $P^{-1}$。本题可用第3行减第1行的反向动作找到："
+        },
+        {
+          "kind": "equation",
+          "latex": "Q=\\begin{pmatrix}1&0&0\\\\0&1&0\\\\-1&0&1\\end{pmatrix},\\qquad PQ=QP=I.",
+          "editable": true
+        },
+        {
+          "kind": "paragraph",
+          "text": "具体看，$P$ 把 $(u,v,w)^{\\mathrm T}$ 变为 $(u,v,u+w)^{\\mathrm T}$；恢复时保留前两项，把第三项减去第一项，所以 $Q$ 的左下角是 $-1$。"
+        },
+        {
+          "kind": "paragraph",
+          "text": "亲算两边的(3,1)位置：$PQ$ 中是 $1\\cdot1+0\\cdot0+1\\cdot(-1)=0$；$QP$ 中是 $(-1)\\cdot1+0\\cdot0+1\\cdot1=0$。其余位置保持单位矩阵。"
+        },
+        {
+          "kind": "note",
+          "text": "逆矩阵不是把每个元素取倒数。P有0元素，仍然可以有逆；未知矩阵A则不必可逆。",
+          "styleRole": "旁注"
+        }
+      ]
+    },
+    {
+      "id": "MAT_CANCEL",
+      "title": "消去之前  先核平方与转置的逆",
+      "level": 2,
+      "blocks": [
+        {
+          "kind": "paragraph",
+          "text": "已经知道 $Q=P^{-1}$，接着算两个真正需要的逆。平方的逆是 $Q^2$，不是 $Q$："
+        },
+        {
+          "kind": "equation",
+          "latex": "Q^2=\\begin{pmatrix}1&0&0\\\\0&1&0\\\\-2&0&1\\end{pmatrix},\\qquad P^2Q^2=P(PQ)Q=I,\\quad Q^2P^2=I.",
+          "editable": true
+        },
+        {
+          "kind": "heading",
+          "text": "先记清转置乘积的规则",
+          "level": 3,
+          "id": null
+        },
+        {
+          "kind": "equation",
+          "latex": "(XY)^{\\mathrm T}=Y^{\\mathrm T}X^{\\mathrm T}.",
+          "editable": true
+        },
+        {
+          "kind": "paragraph",
+          "text": "规则只在乘积 $XY$ 有定义时使用。若 $X$ 为 $m\\times n$、$Y$ 为 $n\\times p$，转置后两边都是 $p\\times m$。先对每个因子转置，再倒转因子次序。"
+        },
+        {
+          "kind": "paragraph",
+          "text": "转置乘积会倒序。把 $PQ=QP=I$ 转置，得 $Q^{\\mathrm T}P^{\\mathrm T}=P^{\\mathrm T}Q^{\\mathrm T}=I$，故"
+        },
+        {
+          "kind": "equation",
+          "latex": "\\left(P^{\\mathrm T}\\right)^{-1}=Q^{\\mathrm T}=\\begin{pmatrix}1&0&-1\\\\0&1&0\\\\0&0&1\\end{pmatrix}",
+          "editable": true
+        },
+        {
+          "kind": "heading",
+          "text": "谁在左边，就从左边消；谁在右边，就从右边消",
+          "id": null,
+          "level": 3
+        },
+        {
+          "kind": "paragraph",
+          "text": "将题目右边的矩阵暂记为 $M$。对 $P^{\\mathrm T}AP^2=M$ 左乘 $Q^{\\mathrm T}$，右乘 $Q^2$："
+        },
+        {
+          "kind": "equation",
+          "latex": "Q^{\\mathrm T}(P^{\\mathrm T}AP^2)Q^2=Q^{\\mathrm T}MQ^2.",
+          "editable": true
+        },
+        {
+          "kind": "equation",
+          "latex": "(Q^{\\mathrm T}P^{\\mathrm T})A(P^2Q^2)=IAI=A.",
+          "editable": true
+        },
+        {
+          "kind": "paragraph",
+          "text": "括号圈住相邻的逆乘对，不能隔着A随意消去。此时方法给出的完整表达式为："
+        },
+        {
+          "kind": "equation",
+          "latex": "A=Q^{\\mathrm T}MQ^2.",
+          "editable": true
+        },
+        {
+          "kind": "note",
+          "text": "注意 $(P^2)^{-1}$ 的左下角为 $-2$。本题参考解析该位置印为 $-1$；这里由两边乘回单位矩阵确定，原题条件保持。",
+          "styleRole": "旁注"
+        }
+      ]
+    },
+    {
+      "id": "MAT_WORKED",
+      "title": "带做  先右乘，再左乘",
+      "level": 2,
+      "blocks": [
+        {
+          "kind": "reference",
+          "text": "2024年第8题完整题面",
+          "target": "Q_M2_2024_Q08",
+          "resolution": "正文定位；跳转阶段统一接线"
+        },
+        {
+          "kind": "note",
+          "text": "考点　矩阵乘法、转置、逆与矩阵方程。难点是消去位置与乘法顺序；原题没有要求a、b、c非零。",
+          "styleRole": "旁注"
+        },
+        {
+          "kind": "paragraph",
+          "text": "第一笔写 $PQ=QP=I$ 并给出前面“转置与求逆”一节构造的 $Q$。再按 $A=Q^{\\mathrm T}(MQ^2)$ 的顺序计算，先算括号内："
+        },
+        {
+          "kind": "equation",
+          "latex": "MQ^2=\\begin{pmatrix}a+2c&0&c\\\\0&b&0\\\\2c&0&c\\end{pmatrix}\\begin{pmatrix}1&0&0\\\\0&1&0\\\\-2&0&1\\end{pmatrix}=\\begin{pmatrix}a&0&c\\\\0&b&0\\\\0&0&c\\end{pmatrix}",
+          "editable": true
+        },
+        {
+          "kind": "paragraph",
+          "text": "(1,1)位置为 $(a+2c)\\cdot1+0\\cdot0+c\\cdot(-2)=a$；(3,1)位置为 $2c\\cdot1+0\\cdot0+c\\cdot(-2)=0$。第2、3列分别保持。"
+        },
+        {
+          "kind": "paragraph",
+          "text": "再左乘 $Q^{\\mathrm T}$：新第一行是原第一行减第三行，其余两行保持。"
+        },
+        {
+          "kind": "equation",
+          "latex": "A=\\begin{pmatrix}1&0&-1\\\\0&1&0\\\\0&0&1\\end{pmatrix}\\begin{pmatrix}a&0&c\\\\0&b&0\\\\0&0&c\\end{pmatrix}=\\begin{pmatrix}a&0&0\\\\0&b&0\\\\0&0&c\\end{pmatrix}",
+          "editable": true
+        },
+        {
+          "kind": "paragraph",
+          "text": "所以选（C）。A、B、D调换了对角元的位置，不能作为任意参数下的完整表达式；参数偶然相等时的重合不改变题目要找的恒成立公式。"
+        },
+        {
+          "kind": "paragraph",
+          "text": "任何满足原式的 $A$，都能被同样的左右逆乘化成 $Q^{\\mathrm T}MQ^2$，因此解唯一。"
+        },
+        {
+          "kind": "note",
+          "text": "全程没有除以a、b或c，所以它们取0时结论仍然适用。只求了已知矩阵P的逆。",
+          "styleRole": "旁注"
+        }
+      ]
+    },
+    {
+      "id": "MAT_CHECK",
+      "title": "把完整结果乘回原等式",
+      "level": 2,
+      "blocks": [
+        {
+          "kind": "paragraph",
+          "text": "先算 $AP^2$，再左乘 $P^{\\mathrm T}$。不要因为结果是对角矩阵，就省略原等式两侧的系数。"
+        },
+        {
+          "kind": "equation",
+          "latex": "AP^2=\\begin{pmatrix}a&0&0\\\\0&b&0\\\\0&0&c\\end{pmatrix}\\begin{pmatrix}1&0&0\\\\0&1&0\\\\2&0&1\\end{pmatrix}=\\begin{pmatrix}a&0&0\\\\0&b&0\\\\2c&0&c\\end{pmatrix}",
+          "editable": true
+        },
+        {
+          "kind": "equation",
+          "latex": "P^{\\mathrm T}AP^2=\\begin{pmatrix}1&0&1\\\\0&1&0\\\\0&0&1\\end{pmatrix}\\begin{pmatrix}a&0&0\\\\0&b&0\\\\2c&0&c\\end{pmatrix}=\\begin{pmatrix}a+2c&0&c\\\\0&b&0\\\\2c&0&c\\end{pmatrix}",
+          "editable": true
+        },
+        {
+          "kind": "paragraph",
+          "text": "对回原题全部9个位置，尤其是 $a+2c$、$c$、$2c$ 这三个容易漏的非零位置。"
+        },
+        {
+          "kind": "heading",
+          "text": "考场紧凑写法",
+          "id": null,
+          "level": 3
+        },
+        {
+          "kind": "equation",
+          "latex": "Q=P^{-1},\\quad PQ=QP=I,\\quad A=Q^{\\mathrm T}MQ^2=\\begin{pmatrix}a&0&0\\\\0&b&0\\\\0&0&c\\end{pmatrix}",
+          "editable": true
+        },
+        {
+          "kind": "paragraph",
+          "text": "在等号之间写出实际矩阵乘积及必要中间结果。只写“约掉P”会掩盖左右顺序，不能代替过程。"
+        }
+      ]
+    },
+    {
+      "id": "MAT_REMEDY",
+      "title": "矩阵运算的回做与短补",
+      "level": 2,
+      "blocks": [
+        {
+          "kind": "paragraph",
+          "text": "在练习册闭卷回做2024年第8题，保留逆的核验、左右消去和完整乘积。隔日再从原式乘回检查，记录最早出错的位置。"
+        },
+        {
+          "kind": "table",
+          "headers": [
+            "最早卡点",
+            "短补入口",
+            "回来做什么"
+          ],
+          "rows": [
+            [
+              "乘积位置算错",
+              {
+                "text": "行乘列",
+                "target": "MAT_PRODUCT"
+              },
+              "写出对应的3项乘积再求和"
+            ],
+            [
+              "把转置当平方",
+              {
+                "text": "转置与逆",
+                "target": "MAT_INVERSE"
+              },
+              "先将原列抄成新行"
+            ],
+            [
+              "把平方的逆写成原逆",
+              {
+                "text": "先核两个逆",
+                "target": "MAT_CANCEL"
+              },
+              "算出平方，再乘回单位矩阵"
+            ],
+            [
+              "从错误一侧消去",
+              {
+                "text": "相邻逆乘对",
+                "target": "MAT_CANCEL"
+              },
+              "保留原因子次序，圈相邻括号"
+            ]
+          ]
+        },
+        {
+          "kind": "note",
+          "text": "本题回做属于同题保持。后续矩阵方程题另行检验迁移，不用行变换选择题代替本方法的独立检验。",
+          "styleRole": "旁注"
+        },
+        {
+          "kind": "reference",
+          "text": "任务　从两侧解出矩阵",
+          "target": "MAT_WORKED",
+          "resolution": "正文定位；跳转阶段统一接线"
+        },
+        {
+          "kind": "reference",
+          "text": "知识　行乘列与左右逆乘",
+          "target": "MAT_PRODUCT",
+          "resolution": "正文定位；跳转阶段统一接线"
+        },
+        {
+          "kind": "reference",
+          "text": "2024年第8题题面",
+          "target": "Q_M2_2024_Q08",
+          "resolution": "正文定位；跳转阶段统一接线"
+        }
+      ]
+    }
+  ],
+  "authorMetadata": {
+    "stage": "正文接续并补齐本批桥接；增量独审与页面验收分开记录",
+    "source": "content/U08/正文源.json",
+    "fullOriginalSnapshot": "题干原文 设 $A$ 为三阶矩阵，$P=\\begin{pmatrix}1&0&0\\\\0&1&0\\\\1&0&1\\end{pmatrix}$，若 $P^{\\mathrm T}AP^2=\\begin{pmatrix}a+2c&0&c\\\\0&b&0\\\\2c&0&c\\end{pmatrix}$，则 $A=$（ ）。 $\\begin{pmatrix}c&0&0\\\\0&a&0\\\\0&0&b\\end{pmatrix}$ $\\begin{pmatrix}b&0&0\\\\0&c&0\\\\0&0&a\\end{pmatrix}$ $\\begin{pmatrix}a&0&0\\\\0&b&0\\\\0&0&c\\end{pmatrix}$ $\\begin{pmatrix}c&0&0\\\\0&b&0\\\\0&0&a\\end{pmatrix}$",
+    "coveredOriginalRanges": [
+      "M2-2024-Q08-WHOLE"
+    ],
+    "classificationDecisions": [
+      {
+        "rangeId": "M2-2024-Q08-WHOLE",
+        "parentId": "M2-2024-Q08",
+        "decision": {
+          "classification": "单题型",
+          "methodIds": [
+            "M-MEQ"
+          ],
+          "methodVersion": "G3-U03-U11-local-v1.0",
+          "witness": [
+            "P=I+E31，E31²=0，Q=P^−1=I−E31，(P²)^−1=I−2E31。",
+            "PᵀAP²=M，左乘Qᵀ、右乘Q²得A=QᵀMQ²=diag(a,b,c)，C；a,b,c任意无需非零。"
+          ],
+          "alternativeReview": [
+            "可将候选逐项代原式验证并用P可逆保证唯一，仍同法。"
+          ],
+          "reason": "原解析(P²)^−1的−1应为−2，最终C正确；不能照抄中间错误。",
+          "rootAdditionalChecks": [],
+          "evidence": "qa/全册-U03至U11分类主控终裁.json",
+          "reviewer": "主控亲算与逐范围仲裁；Astra High 非盲独立重推对照",
+          "scopeLimit": "固定方法库与面向本册读者的合理路线范围；不宣称排除所有数学解法。",
+          "methodId": "M-MEQ"
+        },
+        "fullOriginalEvidence": "content/U08/正文源.json"
+      }
+    ],
+    "sourceMathEvidence": "qa/全册-主控线代六题.json",
+    "priorIndependentTeaching": "work/agents/figures-typeset/fullbook-integrals/review-linear-basics.json",
+    "visualReview": "实际DOCX未生成，不授G5/G6",
+    "exportPolicy": "只导出sections；原题重复显示不增加题量；作者管理说明不入学生正文",
+    "navigation": "本批保留定位，统一后验"
+  }
+}

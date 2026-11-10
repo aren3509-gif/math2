@@ -1,0 +1,368 @@
+{
+  "schemaVersion": "area-physics-review-v2.0",
+  "actualModel": "gpt-6-astra",
+  "reasoningEffort": "high",
+  "stage": "完整五节六题及四教学图已审",
+  "inputSHA256": {
+    "work/area-physics-main/U45.json": "091b76adb90ba6dc61d8f4e63b5a3eb39bb244ea14d6e4489bd5eadfab7f8f3c",
+    "work/area-physics-main/U46.json": "e3a8ae499ed7a88f08d35cd6ededa1307a880780ec755548b158966643a73e7d",
+    "work/area-physics-main/U47.json": "4c9d15b4b37c91d80293e0baf3716f4535535f38ea5b66784f2191804f805de8",
+    "work/area-physics-main/U48.json": "cd1043a0c1d58e2ce4d0f6a66a7ada72d6e020f053c461f40ba9f3877ecf3bc7",
+    "work/area-physics-main/U49.json": "f101468eb2fbebd6b6a591203764fc8eff29e88bcf4db8bf02d90505c0bf8d49",
+    "work/area-physics-main/figures/2018Q20-moving-area.png": "289cc6d45a91c004c2c1d2059528a850f2f224f9e51210381657a957d91534a8",
+    "work/area-physics-main/figures/2018Q20-moving-area.svg": "04cf831d91799f19a8b33d960220e4cd9dbf88ed45175507c6c2096d7f9bd887",
+    "work/area-physics-main/figures/2025Q06-force-projection.png": "f33d9a4d0f5ca2fac33bc6efd0cfea5bd6849e18c5bf58acafcc0e9ad1c24bbf",
+    "work/area-physics-main/figures/2025Q06-force-projection.svg": "a6c0582aefbe4fdc885eb36df482699339a8996ec4de0cef6b1d063f3b73e3fd",
+    "work/agents/figures-typeset/fullbook-integrals/figures/2020Q12-pressure-strip.png": "8c1f01b87f8d1c6f43743c2a4fcac04cd24e4773d4350a6d85f62b7898d84e25",
+    "work/agents/figures-typeset/fullbook-integrals/figures/2020Q12-pressure-strip.svg": "0bee7f7ce03cc2d5ac982ef1b9b79a4cb0e50eeccd46212e2dca8fdc7f43dc2b",
+    "work/agents/figures-typeset/fullbook-integrals/figures/2020Q18-region-washers.png": "b392cca4c0c75e4da777b3db79c70ddd53291fe54a2fb80ff203fa8d8d8bf103",
+    "work/agents/figures-typeset/fullbook-integrals/figures/2020Q18-region-washers.svg": "5ca7eb01f10a45d61cba0d391ee6c99b57e0a0dad1a79fca60f699ec771924cd",
+    "work/agents/2023/source-audit-2016-2018/2017-Q06-figure.png": "123db3f2c350e12ca9fc59ae4319499a6d4f034117bd5f99a1b599498aca42a0"
+  },
+  "independence": "题面包已暴露result字段，完整自主重推无旧推导；非答案盲审。先冻结independent，再读当前方法库。",
+  "classifications": [
+    {
+      "parentId": "M2-2018-Q20",
+      "rangeId": "M2-2018-Q20-WHOLE",
+      "classification": "single",
+      "methodIds": [
+        "M-AREA"
+      ],
+      "selectedRecommendedRoute": [
+        "M-AREA"
+      ],
+      "witness": "独推先核AP在抛物线上方，再得S(p)=p/2+2p³/27，最后B-D有限链式S′(p)p′(t)给10。",
+      "singleAlternatives": [
+        "可用梯形面积p(1+4p²/9)/2减抛物线下方面积4p³/27，得到同式；仍为面积建模。"
+      ],
+      "boundary": "目标变化率不自动引M-INTD/M-OPT/M-SHAPE；此处没有隐导、参数高阶结构或最值算法。AREA输出面积函数后的一次基础链式是B-D。"
+    },
+    {
+      "parentId": "M2-2019-Q19",
+      "rangeId": "M2-2019-Q19-WHOLE",
+      "classification": "single",
+      "methodIds": [
+        "M-AREA"
+      ],
+      "selectedRecommendedRoute": [
+        "M-AREA"
+      ],
+      "witness": "分n瓣取符号，显式候选F=−e^-x(sin x+cos x)/2直接验导；第k瓣(1+q)q^k/2，有限等比消项求和，q^n→0完成序列极限。",
+      "singleAlternatives": [
+        "F=e^-x(A sin x+B cos x)作两项有限系数匹配再求导验回，不需要循环分部。",
+        "作者也可各瓣平移x=kπ+t或做两次分部，但所选额外方法不具有必需性。"
+      ],
+      "boundary": "有限几何级数恒等消项为B-A，候选原函数核验用B-D/有限Newton–Leibniz，固定底0<q<1的幂端限为B-L。不能泛化成任何原函数都可无依据猜出，不能把新无穷区间判敛吞掉；本题可直接对已得有限S_n取序列极限，无需M-IMP。",
+      "originalTasks": "求S_n和求其极限为同一WHOLE的两个依次任务；不另造P01/P02。"
+    },
+    {
+      "parentId": "M2-2020-Q18",
+      "rangeId": "M2-2020-Q18-WHOLE",
+      "classification": "combination",
+      "methodIds": [
+        "M-FUNC",
+        "M-VOL"
+      ],
+      "selectedRecommendedRoute": [
+        "M-FUNC",
+        "M-VOL"
+      ],
+      "witness": "合法x↦1/x闭合联立求f=x/sqrt(1+x²)，然后分[0,1/sqrt3]及[1/sqrt3,sqrt3]两段圆垫片得π²/6。",
+      "singleAlternativesChecked": [
+        {
+          "methodId": "M-FUNC",
+          "qualifies": false,
+          "reason": "只恢复函数关系，不能输出旋转体截面的真实半径、分段和体积模型。"
+        },
+        {
+          "methodId": "M-VOL",
+          "qualifies": false,
+          "reason": "输入曲线尚未知；从函数方程构造互逆自变量闭合联立是独立FUNC核心，不能视作只解一次方程。"
+        }
+      ],
+      "handoff": "FUNC输出f及定义域x>0；VOL据曲线单调性定位两水平交点，再建立两段垫片积分。B-D核单调是边界定位的有限基础求导，不新增以函数性质为目标的方法。",
+      "boundary": "壳层可行但根式积分不如垫片直接。垫片内核−1/4+1/(1+x²)表内求积，故无需ISUB。y轴仅是区域边界，不把f的原定义域改为含0。原两项任务仍属WHOLE。"
+    },
+    {
+      "parentId": "M2-2020-Q12",
+      "rangeId": "M2-2020-Q12-WHOLE",
+      "classification": "single",
+      "methodIds": [
+        "M-PHYS"
+      ],
+      "witness": "深度h、宽2(a−h)、表压ρgh，单侧dF=ρgh·2(a−h)dh，基础幂积分得ρga³/3。",
+      "singleAlternatives": [
+        "已知形心公式可用压力=形心处表压×板面积回验，但正文微元不依赖未经介绍的工程公式。"
+      ],
+      "boundary": "相似三角形条宽是物理模型的几何因子，不独立计AREA；a是斜边半长也是垂直高度，不误当腿长。"
+    },
+    {
+      "parentId": "M2-2025-Q06",
+      "rangeId": "M2-2025-Q06-WHOLE",
+      "classification": "single",
+      "methodIds": [
+        "M-PHYS"
+      ],
+      "witness": "引力大小G/r²，沿负x分量−Gx/r³；克服引力沿正x位移做正功，B。四选项逐一核投影。",
+      "singleAlternatives": [
+        "势能差G(1−1/sqrt2)可回验，但选择题要求的是正确功积分表达，优先直接投影微元。"
+      ],
+      "boundary": "向量投影/方向余弦为该物理核心几何因子，不额外造方法。无需求数值才算完成原问。"
+    },
+    {
+      "parentId": "M2-2017-Q06",
+      "rangeId": "M2-2017-Q06-WHOLE",
+      "classification": "single",
+      "methodIds": [
+        "M-PHYS"
+      ],
+      "witness": "位置差d=10+∫(v1−v2)，原图三段面积符号+10,−20,+3；d(10)=20，d(25)=0，且此前严格正，故C。",
+      "singleAlternatives": [
+        "用乙追回的相对位移−10→+10同样完成，但须保留初始落后10，不能只看两速度相等。"
+      ],
+      "boundary": "题给阴影面积直接作为已知有符号速度差积分，不是另求区域面积的AREA任务；完整首次相遇论证由速度差符号与模型内部累积完成，不能只列d(25)=0。图后段回领先说明追上不等于超过。"
+    }
+  ],
+  "proposedLocalDefinitions": [
+    {
+      "methodId": "M-AREA",
+      "scope": [
+        "M2-2018-Q20-WHOLE",
+        "M2-2019-Q19-WHOLE"
+      ],
+      "input": "给定平面曲线边界及移动参数/有限区间，目标面积函数及其基础变化率或序列极限",
+      "core": "核交点、上下次序和正负瓣，截线长度微元积分，在每有限区间无重漏覆盖。",
+      "output": "S(p)或S_n；本两题的后续有限链式或固定底幂极限由已定基础动作完成。",
+      "boundary": "局部扩展只含本两题完整见证，不吸收任意求积、无穷端判敛或函数方程恢复；不扩大B-END。",
+      "explicitBasicWitness": "2019只对F=e^-x(A sin x+B cos x)有限匹配并验导，等比和由有限消项，q^n为固定底幂；2018只对已得多项式面积作一层链式。"
+    },
+    {
+      "methodId": "M-FUNC",
+      "scope": [
+        "M2-2020-Q18-WHOLE"
+      ],
+      "input": "x>0上含f(x)、f(1/x)的恒等式",
+      "core": "核倒数变换保域，产生第二等式并联立；系数消元3非零（原联立行列式3x²>0），回代验证唯一解。",
+      "output": "f=x/sqrt(1+x²)及定义域",
+      "boundary": "不吸收VOL区域与体积模型；x>0决定sqrt(1+1/x²)的化简符号。"
+    },
+    {
+      "methodId": "M-VOL",
+      "scope": [
+        "M2-2020-Q18-WHOLE"
+      ],
+      "input": "FUNC给出的曲线和两水平线、y轴围成的有界区域，绕x轴",
+      "core": "找到两水平交点并分段，外半径sqrt3/2固定；第一段内半径1/2，第二段内半径f(x)，π(R²−r²)dx覆盖一次。",
+      "output": "体积π²/6",
+      "boundary": "局部批准两段圆垫片，保留来源域；不吸收求未知f的FUNC，不将水平壳层任意换元视作B-I。"
+    },
+    {
+      "methodId": "M-PHYS",
+      "scope": [
+        "M2-2020-Q12-WHOLE",
+        "M2-2025-Q06-WHOLE",
+        "M2-2017-Q06-WHOLE"
+      ],
+      "input": "静水压力、给定引力和位移、速度图与初始间距",
+      "core": "先定方向/坐标/单位，用dF=ρgh·条宽dh、dW=沿位移的克服力分量dx、d(位置差)=(v1−v2)dt之一建物理微元，再累积与回验。",
+      "output": "单侧水压力、正确功表达选项、首次相遇时刻选项",
+      "boundary": "只限本三题明确物理模型；相似条宽/水平投影属必要几何因子，给定面积读成有符号位移不另计AREA。不得混淆表压与总压、引力功与克服引力功、追上与超过；不吸收复杂求积或微分方程。"
+    }
+  ],
+  "requiredFindings": [],
+  "sourcePackagingObservation": "题面包名questions-only与实际含mathematics.result不符；已通知主控并在独推证据透明登记。本次不改包，主控拟建未来clean包。",
+  "optionPresentationCheck": "已实核两选择题各完整题干及A-D只呈现一次；正文与sourceSnapshot一致。",
+  "studentStatus": "作者数学教学审查通过；无学生实测、WPS通过或正式发布声明",
+  "writeBoundary": "仅隔离area-physics-*证据，无正式修改",
+  "status": "passed",
+  "approvalScope": "作者数学、条件/原问覆盖、教学可执行性与独立图示审查通过；正式排版/跳转与WPS后置，未作学生效果声明",
+  "priorInputSHA256": {
+    "work/area-physics-main/questions-only.json": "41412d46e0ca6b524d6d89f0bff345942e34e1232c0c2d30804418124f4249d0",
+    "work/agents/remaining-math/area-physics-independent.json": "3c5ddb371a541a8242b710da3ee2399c87491800d2419852f2b043406b20dfb8",
+    "data/方法与组合总表.json": "2b52f15887a72a5078879d368063f3f156c3b9900e1cbb917214775f24ae5256"
+  },
+  "sourceAndCoverageChecks": [
+    {
+      "parentId": "M2-2018-Q20",
+      "stemMatchesNormalizedSnapshot": true,
+      "optionsMatchOrderAndContent": true,
+      "allOriginalTasksRetained": true
+    },
+    {
+      "parentId": "M2-2019-Q19",
+      "stemMatchesNormalizedSnapshot": true,
+      "optionsMatchOrderAndContent": true,
+      "allOriginalTasksRetained": true
+    },
+    {
+      "parentId": "M2-2020-Q18",
+      "stemMatchesNormalizedSnapshot": true,
+      "optionsMatchOrderAndContent": true,
+      "allOriginalTasksRetained": true
+    },
+    {
+      "parentId": "M2-2020-Q12",
+      "stemMatchesNormalizedSnapshot": true,
+      "optionsMatchOrderAndContent": true,
+      "allOriginalTasksRetained": true
+    },
+    {
+      "parentId": "M2-2025-Q06",
+      "stemMatchesNormalizedSnapshot": true,
+      "optionsMatchOrderAndContent": true,
+      "allOriginalTasksRetained": true
+    },
+    {
+      "parentId": "M2-2017-Q06",
+      "stemMatchesNormalizedSnapshot": true,
+      "optionsMatchOrderAndContent": true,
+      "allOriginalTasksRetained": true
+    }
+  ],
+  "fullReview": [
+    {
+      "unitId": "U45",
+      "parentIds": [
+        "M2-2018-Q20"
+      ],
+      "status": "passed",
+      "sectionsRead": [
+        "U45_START",
+        "AREA_RATE_MODEL",
+        "AREA_RATE_TIME"
+      ],
+      "checks": [
+        "完整原问从几何给定到横向速度及面积时间变化率均保留。",
+        "u与积分变量x及时间t分开，限定u=3邻域u>0可合法使用1/u。直线方程及上减下因式分解均正确，不凭图武断排序。",
+        "S(u)=u/2+2u³/27，有限链式再乘速度4得10；未把速度4当曲线弧长速率。",
+        "先备、步骤选择和错误补救指向准确。图在u=3画例，文字仍明确先保留u求面积再求导。"
+      ]
+    },
+    {
+      "unitId": "U46",
+      "parentIds": [
+        "M2-2019-Q19"
+      ],
+      "status": "passed",
+      "sectionsRead": [
+        "U46_START",
+        "LOBES_SIGNS",
+        "LOBES_SUM_LIMIT"
+      ],
+      "checks": [
+        "n为正整数，k=0,…,n−1，所有正负瓣覆盖一次；求S_n及极限两项均完整。",
+        "F=e^-x(A sin x+B cos x)选择依据来自求导封闭结构，有限系数匹配A=B=−1/2及F(kπ)符号准确。",
+        "各瓣A_k=(1+q)q^k/2正；T−qT有限消项给分母1−q，未误成带符号交错和。",
+        "0<q<1确保分母非零和q^n→0，基本极限得结果；未新引反常积分判敛。",
+        "n=1、递增和小于极限三项回查匹配；补救对应符号与求和错误。不需另加装饰图。"
+      ]
+    },
+    {
+      "unitId": "U47",
+      "parentIds": [
+        "M2-2020-Q18"
+      ],
+      "status": "passed",
+      "sectionsRead": [
+        "U47_START",
+        "RECIPROCAL_FUNCTION",
+        "RECIPROCAL_REGION"
+      ],
+      "checks": [
+        "x>0及倒数保域、根式化简条件先交代；替换后整体x²系数正确，消元给唯一f并完整回代。",
+        "f′正及两交点正根正确；曲线、两水平线及y轴封闭区域方向正确。",
+        "圆环第一段内半径1/2、第二段f(x)，外半径均sqrt3/2。表格、图及积分三者一致。",
+        "y轴作为边界不修改f定义域，端点x0不需f0。两段表内arctan计算及根式项抵消得π²/6。",
+        "明确FUNC仅给曲线，VOL仍须建截面，必要方法交接清楚；不跳过函数或体积任一任务。"
+      ]
+    },
+    {
+      "unitId": "U48",
+      "parentIds": [
+        "M2-2020-Q12",
+        "M2-2025-Q06"
+      ],
+      "status": "passed",
+      "sectionsRead": [
+        "U48_START",
+        "PRESSURE_STRIP",
+        "WORK_PROJECTION"
+      ],
+      "checks": [
+        "两题并列互不依赖，必要几何和物理公式就地说明，无硬串。",
+        "等腰直角板两腰sqrt2 a、面积a²、高a；深度向下、宽2(a−h)，p=ρgh表压模型及单侧力微元正确。幂积分ρga³/3，未乘双面2。",
+        "引力距离sqrt(1+x²)、单位质量、引力指向Q、水平投影x/r及克服功符号完整。四选项原序完整且只呈现一次。",
+        "B正确；A漏投影、C竖直分量、D相加分量的解释准确；x0水平力0回查有效。无需数值积分便完成原问。",
+        "图中力箭头/水平分量/克服方向与文字一致；压力图深度、板高及条宽比例正确。"
+      ]
+    },
+    {
+      "unitId": "U49",
+      "parentIds": [
+        "M2-2017-Q06"
+      ],
+      "status": "passed",
+      "sectionsRead": [
+        "U49_START",
+        "CHASE_ORIGINAL",
+        "CHASE_FIRST"
+      ],
+      "checks": [
+        "完整题面含初始领先10、实线甲/虚线乙、三面积10/20/3与速度时间单位；四选项无重复无缺漏。原图实际看过且字节哈希复核一致。",
+        "d=10+∫(v1−v2)顺序固定；第一块+10使差20，第二块−20使d25=0。",
+        "此前正性由两段严格增/减及端值完整排除更早零点，不只验证d25=0；四选项解释完整。",
+        "最后面积3只影响相遇后重新领先，明确追上不等于超过。补救准确对应初值漏项和速度交点误判。"
+      ]
+    }
+  ],
+  "figureReview": [
+    {
+      "path": "work/area-physics-main/figures/2018Q20-moving-area.png",
+      "source": "work/area-physics-main/figures/2018Q20-moving-area.svg",
+      "actuallyViewed": true,
+      "status": "passed",
+      "checks": "u=3图例、P与A/O、抛物线及直线、上减下棕条、时间与参数分离均准确；标签不遮挡，非装饰。"
+    },
+    {
+      "path": "work/area-physics-main/figures/2025Q06-force-projection.png",
+      "source": "work/area-physics-main/figures/2025Q06-force-projection.svg",
+      "actuallyViewed": true,
+      "status": "passed",
+      "checks": "Q在(0,1)、P在(x,0)，引力箭头沿PQ朝Q，水平分量向左，克服方向向右；r、F、投影及dW公式正确。"
+    },
+    {
+      "path": "work/agents/figures-typeset/fullbook-integrals/figures/2020Q12-pressure-strip.png",
+      "source": "work/agents/figures-typeset/fullbook-integrals/figures/2020Q12-pressure-strip.svg",
+      "actuallyViewed": true,
+      "status": "passed",
+      "checks": "顶边2a与水面重合，直角顶点向下、高a，h向下量，水平条带宽随深度缩小；微元力公式与正文相同。"
+    },
+    {
+      "path": "work/agents/figures-typeset/fullbook-integrals/figures/2020Q18-region-washers.png",
+      "source": "work/agents/figures-typeset/fullbook-integrals/figures/2020Q18-region-washers.svg",
+      "actuallyViewed": true,
+      "status": "passed",
+      "checks": "真实区域阴影完整、两水平交点与截线分段准确，外半径固定、内半径两段变化展示清楚；无图文矛盾。"
+    },
+    {
+      "path": "work/agents/2023/source-audit-2016-2018/2017-Q06-figure.png",
+      "source": "work/agents/2023/source-audit-2016-2018/2017-Q06-figure.png",
+      "actuallyViewed": true,
+      "viewingStage": "独推阶段已实看；本次复用同哈希",
+      "status": "passed",
+      "checks": "未更改原图，实虚线、全部刻度单位和三面积保留；原图与正文速度差表吻合。"
+    }
+  ],
+  "technicalChecks": {
+    "allFiveJSONParsed": true,
+    "allFourSVGParsed": true,
+    "equationBraceBalance": true,
+    "inlineMathDelimiterPairs": true,
+    "figureSHAInBodiesMatchesActualPNG": true,
+    "inputFilesUnique": 14,
+    "renderLimitation": "实际view_image是独立PNG，未作最终Word页面、数学OMML及跳转渲染验收。"
+  },
+  "methodLibrarySHA256": "2b52f15887a72a5078879d368063f3f156c3b9900e1cbb917214775f24ae5256",
+  "methodDecision": "复用初审固定尺度建议，全文课堂路线与单法完整见证一致；2018/2019各AREA，2020函数体积FUNC+VOL，三物理题PHYS。只建议局部批准，不修改正式库。",
+  "sourceScope": "完整题面/原问/选项与authorMetadata.sourceSnapshots核对；本轮不重渲PDF，主控另做来源页与哈希核验。"
+}

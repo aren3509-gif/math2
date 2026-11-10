@@ -1,0 +1,333 @@
+{
+  "schemaVersion": "fullbook-unit-draft-v1",
+  "actualModel": "gpt-6.1-sol",
+  "reasoningEffort": "high (inherited dispatch)",
+  "status": "完整原题教学底稿，待主控分类/教学/用途及合册验收",
+  "sourceEvidence": {
+    "rootInput": "qa/全册-主控跨域三题独立推导.json",
+    "rootInputSha256": "c54781a297047ff795946a900fcb089780309f40e1a1ab28142ad39d0ea34c14",
+    "independence": "主控先解，本代理写教学并核原卷/原解析，不冒称代理盲审"
+  },
+  "firstAttemptPolicy": "以下guidedExample是带做候选，须主控先批准用途；不能把某小问另计新题。尚未批准时全稿仅作者。预留2021/2022/2026不进入本三题源。",
+  "unitId": "U-ZERO-ROLLE-CONNECT-draft",
+  "title": "先造一个内零点，再用两段罗尔得到两个不同根",
+  "dependsOn": [
+    "D01一二阶导数",
+    "连续介值定理",
+    "罗尔定理"
+  ],
+  "learningOutcomes": [
+    "能从极限符号找到一个负值点。",
+    "能把乘积导数组合识别为辅助函数的导数。",
+    "用互不重叠开区间证明所得两根确实不同。"
+  ],
+  "shortPrerequisites": [
+    {
+      "anchor": "ZERO-B01",
+      "title": "极限为负能实际选到负值",
+      "blocks": [
+        {
+          "text": "有限实极限 $\\ell<0$ 表示充分靠近后表达式仍为负。本题趋向是右侧，$x>0$，所以比值为负可乘回 $x$ 得函数值为负。",
+          "latex": "\\ell=\\lim_{x\\to0^+}\\frac{f(x)}x<0\\Longrightarrow \\exists\\delta\\in(0,1):f(\\delta)<0"
+        }
+      ]
+    },
+    {
+      "anchor": "ZERO-B02",
+      "title": "罗尔定理要有两个等高端点",
+      "blocks": [
+        {
+          "text": "在闭区间连续、开区间可导且两端函数值相等，就有一个严格内点导数为零。三项条件每次都要核。",
+          "latex": "H(a)=H(b)\\Longrightarrow\\exists\\eta\\in(a,b):H^\\prime(\\eta)=0"
+        }
+      ]
+    },
+    {
+      "anchor": "ZERO-B03",
+      "title": "乘积求导帮忙找辅助函数",
+      "blocks": [
+        {
+          "text": "题目导数组合若正好是某个乘积的导数，先写这个乘积，再找它的等值点。",
+          "latex": "[f(x)f^\\prime(x)]^\\prime=[f^\\prime(x)]^2+f(x)f^{\\prime\\prime}(x)"
+        }
+      ]
+    }
+  ],
+  "methodDefinition": {
+    "candidateIds": [
+      "M-ZERO",
+      "M-MVT"
+    ],
+    "input": "端点值、负比值极限与含二阶导的零点要求",
+    "firstWrittenLine": "\\ell=\\lim_{x\\to0^+}\\frac{f(x)}x<0,\\quad f(0)=\\lim_{x\\to0^+}x\\frac{f(x)}x=0.",
+    "connections": [
+      "先找到 $f$ 的一个内根 $c$，与端点零配对产生 $f^\\prime$ 的零点 $d$。",
+      "三点 $0,d,c$ 都使 $G=ff^\\prime$ 为零，再在两个互不重叠区间分别用罗尔。"
+    ],
+    "classificationPending": "两原问与整题分别裁定，辅助乘积求导是为定位原目标，不把其机械代数另算一个方法。"
+  },
+  "guidedExample": {
+    "parentId": "M2-2017-Q19",
+    "firstWrittenLine": "\\ell=\\lim_{x\\to0^+}\\frac{f(x)}x<0;\\qquad f(0)=0.",
+    "blocks": [
+      {
+        "text": "（Ⅰ）先说明零点处点值。函数在闭区间具有二阶导，因而连续；由有限比值极限乘回 $x$，得到 $f(0)=0$。",
+        "latex": "f(0)=\\lim_{x\\to0^+}f(x)=\\lim_{x\\to0^+}x\\frac{f(x)}x=0"
+      },
+      {
+        "text": "按极限保号性取充分小的 $\\delta\\in(0,1)$，使 $f(\\delta)<0$。与已知正值 $f(1)>0$ 在两端形成严格异号。连续性给内部零点。",
+        "latex": "\\exists c\\in(\\delta,1):\\quad f(c)=0"
+      },
+      {
+        "text": "（Ⅱ）先在 $[0,c]$ 对 $f$ 用罗尔。两端值同为零，连续可导条件都满足，所以得到导数零点 $d$。",
+        "latex": "\\exists d\\in(0,c):\\quad f^\\prime(d)=0"
+      },
+      {
+        "text": "识别原式为乘积导数，定义辅助函数。由二阶可导，$f$ 与 $f^\\prime$ 连续，$G$ 连续且内部可导；不需要额外假设二阶导连续。",
+        "latex": "G(x)=f(x)f^\\prime(x),\\quad G^\\prime(x)=[f^\\prime(x)]^2+f(x)f^{\\prime\\prime}(x)"
+      },
+      {
+        "text": "三点分别因 $f(0)=0$、$f^\\prime(d)=0$、$f(c)=0$，使 $G$ 都等于零。",
+        "latex": "G(0)=G(d)=G(c)=0"
+      },
+      {
+        "text": "在两个闭区间分别用罗尔，所得点处原目标都为零，而且所处开区间互不重叠。",
+        "latex": "\\exists u\\in(0,d),\\ v\\in(d,c):\\quad G^\\prime(u)=G^\\prime(v)=0,\\qquad 0<u<d<v<c<1"
+      },
+      {
+        "text": "因此原方程在 $(0,1)$ 内至少有两个不同实根，两个原问均已完成。"
+      }
+    ],
+    "knowledge": [
+      "极限保号",
+      "介值定理",
+      "乘积求导",
+      "罗尔定理"
+    ],
+    "difficulty": "从一个内零点转出三个辅助函数零点，再把两次罗尔放在不同区间。",
+    "breakthrough": "先明确各点为什么为零，再用区间不重叠保证不同，不能只写“由罗尔得两根”。",
+    "check": "没有把端点零算作第一问内根；没有把两次产生的点默认为不同；没有擅加二阶导连续。"
+  },
+  "authorBoundaryNote": "按本题通常实数极限记法，所给极限为有限负数。若擅将负无穷也纳入不等式，就不能由此推出零点值为0，且后问可能失效；不扩张原题解释。",
+  "remediation": [
+    {
+      "symptom": "直接把端点零当第一问实根",
+      "returnAnchor": "ZERO-B01",
+      "action": "找到负值点并与右端正值用介值，回（Ⅰ）。"
+    },
+    {
+      "symptom": "不能想到辅助函数",
+      "returnAnchor": "ZERO-B03",
+      "action": "按乘积法则验原目标，再回（Ⅱ）。"
+    },
+    {
+      "symptom": "两次罗尔的根可能重合",
+      "returnAnchor": "ZERO-B02",
+      "action": "分别标在 $(0,d)$ 与 $(d,c)$，回最后一行。"
+    }
+  ],
+  "practiceAndRetention": {
+    "freshIndependent": "本题完整两问不拆成两道新题；其它证明任务需单独匹配，暂不编题。",
+    "nextDay": "闭卷只画顺序 $0<u<d<v<c<1$ 并重建每个零值来自哪里。",
+    "oneWeek": "与平均值/唯一零点题混合辨认存在、唯一和至少两根的不同目标，已做题标保持。"
+  },
+  "visualDecision": "点的先后次序可由一行顺序式清楚表达，不虚构未知函数形状。",
+  "questionRecords": [
+    {
+      "parentId": "M2-2017-Q19",
+      "rangeIds": [
+        "M2-2017-Q19-P01",
+        "M2-2017-Q19-P02"
+      ],
+      "kind": "solution",
+      "score": 10,
+      "fullStem": "设函数f(x)在区间[0,1]上具有2阶导数，且 \\(f(1)>0\\)，\\(\\lim\\limits_{x\\to0^+}\\frac{f(x)}x<0\\)。证明： （Ⅰ）方程f(x)=0在区间(0,1)内至少存在一个实根； （Ⅱ）方程 \\(f(x)f''(x)+[f'(x)]^2=0\\) 在区间(0,1)内至少存在两个不同实根。",
+      "sources": [
+        {
+          "sourceId": "src14",
+          "kind": "answer",
+          "relativePath": "资料/答案解析/数学二解析2017.pdf",
+          "physicalPage": 4,
+          "printedPage": null,
+          "sha256": "1d3139cd551956372dec524156132f099a54f23eb05812d07feec9679000bb16",
+          "pageVerification": "本轮已实看此物理页对应完整题面/题解段；原历史定位保留为来源身份，不再表示当前未读。"
+        },
+        {
+          "sourceId": "src1",
+          "kind": "paper",
+          "relativePath": "资料/真题原卷/2017年考研数学（二）真题.pdf",
+          "physicalPage": 3,
+          "printedPage": 3,
+          "sha256": "a9628443881a31ebeafa9b2e6599adb1e2cfff72c8fe01adc9547ff53663f839",
+          "pageVerification": "主控原页已核"
+        }
+      ],
+      "allSourcePagesActuallyViewed": true,
+      "authorOnlyReserved": false,
+      "completeMainExplanation": "见本单元guidedExample，全部原问连贯保留",
+      "rootMathematicalInput": {
+        "parentId": "M2-2017-Q19",
+        "independentSteps": [
+          "设l=lim(x→0+)f(x)/x<0，按通常题意为有限负极限。由f连续，f(0)=lim x[f(x)/x]=0。取足够小δ∈(0,1)使f(δ)<0；f1>0，连续性给c∈(δ,1)，f(c)=0，完成I。",
+          "II在[0,c]对f应用罗尔，得d∈(0,c)，f′(d)=0。构造G(x)=f(x)f′(x)，由二阶可导保证所需连续与可导，G0=0、Gd=0、Gc=0。",
+          "分别在[0,d]与[d,c]对G用罗尔，得u∈(0,d)、v∈(d,c)，G′(u)=G′(v)=0。G′=(f′)²+ff″，故u、v是所求两不同根；u<d<v明确区分。"
+        ],
+        "checks": "f二阶导存在不等于二阶导连续；本证只需G连续可导，不额外假设f″连续。端点0不算I的内根；II两根以互不重叠开区间定位。",
+        "result": "I至少一内根；II至少两不同内根",
+        "classificationPending": "I用符号和介值；II将导数组合识别为乘积导数并重复罗尔。单问和整题分别检查单方法替代，不把辅助代数步骤另计。"
+      },
+      "independence": "基于主控已完成独立推导写教学；代理后读原卷完整题与解析复验，不另冒称盲解",
+      "answerComparison": "主结果与主控推导及参考解析一致；端点/定义域/不同根定位由正文补齐",
+      "status": "完整教学源待主控审，不是正式发布",
+      "completeParentTeaching": [
+        {
+          "parentId": "M2-2017-Q19",
+          "firstWrittenLine": "\\ell=\\lim_{x\\to0^+}\\frac{f(x)}x<0;\\qquad f(0)=0.",
+          "blocks": [
+            {
+              "text": "（Ⅰ）先说明零点处点值。函数在闭区间具有二阶导，因而连续；由有限比值极限乘回 $x$，得到 $f(0)=0$。",
+              "latex": "f(0)=\\lim_{x\\to0^+}f(x)=\\lim_{x\\to0^+}x\\frac{f(x)}x=0"
+            },
+            {
+              "text": "按极限保号性取充分小的 $\\delta\\in(0,1)$，使 $f(\\delta)<0$。与已知正值 $f(1)>0$ 在两端形成严格异号。连续性给内部零点。",
+              "latex": "\\exists c\\in(\\delta,1):\\quad f(c)=0"
+            },
+            {
+              "text": "（Ⅱ）先在 $[0,c]$ 对 $f$ 用罗尔。两端值同为零，连续可导条件都满足，所以得到导数零点 $d$。",
+              "latex": "\\exists d\\in(0,c):\\quad f^\\prime(d)=0"
+            },
+            {
+              "text": "识别原式为乘积导数，定义辅助函数。由二阶可导，$f$ 与 $f^\\prime$ 连续，$G$ 连续且内部可导；不需要额外假设二阶导连续。",
+              "latex": "G(x)=f(x)f^\\prime(x),\\quad G^\\prime(x)=[f^\\prime(x)]^2+f(x)f^{\\prime\\prime}(x)"
+            },
+            {
+              "text": "三点分别因 $f(0)=0$、$f^\\prime(d)=0$、$f(c)=0$，使 $G$ 都等于零。",
+              "latex": "G(0)=G(d)=G(c)=0"
+            },
+            {
+              "text": "在两个闭区间分别用罗尔，所得点处原目标都为零，而且所处开区间互不重叠。",
+              "latex": "\\exists u\\in(0,d),\\ v\\in(d,c):\\quad G^\\prime(u)=G^\\prime(v)=0,\\qquad 0<u<d<v<c<1"
+            },
+            {
+              "text": "因此原方程在 $(0,1)$ 内至少有两个不同实根，两个原问均已完成。"
+            }
+          ],
+          "knowledge": [
+            "极限保号",
+            "介值定理",
+            "乘积求导",
+            "罗尔定理"
+          ],
+          "difficulty": "从一个内零点转出三个辅助函数零点，再把两次罗尔放在不同区间。",
+          "breakthrough": "先明确各点为什么为零，再用区间不重叠保证不同，不能只写“由罗尔得两根”。",
+          "check": "没有把端点零算作第一问内根；没有把两次产生的点默认为不同；没有擅加二阶导连续。",
+          "selectionReason": "先明确各点为什么为零，再用区间不重叠保证不同，不能只写“由罗尔得两根”。",
+          "goal": "证明一个内零点及目标式两个不同内根",
+          "errorsAndRemediation": [
+            {
+              "wrong": "端点0算作内根",
+              "returnAnchor": "ZERO-B01",
+              "action": "另找δ与1异号"
+            },
+            {
+              "wrong": "只写两次Rolle无区间",
+              "returnAnchor": "ZERO-B02",
+              "action": "写0<u<d<v<c<1"
+            }
+          ]
+        }
+      ],
+      "answer": "两问分别存在内部零点，及两个不同内点使(f′)²+ff″=0。",
+      "actualOriginalQuestions": [
+        {
+          "id": "M2-2017-Q19-P01",
+          "originalMarker": "（Ⅰ）",
+          "rangeKind": "numbered",
+          "text": "（Ⅰ）方程f(x)=0在区间(0,1)内至少存在一个实根；",
+          "sharedConditions": "设函数f(x)在区间[0,1]上具有2阶导数，且 \\(f(1)>0\\)，\\(\\lim\\limits_{x\\to0^+}\\frac{f(x)}x<0\\)。证明：",
+          "mathematics": {
+            "result": "存在内部零点。",
+            "connectedFullParentDerivationRef": "#/questionRecords/0/completeParentTeaching"
+          },
+          "teaching": {
+            "connectedFullParentLessonRef": "#/questionRecords/0/completeParentTeaching",
+            "retainAllOriginalPartsInOrder": true,
+            "notIndependentProblemCount": "原问不另计新父题，未编号多目标保持WHOLE。"
+          }
+        },
+        {
+          "id": "M2-2017-Q19-P02",
+          "originalMarker": "（Ⅱ）",
+          "rangeKind": "numbered",
+          "text": "（Ⅱ）方程 \\(f(x)f''(x)+[f'(x)]^2=0\\) 在区间(0,1)内至少存在两个不同实根。",
+          "sharedConditions": "设函数f(x)在区间[0,1]上具有2阶导数，且 \\(f(1)>0\\)，\\(\\lim\\limits_{x\\to0^+}\\frac{f(x)}x<0\\)。证明：",
+          "mathematics": {
+            "result": "存在两个不同内点满足 $(f^\\prime)^2+ff^{\\prime\\prime}=0$。",
+            "connectedFullParentDerivationRef": "#/questionRecords/0/completeParentTeaching"
+          },
+          "teaching": {
+            "connectedFullParentLessonRef": "#/questionRecords/0/completeParentTeaching",
+            "retainAllOriginalPartsInOrder": true,
+            "notIndependentProblemCount": "原问不另计新父题，未编号多目标保持WHOLE。"
+          }
+        }
+      ],
+      "teaching": {
+        "parentId": "M2-2017-Q19",
+        "firstWrittenLine": "\\ell=\\lim_{x\\to0^+}\\frac{f(x)}x<0;\\qquad f(0)=0.",
+        "blocks": [
+          {
+            "text": "（Ⅰ）先说明零点处点值。函数在闭区间具有二阶导，因而连续；由有限比值极限乘回 $x$，得到 $f(0)=0$。",
+            "latex": "f(0)=\\lim_{x\\to0^+}f(x)=\\lim_{x\\to0^+}x\\frac{f(x)}x=0"
+          },
+          {
+            "text": "按极限保号性取充分小的 $\\delta\\in(0,1)$，使 $f(\\delta)<0$。与已知正值 $f(1)>0$ 在两端形成严格异号。连续性给内部零点。",
+            "latex": "\\exists c\\in(\\delta,1):\\quad f(c)=0"
+          },
+          {
+            "text": "（Ⅱ）先在 $[0,c]$ 对 $f$ 用罗尔。两端值同为零，连续可导条件都满足，所以得到导数零点 $d$。",
+            "latex": "\\exists d\\in(0,c):\\quad f^\\prime(d)=0"
+          },
+          {
+            "text": "识别原式为乘积导数，定义辅助函数。由二阶可导，$f$ 与 $f^\\prime$ 连续，$G$ 连续且内部可导；不需要额外假设二阶导连续。",
+            "latex": "G(x)=f(x)f^\\prime(x),\\quad G^\\prime(x)=[f^\\prime(x)]^2+f(x)f^{\\prime\\prime}(x)"
+          },
+          {
+            "text": "三点分别因 $f(0)=0$、$f^\\prime(d)=0$、$f(c)=0$，使 $G$ 都等于零。",
+            "latex": "G(0)=G(d)=G(c)=0"
+          },
+          {
+            "text": "在两个闭区间分别用罗尔，所得点处原目标都为零，而且所处开区间互不重叠。",
+            "latex": "\\exists u\\in(0,d),\\ v\\in(d,c):\\quad G^\\prime(u)=G^\\prime(v)=0,\\qquad 0<u<d<v<c<1"
+          },
+          {
+            "text": "因此原方程在 $(0,1)$ 内至少有两个不同实根，两个原问均已完成。"
+          }
+        ],
+        "knowledge": [
+          "极限保号",
+          "介值定理",
+          "乘积求导",
+          "罗尔定理"
+        ],
+        "difficulty": "从一个内零点转出三个辅助函数零点，再把两次罗尔放在不同区间。",
+        "breakthrough": "先明确各点为什么为零，再用区间不重叠保证不同，不能只写“由罗尔得两根”。",
+        "check": "没有把端点零算作第一问内根；没有把两次产生的点默认为不同；没有擅加二阶导连续。",
+        "selectionReason": "先明确各点为什么为零，再用区间不重叠保证不同，不能只写“由罗尔得两根”。",
+        "goal": "证明一个内零点及目标式两个不同内根",
+        "errorsAndRemediation": [
+          {
+            "wrong": "端点0算作内根",
+            "returnAnchor": "ZERO-B01",
+            "action": "另找δ与1异号"
+          },
+          {
+            "wrong": "只写两次Rolle无区间",
+            "returnAnchor": "ZERO-B02",
+            "action": "写0<u<d<v<c<1"
+          }
+        ]
+      }
+    }
+  ]
+}

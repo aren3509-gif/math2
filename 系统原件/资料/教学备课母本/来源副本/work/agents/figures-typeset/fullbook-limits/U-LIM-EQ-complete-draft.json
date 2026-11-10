@@ -1,0 +1,713 @@
+{
+  "schemaVersion": "fullbook-unit-draft-v1",
+  "unitId": "U-LIM-EQ-draft",
+  "title": "把无穷小变成比值：首项、阶数与等价",
+  "status": "完整可审底稿，非正式已发布单元",
+  "actualModel": "gpt-6.1-sol",
+  "reasoningEffort": "high (inherited dispatch)",
+  "dependsOn": [
+    "A01",
+    "A02",
+    "L01",
+    "U01必要基础"
+  ],
+  "learningOutcomes": [
+    "面对几个趋零表达式，能把内变量换对、找到非零首项并按比值排阶。",
+    "能把等价、同阶、高阶、小o翻译成极限，核定命题及反例。",
+    "遇相减抵消、符号丢失或变上限积分，能停止滥用首项并转到合适的后续入口。"
+  ],
+  "readerStart": {
+    "action": "先读下面三段短补，再跟做2016年第1题。遮住解答重算三条首项，最后只凭中性题号进入题册2025年第4题。",
+    "allocationStatus": "以下用途为作者建议，待主控核当前用途并批准；尚未更改权威用途表。"
+  },
+  "shortPrerequisites": [
+    {
+      "id": "EQ-B01",
+      "title": "无穷小和小o都说的是变化过程",
+      "body": [
+        {
+          "text": "无穷小是趋近过程中极限为0的量，不是一个固定的很小的数。先写趋向，再谈阶数。"
+        },
+        {
+          "text": "比较谁更快趋0，要让待比较量除以参照量；所需去心邻域内分母不得为零。高阶表示这个商趋0。",
+          "math": "\\alpha=o(\\beta)\\quad\\Longleftrightarrow\\quad\\lim\\frac{\\alpha}{\\beta}=0"
+        },
+        {
+          "text": "等价比同阶更强：等价的商必须趋1；同阶的商趋非零有限常数即可。负常数也能表示同阶，但不是等价。",
+          "math": "\\alpha\\sim\\beta\\Longleftrightarrow\\lim\\frac{\\alpha}{\\beta}=1;\\qquad\\lim\\frac{\\alpha}{\\beta}=c\\ne0"
+        }
+      ],
+      "returnTo": "2016Q1步骤1；2025Q4步骤1"
+    },
+    {
+      "id": "EQ-B02",
+      "title": "正侧趋零时，幂越大越高阶",
+      "body": [
+        {
+          "text": "本段只讨论x从正侧趋0。由幂的运算规则，若p>q，则两幂之比趋0；所以x^p比x^q更高阶。系数只要有限非零，就不改变幂阶。",
+          "math": "\\frac{x^p}{x^q}=x^{p-q}\\to0\\quad(x\\to0^+,\\ p>q)"
+        },
+        {
+          "text": "教学演示：把根式写为分数幂，再在相乘时相加指数。不是另编习题。",
+          "math": "\\sqrt{x}\\,\\sqrt[3]{x}=x^{1/2+1/3}=x^{5/6}"
+        },
+        {
+          "text": "排列的是衰减速度，不是带符号数值大小。α为负也可以高阶。"
+        }
+      ],
+      "returnTo": "2016Q1步骤3、4"
+    },
+    {
+      "id": "EQ-B03",
+      "title": "把里面的式子看成一个趋零变量",
+      "body": [
+        {
+          "text": "下面是弧度制、实变量趋0时的基本极限。使用前先确认内变量确实趋0并满足定义域；不在这里假用尚未学的洛必达。",
+          "math": "\\frac{\\sin u}{u}\\to1,\\quad\\frac{\\ln(1+u)}u\\to1,\\quad\\frac{e^u-1}u\\to1\\qquad(u\\to0)"
+        },
+        {
+          "text": "由半角恒等式得到余弦差的首项；不能把cos u直接换1后相减。",
+          "math": "\\cos u-1=-2\\sin^2\\frac u2\\sim-\\frac{u^2}{2}"
+        },
+        {
+          "text": "立方根差先有理化。令v=(1+x)^{1/3}，因v→1，分母趋3。",
+          "math": "v-1=\\frac{x}{v^2+v+1}\\sim\\frac x3"
+        },
+        {
+          "text": "除法的基本极限分母在去心邻域非零；对数要求1+u>0，趋0后局部满足。"
+        }
+      ],
+      "returnTo": "2016Q1步骤2；2025Q4选项C"
+    }
+  ],
+  "method": {
+    "id": "M-EQ",
+    "input": "趋零表达式的积商、阶数排序或等价/小o命题",
+    "conditions": [
+      "写清趋向和根式对数定义域",
+      "每个参照分母在所需去心邻域非零",
+      "作为首项的系数必须非零"
+    ],
+    "firstWrittenLine": "\\text{先写所求商，例如 }\\lim\\frac{\\alpha(x)}{x^p}\\ \\text{或}\\ \\lim\\frac{f(x)}{g(x)}",
+    "steps": [
+      "将定义语句翻译为商极限；先列原条件。",
+      "对内部趋零变量使用基本极限或恒等式，找到非零首项。",
+      "乘除整体首项保留系数和符号；排序时比较正幂指数。",
+      "代回比值定义检查，再对应完整选项。"
+    ],
+    "branches": [
+      "相减后的首项抵消：保留原式，先找恒等变形；若必须要更高精度，转D01之后的Taylor回接，不滥用一阶等价。",
+      "平方比值趋1不能直接推出原比值趋1：还要检查符号。",
+      "出现变上限积分：先学I01以及正侧夹逼积分规则，再回到本域积分比较，不把积分符号当普通括号。"
+    ],
+    "output": "阶数、排序、正确命题或极限值，并说明适用条件",
+    "checks": [
+      "用商趋0或1反验所报关系",
+      "内变量、幂阶、系数和选项身份四项相符"
+    ]
+  },
+  "guidedExample": {
+    "parentId": "M2-2016-Q01",
+    "goal": "判断三个无穷小从低阶到高阶的顺序",
+    "conditionUses": [
+      "x→0+保证根式实值与正幂比较合法",
+      "三个表达式各自的内变量都趋0",
+      "原题不要求导，基本极限与有理化已能完成"
+    ],
+    "whyThisMethod": "题目问相对衰减速度，直接找三者的首项后取比值即可；没有必要先学Taylor。",
+    "firstWrittenLine": "\\alpha_1=x(\\cos\\sqrt{x}-1)=-2x\\sin^2(\\sqrt{x}/2),\\qquad u=\\sqrt{x}/2\\to0^+",
+    "steps": [
+      {
+        "text": "① 用半角恒等式处理第一式；平方根的平方为x，外面的x还要保留。",
+        "math": "\\alpha_1=-2xu^2\\left(\\frac{\\sin u}{u}\\right)^2,\\quad u=\\frac{\\sqrt{x}}2\\to0^+,\\quad u^2=\\frac x4;\\qquad\\alpha_1\\sim-2x\\frac x4=-\\frac{x^2}{2}"
+      },
+      {
+        "text": "② 第二式的内变量是x^(1/3)，不是x；先替换对数这个乘法因子。",
+        "math": "v=\\sqrt[3]{x}=x^{1/3}\\to0^+,\\quad\\frac{\\ln(1+v)}v\\to1;\\quad\\alpha_2=x^{1/2}x^{1/3}\\frac{\\ln(1+v)}v\\sim x^{1/2+1/3}=x^{5/6}"
+      },
+      {
+        "text": "③ 第三式是立方根整体减1。有理化准确保留首项。",
+        "math": "\\alpha_3=\\frac{x}{(1+x)^{2/3}+(1+x)^{1/3}+1}\\sim\\frac x3"
+      },
+      {
+        "text": "④ 指数由小到大为5/6、1、2，故从低到高阶为α₂、α₃、α₁，选B。",
+        "math": "\\frac56<1<2"
+      },
+      {
+        "text": "⑤ 用相邻商趋0复核，负号不影响高阶结论。",
+        "math": "\\frac{\\alpha_3}{\\alpha_2}\\sim\\frac13x^{1/6}\\to0,\\qquad\\frac{\\alpha_1}{\\alpha_3}\\sim-\\frac32x\\to0"
+      }
+    ],
+    "examExpression": "\\alpha_1\\sim-\\tfrac12x^2,\\quad\\alpha_2\\sim x^{5/6},\\quad\\alpha_3\\sim\\tfrac13x;\\quad\\tfrac56<1<2.\\ \\text{故选B。}",
+    "knowledge": [
+      "基本三角与对数极限",
+      "等价无穷小和分数幂阶数"
+    ],
+    "difficulty": "三个式子的内变量不同，还要把外乘x或√x带回去。",
+    "breakthrough": "逐式只处理其中趋零的核心因子，然后写完整乘积；绝不跳过外因子。",
+    "firstActionExplanation": "先写半角恒等式并标明内变量u。再写sin(u)/u→1，由−2xu²得到−x²/2；这时才知道首项幂次，随后处理第二、第三式。"
+  },
+  "errorsAndRemediation": [
+    {
+      "error": "α₁为负，就把它排成最低阶。",
+      "reason": "混淆数值大小与衰减速度。",
+      "repair": "回EQ-B01先写α₁/α₃；只看其极限是否0。",
+      "retest": "遮住步骤⑤，重写两个相邻商并返回排序。"
+    },
+    {
+      "error": "ln(1+∛x)换成x。",
+      "reason": "未辨内变量。",
+      "repair": "回EQ-B03，把u=∛x写在旁边，再用ln(1+u)/u→1。",
+      "returnTo": "2016Q1步骤②"
+    },
+    {
+      "error": "把cos√x≈1后认为α₁等于0。",
+      "reason": "相减抵消了正在求的首项。",
+      "repair": "回EQ-B03从cos u−1=−2sin²(u/2)起写。",
+      "returnTo": "2016Q1步骤①"
+    }
+  ],
+  "independentPractice": {
+    "neutralLabel": "2025年第4题",
+    "parentId": "M2-2025-Q04",
+    "instructions": "先不看主册解析，在题册只写所选字母及每项成立/不成立的理由。完成后再返回对应原题号核对。",
+    "strictUnseenClaim": "待主控按当前接触及用途状态核准；本稿不声称学生已独立通过。",
+    "targetNotSameAsGuided": "不同原题，考查同一比值工具的命题运用；不是2016Q1排序任务的完全同任务重复。",
+    "releaseOfDetailedSolution": "核准后置于主册订正入口；未检验阶段不得从题册自动预览答案。"
+  },
+  "remedialAndDelayedPlan": {
+    "afterAttempt": "按内变量、定义翻译、运算、选项四类定位最早错误，回对应短补后重做出错步骤。",
+    "nextDay": "闭卷复述高阶/等价定义并重做本次错步；标保持训练，不计新题。",
+    "oneWeek": "只凭中性题号重做已用题，再与已有U01连续题混合判定所求；混合仅含已学工具。",
+    "independentShortage": "非预留年本小节只有两道不含积分的相关题，不能凑造第三道未见迁移题。"
+  },
+  "integrationPolicy": {
+    "studentQuestionIds": [
+      "M2-2016-Q01",
+      "M2-2025-Q04"
+    ],
+    "reservedAuthorOnlyIds": [
+      "M2-2022-Q01",
+      "M2-2021-Q01"
+    ],
+    "deferredUntilI01Ids": [
+      "M2-2020-Q01",
+      "M2-2021-Q01"
+    ],
+    "noNewFigureNeeded": "本节困难是商定义、代换和幂指数，逐行公式已直接呈现；不将段落框图冒充可视化。",
+    "existingVisualReuse": "单侧趋近沿用U01已修图，不重复添图。"
+  },
+  "questionRecords": [
+    {
+      "parentId": "M2-2016-Q01",
+      "rangeIds": [
+        "M2-2016-Q01-WHOLE"
+      ],
+      "year": 2016,
+      "questionNumber": 1,
+      "score": 4,
+      "stem": "设 $\\alpha_1=x(\\cos\\sqrt{x}-1)$，$\\alpha_2=\\sqrt{x}\\ln(1+\\sqrt[3]{x})$，$\\alpha_3=\\sqrt[3]{x+1}-1$。当 $x\\to0^+$ 时，以上3个无穷小量按照从低阶到高阶的排序是（ ）。",
+      "options": [
+        {
+          "label": "A",
+          "text": "$\\alpha_1,\\alpha_2,\\alpha_3$"
+        },
+        {
+          "label": "B",
+          "text": "$\\alpha_2,\\alpha_3,\\alpha_1$"
+        },
+        {
+          "label": "C",
+          "text": "$\\alpha_2,\\alpha_1,\\alpha_3$"
+        },
+        {
+          "label": "D",
+          "text": "$\\alpha_3,\\alpha_2,\\alpha_1$"
+        }
+      ],
+      "originalSubquestions": [],
+      "sources": [
+        {
+          "sourceId": "src0",
+          "kind": "paper",
+          "relativePath": "资料/真题原卷/2016年考研数学（二）真题.pdf",
+          "physicalPage": 1,
+          "printedPage": 1,
+          "sha256": "37c1683df5f7df67fa4396468a363dbb79cd1a1bd6c400b3c676acb3685b522c",
+          "pageVerification": "主控原页已核"
+        },
+        {
+          "kind": "answer",
+          "relativePath": "资料/答案解析/数学二解析2016.pdf",
+          "physicalPage": 1,
+          "sha256": "8b3ef1bb98131eae2841b6aebb7282a069a8f8113deb954f9eb2f1d39ee7b98e",
+          "verification": "本代理在先存独立推导后实看原解析页，答案一致"
+        }
+      ],
+      "sourceStatus": "本代理已实看原卷相应完整题面；主控仍须亲核",
+      "graphics": [],
+      "authorOnlyReserved": false,
+      "prerequisites": [
+        "A01",
+        "A02",
+        "L01"
+      ],
+      "answer": "B",
+      "independentDerivation": [
+        "x\\to0^+；三式均在右侧邻域有定义。先求各量与正幂x^p的比值，保留非零系数。",
+        "\\alpha_1/x^2=(\\cos\\sqrt{x}-1)/x=-2[\\sin(\\sqrt{x}/2)/(\\sqrt{x}/2)]^2/4\\to-1/2。",
+        "\\alpha_2/x^{5/6}=\\ln(1+x^{1/3})/x^{1/3}\\to1。",
+        "令v=(1+x)^{1/3}，由(v-1)(v^2+v+1)=x，\\alpha_3/x=1/(v^2+v+1)\\to1/3。",
+        "0<5/6<1<2；x\\to0^+时较高幂衰减更快，故低到高阶为\\alpha_2,\\alpha_3,\\alpha_1，选B。"
+      ],
+      "check": "\\alpha_3/\\alpha_2\\sim x^{1/6}/3\\to0，\\alpha_1/\\alpha_3\\sim-3x/2\\to0；负号不决定阶数。",
+      "classificationCandidate": "M-EQ单方法完整见证；不用Taylor或洛必达",
+      "sourceAnswerComparison": {
+        "result": "一致",
+        "comparedAfterIndependentFileSaved": true
+      },
+      "reviewStatus": {
+        "mathematics": "施工者自审；待主控独立重算",
+        "teaching": "底稿待审",
+        "release": "未发布"
+      },
+      "audience": "按用途候选审定"
+    },
+    {
+      "parentId": "M2-2020-Q01",
+      "rangeIds": [
+        "M2-2020-Q01-WHOLE"
+      ],
+      "year": 2020,
+      "questionNumber": 1,
+      "score": 4,
+      "stem": "当 $x\\to0^+$ 时，下列无穷小量中最高阶的是（ ）。",
+      "options": [
+        {
+          "label": "A",
+          "text": "$\\displaystyle\\int_0^x(e^{t^2}-1)\\,dt$"
+        },
+        {
+          "label": "B",
+          "text": "$\\displaystyle\\int_0^x\\ln(1+\\sqrt{t^3})\\,dt$"
+        },
+        {
+          "label": "C",
+          "text": "$\\displaystyle\\int_0^{\\sin x}\\sin t^2\\,dt$"
+        },
+        {
+          "label": "D",
+          "text": "$\\displaystyle\\int_0^{1-\\cos x}\\sqrt{\\sin^3t}\\,dt$"
+        }
+      ],
+      "originalSubquestions": [],
+      "sources": [
+        {
+          "sourceId": "src4",
+          "kind": "paper",
+          "relativePath": "资料/真题原卷/2020年考研数学（二）真题.pdf",
+          "physicalPage": 2,
+          "printedPage": 1,
+          "sha256": "16418550646092f294bc9e2987f405f26061270ffda0d731ff992c036ae96a69",
+          "pageVerification": "主控原页已核"
+        },
+        {
+          "kind": "answer",
+          "relativePath": "资料/答案解析/数学二解析2020.pdf",
+          "physicalPage": 1,
+          "sha256": "19bea13de6d530127921a3917f0dabdbd5e6f158d3ae6747426611de5b553f2c",
+          "verification": "本代理在先存独立推导后实看原解析页，答案一致"
+        }
+      ],
+      "sourceStatus": "本代理已实看原卷相应完整题面；主控仍须亲核",
+      "graphics": [],
+      "authorOnlyReserved": false,
+      "prerequisites": [
+        "A01",
+        "A02",
+        "L01",
+        "I01"
+      ],
+      "answer": "D",
+      "independentDerivation": [
+        "积分上限均从正侧趋0；各被积函数连续非负。若h(t)\\sim ct^p，c>0,p>-1，则小正u有\\int_0^u h(t)dt\\sim cu^{p+1}/(p+1)。依据比值1±ε夹逼后积分，不直接声称等价在积分号内自动可换。",
+        "A：e^{t^2}-1\\sim t^2，所以积分\\sim x^3/3。",
+        "B：\\ln(1+\\sqrt{t^3})\\sim t^{3/2}，积分\\sim(2/5)x^{5/2}。",
+        "C：\\sin(t^2)\\sim t^2，积分\\sim(\\sin x)^3/3\\sim x^3/3。",
+        "D：\\sqrt{\\sin^3t}\\sim t^{3/2}，积分\\sim(2/5)(1-\\cos x)^{5/2}\\sim(\\sqrt2/20)x^5。",
+        "四阶为3、5/2、3、5，最高阶D。"
+      ],
+      "check": "D/A\\sim(3\\sqrt2/20)x^2\\to0；D/B\\sim(\\sqrt2/8)x^{5/2}\\to0。",
+      "classificationCandidate": "积分首项比较回接；不得算作无积分前置的基础M-EQ",
+      "sourceAnswerComparison": {
+        "result": "一致",
+        "comparedAfterIndependentFileSaved": true
+      },
+      "reviewStatus": {
+        "mathematics": "施工者自审；待主控独立重算",
+        "teaching": "底稿待审",
+        "release": "未发布"
+      },
+      "audience": "按用途候选审定",
+      "teaching": {
+        "parentId": "M2-2020-Q01",
+        "goal": "比较四个原积分在 $x\\to0^+$ 时的阶数，找出最高阶的一项，并用比值检查。",
+        "conditionsAndUses": [
+          {
+            "condition": "$x\\to0^+$",
+            "use": "四个上限均从非负侧趋零；充分小正侧内核实值、连续且非负，可用正侧积分上下界。"
+          },
+          {
+            "condition": "各内核先化成 $ct^p$ 的首项，$c>0,p>-1$",
+            "use": "在整个小积分区间用 $1\\pm\\varepsilon$ 夹逼，积分后幂次变为 $p+1$，系数变为 $c/(p+1)$。"
+          },
+          {
+            "condition": "D的上限为 $1-\\cos x$",
+            "use": "必须先写 $u\\sim x^2/2$，再代入 $u^{5/2}$；不能将其当作一阶上限。"
+          }
+        ],
+        "selectionReason": "题目比较的是四个积分整体的衰减速度。先列内核的正侧首项幂次和实际上限，再调用已证明的整段积分夹逼规则；不重复该证明，不把被积式等价直接搬进积分号。",
+        "firstWrittenLine": "\\begin{array}{c|cccc}&A&B&C&D\\\\u(x)&x&x&\\sin x&1-\\cos x\\\\p&2&3/2&2&3/2\\end{array}\\qquad \\int_0^u ct^pdt=\\frac{c}{p+1}u^{p+1}\\quad(p>-1).",
+        "prerequisiteProofReference": {
+          "anchor": "EQ-I01-return",
+          "sourceField": "integralReturnSupplement",
+          "returnTo": "核每个内核与 $ct^p$ 的比值后，返回本题步骤②；证明只在共同前置一处全文。"
+        },
+        "blocks": [
+          {
+            "text": "① 先核四个内核的正侧首项。A用指数基本极限，B用对数基本极限；C是 $\\sin(t^2)$，D在小正侧为 $(\\sin t)^{3/2}$。",
+            "latex": "e^{t^2}-1\\sim t^2,\\quad \\ln(1+\\sqrt{t^3})\\sim t^{3/2},\\quad \\sin(t^2)\\sim t^2,\\quad \\sqrt{\\sin^3t}\\sim t^{3/2}\\quad(t\\to0^+)."
+          },
+          {
+            "text": "② 返回已证EQ-I01-return：在整个 $0<t<u$ 上夹住内核后积分。这里四项 $c=1$，逐项把幂次加一并除以新幂次，不只比较被积函数。",
+            "latex": "A\\sim\\frac{x^3}{3},\\quad B\\sim\\frac25x^{5/2},\\quad C\\sim\\frac{(\\sin x)^3}{3}\\sim\\frac{x^3}{3}."
+          },
+          {
+            "text": "③ D的内核积分后是上限的 $5/2$ 次幂，而上限自身是关于 $x$ 的二阶量。先换上限首项，再算总阶和系数。",
+            "latex": "u=1-\\cos x\\sim\\frac{x^2}{2},\\quad D\\sim\\frac25u^{5/2}\\sim\\frac25\\left(\\frac{x^2}{2}\\right)^{5/2}=\\frac{\\sqrt2}{20}x^5."
+          },
+          {
+            "text": "④ 四个积分关于 $x$ 的幂次分别为 $3,5/2,3,5$。正侧幂次越大越高阶，所以选D；系数大小不改变有限非零首项的阶。"
+          },
+          {
+            "text": "⑤ 用原积分之间的比值再检查最高阶。C与A等价，所以检查D/A、D/B已同时覆盖C。",
+            "latex": "\\frac DA\\sim\\frac{3\\sqrt2}{20}x^2\\to0,\\qquad \\frac DB\\sim\\frac{\\sqrt2}{8}x^{5/2}\\to0,\\qquad C\\sim A."
+          }
+        ],
+        "knowledge": [
+          "正侧内核基本极限",
+          "整段积分夹逼",
+          "积分后幂阶加一",
+          "复合上限的幂阶传递",
+          "比值比较最高阶"
+        ],
+        "difficulty": "D的上限本身是二阶量，不能直接把内核幂次当原积分关于x的幂阶；准确链条是内核 $p=3/2$，积分后 $u^{5/2}$，上限 $u\\sim x^2/2$，最终五阶。",
+        "breakthrough": "分开两张标签：先标积分变量t的内核幂p，再标实际上限u关于x的阶；在 $p\\mapsto p+1$ 之后才代上限，最后用D/A与D/B趋零核验。",
+        "check": "D/A\\sim(3\\sqrt2/20)x^2\\to0；D/B\\sim(\\sqrt2/8)x^{5/2}\\to0；C\\sim A，因此D相对另外三项均高阶。",
+        "errorsAndRemediation": [
+          {
+            "wrong": "积分后仍沿用内核幂p，没有加一",
+            "returnAnchor": "EQ-I01-return",
+            "action": "回整段积分等价证明，逐项写出新幂次p+1和系数1/(p+1)，再返回步骤②。"
+          },
+          {
+            "wrong": "忽略D上限1−cos x本身二阶",
+            "returnAnchor": "EQ-I01-return",
+            "action": "先写u=1−cos x∼x²/2，再代入u^(5/2)，返回步骤③。"
+          },
+          {
+            "wrong": "被积式等价就直接换进积分，不查整段条件",
+            "returnAnchor": "EQ-I01-return",
+            "action": "回1±ε在整个0<t<u区间的双边界，核c>0和p>−1后再积分，返回步骤②。"
+          },
+          {
+            "wrong": "比较首项系数大小判断最高阶",
+            "returnAnchor": "EQ-B01",
+            "action": "写D/A与D/B并证明都趋0；由C∼A覆盖C，返回步骤⑤。"
+          }
+        ]
+      }
+    },
+    {
+      "parentId": "M2-2021-Q01",
+      "rangeIds": [
+        "M2-2021-Q01-WHOLE"
+      ],
+      "year": 2021,
+      "questionNumber": 1,
+      "score": 5,
+      "stem": "当 $x\\to0$ 时，$\\displaystyle\\int_0^{x^2}(e^{t^3}-1)\\,dt$ 是 $x^7$ 的（ ）。",
+      "options": [
+        {
+          "label": "A",
+          "text": "低阶无穷小"
+        },
+        {
+          "label": "B",
+          "text": "等价无穷小"
+        },
+        {
+          "label": "C",
+          "text": "高阶无穷小"
+        },
+        {
+          "label": "D",
+          "text": "同阶但非等价无穷小"
+        }
+      ],
+      "originalSubquestions": [],
+      "sources": [
+        {
+          "sourceId": "src5",
+          "kind": "paper",
+          "relativePath": "资料/真题原卷/2021年考研数学（二）真题.pdf",
+          "physicalPage": 1,
+          "printedPage": 1,
+          "sha256": "c037c1d5ed1ede7c476ecb8a739b88634552dd65adf9018b2fe4ca44ebc9f09f",
+          "pageVerification": "主控原页已核"
+        },
+        {
+          "kind": "answer",
+          "relativePath": "资料/答案解析/数学二解析2021.pdf",
+          "physicalPage": 1,
+          "sha256": "a5821a1a4905fea0de7f59d04eae4c0b2a2b32f64a689e7b980c36fdebee3556",
+          "verification": "本代理在先存独立推导后实看原解析页，答案一致"
+        }
+      ],
+      "sourceStatus": "本代理已实看原卷相应完整题面；主控仍须亲核",
+      "graphics": [],
+      "authorOnlyReserved": true,
+      "prerequisites": [
+        "A01",
+        "L01",
+        "I01"
+      ],
+      "answer": "C",
+      "independentDerivation": [
+        "x\\to0时u=x^2\\to0^+。e^{t^3}-1\\sim t^3，利用正侧夹逼积分得\\int_0^{x^2}(e^{t^3}-1)dt\\sim(x^2)^4/4=x^8/4。",
+        "除以x^7后\\sim x/4\\to0。x从两侧趋0，商符号可不同，但极限都是0。故是x^7的高阶无穷小，选C。"
+      ],
+      "check": "整体积分非负且关于x为偶函数，x^8/4满足；不能把上限x^2忘成x。",
+      "classificationCandidate": "积分首项比较回接",
+      "sourceAnswerComparison": {
+        "result": "一致",
+        "comparedAfterIndependentFileSaved": true
+      },
+      "reviewStatus": {
+        "mathematics": "施工者自审；待主控独立重算",
+        "teaching": "底稿待审",
+        "release": "未发布"
+      },
+      "audience": "仅作者预留卷"
+    },
+    {
+      "parentId": "M2-2022-Q01",
+      "rangeIds": [
+        "M2-2022-Q01-WHOLE"
+      ],
+      "year": 2022,
+      "questionNumber": 1,
+      "score": 5,
+      "stem": "若当 $x\\to0$ 时，$\\alpha(x),\\beta(x)$ 是非零无穷小量，则以下的命题中，①若 $\\alpha(x)\\sim\\beta(x)$，则 $\\alpha^2(x)\\sim\\beta^2(x)$；②若 $\\alpha^2(x)\\sim\\beta^2(x)$，则 $\\alpha(x)\\sim\\beta(x)$；③若 $\\alpha(x)\\sim\\beta(x)$，则 $\\alpha(x)-\\beta(x)=o(\\alpha(x))$；④若 $\\alpha(x)-\\beta(x)=o(\\alpha(x))$，则 $\\alpha(x)\\sim\\beta(x)$，真命题的序号为（ ）。",
+      "options": [
+        {
+          "label": "A",
+          "text": "①③"
+        },
+        {
+          "label": "B",
+          "text": "①④"
+        },
+        {
+          "label": "C",
+          "text": "①③④"
+        },
+        {
+          "label": "D",
+          "text": "②③④"
+        }
+      ],
+      "originalSubquestions": [],
+      "sources": [
+        {
+          "sourceId": "src6",
+          "kind": "paper",
+          "relativePath": "资料/真题原卷/2022年考研数学（二）真题.pdf",
+          "physicalPage": 1,
+          "printedPage": 1,
+          "sha256": "9a1648a23f18bf6670168262c113d7e007e5fa30b6dd6df5bcf5dd1ea39c259d",
+          "pageVerification": "主控原页已核"
+        },
+        {
+          "kind": "answer",
+          "relativePath": "资料/答案解析/数学二解析2022.pdf",
+          "physicalPage": 1,
+          "sha256": "48b64e28c1cc881231c846850acf9fd32e376becc5875f5055b570be949a7463",
+          "verification": "本代理在先存独立推导后实看原解析页，答案一致"
+        }
+      ],
+      "sourceStatus": "本代理已实看原卷相应完整题面；主控仍须亲核",
+      "graphics": [],
+      "authorOnlyReserved": true,
+      "prerequisites": [
+        "A01",
+        "L01"
+      ],
+      "answer": "C",
+      "independentDerivation": [
+        "去心邻域非零保证以下比值合法。①若α/β→1，则α²/β²→1，真。",
+        "②取理论反例α(x)=x,β(x)=−x；两者非零趋0且平方比恒1，原比恒−1，假。",
+        "③α/β→1推出β/α→1，故(α−β)/α=1−β/α→0，真。",
+        "④(α−β)/α→0推出β/α→1，倒数极限给α/β→1，真。",
+        "真命题①③④，选C。"
+      ],
+      "check": "③④的分母是α，互推时都须处理倒数；②失败来自平方丢符号。",
+      "classificationCandidate": "M-EQ按比值定义的单方法见证",
+      "sourceAnswerComparison": {
+        "result": "一致",
+        "comparedAfterIndependentFileSaved": true
+      },
+      "reviewStatus": {
+        "mathematics": "施工者自审；待主控独立重算",
+        "teaching": "底稿待审",
+        "release": "未发布"
+      },
+      "audience": "仅作者预留卷"
+    },
+    {
+      "parentId": "M2-2025-Q04",
+      "rangeIds": [
+        "M2-2025-Q04-WHOLE"
+      ],
+      "year": 2025,
+      "questionNumber": 4,
+      "score": 5,
+      "stem": "设函数 $f(x)$，$g(x)$ 在 $x=0$ 的某去心邻域内有定义且恒不为零。若当 $x\\to0$ 时，$f(x)$ 是 $g(x)$ 的高阶无穷小，则当 $x\\to0$ 时，（ ）。",
+      "options": [
+        {
+          "label": "A",
+          "text": "$f(x)+g(x)=o(g(x))$"
+        },
+        {
+          "label": "B",
+          "text": "$f(x)g(x)=o(f^2(x))$"
+        },
+        {
+          "label": "C",
+          "text": "$f(x)=o(e^{g(x)}-1)$"
+        },
+        {
+          "label": "D",
+          "text": "$f(x)=o(g^2(x))$"
+        }
+      ],
+      "originalSubquestions": [],
+      "sources": [
+        {
+          "sourceId": "src9",
+          "kind": "paper",
+          "relativePath": "资料/真题原卷/2025年考研数学（二）真题.pdf",
+          "physicalPage": 2,
+          "printedPage": 2,
+          "sha256": "1830ccc34bd127f76b526222d501f11b63bee69a783a4c5984fd83e0f260fd51",
+          "pageVerification": "主控已核"
+        },
+        {
+          "kind": "answer",
+          "relativePath": "资料/答案解析/数学二解析2025.pdf",
+          "physicalPage": 3,
+          "sha256": "0146c0edf822c6c9d857eb29a81b260f35a6c382340402b71610e893ceef1141",
+          "verification": "本代理在先存独立推导后实看原解析页，答案一致"
+        }
+      ],
+      "sourceStatus": "本代理已实看原卷相应完整题面；主控仍须亲核",
+      "graphics": [],
+      "authorOnlyReserved": false,
+      "prerequisites": [
+        "A01",
+        "A02",
+        "L01"
+      ],
+      "answer": "C",
+      "independentDerivation": [
+        "由高阶无穷小有f/g→0且g→0，去心邻域f,g均不为零。",
+        "A：(f+g)/g=f/g+1→1，非0，假。",
+        "B：fg/f²=g/f=1/(f/g)，其绝对值趋∞，不能趋0，假。",
+        "C：g/(e^g−1)→1，所以f/(e^g−1)=(f/g)[g/(e^g−1)]→0，真。g邻近0但非0，实指数严格单调保证e^g−1非0。",
+        "D：条件只控制f/g，未控制f/g²。用理论反例f=x²,g=x验证：f/g=x→0而f/g²=1，假。选C。"
+      ],
+      "check": "C换元u=g(x)→0不要求g单调，但须比值在去心邻域有定义；e^u−1与u等价。",
+      "classificationCandidate": "M-EQ单方法完整见证",
+      "sourceAnswerComparison": {
+        "result": "一致",
+        "comparedAfterIndependentFileSaved": true
+      },
+      "reviewStatus": {
+        "mathematics": "施工者自审；待主控独立重算",
+        "teaching": "底稿待审",
+        "release": "未发布"
+      },
+      "audience": "作者核验及完成尝试后的订正"
+    }
+  ],
+  "integralReturnSupplement": {
+    "id": "EQ-I01-return",
+    "dependsOn": [
+      "I01",
+      "M-EQ"
+    ],
+    "status": "教学底稿待主控复核，不在基本极限首单元提前释放",
+    "rule": "h(t)\\sim ct^p\\ (t\\to0^+),\\ c>0,\\ p>-1\\Longrightarrow\\int_0^u h(t)\\,dt\\sim\\frac{c}{p+1}u^{p+1}\\ (u\\to0^+)",
+    "proof": [
+      "任给0<ε<1，存在δ>0，使0<t<δ时(1−ε)ct^p≤h(t)≤(1+ε)ct^p。",
+      "在0到u<δ积分，p>−1保证端点积分有限，得到(1−ε)cu^(p+1)/(p+1)≤积分≤(1+ε)cu^(p+1)/(p+1)。",
+      "除以正参照量，令u→0+后再令ε→0，结论成立。"
+    ],
+    "scopeBoundary": "以上正侧正首项情形已足够本两题；未据此声称任意振荡被积函数都可在积分内任意替换。",
+    "guidedQuestion": "M2-2020-Q01",
+    "reservedAuthorQuestion": "M2-2021-Q01",
+    "firstWrittenLine": "先令u为正侧趋0的上限，再写被积函数与ct^p之比。",
+    "difficulty": "被积变量t的阶、积分后u的阶及u(x)的阶必须依次传递。",
+    "check": "积分会把t的幂阶增加1，然后才代入原上限；不得先把dt当常数。"
+  },
+  "authorEvidence": {
+    "independentFile": "independent-EQ-before-answer.json",
+    "sourcePageImages": "source-pages/",
+    "answerComparison": "五题答案B/D/C/C/C与相应解析一致。2025解析Q4跨物理p2-p3，已完整看过。",
+    "knownDiscrepancies": [],
+    "gates": "待主控来源/独立数学/分类用途/教学审查、合册及WPS实看；不授G4/G5/G6。"
+  },
+  "authorCorrectionAfterAttempt": {
+    "audience": "仅作者或学生完成2025Q4独立尝试后的订正区，首版主册不可提前导出",
+    "optionSpecificRemediation": [
+      {
+        "error": "f=o(g)就推出f=o(g²)。",
+        "reason": "分母缩小后商会改变，原条件只保证f/g。",
+        "repair": "写f/g²=(f/g)/g，看到两个趋零量之比尚不能判；回到题目完整选项逐个验。",
+        "returnTo": "2025Q4选项D解析"
+      }
+    ],
+    "questionSolutionIds": [
+      "M2-2025-Q04"
+    ],
+    "instruction": "2025Q4的所有选项判断、反例、针对选项的短补和返回点均仅在此订正区与作者questionRecords中保留。"
+  },
+  "studentFirstRelease": {
+    "include": [
+      "shortPrerequisites",
+      "method",
+      "guidedExample",
+      "errorsAndRemediation",
+      "remedialAndDelayedPlan"
+    ],
+    "neutralQuestionIdsOnly": [
+      "M2-2025-Q04"
+    ],
+    "exclude": [
+      "authorCorrectionAfterAttempt",
+      "questionRecords中2025Q4全部答案解析",
+      "2021/2022全部题面方法提示解析"
+    ],
+    "note": "题册2025Q4仅完整原题与中性年份题号，不带单元方法标题、答案预览或补救链接。"
+  }
+}

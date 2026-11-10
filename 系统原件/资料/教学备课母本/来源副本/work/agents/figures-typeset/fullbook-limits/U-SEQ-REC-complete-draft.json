@@ -1,0 +1,422 @@
+{
+  "schemaVersion": "fullbook-unit-draft-v1",
+  "status": "完整可审底稿，非正式已发布",
+  "actualModel": "gpt-6.1-sol",
+  "reasoningEffort": "high (inherited dispatch)",
+  "studentFirstReleasePolicy": "仅导出shortPrerequisites/method/guidedExample及通用自检；questionRecords包含作者订正源，不得整包导出首版，独立题解析与针对性反馈只在尝试后开放；2022Q6全部仅作者。",
+  "authorEvidence": {
+    "independentFile": "independent-SEQ-CONT-before-answer.json",
+    "sourcePages": "source-pages/",
+    "answerComparison": "六题答案均一致",
+    "sourceDifference": [
+      "2024解析物理p2称A和C都可取a_n=2^{(-1)^n}。该列确实使A恒5/2，但C外列在e²+e^(−2)与e^(1/2)+e^(−1/2)之间交替，不能作为C的反例。本稿C改用a_n=(−1)^n，原题未改，答案D不变。"
+    ],
+    "limitations": "作者侧施工与来源差异说明，未替主控终裁、WPS验收或学生成绩。"
+  },
+  "unitId": "U-SEQ-REC-draft",
+  "title": "递推极限：先保合法与收敛，再求值或比较",
+  "dependsOn": [
+    "A01",
+    "A02",
+    "L01",
+    "D01 (2018Q21指数不等式短补)"
+  ],
+  "learningOutcomes": [
+    "能用归纳证明每项有定义并在同一区间。",
+    "能证明单调有界后才对递推取极限。",
+    "比较两列时能把阶数商的相邻比压成几何列。"
+  ],
+  "shortPrerequisites": [
+    {
+      "id": "SEQ-R01",
+      "title": "四个必须依次完成的动作",
+      "body": [
+        {
+          "text": "先从初值出发核下一项有定义，再证明对所有n保持的界，然后证明单调，最后用单调有界定理得到收敛。解出候选极限不是收敛证明。"
+        },
+        {
+          "text": "正的递减数列有下界0，故存在有限极限L≥0。递增时要另找上界。"
+        }
+      ],
+      "returnTo": "2018Q21步骤②至④"
+    },
+    {
+      "id": "SEQ-R02",
+      "title": "比较阶数要控制整列比值",
+      "body": [
+        {
+          "text": "设正比值r_n。如果能证明从某N起r_(n+1)≤q r_n且0<q<1，归纳便可夹逼到0。",
+          "math": "0<r_n\\le r_N q^{n-N}\\to0"
+        },
+        {
+          "text": "若相邻比r_(n+1)/r_n→0，就可取固定q=1/2用于充分大的n；不能只说相邻比小就直接省掉夹逼。"
+        }
+      ],
+      "returnTo": "尝试后对应比值订正"
+    }
+  ],
+  "method": {
+    "id": "M-SEQ-REC-candidate",
+    "input": "完整递推关系和初值",
+    "firstWrittenLine": "解出下一项的表达式，并标明能使它有定义的范围。",
+    "steps": [
+      "初值与递推合法性归纳",
+      "固定界",
+      "证明单调与收敛",
+      "在合法连续处令n趋无穷",
+      "若比较阶数再建正比值和压缩界"
+    ],
+    "conditions": [
+      "递推变形不除以可能为零的项",
+      "取极限前确有收敛",
+      "极限可能在边界时回原式或另分支"
+    ],
+    "output": "收敛证明与极限值/两列阶数",
+    "failureBoundaries": [
+      "固定点不保证实际迭代收敛",
+      "两列都趋0不表示等价"
+    ]
+  },
+  "guidedExampleId": "M2-2018-Q21",
+  "guidedExample": {
+    "first": "x_{n+1}=\\ln\\frac{e^{x_n}-1}{x_n}\\qquad(x_n>0).",
+    "steps": [
+      {
+        "text": "① 先补所需指数不等式。对t>0，P(t)=e^t−1−t有P(0)=0、P′(t)=e^t−1>0，所以P(t)>0；Q(t)=t−1+e^(−t)也有Q(0)=0、Q′(t)=1−e^(−t)>0。",
+        "math": "e^t>1+t,\\qquad 1-e^{-t}<t\\quad(t>0)"
+      },
+      {
+        "text": "② 已知x₁>0。若x_n>0，第一条不等式给对数真数>1，因此x_(n+1)>0，递推在正数内有定义。",
+        "math": "\\frac{e^{x_n}-1}{x_n}>1\\Longrightarrow x_{n+1}>0"
+      },
+      {
+        "text": "③ 用第二条不等式，比较真数与e^(x_n)，再由ln严格增推出递减。",
+        "math": "\\frac{e^{x_n}-1}{x_n}<e^{x_n}\\Longrightarrow x_{n+1}<x_n"
+      },
+      {
+        "text": "④ 归纳得全列正、严格递减且下界0，单调有界定理保证收敛；现在才能设极限L≥0。",
+        "math": "0<x_{n+1}<x_n\\le x_1"
+      },
+      {
+        "text": "⑤ 若L>0，对原递推取极限得到不可能等式。因此L=0。",
+        "math": "Le^L=e^L-1\\Longrightarrow L=1-e^{-L}<L\\quad(L>0)\\quad\\text{矛盾};\\qquad L=0"
+      }
+    ],
+    "goal": "证明递推数列收敛并求极限。",
+    "why": "递推给相邻项关系，指数不等式能同时给正性和递减；不是先假设极限存在。",
+    "difficulty": "必须先证明对数真数合法和下一项仍正，才能把递推用于所有n。",
+    "error": "只把n趋无穷解出0，未证明数列收敛。",
+    "repair": "回SEQ-R01，先写正性归纳、单调及下界，返回步骤②至④。"
+  },
+  "independentPractice": {
+    "neutralQuestionIds": [
+      "M2-2023-Q03"
+    ],
+    "scope": "增加两列阶数的输出，先具备M-EQ比值定义及SEQ-R02，尝试后才显示具体构造与判断；不称纯粹重复求值任务。"
+  },
+  "delayedPlan": {
+    "nextDay": "闭卷重写合法性、单调、下界三项；只解L的重做不算通过。",
+    "oneWeek": "同题保持并与已学复合极限题混合判入口，不加未教知识。"
+  },
+  "questionRecords": [
+    {
+      "parentId": "M2-2018-Q21",
+      "rangeIds": [
+        "M2-2018-Q21-WHOLE"
+      ],
+      "stem": "设数列 \\(\\{x_n\\}\\) 满足：\\(x_1>0\\)，\\(x_ne^{x_{n+1}}=e^{x_n}-1\\)（n=1，2，…）。证明 \\(\\{x_n\\}\\) 收敛，并求 \\(\\lim\\limits_{n\\to\\infty}x_n\\)。",
+      "options": null,
+      "score": 11,
+      "kind": "solution",
+      "sources": [
+        {
+          "sourceId": "src15",
+          "kind": "answer",
+          "relativePath": "资料/答案解析/数学二解析2018.pdf",
+          "physicalPage": 6,
+          "printedPage": null,
+          "sha256": "8ae8abbeed79616d36038f5b70f7c69a6a5005c09377327f6b842d9267a4d501",
+          "pageVerification": "历史定位，待本轮逐页核对"
+        },
+        {
+          "sourceId": "src2",
+          "kind": "paper",
+          "relativePath": "资料/真题原卷/2018年考研数学（二）真题.pdf",
+          "physicalPage": 4,
+          "printedPage": 4,
+          "sha256": "c4d973842c720bc8fcbaf49cc5971dab307bdeafa4a58b181537c59f7dcaa22e",
+          "pageVerification": "主控原页已核"
+        }
+      ],
+      "authorOnlyReserved": false,
+      "audience": "作者完整主解；独立题仅在完成尝试后导出订正",
+      "prerequisites": [
+        "A01",
+        "A02",
+        "L01",
+        "D01"
+      ],
+      "answer": "数列正且严格递减，极限0",
+      "independentDerivation": [
+        "t>0时e^t>1+t且1−e^(−t)<t，可由导数分别证明。",
+        "若x_n>0，则x_{n+1}=ln[(e^{x_n}−1)/x_n]>0，递推可在正实数内持续。",
+        "由1−e^(−x_n)<x_n得(e^{x_n}−1)/x_n<e^{x_n}，取对数得x_{n+1}<x_n。",
+        "由x1>0归纳得0<x_{n+1}<x_n≤x1，单调有下界，收敛。设L≥0。",
+        "若L>0，对原递推取极限得Le^L=e^L−1，即L=1−e^(−L)<L，矛盾；故L=0。"
+      ],
+      "check": "先正性和收敛，再设L；只解不动点不能当收敛证明。L=0在原递推极限等式也成立。",
+      "classificationCandidate": "M-SEQ单调有界完整路线，指数不等式为D01后局部短补，不提前授基础阶段通过",
+      "teaching": {
+        "first": "x_{n+1}=\\ln\\frac{e^{x_n}-1}{x_n}\\qquad(x_n>0).",
+        "steps": [
+          {
+            "text": "① 先补所需指数不等式。对t>0，P(t)=e^t−1−t有P(0)=0、P′(t)=e^t−1>0，所以P(t)>0；Q(t)=t−1+e^(−t)也有Q(0)=0、Q′(t)=1−e^(−t)>0。",
+            "math": "e^t>1+t,\\qquad 1-e^{-t}<t\\quad(t>0)"
+          },
+          {
+            "text": "② 已知x₁>0。若x_n>0，第一条不等式给对数真数>1，因此x_(n+1)>0，递推在正数内有定义。",
+            "math": "\\frac{e^{x_n}-1}{x_n}>1\\Longrightarrow x_{n+1}>0"
+          },
+          {
+            "text": "③ 用第二条不等式，比较真数与e^(x_n)，再由ln严格增推出递减。",
+            "math": "\\frac{e^{x_n}-1}{x_n}<e^{x_n}\\Longrightarrow x_{n+1}<x_n"
+          },
+          {
+            "text": "④ 归纳得全列正、严格递减且下界0，单调有界定理保证收敛；现在才能设极限L≥0。",
+            "math": "0<x_{n+1}<x_n\\le x_1"
+          },
+          {
+            "text": "⑤ 若L>0，对原递推取极限得到不可能等式。因此L=0。",
+            "math": "Le^L=e^L-1\\Longrightarrow L=1-e^{-L}<L\\quad(L>0)\\quad\\text{矛盾};\\qquad L=0"
+          }
+        ],
+        "goal": "证明递推数列收敛并求极限。",
+        "why": "递推给相邻项关系，指数不等式能同时给正性和递减；不是先假设极限存在。",
+        "difficulty": "必须先证明对数真数合法和下一项仍正，才能把递推用于所有n。",
+        "selectionReason": "先合法正性，再单调有界，最后递推取限",
+        "breakthrough": "固定点不等于实际迭代收敛；按本题第一笔依次落实，不转入本题未要求的其他任务。",
+        "errorsAndRemediation": [
+          {
+            "wrong": "先设L直接解0",
+            "returnAnchor": "SEQ-R01",
+            "action": "先归纳正性和递减"
+          },
+          {
+            "wrong": "对数真数未核",
+            "returnAnchor": "SEQ-R01",
+            "action": "由e^t>1+t得真数>1"
+          }
+        ]
+      },
+      "sourceAnswerComparison": "答案一致，已先独立落盘再实看对应解析",
+      "reviewStatus": "待主控独立复核与用途批准，不授发布",
+      "completeParentTeaching": [
+        {
+          "first": "x_{n+1}=\\ln\\frac{e^{x_n}-1}{x_n}\\qquad(x_n>0).",
+          "steps": [
+            {
+              "text": "① 先补所需指数不等式。对t>0，P(t)=e^t−1−t有P(0)=0、P′(t)=e^t−1>0，所以P(t)>0；Q(t)=t−1+e^(−t)也有Q(0)=0、Q′(t)=1−e^(−t)>0。",
+              "math": "e^t>1+t,\\qquad 1-e^{-t}<t\\quad(t>0)"
+            },
+            {
+              "text": "② 已知x₁>0。若x_n>0，第一条不等式给对数真数>1，因此x_(n+1)>0，递推在正数内有定义。",
+              "math": "\\frac{e^{x_n}-1}{x_n}>1\\Longrightarrow x_{n+1}>0"
+            },
+            {
+              "text": "③ 用第二条不等式，比较真数与e^(x_n)，再由ln严格增推出递减。",
+              "math": "\\frac{e^{x_n}-1}{x_n}<e^{x_n}\\Longrightarrow x_{n+1}<x_n"
+            },
+            {
+              "text": "④ 归纳得全列正、严格递减且下界0，单调有界定理保证收敛；现在才能设极限L≥0。",
+              "math": "0<x_{n+1}<x_n\\le x_1"
+            },
+            {
+              "text": "⑤ 若L>0，对原递推取极限得到不可能等式。因此L=0。",
+              "math": "Le^L=e^L-1\\Longrightarrow L=1-e^{-L}<L\\quad(L>0)\\quad\\text{矛盾};\\qquad L=0"
+            }
+          ],
+          "goal": "证明递推数列收敛并求极限。",
+          "why": "递推给相邻项关系，指数不等式能同时给正性和递减；不是先假设极限存在。",
+          "difficulty": "必须先证明对数真数合法和下一项仍正，才能把递推用于所有n。",
+          "selectionReason": "先合法正性，再单调有界，最后递推取限",
+          "breakthrough": "固定点不等于实际迭代收敛；按本题第一笔依次落实，不转入本题未要求的其他任务。",
+          "errorsAndRemediation": [
+            {
+              "wrong": "先设L直接解0",
+              "returnAnchor": "SEQ-R01",
+              "action": "先归纳正性和递减"
+            },
+            {
+              "wrong": "对数真数未核",
+              "returnAnchor": "SEQ-R01",
+              "action": "由e^t>1+t得真数>1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "parentId": "M2-2023-Q03",
+      "rangeIds": [
+        "M2-2023-Q03-WHOLE"
+      ],
+      "stem": "设数列 $\\{x_n\\}$、$\\{y_n\\}$ 满足 $x_1=y_1=\\dfrac12$，$x_{n+1}=\\sin x_n$，$y_{n+1}=y_n^2$，当 $n\\to\\infty$ 时，（ ）。",
+      "options": [
+        {
+          "label": "A",
+          "text": "$x_n$ 是 $y_n$ 的高阶无穷小"
+        },
+        {
+          "label": "B",
+          "text": "$y_n$ 是 $x_n$ 的高阶无穷小"
+        },
+        {
+          "label": "C",
+          "text": "$x_n$ 是 $y_n$ 的等价无穷小"
+        },
+        {
+          "label": "D",
+          "text": "$x_n$ 是 $y_n$ 的同阶但非等价无穷小"
+        }
+      ],
+      "score": 5,
+      "kind": "choice",
+      "sources": [
+        {
+          "sourceId": "src7",
+          "kind": "paper",
+          "relativePath": "资料/真题原卷/2023年考研数学（二）真题.pdf",
+          "physicalPage": 1,
+          "printedPage": null,
+          "sha256": "393af7b66b5cae23624d6fc1afa22e4545b88516938bfb20e184d8cd35e77505",
+          "pageVerification": "主控原页已核"
+        },
+        {
+          "year": 2023,
+          "kind": "answer",
+          "relativePath": "资料/答案解析/数学二解析2023.pdf",
+          "sha256": "4c2b6092263b70befba9c18e5c71890faba90e0bef6b60ede08ca108d975c317",
+          "sourceId": "src20",
+          "pages": 9,
+          "originalPath": "D:\\ChatGPT\\数二手册\\数二历年真题\\数学二解析2023.pdf",
+          "sourceVerification": "字节核同；完整题面与数学按工单验收",
+          "physicalPage": 1
+        },
+        {
+          "year": 2023,
+          "kind": "answer",
+          "relativePath": "资料/答案解析/数学二解析2023.pdf",
+          "sha256": "4c2b6092263b70befba9c18e5c71890faba90e0bef6b60ede08ca108d975c317",
+          "sourceId": "src20",
+          "pages": 9,
+          "originalPath": "D:\\ChatGPT\\数二手册\\数二历年真题\\数学二解析2023.pdf",
+          "sourceVerification": "字节核同；完整题面与数学按工单验收",
+          "physicalPage": 2
+        }
+      ],
+      "authorOnlyReserved": false,
+      "audience": "作者完整主解；独立题仅在完成尝试后导出订正",
+      "prerequisites": [
+        "A01",
+        "A02",
+        "L01"
+      ],
+      "answer": "B：y_n是x_n的高阶无穷小",
+      "independentDerivation": [
+        "0<t≤1/2时0<sin t<t，故由x1=1/2归纳得0<x_{n+1}<x_n≤1/2，收敛到L≥0；L=sinL在此区间只有0，所以x_n→0。",
+        "y_n=(1/2)^{2^{n−1}}>0且趋0。",
+        "设r_n=y_n/x_n>0，则r_{n+1}/r_n=y_n(x_n/sin x_n)→0。于是从某N起0<r_{n+1}≤r_n/2，归纳0<r_n≤r_N(1/2)^{n−N}→0。",
+        "因此y_n/x_n→0，y_n是x_n的高阶无穷小，选B。"
+      ],
+      "check": "只说y平方所以衰减快不够；给出比值递推和几何压缩才完成比较。A方向相反，C要求比值1，D要求非零有限，均不成立。",
+      "classificationCandidate": "正性/单调有界串联比值递推；与M-EQ的定义有实际输入输出连接",
+      "teaching": {
+        "first": "0<x_1=y_1=\\frac12;\\qquad0<\\sin t<t\\quad(0<t\\le1/2).",
+        "steps": [
+          {
+            "text": "① 归纳得x_n正且严格递减有下界，故收敛；L=sin L在[0,1/2]内只有0。",
+            "math": "0<x_{n+1}=\\sin x_n<x_n\\le\\frac12,\\qquad x_n\\to0"
+          },
+          {
+            "text": "② 平方递推可准确写通项，得到y_n也趋0。",
+            "math": "y_n=\\left(\\frac12\\right)^{2^{n-1}}\\to0"
+          },
+          {
+            "text": "③ 比较阶数要看比值。令r_n=y_n/x_n>0，把两条递推相除后，再看相邻比。",
+            "math": "\\frac{r_{n+1}}{r_n}=y_n\\frac{x_n}{\\sin x_n}\\to0"
+          },
+          {
+            "text": "④ 从某N起相邻比不超过1/2，由归纳和夹逼得r_n→0。",
+            "math": "0<r_n\\le r_N\\left(\\frac12\\right)^{n-N}\\to0"
+          },
+          {
+            "text": "⑤ 因y_n/x_n→0，y_n是x_n的高阶无穷小，选B。A方向相反，C要求比值1，D要求比值非零有限，均不满足。"
+          }
+        ],
+        "goal": "先证明两个递推量趋0，再判断相对阶数。",
+        "why": "两列的精确闭式不必都求出，相邻比能提供几何压缩。",
+        "difficulty": "不能只凭反复平方看起来快而省略比值趋0的证明。",
+        "selectionReason": "正性单调后用比值的递推压缩",
+        "breakthrough": "都趋0不等价，须证yn/xn趋0；按本题第一笔依次落实，不转入本题未要求的其他任务。",
+        "errorsAndRemediation": [
+          {
+            "wrong": "反复平方快就略证明",
+            "returnAnchor": "SEQ-R02",
+            "action": "写相邻比"
+          },
+          {
+            "wrong": "先设比值极限未证收敛",
+            "returnAnchor": "SEQ-R01",
+            "action": "用最终压缩界"
+          }
+        ]
+      },
+      "sourceAnswerComparison": "答案一致，已先独立落盘再实看对应解析",
+      "reviewStatus": "待主控独立复核与用途批准，不授发布",
+      "completeParentTeaching": [
+        {
+          "first": "0<x_1=y_1=\\frac12;\\qquad0<\\sin t<t\\quad(0<t\\le1/2).",
+          "steps": [
+            {
+              "text": "① 归纳得x_n正且严格递减有下界，故收敛；L=sin L在[0,1/2]内只有0。",
+              "math": "0<x_{n+1}=\\sin x_n<x_n\\le\\frac12,\\qquad x_n\\to0"
+            },
+            {
+              "text": "② 平方递推可准确写通项，得到y_n也趋0。",
+              "math": "y_n=\\left(\\frac12\\right)^{2^{n-1}}\\to0"
+            },
+            {
+              "text": "③ 比较阶数要看比值。令r_n=y_n/x_n>0，把两条递推相除后，再看相邻比。",
+              "math": "\\frac{r_{n+1}}{r_n}=y_n\\frac{x_n}{\\sin x_n}\\to0"
+            },
+            {
+              "text": "④ 从某N起相邻比不超过1/2，由归纳和夹逼得r_n→0。",
+              "math": "0<r_n\\le r_N\\left(\\frac12\\right)^{n-N}\\to0"
+            },
+            {
+              "text": "⑤ 因y_n/x_n→0，y_n是x_n的高阶无穷小，选B。A方向相反，C要求比值1，D要求比值非零有限，均不满足。"
+            }
+          ],
+          "goal": "先证明两个递推量趋0，再判断相对阶数。",
+          "why": "两列的精确闭式不必都求出，相邻比能提供几何压缩。",
+          "difficulty": "不能只凭反复平方看起来快而省略比值趋0的证明。",
+          "selectionReason": "正性单调后用比值的递推压缩",
+          "breakthrough": "都趋0不等价，须证yn/xn趋0；按本题第一笔依次落实，不转入本题未要求的其他任务。",
+          "errorsAndRemediation": [
+            {
+              "wrong": "反复平方快就略证明",
+              "returnAnchor": "SEQ-R02",
+              "action": "写相邻比"
+            },
+            {
+              "wrong": "先设比值极限未证收敛",
+              "returnAnchor": "SEQ-R01",
+              "action": "用最终压缩界"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "visualPlan": "暂以递推不等式链清楚呈现；若真实试学不理解前后项关系，再补数轴，不能替代证明。"
+}

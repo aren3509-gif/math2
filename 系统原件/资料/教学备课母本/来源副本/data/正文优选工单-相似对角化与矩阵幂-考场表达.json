@@ -1,0 +1,341 @@
+{
+  "workflow": "data/正文优选工作流.json",
+  "workflowSHA256": "15d1ee91a1ced0b2e520845c78544d7791411eaedf6daf6ee412a2092365ed5d",
+  "bodies": [
+    {
+      "path": "content/U60/学习正文.json",
+      "candidatePath": "work/similarity-power-main/exam-expression/U60.json",
+      "reviewedPath": "work/similarity-power-main/exam-expression/U60.json",
+      "sha256": "269a8002b6e56d3a82abf5fe5b2b8be938d53747d129961c3e1f1506e57f571d",
+      "replaceExpectedSHA256": "b9f8f9ee6c3f411ff04db795fd373cf149d910ff108888dafd4a66f1a8a57a3e"
+    },
+    {
+      "path": "content/U61/学习正文.json",
+      "candidatePath": "work/similarity-power-main/exam-expression/U61.json",
+      "reviewedPath": "work/similarity-power-main/exam-expression/U61.json",
+      "sha256": "0c0da4e1c2eb2d84b2c2dec4d7ec98aac410561c37e318788a27f0003a059305",
+      "replaceExpectedSHA256": "c2c9a9234e02cffbbd35f75f30366d09da68357cd9f7fc9999f2673679a5eca3"
+    },
+    {
+      "path": "content/U62/学习正文.json",
+      "candidatePath": "work/similarity-power-main/exam-expression/U62.json",
+      "reviewedPath": "work/similarity-power-main/exam-expression/U62.json",
+      "sha256": "34604d9e396fe86f13fcdce72a4f12c30bfe3b980cbc5090919b751110826c7b",
+      "replaceExpectedSHA256": "f048be14bca6ae6b49ff341f140cf8d3892a6a7c43d3859b4709e51b9170b7ec"
+    },
+    {
+      "path": "content/U63/学习正文.json",
+      "candidatePath": "work/similarity-power-main/exam-expression/U63.json",
+      "reviewedPath": "work/similarity-power-main/exam-expression/U63.json",
+      "sha256": "166390a84bf3ddc06a40abe2608b6318ee818b1c8ccc96d871511c48f124e4c3",
+      "replaceExpectedSHA256": "6a97fab08732cf91b88360f65a1765ff810781b26c17ce0cffaaabba67bd01f7"
+    },
+    {
+      "path": "content/U64/学习正文.json",
+      "candidatePath": "work/similarity-power-main/exam-expression/U64.json",
+      "reviewedPath": "work/similarity-power-main/exam-expression/U64.json",
+      "sha256": "0031dddeda376bd077269a975afc14c717c9ca5faa3d39e030747551b1e2021e",
+      "replaceExpectedSHA256": "c015b67efb7d29cbf3edfe5b877d73503195847005c9e645cc155684862c7426"
+    },
+    {
+      "path": "content/U65/学习正文.json",
+      "candidatePath": "work/similarity-power-main/exam-expression/U65.json",
+      "reviewedPath": "work/similarity-power-main/exam-expression/U65.json",
+      "sha256": "d2fa24f855a8bad0f8c8adf868817dee36dcc9ffc5c5cd70d5e04cc6b47620e6",
+      "replaceExpectedSHA256": "4c1c37d9f08db31af734dbab2fc86c96c01cfdef4426eec8ecff02776b5951d3"
+    },
+    {
+      "path": "content/U66/学习正文.json",
+      "candidatePath": "work/similarity-power-main/exam-expression/U66.json",
+      "reviewedPath": "work/similarity-power-main/exam-expression/U66.json",
+      "sha256": "04401d24c08f4835bd6af9713dd5139c4b6ce98b7db304994f70d14e761a52f6",
+      "replaceExpectedSHA256": "fdc00006862557439cdef0d85bebe5827b0340edff5c909348108b4e19b1b42c"
+    }
+  ],
+  "evidence": [
+    {
+      "path": "qa/学习主册-相似对角化与矩阵幂考场表达主控窄验.json",
+      "sha256": "e7887403fdf4c7c393821e07de39ed98dabbb6ccef1a98bf09492412c2c41b8a"
+    },
+    {
+      "path": "qa/学习主册-相似对角化与矩阵幂考场表达闭环.json",
+      "sha256": "8234eee9c93dbba05da7d0c46d1e81b5f8994ee65ebd7802d8f400f9e3806139"
+    },
+    {
+      "path": "work/agents/eigen-basic-review/similarity-exam-expression-review.json",
+      "sha256": "e3523ee4a50603563cba16be8f3dbacea7fd796ca361298d7edec36a02f06f8f"
+    },
+    {
+      "path": "work/agents/remaining-math/similarity-power-exam-expression-review.json",
+      "sha256": "fa16853ef84f05f4fa1848920921f8b4e8b2171ebcebcc3227aedfe0ff4b5594"
+    },
+    {
+      "path": "work/agents/body-concision/addendum-U60-U66/exam-expression-narrow.json",
+      "sha256": "8a81ed3d061be2caaa4111e88bd26cd9575c0f17b6731a9a156b6090130918d5"
+    },
+    {
+      "path": "data/正文优选工单-相似对角化与矩阵幂.json",
+      "sha256": "635fabc2dbe1986b00c9bdcf856269586dd2f92594e9343e1898e2226258e4da"
+    },
+    {
+      "path": "qa/学习主册-相似对角化与矩阵幂独审闭环.json",
+      "sha256": "0e04837e1a9c7010fe764d6f5712add514b30f4622987ba42956a58764da194c"
+    }
+  ],
+  "closure": "qa/学习主册-相似对角化与矩阵幂考场表达闭环.json",
+  "protected": {
+    "delivery/v0.5-20261102-累计U04/考研数学二学习主册.docx": "0405eeecd5f4a10689807117cb7e09fe8665ad3ef0d0edeaf8c0561f91e6b262",
+    "delivery/v0.5-20261102-累计U04/考研数学二无提示练习与测评册.docx": "6dd427a863793d6bd2720491c82fe569d554e5b964ebc30b6d597ab5c3d52085",
+    "delivery/v0.5-20261102-累计U04/release.json": "2c5aa59172e98da504f138e3c5a972c99b1aa10248e3fdeba1ed37ae51f2fa18",
+    "资料/答案解析/数学二解析2016.pdf": "8b3ef1bb98131eae2841b6aebb7282a069a8f8113deb954f9eb2f1d39ee7b98e",
+    "资料/真题原卷/2016年考研数学（二）真题.pdf": "37c1683df5f7df67fa4396468a363dbb79cd1a1bd6c400b3c676acb3685b522c",
+    "work/agents/2023/source-audit-2016-2018/2016-paper-1.png": "02869f480e9fe80618c8e170ccff4563667878423d83c4f3e3fdd2e3abb489e3",
+    "资料/答案解析/数学二解析2017.pdf": "1d3139cd551956372dec524156132f099a54f23eb05812d07feec9679000bb16",
+    "资料/真题原卷/2017年考研数学（二）真题.pdf": "a9628443881a31ebeafa9b2e6599adb1e2cfff72c8fe01adc9547ff53663f839",
+    "work/agents/2023/source-audit-2016-2018/2017-paper-2.png": "8762f403aea49dd80e49fcdff51cd2832b2742698776ca4ad58b1e9904315fb8",
+    "资料/答案解析/数学二解析2018.pdf": "8ae8abbeed79616d36038f5b70f7c69a6a5005c09377327f6b842d9267a4d501",
+    "资料/真题原卷/2018年考研数学（二）真题.pdf": "c4d973842c720bc8fcbaf49cc5971dab307bdeafa4a58b181537c59f7dcaa22e",
+    "work/agents/2023/source-audit-2016-2018/2018-paper-1.png": "67adadba6479283b5c2beb1347110809c19276a26a82b002acb4ff0bf3b7d50a",
+    "work/agents/2023/source-audit-2016-2018/2018-paper-2.png": "afd86dbf643e3b347356626abf7db9d493a4ca912e303637af314aaca3d96397",
+    "资料/答案解析/数学二解析2020.pdf": "19bea13de6d530127921a3917f0dabdbd5e6f158d3ae6747426611de5b553f2c",
+    "资料/真题原卷/2020年考研数学（二）真题.pdf": "16418550646092f294bc9e2987f405f26061270ffda0d731ff992c036ae96a69",
+    "work/agents/2019/source-audit-2020-2021/paper-2020-3.png": "72ef40d485247335a6ee337711ef315e275625c6ef990a9c0a13115b40ad92d8",
+    "work/agents/2023/source-audit-2016-2018/2017-paper-4.png": "2d6f3ac84157999311580adf367ee56ae1e2c1181afceea4fe776b30b60dfb11",
+    "work/agents/2019/source-audit-2020-2021/paper-2020-5.png": "93b2dbef16fc45c75b79bd6947443bd9b6cce071c248a857be3d71ccaaa01602",
+    "资料/答案解析/数学二解析2023.pdf": "4c2b6092263b70befba9c18e5c71890faba90e0bef6b60ede08ca108d975c317",
+    "资料/真题原卷/2023年考研数学（二）真题.pdf": "393af7b66b5cae23624d6fc1afa22e4545b88516938bfb20e184d8cd35e77505",
+    "work/agents/2023/paper-5.png": "469a13ee58713800a698953242ef5bafadca2740bd27252919fa1076580d080b",
+    "work/agents/2023/source-audit-2016-2018/2016-paper-4.png": "36a28672ff4a8d415d0b8cbbdd8c925346fca674d79c2189b173c65b266d4eab",
+    "资料/答案解析/数学二解析2019.pdf": "9b4d596acfa9e88c1ed468c0af0fbfa05b18d6053ee83da90e7ee01b2473516c",
+    "资料/真题原卷/2019年考研数学（二）真题.pdf": "283a55598e5cc520eff263ae30ed5c5eaf3896bb46435ac720a07871a6cd01a9",
+    "work/agents/2019/paper-4.png": "f5d8283b49aa33726910ac95b7629d5157e566dca1d4f2f4a5fbdf66c656afba",
+    "data/原题与小问总表.json": "cae2b2e01e9c5db8a18bcf2c160e4dab80563651e69e7f64b179fcd68dc246ce",
+    "work/similarity-power-main/questions.json": "472bd541032e84c02dddaf2e1424b4f4509ab6301ec81e210bd66e6c503a05e8",
+    "work/similarity-power-main/questions-only.json": "924f8492766b22e990175803abbb5be06c365b3732ef31daace8f1bf0f786832",
+    "content/U50/学习正文.json": "afb0e1c45e7f69e688bd68acf8f6e8d16625d37fe783892dd6850f4861c98a91",
+    "content/U52/学习正文.json": "b166852687f074e7c764fd57f2a572ef847261ba7eca4ef6fcd6249f79da62a9",
+    "content/U53/学习正文.json": "6a00bfe75b58f95ee474b5d2eacc7f987f49f3ac3c10debcb63cf253f9d26f6f",
+    "content/U54/学习正文.json": "1522e7d9c4ed419ee19f0c56f55e3f094b1e711071806bff6e174d4b8509903d",
+    "content/U55/学习正文.json": "74e4fcbc6626173ba332a2fcbe6d68a51b0daab463bc195f0774612213323f6c",
+    "content/U57/学习正文.json": "30d25d23c0c4e9da289f104fdfb4e7faafefa3f5c16cc53ca1dff262102bccaf",
+    "content/U58/学习正文.json": "e8bdbb53c3a2b0ad780728f20dceb6e8a008910b09dbab439f802545516d83d0",
+    "执行方案.md": "408856b513eb033c5080ee66957e698e5a440e63f8ebe4bc569d24d995035690",
+    "data/正文优选工作流.json": "15d1ee91a1ced0b2e520845c78544d7791411eaedf6daf6ee412a2092365ed5d",
+    "data/方法与组合总表.json": "ae2c2bb9b1ece7f750608af3bc72ebf795501cb6bfb5f1f401171a865f923171",
+    "资料/逐题分析/question-input.json": "a50592eff2cea02426ce9b47b5e85d3a134b7833d5c30c2cf4ab05beca5406b2"
+  },
+  "questionDecisions": [
+    {
+      "parentId": "M2-2016-Q07",
+      "originalRangeIds": [
+        "M2-2016-Q07-WHOLE"
+      ],
+      "completeTask": "判四条相似保持结论并给错误项",
+      "selectedRoute": "相似等式逐项变换，C给满足全部前提的可逆反例",
+      "alternatives": [
+        "逐个求谱计算更长；只背结论不足以区分同P相加"
+      ],
+      "selectionReasons": [
+        "不变量用于反证，完整相似式用于正证"
+      ],
+      "conditionsAndBranches": [
+        "A,B可逆；Q=(P逆)转置；反例P可逆"
+      ],
+      "checkAction": "反例两和行列式8、7，其他三项完整等式",
+      "rootMathApproval": "qa/学习主册-相似对角化与矩阵幂主控核验.json",
+      "independentTeachingApproval": "work/agents/eigen-basic-review/similarity-review.json",
+      "closure": "qa/学习主册-相似对角化与矩阵幂独审闭环.json",
+      "status": "审定",
+      "sameRouteExamExpressionApproval": "work/agents/eigen-basic-review/similarity-exam-expression-review.json"
+    },
+    {
+      "parentId": "M2-2017-Q08",
+      "originalRangeIds": [
+        "M2-2017-Q08-WHOLE"
+      ],
+      "completeTask": "分别裁定A与C及B与C相似性",
+      "selectedRoute": "A配列显式P；B用λ2移位秩排除",
+      "alternatives": [
+        "完整求两矩阵全部特征空间也可，但排B只需一个移位秩"
+      ],
+      "selectionReasons": [
+        "充分见证和必要排除各用最低风险计算"
+      ],
+      "conditionsAndBranches": [
+        "重复特征值不能自动产生足够特征向量"
+      ],
+      "checkAction": "AP=PC、detP1；移位秩2vs1",
+      "rootMathApproval": "qa/学习主册-相似对角化与矩阵幂主控核验.json",
+      "independentTeachingApproval": "work/agents/eigen-basic-review/similarity-review.json",
+      "closure": "qa/学习主册-相似对角化与矩阵幂独审闭环.json",
+      "status": "审定",
+      "sameRouteExamExpressionApproval": "work/agents/eigen-basic-review/similarity-exam-expression-review.json"
+    },
+    {
+      "parentId": "M2-2018-Q07",
+      "originalRangeIds": [
+        "M2-2018-Q07-WHOLE"
+      ],
+      "completeTask": "核全部四选项且证明选中者相似",
+      "selectedRoute": "减E后平方排三项，A项链式列构造可逆P",
+      "alternatives": [
+        "特殊标准形理论可行但新增记忆；只排三项不作正证不完整"
+      ],
+      "selectionReasons": [
+        "不引Jordan前置；三条作用式直接构造见证"
+      ],
+      "conditionsAndBranches": [
+        "平方不同仅排除，平方相同不自动充分"
+      ],
+      "checkAction": "KP=PJ、detP1；BCD平方均0",
+      "rootMathApproval": "qa/学习主册-相似对角化与矩阵幂主控核验.json",
+      "independentTeachingApproval": "work/agents/eigen-basic-review/similarity-review.json",
+      "closure": "qa/学习主册-相似对角化与矩阵幂独审闭环.json",
+      "status": "审定",
+      "sameRouteExamExpressionApproval": "work/agents/eigen-basic-review/similarity-exam-expression-review.json"
+    },
+    {
+      "parentId": "M2-2020-Q08",
+      "originalRangeIds": [
+        "M2-2020-Q08-WHOLE"
+      ],
+      "completeTask": "选择可逆P满足指定对角列序",
+      "selectedRoute": "逐列核λ1/−1/1，再用零组合证明列独立",
+      "alternatives": [
+        "显式求P逆无坐标不可行且无必要；只看列属特征值漏可逆性"
+      ],
+      "selectionReasons": [
+        "原给向量关系足以直接检查，不恢复A"
+      ],
+      "conditionsAndBranches": [
+        "同特征值组合须非零且整组独立"
+      ],
+      "checkAction": "四选项逐项排；D三列完整作用与零组合",
+      "rootMathApproval": "qa/学习主册-相似对角化与矩阵幂主控核验.json",
+      "independentTeachingApproval": "work/agents/eigen-basic-review/similarity-review.json",
+      "closure": "qa/学习主册-相似对角化与矩阵幂独审闭环.json",
+      "status": "审定",
+      "sameRouteExamExpressionApproval": "work/agents/eigen-basic-review/similarity-exam-expression-review.json"
+    },
+    {
+      "parentId": "M2-2017-Q22",
+      "originalRangeIds": [
+        "M2-2017-Q22-P01",
+        "M2-2017-Q22-P02"
+      ],
+      "completeTask": "证明秩2并求非齐次完整通解",
+      "selectedRoute": "列依赖给上界，排秩0及rank1外积反证给下界；两独立列比较系数求解",
+      "alternatives": [
+        "用三独立特征列相似求秩也可但写矩阵冗余；任意猜参数化不能证完备"
+      ],
+      "selectionReasons": [
+        "不假定三个根均为实数，外积反证无需复数秩新前置；秩2结论直接接入基坐标唯一性"
+      ],
+      "conditionsAndBranches": [
+        "rank0则仅有零根；rank1则非零特征值至多一个，矛盾三个互异；前两列独立才可逐系数比较"
+      ],
+      "checkAction": "特解与方向代回、自由参数数3−rank1",
+      "rootMathApproval": "qa/学习主册-相似对角化与矩阵幂主控核验.json",
+      "independentTeachingApproval": "work/agents/remaining-math/similarity-power-review.json",
+      "closure": "qa/学习主册-相似对角化与矩阵幂独审闭环.json",
+      "status": "审定",
+      "sameRouteExamExpressionApproval": "work/agents/remaining-math/similarity-power-exam-expression-review.json"
+    },
+    {
+      "parentId": "M2-2020-Q23",
+      "originalRangeIds": [
+        "M2-2020-Q23-P01",
+        "M2-2020-Q23-P02"
+      ],
+      "completeTask": "证明P可逆，求P逆AP并判断A对角化",
+      "selectedRoute": "相关反证再按作用列系数，2阶特征方程给完整特征基",
+      "alternatives": [
+        "直接推A的多项式也可但必须证明对全空间有效；按AP系数无需扩大条件"
+      ],
+      "selectionReasons": [
+        "不需要未知α坐标；可逆性与对角化证据分开"
+      ],
+      "conditionsAndBranches": [
+        "α非零且非特征向量；PQ作为A新特征基"
+      ],
+      "checkAction": "C各列还原Aα和A²α，CQ=Qdiag且detQ5",
+      "rootMathApproval": "qa/学习主册-相似对角化与矩阵幂主控核验.json",
+      "independentTeachingApproval": "work/agents/remaining-math/similarity-power-review.json",
+      "closure": "qa/学习主册-相似对角化与矩阵幂独审闭环.json",
+      "status": "审定",
+      "sameRouteExamExpressionApproval": "work/agents/remaining-math/similarity-power-exam-expression-review.json"
+    },
+    {
+      "parentId": "M2-2023-Q22",
+      "originalRangeIds": [
+        "M2-2023-Q22-P01",
+        "M2-2023-Q22-P02"
+      ],
+      "completeTask": "恢复A，求一组可逆P和对角Λ",
+      "selectedRoute": "代单位列读A，展开特征方程，再解三个齐次方程配列",
+      "alternatives": [
+        "猜特征向量可作核验，不作为零基础主线"
+      ],
+      "selectionReasons": [
+        "步骤可复用且每个中间结果可逐列检查"
+      ],
+      "conditionsAndBranches": [
+        "题设对所有x；三个λ不同；列与对角序一致"
+      ],
+      "checkAction": "AP=PΛ、detP12，特征根和与积",
+      "rootMathApproval": "qa/学习主册-相似对角化与矩阵幂主控核验.json",
+      "independentTeachingApproval": "work/agents/remaining-math/similarity-power-review.json",
+      "closure": "qa/学习主册-相似对角化与矩阵幂独审闭环.json",
+      "status": "审定",
+      "sameRouteExamExpressionApproval": "work/agents/remaining-math/similarity-power-exam-expression-review.json"
+    },
+    {
+      "parentId": "M2-2016-Q23",
+      "originalRangeIds": [
+        "M2-2016-Q23-P01",
+        "M2-2016-Q23-P02"
+      ],
+      "completeTask": "求A99并给B100全部三列线性组合",
+      "selectedRoute": "完整对角化算A99；由B²=BA左乘归纳Bⁿ=BAⁿ⁻¹再按列读取",
+      "alternatives": [
+        "低次多项式插值更短但需额外矩阵多项式等式或Cayley-Hamilton前置；直接99次乘法高风险"
+      ],
+      "selectionReasons": [
+        "复用已教对角化；大幂用t缩短算术；不假设交换性"
+      ],
+      "conditionsAndBranches": [
+        "正整数幂；99奇数；B不可约掉或交换；全部三列保留"
+      ],
+      "checkAction": "PP逆=E、AP=PΛ；归纳乘法顺序；列系数逐项",
+      "rootMathApproval": "qa/学习主册-相似对角化与矩阵幂主控核验.json",
+      "independentTeachingApproval": "work/agents/remaining-math/similarity-power-review.json",
+      "closure": "qa/学习主册-相似对角化与矩阵幂独审闭环.json",
+      "status": "审定",
+      "sameRouteExamExpressionApproval": "work/agents/remaining-math/similarity-power-exam-expression-review.json"
+    },
+    {
+      "parentId": "M2-2019-Q23",
+      "originalRangeIds": [
+        "M2-2019-Q23-P01",
+        "M2-2019-Q23-P02"
+      ],
+      "completeTask": "求参数并构造P逆AP=B的可逆P",
+      "selectedRoute": "迹与行列式定参数，AP=PB按列先特征列再非齐次第二列",
+      "alternatives": [
+        "分别对角化A与B再拼两换基可行但双倍求解；直接九未知数冗余"
+      ],
+      "selectionReasons": [
+        "目标非对角但只有一个耦合，按列少算且容易验"
+      ],
+      "conditionsAndBranches": [
+        "相似不变量仅必要；第二列是p1−p2；P必须可逆"
+      ],
+      "checkAction": "参数回代，detP−8，完整三列AP=PB",
+      "rootMathApproval": "qa/学习主册-相似对角化与矩阵幂主控核验.json",
+      "independentTeachingApproval": "work/agents/remaining-math/similarity-power-review.json",
+      "closure": "qa/学习主册-相似对角化与矩阵幂独审闭环.json",
+      "status": "审定",
+      "sameRouteExamExpressionApproval": "work/agents/remaining-math/similarity-power-exam-expression-review.json"
+    }
+  ]
+}

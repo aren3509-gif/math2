@@ -1,0 +1,514 @@
+{
+  "schemaVersion": "fullbook-unit-draft-v1",
+  "status": "完整可审底稿，非正式已发布",
+  "actualModel": "gpt-6.1-sol",
+  "reasoningEffort": "high (inherited dispatch)",
+  "studentFirstReleasePolicy": "仅导出shortPrerequisites/method/guidedExample及通用自检；questionRecords包含作者订正源，不得整包导出首版，独立题解析与针对性反馈只在尝试后开放；2022Q6全部仅作者。",
+  "authorEvidence": {
+    "independentFile": "independent-SEQ-CONT-before-answer.json",
+    "sourcePages": "source-pages/",
+    "answerComparison": "六题答案均一致",
+    "sourceDifference": [
+      "2024解析物理p2称A和C都可取a_n=2^{(-1)^n}。该列确实使A恒5/2，但C外列在e²+e^(−2)与e^(1/2)+e^(−1/2)之间交替，不能作为C的反例。本稿C改用a_n=(−1)^n，原题未改，答案D不变。"
+    ],
+    "limitations": "作者侧施工与来源差异说明，未替主控终裁、WPS验收或学生成绩。"
+  },
+  "unitId": "U-SEQ-COMP-draft",
+  "title": "复合数列极限：连续能顺推，反推先核唯一性",
+  "dependsOn": [
+    "A01",
+    "A02",
+    "L01"
+  ],
+  "learningOutcomes": [
+    "能使用题设的已收敛条件设极限并转为方程。",
+    "能辨别外函数是否丢失符号或多根。",
+    "用合法反例排除假命题，用连续反解证明真命题。"
+  ],
+  "shortPrerequisites": [
+    {
+      "id": "SEQ-C01",
+      "title": "先分清题目有没有给原列收敛",
+      "body": [
+        {
+          "text": "若原列已收敛，才可先设有限极限L，再对连续函数用极限运算。连续性只保证从内向外，不能无条件倒推。",
+          "math": "x_n\\to L,\\ F\\text{在}L\\text{连续}\\Longrightarrow F(x_n)\\to F(L)"
+        },
+        {
+          "text": "同一个外值可能来自多个内值。要从外值返回内值，必须逐一核实际范围内能否唯一、连续反解。"
+        }
+      ],
+      "returnTo": "2017Q3第一笔"
+    },
+    {
+      "id": "SEQ-C02",
+      "title": "反证与反例承担不同任务",
+      "body": [
+        {
+          "text": "判断假命题，一个满足全部条件却不满足结论的反例就够。证明真命题须覆盖任意符合条件的数列，不能靠若干例子。"
+        },
+        {
+          "text": "若原列发散，可以先假设外列收敛，再用连续反函数逼得原列收敛而矛盾。反函数必须在实际值域内使用。"
+        }
+      ],
+      "returnTo": "命题判断与订正"
+    }
+  ],
+  "method": {
+    "id": "M-SEQ-COMP-candidate",
+    "relationshipToMap": "现M-SEQ覆盖复合数列与递推两种不同任务，建议主控按完整输入/规则细分，本稿不自行改正式方法库。",
+    "input": "已给原列或复合列的收敛条件",
+    "firstWrittenLine": "先标原列是否已知收敛及内层实际范围。",
+    "steps": [
+      "可设极限时设L",
+      "把外极限化为方程",
+      "核逆推的唯一性/反函数范围",
+      "逐选项证明或给合法反例"
+    ],
+    "conditions": [
+      "连续函数极限顺推需要原列收敛",
+      "逆推需在内层实际范围内有连续单值反解"
+    ],
+    "failureBoundaries": [
+      "平方、偶函数往往丢符号",
+      "不能把发散等同趋正无穷"
+    ],
+    "output": "完整命题真假与选项"
+  },
+  "guidedExampleId": "M2-2017-Q03",
+  "guidedExample": {
+    "first": "\\text{由已知收敛，设 }\\lim_{n\\to\\infty}x_n=L.",
+    "steps": [
+      {
+        "text": "① 原数列收敛，才能设有限极限L；四个外函数都连续，所以条件化为对应关于L的方程。"
+      },
+      {
+        "text": "② A只给sin L=0，不保证L=0；常数列π满足条件却不满足结论。B和C同取常数列−1，分别有−1+√1=0、−1+1=0，均不能推出L=0。"
+      },
+      {
+        "text": "③ D的方程是L+sin L=0；若L非0，由|sin L|<|L|矛盾，故L=0。",
+        "math": "L+\\sin L=0\\Longrightarrow |L|=|\\sin L|\\Longrightarrow L=0"
+      },
+      {
+        "text": "④ D正确。反例只是理论说明，未新增练习题。"
+      }
+    ],
+    "goal": "判断哪种复合极限条件足以推出已收敛数列的极限为0。",
+    "why": "先用已有收敛条件把问题降为一个常数方程，再核方程是否有额外根。",
+    "difficulty": "外函数可能把多个原值压成同一值，不能随意反推。",
+    "error": "sin L=0就断言L=0。",
+    "repair": "回SEQ-C01列完整方程及其所有可能根，返回步骤②。"
+  },
+  "independentPractice": {
+    "neutralQuestionIds": [
+      "M2-2024-Q04"
+    ],
+    "scope": "同一复合逆推工具的逆否方向检验，任务条件有变化；不冒称和2017Q3题意完全相同。",
+    "allocation": "主控待批准，首次只提供题面和中性题号。"
+  },
+  "delayedPlan": {
+    "nextDay": "用已做题重述顺推条件与一个合法反例，标保持。",
+    "oneWeek": "原题重试按实际接触记录；预留2022Q6不提前释放。"
+  },
+  "questionRecords": [
+    {
+      "parentId": "M2-2017-Q03",
+      "rangeIds": [
+        "M2-2017-Q03-WHOLE"
+      ],
+      "stem": "设数列 \\(\\{x_n\\}\\) 收敛，则（ ）。",
+      "options": [
+        {
+          "label": "A",
+          "text": "lim sin xn=0⇒lim xn=0",
+          "representation": "顺序核验用规范记法；完整公式仍见fullOriginalTextCandidate及页图"
+        },
+        {
+          "label": "B",
+          "text": "lim(xn+√|xn|)=0⇒lim xn=0",
+          "representation": "顺序核验用规范记法；完整公式仍见fullOriginalTextCandidate及页图"
+        },
+        {
+          "label": "C",
+          "text": "lim(xn+xn²)=0⇒lim xn=0",
+          "representation": "顺序核验用规范记法；完整公式仍见fullOriginalTextCandidate及页图"
+        },
+        {
+          "label": "D",
+          "text": "lim(xn+sin xn)=0⇒lim xn=0",
+          "representation": "顺序核验用规范记法；完整公式仍见fullOriginalTextCandidate及页图"
+        }
+      ],
+      "score": 4,
+      "kind": "choice",
+      "sources": [
+        {
+          "sourceId": "src14",
+          "kind": "answer",
+          "relativePath": "资料/答案解析/数学二解析2017.pdf",
+          "physicalPage": 1,
+          "printedPage": null,
+          "sha256": "1d3139cd551956372dec524156132f099a54f23eb05812d07feec9679000bb16",
+          "pageVerification": "历史定位，待本轮逐页核对"
+        },
+        {
+          "sourceId": "src1",
+          "kind": "paper",
+          "relativePath": "资料/真题原卷/2017年考研数学（二）真题.pdf",
+          "physicalPage": 1,
+          "printedPage": 1,
+          "sha256": "a9628443881a31ebeafa9b2e6599adb1e2cfff72c8fe01adc9547ff53663f839",
+          "pageVerification": "主控原页已核"
+        }
+      ],
+      "authorOnlyReserved": false,
+      "audience": "作者完整主解；独立题仅在完成尝试后导出订正",
+      "prerequisites": [
+        "A01",
+        "A02",
+        "L01"
+      ],
+      "answer": "D",
+      "independentDerivation": [
+        "已知原数列收敛，设极限L。连续性允许将四个复合表达式的极限改写为对应函数在L的值。",
+        "A假：理论反例常数列x_n=π，sin x_n=0而L=π非0。",
+        "B假：常数列x_n=−1给L+√|L|=0，L仍非0。",
+        "C假：同一常数列−1给L+L²=0，L非0。",
+        "D真：L+sinL=0。若L≠0，|sinL|<|L|，矛盾。严格不等式在0<|L|≤1时由基本三角不等式成立，|L|>1时由|sinL|≤1<|L|成立，|L|=1时|sin1|<1。故L=0。"
+      ],
+      "check": "不能擅自去掉题设收敛；A、B、C各用满足原条件的完整反例，D给出唯一根而不从sinL=0错误反推L=0。",
+      "classificationCandidate": "连续复合与反解极限；不以递推法硬套",
+      "teaching": {
+        "first": "\\text{由已知收敛，设 }\\lim_{n\\to\\infty}x_n=L.",
+        "steps": [
+          {
+            "text": "① 原数列收敛，才能设有限极限L；四个外函数都连续，所以条件化为对应关于L的方程。"
+          },
+          {
+            "text": "② A只给sin L=0，不保证L=0；常数列π满足条件却不满足结论。B和C同取常数列−1，分别有−1+√1=0、−1+1=0，均不能推出L=0。"
+          },
+          {
+            "text": "③ D的方程是L+sin L=0；若L非0，由|sin L|<|L|矛盾，故L=0。",
+            "math": "L+\\sin L=0\\Longrightarrow |L|=|\\sin L|\\Longrightarrow L=0"
+          },
+          {
+            "text": "④ D正确。反例只是理论说明，未新增练习题。"
+          }
+        ],
+        "goal": "判断哪种复合极限条件足以推出已收敛数列的极限为0。",
+        "why": "先用已有收敛条件把问题降为一个常数方程，再核方程是否有额外根。",
+        "difficulty": "外函数可能把多个原值压成同一值，不能随意反推。",
+        "selectionReason": "先设有限L再逐项解外函数方程",
+        "breakthrough": "反推要核唯一范围；按本题第一笔依次落实，不转入本题未要求的其他任务。",
+        "errorsAndRemediation": [
+          {
+            "wrong": "不设已知极限就猜列",
+            "returnAnchor": "SEQ-C01",
+            "action": "先设L"
+          },
+          {
+            "wrong": "平方后漏负解",
+            "returnAnchor": "SEQ-C02",
+            "action": "保留实范围内全部根"
+          }
+        ]
+      },
+      "sourceAnswerComparison": "答案一致，已先独立落盘再实看对应解析",
+      "reviewStatus": "待主控独立复核与用途批准，不授发布",
+      "completeParentTeaching": [
+        {
+          "first": "\\text{由已知收敛，设 }\\lim_{n\\to\\infty}x_n=L.",
+          "steps": [
+            {
+              "text": "① 原数列收敛，才能设有限极限L；四个外函数都连续，所以条件化为对应关于L的方程。"
+            },
+            {
+              "text": "② A只给sin L=0，不保证L=0；常数列π满足条件却不满足结论。B和C同取常数列−1，分别有−1+√1=0、−1+1=0，均不能推出L=0。"
+            },
+            {
+              "text": "③ D的方程是L+sin L=0；若L非0，由|sin L|<|L|矛盾，故L=0。",
+              "math": "L+\\sin L=0\\Longrightarrow |L|=|\\sin L|\\Longrightarrow L=0"
+            },
+            {
+              "text": "④ D正确。反例只是理论说明，未新增练习题。"
+            }
+          ],
+          "goal": "判断哪种复合极限条件足以推出已收敛数列的极限为0。",
+          "why": "先用已有收敛条件把问题降为一个常数方程，再核方程是否有额外根。",
+          "difficulty": "外函数可能把多个原值压成同一值，不能随意反推。",
+          "selectionReason": "先设有限L再逐项解外函数方程",
+          "breakthrough": "反推要核唯一范围；按本题第一笔依次落实，不转入本题未要求的其他任务。",
+          "errorsAndRemediation": [
+            {
+              "wrong": "不设已知极限就猜列",
+              "returnAnchor": "SEQ-C01",
+              "action": "先设L"
+            },
+            {
+              "wrong": "平方后漏负解",
+              "returnAnchor": "SEQ-C02",
+              "action": "保留实范围内全部根"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "parentId": "M2-2022-Q06",
+      "rangeIds": [
+        "M2-2022-Q06-WHOLE"
+      ],
+      "stem": "设数列 $\\{x_n\\}$ 满足 $-\\dfrac\\pi2\\le x_n\\le\\dfrac\\pi2$，则（ ）",
+      "options": [
+        {
+          "label": "A",
+          "text": "若lim cos(sin x_n)存在，则lim x_n存在。"
+        },
+        {
+          "label": "B",
+          "text": "若lim sin(cos x_n)存在，则lim x_n存在。"
+        },
+        {
+          "label": "C",
+          "text": "若lim cos(sin x_n)存在，则lim sin x_n存在，但lim x_n不一定存在。"
+        },
+        {
+          "label": "D",
+          "text": "若lim sin(cos x_n)存在，则lim cos x_n存在，但lim x_n不一定存在。"
+        }
+      ],
+      "score": 5,
+      "kind": "choice",
+      "sources": [
+        {
+          "sourceId": "src19",
+          "kind": "answer",
+          "relativePath": "资料/答案解析/数学二解析2022.pdf",
+          "physicalPage": 6,
+          "printedPage": null,
+          "sha256": "48b64e28c1cc881231c846850acf9fd32e376becc5875f5055b570be949a7463",
+          "pageVerification": "历史定位，待本轮逐页核对"
+        },
+        {
+          "sourceId": "src19",
+          "kind": "answer",
+          "relativePath": "资料/答案解析/数学二解析2022.pdf",
+          "physicalPage": 7,
+          "printedPage": null,
+          "sha256": "48b64e28c1cc881231c846850acf9fd32e376becc5875f5055b570be949a7463",
+          "pageVerification": "历史定位，待本轮逐页核对"
+        },
+        {
+          "sourceId": "src6",
+          "kind": "paper",
+          "relativePath": "资料/真题原卷/2022年考研数学（二）真题.pdf",
+          "physicalPage": 1,
+          "printedPage": 1,
+          "sha256": "9a1648a23f18bf6670168262c113d7e007e5fa30b6dd6df5bcf5dd1ea39c259d",
+          "pageVerification": "主控原页已核"
+        }
+      ],
+      "authorOnlyReserved": true,
+      "audience": "作者完整主解；独立题仅在完成尝试后导出订正",
+      "prerequisites": [
+        "A01",
+        "A02",
+        "L01"
+      ],
+      "answer": "D",
+      "independentDerivation": [
+        "A、B取x_n=(−1)^nπ/6，在给定区间内且原列不收敛，cos(sin x_n)与sin(cos x_n)均为常数，所以不能推出x_n收敛。",
+        "同一列sin x_n=(−1)^n/2不收敛而cos(sin x_n)=cos(1/2)恒定，C也假。",
+        "D：cos x_n∈[0,1]，sin在[0,1]上严格增并有连续反函数arcsin；若sin(cos x_n)→c，则c∈[0,sin1]，cos x_n=arcsin[sin(cos x_n)]→arcsin c。",
+        "原列仍可用上述±π/6反例不收敛，故D完整陈述成立。"
+      ],
+      "check": "反函数必须选对单射区间；cos(sin x)丢失x的正负，sin(cos x)只能反解cos x而非x。",
+      "classificationCandidate": "M-SEQ中的连续可逆复合回推，不需要单调有界收敛证明",
+      "teaching": {
+        "first": "x_n\\in[-\\pi/2,\\pi/2]\\Longrightarrow \\cos x_n\\in[0,1].",
+        "steps": [
+          {
+            "text": "① A和B的推断都可能丢原列的正负信息。取x_n=(−1)^nπ/6，原列发散但两种复合外值均恒定，故A、B假。"
+          },
+          {
+            "text": "② 同一列sin x_n在±1/2间交替，cos(sin x_n)却恒定，所以C假。"
+          },
+          {
+            "text": "③ D令z_n=cos x_n，范围[0,1]。sin在该区间单射，且arcsin在像区间连续，因此能反解回z_n的极限。",
+            "math": "\\sin z_n\\to c\\in[0,\\sin1]\\Longrightarrow z_n=\\arcsin(\\sin z_n)\\to\\arcsin c"
+          },
+          {
+            "text": "④ 原列仍可因±π/6交替而不收敛，D完整陈述成立。仅作者预留卷核验，不导出学生首版。"
+          }
+        ],
+        "goal": "判断复合数列收敛能反推哪一层的收敛。",
+        "why": "先核外函数在实际内层值域是否有连续反函数，再看会否丢符号。",
+        "difficulty": "能反解cos x_n不等于能反解x_n。",
+        "error": "只因sin、cos连续就用连续性逆推。",
+        "repair": "回SEQ-C02核单射区间，返回步骤③。"
+      },
+      "sourceAnswerComparison": "答案一致，已先独立落盘再实看对应解析",
+      "reviewStatus": "待主控独立复核与用途批准，不授发布"
+    },
+    {
+      "parentId": "M2-2024-Q04",
+      "rangeIds": [
+        "M2-2024-Q04-WHOLE"
+      ],
+      "stem": "已知数列 $\\{a_n\\}$（$a_n\\ne0$），若 $\\{a_n\\}$ 发散，则（ ）。",
+      "options": [
+        {
+          "label": "A",
+          "text": "$\\{a_n+1/a_n\\}$ 发散"
+        },
+        {
+          "label": "B",
+          "text": "$\\{a_n-1/a_n\\}$ 发散"
+        },
+        {
+          "label": "C",
+          "text": "$\\{e^{a_n}+e^{-a_n}\\}$ 发散"
+        },
+        {
+          "label": "D",
+          "text": "$\\{e^{a_n}-e^{-a_n}\\}$ 发散"
+        }
+      ],
+      "score": 5,
+      "kind": "choice",
+      "sources": [
+        {
+          "sourceId": "src8",
+          "kind": "paper",
+          "relativePath": "资料/真题原卷/2024年考研数学（二）真题.pdf",
+          "physicalPage": 2,
+          "printedPage": 1,
+          "sha256": "b359bba35eab0ba30433a0da2b3dbb85aa2b05ccaed9ade4a3b08b1933df2279",
+          "pageVerification": "主控已核"
+        },
+        {
+          "year": 2024,
+          "kind": "answer",
+          "relativePath": "资料/答案解析/数学二解析2024.pdf",
+          "sha256": "97d7afcdb0a05562d5cba7612fa21e84b6c48fa1dab942c9dc06d5a81f7bd067",
+          "sourceId": "src21",
+          "pages": 9,
+          "originalPath": "D:\\ChatGPT\\数二手册\\数二历年真题\\数学二解析2024.pdf",
+          "sourceVerification": "字节核同；完整题面与数学按工单验收",
+          "physicalPage": 1
+        },
+        {
+          "year": 2024,
+          "kind": "answer",
+          "relativePath": "资料/答案解析/数学二解析2024.pdf",
+          "sha256": "97d7afcdb0a05562d5cba7612fa21e84b6c48fa1dab942c9dc06d5a81f7bd067",
+          "sourceId": "src21",
+          "pages": 9,
+          "originalPath": "D:\\ChatGPT\\数二手册\\数二历年真题\\数学二解析2024.pdf",
+          "sourceVerification": "字节核同；完整题面与数学按工单验收",
+          "physicalPage": 2
+        }
+      ],
+      "authorOnlyReserved": false,
+      "audience": "作者完整主解；独立题仅在完成尝试后导出订正",
+      "prerequisites": [
+        "A01",
+        "A02",
+        "L01"
+      ],
+      "answer": "D",
+      "independentDerivation": [
+        "A反例：a_n在2和1/2间交替，原列发散，但a_n+1/a_n恒为5/2。",
+        "B反例：a_n=(−1)^n，原列发散但a_n−1/a_n恒0。",
+        "C同用a_n=(−1)^n，e^{a_n}+e^{−a_n}恒e+1/e。",
+        "D反证：若b_n=e^{a_n}−e^{−a_n}收敛于有限L，令t_n=e^{a_n}>0，解二次方程t_n²−b_nt_n−1=0取正根，t_n=(b_n+√(b_n²+4))/2。",
+        "故t_n→(L+√(L²+4))/2>0，取连续实对数得a_n收敛，矛盾。因此D列必发散。"
+      ],
+      "check": "发散包含无穷和振荡，不能仅用一组a_n验证真命题；正根反解覆盖全部实a_n。反例列全部非零。",
+      "classificationCandidate": "连续可逆复合的逆否命题；不擅加a_n恒正",
+      "teaching": {
+        "first": "\\text{逐项问：若外层列收敛，能否唯一、连续地反解出 }a_n?",
+        "steps": [
+          {
+            "text": "① A取理论反例a_n在2与1/2间交替，原列非零且发散，但a_n+1/a_n恒5/2。"
+          },
+          {
+            "text": "② B取a_n=(−1)^n，差a_n−1/a_n恒0；C用同一列，e^(a_n)+e^(−a_n)恒e+1/e，所以A、B、C均不一定发散。"
+          },
+          {
+            "text": "③ D反证。若b_n=e^(a_n)−e^(−a_n)→L有限，令t_n=e^(a_n)>0解二次方程，只能取正根。",
+            "math": "t_n^2-b_nt_n-1=0,\\quad t_n=\\frac{b_n+\\sqrt{b_n^2+4}}2"
+          },
+          {
+            "text": "④ 这个正根连续且极限严格正，再取对数就迫使原列收敛，与题设矛盾。",
+            "math": "a_n=\\ln\\frac{b_n+\\sqrt{b_n^2+4}}2\\to\\ln\\frac{L+\\sqrt{L^2+4}}2"
+          },
+          {
+            "text": "⑤ 故D列必发散，选D。"
+          }
+        ],
+        "goal": "从原列发散判断哪一种变换后必发散。",
+        "why": "真命题要覆盖所有原列，适合反证后用可逆变换逼回原列收敛；反例负责排除错误选项。",
+        "difficulty": "发散可以振荡也可以无界，不能把发散擅自理解为趋正无穷。",
+        "selectionReason": "逆否检反解，其余给合法反例",
+        "breakthrough": "外层偶性可丢符号，反例须实际算外列；按本题第一笔依次落实，不转入本题未要求的其他任务。",
+        "errorsAndRemediation": [
+          {
+            "wrong": "解析C反例照搬2与1/2",
+            "returnAnchor": "SEQ-C02",
+            "action": "改用(−1)^n并验外列"
+          },
+          {
+            "wrong": "外列收敛就认原列收敛",
+            "returnAnchor": "SEQ-C01",
+            "action": "查实际范围连续单值反解"
+          }
+        ]
+      },
+      "sourceAnswerComparison": "答案一致，已先独立落盘再实看对应解析",
+      "reviewStatus": "待主控独立复核与用途批准，不授发布",
+      "completeParentTeaching": [
+        {
+          "first": "\\text{逐项问：若外层列收敛，能否唯一、连续地反解出 }a_n?",
+          "steps": [
+            {
+              "text": "① A取理论反例a_n在2与1/2间交替，原列非零且发散，但a_n+1/a_n恒5/2。"
+            },
+            {
+              "text": "② B取a_n=(−1)^n，差a_n−1/a_n恒0；C用同一列，e^(a_n)+e^(−a_n)恒e+1/e，所以A、B、C均不一定发散。"
+            },
+            {
+              "text": "③ D反证。若b_n=e^(a_n)−e^(−a_n)→L有限，令t_n=e^(a_n)>0解二次方程，只能取正根。",
+              "math": "t_n^2-b_nt_n-1=0,\\quad t_n=\\frac{b_n+\\sqrt{b_n^2+4}}2"
+            },
+            {
+              "text": "④ 这个正根连续且极限严格正，再取对数就迫使原列收敛，与题设矛盾。",
+              "math": "a_n=\\ln\\frac{b_n+\\sqrt{b_n^2+4}}2\\to\\ln\\frac{L+\\sqrt{L^2+4}}2"
+            },
+            {
+              "text": "⑤ 故D列必发散，选D。"
+            }
+          ],
+          "goal": "从原列发散判断哪一种变换后必发散。",
+          "why": "真命题要覆盖所有原列，适合反证后用可逆变换逼回原列收敛；反例负责排除错误选项。",
+          "difficulty": "发散可以振荡也可以无界，不能把发散擅自理解为趋正无穷。",
+          "selectionReason": "逆否检反解，其余给合法反例",
+          "breakthrough": "外层偶性可丢符号，反例须实际算外列；按本题第一笔依次落实，不转入本题未要求的其他任务。",
+          "errorsAndRemediation": [
+            {
+              "wrong": "解析C反例照搬2与1/2",
+              "returnAnchor": "SEQ-C02",
+              "action": "改用(−1)^n并验外列"
+            },
+            {
+              "wrong": "外列收敛就认原列收敛",
+              "returnAnchor": "SEQ-C01",
+              "action": "查实际范围连续单值反解"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "visualPlan": "目前原题的困难是唯一性与量词，可用逐项方程/反例直接说明；不添无关图。"
+}

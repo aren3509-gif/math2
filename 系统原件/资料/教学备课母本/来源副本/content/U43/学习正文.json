@@ -1,0 +1,331 @@
+{
+  "schemaVersion": "main-learning-body-v1",
+  "unitId": "U43",
+  "workedParentIds": [
+    "M2-2019-Q12",
+    "M2-2023-Q12"
+  ],
+  "sections": [
+    {
+      "id": "U43_START",
+      "title": "弧长：先用斜率构造长度因子",
+      "level": 2,
+      "blocks": [
+        {
+          "kind": "paragraph",
+          "text": "先会基本求导、连续变限积分求导和定积分。曲线长度累加的是小段长度，不是曲线高度，也不是斜率本身。"
+        }
+      ]
+    },
+    {
+      "id": "ARC_BASE",
+      "title": "从勾股关系读出弧长公式",
+      "level": 2,
+      "blocks": [
+        {
+          "kind": "equation",
+          "latex": "ds=\\sqrt{dx^2+dy^2}=\\sqrt{1+(y^{\\prime})^2}\\,dx,\\qquad L=\\int_a^b\\sqrt{1+(y^{\\prime})^2}\\,dx.",
+          "editable": true
+        },
+        {
+          "kind": "paragraph",
+          "text": "上式适用于 $y$ 在闭区间连续可微的情形。把曲线分成很短的小段，每段的水平、竖直变化近似为 $dx,y^{\\prime}dx$，勾股合成长度，再取分割极限得到公式。参数曲线则用："
+        },
+        {
+          "kind": "equation",
+          "latex": "ds=\\sqrt{(x^{\\prime}(t))^2+(y^{\\prime}(t))^2}\\,dt.",
+          "editable": true
+        },
+        {
+          "kind": "note",
+          "text": "参数若反向走，长度因子仍非负；弧长平方根不能随意丢绝对值。先确认区间或参数段是否描完整且没有重复描线。",
+          "styleRole": "旁注"
+        }
+      ]
+    },
+    {
+      "id": "ARC_LOGCOS",
+      "title": "开方前先确认余弦的符号",
+      "level": 2,
+      "blocks": [
+        {
+          "kind": "question",
+          "parentId": "M2-2019-Q12",
+          "rangeIds": [
+            "M2-2019-Q12-WHOLE"
+          ],
+          "stem": "曲线 $y=\\ln\\cos x$（$0\\le x\\le\\dfrac\\pi6$）的弧长为 ______。",
+          "options": [],
+          "score": 4,
+          "sources": [
+            {
+              "sourceId": "src16",
+              "kind": "answer",
+              "relativePath": "资料/答案解析/数学二解析2019.pdf",
+              "physicalPage": 3,
+              "printedPage": null,
+              "sha256": "9b4d596acfa9e88c1ed468c0af0fbfa05b18d6053ee83da90e7ee01b2473516c",
+              "pageVerification": "本轮已实看此物理页对应完整题面/题解段；原历史定位保留为来源身份，不再表示当前未读。"
+            },
+            {
+              "sourceId": "src3",
+              "kind": "paper",
+              "relativePath": "资料/真题原卷/2019年考研数学（二）真题.pdf",
+              "physicalPage": 2,
+              "printedPage": 2,
+              "sha256": "283a55598e5cc520eff263ae30ed5c5eaf3896bb46435ac720a07871a6cd01a9",
+              "pageVerification": "主控原页已核"
+            }
+          ],
+          "originalParts": []
+        },
+        {
+          "kind": "note",
+          "text": "考点：弧长、三角恒等式与对数原函数。突破：先化简长度因子，再求一个基础积分。",
+          "styleRole": "旁注"
+        },
+        {
+          "kind": "paragraph",
+          "text": "记 $\\tan x=\\sin x/\\cos x$、$\\sec x=1/\\cos x$。本区间 $\\cos x>0$，对数有定义，且："
+        },
+        {
+          "kind": "equation",
+          "latex": "y^{\\prime}=-\\tan x,\\qquad\\sqrt{1+\\tan^2x}=|\\sec x|=\\sec x.",
+          "editable": true
+        },
+        {
+          "kind": "equation",
+          "latex": "\\frac{d}{dx}\\ln(\\sec x+\\tan x)=\\frac{\\sec x\\tan x+\\sec^2x}{\\sec x+\\tan x}=\\sec x.",
+          "editable": true
+        },
+        {
+          "kind": "paragraph",
+          "text": "这里 $\\sec x+\\tan x>0$，所以对数无额外绝对值分支。代入两端："
+        },
+        {
+          "kind": "equation",
+          "latex": "L=[\\ln(\\sec x+\\tan x)]_0^{\\pi/6}=\\ln\\left(\\frac2{\\sqrt3}+\\frac1{\\sqrt3}\\right)=\\boxed{\\frac12\\ln3}.",
+          "editable": true
+        },
+        {
+          "kind": "note",
+          "text": "长度因子在 $x>0$ 时严格大于1，因此结果应大于横向跨度 $\\pi/6$。若写成积分lncos，返回弧长公式；若去绝对值没有依据，先回给定区间的cos正号。",
+          "styleRole": "旁注"
+        },
+        {
+          "kind": "note",
+          "text": "考场保留弧长公式、余弦为正及根式绝对值化简、原函数和区间代值；三角记号解释及常规求导可压缩。",
+          "styleRole": "旁注"
+        }
+      ]
+    },
+    {
+      "id": "ARC_INTEGRAL",
+      "title": "曲线没有另给区间时，先核自然实定义域",
+      "level": 2,
+      "blocks": [
+        {
+          "kind": "question",
+          "parentId": "M2-2023-Q12",
+          "rangeIds": [
+            "M2-2023-Q12-WHOLE"
+          ],
+          "stem": "设 $y(x)=\\displaystyle\\int_{-\\sqrt3}^{x}\\sqrt{3-t^2}\\,dt$，则此曲线的弧长为________。",
+          "options": [],
+          "score": 5,
+          "sources": [
+            {
+              "sourceId": "src20",
+              "kind": "answer",
+              "relativePath": "资料/答案解析/数学二解析2023.pdf",
+              "physicalPage": 4,
+              "printedPage": null,
+              "sha256": "4c2b6092263b70befba9c18e5c71890faba90e0bef6b60ede08ca108d975c317",
+              "pageVerification": "本轮已实看此物理页对应完整题面/题解段；原历史定位保留为来源身份，不再表示当前未读。"
+            },
+            {
+              "sourceId": "src20",
+              "kind": "answer",
+              "relativePath": "资料/答案解析/数学二解析2023.pdf",
+              "physicalPage": 5,
+              "printedPage": null,
+              "sha256": "4c2b6092263b70befba9c18e5c71890faba90e0bef6b60ede08ca108d975c317",
+              "pageVerification": "本轮已实看此物理页对应完整题面/题解段；原历史定位保留为来源身份，不再表示当前未读。"
+            },
+            {
+              "sourceId": "src7",
+              "kind": "paper",
+              "relativePath": "资料/真题原卷/2023年考研数学（二）真题.pdf",
+              "physicalPage": 4,
+              "printedPage": null,
+              "sha256": "393af7b66b5cae23624d6fc1afa22e4545b88516938bfb20e184d8cd35e77505",
+              "pageVerification": "主控原页已核"
+            }
+          ],
+          "originalParts": []
+        },
+        {
+          "kind": "note",
+          "text": "考点：定义域、FTC斜率、弧长与根式求积。难点：完整曲线还包括负半轴，不能只凭下限负数就忽略它。",
+          "styleRole": "旁注"
+        },
+        {
+          "kind": "paragraph",
+          "text": "被积根式实值要求 $-\\sqrt3\\le t\\le\\sqrt3$；积分从左端 $-\\sqrt3$ 出发，完整曲线的自然实定义域为 $[-\\sqrt3,\\sqrt3]$。内核连续，由基本定理，内部 $y^{\\prime}=\\sqrt{3-x^2}$，并可连续延至两端。"
+        },
+        {
+          "kind": "equation",
+          "latex": "L=\\int_{-\\sqrt3}^{\\sqrt3}\\sqrt{4-x^2}\\,dx.",
+          "editable": true
+        },
+        {
+          "kind": "paragraph",
+          "text": "求这个根式积分时，令 $x=2\\sin u$，取 $u\\in[-\\pi/3,\\pi/3]$。这是正弦的单调支，且余弦为正，$dx=2\\cos u\\,du$ 且 $\\sqrt{4-x^2}=2\\cos u$，没有漏负号或负半段。"
+        },
+        {
+          "kind": "equation",
+          "latex": "\\cos^2u=\\frac{1+\\cos2u}{2},\\qquad L=2\\int_{-\\pi/3}^{\\pi/3}(1+\\cos2u)\\,du=\\left[2u+\\sin2u\\right]_{-\\pi/3}^{\\pi/3}=\\boxed{\\frac{4\\pi}{3}+\\sqrt3}.",
+          "editable": true
+        },
+        {
+          "kind": "paragraph",
+          "text": "交接：连续变限积分先提供斜率，弧长公式把目标变成根式定积分；三角换元再把这个积分变成基本三角幂，最后返回完整曲线的长度。无需先求y的完整表达式。"
+        },
+        {
+          "kind": "note",
+          "text": "结果至少为总横跨 $2\\sqrt3$。若少一半，返回原区间两端；若换元后还保留旧端点，先把 $x=\\pm\\sqrt3$ 分别代入 $u=\\arcsin(x/2)$。",
+          "styleRole": "旁注"
+        },
+        {
+          "kind": "note",
+          "text": "考场保留自然实定义域、变限积分求导得到的斜率、完整弧长积分、三角换元的单调支及新上下限和结果；降幂与代端点运算可压缩，不省负半段。",
+          "styleRole": "旁注"
+        }
+      ]
+    }
+  ],
+  "authorMetadata": {
+    "stage": "隔离审稿",
+    "sourceSnapshots": {
+      "M2-2019-Q12": {
+        "parentId": "M2-2019-Q12",
+        "fullOriginal": "曲线 $y=\\ln\\cos x$（$0\\le x\\le\\dfrac\\pi6$）的弧长为 ______。",
+        "options": [],
+        "score": 4,
+        "sources": [
+          {
+            "sourceId": "src16",
+            "kind": "answer",
+            "relativePath": "资料/答案解析/数学二解析2019.pdf",
+            "physicalPage": 3,
+            "printedPage": null,
+            "sha256": "9b4d596acfa9e88c1ed468c0af0fbfa05b18d6053ee83da90e7ee01b2473516c",
+            "pageVerification": "本轮已实看此物理页对应完整题面/题解段；原历史定位保留为来源身份，不再表示当前未读。"
+          },
+          {
+            "sourceId": "src3",
+            "kind": "paper",
+            "relativePath": "资料/真题原卷/2019年考研数学（二）真题.pdf",
+            "physicalPage": 2,
+            "printedPage": 2,
+            "sha256": "283a55598e5cc520eff263ae30ed5c5eaf3896bb46435ac720a07871a6cd01a9",
+            "pageVerification": "主控原页已核"
+          }
+        ],
+        "rangeIds": [
+          "M2-2019-Q12-WHOLE"
+        ],
+        "authorOnlyReserved": false,
+        "sourceReference": {
+          "path": "work/agents/figures-typeset/fullbook-integrals/U-INT-ARC-SURFACE-complete-draft.json",
+          "sha256": "daf2c83b1af690b8b6bb5e2424b64d660b3694ae8981cc4e785933849c1b6f20",
+          "field": "questionRecords/0"
+        },
+        "originalParts": [
+          {
+            "id": "M2-2019-Q12-WHOLE",
+            "originalMarker": null,
+            "rangeKind": "unnumbered-whole",
+            "text": "曲线 $y=\\ln\\cos x$（$0\\le x\\le\\dfrac\\pi6$）的弧长为 ______。",
+            "sharedConditions": "曲线 $y=\\ln\\cos x$（$0\\le x\\le\\dfrac\\pi6$）的弧长为 ______。",
+            "mathematics": {
+              "result": "ln3/2",
+              "connectedFullParentDerivationRef": "#/questionRecords/0/completeParentTeaching"
+            },
+            "teaching": {
+              "connectedFullParentLessonRef": "#/questionRecords/0/completeParentTeaching",
+              "retainAllOriginalPartsInOrder": true,
+              "notIndependentProblemCount": "原问不另计新父题，未编号多目标保持WHOLE。"
+            }
+          }
+        ]
+      },
+      "M2-2023-Q12": {
+        "parentId": "M2-2023-Q12",
+        "fullOriginal": "设 $y(x)=\\displaystyle\\int_{-\\sqrt3}^{x}\\sqrt{3-t^2}\\,dt$，则此曲线的弧长为________。",
+        "options": [],
+        "score": 5,
+        "sources": [
+          {
+            "sourceId": "src20",
+            "kind": "answer",
+            "relativePath": "资料/答案解析/数学二解析2023.pdf",
+            "physicalPage": 4,
+            "printedPage": null,
+            "sha256": "4c2b6092263b70befba9c18e5c71890faba90e0bef6b60ede08ca108d975c317",
+            "pageVerification": "本轮已实看此物理页对应完整题面/题解段；原历史定位保留为来源身份，不再表示当前未读。"
+          },
+          {
+            "sourceId": "src20",
+            "kind": "answer",
+            "relativePath": "资料/答案解析/数学二解析2023.pdf",
+            "physicalPage": 5,
+            "printedPage": null,
+            "sha256": "4c2b6092263b70befba9c18e5c71890faba90e0bef6b60ede08ca108d975c317",
+            "pageVerification": "本轮已实看此物理页对应完整题面/题解段；原历史定位保留为来源身份，不再表示当前未读。"
+          },
+          {
+            "sourceId": "src7",
+            "kind": "paper",
+            "relativePath": "资料/真题原卷/2023年考研数学（二）真题.pdf",
+            "physicalPage": 4,
+            "printedPage": null,
+            "sha256": "393af7b66b5cae23624d6fc1afa22e4545b88516938bfb20e184d8cd35e77505",
+            "pageVerification": "主控原页已核"
+          }
+        ],
+        "rangeIds": [
+          "M2-2023-Q12-WHOLE"
+        ],
+        "authorOnlyReserved": false,
+        "sourceReference": {
+          "path": "work/agents/figures-typeset/fullbook-integrals/U-INT-ARC-SURFACE-complete-draft.json",
+          "sha256": "daf2c83b1af690b8b6bb5e2424b64d660b3694ae8981cc4e785933849c1b6f20",
+          "field": "questionRecords/1"
+        },
+        "originalParts": [
+          {
+            "id": "M2-2023-Q12-WHOLE",
+            "originalMarker": null,
+            "rangeKind": "unnumbered-whole",
+            "text": "设 $y(x)=\\displaystyle\\int_{-\\sqrt3}^{x}\\sqrt{3-t^2}\\,dt$，则此曲线的弧长为________。",
+            "sharedConditions": "设 $y(x)=\\displaystyle\\int_{-\\sqrt3}^{x}\\sqrt{3-t^2}\\,dt$，则此曲线的弧长为________。",
+            "mathematics": {
+              "result": "4π/3+√3",
+              "connectedFullParentDerivationRef": "#/questionRecords/1/completeParentTeaching"
+            },
+            "teaching": {
+              "connectedFullParentLessonRef": "#/questionRecords/1/completeParentTeaching",
+              "retainAllOriginalPartsInOrder": true,
+              "notIndependentProblemCount": "原问不另计新父题，未编号多目标保持WHOLE。"
+            }
+          }
+        ]
+      }
+    },
+    "choiceDraft": "data/正文优选工单-降阶弧长旋转体-选法草稿.json",
+    "exportPolicy": "只导出sections",
+    "navigation": "后置",
+    "notationNormalization": "完整保留原题数学命令和cases行分隔；仅移除历史“题干原文 ”标签。禁止全局减反斜杠转义，原文快照与来源原字节保留。"
+  }
+}

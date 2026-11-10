@@ -1,0 +1,906 @@
+{
+  "unitId": "U-DERIV-PARAMETER-draft",
+  "title": "参数曲线先定点和局部条件，再求所需导数",
+  "domain": "一元参数微分",
+  "dependsOn": [
+    "D01链式法则及导数定义",
+    "点斜式",
+    "基本极限"
+  ],
+  "shortPrerequisites": [
+    {
+      "anchor": "DPAR-B01",
+      "title": "参数是沿曲线的位置标签 先找真实坐标",
+      "blocks": [
+        {
+          "text": "参数t一般不是横坐标。给t0时，点是 $(x(t_0),y(t_0))$，导数之比才是切线斜率。若目标处 $x^\\prime(t_0)\\ne0$，附近可用x作为自变量。",
+          "latex": "\\frac{dy}{dx}=\\frac{dy/dt}{dx/dt}"
+        }
+      ]
+    },
+    {
+      "anchor": "DPAR-B02",
+      "title": "二阶导还要再换一次自变量",
+      "blocks": [
+        {
+          "text": "第一阶斜率写成t的函数后，对x求导应先对t求导，再除一次dx/dt。分子里“再求一次t导数”本身还不是二阶x导数。",
+          "latex": "\\frac{d^2y}{dx^2}=\\frac{\\dfrac d{dt}\\left(\\dfrac{dy/dt}{dx/dt}\\right)}{dx/dt}\\quad(dx/dt\\ne0)"
+        }
+      ]
+    },
+    {
+      "anchor": "DPAR-B03",
+      "title": "点斜式与截距",
+      "blocks": [
+        {
+          "text": "点 $(x_0,y_0)$、有限斜率m的切线是下式。y轴截距是令直线上横坐标X为0得到的纵坐标，并不默认等于正的距离。",
+          "latex": "Y-y_0=m(X-x_0),\\qquad Y|_{X=0}=y_0-mx_0"
+        }
+      ]
+    },
+    {
+      "anchor": "DPAR-B04",
+      "title": "外部极限变量与曲线采样点分开",
+      "blocks": [
+        {
+          "text": "外面的大变量X趋无穷，但函数输入可能趋某个有限点a。令增量h=c/X，先写差商，就知道实际需要的是a处导数。",
+          "latex": "X[f(a+c/X)-f(a)]=c\\,\\frac{f(a+h)-f(a)}h,\\qquad h=c/X\\to0"
+        }
+      ]
+    }
+  ],
+  "methodDefinition": {
+    "firstWrittenLine": "先核目标参数/横坐标，再算x_t是否非零。",
+    "steps": [
+      "真实点坐标",
+      "横向导数局部条件",
+      "一阶斜率",
+      "所需时再除一次横向导数",
+      "点斜式/差商等原任务输出",
+      "代点回查"
+    ],
+    "classification": "切线截距、二阶导、导数型极限是三种完整输出；不把不同目标硬计同任务独立检验。"
+  },
+  "guidedExample": {
+    "parentId": "M2-2019-Q10",
+    "goal": "由指定参数点求切线在y轴上的截距。",
+    "conditionsAndUses": [
+      {
+        "condition": "$t_0=3\\pi/2$",
+        "use": "先把参数代回两个坐标函数。"
+      },
+      {
+        "condition": "求切线截距",
+        "use": "斜率求出后还需写点斜式并令X0。"
+      }
+    ],
+    "selectionReason": "参数给点位置和移动方向，先求坐标及有效斜率，再按定义读取截距。",
+    "firstWrittenLine": "t_0=\\frac{3\\pi}{2},\\qquad P=\\left(\\frac{3\\pi}{2}+1,1\\right).",
+    "blocks": [
+      {
+        "text": "① 正弦在目标参数为−1、余弦为0，所以原参数代入得到上面的P，不能把t0直接当横坐标。"
+      },
+      {
+        "text": "② 两个坐标分别对t求导。目标处横向导数为1，允许作斜率比。",
+        "latex": "x_t=1-\\cos t,\\quad y_t=\\sin t,\\quad x_t(t_0)=1\\ne0,\\quad m=\\frac{\\sin t_0}{1-\\cos t_0}=-1"
+      },
+      {
+        "text": "③ 用大写X/Y表示直线上的一般点，避免和已确定的曲线点坐标混淆。",
+        "latex": "Y-1=-\\left(X-\\frac{3\\pi}{2}-1\\right)"
+      },
+      {
+        "text": "④ 令X=0读取有向纵截距。",
+        "latex": "Y=1+\\frac{3\\pi}{2}+1=\\frac{3\\pi}{2}+2"
+      }
+    ],
+    "knowledge": [
+      "参数点",
+      "局部横向非零条件",
+      "切线",
+      "截距"
+    ],
+    "difficulty": "参数值与曲线横坐标不相同；只求斜率没有完成所求截距。",
+    "breakthrough": "把点和斜率分两栏算完，再一次写点斜式。",
+    "check": "目标点代入直线成立；直线斜率−1、纵截距比P纵坐标大，符号合理。",
+    "errorsAndRemediation": [
+      {
+        "wrong": "用t0作为x0",
+        "returnAnchor": "DPAR-B01",
+        "action": "把原两个坐标函数各代一次。"
+      },
+      {
+        "wrong": "斜率比不查分母",
+        "returnAnchor": "DPAR-B01",
+        "action": "先算x_t(t0)是否为零。"
+      },
+      {
+        "wrong": "把P的高度当截距",
+        "returnAnchor": "DPAR-B03",
+        "action": "令直线一般点X=0再解Y。"
+      }
+    ]
+  },
+  "secondDerivativeTask": {
+    "parentId": "M2-2020-Q09",
+    "goal": "在t=1所在局部分支求二阶x导数。",
+    "conditionsAndUses": [
+      {
+        "condition": "根式大于|t|",
+        "use": "对数内部始终正，原坐标在实t上有定义。"
+      },
+      {
+        "condition": "$t=1$ 时 $x_t\\ne0$",
+        "use": "只在此局部分支使用x导数，不跨t0混合两支。"
+      }
+    ],
+    "selectionReason": "先化简一阶斜率，二阶只需对这个简单比值再求导并除横向导数。",
+    "firstWrittenLine": "A(t)=\\sqrt{t^2+1}>|t|,\\quad x_t=\\frac tA,\\quad y_t=\\frac1A.",
+    "blocks": [
+      {
+        "text": "① 对数链式求导需先写内部导数；分子恰好可以约掉对数内部的同一因子。",
+        "latex": "y_t=\\frac{1+t/A}{t+A}=\\frac{(A+t)/A}{t+A}=\\frac1A"
+      },
+      {
+        "text": "② 在t=1，$x_t=1/\\sqrt2\\ne0$。附近选正参数分支，再写斜率；不在t0使用该商式。",
+        "latex": "\\frac{dy}{dx}=\\frac{1/A}{t/A}=\\frac1t"
+      },
+      {
+        "text": "③ 二阶导对x求导，先对t求导，再除 $x_t$。",
+        "latex": "\\frac{d^2y}{dx^2}=\\frac{-1/t^2}{t/A}=-\\frac{\\sqrt{t^2+1}}{t^3}"
+      },
+      {
+        "text": "④ 最后才代t=1。",
+        "latex": "\\left.\\frac{d^2y}{dx^2}\\right|_{t=1}=-\\sqrt2"
+      },
+      {
+        "text": "同一x>1对应±t两个参数且y互为相反数，不能把整条参数轨迹未经选支称一个全局y(x)；题目指定t1，局部正分支已经足够。"
+      }
+    ],
+    "knowledge": [
+      "对数链式",
+      "参数一阶二阶导",
+      "局部分支"
+    ],
+    "difficulty": "第二次仍对t求导后就停，会少除一次x_t，且数值错误。",
+    "breakthrough": "每写一次d/dx，都换成(1/x_t)d/dt。",
+    "check": "在正分支可消参为 $y=\\ln(x+\\sqrt{x^2-1})$，两次求导得到同值；仅作作者回验，不把负参数支偷删。",
+    "errorsAndRemediation": [
+      {
+        "wrong": "二阶写成−1/t²",
+        "returnAnchor": "DPAR-B02",
+        "action": "补除横向导数。"
+      },
+      {
+        "wrong": "先把t代成1再继续求导",
+        "returnAnchor": "DPAR-B02",
+        "action": "先保留变量求完整二阶式再代点。"
+      },
+      {
+        "wrong": "跨t0把两支当同一显函数",
+        "returnAnchor": "DPAR-B01",
+        "action": "只用t1附近非零横向导数的分支。"
+      }
+    ]
+  },
+  "derivativeLimitTask": {
+    "parentId": "M2-2024-Q02",
+    "goal": "把外部无穷极限重组为曲线横坐标2处的差商并完成四选项。",
+    "conditionsAndUses": [
+      {
+        "condition": "外部X趋无穷",
+        "use": "输入2+2/X实际趋2，不是曲线横坐标趋无穷。"
+      },
+      {
+        "condition": "横坐标2对应t1",
+        "use": "目标处x_t=3不为0，局部导数存在。"
+      }
+    ],
+    "selectionReason": "增量与外因子互为常数倍倒数，先识别差商，再只求必要的一个局部导数。",
+    "firstWrittenLine": "h=\\frac2X\\to0^+,\\quad X[f(2+2/X)-f(2)]=2\\,\\frac{f(2+h)-f(2)}h.",
+    "blocks": [
+      {
+        "text": "① 为免两个x混淆，把极限外变量暂记X。横坐标2由1+t³=2得唯一实参数t=1；附近横向导数3t²连续且非零。"
+      },
+      {
+        "text": "② 对参数坐标求导并在t1作比。",
+        "latex": "x_t=3t^2,\\quad y_t=2te^{t^2},\\quad f^\\prime(2)=\\left.\\frac{2te^{t^2}}{3t^2}\\right|_{t=1}=\\frac{2e}{3}"
+      },
+      {
+        "text": "③ 局部导数存在，所以h从正侧趋零的差商也趋同值。乘回前面的2。",
+        "latex": "L=2f^\\prime(2)=\\frac{4e}{3}"
+      },
+      {
+        "text": "④ 原四选项A=2e，B=4e/3，C=2e/3，D=e/3，只有B。C只算了导数却漏外因子2，A/D也不符。"
+      }
+    ],
+    "knowledge": [
+      "导数定义的逆识别",
+      "参数局部求导",
+      "外变量重命名"
+    ],
+    "difficulty": "把外部X趋无穷误理解为曲线在无穷远的行为，会选错考查点。",
+    "breakthrough": "先写增量h，再找真正被求导的有限输入点。",
+    "check": "t0处横向导数0不影响t1附近；只需局部条件。结果由完整消参基本极限备选也可核实。",
+    "errorsAndRemediation": [
+      {
+        "wrong": "只得到f′2就填结果",
+        "returnAnchor": "DPAR-B04",
+        "action": "检查差商前常数2。"
+      },
+      {
+        "wrong": "在t0判断曲线不可导而否定本题",
+        "returnAnchor": "DPAR-B01",
+        "action": "定位横坐标2对应的t1。"
+      },
+      {
+        "wrong": "把函数输入2+2/X看成趋∞",
+        "returnAnchor": "DPAR-B04",
+        "action": "先独立求输入极限。"
+      }
+    ]
+  },
+  "authorCompleteAlternative": {
+    "parentId": "M2-2024-Q02",
+    "audience": "作者完整单方法备选，不计另一道独立原题",
+    "dependsOn": [
+      "基本指数极限",
+      "立方差/平方差因式分解"
+    ],
+    "blocks": [
+      {
+        "text": "令h=2/X，r=(1+h)^{1/3}，则横坐标2+h的参数为r，f(2+h)=e^{r²}，f2=e。再令k=r²−1。",
+        "latex": "\\frac{k}{h}=\\frac{r^2-1}{r^3-1}=\\frac{r+1}{r^2+r+1}\\to\\frac23"
+      },
+      {
+        "text": "完整改写原极限为三个已知因子的乘积：",
+        "latex": "L=2e\\lim\\frac{e^k-1}{k}\\frac{k}{h}=2e\\cdot1\\cdot\\frac23=\\frac{4e}{3}"
+      }
+    ],
+    "classification": "此路线可在参数求导前独立完成原目标，主控按批准方法粒度终裁；不因两条路线并存就判组合。"
+  },
+  "studentFirstRelease": {
+    "include": [
+      "shortPrerequisites",
+      "guidedExample"
+    ],
+    "laterAfterPrerequisites": [
+      "secondDerivativeTask",
+      "derivativeLimitTask"
+    ],
+    "exclude": [
+      "authorCompleteAlternative"
+    ],
+    "independentQuestionIds": []
+  },
+  "visualDecision": "本组核心是变量角色与再除一次横向导数，可由对齐计算和点斜式完整解释，不强加轨迹图。",
+  "schemaVersion": "fullbook-teaching-unit-v1",
+  "actualModel": "gpt-6.1-sol",
+  "reasoningEffort": "high (inherited dispatch)",
+  "status": "基于指定既有完整数学补教；可集成作者候选，不代表主控通过或学生效果",
+  "questionRecords": [
+    {
+      "parentId": "M2-2019-Q10",
+      "rangeIds": [
+        "M2-2019-Q10-WHOLE"
+      ],
+      "fullStem": "曲线 $\\begin{cases}x=t-\\sin t,\\\\y=1-\\cos t\\end{cases}$ 在 $t=\\dfrac{3\\pi}{2}$ 对应点的切线在 $y$ 轴上的截距为 ______。",
+      "kind": "fill",
+      "score": 4,
+      "sourceGraphics": {
+        "status": "主控已核无独立原题图",
+        "items": []
+      },
+      "sources": [
+        {
+          "year": 2019,
+          "kind": "paper",
+          "sourceId": "src3",
+          "relativePath": "资料/真题原卷/2019年考研数学（二）真题.pdf",
+          "physicalPage": 1,
+          "sha256": "283a55598e5cc520eff263ae30ed5c5eaf3896bb46435ac720a07871a6cd01a9",
+          "image": "work\\agents\\2023\\fullbook-audit\\2019-paper-p1.png",
+          "rendered": true,
+          "actuallyViewed": true,
+          "printedPage": "1",
+          "thisAgentActuallyViewed": true,
+          "pageVerification": "本轮作者已实看完整原页；不等于主控验收。",
+          "thisAgentVisualEvidence": "work/agents/figures-typeset/fullbook-derivative-teaching/source-pages/2019-paper-p01.png"
+        },
+        {
+          "year": 2019,
+          "kind": "answer",
+          "sourceId": "src16",
+          "relativePath": "资料/答案解析/数学二解析2019.pdf",
+          "physicalPage": 2,
+          "sha256": "9b4d596acfa9e88c1ed468c0af0fbfa05b18d6053ee83da90e7ee01b2473516c",
+          "image": "work\\agents\\2023\\fullbook-audit\\2019-answer-p2.png",
+          "rendered": true,
+          "actuallyViewed": true,
+          "printedPage": "172",
+          "thisAgentActuallyViewed": true,
+          "pageVerification": "本轮作者已实看完整原页；不等于主控验收。",
+          "thisAgentVisualEvidence": "work/agents/figures-typeset/fullbook-derivative-teaching/source-pages/2019-answer-p02.png"
+        },
+        {
+          "year": 2019,
+          "kind": "answer",
+          "sourceId": "src16",
+          "relativePath": "资料/答案解析/数学二解析2019.pdf",
+          "physicalPage": 3,
+          "sha256": "9b4d596acfa9e88c1ed468c0af0fbfa05b18d6053ee83da90e7ee01b2473516c",
+          "image": "work\\agents\\2023\\fullbook-audit\\2019-answer-p3.png",
+          "rendered": true,
+          "actuallyViewed": true,
+          "printedPage": "173",
+          "thisAgentActuallyViewed": true,
+          "pageVerification": "本轮作者已实看完整原页；不等于主控验收。",
+          "thisAgentVisualEvidence": "work/agents/figures-typeset/fullbook-derivative-teaching/source-pages/2019-answer-p03.png"
+        }
+      ],
+      "independence": "基于已经读取的Astra完整数学写教学，并作自身逐步核算；不计独立盲解，不冒称主控通过。",
+      "options": [],
+      "authorOnlyReserved": false,
+      "completeParentTeaching": [
+        {
+          "parentId": "M2-2019-Q10",
+          "goal": "由指定参数点求切线在y轴上的截距。",
+          "conditionsAndUses": [
+            {
+              "condition": "$t_0=3\\pi/2$",
+              "use": "先把参数代回两个坐标函数。"
+            },
+            {
+              "condition": "求切线截距",
+              "use": "斜率求出后还需写点斜式并令X0。"
+            }
+          ],
+          "selectionReason": "参数给点位置和移动方向，先求坐标及有效斜率，再按定义读取截距。",
+          "firstWrittenLine": "t_0=\\frac{3\\pi}{2},\\qquad P=\\left(\\frac{3\\pi}{2}+1,1\\right).",
+          "blocks": [
+            {
+              "text": "① 正弦在目标参数为−1、余弦为0，所以原参数代入得到上面的P，不能把t0直接当横坐标。"
+            },
+            {
+              "text": "② 两个坐标分别对t求导。目标处横向导数为1，允许作斜率比。",
+              "latex": "x_t=1-\\cos t,\\quad y_t=\\sin t,\\quad x_t(t_0)=1\\ne0,\\quad m=\\frac{\\sin t_0}{1-\\cos t_0}=-1"
+            },
+            {
+              "text": "③ 用大写X/Y表示直线上的一般点，避免和已确定的曲线点坐标混淆。",
+              "latex": "Y-1=-\\left(X-\\frac{3\\pi}{2}-1\\right)"
+            },
+            {
+              "text": "④ 令X=0读取有向纵截距。",
+              "latex": "Y=1+\\frac{3\\pi}{2}+1=\\frac{3\\pi}{2}+2"
+            }
+          ],
+          "knowledge": [
+            "参数点",
+            "局部横向非零条件",
+            "切线",
+            "截距"
+          ],
+          "difficulty": "参数值与曲线横坐标不相同；只求斜率没有完成所求截距。",
+          "breakthrough": "把点和斜率分两栏算完，再一次写点斜式。",
+          "check": "目标点代入直线成立；直线斜率−1、纵截距比P纵坐标大，符号合理。",
+          "errorsAndRemediation": [
+            {
+              "wrong": "把t0当横坐标",
+              "returnAnchor": "DPAR-B01",
+              "action": "先代x(t0),y(t0)"
+            },
+            {
+              "wrong": "只报斜率",
+              "returnAnchor": "DPAR-B03",
+              "action": "令直线X=0求纵截距"
+            }
+          ]
+        }
+      ],
+      "teaching": {
+        "parentId": "M2-2019-Q10",
+        "goal": "由指定参数点求切线在y轴上的截距。",
+        "conditionsAndUses": [
+          {
+            "condition": "$t_0=3\\pi/2$",
+            "use": "先把参数代回两个坐标函数。"
+          },
+          {
+            "condition": "求切线截距",
+            "use": "斜率求出后还需写点斜式并令X0。"
+          }
+        ],
+        "selectionReason": "参数给点位置和移动方向，先求坐标及有效斜率，再按定义读取截距。",
+        "firstWrittenLine": "t_0=\\frac{3\\pi}{2},\\qquad P=\\left(\\frac{3\\pi}{2}+1,1\\right).",
+        "blocks": [
+          {
+            "text": "① 正弦在目标参数为−1、余弦为0，所以原参数代入得到上面的P，不能把t0直接当横坐标。"
+          },
+          {
+            "text": "② 两个坐标分别对t求导。目标处横向导数为1，允许作斜率比。",
+            "latex": "x_t=1-\\cos t,\\quad y_t=\\sin t,\\quad x_t(t_0)=1\\ne0,\\quad m=\\frac{\\sin t_0}{1-\\cos t_0}=-1"
+          },
+          {
+            "text": "③ 用大写X/Y表示直线上的一般点，避免和已确定的曲线点坐标混淆。",
+            "latex": "Y-1=-\\left(X-\\frac{3\\pi}{2}-1\\right)"
+          },
+          {
+            "text": "④ 令X=0读取有向纵截距。",
+            "latex": "Y=1+\\frac{3\\pi}{2}+1=\\frac{3\\pi}{2}+2"
+          }
+        ],
+        "knowledge": [
+          "参数点",
+          "局部横向非零条件",
+          "切线",
+          "截距"
+        ],
+        "difficulty": "参数值与曲线横坐标不相同；只求斜率没有完成所求截距。",
+        "breakthrough": "把点和斜率分两栏算完，再一次写点斜式。",
+        "check": "目标点代入直线成立；直线斜率−1、纵截距比P纵坐标大，符号合理。",
+        "errorsAndRemediation": [
+          {
+            "wrong": "把t0当横坐标",
+            "returnAnchor": "DPAR-B01",
+            "action": "先代x(t0),y(t0)"
+          },
+          {
+            "wrong": "只报斜率",
+            "returnAnchor": "DPAR-B03",
+            "action": "令直线X=0求纵截距"
+          }
+        ]
+      },
+      "mathematicsInterface": {
+        "reportPath": "work/agents/2023/fullbook-audit/batch05-review.json",
+        "reportSha256": "730f58b0b9a76e01dd215ed09d572bd1040beddd98aced63aaaf818b422e2894",
+        "result": "3π/2+2",
+        "stableMainSolution": "t₀=3π/2时P=(3π/2+1,1)。xₜ=1-cos t，在目标为1≠0，yₜ=sin t=-1，所以切线斜率-1。切线Y-1=-(X-3π/2-1)，令X0得Y=2+3π/2。不可把参数t当横坐标；须先定位P。单一参数切线模板，坐标代入及截距是内部输出步骤。",
+        "sourceComparison": "原卷题面、选项与解析主结果一致；本次独解补全有效条件和全部原问任务。",
+        "actor": "Astra既有完整数学接口；本代理据此复算及写完整教学，不称盲解。"
+      },
+      "actualOriginalQuestions": [
+        {
+          "id": "M2-2019-Q10-WHOLE",
+          "originalMarker": null,
+          "rangeKind": "unnumbered-whole",
+          "text": "曲线 $\\begin{cases}x=t-\\sin t,\\\\y=1-\\cos t\\end{cases}$ 在 $t=\\dfrac{3\\pi}{2}$ 对应点的切线在 $y$ 轴上的截距为 ______。",
+          "sharedConditions": "曲线 $\\begin{cases}x=t-\\sin t,\\\\y=1-\\cos t\\end{cases}$ 在 $t=\\dfrac{3\\pi}{2}$ 对应点的切线在 $y$ 轴上的截距为 ______。",
+          "mathematics": {
+            "result": "3π/2+2",
+            "connectedDerivationRef": "#/questionRecords/0/completeParentTeaching"
+          },
+          "teaching": {
+            "goal": "由指定参数点求切线在y轴上的截距。",
+            "conditionsAndUses": [
+              {
+                "condition": "$t_0=3\\pi/2$",
+                "use": "先把参数代回两个坐标函数。"
+              },
+              {
+                "condition": "求切线截距",
+                "use": "斜率求出后还需写点斜式并令X0。"
+              }
+            ],
+            "selectionReason": "参数给点位置和移动方向，先求坐标及有效斜率，再按定义读取截距。",
+            "firstWrittenLine": "t_0=\\frac{3\\pi}{2},\\qquad P=\\left(\\frac{3\\pi}{2}+1,1\\right).",
+            "completeLessonRef": "#/questionRecords/0/completeParentTeaching",
+            "retainAllPartsInOrder": true
+          }
+        }
+      ]
+    },
+    {
+      "parentId": "M2-2020-Q09",
+      "rangeIds": [
+        "M2-2020-Q09-WHOLE"
+      ],
+      "fullStem": "设 $\\begin{cases}x=\\sqrt{t^2+1},\\\\y=\\ln\\bigl(t+\\sqrt{t^2+1}\\bigr),\\end{cases}$ 则 $\\left.\\dfrac{d^2y}{dx^2}\\right|_{t=1}=$ ______。",
+      "kind": "fill",
+      "score": 4,
+      "sourceGraphics": {
+        "status": "主控已核无独立原题图",
+        "items": []
+      },
+      "sources": [
+        {
+          "year": 2020,
+          "kind": "paper",
+          "sourceId": "src4",
+          "relativePath": "资料/真题原卷/2020年考研数学（二）真题.pdf",
+          "physicalPage": 3,
+          "sha256": "16418550646092f294bc9e2987f405f26061270ffda0d731ff992c036ae96a69",
+          "image": "work\\agents\\2023\\fullbook-audit\\2020-paper-p3.png",
+          "printedPage": "2",
+          "actuallyViewed": true,
+          "thisAgentActuallyViewed": true,
+          "pageVerification": "本轮作者已实看完整原页；不等于主控验收。",
+          "thisAgentVisualEvidence": "work/agents/figures-typeset/fullbook-derivative-teaching/source-pages/2020-paper-p03.png"
+        },
+        {
+          "year": 2020,
+          "kind": "answer",
+          "sourceId": "src17",
+          "relativePath": "资料/答案解析/数学二解析2020.pdf",
+          "physicalPage": 3,
+          "sha256": "19bea13de6d530127921a3917f0dabdbd5e6f158d3ae6747426611de5b553f2c",
+          "image": "work\\agents\\2023\\fullbook-audit\\2020-answer-p3.png",
+          "printedPage": "181",
+          "actuallyViewed": true,
+          "thisAgentActuallyViewed": true,
+          "pageVerification": "本轮作者已实看完整原页；不等于主控验收。",
+          "thisAgentVisualEvidence": "work/agents/figures-typeset/fullbook-derivative-teaching/source-pages/2020-answer-p03.png"
+        }
+      ],
+      "independence": "基于已经读取的Astra完整数学写教学，并作自身逐步核算；不计独立盲解，不冒称主控通过。",
+      "options": [],
+      "authorOnlyReserved": false,
+      "completeParentTeaching": [
+        {
+          "parentId": "M2-2020-Q09",
+          "goal": "在t=1所在局部分支求二阶x导数。",
+          "conditionsAndUses": [
+            {
+              "condition": "根式大于|t|",
+              "use": "对数内部始终正，原坐标在实t上有定义。"
+            },
+            {
+              "condition": "$t=1$ 时 $x_t\\ne0$",
+              "use": "只在此局部分支使用x导数，不跨t0混合两支。"
+            }
+          ],
+          "selectionReason": "先化简一阶斜率，二阶只需对这个简单比值再求导并除横向导数。",
+          "firstWrittenLine": "A(t)=\\sqrt{t^2+1}>|t|,\\quad x_t=\\frac tA,\\quad y_t=\\frac1A.",
+          "blocks": [
+            {
+              "text": "① 对数链式求导需先写内部导数；分子恰好可以约掉对数内部的同一因子。",
+              "latex": "y_t=\\frac{1+t/A}{t+A}=\\frac{(A+t)/A}{t+A}=\\frac1A"
+            },
+            {
+              "text": "② 在t=1，$x_t=1/\\sqrt2\\ne0$。附近选正参数分支，再写斜率；不在t0使用该商式。",
+              "latex": "\\frac{dy}{dx}=\\frac{1/A}{t/A}=\\frac1t"
+            },
+            {
+              "text": "③ 二阶导对x求导，先对t求导，再除 $x_t$。",
+              "latex": "\\frac{d^2y}{dx^2}=\\frac{-1/t^2}{t/A}=-\\frac{\\sqrt{t^2+1}}{t^3}"
+            },
+            {
+              "text": "④ 最后才代t=1。",
+              "latex": "\\left.\\frac{d^2y}{dx^2}\\right|_{t=1}=-\\sqrt2"
+            },
+            {
+              "text": "同一x>1对应±t两个参数且y互为相反数，不能把整条参数轨迹未经选支称一个全局y(x)；题目指定t1，局部正分支已经足够。"
+            }
+          ],
+          "knowledge": [
+            "对数链式",
+            "参数一阶二阶导",
+            "局部分支"
+          ],
+          "difficulty": "第二次仍对t求导后就停，会少除一次x_t，且数值错误。",
+          "breakthrough": "每写一次d/dx，都换成(1/x_t)d/dt。",
+          "check": "在正分支可消参为 $y=\\ln(x+\\sqrt{x^2-1})$，两次求导得到同值；仅作作者回验，不把负参数支偷删。",
+          "errorsAndRemediation": [
+            {
+              "wrong": "二阶导只求t导",
+              "returnAnchor": "DPAR-B02",
+              "action": "再除x_t"
+            },
+            {
+              "wrong": "混同正负参数同x",
+              "returnAnchor": "DPAR-B01",
+              "action": "只取目标t=1局部分支"
+            }
+          ]
+        }
+      ],
+      "teaching": {
+        "parentId": "M2-2020-Q09",
+        "goal": "在t=1所在局部分支求二阶x导数。",
+        "conditionsAndUses": [
+          {
+            "condition": "根式大于|t|",
+            "use": "对数内部始终正，原坐标在实t上有定义。"
+          },
+          {
+            "condition": "$t=1$ 时 $x_t\\ne0$",
+            "use": "只在此局部分支使用x导数，不跨t0混合两支。"
+          }
+        ],
+        "selectionReason": "先化简一阶斜率，二阶只需对这个简单比值再求导并除横向导数。",
+        "firstWrittenLine": "A(t)=\\sqrt{t^2+1}>|t|,\\quad x_t=\\frac tA,\\quad y_t=\\frac1A.",
+        "blocks": [
+          {
+            "text": "① 对数链式求导需先写内部导数；分子恰好可以约掉对数内部的同一因子。",
+            "latex": "y_t=\\frac{1+t/A}{t+A}=\\frac{(A+t)/A}{t+A}=\\frac1A"
+          },
+          {
+            "text": "② 在t=1，$x_t=1/\\sqrt2\\ne0$。附近选正参数分支，再写斜率；不在t0使用该商式。",
+            "latex": "\\frac{dy}{dx}=\\frac{1/A}{t/A}=\\frac1t"
+          },
+          {
+            "text": "③ 二阶导对x求导，先对t求导，再除 $x_t$。",
+            "latex": "\\frac{d^2y}{dx^2}=\\frac{-1/t^2}{t/A}=-\\frac{\\sqrt{t^2+1}}{t^3}"
+          },
+          {
+            "text": "④ 最后才代t=1。",
+            "latex": "\\left.\\frac{d^2y}{dx^2}\\right|_{t=1}=-\\sqrt2"
+          },
+          {
+            "text": "同一x>1对应±t两个参数且y互为相反数，不能把整条参数轨迹未经选支称一个全局y(x)；题目指定t1，局部正分支已经足够。"
+          }
+        ],
+        "knowledge": [
+          "对数链式",
+          "参数一阶二阶导",
+          "局部分支"
+        ],
+        "difficulty": "第二次仍对t求导后就停，会少除一次x_t，且数值错误。",
+        "breakthrough": "每写一次d/dx，都换成(1/x_t)d/dt。",
+        "check": "在正分支可消参为 $y=\\ln(x+\\sqrt{x^2-1})$，两次求导得到同值；仅作作者回验，不把负参数支偷删。",
+        "errorsAndRemediation": [
+          {
+            "wrong": "二阶导只求t导",
+            "returnAnchor": "DPAR-B02",
+            "action": "再除x_t"
+          },
+          {
+            "wrong": "混同正负参数同x",
+            "returnAnchor": "DPAR-B01",
+            "action": "只取目标t=1局部分支"
+          }
+        ]
+      },
+      "mathematicsInterface": {
+        "reportPath": "work/agents/2023/fullbook-audit/batch02-review.json",
+        "reportSha256": "75a0f0ef762766800110240ce767df52c282b338b2c8ddf3ed7d2976b0bde65b",
+        "result": "-√2",
+        "stableMainSolution": "x=√(t²+1)，y=ln(t+√(t²+1))。t+√(t²+1)>0，所有实t都有定义；xₜ=t/√(t²+1)，yₜ=1/√(t²+1)。在t1处xₜ=1/√2≠0，取t1附近正参数分支。yₓ=1/t；yₓₓ=(-1/t²)/(t/√(t²+1))=-√(t²+1)/t³，故t1处=-√2。不可越过t0直接用同一y(x)：同一个x>1有±t两个参数，对应±y。替代：t1所在分支y=ln(x+√(x²-1))，x>1，求两阶同值；消参只适用于已选正分支。",
+        "sourceComparison": "原卷题面与历史完整转录一致；解析主结果与本次独立推导一致。主解补齐有效条件与易错边界。",
+        "actor": "Astra既有完整数学接口；本代理据此复算及写完整教学，不称盲解。"
+      },
+      "actualOriginalQuestions": [
+        {
+          "id": "M2-2020-Q09-WHOLE",
+          "originalMarker": null,
+          "rangeKind": "unnumbered-whole",
+          "text": "设 $\\begin{cases}x=\\sqrt{t^2+1},\\\\y=\\ln\\bigl(t+\\sqrt{t^2+1}\\bigr),\\end{cases}$ 则 $\\left.\\dfrac{d^2y}{dx^2}\\right|_{t=1}=$ ______。",
+          "sharedConditions": "设 $\\begin{cases}x=\\sqrt{t^2+1},\\\\y=\\ln\\bigl(t+\\sqrt{t^2+1}\\bigr),\\end{cases}$ 则 $\\left.\\dfrac{d^2y}{dx^2}\\right|_{t=1}=$ ______。",
+          "mathematics": {
+            "result": "-√2",
+            "connectedDerivationRef": "#/questionRecords/1/completeParentTeaching"
+          },
+          "teaching": {
+            "goal": "在t=1所在局部分支求二阶x导数。",
+            "conditionsAndUses": [
+              {
+                "condition": "根式大于|t|",
+                "use": "对数内部始终正，原坐标在实t上有定义。"
+              },
+              {
+                "condition": "$t=1$ 时 $x_t\\ne0$",
+                "use": "只在此局部分支使用x导数，不跨t0混合两支。"
+              }
+            ],
+            "selectionReason": "先化简一阶斜率，二阶只需对这个简单比值再求导并除横向导数。",
+            "firstWrittenLine": "A(t)=\\sqrt{t^2+1}>|t|,\\quad x_t=\\frac tA,\\quad y_t=\\frac1A.",
+            "completeLessonRef": "#/questionRecords/1/completeParentTeaching",
+            "retainAllPartsInOrder": true
+          }
+        }
+      ]
+    },
+    {
+      "parentId": "M2-2024-Q02",
+      "rangeIds": [
+        "M2-2024-Q02-WHOLE"
+      ],
+      "fullStem": "题干原文 函数 $y=f(x)$ 由参数方程 $\\begin{cases}x=1+t^3,\\\\y=e^{t^2}\\end{cases}$ 确定，则 $\\displaystyle\\lim_{x\\to+\\infty}x\\left[f\\left(2+\\frac2x\\right)-f(2)\\right]=$（ ）。 $2e$ $\\dfrac{4e}{3}$ $\\dfrac{2e}{3}$ $\\dfrac e3$",
+      "kind": "choice",
+      "score": 5,
+      "sourceGraphics": {
+        "status": "主控已核本题无独立题图",
+        "items": []
+      },
+      "sources": [
+        {
+          "year": 2024,
+          "kind": "paper",
+          "sourceId": "src8",
+          "relativePath": "资料/真题原卷/2024年考研数学（二）真题.pdf",
+          "physicalPage": 2,
+          "sha256": "b359bba35eab0ba30433a0da2b3dbb85aa2b05ccaed9ade4a3b08b1933df2279",
+          "image": "work\\agents\\2023\\fullbook-audit\\2024-paper-p2.png",
+          "actuallyViewed": true,
+          "printedPage": "1",
+          "thisAgentActuallyViewed": true,
+          "pageVerification": "本轮作者已实看完整原页；不等于主控验收。",
+          "thisAgentVisualEvidence": "work/agents/figures-typeset/fullbook-derivative-teaching/source-pages/2024-paper-p02.png"
+        },
+        {
+          "year": 2024,
+          "kind": "answer",
+          "sourceId": "src21",
+          "relativePath": "资料/答案解析/数学二解析2024.pdf",
+          "physicalPage": 1,
+          "sha256": "97d7afcdb0a05562d5cba7612fa21e84b6c48fa1dab942c9dc06d5a81f7bd067",
+          "image": "work\\agents\\2023\\fullbook-audit\\2024-answer-p1.png",
+          "actuallyViewed": true,
+          "printedPage": "1",
+          "thisAgentActuallyViewed": true,
+          "pageVerification": "本轮作者已实看完整原页；不等于主控验收。",
+          "thisAgentVisualEvidence": "work/agents/figures-typeset/fullbook-derivative-teaching/source-pages/2024-answer-p01.png"
+        }
+      ],
+      "independence": "基于已经读取的Astra完整数学写教学，并作自身逐步核算；不计独立盲解，不冒称主控通过。",
+      "options": [
+        {
+          "label": "A",
+          "latex": "2e"
+        },
+        {
+          "label": "B",
+          "latex": "4e/3"
+        },
+        {
+          "label": "C",
+          "latex": "2e/3"
+        },
+        {
+          "label": "D",
+          "latex": "e/3"
+        }
+      ],
+      "authorOnlyReserved": false,
+      "completeParentTeaching": [
+        {
+          "parentId": "M2-2024-Q02",
+          "goal": "把外部无穷极限重组为曲线横坐标2处的差商并完成四选项。",
+          "conditionsAndUses": [
+            {
+              "condition": "外部X趋无穷",
+              "use": "输入2+2/X实际趋2，不是曲线横坐标趋无穷。"
+            },
+            {
+              "condition": "横坐标2对应t1",
+              "use": "目标处x_t=3不为0，局部导数存在。"
+            }
+          ],
+          "selectionReason": "增量与外因子互为常数倍倒数，先识别差商，再只求必要的一个局部导数。",
+          "firstWrittenLine": "h=\\frac2X\\to0^+,\\quad X[f(2+2/X)-f(2)]=2\\,\\frac{f(2+h)-f(2)}h.",
+          "blocks": [
+            {
+              "text": "① 为免两个x混淆，把极限外变量暂记X。横坐标2由1+t³=2得唯一实参数t=1；附近横向导数3t²连续且非零。"
+            },
+            {
+              "text": "② 对参数坐标求导并在t1作比。",
+              "latex": "x_t=3t^2,\\quad y_t=2te^{t^2},\\quad f^\\prime(2)=\\left.\\frac{2te^{t^2}}{3t^2}\\right|_{t=1}=\\frac{2e}{3}"
+            },
+            {
+              "text": "③ 局部导数存在，所以h从正侧趋零的差商也趋同值。乘回前面的2。",
+              "latex": "L=2f^\\prime(2)=\\frac{4e}{3}"
+            },
+            {
+              "text": "④ 原四选项A=2e，B=4e/3，C=2e/3，D=e/3，只有B。C只算了导数却漏外因子2，A/D也不符。"
+            }
+          ],
+          "knowledge": [
+            "导数定义的逆识别",
+            "参数局部求导",
+            "外变量重命名"
+          ],
+          "difficulty": "把外部X趋无穷误理解为曲线在无穷远的行为，会选错考查点。",
+          "breakthrough": "先写增量h，再找真正被求导的有限输入点。",
+          "check": "t0处横向导数0不影响t1附近；只需局部条件。结果由完整消参基本极限备选也可核实。",
+          "errorsAndRemediation": [
+            {
+              "wrong": "令参数趋∞",
+              "returnAnchor": "DPAR-B04",
+              "action": "实际采样点趋2"
+            },
+            {
+              "wrong": "漏差商系数2",
+              "returnAnchor": "DPAR-B04",
+              "action": "用X=2/h重写"
+            }
+          ]
+        }
+      ],
+      "teaching": {
+        "parentId": "M2-2024-Q02",
+        "goal": "把外部无穷极限重组为曲线横坐标2处的差商并完成四选项。",
+        "conditionsAndUses": [
+          {
+            "condition": "外部X趋无穷",
+            "use": "输入2+2/X实际趋2，不是曲线横坐标趋无穷。"
+          },
+          {
+            "condition": "横坐标2对应t1",
+            "use": "目标处x_t=3不为0，局部导数存在。"
+          }
+        ],
+        "selectionReason": "增量与外因子互为常数倍倒数，先识别差商，再只求必要的一个局部导数。",
+        "firstWrittenLine": "h=\\frac2X\\to0^+,\\quad X[f(2+2/X)-f(2)]=2\\,\\frac{f(2+h)-f(2)}h.",
+        "blocks": [
+          {
+            "text": "① 为免两个x混淆，把极限外变量暂记X。横坐标2由1+t³=2得唯一实参数t=1；附近横向导数3t²连续且非零。"
+          },
+          {
+            "text": "② 对参数坐标求导并在t1作比。",
+            "latex": "x_t=3t^2,\\quad y_t=2te^{t^2},\\quad f^\\prime(2)=\\left.\\frac{2te^{t^2}}{3t^2}\\right|_{t=1}=\\frac{2e}{3}"
+          },
+          {
+            "text": "③ 局部导数存在，所以h从正侧趋零的差商也趋同值。乘回前面的2。",
+            "latex": "L=2f^\\prime(2)=\\frac{4e}{3}"
+          },
+          {
+            "text": "④ 原四选项A=2e，B=4e/3，C=2e/3，D=e/3，只有B。C只算了导数却漏外因子2，A/D也不符。"
+          }
+        ],
+        "knowledge": [
+          "导数定义的逆识别",
+          "参数局部求导",
+          "外变量重命名"
+        ],
+        "difficulty": "把外部X趋无穷误理解为曲线在无穷远的行为，会选错考查点。",
+        "breakthrough": "先写增量h，再找真正被求导的有限输入点。",
+        "check": "t0处横向导数0不影响t1附近；只需局部条件。结果由完整消参基本极限备选也可核实。",
+        "errorsAndRemediation": [
+          {
+            "wrong": "令参数趋∞",
+            "returnAnchor": "DPAR-B04",
+            "action": "实际采样点趋2"
+          },
+          {
+            "wrong": "漏差商系数2",
+            "returnAnchor": "DPAR-B04",
+            "action": "用X=2/h重写"
+          }
+        ]
+      },
+      "mathematicsInterface": {
+        "reportPath": "work/agents/2023/fullbook-audit/batch03-review.json",
+        "reportSha256": "d666b97120f2d96d0028f55978f52613b6db6572b8ef4095233bdae16d44c749",
+        "result": "4e/3，B",
+        "stableMainSolution": "参数x=1+t³，y=e^(t²)。本题外部极限变量记X避免与曲线横坐标混淆：求X[f(2+2/X)-f(2)]，X→+∞。令h=2/X→0⁺。曲线横坐标2对应t1；横坐标2+h对应t=(1+h)^(1/3)，唯一实根，故f(2+h)=exp((1+h)^(2/3))。令r=(1+h)^(1/3)，k=r²-1，则h=r³-1，k/h=(r+1)/(r²+r+1)→2/3。原式=2e·[(eᵏ-1)/k]·(k/h)→2e·1·2/3=4e/3（字母B待原页）。这是完整“消参后代数变形+基本指数极限”单方法替代，不需要参数求导。导数法校验：xₜ(1)=3≠0，yₜ(1)=2e，f′(2)=2e/3，原极限=2f′(2)=4e/3。t0处xₜ=0不影响本题，不能因全局有奇点拒绝局部求导；也不可把X→∞误当曲线横坐标→∞，真正采样点趋2。",
+        "sourceComparison": "完整原卷与解析实看，题面与结果一致；局部条件补齐。",
+        "actor": "Astra既有完整数学接口；本代理据此复算及写完整教学，不称盲解。"
+      },
+      "actualOriginalQuestions": [
+        {
+          "id": "M2-2024-Q02-WHOLE",
+          "originalMarker": null,
+          "rangeKind": "unnumbered-whole",
+          "text": "题干原文 函数 $y=f(x)$ 由参数方程 $\\begin{cases}x=1+t^3,\\\\y=e^{t^2}\\end{cases}$ 确定，则 $\\displaystyle\\lim_{x\\to+\\infty}x\\left[f\\left(2+\\frac2x\\right)-f(2)\\right]=$（ ）。 $2e$ $\\dfrac{4e}{3}$ $\\dfrac{2e}{3}$ $\\dfrac e3$",
+          "sharedConditions": "题干原文 函数 $y=f(x)$ 由参数方程 $\\begin{cases}x=1+t^3,\\\\y=e^{t^2}\\end{cases}$ 确定，则 $\\displaystyle\\lim_{x\\to+\\infty}x\\left[f\\left(2+\\frac2x\\right)-f(2)\\right]=$（ ）。 $2e$ $\\dfrac{4e}{3}$ $\\dfrac{2e}{3}$ $\\dfrac e3$",
+          "mathematics": {
+            "result": "4e/3，B",
+            "connectedDerivationRef": "#/questionRecords/2/completeParentTeaching"
+          },
+          "teaching": {
+            "goal": "把外部无穷极限重组为曲线横坐标2处的差商并完成四选项。",
+            "conditionsAndUses": [
+              {
+                "condition": "外部X趋无穷",
+                "use": "输入2+2/X实际趋2，不是曲线横坐标趋无穷。"
+              },
+              {
+                "condition": "横坐标2对应t1",
+                "use": "目标处x_t=3不为0，局部导数存在。"
+              }
+            ],
+            "selectionReason": "增量与外因子互为常数倍倒数，先识别差商，再只求必要的一个局部导数。",
+            "firstWrittenLine": "h=\\frac2X\\to0^+,\\quad X[f(2+2/X)-f(2)]=2\\,\\frac{f(2+h)-f(2)}h.",
+            "completeLessonRef": "#/questionRecords/2/completeParentTeaching",
+            "retainAllPartsInOrder": true
+          }
+        }
+      ]
+    }
+  ],
+  "sourceAndIndependence": "完整原卷与参考段本代理已复看；指定数学已读后写教学，非独立盲解。数学作者逐题见mathematicsInterface.actor。",
+  "releaseLimits": [
+    "不修改正式内容、总账或用途。",
+    "非预留题首次独立与订正仍由主控终裁，已示范不能称首次独立。",
+    "不新建分单元DOCX；由主控统一两册。"
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "stage": "P3选法已定，待完整新稿实审",
+  "decisions": [
+    {
+      "parentId": "M2-2020-Q14",
+      "originalRangeIds": [
+        "M2-2020-Q14-WHOLE"
+      ],
+      "completeTask": "求含参四阶行列式",
+      "selectedRoute": "行列倍加造两条单非零行，再两次展开",
+      "alternatives": [
+        "可以排列展开或用特征值，但项多或依赖新知识；不采用除a消元"
+      ],
+      "selectionReasons": [
+        "只用倍加和展开，符号可定位，所有实参数共用主线"
+      ],
+      "conditionsAndBranches": [
+        "不除a；展开系数为a即使a0也成立"
+      ],
+      "checkAction": "a0、±2代回；两次展开负号乘成正"
+    },
+    {
+      "parentId": "M2-2023-Q08",
+      "originalRangeIds": [
+        "M2-2023-Q08-WHOLE"
+      ],
+      "completeTask": "求完整分块伴随并对应四原选项",
+      "selectedRoute": "由TX=E逐块解逆，再用伴随等于行列式乘逆",
+      "alternatives": [
+        "直接验证D候选也完整，但初学先构造逆更容易说明乘法次序"
+      ],
+      "selectionReasons": [
+        "不背分块逆公式；逐块输入输出可回乘，复用U50展开基础"
+      ],
+      "conditionsAndBranches": [
+        "A、B可逆；块尺寸n；矩阵一般不交换；来源字母印误单列"
+      ],
+      "checkAction": "两侧乘回T*，对角为|A||B|E、非对角为O；选D而非参考段尾B"
+    }
+  ]
+}

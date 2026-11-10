@@ -1,0 +1,437 @@
+{
+  "stage": "P3先定路线，尚待新正文独审；不授入册",
+  "decisions": [
+    {
+      "parentId": "M2-2016-Q17",
+      "completeTask": [
+        {
+          "rangeId": "M2-2016-Q17-WHOLE",
+          "originalMarker": null,
+          "text": "已知函数 $z=z(x,y)$ 由方程 $(x^2+y^2)z+\\ln z+2(x+y+1)=0$ 确定，求 $z=z(x,y)$ 的极值。",
+          "sharedConditions": "已知函数 $z=z(x,y)$ 由方程 $(x^2+y^2)z+\\ln z+2(x+y+1)=0$ 确定，求 $z=z(x,y)$ 的极值。",
+          "sourceBlocked": false,
+          "teachingStepIds": [
+            "M2-2016-Q17-STEP-01",
+            "M2-2016-Q17-STEP-02",
+            "M2-2016-Q17-STEP-03",
+            "M2-2016-Q17-STEP-04",
+            "M2-2016-Q17-STEP-05"
+          ],
+          "priorPartOutputUsed": null
+        }
+      ],
+      "selectedRoute": "核正解唯一及隐函数条件，再隐导接二阶极值判别",
+      "alternatives": [
+        "完整单M-OPT配方及邻域比较可行，另存作者见证；对初学者邻域向量构造较重"
+      ],
+      "selectionReasons": [
+        "复用已教隐导与驻点规则，连接明确；不因本主解用了两模块就断言必需组合"
+      ],
+      "conditionsAndBranches": [
+        "z>0；Fz>0；全平面存在唯一；驻点方程仅z=1"
+      ],
+      "checkAction": "F(x,y,1)为两平方之和回查最大值"
+    },
+    {
+      "parentId": "M2-2023-Q18",
+      "completeTask": [
+        {
+          "rangeId": "M2-2023-Q18-WHOLE",
+          "originalMarker": null,
+          "text": "求函数 $\\displaystyle f(x,y)=xe^{\\cos y}+\\frac{x^2}{2}$ 的极值。",
+          "sharedConditions": "求函数 $\\displaystyle f(x,y)=xe^{\\cos y}+\\frac{x^2}{2}$ 的极值。",
+          "sourceBlocked": false,
+          "teachingStepIds": [
+            "M2-2023-Q18-STEP-01",
+            "M2-2023-Q18-STEP-02",
+            "M2-2023-Q18-STEP-03",
+            "M2-2023-Q18-STEP-04",
+            "M2-2023-Q18-STEP-05"
+          ],
+          "priorPartOutputUsed": null
+        }
+      ],
+      "selectedRoute": "梯度全解，再按奇偶周期判别",
+      "alternatives": [
+        "逐周期画图较难保证不漏；配方可作全局下界回查"
+      ],
+      "selectionReasons": [
+        "保留所有整数周期，符号表统一"
+      ],
+      "conditionsAndBranches": [
+        "k∈Z；二阶连续；偶周期与奇周期均核"
+      ],
+      "checkAction": "配方回查全局下界及取等点"
+    },
+    {
+      "parentId": "M2-2024-Q12",
+      "completeTask": [
+        {
+          "rangeId": "M2-2024-Q12-WHOLE",
+          "originalMarker": null,
+          "text": "题干原文 函数 $f(x,y)=2x^3-9x^2-6y^4+12x+24y$ 的极值点是________。",
+          "sharedConditions": "题干原文 函数 $f(x,y)=2x^3-9x^2-6y^4+12x+24y$ 的极值点是________。",
+          "sourceBlocked": false,
+          "teachingStepIds": [
+            "M2-2024-Q12-STEP-01",
+            "M2-2024-Q12-STEP-02",
+            "M2-2024-Q12-STEP-03",
+            "M2-2024-Q12-STEP-04",
+            "M2-2024-Q12-STEP-05"
+          ],
+          "priorPartOutputUsed": null
+        }
+      ],
+      "selectedRoute": "偏导因式分解，判别两驻点，答极值点",
+      "alternatives": [
+        "分别画两个一元函数图也可，但仍要组合排鞍点"
+      ],
+      "selectionReasons": [
+        "原问只要点，避免以函数值代答"
+      ],
+      "conditionsAndBranches": [
+        "实数立方仅一根；两驻点全核"
+      ],
+      "checkAction": "答坐标，23仅旁注检查"
+    },
+    {
+      "parentId": "M2-2025-Q19",
+      "completeTask": [
+        {
+          "rangeId": "M2-2025-Q19-WHOLE",
+          "originalMarker": null,
+          "text": "题干原文 设函数 $f(x,y)$ 可微且满足 $df(x,y)=-2xe^{-y}\\,dx+e^{-y}(x^2-y-1)\\,dy$，$f(0,0)=2$，求 $f(x,y)$，并求 $f(x,y)$ 的极值。",
+          "sharedConditions": "题干原文 设函数 $f(x,y)$ 可微且满足 $df(x,y)=-2xe^{-y}\\,dx+e^{-y}(x^2-y-1)\\,dy$，$f(0,0)=2$，求 $f(x,y)$，并求 $f(x,y)$ 的极值。",
+          "sourceBlocked": false,
+          "teachingStepIds": [
+            "M2-2025-Q19-STEP-01",
+            "M2-2025-Q19-STEP-02",
+            "M2-2025-Q19-STEP-03",
+            "M2-2025-Q19-STEP-04",
+            "M2-2025-Q19-STEP-05",
+            "M2-2025-Q19-STEP-06",
+            "M2-2025-Q19-STEP-07"
+          ],
+          "priorPartOutputUsed": null
+        }
+      ],
+      "selectedRoute": "对x恢复函数，保留C(y)，匹配另一偏导与初值，再判极值",
+      "alternatives": [
+        "可识别全微分或沿折线路径积分；直接丢C(y)不可行"
+      ],
+      "selectionReasons": [
+        "待定一次式求导匹配，避免额外分部积分；两个原任务连贯完成"
+      ],
+      "conditionsAndBranches": [
+        "全微分两系数都匹配；初值；光滑及驻点全解"
+      ],
+      "checkAction": "两偏导和初值分别代回，单变量上界复验"
+    },
+    {
+      "parentId": "M2-2018-Q17",
+      "completeTask": [
+        {
+          "rangeId": "M2-2018-Q17-WHOLE",
+          "originalMarker": null,
+          "text": "设平面区域D由曲线 \\(\\begin{cases}x=t-\\sin t,\\\\y=1-\\cos t\\end{cases}\\)（\\(0\\le t\\le2\\pi\\)）与x轴围成，计算二重积分 \\(\\iint_D(x+2y)\\,dxdy\\)。",
+          "sharedConditions": "设平面区域D由曲线 \\(\\begin{cases}x=t-\\sin t,\\\\y=1-\\cos t\\end{cases}\\)（\\(0\\le t\\le2\\pi\\)）与x轴围成，计算二重积分 \\(\\iint_D(x+2y)\\,dxdy\\)。",
+          "sourceBlocked": false,
+          "teachingStepIds": [
+            "M2-2018-Q17-STEP-01",
+            "M2-2018-Q17-STEP-02",
+            "M2-2018-Q17-STEP-03",
+            "M2-2018-Q17-STEP-04",
+            "M2-2018-Q17-STEP-05"
+          ],
+          "priorPartOutputUsed": null
+        }
+      ],
+      "selectedRoute": "二维参数变换展开纵切，再对t反射配对",
+      "alternatives": [
+        "参数后展开tcos kt再分部也可，但运算更长"
+      ],
+      "selectionReasons": [
+        "参数单调使整个区域一次覆盖；加权项用对称配对降低计算"
+      ],
+      "conditionsAndBranches": [
+        "x(t)严格递增；内部Jacobian1−cos t>0；反射保持权函数"
+      ],
+      "checkAction": "面积3π及纵向一阶矩5π/2逐项核对"
+    },
+    {
+      "parentId": "M2-2024-Q06",
+      "completeTask": [
+        {
+          "rangeId": "M2-2024-Q06-WHOLE",
+          "originalMarker": null,
+          "text": "题干原文 已知 $f(x,y)$ 连续，则 $\\displaystyle\\int_{\\pi/6}^{\\pi/2}\\!dx\\int_{\\sin x}^{1}f(x,y)\\,dy=$（ ）。 $\\displaystyle\\int_{1/2}^1\\!dy\\int_{\\pi/6}^{\\arcsin y}f(x,y)\\,dx$ $\\displaystyle\\int_{1/2}^1\\!dy\\int_{\\arcsin y}^{\\pi/2}f(x,y)\\,dx$ $\\displaystyle\\int_0^{1/2}\\!dy\\int_{\\pi/6}^{\\arcsin y}f(x,y)\\,dx$ $\\displaystyle\\int_0^{1/2}\\!dy\\int_{\\arcsin y}^{\\pi/2}f(x,y)\\,dx$",
+          "sharedConditions": "题干原文 已知 $f(x,y)$ 连续，则 $\\displaystyle\\int_{\\pi/6}^{\\pi/2}\\!dx\\int_{\\sin x}^{1}f(x,y)\\,dy=$（ ）。 $\\displaystyle\\int_{1/2}^1\\!dy\\int_{\\pi/6}^{\\arcsin y}f(x,y)\\,dx$ $\\displaystyle\\int_{1/2}^1\\!dy\\int_{\\arcsin y}^{\\pi/2}f(x,y)\\,dx$ $\\displaystyle\\int_0^{1/2}\\!dy\\int_{\\pi/6}^{\\arcsin y}f(x,y)\\,dx$ $\\displaystyle\\int_0^{1/2}\\!dy\\int_{\\arcsin y}^{\\pi/2}f(x,y)\\,dx$",
+          "sourceBlocked": false,
+          "teachingStepIds": [
+            "M2-2024-Q06-STEP-01",
+            "M2-2024-Q06-STEP-02",
+            "M2-2024-Q06-STEP-03",
+            "M2-2024-Q06-STEP-04"
+          ],
+          "priorPartOutputUsed": null
+        }
+      ],
+      "selectedRoute": "按正弦单调支读水平截线，逐项对照",
+      "alternatives": [
+        "只交换微分符号不改边界不可行"
+      ],
+      "selectionReasons": [
+        "先固定y再找两端，反函数支固定"
+      ],
+      "conditionsAndBranches": [
+        "x∈[π/6,π/2]；y∈[1/2,1]；连续"
+      ],
+      "checkAction": "新区域与原上下限双向核同"
+    },
+    {
+      "parentId": "M2-2025-Q05",
+      "completeTask": [
+        {
+          "rangeId": "M2-2025-Q05-WHOLE",
+          "originalMarker": null,
+          "text": "题干原文 设函数 $f(x,y)$ 连续，则 $\\displaystyle\\int_{-2}^{2}\\!dx\\int_{4-x^2}^{4}f(x,y)\\,dy=$（ ）。 $\\displaystyle\\int_0^4\\left[\\int_{-2}^{-\\sqrt{4-y}}f(x,y)\\,dx+\\int_{\\sqrt{4-y}}^2 f(x,y)\\,dx\\right]dy$ $\\displaystyle\\int_0^4\\left[\\int_{-2}^{\\sqrt{4-y}}f(x,y)\\,dx+\\int_{\\sqrt{4-y}}^2 f(x,y)\\,dx\\right]dy$ $\\displaystyle\\int_0^4\\left[\\int_{-2}^{-\\sqrt{4-y}}f(x,y)\\,dx+\\int_2^{\\sqrt{4-y}} f(x,y)\\,dx\\right]dy$ $\\displaystyle2\\int_0^4\\!dy\\int_{\\sqrt{4-y}}^2f(x,y)\\,dx$",
+          "sharedConditions": "题干原文 设函数 $f(x,y)$ 连续，则 $\\displaystyle\\int_{-2}^{2}\\!dx\\int_{4-x^2}^{4}f(x,y)\\,dy=$（ ）。 $\\displaystyle\\int_0^4\\left[\\int_{-2}^{-\\sqrt{4-y}}f(x,y)\\,dx+\\int_{\\sqrt{4-y}}^2 f(x,y)\\,dx\\right]dy$ $\\displaystyle\\int_0^4\\left[\\int_{-2}^{\\sqrt{4-y}}f(x,y)\\,dx+\\int_{\\sqrt{4-y}}^2 f(x,y)\\,dx\\right]dy$ $\\displaystyle\\int_0^4\\left[\\int_{-2}^{-\\sqrt{4-y}}f(x,y)\\,dx+\\int_2^{\\sqrt{4-y}} f(x,y)\\,dx\\right]dy$ $\\displaystyle2\\int_0^4\\!dy\\int_{\\sqrt{4-y}}^2f(x,y)\\,dx$",
+          "sourceBlocked": false,
+          "teachingStepIds": [
+            "M2-2025-Q05-STEP-01",
+            "M2-2025-Q05-STEP-02",
+            "M2-2025-Q05-STEP-03",
+            "M2-2025-Q05-STEP-04"
+          ],
+          "priorPartOutputUsed": null
+        }
+      ],
+      "selectedRoute": "保留两端横截线，分段列界并核四选项",
+      "alternatives": [
+        "两端积分不能在未知f下擅自加倍"
+      ],
+      "selectionReasons": [
+        "画一条水平截线就能看出中间缺口和方向"
+      ],
+      "conditionsAndBranches": [
+        "y∈[0,4]；x有左右两支；f未给偶性"
+      ],
+      "checkAction": "检查负根、正根及每段从小到大"
+    },
+    {
+      "parentId": "M2-2019-Q18",
+      "completeTask": [
+        {
+          "rangeId": "M2-2019-Q18-WHOLE",
+          "originalMarker": null,
+          "text": "（18）（本题满分10分）已知平面区域 \\(D=\\{(x,y)\\mid |x|\\le y,\\ (x^2+y^2)^3\\le y^4\\}\\)，计算二重积分 \\(\\iint_D\\frac{x+y}{\\sqrt{x^2+y^2}}\\,dxdy\\)。",
+          "sharedConditions": "（18）（本题满分10分）已知平面区域 \\(D=\\{(x,y)\\mid |x|\\le y,\\ (x^2+y^2)^3\\le y^4\\}\\)，计算二重积分 \\(\\iint_D\\frac{x+y}{\\sqrt{x^2+y^2}}\\,dxdy\\)。",
+          "sourceBlocked": false,
+          "teachingStepIds": [
+            "M2-2019-Q18-STEP-01",
+            "M2-2019-Q18-STEP-02",
+            "M2-2019-Q18-STEP-03",
+            "M2-2019-Q18-STEP-04",
+            "M2-2019-Q18-STEP-05"
+          ],
+          "priorPartOutputUsed": null
+        }
+      ],
+      "selectedRoute": "角域与径界一起极坐标化，再直接验导求积",
+      "alternatives": [
+        "先用关于y轴对称消x项也可，但无需加成必需方法"
+      ],
+      "selectionReasons": [
+        "原点另交代有界性，保留非圆径界sin²θ"
+      ],
+      "conditionsAndBranches": [
+        "r=0单独保留；θ∈[π/4,3π/4]；原点非连续补值"
+      ],
+      "checkAction": "五次三角幂的原函数求导验回"
+    },
+    {
+      "parentId": "M2-2020-Q19",
+      "completeTask": [
+        {
+          "rangeId": "M2-2020-Q19-WHOLE",
+          "originalMarker": null,
+          "text": "（19）（本题满分10分）设平面区域 \\(D\\) 由直线 \\(x=1\\)，\\(x=2\\)，\\(y=x\\) 与 \\(x\\) 轴围成，计算 \\(\\iint_D\\frac{\\sqrt{x^2+y^2}}x\\,dxdy\\)。",
+          "sharedConditions": "（19）（本题满分10分）设平面区域 \\(D\\) 由直线 \\(x=1\\)，\\(x=2\\)，\\(y=x\\) 与 \\(x\\) 轴围成，计算 \\(\\iint_D\\frac{\\sqrt{x^2+y^2}}x\\,dxdy\\)。",
+          "sourceBlocked": false,
+          "teachingStepIds": [
+            "M2-2020-Q19-STEP-01",
+            "M2-2020-Q19-STEP-02",
+            "M2-2020-Q19-STEP-03",
+            "M2-2020-Q19-STEP-04",
+            "M2-2020-Q19-STEP-05"
+          ],
+          "priorPartOutputUsed": null
+        }
+      ],
+      "selectedRoute": "保留x，指数表达斜率，二维一次换元后基础求积",
+      "alternatives": [
+        "直角坐标y=xu后可接分部；标准极坐标会出现sec³需分部"
+      ],
+      "selectionReasons": [
+        "本节先讲一般换元，借C²−S²=1消根号，不再叠加分部积分"
+      ],
+      "conditionsAndBranches": [
+        "u∈[1,2]正；S严格增；v端点准确；Jacobian=uC>0"
+      ],
+      "checkAction": "C²展开积分，端点指数互为正倒数"
+    },
+    {
+      "parentId": "M2-2023-Q20",
+      "completeTask": [
+        {
+          "rangeId": "M2-2023-Q20-WHOLE",
+          "originalMarker": null,
+          "text": "设平面有界区域 $D$ 位于第一象限，由曲线 $x^2+y^2-xy=1$，$x^2+y^2-xy=2$，$y=\\sqrt3x$，$y=0$ 围成，求 $\\displaystyle\\iint_D\\frac1{3x^2+y^2}\\,dx\\,dy$。",
+          "sharedConditions": "设平面有界区域 $D$ 位于第一象限，由曲线 $x^2+y^2-xy=1$，$x^2+y^2-xy=2$，$y=\\sqrt3x$，$y=0$ 围成，求 $\\displaystyle\\iint_D\\frac1{3x^2+y^2}\\,dx\\,dy$。",
+          "sourceBlocked": false,
+          "teachingStepIds": [
+            "M2-2023-Q20-STEP-01",
+            "M2-2023-Q20-STEP-02",
+            "M2-2023-Q20-STEP-03",
+            "M2-2023-Q20-STEP-04",
+            "M2-2023-Q20-STEP-05"
+          ],
+          "priorPartOutputUsed": null
+        }
+      ],
+      "selectedRoute": "按分母缩放横轴，再用极坐标",
+      "alternatives": [
+        "普通极坐标也能做，但余角积分需另换元"
+      ],
+      "selectionReasons": [
+        "径向两界之比恒√2，角积分变常量"
+      ],
+      "conditionsAndBranches": [
+        "新角φ∈[0,π/4]；h>0；面积因子r/√3"
+      ],
+      "checkAction": "原两二次曲线分别代回等于1和2"
+    },
+    {
+      "parentId": "M2-2024-Q17",
+      "completeTask": [
+        {
+          "rangeId": "M2-2024-Q17-WHOLE",
+          "originalMarker": null,
+          "text": "题干原文 设平面有界区域 $D$ 位于第一象限，由曲线 $xy=\\dfrac13$，$xy=3$ 与直线 $y=\\dfrac13x$，$y=3x$ 围成，计算 $\\displaystyle\\iint_D(1+x-y)\\,dx\\,dy$。",
+          "sharedConditions": "题干原文 设平面有界区域 $D$ 位于第一象限，由曲线 $xy=\\dfrac13$，$xy=3$ 与直线 $y=\\dfrac13x$，$y=3x$ 围成，计算 $\\displaystyle\\iint_D(1+x-y)\\,dx\\,dy$。",
+          "sourceBlocked": false,
+          "teachingStepIds": [
+            "M2-2024-Q17-STEP-01",
+            "M2-2024-Q17-STEP-02",
+            "M2-2024-Q17-STEP-03",
+            "M2-2024-Q17-STEP-04",
+            "M2-2024-Q17-STEP-05"
+          ],
+          "priorPartOutputUsed": null
+        }
+      ],
+      "selectedRoute": "令u=xy,v=y/x，矩形域直接积分",
+      "alternatives": [
+        "原直角坐标可分段；极坐标也可但径界易倒置"
+      ],
+      "selectionReasons": [
+        "两组给定边界直接变常数，不另用对称法"
+      ],
+      "conditionsAndBranches": [
+        "第一象限唯一正根；u,v∈[1/3,3]；Jacobian=1/(2v)"
+      ],
+      "checkAction": "两根式积分端点相同消掉；面积项正"
+    },
+    {
+      "parentId": "M2-2025-Q20",
+      "completeTask": [
+        {
+          "rangeId": "M2-2025-Q20-WHOLE",
+          "originalMarker": null,
+          "text": "题干原文 已知平面有界区域 $D=\\{(x,y)\\mid x^2+y^2\\le4x,\\ x^2+y^2\\le4y\\}$，计算 $\\displaystyle\\iint_D(x-y)^2\\,dx\\,dy$。",
+          "sharedConditions": "题干原文 已知平面有界区域 $D=\\{(x,y)\\mid x^2+y^2\\le4x,\\ x^2+y^2\\le4y\\}$，计算 $\\displaystyle\\iint_D(x-y)^2\\,dx\\,dy$。",
+          "sourceBlocked": false,
+          "teachingStepIds": [
+            "M2-2025-Q20-STEP-01",
+            "M2-2025-Q20-STEP-02",
+            "M2-2025-Q20-STEP-03",
+            "M2-2025-Q20-STEP-04",
+            "M2-2025-Q20-STEP-05"
+          ],
+          "priorPartOutputUsed": null
+        }
+      ],
+      "selectedRoute": "极坐标取两半径上限的较小者，在π/4分段",
+      "alternatives": [
+        "按x=y对称配对可缩短；正文逐段给原函数回查，不另强加对称方法"
+      ],
+      "selectionReasons": [
+        "交集与分段来源直接可见，避免只积分一个圆盘"
+      ],
+      "conditionsAndBranches": [
+        "第一象限；两界同时满足；面积元r"
+      ],
+      "checkAction": "两段独立代端点得相同值，合计正"
+    },
+    {
+      "parentId": "M2-2016-Q18",
+      "completeTask": [
+        {
+          "rangeId": "M2-2016-Q18-WHOLE",
+          "originalMarker": null,
+          "text": "设 $D$ 是由直线 $y=1$，$y=x$，$y=-x$ 围成的有界区域，计算二重积分 $\\displaystyle\\iint_D\\frac{x^2-xy-y^2}{x^2+y^2}\\,dx\\,dy$。",
+          "sharedConditions": "设 $D$ 是由直线 $y=1$，$y=x$，$y=-x$ 围成的有界区域，计算二重积分 $\\displaystyle\\iint_D\\frac{x^2-xy-y^2}{x^2+y^2}\\,dx\\,dy$。",
+          "sourceBlocked": false,
+          "teachingStepIds": [
+            "M2-2016-Q18-STEP-01",
+            "M2-2016-Q18-STEP-02",
+            "M2-2016-Q18-STEP-03",
+            "M2-2016-Q18-STEP-04"
+          ],
+          "priorPartOutputUsed": null
+        }
+      ],
+      "selectedRoute": "极坐标写扇形截线，径向积完只剩基础三角式",
+      "alternatives": [
+        "直角坐标也可，但要处理比例代换或有理式原函数"
+      ],
+      "selectionReasons": [
+        "一套极坐标就能全部完成；不把可选奇项消去计成必需"
+      ],
+      "conditionsAndBranches": [
+        "原点有界非连续可去点；θ∈[π/4,3π/4]；r≤cscθ"
+      ],
+      "checkAction": "对称配对后被积式净贡献不正，结果应负"
+    },
+    {
+      "parentId": "M2-2018-Q06",
+      "completeTask": [
+        {
+          "rangeId": "M2-2018-Q06-WHOLE",
+          "originalMarker": null,
+          "text": "\\(\\displaystyle\\int_{-1}^{0}dx\\int_{-x}^{2-x^2}(1-xy)\\,dy+\\int_0^1dx\\int_x^{2-x^2}(1-xy)\\,dy=\\)（ ）。 \\(\\frac53\\) \\(\\frac56\\) \\(\\frac73\\) \\(\\frac76\\)",
+          "sharedConditions": "\\(\\displaystyle\\int_{-1}^{0}dx\\int_{-x}^{2-x^2}(1-xy)\\,dy+\\int_0^1dx\\int_x^{2-x^2}(1-xy)\\,dy=\\)（ ）。 \\(\\frac53\\) \\(\\frac56\\) \\(\\frac73\\) \\(\\frac76\\)",
+          "sourceBlocked": false,
+          "teachingStepIds": [
+            "M2-2018-Q06-STEP-01",
+            "M2-2018-Q06-STEP-02",
+            "M2-2018-Q06-STEP-03",
+            "M2-2018-Q06-STEP-04"
+          ],
+          "priorPartOutputUsed": null
+        }
+      ],
+      "selectedRoute": "合并区域，反射消去奇项，再算面积",
+      "alternatives": [
+        "原两重积分逐项直接算也可，但乘积项展开较多"
+      ],
+      "selectionReasons": [
+        "对称条件明确，内核只消xy不误消常量"
+      ],
+      "conditionsAndBranches": [
+        "区域关于y轴对称；积分可积；两块只在边界相接"
+      ],
+      "checkAction": "面积正值并逐项匹配四个数值选项"
+    }
+  ]
+}

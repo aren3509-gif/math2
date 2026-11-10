@@ -1,0 +1,395 @@
+{
+  "unitId": "U-INT-MEAN-BASIC-draft",
+  "title": "平均值先除区间长度：从函数到平均速度",
+  "dependsOn": [
+    "普通定积分",
+    "基本原函数",
+    "定积分换元或分部积分（预留题回接）"
+  ],
+  "shortPrerequisites": [
+    {
+      "anchor": "IMEAN-B01",
+      "title": "累计量与平均量差一个区间长度",
+      "blocks": [
+        {
+          "text": "有限区间 $[a,b]$ 上 $b>a$，连续函数平均值定义为积分除区间长度。积分先累积，除长度后才恢复函数本身的量纲。",
+          "latex": "\\bar f=\\frac1{b-a}\\int_a^bf(x)dx"
+        },
+        {
+          "text": "速度对时间的有符号积分是位移，平均速度等于位移除时间。题给平均速度时按该定义列式，不擅自改为把速度取绝对值后的平均速率。"
+        }
+      ]
+    },
+    {
+      "anchor": "IMEAN-B02",
+      "title": "正弦原函数的链式系数",
+      "blocks": [
+        {
+          "text": "常数系数来自链式法则。先求导核验，再代上下限。",
+          "latex": "\\int\\sin(\\pi t)dt=-\\frac1\\pi\\cos(\\pi t)+C"
+        }
+      ]
+    }
+  ],
+  "methodDefinition": {
+    "id": "M-AVG",
+    "firstWrittenLine": "先写1/(b−a)乘原积分，再代平均值条件；不要先积分后忘了除长度。",
+    "steps": [
+      "明确变量和区间",
+      "写平均值定义",
+      "算累计积分",
+      "代题给均值解参数或给数值",
+      "按区间范围及量纲检查"
+    ]
+  },
+  "guidedExample": {
+    "parentId": "M2-2024-Q15",
+    "goal": "由平均速度条件求参数。",
+    "conditions": [
+      {
+        "given": "时间0到3",
+        "use": "平均值分母为3"
+      },
+      {
+        "given": "平均速度5/2",
+        "use": "有符号速度积分等于3×5/2"
+      }
+    ],
+    "selectionReason": "题目直接给平均速度，先用定义建方程，只需普通定积分。",
+    "firstWrittenLine": "\\frac1{3}\\int_0^3(t+k\\sin\\pi t)dt=\\frac52.",
+    "blocks": [
+      {
+        "text": "① 常数k可提到积分号外。多项式部分：",
+        "latex": "\\int_0^3t\\,dt=[t^2/2]_0^3=\\frac92"
+      },
+      {
+        "text": "② 正弦部分保留上端减下端的括号。",
+        "latex": "\\int_0^3\\sin\\pi t\\,dt=\\left[-\\frac{\\cos\\pi t}{\\pi}\\right]_0^3=-\\frac{-1}{\\pi}+\\frac1\\pi=\\frac2\\pi"
+      },
+      {
+        "text": "③ 代入平均值方程，先乘3再移项。",
+        "latex": "\\frac13\\left(\\frac92+\\frac{2k}{\\pi}\\right)=\\frac52\\Longrightarrow\\frac{2k}{\\pi}=3\\Longrightarrow k=\\frac{3\\pi}{2}"
+      },
+      {
+        "text": "④ 回代总位移为 $9/2+3=15/2$，除时间3恰为 $5/2$。"
+      }
+    ],
+    "knowledge": [
+      "积分平均值",
+      "速度位移",
+      "线性积分",
+      "三角积分"
+    ],
+    "difficulty": "把平均量与总积分混为一谈，或正弦原函数漏1/π。",
+    "breakthrough": "第一笔完整写出1/3，积分完成前不丢。",
+    "check": "按原平均速度条件回代，不以最终参数看似合理代替验证。"
+  },
+  "reservedAuthorLesson": {
+    "parentId": "M2-2026-Q15",
+    "audience": "预留整题全部仅作者",
+    "firstWrittenLine": "\\bar f=\\frac12\\int_0^2\\ln(2+x)dx.",
+    "blocks": [
+      {
+        "text": "令u=2+x，边界0到2变成2到4。对数原函数由分部积分或求导核验得到。",
+        "latex": "\\int\\ln u\\,du=u\\ln u-u+C"
+      },
+      {
+        "text": "代端点后再除2。",
+        "latex": "\\bar f=\\frac12[ u\\ln u-u]_2^4=\\frac12(4\\ln4-4-2\\ln2+2)=3\\ln2-1"
+      },
+      {
+        "text": "对数在该区间递增，均值应介于两端函数值之间；$\\ln2<3\\ln2-1<\\ln4$，与定义相符。"
+      }
+    ]
+  },
+  "genericRemediation": [
+    {
+      "symptom": "没有除区间长度",
+      "returnAnchor": "IMEAN-B01",
+      "action": "先画出分母b−a并核量纲，再回计算。"
+    },
+    {
+      "symptom": "正弦积分系数错",
+      "returnAnchor": "IMEAN-B02",
+      "action": "先求导自己写的原函数，验回sinπt。"
+    }
+  ],
+  "existingInterfaces": [
+    {
+      "parentId": "M2-2018-Q16",
+      "unit": "U-INT-VOLTERRA-AVG-complete-draft.json",
+      "return": "求出f后使用此平均值定义，不重复主解。"
+    },
+    {
+      "parentId": "M2-2016-Q21",
+      "unit": "U-INT-AVG-ZERO-complete-draft.json",
+      "return": "复杂证明前先读本节定义；作者完整推导已在该单元。"
+    }
+  ],
+  "studentFirstRelease": {
+    "include": [
+      "shortPrerequisites",
+      "methodDefinition",
+      "guidedExample",
+      "genericRemediation",
+      "existingInterfaces"
+    ],
+    "exclude": [
+      "reservedAuthorLesson",
+      "questionRecords中预留题"
+    ],
+    "independentQuestionIds": []
+  },
+  "schemaVersion": "fullbook-unit-draft-v1",
+  "actualModel": "gpt-6.1-sol",
+  "reasoningEffort": "high (inherited dispatch)",
+  "status": "完整作者教学候选，待主控审数学/用途/方法及合册；不授全域通过",
+  "questionRecords": [
+    {
+      "parentId": "M2-2024-Q15",
+      "rangeIds": [
+        "M2-2024-Q15-WHOLE"
+      ],
+      "kind": "fill",
+      "score": 5,
+      "fullStem": "某物体以速度 $v(t)=t+k\\sin\\pi t$ 做直线运动，若它从 $t=0$ 到 $t=3$ 的时间段内平均速度为 $\\dfrac52$，则 $k=$________。",
+      "options": null,
+      "sources": [
+        {
+          "sourceId": "src8",
+          "kind": "paper",
+          "relativePath": "资料/真题原卷/2024年考研数学（二）真题.pdf",
+          "physicalPage": 3,
+          "printedPage": 2,
+          "sha256": "b359bba35eab0ba30433a0da2b3dbb85aa2b05ccaed9ade4a3b08b1933df2279",
+          "pageVerification": "主控已核"
+        },
+        {
+          "sourceId": "src21",
+          "kind": "answer",
+          "relativePath": "资料/答案解析/数学二解析2024.pdf",
+          "physicalPage": 5,
+          "printedPage": null,
+          "sha256": "97d7afcdb0a05562d5cba7612fa21e84b6c48fa1dab942c9dc06d5a81f7bd067",
+          "pageVerification": "本轮已实看此物理页对应完整题面/题解段；原历史定位保留为来源身份，不再表示当前未读。"
+        }
+      ],
+      "authorOnlyReserved": false,
+      "independentStatus": "此前解析第5页未实看，先独算后比",
+      "answer": "3π/2",
+      "independentFile": "substitution-properties-independent-before-comparison.json",
+      "sourceComparison": "完整原卷及对应参考段实看；答案结果一致，题面用原卷，不按解析增添条件。",
+      "completeParentTeaching": [
+        {
+          "parentId": "M2-2024-Q15",
+          "goal": "由平均速度条件求参数。",
+          "conditions": [
+            {
+              "given": "时间0到3",
+              "use": "平均值分母为3"
+            },
+            {
+              "given": "平均速度5/2",
+              "use": "有符号速度积分等于3×5/2"
+            }
+          ],
+          "selectionReason": "题目直接给平均速度，先用定义建方程，只需普通定积分。",
+          "firstWrittenLine": "\\frac1{3}\\int_0^3(t+k\\sin\\pi t)dt=\\frac52.",
+          "blocks": [
+            {
+              "text": "① 常数k可提到积分号外。多项式部分：",
+              "latex": "\\int_0^3t\\,dt=[t^2/2]_0^3=\\frac92"
+            },
+            {
+              "text": "② 正弦部分保留上端减下端的括号。",
+              "latex": "\\int_0^3\\sin\\pi t\\,dt=\\left[-\\frac{\\cos\\pi t}{\\pi}\\right]_0^3=-\\frac{-1}{\\pi}+\\frac1\\pi=\\frac2\\pi"
+            },
+            {
+              "text": "③ 代入平均值方程，先乘3再移项。",
+              "latex": "\\frac13\\left(\\frac92+\\frac{2k}{\\pi}\\right)=\\frac52\\Longrightarrow\\frac{2k}{\\pi}=3\\Longrightarrow k=\\frac{3\\pi}{2}"
+            },
+            {
+              "text": "④ 回代总位移为 $9/2+3=15/2$，除时间3恰为 $5/2$。"
+            }
+          ],
+          "knowledge": [
+            "积分平均值",
+            "速度位移",
+            "线性积分",
+            "三角积分"
+          ],
+          "difficulty": "把平均量与总积分混为一谈，或正弦原函数漏1/π。",
+          "breakthrough": "第一笔完整写出1/3，积分完成前不丢。",
+          "check": "按原平均速度条件回代，不以最终参数看似合理代替验证。",
+          "errorsAndRemediation": [
+            {
+              "wrong": "用∫abs(v)",
+              "returnAnchor": "IMEAN-B01",
+              "action": "按平均速度位移/时间"
+            },
+            {
+              "wrong": "sin πt原函数漏1/π",
+              "returnAnchor": "IMEAN-B02",
+              "action": "先写−cos(πt)/π"
+            }
+          ]
+        }
+      ],
+      "actualOriginalQuestions": [
+        {
+          "id": "M2-2024-Q15-WHOLE",
+          "originalMarker": null,
+          "rangeKind": "unnumbered-whole",
+          "text": "某物体以速度 $v(t)=t+k\\sin\\pi t$ 做直线运动，若它从 $t=0$ 到 $t=3$ 的时间段内平均速度为 $\\dfrac52$，则 $k=$________。",
+          "sharedConditions": "题干原文 某物体以速度 $v(t)=t+k\\sin\\pi t$ 做直线运动，若它从 $t=0$ 到 $t=3$ 的时间段内平均速度为 $\\dfrac52$，则 $k=$________。",
+          "mathematics": {
+            "result": "3π/2",
+            "connectedFullParentDerivationRef": "#/questionRecords/0/completeParentTeaching"
+          },
+          "teaching": {
+            "connectedFullParentLessonRef": "#/questionRecords/0/completeParentTeaching",
+            "retainAllOriginalPartsInOrder": true,
+            "notIndependentProblemCount": "原问不另计新父题，未编号多目标保持WHOLE。"
+          }
+        }
+      ],
+      "teaching": {
+        "parentId": "M2-2024-Q15",
+        "goal": "由平均速度条件求参数。",
+        "conditions": [
+          {
+            "given": "时间0到3",
+            "use": "平均值分母为3"
+          },
+          {
+            "given": "平均速度5/2",
+            "use": "有符号速度积分等于3×5/2"
+          }
+        ],
+        "selectionReason": "题目直接给平均速度，先用定义建方程，只需普通定积分。",
+        "firstWrittenLine": "\\frac1{3}\\int_0^3(t+k\\sin\\pi t)dt=\\frac52.",
+        "blocks": [
+          {
+            "text": "① 常数k可提到积分号外。多项式部分：",
+            "latex": "\\int_0^3t\\,dt=[t^2/2]_0^3=\\frac92"
+          },
+          {
+            "text": "② 正弦部分保留上端减下端的括号。",
+            "latex": "\\int_0^3\\sin\\pi t\\,dt=\\left[-\\frac{\\cos\\pi t}{\\pi}\\right]_0^3=-\\frac{-1}{\\pi}+\\frac1\\pi=\\frac2\\pi"
+          },
+          {
+            "text": "③ 代入平均值方程，先乘3再移项。",
+            "latex": "\\frac13\\left(\\frac92+\\frac{2k}{\\pi}\\right)=\\frac52\\Longrightarrow\\frac{2k}{\\pi}=3\\Longrightarrow k=\\frac{3\\pi}{2}"
+          },
+          {
+            "text": "④ 回代总位移为 $9/2+3=15/2$，除时间3恰为 $5/2$。"
+          }
+        ],
+        "knowledge": [
+          "积分平均值",
+          "速度位移",
+          "线性积分",
+          "三角积分"
+        ],
+        "difficulty": "把平均量与总积分混为一谈，或正弦原函数漏1/π。",
+        "breakthrough": "第一笔完整写出1/3，积分完成前不丢。",
+        "check": "按原平均速度条件回代，不以最终参数看似合理代替验证。",
+        "errorsAndRemediation": [
+          {
+            "wrong": "用∫abs(v)",
+            "returnAnchor": "IMEAN-B01",
+            "action": "按平均速度位移/时间"
+          },
+          {
+            "wrong": "sin πt原函数漏1/π",
+            "returnAnchor": "IMEAN-B02",
+            "action": "先写−cos(πt)/π"
+          }
+        ]
+      }
+    },
+    {
+      "parentId": "M2-2026-Q15",
+      "rangeIds": [
+        "M2-2026-Q15-WHOLE"
+      ],
+      "kind": "fill",
+      "score": 5,
+      "fullStem": "函数 $f(x)=\\ln(2+x)$ 在区间 $[0,2]$ 上的平均值为 $\\underline{\\qquad}$。",
+      "options": null,
+      "sources": [
+        {
+          "sourceId": "src10",
+          "kind": "paper",
+          "relativePath": "资料/真题原卷/2026年考研数学（二）真题.pdf",
+          "physicalPage": 2,
+          "printedPage": 2,
+          "sha256": "e03b3d49673e86e69a7507b6f14e458da90384ec741f3ee7a8cc5c31f00ae19c",
+          "pageVerification": "主控已核"
+        },
+        {
+          "sourceId": "src23",
+          "kind": "answer",
+          "relativePath": "资料/答案解析/数学二解析2026.pdf",
+          "physicalPage": 6,
+          "printedPage": null,
+          "sha256": "273b783c615d9df1cd81c2cc337318d96055f50509ed1529d9d0969e12ccab3c",
+          "pageVerification": "本轮完整对应题解段实看"
+        }
+      ],
+      "authorOnlyReserved": true,
+      "independentStatus": "首次独推的历史状态见historicalIndependentStatus；当前已读完整参考段并比对，是否盲审仍按此前实际接触。",
+      "answer": "3ln2−1",
+      "independentFile": "substitution-properties-independent-before-comparison.json",
+      "sourceComparison": "完整原卷及对应参考段实看；答案结果一致，题面用原卷，不按解析增添条件。",
+      "historicalIndependentStatus": "作者预留；先独推，参考第6页尚未读取",
+      "completeParentTeaching": [
+        {
+          "parentId": "M2-2026-Q15",
+          "audience": "预留整题全部仅作者",
+          "firstWrittenLine": "\\bar f=\\frac12\\int_0^2\\ln(2+x)dx.",
+          "blocks": [
+            {
+              "text": "令u=2+x，边界0到2变成2到4。对数原函数由分部积分或求导核验得到。",
+              "latex": "\\int\\ln u\\,du=u\\ln u-u+C"
+            },
+            {
+              "text": "代端点后再除2。",
+              "latex": "\\bar f=\\frac12[ u\\ln u-u]_2^4=\\frac12(4\\ln4-4-2\\ln2+2)=3\\ln2-1"
+            },
+            {
+              "text": "对数在该区间递增，均值应介于两端函数值之间；$\\ln2<3\\ln2-1<\\ln4$，与定义相符。"
+            }
+          ],
+          "selectionReason": "按所求与条件选择本段完整路线。"
+        }
+      ],
+      "actualOriginalQuestions": [
+        {
+          "id": "M2-2026-Q15-WHOLE",
+          "originalMarker": null,
+          "rangeKind": "unnumbered-whole",
+          "text": "函数 $f(x)=\\ln(2+x)$ 在区间 $[0,2]$ 上的平均值为 $\\underline{\\qquad}$。",
+          "sharedConditions": "题干原文 函数 $f(x)=\\ln(2+x)$ 在区间 $[0,2]$ 上的平均值为 $\\underline{\\qquad}$。",
+          "mathematics": {
+            "result": "3ln2−1",
+            "connectedFullParentDerivationRef": "#/questionRecords/1/completeParentTeaching"
+          },
+          "teaching": {
+            "connectedFullParentLessonRef": "#/questionRecords/1/completeParentTeaching",
+            "retainAllOriginalPartsInOrder": true,
+            "notIndependentProblemCount": "原问不另计新父题，未编号多目标保持WHOLE。"
+          }
+        }
+      ]
+    }
+  ],
+  "visualDecision": "理解关键由对齐边界与公式体现，本批不强配图。",
+  "independentEvidence": "本单元若未配另一道已核同任务独立真题，不把同题重做、预留题或另一任务题计作首次独立达标。",
+  "reviewLimits": [
+    "非学生效果记录",
+    "来源与答案接触历史逐题明示",
+    "预留年全部仅作者",
+    "未修改正式源、总账或桌面"
+  ]
+}

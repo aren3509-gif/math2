@@ -1,0 +1,41 @@
+{
+  "date": "2026-11-02",
+  "actor": "/root",
+  "actualModel": "gpt-6.1-sol",
+  "inputSHA256": {
+    "work/determinant-block-main/U50.json": "afb0e1c45e7f69e688bd68acf8f6e8d16625d37fe783892dd6850f4861c98a91",
+    "work/determinant-block-main/U51.json": "306dfceba0bec1aa6036cee6c04f89ed8e370755b4472df3b023cd8615def633"
+  },
+  "fullSourceSHA256": {
+    "资料/答案解析/数学二解析2020.pdf": "19bea13de6d530127921a3917f0dabdbd5e6f158d3ae6747426611de5b553f2c",
+    "资料/真题原卷/2020年考研数学（二）真题.pdf": "16418550646092f294bc9e2987f405f26061270ffda0d731ff992c036ae96a69",
+    "资料/答案解析/数学二解析2023.pdf": "4c2b6092263b70befba9c18e5c71890faba90e0bef6b60ede08ca108d975c317",
+    "资料/真题原卷/2023年考研数学（二）真题.pdf": "393af7b66b5cae23624d6fc1afa22e4545b88516938bfb20e184d8cd35e77505",
+    "data/原题与小问总表.json": "cae2b2e01e9c5db8a18bcf2c160e4dab80563651e69e7f64b179fcd68dc246ce",
+    "qa/全册-主控行列式首批独立推导.json": "f47f0625f8a52dc70ecb045e8d7faa59bf7c04eab4f4084beceed4b8b6c34e97",
+    "work/determinant-block-main/questions.json": "b9958f0e5e6c82b2687ca8c265cda90edc2724e545b0cbf4e0ef048685abf756",
+    "work/determinant-block-main/questions-only.json": "70644efce9ead9c2ade8d2dc68b1e011fa9d3b404b9b2f2e2d67230d81dca0b1",
+    "work/agents/2019/fullbook-linear/paper-2023-2.png": "9e290d6c28fb76fe32846df690300762f2c0d0329f21f514d87892246ad1139b",
+    "work/agents/2019/fullbook-linear/paper-2023-3.png": "f2f46fc580918e5357ffbd0cc9a3f8ebb56c910a937b54dc98d79665d48961e4",
+    "work/agents/2019/fullbook-linear/answer-2023-3.png": "4a550d3e28da7b109215b4f82b70cdf10e4c37173dfe0a98a1e6a1a06c67006a",
+    "work/agents/2019/source-audit-2020-2021/paper-2020-3.png": "72ef40d485247335a6ee337711ef315e275625c6ef990a9c0a13115b40ad92d8"
+  },
+  "completeDerivations": {
+    "M2-2020-Q14": [
+      "R2+=R1，R4+=R3后分别[a,a,0,0]与[0,0,a,a]；C2−=C1、C4−=C3得正文四阶。沿R2C1展开系数−a，三阶沿R3C2展开−a，两负乘正，二阶(−a)²−4，所以D=a²(a²−4)。全程不除a，a=0合法。",
+      "独立检验原矩阵a0前两行相反；a2乘(1,−1,1,−1)=0，a−2乘(1,−1,−1,1)=0。此特例不替代已完整全参数推导。"
+    ],
+    "M2-2023-Q08": [
+      "令TX=I，底行BW0、BZ=E给W0 ZB^-1，上行AU+W=E给UA^-1，AV+Z0给V−A^-1B^-1。XT右上A^-1−A^-1B^-1B0，故双侧逆。块尺寸n，T尺寸2n。",
+      "行列式排列展开中底n行仅能选右n列而不为0，剩余左n列给顶n行，故detT=detA detB非0。由代数余子式转置定义、按行列展开得AA*=A*A=detA E，故可逆时A*=detA A^-1。T*=detT T^-1给对角detB A*、detA B*，右上−A*B*。",
+      "回乘TT*右上−AA*B*+detA B*=0；T*T右上detB A*−A*B*B=0。双方对角detA detB E。A/B错项可用n1 A2 B3排；C非交换例A[1,1;0,1]、B[1,0;1,1]的伴随乘积11元顺序为2与1。完整原卷跨页四选项第四个即D；解析公式一致但段尾B错误，属于解析字母错而非题干缺源。"
+    ]
+  },
+  "parentCount": 2,
+  "originalRangeCount": 2,
+  "sourceReview": "本批主控实看2023原卷物理2、3页及解析物理3页完整第8题；2020原页和完整旧独算证据已读，沿用前批实看并核来源同字节，不冒称本批重新渲染PDF。",
+  "classification": "原179个批准决定保留；本两题已有DET、MEQ，复核完整见证但不重复增加分类数。",
+  "figureDecision": "原生矩阵、行列变换后的阵列和逐块等式直接可视化实际操作，配辨错表；不另画装饰图。",
+  "continuity": "U50的展开和余子式是U51伴随原理的真实前置；独立两题不造结果依赖。",
+  "limit": "仅当前数学、核源与正文，独审完整教学/实际WPS/学生另验"
+}

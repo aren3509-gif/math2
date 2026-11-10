@@ -1,0 +1,86 @@
+{
+  "date": "2026-11-02",
+  "actor": "/root",
+  "actualModel": "gpt-6.1-sol",
+  "inputSHA256": {
+    "work/ext-double-main-review/U23.json": "d640907bf7955f31f4b05d97b5575b76c864c8bedf613dbc68175c51a841f24a",
+    "work/ext-double-main-review/U24.json": "477910ef7380bbbc312c2450281d22f0aeccbdf381848e318cc8d702081cea6c",
+    "work/ext-double-main-review/U25.json": "ecf0eb35f3d80d71ddca66b2f3ddf607fe8c1aaf308ae6a85cc56ad0cf0f4b0a"
+  },
+  "sourceAndHistoricalViewingEvidenceSHA256": {
+    "资料/真题原卷/2020年考研数学（二）真题.pdf": "16418550646092f294bc9e2987f405f26061270ffda0d731ff992c036ae96a69",
+    "work/agents/2023/fullbook-audit/2020-paper-p4.png": "0ff29439658aca6159427f9149dc332e10a217d4c4049a82527f129d61aea28b",
+    "work/agents/2023/fullbook-audit/batch19-review.json": "c15481b2d2c9cf07596d39901c457754da27dc5b2d9b0b49a2bee0041073a157",
+    "资料/答案解析/数学二解析2020.pdf": "19bea13de6d530127921a3917f0dabdbd5e6f158d3ae6747426611de5b553f2c",
+    "work/agents/2023/fullbook-audit/2020-answer-p5.png": "2de0a6c8bf9bb0a596a722cc459e15d968f39a16505be1000c3983f2a5894ae1",
+    "work/agents/2023/fullbook-audit/2020-answer-p6.png": "f8a664d8d91587c2244b673b4f7bcaae95107916bcdce8507f9ebf1ebaf996f2",
+    "资料/真题原卷/2017年考研数学（二）真题.pdf": "a9628443881a31ebeafa9b2e6599adb1e2cfff72c8fe01adc9547ff53663f839",
+    "work/agents/2023/fullbook-audit/2017-paper-p2.png": "04f520cfef6cd2dde00e9752e23e5871f1235b3cbbcee5583abc7000062a18bd",
+    "work/agents/2023/fullbook-audit/batch21-review.json": "adeb77c262f10c042b4fb1fd132218dd1bd4db594adb239e4cefe831d9ad381a",
+    "资料/答案解析/数学二解析2017.pdf": "1d3139cd551956372dec524156132f099a54f23eb05812d07feec9679000bb16",
+    "work/agents/2023/fullbook-audit/2017-answer-p3.png": "f3077b9dc4821c409e8b418568e8c11b688e56b7f12142d8e9454b9406476eda",
+    "work/agents/2023/fullbook-audit/2020-paper-p3.png": "7a30a00f780d0320eff509f357888a0f790507dbf04d4f2b70fe87265b3cee0a",
+    "work/agents/2023/fullbook-audit/2020-answer-p4.png": "97e8a15b5c0ae8fd2a3ec8d0e7eed857e2b119d0d263d02241fa9dadc868000c",
+    "work/agents/2023/fullbook-audit/2017-paper-p3.png": "54b4803b1d57cd3e5cdea3bafccd18b13a813b90cfec2cff860c338e11d7bcee",
+    "work/agents/2023/fullbook-audit/batch22-review.json": "c39c2aaba82597a4df08aa4984cae3a1ecc0eb8baf1b02ce5c49e8a33e4232a3",
+    "work/agents/2023/fullbook-audit/2017-answer-p5.png": "474743a30d7836129c98b0eb262cd053071e1a7557206302f143d9c9c2ec90a3"
+  },
+  "sourceLimit": "核对完整原题快照与已实看原页证据，源PDF及页图哈希核同；没有把本次哈希复核称为重新渲染/新原页盲审。",
+  "derivations": [
+    {
+      "parentId": "M2-2020-Q17",
+      "proof": [
+        "f在整个R²光滑；全部局部极值必须在梯度为0处，无定义域边界。",
+        "fx=3x²−y，fy=24y²−x；代y=3x²得216x⁴−x=x(216x³−1)=0。不除x，保留0支；另支立方严格单调只有x=1/6，y=1/12。",
+        "A=6x，B=−1，C=48y；原点Δ=−1为鞍点，亦可沿y=0的x³在任意小邻域正负俱有回验。",
+        "另一驻点A=1，C=4，Δ=3且二阶连续，故严格局部极小；值1/216+1/216−3/216=−1/216。全查驻点后无局部极大。",
+        "沿y=0向两方向无界，故非全局最小，也无全局最大。参考解析末值漏负号不覆盖独立结果。"
+      ],
+      "result": "严格局部极小值−1/216，取于(1/6,1/12)，无局部极大"
+    },
+    {
+      "parentId": "M2-2017-Q13",
+      "proof": [
+        "原域联立0≤y≤1、y≤x≤1，等价0≤x≤1、0≤y≤x；同一三角形，无额外区域。",
+        "tan x/x=(sin x/x)/cos x，x→0极限1；补值后在[0,1]连续，cos x>0。紧域连续充分允许换序。",
+        "先对y积分得x·tan x/x=tan x（先在x>0成立），单端点不改积分；原函数−ln cos x，代端点−ln cos1>0。"
+      ],
+      "result": "−ln(cos1)"
+    },
+    {
+      "parentId": "M2-2020-Q10",
+      "proof": [
+        "原界0≤y≤1、√y≤x≤1已含x≥0；在该限制下平方等价y≤x²。反向从0≤x≤1、0≤y≤x²可推出√y≤x≤1且y≤1，域完全相同。",
+        "内核√(1+x³)在紧域连续。换序后先积y产生长度x²，得到∫0¹x²√(1+x³)dx。",
+        "d[(2/9)(1+x³)^(3/2)]/dx=(2/9)(3/2)(1+x³)^(1/2)3x²；系数精确为1，代上下限得2(2√2−1)/9。"
+      ],
+      "result": "2(2√2−1)/9"
+    },
+    {
+      "parentId": "M2-2017-Q20",
+      "proof": [
+        "x²+y²≤2y等价x²+(y−1)²≤1。平移圆心后x=r cosθ、y=1+r sinθ，r∈[0,1]、θ∈[0,2π]。",
+        "Jacobian=cosθ·r cosθ−(−r sinθ)sinθ=r，r≥0。除中心和接缝的零面积集合外覆盖一次，闭盘多项式连续可变换。",
+        "(x+1)²乘面积元变成r³cos²θ+2r²cosθ+r；径向积分1/4 cos²θ+2/3 cosθ+1/2。",
+        "全周cos项0、cos²项π、常数项2π，得到π/4+π=5π/4。常量贡献为圆面积π，平方项贡献非负π/4，交叉项对称为0。"
+      ],
+      "result": "5π/4"
+    }
+  ],
+  "methodGrain": "四范围沿用已有M-MEXT/M-DFUB/M-DPOL裁定；未扩大或重审已批准方法粒度。",
+  "methodMapSHA256": "a5a22e4b513e4f06e0649fff2cd7611b7c49da64d8e1b55c7732aa8d4b0eb2c7",
+  "rootReadFullSections": true,
+  "rootActuallyViewedFigures": [
+    {
+      "path": "work/ext-double-main-review/assets/换序的同域两种切片.png",
+      "sha256": "106791c9e89cb059a454e0fea0fb99142962bf57cca6d06098fbb7bbb88dbc90",
+      "result": "当前图已实看，公式、中文、上下限及图文互不遮挡；坐标区域与题目相符"
+    },
+    {
+      "path": "work/ext-double-main-review/assets/平移圆心的极坐标.png",
+      "sha256": "789faee881fb3e8c57644d0b91cbaeec3682cfae6027d58af919ca3b4db4a4d6",
+      "result": "当前图已实看，公式、中文、上下限及图文互不遮挡；坐标区域与题目相符"
+    }
+  ],
+  "limit": "只验证本批四题及三节正文；不授实际WPS分页、跳转、正式发布或学生掌握通过。"
+}

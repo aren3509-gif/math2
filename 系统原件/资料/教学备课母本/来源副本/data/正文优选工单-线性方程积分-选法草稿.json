@@ -1,0 +1,95 @@
+{
+  "stage": "P3先选路线；待独审不授合入",
+  "decisions": [
+    {
+      "parentId": "M2-2016-Q11",
+      "originalRangeIds": [
+        "M2-2016-Q11-WHOLE"
+      ],
+      "completeTask": "由两特解反求方程",
+      "selectedRoute": "设标准形，代入两式，相减消右端再回代",
+      "alternatives": [
+        "先求某方程通解没有必要；除x²会引入无效零点分支"
+      ],
+      "selectionReasons": [
+        "只除始终非零的e^x，规范形唯一"
+      ],
+      "conditionsAndBranches": [
+        "两特解同一右端；标准形系数为1"
+      ],
+      "checkAction": "两条曲线分别代回"
+    },
+    {
+      "parentId": "M2-2019-Q04",
+      "originalRangeIds": [
+        "M2-2019-Q04-WHOLE"
+      ],
+      "completeTask": "由通解反求a,b,c并选项",
+      "selectedRoute": "改变任意常数得到两齐次解，逐一代入配系数",
+      "alternatives": [
+        "识别重根−1可作考场缩写；先教任意常数为何给齐次解"
+      ],
+      "selectionReasons": [
+        "避免把非齐次特解当第三个特征根"
+      ],
+      "conditionsAndBranches": [
+        "恒等式对全部x成立；特解取常数全0"
+      ],
+      "checkAction": "两齐次项与e^x各自代回"
+    },
+    {
+      "parentId": "M2-2017-Q04",
+      "originalRangeIds": [
+        "M2-2017-Q04-WHOLE"
+      ],
+      "completeTask": "选择可行特解形式",
+      "selectedRoute": "提出共同指数，分右端两项分别试探并验导",
+      "alternatives": [
+        "直接背共振表也可，初学易把整式都乘x"
+      ],
+      "selectionReasons": [
+        "同一因子化简直见三角项被齐次算子消掉"
+      ],
+      "conditionsAndBranches": [
+        "指数从不为0；只共振分量补x；线性叠加"
+      ],
+      "checkAction": "实际配出一组系数再排其余三项"
+    },
+    {
+      "parentId": "M2-2020-Q13",
+      "originalRangeIds": [
+        "M2-2020-Q13-WHOLE"
+      ],
+      "completeTask": "初值确定y并算其反常积分",
+      "selectedRoute": "重根通解定两常数，有限上限验原函数后取限",
+      "alternatives": [
+        "Gamma函数无必要；积分原方程仍要证明无穷端导数极限"
+      ],
+      "selectionReasons": [
+        "同已教根型和反常端点连接；配一次式原函数免重复分部"
+      ],
+      "conditionsAndBranches": [
+        "两个初值全部用；无穷端尾项需证明趋0"
+      ],
+      "checkAction": "原方程和两初值反代，积分有限且正"
+    },
+    {
+      "parentId": "M2-2025-Q03",
+      "originalRangeIds": [
+        "M2-2025-Q03-WHOLE"
+      ],
+      "completeTask": "求每个解积分均收敛的全部参数",
+      "selectedRoute": "按实根/重根/复根列基本解，逐个有限积分核必要充分",
+      "alternatives": [
+        "已证明后可缩写为根实部全负；先背口令会漏边界"
+      ],
+      "selectionReasons": [
+        "参数三支和所有常数可追查；直接指数三角原函数避免额外比较法"
+      ],
+      "conditionsAndBranches": [
+        "任一解非存在某解；a=−2/−1/0/2逐核"
+      ],
+      "checkAction": "区间并集及四选项逐项比较"
+    }
+  ]
+}

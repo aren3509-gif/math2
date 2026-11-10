@@ -1,0 +1,1174 @@
+{
+  "schemaVersion": "main-learning-body-v1",
+  "unitId": "U20",
+  "workedParentIds": [
+    "M2-2016-Q06",
+    "M2-2020-Q11"
+  ],
+  "sections": [
+    {
+      "id": "U20_START",
+      "title": "多元复合求导与全微分",
+      "level": 2,
+      "blocks": [
+        {
+          "kind": "question",
+          "parentId": "M2-2016-Q06",
+          "rangeIds": [
+            "M2-2016-Q06-WHOLE"
+          ],
+          "stem": "已知函数 $f(x,y)=\\dfrac{e^x}{x-y}$，则（ ）。",
+          "options": [
+            {
+              "label": "A",
+              "latex": "f_x'-f_y'=0"
+            },
+            {
+              "label": "B",
+              "latex": "f_x'+f_y'=0"
+            },
+            {
+              "label": "C",
+              "latex": "f_x'-f_y'=f"
+            },
+            {
+              "label": "D",
+              "latex": "f_x'+f_y'=f"
+            }
+          ],
+          "score": 4,
+          "sources": [
+            {
+              "sourceId": "src0",
+              "relativePath": "资料/真题原卷/2016年考研数学（二）真题.pdf",
+              "absolutePath": "D:\\ChatGPT\\数二手册\\数二手册word版\\资料\\真题原卷\\2016年考研数学（二）真题.pdf",
+              "physicalPage": 1,
+              "printedPage": "1",
+              "sha256": "37c1683df5f7df67fa4396468a363dbb79cd1a1bd6c400b3c676acb3685b522c",
+              "historicalSHA256": "37c1683df5f7df67fa4396468a363dbb79cd1a1bd6c400b3c676acb3685b522c",
+              "hashMatchesHistorical": true,
+              "imagePath": "work/agents/2023/fullbook-audit/2016-paper-p1.png",
+              "imageAbsolutePath": "D:\\ChatGPT\\数二手册\\数二手册word版\\work\\agents\\2023\\fullbook-audit\\2016-paper-p1.png",
+              "imageSHA256": "ec5381a4898338b1adf1460bbb8212cc6033ecfd480157af9b508215db65b66c",
+              "historicalActuallyViewed": true,
+              "actuallyViewedThisCompilation": false,
+              "viewingEvidenceFile": "work/agents/2023/fullbook-audit/batch17-review.json",
+              "viewingEvidenceFileSHA256": "a34c5b39397cd25fc8383ef48a161194b36ea166e2142fcd0bcb8cddb2d02973"
+            },
+            {
+              "sourceId": "src13",
+              "relativePath": "资料/答案解析/数学二解析2016.pdf",
+              "absolutePath": "D:\\ChatGPT\\数二手册\\数二手册word版\\资料\\答案解析\\数学二解析2016.pdf",
+              "physicalPage": 2,
+              "printedPage": "150",
+              "sha256": "8b3ef1bb98131eae2841b6aebb7282a069a8f8113deb954f9eb2f1d39ee7b98e",
+              "historicalSHA256": "8b3ef1bb98131eae2841b6aebb7282a069a8f8113deb954f9eb2f1d39ee7b98e",
+              "hashMatchesHistorical": true,
+              "imagePath": "work/agents/2023/fullbook-audit/2016-answer-p2.png",
+              "imageAbsolutePath": "D:\\ChatGPT\\数二手册\\数二手册word版\\work\\agents\\2023\\fullbook-audit\\2016-answer-p2.png",
+              "imageSHA256": "950d8c886a76dcf2db0b04984cc54c802e11cebd824f99e859e726c530147d58",
+              "historicalActuallyViewed": true,
+              "actuallyViewedThisCompilation": false,
+              "viewingEvidenceFile": "work/agents/2023/fullbook-audit/batch17-review.json",
+              "viewingEvidenceFileSHA256": "a34c5b39397cd25fc8383ef48a161194b36ea166e2142fcd0bcb8cddb2d02973"
+            }
+          ],
+          "originalParts": []
+        },
+        {
+          "kind": "note",
+          "text": "原卷的一阶偏导记号在本节演算中简写为 $f_x$、$f_y$，下标分别表示对哪个变量求偏导。",
+          "styleRole": "旁注"
+        },
+        {
+          "kind": "paragraph",
+          "text": "目标是先求完整偏导，再检查原题要求的关系。每次只让一个显变量变化，分母里面的变化也要计算。"
+        }
+      ]
+    },
+    {
+      "id": "CHAIN_FIRST",
+      "title": "先列依赖，再乘路径上的导数",
+      "level": 2,
+      "blocks": [
+        {
+          "kind": "paragraph",
+          "text": "设 $z=f(u(x,y),v(x,y))$。外函数f在所用点可微，内层u、v也可微时，固定y求x偏导："
+        },
+        {
+          "kind": "equation",
+          "latex": "z_x=f_u u_x+f_v v_x.",
+          "editable": true
+        },
+        {
+          "kind": "paragraph",
+          "text": "两条路径都要算。外层导数取在当前内层值(u,v)处，内层导数取在当前(x,y)处；没有写出的自变量，并不表示这些系数是常数。"
+        },
+        {
+          "kind": "figure",
+          "path": "work/agents/figures-typeset/astra-figures/figures/second-order-chain-paths.png",
+          "sha256": "07810c9cdc28d28f6a8bb58e0f3661325a6372e379f5e6afabdd7363d5a62fb6",
+          "source": "work/agents/figures-typeset/astra-figures/figures/second-order-chain-paths.svg",
+          "role": "教学示意",
+          "purpose": "沿两条变量依赖路径列一阶导，并预示再次求导时外层与内层都变化"
+        },
+        {
+          "kind": "note",
+          "text": "图下方的二阶合并式需要外函数二阶偏导连续、内层二阶可导。U21“从一阶式推完整二阶式”会逐项展开两个乘积，解释五项从哪里来。",
+          "styleRole": "旁注"
+        },
+        {
+          "kind": "paragraph",
+          "text": "如果内层只有一个整体h，就只剩一条路径。仍要先求外层对h的导数，再乘h对当前显变量的偏导。"
+        }
+      ]
+    },
+    {
+      "id": "CHAIN_RECIPROCAL",
+      "title": "分母的负号也来自链式规则",
+      "level": 2,
+      "blocks": [
+        {
+          "kind": "equation",
+          "latex": "f=e^x(x-y)^{-1},\\qquad x\\ne y.",
+          "editable": true
+        },
+        {
+          "kind": "table",
+          "headers": [
+            "当前求什么",
+            "固定什么",
+            "内层x−y的变化率"
+          ],
+          "rows": [
+            [
+              "对x偏导",
+              "y",
+              "$1$"
+            ],
+            [
+              "对y偏导",
+              "x",
+              "$-1$"
+            ]
+          ]
+        },
+        {
+          "kind": "equation",
+          "latex": "\\frac\\partial{\\partial x}(x-y)^{-1}=-(x-y)^{-2},\\qquad\\frac\\partial{\\partial y}(x-y)^{-1}=(x-y)^{-2}.",
+          "editable": true
+        },
+        {
+          "kind": "paragraph",
+          "text": "对y求导时，外层倒数导数的负号与内层的−1相乘，最后是正号。对x求导时，指数因子也在变，需要乘积法则的两项。"
+        },
+        {
+          "kind": "equation",
+          "latex": "f_x=\\frac{e^x}{x-y}-\\frac{e^x}{(x-y)^2},\\qquad f_y=\\frac{e^x}{(x-y)^2}.",
+          "editable": true
+        },
+        {
+          "kind": "equation",
+          "latex": "f_x+f_y=\\frac{e^x}{x-y}=f,\\qquad\\text{选D。}",
+          "editable": true
+        },
+        {
+          "kind": "paragraph",
+          "text": "完整排项：定义域内f从不为0，故B的和为0不成立；差为 $f-2e^x/(x-y)^2$，不可能恒等于f，排除C。对A可用定义域内点(1,0)回查，差为−e，故也非恒等于0。"
+        },
+        {
+          "kind": "note",
+          "text": "考场保留 $x\\ne y$、两个完整偏导及其和等于 $f$，选D。固定变量的说明可压缩，乘积的两项及对y求倒数的双重负号不能漏。",
+          "styleRole": "旁注"
+        }
+      ]
+    },
+    {
+      "id": "CHAIN_DIFFERENTIAL",
+      "title": "全微分：先求系数，最后乘增量",
+      "level": 2,
+      "blocks": [
+        {
+          "kind": "question",
+          "parentId": "M2-2020-Q11",
+          "rangeIds": [
+            "M2-2020-Q11-WHOLE"
+          ],
+          "stem": "设 $z=\\arctan[xy+\\sin(x+y)]$，则 $\\left.dz\\right|_{(0,\\pi)}=$ ______。",
+          "options": [],
+          "score": 4,
+          "sources": [
+            {
+              "sourceId": "src4",
+              "relativePath": "资料/真题原卷/2020年考研数学（二）真题.pdf",
+              "absolutePath": "D:\\ChatGPT\\数二手册\\数二手册word版\\资料\\真题原卷\\2020年考研数学（二）真题.pdf",
+              "physicalPage": 3,
+              "printedPage": "2",
+              "sha256": "16418550646092f294bc9e2987f405f26061270ffda0d731ff992c036ae96a69",
+              "historicalSHA256": "16418550646092f294bc9e2987f405f26061270ffda0d731ff992c036ae96a69",
+              "hashMatchesHistorical": true,
+              "imagePath": "work/agents/2023/fullbook-audit/2020-paper-p3.png",
+              "imageAbsolutePath": "D:\\ChatGPT\\数二手册\\数二手册word版\\work\\agents\\2023\\fullbook-audit\\2020-paper-p3.png",
+              "imageSHA256": "7a30a00f780d0320eff509f357888a0f790507dbf04d4f2b70fe87265b3cee0a",
+              "historicalActuallyViewed": true,
+              "actuallyViewedThisCompilation": false,
+              "viewingEvidenceFile": "work/agents/2023/fullbook-audit/batch17-review.json",
+              "viewingEvidenceFileSHA256": "a34c5b39397cd25fc8383ef48a161194b36ea166e2142fcd0bcb8cddb2d02973"
+            },
+            {
+              "sourceId": "src17",
+              "relativePath": "资料/答案解析/数学二解析2020.pdf",
+              "absolutePath": "D:\\ChatGPT\\数二手册\\数二手册word版\\资料\\答案解析\\数学二解析2020.pdf",
+              "physicalPage": 4,
+              "printedPage": "182",
+              "sha256": "19bea13de6d530127921a3917f0dabdbd5e6f158d3ae6747426611de5b553f2c",
+              "historicalSHA256": "19bea13de6d530127921a3917f0dabdbd5e6f158d3ae6747426611de5b553f2c",
+              "hashMatchesHistorical": true,
+              "imagePath": "work/agents/2023/fullbook-audit/2020-answer-p4.png",
+              "imageAbsolutePath": "D:\\ChatGPT\\数二手册\\数二手册word版\\work\\agents\\2023\\fullbook-audit\\2020-answer-p4.png",
+              "imageSHA256": "97e8a15b5c0ae8fd2a3ec8d0e7eed857e2b119d0d263d02241fa9dadc868000c",
+              "historicalActuallyViewed": true,
+              "actuallyViewedThisCompilation": false,
+              "viewingEvidenceFile": "work/agents/2023/fullbook-audit/batch17-review.json",
+              "viewingEvidenceFileSHA256": "a34c5b39397cd25fc8383ef48a161194b36ea166e2142fcd0bcb8cddb2d02973"
+            }
+          ],
+          "originalParts": []
+        },
+        {
+          "kind": "paragraph",
+          "text": "全微分写作 $dz=z_xdx+z_ydy$，其中偏导系数在指定点取值。dx、dy保留为增量符号，不能把它们替换成点的坐标。"
+        },
+        {
+          "kind": "paragraph",
+          "text": "原式是 $z=\\arctan h$，先记内层 $h=xy+\\sin(x+y)$。内层由光滑函数组成，反正切在全实数可微，链式规则合法。"
+        },
+        {
+          "kind": "equation",
+          "latex": "h_x=y+\\cos(x+y),\\qquad h_y=x+\\cos(x+y),\\qquad (\\arctan h)^\\prime=\\frac1{1+h^2}.",
+          "editable": true
+        },
+        {
+          "kind": "equation",
+          "latex": "z_x=\\frac{y+\\cos(x+y)}{1+h^2},\\qquad z_y=\\frac{x+\\cos(x+y)}{1+h^2}.",
+          "editable": true
+        },
+        {
+          "kind": "paragraph",
+          "text": "在 $(0,\\pi)$ 处，$h=0$、$\\cos(x+y)=-1$。先代到两个系数里，再写全微分："
+        },
+        {
+          "kind": "equation",
+          "latex": "z_x(0,\\pi)=\\pi-1,\\qquad z_y(0,\\pi)=-1,\\qquad\\boxed{\\left.dz\\right|_{(0,\\pi)}=(\\pi-1)dx-dy}.",
+          "editable": true
+        },
+        {
+          "kind": "note",
+          "text": "只报两个偏导数尚未写完本题所求；把它们乘上对应增量并相加，才是全微分。",
+          "styleRole": "旁注"
+        },
+        {
+          "kind": "note",
+          "text": "考场先记 $h=xy+\\sin(x+y)$，写两条偏导通式，代点后交 $dz=(\\pi-1)dx-dy$。逐层口头解释可压缩，不能先代点再求导，也不能漏掉 $dx,dy$。",
+          "styleRole": "旁注"
+        }
+      ]
+    },
+    {
+      "id": "CHAIN_FIRST_REMEDY",
+      "title": "检查与短补",
+      "level": 2,
+      "blocks": [
+        {
+          "kind": "table",
+          "headers": [
+            "最早卡点",
+            "短补位置",
+            "返回动作"
+          ],
+          "rows": [
+            [
+              "漏掉一条变量路径",
+              "依赖图与链式规则",
+              "先列每个内层变量怎样变化"
+            ],
+            [
+              "倒数求y偏导负号错",
+              "分母变化率表",
+              "写外层负号乘内层−1"
+            ],
+            [
+              "全微分被写成一个数",
+              "系数与增量",
+              "先代偏导系数，保留dx、dy"
+            ],
+            [
+              "先代点再求导",
+              "一般式与点值",
+              "回一般式求偏导后代点"
+            ]
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "text": "合上主册按原题完整回做；同题回做用于保持。"
+        }
+      ]
+    }
+  ],
+  "authorMetadata": {
+    "stage": "隔离审稿，复核后接入",
+    "sourcePackage": "work/agents/2023/fullbook-audit/astra-remaining-compilation.json",
+    "sourcePackageSHA256": "e8e20830f920022cbbfc38cf60fd86ef23468019336c5f4ae852c0b389f7e378",
+    "sourceSnapshots": {
+      "M2-2016-Q06": {
+        "parentId": "M2-2016-Q06",
+        "year": 2016,
+        "kind": "choice",
+        "score": 4,
+        "authorOnlyReserved": false,
+        "fullOriginal": "已知函数 $f(x,y)=\\dfrac{e^x}{x-y}$，则（ ）。 $f_x'-f_y'=0$ $f_x'+f_y'=0$ $f_x'-f_y'=f$ $f_x'+f_y'=f$",
+        "options": [
+          {
+            "label": "A",
+            "text": "fx−fy=0",
+            "representation": "顺序核验用规范记法；完整公式仍见fullOriginalTextCandidate及页图"
+          },
+          {
+            "label": "B",
+            "text": "fx+fy=0",
+            "representation": "顺序核验用规范记法；完整公式仍见fullOriginalTextCandidate及页图"
+          },
+          {
+            "label": "C",
+            "text": "fx−fy=f",
+            "representation": "顺序核验用规范记法；完整公式仍见fullOriginalTextCandidate及页图"
+          },
+          {
+            "label": "D",
+            "text": "fx+fy=f",
+            "representation": "顺序核验用规范记法；完整公式仍见fullOriginalTextCandidate及页图"
+          }
+        ],
+        "originalTasks": [
+          {
+            "rangeId": "M2-2016-Q06-WHOLE",
+            "originalMarker": null,
+            "text": "已知函数 $f(x,y)=\\dfrac{e^x}{x-y}$，则（ ）。 $f_x'-f_y'=0$ $f_x'+f_y'=0$ $f_x'-f_y'=f$ $f_x'+f_y'=f$",
+            "sharedConditions": "已知函数 $f(x,y)=\\dfrac{e^x}{x-y}$，则（ ）。 $f_x'-f_y'=0$ $f_x'+f_y'=0$ $f_x'-f_y'=f$ $f_x'+f_y'=f$",
+            "sourceBlocked": false,
+            "teachingStepIds": [
+              "M2-2016-Q06-STEP-01",
+              "M2-2016-Q06-STEP-02",
+              "M2-2016-Q06-STEP-03",
+              "M2-2016-Q06-STEP-04"
+            ],
+            "priorPartOutputUsed": null
+          }
+        ],
+        "originalGraphics": {
+          "status": "主控已核无独立原题图",
+          "items": []
+        },
+        "teachingSource": {
+          "file": "work/agents/2023/fullbook-audit/batch17-teaching.json",
+          "pointer": "/lessons/0",
+          "sha256": "ae3c533f0517fc77c50c54459ce99e6e425b94c9107107c620c6a6097b4f771c"
+        },
+        "mathSource": {
+          "file": "work/agents/2023/fullbook-audit/batch17-review.json",
+          "pointer": "/items/0",
+          "sha256": "a34c5b39397cd25fc8383ef48a161194b36ea166e2142fcd0bcb8cddb2d02973"
+        },
+        "allHistoricalCoveragePointers": [
+          {
+            "rangeId": "M2-2016-Q06-WHOLE",
+            "originalMarker": null,
+            "text": "已知函数 $f(x,y)=\\dfrac{e^x}{x-y}$，则（ ）。 $f_x'-f_y'=0$ $f_x'+f_y'=0$ $f_x'-f_y'=f$ $f_x'+f_y'=f$",
+            "sharedConditions": "已知函数 $f(x,y)=\\dfrac{e^x}{x-y}$，则（ ）。 $f_x'-f_y'=0$ $f_x'+f_y'=0$ $f_x'-f_y'=f$ $f_x'+f_y'=f$",
+            "mathEvidence": [
+              {
+                "file": "work/agents/2023/fullbook-audit/batch17-review.json",
+                "pointer": "/items/0/stableMainSolution",
+                "basis": "实际完整作者主体字段存在；不是引用路径或旧规范草稿。"
+              },
+              {
+                "file": "work/agents/2023/fullbook-audit/batch17-review.json",
+                "pointer": "/items/0/independentDerivation",
+                "basis": "实际完整作者主体字段存在；不是引用路径或旧规范草稿。"
+              },
+              {
+                "file": "work/agents/2023/fullbook-audit/batch17-teaching.json",
+                "pointer": "/lessons/0/teachingSteps",
+                "basis": "实际完整作者主体字段存在；不是引用路径或旧规范草稿。"
+              }
+            ],
+            "teachingEvidence": [
+              {
+                "file": "work/agents/2023/fullbook-audit/batch17-teaching.json",
+                "pointer": "/lessons/0/teachingSteps",
+                "basis": "实际逐步作者正文；完整性为作者覆盖申报，不等于教学质量验收。"
+              }
+            ]
+          }
+        ],
+        "sources": [
+          {
+            "sourceId": "src0",
+            "relativePath": "资料/真题原卷/2016年考研数学（二）真题.pdf",
+            "absolutePath": "D:\\ChatGPT\\数二手册\\数二手册word版\\资料\\真题原卷\\2016年考研数学（二）真题.pdf",
+            "physicalPage": 1,
+            "printedPage": "1",
+            "sha256": "37c1683df5f7df67fa4396468a363dbb79cd1a1bd6c400b3c676acb3685b522c",
+            "historicalSHA256": "37c1683df5f7df67fa4396468a363dbb79cd1a1bd6c400b3c676acb3685b522c",
+            "hashMatchesHistorical": true,
+            "imagePath": "work/agents/2023/fullbook-audit/2016-paper-p1.png",
+            "imageAbsolutePath": "D:\\ChatGPT\\数二手册\\数二手册word版\\work\\agents\\2023\\fullbook-audit\\2016-paper-p1.png",
+            "imageSHA256": "ec5381a4898338b1adf1460bbb8212cc6033ecfd480157af9b508215db65b66c",
+            "historicalActuallyViewed": true,
+            "actuallyViewedThisCompilation": false,
+            "viewingEvidenceFile": "work/agents/2023/fullbook-audit/batch17-review.json",
+            "viewingEvidenceFileSHA256": "a34c5b39397cd25fc8383ef48a161194b36ea166e2142fcd0bcb8cddb2d02973"
+          },
+          {
+            "sourceId": "src13",
+            "relativePath": "资料/答案解析/数学二解析2016.pdf",
+            "absolutePath": "D:\\ChatGPT\\数二手册\\数二手册word版\\资料\\答案解析\\数学二解析2016.pdf",
+            "physicalPage": 2,
+            "printedPage": "150",
+            "sha256": "8b3ef1bb98131eae2841b6aebb7282a069a8f8113deb954f9eb2f1d39ee7b98e",
+            "historicalSHA256": "8b3ef1bb98131eae2841b6aebb7282a069a8f8113deb954f9eb2f1d39ee7b98e",
+            "hashMatchesHistorical": true,
+            "imagePath": "work/agents/2023/fullbook-audit/2016-answer-p2.png",
+            "imageAbsolutePath": "D:\\ChatGPT\\数二手册\\数二手册word版\\work\\agents\\2023\\fullbook-audit\\2016-answer-p2.png",
+            "imageSHA256": "950d8c886a76dcf2db0b04984cc54c802e11cebd824f99e859e726c530147d58",
+            "historicalActuallyViewed": true,
+            "actuallyViewedThisCompilation": false,
+            "viewingEvidenceFile": "work/agents/2023/fullbook-audit/batch17-review.json",
+            "viewingEvidenceFileSHA256": "a34c5b39397cd25fc8383ef48a161194b36ea166e2142fcd0bcb8cddb2d02973"
+          }
+        ],
+        "priorExposure": "已阅历史原卷、解析及自己完整推导；本批复用已实看证据并重核字节哈希，不称再次看页或盲审。",
+        "sourceComparison": "原卷四项和解析一致，补定义域与其他选项不恒成立的核验。",
+        "candidateSingleAlternatives": {
+          "candidateExplanation": "直接偏导与代数组合。",
+          "completeMathematicalDiscussionRetainedAt": "M2-2016-Q06-FULL-MATH",
+          "formalDecision": null
+        },
+        "methodLibrarySnapshot": "candidate-v0.2-with-local-approvals",
+        "originalConditionsVersusInterpretation": "按fullOriginal保留原条件；区间有效性和定理前提在讲解中说明，来源歧义不补成原文。",
+        "finalClassification": null,
+        "finalTeachingApproval": null,
+        "sectionId": "M2-2016-Q06-AFTER"
+      },
+      "M2-2020-Q11": {
+        "parentId": "M2-2020-Q11",
+        "year": 2020,
+        "kind": "fill",
+        "score": 4,
+        "authorOnlyReserved": false,
+        "fullOriginal": "设 $z=\\arctan[xy+\\sin(x+y)]$，则 $\\left.dz\\right|_{(0,\\pi)}=$ ______。",
+        "options": [],
+        "originalTasks": [
+          {
+            "rangeId": "M2-2020-Q11-WHOLE",
+            "originalMarker": null,
+            "text": "设 $z=\\arctan[xy+\\sin(x+y)]$，则 $\\left.dz\\right|_{(0,\\pi)}=$ ______。",
+            "sharedConditions": "设 $z=\\arctan[xy+\\sin(x+y)]$，则 $\\left.dz\\right|_{(0,\\pi)}=$ ______。",
+            "sourceBlocked": false,
+            "teachingStepIds": [
+              "M2-2020-Q11-STEP-01",
+              "M2-2020-Q11-STEP-02",
+              "M2-2020-Q11-STEP-03",
+              "M2-2020-Q11-STEP-04"
+            ],
+            "priorPartOutputUsed": null
+          }
+        ],
+        "originalGraphics": {
+          "status": "主控已核无独立原题图",
+          "items": []
+        },
+        "teachingSource": {
+          "file": "work/agents/2023/fullbook-audit/batch17-teaching.json",
+          "pointer": "/lessons/5",
+          "sha256": "ae3c533f0517fc77c50c54459ce99e6e425b94c9107107c620c6a6097b4f771c"
+        },
+        "mathSource": {
+          "file": "work/agents/2023/fullbook-audit/batch17-review.json",
+          "pointer": "/items/5",
+          "sha256": "a34c5b39397cd25fc8383ef48a161194b36ea166e2142fcd0bcb8cddb2d02973"
+        },
+        "allHistoricalCoveragePointers": [
+          {
+            "rangeId": "M2-2020-Q11-WHOLE",
+            "originalMarker": null,
+            "text": "设 $z=\\arctan[xy+\\sin(x+y)]$，则 $\\left.dz\\right|_{(0,\\pi)}=$ ______。",
+            "sharedConditions": "设 $z=\\arctan[xy+\\sin(x+y)]$，则 $\\left.dz\\right|_{(0,\\pi)}=$ ______。",
+            "mathEvidence": [
+              {
+                "file": "work/agents/2023/fullbook-audit/batch17-review.json",
+                "pointer": "/items/5/stableMainSolution",
+                "basis": "实际完整作者主体字段存在；不是引用路径或旧规范草稿。"
+              },
+              {
+                "file": "work/agents/2023/fullbook-audit/batch17-review.json",
+                "pointer": "/items/5/independentDerivation",
+                "basis": "实际完整作者主体字段存在；不是引用路径或旧规范草稿。"
+              },
+              {
+                "file": "work/agents/2023/fullbook-audit/batch17-teaching.json",
+                "pointer": "/lessons/5/teachingSteps",
+                "basis": "实际完整作者主体字段存在；不是引用路径或旧规范草稿。"
+              }
+            ],
+            "teachingEvidence": [
+              {
+                "file": "work/agents/2023/fullbook-audit/batch17-teaching.json",
+                "pointer": "/lessons/5/teachingSteps",
+                "basis": "实际逐步作者正文；完整性为作者覆盖申报，不等于教学质量验收。"
+              }
+            ]
+          }
+        ],
+        "sources": [
+          {
+            "sourceId": "src4",
+            "relativePath": "资料/真题原卷/2020年考研数学（二）真题.pdf",
+            "absolutePath": "D:\\ChatGPT\\数二手册\\数二手册word版\\资料\\真题原卷\\2020年考研数学（二）真题.pdf",
+            "physicalPage": 3,
+            "printedPage": "2",
+            "sha256": "16418550646092f294bc9e2987f405f26061270ffda0d731ff992c036ae96a69",
+            "historicalSHA256": "16418550646092f294bc9e2987f405f26061270ffda0d731ff992c036ae96a69",
+            "hashMatchesHistorical": true,
+            "imagePath": "work/agents/2023/fullbook-audit/2020-paper-p3.png",
+            "imageAbsolutePath": "D:\\ChatGPT\\数二手册\\数二手册word版\\work\\agents\\2023\\fullbook-audit\\2020-paper-p3.png",
+            "imageSHA256": "7a30a00f780d0320eff509f357888a0f790507dbf04d4f2b70fe87265b3cee0a",
+            "historicalActuallyViewed": true,
+            "actuallyViewedThisCompilation": false,
+            "viewingEvidenceFile": "work/agents/2023/fullbook-audit/batch17-review.json",
+            "viewingEvidenceFileSHA256": "a34c5b39397cd25fc8383ef48a161194b36ea166e2142fcd0bcb8cddb2d02973"
+          },
+          {
+            "sourceId": "src17",
+            "relativePath": "资料/答案解析/数学二解析2020.pdf",
+            "absolutePath": "D:\\ChatGPT\\数二手册\\数二手册word版\\资料\\答案解析\\数学二解析2020.pdf",
+            "physicalPage": 4,
+            "printedPage": "182",
+            "sha256": "19bea13de6d530127921a3917f0dabdbd5e6f158d3ae6747426611de5b553f2c",
+            "historicalSHA256": "19bea13de6d530127921a3917f0dabdbd5e6f158d3ae6747426611de5b553f2c",
+            "hashMatchesHistorical": true,
+            "imagePath": "work/agents/2023/fullbook-audit/2020-answer-p4.png",
+            "imageAbsolutePath": "D:\\ChatGPT\\数二手册\\数二手册word版\\work\\agents\\2023\\fullbook-audit\\2020-answer-p4.png",
+            "imageSHA256": "97e8a15b5c0ae8fd2a3ec8d0e7eed857e2b119d0d263d02241fa9dadc868000c",
+            "historicalActuallyViewed": true,
+            "actuallyViewedThisCompilation": false,
+            "viewingEvidenceFile": "work/agents/2023/fullbook-audit/batch17-review.json",
+            "viewingEvidenceFileSHA256": "a34c5b39397cd25fc8383ef48a161194b36ea166e2142fcd0bcb8cddb2d02973"
+          }
+        ],
+        "priorExposure": "已阅历史原卷、解析及自己完整推导；本批复用已实看证据并重核字节哈希，不称再次看页或盲审。",
+        "sourceComparison": "原卷与解析一致；输出是全微分线性式，非只报梯度。",
+        "candidateSingleAlternatives": {
+          "candidateExplanation": "链式偏导与全微分求值。",
+          "completeMathematicalDiscussionRetainedAt": "M2-2020-Q11-FULL-MATH",
+          "formalDecision": null
+        },
+        "methodLibrarySnapshot": "candidate-v0.2-with-local-approvals",
+        "originalConditionsVersusInterpretation": "按fullOriginal保留原条件；区间有效性和定理前提在讲解中说明，来源歧义不补成原文。",
+        "finalClassification": null,
+        "finalTeachingApproval": null,
+        "sectionId": "M2-2020-Q11-AFTER"
+      }
+    },
+    "classificationDecisions": {
+      "M2-2016-Q06": {
+        "classification": "单题型",
+        "methodIds": [
+          "M-CHAIN"
+        ],
+        "methodId": "M-CHAIN",
+        "methodVersion": "G3-differential30-root-v1.0",
+        "reason": "x≠y，fx=e^x/(x−y)−e^x/(x−y)²,fy=e^x/(x−y)²，和=f，D；差及非零性排除其余。",
+        "alternativeReview": "显式有限偏导可用B-D直接完成，CHAIN保留完整教学检索标签；最低非基础节点上限0。",
+        "nonBasicMethodCountUpperBound": 0,
+        "completeWitness": {
+          "sourceFile": "work/astra-87-root-reviewed-content.json",
+          "sha256": "648341a119165f08942578ed25bcf68300654fb777e3613cb41468304f5579f8",
+          "parentId": "M2-2016-Q06",
+          "completeBlocks": [
+            {
+              "id": "M2-2016-Q06-STEP-01",
+              "stepNumber": 1,
+              "title": "先标定义域",
+              "blocks": [
+                {
+                  "type": "paragraph",
+                  "text": "x-y不能为$0$，因此只在$x\\ne y$处求导。偏导$x$时$y$固定，偏导$y$时$x$固定。",
+                  "id": "M2-2016-Q06-STEP-01-body",
+                  "runs": [
+                    {
+                      "type": "text",
+                      "text": "x-y"
+                    },
+                    {
+                      "type": "text",
+                      "text": "不能为"
+                    },
+                    {
+                      "type": "math",
+                      "source": "0",
+                      "latex": "0",
+                      "editable": true,
+                      "conversion": "reviewed-source-math-span"
+                    },
+                    {
+                      "type": "text",
+                      "text": "，因此只在"
+                    },
+                    {
+                      "type": "math",
+                      "source": "x≠y",
+                      "latex": "x\\ne y",
+                      "editable": true,
+                      "conversion": "reviewed-source-math-span"
+                    },
+                    {
+                      "type": "text",
+                      "text": "处求导。偏导"
+                    },
+                    {
+                      "type": "math",
+                      "source": "x",
+                      "latex": "x",
+                      "editable": true,
+                      "conversion": "reviewed-source-math-span"
+                    },
+                    {
+                      "type": "text",
+                      "text": "时"
+                    },
+                    {
+                      "type": "math",
+                      "source": "y",
+                      "latex": "y",
+                      "editable": true,
+                      "conversion": "reviewed-source-math-span"
+                    },
+                    {
+                      "type": "text",
+                      "text": "固定，偏导"
+                    },
+                    {
+                      "type": "math",
+                      "source": "y",
+                      "latex": "y",
+                      "editable": true,
+                      "conversion": "reviewed-source-math-span"
+                    },
+                    {
+                      "type": "text",
+                      "text": "时"
+                    },
+                    {
+                      "type": "math",
+                      "source": "x",
+                      "latex": "x",
+                      "editable": true,
+                      "conversion": "reviewed-source-math-span"
+                    },
+                    {
+                      "type": "text",
+                      "text": "固定。"
+                    }
+                  ],
+                  "sourceText": "x-y不能为0，因此只在x≠y处求导。偏导x时y固定，偏导y时x固定。",
+                  "mathTypesetting": "exact-span-normalized-candidate"
+                }
+              ]
+            },
+            {
+              "id": "M2-2016-Q06-STEP-02",
+              "stepNumber": 2,
+              "title": "分别求两个偏导",
+              "blocks": [
+                {
+                  "type": "paragraph",
+                  "text": "把$f$写成$e^x(x-y)^{-1}$。$f_x=e^x/(x-y)-e^x/(x-y)^{2}$；$f_y=e^x\\cdot [-(x-y)^{-2}]\\cdot (-1)=e^x/(x-y)^{2}$。",
+                  "id": "M2-2016-Q06-STEP-02-body",
+                  "runs": [
+                    {
+                      "type": "text",
+                      "text": "把"
+                    },
+                    {
+                      "type": "math",
+                      "source": "f",
+                      "latex": "f",
+                      "editable": true,
+                      "conversion": "reviewed-source-math-span"
+                    },
+                    {
+                      "type": "text",
+                      "text": "写成"
+                    },
+                    {
+                      "type": "math",
+                      "source": "e^x(x-y)^(-1)",
+                      "latex": "e^x(x-y)^{-1}",
+                      "editable": true,
+                      "conversion": "reviewed-source-math-span"
+                    },
+                    {
+                      "type": "text",
+                      "text": "。"
+                    },
+                    {
+                      "type": "math",
+                      "source": "f_x=e^x/(x-y)-e^x/(x-y)²",
+                      "latex": "f_x=e^x/(x-y)-e^x/(x-y)^{2}",
+                      "editable": true,
+                      "conversion": "reviewed-source-math-span"
+                    },
+                    {
+                      "type": "text",
+                      "text": "；"
+                    },
+                    {
+                      "type": "math",
+                      "source": "f_y=e^x·[-(x-y)^(-2)]·(-1)=e^x/(x-y)²",
+                      "latex": "f_y=e^x\\cdot [-(x-y)^{-2}]\\cdot (-1)=e^x/(x-y)^{2}",
+                      "editable": true,
+                      "conversion": "reviewed-source-math-span"
+                    },
+                    {
+                      "type": "text",
+                      "text": "。"
+                    }
+                  ],
+                  "sourceText": "把f写成e^x(x-y)^(-1)。f_x=e^x/(x-y)-e^x/(x-y)²；f_y=e^x·[-(x-y)^(-2)]·(-1)=e^x/(x-y)²。",
+                  "mathTypesetting": "exact-span-normalized-candidate"
+                }
+              ]
+            },
+            {
+              "id": "M2-2016-Q06-STEP-03",
+              "stepNumber": 3,
+              "title": "对照选项组合",
+              "blocks": [
+                {
+                  "type": "paragraph",
+                  "text": "相加后平方分母的两项抵消，正好得到$e^x/(x-y)=f$，选$D$。",
+                  "id": "M2-2016-Q06-STEP-03-body",
+                  "runs": [
+                    {
+                      "type": "text",
+                      "text": "相加后平方分母的两项抵消，正好得到"
+                    },
+                    {
+                      "type": "math",
+                      "source": "e^x/(x-y)=f",
+                      "latex": "e^x/(x-y)=f",
+                      "editable": true,
+                      "conversion": "reviewed-source-math-span"
+                    },
+                    {
+                      "type": "text",
+                      "text": "，选"
+                    },
+                    {
+                      "type": "math",
+                      "source": "D",
+                      "latex": "D",
+                      "editable": true,
+                      "conversion": "reviewed-source-math-span"
+                    },
+                    {
+                      "type": "text",
+                      "text": "。"
+                    }
+                  ],
+                  "sourceText": "相加后平方分母的两项抵消，正好得到e^x/(x-y)=f，选D。",
+                  "mathTypesetting": "exact-span-normalized-candidate"
+                }
+              ]
+            },
+            {
+              "id": "M2-2016-Q06-STEP-04",
+              "stepNumber": 4,
+              "title": "检查错误项",
+              "blocks": [
+                {
+                  "type": "paragraph",
+                  "text": "$f$从不为$0$，故和不等于$0$；差为$f-2e^x/(x-y)^{2}$，不等于$f$，在$(1,0)$也不为$0$，因此其他三项不是恒等式。",
+                  "id": "M2-2016-Q06-STEP-04-body",
+                  "runs": [
+                    {
+                      "type": "math",
+                      "source": "f",
+                      "latex": "f",
+                      "editable": true,
+                      "conversion": "reviewed-source-math-span"
+                    },
+                    {
+                      "type": "text",
+                      "text": "从不为"
+                    },
+                    {
+                      "type": "math",
+                      "source": "0",
+                      "latex": "0",
+                      "editable": true,
+                      "conversion": "reviewed-source-math-span"
+                    },
+                    {
+                      "type": "text",
+                      "text": "，故和不等于"
+                    },
+                    {
+                      "type": "math",
+                      "source": "0",
+                      "latex": "0",
+                      "editable": true,
+                      "conversion": "reviewed-source-math-span"
+                    },
+                    {
+                      "type": "text",
+                      "text": "；差为"
+                    },
+                    {
+                      "type": "math",
+                      "source": "f-2e^x/(x-y)²",
+                      "latex": "f-2e^x/(x-y)^{2}",
+                      "editable": true,
+                      "conversion": "reviewed-source-math-span"
+                    },
+                    {
+                      "type": "text",
+                      "text": "，不等于"
+                    },
+                    {
+                      "type": "math",
+                      "source": "f",
+                      "latex": "f",
+                      "editable": true,
+                      "conversion": "reviewed-source-math-span"
+                    },
+                    {
+                      "type": "text",
+                      "text": "，在"
+                    },
+                    {
+                      "type": "math",
+                      "source": "(1,0)",
+                      "latex": "(1,0)",
+                      "editable": true,
+                      "conversion": "reviewed-source-math-span"
+                    },
+                    {
+                      "type": "text",
+                      "text": "也不为"
+                    },
+                    {
+                      "type": "math",
+                      "source": "0",
+                      "latex": "0",
+                      "editable": true,
+                      "conversion": "reviewed-source-math-span"
+                    },
+                    {
+                      "type": "text",
+                      "text": "，因此其他三项不是恒等式。"
+                    }
+                  ],
+                  "sourceText": "f从不为0，故和不等于0；差为f-2e^x/(x-y)²，不等于f，在(1,0)也不为0，因此其他三项不是恒等式。",
+                  "mathTypesetting": "exact-span-normalized-candidate"
+                }
+              ]
+            }
+          ],
+          "stepIds": [
+            "M2-2016-Q06-STEP-01",
+            "M2-2016-Q06-STEP-02",
+            "M2-2016-Q06-STEP-03",
+            "M2-2016-Q06-STEP-04"
+          ]
+        },
+        "evidence": "qa/全册-微分三十题分类主控终裁.json",
+        "reviewer": "主控完整原题与数学逐项复读仲裁；既有Astra推导已对照，新代理分类审查未取得",
+        "scopeLimit": "固定方法尺度与本册合理路线；不是全册教学、格式或学生通过。",
+        "minimumNonBasicMethods": 0
+      },
+      "M2-2020-Q11": {
+        "classification": "单题型",
+        "methodIds": [
+          "M-CHAIN"
+        ],
+        "methodId": "M-CHAIN",
+        "methodVersion": "G3-differential30-root-v1.0",
+        "reason": "h=xy+sin(x+y)，zx=hx/(1+h²),zy=hy/(1+h²)；在(0,π)得π−1,−1，dz=zx dx+zy dy=(π−1)dx−dy。",
+        "alternativeReview": "显式有限偏导与全微分定义已足够；CHAIN为上限一的教学标签，最低非基础节点上限0。修正dx/dy误吞进下标的排版，不改变数学结论。",
+        "nonBasicMethodCountUpperBound": 0,
+        "completeWitness": {
+          "sourceFile": "work/astra-87-root-reviewed-content.json",
+          "sha256": "648341a119165f08942578ed25bcf68300654fb777e3613cb41468304f5579f8",
+          "parentId": "M2-2020-Q11",
+          "completeBlocks": [
+            {
+              "id": "M2-2020-Q11-STEP-01",
+              "stepNumber": 1,
+              "title": "暂记括号内函数",
+              "blocks": [
+                {
+                  "type": "paragraph",
+                  "text": "$h=xy+\\sin (x+y)$，则$z=\\arctan h$，$h_x=y+\\cos (x+y)$，$h_y=x+\\cos (x+y)$。",
+                  "id": "M2-2020-Q11-STEP-01-body",
+                  "runs": [
+                    {
+                      "type": "math",
+                      "source": "h=xy+sin(x+y)",
+                      "latex": "h=xy+\\sin (x+y)",
+                      "editable": true,
+                      "conversion": "reviewed-source-math-span"
+                    },
+                    {
+                      "type": "text",
+                      "text": "，则"
+                    },
+                    {
+                      "type": "math",
+                      "source": "z=arctan h",
+                      "latex": "z=\\arctan h",
+                      "editable": true,
+                      "conversion": "reviewed-source-math-span"
+                    },
+                    {
+                      "type": "text",
+                      "text": "，"
+                    },
+                    {
+                      "type": "math",
+                      "source": "h_x=y+cos(x+y)",
+                      "latex": "h_x=y+\\cos (x+y)",
+                      "editable": true,
+                      "conversion": "reviewed-source-math-span"
+                    },
+                    {
+                      "type": "text",
+                      "text": "，"
+                    },
+                    {
+                      "type": "math",
+                      "source": "h_y=x+cos(x+y)",
+                      "latex": "h_y=x+\\cos (x+y)",
+                      "editable": true,
+                      "conversion": "reviewed-source-math-span"
+                    },
+                    {
+                      "type": "text",
+                      "text": "。"
+                    }
+                  ],
+                  "sourceText": "h=xy+sin(x+y)，则z=arctan h，h_x=y+cos(x+y)，h_y=x+cos(x+y)。",
+                  "mathTypesetting": "exact-span-normalized-candidate"
+                }
+              ]
+            },
+            {
+              "id": "M2-2020-Q11-STEP-02",
+              "stepNumber": 2,
+              "title": "套外层导数",
+              "blocks": [
+                {
+                  "type": "paragraph",
+                  "text": "$z_x=h_x/(1+h^{2})$，$z_y=h_y/(1+h^{2})$。",
+                  "id": "M2-2020-Q11-STEP-02-body",
+                  "runs": [
+                    {
+                      "type": "math",
+                      "source": "z_x=h_x/(1+h²)",
+                      "latex": "z_x=h_x/(1+h^{2})",
+                      "editable": true,
+                      "conversion": "reviewed-source-math-span"
+                    },
+                    {
+                      "type": "text",
+                      "text": "，"
+                    },
+                    {
+                      "type": "math",
+                      "source": "z_y=h_y/(1+h²)",
+                      "latex": "z_y=h_y/(1+h^{2})",
+                      "editable": true,
+                      "conversion": "reviewed-source-math-span"
+                    },
+                    {
+                      "type": "text",
+                      "text": "。"
+                    }
+                  ],
+                  "sourceText": "z_x=h_x/(1+h²)，z_y=h_y/(1+h²)。",
+                  "mathTypesetting": "exact-span-normalized-candidate"
+                }
+              ]
+            },
+            {
+              "id": "M2-2020-Q11-STEP-03",
+              "stepNumber": 3,
+              "title": "在指定点计算系数",
+              "blocks": [
+                {
+                  "type": "paragraph",
+                  "text": "$(x,y)=(0,\\pi )$时$h=0$，$\\cos \\pi =-1$，所以$z_x=\\pi -1$，$z_y=-1$。",
+                  "id": "M2-2020-Q11-STEP-03-body",
+                  "runs": [
+                    {
+                      "type": "math",
+                      "source": "(x,y)=(0,π)",
+                      "latex": "(x,y)=(0,\\pi )",
+                      "editable": true,
+                      "conversion": "reviewed-source-math-span"
+                    },
+                    {
+                      "type": "text",
+                      "text": "时"
+                    },
+                    {
+                      "type": "math",
+                      "source": "h=0",
+                      "latex": "h=0",
+                      "editable": true,
+                      "conversion": "reviewed-source-math-span"
+                    },
+                    {
+                      "type": "text",
+                      "text": "，"
+                    },
+                    {
+                      "type": "math",
+                      "source": "cosπ=-1",
+                      "latex": "\\cos \\pi =-1",
+                      "editable": true,
+                      "conversion": "reviewed-source-math-span"
+                    },
+                    {
+                      "type": "text",
+                      "text": "，所以"
+                    },
+                    {
+                      "type": "math",
+                      "source": "z_x=π-1",
+                      "latex": "z_x=\\pi -1",
+                      "editable": true,
+                      "conversion": "reviewed-source-math-span"
+                    },
+                    {
+                      "type": "text",
+                      "text": "，"
+                    },
+                    {
+                      "type": "math",
+                      "source": "z_y=-1",
+                      "latex": "z_y=-1",
+                      "editable": true,
+                      "conversion": "reviewed-source-math-span"
+                    },
+                    {
+                      "type": "text",
+                      "text": "。"
+                    }
+                  ],
+                  "sourceText": "(x,y)=(0,π)时h=0，cosπ=-1，所以z_x=π-1，z_y=-1。",
+                  "mathTypesetting": "exact-span-normalized-candidate"
+                }
+              ]
+            },
+            {
+              "id": "M2-2020-Q11-STEP-04",
+              "stepNumber": 4,
+              "title": "写出原问要的对象",
+              "blocks": [
+                {
+                  "type": "paragraph",
+                  "text": "$dz=z_{xdx}+z_{ydy}=(\\pi -1)dx-dy$。$dx$、$dy$表示增量，不是坐标值，不能用$0$、$\\pi$替换。",
+                  "id": "M2-2020-Q11-STEP-04-body",
+                  "runs": [
+                    {
+                      "type": "math",
+                      "source": "dz=z_xdx+z_ydy=(π-1)dx-dy",
+                      "latex": "dz=z_x\\,dx+z_y\\,dy=(\\pi -1)dx-dy",
+                      "editable": true,
+                      "conversion": "reviewed-source-math-span"
+                    },
+                    {
+                      "type": "text",
+                      "text": "。"
+                    },
+                    {
+                      "type": "math",
+                      "source": "dx",
+                      "latex": "dx",
+                      "editable": true,
+                      "conversion": "reviewed-source-math-span"
+                    },
+                    {
+                      "type": "text",
+                      "text": "、"
+                    },
+                    {
+                      "type": "math",
+                      "source": "dy",
+                      "latex": "dy",
+                      "editable": true,
+                      "conversion": "reviewed-source-math-span"
+                    },
+                    {
+                      "type": "text",
+                      "text": "表示增量，不是坐标值，不能用"
+                    },
+                    {
+                      "type": "math",
+                      "source": "0",
+                      "latex": "0",
+                      "editable": true,
+                      "conversion": "reviewed-source-math-span"
+                    },
+                    {
+                      "type": "text",
+                      "text": "、"
+                    },
+                    {
+                      "type": "math",
+                      "source": "π",
+                      "latex": "\\pi",
+                      "editable": true,
+                      "conversion": "reviewed-source-math-span"
+                    },
+                    {
+                      "type": "text",
+                      "text": "替换。"
+                    }
+                  ],
+                  "sourceText": "dz=z_xdx+z_ydy=(π-1)dx-dy。dx、dy表示增量，不是坐标值，不能用0、π替换。",
+                  "mathTypesetting": "exact-span-normalized-candidate"
+                }
+              ]
+            }
+          ],
+          "stepIds": [
+            "M2-2020-Q11-STEP-01",
+            "M2-2020-Q11-STEP-02",
+            "M2-2020-Q11-STEP-03",
+            "M2-2020-Q11-STEP-04"
+          ]
+        },
+        "evidence": "qa/全册-微分三十题分类主控终裁.json",
+        "reviewer": "主控完整原题与数学逐项复读仲裁；既有Astra推导已对照，新代理分类审查未取得",
+        "scopeLimit": "固定方法尺度与本册合理路线；不是全册教学、格式或学生通过。",
+        "minimumNonBasicMethods": 0
+      }
+    },
+    "exportPolicy": "只导出sections，作者快照不导出",
+    "navigation": "后置"
+  }
+}

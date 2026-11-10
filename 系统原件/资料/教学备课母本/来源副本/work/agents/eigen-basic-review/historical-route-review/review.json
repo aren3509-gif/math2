@@ -1,0 +1,373 @@
+{
+  "reviewer": "eigen_basic_review",
+  "actualModel": "gpt-6.1-sol",
+  "actualReasoningEffort": "high",
+  "date": "2026-11-03",
+  "status": "七单元施工者路线优选及候选自核完成，待主控独算和另审；不是正式接入通过",
+  "scope": [
+    "U11",
+    "U14",
+    "U15",
+    "U16",
+    "U17",
+    "U01",
+    "U04"
+  ],
+  "inputsAndCandidates": [
+    {
+      "unitId": "U11",
+      "sourcePath": "content/U11/学习正文.json",
+      "inputSHA256": "bb1da6d59e33d29d25262cd37bcf8c8797ede898dd4bf855efa6eda070da8961",
+      "candidatePath": "work/agents/eigen-basic-review/historical-route-review/U11.json",
+      "candidateSHA256": "73eed8d92dab24547088613d0f2b14b951f8f2c7a56f1b7cfd84b805172cdb64",
+      "contentChanged": true,
+      "sameBytes": false,
+      "changedSectionIds": [
+        "PART_COMPOSITE_TABLE",
+        "PART_WORKED",
+        "PART_SUB",
+        "PART_SUB_WORKED",
+        "PART_DIRECT_ALTERNATIVE",
+        "PART_IMPROPER_WORKED",
+        "PART_REMEDY"
+      ],
+      "questionAndSourceFieldsPreserved": true,
+      "authorMetadataPreserved": true,
+      "diffPath": "work/agents/eigen-basic-review/historical-route-review/U11.diff"
+    },
+    {
+      "unitId": "U14",
+      "sourcePath": "content/U14/学习正文.json",
+      "inputSHA256": "0086b07ece0a6cfb006efd52e59887f2be2060d1c6458683b34ff6e483390279",
+      "candidatePath": "work/agents/eigen-basic-review/historical-route-review/U14.json",
+      "candidateSHA256": "b7564134a6d3ccdd0a834fb0af97864c1c8d77fcd252026da17848f16b8d2b15",
+      "contentChanged": true,
+      "sameBytes": false,
+      "changedSectionIds": [
+        "VOLT_SOLVE",
+        "VOLT_AVG"
+      ],
+      "questionAndSourceFieldsPreserved": true,
+      "authorMetadataPreserved": true,
+      "diffPath": "work/agents/eigen-basic-review/historical-route-review/U14.diff"
+    },
+    {
+      "unitId": "U15",
+      "sourcePath": "content/U15/学习正文.json",
+      "inputSHA256": "2f4a984b033b3e92a44e74937dfc2287d7579178aa20cfec72d9aeaf5447fd40",
+      "candidatePath": "work/agents/eigen-basic-review/historical-route-review/U15.json",
+      "candidateSHA256": "ff47ba739456c86fda09fe9dd56bd94fbe2fb44b12266999d1afdfd1b5336079",
+      "contentChanged": true,
+      "sameBytes": false,
+      "changedSectionIds": [
+        "OGEO_SOLVE",
+        "OGEO_VOLUME"
+      ],
+      "questionAndSourceFieldsPreserved": true,
+      "authorMetadataPreserved": true,
+      "diffPath": "work/agents/eigen-basic-review/historical-route-review/U15.diff"
+    },
+    {
+      "unitId": "U16",
+      "sourcePath": "content/U16/学习正文.json",
+      "inputSHA256": "98af697fc415ac6c10e3ea410225f6a45f5873e2a695bc6bf89ed9538222813f",
+      "candidatePath": "work/agents/eigen-basic-review/historical-route-review/U16.json",
+      "candidateSHA256": "a59bae6f1284c8558a527f848dc0219c1ab9a366bca0eb090dad2aacbbcaef12",
+      "contentChanged": true,
+      "sameBytes": false,
+      "changedSectionIds": [
+        "EULER_SOLVE",
+        "EULER_INTEGRAL"
+      ],
+      "questionAndSourceFieldsPreserved": true,
+      "authorMetadataPreserved": true,
+      "diffPath": "work/agents/eigen-basic-review/historical-route-review/U16.diff"
+    },
+    {
+      "unitId": "U17",
+      "sourcePath": "content/U17/学习正文.json",
+      "inputSHA256": "5373029c8237fd3320a3802608c3e97adc4debb151b2bad50877142784e24438",
+      "candidatePath": "work/agents/eigen-basic-review/historical-route-review/U17.json",
+      "candidateSHA256": "0abdc29673d56459ea01f9cde715e0e24fec16a044e61d30b586fbb6e402af8a",
+      "contentChanged": true,
+      "sameBytes": false,
+      "changedSectionIds": [
+        "SEQ_COMP_WORKED"
+      ],
+      "questionAndSourceFieldsPreserved": true,
+      "authorMetadataPreserved": true,
+      "diffPath": "work/agents/eigen-basic-review/historical-route-review/U17.diff"
+    },
+    {
+      "unitId": "U01",
+      "sourcePath": "content/U01/阅读修订正文.json",
+      "inputSHA256": "34de591b8603c23273923f1be42d133b0800ea5cc4644994e642b34209c825e1",
+      "candidatePath": "work/agents/eigen-basic-review/historical-route-review/U01.json",
+      "candidateSHA256": "34de591b8603c23273923f1be42d133b0800ea5cc4644994e642b34209c825e1",
+      "contentChanged": false,
+      "sameBytes": true,
+      "changedSectionIds": [],
+      "questionAndSourceFieldsPreserved": true,
+      "authorMetadataPreserved": true,
+      "diffPath": "work/agents/eigen-basic-review/historical-route-review/U01.diff",
+      "basisPath": "content/U01/正文源.json",
+      "basisSHA256": "ad4bcb5a686cd9fc3996744c42449c848024f3f1802bf25fff058758539902e0",
+      "actualReaderVerified": "content/U01/阅读修订正文.json的main共117条全部实读；正文源pages也完整阅读；work/build_u01_reader.py证实阅读修订导出，不运行旧构建器。"
+    },
+    {
+      "unitId": "U04",
+      "sourcePath": "content/U04/正文源.json",
+      "inputSHA256": "b66a7bde5caac64b586de234e73f4adcc38c69560b4865fd26614ffba0f523f3",
+      "candidatePath": "work/agents/eigen-basic-review/historical-route-review/U04.json",
+      "candidateSHA256": "b66a7bde5caac64b586de234e73f4adcc38c69560b4865fd26614ffba0f523f3",
+      "contentChanged": false,
+      "sameBytes": true,
+      "changedSectionIds": [],
+      "questionAndSourceFieldsPreserved": true,
+      "authorMetadataPreserved": true,
+      "diffPath": "work/agents/eigen-basic-review/historical-route-review/U04.diff",
+      "actualStudentBuilder": {
+        "path": "work/build_next_cumulative.py",
+        "inputSHA256": "dddd1144df2de6a2c2955f8842a6449a5bffe2cab2d6e1a64fe46d7820ac642f",
+        "readScope": "U04学生构建段148—215附近，含比值前置、基本极限、2016Q1带做、考场写法与补救；仅只读，未运行。"
+      },
+      "actualReaderVerified": "approvedSource内嵌作者对象全文已读；实际学生源以历史builder限定subset为准，不能把整个作者对象导出。"
+    }
+  ],
+  "independentEvidence": {
+    "path": "work/agents/eigen-basic-review/historical-route-review/independent.json",
+    "sha256": "b70cfb01bdc6740792097d43e4a30391e08a7d96454729644e3b21672db96aaa",
+    "actualOrder": "U11/U14/U15/U16/U17/U01先从输入抽完整题面，保存自主推导后比较旧正文。U04首次定位approvedSource时完整作者对象被输出，旧题解先暴露，故只称旧解后复算和比较，不冒称独立首次盲审。",
+    "priorContact": "部分题面在前批原卷整页中已出现；作者读题与学生真实接触分开，不改学生接触记录。",
+    "correction": "独推冻结输入记录U01正文源哈希，后续定位并全文读实际阅读修订正文117条及只读builder；新增实际阅读源哈希见manifest，不覆盖独推文件。"
+  },
+  "sourceReuse": {
+    "policy": "来源身份、完整题面/原问/选项与现行输入相同的既有核源证据复用，按正文优选工作流reuseRule不重复渲染。普通5单元question块逐字段和原输入相同，原sources/页码/哈希保持。U01/U04候选原字节同源。",
+    "newSourceClaims": "本次不称新核完全部原卷页或复查全部参考解析；源字段及历史亲核证据沿用，主控最终按实际范围核。",
+    "figureCheck": "已实看U15既有旋转圆盘.png，曲线y=√x exp(x²/2)、竖线高度对应半径、区间1到2、截面πy²与本题一致，原图未改；实际DOCX尺寸和布局非本次验收。"
+  },
+  "unitReviews": [
+    {
+      "unitId": "U11",
+      "parents": [
+        "M2-2019-Q13",
+        "M2-2018-Q15",
+        "M2-2017-Q11"
+      ],
+      "selectedRoute": "2019Q13分部后用已教逆链式正弦原函数；2018Q15先直接分部再匹配复合幂表；2017Q11先有限截断后分部和尾项极限。",
+      "alternativesCompared": [
+        {
+          "route": "2018Q15先设根式为u再分部",
+          "assessment": "正确，旧稿完整展开；但须同时换指数、微分和根式，再取V=(u²+1)²/2。原变量直接分部已将反正切导数简化成1/(2√(e^x-1))，余积分按前置复合幂表可直接算完，主线更少换元转换。保留根式变量作为短核验，不再双套长解析。"
+        },
+        {
+          "route": "2019Q13强求内层积分显式原函数或转二重积分",
+          "assessment": "内层不需显式可积，分部直接利用已知导数；二重积分加额外前置，不选。"
+        },
+        {
+          "route": "2017Q11对数换元后积分",
+          "assessment": "可行，但仍须算指数乘积或分部，未减少关键操作。保留原变量有限B分部，更容易核边界。"
+        }
+      ],
+      "checks": "2019内核sin(t²)/t在0可去且A有限，uv两端为0，值(cos1−1)/4负号回查；2018在x>0、余积分幂表条件v>0，最终还原并加C，求导额外项抵消；2017有限B分部尾项整体趋0，收敛和值1俱交。",
+      "changes": [
+        "PART_SUB/PART_SUB_WORKED把已有直接分部选为稳定主线，展开反正切导数和复合幂识别",
+        "PART_DIRECT_ALTERNATIVE改为短换元核验，保留原ID",
+        "三题增加明确同线W064保留项；补救同步临时变量还原动作"
+      ],
+      "mathChange": "主路线选择及教学组织变化，原结果/条件不变；主控与另审须核2018Q15新主线、复合幂表适用与短核验。",
+      "classification": "既有G3-U03-U11-local-v1.0下M-IPART完整主线，复合表为已经教的B-I基础动作，无必要再将实质换元作为必须方法。没有改库。",
+      "W064": "三题各标可压缩口头说明与必须保留的边界、分部、余积分、还原和常数。",
+      "requiredFindings": []
+    },
+    {
+      "unitId": "U14",
+      "parents": [
+        "M2-2018-Q16"
+      ],
+      "selectedRoute": "保留旧f路线：积分换元→F+xF−G→f+F=2ax→用f=2ax−F证明可导→f′+f=2a及f(0)=0→积分因子→平均值。",
+      "alternativesCompared": [
+        {
+          "route": "一次求导后直接解F′+F=2ax、F(0)=0",
+          "assessment": "已独立完整求出F=2a(x−1+e^−x)、f=2a(1−e^−x)，数学正确。虽然少求一次导数，但积分因子后要算∫xe^x dx，引入分部；旧f路线已合法由等式证明可导，积分只需指数。前置负担与总动作比较，保留旧f路线更稳。试写F稿已被当前候选替换，不作为新主解提交。"
+        },
+        {
+          "route": "直接对f(x−t)求导",
+          "assessment": "原题只有连续，不能直接假设未知f可导，拒绝。"
+        }
+      ],
+      "checks": "原题两原问完整；含负x换元方向仍成立，连续使F/G可导；初值来自一次求导关系而非原式代0；R′=0及R(0)=0完整回验原积分式；平均值区间长1得到a=e/2。",
+      "changes": [
+        "仅VOLT_SOLVE与VOLT_AVG末新增W064同线考场压缩说明。原数学和必要可导性论证保留。"
+      ],
+      "mathChange": "无计算/条件/主线变化，新增表达提示。",
+      "classification": "沿既有ISUB与ODE1主解，未靠少写步骤降成单法；原问及整题分类不在本候选中改写。",
+      "W064": "明确连续→F/G可导、f=2ax−F、初值、积分因子、平均值与回验依据须留。",
+      "requiredFindings": []
+    },
+    {
+      "unitId": "U15",
+      "parents": [
+        "M2-2019-Q17"
+      ],
+      "selectedRoute": "保留积分因子求曲线，再按区域下边为旋转轴建立圆盘πy²，换元u=x²求定积分。",
+      "alternativesCompared": [
+        {
+          "route": "体积积分直接逆链式原函数",
+          "assessment": "旧稿已有作简短回验，与u=x²是同一积分关系；不必再用另一套体积算法。"
+        },
+        {
+          "route": "直接背一阶通解/旋转体公式",
+          "assessment": "可熟练压缩但不能替代初学的乘积导数和半径建模，当前主解更可核。"
+        }
+      ],
+      "checks": "系数在x>0连续，积分因子负指数，初值定C=0；y>0所以区域圆盘半径为y，y²=xe^(x²)，V=π(e⁴−e)/2；方程、初值、几何三回查俱全。已实看既有教学图数学，无图改动。",
+      "changes": [
+        "OGEO_SOLVE/OGEO_VOLUME末新增W064。"
+      ],
+      "mathChange": "无主线或数学变化。",
+      "classification": "保留既有前问ODE与后问几何输入输出关系，不以共享y或换元记号混并。",
+      "W064": "一阶因子/初值及体积π、平方、区间不能省；口头符号解释与重复验证可压缩。",
+      "requiredFindings": []
+    },
+    {
+      "unitId": "U16",
+      "parents": [
+        "M2-2024-Q18"
+      ],
+      "selectedRoute": "保留题目指定x=e^t链式转换；常系数方程用已学两次一阶积分因子求完整Y；再作根式内部换元算定积分。",
+      "alternativesCompared": [
+        {
+          "route": "常系数特征根法",
+          "assessment": "得到±3和通解更短，但当前本单元以前置一阶法建立完整求解器，旧两次一阶路线已完整保两常数且给不漏解双向说明。未为短引入新法；后续学特征根可回接，但不替代本次主线。"
+        },
+        {
+          "route": "直接试y=Cx³或直接用Euler幂代入",
+          "assessment": "试得本特解也没有完成原题指定的变量变换，不能作完整替代。"
+        },
+        {
+          "route": "积分用复合幂原函数回验",
+          "assessment": "原稿已有，短核验有效，主线换元表更能防负号和换限错误。"
+        }
+      ],
+      "checks": "x>0涵盖初始点；Y′=xy′、Y″=xy′+x²y″、t0初值完整；两次一阶反向覆盖所有解，y=2x³；u=4−x²端点3→0反号一次，积分22√3/5，端点连续非反常。",
+      "changes": [
+        "EULER_SOLVE/EULER_INTEGRAL末新增W064同线保留项。"
+      ],
+      "mathChange": "无数学/主线变化。",
+      "classification": "保留已固定ODEE转换与明确ODE求解器边界，不把“解Y”吞成基础动作。",
+      "W064": "指定导数转换、初值、两常数与同线积分关系必须保留；长不漏解解释和替换表可压缩。",
+      "requiredFindings": []
+    },
+    {
+      "unitId": "U17",
+      "parents": [
+        "M2-2017-Q03"
+      ],
+      "selectedRoute": "已知收敛先设有限L，连续代入；A/B/C合法常数列反例，D根方程先约束|L|≤1，再按正负同号排非零根。",
+      "alternativesCompared": [
+        {
+          "route": "原稿L>1/0<L≤1分类再用奇函数拓负半轴",
+          "assessment": "正确，但额外调用奇函数及两个正区间；先由L=−sinL缩小到[−1,1]后直接判正负，减少分支和前置，覆盖同一全体根。"
+        },
+        {
+          "route": "用导数证明t+sin t严格递增",
+          "assessment": "可做，但需解释非负导数如何给严格性，容易误称导数非负自动严格增；本单元单位圆符号足够。"
+        },
+        {
+          "route": "只举零数列证明D",
+          "assessment": "不能证明任意收敛列的充分性，拒绝。"
+        }
+      ],
+      "checks": "题设收敛不是推论；全部四选项未改。A常数π，B/C常数−1均满足原前提；D由方程得|L|≤1，两符号支排全部非零根，结论D。",
+      "changes": [
+        "SEQ_COMP_WORKED两段D证明改成根范围→正负两支",
+        "新增同线W064，要求前三反例和D全范围理由俱留"
+      ],
+      "mathChange": "D充分性证明组织变化，结果/条件不变；主控另审需核根范围与符号依据。",
+      "classification": "既有M-SEQ-COMP完整核允许根/反例流程，未额外增加方法。",
+      "W064": "保留有限L、连续代入、三反例及D根范围和符号排除，不缩成只选D。",
+      "requiredFindings": []
+    },
+    {
+      "unitId": "U01",
+      "parents": [
+        "M2-2017-Q01"
+      ],
+      "selectedRoute": "保留实际阅读稿：分母a≠0，左极限/点值b，半角恒等式与u=√x/2基本极限求右极限，三值匹配并回验。",
+      "alternativesCompared": [
+        {
+          "route": "等价无穷小直接写1−cos√x∼x/2",
+          "assessment": "正确但本单元是零基础首入口，等价符号尚未教；原半角与正弦比值更透明。"
+        },
+        {
+          "route": "洛必达或Taylor",
+          "assessment": "需新增导数/展开前置，本题无必要。"
+        }
+      ],
+      "checks": "原题与四选项齐全，a非零先行，点值不误用分式，u平方与系数4明确；ab=1/2必要充分且不强加a/b正，三行考场写法同线完整。实际阅读稿117条全部读完；正文源pages也已读，避免仅审旧大纲。",
+      "changes": [],
+      "mathChange": "无；U01.json逐字节复制实际阅读修订正文，不制造无必要改动。",
+      "W064": "实际阅读源main第84—87条已有三行同线考场表达，保留条件/左右点值/连续关系，无需再补重复旁注。",
+      "exposure": "2018Q3仅中性题号/作答入口及独立题面，不增加具体参数答案或针对选项短补。",
+      "requiredFindings": []
+    },
+    {
+      "unitId": "U04",
+      "parents": [
+        "M2-2016-Q01"
+      ],
+      "selectedRoute": "保留内部趋零变量→基本极限/立方差有理化→三个非零首项→正幂阶数与相邻商检查。",
+      "alternativesCompared": [
+        {
+          "route": "Taylor/洛必达求三首项",
+          "assessment": "可行但新增前置，原基本极限和恒等式已算完，保留。"
+        },
+        {
+          "route": "只按外观根号/对数猜阶",
+          "assessment": "会漏内变量和外乘因子，拒绝。"
+        }
+      ],
+      "checks": "2016Q1三个首项−x²/2、x^(5/6)、x/3，低到高α2/α3/α1选B，相邻商趋0完整；已读内嵌approvedSource全文及实际学生构建段，二者角色区分。实际学生段已有指数相加短补、导数前基本极限、相邻商及考场压缩。",
+      "changes": [],
+      "mathChange": "无；U04.json保留作者wrapper原字节，不把作者整包宣称可直接学生导出。",
+      "W064": "approvedSource.guidedExample.examExpression及实际builder“考场可压缩成三条首项”都已给同线表达，无必要再写第二份。",
+      "exposure": "作者questionRecords含2025订正、2021/2022预留及2020积分回接；均保持原隔离，只复核原始边界，不开放新学生内容。本次2025Q4复算非盲审，结果C与边界记录在independent。",
+      "requiredFindings": []
+    }
+  ],
+  "exposureAndProtectedContent": {
+    "ordinaryUnits": "只修改sections；原question对象及authorMetadata完整保留，未新增预留题或独立答案。",
+    "U01": "仅实际阅读main既有示范与中性2018Q3安排，不改变practice和真实接触字段。",
+    "U04": "整wrapper含作者题库，绝不能整对象导出学生。学生首释放仍按studentFirstRelease及既有builder选集：2016Q1带做，2025Q4中性定位；2025Q4完整解/选项短补只在尝试后订正或作者区，2021/2022预留题和2020积分回接未提前释放。",
+    "studentRecordsChanged": false
+  },
+  "regression": {
+    "performed": [
+      "7份候选JSON可解析",
+      "U11/U14/U15/U16/U17稳定section ID/顺序及全部question块/来源/原问/选项结构与输入相同",
+      "普通5单元authorMetadata与workedParentIds不变",
+      "U01实际阅读源及U04作者wrapper候选与输入原字节相同",
+      "独推冻结时7个输入SHA仍全部相同",
+      "逐section完整before/after及统一diff已生成",
+      "新添复杂公式用原生公式或内联LaTeX标记；数学结论/域/参数边界逐题复核"
+    ],
+    "notPerformed": [
+      "主控独算和另审（由主控后续完成）",
+      "重新渲染全部原卷和参考解析",
+      "WPS/真实DOCX版式、链接和发布",
+      "真实学生试学"
+    ]
+  },
+  "requiredFindings": [],
+  "rootRequiredActions": [
+    "按manifest候选SHA读取，独立核U11所选直接分部主线及U17简化证明；其他三份新增W064做窄核",
+    "U01从实际阅读修订源验收，U04仅按学生释放子集验收；不能把wrapper作者隔离题全部渲染",
+    "审核通过后由主控受控同字节接入；本代理不写content、状态、总账或DOCX"
+  ],
+  "limits": [
+    "本报告只完成施工者自核与合理路线比较，不将其当成独立复审或正式正文验收",
+    "“优选”只在这里实际比较的合理路线内，不宣称穷尽所有解法",
+    "本批不再扩至其他12历史单元或新题"
+  ]
+}

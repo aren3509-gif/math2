@@ -1,0 +1,382 @@
+{
+  "schemaVersion": "reduction-geometry-review-v2.0",
+  "actualModel": "gpt-6-astra",
+  "reasoningEffort": "high",
+  "stage": "完整候选正文与教学图审查完成；3处最小修正待窄核",
+  "inputSHA256": {
+    "work/reduction-geometry-main/U41.json": "4f840600569b7988112c4e00b2fe2004944d49b9f78da33def9f6f3c5f6deb3c",
+    "work/reduction-geometry-main/U42.json": "f76ff2b293e8cd85f3b33b0cf66ae0545af72d01122fce2b91567fe28d920a68",
+    "work/reduction-geometry-main/U43.json": "a0cef22a66a25a813459afd69ec5581147d440f44214c715fb635d794f40f65c",
+    "work/reduction-geometry-main/U44.json": "b3ca5b06d774215995a8dda751d4ba58bb4ad321278058f2cc89adb9d6a5fc0d",
+    "work/agents/figures-typeset/washers-surfaces/2016Q20-washer-surfaces.png": "4945a24a9fdf15ec76bd7a333ac429043327cd9b981802eb0ccb1af88d52ed7d",
+    "work/agents/figures-typeset/washers-surfaces/2016Q20-washer-surfaces.svg": "f57f2cded23b2fcdd78c5cb3806d3af870b994deab4ef291f96f53ea36f46477"
+  },
+  "requiredFindings": [
+    {
+      "id": "RG-TRIG-BRANCH",
+      "status": "open",
+      "severity": "required",
+      "file": "work/reduction-geometry-main/U43.json",
+      "sectionId": "ARC_INTEGRAL",
+      "blockIndex": 4,
+      "field": "text",
+      "problem": "“这是正余弦的单调支”不准确：cos在[-π/3,π/3]先增后减。真正用于换元的是sin严格增加、cos全段正。",
+      "requiredChange": "改为“这是正弦的单调支，且余弦为正”，或明确cos u>0使x=2sin u严格递增。保留全区间及根式=2cos u。"
+    },
+    {
+      "id": "RG-TRIG-POWER-BRIDGE",
+      "status": "open",
+      "severity": "required-teaching-bridge",
+      "file": "work/reduction-geometry-main/U43.json",
+      "sectionId": "ARC_INTEGRAL",
+      "blockIndex": 5,
+      "field": "latex",
+      "problem": "4∫cos²u直接跳至2u+sin2u；本节首次用此余积分且先备未列降幂，对零基础读者应补精确一行而非只给结果。",
+      "requiredChange": "在端值式前或同式中明确cos²u=(1+cos2u)/2，故4∫cos²u du=2u+sin2u+C；定积分表示可直接写4∫cos²u=2∫(1+cos2u)。无需增方法或练习。"
+    },
+    {
+      "id": "RG-CASES-ROW-SEPARATOR",
+      "status": "open",
+      "severity": "required",
+      "file": "work/reduction-geometry-main/U44.json",
+      "sectionId": "WASHER_MODEL",
+      "blockIndex": 0,
+      "field": "stem",
+      "problem": "题干cases两行之间当前解码后只有一个反斜杠，形成未定义命令\\y；原快照在此处有合法双反斜杠。属题干副本规范化误伤。",
+      "requiredChange": "仅将x=\\cos^3t,与y=\\sin^3t之间恢复LaTeX双反斜杠行分隔（JSON文本需要四个反斜杠）；保留命令本身单反斜杠，不改raw快照。"
+    }
+  ],
+  "classifications": [
+    {
+      "parentId": "M2-2016-Q19",
+      "rangeId": "M2-2016-Q19-WHOLE",
+      "type": "single",
+      "methodIds": [
+        "M-ODER"
+      ],
+      "reason": "已知非零解e^x作y=ue^x，导数代换降阶；令v=e^x u′后直接验(v/(2x−1))′=0，得v=K(2x−1)，保留K=0。余下反向求导、有限系数与奇点二次可导拼接为该降阶路线的必要合法性，不另吸收一般一阶ODE求解。",
+      "singleWitness": "令w=e^x u′，在正规区间直接验[w/(2x−1)]′=0，w=K(2x−1)保留K0；反向求导还原u并施条件；跨奇点按正文y′左右差商论证二次可导拼接。该直接验导不扩成任意一阶求解。",
+      "boundary": "正规区间必须不跨1/2；全轴解释须逐侧系数拼接，不能以Wronskian在奇点为零直接判全轴基不独立，亦不能假用正规唯一性。"
+    },
+    {
+      "parentId": "M2-2024-Q13",
+      "rangeId": "M2-2024-Q13-WHOLE",
+      "type": "single",
+      "methodIds": [
+        "M-ODESUB"
+      ],
+      "reason": "结构变量v=x+y使方程可分离，一次分离与基础有理恒等求积完成隐式初值解及最大支；v≠0和v>0是原方程及初值强制分支，不能省略。",
+      "boundary": "v′=(1+v²)/v²处处正；v²/(1+v²)=1−1/(1+v²)直接恒等分拆属于B-A。逆函数唯一性和支端检查属于代换合法性，不新增M-SHAPE。"
+    },
+    {
+      "parentId": "M2-2019-Q12",
+      "rangeId": "M2-2019-Q12-WHOLE",
+      "type": "single",
+      "methodIds": [
+        "M-ARC"
+      ],
+      "reason": "弧长微元+基础求导与sec正性，直接验ln(secx+tanx)原函数给完整值；不必ISUB。"
+    },
+    {
+      "parentId": "M2-2023-Q12",
+      "rangeId": "M2-2023-Q12-WHOLE",
+      "type": "single",
+      "methodIds": [
+        "M-ARC"
+      ],
+      "reason": "自然域与FTC是前置，弧长积分转为半径2的圆段面积；在本题限定允许基础扇形与三角形公式求余积分，可完整单ARC。",
+      "boundary": "允许的几何求值仅明确圆弧积分及基础扇形/三角形面积；不让ARC吞一般面积建模或任意ISUB。原y曲线不是该辅助半圆，须区分。",
+      "approvalCondition": "受限圆段求值需显式局部批准；当前正式库尚未授予本范围ARC批准，本字段是建议而非已入库结论。"
+    },
+    {
+      "parentId": "M2-2016-Q20",
+      "rangeId": "M2-2016-Q20-WHOLE",
+      "type": "combination",
+      "methodIds": [
+        "M-VOL",
+        "M-ARC"
+      ],
+      "reason": "同一未编号原问要求体积和总表面积，VOL给垫片体积，ARC给外内两曲面；任何一法均不能吞另一完整目标。",
+      "structure": "两任务并列，共用内外边界与无端盖说明，最后共同交付V和S。",
+      "alternatives": "体积可把内边界平方(1−x^(2/3))³展开作B-I，避免参数体积换元；曲面面积用题给参数ds及基础三角逆链式，不必独立ISUB。外圆面亦可用半球面积公式核回。"
+    },
+    {
+      "parentId": "M2-2024-Q19",
+      "rangeId": "M2-2024-Q19-WHOLE",
+      "type": "combination",
+      "methodIds": [
+        "M-VOL",
+        "M-OPT"
+      ],
+      "reason": "先由圆盘建模输出V(t)，再在全部t>0求全局最大；OPT不能无声吸收旋转体模型，VOL不输出最优化。",
+      "handoff": "V=π∫_t^(2t)x e^-2x dx→FTC加链式求导→V′的全域符号→唯一最大点和最大值。",
+      "boundary": "变限FTC属B-I、有限链式求导属B-D，不机械加INTD。显式原函数可设(Ax+B)e^-2x逐系数验导，不必另IPART。"
+    }
+  ],
+  "proposedLocalDefinitions": [
+    {
+      "methodId": "M-ODER",
+      "scope": [
+        "M2-2016-Q19-WHOLE"
+      ],
+      "input": "已知处处非零齐次解、第二解写作该解乘未知u及给定条件",
+      "core": "完整乘积微分代入降阶；用显式导数恒等式求低阶关系，保留零解和正规区间；回代条件并对原奇点逐侧核拼接",
+      "output": "u和原方程通解及准确适用区间/正则拼接",
+      "boundary": "本题低阶关系可直接验(v/(2x−1))′=0，不扩成吞任意一阶方程；奇点不允许除2x−1后当全域式。"
+    },
+    {
+      "methodId": "M-ODESUB",
+      "scope": [
+        "M2-2024-Q13-WHOLE"
+      ],
+      "input": "一阶结构方程y′=1/(x+y)²及初值",
+      "core": "v=x+y同步转微分，核原分母和支域，分离积分后施初值，再用严格单调映射定最大初值区间",
+      "output": "隐式解、唯一初值支及最大区间",
+      "boundary": "不除可能为0的变量漏解；本题v=0原式无定义并非遗漏的常数解；不将负支误拼至正初值支。"
+    },
+    {
+      "methodId": "M-ARC",
+      "scope": [
+        "M2-2019-Q12-WHOLE",
+        "M2-2023-Q12-WHOLE",
+        "M2-2016-Q20-WHOLE"
+      ],
+      "input": "显式或参数曲线、完整弧段、旋转轴及所需外/内曲面",
+      "core": "核定义域和覆盖次数，用ds=√(dx²+dy²)及S=∫2πρds，检查全部边界、端盖；基础求导与明确表内积分完成求值",
+      "output": "弧长或完整旋转曲面面积",
+      "boundary": "本批仅对2023Q12允许余积分sqrt(4−x²)由半径2扇形和两直角三角形的基础面积公式计算；不泛化为任意面积任务。VOL的体积不在ARC输出内，参数端点导数零须核不重覆盖。"
+    },
+    {
+      "methodId": "M-VOL",
+      "scope": [
+        "M2-2016-Q20-WHOLE",
+        "M2-2024-Q19-WHOLE"
+      ],
+      "input": "明确内外边界及旋转轴的有界区域",
+      "core": "判定半径次序、区间和端界，用圆盘/圆垫片π(R²−r²)dx，基础求积或输出V(t)",
+      "output": "体积值或后续最优化的体积函数",
+      "boundary": "只延伸本批圆垫片和参数端点圆盘；不吸收ARC表面积或OPT全局最值，不把参数重新换元自动视为B-I。"
+    },
+    {
+      "methodId": "M-OPT",
+      "scope": [
+        "M2-2024-Q19-WHOLE"
+      ],
+      "input": "VOL提供的V(t)，完整可行参数域t>0",
+      "core": "按基本FTC与链式求导求V′，核全域正负及候选取得，求唯一全局最大值",
+      "output": "最大点t=ln2与最大值π(4ln2+3)/64",
+      "boundary": "输入必须已有正确体积模型；不吸收VOL。无界开区间要全域论证，不能只写导数0即最大；本题先增后减足以全域证明，端点极限可作检查。"
+    }
+  ],
+  "studentStatus": "未做学生实测；当前有3处必要修正，不授整批教学通过",
+  "writeBoundary": "仅隔离数学证据，不改正文/库/源/正式文件",
+  "questionInputSHA256": "fd1e9e1156812a35d3dd5cbc801ca0699b7c1edbdad08451e81fee6b70000c69",
+  "independentSHA256": "c15f8e051f7ef2ef3a15d9b42bb3f3cb094fc9a7321ab39152af9e71ea7102eb",
+  "methodLibrarySHA256": "e2c8d4f4fcac9c362ca463ecc0ed2d2d81f3b93656b23cd66ea3a476842a2f43",
+  "independentDerivations": [
+    {
+      "parentId": "M2-2016-Q19",
+      "derivation": [
+        "令y=u e^x，y′=(u′+u)e^x，y″=(u″+2u′+u)e^x，代入并约正e^x得(2x−1)u″+(2x−3)u′=0。",
+        "令v=e^x u′，则v′=e^x(u″+u′)，上式等价(2x−1)v′−2v=0。对不含1/2的区间，[(v/(2x−1))]′=0，故v=K(2x−1)。这个推导没有除v，K=0的支保留。",
+        "u′=K(2x−1)e^(−x)；直接验导−(2x+1)e^(−x)的导数=(2x−1)e^(−x)，所以u=A(2x+1)e^(−x)+B。条件−Ae+B=e、A+B=−1给A=−1、B=0，即u=−(2x+1)e^(−x)，y2=−(2x+1)。",
+        "通解在每个不跨1/2的正规区间为y=C1e^x+C2(2x+1)。Wronskian=e^x·2−e^x(2x+1)=(1−2x)e^x，在该区间非零；不能直接宣称全轴非零。",
+        "若要求全实轴C²解，分别设左右常数(A,B)、(C,D)。在c=1/2处，连续性要求Ae^c+2B=Ce^c+2D；两边一阶导值恰与这一式同样。二阶导连续要求Ae^c=Ce^c，故A=C、B=D。于是全轴C²拼接仍为同一两常数式，且代入原退化方程在c亦成立（y′=y）。",
+        "初值−1与0位于左正规区间，先唯一确定左支；只有明确采用全轴C²解时才按拼接确定右支。若只给互不相连的正规区间，右侧常数不得无条件继承；所给公式本身提供合法全轴延拓。"
+      ],
+      "result": "u=−(2x+1)e^(−x)；通解C1e^x+C2(2x+1)，正规区间分别解释，全轴C²解释需上述拼接"
+    },
+    {
+      "parentId": "M2-2024-Q13",
+      "derivation": [
+        "原式要求x+y≠0。令v=x+y，则v′=1+1/v²=(1+v²)/v²>0，且初值v(1)=1。",
+        "沿初值支v>0，分离为dx=v²/(1+v²)dv，积分x=v−arctan v+C。由(1,1)得C=π/4；等价y=arctan(x+y)−π/4。",
+        "H(v)=v−arctan v在v>0严格增加，H′=v²/(1+v²)>0，H(0+)=0、H(∞)=∞，故该正支唯一对应x∈(π/4,∞)。这就是包含初始点1的最大解区间。",
+        "在x→π/4+时v→0，原右端无定义且导数趋∞，不可经过此点拼成经典解；v<0的另一支不满足初值。回验隐式求导y′=(1+y′)/(1+v²)给y′v²=1，且初值成立。"
+      ],
+      "result": "y=arctan(x+y)−π/4，x+y>0，最大初值区间(π/4,∞)"
+    },
+    {
+      "parentId": "M2-2019-Q12",
+      "derivation": [
+        "0≤x≤π/6上cosx>0，y′=−tanx。弧长L=∫_0^(π/6)√(1+tan²x)dx=∫secx dx，正sec决定去绝对值。",
+        "直接验[ln(secx+tanx)]′=secx，且secx+tanx>0。代端点sec(π/6)+tan(π/6)=√3、x0给1，故L=ln√3=(ln3)/2。"
+      ],
+      "result": "ln3/2"
+    },
+    {
+      "parentId": "M2-2023-Q12",
+      "derivation": [
+        "实数核√(3−t²)的自然域为[-√3,√3]，固定起点−√3，因此整条所给实曲线的横坐标自然范围也是[-√3,√3]。FTC得内部y′=√(3−x²)，两端连续一侧延伸，弧长公式合法。",
+        "L=∫_-√3^√3√(1+3−x²)dx=∫_-√3^√3√(4−x²)dx。这是半径2上半圆中夹在x=±√3间的面积。",
+        "两端点为(±√3,1)。从原点到两端点夹角2π/3，对应扇形面积(1/2)·4·(2π/3)=4π/3；再加两侧直角三角形，每个直角边√3和1，面积√3/2。故L=4π/3+√3。",
+        "亦可直接核原函数[x√(4−x²)+4arcsin(x/2)]/2，端值同样得到4π/3+√3；无需必做x=2sinθ换元。面积解释是求弧长后剩余基础积分的圆段计算，不把y原曲线当半圆。"
+      ],
+      "result": "4π/3+√3"
+    },
+    {
+      "parentId": "M2-2016-Q20",
+      "derivation": [
+        "参数曲线在0<t<π/2时x严格减、y严格增，由x^(2/3)+y^(2/3)=1得内边界y=(1−x^(2/3))^(3/2)。与外圆弧在(0,1)、(1,0)相交。参数上x²+y²=cos⁶t+sin⁶t=1−3sin²t cos²t≤1，且y≥0，故内曲线在圆内，外半径√(1−x²)不小于内半径。",
+        "体积用圆垫片V=π∫_0¹[(1−x²)−y内²]dx。外项2/3。内项沿参数x从0到1对应t从π/2到0，故∫_0¹y内²dx=3∫_0^(π/2)sin⁷t cos²t dt。",
+        "计算内项：令u=cos t则3∫_0¹u²(1−u²)³du=3[1/3−3/5+3/7−1/9]=16/105。故V=π(2/3−16/105)=18π/35。也可在x坐标把y内²=(1−x^(2/3))³展开逐幂积分，避免额外换元。",
+        "表面积必须包括外圆弧和内参数弧，旋转后是外半球面及内凹面。两边在x=0半径同为1，故没有额外圆盘端盖；x=1同为0，没有正面积端盖。",
+        "外圆弧可取x=cosθ,y=sinθ，θ∈[0,π/2]，ds=dθ，S外=2π∫_0^(π/2)sinθdθ=2π。",
+        "内弧dx/dt=−3cos²t sin t，dy/dt=3sin²t cos t，ds=3sin t cos t dt，非负范围已核。S内=2π∫y ds=6π∫_0^(π/2)sin⁴t cos t dt=6π/5。表面积S=16π/5。"
+      ],
+      "result": "V=18π/35；表面积S=16π/5"
+    },
+    {
+      "parentId": "M2-2024-Q19",
+      "derivation": [
+        "t>0确保x∈[t,2t]正。圆盘半径√x e^-x，故V(t)=π∫_t^(2t)x e^(−2x)dx。",
+        "变限求导V′=π[4t e^(−4t)−t e^(−2t)]=πt e^(−4t)(4−e^(2t))。因前因子正，t<ln2时V′>0，t>ln2时V′<0，唯一驻点t=ln2。因此在整个(0,∞)上先增后减，取得唯一全局最大。",
+        "直接验原函数−(2x+1)e^(−2x)/4，故V(t)=π[(2t+1)e^(−2t)−(4t+1)e^(−4t)]/4。令t=ln2，e^(−2t)=1/4、e^(−4t)=1/16，Vmax=π(4ln2+3)/64。",
+        "附加边界检查：t→0+积分端点合并给V→0；t→∞由已有lnz/z→0导出的指数支配一次多项式得V→0。边界本不属于定义域，不能把边界值当取得最大值的候选；正导到负导已完整证明全局。"
+      ],
+      "result": "最大值π(4ln2+3)/64，在t=ln2取得"
+    }
+  ],
+  "reviewScope": {
+    "completeSectionsRead": {
+      "U41": [
+        "U41_START",
+        "REDUCE_PRODUCT",
+        "REDUCE_SINGULAR"
+      ],
+      "U42": [
+        "U42_START",
+        "SUM_SUBSTITUTION"
+      ],
+      "U43": [
+        "U43_START",
+        "ARC_BASE",
+        "ARC_LOGCOS",
+        "ARC_INTEGRAL"
+      ],
+      "U44": [
+        "U44_START",
+        "WASHER_MODEL",
+        "ALL_SURFACES",
+        "PARAM_VOLUME_MAX"
+      ]
+    },
+    "sourceSnapshots": "已读authorMetadata/sourceSnapshots完整题面、原问和条件/来源元数据；六题均无选择项，未遗漏任何题目所求。保留WHOLE，不把2016Q20体积和表面积另造编号小问。",
+    "sourceLimit": "本审未重渲、未再次实看原PDF页；来源证据复用主控及已存页核记录。",
+    "independence": "六题完整独推文件先冻结，随后审方法库与新稿；派工含奇点/替代提示，非无提示盲审。",
+    "actuallyViewedFigure": "work/agents/figures-typeset/washers-surfaces/2016Q20-washer-surfaces.png",
+    "displayLimit": "实际view_image审3200×2000 PNG，并解析SVG；未声称WPS嵌入或学生实测通过。"
+  },
+  "perQuestionReview": [
+    {
+      "parentId": "M2-2016-Q19",
+      "status": "pass",
+      "checks": [
+        "正文v=u′，μ=e^x/(2x−1)，μ′/μ=1−2/(2x−1)，与独推v=e^x u′只是不同变量，不能混写。",
+        "未除v，C=0已保留；两点都位于左正规区间，C=1,D=0；原方程两基解均验回。",
+        "正规区间与奇点区分。二次可导意味着y′可导从而连续；左右y连续只给一关系，左右y′差商存在再给A+=A−，足以定B+=B−。不需要假设y″连续，不以正规存在唯一性跨奇点。",
+        "乘积展开、因子验导、反向积分、条件代入、全轴解释逐步可执行；补救精确对应漏零支/跨奇点。"
+      ],
+      "regularityRefinement": "冻结独推曾在C²充分条件下陈述拼接；当前正文严格放宽到原题所需二次可导，已独立核可行，采用正文更弱条件，不回写冻结独推。"
+    },
+    {
+      "parentId": "M2-2024-Q13",
+      "status": "pass",
+      "checks": [
+        "u=x+y、u′=1+y′，u≠0及正初值连通支完整。",
+        "分离分母1+u²始终正，u²/(1+u²)=1−1/(1+u²)为有限恒等拆项。",
+        "H(u)严格增加、正支值域(0,∞)给最大x域(π/4,∞)，端点禁止和负支排除均准确。",
+        "隐式回验及初值完整；先备、为何选择结构代换与逐错补救明确。"
+      ]
+    },
+    {
+      "parentId": "M2-2019-Q12",
+      "status": "pass",
+      "checks": [
+        "cos与sec+tan全段正，sqrt(sec²)=sec合法。",
+        "直接验ln(sec+tan)原函数完整，端点给ln3/2；无需额外ISUB。",
+        "基础弧长推导及符号/跨度检查足够，独立题无需与下一题人为交接。"
+      ]
+    },
+    {
+      "parentId": "M2-2023-Q12",
+      "status": "pending-local-fix",
+      "findingIds": [
+        "RG-TRIG-BRANCH",
+        "RG-TRIG-POWER-BRIDGE"
+      ],
+      "checks": [
+        "自然实域[-√3,√3]完整，FTC提供斜率，斜率连续延至端点，弧长模型合法。",
+        "x=2sin u、u∈[-π/3,π/3]、dx=2cos u du、sqrt=2cos u与最终4π/3+√3均正确。",
+        "所选主线ARC输出根式积分，ISUB负责重设计变量和端点；不能把该换元冒充B-I。",
+        "作者单ARC圆段见证只作为局部定义候选：明确辅助圆半径2、端点(±√3,1)、夹角2π/3，扇形4π/3加两三角形√3；不将原曲线认作圆，不扩至一般AREA或任意积分。"
+      ]
+    },
+    {
+      "parentId": "M2-2016-Q20",
+      "status": "pending-stem-markup-fix",
+      "findingIds": [
+        "RG-CASES-ROW-SEPARATOR"
+      ],
+      "checks": [
+        "两曲线端点、内外次序与全x段覆盖正确，R²−r²=3sin²tcos²t≥0。",
+        "内曲线平方展开及16/105正确，V=18π/35。",
+        "外圆面2π、内参数面6π/5及总16π/5正确；参数方向不影响ds正性，端点速度0不造成重描。",
+        "内外表面相加；两端汇合不另加端盖。WHOLE两个任务均答，VOL与ARC并列共享边界，不能互相吞并。",
+        "图文互证有效、半径同x且从轴量起，示意厚度已标明；图的当前版标题不碰撞。"
+      ]
+    },
+    {
+      "parentId": "M2-2024-Q19",
+      "status": "pass",
+      "checks": [
+        "t>0与半径平方正确；V′上下限链式系数2未漏。",
+        "正因子πt e^-4t与4−e^2t在全正半轴决定唯一增减及全局最大，不仅列驻点。",
+        "显式候选原函数逐系数验导，不额外强加IPART。",
+        "代t=ln2得π(4ln2+3)/64；全域先增后减已足够，无需再引反常端极限方法。",
+        "VOL输出V，OPT输出全域最大位置，再回V求值，交接清楚；补救对应上限系数和只交参数。"
+      ]
+    }
+  ],
+  "figureReview": {
+    "status": "pass-static-teaching-figure",
+    "png": "work/agents/figures-typeset/washers-surfaces/2016Q20-washer-surfaces.png",
+    "svg": "work/agents/figures-typeset/washers-surfaces/2016Q20-washer-surfaces.svg",
+    "pngActuallyViewed": true,
+    "svgXMLParsed": true,
+    "checks": [
+      "标题与两栏文字分离，无遮挡重要数学标签。",
+      "左侧阴影正确、内外曲线端点一致，t增向左上符合题给参数。",
+      "同x连接线区分R/r，均从轴量起；圆环截面π(R²−r²)、厚度dx、微元dV一致。",
+      "总表面积两真实边界相加且不另加端盖，文字清楚；非装饰图。"
+    ],
+    "embeddingLimit": "最终Word 16.6cm嵌入后的页面版式不属于本次已验证范围。"
+  },
+  "selectedTeachingRoutes": [
+    {
+      "parentId": "M2-2016-Q19",
+      "methodIds": [
+        "M-ODER",
+        "M-ODE1"
+      ],
+      "classificationWitnessMethodIds": [
+        "M-ODER"
+      ],
+      "why": "正文选已教一阶线性积分因子；单法完整见证用直接导数恒等式，不因正文使用两模块判必需组合。"
+    },
+    {
+      "parentId": "M2-2023-Q12",
+      "methodIds": [
+        "M-ARC",
+        "M-ISUB"
+      ],
+      "classificationWitnessMethodIds": [
+        "M-ARC"
+      ],
+      "classificationCondition": "只有主控显式批准本题辅助圆扇形+三角形面积求值为局部ARC基础后才按单法；否则既定B-I不含该扩展，现行未扩展尺度选ARC+ISUB。不得静默入库。",
+      "teachingPreference": "保留所选三角换元主线，端点和cos符号可沿已教方法清楚执行；圆段替代需辅助图形解释，不能仅为最少方法数强换学生主线。"
+    }
+  ],
+  "approval": "not-passed-pending-required-findings",
+  "nextReviewScope": "只核U43同一根式积分段的单调表述与降幂桥接、U44题干cases换行及JSON完整差异；未改其余正文/图则复用本报告。"
+}

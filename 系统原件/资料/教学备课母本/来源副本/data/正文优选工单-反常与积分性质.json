@@ -1,0 +1,257 @@
+{
+  "workflow": "data/正文优选工作流.json",
+  "workflowSHA256": "15d1ee91a1ced0b2e520845c78544d7791411eaedf6daf6ee412a2092365ed5d",
+  "bodies": [
+    {
+      "path": "content/U32/学习正文.json",
+      "reviewedPath": "work/improper-sym-main/U32.json",
+      "candidatePath": "work/improper-sym-main/U32.json",
+      "sha256": "19d4415c98ec3eef5db477f13948795882e9592dc964008c1015759555643828"
+    },
+    {
+      "path": "content/U33/学习正文.json",
+      "reviewedPath": "work/improper-sym-main/U33.json",
+      "candidatePath": "work/improper-sym-main/U33.json",
+      "sha256": "2e514472763009985e086da5e4796526f58cadbca82d8b57337b16a09e655050"
+    },
+    {
+      "path": "content/U34/学习正文.json",
+      "reviewedPath": "work/improper-sym-main/U34.json",
+      "candidatePath": "work/improper-sym-main/U34.json",
+      "sha256": "5f8121b27469acc9f4806ded8a422b8669c5ebe3dfb6e0d52f0dc8b7135b858e"
+    },
+    {
+      "path": "content/U35/学习正文.json",
+      "reviewedPath": "work/improper-sym-main/U35.json",
+      "candidatePath": "work/improper-sym-main/U35.json",
+      "sha256": "a3f71f0ea7f51e4bc669d4e46d4bd80cf71125bd4604de9681351ca016c510c3"
+    }
+  ],
+  "evidence": [
+    {
+      "path": "qa/学习主册-反常与积分性质主控核验.json",
+      "sha256": "fc8bbf4de1b728a3b41e2a51da328c51fc259e22f32784815a7e847866ab6e72"
+    },
+    {
+      "path": "qa/学习主册-反常与积分性质分类终裁.json",
+      "sha256": "61772e6eba7801418007957b803e08c88a0225410a85350e539b41f1c8f24810"
+    },
+    {
+      "path": "work/agents/main-supplement-review/improper-closure.json",
+      "sha256": "f9905df0a70b5343638ae0f39777e57cb6d0634399dbbcf4a9a7f99c21de5312"
+    },
+    {
+      "path": "work/agents/main-supplement-review/improper-findings.json",
+      "sha256": "ebed8293f39b407a37b39980bedbcffb1418e7f96001baf5fb205e54e8f6af70"
+    },
+    {
+      "path": "work/agents/main-supplement-review/improper-independent.json",
+      "sha256": "89d39420e31c2dc7890d97f144536fb27d23944e48bbfa9cf04a356660a2a73b"
+    },
+    {
+      "path": "work/agents/remaining-math/improper-classification.json",
+      "sha256": "4ca51c8e546273cefe87a016aea41de356c6a5f1233df782de116de09513d9bd"
+    },
+    {
+      "path": "work/agents/remaining-math/improper-independent.json",
+      "sha256": "b417522be8d3a7f22fd30aa21119380e70cc14350c11254a6b5050fc9144f822"
+    },
+    {
+      "path": "work/agents/figures-typeset/improper-geometry/qa.json",
+      "sha256": "aa09a01f877c258556b3e55879e468fdfb618c032148a7eecc96304702b4f1b5"
+    },
+    {
+      "path": "work/agents/figures-typeset/improper-geometry/2023Q19-area-disk.png",
+      "sha256": "faac0f9a4d83f9d4a676c77bdbfc8b79cbdd7cdf6bad618ae936b4afab0b2a3f"
+    },
+    {
+      "path": "work/agents/figures-typeset/improper-geometry/2023Q19-area-disk.svg",
+      "sha256": "1f325e7abd43aa5b1dde1dad4deec55e295be018b407334035a756b43ada1cea"
+    }
+  ],
+  "closure": "work/agents/main-supplement-review/improper-closure.json",
+  "protected": {
+    "delivery/v0.5-20261102-累计U04/考研数学二学习主册.docx": "0405eeecd5f4a10689807117cb7e09fe8665ad3ef0d0edeaf8c0561f91e6b262",
+    "delivery/v0.5-20261102-累计U04/考研数学二无提示练习与测评册.docx": "6dd427a863793d6bd2720491c82fe569d554e5b964ebc30b6d597ab5c3d52085",
+    "delivery/v0.5-20261102-累计U04/release.json": "2c5aa59172e98da504f138e3c5a972c99b1aa10248e3fdeba1ed37ae51f2fa18",
+    "资料/答案解析/数学二解析2018.pdf": "8ae8abbeed79616d36038f5b70f7c69a6a5005c09377327f6b842d9267a4d501",
+    "资料/真题原卷/2018年考研数学（二）真题.pdf": "c4d973842c720bc8fcbaf49cc5971dab307bdeafa4a58b181537c59f7dcaa22e",
+    "work/agents/figures-typeset/fullbook-integrals/U-INT-COMPARISON-complete-draft.json": "7e4725833fef57dfd76c73bb4d007b94eb8e0f53f95c09f48ab7edd038476b29",
+    "资料/真题原卷/2024年考研数学（二）真题.pdf": "b359bba35eab0ba30433a0da2b3dbb85aa2b05ccaed9ade4a3b08b1933df2279",
+    "资料/答案解析/数学二解析2024.pdf": "97d7afcdb0a05562d5cba7612fa21e84b6c48fa1dab942c9dc06d5a81f7bd067",
+    "work/agents/figures-typeset/fullbook-integrals/U-INT-PROPERTIES-complete-draft.json": "1176aa11deb96bb9245f5a0e809ec4ab0f84b7d13cc2275ed70a32821748e574",
+    "资料/答案解析/数学二解析2016.pdf": "8b3ef1bb98131eae2841b6aebb7282a069a8f8113deb954f9eb2f1d39ee7b98e",
+    "资料/真题原卷/2016年考研数学（二）真题.pdf": "37c1683df5f7df67fa4396468a363dbb79cd1a1bd6c400b3c676acb3685b522c",
+    "work/agents/figures-typeset/fullbook-integrals/U-INT-IMPROPER-DEF-complete-draft.json": "682733412024950d0d7c453c07b17b7e525f65244fb1f4e1c62c23231e8d418a",
+    "资料/答案解析/数学二解析2020.pdf": "19bea13de6d530127921a3917f0dabdbd5e6f158d3ae6747426611de5b553f2c",
+    "资料/真题原卷/2020年考研数学（二）真题.pdf": "16418550646092f294bc9e2987f405f26061270ffda0d731ff992c036ae96a69",
+    "work/agents/figures-typeset/fullbook-integrals/U-INT-SUB-CHAIN-complete-draft.json": "ea5a403285fa64f745c053d31612870eb6d7d54794a2d8e849f089d11f6a9ed7",
+    "work/agents/figures-typeset/fullbook-integrals/U-INT-RATIONAL-complete-draft.json": "916eb1e46319b8e5f540b391ea56aa246b93b926fddcdfbe082c1647667dbd20",
+    "资料/真题原卷/2025年考研数学（二）真题.pdf": "1830ccc34bd127f76b526222d501f11b63bee69a783a4c5984fd83e0f260fd51",
+    "资料/答案解析/数学二解析2025.pdf": "0146c0edf822c6c9d857eb29a81b260f35a6c382340402b71610e893ceef1141",
+    "资料/答案解析/数学二解析2023.pdf": "4c2b6092263b70befba9c18e5c71890faba90e0bef6b60ede08ca108d975c317",
+    "资料/真题原卷/2023年考研数学（二）真题.pdf": "393af7b66b5cae23624d6fc1afa22e4545b88516938bfb20e184d8cd35e77505",
+    "work/agents/figures-typeset/fullbook-integrals/U-INT-VOLUME-BOUNDARIES-complete-draft.json": "9b5cb1b5b3eea9d8c690631fcdf9129702829ef3e31ae7e1b2d8fc1c337b2c89",
+    "执行方案.md": "408856b513eb033c5080ee66957e698e5a440e63f8ebe4bc569d24d995035690",
+    "data/方法与组合总表.json": "fb0fffc908cf928e098bf074d80340e9b35e4266e39c1cdb49aca1b87a66d68c",
+    "资料/逐题分析/question-input.json": "a50592eff2cea02426ce9b47b5e85d3a134b7833d5c30c2cf4ab05beca5406b2",
+    "work/improper-sym-main/questions.json": "bdf70d00612deaa6d9c19f123d6cf26e493626fbbafb954e2e36814ce543f110"
+  },
+  "questionDecisions": [
+    {
+      "parentId": "M2-2018-Q05",
+      "originalRangeIds": [
+        "M2-2018-Q05-WHOLE"
+      ],
+      "completeTask": "比较三个积分并核四选项",
+      "selectedRoute": "以π作标尺；M用对数端点算准，N用指数切线界，K用正性",
+      "alternatives": [
+        "反射配对可算M，但无需额外对称；精算N也可但分部更长"
+      ],
+      "selectionReasons": [
+        "避免计算非初等K，只比较原问所需大小"
+      ],
+      "conditionsAndBranches": [
+        "同区间；cos非负；除e^x正；严格性在子区间成立"
+      ],
+      "checkAction": "M=π、N<π、K>π",
+      "rootMathApproval": "qa/学习主册-反常与积分性质主控核验.json",
+      "independentTeachingApproval": "work/agents/main-supplement-review/improper-findings.json",
+      "closure": "work/agents/main-supplement-review/improper-closure.json",
+      "status": "审定"
+    },
+    {
+      "parentId": "M2-2024-Q03",
+      "originalRangeIds": [
+        "M2-2024-Q03-WHOLE"
+      ],
+      "completeTask": "判断f、g奇偶性并核四选项",
+      "selectedRoute": "给内层命名H，按负输入反射逐层核",
+      "alternatives": [
+        "只看内核奇性直接判f会漏积分反向负号"
+      ],
+      "selectionReasons": [
+        "每一层符号都有来源"
+      ],
+      "conditionsAndBranches": [
+        "h奇；积分方向；正弦奇；f非零"
+      ],
+      "checkAction": "小正x时f、g均正，排恒零的双重奇偶",
+      "rootMathApproval": "qa/学习主册-反常与积分性质主控核验.json",
+      "independentTeachingApproval": "work/agents/main-supplement-review/improper-findings.json",
+      "closure": "work/agents/main-supplement-review/improper-closure.json",
+      "status": "审定"
+    },
+    {
+      "parentId": "M2-2016-Q03",
+      "originalRangeIds": [
+        "M2-2016-Q03-WHOLE"
+      ],
+      "completeTask": "分别判两个反常积分并核四选项",
+      "selectedRoute": "先验原函数，以内点把两个坏端分别检查",
+      "alternatives": [
+        "直接u=1/x也可，但多一次换限和方向"
+      ],
+      "selectionReasons": [
+        "分清0左右的指数行为，保留两坏端定义"
+      ],
+      "conditionsAndBranches": [
+        "每一坏端独立有限才收敛"
+      ],
+      "checkAction": "正积分各有限截断非负；第一值1",
+      "rootMathApproval": "qa/学习主册-反常与积分性质主控核验.json",
+      "independentTeachingApproval": "work/agents/main-supplement-review/improper-findings.json",
+      "closure": "work/agents/main-supplement-review/improper-closure.json",
+      "status": "审定"
+    },
+    {
+      "parentId": "M2-2020-Q03",
+      "originalRangeIds": [
+        "M2-2020-Q03-WHOLE"
+      ],
+      "completeTask": "计算有端点缺定义的积分并核四选项",
+      "selectedRoute": "直接核(arcsin√x)²导数，分别取端点极限",
+      "alternatives": [
+        "设u=arcsin√x也可；不是必需额外方法"
+      ],
+      "selectionReasons": [
+        "微分链式正好匹配，避免换限遗漏1/2"
+      ],
+      "conditionsAndBranches": [
+        "内部0<x<1；两端分别；零端可补值，一端无界"
+      ],
+      "checkAction": "原函数求导验回，答案π²/4",
+      "rootMathApproval": "qa/学习主册-反常与积分性质主控核验.json",
+      "independentTeachingApproval": "work/agents/main-supplement-review/improper-findings.json",
+      "closure": "work/agents/main-supplement-review/improper-closure.json",
+      "status": "审定"
+    },
+    {
+      "parentId": "M2-2018-Q11",
+      "originalRangeIds": [
+        "M2-2018-Q11-WHOLE"
+      ],
+      "completeTask": "计算无穷上限有理式积分",
+      "selectedRoute": "同一有限截断内部分分式、合对数、再取限",
+      "alternatives": [
+        "直接猜对数比值可行，分式系数显解更可迁移"
+      ],
+      "selectionReasons": [
+        "不把两个发散反常积分相减"
+      ],
+      "conditionsAndBranches": [
+        "x≥5无极点；两项共用截断B"
+      ],
+      "checkAction": "比值趋1且积分为正",
+      "rootMathApproval": "qa/学习主册-反常与积分性质主控核验.json",
+      "independentTeachingApproval": "work/agents/main-supplement-review/improper-findings.json",
+      "closure": "work/agents/main-supplement-review/improper-closure.json",
+      "status": "审定"
+    },
+    {
+      "parentId": "M2-2025-Q11",
+      "originalRangeIds": [
+        "M2-2025-Q11-WHOLE"
+      ],
+      "completeTask": "求参数所有解并核积分合法域",
+      "selectedRoute": "先查移动极点，再共截断拆分并解参数",
+      "alternatives": [
+        "先算通式后筛域容易引入内部极点主值"
+      ],
+      "selectionReasons": [
+        "先限定a>-2；a0直接查，整个过程不除a"
+      ],
+      "conditionsAndBranches": [
+        "a=-2端点极点；a<-2内部极点；a0值0"
+      ],
+      "checkAction": "解a2回代为ln2且无极点",
+      "rootMathApproval": "qa/学习主册-反常与积分性质主控核验.json",
+      "independentTeachingApproval": "work/agents/main-supplement-review/improper-findings.json",
+      "closure": "work/agents/main-supplement-review/improper-closure.json",
+      "status": "审定"
+    },
+    {
+      "parentId": "M2-2023-Q19",
+      "originalRangeIds": [
+        "M2-2023-Q19-P01",
+        "M2-2023-Q19-P02"
+      ],
+      "completeTask": "求完整区域面积及绕x轴体积两问",
+      "selectedRoute": "同一有限截断分别建h和πh²，算原函数后取极限",
+      "alternatives": [
+        "面积倒数换元亦可；主线用已核对数根式原函数减少转变量"
+      ],
+      "selectionReasons": [
+        "两问连贯且微元差异清楚"
+      ],
+      "conditionsAndBranches": [
+        "x≥1高度正；不因趋0默认可积；分别有限极限"
+      ],
+      "checkAction": "体积与面积均正；h≤1/√2给V≤πS/√2",
+      "rootMathApproval": "qa/学习主册-反常与积分性质主控核验.json",
+      "independentTeachingApproval": "work/agents/main-supplement-review/improper-findings.json",
+      "closure": "work/agents/main-supplement-review/improper-closure.json",
+      "status": "审定"
+    }
+  ]
+}

@@ -1,0 +1,679 @@
+{
+  "schemaVersion": "fullbook-unit-draft-v1",
+  "status": "完整可审底稿，非正式发布",
+  "actualModel": "gpt-6.1-sol",
+  "reasoningEffort": "high (inherited dispatch)",
+  "studentFirstReleasePolicy": "questionRecords为作者主解源；独立题仅给中性题号与完整原文，答后才给订正。预留2021/2022/2026所有题面标签解析均不得导出阶段正文。",
+  "authorEvidence": {
+    "independentFile": "independent-remainder-before-comparison.json",
+    "blindAuditLimit": "2020Q2与2021Q2/Q5/Q17已见答案后独立重算，不称独立盲审；其余四题本轮先解后比。",
+    "sourcePages": "source-pages/",
+    "answerComparison": "八题答案均一致",
+    "limitations": "仍待主控来源数学分类教学及正式WPS实看，不授全册或学生效果通过。"
+  },
+  "unitId": "U-LIM-TAY-return-draft",
+  "title": "导数学完后回接极限：按分母精度保留首个非零项",
+  "dependsOn": [
+    "D01的高阶导数和Taylor公式",
+    "M-EQ"
+  ],
+  "learningOutcomes": [
+    "按分母幂阶选择展开精度。",
+    "能说明相消后余项除分母趋0。",
+    "由等价极限依次消低阶项并匹配首项系数。"
+  ],
+  "shortPrerequisites": [
+    {
+      "id": "TAY-R01",
+      "title": "展开的条件、系数和余项",
+      "body": [
+        {
+          "text": "本节初等函数在所需邻域足够光滑。充分条件可取函数在0附近有直到n阶导数且n阶在0连续，使用Peano式；只知一阶可导时不擅写二阶。",
+          "math": "f(x)=\\sum_{k=0}^n\\frac{f^{(k)}(0)}{k!}x^k+o(x^n)"
+        },
+        {
+          "text": "本批所需二阶式逐条由导数系数得到；sin和arcsin的二阶系数为0。",
+          "math": "e^x=1+x+\\frac{x^2}{2}+o(x^2),\\quad\\ln(1+x)=x-\\frac{x^2}{2}+o(x^2)"
+        },
+        {
+          "text": "变内变量时先看内变量趋向，再代入余项；例如u=x²时o(u)=o(x²)。",
+          "math": "\\cos x=1-\\frac{x^2}{2}+o(x^2),\\quad\\sin x=x+o(x^2),\\quad\\arcsin x=x+o(x^2)"
+        }
+      ],
+      "returnTo": "2023Q11步骤①、②"
+    },
+    {
+      "id": "TAY-R02",
+      "title": "余项一定要对最终分母负责",
+      "body": [
+        {
+          "text": "分母首项x²，分子要保留到二阶且余项除x²趋0。若展开到这一阶仍全部相消，就继续提高精度或换恒等式；不能把o(x)当o(x²)。"
+        },
+        {
+          "text": "相减先合并完整式，乘除后再估余项；已知I=x+o(x)，则xI=x²+o(x²)。"
+        }
+      ],
+      "returnTo": "各题相消步骤"
+    }
+  ],
+  "method": {
+    "id": "M-TAY",
+    "input": "消项极限或等价参数条件",
+    "firstWrittenLine": "先找参照或分母首阶，标需要保留到几阶。",
+    "steps": [
+      "核函数光滑及展开点",
+      "确定必要精度",
+      "带余项逐项展开",
+      "先消低阶再合系数",
+      "验证余项除分母趋0及参数充分性"
+    ],
+    "branches": [
+      "首项未相消时及时停，不盲目展开更高阶",
+      "只知一阶可导不能套二阶",
+      "有理化或基本极限已能完成时不宣称Taylor必需"
+    ],
+    "output": "完整极限值、参数或导数值"
+  },
+  "guidedExampleId": "M2-2023-Q11",
+  "guidedExample": {
+    "goal": "由等价条件求ab。",
+    "why": "先找参照g的非零首项，再让f按同一阶同一系数匹配；不能只做到同阶。",
+    "first": "g(x)=e^{x^2}-\\cos x.",
+    "steps": [
+      {
+        "text": "① 两项常数抵消，展开到x²找到参照。",
+        "math": "e^{x^2}=1+x^2+o(x^2),\\quad\\cos x=1-\\frac{x^2}{2}+o(x^2),\\quad g(x)=\\frac32x^2+o(x^2)"
+      },
+      {
+        "text": "② 展开f到同样精度，先观察是否有比x²更低的一次项。",
+        "math": "f(x)=(a+1)x+\\left(b-\\frac12\\right)x^2+o(x^2)"
+      },
+      {
+        "text": "③ f/g→1要求一次系数为0，二次系数等于3/2；依次解参数。",
+        "math": "a+1=0,\\quad b-\\frac12=\\frac32\\Longrightarrow a=-1,\\ b=2"
+      },
+      {
+        "text": "④ 代回两者首项同为3x²/2，商趋1，最后回答乘积。",
+        "math": "ab=-2"
+      }
+    ],
+    "difficulty": "等价比同阶多一个系数相同条件。",
+    "error": "只令a=−1后就说已等价。",
+    "repair": "回EQ-B01写商趋1，不是非零有限即可；返回步骤③。"
+  },
+  "independentPractice": {
+    "neutralQuestionIds": [],
+    "shortage": "本批其它纯Taylor题均在预留2021/2026；不为凑新题泄露。2018Q1若已用于幂式带做，只能作为相消重建与保持。"
+  },
+  "questionRecords": [
+    {
+      "parentId": "M2-2021-Q02",
+      "rangeIds": [
+        "M2-2021-Q02-WHOLE"
+      ],
+      "stem": "函数 $f(x)=\\begin{cases}\\dfrac{e^x-1}{x},&x\\ne0,\\\\1,&x=0\\end{cases}$ 在 $x=0$ 处（ ）。",
+      "options": [
+        {
+          "label": "A",
+          "text": "连续且取最大值",
+          "commonSuffix": ""
+        },
+        {
+          "label": "B",
+          "text": "连续且取最小值",
+          "commonSuffix": ""
+        },
+        {
+          "label": "C",
+          "text": "可导且导数等于零",
+          "commonSuffix": ""
+        },
+        {
+          "label": "D",
+          "text": "可导且导数不为零",
+          "commonSuffix": ""
+        }
+      ],
+      "score": 5,
+      "kind": "choice",
+      "sources": [
+        {
+          "sourceId": "src18",
+          "kind": "answer",
+          "relativePath": "资料/答案解析/数学二解析2021.pdf",
+          "physicalPage": 1,
+          "printedPage": null,
+          "sha256": "a5821a1a4905fea0de7f59d04eae4c0b2a2b32f64a689e7b980c36fdebee3556",
+          "pageVerification": "历史定位，待本轮逐页核对"
+        },
+        {
+          "sourceId": "src5",
+          "kind": "paper",
+          "relativePath": "资料/真题原卷/2021年考研数学（二）真题.pdf",
+          "physicalPage": 1,
+          "printedPage": 1,
+          "sha256": "c037c1d5ed1ede7c476ecb8a739b88634552dd65adf9018b2fe4ca44ebc9f09f",
+          "pageVerification": "主控原页已核"
+        }
+      ],
+      "authorOnlyReserved": true,
+      "audience": "作者审查及完成尝试后订正；预留年全部仅作者",
+      "answer": "D：可导且导数不为零",
+      "prerequisites": [
+        "A01",
+        "L01",
+        "D01"
+      ],
+      "independentStatus": "核2021Q1时本题解析在同页已见，本次重算非盲审",
+      "independentDerivation": [
+        "基本极限给f(x)→1=f(0)，连续。由e^x=1+x+x²/2+o(x²)，f(x)=1+x/2+o(x)。",
+        "故[f(x)−f(0)]/x→1/2，f′(0)=1/2非0，选D。导数非零，0也不是极值点，A/B/C均排除。"
+      ],
+      "teaching": {
+        "goal": "判0处连续、可导及是否极值。",
+        "why": "定义给点值1，先核连续，再把差商写成可算的二阶消项商。",
+        "first": "\\lim_{x\\to0}f(x)=1=f(0),\\qquad\\frac{f(x)-f(0)}x=\\frac{e^x-1-x}{x^2}.",
+        "steps": [
+          {
+            "text": "① 连续性用基本极限就得到；可导必须另算上面的差商。"
+          },
+          {
+            "text": "② 用二阶展开保留首项及余项。",
+            "math": "e^x=1+x+\\frac{x^2}{2}+o(x^2)\\Longrightarrow\\frac{e^x-1-x}{x^2}\\to\\frac12"
+          },
+          {
+            "text": "③ f′(0)=1/2非0，所以D；非零导数也排除0处极值，A、B、C均不成立。"
+          }
+        ],
+        "difficulty": "连续不等于导数为0。",
+        "error": "差商里少减点值1。",
+        "repair": "回D01导数定义，返回第一笔；仅作者预留题订正。"
+      },
+      "check": "已知连续值1不意味着导数为0，必须算差商。",
+      "classificationCandidate": "局部展开接导数定义",
+      "answerComparison": "对应完整解析段已实看，答案一致；先见答案者不计盲解",
+      "reviewStatus": "待主控独立复核、教学/用途批准，不授发布"
+    },
+    {
+      "parentId": "M2-2021-Q05",
+      "rangeIds": [
+        "M2-2021-Q05-WHOLE"
+      ],
+      "stem": "设函数 $f(x)=\\sec x$ 在 $x=0$ 处的2次泰勒多项式为 $1+ax+bx^2$，则（ ）。",
+      "options": [
+        {
+          "label": "A",
+          "text": "a=1,b=−1/2",
+          "commonSuffix": ""
+        },
+        {
+          "label": "B",
+          "text": "a=1,b=1/2",
+          "commonSuffix": ""
+        },
+        {
+          "label": "C",
+          "text": "a=0,b=−1/2",
+          "commonSuffix": ""
+        },
+        {
+          "label": "D",
+          "text": "a=0,b=1/2",
+          "commonSuffix": ""
+        }
+      ],
+      "score": 5,
+      "kind": "choice",
+      "sources": [
+        {
+          "sourceId": "src18",
+          "kind": "answer",
+          "relativePath": "资料/答案解析/数学二解析2021.pdf",
+          "physicalPage": 1,
+          "printedPage": null,
+          "sha256": "a5821a1a4905fea0de7f59d04eae4c0b2a2b32f64a689e7b980c36fdebee3556",
+          "pageVerification": "历史定位，待本轮逐页核对"
+        },
+        {
+          "sourceId": "src5",
+          "kind": "paper",
+          "relativePath": "资料/真题原卷/2021年考研数学（二）真题.pdf",
+          "physicalPage": 1,
+          "printedPage": 1,
+          "sha256": "c037c1d5ed1ede7c476ecb8a739b88634552dd65adf9018b2fe4ca44ebc9f09f",
+          "pageVerification": "主控原页已核"
+        }
+      ],
+      "authorOnlyReserved": true,
+      "audience": "作者审查及完成尝试后订正；预留年全部仅作者",
+      "answer": "D：a=0,b=1/2",
+      "prerequisites": [
+        "A01",
+        "L01",
+        "D01"
+      ],
+      "independentStatus": "核2021Q1时本题解析同页已见，本次重算非盲审",
+      "independentDerivation": [
+        "cosx=1−x²/2+o(x²)，对其倒数得secx=1+x²/2+o(x²)。",
+        "二次Taylor多项式唯一，比较1+ax+bx²得a=0,b=1/2，选D。"
+      ],
+      "teaching": {
+        "goal": "确定sec x的二次Taylor系数。",
+        "why": "sec x是cos x的倒数，可从二阶余弦式恢复；也可核f′和f″。",
+        "first": "\\cos x=1-\\frac{x^2}{2}+o(x^2).",
+        "steps": [
+          {
+            "text": "① 用倒数在1附近的展开或准确作差，余项仍为o(x²)。",
+            "math": "\\sec x-1=\\frac{1-\\cos x}{\\cos x}=\\frac{x^2/2+o(x^2)}{1+o(1)}=\\frac{x^2}{2}+o(x^2)"
+          },
+          {
+            "text": "② 与1+ax+bx²比较系数。",
+            "math": "a=0,\\quad b=\\frac12;\\quad\\text{选D}"
+          },
+          {
+            "text": "③ 核f′(0)=0、f″(0)=1，二次项系数为f″(0)/2!=1/2。"
+          }
+        ],
+        "difficulty": "Taylor系数不是原二阶导数本身，要除2!。",
+        "error": "把b写成1。",
+        "repair": "回TAY-R01按系数定义写阶乘，返回步骤②。"
+      },
+      "check": "也可f′(0)=0、f″(0)=1，二次项系数是f″(0)/2!=1/2，不能漏阶乘。",
+      "classificationCandidate": "二阶Taylor系数",
+      "answerComparison": "对应完整解析段已实看，答案一致；先见答案者不计盲解",
+      "reviewStatus": "待主控独立复核、教学/用途批准，不授发布"
+    },
+    {
+      "parentId": "M2-2021-Q17",
+      "rangeIds": [
+        "M2-2021-Q17-WHOLE"
+      ],
+      "stem": "（17）（本题满分10分） 求极限 $\\lim\\limits_{x\\to0}\\left(\\frac{1+\\int_0^x e^{t^2}\\,dt}{e^x-1}-\\frac{1}{\\sin x}\\right)$。",
+      "options": null,
+      "score": 10,
+      "kind": "solution",
+      "sources": [
+        {
+          "sourceId": "src18",
+          "kind": "answer",
+          "relativePath": "资料/答案解析/数学二解析2021.pdf",
+          "physicalPage": 4,
+          "printedPage": null,
+          "sha256": "a5821a1a4905fea0de7f59d04eae4c0b2a2b32f64a689e7b980c36fdebee3556",
+          "pageVerification": "历史定位，待本轮逐页核对"
+        },
+        {
+          "sourceId": "src18",
+          "kind": "answer",
+          "relativePath": "资料/答案解析/数学二解析2021.pdf",
+          "physicalPage": 5,
+          "printedPage": null,
+          "sha256": "a5821a1a4905fea0de7f59d04eae4c0b2a2b32f64a689e7b980c36fdebee3556",
+          "pageVerification": "历史定位，待本轮逐页核对"
+        },
+        {
+          "sourceId": "src5",
+          "kind": "paper",
+          "relativePath": "资料/真题原卷/2021年考研数学（二）真题.pdf",
+          "physicalPage": 3,
+          "printedPage": 3,
+          "sha256": "c037c1d5ed1ede7c476ecb8a739b88634552dd65adf9018b2fe4ca44ebc9f09f",
+          "pageVerification": "主控原页已核"
+        }
+      ],
+      "authorOnlyReserved": true,
+      "audience": "作者审查及完成尝试后订正；预留年全部仅作者",
+      "answer": "1/2",
+      "prerequisites": [
+        "A01",
+        "L01",
+        "D01",
+        "I01"
+      ],
+      "independentStatus": "核2021Q18解析p5时已见本题后半完整解，本次重算非盲审",
+      "independentDerivation": [
+        "记I(x)=∫₀ˣe^(t²)dt。被积函数在0连续且值1，故I(x)/x→1，两侧均成立，即I=x+o(x)。",
+        "原差合分母：分子sinx[1+I(x)]−(e^x−1)，分母(e^x−1)sinx。",
+        "sinx=x+o(x²)，e^x−1=x+x²/2+o(x²)；结合I=x+o(x)，分子=x+x²+o(x²)−x−x²/2−o(x²)=x²/2+o(x²)。",
+        "分母=x²+o(x²)，比值趋1/2。"
+      ],
+      "teaching": {
+        "goal": "求含连续积分的相消极限。",
+        "why": "两个发散项不能分别求有限极限后相减；先通分，再按分母x²保留精度。",
+        "first": "I(x)=\\int_0^x e^{t^2}\\,dt;\\quad\\frac{1+I(x)}{e^x-1}-\\frac1{\\sin x}=\\frac{(1+I(x))\\sin x-(e^x-1)}{(e^x-1)\\sin x}.",
+        "steps": [
+          {
+            "text": "① 被积函数在0连续且为1，积分平均值极限两侧都成立，所以只需一阶精度。",
+            "math": "I(x)=x+o(x)"
+          },
+          {
+            "text": "② 分母是x²首项。正弦与指数保留到二阶，不能都只写成x。",
+            "math": "\\sin x=x+o(x^2),\\qquad e^x-1=x+\\frac{x^2}{2}+o(x^2)"
+          },
+          {
+            "text": "③ 乘法后误差x·o(x)=o(x²)，分子首个非零阶是二阶。",
+            "math": "(1+I(x))\\sin x-(e^x-1)=x+x^2+o(x^2)-x-\\frac{x^2}{2}=\\frac{x^2}{2}+o(x^2)"
+          },
+          {
+            "text": "④ 分母为x²+o(x²)，极限1/2。",
+            "math": "\\lim\\frac{x^2/2+o(x^2)}{x^2+o(x^2)}=\\frac12"
+          }
+        ],
+        "difficulty": "积分精度与整个分子精度不同：积分乘sin x后才决定误差阶。",
+        "error": "先把每个分式当成∞，再写∞−∞等于0。",
+        "repair": "回TAY-R02先通分，返回第一笔；I01前置未完成不得进入本题。"
+      },
+      "check": "只需I的一阶精度即可，不能把I直接丢掉；未用被积函数等价的任意积分替换。",
+      "classificationCandidate": "连续积分局部首项+二阶消项极限回接",
+      "answerComparison": "对应完整解析段已实看，答案一致；先见答案者不计盲解",
+      "reviewStatus": "待主控独立复核、教学/用途批准，不授发布"
+    },
+    {
+      "parentId": "M2-2023-Q11",
+      "rangeIds": [
+        "M2-2023-Q11-WHOLE"
+      ],
+      "stem": "设 $f(x)=ax+bx^2+\\ln(1+x)$，$g(x)=e^{x^2}-\\cos x$，且 $f(x)$ 与 $g(x)$ 为等价无穷小，则 $ab=$________。",
+      "options": null,
+      "score": 5,
+      "kind": "fill",
+      "sources": [
+        {
+          "sourceId": "src20",
+          "kind": "answer",
+          "relativePath": "资料/答案解析/数学二解析2023.pdf",
+          "physicalPage": 4,
+          "printedPage": null,
+          "sha256": "4c2b6092263b70befba9c18e5c71890faba90e0bef6b60ede08ca108d975c317",
+          "pageVerification": "历史定位，待本轮逐页核对"
+        },
+        {
+          "sourceId": "src7",
+          "kind": "paper",
+          "relativePath": "资料/真题原卷/2023年考研数学（二）真题.pdf",
+          "physicalPage": 3,
+          "printedPage": null,
+          "sha256": "393af7b66b5cae23624d6fc1afa22e4545b88516938bfb20e184d8cd35e77505",
+          "pageVerification": "主控原页已核"
+        },
+        {
+          "sourceId": "src7",
+          "kind": "paper",
+          "relativePath": "资料/真题原卷/2023年考研数学（二）真题.pdf",
+          "physicalPage": 4,
+          "printedPage": null,
+          "sha256": "393af7b66b5cae23624d6fc1afa22e4545b88516938bfb20e184d8cd35e77505",
+          "pageVerification": "主控原页已核"
+        }
+      ],
+      "authorOnlyReserved": false,
+      "audience": "作者审查及完成尝试后订正；预留年全部仅作者",
+      "answer": "ab=−2",
+      "prerequisites": [
+        "A01",
+        "L01",
+        "D01"
+      ],
+      "independentStatus": "尚未读本题解析段",
+      "independentDerivation": [
+        "g=e^(x²)−cosx=(1+x²+o(x²))−(1−x²/2+o(x²))=3x²/2+o(x²)。",
+        "f=(a+1)x+(b−1/2)x²+o(x²)。f/g→1必须先消一次项a+1=0，然后(b−1/2)/(3/2)=1，得a=−1,b=2。",
+        "代回f与g同首项3x²/2，确实等价，ab=−2。"
+      ],
+      "teaching": {
+        "goal": "由等价条件求ab。",
+        "why": "先找参照g的非零首项，再让f按同一阶同一系数匹配；不能只做到同阶。",
+        "first": "g(x)=e^{x^2}-\\cos x.",
+        "steps": [
+          {
+            "text": "① 两项常数抵消，展开到x²找到参照。",
+            "math": "e^{x^2}=1+x^2+o(x^2),\\quad\\cos x=1-\\frac{x^2}{2}+o(x^2),\\quad g(x)=\\frac32x^2+o(x^2)"
+          },
+          {
+            "text": "② 展开f到同样精度，先观察是否有比x²更低的一次项。",
+            "math": "f(x)=(a+1)x+\\left(b-\\frac12\\right)x^2+o(x^2)"
+          },
+          {
+            "text": "③ f/g→1要求一次系数为0，二次系数等于3/2；依次解参数。",
+            "math": "a+1=0,\\quad b-\\frac12=\\frac32\\Longrightarrow a=-1,\\ b=2"
+          },
+          {
+            "text": "④ 代回两者首项同为3x²/2，商趋1，最后回答乘积。",
+            "math": "ab=-2"
+          }
+        ],
+        "difficulty": "等价比同阶多一个系数相同条件。",
+        "selectionReason": "参照式先找二阶非零系数再匹配",
+        "breakthrough": "分子一次项先消，二次系数须相同；按本题第一笔依次落实，不转入本题未要求的其他任务。",
+        "errorsAndRemediation": [
+          {
+            "wrong": "只消一次就结束",
+            "returnAnchor": "TAY-R01",
+            "action": "匹配二阶系数3/2"
+          },
+          {
+            "wrong": "把系数非零当等价",
+            "returnAnchor": "EQ-B01",
+            "action": "要求f/g趋1"
+          }
+        ]
+      },
+      "check": "等价要求系数相同，不能只消一次项就停；乘积所求ab最后再写。",
+      "classificationCandidate": "M-TAY系数比较完整路线",
+      "answerComparison": "对应完整解析段已实看，答案一致；先见答案者不计盲解",
+      "reviewStatus": "待主控独立复核、教学/用途批准，不授发布",
+      "completeParentTeaching": [
+        {
+          "goal": "由等价条件求ab。",
+          "why": "先找参照g的非零首项，再让f按同一阶同一系数匹配；不能只做到同阶。",
+          "first": "g(x)=e^{x^2}-\\cos x.",
+          "steps": [
+            {
+              "text": "① 两项常数抵消，展开到x²找到参照。",
+              "math": "e^{x^2}=1+x^2+o(x^2),\\quad\\cos x=1-\\frac{x^2}{2}+o(x^2),\\quad g(x)=\\frac32x^2+o(x^2)"
+            },
+            {
+              "text": "② 展开f到同样精度，先观察是否有比x²更低的一次项。",
+              "math": "f(x)=(a+1)x+\\left(b-\\frac12\\right)x^2+o(x^2)"
+            },
+            {
+              "text": "③ f/g→1要求一次系数为0，二次系数等于3/2；依次解参数。",
+              "math": "a+1=0,\\quad b-\\frac12=\\frac32\\Longrightarrow a=-1,\\ b=2"
+            },
+            {
+              "text": "④ 代回两者首项同为3x²/2，商趋1，最后回答乘积。",
+              "math": "ab=-2"
+            }
+          ],
+          "difficulty": "等价比同阶多一个系数相同条件。",
+          "selectionReason": "参照式先找二阶非零系数再匹配",
+          "breakthrough": "分子一次项先消，二次系数须相同；按本题第一笔依次落实，不转入本题未要求的其他任务。",
+          "errorsAndRemediation": [
+            {
+              "wrong": "只消一次就结束",
+              "returnAnchor": "TAY-R01",
+              "action": "匹配二阶系数3/2"
+            },
+            {
+              "wrong": "把系数非零当等价",
+              "returnAnchor": "EQ-B01",
+              "action": "要求f/g趋1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "parentId": "M2-2026-Q01",
+      "rangeIds": [
+        "M2-2026-Q01-WHOLE"
+      ],
+      "stem": "当 $x\\to0$ 时，$ax^2+bx+\\arcsin x$ 与 $\\sqrt[3]{1+x^2}-1$ 是等价无穷小，则（ ）。",
+      "options": [
+        {
+          "label": "A",
+          "text": "$a=\\frac13,b=-1$"
+        },
+        {
+          "label": "B",
+          "text": "$a=\\frac13,b=1$"
+        },
+        {
+          "label": "C",
+          "text": "$a=\\frac23,b=-1$"
+        },
+        {
+          "label": "D",
+          "text": "$a=\\frac23,b=1$"
+        }
+      ],
+      "score": 5,
+      "kind": "choice",
+      "sources": [
+        {
+          "sourceId": "src10",
+          "kind": "paper",
+          "relativePath": "资料/真题原卷/2026年考研数学（二）真题.pdf",
+          "physicalPage": 1,
+          "printedPage": 1,
+          "sha256": "e03b3d49673e86e69a7507b6f14e458da90384ec741f3ee7a8cc5c31f00ae19c",
+          "pageVerification": "主控已核"
+        },
+        {
+          "year": 2026,
+          "kind": "answer",
+          "relativePath": "资料/答案解析/数学二解析2026.pdf",
+          "sha256": "273b783c615d9df1cd81c2cc337318d96055f50509ed1529d9d0969e12ccab3c",
+          "sourceId": "src23",
+          "pages": 11,
+          "originalPath": "D:\\ChatGPT\\数二手册\\数二历年真题\\数学二解析2026.pdf",
+          "sourceVerification": "字节核同；完整题面与数学按工单验收",
+          "physicalPage": 1
+        }
+      ],
+      "authorOnlyReserved": true,
+      "audience": "作者审查及完成尝试后订正；预留年全部仅作者",
+      "answer": "A：a=1/3,b=−1",
+      "prerequisites": [
+        "A01",
+        "L01",
+        "D01"
+      ],
+      "independentStatus": "尚未读本题解析段",
+      "independentDerivation": [
+        "右式(1+x²)^(1/3)−1=x²/3+o(x²)。左式因arcsinx=x+o(x²)，为(b+1)x+ax²+o(x²)。",
+        "等价要求比值趋1；一次项必须b=−1，二次系数a=1/3；代回同首项满足，选A。"
+      ],
+      "teaching": {
+        "goal": "确定使两个给定量等价的参数，预留作者题。",
+        "why": "右式是二阶参照，左式先消一次项再匹配二阶系数。",
+        "first": "(1+x^2)^{1/3}-1=\\frac{x^2}{3}+o(x^2).",
+        "steps": [
+          {
+            "text": "① 用内变量u=x²代入(1+u)^(1/3)的首项，得到右式参照。"
+          },
+          {
+            "text": "② arcsin x在0的二阶式为x+o(x²)，于是左式按幂整理。",
+            "math": "ax^2+bx+\\arcsin x=(b+1)x+ax^2+o(x^2)"
+          },
+          {
+            "text": "③ 等价先消一次项，再匹配二次项。",
+            "math": "b+1=0,\\quad a=\\frac13;\\quad\\text{选A}"
+          },
+          {
+            "text": "④ 代回商趋1，满足充分性。"
+          }
+        ],
+        "difficulty": "内变量x²决定右式阶数；arcsin x没有二次项。",
+        "error": "把立方根系数错写2/3。",
+        "repair": "回TAY-R01按幂函数一阶导数求系数，返回第一笔；仅作者预留卷。"
+      },
+      "check": "右式内变量是x²，不是x；立方根首项系数1/3不能误写2/3。",
+      "classificationCandidate": "M-TAY对齐首阶系数",
+      "answerComparison": "对应完整解析段已实看，答案一致；先见答案者不计盲解",
+      "reviewStatus": "待主控独立复核、教学/用途批准，不授发布"
+    },
+    {
+      "parentId": "M2-2026-Q12",
+      "rangeIds": [
+        "M2-2026-Q12-WHOLE"
+      ],
+      "stem": "极限 $\\displaystyle\\lim_{x\\to0}\\left[\\frac1x-\\frac{\\ln(x+1)}{x\\sin x}\\right]=\\underline{\\qquad}$。",
+      "options": null,
+      "score": 5,
+      "kind": "fill",
+      "sources": [
+        {
+          "sourceId": "src10",
+          "kind": "paper",
+          "relativePath": "资料/真题原卷/2026年考研数学（二）真题.pdf",
+          "physicalPage": 2,
+          "printedPage": 2,
+          "sha256": "e03b3d49673e86e69a7507b6f14e458da90384ec741f3ee7a8cc5c31f00ae19c",
+          "pageVerification": "主控已核"
+        },
+        {
+          "year": 2026,
+          "kind": "answer",
+          "relativePath": "资料/答案解析/数学二解析2026.pdf",
+          "sha256": "273b783c615d9df1cd81c2cc337318d96055f50509ed1529d9d0969e12ccab3c",
+          "sourceId": "src23",
+          "pages": 11,
+          "originalPath": "D:\\ChatGPT\\数二手册\\数二历年真题\\数学二解析2026.pdf",
+          "sourceVerification": "字节核同；完整题面与数学按工单验收",
+          "physicalPage": 5
+        }
+      ],
+      "authorOnlyReserved": true,
+      "audience": "作者审查及完成尝试后订正；预留年全部仅作者",
+      "answer": "1/2",
+      "prerequisites": [
+        "A01",
+        "L01",
+        "D01"
+      ],
+      "independentStatus": "尚未读本题解析段",
+      "independentDerivation": [
+        "先通分：原式=[sinx−ln(1+x)]/[x sinx]。近0去心邻域内x sinx非零，对数有定义。",
+        "sinx=x+o(x²)，ln(1+x)=x−x²/2+o(x²)，故分子x²/2+o(x²)，分母x²+o(x²)，比值趋1/2。"
+      ],
+      "teaching": {
+        "goal": "求相减式极限，预留作者题。",
+        "why": "先通分保留真实相消，再对二阶分母选二阶精度。",
+        "first": "\\frac1x-\\frac{\\ln(1+x)}{x\\sin x}=\\frac{\\sin x-\\ln(1+x)}{x\\sin x}.",
+        "steps": [
+          {
+            "text": "① 近0去心邻域里x、sin x均非零，且1+x>0，通分合法。"
+          },
+          {
+            "text": "② 分母x sin x∼x²；分子的一阶会消，保留二阶项。",
+            "math": "\\sin x=x+o(x^2),\\quad\\ln(1+x)=x-\\frac{x^2}{2}+o(x^2)"
+          },
+          {
+            "text": "③ 合并并检查余项除以分母趋0。",
+            "math": "\\frac{\\sin x-\\ln(1+x)}{x\\sin x}=\\frac{x^2/2+o(x^2)}{x^2+o(x^2)}\\to\\frac12"
+          }
+        ],
+        "difficulty": "相减处的一阶等价不够。",
+        "error": "sin x和ln(1+x)都用x替换，得分子0。",
+        "repair": "回TAY-R02看分母阶数并补到第一个不抵消项，返回步骤②。"
+      },
+      "check": "相减抵消后需要二阶精度，若仅把sinx和ln(1+x)都换x会丢答案。",
+      "classificationCandidate": "M-TAY消项极限；洛必达可替代，待主控粒度裁定",
+      "answerComparison": "对应完整解析段已实看，答案一致；先见答案者不计盲解",
+      "reviewStatus": "待主控独立复核、教学/用途批准，不授发布"
+    }
+  ],
+  "integralReturn": {
+    "questionId": "M2-2021-Q17",
+    "dependsOn": [
+      "I01"
+    ],
+    "audience": "作者预留卷，阶段不可释放"
+  },
+  "delayedPlan": {
+    "nextDay": "遮住公式逐行重做参照阶数与系数条件。",
+    "oneWeek": "用已经尝试过的等价题保持，或由主控另找未暴露且任务匹配的现有题，不增加自编整题。"
+  },
+  "visualPlan": "相消直接用对齐公式及余项标注更清楚，不用方框替代推导。"
+}

@@ -1,0 +1,213 @@
+{
+  "schemaVersion": "estimate-review-v1.0",
+  "actualModel": "gpt-6-astra",
+  "reasoningEffort": "high",
+  "reviewScope": "四题完整原问独算后，对U36/U37全部sections进行数学、可执行教学、选项、标记、前置、端点和量词审查；作者侧文本通过，不授学生或文档通过",
+  "inputSHA256": {
+    "work/integral-estimate-main/U36.json": "7128eea9db4faa40d13c004f6cbb031bedf0843c1d38f532f69957183207a8d1",
+    "work/integral-estimate-main/U37.json": "67984c077137db6489438e94579a17bacaed3f4557ab417a5e867865a357f82e"
+  },
+  "questionInputSHA256": "83f5216b640c7b0b72950d82bde7ee55bee79a64db67aa2eaaf991e170a0b697",
+  "independentPath": "work/agents/remaining-math/estimate-independent.json",
+  "independentSHA256": "2f00e47e12dff8ae6c9e4c394b2dbd52f1d5ff3c95e4fd88a740d4dbc34baff0",
+  "methodLibrarySHA256": "fb0fffc908cf928e098bf074d80340e9b35e4266e39c1cdb49aca1b87a66d68c",
+  "independence": "先冻结独推再读新稿；派工提示过反例及q取法，实际为带候选提示的独立演算，不冒称盲审。",
+  "result": "作者侧完整文本数学与教学审查通过；分类建议已获主控确认",
+  "requiredFindings": [],
+  "bodyReviews": [
+    {
+      "path": "work/integral-estimate-main/U36.json",
+      "sectionsRead": [
+        "U36_START",
+        "CLAMP_EXP",
+        "EQUIV_INTEGRAL",
+        "FOUR_ORDERS",
+        "DOUBLE_ORDER"
+      ],
+      "status": "通过",
+      "findings": [],
+      "evidence": [
+        "2017题固定x>0、全区间非负权、除正分母和两界同限均完整；直接权重原函数验导，无须新增换元。",
+        "等价引理给c>0、α>−1、局部可积，ε界覆盖全部0<t<δ；从正下限积分再趋0，非负可积控制保证极限存在。a→0+，复合上限正侧条件也明确。",
+        "2020四项A=x³/3、B=2x^(5/2)/5、C=x³/3、D=x⁵/(5·2^(3/2))的等价及比值排序正确；sin(t²)、√(sin³t)和正根条件保留。",
+        "2019先核0≤r≤π/2，再用FTC与半角恒等式给两次点态序，正面积小邻域严格性充分；边界等号没有被误当全域严格。",
+        "题干+options分栏中2019四个选项仅出现一套；2020题干不误删四个积分选项；2017原问完整。",
+        "每题给第一步、条件用途、关键推导、完整结果和定点回查。全部所需数学标记成对，独立公式无缺括号；正文无需装饰图。"
+      ]
+    },
+    {
+      "path": "work/integral-estimate-main/U37.json",
+      "sectionsRead": [
+        "U37_START",
+        "TAIL_COMPARE",
+        "CONVERGENCE_LOGIC"
+      ],
+      "status": "通过",
+      "findings": [],
+      "evidence": [
+        "完整题干保留非负、连续、三条命题和存在p>1；末尾0/1/2/3仅在options中出现一次。三命题属于同一个WHOLE，不伪造原小问。",
+        "幂尾引理A>0、p>1正确；正连续截断积分单调有界，比较判敛的前置和全尾部要求已讲。",
+        "①理论反例非负连续，平方积分→1而原积分→∞，前提与结论分别核清。",
+        "②有限L≥0，L+1正控制包括L=0，足够大A可取正；有限初段连续可积与尾段比较完整。",
+        "③反例在x≥0正连续，原函数−1/ln(x+e)及积分1正确；任意p固定后q=(p−1)/4正，由t≥1上的幂序积分得ln上界，x≥e得x+e≤2x，最终正幂(p−1)/2发散覆盖每个p>1。没有用Taylor或只泛称log增长慢。",
+        "有限实数极限标准明确，沿既有核源解释；不把+∞当题目中的有限存在。反例明确标理论论证，不新增练习。",
+        "三命题真伪和A/B/C/D真命题数说明完全对应，只有②真。补救直接返回连续非负、任意p、有限极限的出错位置。"
+      ]
+    }
+  ],
+  "classifications": [
+    {
+      "parentId": "M2-2017-Q15",
+      "rangeId": "M2-2017-Q15-WHOLE",
+      "rangeType": "single",
+      "parentType": "single",
+      "methodIds": [
+        "M-ICOMP"
+      ],
+      "reason": "同一非负加权比较与夹逼完整完成原问；直接复合幂原函数是B-I，端点根式连续无额外IMP。",
+      "alternatives": [
+        {
+          "route": "t=xu后比较e^(xu)",
+          "decision": "合法但没有必要；主路线已有单ICOMP，不因替代使用ISUB判必需组合。"
+        },
+        {
+          "route": "对含x的积分求导或洛必达",
+          "decision": "带来端点根式导数的额外合法性负担，不作为主线或必需方法。"
+        }
+      ]
+    },
+    {
+      "parentId": "M2-2019-Q05",
+      "rangeId": "M2-2019-Q05-WHOLE",
+      "rangeType": "single",
+      "parentType": "single",
+      "methodIds": [
+        "M-ICOMP"
+      ],
+      "reason": "复用已批准范围；内积分证明r−sinr正再比较外积分仍同方法，半角恒等式是B-A。没有新增方法尺度。"
+    },
+    {
+      "parentId": "M2-2020-Q01",
+      "rangeId": "M2-2020-Q01-WHOLE",
+      "rangeType": "single",
+      "parentType": "single",
+      "methodIds": [
+        "M-ICOMP"
+      ],
+      "reason": "复用已批准范围；基本极限提供内核比值，ε双界积分给等价，有限幂阶比较属B-L，不因四次使用同一引理增加方法数。"
+    },
+    {
+      "parentId": "M2-2024-Q07",
+      "rangeId": "M2-2024-Q07-WHOLE",
+      "rangeType": "combination",
+      "parentType": "combination",
+      "methodIds": [
+        "M-IMP",
+        "M-ICOMP"
+      ],
+      "reason": "在当前固定边界下，反例①及③的具体截断积分和收敛/发散直接核验由IMP承担；一般非负函数的幂尾比较以及log幂界由ICOMP承担。反例与量词只是本逻辑任务的证明结构，不另加一个泛化LOGIC节点。",
+      "handoffs": [
+        "IMP核幂尾可积，提供ICOMP所需控制模型；ICOMP证明②适用于任意满足有限极限条件的f。",
+        "IMP证明③反例可积；ICOMP由1/t≤t^(q−1)建立log上界，连B-A/B-L推出任意p对应乘积趋∞。"
+      ],
+      "singleAlternativeReview": [
+        {
+          "methodId": "M-IMP",
+          "decision": "不足以单独完成一般f的比较判敛和对数上界；IMP现定义不吸收积分估计。"
+        },
+        {
+          "methodId": "M-ICOMP",
+          "decision": "本次未找到在现行B-I/B-L边界内完成①/③全部反例端限核验的单法。其比较核心包含可积控制的要求，但不能把任意直接反常计算吞为基础动作。若主控另有完整比较型单法可再局部审，本结论不声称排尽所有数学解法。"
+        },
+        {
+          "methodId": "M-LOGIC",
+          "decision": "候选定义明确不能作包办任意计算的综合方法；这里只用它描述逻辑任务，不新造一个方法把IMP/ICOMP吸收。"
+        }
+      ],
+      "theoreticalCounterexamples": "f=1/(1+x)和f=1/[(x+e)ln²(x+e)]仅为命题反驳见证，不计新增题源或学生练习。",
+      "structure": "①反例支、②判真支、③反例支并列；每支明确交接IMP和ICOMP，最终汇总①假②真③假，真命题1个。不是前一命题答案导出下一命题。",
+      "rootDecision": "主控明确同意严格既定IMP+ICOMP，不扩B-END或ICOMP核心；无额外LOGIC。"
+    }
+  ],
+  "proposedLocalDefinitions": [
+    {
+      "methodId": "M-ICOMP",
+      "scope": [
+        "M2-2017-Q15-WHOLE"
+      ],
+      "input": "固定正参数x的有限区间积分，含非负权与可由常数上下控制的连续因子",
+      "core": "在整个参数区间建立点态界，乘非负权后积分，再除正归一化因子并夹逼",
+      "output": "完整积分比值极限",
+      "boundary": "只允许B-A/B-L/B-I；本题√(x−t)权重直接复合幂求积。不得吸收任意换元、导积分或交换极限积分。"
+    },
+    {
+      "methodId": "M-ICOMP",
+      "scope": [
+        "M2-2024-Q07-WHOLE"
+      ],
+      "input": "非负尾函数与已核可积幂控制，或积分可给出的对数幂界",
+      "core": "在全尾部逐点保序；有限截断积分单调有界给比较收敛；必要的内积分界可重复同一规则",
+      "output": "一般收敛蕴涵及反例对所有p的增长下界",
+      "boundary": "所需直接反常原函数验值由独立IMP承担，不吸收任意IMP、Taylor或中值证明；严格区分存在p与每个p，有限极限与+∞。"
+    },
+    {
+      "methodId": "M-IMP",
+      "scope": [
+        "M2-2024-Q07-WHOLE"
+      ],
+      "input": "本题理论反例及幂尾控制模型的明确非负积分",
+      "core": "有限截断求基础原函数，再取各坏端点极限核收敛或发散",
+      "output": "幂尾可积、①反例的两种敛散与③反例可积",
+      "boundary": "沿用当前已固定IMP直接计算尺度，仅延伸本题明确见证；不吸收一般比较判敛或任意未知f计算。"
+    }
+  ],
+  "limitations": [
+    "仅作者侧文本数学与教学审查，不证明真实学生掌握。",
+    "未重新渲染或逐页实看PDF，复用主控既有核源及本次完整题面。",
+    "主控仍负责分类终裁、受控同字节合入、用途和总账；本报告未更改正式库。",
+    "未检查DOCX排版、WPS跳转或图像渲染，不授文档发布。"
+  ],
+  "independentDerivations": [
+    {
+      "parentId": "M2-2017-Q15",
+      "derivation": [
+        "x>0，0≤t≤x有1≤e^t≤e^x，非负权√(x−t)保序。∫_0^x√(x−t)dt=2x^(3/2)/3，直接原函数−2(x−t)^(3/2)/3可验。",
+        "除正的√(x³)=x^(3/2)，得到2/3≤原比值≤2e^x/3，x→0+时两端均→2/3。"
+      ],
+      "result": "2/3"
+    },
+    {
+      "parentId": "M2-2019-Q05",
+      "derivation": [
+        "r=√(x²+y²)≤|x|+|y|≤π/2。对0<r<π/2，r−sinr=∫_0^r(1−cost)dt>0。",
+        "sinr−(1−cosr)=sinr+cosr−1。由(sinr+cosr)²=1+2sinr cosr>1且sinr+cosr>0，知此差>0。r=0两差为0；r=π/2第二差为0，第一差正。",
+        "故全域1−cosr≤sinr≤r，且在原点附近除原点外的小开区域两差严格正；连续性和正面积给I3<I2<I1，选A。无需真的算二重积分。"
+      ],
+      "result": "A；I3<I2<I1"
+    },
+    {
+      "parentId": "M2-2020-Q01",
+      "derivation": [
+        "若h(t)/t^α→c>0(t→0+)，α>−1，且积分在0附近定义，则任取0<ε<c，在足够小正t上(c−ε)t^α≤h(t)≤(c+ε)t^α；对0到u积分后除u^(α+1)，夹逼得∫_0^u h∼c u^(α+1)/(α+1)。u必须为正并趋0；α>−1使比较积分有限。",
+        "A内核e^(t²)−1∼t²，故A∼x³/3。B内核ln(1+√t³)∼t^(3/2)，故B∼2x^(5/2)/5。",
+        "C内核sin(t²)∼t²，且x→0+时sinx>0、sinx∼x；C∼(sinx)³/3∼x³/3。这里是sin(t²)，不是(sint)²，但两种误读虽同首项仍不可改题。",
+        "D上限1−cosx>0且∼x²/2，内核√(sin³t)=(sint)^(3/2)∼t^(3/2)（t足够小非负）。D∼(2/5)(1−cosx)^(5/2)∼x⁵/(10√2)。",
+        "正幂指数越大，趋0越快；D的5大于3、5/2、3，且D除各其他量都→0，故D最高阶。"
+      ],
+      "result": "D；四项阶次3、5/2、3、5"
+    },
+    {
+      "parentId": "M2-2024-Q07",
+      "derivation": [
+        "按通常实数极限存在=有限实数理解；若允许+∞，②即因f≡1被反驳，题意改变，故必须沿既有源核的有限存在标准。",
+        "①假。理论反例f(x)=1/(1+x)非负连续，∫_0^R f=ln(1+R)→∞，∫_0^R f²=1−1/(1+R)→1。不是新练习。",
+        "②真。存在p>1且x^p f(x)→L有限，由f≥0得L≥0；取X≥1使0≤x^p f≤L+1，故0≤f(x)≤(L+1)x^(−p)在x≥X成立。尾比较积分=(L+1)X^(1−p)/(p−1)有限；[0,X]连续可积，整体收敛。",
+        "③假。理论反例f(x)=1/[(x+e)ln²(x+e)]在[0,∞)正连续。原函数−1/ln(x+e)，故积分0到R为1−1/ln(R+e)→1。",
+        "任意固定p>1，令q=(p−1)/4>0。对y≥1，lny=∫_1^y dt/t≤∫_1^y t^(q−1)dt=(y^q−1)/q≤y^q/q。于是ln²y≤y^(2q)/q²。",
+        "对x≥e，y=x+e≤2x，所以x^p f(x)≥q² x^p/(x+e)^(1+2q)≥q²·2^(−1−2q) x^(p−1−2q)=q²·2^(−1−2q) x^((p−1)/2)→∞。每个p>1都无有限极限，满足③否定所需的全称量词。",
+        "只有②真，真命题数1，选B。"
+      ],
+      "result": "①假②真③假，B"
+    }
+  ]
+}

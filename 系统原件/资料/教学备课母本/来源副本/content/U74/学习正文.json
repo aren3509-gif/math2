@@ -1,0 +1,510 @@
+{
+  "schemaVersion": "main-learning-body-v1",
+  "unitId": "U74",
+  "workedParentIds": [
+    "M2-2017-Q10",
+    "M2-2020-Q09"
+  ],
+  "sections": [
+    {
+      "id": "U74_START",
+      "title": "参数求导：先求斜率，再换一次自变量",
+      "level": 2,
+      "blocks": [
+        {
+          "kind": "paragraph",
+          "text": "先会乘积、商和复合函数求导。曲线用参数t同时给出横坐标x和纵坐标y时，不必先把t解出来。目标是分清“对t求导”和“对x求导”。"
+        }
+      ]
+    },
+    {
+      "id": "CURVE_PARAM_RULE",
+      "title": "二阶导数为什么还要除一次",
+      "level": 2,
+      "blocks": [
+        {
+          "kind": "paragraph",
+          "text": "写 $x=x(t)$、$y=y(t)$；$x_t=dx/dt$、$y_t=dy/dt$。在所求参数附近，若x、y二阶连续可导且 $x_t\\ne0$，x可作为局部自变量。链式法则给出："
+        },
+        {
+          "kind": "equation",
+          "latex": "\\frac{dy}{dt}=\\frac{dy}{dx}\\frac{dx}{dt}\\quad\\Rightarrow\\quad\\frac{dy}{dx}=\\frac{y_t}{x_t}.",
+          "editable": true
+        },
+        {
+          "kind": "paragraph",
+          "text": "一阶斜率仍是t的函数。再对x求导时，要先对t求导，然后再除以横坐标的变化率："
+        },
+        {
+          "kind": "equation",
+          "latex": "\\frac{d^2y}{dx^2}=\\frac1{x_t}\\frac d{dt}\\!\\left(\\frac{y_t}{x_t}\\right)=\\frac{y_{tt}x_t-y_tx_{tt}}{x_t^3}.",
+          "editable": true
+        },
+        {
+          "kind": "paragraph",
+          "text": "优先把一阶斜率约简后再求导；只有约简不方便时才直接代右边公式。若先代参数点，斜率会变成一个常数，原来的变化关系就丢了。横导为0时，这个除法公式失效，需要另外判断曲线，而不能直接说二阶导数为0。"
+        },
+        {
+          "kind": "table",
+          "headers": [
+            "动作",
+            "留下的结果",
+            "检查"
+          ],
+          "rows": [
+            [
+              "求x、y对t的导数",
+              "两个变化率",
+              "当前参数点横导是否为0"
+            ],
+            [
+              "纵导除以横导",
+              "一阶斜率的t表达式",
+              "先约简，不提前代点"
+            ],
+            [
+              "斜率对t求导，再除横导",
+              "二阶导数",
+              "第二次除法有没有漏"
+            ],
+            [
+              "最后代给定t",
+              "题目所求的数",
+              "是否使用了指定参数分支"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "PARAM_EXP_SIN",
+      "title": "2017年第10题：第二次除法不能省",
+      "level": 2,
+      "blocks": [
+        {
+          "kind": "question",
+          "id": "Q_M2_2017_Q10",
+          "parentId": "M2-2017-Q10",
+          "rangeIds": [
+            "M2-2017-Q10-WHOLE"
+          ],
+          "stem": "设函数 $y=y(x)$ 由参数方程 $\\begin{cases}x=t+e^t,\\\\y=\\sin t\\end{cases}$ 确定，则 $\\left.\\dfrac{d^2y}{dx^2}\\right|_{t=0}=$ ______。",
+          "options": [],
+          "score": 4,
+          "sources": [
+            {
+              "sourceId": "src14",
+              "kind": "answer",
+              "relativePath": "资料/答案解析/数学二解析2017.pdf",
+              "physicalPage": 2,
+              "printedPage": null,
+              "sha256": "1d3139cd551956372dec524156132f099a54f23eb05812d07feec9679000bb16",
+              "pageVerification": "历史定位，待本轮逐页核对"
+            },
+            {
+              "sourceId": "src14",
+              "kind": "answer",
+              "relativePath": "资料/答案解析/数学二解析2017.pdf",
+              "physicalPage": 3,
+              "printedPage": null,
+              "sha256": "1d3139cd551956372dec524156132f099a54f23eb05812d07feec9679000bb16",
+              "pageVerification": "历史定位，待本轮逐页核对"
+            },
+            {
+              "sourceId": "src1",
+              "kind": "paper",
+              "relativePath": "资料/真题原卷/2017年考研数学（二）真题.pdf",
+              "physicalPage": 2,
+              "printedPage": 2,
+              "sha256": "a9628443881a31ebeafa9b2e6599adb1e2cfff72c8fe01adc9547ff53663f839",
+              "pageVerification": "主控原页已核"
+            }
+          ],
+          "originalParts": []
+        },
+        {
+          "kind": "note",
+          "text": "考点：参数二阶导数。难点：商求导之后还要除横导。突破：把两轮求导分别写出。",
+          "styleRole": "旁注"
+        },
+        {
+          "kind": "equation",
+          "latex": "x_t=1+e^t>0,\\qquad y_t=\\cos t,\\qquad \\frac{dy}{dx}=\\frac{\\cos t}{1+e^t}.",
+          "editable": true
+        },
+        {
+          "kind": "paragraph",
+          "text": "横导始终为正，局部公式可用。先对右边的商求t导数，分母平方；再除以横导，分母便变成立方："
+        },
+        {
+          "kind": "equation",
+          "latex": "\\frac d{dt}\\left(\\frac{\\cos t}{1+e^t}\\right)=\\frac{-\\sin t(1+e^t)-e^t\\cos t}{(1+e^t)^2}.",
+          "editable": true
+        },
+        {
+          "kind": "equation",
+          "latex": "\\frac{d^2y}{dx^2}=\\frac{-\\sin t(1+e^t)-e^t\\cos t}{(1+e^t)^3}.",
+          "editable": true
+        },
+        {
+          "kind": "equation",
+          "latex": "\\boxed{\\left.\\frac{d^2y}{dx^2}\\right|_{t=0}=\\frac{0-1}{2^3}=-\\frac18.}",
+          "editable": true
+        },
+        {
+          "kind": "note",
+          "text": "回查：用通式的分子在t=0处得到−1、分母得到8。若算成−1/4，返回最后一次除法。考场保留横导非零、一阶斜率、二阶表达式及代点结果；商求导的口头解释可省。",
+          "styleRole": "旁注"
+        }
+      ]
+    },
+    {
+      "id": "PARAM_ROOT_LOG",
+      "title": "2020年第9题：先约简斜率，后面只剩幂求导",
+      "level": 2,
+      "blocks": [
+        {
+          "kind": "question",
+          "id": "Q_M2_2020_Q09",
+          "parentId": "M2-2020-Q09",
+          "rangeIds": [
+            "M2-2020-Q09-WHOLE"
+          ],
+          "stem": "设 $\\begin{cases}x=\\sqrt{t^2+1},\\\\y=\\ln\\bigl(t+\\sqrt{t^2+1}\\bigr),\\end{cases}$ 则 $\\left.\\dfrac{d^2y}{dx^2}\\right|_{t=1}=$ ______。",
+          "options": [],
+          "score": 4,
+          "sources": [
+            {
+              "sourceId": "src17",
+              "kind": "answer",
+              "relativePath": "资料/答案解析/数学二解析2020.pdf",
+              "physicalPage": 3,
+              "printedPage": null,
+              "sha256": "19bea13de6d530127921a3917f0dabdbd5e6f158d3ae6747426611de5b553f2c",
+              "pageVerification": "历史定位，待本轮逐页核对"
+            },
+            {
+              "sourceId": "src4",
+              "kind": "paper",
+              "relativePath": "资料/真题原卷/2020年考研数学（二）真题.pdf",
+              "physicalPage": 3,
+              "printedPage": 2,
+              "sha256": "16418550646092f294bc9e2987f405f26061270ffda0d731ff992c036ae96a69",
+              "pageVerification": "主控原页已核"
+            }
+          ],
+          "originalParts": []
+        },
+        {
+          "kind": "note",
+          "text": "考点：参数求导与对数复合求导。难点：根式容易越算越长。突破：先看两个一阶导数的共同因子。",
+          "styleRole": "旁注"
+        },
+        {
+          "kind": "paragraph",
+          "text": "暂记 $s=\\sqrt{t^2+1}$。因为 $s>|t|$，所以 $t+s>0$，对数有定义。"
+        },
+        {
+          "kind": "equation",
+          "latex": "x_t=\\frac t{s},\\qquad y_t=\\frac{1+t/s}{t+s}=\\frac{s+t}{s(t+s)}=\\frac1s.",
+          "editable": true
+        },
+        {
+          "kind": "paragraph",
+          "text": "在t=1附近，横导非零。把公共因子约掉，再作第二轮："
+        },
+        {
+          "kind": "equation",
+          "latex": "\\frac{dy}{dx}=\\frac{1/s}{t/s}=\\frac1t,\\qquad \\frac{d^2y}{dx^2}=\\frac{-1/t^2}{t/s}=-\\frac{s}{t^3}.",
+          "editable": true
+        },
+        {
+          "kind": "equation",
+          "latex": "\\boxed{\\left.\\frac{d^2y}{dx^2}\\right|_{t=1}=-\\sqrt2.}",
+          "editable": true
+        },
+        {
+          "kind": "note",
+          "text": "检查：t=1的横导、纵导都为1/√2，一阶斜率为1；在t=1附近，随t增加，斜率1/t减小；又因横导为正，随x增加斜率也减小，故二阶导为负。同一横坐标还可能来自负t，但原题指定t=1，不能混用另一支。若对数导数化不简，返回s+t的消去；考场保留正真数、非零横导和两轮除法。",
+          "styleRole": "旁注"
+        }
+      ]
+    }
+  ],
+  "authorMetadata": {
+    "sourceSnapshots": {
+      "M2-2017-Q10": {
+        "id": "M2-2017-Q10",
+        "legacyKey": "2017:10",
+        "year": 2017,
+        "exam": "全国硕士研究生招生考试",
+        "subject": "数学（二）",
+        "paperIdentity": "用户提供本地题卷，不冒称官方全文逐字认证",
+        "questionNumber": 10,
+        "kind": "fill",
+        "score": 4,
+        "scoreEvidence": {
+          "kind": "pdf-section-heading",
+          "sourceId": "src1",
+          "page": 2,
+          "range": [
+            9,
+            14
+          ],
+          "each": 4,
+          "sectionScore": 24,
+          "exactText": "填空题，9—14题，每题4分，共24分"
+        },
+        "fullStem": "题干原文 设函数 $y=y(x)$ 由参数方程 $\\begin{cases}x=t+e^t,\\\\y=\\sin t\\end{cases}$ 确定，则 $\\left.\\dfrac{d^2y}{dx^2}\\right|_{t=0}=$ ______。",
+        "fullStemStatus": "原转录逐字保留；待本轮完整原页核验后形成核准题面",
+        "originalTranscriptions": [
+          {
+            "id": "new-t17-10",
+            "stem": "题干原文 设函数 $y=y(x)$ 由参数方程 $\\begin{cases}x=t+e^t,\\\\y=\\sin t\\end{cases}$ 确定，则 $\\left.\\dfrac{d^2y}{dx^2}\\right|_{t=0}=$ ______。",
+            "knowledge": "6 · 考查知识点 参数一阶与二阶求导；商法则；链式法则。",
+            "sourceLinks": [
+              {
+                "id": "src1",
+                "page": 2
+              },
+              {
+                "id": "src14",
+                "page": 2
+              },
+              {
+                "id": "src14",
+                "page": 3
+              }
+            ]
+          }
+        ],
+        "sourceRecordAliases": [
+          "new-t17-10"
+        ],
+        "sources": [
+          {
+            "sourceId": "src14",
+            "kind": "answer",
+            "relativePath": "资料/答案解析/数学二解析2017.pdf",
+            "physicalPage": 2,
+            "printedPage": null,
+            "sha256": "1d3139cd551956372dec524156132f099a54f23eb05812d07feec9679000bb16",
+            "pageVerification": "历史定位，待本轮逐页核对"
+          },
+          {
+            "sourceId": "src14",
+            "kind": "answer",
+            "relativePath": "资料/答案解析/数学二解析2017.pdf",
+            "physicalPage": 3,
+            "printedPage": null,
+            "sha256": "1d3139cd551956372dec524156132f099a54f23eb05812d07feec9679000bb16",
+            "pageVerification": "历史定位，待本轮逐页核对"
+          },
+          {
+            "sourceId": "src1",
+            "kind": "paper",
+            "relativePath": "资料/真题原卷/2017年考研数学（二）真题.pdf",
+            "physicalPage": 2,
+            "printedPage": 2,
+            "sha256": "a9628443881a31ebeafa9b2e6599adb1e2cfff72c8fe01adc9547ff53663f839",
+            "pageVerification": "主控原页已核"
+          }
+        ],
+        "ranges": [
+          "M2-2017-Q10-WHOLE"
+        ],
+        "graphics": {
+          "status": "主控已核无独立原题图",
+          "items": []
+        },
+        "historicalAnalysis": {
+          "key": "2017:10",
+          "completeTarget": "对x=t+e^t、y=sint确定的函数，求t=0处d²y/dx²。",
+          "syllabusDomains": [
+            "G2"
+          ],
+          "requiredAbilities": [
+            "计算参数曲线对x的一二阶导数",
+            "在有效参数点代入"
+          ],
+          "dependencyChain": [],
+          "conditionTraps": [
+            "求二阶导数的变量是x",
+            "t=0处dx/dt=2≠0"
+          ],
+          "reviewNotes": "",
+          "stemReadInFull": true,
+          "originalPdfReopened": false,
+          "agentDomainProposal": [
+            "G2"
+          ],
+          "rootFullTranscriptionRead": true,
+          "rootTaskAndScopeReviewed": true,
+          "analysisStatus": "完整原题任务分析；非教学或原题全解验收"
+        },
+        "materialDifferences": [],
+        "wholeClassification": {
+          "decision": null,
+          "singleMethodAlternative": "待固定粒度并独立求解后审查"
+        },
+        "reviewStatus": {
+          "source": "主控原卷核读完成；材料差异仍按范围保留",
+          "mathematics": "待完整重算",
+          "classification": "候选待裁定",
+          "teaching": "待审",
+          "release": "未发布"
+        },
+        "verifiedStem": "设函数 $y=y(x)$ 由参数方程 $\\begin{cases}x=t+e^t,\\\\y=\\sin t\\end{cases}$ 确定，则 $\\left.\\dfrac{d^2y}{dx^2}\\right|_{t=0}=$ ______。",
+        "verifiedStemStatus": "主控已实看原卷全部题面核对；历史转录完整保留，作者旁注已与原题分开",
+        "paperReview": {
+          "actor": "/root",
+          "date": "2026-11-01",
+          "physicalPages": [
+            2
+          ],
+          "printedPages": [
+            2
+          ],
+          "images": [
+            "work/agents/2023/source-audit-2016-2018/2017-paper-2.png"
+          ],
+          "sourceHash": "a9628443881a31ebeafa9b2e6599adb1e2cfff72c8fe01adc9547ff53663f839",
+          "scope": "完整原题、选项、原问和图示；非数学分类教学验收",
+          "notes": []
+        }
+      },
+      "M2-2020-Q09": {
+        "id": "M2-2020-Q09",
+        "legacyKey": "2020:9",
+        "year": 2020,
+        "exam": "全国硕士研究生招生考试",
+        "subject": "数学（二）",
+        "paperIdentity": "用户提供本地题卷，不冒称官方全文逐字认证",
+        "questionNumber": 9,
+        "kind": "fill",
+        "score": 4,
+        "scoreEvidence": {
+          "kind": "pdf-section-heading",
+          "sourceId": "src4",
+          "page": 3,
+          "range": [
+            9,
+            14
+          ],
+          "each": 4,
+          "sectionScore": 24,
+          "exactText": "填空题，9—14题，每题4分，共24分"
+        },
+        "fullStem": "题干原文 设 $\\begin{cases}x=\\sqrt{t^2+1},\\\\y=\\ln\\bigl(t+\\sqrt{t^2+1}\\bigr),\\end{cases}$ 则 $\\left.\\dfrac{d^2y}{dx^2}\\right|_{t=1}=$ ______。",
+        "fullStemStatus": "原转录逐字保留；待本轮完整原页核验后形成核准题面",
+        "originalTranscriptions": [
+          {
+            "id": "new-t20-9",
+            "stem": "题干原文 设 $\\begin{cases}x=\\sqrt{t^2+1},\\\\y=\\ln\\bigl(t+\\sqrt{t^2+1}\\bigr),\\end{cases}$ 则 $\\left.\\dfrac{d^2y}{dx^2}\\right|_{t=1}=$ ______。",
+            "knowledge": "6 · 考查知识点 参数方程求导；链式法则；对数函数求导；二阶导数。",
+            "sourceLinks": [
+              {
+                "id": "src4",
+                "page": 3
+              },
+              {
+                "id": "src17",
+                "page": 3
+              }
+            ]
+          }
+        ],
+        "sourceRecordAliases": [
+          "new-t20-9"
+        ],
+        "sources": [
+          {
+            "sourceId": "src17",
+            "kind": "answer",
+            "relativePath": "资料/答案解析/数学二解析2020.pdf",
+            "physicalPage": 3,
+            "printedPage": null,
+            "sha256": "19bea13de6d530127921a3917f0dabdbd5e6f158d3ae6747426611de5b553f2c",
+            "pageVerification": "历史定位，待本轮逐页核对"
+          },
+          {
+            "sourceId": "src4",
+            "kind": "paper",
+            "relativePath": "资料/真题原卷/2020年考研数学（二）真题.pdf",
+            "physicalPage": 3,
+            "printedPage": 2,
+            "sha256": "16418550646092f294bc9e2987f405f26061270ffda0d731ff992c036ae96a69",
+            "pageVerification": "主控原页已核"
+          }
+        ],
+        "ranges": [
+          "M2-2020-Q09-WHOLE"
+        ],
+        "graphics": {
+          "status": "主控已核无独立原题图",
+          "items": []
+        },
+        "historicalAnalysis": {
+          "key": "2020:9",
+          "completeTarget": "对参数曲线x=√(t²+1)、y=ln(t+√(t²+1))，求t=1处d²y/dx²。",
+          "syllabusDomains": [
+            "G2"
+          ],
+          "requiredAbilities": [
+            "计算对x的参数曲线二阶导",
+            "在局部有效参数点求值"
+          ],
+          "dependencyChain": [],
+          "conditionTraps": [
+            "指定参数t=1",
+            "dx/dt在t=1非零",
+            "二阶导的自变量为x"
+          ],
+          "reviewNotes": "",
+          "stemReadInFull": true,
+          "originalPdfReopened": false,
+          "agentDomainProposal": [
+            "G2"
+          ],
+          "rootFullTranscriptionRead": true,
+          "rootTaskAndScopeReviewed": true,
+          "analysisStatus": "完整原题任务分析；非教学或原题全解验收"
+        },
+        "materialDifferences": [],
+        "wholeClassification": {
+          "decision": null,
+          "singleMethodAlternative": "待固定粒度并独立求解后审查"
+        },
+        "reviewStatus": {
+          "source": "主控原卷核读完成；材料差异仍按范围保留",
+          "mathematics": "待完整重算",
+          "classification": "候选待裁定",
+          "teaching": "待审",
+          "release": "未发布"
+        },
+        "verifiedStem": "设 $\\begin{cases}x=\\sqrt{t^2+1},\\\\y=\\ln\\bigl(t+\\sqrt{t^2+1}\\bigr),\\end{cases}$ 则 $\\left.\\dfrac{d^2y}{dx^2}\\right|_{t=1}=$ ______。",
+        "verifiedStemStatus": "主控已实看原卷全部题面核对；历史转录完整保留，作者旁注已与原题分开",
+        "paperReview": {
+          "actor": "/root",
+          "date": "2026-11-01",
+          "physicalPages": [
+            3
+          ],
+          "printedPages": [
+            2
+          ],
+          "images": [
+            "work/agents/2019/source-audit-2020-2021/paper-2020-3.png"
+          ],
+          "sourceHash": "16418550646092f294bc9e2987f405f26061270ffda0d731ff992c036ae96a69",
+          "scope": "完整原题、选项、原问和图示；非数学分类教学验收",
+          "notes": []
+        }
+      }
+    },
+    "exportPolicy": "只导出sections",
+    "navigation": "保留定位，最后集中验收",
+    "stage": "完整教学候选，未授正文通过",
+    "pagePolicy": "单元另起新页；单元内自然续页，消除无效空白和孤句占页；段距适度，重点醒目，WPS字体需实测"
+  }
+}

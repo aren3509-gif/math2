@@ -1,0 +1,313 @@
+{
+  "schemaVersion": "main-learning-body-v1",
+  "unitId": "U34",
+  "workedParentIds": [
+    "M2-2018-Q11",
+    "M2-2025-Q11"
+  ],
+  "sections": [
+    {
+      "id": "U34_START",
+      "title": "有理式反常积分：同一截断内合并",
+      "level": 2,
+      "blocks": [
+        {
+          "kind": "paragraph",
+          "text": "先会上一节的反常积分定义、对数求导和分式恒等变形。这里增加的动作是部分分式：把有理式写成较简单分式的和，系数由通分比较确定；先在有限区间内做。"
+        }
+      ]
+    },
+    {
+      "id": "RATIONAL_TAIL",
+      "title": "两项各自发散，也可能原差式收敛",
+      "level": 2,
+      "blocks": [
+        {
+          "kind": "question",
+          "parentId": "M2-2018-Q11",
+          "rangeIds": [
+            "M2-2018-Q11-WHOLE"
+          ],
+          "stem": "$\\displaystyle\\int_5^{+\\infty}\\dfrac1{x^2-4x+3}\\,dx=$ ______。",
+          "options": [],
+          "score": 4,
+          "sources": [
+            {
+              "sourceId": "src15",
+              "kind": "answer",
+              "relativePath": "资料/答案解析/数学二解析2018.pdf",
+              "physicalPage": 3,
+              "printedPage": null,
+              "sha256": "8ae8abbeed79616d36038f5b70f7c69a6a5005c09377327f6b842d9267a4d501",
+              "pageVerification": "本轮已实看此物理页对应完整题面/题解段；原历史定位保留为来源身份，不再表示当前未读。"
+            },
+            {
+              "sourceId": "src2",
+              "kind": "paper",
+              "relativePath": "资料/真题原卷/2018年考研数学（二）真题.pdf",
+              "physicalPage": 2,
+              "printedPage": 2,
+              "sha256": "c4d973842c720bc8fcbaf49cc5971dab307bdeafa4a58b181537c59f7dcaa22e",
+              "pageVerification": "主控原页已核"
+            }
+          ],
+          "originalParts": []
+        },
+        {
+          "kind": "note",
+          "text": "考点：部分分式、共同截断和对数极限。难点：不能拆成两个已经发散的反常积分再相减。",
+          "styleRole": "旁注"
+        },
+        {
+          "kind": "equation",
+          "latex": "x^2-4x+3=(x-1)(x-3),\\qquad x\\ge5.",
+          "editable": true
+        },
+        {
+          "kind": "paragraph",
+          "text": "区间上分母不为0。设分式为 $A_1/(x-1)+A_2/(x-3)$，通分得 $1=(A_1+A_2)x-(3A_1+A_2)$，所以 $A_1+A_2=0$、$3A_1+A_2=-1$，解为 $A_1=-1/2,A_2=1/2$。"
+        },
+        {
+          "kind": "equation",
+          "latex": "\\int_5^B\\frac{dx}{(x-1)(x-3)}=\\frac12\\left[\\ln\\frac{x-3}{x-1}\\right]_5^B,\\qquad B>5.",
+          "editable": true
+        },
+        {
+          "kind": "paragraph",
+          "text": "两个对数都在同一有限上限内先合并，再用 $(B-3)/(B-1)\\to1$ 取极限："
+        },
+        {
+          "kind": "equation",
+          "latex": "\\boxed{I=\\frac12\\left(0-\\ln\\frac12\\right)=\\frac12\\ln2.}",
+          "editable": true
+        },
+        {
+          "kind": "note",
+          "text": "若出现“$\\infty-\\infty$”，返回有限上限这一行，先合对数再取限。",
+          "styleRole": "旁注"
+        },
+        {
+          "kind": "note",
+          "text": "考场保留区间无极点、有限上限$B$下分式分解与合对数、取限结果；待定系数的联立求解可压缩，不拆成两个发散积分。",
+          "styleRole": "旁注"
+        }
+      ]
+    },
+    {
+      "id": "RATIONAL_PARAMETER",
+      "title": "参数先决定分母零点在哪里",
+      "level": 2,
+      "blocks": [
+        {
+          "kind": "question",
+          "parentId": "M2-2025-Q11",
+          "rangeIds": [
+            "M2-2025-Q11-WHOLE"
+          ],
+          "stem": "设 $\\displaystyle\\int_1^{+\\infty}\\frac a{x(2x+a)}\\,dx=\\ln2$，则 $a=$________。",
+          "options": [],
+          "score": 5,
+          "sources": [
+            {
+              "sourceId": "src9",
+              "kind": "paper",
+              "relativePath": "资料/真题原卷/2025年考研数学（二）真题.pdf",
+              "physicalPage": 3,
+              "printedPage": 3,
+              "sha256": "1830ccc34bd127f76b526222d501f11b63bee69a783a4c5984fd83e0f260fd51",
+              "pageVerification": "主控已核"
+            },
+            {
+              "sourceId": "src22",
+              "kind": "answer",
+              "relativePath": "资料/答案解析/数学二解析2025.pdf",
+              "physicalPage": 6,
+              "printedPage": null,
+              "sha256": "0146c0edf822c6c9d857eb29a81b260f35a6c382340402b71610e893ceef1141",
+              "pageVerification": "本轮已实看此物理页对应完整题面/题解段；原历史定位保留为来源身份，不再表示当前未读。"
+            }
+          ],
+          "originalParts": []
+        },
+        {
+          "kind": "note",
+          "text": "考点：移动极点、积分合法域与参数回验。难点：不能先代一个对数通式，再忽略区间内部的奇点。",
+          "styleRole": "旁注"
+        },
+        {
+          "kind": "equation",
+          "latex": "2x+a=0\\quad\\Longleftrightarrow\\quad x=-a/2.",
+          "editable": true
+        },
+        {
+          "kind": "table",
+          "headers": [
+            "参数分支",
+            "先判断积分是否合法"
+          ],
+          "rows": [
+            [
+              "$a=-2$",
+              "左端 $x=1$ 是简单极点，积分发散"
+            ],
+            [
+              "$a<-2$",
+              "内部有简单极点，左右必须分别收敛，此处不收敛"
+            ],
+            [
+              "$a>-2$",
+              "对所有 $x\\ge1$ 都有 $2x+a>0$，可继续计算"
+            ]
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "text": "前两支中 $a\\ne0$，极点附近的分子不为0；主导项为 $-1/(x+a/2)$，单侧积分含发散对数，不能用两侧抵消。$a=0$ 则内核恒0，积分为0，不满足题目，但不必从通式中删掉这一合法值。"
+        },
+        {
+          "kind": "equation",
+          "latex": "\\frac a{x(2x+a)}=\\frac1x-\\frac2{2x+a}.",
+          "editable": true
+        },
+        {
+          "kind": "paragraph",
+          "text": "这是通分恒等式，不需要除以 $a$。在 $a>-2$ 内令 $B>1$，用同一个有限上限积分："
+        },
+        {
+          "kind": "equation",
+          "latex": "J_B=[\\ln x-\\ln(2x+a)]_1^B=\\ln\\frac{B}{2B+a}+\\ln(a+2).",
+          "editable": true
+        },
+        {
+          "kind": "equation",
+          "latex": "J=\\ln\\frac{a+2}{2}=\\ln2\\quad\\Longrightarrow\\quad\\boxed{a=2}.",
+          "editable": true
+        },
+        {
+          "kind": "note",
+          "text": "回验 $2>-2$，原分母无零点，通式给 $\\ln2$；对数严格单调，解唯一。若出现别的参数解，先回分母零点分支，不使用主值抵消替代普通反常积分。",
+          "styleRole": "旁注"
+        },
+        {
+          "kind": "note",
+          "text": "考场保留$a\\le-2$的极点排除、$a>-2$下共同截断计算、解$a=2$及原条件回验；通分与对数合并的常规运算可压缩。",
+          "styleRole": "旁注"
+        }
+      ]
+    }
+  ],
+  "authorMetadata": {
+    "stage": "隔离审稿",
+    "sourceSnapshots": {
+      "M2-2018-Q11": {
+        "parentId": "M2-2018-Q11",
+        "fullOriginal": "$\\displaystyle\\int_5^{+\\infty}\\dfrac1{x^2-4x+3}\\,dx=$ ______。",
+        "options": [],
+        "score": 4,
+        "rangeIds": [
+          "M2-2018-Q11-WHOLE"
+        ],
+        "originalParts": [
+          {
+            "id": "M2-2018-Q11-WHOLE",
+            "originalMarker": null,
+            "rangeKind": "unnumbered-whole",
+            "text": "$\\displaystyle\\int_5^{+\\infty}\\dfrac1{x^2-4x+3}\\,dx=$ ______。",
+            "sharedConditions": "$\\displaystyle\\int_5^{+\\infty}\\dfrac1{x^2-4x+3}\\,dx=$ ______。",
+            "mathematics": {
+              "result": "(ln2)/2",
+              "connectedFullParentDerivationRef": "#/questionRecords/3/completeParentTeaching"
+            },
+            "teaching": {
+              "connectedFullParentLessonRef": "#/questionRecords/3/completeParentTeaching",
+              "retainAllOriginalPartsInOrder": true,
+              "notIndependentProblemCount": "原问不另计新父题，未编号多目标保持WHOLE。"
+            }
+          }
+        ],
+        "sources": [
+          {
+            "sourceId": "src15",
+            "kind": "answer",
+            "relativePath": "资料/答案解析/数学二解析2018.pdf",
+            "physicalPage": 3,
+            "printedPage": null,
+            "sha256": "8ae8abbeed79616d36038f5b70f7c69a6a5005c09377327f6b842d9267a4d501",
+            "pageVerification": "本轮已实看此物理页对应完整题面/题解段；原历史定位保留为来源身份，不再表示当前未读。"
+          },
+          {
+            "sourceId": "src2",
+            "kind": "paper",
+            "relativePath": "资料/真题原卷/2018年考研数学（二）真题.pdf",
+            "physicalPage": 2,
+            "printedPage": 2,
+            "sha256": "c4d973842c720bc8fcbaf49cc5971dab307bdeafa4a58b181537c59f7dcaa22e",
+            "pageVerification": "主控原页已核"
+          }
+        ],
+        "sourceReference": {
+          "path": "work/agents/figures-typeset/fullbook-integrals/U-INT-RATIONAL-complete-draft.json",
+          "sha256": "916eb1e46319b8e5f540b391ea56aa246b93b926fddcdfbe082c1647667dbd20",
+          "field": "questionRecords/3"
+        },
+        "authorOnlyReserved": false
+      },
+      "M2-2025-Q11": {
+        "parentId": "M2-2025-Q11",
+        "fullOriginal": "设 $\\displaystyle\\int_1^{+\\infty}\\frac a{x(2x+a)}\\,dx=\\ln2$，则 $a=$________。",
+        "options": [],
+        "score": 5,
+        "rangeIds": [
+          "M2-2025-Q11-WHOLE"
+        ],
+        "originalParts": [
+          {
+            "id": "M2-2025-Q11-WHOLE",
+            "originalMarker": null,
+            "rangeKind": "unnumbered-whole",
+            "text": "设 $\\displaystyle\\int_1^{+\\infty}\\frac a{x(2x+a)}\\,dx=\\ln2$，则 $a=$________。",
+            "sharedConditions": "题干原文 设 $\\displaystyle\\int_1^{+\\infty}\\frac a{x(2x+a)}\\,dx=\\ln2$，则 $a=$________。",
+            "mathematics": {
+              "result": "a=2",
+              "connectedFullParentDerivationRef": "#/questionRecords/1/completeParentTeaching"
+            },
+            "teaching": {
+              "connectedFullParentLessonRef": "#/questionRecords/1/completeParentTeaching",
+              "retainAllOriginalPartsInOrder": true,
+              "notIndependentProblemCount": "原问不另计新父题，未编号多目标保持WHOLE。"
+            }
+          }
+        ],
+        "sources": [
+          {
+            "sourceId": "src9",
+            "kind": "paper",
+            "relativePath": "资料/真题原卷/2025年考研数学（二）真题.pdf",
+            "physicalPage": 3,
+            "printedPage": 3,
+            "sha256": "1830ccc34bd127f76b526222d501f11b63bee69a783a4c5984fd83e0f260fd51",
+            "pageVerification": "主控已核"
+          },
+          {
+            "sourceId": "src22",
+            "kind": "answer",
+            "relativePath": "资料/答案解析/数学二解析2025.pdf",
+            "physicalPage": 6,
+            "printedPage": null,
+            "sha256": "0146c0edf822c6c9d857eb29a81b260f35a6c382340402b71610e893ceef1141",
+            "pageVerification": "本轮已实看此物理页对应完整题面/题解段；原历史定位保留为来源身份，不再表示当前未读。"
+          }
+        ],
+        "sourceReference": {
+          "path": "work/agents/figures-typeset/fullbook-integrals/U-INT-IMPROPER-DEF-complete-draft.json",
+          "sha256": "682733412024950d0d7c453c07b17b7e525f65244fb1f4e1c62c23231e8d418a",
+          "field": "questionRecords/1"
+        },
+        "authorOnlyReserved": false
+      }
+    },
+    "choiceDraft": "data/正文优选工单-反常与积分性质-选法草稿.json",
+    "exportPolicy": "只导出sections",
+    "navigation": "最后统一处理"
+  }
+}

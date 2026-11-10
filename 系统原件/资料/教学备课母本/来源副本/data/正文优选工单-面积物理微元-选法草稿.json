@@ -1,0 +1,113 @@
+{
+  "stage": "P3选法先行，待完整实审",
+  "decisions": [
+    {
+      "parentId": "M2-2018-Q20",
+      "originalRangeIds": [
+        "M2-2018-Q20-WHOLE"
+      ],
+      "completeTask": "求指定时刻dS/dt",
+      "selectedRoute": "动点横坐标u与积分变量x分开，先上减下求S(u)，再有限链式求导",
+      "alternatives": [
+        "直接对变参数积分求导也可，但更易漏被积式中的u与上限两种依赖；先固定P=(3,4)会丢变化关系"
+      ],
+      "selectionReasons": [
+        "显式面积只有低次幂，先求积再求导最透明；不额外引参数积分求导定理"
+      ],
+      "conditionsAndBranches": [
+        "只需u=3附近u>0；直线上下次序先因式验证"
+      ],
+      "checkAction": "导数为正，与正横向速度导致区域扩大一致；交面积变化率10"
+    },
+    {
+      "parentId": "M2-2019-Q19",
+      "originalRangeIds": [
+        "M2-2019-Q19-WHOLE"
+      ],
+      "completeTask": "求全部n瓣面积Sn及n→∞极限",
+      "selectedRoute": "沿kπ切段，匹配验导原函数，逐端求一瓣面积后有限等比求和",
+      "alternatives": [
+        "逐瓣平移再积分可行但增加换元记号；两次分部也可但比有限两系数验导易错"
+      ],
+      "selectionReasons": [
+        "不引不必要换元或反常积分；符号、端点与有限求和都直接可核"
+      ],
+      "conditionsAndBranches": [
+        "n为正整数；第k瓣sin符号(−1)^k；q=e^−π严格在0与1之间"
+      ],
+      "checkAction": "n=1回首瓣，Sn递增并低于所算极限；两个所求都交"
+    },
+    {
+      "parentId": "M2-2020-Q18",
+      "originalRangeIds": [
+        "M2-2020-Q18-WHOLE"
+      ],
+      "completeTask": "求f(x)及旋转体体积",
+      "selectedRoute": "倒数替换联立消元求f，核正半轴；画域后分两段圆环求积",
+      "alternatives": [
+        "水平壳法只一个积分，但需额外壳层模型与三角换元；垫片分段沿已教主线"
+      ],
+      "selectionReasons": [
+        "两段边界容易从图核准，标准arctan求积，无额外根式换元"
+      ],
+      "conditionsAndBranches": [
+        "x>0保证√(1+1/x²)=√(1+x²)/x；纵轴边界不定义f(0)；内外半径先判"
+      ],
+      "checkAction": "原函数关系回代、半径平方差及完整体积π²/6"
+    },
+    {
+      "parentId": "M2-2020-Q12",
+      "originalRangeIds": [
+        "M2-2020-Q12-WHOLE"
+      ],
+      "completeTask": "求平板一侧静水压力合力大小",
+      "selectedRoute": "沿等压的水平条带切，深度h给压强，宽度由相似三角形给出",
+      "alternatives": [
+        "用重心深度乘面积也可，但会额外依赖静水合力定理，不作为初学主线"
+      ],
+      "selectionReasons": [
+        "把压强、面积和总力清楚分开；只积一个多项式"
+      ],
+      "conditionsAndBranches": [
+        "长度2a意味a>0；板高a；h从水面向下0到a"
+      ],
+      "checkAction": "宽度端点2a/0，力随ρ、g一次和a三次变化，结果ρga³/3"
+    },
+    {
+      "parentId": "M2-2025-Q06",
+      "originalRangeIds": [
+        "M2-2025-Q06-WHOLE"
+      ],
+      "completeTask": "选择克服引力所做功的正确积分",
+      "selectedRoute": "写距离、引力大小及水平投影；克服引力取反向，再沿位移积分",
+      "alternatives": [
+        "势能差可回验，但引力势能前置更多且不能直接解释各干扰选项"
+      ],
+      "selectionReasons": [
+        "按功的定义可清楚排除不投影、投错方向和乱加分量"
+      ],
+      "conditionsAndBranches": [
+        "两个质点质量为1；x从0到1；实际引力水平分量为负"
+      ],
+      "checkAction": "起点水平分量应为0，答案B；不把积分求值冒充原题额外所求"
+    },
+    {
+      "parentId": "M2-2017-Q06",
+      "originalRangeIds": [
+        "M2-2017-Q06-WHOLE"
+      ],
+      "completeTask": "按完整原图找乙首次追上甲的时刻并选项",
+      "selectedRoute": "固定甲减乙的位置差，保留初始10米，逐块有符号累计并证首次为0",
+      "alternatives": [
+        "只比速度交点会混淆位置；直接把第一块面积10抵初始领先会反号"
+      ],
+      "selectionReasons": [
+        "仅两段即可排除更早相遇，后第三块用于说明相遇不等于超过"
+      ],
+      "conditionsAndBranches": [
+        "实线甲虚线乙；三面积10、20、3；t10、25是速度交点"
+      ],
+      "checkAction": "d10=20、d25=0且之前始终正，选C；不宣称乙在25后超过甲"
+    }
+  ]
+}

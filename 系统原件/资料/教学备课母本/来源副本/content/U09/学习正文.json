@@ -1,0 +1,470 @@
+{
+  "schemaVersion": "main-learning-body-v1",
+  "unitId": "U09",
+  "workedParentIds": [
+    "M2-2016-Q02"
+  ],
+  "sections": [
+    {
+      "id": "U09_START",
+      "title": "九  用导数核验原函数",
+      "level": 1,
+      "blocks": [
+        {
+          "kind": "question",
+          "id": "Q_M2_2016_Q02",
+          "parentId": "M2-2016-Q02",
+          "rangeIds": [
+            "M2-2016-Q02-WHOLE"
+          ],
+          "stem": "已知函数 $f(x)=\\begin{cases}2(x-1),&x<1,\\\\\\ln x,&x\\ge1,\\end{cases}$ 则 $f(x)$ 的一个原函数是（ ）。",
+          "options": [
+            {
+              "label": "A",
+              "latex": "F(x)=\\begin{cases}(x-1)^2,&x<1,\\\\x(\\ln x-1),&x\\ge1.\\end{cases}"
+            },
+            {
+              "label": "B",
+              "latex": "F(x)=\\begin{cases}(x-1)^2,&x<1,\\\\x(\\ln x+1)-1,&x\\ge1.\\end{cases}"
+            },
+            {
+              "label": "C",
+              "latex": "F(x)=\\begin{cases}(x-1)^2,&x<1,\\\\x(\\ln x+1)+1,&x\\ge1.\\end{cases}"
+            },
+            {
+              "label": "D",
+              "latex": "F(x)=\\begin{cases}(x-1)^2,&x<1,\\\\x(\\ln x-1)+1,&x\\ge1.\\end{cases}"
+            }
+          ],
+          "score": 4,
+          "sources": [
+            {
+              "sourceId": "src0",
+              "kind": "paper",
+              "relativePath": "资料/真题原卷/2016年考研数学（二）真题.pdf",
+              "physicalPage": 1,
+              "printedPage": 1,
+              "sha256": "37c1683df5f7df67fa4396468a363dbb79cd1a1bd6c400b3c676acb3685b522c",
+              "pageVerification": "本轮对应完整题段已实看，页定位见physicalPage；参考结果已比较。"
+            },
+            {
+              "year": 2016,
+              "kind": "answer",
+              "relativePath": "资料/答案解析/数学二解析2016.pdf",
+              "sha256": "8b3ef1bb98131eae2841b6aebb7282a069a8f8113deb954f9eb2f1d39ee7b98e",
+              "sourceId": "src13",
+              "pages": 9,
+              "originalPath": "D:\\ChatGPT\\数二手册\\数二历年真题\\数学二解析2016.pdf",
+              "sourceVerification": "字节核同；完整题面与数学按工单验收",
+              "physicalPage": 1,
+              "pageVerification": "本轮对应完整题段已实看，页定位见physicalPage；参考结果已比较。"
+            }
+          ],
+          "originalParts": []
+        },
+        {
+          "kind": "heading",
+          "text": "学完要能做什么",
+          "id": null,
+          "level": 3
+        },
+        {
+          "kind": "paragraph",
+          "text": "从给定选项中找出全域成立的原函数。每一段内部求导，接点另核；片内正确不能替代接点检查。"
+        },
+        {
+          "kind": "note",
+          "text": "前置　连续、左右极限和基本求导。本节先补“原函数”含义及乘积、链式求导。",
+          "styleRole": "旁注"
+        }
+      ]
+    },
+    {
+      "id": "ANTI_DEF",
+      "title": "原函数  求导后回到已知函数",
+      "level": 2,
+      "blocks": [
+        {
+          "kind": "paragraph",
+          "text": "在区间 $I$ 内每一点都有下面的关系，就称 $F$ 是 $f$ 的一个原函数："
+        },
+        {
+          "kind": "equation",
+          "latex": "F^\\prime(x)=f(x)\\qquad(x\\in I).",
+          "editable": true
+        },
+        {
+          "kind": "paragraph",
+          "text": "这里是给 $F$ 求导，得到 $f$。原函数不是反函数；也不是要把 $x$ 与 $y$ 交换。"
+        },
+        {
+          "kind": "heading",
+          "text": "加常数不改变导数",
+          "id": null,
+          "level": 3
+        },
+        {
+          "kind": "equation",
+          "latex": "\\left[F(x)+C\\right]^\\prime=f(x),\\qquad \\int f(x)\\,dx=F(x)+C.",
+          "editable": true
+        },
+        {
+          "kind": "paragraph",
+          "text": "不定积分表示这一族原函数。在同一个区间上，两个原函数的差导数为零，由中值定理知差为常数。分段的常数必须满足接点要求，不能各自随便调整。"
+        },
+        {
+          "kind": "heading",
+          "text": "本题给了候选，先求导验回",
+          "id": null,
+          "level": 3
+        },
+        {
+          "kind": "table",
+          "headers": [
+            "检查位置",
+            "应满足什么",
+            "发现不符时"
+          ],
+          "rows": [
+            [
+              "每一段内部",
+              "$F^\\prime(x)=f(x)$",
+              "该候选立即排除"
+            ],
+            [
+              "接点的函数值与极限",
+              "可导必连续；先核连续必要条件",
+              "不连续，立即排除"
+            ],
+            [
+              "接点的左右差商",
+              "都存在、相等，并等于 $f(c)$",
+              "只连续仍不足以保留"
+            ]
+          ]
+        },
+        {
+          "kind": "note",
+          "text": "这个核验法用于已给候选的任务。题目若要自行求原函数，还需要相应积分方法。",
+          "styleRole": "旁注"
+        },
+        {
+          "kind": "heading",
+          "text": "为什么“差的导数为零”就能得到常数",
+          "level": 3,
+          "id": null
+        },
+        {
+          "kind": "paragraph",
+          "text": "任取同一区间内两点 $a<b$。两原函数的差记作 $H$，它在 $[a,b]$ 连续、在 $(a,b)$ 可导，且 $H^\\prime=0$。中值定理给出："
+        },
+        {
+          "kind": "equation",
+          "latex": "H(b)-H(a)=H^\\prime(\\xi)(b-a)=0\\qquad(a<\\xi<b).",
+          "editable": true
+        },
+        {
+          "kind": "paragraph",
+          "text": "两点任取，差值都相同，所以是常数。区间中间若有断开的地方，不能跨过去直接使用这个结论。"
+        }
+      ]
+    },
+    {
+      "id": "ANTI_DERIV",
+      "title": "先把两项求导和内层求导写全",
+      "level": 2,
+      "blocks": [
+        {
+          "kind": "heading",
+          "text": "乘积的导数有两项",
+          "id": null,
+          "level": 3
+        },
+        {
+          "kind": "equation",
+          "latex": "\\left(uv\\right)^\\prime=u^\\prime v+uv^\\prime.",
+          "editable": true
+        },
+        {
+          "kind": "paragraph",
+          "text": "直接用原题右段练这个动作。$x$ 的导数为1，$\\ln x$ 的导数为 $1/x$："
+        },
+        {
+          "kind": "equation",
+          "latex": "\\left[x(\\ln x-1)\\right]^\\prime=1(\\ln x-1)+x\\frac1x=\\ln x.",
+          "editable": true
+        },
+        {
+          "kind": "equation",
+          "latex": "\\left[x(\\ln x+1)\\right]^\\prime=1(\\ln x+1)+x\\frac1x=\\ln x+2.",
+          "editable": true
+        },
+        {
+          "kind": "heading",
+          "text": "复合函数还要乘内层导数",
+          "id": null,
+          "level": 3
+        },
+        {
+          "kind": "equation",
+          "latex": "\\left[\\ln v(x)\\right]^\\prime=\\frac{v^\\prime(x)}{v(x)}\\quad(v(x)>0).",
+          "editable": true
+        },
+        {
+          "kind": "equation",
+          "latex": "\\left[\\sqrt{v(x)}\\right]^\\prime=\\frac{v^\\prime(x)}{2\\sqrt{v(x)}}\\quad(v(x)>0).",
+          "editable": true
+        },
+        {
+          "kind": "paragraph",
+          "text": "先写外层函数的导数，再乘里面那个函数的导数。根式与对数的条件写在公式旁，使用前要确认。"
+        },
+        {
+          "kind": "equation",
+          "latex": "\\left(\\sin x\\right)^\\prime=\\cos x,\\qquad\\left(\\cos x\\right)^\\prime=-\\sin x.",
+          "editable": true
+        },
+        {
+          "kind": "note",
+          "text": "常数的导数为0。每一步把需要求导的部分加括号，避免漏掉负号或第二项。",
+          "styleRole": "旁注"
+        }
+      ]
+    },
+    {
+      "id": "ANTI_WORKED",
+      "title": "带做  内部正确后还要核接点",
+      "level": 2,
+      "blocks": [
+        {
+          "kind": "reference",
+          "text": "2016年第2题完整题面",
+          "target": "Q_M2_2016_Q02",
+          "resolution": "正文定位；跳转阶段统一接线"
+        },
+        {
+          "kind": "note",
+          "text": "考点　原函数定义、乘积求导、连续与可导。难点是接点；突破是先用连续必要条件排除，再核剩余项差商。",
+          "styleRole": "旁注"
+        },
+        {
+          "kind": "paragraph",
+          "text": "第一笔写 $F^\\prime(x)=f(x)$ 要在整个实数轴成立，并圈出分段点 $x=1$。"
+        },
+        {
+          "kind": "heading",
+          "text": "第一步  各段内部求导",
+          "id": null,
+          "level": 3
+        },
+        {
+          "kind": "equation",
+          "latex": "\\left[(x-1)^2\\right]^\\prime=2(x-1)\\qquad(x<1).",
+          "editable": true
+        },
+        {
+          "kind": "paragraph",
+          "text": "四项左段均正确。上一页算出右段导数分为 $\\ln x$ 与 $\\ln x+2$，因此B、C在右侧就失败；A、D暂时保留。"
+        },
+        {
+          "kind": "heading",
+          "text": "第二步  先查连续必要条件",
+          "id": null,
+          "level": 3
+        },
+        {
+          "kind": "paragraph",
+          "text": "A左极限为0，但含等号的右段给出的点值为−1，所以A不连续，不可能是全域原函数。"
+        },
+        {
+          "kind": "equation",
+          "latex": "F_A(1^-)=0,\\qquad F_A(1)=\\ln1-1=-1.",
+          "editable": true
+        },
+        {
+          "kind": "paragraph",
+          "text": "D的左右极限与实际点值均为0。它通过连续检查，还要核可导，不能在此直接结束。"
+        },
+        {
+          "kind": "equation",
+          "latex": "F_D(1^-)=F_D(1)=F_D(1^+)=0.",
+          "editable": true
+        }
+      ]
+    },
+    {
+      "id": "ANTI_JOIN",
+      "title": "接点差商  用真实点值作减数",
+      "level": 2,
+      "blocks": [
+        {
+          "kind": "paragraph",
+          "text": "令 $x=1+h$。差商中的减数是 $F_D(1)=0$，左右分别使用对应的函数公式。"
+        },
+        {
+          "kind": "heading",
+          "text": "从左边靠近",
+          "id": null,
+          "level": 3
+        },
+        {
+          "kind": "equation",
+          "latex": "\\lim_{h\\to0^-}\\frac{F_D(1+h)-F_D(1)}h=\\lim_{h\\to0^-}\\frac{h^2}{h}=0.",
+          "editable": true
+        },
+        {
+          "kind": "heading",
+          "text": "从右边靠近",
+          "id": null,
+          "level": 3
+        },
+        {
+          "kind": "equation",
+          "latex": "\\frac{F_D(1+h)-F_D(1)}h=\\frac{(1+h)\\ln(1+h)-h}{h}.",
+          "editable": true
+        },
+        {
+          "kind": "equation",
+          "latex": "=\\frac{\\ln(1+h)}h+\\ln(1+h)-1\\longrightarrow1+0-1=0.",
+          "editable": true
+        },
+        {
+          "kind": "paragraph",
+          "text": "这里用了 $\\ln(1+h)/h\\to1$ 和 $\\ln(1+h)\\to0$。左右差商共同为0，且原题 $f(1)=\\ln1=0$，接点也符合原函数条件。"
+        },
+        {
+          "kind": "equation",
+          "latex": "F_D^\\prime(1)=0=f(1),\\qquad \\text{选D。}",
+          "editable": true
+        },
+        {
+          "kind": "heading",
+          "text": "完整回查",
+          "id": null,
+          "level": 3
+        },
+        {
+          "kind": "paragraph",
+          "text": "D在两侧开区间的导数正确，在接点的导数也正确，所以全域成立。A失败于连续，B、C失败于右段求导；四个选项都已交代。"
+        },
+        {
+          "kind": "note",
+          "text": "考场可把各段求导与选项排除合写，保留B、C右段导数不符、A接点不连续的理由，以及D接点的左右差商。只有各段内部与接点都满足原函数定义，才能写选D；不能用连续代替可导。",
+          "styleRole": "旁注"
+        }
+      ]
+    },
+    {
+      "id": "ANTI_REMEDY",
+      "title": "原函数的独立练习与短补",
+      "level": 2,
+      "blocks": [
+        {
+          "kind": "paragraph",
+          "text": "合上主册，到练习册先做2023年第2题。保留第一遍完整过程，写清检查过哪些位置；完成后再订正。"
+        },
+        {
+          "kind": "table",
+          "headers": [
+            "最早卡点",
+            "短补入口",
+            "回来做什么"
+          ],
+          "rows": [
+            [
+              "把原函数当反函数",
+              {
+                "text": "原函数定义",
+                "target": "ANTI_DEF"
+              },
+              "先写求导等式"
+            ],
+            [
+              "乘积漏第二项",
+              {
+                "text": "两项求导",
+                "target": "ANTI_DERIV"
+              },
+              "每项分别求导再相加"
+            ],
+            [
+              "复合函数漏内层",
+              {
+                "text": "链式求导",
+                "target": "ANTI_DERIV"
+              },
+              "先写外层，再乘内层导数"
+            ],
+            [
+              "只看两边公式",
+              {
+                "text": "接点差商",
+                "target": "ANTI_JOIN"
+              },
+              "减真实点值，分别取两侧极限"
+            ]
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "text": "隔日闭卷回做本节最早出错的一步，再完整说明原函数条件。记录是否查过提示；同题回做用于保持。"
+        },
+        {
+          "kind": "reference",
+          "text": "任务　从候选中核验原函数",
+          "target": "ANTI_WORKED",
+          "resolution": "正文定位；跳转阶段统一接线"
+        },
+        {
+          "kind": "reference",
+          "text": "知识　原函数定义与接点",
+          "target": "ANTI_DEF",
+          "resolution": "正文定位；跳转阶段统一接线"
+        },
+        {
+          "kind": "reference",
+          "text": "2016年第2题题面",
+          "target": "Q_M2_2016_Q02",
+          "resolution": "正文定位；跳转阶段统一接线"
+        }
+      ]
+    }
+  ],
+  "authorMetadata": {
+    "stage": "隔离审查稿；未合入正文源",
+    "source": "content/U09/正文源.json",
+    "rootMathEvidence": "qa/全册-主控积分六题.json",
+    "classificationDecisions": [
+      {
+        "rangeId": "M2-2016-Q02-WHOLE",
+        "parentId": "M2-2016-Q02",
+        "decision": {
+          "classification": "单题型",
+          "methodIds": [
+            "M-ANTI-CHECK"
+          ],
+          "methodVersion": "G3-U03-U11-local-v1.0",
+          "witness": [
+            "四项左导数均正确；B,C右导数ln x+2错误。A接点左值0而F(1)=−1，间断。",
+            "D两侧值0，左差商h→0；右差商ln(1+h)/h+ln(1+h)−1→0，等于f(1)。D全域可导且F′=f。"
+          ],
+          "alternativeReview": [
+            "构造积分需别法并非必要，候选核验已完整。"
+          ],
+          "reason": "接点差商是全域原函数定义的必需核验分支，不另拆M-CONT组合。",
+          "rootAdditionalChecks": [],
+          "evidence": "qa/全册-U03至U11分类主控终裁.json",
+          "reviewer": "主控亲算与逐范围仲裁；Astra High 非盲独立重推对照",
+          "scopeLimit": "固定方法库与面向本册读者的合理路线范围；不宣称排除所有数学解法。",
+          "methodId": "M-ANTI-CHECK"
+        },
+        "fullOriginalEvidence": "content/U09/正文源.json"
+      }
+    ],
+    "independentProtected": [
+      "M2-2023-Q02"
+    ],
+    "exportPolicy": "只导出sections；作者说明不进入学生主册",
+    "navigation": "统一后验"
+  }
+}

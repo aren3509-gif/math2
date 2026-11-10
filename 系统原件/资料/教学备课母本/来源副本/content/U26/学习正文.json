@@ -1,0 +1,492 @@
+{
+  "schemaVersion": "main-learning-body-v1",
+  "unitId": "U26",
+  "workedParentIds": [
+    "M2-2023-Q18",
+    "M2-2024-Q12"
+  ],
+  "sections": [
+    {
+      "id": "U26_START",
+      "title": "极值的全体分支：周期与因式分解",
+      "level": 2,
+      "blocks": [
+        {
+          "kind": "paragraph",
+          "text": "先会偏导、解驻点和二阶判别，再读本节。每解出一族驻点，都要判断这一整族，最后核原问要“点”还是“值”。"
+        }
+      ]
+    },
+    {
+      "id": "PERIODIC_EXT",
+      "title": "周期题先保留整数参数",
+      "level": 2,
+      "blocks": [
+        {
+          "kind": "question",
+          "parentId": "M2-2023-Q18",
+          "rangeIds": [
+            "M2-2023-Q18-WHOLE"
+          ],
+          "stem": "求函数 $\\displaystyle f(x,y)=xe^{\\cos y}+\\frac{x^2}{2}$ 的极值。",
+          "options": [],
+          "score": 12,
+          "sources": [
+            {
+              "sourceId": "src7",
+              "relativePath": "资料/真题原卷/2023年考研数学（二）真题.pdf",
+              "absolutePath": "D:\\ChatGPT\\数二手册\\数二手册word版\\资料\\真题原卷\\2023年考研数学（二）真题.pdf",
+              "physicalPage": 4,
+              "printedPage": "无印刷页码",
+              "sha256": "393af7b66b5cae23624d6fc1afa22e4545b88516938bfb20e184d8cd35e77505",
+              "historicalSHA256": "393af7b66b5cae23624d6fc1afa22e4545b88516938bfb20e184d8cd35e77505",
+              "hashMatchesHistorical": true,
+              "imagePath": "work/agents/2023/fullbook-audit/2023-paper-p4.png",
+              "imageAbsolutePath": "D:\\ChatGPT\\数二手册\\数二手册word版\\work\\agents\\2023\\fullbook-audit\\2023-paper-p4.png",
+              "imageSHA256": "ddd9e73475e3872e147169c679fb581209a99a269980410058ca0d078edf896b",
+              "historicalActuallyViewed": true,
+              "actuallyViewedThisCompilation": false,
+              "viewingEvidenceFile": "work/agents/2023/fullbook-audit/batch19-review.json",
+              "viewingEvidenceFileSHA256": "c15481b2d2c9cf07596d39901c457754da27dc5b2d9b0b49a2bee0041073a157"
+            },
+            {
+              "sourceId": "src20",
+              "relativePath": "资料/答案解析/数学二解析2023.pdf",
+              "absolutePath": "D:\\ChatGPT\\数二手册\\数二手册word版\\资料\\答案解析\\数学二解析2023.pdf",
+              "physicalPage": 7,
+              "printedPage": "7",
+              "sha256": "4c2b6092263b70befba9c18e5c71890faba90e0bef6b60ede08ca108d975c317",
+              "historicalSHA256": "4c2b6092263b70befba9c18e5c71890faba90e0bef6b60ede08ca108d975c317",
+              "hashMatchesHistorical": true,
+              "imagePath": "work/agents/2023/fullbook-audit/2023-answer-p7.png",
+              "imageAbsolutePath": "D:\\ChatGPT\\数二手册\\数二手册word版\\work\\agents\\2023\\fullbook-audit\\2023-answer-p7.png",
+              "imageSHA256": "c14069a60c572bd302d2541977668d95687d637d0f68b78a15ff7ed9d8757594",
+              "historicalActuallyViewed": true,
+              "actuallyViewedThisCompilation": false,
+              "viewingEvidenceFile": "work/agents/2023/fullbook-audit/batch19-review.json",
+              "viewingEvidenceFileSHA256": "c15481b2d2c9cf07596d39901c457754da27dc5b2d9b0b49a2bee0041073a157"
+            }
+          ],
+          "originalParts": []
+        },
+        {
+          "kind": "note",
+          "text": "考点：梯度、周期分支与二阶判别。难点是不能只报一个周期；突破是把整数参数一直保留到结论。",
+          "styleRole": "旁注"
+        },
+        {
+          "kind": "equation",
+          "latex": "f_x=e^{\\cos y}+x,\\qquad f_y=-xe^{\\cos y}\\sin y.",
+          "editable": true
+        },
+        {
+          "kind": "paragraph",
+          "text": "先由 $f_x=0$ 得 $x=-e^{\\cos y}<0$，故另一式为0只能是 $\\sin y=0$。写 $y=k\\pi$，其中 $k\\in\\mathbb Z$ 表示任意整数，不能只取0或正整数。"
+        },
+        {
+          "kind": "equation",
+          "latex": "f_{xx}=1,\\quad f_{xy}=-e^{\\cos y}\\sin y,\\quad f_{yy}=xe^{\\cos y}(\\sin^2y-\\cos y).",
+          "editable": true
+        },
+        {
+          "kind": "table",
+          "headers": [
+            "驻点族",
+            "二阶数据与判别",
+            "结论"
+          ],
+          "rows": [
+            [
+              "$(-e,2k\\pi)$",
+              "$A=1,B=0,C=e^2,\\Delta=e^2>0$",
+              "严格局部极小"
+            ],
+            [
+              "$(-e^{-1},(2k+1)\\pi)$",
+              "$A=1,B=0,C=-e^{-2},\\Delta=-e^{-2}<0$",
+              "鞍点"
+            ]
+          ]
+        },
+        {
+          "kind": "equation",
+          "latex": "\\boxed{f(-e,2k\\pi)=-\\frac{e^2}{2},\\quad k\\in\\mathbb Z.}",
+          "editable": true
+        },
+        {
+          "kind": "paragraph",
+          "text": "没有其他驻点，因此没有局部极大值。"
+        },
+        {
+          "kind": "note",
+          "text": "回查：$f=\\frac12(x+e^{\\cos y})^2-\\frac12e^{2\\cos y}\\ge-\\frac12e^2$，等号要求 $x=-e$ 且 $\\cos y=1$，与整族极小点一致。若只算出 $y=0$，返回 $\\sin y=0$ 补齐所有整数周期。",
+          "styleRole": "旁注"
+        },
+        {
+          "kind": "note",
+          "text": "考场保留驻点方程、两族整数周期及各族的二阶判别，交出整族极小点与极小值 $-e^2/2$，并说明无局部极大。配方回查可简写，整数参数 $k\\in\\mathbb Z$ 不能丢。",
+          "styleRole": "旁注"
+        }
+      ]
+    },
+    {
+      "id": "POLY_EXT",
+      "title": "先看原问：要极值点",
+      "level": 2,
+      "blocks": [
+        {
+          "kind": "question",
+          "parentId": "M2-2024-Q12",
+          "rangeIds": [
+            "M2-2024-Q12-WHOLE"
+          ],
+          "stem": "函数 $f(x,y)=2x^3-9x^2-6y^4+12x+24y$ 的极值点是________。",
+          "options": [],
+          "score": 5,
+          "sources": [
+            {
+              "sourceId": "src8",
+              "relativePath": "资料/真题原卷/2024年考研数学（二）真题.pdf",
+              "absolutePath": "D:\\ChatGPT\\数二手册\\数二手册word版\\资料\\真题原卷\\2024年考研数学（二）真题.pdf",
+              "physicalPage": 3,
+              "printedPage": "2",
+              "sha256": "b359bba35eab0ba30433a0da2b3dbb85aa2b05ccaed9ade4a3b08b1933df2279",
+              "historicalSHA256": "b359bba35eab0ba30433a0da2b3dbb85aa2b05ccaed9ade4a3b08b1933df2279",
+              "hashMatchesHistorical": true,
+              "imagePath": "work/agents/2023/fullbook-audit/2024-paper-p3.png",
+              "imageAbsolutePath": "D:\\ChatGPT\\数二手册\\数二手册word版\\work\\agents\\2023\\fullbook-audit\\2024-paper-p3.png",
+              "imageSHA256": "64fa83e45e64be0c2c239b325b2c2b517c57716c945b393f40e3b8db6bff2c63",
+              "historicalActuallyViewed": true,
+              "actuallyViewedThisCompilation": false,
+              "viewingEvidenceFile": "work/agents/2023/fullbook-audit/batch19-review.json",
+              "viewingEvidenceFileSHA256": "c15481b2d2c9cf07596d39901c457754da27dc5b2d9b0b49a2bee0041073a157"
+            },
+            {
+              "sourceId": "src21",
+              "relativePath": "资料/答案解析/数学二解析2024.pdf",
+              "absolutePath": "D:\\ChatGPT\\数二手册\\数二手册word版\\资料\\答案解析\\数学二解析2024.pdf",
+              "physicalPage": 4,
+              "printedPage": "4",
+              "sha256": "97d7afcdb0a05562d5cba7612fa21e84b6c48fa1dab942c9dc06d5a81f7bd067",
+              "historicalSHA256": "97d7afcdb0a05562d5cba7612fa21e84b6c48fa1dab942c9dc06d5a81f7bd067",
+              "hashMatchesHistorical": true,
+              "imagePath": "work/agents/2023/fullbook-audit/2024-answer-p4.png",
+              "imageAbsolutePath": "D:\\ChatGPT\\数二手册\\数二手册word版\\work\\agents\\2023\\fullbook-audit\\2024-answer-p4.png",
+              "imageSHA256": "695301ee202710858f0b37708659aa11b9b706c2427486c63f331614dbe7ce73",
+              "historicalActuallyViewed": true,
+              "actuallyViewedThisCompilation": false,
+              "viewingEvidenceFile": "work/agents/2023/fullbook-audit/batch19-review.json",
+              "viewingEvidenceFileSHA256": "c15481b2d2c9cf07596d39901c457754da27dc5b2d9b0b49a2bee0041073a157"
+            }
+          ],
+          "originalParts": []
+        },
+        {
+          "kind": "note",
+          "text": "考点：多项式驻点及二阶判别。易错：把驻点全当极值点，或只给极值数值。",
+          "styleRole": "旁注"
+        },
+        {
+          "kind": "equation",
+          "latex": "f_x=6(x-1)(x-2),\\qquad f_y=24(1-y^3).",
+          "editable": true
+        },
+        {
+          "kind": "paragraph",
+          "text": "$y^3=1$ 的实根只有1，所以驻点只有 $(1,1)$、$(2,1)$。"
+        },
+        {
+          "kind": "equation",
+          "latex": "A=f_{xx}=12x-18,\\qquad B=f_{xy}=0,\\qquad C=f_{yy}=-72y^2.",
+          "editable": true
+        },
+        {
+          "kind": "table",
+          "headers": [
+            "驻点",
+            "判别",
+            "是否回答原问"
+          ],
+          "rows": [
+            [
+              "$(1,1)$",
+              "$A=-6,C=-72,\\Delta=432>0$",
+              "极大值点，保留"
+            ],
+            [
+              "$(2,1)$",
+              "$A=6,C=-72,\\Delta=-432<0$",
+              "鞍点，排除"
+            ]
+          ]
+        },
+        {
+          "kind": "equation",
+          "latex": "\\boxed{\\text{极值点只有 }(1,1).}",
+          "editable": true
+        },
+        {
+          "kind": "note",
+          "text": "旁注回查：$f(1,1)=23$。23是函数值，不能代替原问所要的坐标。若驻点类型混淆，回U23“二阶判别：写出条件再使用”的判别表，用 $\\Delta$ 与 $A$ 同时判断。",
+          "styleRole": "旁注"
+        },
+        {
+          "kind": "note",
+          "text": "考场保留两条驻点方程、两个实驻点及二阶判别，最终写极值点只有 $(1,1)$。函数值23仅作回查，可不写；不能用函数值代替所求坐标。",
+          "styleRole": "旁注"
+        }
+      ]
+    }
+  ],
+  "authorMetadata": {
+    "stage": "隔离审稿，不授合入",
+    "sourcePackage": "work/ext-double-remaining/source-questions.json",
+    "sourcePackageSHA256": "4cfa474ace8a331ed8261b6c8c06de04f02fcc3e15feb3a934862d4af9bc6eb9",
+    "sourceSnapshots": {
+      "M2-2023-Q18": {
+        "parentId": "M2-2023-Q18",
+        "year": 2023,
+        "kind": "solution",
+        "score": 12,
+        "authorOnlyReserved": false,
+        "fullOriginal": "求函数 $\\displaystyle f(x,y)=xe^{\\cos y}+\\frac{x^2}{2}$ 的极值。",
+        "options": [],
+        "originalTasks": [
+          {
+            "rangeId": "M2-2023-Q18-WHOLE",
+            "originalMarker": null,
+            "text": "求函数 $\\displaystyle f(x,y)=xe^{\\cos y}+\\frac{x^2}{2}$ 的极值。",
+            "sharedConditions": "求函数 $\\displaystyle f(x,y)=xe^{\\cos y}+\\frac{x^2}{2}$ 的极值。",
+            "sourceBlocked": false,
+            "teachingStepIds": [
+              "M2-2023-Q18-STEP-01",
+              "M2-2023-Q18-STEP-02",
+              "M2-2023-Q18-STEP-03",
+              "M2-2023-Q18-STEP-04",
+              "M2-2023-Q18-STEP-05"
+            ],
+            "priorPartOutputUsed": null
+          }
+        ],
+        "originalGraphics": {
+          "status": "主控已核无独立原题图",
+          "items": []
+        },
+        "teachingSource": {
+          "file": "work/agents/2023/fullbook-audit/batch19-teaching.json",
+          "pointer": "/lessons/1",
+          "sha256": "6f066ffd5b61eef2e9867538851f608e9520318e55825873fde9d25f30345bfc"
+        },
+        "mathSource": {
+          "file": "work/agents/2023/fullbook-audit/batch19-review.json",
+          "pointer": "/items/1",
+          "sha256": "c15481b2d2c9cf07596d39901c457754da27dc5b2d9b0b49a2bee0041073a157"
+        },
+        "allHistoricalCoveragePointers": [
+          {
+            "rangeId": "M2-2023-Q18-WHOLE",
+            "originalMarker": null,
+            "text": "求函数 $\\displaystyle f(x,y)=xe^{\\cos y}+\\frac{x^2}{2}$ 的极值。",
+            "sharedConditions": "求函数 $\\displaystyle f(x,y)=xe^{\\cos y}+\\frac{x^2}{2}$ 的极值。",
+            "mathEvidence": [
+              {
+                "file": "work/agents/2023/fullbook-audit/batch19-review.json",
+                "pointer": "/items/1/stableMainSolution",
+                "basis": "实际完整作者主体字段存在；不是引用路径或旧规范草稿。"
+              },
+              {
+                "file": "work/agents/2023/fullbook-audit/batch19-review.json",
+                "pointer": "/items/1/independentDerivation",
+                "basis": "实际完整作者主体字段存在；不是引用路径或旧规范草稿。"
+              },
+              {
+                "file": "work/agents/2023/fullbook-audit/batch19-teaching.json",
+                "pointer": "/lessons/1/teachingSteps",
+                "basis": "实际完整作者主体字段存在；不是引用路径或旧规范草稿。"
+              }
+            ],
+            "teachingEvidence": [
+              {
+                "file": "work/agents/2023/fullbook-audit/batch19-teaching.json",
+                "pointer": "/lessons/1/teachingSteps",
+                "basis": "实际逐步作者正文；完整性为作者覆盖申报，不等于教学质量验收。"
+              }
+            ]
+          }
+        ],
+        "sources": [
+          {
+            "sourceId": "src7",
+            "relativePath": "资料/真题原卷/2023年考研数学（二）真题.pdf",
+            "absolutePath": "D:\\ChatGPT\\数二手册\\数二手册word版\\资料\\真题原卷\\2023年考研数学（二）真题.pdf",
+            "physicalPage": 4,
+            "printedPage": "无印刷页码",
+            "sha256": "393af7b66b5cae23624d6fc1afa22e4545b88516938bfb20e184d8cd35e77505",
+            "historicalSHA256": "393af7b66b5cae23624d6fc1afa22e4545b88516938bfb20e184d8cd35e77505",
+            "hashMatchesHistorical": true,
+            "imagePath": "work/agents/2023/fullbook-audit/2023-paper-p4.png",
+            "imageAbsolutePath": "D:\\ChatGPT\\数二手册\\数二手册word版\\work\\agents\\2023\\fullbook-audit\\2023-paper-p4.png",
+            "imageSHA256": "ddd9e73475e3872e147169c679fb581209a99a269980410058ca0d078edf896b",
+            "historicalActuallyViewed": true,
+            "actuallyViewedThisCompilation": false,
+            "viewingEvidenceFile": "work/agents/2023/fullbook-audit/batch19-review.json",
+            "viewingEvidenceFileSHA256": "c15481b2d2c9cf07596d39901c457754da27dc5b2d9b0b49a2bee0041073a157"
+          },
+          {
+            "sourceId": "src20",
+            "relativePath": "资料/答案解析/数学二解析2023.pdf",
+            "absolutePath": "D:\\ChatGPT\\数二手册\\数二手册word版\\资料\\答案解析\\数学二解析2023.pdf",
+            "physicalPage": 7,
+            "printedPage": "7",
+            "sha256": "4c2b6092263b70befba9c18e5c71890faba90e0bef6b60ede08ca108d975c317",
+            "historicalSHA256": "4c2b6092263b70befba9c18e5c71890faba90e0bef6b60ede08ca108d975c317",
+            "hashMatchesHistorical": true,
+            "imagePath": "work/agents/2023/fullbook-audit/2023-answer-p7.png",
+            "imageAbsolutePath": "D:\\ChatGPT\\数二手册\\数二手册word版\\work\\agents\\2023\\fullbook-audit\\2023-answer-p7.png",
+            "imageSHA256": "c14069a60c572bd302d2541977668d95687d637d0f68b78a15ff7ed9d8757594",
+            "historicalActuallyViewed": true,
+            "actuallyViewedThisCompilation": false,
+            "viewingEvidenceFile": "work/agents/2023/fullbook-audit/batch19-review.json",
+            "viewingEvidenceFileSHA256": "c15481b2d2c9cf07596d39901c457754da27dc5b2d9b0b49a2bee0041073a157"
+          }
+        ],
+        "priorExposure": "已阅历史原卷、解析及自己完整推导；本批复用已实看证据并重核字节哈希，不称再次看页或盲审。",
+        "sourceComparison": "完整原卷和解析一致；保留全体偶数/奇数周期分支，不只报y=0一处。",
+        "candidateSingleAlternatives": {
+          "candidateExplanation": "Hessian可由平方配方+局部指数因子比较替代；需排除奇数周期鞍点。",
+          "completeMathematicalDiscussionRetainedAt": "M2-2023-Q18-FULL-MATH",
+          "formalDecision": null
+        },
+        "methodLibrarySnapshot": "candidate-v0.2-with-local-approvals",
+        "originalConditionsVersusInterpretation": "按fullOriginal保留原条件；区间有效性和定理前提在讲解中说明，来源歧义不补成原文。",
+        "finalClassification": null,
+        "finalTeachingApproval": null,
+        "sectionId": "M2-2023-Q18-AFTER"
+      },
+      "M2-2024-Q12": {
+        "parentId": "M2-2024-Q12",
+        "year": 2024,
+        "kind": "fill",
+        "score": 5,
+        "authorOnlyReserved": false,
+        "fullOriginal": "题干原文 函数 $f(x,y)=2x^3-9x^2-6y^4+12x+24y$ 的极值点是________。",
+        "options": [],
+        "originalTasks": [
+          {
+            "rangeId": "M2-2024-Q12-WHOLE",
+            "originalMarker": null,
+            "text": "题干原文 函数 $f(x,y)=2x^3-9x^2-6y^4+12x+24y$ 的极值点是________。",
+            "sharedConditions": "题干原文 函数 $f(x,y)=2x^3-9x^2-6y^4+12x+24y$ 的极值点是________。",
+            "sourceBlocked": false,
+            "teachingStepIds": [
+              "M2-2024-Q12-STEP-01",
+              "M2-2024-Q12-STEP-02",
+              "M2-2024-Q12-STEP-03",
+              "M2-2024-Q12-STEP-04",
+              "M2-2024-Q12-STEP-05"
+            ],
+            "priorPartOutputUsed": null
+          }
+        ],
+        "originalGraphics": {
+          "status": "主控已核本题无独立题图",
+          "items": []
+        },
+        "teachingSource": {
+          "file": "work/agents/2023/fullbook-audit/batch19-teaching.json",
+          "pointer": "/lessons/2",
+          "sha256": "6f066ffd5b61eef2e9867538851f608e9520318e55825873fde9d25f30345bfc"
+        },
+        "mathSource": {
+          "file": "work/agents/2023/fullbook-audit/batch19-review.json",
+          "pointer": "/items/2",
+          "sha256": "c15481b2d2c9cf07596d39901c457754da27dc5b2d9b0b49a2bee0041073a157"
+        },
+        "allHistoricalCoveragePointers": [
+          {
+            "rangeId": "M2-2024-Q12-WHOLE",
+            "originalMarker": null,
+            "text": "题干原文 函数 $f(x,y)=2x^3-9x^2-6y^4+12x+24y$ 的极值点是________。",
+            "sharedConditions": "题干原文 函数 $f(x,y)=2x^3-9x^2-6y^4+12x+24y$ 的极值点是________。",
+            "mathEvidence": [
+              {
+                "file": "work/agents/2023/fullbook-audit/batch19-review.json",
+                "pointer": "/items/2/stableMainSolution",
+                "basis": "实际完整作者主体字段存在；不是引用路径或旧规范草稿。"
+              },
+              {
+                "file": "work/agents/2023/fullbook-audit/batch19-review.json",
+                "pointer": "/items/2/independentDerivation",
+                "basis": "实际完整作者主体字段存在；不是引用路径或旧规范草稿。"
+              },
+              {
+                "file": "work/agents/2023/fullbook-audit/batch19-teaching.json",
+                "pointer": "/lessons/2/teachingSteps",
+                "basis": "实际完整作者主体字段存在；不是引用路径或旧规范草稿。"
+              }
+            ],
+            "teachingEvidence": [
+              {
+                "file": "work/agents/2023/fullbook-audit/batch19-teaching.json",
+                "pointer": "/lessons/2/teachingSteps",
+                "basis": "实际逐步作者正文；完整性为作者覆盖申报，不等于教学质量验收。"
+              }
+            ]
+          }
+        ],
+        "sources": [
+          {
+            "sourceId": "src8",
+            "relativePath": "资料/真题原卷/2024年考研数学（二）真题.pdf",
+            "absolutePath": "D:\\ChatGPT\\数二手册\\数二手册word版\\资料\\真题原卷\\2024年考研数学（二）真题.pdf",
+            "physicalPage": 3,
+            "printedPage": "2",
+            "sha256": "b359bba35eab0ba30433a0da2b3dbb85aa2b05ccaed9ade4a3b08b1933df2279",
+            "historicalSHA256": "b359bba35eab0ba30433a0da2b3dbb85aa2b05ccaed9ade4a3b08b1933df2279",
+            "hashMatchesHistorical": true,
+            "imagePath": "work/agents/2023/fullbook-audit/2024-paper-p3.png",
+            "imageAbsolutePath": "D:\\ChatGPT\\数二手册\\数二手册word版\\work\\agents\\2023\\fullbook-audit\\2024-paper-p3.png",
+            "imageSHA256": "64fa83e45e64be0c2c239b325b2c2b517c57716c945b393f40e3b8db6bff2c63",
+            "historicalActuallyViewed": true,
+            "actuallyViewedThisCompilation": false,
+            "viewingEvidenceFile": "work/agents/2023/fullbook-audit/batch19-review.json",
+            "viewingEvidenceFileSHA256": "c15481b2d2c9cf07596d39901c457754da27dc5b2d9b0b49a2bee0041073a157"
+          },
+          {
+            "sourceId": "src21",
+            "relativePath": "资料/答案解析/数学二解析2024.pdf",
+            "absolutePath": "D:\\ChatGPT\\数二手册\\数二手册word版\\资料\\答案解析\\数学二解析2024.pdf",
+            "physicalPage": 4,
+            "printedPage": "4",
+            "sha256": "97d7afcdb0a05562d5cba7612fa21e84b6c48fa1dab942c9dc06d5a81f7bd067",
+            "historicalSHA256": "97d7afcdb0a05562d5cba7612fa21e84b6c48fa1dab942c9dc06d5a81f7bd067",
+            "hashMatchesHistorical": true,
+            "imagePath": "work/agents/2023/fullbook-audit/2024-answer-p4.png",
+            "imageAbsolutePath": "D:\\ChatGPT\\数二手册\\数二手册word版\\work\\agents\\2023\\fullbook-audit\\2024-answer-p4.png",
+            "imageSHA256": "695301ee202710858f0b37708659aa11b9b706c2427486c63f331614dbe7ce73",
+            "historicalActuallyViewed": true,
+            "actuallyViewedThisCompilation": false,
+            "viewingEvidenceFile": "work/agents/2023/fullbook-audit/batch19-review.json",
+            "viewingEvidenceFileSHA256": "c15481b2d2c9cf07596d39901c457754da27dc5b2d9b0b49a2bee0041073a157"
+          }
+        ],
+        "priorExposure": "已阅历史原卷、解析及自己完整推导；本批复用已实看证据并重核字节哈希，不称再次看页或盲审。",
+        "sourceComparison": "原问只要极值点，解析一致；23为作者值检查，不新增原问。",
+        "candidateSingleAlternatives": {
+          "candidateExplanation": "二元驻点Hessian，或可分离和式的一元符号判断替代。",
+          "completeMathematicalDiscussionRetainedAt": "M2-2024-Q12-FULL-MATH",
+          "formalDecision": null
+        },
+        "methodLibrarySnapshot": "candidate-v0.2-with-local-approvals",
+        "originalConditionsVersusInterpretation": "按fullOriginal保留原条件；区间有效性和定理前提在讲解中说明，来源歧义不补成原文。",
+        "finalClassification": null,
+        "finalTeachingApproval": null,
+        "sectionId": "M2-2024-Q12-AFTER"
+      }
+    },
+    "stemNormalization": "仅去作者前缀“题干原文 ”；选择题原选项由options完整显示，stem止于原题占位。未改数学条件；raw fullOriginal留快照。",
+    "choiceDraft": "data/正文优选工单-极值二重剩余-选法草稿.json",
+    "exportPolicy": "只导出sections",
+    "navigation": "后置"
+  }
+}

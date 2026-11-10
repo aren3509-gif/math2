@@ -1,0 +1,789 @@
+{
+  "schemaVersion": "main-learning-body-v1",
+  "unitId": "U29",
+  "workedParentIds": [
+    "M2-2020-Q19",
+    "M2-2023-Q20",
+    "M2-2024-Q17"
+  ],
+  "sections": [
+    {
+      "id": "U29_START",
+      "title": "一般换元：同时换区域、函数和面积",
+      "level": 2,
+      "blocks": [
+        {
+          "kind": "paragraph",
+          "text": "本节需要会一阶偏导、二阶行列式、指数对数与基础积分。换元不是只给变量改名：新的区域、被积式、面积比例三个部分要一起换。"
+        }
+      ]
+    },
+    {
+      "id": "JACOBIAN_BASIC",
+      "title": "把面积比例写成可算的四个偏导",
+      "level": 2,
+      "blocks": [
+        {
+          "kind": "equation",
+          "latex": "x=X(u,v),\\quad y=Y(u,v),\\qquad J=X_uY_v-X_vY_u.",
+          "editable": true
+        },
+        {
+          "kind": "equation",
+          "latex": "\\iint_D g(x,y)\\,dxdy=\\iint_{D^{\\prime}}g(X(u,v),Y(u,v))|J|\\,dudv.",
+          "editable": true
+        },
+        {
+          "kind": "paragraph",
+          "text": "$J$ 是雅可比行列式。它的绝对值表示局部小块面积的缩放比例，所以即使方向反转也不能得到负面积。使用条件：新域覆盖原域内部一次，映射及偏导光滑、内部 $J\\ne0$，函数可积；分片或边界退化必须另交代。本节各题逐一核这些条件。"
+        },
+        {
+          "kind": "note",
+          "text": "四个偏导按第一行横坐标、第二行纵坐标排列，行列式为主对角积减副对角积。若只会算被积式，先回这里把面积元补全，再继续积分。",
+          "styleRole": "旁注"
+        }
+      ]
+    },
+    {
+      "id": "CHANGE_EXP",
+      "title": "保留横坐标，把根式变成平方恒等式",
+      "level": 2,
+      "blocks": [
+        {
+          "kind": "question",
+          "parentId": "M2-2020-Q19",
+          "rangeIds": [
+            "M2-2020-Q19-WHOLE"
+          ],
+          "stem": "（19）（本题满分10分）设平面区域 \\(D\\) 由直线 \\(x=1\\)，\\(x=2\\)，\\(y=x\\) 与 \\(x\\) 轴围成，计算 \\(\\iint_D\\frac{\\sqrt{x^2+y^2}}x\\,dxdy\\)。",
+          "options": [],
+          "score": 10,
+          "sources": [
+            {
+              "sourceId": "src4",
+              "relativePath": "资料/真题原卷/2020年考研数学（二）真题.pdf",
+              "absolutePath": "D:\\ChatGPT\\数二手册\\数二手册word版\\资料\\真题原卷\\2020年考研数学（二）真题.pdf",
+              "physicalPage": 4,
+              "printedPage": "3",
+              "sha256": "16418550646092f294bc9e2987f405f26061270ffda0d731ff992c036ae96a69",
+              "historicalSHA256": "16418550646092f294bc9e2987f405f26061270ffda0d731ff992c036ae96a69",
+              "hashMatchesHistorical": true,
+              "imagePath": "work/agents/2023/fullbook-audit/2020-paper-p4.png",
+              "imageAbsolutePath": "D:\\ChatGPT\\数二手册\\数二手册word版\\work\\agents\\2023\\fullbook-audit\\2020-paper-p4.png",
+              "imageSHA256": "0ff29439658aca6159427f9149dc332e10a217d4c4049a82527f129d61aea28b",
+              "historicalActuallyViewed": true,
+              "actuallyViewedThisCompilation": false,
+              "viewingEvidenceFile": "work/agents/2023/fullbook-audit/batch22-review.json",
+              "viewingEvidenceFileSHA256": "c39c2aaba82597a4df08aa4984cae3a1ecc0eb8baf1b02ce5c49e8a33e4232a3"
+            },
+            {
+              "sourceId": "src17",
+              "relativePath": "资料/答案解析/数学二解析2020.pdf",
+              "absolutePath": "D:\\ChatGPT\\数二手册\\数二手册word版\\资料\\答案解析\\数学二解析2020.pdf",
+              "physicalPage": 6,
+              "printedPage": "184",
+              "sha256": "19bea13de6d530127921a3917f0dabdbd5e6f158d3ae6747426611de5b553f2c",
+              "historicalSHA256": "19bea13de6d530127921a3917f0dabdbd5e6f158d3ae6747426611de5b553f2c",
+              "hashMatchesHistorical": true,
+              "imagePath": "work/agents/2023/fullbook-audit/2020-answer-p6.png",
+              "imageAbsolutePath": "D:\\ChatGPT\\数二手册\\数二手册word版\\work\\agents\\2023\\fullbook-audit\\2020-answer-p6.png",
+              "imageSHA256": "f8a664d8d91587c2244b673b4f7bcaae95107916bcdce8507f9ebf1ebaf996f2",
+              "historicalActuallyViewed": true,
+              "actuallyViewedThisCompilation": false,
+              "viewingEvidenceFile": "work/agents/2023/fullbook-audit/batch22-review.json",
+              "viewingEvidenceFileSHA256": "c39c2aaba82597a4df08aa4984cae3a1ecc0eb8baf1b02ce5c49e8a33e4232a3"
+            }
+          ],
+          "originalParts": []
+        },
+        {
+          "kind": "note",
+          "text": "考点：区域、一般变量替换、根式分支。突破：先看斜率 $y/x$；本域横坐标恒正，根式中的横坐标可安全提出。",
+          "styleRole": "旁注"
+        },
+        {
+          "kind": "equation",
+          "latex": "1\\le x\\le2,\\quad0\\le y\\le x.",
+          "editable": true
+        },
+        {
+          "kind": "paragraph",
+          "text": "为简化 $\\sqrt{1+(y/x)^2}$，定义两个只含新变量 $v$ 的表达式："
+        },
+        {
+          "kind": "equation",
+          "latex": "S(v)=\\frac{e^v-e^{-v}}2,\\qquad C(v)=\\frac{e^v+e^{-v}}2.",
+          "editable": true
+        },
+        {
+          "kind": "equation",
+          "latex": "C^2-S^2=1,\\quad C>0,\\quad S^{\\prime}=C\\quad\\Longrightarrow\\quad\\sqrt{1+S^2}=C.",
+          "editable": true
+        },
+        {
+          "kind": "paragraph",
+          "text": "这就给出选法理由：让斜率等于 $S(v)$，根式就直接等于 $C(v)$。保留 $x=u$，设 $y=uS(v)$。$S$ 严格增，$S(0)=0$，$S(L)=1$ 等价于 $e^{2L}-2e^L-1=0$。因 $e^L>0$，只能取 $e^L=1+\\sqrt2$，所以 $L=\\ln(1+\\sqrt2)$。"
+        },
+        {
+          "kind": "equation",
+          "latex": "1\\le u\\le2,\\quad0\\le v\\le L,\\qquad J=\\left|\\begin{matrix}1&0\\\\S(v)&uC(v)\\end{matrix}\\right|=uC(v)>0.",
+          "editable": true
+        },
+        {
+          "kind": "paragraph",
+          "text": "原域中的每个点先由 $u=x$ 唯一确定，再由严格递增的 $S(v)=y/x$ 唯一确定 $v$，因此覆盖一次。原域远离分母为0的位置，原函数连续。"
+        },
+        {
+          "kind": "equation",
+          "latex": "I=\\int_1^2u\\,du\\int_0^L C(v)^2\\,dv=\\frac38\\left[\\frac{e^{2v}-e^{-2v}}2+2v\\right]_0^L.",
+          "editable": true
+        },
+        {
+          "kind": "paragraph",
+          "text": "$e^L=1+\\sqrt2$、$e^{-L}=\\sqrt2-1$，故 $e^{2L}-e^{-2L}=4\\sqrt2$。代回得到："
+        },
+        {
+          "kind": "equation",
+          "latex": "\\boxed{I=\\frac34\\left[\\sqrt2+\\ln(1+\\sqrt2)\\right].}",
+          "editable": true
+        },
+        {
+          "kind": "note",
+          "text": "回查 $C^2=(e^{2v}+2+e^{-2v})/4$，逐项积分核系数。若面积元漏掉 $uC$，返回行列式；若根式提出时出现绝对值争议，返回 $u\\ge1$。普通极坐标也可做，但会得到额外的 $\\sec^3$ 积分；这里用同一套一般换元规则直接化成指数基础积分。",
+          "styleRole": "旁注"
+        },
+        {
+          "kind": "note",
+          "text": "考场保留$S$、$C$的定义和平方恒等式、$x=u$与$y=uS(v)$、新域、雅可比因子及换后积分；系数化简与基础指数积分可压缩，正根及覆盖一次的依据不省。",
+          "styleRole": "旁注"
+        }
+      ]
+    },
+    {
+      "id": "CHANGE_SCALE",
+      "title": "先让分母成为半径平方",
+      "level": 2,
+      "blocks": [
+        {
+          "kind": "question",
+          "parentId": "M2-2023-Q20",
+          "rangeIds": [
+            "M2-2023-Q20-WHOLE"
+          ],
+          "stem": "设平面有界区域 $D$ 位于第一象限，由曲线 $x^2+y^2-xy=1$，$x^2+y^2-xy=2$，$y=\\sqrt3x$，$y=0$ 围成，求 $\\displaystyle\\iint_D\\frac1{3x^2+y^2}\\,dx\\,dy$。",
+          "options": [],
+          "score": 12,
+          "sources": [
+            {
+              "sourceId": "src7",
+              "relativePath": "资料/真题原卷/2023年考研数学（二）真题.pdf",
+              "absolutePath": "D:\\ChatGPT\\数二手册\\数二手册word版\\资料\\真题原卷\\2023年考研数学（二）真题.pdf",
+              "physicalPage": 5,
+              "printedPage": "无印刷页码",
+              "sha256": "393af7b66b5cae23624d6fc1afa22e4545b88516938bfb20e184d8cd35e77505",
+              "historicalSHA256": "393af7b66b5cae23624d6fc1afa22e4545b88516938bfb20e184d8cd35e77505",
+              "hashMatchesHistorical": true,
+              "imagePath": "work/agents/2023/fullbook-audit/2023-paper-p5.png",
+              "imageAbsolutePath": "D:\\ChatGPT\\数二手册\\数二手册word版\\work\\agents\\2023\\fullbook-audit\\2023-paper-p5.png",
+              "imageSHA256": "9da8a831eae881a5a9cd8b693437340b2eb85e9423f392cb70691229b347b656",
+              "historicalActuallyViewed": true,
+              "actuallyViewedThisCompilation": false,
+              "viewingEvidenceFile": "work/agents/2023/fullbook-audit/batch23-review.json",
+              "viewingEvidenceFileSHA256": "4e75c4efae4b3b55ecbf95bfc5d38685163075dafc1282212536283b897b19f4"
+            },
+            {
+              "sourceId": "src20",
+              "relativePath": "资料/答案解析/数学二解析2023.pdf",
+              "absolutePath": "D:\\ChatGPT\\数二手册\\数二手册word版\\资料\\答案解析\\数学二解析2023.pdf",
+              "physicalPage": 7,
+              "printedPage": "7",
+              "sha256": "4c2b6092263b70befba9c18e5c71890faba90e0bef6b60ede08ca108d975c317",
+              "historicalSHA256": "4c2b6092263b70befba9c18e5c71890faba90e0bef6b60ede08ca108d975c317",
+              "hashMatchesHistorical": true,
+              "imagePath": "work/agents/2023/fullbook-audit/2023-answer-p7.png",
+              "imageAbsolutePath": "D:\\ChatGPT\\数二手册\\数二手册word版\\work\\agents\\2023\\fullbook-audit\\2023-answer-p7.png",
+              "imageSHA256": "c14069a60c572bd302d2541977668d95687d637d0f68b78a15ff7ed9d8757594",
+              "historicalActuallyViewed": true,
+              "actuallyViewedThisCompilation": false,
+              "viewingEvidenceFile": "work/agents/2023/fullbook-audit/batch23-review.json",
+              "viewingEvidenceFileSHA256": "4e75c4efae4b3b55ecbf95bfc5d38685163075dafc1282212536283b897b19f4"
+            },
+            {
+              "sourceId": "src20",
+              "relativePath": "资料/答案解析/数学二解析2023.pdf",
+              "absolutePath": "D:\\ChatGPT\\数二手册\\数二手册word版\\资料\\答案解析\\数学二解析2023.pdf",
+              "physicalPage": 8,
+              "printedPage": "8",
+              "sha256": "4c2b6092263b70befba9c18e5c71890faba90e0bef6b60ede08ca108d975c317",
+              "historicalSHA256": "4c2b6092263b70befba9c18e5c71890faba90e0bef6b60ede08ca108d975c317",
+              "hashMatchesHistorical": true,
+              "imagePath": "work/agents/2023/fullbook-audit/2023-answer-p8.png",
+              "imageAbsolutePath": "D:\\ChatGPT\\数二手册\\数二手册word版\\work\\agents\\2023\\fullbook-audit\\2023-answer-p8.png",
+              "imageSHA256": "bac1033de1d8b52bab7ee54bed96d6f53eeb32f68d97e7e2da7b7ddc4e779f2d",
+              "historicalActuallyViewed": true,
+              "actuallyViewedThisCompilation": false,
+              "viewingEvidenceFile": "work/agents/2023/fullbook-audit/batch23-review.json",
+              "viewingEvidenceFileSHA256": "4e75c4efae4b3b55ecbf95bfc5d38685163075dafc1282212536283b897b19f4"
+            }
+          ],
+          "originalParts": []
+        },
+        {
+          "kind": "note",
+          "text": "考点：缩放后的极坐标、角度变化与径向对数。难点：缩放后角度不是原来的方向角；突破是重算边界直线。",
+          "styleRole": "旁注"
+        },
+        {
+          "kind": "equation",
+          "latex": "X=\\sqrt3x,\\quad Y=y,\\quad X=r\\cos\\varphi,\\quad Y=r\\sin\\varphi.",
+          "editable": true
+        },
+        {
+          "kind": "equation",
+          "latex": "x=\\frac{r\\cos\\varphi}{\\sqrt3},\\quad y=r\\sin\\varphi,\\quad3x^2+y^2=r^2,\\quad dxdy=\\frac r{\\sqrt3}\\,drd\\varphi.",
+          "editable": true
+        },
+        {
+          "kind": "paragraph",
+          "text": "原直线 $y=\\sqrt3x$ 在新平面是 $Y=X$，所以 $0\\le\\varphi\\le\\pi/4$。令："
+        },
+        {
+          "kind": "equation",
+          "latex": "h(\\varphi)=\\frac{\\cos^2\\varphi}3+\\sin^2\\varphi-\\frac{\\cos\\varphi\\sin\\varphi}{\\sqrt3},\\qquad x^2+y^2-xy=r^2h(\\varphi).",
+          "editable": true
+        },
+        {
+          "kind": "paragraph",
+          "text": "因为 $x^2+y^2-xy=(x-y/2)^2+3y^2/4$，在非原点严格正，所以这里 $h>0$。两条曲线分别给出径向内、外界："
+        },
+        {
+          "kind": "equation",
+          "latex": "\\frac1{\\sqrt h}\\le r\\le\\sqrt{\\frac2h}.",
+          "editable": true
+        },
+        {
+          "kind": "figure",
+          "path": "work/agents/figures-typeset/remaining-regions/03-polar-two-panels.png",
+          "source": "work/agents/figures-typeset/remaining-regions/03-polar-two-panels.svg",
+          "sha256": "c76800f905c2fc25ccdd32f45a75592e3f1f49d504803f6bafda8424672f4c65",
+          "role": "解析示意",
+          "purpose": "右图为本题缩放坐标的环带；左图供下一节非圆域比较"
+        },
+        {
+          "kind": "paragraph",
+          "text": "缩放是可逆线性变换；极坐标在这个第一象限环带内部一一且半径非零，雅可比因子 $r/\\sqrt3>0$，函数连续可积。"
+        },
+        {
+          "kind": "equation",
+          "latex": "I=\\frac1{\\sqrt3}\\int_0^{\\pi/4}\\left[\\ln r\\right]_{1/\\sqrt h}^{\\sqrt{2/h}}d\\varphi=\\frac{\\ln2}{2\\sqrt3}\\int_0^{\\pi/4}d\\varphi.",
+          "editable": true
+        },
+        {
+          "kind": "equation",
+          "latex": "\\boxed{I=\\frac{\\pi\\ln2}{8\\sqrt3}=\\frac{\\sqrt3\\pi\\ln2}{24}.}",
+          "editable": true
+        },
+        {
+          "kind": "note",
+          "text": "径向两界之比恒为 $\\sqrt2$，因此不必再算复杂角积分。若角域仍写 $\\pi/3$，回 $Y=X$；若结果多一倍，回 $\\ln\\sqrt2=\\tfrac12\\ln2$。",
+          "styleRole": "旁注"
+        },
+        {
+          "kind": "note",
+          "text": "考场保留缩放坐标、$Y=X$给角域、$h>0$与两径界、面积元及径向对数差；$h$的常规代数展开可压缩。",
+          "styleRole": "旁注"
+        }
+      ]
+    },
+    {
+      "id": "CHANGE_PRODUCT_RATIO",
+      "title": "产品与比值边界直接变成矩形",
+      "level": 2,
+      "blocks": [
+        {
+          "kind": "question",
+          "parentId": "M2-2024-Q17",
+          "rangeIds": [
+            "M2-2024-Q17-WHOLE"
+          ],
+          "stem": "设平面有界区域 $D$ 位于第一象限，由曲线 $xy=\\dfrac13$，$xy=3$ 与直线 $y=\\dfrac13x$，$y=3x$ 围成，计算 $\\displaystyle\\iint_D(1+x-y)\\,dx\\,dy$。",
+          "options": [],
+          "score": 10,
+          "sources": [
+            {
+              "sourceId": "src8",
+              "relativePath": "资料/真题原卷/2024年考研数学（二）真题.pdf",
+              "absolutePath": "D:\\ChatGPT\\数二手册\\数二手册word版\\资料\\真题原卷\\2024年考研数学（二）真题.pdf",
+              "physicalPage": 4,
+              "printedPage": "3",
+              "sha256": "b359bba35eab0ba30433a0da2b3dbb85aa2b05ccaed9ade4a3b08b1933df2279",
+              "historicalSHA256": "b359bba35eab0ba30433a0da2b3dbb85aa2b05ccaed9ade4a3b08b1933df2279",
+              "hashMatchesHistorical": true,
+              "imagePath": "work/agents/2023/fullbook-audit/2024-paper-p4.png",
+              "imageAbsolutePath": "D:\\ChatGPT\\数二手册\\数二手册word版\\work\\agents\\2023\\fullbook-audit\\2024-paper-p4.png",
+              "imageSHA256": "eccb9756f8b216f3fca698e874f27d7f83337084bddcd974fb2aece3d61f3d56",
+              "historicalActuallyViewed": true,
+              "actuallyViewedThisCompilation": false,
+              "viewingEvidenceFile": "work/agents/2023/fullbook-audit/batch23-review.json",
+              "viewingEvidenceFileSHA256": "4e75c4efae4b3b55ecbf95bfc5d38685163075dafc1282212536283b897b19f4"
+            },
+            {
+              "sourceId": "src21",
+              "relativePath": "资料/答案解析/数学二解析2024.pdf",
+              "absolutePath": "D:\\ChatGPT\\数二手册\\数二手册word版\\资料\\答案解析\\数学二解析2024.pdf",
+              "physicalPage": 6,
+              "printedPage": "6",
+              "sha256": "97d7afcdb0a05562d5cba7612fa21e84b6c48fa1dab942c9dc06d5a81f7bd067",
+              "historicalSHA256": "97d7afcdb0a05562d5cba7612fa21e84b6c48fa1dab942c9dc06d5a81f7bd067",
+              "hashMatchesHistorical": true,
+              "imagePath": "work/agents/2023/fullbook-audit/2024-answer-p6.png",
+              "imageAbsolutePath": "D:\\ChatGPT\\数二手册\\数二手册word版\\work\\agents\\2023\\fullbook-audit\\2024-answer-p6.png",
+              "imageSHA256": "ad8005627a98d4b6c0c2e2f40d5e1bda8680f2508eb7e549882de3e8b1cce693",
+              "historicalActuallyViewed": true,
+              "actuallyViewedThisCompilation": false,
+              "viewingEvidenceFile": "work/agents/2023/fullbook-audit/batch23-review.json",
+              "viewingEvidenceFileSHA256": "4e75c4efae4b3b55ecbf95bfc5d38685163075dafc1282212536283b897b19f4"
+            }
+          ],
+          "originalParts": []
+        },
+        {
+          "kind": "note",
+          "text": "考点：一般换元、逆映射唯一性、面积元。突破：两组边界已经分别写成产品和比值，直接把它们选作新变量。",
+          "styleRole": "旁注"
+        },
+        {
+          "kind": "equation",
+          "latex": "u=xy,\\quad v=\\frac yx,\\qquad\\frac13\\le u\\le3,\\quad\\frac13\\le v\\le3.",
+          "editable": true
+        },
+        {
+          "kind": "paragraph",
+          "text": "第一象限只取正根，故 $x=\\sqrt{u/v}$、$y=\\sqrt{uv}$ 唯一。先算正向行列式，再取倒数得到反向的面积比例："
+        },
+        {
+          "kind": "equation",
+          "latex": "\\frac{\\partial(u,v)}{\\partial(x,y)}=\\left|\\begin{matrix}y&x\\\\-y/x^2&1/x\\end{matrix}\\right|=\\frac{2y}{x}=2v,\\qquad dxdy=\\frac1{2v}\\,dudv.",
+          "editable": true
+        },
+        {
+          "kind": "paragraph",
+          "text": "两个新变量都远离0，正根逆映射光滑，区域内部一一对应且雅可比非零，可以使用换元公式。"
+        },
+        {
+          "kind": "equation",
+          "latex": "I=\\int_{1/3}^3du\\int_{1/3}^3\\left[\\frac1{2v}+\\frac{\\sqrt u}{2}\\left(v^{-3/2}-v^{-1/2}\\right)\\right]dv.",
+          "editable": true
+        },
+        {
+          "kind": "equation",
+          "latex": "\\int_{1/3}^3\\left(v^{-3/2}-v^{-1/2}\\right)dv=\\left[-2v^{-1/2}-2v^{1/2}\\right]_{1/3}^3=0.",
+          "editable": true
+        },
+        {
+          "kind": "equation",
+          "latex": "\\boxed{I=\\left(3-\\frac13\\right)\\frac12\\ln9=\\frac83\\ln3.}",
+          "editable": true
+        },
+        {
+          "kind": "note",
+          "text": "这里根式两项通过实际代端点抵消，不需要再假设函数对称。参考解析有一行径向上下限写反，后面却按正确方向算；本解不用那行倒限。若结果为负，回新矩形四个界限和正面积因子。",
+          "styleRole": "旁注"
+        },
+        {
+          "kind": "note",
+          "text": "考场保留$u=xy$和$v=y/x$、第一象限正根逆映射、新矩形与面积元、根式项实际抵消及结果；四个偏导的常规计算可压缩。",
+          "styleRole": "旁注"
+        }
+      ]
+    }
+  ],
+  "authorMetadata": {
+    "stage": "隔离审稿，不授合入",
+    "sourcePackage": "work/ext-double-remaining/source-questions.json",
+    "sourcePackageSHA256": "4cfa474ace8a331ed8261b6c8c06de04f02fcc3e15feb3a934862d4af9bc6eb9",
+    "sourceSnapshots": {
+      "M2-2020-Q19": {
+        "parentId": "M2-2020-Q19",
+        "year": 2020,
+        "kind": "solution",
+        "score": 10,
+        "authorOnlyReserved": false,
+        "fullOriginal": "（19）（本题满分10分）设平面区域 \\(D\\) 由直线 \\(x=1\\)，\\(x=2\\)，\\(y=x\\) 与 \\(x\\) 轴围成，计算 \\(\\iint_D\\frac{\\sqrt{x^2+y^2}}x\\,dxdy\\)。",
+        "options": [],
+        "originalTasks": [
+          {
+            "rangeId": "M2-2020-Q19-WHOLE",
+            "originalMarker": null,
+            "text": "（19）（本题满分10分）设平面区域 \\(D\\) 由直线 \\(x=1\\)，\\(x=2\\)，\\(y=x\\) 与 \\(x\\) 轴围成，计算 \\(\\iint_D\\frac{\\sqrt{x^2+y^2}}x\\,dxdy\\)。",
+            "sharedConditions": "（19）（本题满分10分）设平面区域 \\(D\\) 由直线 \\(x=1\\)，\\(x=2\\)，\\(y=x\\) 与 \\(x\\) 轴围成，计算 \\(\\iint_D\\frac{\\sqrt{x^2+y^2}}x\\,dxdy\\)。",
+            "sourceBlocked": false,
+            "teachingStepIds": [
+              "M2-2020-Q19-STEP-01",
+              "M2-2020-Q19-STEP-02",
+              "M2-2020-Q19-STEP-03",
+              "M2-2020-Q19-STEP-04",
+              "M2-2020-Q19-STEP-05"
+            ],
+            "priorPartOutputUsed": null
+          }
+        ],
+        "originalGraphics": {
+          "status": "主控已核无独立原题图",
+          "items": []
+        },
+        "teachingSource": {
+          "file": "work/agents/2023/fullbook-audit/batch22-teaching.json",
+          "pointer": "/lessons/4",
+          "sha256": "168de29ad407cadde77ef45645fed8c7bcd15e9440a2e723bba29cb35f958163"
+        },
+        "mathSource": {
+          "file": "work/agents/2023/fullbook-audit/batch22-review.json",
+          "pointer": "/items/4",
+          "sha256": "c39c2aaba82597a4df08aa4984cae3a1ecc0eb8baf1b02ce5c49e8a33e4232a3"
+        },
+        "allHistoricalCoveragePointers": [
+          {
+            "rangeId": "M2-2020-Q19-WHOLE",
+            "originalMarker": null,
+            "text": "（19）（本题满分10分）设平面区域 \\(D\\) 由直线 \\(x=1\\)，\\(x=2\\)，\\(y=x\\) 与 \\(x\\) 轴围成，计算 \\(\\iint_D\\frac{\\sqrt{x^2+y^2}}x\\,dxdy\\)。",
+            "sharedConditions": "（19）（本题满分10分）设平面区域 \\(D\\) 由直线 \\(x=1\\)，\\(x=2\\)，\\(y=x\\) 与 \\(x\\) 轴围成，计算 \\(\\iint_D\\frac{\\sqrt{x^2+y^2}}x\\,dxdy\\)。",
+            "mathEvidence": [
+              {
+                "file": "work/agents/2023/fullbook-audit/batch22-review.json",
+                "pointer": "/items/4/stableMainSolution",
+                "basis": "实际完整作者主体字段存在；不是引用路径或旧规范草稿。"
+              },
+              {
+                "file": "work/agents/2023/fullbook-audit/batch22-review.json",
+                "pointer": "/items/4/independentDerivation",
+                "basis": "实际完整作者主体字段存在；不是引用路径或旧规范草稿。"
+              },
+              {
+                "file": "work/agents/2023/fullbook-audit/batch22-teaching.json",
+                "pointer": "/lessons/4/teachingSteps",
+                "basis": "实际完整作者主体字段存在；不是引用路径或旧规范草稿。"
+              }
+            ],
+            "teachingEvidence": [
+              {
+                "file": "work/agents/2023/fullbook-audit/batch22-teaching.json",
+                "pointer": "/lessons/4/teachingSteps",
+                "basis": "实际逐步作者正文；完整性为作者覆盖申报，不等于教学质量验收。"
+              }
+            ]
+          }
+        ],
+        "sources": [
+          {
+            "sourceId": "src4",
+            "relativePath": "资料/真题原卷/2020年考研数学（二）真题.pdf",
+            "absolutePath": "D:\\ChatGPT\\数二手册\\数二手册word版\\资料\\真题原卷\\2020年考研数学（二）真题.pdf",
+            "physicalPage": 4,
+            "printedPage": "3",
+            "sha256": "16418550646092f294bc9e2987f405f26061270ffda0d731ff992c036ae96a69",
+            "historicalSHA256": "16418550646092f294bc9e2987f405f26061270ffda0d731ff992c036ae96a69",
+            "hashMatchesHistorical": true,
+            "imagePath": "work/agents/2023/fullbook-audit/2020-paper-p4.png",
+            "imageAbsolutePath": "D:\\ChatGPT\\数二手册\\数二手册word版\\work\\agents\\2023\\fullbook-audit\\2020-paper-p4.png",
+            "imageSHA256": "0ff29439658aca6159427f9149dc332e10a217d4c4049a82527f129d61aea28b",
+            "historicalActuallyViewed": true,
+            "actuallyViewedThisCompilation": false,
+            "viewingEvidenceFile": "work/agents/2023/fullbook-audit/batch22-review.json",
+            "viewingEvidenceFileSHA256": "c39c2aaba82597a4df08aa4984cae3a1ecc0eb8baf1b02ce5c49e8a33e4232a3"
+          },
+          {
+            "sourceId": "src17",
+            "relativePath": "资料/答案解析/数学二解析2020.pdf",
+            "absolutePath": "D:\\ChatGPT\\数二手册\\数二手册word版\\资料\\答案解析\\数学二解析2020.pdf",
+            "physicalPage": 6,
+            "printedPage": "184",
+            "sha256": "19bea13de6d530127921a3917f0dabdbd5e6f158d3ae6747426611de5b553f2c",
+            "historicalSHA256": "19bea13de6d530127921a3917f0dabdbd5e6f158d3ae6747426611de5b553f2c",
+            "hashMatchesHistorical": true,
+            "imagePath": "work/agents/2023/fullbook-audit/2020-answer-p6.png",
+            "imageAbsolutePath": "D:\\ChatGPT\\数二手册\\数二手册word版\\work\\agents\\2023\\fullbook-audit\\2020-answer-p6.png",
+            "imageSHA256": "f8a664d8d91587c2244b673b4f7bcaae95107916bcdce8507f9ebf1ebaf996f2",
+            "historicalActuallyViewed": true,
+            "actuallyViewedThisCompilation": false,
+            "viewingEvidenceFile": "work/agents/2023/fullbook-audit/batch22-review.json",
+            "viewingEvidenceFileSHA256": "c39c2aaba82597a4df08aa4984cae3a1ecc0eb8baf1b02ce5c49e8a33e4232a3"
+          }
+        ],
+        "priorExposure": "已阅历史原卷、解析及自己完整推导；本批复用已实看证据并重核字节哈希，不称再次看页或盲审。",
+        "sourceComparison": "原解析用极坐标，结果一致；独立直角坐标路线适合降低区域换元前置。",
+        "candidateSingleAlternatives": {
+          "candidateExplanation": "直角坐标内层换元与极坐标均为完整候选；一元求值前置不等于无条件整题组合。",
+          "completeMathematicalDiscussionRetainedAt": "M2-2020-Q19-FULL-MATH",
+          "formalDecision": null
+        },
+        "methodLibrarySnapshot": "candidate-v0.2-with-local-approvals",
+        "originalConditionsVersusInterpretation": "按fullOriginal保留原条件；区间有效性和定理前提在讲解中说明，来源歧义不补成原文。",
+        "finalClassification": null,
+        "finalTeachingApproval": null,
+        "sectionId": "M2-2020-Q19-AFTER"
+      },
+      "M2-2023-Q20": {
+        "parentId": "M2-2023-Q20",
+        "year": 2023,
+        "kind": "solution",
+        "score": 12,
+        "authorOnlyReserved": false,
+        "fullOriginal": "设平面有界区域 $D$ 位于第一象限，由曲线 $x^2+y^2-xy=1$，$x^2+y^2-xy=2$，$y=\\sqrt3x$，$y=0$ 围成，求 $\\displaystyle\\iint_D\\frac1{3x^2+y^2}\\,dx\\,dy$。",
+        "options": [],
+        "originalTasks": [
+          {
+            "rangeId": "M2-2023-Q20-WHOLE",
+            "originalMarker": null,
+            "text": "设平面有界区域 $D$ 位于第一象限，由曲线 $x^2+y^2-xy=1$，$x^2+y^2-xy=2$，$y=\\sqrt3x$，$y=0$ 围成，求 $\\displaystyle\\iint_D\\frac1{3x^2+y^2}\\,dx\\,dy$。",
+            "sharedConditions": "设平面有界区域 $D$ 位于第一象限，由曲线 $x^2+y^2-xy=1$，$x^2+y^2-xy=2$，$y=\\sqrt3x$，$y=0$ 围成，求 $\\displaystyle\\iint_D\\frac1{3x^2+y^2}\\,dx\\,dy$。",
+            "sourceBlocked": false,
+            "teachingStepIds": [
+              "M2-2023-Q20-STEP-01",
+              "M2-2023-Q20-STEP-02",
+              "M2-2023-Q20-STEP-03",
+              "M2-2023-Q20-STEP-04",
+              "M2-2023-Q20-STEP-05"
+            ],
+            "priorPartOutputUsed": null
+          }
+        ],
+        "originalGraphics": {
+          "status": "主控已核无独立原题图",
+          "items": []
+        },
+        "teachingSource": {
+          "file": "work/agents/2023/fullbook-audit/batch23-teaching.json",
+          "pointer": "/lessons/0",
+          "sha256": "71b6267e08d6aac9be2b2361efc290692b17dc980495ebf9077e86763cde6326"
+        },
+        "mathSource": {
+          "file": "work/agents/2023/fullbook-audit/batch23-review.json",
+          "pointer": "/items/2",
+          "sha256": "4e75c4efae4b3b55ecbf95bfc5d38685163075dafc1282212536283b897b19f4"
+        },
+        "allHistoricalCoveragePointers": [
+          {
+            "rangeId": "M2-2023-Q20-WHOLE",
+            "originalMarker": null,
+            "text": "设平面有界区域 $D$ 位于第一象限，由曲线 $x^2+y^2-xy=1$，$x^2+y^2-xy=2$，$y=\\sqrt3x$，$y=0$ 围成，求 $\\displaystyle\\iint_D\\frac1{3x^2+y^2}\\,dx\\,dy$。",
+            "sharedConditions": "设平面有界区域 $D$ 位于第一象限，由曲线 $x^2+y^2-xy=1$，$x^2+y^2-xy=2$，$y=\\sqrt3x$，$y=0$ 围成，求 $\\displaystyle\\iint_D\\frac1{3x^2+y^2}\\,dx\\,dy$。",
+            "mathEvidence": [
+              {
+                "file": "work/agents/2023/fullbook-audit/batch23-review.json",
+                "pointer": "/items/2/stableMainSolution",
+                "basis": "实际完整作者主体字段存在；不是引用路径或旧规范草稿。"
+              },
+              {
+                "file": "work/agents/2023/fullbook-audit/batch23-review.json",
+                "pointer": "/items/2/independentDerivation",
+                "basis": "实际完整作者主体字段存在；不是引用路径或旧规范草稿。"
+              },
+              {
+                "file": "work/agents/2023/fullbook-audit/batch23-teaching.json",
+                "pointer": "/lessons/0/teachingSteps",
+                "basis": "实际完整作者主体字段存在；不是引用路径或旧规范草稿。"
+              }
+            ],
+            "teachingEvidence": [
+              {
+                "file": "work/agents/2023/fullbook-audit/batch23-teaching.json",
+                "pointer": "/lessons/0/teachingSteps",
+                "basis": "实际逐步作者正文；完整性为作者覆盖申报，不等于教学质量验收。"
+              }
+            ]
+          }
+        ],
+        "sources": [
+          {
+            "sourceId": "src7",
+            "relativePath": "资料/真题原卷/2023年考研数学（二）真题.pdf",
+            "absolutePath": "D:\\ChatGPT\\数二手册\\数二手册word版\\资料\\真题原卷\\2023年考研数学（二）真题.pdf",
+            "physicalPage": 5,
+            "printedPage": "无印刷页码",
+            "sha256": "393af7b66b5cae23624d6fc1afa22e4545b88516938bfb20e184d8cd35e77505",
+            "historicalSHA256": "393af7b66b5cae23624d6fc1afa22e4545b88516938bfb20e184d8cd35e77505",
+            "hashMatchesHistorical": true,
+            "imagePath": "work/agents/2023/fullbook-audit/2023-paper-p5.png",
+            "imageAbsolutePath": "D:\\ChatGPT\\数二手册\\数二手册word版\\work\\agents\\2023\\fullbook-audit\\2023-paper-p5.png",
+            "imageSHA256": "9da8a831eae881a5a9cd8b693437340b2eb85e9423f392cb70691229b347b656",
+            "historicalActuallyViewed": true,
+            "actuallyViewedThisCompilation": false,
+            "viewingEvidenceFile": "work/agents/2023/fullbook-audit/batch23-review.json",
+            "viewingEvidenceFileSHA256": "4e75c4efae4b3b55ecbf95bfc5d38685163075dafc1282212536283b897b19f4"
+          },
+          {
+            "sourceId": "src20",
+            "relativePath": "资料/答案解析/数学二解析2023.pdf",
+            "absolutePath": "D:\\ChatGPT\\数二手册\\数二手册word版\\资料\\答案解析\\数学二解析2023.pdf",
+            "physicalPage": 7,
+            "printedPage": "7",
+            "sha256": "4c2b6092263b70befba9c18e5c71890faba90e0bef6b60ede08ca108d975c317",
+            "historicalSHA256": "4c2b6092263b70befba9c18e5c71890faba90e0bef6b60ede08ca108d975c317",
+            "hashMatchesHistorical": true,
+            "imagePath": "work/agents/2023/fullbook-audit/2023-answer-p7.png",
+            "imageAbsolutePath": "D:\\ChatGPT\\数二手册\\数二手册word版\\work\\agents\\2023\\fullbook-audit\\2023-answer-p7.png",
+            "imageSHA256": "c14069a60c572bd302d2541977668d95687d637d0f68b78a15ff7ed9d8757594",
+            "historicalActuallyViewed": true,
+            "actuallyViewedThisCompilation": false,
+            "viewingEvidenceFile": "work/agents/2023/fullbook-audit/batch23-review.json",
+            "viewingEvidenceFileSHA256": "4e75c4efae4b3b55ecbf95bfc5d38685163075dafc1282212536283b897b19f4"
+          },
+          {
+            "sourceId": "src20",
+            "relativePath": "资料/答案解析/数学二解析2023.pdf",
+            "absolutePath": "D:\\ChatGPT\\数二手册\\数二手册word版\\资料\\答案解析\\数学二解析2023.pdf",
+            "physicalPage": 8,
+            "printedPage": "8",
+            "sha256": "4c2b6092263b70befba9c18e5c71890faba90e0bef6b60ede08ca108d975c317",
+            "historicalSHA256": "4c2b6092263b70befba9c18e5c71890faba90e0bef6b60ede08ca108d975c317",
+            "hashMatchesHistorical": true,
+            "imagePath": "work/agents/2023/fullbook-audit/2023-answer-p8.png",
+            "imageAbsolutePath": "D:\\ChatGPT\\数二手册\\数二手册word版\\work\\agents\\2023\\fullbook-audit\\2023-answer-p8.png",
+            "imageSHA256": "bac1033de1d8b52bab7ee54bed96d6f53eeb32f68d97e7e2da7b7ddc4e779f2d",
+            "historicalActuallyViewed": true,
+            "actuallyViewedThisCompilation": false,
+            "viewingEvidenceFile": "work/agents/2023/fullbook-audit/batch23-review.json",
+            "viewingEvidenceFileSHA256": "4e75c4efae4b3b55ecbf95bfc5d38685163075dafc1282212536283b897b19f4"
+          }
+        ],
+        "priorExposure": "已阅历史原卷、解析及自己完整推导；本批复用已实看证据并重核字节哈希，不称再次看页或盲审。",
+        "sourceComparison": "原解物理7页题干、8页解完整一致，答案写√3πln2/24，等价。",
+        "candidateSingleAlternatives": {
+          "candidateExplanation": "极坐标换元可完整完成，正切换元属后续一元求值候选，按既定粒度再裁。",
+          "completeMathematicalDiscussionRetainedAt": "M2-2023-Q20-FULL-MATH",
+          "formalDecision": null
+        },
+        "methodLibrarySnapshot": "candidate-v0.2-with-local-approvals",
+        "originalConditionsVersusInterpretation": "按fullOriginal保留原条件；区间有效性和定理前提在讲解中说明，来源歧义不补成原文。",
+        "finalClassification": null,
+        "finalTeachingApproval": null,
+        "sectionId": "M2-2023-Q20-AFTER"
+      },
+      "M2-2024-Q17": {
+        "parentId": "M2-2024-Q17",
+        "year": 2024,
+        "kind": "solution",
+        "score": 10,
+        "authorOnlyReserved": false,
+        "fullOriginal": "题干原文 设平面有界区域 $D$ 位于第一象限，由曲线 $xy=\\dfrac13$，$xy=3$ 与直线 $y=\\dfrac13x$，$y=3x$ 围成，计算 $\\displaystyle\\iint_D(1+x-y)\\,dx\\,dy$。",
+        "options": [],
+        "originalTasks": [
+          {
+            "rangeId": "M2-2024-Q17-WHOLE",
+            "originalMarker": null,
+            "text": "题干原文 设平面有界区域 $D$ 位于第一象限，由曲线 $xy=\\dfrac13$，$xy=3$ 与直线 $y=\\dfrac13x$，$y=3x$ 围成，计算 $\\displaystyle\\iint_D(1+x-y)\\,dx\\,dy$。",
+            "sharedConditions": "题干原文 设平面有界区域 $D$ 位于第一象限，由曲线 $xy=\\dfrac13$，$xy=3$ 与直线 $y=\\dfrac13x$，$y=3x$ 围成，计算 $\\displaystyle\\iint_D(1+x-y)\\,dx\\,dy$。",
+            "sourceBlocked": false,
+            "teachingStepIds": [
+              "M2-2024-Q17-STEP-01",
+              "M2-2024-Q17-STEP-02",
+              "M2-2024-Q17-STEP-03",
+              "M2-2024-Q17-STEP-04",
+              "M2-2024-Q17-STEP-05"
+            ],
+            "priorPartOutputUsed": null
+          }
+        ],
+        "originalGraphics": {
+          "status": "主控已核本题无独立题图",
+          "items": []
+        },
+        "teachingSource": {
+          "file": "work/agents/2023/fullbook-audit/batch23-teaching.json",
+          "pointer": "/lessons/1",
+          "sha256": "71b6267e08d6aac9be2b2361efc290692b17dc980495ebf9077e86763cde6326"
+        },
+        "mathSource": {
+          "file": "work/agents/2023/fullbook-audit/batch23-review.json",
+          "pointer": "/items/3",
+          "sha256": "4e75c4efae4b3b55ecbf95bfc5d38685163075dafc1282212536283b897b19f4"
+        },
+        "allHistoricalCoveragePointers": [
+          {
+            "rangeId": "M2-2024-Q17-WHOLE",
+            "originalMarker": null,
+            "text": "题干原文 设平面有界区域 $D$ 位于第一象限，由曲线 $xy=\\dfrac13$，$xy=3$ 与直线 $y=\\dfrac13x$，$y=3x$ 围成，计算 $\\displaystyle\\iint_D(1+x-y)\\,dx\\,dy$。",
+            "sharedConditions": "题干原文 设平面有界区域 $D$ 位于第一象限，由曲线 $xy=\\dfrac13$，$xy=3$ 与直线 $y=\\dfrac13x$，$y=3x$ 围成，计算 $\\displaystyle\\iint_D(1+x-y)\\,dx\\,dy$。",
+            "mathEvidence": [
+              {
+                "file": "work/agents/2023/fullbook-audit/batch23-review.json",
+                "pointer": "/items/3/stableMainSolution",
+                "basis": "实际完整作者主体字段存在；不是引用路径或旧规范草稿。"
+              },
+              {
+                "file": "work/agents/2023/fullbook-audit/batch23-review.json",
+                "pointer": "/items/3/independentDerivation",
+                "basis": "实际完整作者主体字段存在；不是引用路径或旧规范草稿。"
+              },
+              {
+                "file": "work/agents/2023/fullbook-audit/batch23-teaching.json",
+                "pointer": "/lessons/1/teachingSteps",
+                "basis": "实际完整作者主体字段存在；不是引用路径或旧规范草稿。"
+              }
+            ],
+            "teachingEvidence": [
+              {
+                "file": "work/agents/2023/fullbook-audit/batch23-teaching.json",
+                "pointer": "/lessons/1/teachingSteps",
+                "basis": "实际逐步作者正文；完整性为作者覆盖申报，不等于教学质量验收。"
+              }
+            ]
+          }
+        ],
+        "sources": [
+          {
+            "sourceId": "src8",
+            "relativePath": "资料/真题原卷/2024年考研数学（二）真题.pdf",
+            "absolutePath": "D:\\ChatGPT\\数二手册\\数二手册word版\\资料\\真题原卷\\2024年考研数学（二）真题.pdf",
+            "physicalPage": 4,
+            "printedPage": "3",
+            "sha256": "b359bba35eab0ba30433a0da2b3dbb85aa2b05ccaed9ade4a3b08b1933df2279",
+            "historicalSHA256": "b359bba35eab0ba30433a0da2b3dbb85aa2b05ccaed9ade4a3b08b1933df2279",
+            "hashMatchesHistorical": true,
+            "imagePath": "work/agents/2023/fullbook-audit/2024-paper-p4.png",
+            "imageAbsolutePath": "D:\\ChatGPT\\数二手册\\数二手册word版\\work\\agents\\2023\\fullbook-audit\\2024-paper-p4.png",
+            "imageSHA256": "eccb9756f8b216f3fca698e874f27d7f83337084bddcd974fb2aece3d61f3d56",
+            "historicalActuallyViewed": true,
+            "actuallyViewedThisCompilation": false,
+            "viewingEvidenceFile": "work/agents/2023/fullbook-audit/batch23-review.json",
+            "viewingEvidenceFileSHA256": "4e75c4efae4b3b55ecbf95bfc5d38685163075dafc1282212536283b897b19f4"
+          },
+          {
+            "sourceId": "src21",
+            "relativePath": "资料/答案解析/数学二解析2024.pdf",
+            "absolutePath": "D:\\ChatGPT\\数二手册\\数二手册word版\\资料\\答案解析\\数学二解析2024.pdf",
+            "physicalPage": 6,
+            "printedPage": "6",
+            "sha256": "97d7afcdb0a05562d5cba7612fa21e84b6c48fa1dab942c9dc06d5a81f7bd067",
+            "historicalSHA256": "97d7afcdb0a05562d5cba7612fa21e84b6c48fa1dab942c9dc06d5a81f7bd067",
+            "hashMatchesHistorical": true,
+            "imagePath": "work/agents/2023/fullbook-audit/2024-answer-p6.png",
+            "imageAbsolutePath": "D:\\ChatGPT\\数二手册\\数二手册word版\\work\\agents\\2023\\fullbook-audit\\2024-answer-p6.png",
+            "imageSHA256": "ad8005627a98d4b6c0c2e2f40d5e1bda8680f2508eb7e549882de3e8b1cce693",
+            "historicalActuallyViewed": true,
+            "actuallyViewedThisCompilation": false,
+            "viewingEvidenceFile": "work/agents/2023/fullbook-audit/batch23-review.json",
+            "viewingEvidenceFileSHA256": "4e75c4efae4b3b55ecbf95bfc5d38685163075dafc1282212536283b897b19f4"
+          }
+        ],
+        "priorExposure": "已阅历史原卷、解析及自己完整推导；本批复用已实看证据并重核字节哈希，不称再次看页或盲审。",
+        "sourceComparison": "新增原解析中间源错：物理6页第一行内积分把r内写在上限、r外写在下限，形成倒限；下一行却按正确外减内计算，最终8ln3/3正确。高分辨率细节已实看，原卷无错。",
+        "candidateSingleAlternatives": {
+          "candidateExplanation": "主解交换对称加极坐标；已有一般变量替换完整单路线，不能凭旧标签认定必需组合。是否纳入基础课程需主控依前置终裁。",
+          "completeMathematicalDiscussionRetainedAt": "M2-2024-Q17-FULL-MATH",
+          "formalDecision": null
+        },
+        "methodLibrarySnapshot": "candidate-v0.2-with-local-approvals",
+        "originalConditionsVersusInterpretation": "按fullOriginal保留原条件；区间有效性和定理前提在讲解中说明，来源歧义不补成原文。",
+        "finalClassification": null,
+        "finalTeachingApproval": null,
+        "sectionId": "M2-2024-Q17-AFTER"
+      }
+    },
+    "stemNormalization": "仅去作者前缀“题干原文 ”；选择题原选项由options完整显示，stem止于原题占位。未改数学条件；raw fullOriginal留快照。",
+    "choiceDraft": "data/正文优选工单-极值二重剩余-选法草稿.json",
+    "exportPolicy": "只导出sections",
+    "navigation": "后置"
+  }
+}

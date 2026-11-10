@@ -1,0 +1,732 @@
+{
+  "schemaVersion": "main-learning-body-v1",
+  "unitId": "U75",
+  "workedParentIds": [
+    "M2-2019-Q10",
+    "M2-2023-Q14",
+    "M2-2025-Q14"
+  ],
+  "sections": [
+    {
+      "id": "U75_START",
+      "title": "切线与法线：先找曲线点，再算方向",
+      "level": 2,
+      "blocks": [
+        {
+          "kind": "paragraph",
+          "text": "先会U74的参数一阶求导，以及把y看成x的函数逐项求导。斜率是方向，曲线点是位置；求一条直线时两者都要有。本单元三题各自独立，只共用求导和直线基础。"
+        }
+      ]
+    },
+    {
+      "id": "TANGENT_NORMAL_RULE",
+      "title": "点、斜率、方程各管什么",
+      "level": 2,
+      "blocks": [
+        {
+          "kind": "paragraph",
+          "text": "曲线在 $P(x_0,y_0)$ 处有有限切线斜率m时，切线为 $y-y_0=m(x-x_0)$。与切线垂直并经过P的直线叫法线。"
+        },
+        {
+          "kind": "equation",
+          "latex": "\\text{切线： }y-y_0=m(x-x_0),\\qquad \\text{法线斜率： }m_n=-\\frac1m\\quad(m\\ne0).",
+          "editable": true
+        },
+        {
+          "kind": "paragraph",
+          "text": "若m=0，切线水平、法线竖直，法线应写x=x0；若切线竖直，法线水平。不能对零斜率直接取负倒数。y轴截距是直线在x=0处的y值，既不是曲线点的纵坐标，也不是斜率。"
+        },
+        {
+          "kind": "paragraph",
+          "text": "隐式关系 $F(x,y)=0$ 中，y随x变化。若F在点附近具有连续一阶偏导，且点满足原式、$F_y\\ne0$，便可在该点附近唯一解出可导的y(x)。求导时每个含y的项都带链式因子；先写一般等式，再代点。"
+        }
+      ]
+    },
+    {
+      "id": "CYCLOID_INTERCEPT",
+      "title": "2019年第10题：截距最后由x=0求出",
+      "level": 2,
+      "blocks": [
+        {
+          "kind": "question",
+          "id": "Q_M2_2019_Q10",
+          "parentId": "M2-2019-Q10",
+          "rangeIds": [
+            "M2-2019-Q10-WHOLE"
+          ],
+          "stem": "曲线 $\\begin{cases}x=t-\\sin t,\\\\y=1-\\cos t\\end{cases}$ 在 $t=\\dfrac{3\\pi}{2}$ 对应点的切线在 $y$ 轴上的截距为 ______。",
+          "options": [],
+          "score": 4,
+          "sources": [
+            {
+              "sourceId": "src16",
+              "kind": "answer",
+              "relativePath": "资料/答案解析/数学二解析2019.pdf",
+              "physicalPage": 2,
+              "printedPage": null,
+              "sha256": "9b4d596acfa9e88c1ed468c0af0fbfa05b18d6053ee83da90e7ee01b2473516c",
+              "pageVerification": "历史定位，待本轮逐页核对"
+            },
+            {
+              "sourceId": "src16",
+              "kind": "answer",
+              "relativePath": "资料/答案解析/数学二解析2019.pdf",
+              "physicalPage": 3,
+              "printedPage": null,
+              "sha256": "9b4d596acfa9e88c1ed468c0af0fbfa05b18d6053ee83da90e7ee01b2473516c",
+              "pageVerification": "历史定位，待本轮逐页核对"
+            },
+            {
+              "sourceId": "src3",
+              "kind": "paper",
+              "relativePath": "资料/真题原卷/2019年考研数学（二）真题.pdf",
+              "physicalPage": 1,
+              "printedPage": 1,
+              "sha256": "283a55598e5cc520eff263ae30ed5c5eaf3896bb46435ac720a07871a6cd01a9",
+              "pageVerification": "主控原页已核"
+            }
+          ],
+          "originalParts": []
+        },
+        {
+          "kind": "note",
+          "text": "考点：参数切线与截距。难点：把曲线点纵坐标1误当截距。突破：完整写一次点斜式。",
+          "styleRole": "旁注"
+        },
+        {
+          "kind": "equation",
+          "latex": "t_0=\\frac{3\\pi}2:\\qquad x_0=\\frac{3\\pi}2+1,\\quad y_0=1.",
+          "editable": true
+        },
+        {
+          "kind": "equation",
+          "latex": "x_t=1-\\cos t,\\qquad y_t=\\sin t,\\qquad m=\\left.\\frac{\\sin t}{1-\\cos t}\\right|_{t=3\\pi/2}=-1.",
+          "editable": true
+        },
+        {
+          "kind": "paragraph",
+          "text": "这里横导为1，斜率公式有效。用刚才的点和斜率写切线："
+        },
+        {
+          "kind": "equation",
+          "latex": "y-1=-\\left(x-\\frac{3\\pi}2-1\\right)\\quad\\Rightarrow\\quad y=-x+\\frac{3\\pi}2+2.",
+          "editable": true
+        },
+        {
+          "kind": "equation",
+          "latex": "\\boxed{\\text{y轴截距为 }\\frac{3\\pi}2+2.}",
+          "editable": true
+        },
+        {
+          "kind": "note",
+          "text": "回查：将曲线点代进展开式y=−x+3π/2+2，右边得到1；直线斜率为−1。若结果少1，返回x0=t0−sin t0。考场保留曲线点、非零横导、斜率、点斜式及截距。",
+          "styleRole": "旁注"
+        }
+      ]
+    },
+    {
+      "id": "IMPLICIT_NORMAL",
+      "title": "2023年第14题：先确定y，再求法线斜率",
+      "level": 2,
+      "blocks": [
+        {
+          "kind": "question",
+          "id": "Q_M2_2023_Q14",
+          "parentId": "M2-2023-Q14",
+          "rangeIds": [
+            "M2-2023-Q14-WHOLE"
+          ],
+          "stem": "$3x^2=2y^3+y^5$ 确定 $y=y(x)$，则 $y=y(x)$ 在 $x=1$ 处的法线斜率为________。",
+          "options": [],
+          "score": 5,
+          "sources": [
+            {
+              "sourceId": "src20",
+              "kind": "answer",
+              "relativePath": "资料/答案解析/数学二解析2023.pdf",
+              "physicalPage": 5,
+              "printedPage": null,
+              "sha256": "4c2b6092263b70befba9c18e5c71890faba90e0bef6b60ede08ca108d975c317",
+              "pageVerification": "历史定位，待本轮逐页核对"
+            },
+            {
+              "sourceId": "src7",
+              "kind": "paper",
+              "relativePath": "资料/真题原卷/2023年考研数学（二）真题.pdf",
+              "physicalPage": 4,
+              "printedPage": null,
+              "sha256": "393af7b66b5cae23624d6fc1afa22e4545b88516938bfb20e184d8cd35e77505",
+              "pageVerification": "主控原页已核"
+            }
+          ],
+          "originalParts": []
+        },
+        {
+          "kind": "note",
+          "text": "考点：隐函数求导、切法线垂直。难点：导出的y′是切线斜率。突破：先找点，最后明确取负倒数。",
+          "styleRole": "旁注"
+        },
+        {
+          "kind": "paragraph",
+          "text": "当x=1时，原式给y³(2+y²)=3。y不能非正；在y>0上，左边导数为y²(6+5y²)>0，严格增加。代y=1正好为3，所以指定点唯一为(1,1)。"
+        },
+        {
+          "kind": "paragraph",
+          "text": "求导前检查F=2y³+y⁵−3x²的y系数：在(1,1)处Fy=11≠0，隐函数可导有保证。"
+        },
+        {
+          "kind": "equation",
+          "latex": "6x=(6y^2+5y^4)y^\\prime,\\qquad \\left.y^\\prime\\right|_{(1,1)}=\\frac6{11}.",
+          "editable": true
+        },
+        {
+          "kind": "paragraph",
+          "text": "切线斜率6/11非零，法线斜率为其负倒数："
+        },
+        {
+          "kind": "equation",
+          "latex": "\\boxed{m_n=-\\frac1{6/11}=-\\frac{11}6.}",
+          "editable": true
+        },
+        {
+          "kind": "note",
+          "text": "检查两斜率乘积为−1；若得到−11/9，先核题面中是3x²。所附解析把该处写成3x³，其数值不适用于本题卷；本册按题卷计算。若遗漏链式因子，返回一般求导式。考场保留点、非零系数、切线斜率和负倒数。",
+          "styleRole": "旁注"
+        }
+      ]
+    },
+    {
+      "id": "IMPLICIT_INTEGRAL_ENDPOINT",
+      "title": "2025年第14题：积分上限是一整个复合函数",
+      "level": 2,
+      "blocks": [
+        {
+          "kind": "question",
+          "id": "Q_M2_2025_Q14",
+          "parentId": "M2-2025-Q14",
+          "rangeIds": [
+            "M2-2025-Q14-WHOLE"
+          ],
+          "stem": "已知函数 $y=y(x)$ 由 $\\begin{cases}x=\\ln(1+2t),\\\\2t-\\displaystyle\\int_1^{y+t^2}e^{-u^2}\\,du=0\\end{cases}$ 确定，则 $\\left.\\dfrac{dy}{dx}\\right|_{t=0}=$________。",
+          "options": [],
+          "score": 5,
+          "sources": [
+            {
+              "sourceId": "src9",
+              "kind": "paper",
+              "relativePath": "资料/真题原卷/2025年考研数学（二）真题.pdf",
+              "physicalPage": 3,
+              "printedPage": 3,
+              "sha256": "1830ccc34bd127f76b526222d501f11b63bee69a783a4c5984fd83e0f260fd51",
+              "pageVerification": "主控已核"
+            },
+            {
+              "sourceId": "src22",
+              "kind": "answer",
+              "relativePath": "资料/答案解析/数学二解析2025.pdf",
+              "physicalPage": 7,
+              "printedPage": null,
+              "sha256": "0146c0edf822c6c9d857eb29a81b260f35a6c382340402b71610e893ceef1141",
+              "pageVerification": "历史定位，待本轮逐页核对"
+            }
+          ],
+          "originalParts": []
+        },
+        {
+          "kind": "note",
+          "text": "考点：参数求导、隐函数链式求导与积分基本定理。难点：上限y+t²求导不能只剩1。突破：先找到t=0时真实y值，再保持整个上限求导。",
+          "styleRole": "旁注"
+        },
+        {
+          "kind": "paragraph",
+          "text": "t=0时x=0，积分等于0。由于被积函数处处为正，从1积到y的结果只有在y=1时才为0。所求点为(x,y)=(0,1)。"
+        },
+        {
+          "kind": "paragraph",
+          "text": "连续函数的变限积分求导规则是 $\\frac d{dt}\\int_1^{h(t)}q(u)du=q(h(t))h^\\prime(t)$；不必求q的显式原函数。这里隐式方程对y的偏导是 $-e^{-(y+t^2)^2}$，始终非零，且所有组成函数光滑，故点附近存在可导的y(t)。"
+        },
+        {
+          "kind": "equation",
+          "latex": "\\frac{dx}{dt}=\\frac2{1+2t},\\qquad 2-e^{-(y+t^2)^2}\\left(\\frac{dy}{dt}+2t\\right)=0.",
+          "editable": true
+        },
+        {
+          "kind": "paragraph",
+          "text": "对数要求t>−1/2；t=0及其附近合法。先在导数关系中代t=0、y=1，再做参数除法："
+        },
+        {
+          "kind": "equation",
+          "latex": "2-e^{-1}\\left.\\frac{dy}{dt}\\right|_{t=0}=0\\quad\\Rightarrow\\quad\\left.\\frac{dy}{dt}\\right|_{t=0}=2e.",
+          "editable": true
+        },
+        {
+          "kind": "equation",
+          "latex": "\\boxed{\\left.\\frac{dy}{dx}\\right|_{t=0}=\\frac{2e}{2}=e.}",
+          "editable": true
+        },
+        {
+          "kind": "note",
+          "text": "回查隐式导数：2−e⁻¹·2e=0；横导为2非零。若答案是2e，返回最后的参数除法；若漏2t，返回上限整体。考场保留y=1的依据、完整上限链式、非零横导与最终比值，不必尝试计算高斯积分原函数。",
+          "styleRole": "旁注"
+        }
+      ]
+    }
+  ],
+  "authorMetadata": {
+    "sourceSnapshots": {
+      "M2-2019-Q10": {
+        "id": "M2-2019-Q10",
+        "legacyKey": "2019:10",
+        "year": 2019,
+        "exam": "全国硕士研究生招生考试",
+        "subject": "数学（二）",
+        "paperIdentity": "用户提供本地题卷，不冒称官方全文逐字认证",
+        "questionNumber": 10,
+        "kind": "fill",
+        "score": 4,
+        "scoreEvidence": {
+          "kind": "pdf-section-heading",
+          "sourceId": "src3",
+          "page": 1,
+          "range": [
+            9,
+            14
+          ],
+          "each": 4,
+          "sectionScore": 24,
+          "exactText": "填空题，9—14题，每题4分，共24分"
+        },
+        "fullStem": "题干原文 曲线 $\\begin{cases}x=t-\\sin t,\\\\y=1-\\cos t\\end{cases}$ 在 $t=\\dfrac{3\\pi}{2}$ 对应点的切线在 $y$ 轴上的截距为 ______。",
+        "fullStemStatus": "原转录逐字保留；待本轮完整原页核验后形成核准题面",
+        "originalTranscriptions": [
+          {
+            "id": "new-t19-10",
+            "stem": "题干原文 曲线 $\\begin{cases}x=t-\\sin t,\\\\y=1-\\cos t\\end{cases}$ 在 $t=\\dfrac{3\\pi}{2}$ 对应点的切线在 $y$ 轴上的截距为 ______。",
+            "knowledge": "6 · 考查知识点 参数曲线求导；点斜式切线；坐标轴截距。",
+            "sourceLinks": [
+              {
+                "id": "src3",
+                "page": 1
+              },
+              {
+                "id": "src16",
+                "page": 2
+              },
+              {
+                "id": "src16",
+                "page": 3
+              }
+            ]
+          }
+        ],
+        "sourceRecordAliases": [
+          "new-t19-10"
+        ],
+        "sources": [
+          {
+            "sourceId": "src16",
+            "kind": "answer",
+            "relativePath": "资料/答案解析/数学二解析2019.pdf",
+            "physicalPage": 2,
+            "printedPage": null,
+            "sha256": "9b4d596acfa9e88c1ed468c0af0fbfa05b18d6053ee83da90e7ee01b2473516c",
+            "pageVerification": "历史定位，待本轮逐页核对"
+          },
+          {
+            "sourceId": "src16",
+            "kind": "answer",
+            "relativePath": "资料/答案解析/数学二解析2019.pdf",
+            "physicalPage": 3,
+            "printedPage": null,
+            "sha256": "9b4d596acfa9e88c1ed468c0af0fbfa05b18d6053ee83da90e7ee01b2473516c",
+            "pageVerification": "历史定位，待本轮逐页核对"
+          },
+          {
+            "sourceId": "src3",
+            "kind": "paper",
+            "relativePath": "资料/真题原卷/2019年考研数学（二）真题.pdf",
+            "physicalPage": 1,
+            "printedPage": 1,
+            "sha256": "283a55598e5cc520eff263ae30ed5c5eaf3896bb46435ac720a07871a6cd01a9",
+            "pageVerification": "主控原页已核"
+          }
+        ],
+        "ranges": [
+          "M2-2019-Q10-WHOLE"
+        ],
+        "graphics": {
+          "status": "主控已核无独立原题图",
+          "items": []
+        },
+        "historicalAnalysis": {
+          "key": "2019:10",
+          "completeTarget": "求摆线x=t−sint、y=1−cost在t=3π/2处的切线在y轴上的截距。",
+          "syllabusDomains": [
+            "G2"
+          ],
+          "requiredAbilities": [
+            "计算参数点坐标与切线斜率",
+            "求切线的y轴截距"
+          ],
+          "dependencyChain": [],
+          "conditionTraps": [
+            "参数值为3π/2",
+            "求的是y轴截距而非斜率"
+          ],
+          "reviewNotes": "",
+          "stemReadInFull": true,
+          "originalPdfReopened": false,
+          "agentDomainProposal": [
+            "G2"
+          ],
+          "rootFullTranscriptionRead": true,
+          "rootTaskAndScopeReviewed": true,
+          "analysisStatus": "完整原题任务分析；非教学或原题全解验收"
+        },
+        "materialDifferences": [],
+        "wholeClassification": {
+          "decision": null,
+          "singleMethodAlternative": "待固定粒度并独立求解后审查"
+        },
+        "reviewStatus": {
+          "source": "主控原卷核读完成；材料差异仍按范围保留",
+          "mathematics": "待完整重算",
+          "classification": "候选待裁定",
+          "teaching": "待审",
+          "release": "未发布"
+        },
+        "sourceAuditCandidate": {
+          "parentId": "M2-2019-Q10",
+          "paperPhysicalPages": [
+            1
+          ],
+          "answerPhysicalPages": [
+            2,
+            3
+          ],
+          "paperPageImage": [
+            "work/agents/2019/paper-1.png"
+          ],
+          "answerPageImage": [
+            "work/agents/2019/answer-2.png",
+            "work/agents/2019/answer-3.png"
+          ],
+          "visualReview": true,
+          "checkedItems": [
+            "题号与分值",
+            "完整条件与所求",
+            "无选项",
+            "上下标、区间、导数、积分界、矩阵全部分量",
+            "全部原编号",
+            "无独立图示"
+          ],
+          "rangeCount": 1,
+          "numbering": "无编号；保留WHOLE，不以多任务自造原问",
+          "transcriptionActions": [],
+          "differences": [],
+          "comparison": "已对照解析；数学主控仍须独立重算，不能将本记录当教学通过。"
+        },
+        "verifiedStem": "曲线 $\\begin{cases}x=t-\\sin t,\\\\y=1-\\cos t\\end{cases}$ 在 $t=\\dfrac{3\\pi}{2}$ 对应点的切线在 $y$ 轴上的截距为 ______。",
+        "verifiedStemStatus": "主控已实看原卷全部题面核对；历史转录完整保留，作者旁注已与原题分开",
+        "paperReview": {
+          "actor": "/root",
+          "date": "2026-11-01",
+          "physicalPages": [
+            1
+          ],
+          "printedPages": [
+            1
+          ],
+          "images": [
+            "work/agents/2019/paper-1.png"
+          ],
+          "sourceHash": "283a55598e5cc520eff263ae30ed5c5eaf3896bb46435ac720a07871a6cd01a9",
+          "scope": "完整原题、选项、原问和图示；非数学分类教学验收",
+          "notes": []
+        }
+      },
+      "M2-2023-Q14": {
+        "id": "M2-2023-Q14",
+        "legacyKey": "2023:14",
+        "year": 2023,
+        "exam": "全国硕士研究生招生考试",
+        "subject": "数学（二）",
+        "paperIdentity": "用户提供本地题卷，不冒称官方全文逐字认证",
+        "questionNumber": 14,
+        "kind": "fill",
+        "score": 5,
+        "scoreEvidence": {
+          "kind": "pdf-section-heading",
+          "sourceId": "src20",
+          "page": 4,
+          "range": [
+            11,
+            16
+          ],
+          "each": 5,
+          "sectionScore": 30,
+          "exactText": "填空题，11—16题，每题5分，共30分"
+        },
+        "fullStem": "题干原文 $3x^2=2y^3+y^5$ 确定 $y=y(x)$，则 $y=y(x)$ 在 $x=1$ 处的法线斜率为________。",
+        "fullStemStatus": "原转录逐字保留；待本轮完整原页核验后形成核准题面",
+        "originalTranscriptions": [
+          {
+            "id": "new-t23-14",
+            "stem": "题干原文 $3x^2=2y^3+y^5$ 确定 $y=y(x)$，则 $y=y(x)$ 在 $x=1$ 处的法线斜率为________。",
+            "knowledge": "6 · 考查知识点 隐函数求导；曲线的切线斜率；法线斜率；垂直直线的斜率关系；求导前定位曲线上的点。",
+            "sourceLinks": [
+              {
+                "id": "src7",
+                "page": 4
+              },
+              {
+                "id": "src20",
+                "page": 5
+              }
+            ]
+          }
+        ],
+        "sourceRecordAliases": [
+          "new-t23-14"
+        ],
+        "sources": [
+          {
+            "sourceId": "src20",
+            "kind": "answer",
+            "relativePath": "资料/答案解析/数学二解析2023.pdf",
+            "physicalPage": 5,
+            "printedPage": null,
+            "sha256": "4c2b6092263b70befba9c18e5c71890faba90e0bef6b60ede08ca108d975c317",
+            "pageVerification": "历史定位，待本轮逐页核对"
+          },
+          {
+            "sourceId": "src7",
+            "kind": "paper",
+            "relativePath": "资料/真题原卷/2023年考研数学（二）真题.pdf",
+            "physicalPage": 4,
+            "printedPage": null,
+            "sha256": "393af7b66b5cae23624d6fc1afa22e4545b88516938bfb20e184d8cd35e77505",
+            "pageVerification": "主控原页已核"
+          }
+        ],
+        "ranges": [
+          "M2-2023-Q14-WHOLE"
+        ],
+        "graphics": {
+          "status": "主控已核无独立原题图",
+          "items": []
+        },
+        "historicalAnalysis": {
+          "key": "2023:14",
+          "completeTarget": "按原题3x²=2y³+y⁵，求隐函数y(x)在x=1处的法线斜率。",
+          "syllabusDomains": [
+            "G2"
+          ],
+          "requiredAbilities": [
+            "定位x=1时的曲线点并检查可导条件",
+            "对隐式方程求切线斜率并转换为法线斜率"
+          ],
+          "dependencyChain": [],
+          "conditionTraps": [
+            "原题左端为3x²",
+            "x=1对应唯一实根y=1",
+            "法线斜率为切线斜率的负倒数，须检查切线斜率非零"
+          ],
+          "reviewNotes": [
+            "本次核原发现新增来源差异：原题src7 PDF第4页明确3x²；解析src20 PDF第5页却为3x³，答−11/9。",
+            "按原题求导为6x=(6y²+5y⁴)y′，故y′(1)=6/11，法线斜率−11/6。",
+            "页证据：middle-original2023-4.png、middle-solution2023-5.png；不能照搬解析数值。"
+          ],
+          "stemReadInFull": true,
+          "originalPdfReopened": true,
+          "agentDomainProposal": [
+            "G2"
+          ],
+          "rootFullTranscriptionRead": true,
+          "rootTaskAndScopeReviewed": true,
+          "analysisStatus": "完整原题任务分析；非教学或原题全解验收"
+        },
+        "materialDifferences": [
+          {
+            "questionKey": "2023:14",
+            "kind": "原式不一致",
+            "finding": "题卷3x²=2y³+y⁵，解析写3x³；原式在(1,1)切线斜率6/11。",
+            "handling": "原式法线斜率−11/6，不能照搬解析−11/9。题卷4页、解析5页。",
+            "formalPageErrorAsserted": false
+          }
+        ],
+        "wholeClassification": {
+          "decision": null,
+          "singleMethodAlternative": "待固定粒度并独立求解后审查"
+        },
+        "reviewStatus": {
+          "source": "主控原卷核读完成；材料差异仍按范围保留",
+          "mathematics": "待完整重算",
+          "classification": "候选待裁定",
+          "teaching": "待审",
+          "release": "未发布"
+        },
+        "verifiedStem": "$3x^2=2y^3+y^5$ 确定 $y=y(x)$，则 $y=y(x)$ 在 $x=1$ 处的法线斜率为________。",
+        "verifiedStemStatus": "主控已实看原卷全部题面核对；历史转录完整保留，作者旁注已与原题分开",
+        "paperReview": {
+          "actor": "/root",
+          "date": "2026-11-01",
+          "physicalPages": [
+            4
+          ],
+          "printedPages": [
+            null
+          ],
+          "images": [
+            "work/agents/2023/paper-4.png"
+          ],
+          "sourceHash": "393af7b66b5cae23624d6fc1afa22e4545b88516938bfb20e184d8cd35e77505",
+          "scope": "完整原题、选项、原问和图示；非数学分类教学验收",
+          "notes": [
+            "原卷3x²，解析3x³；原卷法线−11/6。"
+          ]
+        }
+      },
+      "M2-2025-Q14": {
+        "id": "M2-2025-Q14",
+        "legacyKey": "2025:14",
+        "year": 2025,
+        "exam": "全国硕士研究生招生考试",
+        "subject": "数学（二）",
+        "paperIdentity": "用户提供本地题卷，不冒称官方全文逐字认证",
+        "questionNumber": 14,
+        "kind": "fill",
+        "score": 5,
+        "scoreEvidence": {
+          "kind": "pdf-section-heading",
+          "sourceId": "src9",
+          "page": 3,
+          "range": [
+            11,
+            16
+          ],
+          "each": 5,
+          "sectionScore": 30,
+          "exactText": "填空题，11—16题，每题5分，共30分"
+        },
+        "fullStem": "题干原文 已知函数 $y=y(x)$ 由 $\\begin{cases}x=\\ln(1+2t),\\\\2t-\\displaystyle\\int_1^{y+t^2}e^{-u^2}\\,du=0\\end{cases}$ 确定，则 $\\left.\\dfrac{dy}{dx}\\right|_{t=0}=$________。",
+        "fullStemStatus": "原转录逐字保留；待本轮完整原页核验后形成核准题面",
+        "originalTranscriptions": [
+          {
+            "id": "new-t25-14",
+            "stem": "题干原文 已知函数 $y=y(x)$ 由 $\\begin{cases}x=\\ln(1+2t),\\\\2t-\\displaystyle\\int_1^{y+t^2}e^{-u^2}\\,du=0\\end{cases}$ 确定，则 $\\left.\\dfrac{dy}{dx}\\right|_{t=0}=$________。",
+            "knowledge": "6 · 考查知识点 参数方程求导；变上限积分求导；链式法则；正函数积分的单调性。",
+            "sourceLinks": [
+              {
+                "id": "src9",
+                "page": 3
+              },
+              {
+                "id": "src22",
+                "page": 7
+              }
+            ]
+          }
+        ],
+        "sourceRecordAliases": [
+          "new-t25-14"
+        ],
+        "sources": [
+          {
+            "sourceId": "src9",
+            "kind": "paper",
+            "relativePath": "资料/真题原卷/2025年考研数学（二）真题.pdf",
+            "physicalPage": 3,
+            "printedPage": 3,
+            "sha256": "1830ccc34bd127f76b526222d501f11b63bee69a783a4c5984fd83e0f260fd51",
+            "pageVerification": "主控已核"
+          },
+          {
+            "sourceId": "src22",
+            "kind": "answer",
+            "relativePath": "资料/答案解析/数学二解析2025.pdf",
+            "physicalPage": 7,
+            "printedPage": null,
+            "sha256": "0146c0edf822c6c9d857eb29a81b260f35a6c382340402b71610e893ceef1141",
+            "pageVerification": "历史定位，待本轮逐页核对"
+          }
+        ],
+        "ranges": [
+          "M2-2025-Q14-WHOLE"
+        ],
+        "graphics": {
+          "status": "主控已核本题无独立题图",
+          "items": []
+        },
+        "historicalAnalysis": {
+          "key": "2025:14",
+          "completeTarget": "由给定参数—积分隐式关系求t=0时dy/dx。",
+          "syllabusDomains": [
+            "G3",
+            "G2"
+          ],
+          "requiredAbilities": [
+            "由t=0的积分等式确定对应y值",
+            "对变上限积分隐式关系沿参数t求导",
+            "以dy/dt除以非零dx/dt并在对应点取值"
+          ],
+          "dependencyChain": [
+            "G3：从积分关系输出t=0时y及对t求导所需的变上限导数",
+            "G2：结合x(t)的导数形成dy/dx并取值"
+          ],
+          "conditionTraps": [
+            "t=0时y不等于0，应由积分关系求出",
+            "积分上限为y+t²，求导要覆盖整体上限",
+            "要除以dx/dt，不能把dy/dt直接作答案"
+          ],
+          "reviewNotes": [
+            "旧 implicit-param 合理；积分隐式关系是真实输入，不能略去对应点求解。"
+          ],
+          "stemReadInFull": true,
+          "originalPdfReopened": false,
+          "agentDomainProposal": [
+            "G3",
+            "G2"
+          ],
+          "rootFullTranscriptionRead": true,
+          "rootTaskAndScopeReviewed": true,
+          "analysisStatus": "完整原题任务分析；非教学或原题全解验收"
+        },
+        "materialDifferences": [],
+        "wholeClassification": {
+          "decision": null,
+          "singleMethodAlternative": "待固定粒度并独立求解后审查"
+        },
+        "reviewStatus": {
+          "source": "主控原卷核读完成",
+          "mathematics": "待完整重算",
+          "classification": "候选待裁定",
+          "teaching": "待审",
+          "release": "未发布"
+        },
+        "verifiedStem": "题干原文 已知函数 $y=y(x)$ 由 $\\begin{cases}x=\\ln(1+2t),\\\\2t-\\displaystyle\\int_1^{y+t^2}e^{-u^2}\\,du=0\\end{cases}$ 确定，则 $\\left.\\dfrac{dy}{dx}\\right|_{t=0}=$________。",
+        "verifiedStemStatus": "主控已对本地原卷完整题面核读；选项按原卷A/B/C/D顺序；仅有排版文字差异不改题意",
+        "paperReview": {
+          "actor": "/root",
+          "date": "2026-11-01",
+          "physicalPages": [
+            3
+          ],
+          "printedPages": [
+            3
+          ],
+          "images": [
+            "work/source-pages/2025-paper-p03.png"
+          ],
+          "sourceHash": "1830ccc34bd127f76b526222d501f11b63bee69a783a4c5984fd83e0f260fd51",
+          "scope": "本题全部条件、选项、原问、图示与分值；不等于数学和教学通过",
+          "notes": []
+        }
+      }
+    },
+    "exportPolicy": "只导出sections",
+    "navigation": "保留定位，最后集中验收",
+    "stage": "完整教学候选，未授正文通过",
+    "pagePolicy": "单元另起新页；单元内自然续页，消除无效空白和孤句占页；段距适度，重点醒目，WPS字体需实测"
+  }
+}

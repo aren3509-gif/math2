@@ -1,0 +1,95 @@
+{
+  "schemaVersion": "reduction-geometry-closure-v1.0",
+  "actualModel": "gpt-6-astra",
+  "reasoningEffort": "high",
+  "status": "passed",
+  "approvalScope": "本批四节六题完整数学/作者教学审查的3项修正闭环；不等于正式发布、学生效果或WPS版面通过",
+  "inputSHA256": {
+    "work/reduction-geometry-main/U41.json": "c1c94061bb217d39eb6da62e4391a72eb536c624e5f30cdc8254944b599c55af",
+    "work/reduction-geometry-main/U42.json": "12caf29d83bc575f7728b6f19d31a5684502275421bc250425cd9c6bff0c099f",
+    "work/reduction-geometry-main/U43.json": "a92a3fb323c4b692a4eac19f76b1150383efd8a8c46caf32ca07fe14dbd4a8a4",
+    "work/reduction-geometry-main/U44.json": "923f5143136067f7b66fe5b3f25fa9b1f10bc43eee0d7a15866aeaddf1285a20",
+    "work/agents/figures-typeset/washers-surfaces/2016Q20-washer-surfaces.png": "4945a24a9fdf15ec76bd7a333ac429043327cd9b981802eb0ccb1af88d52ed7d",
+    "work/agents/figures-typeset/washers-surfaces/2016Q20-washer-surfaces.svg": "f57f2cded23b2fcdd78c5cb3806d3af870b994deab4ef291f96f53ea36f46477"
+  },
+  "baseReview": {
+    "path": "work/agents/remaining-math/reduction-geometry-review.json",
+    "sha256": "0918692f08a3b163b9561b5a5c90954838b1cca347d605571e4f1e1018700a88",
+    "reuse": "上轮完整sections、题面/原问/来源快照、数学分类及PNG实际视看结论；当前仅核必要修正和完整JSON差异。"
+  },
+  "diffEvidence": {
+    "path": "work/reduction-geometry-main/fix-diff.json",
+    "sha256": "c7ed15465df9d6da99ccc48b02b74b3167bff7c1a98d2a40b25c7395b6629d7e",
+    "independentlyComparedAllFourJSON": true,
+    "studentBodyFieldsChanged": 3,
+    "authorOnlyChanges": "四稿各一处notationNormalization说明",
+    "files": [
+      {
+        "file": "work/reduction-geometry-main/U41.json",
+        "beforeSHA256": "4f840600569b7988112c4e00b2fe2004944d49b9f78da33def9f6f3c5f6deb3c",
+        "changedPointers": [
+          "/authorMetadata/notationNormalization"
+        ],
+        "sourceSnapshotsUnchanged": true
+      },
+      {
+        "file": "work/reduction-geometry-main/U42.json",
+        "beforeSHA256": "f76ff2b293e8cd85f3b33b0cf66ae0545af72d01122fce2b91567fe28d920a68",
+        "changedPointers": [
+          "/authorMetadata/notationNormalization"
+        ],
+        "sourceSnapshotsUnchanged": true
+      },
+      {
+        "file": "work/reduction-geometry-main/U43.json",
+        "beforeSHA256": "a0cef22a66a25a813459afd69ec5581147d440f44214c715fb635d794f40f65c",
+        "changedPointers": [
+          "/authorMetadata/notationNormalization",
+          "/sections/3/blocks/4/text",
+          "/sections/3/blocks/5/latex"
+        ],
+        "sourceSnapshotsUnchanged": true
+      },
+      {
+        "file": "work/reduction-geometry-main/U44.json",
+        "beforeSHA256": "b3ca5b06d774215995a8dda751d4ba58bb4ad321278058f2cc89adb9d6a5fc0d",
+        "changedPointers": [
+          "/authorMetadata/notationNormalization",
+          "/sections/1/blocks/0/stem"
+        ],
+        "sourceSnapshotsUnchanged": true
+      }
+    ],
+    "unexpectedChanges": []
+  },
+  "closedFindings": [
+    {
+      "id": "RG-TRIG-BRANCH",
+      "status": "closed",
+      "location": "U43 /sections/3/blocks/4/text",
+      "verification": "u∈[-π/3,π/3]上sin严格增加、cos≥1/2>0，新表述准确；dx与根式均保留正cos因子，无分支遗漏。"
+    },
+    {
+      "id": "RG-TRIG-POWER-BRIDGE",
+      "status": "closed",
+      "location": "U43 /sections/3/blocks/5/latex",
+      "verification": "明确cos²u=(1+cos2u)/2，L=2∫(1+cos2u)du，原函数2u+sin2u及两端值4π/3+√3正确。降幂—求积桥接完整。"
+    },
+    {
+      "id": "RG-CASES-ROW-SEPARATOR",
+      "status": "closed",
+      "location": "U44 /sections/1/blocks/0/stem",
+      "verification": "解码后cases行间为两个反斜杠；命令仍为单反斜杠。stem与raw完整题面（移除历史标签后）逐字一致，两个参数式、参数区间及体积/表面积两项所求齐全。"
+    }
+  ],
+  "requiredFindings": [],
+  "figureEvidence": {
+    "pngAndSvgUnchanged": true,
+    "reuseActuallyViewedPNGFromBaseReview": true,
+    "reViewedThisClosure": false,
+    "reason": "字节哈希均同上轮已实看图，不重复渲染或查看。"
+  },
+  "classification": "复用完整review的固定尺度建议及selectedTeachingRoutes/witness分离；本次不改变库或扩大basicActions。2023单ARC仍须主控显式批准局部圆段求值尺度，不能把课堂三角换元静默算基础动作。",
+  "studentStatus": "无学生实测；无WPS验收声明",
+  "writeBoundary": "仅本隔离目录closure；未改正文、来源、方法库、方案、总账或正式文档"
+}

@@ -1,0 +1,490 @@
+{
+  "schemaVersion": "main-learning-body-v1",
+  "unitId": "U10",
+  "workedParentIds": [
+    "M2-2016-Q16"
+  ],
+  "sections": [
+    {
+      "id": "U10_START",
+      "title": "十  绝对值积分与全域最小值",
+      "level": 1,
+      "blocks": [
+        {
+          "kind": "question",
+          "id": "Q_M2_2016_Q16",
+          "parentId": "M2-2016-Q16",
+          "rangeIds": [
+            "M2-2016-Q16-WHOLE"
+          ],
+          "stem": "设函数 $f(x)=\\displaystyle\\int_0^1|t^2-x^2|\\,dt$（$x>0$），求 $f'(x)$，并求 $f(x)$ 的最小值。",
+          "options": null,
+          "score": 10,
+          "sources": [
+            {
+              "sourceId": "src13",
+              "kind": "answer",
+              "relativePath": "资料/答案解析/数学二解析2016.pdf",
+              "physicalPage": 5,
+              "printedPage": null,
+              "sha256": "8b3ef1bb98131eae2841b6aebb7282a069a8f8113deb954f9eb2f1d39ee7b98e",
+              "pageVerification": "本轮对应完整题段已实看，页定位见physicalPage；参考结果已比较。"
+            },
+            {
+              "sourceId": "src0",
+              "kind": "paper",
+              "relativePath": "资料/真题原卷/2016年考研数学（二）真题.pdf",
+              "physicalPage": 2,
+              "printedPage": 2,
+              "sha256": "37c1683df5f7df67fa4396468a363dbb79cd1a1bd6c400b3c676acb3685b522c",
+              "pageVerification": "本轮对应完整题段已实看，页定位见physicalPage；参考结果已比较。"
+            }
+          ],
+          "originalParts": []
+        },
+        {
+          "kind": "heading",
+          "text": "本题有两个所求，最后都要回答",
+          "id": null,
+          "level": 3
+        },
+        {
+          "kind": "paragraph",
+          "text": "先求整个定义域内的导数，再求函数的最小值。计算完一段后，要继续检查另一段和接点，最后核全域。"
+        },
+        {
+          "kind": "note",
+          "text": "前置　幂函数积分、分段函数求导及导数符号。本节先补定积分计算，再用位置图确定拆分。",
+          "styleRole": "旁注"
+        },
+        {
+          "kind": "reference",
+          "text": "先学积分变量与上下限",
+          "target": "ABS_BASIC",
+          "resolution": "正文定位；跳转阶段统一接线"
+        },
+        {
+          "kind": "reference",
+          "text": "看变号点位置",
+          "target": "ABS_SPLIT",
+          "resolution": "正文定位；跳转阶段统一接线"
+        },
+        {
+          "kind": "reference",
+          "text": "完整导数与最小值",
+          "target": "ABS_MIN",
+          "resolution": "正文定位；跳转阶段统一接线"
+        }
+      ]
+    },
+    {
+      "id": "ABS_BASIC",
+      "title": "定积分  对谁积分，谁才变化",
+      "level": 2,
+      "blocks": [
+        {
+          "kind": "paragraph",
+          "text": "记号 $\\int_a^b g(t)\\,dt$ 表示对 $t$ 的累积，$a,b$ 是上下限。连续函数在闭区间上可积；若 $G^\\prime=g$，可用基本定理计算："
+        },
+        {
+          "kind": "equation",
+          "latex": "\\int_a^b g(t)\\,dt=G(b)-G(a)=\\left[G(t)\\right]_a^b.",
+          "editable": true
+        },
+        {
+          "kind": "paragraph",
+          "text": "先求原函数，再代上限减下限。被积函数有正有负时，积分是带符号的累积；不能一律当作正面积。"
+        },
+        {
+          "kind": "heading",
+          "text": "这一步需要的幂函数积分",
+          "level": 3,
+          "id": null
+        },
+        {
+          "kind": "equation",
+          "latex": "\\int t^n\\,dt=\\frac{t^{n+1}}{n+1}+C\\quad(n=0,1,2,\\ldots),\\qquad\\int k\\,dt=kt+C.",
+          "editable": true
+        },
+        {
+          "kind": "paragraph",
+          "text": "这里 $k$ 对积分变量 $t$ 是常数。把右边求导，幂指数降一次，系数 $n+1$ 正好抵消，便回到左边。"
+        },
+        {
+          "kind": "equation",
+          "latex": "\\left(\\frac{t^3}{3}\\right)^\\prime=t^2,\\qquad (kt)^\\prime=k.",
+          "editable": true
+        },
+        {
+          "kind": "heading",
+          "text": "本题积分变量是t，参数是x",
+          "id": null,
+          "level": 3
+        },
+        {
+          "kind": "equation",
+          "latex": "\\int x^2\\,dt=x^2t+C,\\qquad\\int t^2\\,dt=\\frac{t^3}{3}+C.",
+          "editable": true
+        },
+        {
+          "kind": "paragraph",
+          "text": "固定 $x$ 后，$x^2$ 就是对 $t$ 而言的常数。积分完成，结果才成为关于 $x$ 的函数。"
+        },
+        {
+          "kind": "equation",
+          "latex": "\\int_0^1(x^2-t^2)\\,dt=\\left[x^2t-\\frac{t^3}{3}\\right]_0^1=x^2-\\frac13.",
+          "editable": true
+        },
+        {
+          "kind": "heading",
+          "text": "绝对值先判断里面的符号",
+          "id": null,
+          "level": 3
+        },
+        {
+          "kind": "equation",
+          "latex": "\\left|q\\right|=\\begin{cases}-q,&q<0,\\\\q,&q\\ge0.\\end{cases}",
+          "editable": true
+        },
+        {
+          "kind": "paragraph",
+          "text": "不能未经判号就删去绝对值。若内部符号在积分区间内变化，要在变号处把积分拆开。"
+        }
+      ]
+    },
+    {
+      "id": "ABS_SPLIT",
+      "title": "变号点在不在积分区间内",
+      "level": 2,
+      "blocks": [
+        {
+          "kind": "paragraph",
+          "text": "第一笔同时写范围和因式分解："
+        },
+        {
+          "kind": "equation",
+          "latex": "t\\in[0,1],\\quad x>0,\\quad t^2-x^2=(t-x)(t+x).",
+          "editable": true
+        },
+        {
+          "kind": "paragraph",
+          "text": "因为 $t+x>0$，符号只取决于 $t-x$。把 $x$ 当固定数，看点 $t=x$ 落在哪里。"
+        },
+        {
+          "kind": "figure",
+          "path": "content/U10/assets/绝对值变号点与积分范围.png",
+          "sha256": "38a90b1ff1a0406d2c635bb5bc2d3cd8b041588ee63d5739afe7ae96abf80613",
+          "role": "教学示意"
+        },
+        {
+          "kind": "heading",
+          "text": "零点在内部  要拆成两段",
+          "id": null,
+          "level": 3
+        },
+        {
+          "kind": "equation",
+          "latex": "f(x)=\\int_0^x(x^2-t^2)\\,dt+\\int_x^1(t^2-x^2)\\,dt\\quad(0<x<1).",
+          "editable": true
+        },
+        {
+          "kind": "paragraph",
+          "text": "左段 $t<x$，取相反数；右段 $t>x$，原样保留。在点 $t=x$ 处两式都是0。"
+        }
+      ]
+    },
+    {
+      "id": "ABS_CALC",
+      "title": "把两类参数的积分都算完",
+      "level": 2,
+      "blocks": [
+        {
+          "kind": "heading",
+          "text": "当零点在内部",
+          "id": null,
+          "level": 3
+        },
+        {
+          "kind": "equation",
+          "latex": "f(x)=\\left[x^2t-\\frac{t^3}{3}\\right]_0^x+\\left[\\frac{t^3}{3}-x^2t\\right]_x^1.",
+          "editable": true
+        },
+        {
+          "kind": "equation",
+          "latex": "=\\frac23x^3+\\left(\\frac13-x^2+\\frac23x^3\\right)=\\frac43x^3-x^2+\\frac13\\quad(0<x<1).",
+          "editable": true
+        },
+        {
+          "kind": "paragraph",
+          "text": "逐段代上下限后再合并，不要把第二段的下限减号漏掉。"
+        },
+        {
+          "kind": "heading",
+          "text": "当零点到达右端或越过右端",
+          "id": null,
+          "level": 3
+        },
+        {
+          "kind": "paragraph",
+          "text": "$x\\ge1$ 时整个积分区间内 $t\\le x$，所以全部取相反数："
+        },
+        {
+          "kind": "equation",
+          "latex": "f(x)=\\int_0^1(x^2-t^2)\\,dt=x^2-\\frac13\\quad(x\\ge1).",
+          "editable": true
+        },
+        {
+          "kind": "heading",
+          "text": "先核接点函数值，再求导",
+          "id": null,
+          "level": 3
+        },
+        {
+          "kind": "equation",
+          "latex": "f(1)=\\frac23,\\qquad\\left.\\left(\\frac43x^3-x^2+\\frac13\\right)\\right|_{x=1}=\\frac23.",
+          "editable": true
+        },
+        {
+          "kind": "paragraph",
+          "text": "两段正确连接。片内分别求导，暂时把接点1留出来："
+        },
+        {
+          "kind": "equation",
+          "latex": "f^\\prime(x)=4x^2-2x\\ (0<x<1),\\qquad f^\\prime(x)=2x\\ (x>1).",
+          "editable": true
+        }
+      ]
+    },
+    {
+      "id": "ABS_MIN",
+      "title": "补接点导数  再判整个正半轴",
+      "level": 2,
+      "blocks": [
+        {
+          "kind": "paragraph",
+          "text": "在 $x=1$ 处用差商核验。把两段公式代入并展开，减去真实点值 $2/3$："
+        },
+        {
+          "kind": "equation",
+          "latex": "\\frac{f(1+h)-f(1)}h=\\begin{cases}2+3h+\\frac43h^2,&h<0,\\\\2+h,&h>0.\\end{cases}",
+          "editable": true
+        },
+        {
+          "kind": "paragraph",
+          "text": "两侧都趋2，因此完整导数为："
+        },
+        {
+          "kind": "equation",
+          "latex": "f^\\prime(x)=\\begin{cases}4x^2-2x,&0<x<1,\\\\2x,&x\\ge1.\\end{cases}",
+          "editable": true
+        },
+        {
+          "kind": "paragraph",
+          "text": "在第一段，$4x^2-2x=2x(2x-1)$。$x=0$ 不在原定义域内，只有 $x=1/2$ 是驻点。"
+        },
+        {
+          "kind": "table",
+          "headers": [
+            "范围",
+            "$f^\\prime$ 的符号",
+            "函数变化"
+          ],
+          "rows": [
+            [
+              "$(0,1/2)$",
+              "负",
+              "严格下降"
+            ],
+            [
+              "$(1/2,1)$",
+              "正",
+              "严格上升"
+            ],
+            [
+              "$[1,+\\infty)$",
+              "正，接点导数为2",
+              "继续严格上升"
+            ]
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "text": "全正半轴上先降后升，且接点正确连接，因此得到全域最小值："
+        },
+        {
+          "kind": "equation",
+          "latex": "\\min_{x>0}f(x)=f\\!\\left(\\frac12\\right)=\\frac16-\\frac14+\\frac13=\\frac14.",
+          "editable": true
+        },
+        {
+          "kind": "heading",
+          "text": "把两个方法的结果接起来",
+          "level": 3,
+          "id": null
+        },
+        {
+          "kind": "table",
+          "headers": [
+            "先拿到什么",
+            "为什么能接下一步",
+            "最后交什么"
+          ],
+          "rows": [
+            [
+              "绝对值拆段后的完整函数",
+              "逐段求导，接点另用真实点值核差商",
+              "整个正半轴的导数"
+            ],
+            [
+              "完整导数与接点连续性",
+              "用导数符号说明全域先降后升",
+              "最小点和最小值，两项所求都完成"
+            ]
+          ]
+        },
+        {
+          "kind": "note",
+          "text": "这道整题需要先完成参数分段计算，再完成全域最值判断。换一种最值证法，也仍须交出原题要求的完整导数。",
+          "styleRole": "旁注"
+        },
+        {
+          "kind": "note",
+          "text": "考场保留按 $t=x$ 拆分后的两段函数、接点差商同趋2、完整导数、全域先降后升及最小值。常规幂积分和逐项加减可合并书写；不能省掉 $x\\ge1$ 分支、接点或原题要求的导数。",
+          "styleRole": "旁注"
+        }
+      ]
+    },
+    {
+      "id": "ABS_REMEDY",
+      "title": "最小值不是只找一个驻点",
+      "level": 2,
+      "blocks": [
+        {
+          "kind": "note",
+          "text": "考点　绝对值分段、定积分、参数函数求导、全域最小值。难点是变号点会越出积分区间；先固定参数看位置，再算函数。",
+          "styleRole": "旁注"
+        },
+        {
+          "kind": "heading",
+          "text": "三个回查动作",
+          "id": null,
+          "level": 3
+        },
+        {
+          "kind": "paragraph",
+          "text": "一看非负：原被积函数非负，所得最小值 $1/4>0$。二看接点：$f(1)=2/3$，左右导数均为2。三看全域：$(0,1/2)$ 下降，后面一直上升，不能只检查某一段。"
+        },
+        {
+          "kind": "equation",
+          "latex": "\\lim_{x\\to0^+}f(x)=\\frac13>\\frac14,\\qquad f(1)=\\frac23>\\frac14.",
+          "editable": true
+        },
+        {
+          "kind": "table",
+          "headers": [
+            "最早卡点",
+            "短补入口",
+            "回来做什么"
+          ],
+          "rows": [
+            [
+              "把参数也按变量积分",
+              {
+                "text": "积分变量",
+                "target": "ABS_BASIC"
+              },
+              "圈 $dt$，固定 $x$ 再算"
+            ],
+            [
+              "在区间外硬拆积分",
+              {
+                "text": "变号点位置图",
+                "target": "ABS_SPLIT"
+              },
+              "先比较x与0、1"
+            ],
+            [
+              "只写两段片内导数",
+              {
+                "text": "接点差商",
+                "target": "ABS_MIN"
+              },
+              "减f(1)，补左右差商"
+            ],
+            [
+              "有驻点就报最小",
+              {
+                "text": "全域符号",
+                "target": "ABS_MIN"
+              },
+              "写全范围和连接"
+            ]
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "text": "在练习册闭卷回做2016年第16题，完整回答导数和最小值。隔日重建分支与接点差商；这是同题保持训练。"
+        },
+        {
+          "kind": "reference",
+          "text": "任务　绝对值积分求导与最小值",
+          "target": "ABS_SPLIT",
+          "resolution": "正文定位；跳转阶段统一接线"
+        },
+        {
+          "kind": "reference",
+          "text": "知识　定积分及参数",
+          "target": "ABS_BASIC",
+          "resolution": "正文定位；跳转阶段统一接线"
+        },
+        {
+          "kind": "reference",
+          "text": "2016年第16题题面",
+          "target": "Q_M2_2016_Q16",
+          "resolution": "正文定位；跳转阶段统一接线"
+        }
+      ]
+    }
+  ],
+  "authorMetadata": {
+    "stage": "隔离审查稿；未合入正文源",
+    "source": "content/U10/正文源.json",
+    "rootMathEvidence": "qa/全册-主控积分六题.json",
+    "classificationDecisions": [
+      {
+        "rangeId": "M2-2016-Q16-WHOLE",
+        "parentId": "M2-2016-Q16",
+        "decision": {
+          "classification": "组合题型",
+          "methodIds": [
+            "M-ABS-SPLIT",
+            "M-SHAPE"
+          ],
+          "methodVersion": "G3-U03-U11-local-v1.0",
+          "witness": [
+            "0<x<1按t=x拆开，f=4x³/3−x²+1/3；x≥1为x²−1/3。",
+            "片内求导4x²−2x及2x，x=1两侧差商2，故全部f′完整。",
+            "(0,1/2)导数负，(1/2,∞)正，唯一全局最小f(1/2)=1/4。"
+          ],
+          "alternativeReview": [
+            "Leibniz在拆分后边界项相消得同一f′；仍需全域最值判定。",
+            "非导数替代：0<x<1时f−1/4=(4x+1)(x−1/2)²/3≥0；x≥1时f−1/4=x²−7/12>0。该完整证据不用M-SHAPE，但使用全局非负比较M-OPT，且不能省去原问f′。",
+            "中位数绝对偏差只给最小点，未完成f′，不合完整单方法。"
+          ],
+          "reason": "建议组合且把M-SHAPE可替换为M-OPT；已核因式分解替代，故不能说“导数符号法必需”。若将求积、求导、最值一并塞入新方法输出，就是按题定制，应拒绝。",
+          "rootAdditionalChecks": [
+            "独立复核配方：(4x+1)(x−1/2)²/3=4x³/3−x²+1/12=f−1/4。x≥1另有x²−7/12>0。",
+            "原问仍须交完整f′；中位数最值论证单独不能完成这个WHOLE。参数积分分段与全局最值在固定尺度下为两个实质任务。"
+          ],
+          "evidence": "qa/全册-U03至U11分类主控终裁.json",
+          "reviewer": "主控亲算与逐范围仲裁；Astra High 非盲独立重推对照",
+          "scopeLimit": "固定方法库与面向本册读者的合理路线范围；不宣称排除所有数学解法。"
+        },
+        "fullOriginalEvidence": "content/U10/正文源.json"
+      }
+    ],
+    "independentProtected": [],
+    "exportPolicy": "只导出sections；作者说明不进入学生主册",
+    "navigation": "统一后验"
+  }
+}

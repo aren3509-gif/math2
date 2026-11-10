@@ -1,0 +1,73 @@
+{
+  "schemaVersion": "det-block-closure-v1.0",
+  "actualModel": "gpt-6-astra",
+  "reasoningEffort": "high",
+  "status": "passed",
+  "inputSHA256": {
+    "work/determinant-block-main/U50.json": "afb0e1c45e7f69e688bd68acf8f6e8d16625d37fe783892dd6850f4861c98a91",
+    "work/determinant-block-main/U51.json": "306dfceba0bec1aa6036cee6c04f89ed8e370755b4472df3b023cd8615def633"
+  },
+  "requiredFindings": [],
+  "baseReview": {
+    "path": "work/agents/remaining-math/det-block-review.json",
+    "sha256": "a2e1c90a6acdc8b9b500e5826ad8661eaeedf8976f8a816776000e13e599a9b5",
+    "reuse": "完整两节42块、全部原题/选项、2023跨页原卷与解析实际视看结论；本次只核U50三处修正及全部JSON差异。"
+  },
+  "diffEvidence": {
+    "path": "work/determinant-block-main/fix-diff.json",
+    "sha256": "a47008542c979723ff3194adfcccc3483b289dbee9a85b0390c61ad1fb2c8b7d",
+    "independentlyComparedTwoCompleteJSON": true,
+    "files": [
+      {
+        "file": "work/determinant-block-main/U50.json",
+        "beforeSHA256": "ddc362f653e83d2d7ebd35db031e7869ddbbd8fe84c62fb9545b10affec8e00b",
+        "changedPointers": [
+          "/sections/1/blocks/1/text",
+          "/sections/1/blocks/4/rows/2/1",
+          "/sections/2/blocks/9/text"
+        ],
+        "sourceSnapshotsAndAllAuthorMetadataUnchanged": true
+      },
+      {
+        "file": "work/determinant-block-main/U51.json",
+        "beforeSHA256": "306dfceba0bec1aa6036cee6c04f89ed8e370755b4472df3b023cd8615def633",
+        "changedPointers": [],
+        "sourceSnapshotsAndAllAuthorMetadataUnchanged": true
+      }
+    ],
+    "bodyFieldsChanged": 3,
+    "unexpectedChanges": [],
+    "U51ByteIdentical": true
+  },
+  "closedFindings": [
+    {
+      "id": "DB-PERMUTATION-PARITY",
+      "status": "closed",
+      "location": "U50 /sections/1/blocks/1/text",
+      "verification": "按行顺序记所选列号j1,…,jn，前大后小构成逆序对；总数偶取正奇取负，完整解释原先未定义奇偶术语。明确实际展开仍用位置符号，不强加排列求和算法。"
+    },
+    {
+      "id": "DB-FACTOR-WORDING",
+      "status": "closed",
+      "location": "U50 /sections/1/blocks/4/rows/2/1",
+      "verification": "清楚说明原一行是新行k倍时D=kD′，n行各提k总因子k^n，列同理；消除外乘标量歧义。"
+    },
+    {
+      "id": "DB-EARLY-NULLVECTOR-CHECK",
+      "status": "closed",
+      "location": "U50 /sections/2/blocks/9/text",
+      "verification": "a2依次倍加实现R1−R2+R3−R4，a−2实现R1−R2−R3+R4，逐项有限四则核结果皆(0,0,0,0)；仅使用已教倍加与零行展开，不再前置矩阵乘法/零空间。"
+    }
+  ],
+  "sourceEvidenceReuse": {
+    "inputSHA256": {
+      "work/agents/2019/fullbook-linear/paper-2023-2.png": "9e290d6c28fb76fe32846df690300762f2c0d0329f21f514d87892246ad1139b",
+      "work/agents/2019/fullbook-linear/paper-2023-3.png": "f2f46fc580918e5357ffbd0cc9a3f8ebb56c910a937b54dc98d79665d48961e4",
+      "work/agents/2019/fullbook-linear/answer-2023-3.png": "4a550d3e28da7b109215b4f82b70cdf10e4c37173dfe0a98a1e6a1a06c67006a"
+    },
+    "actualPriorView": "上轮已实际看原卷2023第2/3页与解析第3页，D公式和B字母印误已核；本次来源快照未变，不重复查看或渲染。"
+  },
+  "classification": "保留既有2020Q14单M-DET与2023Q08单M-MEQ，未增方法/支持题计数或扩基础动作。",
+  "approvalScope": "作者完整数学、原问/选项与零基础前置教学闭环通过；不是WPS/页面跳转、正式发布或学生实测通过。",
+  "writeBoundary": "仅本隔离closure，无正式文件修改"
+}

@@ -1,0 +1,755 @@
+{
+  "schemaVersion": "fullbook-unit-draft-v1",
+  "status": "完整可审底稿，非正式已发布",
+  "actualModel": "gpt-6.1-sol",
+  "reasoningEffort": "high (inherited dispatch)",
+  "studentReleaseRule": "预留2021/2022/2026仅作者；首次题册只给中性题号和完整题面，不附方法、答案、针对选项补救。questionRecords为作者订正源，不能整包直接导出学生首版。",
+  "authorEvidence": {
+    "independentFile": "independent-POW-ASY-before-answer.json",
+    "answersComparedAfterIndependentSaved": true,
+    "sourcePages": "source-pages/",
+    "disagreements": [],
+    "limitations": "主控尚未独立复核；全册、WPS及学生表现均不在本代理通过范围。"
+  },
+  "unitId": "U-LIM-ASY-draft",
+  "title": "渐近线：先定方向，再求斜率和截距",
+  "dependsOn": [
+    "A01",
+    "A02",
+    "L01",
+    "M-EQ"
+  ],
+  "learningOutcomes": [
+    "根据定义域区分有限奇点与正负无穷。",
+    "能从k=lim f/x和b=lim(f−kx)输出并核对渐近线。",
+    "知道斜率与截距精度不同，必要时回到D01后的展开。"
+  ],
+  "shortPrerequisites": [
+    {
+      "id": "ASY-B01",
+      "title": "直线靠近曲线是什么意思",
+      "body": [
+        {
+          "text": "斜渐近线不是只要求两者比值趋1，而是函数值减去直线趋0。先找k，再找b。k须有限非零；k=0是水平渐近线。",
+          "math": "\\lim_{x\\to\\pm\\infty}[f(x)-(kx+b)]=0,\\quad k=\\lim\\frac{f(x)}x,\\quad b=\\lim[f(x)-kx]"
+        },
+        {
+          "text": "只有斜率极限不够。若截距不是有限值，这个方向没有这条斜渐近线。正负无穷必须分别核，题目定义域只含一端时仅核该端。"
+        }
+      ],
+      "returnTo": "2016Q9步骤②；2017Q9步骤②"
+    },
+    {
+      "id": "ASY-B02",
+      "title": "把差化成可求的极限",
+      "body": [
+        {
+          "text": "有理式先除出整式；反三角函数先核自变量趋向；对数先用积商规则。基本极限只替换完整乘除因子，不把相减两项各自替换成相同首项。",
+          "math": "\\ln(e+v)-1=\\ln(1+v/e)"
+        }
+      ],
+      "returnTo": "带做步骤①"
+    }
+  ],
+  "method": {
+    "id": "M-ASY",
+    "input": "给定函数与指定方向",
+    "conditions": [
+      "原函数在趋近方向有定义",
+      "斜率极限有限非零",
+      "截距极限有限"
+    ],
+    "firstWrittenLine": "写定义域与可趋近的方向；随后写k=lim f(x)/x。",
+    "steps": [
+      "查定义域与有限可疑点",
+      "按正负无穷分别求斜率k",
+      "将f−kx准确整理后求截距b",
+      "写直线并检差趋0"
+    ],
+    "branches": [
+      "k=0转水平线",
+      "有限奇点一侧极限为无穷即有竖直线",
+      "截距出现相消需更高精度时回接Taylor",
+      "题目同时问凹凸时保留完整导数任务并列输出"
+    ],
+    "output": "指定或全部渐近线及方向"
+  },
+  "guidedExampleId": "M2-2016-Q09",
+  "guidedExample": {
+    "goal": "求原曲线的斜渐近线。",
+    "why": "函数含一次增长主项与趋常数部分，按斜率、截距两步比直接求导更稳。",
+    "first": "\\frac{x^3}{1+x^2}=x-\\frac{x}{1+x^2}",
+    "steps": [
+      {
+        "text": "① 定义域是全体实数，两端都应检查。先作多项式除法，把增长的一次项与趋0的余项分开。",
+        "math": "f(x)=x-\\frac{x}{1+x^2}+\\arctan(1+x^2)"
+      },
+      {
+        "text": "② 两端都令x趋无穷。反正切的自变量1+x²均趋正无穷，所以极限均为π/2。",
+        "math": "k_\\pm=\\lim_{x\\to\\pm\\infty}\\frac{f(x)}x=1,\\quad b_\\pm=\\lim_{x\\to\\pm\\infty}\\left[-\\frac{x}{1+x^2}+\\arctan(1+x^2)\\right]=\\frac\\pi2"
+      },
+      {
+        "text": "③ 写直线，并以差趋0复验。",
+        "math": "y=x+\\frac\\pi2,\\qquad\\lim_{x\\to\\pm\\infty}\\left[f(x)-x-\\frac\\pi2\\right]=0"
+      }
+    ],
+    "difficulty": "负无穷处x²仍正，反正切极限不能跟着x改号。",
+    "mistake": "只得斜率1就写y=x，漏截距。",
+    "repair": "回ASY-B01写f−kx后再求极限，返回步骤②。"
+  },
+  "independentPractice": {
+    "neutralQuestionIds": [
+      "M2-2017-Q09"
+    ],
+    "scope": "不同原题的同完整任务，暂拟独立；待主控用途批准，不声称学生未接触已核。"
+  },
+  "allocationProposal": {
+    "guided": "M2-2016-Q09",
+    "independent": "M2-2017-Q09",
+    "consolidationAfterAttempt": "M2-2023-Q01",
+    "delayedDifferentStructure": "M2-2025-Q12",
+    "deferredUntilD01": "M2-2020-Q15",
+    "reservedAuthorOnly": "M2-2021-Q18"
+  },
+  "errorsAndRemediation": [
+    {
+      "error": "只找到k，没有算b。",
+      "repair": "回ASY-B01写f−kx，返回带做步骤②。"
+    },
+    {
+      "error": "左右无穷混用同一分段式。",
+      "repair": "回A02先标每段定义域，分别求两端。"
+    },
+    {
+      "error": "相减处直接用等价。",
+      "repair": "回ASY-B02准确变形；有理化或除法不够时再转D01后展开。"
+    }
+  ],
+  "delayedPlan": {
+    "nextDay": "不看解答重做已错的截距步骤，标保持。",
+    "oneWeek": "主控核准后用尚未暴露的不同结构题；已展示则按重试记录。"
+  },
+  "visualPlan": "先按公式定义教学，无需增加装饰图；若主控发现靠近直线的几何理解阻断，再绘只含已示范函数的教学示意，不能提前泄露独立题。",
+  "questionRecords": [
+    {
+      "parentId": "M2-2016-Q09",
+      "rangeIds": [
+        "M2-2016-Q09-WHOLE"
+      ],
+      "score": 4,
+      "kind": "fill",
+      "stem": "曲线 $y=\\dfrac{x^3}{1+x^2}+\\arctan(1+x^2)$ 的斜渐近线方程为________。",
+      "options": null,
+      "sources": [
+        {
+          "sourceId": "src13",
+          "kind": "answer",
+          "relativePath": "资料/答案解析/数学二解析2016.pdf",
+          "physicalPage": 3,
+          "printedPage": null,
+          "sha256": "8b3ef1bb98131eae2841b6aebb7282a069a8f8113deb954f9eb2f1d39ee7b98e",
+          "pageVerification": "历史定位，待本轮逐页核对"
+        },
+        {
+          "sourceId": "src0",
+          "kind": "paper",
+          "relativePath": "资料/真题原卷/2016年考研数学（二）真题.pdf",
+          "physicalPage": 2,
+          "printedPage": 2,
+          "sha256": "37c1683df5f7df67fa4396468a363dbb79cd1a1bd6c400b3c676acb3685b522c",
+          "pageVerification": "主控原页已核"
+        }
+      ],
+      "sourceStatus": "原卷页完整实看；解析在独立推导保存后实看，一致",
+      "authorOnlyReserved": false,
+      "answer": "y=x+π/2",
+      "prerequisites": [
+        "A01",
+        "A02",
+        "L01"
+      ],
+      "classificationCandidate": "M-ASY单方法",
+      "independentDerivation": [
+        "定义域R。多项式除法x³/(1+x²)=x−x/(1+x²)。",
+        "当x→±∞，y−x=−x/(1+x²)+arctan(1+x²)→π/2；y/x→1。两端同一条斜渐近线y=x+π/2。"
+      ],
+      "teaching": {
+        "goal": "求原曲线的斜渐近线。",
+        "why": "函数含一次增长主项与趋常数部分，按斜率、截距两步比直接求导更稳。",
+        "first": "\\frac{x^3}{1+x^2}=x-\\frac{x}{1+x^2}",
+        "steps": [
+          {
+            "text": "① 定义域是全体实数，两端都应检查。先作多项式除法，把增长的一次项与趋0的余项分开。",
+            "math": "f(x)=x-\\frac{x}{1+x^2}+\\arctan(1+x^2)"
+          },
+          {
+            "text": "② 两端都令x趋无穷。反正切的自变量1+x²均趋正无穷，所以极限均为π/2。",
+            "math": "k_\\pm=\\lim_{x\\to\\pm\\infty}\\frac{f(x)}x=1,\\quad b_\\pm=\\lim_{x\\to\\pm\\infty}\\left[-\\frac{x}{1+x^2}+\\arctan(1+x^2)\\right]=\\frac\\pi2"
+          },
+          {
+            "text": "③ 写直线，并以差趋0复验。",
+            "math": "y=x+\\frac\\pi2,\\qquad\\lim_{x\\to\\pm\\infty}\\left[f(x)-x-\\frac\\pi2\\right]=0"
+          }
+        ],
+        "difficulty": "负无穷处x²仍正，反正切极限不能跟着x改号。",
+        "mistake": "只得斜率1就写y=x，漏截距。",
+        "repair": "回ASY-B01写f−kx后再求极限，返回步骤②。"
+      },
+      "check": "直接y−(x+π/2)→0；不能把arctan(1+x²)在负无穷误作−π/2。",
+      "audience": "仅作者；主控批准用途后分离首次题面与尝试后订正",
+      "reviewStatus": "施工者自审；待主控数学/教学/用途/集成审查"
+    },
+    {
+      "parentId": "M2-2017-Q09",
+      "rangeIds": [
+        "M2-2017-Q09-WHOLE"
+      ],
+      "score": 4,
+      "kind": "fill",
+      "stem": "曲线 $y=x\\left(1+\\arcsin\\dfrac2x\\right)$ 的斜渐近线方程为 ______。",
+      "options": null,
+      "sources": [
+        {
+          "sourceId": "src14",
+          "kind": "answer",
+          "relativePath": "资料/答案解析/数学二解析2017.pdf",
+          "physicalPage": 2,
+          "printedPage": null,
+          "sha256": "1d3139cd551956372dec524156132f099a54f23eb05812d07feec9679000bb16",
+          "pageVerification": "历史定位，待本轮逐页核对"
+        },
+        {
+          "sourceId": "src1",
+          "kind": "paper",
+          "relativePath": "资料/真题原卷/2017年考研数学（二）真题.pdf",
+          "physicalPage": 2,
+          "printedPage": 2,
+          "sha256": "a9628443881a31ebeafa9b2e6599adb1e2cfff72c8fe01adc9547ff53663f839",
+          "pageVerification": "主控原页已核"
+        }
+      ],
+      "sourceStatus": "原卷页完整实看；解析在独立推导保存后实看，一致",
+      "authorOnlyReserved": false,
+      "answer": "y=x+2",
+      "prerequisites": [
+        "A01",
+        "A02",
+        "L01"
+      ],
+      "classificationCandidate": "M-ASY单方法",
+      "independentDerivation": [
+        "反正弦实值要求|x|≥2，两端均可趋∞。令t=2/x→0。arcsin t/t→1，可由v=arcsin t和sin v/v→1得到。",
+        "y/x=1+arcsin(2/x)→1；y−x=2[arcsin t/t]→2，故两端斜渐近线均为y=x+2。"
+      ],
+      "teaching": {
+        "goal": "求斜渐近线，并检查两端的截距符号。",
+        "why": "括号趋1可给斜率，括号内的小量还乘x，必须另算差值。",
+        "first": "\\left|\\frac2x\\right|\\le1\\Longrightarrow |x|\\ge2;\\qquad k_\\pm=\\lim_{x\\to\\pm\\infty}\\left(1+\\arcsin\\frac2x\\right)",
+        "steps": [
+          {
+            "text": "① 定义域含正负两端，斜率都为1。",
+            "math": "k_\\pm=1"
+          },
+          {
+            "text": "② 求截距时把乘x的小量写成基本比值。设u=2/x，两端u都趋0。",
+            "math": "b_\\pm=\\lim_{x\\to\\pm\\infty}x\\arcsin\\frac2x=2\\lim_{u\\to0}\\frac{\\arcsin u}{u}=2"
+          },
+          {
+            "text": "③ 若还未记反正弦比值，令v=arcsin u，利用sin v/v→1即可。",
+            "math": "\\frac{\\arcsin u}{u}=\\frac v{\\sin v}\\to1;\\qquad y=x+2"
+          }
+        ],
+        "difficulty": "负无穷时两个负因子相乘，截距仍正。",
+        "mistake": "用括号趋1就断言函数减x趋0。",
+        "repair": "回ASY-B01分开斜率与截距，返回步骤②。"
+      },
+      "check": "x→−∞时arcsin(2/x)<0而x也负，乘积仍趋+2。",
+      "audience": "仅作者；主控批准用途后分离首次题面与尝试后订正",
+      "reviewStatus": "施工者自审；待主控数学/教学/用途/集成审查"
+    },
+    {
+      "parentId": "M2-2020-Q15",
+      "rangeIds": [
+        "M2-2020-Q15-WHOLE"
+      ],
+      "score": 10,
+      "kind": "solution",
+      "stem": "（本题满分10分）求曲线 $y=\\dfrac{x^{1+x}}{(1+x)^x}$（$x>0$）的斜渐近线方程。",
+      "options": null,
+      "sources": [
+        {
+          "sourceId": "src17",
+          "kind": "answer",
+          "relativePath": "资料/答案解析/数学二解析2020.pdf",
+          "physicalPage": 4,
+          "printedPage": null,
+          "sha256": "19bea13de6d530127921a3917f0dabdbd5e6f158d3ae6747426611de5b553f2c",
+          "pageVerification": "历史定位，待本轮逐页核对"
+        },
+        {
+          "sourceId": "src17",
+          "kind": "answer",
+          "relativePath": "资料/答案解析/数学二解析2020.pdf",
+          "physicalPage": 5,
+          "printedPage": null,
+          "sha256": "19bea13de6d530127921a3917f0dabdbd5e6f158d3ae6747426611de5b553f2c",
+          "pageVerification": "历史定位，待本轮逐页核对"
+        },
+        {
+          "sourceId": "src4",
+          "kind": "paper",
+          "relativePath": "资料/真题原卷/2020年考研数学（二）真题.pdf",
+          "physicalPage": 3,
+          "printedPage": 2,
+          "sha256": "16418550646092f294bc9e2987f405f26061270ffda0d731ff992c036ae96a69",
+          "pageVerification": "主控原页已核"
+        }
+      ],
+      "sourceStatus": "原卷页完整实看；解析在独立推导保存后实看，一致",
+      "authorOnlyReserved": false,
+      "answer": "y=x/e+1/(2e)",
+      "prerequisites": [
+        "A01",
+        "L01",
+        "D01"
+      ],
+      "classificationCandidate": "渐近线定义串联二阶展开及指数还原；待主控审方法必要性，不吞并为简单代入",
+      "independentDerivation": [
+        "定义域x>0，只在x→+∞求斜渐近线。改写y=xA，A=(1+1/x)^(−x)，lnA=−x ln(1+1/x)→−1，故k=1/e。",
+        "令t=1/x→0+。二阶展开ln(1+t)=t−t²/2+o(t²)，lnA=−1+t/2+o(t)。",
+        "A=e^(−1)exp[t/2+o(t)]=e^(−1)[1+t/2+o(t)]。因此b=lim x(A−1/e)=1/(2e)。",
+        "得到y=x/e+1/(2e)+o(1)，所求斜渐近线如上。"
+      ],
+      "teaching": {
+        "goal": "求x>0时曲线的斜渐近线。",
+        "why": "先算y/x得斜率；截距中的首项抵消要保留下一阶，回接Taylor精度。",
+        "first": "y=xA(x),\\qquad A(x)=\\left(1+\\frac1x\\right)^{-x};\\quad\\ln A=-x\\ln\\left(1+\\frac1x\\right)",
+        "steps": [
+          {
+            "text": "① 定义域只需x→+∞。基本对数极限给ln A→−1，故斜率为1/e。",
+            "math": "k=\\lim_{x\\to+\\infty}\\frac yx=\\frac1e"
+          },
+          {
+            "text": "② 截距要求x[A−1/e]，先令t=1/x，保留ln(1+t)的二阶。",
+            "math": "\\ln(1+t)=t-\\frac{t^2}{2}+o(t^2),\\quad \\ln A=-1+\\frac t2+o(t)"
+          },
+          {
+            "text": "③ 把对数误差传回指数，使用exp v−1∼v。",
+            "math": "A=\\frac1e\\exp\\left[\\frac t2+o(t)\\right]=\\frac1e\\left[1+\\frac t2+o(t)\\right]"
+          },
+          {
+            "text": "④ 差值趋常数即截距。",
+            "math": "b=\\lim_{x\\to+\\infty}x\\left(A-\\frac1e\\right)=\\frac1{2e};\\quad y=\\frac xe+\\frac1{2e}"
+          },
+          {
+            "text": "⑤ 最后检验差趋0。",
+            "math": "y-\\frac xe-\\frac1{2e}=o(1)\\to0"
+          }
+        ],
+        "difficulty": "斜率算对不保证截距算对；须把上一阶精度再提高。",
+        "selectionReason": "斜率用基本幂，截距用二阶精度",
+        "breakthrough": "f/x极限不够确定截距；按本题第一笔依次落实，不转入本题未要求的其他任务。",
+        "errorsAndRemediation": [
+          {
+            "wrong": "只给斜率就写y=kx",
+            "returnAnchor": "ASY-B01",
+            "action": "还算f−kx"
+          },
+          {
+            "wrong": "一阶等价相减丢常数",
+            "returnAnchor": "TAY-R02",
+            "action": "对A−e^(−1)保留1/x项"
+          }
+        ]
+      },
+      "check": "求k只需A首项，求b需再精确一阶；把A直接替换1/e后相减会错误得到0。",
+      "audience": "仅作者；主控批准用途后分离首次题面与尝试后订正",
+      "reviewStatus": "施工者自审；待主控数学/教学/用途/集成审查",
+      "completeParentTeaching": [
+        {
+          "goal": "求x>0时曲线的斜渐近线。",
+          "why": "先算y/x得斜率；截距中的首项抵消要保留下一阶，回接Taylor精度。",
+          "first": "y=xA(x),\\qquad A(x)=\\left(1+\\frac1x\\right)^{-x};\\quad\\ln A=-x\\ln\\left(1+\\frac1x\\right)",
+          "steps": [
+            {
+              "text": "① 定义域只需x→+∞。基本对数极限给ln A→−1，故斜率为1/e。",
+              "math": "k=\\lim_{x\\to+\\infty}\\frac yx=\\frac1e"
+            },
+            {
+              "text": "② 截距要求x[A−1/e]，先令t=1/x，保留ln(1+t)的二阶。",
+              "math": "\\ln(1+t)=t-\\frac{t^2}{2}+o(t^2),\\quad \\ln A=-1+\\frac t2+o(t)"
+            },
+            {
+              "text": "③ 把对数误差传回指数，使用exp v−1∼v。",
+              "math": "A=\\frac1e\\exp\\left[\\frac t2+o(t)\\right]=\\frac1e\\left[1+\\frac t2+o(t)\\right]"
+            },
+            {
+              "text": "④ 差值趋常数即截距。",
+              "math": "b=\\lim_{x\\to+\\infty}x\\left(A-\\frac1e\\right)=\\frac1{2e};\\quad y=\\frac xe+\\frac1{2e}"
+            },
+            {
+              "text": "⑤ 最后检验差趋0。",
+              "math": "y-\\frac xe-\\frac1{2e}=o(1)\\to0"
+            }
+          ],
+          "difficulty": "斜率算对不保证截距算对；须把上一阶精度再提高。",
+          "selectionReason": "斜率用基本幂，截距用二阶精度",
+          "breakthrough": "f/x极限不够确定截距；按本题第一笔依次落实，不转入本题未要求的其他任务。",
+          "errorsAndRemediation": [
+            {
+              "wrong": "只给斜率就写y=kx",
+              "returnAnchor": "ASY-B01",
+              "action": "还算f−kx"
+            },
+            {
+              "wrong": "一阶等价相减丢常数",
+              "returnAnchor": "TAY-R02",
+              "action": "对A−e^(−1)保留1/x项"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "parentId": "M2-2021-Q18",
+      "rangeIds": [
+        "M2-2021-Q18-WHOLE"
+      ],
+      "score": 12,
+      "kind": "solution",
+      "stem": "（18）（本题满分12分） 已知 $f(x)=\\frac{x|x|}{1+x}$，求 $f(x)$ 的凹凸区间及渐近线。",
+      "options": null,
+      "sources": [
+        {
+          "sourceId": "src18",
+          "kind": "answer",
+          "relativePath": "资料/答案解析/数学二解析2021.pdf",
+          "physicalPage": 5,
+          "printedPage": null,
+          "sha256": "a5821a1a4905fea0de7f59d04eae4c0b2a2b32f64a689e7b980c36fdebee3556",
+          "pageVerification": "历史定位，待本轮逐页核对"
+        },
+        {
+          "sourceId": "src5",
+          "kind": "paper",
+          "relativePath": "资料/真题原卷/2021年考研数学（二）真题.pdf",
+          "physicalPage": 3,
+          "printedPage": 3,
+          "sha256": "c037c1d5ed1ede7c476ecb8a739b88634552dd65adf9018b2fe4ca44ebc9f09f",
+          "pageVerification": "主控原页已核"
+        }
+      ],
+      "sourceStatus": "原卷页完整实看；解析在独立推导保存后实看，一致",
+      "authorOnlyReserved": true,
+      "answer": "凹区间(−∞,−1)、(0,+∞)，凸区间(−1,0)；渐近线x=−1、y=x−1、y=−x+1",
+      "prerequisites": [
+        "A01",
+        "L01",
+        "D01"
+      ],
+      "classificationCandidate": "完整任务为导数符号判凹凸与渐近线两个并列输出；所有部分连贯保留",
+      "independentDerivation": [
+        "完整任务同时求凹凸与渐近线。定义域R\\{−1}。x≥0时f=x−1+1/(x+1)，x<0时f=−x+1−1/(x+1)。",
+        "x>0有f″=2/(x+1)³>0；x<0,x≠−1有f″=−2/(x+1)³。因此f″>0在(−∞,−1)、(0,+∞)，f″<0在(−1,0)，按本手册凹为开口向上的约定给上述区间。",
+        "在0处f连续且f′(0)=lim |h|/(1+h)=0；f′左差商极限−2、右差商极限2，故f″(0)不存在，不能把二阶公式跨0套用。题目只求凹凸区间，0为分界。",
+        "x→−1−时f→+∞，x→−1+时f→−∞，故竖直渐近线x=−1。",
+        "x→+∞，f−(x−1)=1/(x+1)→0；x→−∞，f−(−x+1)=−1/(x+1)→0。两端斜渐近线分别y=x−1、y=−x+1。"
+      ],
+      "teaching": {
+        "goal": "连贯完成原题凹凸区间和全部渐近线，作者预留卷底稿。",
+        "why": "绝对值先按x符号拆；凹凸看二阶导数，渐近线分别看有限奇点与两端。",
+        "first": "f(x)=\\begin{cases}-x+1-\\dfrac1{x+1},&x<0,\\ x\\ne-1,\\\\ x-1+\\dfrac1{x+1},&x\\ge0.\\end{cases}",
+        "steps": [
+          {
+            "text": "① 分段式给定义域R去掉−1，0另查，不能把某侧二阶式跨0使用。",
+            "math": "f^{\\prime\\prime}(x)=\\begin{cases}-\\dfrac2{(x+1)^3},&x<0,\\ x\\ne-1,\\\\ \\dfrac2{(x+1)^3},&x>0.\\end{cases}"
+          },
+          {
+            "text": "② 二阶导正的区间(−∞,−1)、(0,+∞)为凹，负的区间(−1,0)为凸；这里凹指开口向上。"
+          },
+          {
+            "text": "③ 0处由定义核：f连续、f′(0)=0，但左右二阶差商不同，所以f″(0)不存在。",
+            "math": "f^\\prime(0)=\\lim_{h\\to0}\\frac{|h|}{1+h}=0,\\quad f^{\\prime\\prime}_-(0)=-2,\\quad f^{\\prime\\prime}_+(0)=2"
+          },
+          {
+            "text": "④ 有限奇点处核单侧无穷极限，得到竖直渐近线。",
+            "math": "\\lim_{x\\to-1^-}f(x)=+\\infty,\\quad\\lim_{x\\to-1^+}f(x)=-\\infty;\\qquad x=-1"
+          },
+          {
+            "text": "⑤ 两端按各自表达式作差。",
+            "math": "\\lim_{x\\to+\\infty}[f(x)-(x-1)]=\\lim\\frac1{x+1}=0,\\quad\\lim_{x\\to-\\infty}[f(x)-(-x+1)]=\\lim\\frac{-1}{x+1}=0"
+          },
+          {
+            "text": "⑥ 完整给出凹凸区间及三条渐近线。",
+            "math": "\\text{凹：}(-\\infty,-1),(0,+\\infty);\\quad\\text{凸：}(-1,0);\\quad x=-1,\\ y=x-1,\\ y=-x+1"
+          }
+        ],
+        "difficulty": "绝对值分界0与分母奇点−1必须分别处理。",
+        "mistake": "把只在x>0成立的式子拿去求负无穷渐近线。",
+        "repair": "回A02按每一段定义域给表达式加标签，返回第一笔；完整题不得只导出渐近线一半。"
+      },
+      "check": "分界−1不在定义域；0虽二阶不可导，但须独立检查，不能漏掉符号切换。",
+      "audience": "仅作者；主控批准用途后分离首次题面与尝试后订正",
+      "reviewStatus": "施工者自审；待主控数学/教学/用途/集成审查"
+    },
+    {
+      "parentId": "M2-2023-Q01",
+      "rangeIds": [
+        "M2-2023-Q01-WHOLE"
+      ],
+      "score": 5,
+      "kind": "choice",
+      "stem": "曲线 $y=x\\ln(e+\\frac1{x-1})$ 的斜渐近线方程是（ ）。",
+      "options": [
+        {
+          "label": "A",
+          "text": "$y=x+e$"
+        },
+        {
+          "label": "B",
+          "text": "$y=x+\\frac1e$"
+        },
+        {
+          "label": "C",
+          "text": "$y=x$"
+        },
+        {
+          "label": "D",
+          "text": "$y=x-\\frac1e$"
+        }
+      ],
+      "sources": [
+        {
+          "sourceId": "src7",
+          "kind": "paper",
+          "relativePath": "资料/真题原卷/2023年考研数学（二）真题.pdf",
+          "physicalPage": 1,
+          "printedPage": null,
+          "sha256": "393af7b66b5cae23624d6fc1afa22e4545b88516938bfb20e184d8cd35e77505",
+          "pageVerification": "主控原页已核"
+        },
+        {
+          "year": 2023,
+          "kind": "answer",
+          "relativePath": "资料/答案解析/数学二解析2023.pdf",
+          "sha256": "4c2b6092263b70befba9c18e5c71890faba90e0bef6b60ede08ca108d975c317",
+          "sourceId": "src20",
+          "pages": 9,
+          "originalPath": "D:\\ChatGPT\\数二手册\\数二历年真题\\数学二解析2023.pdf",
+          "sourceVerification": "字节核同；完整题面与数学按工单验收",
+          "physicalPage": 1
+        }
+      ],
+      "sourceStatus": "原卷页完整实看；解析在独立推导保存后实看，一致",
+      "authorOnlyReserved": false,
+      "answer": "B：y=x+1/e",
+      "prerequisites": [
+        "A01",
+        "A02",
+        "L01"
+      ],
+      "classificationCandidate": "M-ASY单方法，基本极限为前置",
+      "independentDerivation": [
+        "真数正：e+1/(x−1)>0，定义域(−∞,1−1/e)∪(1,+∞)，故正负无穷两端可考察。",
+        "y/x=ln(e+1/(x−1))→1。写y−x=x ln[1+1/(e(x−1))]。",
+        "令u=1/(e(x−1))，则u→0且xu→1/e。y−x=(xu)[ln(1+u)/u]→1/e。两端斜渐近线相同y=x+1/e，选B。"
+      ],
+      "teaching": {
+        "goal": "求原曲线斜渐近线并对应选项。",
+        "why": "对数真数趋e，先得斜率1，再提出e把截距化为ln(1+u)比值。",
+        "first": "e+\\frac1{x-1}>0\\Longrightarrow x\\in(-\\infty,1-1/e)\\cup(1,+\\infty)",
+        "steps": [
+          {
+            "text": "① 定义域含两端，斜率相同。",
+            "math": "k_\\pm=\\lim_{x\\to\\pm\\infty}\\ln\\left(e+\\frac1{x-1}\\right)=1"
+          },
+          {
+            "text": "② 用ln e=1，截距的差写为对数商。",
+            "math": "y-x=x\\ln\\left(1+\\frac1{e(x-1)}\\right)"
+          },
+          {
+            "text": "③ 设u=1/[e(x−1)]，写成基本比值。",
+            "math": "b_\\pm=\\lim(xu)\\frac{\\ln(1+u)}u=\\frac1e;\\quad y=x+\\frac1e\\quad\\text{选B}"
+          }
+        ],
+        "difficulty": "必须先提出e，不能把ln(e+v)直接换v。",
+        "selectionReason": "提出e使余对数成为ln(1+u)",
+        "breakthrough": "真数正性决定域且截距非零；按本题第一笔依次落实，不转入本题未要求的其他任务。",
+        "errorsAndRemediation": [
+          {
+            "wrong": "不核真数",
+            "returnAnchor": "ASY-B01",
+            "action": "先列可趋无穷分支"
+          },
+          {
+            "wrong": "把ln(e+小量)直接当1相减",
+            "returnAnchor": "ASY-B02",
+            "action": "保留ln(1+u)比值"
+          }
+        ]
+      },
+      "check": "ln e=1，先提出e再用ln(1+u)，不能漏常数1；斜率截距都核。",
+      "audience": "仅作者；主控批准用途后分离首次题面与尝试后订正",
+      "reviewStatus": "施工者自审；待主控数学/教学/用途/集成审查",
+      "completeParentTeaching": [
+        {
+          "goal": "求原曲线斜渐近线并对应选项。",
+          "why": "对数真数趋e，先得斜率1，再提出e把截距化为ln(1+u)比值。",
+          "first": "e+\\frac1{x-1}>0\\Longrightarrow x\\in(-\\infty,1-1/e)\\cup(1,+\\infty)",
+          "steps": [
+            {
+              "text": "① 定义域含两端，斜率相同。",
+              "math": "k_\\pm=\\lim_{x\\to\\pm\\infty}\\ln\\left(e+\\frac1{x-1}\\right)=1"
+            },
+            {
+              "text": "② 用ln e=1，截距的差写为对数商。",
+              "math": "y-x=x\\ln\\left(1+\\frac1{e(x-1)}\\right)"
+            },
+            {
+              "text": "③ 设u=1/[e(x−1)]，写成基本比值。",
+              "math": "b_\\pm=\\lim(xu)\\frac{\\ln(1+u)}u=\\frac1e;\\quad y=x+\\frac1e\\quad\\text{选B}"
+            }
+          ],
+          "difficulty": "必须先提出e，不能把ln(e+v)直接换v。",
+          "selectionReason": "提出e使余对数成为ln(1+u)",
+          "breakthrough": "真数正性决定域且截距非零；按本题第一笔依次落实，不转入本题未要求的其他任务。",
+          "errorsAndRemediation": [
+            {
+              "wrong": "不核真数",
+              "returnAnchor": "ASY-B01",
+              "action": "先列可趋无穷分支"
+            },
+            {
+              "wrong": "把ln(e+小量)直接当1相减",
+              "returnAnchor": "ASY-B02",
+              "action": "保留ln(1+u)比值"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "parentId": "M2-2025-Q12",
+      "rangeIds": [
+        "M2-2025-Q12-WHOLE"
+      ],
+      "score": 5,
+      "kind": "fill",
+      "stem": "曲线 $y=\\sqrt[3]{x^3-3x^2+1}$ 的渐近线方程为________。",
+      "options": null,
+      "sources": [
+        {
+          "sourceId": "src9",
+          "kind": "paper",
+          "relativePath": "资料/真题原卷/2025年考研数学（二）真题.pdf",
+          "physicalPage": 3,
+          "printedPage": 3,
+          "sha256": "1830ccc34bd127f76b526222d501f11b63bee69a783a4c5984fd83e0f260fd51",
+          "pageVerification": "主控已核"
+        },
+        {
+          "sourceId": "src22",
+          "kind": "answer",
+          "relativePath": "资料/答案解析/数学二解析2025.pdf",
+          "physicalPage": 6,
+          "printedPage": null,
+          "sha256": "0146c0edf822c6c9d857eb29a81b260f35a6c382340402b71610e893ceef1141",
+          "pageVerification": "历史定位，待本轮逐页核对"
+        }
+      ],
+      "sourceStatus": "原卷页完整实看；解析在独立推导保存后实看，一致",
+      "authorOnlyReserved": false,
+      "answer": "y=x−1",
+      "prerequisites": [
+        "A01",
+        "A02",
+        "L01"
+      ],
+      "classificationCandidate": "M-ASY单方法完整见证，可有理化而无需Taylor",
+      "independentDerivation": [
+        "实立方根在R连续，无有限点竖直渐近线。x→±∞时y/x=(1−3/x+1/x³)^(1/3)→1。",
+        "利用立方差恒等式：y−(x−1)=[y³−(x−1)³]/[y²+y(x−1)+(x−1)²]=(-3x+2)/[y²+y(x−1)+(x−1)²]。",
+        "两端分母与x²之比→3，分子为一次，商→0。故两端斜渐近线同为y=x−1；无水平渐近线。"
+      ],
+      "teaching": {
+        "goal": "求原曲线全部渐近线。",
+        "why": "实立方根在整个实数轴连续，有限处无竖直线；两端用立方差恒等式即可，无需求高阶展开。",
+        "first": "Y=\\sqrt[3]{x^3-3x^2+1},\\qquad\\frac Yx=\\sqrt[3]{1-\\frac3x+\\frac1{x^3}}\\to1\\quad(x\\to\\pm\\infty)",
+        "steps": [
+          {
+            "text": "① 定义域全R且连续，有限点函数有有限极限，故无竖直渐近线；两端Y/x→1，所以也无水平渐近线。"
+          },
+          {
+            "text": "② 试以x−1为直线候选，用立方差准确作差，不滥用相减等价。",
+            "math": "Y-(x-1)=\\frac{Y^3-(x-1)^3}{Y^2+Y(x-1)+(x-1)^2}=\\frac{-3x+2}{Y^2+Y(x-1)+(x-1)^2}"
+          },
+          {
+            "text": "③ 两端将分母除x²，三个项分别趋1、1、1，分母为二阶而分子仅一阶，因此差趋0。",
+            "math": "\\frac{Y^2+Y(x-1)+(x-1)^2}{x^2}\\to3,\\qquad Y-(x-1)\\to0"
+          },
+          {
+            "text": "④ 两端同一斜渐近线。",
+            "math": "y=x-1"
+          }
+        ],
+        "difficulty": "负无穷也能直接提出x，因为是实立方根，不应提出|x|。",
+        "selectionReason": "立方差恒等式验证差趋零",
+        "breakthrough": "奇次根提出x而非abs(x)；按本题第一笔依次落实，不转入本题未要求的其他任务。",
+        "errorsAndRemediation": [
+          {
+            "wrong": "负无穷提出abs(x)",
+            "returnAnchor": "ASY-B02",
+            "action": "区分奇偶根"
+          },
+          {
+            "wrong": "仅Y/x趋1就结束",
+            "returnAnchor": "ASY-B01",
+            "action": "再验Y−(x−1)趋0"
+          }
+        ]
+      },
+      "check": "实立方根提x³时提出x，不是|x|；适用于正负无穷两端。",
+      "audience": "仅作者；主控批准用途后分离首次题面与尝试后订正",
+      "reviewStatus": "施工者自审；待主控数学/教学/用途/集成审查",
+      "completeParentTeaching": [
+        {
+          "goal": "求原曲线全部渐近线。",
+          "why": "实立方根在整个实数轴连续，有限处无竖直线；两端用立方差恒等式即可，无需求高阶展开。",
+          "first": "Y=\\sqrt[3]{x^3-3x^2+1},\\qquad\\frac Yx=\\sqrt[3]{1-\\frac3x+\\frac1{x^3}}\\to1\\quad(x\\to\\pm\\infty)",
+          "steps": [
+            {
+              "text": "① 定义域全R且连续，有限点函数有有限极限，故无竖直渐近线；两端Y/x→1，所以也无水平渐近线。"
+            },
+            {
+              "text": "② 试以x−1为直线候选，用立方差准确作差，不滥用相减等价。",
+              "math": "Y-(x-1)=\\frac{Y^3-(x-1)^3}{Y^2+Y(x-1)+(x-1)^2}=\\frac{-3x+2}{Y^2+Y(x-1)+(x-1)^2}"
+            },
+            {
+              "text": "③ 两端将分母除x²，三个项分别趋1、1、1，分母为二阶而分子仅一阶，因此差趋0。",
+              "math": "\\frac{Y^2+Y(x-1)+(x-1)^2}{x^2}\\to3,\\qquad Y-(x-1)\\to0"
+            },
+            {
+              "text": "④ 两端同一斜渐近线。",
+              "math": "y=x-1"
+            }
+          ],
+          "difficulty": "负无穷也能直接提出x，因为是实立方根，不应提出|x|。",
+          "selectionReason": "立方差恒等式验证差趋零",
+          "breakthrough": "奇次根提出x而非abs(x)；按本题第一笔依次落实，不转入本题未要求的其他任务。",
+          "errorsAndRemediation": [
+            {
+              "wrong": "负无穷提出abs(x)",
+              "returnAnchor": "ASY-B02",
+              "action": "区分奇偶根"
+            },
+            {
+              "wrong": "仅Y/x趋1就结束",
+              "returnAnchor": "ASY-B01",
+              "action": "再验Y−(x−1)趋0"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,336 @@
+{
+  "schemaVersion": "main-learning-body-v1",
+  "unitId": "U73",
+  "workedParentIds": [
+    "M2-2025-Q22"
+  ],
+  "sections": [
+    {
+      "id": "U73_START",
+      "title": "合同允许缩放，正交合同还要保留特征值",
+      "level": 2,
+      "blocks": [
+        {
+          "kind": "paragraph",
+          "text": "先会U67的惯性定理、U68的正交矩阵构造和U66的迹。第一问只要求合同，第二问增加正交条件；参数范围通常会进一步缩小。"
+        }
+      ]
+    },
+    {
+      "id": "CONGRUENCE_ORTHOGONAL",
+      "title": "2025年第22题：先给全部合同参数，再加正交条件",
+      "level": 2,
+      "blocks": [
+        {
+          "kind": "question",
+          "parentId": "M2-2025-Q22",
+          "rangeIds": [
+            "M2-2025-Q22-P01",
+            "M2-2025-Q22-P02"
+          ],
+          "stem": "已知矩阵 $A=\\begin{pmatrix}4&1&-2\\\\1&1&1\\\\-2&1&a\\end{pmatrix}$ 与 $B=\\begin{pmatrix}k&0&0\\\\0&6&0\\\\0&0&0\\end{pmatrix}$ 合同。 （1）求 $a$ 的值及 $k$ 的取值范围； （2）若存在正交矩阵 $Q$，使得 $Q^{\\mathrm T}AQ=B$，求 $k$ 及 $Q$。",
+          "options": [],
+          "score": 12,
+          "sources": [
+            {
+              "sourceId": "src9",
+              "kind": "paper",
+              "relativePath": "资料/真题原卷/2025年考研数学（二）真题.pdf",
+              "physicalPage": 4,
+              "printedPage": 4,
+              "sha256": "1830ccc34bd127f76b526222d501f11b63bee69a783a4c5984fd83e0f260fd51",
+              "pageVerification": "主控已核"
+            },
+            {
+              "sourceId": "src22",
+              "kind": "answer",
+              "relativePath": "资料/答案解析/数学二解析2025.pdf",
+              "physicalPage": 11,
+              "printedPage": null,
+              "sha256": "0146c0edf822c6c9d857eb29a81b260f35a6c382340402b71610e893ceef1141",
+              "pageVerification": "历史定位，待本轮逐页核对"
+            },
+            {
+              "sourceId": "src22",
+              "kind": "answer",
+              "relativePath": "资料/答案解析/数学二解析2025.pdf",
+              "physicalPage": 12,
+              "printedPage": null,
+              "sha256": "0146c0edf822c6c9d857eb29a81b260f35a6c382340402b71610e893ceef1141",
+              "pageVerification": "历史定位，待本轮逐页核对"
+            }
+          ],
+          "originalParts": [
+            {
+              "rangeId": "M2-2025-Q22-P01",
+              "marker": "（1）"
+            },
+            {
+              "rangeId": "M2-2025-Q22-P02",
+              "marker": "（2）"
+            }
+          ]
+        },
+        {
+          "kind": "note",
+          "text": "第（1）问考点：合同保秩、非负性与参数充分性。突破：先用目标零对角元求a，再用配方判断k的全部可能。",
+          "styleRole": "旁注"
+        },
+        {
+          "kind": "paragraph",
+          "text": "B秩不超过2，因此合同的A也奇异。沿A第一行展开："
+        },
+        {
+          "kind": "equation",
+          "latex": "|A|=4(a-1)-(a+2)-6=3a-12=0\\quad\\Rightarrow\\quad a=4.",
+          "editable": true
+        },
+        {
+          "kind": "paragraph",
+          "text": "A左上角二阶子式为4×1−1×1=3非零，所以秩至少2；结合行列式为0，秩恰为2，B的k也必须非零。将a=4的二次型配方："
+        },
+        {
+          "kind": "equation",
+          "latex": "x^{\\mathrm T}Ax=\\left(2x_1+\\frac{x_2}{2}-x_3\\right)^2+\\frac34(x_2+2x_3)^2.",
+          "editable": true
+        },
+        {
+          "kind": "paragraph",
+          "text": "两个括号的系数列（或系数行）独立，补x3便成为可逆三坐标，所以规范形是两个正平方加一个零平方。B的二次型为ky1²+6y2²，只有k>0时正负惯性指数也为2、0。反过来，每个k>0都能把两个正系数用非零实缩放化到同一规范形，故也足以保证合同。"
+        },
+        {
+          "kind": "equation",
+          "latex": "\\boxed{a=4,\\qquad k>0}. ",
+          "editable": true
+        },
+        {
+          "kind": "note",
+          "text": "第（2）问考点：正交合同等于相似及按目标顺序配特征列。输入a=4；不能只沿用第一问“任意k>0”。",
+          "styleRole": "旁注"
+        },
+        {
+          "kind": "paragraph",
+          "text": "Q正交时Q转置=Q逆，故A与B相似，迹相等。A的对角元和为4+1+4=9，B为k+6，因此："
+        },
+        {
+          "kind": "equation",
+          "latex": "k+6=9\\quad\\Rightarrow\\quad\\boxed{k=3}. ",
+          "editable": true
+        },
+        {
+          "kind": "paragraph",
+          "text": "目标对角顺序是3、6、0。分别解(A−λE)v=0："
+        },
+        {
+          "kind": "table",
+          "headers": [
+            "λ",
+            "方程关系与所取特征向量"
+          ],
+          "rows": [
+            [
+              "3",
+              "第一、二行相减给v=w，再代入给u=v，取(1,1,1)。"
+            ],
+            [
+              "6",
+              "由第一、二行得v=0、u+w=0，取(1,0,−1)。"
+            ],
+            [
+              "0",
+              "第二行u+v+w=0，与第一行联立得u=w、v=−2u，取(1,−2,1)。"
+            ]
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "text": "表中u、v、w表示待求特征向量坐标。三个方向两两正交，长度依次为√3、√2、√6。按目标顺序单位化："
+        },
+        {
+          "kind": "equation",
+          "latex": "\\boxed{Q=\\begin{pmatrix}\\frac1{\\sqrt3}&\\frac1{\\sqrt2}&\\frac1{\\sqrt6}\\\\\\frac1{\\sqrt3}&0&-\\frac2{\\sqrt6}\\\\\\frac1{\\sqrt3}&-\\frac1{\\sqrt2}&\\frac1{\\sqrt6}\\end{pmatrix}.}",
+          "editable": true
+        },
+        {
+          "kind": "equation",
+          "latex": "Q^{\\mathrm T}Q=E,\\qquad AQ=Q\\operatorname{diag}(3,6,0)\\quad\\Rightarrow\\quad Q^{\\mathrm T}AQ=B.",
+          "editable": true
+        },
+        {
+          "kind": "note",
+          "text": "回查第Ⅰ问不能仅证明k>0必要，还要保留同规范形给出的充分性；第Ⅱ问不能仅凭迹就声称存在Q，必须给出并回乘。若把合同当作同谱，返回x=Py时的P转置AP与正交时Q逆AQ的区别。考场可压缩配方的探索和解特征列的口头说明，保留全范围、充分性、k=3、Q及两项回乘。",
+          "styleRole": "旁注"
+        }
+      ]
+    }
+  ],
+  "authorMetadata": {
+    "sourceSnapshots": {
+      "M2-2025-Q22": {
+        "id": "M2-2025-Q22",
+        "legacyKey": "2025:22",
+        "year": 2025,
+        "exam": "全国硕士研究生招生考试",
+        "subject": "数学（二）",
+        "paperIdentity": "用户提供本地题卷，不冒称官方全文逐字认证",
+        "questionNumber": 22,
+        "kind": "solution",
+        "score": 12,
+        "scoreEvidence": {
+          "kind": "pdf-question-heading",
+          "sourceId": "src9",
+          "page": 4,
+          "exactText": "22.（本题满分12分）"
+        },
+        "fullStem": "题干原文 已知矩阵 $A=\\begin{pmatrix}4&1&-2\\\\1&1&1\\\\-2&1&a\\end{pmatrix}$ 与 $B=\\begin{pmatrix}k&0&0\\\\0&6&0\\\\0&0&0\\end{pmatrix}$ 合同。 （1）求 $a$ 的值及 $k$ 的取值范围； （2）若存在正交矩阵 $Q$，使得 $Q^{\\mathrm T}AQ=B$，求 $k$ 及 $Q$。",
+        "fullStemStatus": "原转录逐字保留；待本轮完整原页核验后形成核准题面",
+        "originalTranscriptions": [
+          {
+            "id": "new-t25-22-a",
+            "stem": "题干原文 已知矩阵 $A=\\begin{pmatrix}4&1&-2\\\\1&1&1\\\\-2&1&a\\end{pmatrix}$ 与 $B=\\begin{pmatrix}k&0&0\\\\0&6&0\\\\0&0&0\\end{pmatrix}$ 合同。 （1）求 $a$ 的值及 $k$ 的取值范围； （2）若存在正交矩阵 $Q$，使得 $Q^{\\mathrm T}AQ=B$，求 $k$ 及 $Q$。",
+            "knowledge": "6 · 考查知识点 实对称矩阵合同；惯性定理；行列式列变换；特征多项式。",
+            "sourceLinks": [
+              {
+                "id": "src9",
+                "page": 4
+              },
+              {
+                "id": "src22",
+                "page": 11
+              },
+              {
+                "id": "src22",
+                "page": 12
+              }
+            ]
+          },
+          {
+            "id": "new-t25-22-b",
+            "stem": "题干原文 已知矩阵 $A=\\begin{pmatrix}4&1&-2\\\\1&1&1\\\\-2&1&a\\end{pmatrix}$ 与 $B=\\begin{pmatrix}k&0&0\\\\0&6&0\\\\0&0&0\\end{pmatrix}$ 合同。 （1）求 $a$ 的值及 $k$ 的取值范围； （2）若存在正交矩阵 $Q$，使得 $Q^{\\mathrm T}AQ=B$，求 $k$ 及 $Q$。",
+            "knowledge": "6 · 考查知识点 正交矩阵；相似与合同；实对称矩阵正交对角化；特征向量单位化；列顺序与对角元匹配。",
+            "sourceLinks": [
+              {
+                "id": "src9",
+                "page": 4
+              },
+              {
+                "id": "src22",
+                "page": 12
+              }
+            ]
+          }
+        ],
+        "sourceRecordAliases": [
+          "new-t25-22-a",
+          "new-t25-22-b"
+        ],
+        "sources": [
+          {
+            "sourceId": "src9",
+            "kind": "paper",
+            "relativePath": "资料/真题原卷/2025年考研数学（二）真题.pdf",
+            "physicalPage": 4,
+            "printedPage": 4,
+            "sha256": "1830ccc34bd127f76b526222d501f11b63bee69a783a4c5984fd83e0f260fd51",
+            "pageVerification": "主控已核"
+          },
+          {
+            "sourceId": "src22",
+            "kind": "answer",
+            "relativePath": "资料/答案解析/数学二解析2025.pdf",
+            "physicalPage": 11,
+            "printedPage": null,
+            "sha256": "0146c0edf822c6c9d857eb29a81b260f35a6c382340402b71610e893ceef1141",
+            "pageVerification": "历史定位，待本轮逐页核对"
+          },
+          {
+            "sourceId": "src22",
+            "kind": "answer",
+            "relativePath": "资料/答案解析/数学二解析2025.pdf",
+            "physicalPage": 12,
+            "printedPage": null,
+            "sha256": "0146c0edf822c6c9d857eb29a81b260f35a6c382340402b71610e893ceef1141",
+            "pageVerification": "历史定位，待本轮逐页核对"
+          }
+        ],
+        "ranges": [
+          "M2-2025-Q22-P01",
+          "M2-2025-Q22-P02"
+        ],
+        "graphics": {
+          "status": "主控已核本题无独立题图",
+          "items": []
+        },
+        "historicalAnalysis": {
+          "key": "2025:22",
+          "completeTarget": "（1）由A与B合同求a及k的全部范围；（2）在正交矩阵Q使QᵀAQ=B的附加要求下，求k及一个满足条件的Q。",
+          "syllabusDomains": [
+            "L6",
+            "L5"
+          ],
+          "requiredAbilities": [
+            "利用合同保持秩与惯性指数确定a和k范围",
+            "在正交合同条件下利用实对称矩阵特征值确定k",
+            "按B的对角顺序构造标准正交特征向量矩阵Q"
+          ],
+          "dependencyChain": [
+            "L6：由合同与惯性信息确定a及k范围",
+            "L5：在确定的A上求特征值与标准正交特征向量",
+            "L6：按B的固定顺序写出Q并核对QᵀAQ=B"
+          ],
+          "conditionTraps": [
+            "一般合同不保持特征值，第一问不能直接令A、B特征值相同",
+            "第二问额外给正交，才可把合同关系同时视为相似关系",
+            "Q的列顺序须匹配B的k、6、0顺序"
+          ],
+          "reviewNotes": [
+            "两个记录属同题两问，已合并；必须保留一般合同与正交合同两个条件层次。"
+          ],
+          "stemReadInFull": true,
+          "originalPdfReopened": false,
+          "agentDomainProposal": [
+            "L6",
+            "L5"
+          ],
+          "rootFullTranscriptionRead": true,
+          "rootTaskAndScopeReviewed": true,
+          "analysisStatus": "完整原题任务分析；非教学或原题全解验收"
+        },
+        "materialDifferences": [],
+        "wholeClassification": {
+          "decision": null,
+          "singleMethodAlternative": "待固定粒度并独立求解后审查"
+        },
+        "reviewStatus": {
+          "source": "主控原卷核读完成",
+          "mathematics": "待完整重算",
+          "classification": "候选待裁定",
+          "teaching": "待审",
+          "release": "未发布"
+        },
+        "verifiedStem": "题干原文 已知矩阵 $A=\\begin{pmatrix}4&1&-2\\\\1&1&1\\\\-2&1&a\\end{pmatrix}$ 与 $B=\\begin{pmatrix}k&0&0\\\\0&6&0\\\\0&0&0\\end{pmatrix}$ 合同。 （1）求 $a$ 的值及 $k$ 的取值范围； （2）若存在正交矩阵 $Q$，使得 $Q^{\\mathrm T}AQ=B$，求 $k$ 及 $Q$。",
+        "verifiedStemStatus": "主控已对本地原卷完整题面核读；选项按原卷A/B/C/D顺序；仅有排版文字差异不改题意",
+        "paperReview": {
+          "actor": "/root",
+          "date": "2026-11-01",
+          "physicalPages": [
+            4
+          ],
+          "printedPages": [
+            4
+          ],
+          "images": [
+            "work/source-pages/2025-paper-p04.png"
+          ],
+          "sourceHash": "1830ccc34bd127f76b526222d501f11b63bee69a783a4c5984fd83e0f260fd51",
+          "scope": "本题全部条件、选项、原问、图示与分值；不等于数学和教学通过",
+          "notes": []
+        }
+      }
+    },
+    "exportPolicy": "只导出sections",
+    "stage": "隔离完整审稿，不是正式DOCX",
+    "navigation": "后置",
+    "pagePolicy": "单元另起新页，单元内自然续页；段落与公式不挤排"
+  }
+}

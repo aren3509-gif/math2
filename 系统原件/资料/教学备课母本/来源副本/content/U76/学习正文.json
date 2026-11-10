@@ -1,0 +1,252 @@
+{
+  "schemaVersion": "main-learning-body-v1",
+  "unitId": "U76",
+  "workedParentIds": [
+    "M2-2016-Q13"
+  ],
+  "sections": [
+    {
+      "id": "U76_START",
+      "title": "相关变化率：先写关系，再统一对时间求导",
+      "level": 2,
+      "blocks": [
+        {
+          "kind": "paragraph",
+          "text": "变化率就是“对哪个量求导”。本单元要把曲线位置、离原点距离和横向速度接起来；所求是瞬时变化率，不是某段路程除以总时间。"
+        }
+      ]
+    },
+    {
+      "id": "RELATED_RATE_RULE",
+      "title": "每个随时间变化的量都要带导数",
+      "level": 2,
+      "blocks": [
+        {
+          "kind": "paragraph",
+          "text": "若P随时间t移动，写 $x=x(t)$、$y=y(t)$、$l=l(t)$。$dx/dt$ 是横坐标变化率，$dl/dt$ 是距离变化率，它们通常不同。先把几何关系写成在一段时间内都成立的等式，再对t求导。"
+        },
+        {
+          "kind": "equation",
+          "latex": "\\frac d{dt}x(t)^2=2x(t)\\frac{dx}{dt},\\qquad \\frac d{dt}y(t)^2=2y(t)\\frac{dy}{dt}.",
+          "editable": true
+        },
+        {
+          "kind": "paragraph",
+          "text": "不能先把某一时刻的点坐标代成常数后再求导；那样只保留了一个数，运动关系已经消失。求导完成后才能代入目标时刻。"
+        }
+      ]
+    },
+    {
+      "id": "DISTANCE_RATE",
+      "title": "2016年第13题：对距离的平方求导更省事",
+      "level": 2,
+      "blocks": [
+        {
+          "kind": "question",
+          "id": "Q_M2_2016_Q13",
+          "parentId": "M2-2016-Q13",
+          "rangeIds": [
+            "M2-2016-Q13-WHOLE"
+          ],
+          "stem": "已知动点 $P$ 在曲线 $y=x^3$ 上运动，记坐标原点与点 $P$ 间的距离为 $l$。若点 $P$ 横坐标对时间的变化率为常数 $v_0$，则当点 $P$ 运动到点 $(1,1)$ 时，$l$ 对时间的变化率是________。",
+          "options": [],
+          "score": 4,
+          "sources": [
+            {
+              "sourceId": "src13",
+              "kind": "answer",
+              "relativePath": "资料/答案解析/数学二解析2016.pdf",
+              "physicalPage": 4,
+              "printedPage": 152,
+              "sha256": "8b3ef1bb98131eae2841b6aebb7282a069a8f8113deb954f9eb2f1d39ee7b98e",
+              "pageVerification": "本批主控实看解析第4页；原表历史定位第3页保留在authorMetadata来源快照"
+            },
+            {
+              "sourceId": "src0",
+              "kind": "paper",
+              "relativePath": "资料/真题原卷/2016年考研数学（二）真题.pdf",
+              "physicalPage": 2,
+              "printedPage": 2,
+              "sha256": "37c1683df5f7df67fa4396468a363dbb79cd1a1bd6c400b3c676acb3685b522c",
+              "pageVerification": "主控原页已核"
+            }
+          ],
+          "originalParts": []
+        },
+        {
+          "kind": "note",
+          "text": "考点：相关变化率、勾股与链式法则。难点：给的是横向速度，问的是距离变化。突破：先用l²=x²+y²，避免直接求根式导数。",
+          "styleRole": "旁注"
+        },
+        {
+          "kind": "equation",
+          "latex": "l^2=x^2+y^2,\\qquad y=x^3,\\qquad \\frac{dx}{dt}=v_0.",
+          "editable": true
+        },
+        {
+          "kind": "paragraph",
+          "text": "先由曲线关系得到纵向变化率；再对距离平方关系求导："
+        },
+        {
+          "kind": "equation",
+          "latex": "\\frac{dy}{dt}=3x^2v_0,\\qquad 2l\\frac{dl}{dt}=2xv_0+2y\\frac{dy}{dt}.",
+          "editable": true
+        },
+        {
+          "kind": "paragraph",
+          "text": "目标时刻x=y=1，l=√2>0，可以除以2l。代入："
+        },
+        {
+          "kind": "equation",
+          "latex": "2\\sqrt2\\frac{dl}{dt}=2v_0+2\\cdot1\\cdot3v_0=8v_0,\\qquad\\boxed{\\frac{dl}{dt}=2\\sqrt2\\,v_0.}",
+          "editable": true
+        },
+        {
+          "kind": "paragraph",
+          "text": "若用直接复合求导回查，l=√(x²+x⁶)，在x=1处dl/dx=2√2，再乘dx/dt=v0，得到相同结果。"
+        },
+        {
+          "kind": "note",
+          "text": "结果保留v0的符号，不额外假设它为正；v0为负时点向左、距离缩小。结果单位与v0相同。若得到0，返回“先求导后代时刻”；若漏v0，返回统一的时间自变量。考场保留两条变量关系、对t求导及最后代值，逐层解释可压缩。",
+          "styleRole": "旁注"
+        }
+      ]
+    }
+  ],
+  "authorMetadata": {
+    "sourceSnapshots": {
+      "M2-2016-Q13": {
+        "id": "M2-2016-Q13",
+        "legacyKey": "2016:13",
+        "year": 2016,
+        "exam": "全国硕士研究生招生考试",
+        "subject": "数学（二）",
+        "paperIdentity": "用户提供本地题卷，不冒称官方全文逐字认证",
+        "questionNumber": 13,
+        "kind": "fill",
+        "score": 4,
+        "scoreEvidence": {
+          "kind": "pdf-section-heading",
+          "sourceId": "src0",
+          "page": 2,
+          "range": [
+            9,
+            14
+          ],
+          "each": 4,
+          "sectionScore": 24,
+          "exactText": "填空题，9—14题，每题4分，共24分"
+        },
+        "fullStem": "题干原文 已知动点 $P$ 在曲线 $y=x^3$ 上运动，记坐标原点与点 $P$ 间的距离为 $l$。若点 $P$ 横坐标对时间的变化率为常数 $v_0$，则当点 $P$ 运动到点 $(1,1)$ 时，$l$ 对时间的变化率是________。",
+        "fullStemStatus": "原转录逐字保留；待本轮完整原页核验后形成核准题面",
+        "originalTranscriptions": [
+          {
+            "id": "t16-13",
+            "stem": "题干原文 已知动点 $P$ 在曲线 $y=x^3$ 上运动，记坐标原点与点 $P$ 间的距离为 $l$。若点 $P$ 横坐标对时间的变化率为常数 $v_0$，则当点 $P$ 运动到点 $(1,1)$ 时，$l$ 对时间的变化率是________。",
+            "knowledge": "6 · 考查知识点 链式求导；相关变化率",
+            "sourceLinks": [
+              {
+                "id": "src0",
+                "page": 2
+              },
+              {
+                "id": "src13",
+                "page": 3
+              }
+            ]
+          }
+        ],
+        "sourceRecordAliases": [
+          "t16-13"
+        ],
+        "sources": [
+          {
+            "sourceId": "src13",
+            "kind": "answer",
+            "relativePath": "资料/答案解析/数学二解析2016.pdf",
+            "physicalPage": 3,
+            "printedPage": null,
+            "sha256": "8b3ef1bb98131eae2841b6aebb7282a069a8f8113deb954f9eb2f1d39ee7b98e",
+            "pageVerification": "历史定位，待本轮逐页核对"
+          },
+          {
+            "sourceId": "src0",
+            "kind": "paper",
+            "relativePath": "资料/真题原卷/2016年考研数学（二）真题.pdf",
+            "physicalPage": 2,
+            "printedPage": 2,
+            "sha256": "37c1683df5f7df67fa4396468a363dbb79cd1a1bd6c400b3c676acb3685b522c",
+            "pageVerification": "主控原页已核"
+          }
+        ],
+        "ranges": [
+          "M2-2016-Q13-WHOLE"
+        ],
+        "graphics": {
+          "status": "主控已核无独立原题图",
+          "items": []
+        },
+        "historicalAnalysis": {
+          "key": "2016:13",
+          "completeTarget": "动点P沿y=x³运动且dx/dt=v0，求P到达(1,1)时原点到P的距离l关于时间的变化率。",
+          "syllabusDomains": [
+            "G2"
+          ],
+          "requiredAbilities": [
+            "建立距离与横坐标的关系",
+            "通过链式关系求相关变化率"
+          ],
+          "dependencyChain": [],
+          "conditionTraps": [
+            "运动点位于y=x³",
+            "给定的是横坐标变化率v0",
+            "求值位置为(1,1)"
+          ],
+          "reviewNotes": "",
+          "stemReadInFull": true,
+          "originalPdfReopened": false,
+          "agentDomainProposal": [
+            "G2"
+          ],
+          "rootFullTranscriptionRead": true,
+          "rootTaskAndScopeReviewed": true,
+          "analysisStatus": "完整原题任务分析；非教学或原题全解验收"
+        },
+        "materialDifferences": [],
+        "wholeClassification": {
+          "decision": null,
+          "singleMethodAlternative": "待固定粒度并独立求解后审查"
+        },
+        "reviewStatus": {
+          "source": "主控原卷核读完成；材料差异仍按范围保留",
+          "mathematics": "待完整重算",
+          "classification": "候选待裁定",
+          "teaching": "待审",
+          "release": "未发布"
+        },
+        "verifiedStem": "已知动点 $P$ 在曲线 $y=x^3$ 上运动，记坐标原点与点 $P$ 间的距离为 $l$。若点 $P$ 横坐标对时间的变化率为常数 $v_0$，则当点 $P$ 运动到点 $(1,1)$ 时，$l$ 对时间的变化率是________。",
+        "verifiedStemStatus": "主控已实看原卷全部题面核对；历史转录完整保留，作者旁注已与原题分开",
+        "paperReview": {
+          "actor": "/root",
+          "date": "2026-11-01",
+          "physicalPages": [
+            2
+          ],
+          "printedPages": [
+            2
+          ],
+          "images": [
+            "work/agents/2023/source-audit-2016-2018/2016-paper-2.png"
+          ],
+          "sourceHash": "37c1683df5f7df67fa4396468a363dbb79cd1a1bd6c400b3c676acb3685b522c",
+          "scope": "完整原题、选项、原问和图示；非数学分类教学验收",
+          "notes": []
+        }
+      }
+    },
+    "exportPolicy": "只导出sections",
+    "navigation": "保留定位，最后集中验收",
+    "stage": "完整教学候选，未授正文通过",
+    "pagePolicy": "单元另起新页；单元内自然续页，消除无效空白和孤句占页；段距适度，重点醒目，WPS字体需实测"
+  }
+}

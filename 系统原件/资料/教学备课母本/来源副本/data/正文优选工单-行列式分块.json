@@ -1,0 +1,107 @@
+{
+  "workflow": "data/正文优选工作流.json",
+  "workflowSHA256": "15d1ee91a1ced0b2e520845c78544d7791411eaedf6daf6ee412a2092365ed5d",
+  "bodies": [
+    {
+      "path": "content/U50/学习正文.json",
+      "candidatePath": "work/determinant-block-main/U50.json",
+      "reviewedPath": "work/determinant-block-main/U50.json",
+      "sha256": "afb0e1c45e7f69e688bd68acf8f6e8d16625d37fe783892dd6850f4861c98a91"
+    },
+    {
+      "path": "content/U51/学习正文.json",
+      "candidatePath": "work/determinant-block-main/U51.json",
+      "reviewedPath": "work/determinant-block-main/U51.json",
+      "sha256": "306dfceba0bec1aa6036cee6c04f89ed8e370755b4472df3b023cd8615def633"
+    }
+  ],
+  "evidence": [
+    {
+      "path": "qa/学习主册-行列式分块主控核验.json",
+      "sha256": "ec449c744e8aa10ba7555d4cc672bbe1f8988655bd2bd592bc2958cbb8e22acf"
+    },
+    {
+      "path": "qa/学习主册-行列式分块分类复核.json",
+      "sha256": "5fcbd863207717ff452d38a22cdc31cec8840c88d994e2acdcf35afff0b5790e"
+    },
+    {
+      "path": "work/agents/remaining-math/det-block-review.json",
+      "sha256": "a2e1c90a6acdc8b9b500e5826ad8661eaeedf8976f8a816776000e13e599a9b5"
+    },
+    {
+      "path": "work/agents/remaining-math/det-block-closure.json",
+      "sha256": "75c30f170126203526242152ef7786561a1cf89dcbb44453539fdcad6d361075"
+    },
+    {
+      "path": "work/agents/remaining-math/det-block-independent.json",
+      "sha256": "7e568a8cd77f6e9b2c6dabe495992d4d68b45ae104dc4b71f872d2616504e485"
+    }
+  ],
+  "closure": "work/agents/remaining-math/det-block-closure.json",
+  "protected": {
+    "delivery/v0.5-20261102-累计U04/考研数学二学习主册.docx": "0405eeecd5f4a10689807117cb7e09fe8665ad3ef0d0edeaf8c0561f91e6b262",
+    "delivery/v0.5-20261102-累计U04/考研数学二无提示练习与测评册.docx": "6dd427a863793d6bd2720491c82fe569d554e5b964ebc30b6d597ab5c3d52085",
+    "delivery/v0.5-20261102-累计U04/release.json": "2c5aa59172e98da504f138e3c5a972c99b1aa10248e3fdeba1ed37ae51f2fa18",
+    "资料/答案解析/数学二解析2020.pdf": "19bea13de6d530127921a3917f0dabdbd5e6f158d3ae6747426611de5b553f2c",
+    "资料/真题原卷/2020年考研数学（二）真题.pdf": "16418550646092f294bc9e2987f405f26061270ffda0d731ff992c036ae96a69",
+    "资料/答案解析/数学二解析2023.pdf": "4c2b6092263b70befba9c18e5c71890faba90e0bef6b60ede08ca108d975c317",
+    "资料/真题原卷/2023年考研数学（二）真题.pdf": "393af7b66b5cae23624d6fc1afa22e4545b88516938bfb20e184d8cd35e77505",
+    "data/原题与小问总表.json": "cae2b2e01e9c5db8a18bcf2c160e4dab80563651e69e7f64b179fcd68dc246ce",
+    "qa/全册-主控行列式首批独立推导.json": "f47f0625f8a52dc70ecb045e8d7faa59bf7c04eab4f4084beceed4b8b6c34e97",
+    "work/determinant-block-main/questions.json": "b9958f0e5e6c82b2687ca8c265cda90edc2724e545b0cbf4e0ef048685abf756",
+    "work/determinant-block-main/questions-only.json": "70644efce9ead9c2ade8d2dc68b1e011fa9d3b404b9b2f2e2d67230d81dca0b1",
+    "work/agents/2019/fullbook-linear/paper-2023-2.png": "9e290d6c28fb76fe32846df690300762f2c0d0329f21f514d87892246ad1139b",
+    "work/agents/2019/fullbook-linear/paper-2023-3.png": "f2f46fc580918e5357ffbd0cc9a3f8ebb56c910a937b54dc98d79665d48961e4",
+    "work/agents/2019/fullbook-linear/answer-2023-3.png": "4a550d3e28da7b109215b4f82b70cdf10e4c37173dfe0a98a1e6a1a06c67006a",
+    "work/agents/2019/source-audit-2020-2021/paper-2020-3.png": "72ef40d485247335a6ee337711ef315e275625c6ef990a9c0a13115b40ad92d8",
+    "执行方案.md": "408856b513eb033c5080ee66957e698e5a440e63f8ebe4bc569d24d995035690",
+    "data/方法与组合总表.json": "ae2c2bb9b1ece7f750608af3bc72ebf795501cb6bfb5f1f401171a865f923171",
+    "资料/逐题分析/question-input.json": "a50592eff2cea02426ce9b47b5e85d3a134b7833d5c30c2cf4ab05beca5406b2"
+  },
+  "questionDecisions": [
+    {
+      "parentId": "M2-2020-Q14",
+      "originalRangeIds": [
+        "M2-2020-Q14-WHOLE"
+      ],
+      "completeTask": "求含参四阶行列式",
+      "selectedRoute": "行列倍加造两条单非零行，再两次展开",
+      "alternatives": [
+        "可以排列展开或用特征值，但项多或依赖新知识；不采用除a消元"
+      ],
+      "selectionReasons": [
+        "只用倍加和展开，符号可定位，所有实参数共用主线"
+      ],
+      "conditionsAndBranches": [
+        "不除a；展开系数为a即使a0也成立"
+      ],
+      "checkAction": "a0、±2代回；两次展开负号乘成正",
+      "rootMathApproval": "qa/学习主册-行列式分块主控核验.json",
+      "independentTeachingApproval": "work/agents/remaining-math/det-block-review.json",
+      "closure": "work/agents/remaining-math/det-block-closure.json",
+      "status": "审定"
+    },
+    {
+      "parentId": "M2-2023-Q08",
+      "originalRangeIds": [
+        "M2-2023-Q08-WHOLE"
+      ],
+      "completeTask": "求完整分块伴随并对应四原选项",
+      "selectedRoute": "由TX=E逐块解逆，再用伴随等于行列式乘逆",
+      "alternatives": [
+        "直接验证D候选也完整，但初学先构造逆更容易说明乘法次序"
+      ],
+      "selectionReasons": [
+        "不背分块逆公式；逐块输入输出可回乘，复用U50展开基础"
+      ],
+      "conditionsAndBranches": [
+        "A、B可逆；块尺寸n；矩阵一般不交换；来源字母印误单列"
+      ],
+      "checkAction": "两侧乘回T*，对角为|A||B|E、非对角为O；选D而非参考段尾B",
+      "rootMathApproval": "qa/学习主册-行列式分块主控核验.json",
+      "independentTeachingApproval": "work/agents/remaining-math/det-block-review.json",
+      "closure": "work/agents/remaining-math/det-block-closure.json",
+      "status": "审定"
+    }
+  ]
+}

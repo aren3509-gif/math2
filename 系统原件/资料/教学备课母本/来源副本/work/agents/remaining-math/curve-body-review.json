@@ -1,0 +1,99 @@
+{
+  "schemaVersion": 1,
+  "actualModel": "gpt-6-astra",
+  "reasoningEffort": "high",
+  "createdAt": "2026-11-03T01:03:34.375971+08:00",
+  "inputSHA256": {
+    "work/curve-main/U74.json": "b66f0353b0428c5a65af56a113a0571997bb050a11d2eba75ceb46f7535bcdfc",
+    "work/curve-main/U75.json": "6316059dd74170443edd0d0fddfa87d97cbdf35e453cca888af4717eaab2e08c",
+    "work/curve-main/U77.json": "82d01746e32b5f184db8b4556b7225e381e1e89796bdfc38310549ec723320b0",
+    "work/curve-main/questions.json": "8edc4845d334b4f87fdc87fdf5c7f033037c9fb5aad956702f6bb3c68b57472c",
+    "work/agents/remaining-math/curve-independent.json": "f9abcb81d2434acc130d0668478260e5cc51989b1836150be600c518444304dd",
+    "work/agents/remaining-math/curve-method-review.json": "283697bb8d5461c8dac95f3af4d47177ddbef099e25a192ac54a97fa173160e3"
+  },
+  "scope": {
+    "U74": "仅CURVE_PARAM_RULE及入口所用参数规则作为前置；其他普通题不授本代理审查",
+    "U75": "U75_START、TANGENT_NORMAL_RULE共同隐导前置及IMPLICIT_INTEGRAL_ENDPOINT全部2025Q14；其他两题由Sol",
+    "U77": "全部前置与2018Q12、2024Q11完整题解；图待生成实看"
+  },
+  "independence": "复用先完整题面独推的curve-independent；未读主控独推；本轮比对全部指定教学与原问。",
+  "sourceChecks": [
+    {
+      "parentId": "M2-2025-Q14",
+      "unitId": "U75",
+      "sectionId": "IMPLICIT_INTEGRAL_ENDPOINT",
+      "sourceSnapshot": "与独推题包verifiedStem一致，学生题面仅安全定界符/历史转义规范化",
+      "ranges": [
+        "M2-2025-Q14-WHOLE"
+      ]
+    },
+    {
+      "parentId": "M2-2018-Q12",
+      "unitId": "U77",
+      "sectionId": "ASTROID_CURVATURE",
+      "sourceSnapshot": "与独推题包verifiedStem一致，学生题面仅安全定界符/历史转义规范化",
+      "ranges": [
+        "M2-2018-Q12-WHOLE"
+      ]
+    },
+    {
+      "parentId": "M2-2024-Q11",
+      "unitId": "U77",
+      "sectionId": "PARABOLA_CURVATURE_CIRCLE",
+      "sourceSnapshot": "与独推题包verifiedStem一致，学生题面仅安全定界符/历史转义规范化",
+      "ranges": [
+        "M2-2024-Q11-WHOLE"
+      ]
+    }
+  ],
+  "mathematicsReview": [
+    {
+      "parentId": "M2-2018-Q12",
+      "status": "pass",
+      "evidence": "四个t导数及π/4点值全正确，速度平方9/4、绝对行列式9/4，分母27/8得2/3。局部正则、曲率与半径区分、先一般导数后统一代点均完整。",
+      "route": "直接参数曲率四项列表比先求y_x/y_xx少一层换导，主线稳；尾部图形公式核值正确且U74已教，作为可选短回查不会引额外必需方法。",
+      "W064": "明确保留四导数/速度非零/分子分母和结果，不背特殊曲线公式，合格。"
+    },
+    {
+      "parentId": "M2-2024-Q11",
+      "status": "text mathematics pass; figure pending",
+      "evidence": "x=φ(y)=y²在完整原点邻域有效，φ′0=0,φ″2，κ2,R1/2；参数(t²,t)速度(0,1)提供竖切线与水平法线。向右开口给圆心(1/2,0)，圆方程正确。",
+      "route": "交换自变量覆盖上下两侧，避免把±√x单支硬求原点导数；弯向、圆心距离、圆相切及曲率回查齐。",
+      "W064": "保留自变量、κ/R、切法线及圆心，图不能替代计算，合格。"
+    },
+    {
+      "parentId": "M2-2025-Q14",
+      "status": "pass",
+      "evidence": "正内核唯一确定t0时y1；隐式F_y=-e^-(y+t²)²非零且光滑、点满足原式，局部y(t)合法；ln域t>-1/2包含0邻域。完整上限链式2=e^-(y+t²)²(y_t+2t)，点上y_t2e，x_t2非零，最终y_xe。",
+      "route": "沿t隐导后比值为学生稳定主线；非初等原函数无需求。x′非零虽末尾回查才点明，实际分母2在比值前已算得，无缺合法性。",
+      "W064": "点值依据、完整链式、非零横导与比值全保留；不给高斯积分显式公式，合格。"
+    }
+  ],
+  "prerequisiteReview": {
+    "U74": "二阶连续可导与x_t非零条件，参数链式及两次换导明示。",
+    "U75": "隐函数的连续偏导、点在曲线上、F_y非零条件明确；本题单独重写F_y和局部存在。FTC复合上限规则当场完整给出。",
+    "U77": "以弧长/方向角定义曲率，给正则参数公式及绝对值/速度条件；取x或y作参数得到两图形公式；κ>0才有限R，圆心法线与弯向已说明。符合局部教学，无需暗用x_t非零于竖切线。"
+  },
+  "classificationReview": {
+    "M2-2018-Q12": "维持单M-PARAM：曲率为该法既定输出，不另计GEOM。",
+    "M2-2024-Q11": "维持单M-GEOM：交换横纵+基础显导及圆心完整见证。",
+    "M2-2025-Q14": "建议局部批准单M-IMPL消参见证，完整步骤已在curve-method-review.json；学生主线有参数和积分操作不等于必需组合。本文未改库。",
+    "unassigned2023Q14": "不裁其分类；主控保留原卷3x²与解析3x³差异的要求已知，本代理不覆盖Sol/主控责任。"
+  },
+  "requiredFindings": [],
+  "pendingRequiredArtifacts": [
+    {
+      "id": "CURVE-FIGURE",
+      "location": "U77/PARABOLA_CURVATURE_CIRCLE blocks[5]",
+      "status": "待资产",
+      "requirement": "完成曲率圆示意PNG及对应源；替换FIGURE_SHA为真实PNG哈希；实际查看曲线x=y²、圆心(1/2,0)、半径1/2、原点竖切线/水平法线、等比例坐标和标签对应后才能授图通过。",
+      "mathTextIssue": false
+    }
+  ],
+  "status": "指定三题文字数学/分类建议/教学校审通过，整稿图验尚未闭环",
+  "textTeachingApproved": true,
+  "figureApproved": false,
+  "WPSLayoutApproved": false,
+  "publicationApproved": false,
+  "studentOutcomeClaim": false
+}

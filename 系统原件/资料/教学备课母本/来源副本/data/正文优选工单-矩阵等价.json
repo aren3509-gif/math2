@@ -1,0 +1,109 @@
+{
+  "workflow": "data/正文优选工作流.json",
+  "workflowSHA256": "15d1ee91a1ced0b2e520845c78544d7791411eaedf6daf6ee412a2092365ed5d",
+  "bodies": [
+    {
+      "path": "content/U55/学习正文.json",
+      "candidatePath": "work/matrix-equivalence-main/U55.json",
+      "reviewedPath": "work/matrix-equivalence-main/U55.json",
+      "sha256": "74e4fcbc6626173ba332a2fcbe6d68a51b0daab463bc195f0774612213323f6c"
+    },
+    {
+      "path": "content/U56/学习正文.json",
+      "candidatePath": "work/matrix-equivalence-main/U56.json",
+      "reviewedPath": "work/matrix-equivalence-main/U56.json",
+      "sha256": "13557cb20f1ef9b194a5f63107d283377399f3039b4449af63b948fdeff73c1f"
+    }
+  ],
+  "evidence": [
+    {
+      "path": "qa/学习主册-矩阵等价主控核验.json",
+      "sha256": "3705a366a2b518eb288cbfd3295cafcb66c2b1d36d040f0af76d5905f7ef7bc2"
+    },
+    {
+      "path": "qa/学习主册-矩阵等价分类复核.json",
+      "sha256": "17d36469357d475dedec3987882eef9e479b9c159a2bd8dba63698d8da2b82cf"
+    },
+    {
+      "path": "work/agents/remaining-math/matrix-equivalence-review.json",
+      "sha256": "022543ee9063a0dd05eaf06bf553ba4fa8cca444610fbc4eb6db2b74ef9ea898"
+    },
+    {
+      "path": "work/agents/remaining-math/matrix-equivalence-closure.json",
+      "sha256": "a0d1da4840f823a82b720984697541d899764b355f616bf8cf400c8b0c93b8fb"
+    },
+    {
+      "path": "work/agents/remaining-math/matrix-equivalence-independent.json",
+      "sha256": "9e5e5c453c5f1558ddc500ad8615989e733ed7028a03dccbe76fd473df79fe26"
+    }
+  ],
+  "closure": "work/agents/remaining-math/matrix-equivalence-closure.json",
+  "protected": {
+    "delivery/v0.5-20261102-累计U04/考研数学二学习主册.docx": "0405eeecd5f4a10689807117cb7e09fe8665ad3ef0d0edeaf8c0561f91e6b262",
+    "delivery/v0.5-20261102-累计U04/考研数学二无提示练习与测评册.docx": "6dd427a863793d6bd2720491c82fe569d554e5b964ebc30b6d597ab5c3d52085",
+    "delivery/v0.5-20261102-累计U04/release.json": "2c5aa59172e98da504f138e3c5a972c99b1aa10248e3fdeba1ed37ae51f2fa18",
+    "资料/答案解析/数学二解析2016.pdf": "8b3ef1bb98131eae2841b6aebb7282a069a8f8113deb954f9eb2f1d39ee7b98e",
+    "资料/真题原卷/2016年考研数学（二）真题.pdf": "37c1683df5f7df67fa4396468a363dbb79cd1a1bd6c400b3c676acb3685b522c",
+    "work/agents/2023/source-audit-2016-2018/2016-paper-2.png": "eea66639f550a6079904e3f444205007525691201b176ce32ceccb81d6d12f4d",
+    "资料/答案解析/数学二解析2018.pdf": "8ae8abbeed79616d36038f5b70f7c69a6a5005c09377327f6b842d9267a4d501",
+    "资料/真题原卷/2018年考研数学（二）真题.pdf": "c4d973842c720bc8fcbaf49cc5971dab307bdeafa4a58b181537c59f7dcaa22e",
+    "work/agents/2023/source-audit-2016-2018/2018-paper-4.png": "6f2e7d2f11d352740acdbe50f4e77cdcbf74b6670a481baae9617ee545d4441c",
+    "data/原题与小问总表.json": "cae2b2e01e9c5db8a18bcf2c160e4dab80563651e69e7f64b179fcd68dc246ce",
+    "work/matrix-equivalence-main/questions.json": "3dedd915a79747a1f4b97d6d127f2c2ec1096d0198f806969f1a8295b07b022d",
+    "work/matrix-equivalence-main/questions-only.json": "7fb30c4ea7a951fae324f10a9ad0d3745eea362b29909eaec41d63d62ad07a50",
+    "content/U50/学习正文.json": "afb0e1c45e7f69e688bd68acf8f6e8d16625d37fe783892dd6850f4861c98a91",
+    "content/U51/学习正文.json": "306dfceba0bec1aa6036cee6c04f89ed8e370755b4472df3b023cd8615def633",
+    "content/U52/学习正文.json": "b166852687f074e7c764fd57f2a572ef847261ba7eca4ef6fcd6249f79da62a9",
+    "content/U54/学习正文.json": "1522e7d9c4ed419ee19f0c56f55e3f094b1e711071806bff6e174d4b8509903d",
+    "执行方案.md": "408856b513eb033c5080ee66957e698e5a440e63f8ebe4bc569d24d995035690",
+    "data/方法与组合总表.json": "ae2c2bb9b1ece7f750608af3bc72ebf795501cb6bfb5f1f401171a865f923171",
+    "资料/逐题分析/question-input.json": "a50592eff2cea02426ce9b47b5e85d3a134b7833d5c30c2cf4ab05beca5406b2"
+  },
+  "questionDecisions": [
+    {
+      "parentId": "M2-2016-Q14",
+      "originalRangeIds": [
+        "M2-2016-Q14-WHOLE"
+      ],
+      "completeTask": "求两矩阵等价时的a",
+      "selectedRoute": "先用行列变换保持秩，将含参矩阵化为统一形式，逐一查−1、2及其余支",
+      "alternatives": [
+        "行列式加子式或特征值也可，但行列变换直接对应等价且不添前置"
+      ],
+      "selectionReasons": [
+        "无除参数、仅两个特殊值分支，逐行看独立性"
+      ],
+      "conditionsAndBranches": [
+        "同尺寸矩阵等价当且仅当秩相等；不能只列行列式为零"
+      ],
+      "checkAction": "右矩阵秩2，左秩为1/2/3全支覆盖，只有a2",
+      "rootMathApproval": "qa/学习主册-矩阵等价主控核验.json",
+      "independentTeachingApproval": "work/agents/remaining-math/matrix-equivalence-review.json",
+      "closure": "work/agents/remaining-math/matrix-equivalence-closure.json",
+      "status": "审定"
+    },
+    {
+      "parentId": "M2-2018-Q23",
+      "originalRangeIds": [
+        "M2-2018-Q23-P01",
+        "M2-2018-Q23-P02"
+      ],
+      "completeTask": "求a并给一个可逆P使AP=B",
+      "selectedRoute": "原行关系经右乘保持，先锁a；按列求AP再利用齐次方向避免P重列",
+      "alternatives": [
+        "先判两秩或写全部含参P也可，后者超出只求一个的任务，前者仍需回证列变换充分性"
+      ],
+      "selectionReasons": [
+        "同一矩阵等式贯通两问；构造为何可逆可从第三行与2阶式看清"
+      ],
+      "conditionsAndBranches": [
+        "只列变换比一般等价更强；P须可逆；两个相同右端不能直接选相同列解"
+      ],
+      "checkAction": "a2；P行列式1，逐列乘回，完整答两真小问",
+      "rootMathApproval": "qa/学习主册-矩阵等价主控核验.json",
+      "independentTeachingApproval": "work/agents/remaining-math/matrix-equivalence-review.json",
+      "closure": "work/agents/remaining-math/matrix-equivalence-closure.json",
+      "status": "审定"
+    }
+  ]
+}

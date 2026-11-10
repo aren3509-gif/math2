@@ -1,0 +1,193 @@
+{
+  "workflow": "data/正文优选工作流.json",
+  "workflowSHA256": "15d1ee91a1ced0b2e520845c78544d7791411eaedf6daf6ee412a2092365ed5d",
+  "bodies": [
+    {
+      "path": "content/U38/学习正文.json",
+      "candidatePath": "work/linear-ode-main/U38.json",
+      "reviewedPath": "work/linear-ode-main/U38.json",
+      "sha256": "329a2366d6265d800c7708a03db82eb3717f4794e2323bf3a70f4278973fcb4e"
+    },
+    {
+      "path": "content/U39/学习正文.json",
+      "candidatePath": "work/linear-ode-main/U39.json",
+      "reviewedPath": "work/linear-ode-main/U39.json",
+      "sha256": "5c5856051ec34138ce5be6d77b06ad0503489b7c74ecacc161bf19ac36990869"
+    },
+    {
+      "path": "content/U40/学习正文.json",
+      "candidatePath": "work/linear-ode-main/U40.json",
+      "reviewedPath": "work/linear-ode-main/U40.json",
+      "sha256": "8026852fc7b438007669a4060089eef005332f41d0fb01f0fd1fe93640ba2dcc"
+    }
+  ],
+  "evidence": [
+    {
+      "path": "qa/学习主册-线性方程积分主控核验.json",
+      "sha256": "9b740679f2d8e6d9a23d03986a99bc50120a1495a25b1a8bccd03352a8178734"
+    },
+    {
+      "path": "qa/学习主册-线性方程积分分类终裁.json",
+      "sha256": "58d7dc2a6e16635e857e2c1c49f75f6c6cb71c50b393d5f67eea6de5a2076187"
+    },
+    {
+      "path": "work/agents/remaining-math/ode-review.json",
+      "sha256": "afc392d245cfd171996a45018d51566d504920db9e5a911f88d22053a5065518"
+    },
+    {
+      "path": "work/agents/remaining-math/ode-closure.json",
+      "sha256": "5058aebe728f188b1d2986702d21c22f139b3ce725a9def8e0db27f74682d7f0"
+    },
+    {
+      "path": "work/agents/remaining-math/ode-independent.json",
+      "sha256": "d2f4b3ac6df8b6ac3a70ba58ff27a304df8f407a53b474dbc0c688f44b294b24"
+    }
+  ],
+  "closure": "work/agents/remaining-math/ode-closure.json",
+  "protected": {
+    "delivery/v0.5-20261102-累计U04/考研数学二学习主册.docx": "0405eeecd5f4a10689807117cb7e09fe8665ad3ef0d0edeaf8c0561f91e6b262",
+    "delivery/v0.5-20261102-累计U04/考研数学二无提示练习与测评册.docx": "6dd427a863793d6bd2720491c82fe569d554e5b964ebc30b6d597ab5c3d52085",
+    "delivery/v0.5-20261102-累计U04/release.json": "2c5aa59172e98da504f138e3c5a972c99b1aa10248e3fdeba1ed37ae51f2fa18",
+    "资料/真题原卷/2016年考研数学（二）真题.pdf": "37c1683df5f7df67fa4396468a363dbb79cd1a1bd6c400b3c676acb3685b522c",
+    "work/agents/2023/fullbook-audit/2016-paper-p2.png": "c32f87c0b6e80c00c5b77af93ac0d5e4d776de91b08e936019436462b2667aaa",
+    "work/agents/2023/fullbook-audit/batch13-review.json": "e9b28997ffc0875b4e1459584855d8a9d1ae41882b60edf565e52f2652c22644",
+    "资料/答案解析/数学二解析2016.pdf": "8b3ef1bb98131eae2841b6aebb7282a069a8f8113deb954f9eb2f1d39ee7b98e",
+    "work/agents/2023/fullbook-audit/2016-answer-p3.png": "cdaf8b417cfce0f476e17a968b38b14187b848904f8b95e96318296eb45c2191",
+    "work/agents/2023/fullbook-audit/batch13-teaching.json": "8890a411ab2090cb65f8be52ff6f039c250995fac086b1c01d216880607ecef4",
+    "资料/真题原卷/2019年考研数学（二）真题.pdf": "283a55598e5cc520eff263ae30ed5c5eaf3896bb46435ac720a07871a6cd01a9",
+    "work/agents/2023/fullbook-audit/2019-paper-p1.png": "c3ea7ba960380ccb9fb474e277885f6aa2436642f59fae1ba8ba2669847ae4b5",
+    "work/agents/2023/fullbook-audit/batch12-review.json": "44a5179c380ce216884628785523862ca265691b230abeb460801e311f236035",
+    "资料/答案解析/数学二解析2019.pdf": "9b4d596acfa9e88c1ed468c0af0fbfa05b18d6053ee83da90e7ee01b2473516c",
+    "work/agents/2023/fullbook-audit/2019-answer-p1.png": "d9fea4d89f17ef74ee869c5f3af68347780b5049b9d7826a8b1bae8204f443f2",
+    "work/agents/2023/fullbook-audit/batch12-teaching.json": "bc75d53032233974d2acaa16ed90b95b1fa15e8efadbda8e6b471dea414bb2a7",
+    "资料/真题原卷/2017年考研数学（二）真题.pdf": "a9628443881a31ebeafa9b2e6599adb1e2cfff72c8fe01adc9547ff53663f839",
+    "work/agents/2023/fullbook-audit/2017-paper-p1.png": "ea437ed4402c75b33b6c4910f244b50e21870ce2f3c0289d32b4a24b8c65702a",
+    "资料/答案解析/数学二解析2017.pdf": "1d3139cd551956372dec524156132f099a54f23eb05812d07feec9679000bb16",
+    "work/agents/2023/fullbook-audit/2017-answer-p1.png": "747edfad6dea4fff788bfe3a28412af59419cdc343de2caf984aed963275bc92",
+    "资料/真题原卷/2020年考研数学（二）真题.pdf": "16418550646092f294bc9e2987f405f26061270ffda0d731ff992c036ae96a69",
+    "work/agents/2023/fullbook-audit/2020-paper-p3.png": "7a30a00f780d0320eff509f357888a0f790507dbf04d4f2b70fe87265b3cee0a",
+    "资料/答案解析/数学二解析2020.pdf": "19bea13de6d530127921a3917f0dabdbd5e6f158d3ae6747426611de5b553f2c",
+    "work/agents/2023/fullbook-audit/2020-answer-p4.png": "97e8a15b5c0ae8fd2a3ec8d0e7eed857e2b119d0d263d02241fa9dadc868000c",
+    "资料/真题原卷/2025年考研数学（二）真题.pdf": "1830ccc34bd127f76b526222d501f11b63bee69a783a4c5984fd83e0f260fd51",
+    "work/agents/2023/fullbook-audit/2025-paper-p2.png": "87879cbc33c749d14d6747f6892f79ef0c7f9b095c2a36266118f46b6e706f08",
+    "资料/答案解析/数学二解析2025.pdf": "0146c0edf822c6c9d857eb29a81b260f35a6c382340402b71610e893ceef1141",
+    "work/agents/2023/fullbook-audit/2025-answer-p2.png": "27dad3c240cd642e0fe811de58a331de6978203987016b102c8b18aa65d26aaa",
+    "content/U11/学习正文.json": "06c6fa7c02a07493bcd3da140cedc9d30c89a3d3df30fac2283fbafd95877291",
+    "执行方案.md": "408856b513eb033c5080ee66957e698e5a440e63f8ebe4bc569d24d995035690",
+    "data/方法与组合总表.json": "e2c8d4f4fcac9c362ca463ecc0ed2d2d81f3b93656b23cd66ea3a476842a2f43",
+    "资料/逐题分析/question-input.json": "a50592eff2cea02426ce9b47b5e85d3a134b7833d5c30c2cf4ab05beca5406b2",
+    "work/linear-ode-main/questions.json": "da13cc04de11b4eb77fa7901ac0813fd692b88f5ff9df5883314d9c611ea2f4c"
+  },
+  "questionDecisions": [
+    {
+      "parentId": "M2-2016-Q11",
+      "originalRangeIds": [
+        "M2-2016-Q11-WHOLE"
+      ],
+      "completeTask": "由两特解反求方程",
+      "selectedRoute": "设标准形，代入两式，相减消右端再回代",
+      "alternatives": [
+        "先求某方程通解没有必要；除x²会引入无效零点分支"
+      ],
+      "selectionReasons": [
+        "只除始终非零的e^x，规范形唯一"
+      ],
+      "conditionsAndBranches": [
+        "两特解同一右端；标准形系数为1"
+      ],
+      "checkAction": "两条曲线分别代回",
+      "rootMathApproval": "qa/学习主册-线性方程积分主控核验.json",
+      "independentTeachingApproval": "work/agents/remaining-math/ode-review.json",
+      "closure": "work/agents/remaining-math/ode-closure.json",
+      "status": "审定"
+    },
+    {
+      "parentId": "M2-2019-Q04",
+      "originalRangeIds": [
+        "M2-2019-Q04-WHOLE"
+      ],
+      "completeTask": "由通解反求a,b,c并选项",
+      "selectedRoute": "改变任意常数得到两齐次解，逐一代入配系数",
+      "alternatives": [
+        "识别重根−1可作考场缩写；先教任意常数为何给齐次解"
+      ],
+      "selectionReasons": [
+        "避免把非齐次特解当第三个特征根"
+      ],
+      "conditionsAndBranches": [
+        "恒等式对全部x成立；特解取常数全0"
+      ],
+      "checkAction": "两齐次项与e^x各自代回",
+      "rootMathApproval": "qa/学习主册-线性方程积分主控核验.json",
+      "independentTeachingApproval": "work/agents/remaining-math/ode-review.json",
+      "closure": "work/agents/remaining-math/ode-closure.json",
+      "status": "审定"
+    },
+    {
+      "parentId": "M2-2017-Q04",
+      "originalRangeIds": [
+        "M2-2017-Q04-WHOLE"
+      ],
+      "completeTask": "选择可行特解形式",
+      "selectedRoute": "提出共同指数，分右端两项分别试探并验导",
+      "alternatives": [
+        "直接背共振表也可，初学易把整式都乘x"
+      ],
+      "selectionReasons": [
+        "同一因子化简直见三角项被齐次算子消掉"
+      ],
+      "conditionsAndBranches": [
+        "指数从不为0；只共振分量补x；线性叠加"
+      ],
+      "checkAction": "实际配出一组系数再排其余三项",
+      "rootMathApproval": "qa/学习主册-线性方程积分主控核验.json",
+      "independentTeachingApproval": "work/agents/remaining-math/ode-review.json",
+      "closure": "work/agents/remaining-math/ode-closure.json",
+      "status": "审定"
+    },
+    {
+      "parentId": "M2-2020-Q13",
+      "originalRangeIds": [
+        "M2-2020-Q13-WHOLE"
+      ],
+      "completeTask": "初值确定y并算其反常积分",
+      "selectedRoute": "重根通解定两常数，有限上限验原函数后取限",
+      "alternatives": [
+        "Gamma函数无必要；积分原方程仍要证明无穷端导数极限"
+      ],
+      "selectionReasons": [
+        "同已教根型和反常端点连接；配一次式原函数免重复分部"
+      ],
+      "conditionsAndBranches": [
+        "两个初值全部用；无穷端尾项需证明趋0"
+      ],
+      "checkAction": "原方程和两初值反代，积分有限且正",
+      "rootMathApproval": "qa/学习主册-线性方程积分主控核验.json",
+      "independentTeachingApproval": "work/agents/remaining-math/ode-review.json",
+      "closure": "work/agents/remaining-math/ode-closure.json",
+      "status": "审定"
+    },
+    {
+      "parentId": "M2-2025-Q03",
+      "originalRangeIds": [
+        "M2-2025-Q03-WHOLE"
+      ],
+      "completeTask": "求每个解积分均收敛的全部参数",
+      "selectedRoute": "按实根/重根/复根列基本解，逐个有限积分核必要充分",
+      "alternatives": [
+        "已证明后可缩写为根实部全负；先背口令会漏边界"
+      ],
+      "selectionReasons": [
+        "参数三支和所有常数可追查；直接指数三角原函数避免额外比较法"
+      ],
+      "conditionsAndBranches": [
+        "任一解非存在某解；a=−2/−1/0/2逐核"
+      ],
+      "checkAction": "区间并集及四选项逐项比较",
+      "rootMathApproval": "qa/学习主册-线性方程积分主控核验.json",
+      "independentTeachingApproval": "work/agents/remaining-math/ode-review.json",
+      "closure": "work/agents/remaining-math/ode-closure.json",
+      "status": "审定"
+    }
+  ]
+}

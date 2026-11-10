@@ -1,0 +1,87 @@
+{
+  "schemaVersion": 1,
+  "teacherOnly": true,
+  "notLearningFacts": true,
+  "taskId": "S2-M04",
+  "rangeId": "M2-2025-Q16-WHOLE",
+  "parentId": "M2-2025-Q16",
+  "requiredOutputs": [
+    "由列关系核秩3与自由方向数1",
+    "一个满足右端的特解",
+    "非零齐次解及完整齐次空间依据",
+    "全实参数通解、全四分量及乘回检查"
+  ],
+  "fullOriginalRange": true,
+  "cleanQuestion": "资料/课堂题面/按当课释放/M2-2025-Q16.md",
+  "teacherAnswer": "资料/教学备课母本/逐题备课/M2-2025-Q16.md",
+  "prerequisiteEventIds": [
+    "D04-concept-02",
+    "D04-concept-03"
+  ],
+  "withinParentPrerequisiteRangeIds": [],
+  "sourceTaughtEventId": "D04-question-02",
+  "sourceBindings": [
+    {
+      "path": "资料/课堂题面/按当课释放/M2-2025-Q16.md",
+      "sha256": "78e9f28ae19e54119a49be821d2637543438e71202d1ea53c7aba96d7f854177"
+    },
+    {
+      "path": "资料/教学备课母本/逐题备课/M2-2025-Q16.md",
+      "sha256": "1d95d61b69a9b37f90cddd49353d25130053afcdefeef47020389982a0457f84"
+    }
+  ],
+  "plannedMinutes": 17,
+  "minuteBreakdown": [
+    {
+      "action": "读全条件、所求及四分量未知向量",
+      "minutes": 2,
+      "sourceParts": [
+        "完整题面"
+      ]
+    },
+    {
+      "action": "由列关系与前三列无关核r(A)=3和一维齐次空间",
+      "minutes": 3,
+      "sourceParts": [
+        "参考1—2"
+      ]
+    },
+    {
+      "action": "分别构造并验证一个特解x0与非零齐次方向η",
+      "minutes": 3,
+      "sourceParts": [
+        "参考3—5"
+      ]
+    },
+    {
+      "action": "写x=x0+tη及全实参数，说明涵盖全部解",
+      "minutes": 3,
+      "sourceParts": [
+        "参考6—7",
+        "参考9"
+      ]
+    },
+    {
+      "action": "展开全四分量并按列关系乘回，核没有漏方向/漏分量",
+      "minutes": 3,
+      "sourceParts": [
+        "参考8"
+      ]
+    },
+    {
+      "action": "完整提交、逐项核答和必要反馈",
+      "minutes": 3,
+      "sourceParts": [
+        "规范核答及检查"
+      ]
+    }
+  ],
+  "estimateBasis": "按实际数学动作合并公式及其说明，完整保留原问全部条件、所求和核答；不是按编号段数机械乘3。读题2+每组实际数学动作3+反馈3；均未实测，真实完整估时或历史实耗更长时上调。",
+  "formerEstimateIssue": "旧32/47按编号、公式与重复推导索引重复计段；本包已按四组真实动作核全，不删原问要求。",
+  "failureReturn": {
+    "teacherText": "资料/教学备课母本/逐题备课/M2-2025-Q16.md",
+    "specificProduct": "求给定列关系下Ax=α₁+4α₄的通解。",
+    "instruction": "仅补原答最早缺口并返回所有未交输出；另核真实完整资源，不自动借休息或下一日。"
+  },
+  "gate": "本原问正式完整首教且全部所求正确重建和反馈；所有前置与同父前问真实完成；最近帮助后跨自然日；本次无帮助、全部原问正确才记完整保持。手写不清、漏问和受助分别保存，来源/数学由教师亲核。"
+}

@@ -1,0 +1,37 @@
+{
+  "date": "2026-11-02",
+  "actor": "/root",
+  "actualModel": "gpt-6.1-sol",
+  "inputSHA256": {
+    "work/integral-estimate-main/U36.json": "7128eea9db4faa40d13c004f6cbb031bedf0843c1d38f532f69957183207a8d1",
+    "work/integral-estimate-main/U37.json": "67984c077137db6489438e94579a17bacaed3f4557ab417a5e867865a357f82e"
+  },
+  "fullSourceSHA256": {
+    "资料/答案解析/数学二解析2017.pdf": "1d3139cd551956372dec524156132f099a54f23eb05812d07feec9679000bb16",
+    "资料/真题原卷/2017年考研数学（二）真题.pdf": "a9628443881a31ebeafa9b2e6599adb1e2cfff72c8fe01adc9547ff53663f839",
+    "work/agents/figures-typeset/fullbook-integrals/U-INT-LOCAL-CLAMP-complete-draft.json": "cc37b512a02e8b549b6226f8080d34cadfa5ea20034540ea67ba31daecf8ae7b",
+    "资料/真题原卷/2019年考研数学（二）真题.pdf": "283a55598e5cc520eff263ae30ed5c5eaf3896bb46435ac720a07871a6cd01a9",
+    "work/agents/2023/fullbook-audit/2019-paper-p1.png": "c3ea7ba960380ccb9fb474e277885f6aa2436642f59fae1ba8ba2669847ae4b5",
+    "work/agents/2023/fullbook-audit/batch21-review.json": "adeb77c262f10c042b4fb1fd132218dd1bd4db594adb239e4cefe831d9ad381a",
+    "资料/答案解析/数学二解析2019.pdf": "9b4d596acfa9e88c1ed468c0af0fbfa05b18d6053ee83da90e7ee01b2473516c",
+    "work/agents/2023/fullbook-audit/2019-answer-p1.png": "d9fea4d89f17ef74ee869c5f3af68347780b5049b9d7826a8b1bae8204f443f2",
+    "work/agents/2023/fullbook-audit/2019-answer-p2.png": "4f8318d36812a26b8fe2c16d78036d7dbbb85c954d5a66e0fd94e70c9f113765",
+    "资料/真题原卷/2020年考研数学（二）真题.pdf": "16418550646092f294bc9e2987f405f26061270ffda0d731ff992c036ae96a69",
+    "资料/答案解析/数学二解析2020.pdf": "19bea13de6d530127921a3917f0dabdbd5e6f158d3ae6747426611de5b553f2c",
+    "work/agents/figures-typeset/fullbook-limits/U-LIM-EQ-complete-draft.json": "1e6123474ea6d024bee7a61045116e317d6600047247c0414146d7d4c5b04722",
+    "资料/真题原卷/2024年考研数学（二）真题.pdf": "b359bba35eab0ba30433a0da2b3dbb85aa2b05ccaed9ade4a3b08b1933df2279",
+    "资料/答案解析/数学二解析2024.pdf": "97d7afcdb0a05562d5cba7612fa21e84b6c48fa1dab942c9dc06d5a81f7bd067",
+    "work/agents/figures-typeset/fullbook-integrals/U-INT-IMPROPER-COMP-complete-draft.json": "2dbb0193264db8cfedd6a981b5db50e9afdaac1dd0159a19f26b83548a86b251"
+  },
+  "completeDerivations": {
+    "M2-2017-Q15": "固定正x，非负权重sqrt(x−t)乘1≤e^t≤e^x并积分；直接原函数−2(x−t)^(3/2)/3端差2x^(3/2)/3，除正分母得2/3≤比值≤2e^x/3，夹逼2/3，无需ISUB/含参微分。",
+    "M2-2020-Q01": "先以ε定义对整个0<t<δ控制(c−ε)t^α≤q≤(c+ε)t^α，α>−1保证可积，正上限a趋0后积分除正幂再ε趋0得到等价。四内核正侧首项t²,t^(3/2),t²,t^(3/2)，上限x,x,sinx,1−cosx均充分小正。得A x³/3,B2x^(5/2)/5,Cx³/3,D x⁵/(5·2^(3/2))。D比其它皆0，最高阶D。",
+    "M2-2019-Q05": "r≤|x|+|y|≤π/2。r−sinr为∫(1−cost)>0，sinr−(1−cosr)=2sin(r/2)(cos(r/2)−sin(r/2))>0于0<r<π/2；平方差cosr正给两正半角函数序。取域内部小球使两差连续严格正于正面积子域，积分严格I3<I2<I1，A，不靠单点严格。",
+    "M2-2024-Q07": "①f=1/(1+x)平方积1但本身log发散反例。②有限极限L≥0给尾部f≤(L+1)/x^p,p>1；非负截断积分单调有界故收敛，初段连续。③f=1/[(x+e)ln²(x+e)]全域连续非负，原函数−1/ln(x+e)给总积1；固定任意p>1，q=(p−1)/4，lnu≤u^q/q源于对t≥1的1/t≤t^(q−1)积分。x≥e时x^p f≥q²x^p/(x+e)^(1+2q)≥q²2^(-1−2q)x^((p−1)/2)→∞，故没有任意p给有限极限，③假。仅②真，1个B。"
+  },
+  "parentCount": 4,
+  "originalRangeCount": 4,
+  "sourceReuseLimit": "已亲读完整题干选项及旧对应完整解析；核同已有源与原页证据。不冒称新PDF全页实看。",
+  "figureDecision": "本批困难为不等式与量词，逐步公式/表格直接呈现，不加装饰图。",
+  "limits": "仅本批内容数学核验，未授新DOCX或学生通过"
+}

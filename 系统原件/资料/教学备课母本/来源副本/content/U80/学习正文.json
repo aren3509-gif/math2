@@ -1,0 +1,304 @@
+{
+  "schemaVersion": "main-learning-body-v1",
+  "unitId": "U80",
+  "workedParentIds": [
+    "M2-2025-Q13"
+  ],
+  "sections": [
+    {
+      "id": "U80_START",
+      "title": "对数端点：先检查整个积分核",
+      "level": 2,
+      "blocks": [
+        {
+          "kind": "paragraph",
+          "text": "学完能先判断对数端点是否真正造成积分核无界，再合法使用积分和。需要上一单元的等分宽度、连续性检查和分部积分；下面会补清0处的连续延拓。"
+        },
+        {
+          "kind": "paragraph",
+          "text": "已学过的“对数除以幂”的短补给出 $\\ln y/y\\to0$。回查位置：U11“有限区间分部　完整保留边界项”中 $0\\le\\ln y/y\\le2/\\sqrt y$ 的证明。若这一步生疏，先读下面的两行再继续："
+        },
+        {
+          "kind": "equation",
+          "latex": "y\\ge1:\\quad0\\le\\ln y=\\int_1^y\\frac{dt}{t}\\le\\int_1^y\\frac{dt}{\\sqrt t}=2(\\sqrt y-1),\\qquad0\\le\\frac{\\ln y}{y}\\le\\frac2{\\sqrt y}\\to0.",
+          "editable": true
+        },
+        {
+          "kind": "paragraph",
+          "text": "理由是 $t\\ge1$ 时 $1/t\\le1/\\sqrt t$，积分保持大小顺序，再用夹逼。后面只用这个已证极限，不另加新的求极限定理。"
+        }
+      ]
+    },
+    {
+      "id": "RIEM_XLOGX",
+      "title": "2025年第13题：补上端点值，再接积分和",
+      "level": 2,
+      "blocks": [
+        {
+          "kind": "question",
+          "parentId": "M2-2025-Q13",
+          "rangeIds": [
+            "M2-2025-Q13-WHOLE"
+          ],
+          "stem": "$\\displaystyle\\lim_{n\\to\\infty}\\frac1{n^2}\\left[\\ln\\frac1n+2\\ln\\frac2n+\\cdots+(n-1)\\ln\\frac{n-1}n\\right]=$________。",
+          "options": [],
+          "score": 5,
+          "sources": [
+            {
+              "sourceId": "src9",
+              "kind": "paper",
+              "relativePath": "资料/真题原卷/2025年考研数学（二）真题.pdf",
+              "physicalPage": 3,
+              "printedPage": 3,
+              "sha256": "1830ccc34bd127f76b526222d501f11b63bee69a783a4c5984fd83e0f260fd51",
+              "pageVerification": "主控已核"
+            },
+            {
+              "sourceId": "src22",
+              "kind": "answer",
+              "relativePath": "资料/答案解析/数学二解析2025.pdf",
+              "physicalPage": 6,
+              "printedPage": null,
+              "sha256": "0146c0edf822c6c9d857eb29a81b260f35a6c382340402b71610e893ceef1141",
+              "pageVerification": "历史定位，待本轮逐页核对"
+            }
+          ],
+          "originalParts": []
+        },
+        {
+          "kind": "note",
+          "text": "考点：积分和、连续延拓、端点极限与分部积分。难点：$\\ln x$ 在0处无界，但本题整个积分核是 $x\\ln x$；必须判断乘积，不能只看对数。",
+          "styleRole": "旁注"
+        },
+        {
+          "kind": "paragraph",
+          "text": "目标是求从 $k=1$ 到 $n-1$ 的整个和式极限。第一笔仍先拆出宽度："
+        },
+        {
+          "kind": "equation",
+          "latex": "R_n=\\frac1{n^2}\\sum_{k=1}^{n-1}k\\ln\\frac kn=\\frac1n\\sum_{k=1}^{n-1}\\frac kn\\ln\\frac kn.",
+          "editable": true
+        },
+        {
+          "kind": "paragraph",
+          "text": "令 $f(x)=x\\ln x$，目前只在 $x>0$ 有定义。不能直接说它在 $[0,1]$ 连续。要补上0处，先求右极限：取 $y=1/x$，则 $x\\to0^+$ 时 $y\\to+\\infty$，并且："
+        },
+        {
+          "kind": "equation",
+          "latex": "x\\ln x=-\\frac{\\ln y}{y}\\longrightarrow0.",
+          "editable": true
+        },
+        {
+          "kind": "paragraph",
+          "text": "所以定义一个在端点补好值的函数 $\\varphi$："
+        },
+        {
+          "kind": "equation",
+          "latex": "\\varphi(x)=\\begin{cases}x\\ln x,&0<x\\le1,\\\\0,&x=0.\\end{cases}",
+          "editable": true
+        },
+        {
+          "kind": "paragraph",
+          "text": "给0处补的值等于右极限，这叫连续延拓。它只填补端点，不改动任何原求和项；$\\varphi$ 现在在整个 $[0,1]$ 连续。原和只到 $n-1$，但 $\\varphi(1)=1\\ln1=0$，补上 $k=n$ 恰好加0："
+        },
+        {
+          "kind": "equation",
+          "latex": "R_n=\\frac1n\\sum_{k=1}^{n}\\varphi\\!\\left(\\frac kn\\right)\\longrightarrow\\int_0^1\\varphi(x)\\,dx.",
+          "editable": true
+        },
+        {
+          "kind": "paragraph",
+          "text": "接下来计算积分。为避免把 $\\ln0$ 写进端点式，先固定 $0<\\varepsilon<1$，在 $[\\varepsilon,1]$ 分部，再取极限。$\\varphi$ 连续且有界，$\\int_0^\\varepsilon\\varphi(x)\\,dx\\to0$，故这个截断计算确实给出完整定积分。"
+        },
+        {
+          "kind": "equation",
+          "latex": "\\int_0^1\\varphi(x)\\,dx=\\lim_{\\varepsilon\\to0^+}\\int_\\varepsilon^1x\\ln x\\,dx.",
+          "editable": true
+        },
+        {
+          "kind": "equation",
+          "latex": "u=\\ln x,\\quad dv=x\\,dx,\\quad du=\\frac{dx}{x},\\quad v=\\frac{x^2}{2}.",
+          "editable": true
+        },
+        {
+          "kind": "equation",
+          "latex": "\\int_\\varepsilon^1x\\ln x\\,dx=\\left[\\frac{x^2}{2}\\ln x\\right]_\\varepsilon^1-\\frac12\\int_\\varepsilon^1x\\,dx=-\\frac14-\\frac{\\varepsilon^2}{2}\\ln\\varepsilon+\\frac{\\varepsilon^2}{4}.",
+          "editable": true
+        },
+        {
+          "kind": "paragraph",
+          "text": "边界项也要核：$\\varepsilon^2\\ln\\varepsilon=\\varepsilon(\\varepsilon\\ln\\varepsilon)\\to0$，由前面已经证明的极限和有限极限乘法得到。因此："
+        },
+        {
+          "kind": "equation",
+          "latex": "\\lim_{n\\to\\infty}R_n=\\int_0^1\\varphi(x)\\,dx=\\boxed{-\\frac14}.",
+          "editable": true
+        },
+        {
+          "kind": "paragraph",
+          "text": "回查：原和每个对数都小于0，权重为正，所以有限极限不可能为正；要核严格负号，再看延拓后的积分核：它在 $(0,1)$ 连续且严格小于0，因此整个积分严格小于0。对 $x>0$，$F(x)=\\frac{x^2}{2}\\ln x-\\frac{x^2}{4}$ 的导数为 $x\\ln x$；$F(1)=-1/4$，$F(x)\\to0$ 当 $x\\to0^+$，核对了原函数与两端。"
+        },
+        {
+          "kind": "note",
+          "text": "易错与返回　若写“$x\\ln x$ 在 $[0,1]$ 连续”，回到 $y=1/x$ 那一步，先写极限再定义 $\\varphi(0)=0$；若把 $\\ln0$ 代入原函数，回到 $[\\varepsilon,1]$ 的截断式；若补成 $k=0$ 项写 $0\\ln0$，改用已定义的 $\\varphi(0)$，原式没有也不需要 $\\ln0$。",
+          "styleRole": "旁注"
+        },
+        {
+          "kind": "note",
+          "text": "短补救　遮住结果，只重做 $x\\ln x$ 与 $x^2\\ln x$ 在 $0^+$ 的两条极限；能写清后返回连续延拓和分部的端点项。再从原和重做至答案，检查末项补0的理由。这是同题复习，不是新题独立检验。",
+          "styleRole": "旁注"
+        },
+        {
+          "kind": "note",
+          "text": "考场表达　保留 $x\\ln x\\to0$ 及 $\\varphi(0)=0$、补 $k=n$ 项为0、连续积分和、$\\varepsilon$ 截断分部和 $\\varepsilon^2\\ln\\varepsilon\\to0$。前置极限的积分比较证明与常规验导可压缩，不能直接代 $\\ln0$。",
+          "styleRole": "旁注"
+        }
+      ]
+    }
+  ],
+  "authorMetadata": {
+    "stage": "隔离作者初稿，待独立数学教学审查及主控裁定",
+    "sourceSnapshots": {
+      "M2-2025-Q13": {
+        "id": "M2-2025-Q13",
+        "legacyKey": "2025:13",
+        "year": 2025,
+        "exam": "全国硕士研究生招生考试",
+        "subject": "数学（二）",
+        "paperIdentity": "用户提供本地题卷，不冒称官方全文逐字认证",
+        "questionNumber": 13,
+        "kind": "fill",
+        "score": 5,
+        "scoreEvidence": {
+          "kind": "pdf-section-heading",
+          "sourceId": "src9",
+          "page": 3,
+          "range": [
+            11,
+            16
+          ],
+          "each": 5,
+          "sectionScore": 30,
+          "exactText": "填空题，11—16题，每题5分，共30分"
+        },
+        "fullStem": "题干原文 $\\displaystyle\\lim_{n\\to\\infty}\\frac1{n^2}\\left[\\ln\\frac1n+2\\ln\\frac2n+\\cdots+(n-1)\\ln\\frac{n-1}n\\right]=$________。",
+        "fullStemStatus": "原转录逐字保留；待本轮完整原页核验后形成核准题面",
+        "originalTranscriptions": [
+          {
+            "id": "new-t25-13",
+            "stem": "题干原文 $\\displaystyle\\lim_{n\\to\\infty}\\frac1{n^2}\\left[\\ln\\frac1n+2\\ln\\frac2n+\\cdots+(n-1)\\ln\\frac{n-1}n\\right]=$________。",
+            "knowledge": "6 · 考查知识点 定积分定义与黎曼和；连续延拓；分部积分；端点极限。",
+            "sourceLinks": [
+              {
+                "id": "src9",
+                "page": 3
+              },
+              {
+                "id": "src22",
+                "page": 6
+              }
+            ]
+          }
+        ],
+        "sourceRecordAliases": [
+          "new-t25-13"
+        ],
+        "sources": [
+          {
+            "sourceId": "src9",
+            "kind": "paper",
+            "relativePath": "资料/真题原卷/2025年考研数学（二）真题.pdf",
+            "physicalPage": 3,
+            "printedPage": 3,
+            "sha256": "1830ccc34bd127f76b526222d501f11b63bee69a783a4c5984fd83e0f260fd51",
+            "pageVerification": "主控已核"
+          },
+          {
+            "sourceId": "src22",
+            "kind": "answer",
+            "relativePath": "资料/答案解析/数学二解析2025.pdf",
+            "physicalPage": 6,
+            "printedPage": null,
+            "sha256": "0146c0edf822c6c9d857eb29a81b260f35a6c382340402b71610e893ceef1141",
+            "pageVerification": "历史定位，待本轮逐页核对"
+          }
+        ],
+        "ranges": [
+          "M2-2025-Q13-WHOLE"
+        ],
+        "graphics": {
+          "status": "主控已核本题无独立题图",
+          "items": []
+        },
+        "historicalAnalysis": {
+          "key": "2025:13",
+          "completeTarget": "求给定带权对数数列和除以n²后的极限。",
+          "syllabusDomains": [
+            "G3"
+          ],
+          "requiredAbilities": [
+            "把各项与权重整理为x ln x的积分和",
+            "处理x ln x在0处的连续延拓",
+            "用定积分定义求极限并计算积分"
+          ],
+          "dependencyChain": [],
+          "conditionTraps": [
+            "外层1/n²与项前整数共同给出函数值及网格宽度",
+            "原和到n−1，不应把ln0写入求和",
+            "x ln x在0可延拓为0"
+          ],
+          "reviewNotes": [
+            "旧 riemann 与目标一致；不能仅按lim符号归为普通函数极限。"
+          ],
+          "stemReadInFull": true,
+          "originalPdfReopened": false,
+          "agentDomainProposal": [
+            "G3"
+          ],
+          "rootFullTranscriptionRead": true,
+          "rootTaskAndScopeReviewed": true,
+          "analysisStatus": "完整原题任务分析；非教学或原题全解验收"
+        },
+        "materialDifferences": [],
+        "wholeClassification": {
+          "decision": null,
+          "singleMethodAlternative": "待固定粒度并独立求解后审查"
+        },
+        "reviewStatus": {
+          "source": "主控原卷核读完成",
+          "mathematics": "待完整重算",
+          "classification": "候选待裁定",
+          "teaching": "待审",
+          "release": "未发布"
+        },
+        "verifiedStem": "题干原文 $\\displaystyle\\lim_{n\\to\\infty}\\frac1{n^2}\\left[\\ln\\frac1n+2\\ln\\frac2n+\\cdots+(n-1)\\ln\\frac{n-1}n\\right]=$________。",
+        "verifiedStemStatus": "主控已对本地原卷完整题面核读；选项按原卷A/B/C/D顺序；仅有排版文字差异不改题意",
+        "paperReview": {
+          "actor": "/root",
+          "date": "2026-11-01",
+          "physicalPages": [
+            3
+          ],
+          "printedPages": [
+            3
+          ],
+          "images": [
+            "work/source-pages/2025-paper-p03.png"
+          ],
+          "sourceHash": "1830ccc34bd127f76b526222d501f11b63bee69a783a4c5984fd83e0f260fd51",
+          "scope": "本题全部条件、选项、原问、图示与分值；不等于数学和教学通过",
+          "notes": []
+        }
+      }
+    },
+    "sourceInput": "work/sums-highderivatives-20261103/sources.json",
+    "sourceInputSha256": "da30550c5d824c985570965e50c8c9ce7507061ab2850f64ab617dc56e2ad412",
+    "sourceVerification": "来源字段逐字继承输入；作者未打开PDF及页图，未读取参考解；主控原页状态保留为其本人证据，不表示本作者已实看。",
+    "exportPolicy": "只导出sections",
+    "navigation": "保留逻辑ID，跳转后置",
+    "figures": "宽度、取样点和连续延拓已用定义及紧邻公式明确；本批未判定必须配图，无占位图。",
+    "exposure": "仅三指定题拟新增带做；不改变真实学习接触记录，不展示其他预留题。",
+    "normalization": "question.stem仅移除“题干原文 ”历史标签；authorMetadata原始快照不改。",
+    "independentReview": "本作者不独审自己；本稿不授G2/G3/G4通过。"
+  }
+}

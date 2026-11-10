@@ -1,0 +1,536 @@
+{
+  "schemaVersion": "main-learning-body-v1",
+  "unitId": "U69",
+  "workedParentIds": [
+    "M2-2018-Q22",
+    "M2-2023-Q09"
+  ],
+  "sections": [
+    {
+      "id": "U69_START",
+      "title": "平方表达式：先查坐标是否独立，再数正负项",
+      "level": 2,
+      "blocks": [
+        {
+          "kind": "paragraph",
+          "text": "先会U67的规范形、惯性定理与可逆换元，以及U52“从消元看基础解系为什么有n−r个向量”的齐次求解。原式写成几个平方，不代表这些平方已经是独立新坐标。"
+        }
+      ]
+    },
+    {
+      "id": "SQUARES_ZERO",
+      "title": "2018年第22题：实平方和为零，必须每项都为零",
+      "level": 2,
+      "blocks": [
+        {
+          "kind": "question",
+          "parentId": "M2-2018-Q22",
+          "rangeIds": [
+            "M2-2018-Q22-P01",
+            "M2-2018-Q22-P02"
+          ],
+          "stem": "设实二次型 $f(x_1,x_2,x_3)=(x_1-x_2+x_3)^2+(x_2+x_3)^2+(x_1+ax_3)^2$，其中a是实数。 （Ⅰ）求 $f(x_1,x_2,x_3)=0$ 的解； （Ⅱ）求 $f(x_1,x_2,x_3)$ 的规范形。",
+          "options": [],
+          "score": 11,
+          "sources": [
+            {
+              "sourceId": "src15",
+              "kind": "answer",
+              "relativePath": "资料/答案解析/数学二解析2018.pdf",
+              "physicalPage": 6,
+              "printedPage": null,
+              "sha256": "8ae8abbeed79616d36038f5b70f7c69a6a5005c09377327f6b842d9267a4d501",
+              "pageVerification": "历史定位，待本轮逐页核对"
+            },
+            {
+              "sourceId": "src15",
+              "kind": "answer",
+              "relativePath": "资料/答案解析/数学二解析2018.pdf",
+              "physicalPage": 7,
+              "printedPage": null,
+              "sha256": "8ae8abbeed79616d36038f5b70f7c69a6a5005c09377327f6b842d9267a4d501",
+              "pageVerification": "历史定位，待本轮逐页核对"
+            },
+            {
+              "sourceId": "src2",
+              "kind": "paper",
+              "relativePath": "资料/真题原卷/2018年考研数学（二）真题.pdf",
+              "physicalPage": 4,
+              "printedPage": 4,
+              "sha256": "c4d973842c720bc8fcbaf49cc5971dab307bdeafa4a58b181537c59f7dcaa22e",
+              "pageVerification": "主控原页已核"
+            }
+          ],
+          "originalParts": [
+            {
+              "rangeId": "M2-2018-Q22-P01",
+              "marker": "（Ⅰ）"
+            },
+            {
+              "rangeId": "M2-2018-Q22-P02",
+              "marker": "（Ⅱ）"
+            }
+          ]
+        },
+        {
+          "kind": "note",
+          "text": "第Ⅰ问考点：非负平方与含参齐次系统。突破：参数为实数，三个平方均非负，可分别令括号为0。",
+          "styleRole": "旁注"
+        },
+        {
+          "kind": "equation",
+          "latex": "x_1-x_2+x_3=0,\\qquad x_2+x_3=0,\\qquad x_1+ax_3=0.",
+          "editable": true
+        },
+        {
+          "kind": "paragraph",
+          "text": "令x3=t，第二式给x2=−t，第一式再给x1=−2t，第三式变为(a−2)t=0。因此："
+        },
+        {
+          "kind": "equation",
+          "latex": "\\boxed{\\begin{cases}x=(0,0,0)^{\\mathrm T},&a\\ne2,\\\\x=t(-2,-1,1)^{\\mathrm T},\\ t\\in\\mathbb R,&a=2.\\end{cases}}",
+          "editable": true
+        },
+        {
+          "kind": "note",
+          "text": "第Ⅱ问考点：可逆配方与规范形。输入是同一组线性括号；需要分别检查a≠2和a=2的独立性。",
+          "styleRole": "旁注"
+        },
+        {
+          "kind": "paragraph",
+          "text": "记三个括号为L1、L2、L3。它们的系数矩阵为："
+        },
+        {
+          "kind": "equation",
+          "latex": "C=\\begin{pmatrix}1&-1&1\\\\0&1&1\\\\1&0&a\\end{pmatrix},\\qquad |C|=a-2.",
+          "editable": true
+        },
+        {
+          "kind": "paragraph",
+          "text": "a≠2时，直接取y=Cx就是可逆换元，f等于三个y的平方和，规范形有三个正平方。a=2时，L3=L1+L2，不能再把三个L当三个独立坐标。令u=L1、v=L2，则："
+        },
+        {
+          "kind": "equation",
+          "latex": "f=u^2+v^2+(u+v)^2=2\\left(u+\\frac v2\\right)^2+\\frac32v^2.",
+          "editable": true
+        },
+        {
+          "kind": "paragraph",
+          "text": "取y1=√2(u+v/2)、y2=√(3/2)v，并补y3=x3。这三个坐标关于x的系数矩阵是上三角阵，对角元依次为√2、√(3/2)、1，行列式√3非零，确为可逆换元。所以："
+        },
+        {
+          "kind": "equation",
+          "latex": "\\boxed{\\text{规范形为}\\quad\\begin{cases}y_1^2+y_2^2+y_3^2,&a\\ne2,\\\\y_1^2+y_2^2+0y_3^2,&a=2.\\end{cases}}",
+          "editable": true
+        },
+        {
+          "kind": "note",
+          "text": "回查a=2的零方向：t(−2,−1,1)使L1=L2=0，正好留下一个自由方向。若仅看原式三个正平方就判三正，返回|C|。考场保留零解参数分支、配方与可逆性依据，展开口头说明可压缩。",
+          "styleRole": "旁注"
+        }
+      ]
+    },
+    {
+      "id": "DEPENDENT_SQUARES",
+      "title": "2023年第9题：相关平方项先合并，再数正负项",
+      "level": 2,
+      "blocks": [
+        {
+          "kind": "question",
+          "parentId": "M2-2023-Q09",
+          "rangeIds": [
+            "M2-2023-Q09-WHOLE"
+          ],
+          "stem": "设二次型 $f(x_1,x_2,x_3)=(x_1+x_2)^2+(x_1+x_3)^2-4(x_2-x_3)^2$，则该二次型的规范形为（ ）。",
+          "options": [
+            {
+              "label": "A",
+              "text": "$y_1^2+y_2^2$"
+            },
+            {
+              "label": "B",
+              "text": "$y_1^2-y_2^2$"
+            },
+            {
+              "label": "C",
+              "text": "$y_1^2+y_2^2-4y_3^2$"
+            },
+            {
+              "label": "D",
+              "text": "$y_1^2+y_2^2-y_3^2$"
+            }
+          ],
+          "score": 5,
+          "sources": [
+            {
+              "sourceId": "src20",
+              "kind": "answer",
+              "relativePath": "资料/答案解析/数学二解析2023.pdf",
+              "physicalPage": 3,
+              "printedPage": null,
+              "sha256": "4c2b6092263b70befba9c18e5c71890faba90e0bef6b60ede08ca108d975c317",
+              "pageVerification": "历史定位，待本轮逐页核对"
+            },
+            {
+              "sourceId": "src20",
+              "kind": "answer",
+              "relativePath": "资料/答案解析/数学二解析2023.pdf",
+              "physicalPage": 4,
+              "printedPage": null,
+              "sha256": "4c2b6092263b70befba9c18e5c71890faba90e0bef6b60ede08ca108d975c317",
+              "pageVerification": "历史定位，待本轮逐页核对"
+            },
+            {
+              "sourceId": "src7",
+              "kind": "paper",
+              "relativePath": "资料/真题原卷/2023年考研数学（二）真题.pdf",
+              "physicalPage": 3,
+              "printedPage": null,
+              "sha256": "393af7b66b5cae23624d6fc1afa22e4545b88516938bfb20e184d8cd35e77505",
+              "pageVerification": "主控原页已核"
+            }
+          ],
+          "originalParts": []
+        },
+        {
+          "kind": "note",
+          "text": "考点：相关线性形式与规范形。突破：第三个括号是前两个的差，先用和、差配方，不能直接数原式的正负号。",
+          "styleRole": "旁注"
+        },
+        {
+          "kind": "paragraph",
+          "text": "令u=x1+x2、v=x1+x3，则x2−x3=u−v。原式化为："
+        },
+        {
+          "kind": "equation",
+          "latex": "f=u^2+v^2-4(u-v)^2=\\frac12(u+v)^2-\\frac72(u-v)^2.",
+          "editable": true
+        },
+        {
+          "kind": "paragraph",
+          "text": "取以下坐标，第三个补入x1："
+        },
+        {
+          "kind": "equation",
+          "latex": "y_1=\\frac{2x_1+x_2+x_3}{\\sqrt2},\\qquad y_2=\\sqrt{\\frac72}(x_2-x_3),\\qquad y_3=x_1.",
+          "editable": true
+        },
+        {
+          "kind": "paragraph",
+          "text": "新坐标的系数矩阵行列式为−√7，非零，因而可以作为可逆变换。此时f=y1²−y2²，第三个平方系数为0。"
+        },
+        {
+          "kind": "equation",
+          "latex": "\\boxed{\\text{规范形为 }y_1^2-y_2^2,\\qquad\\text{选B}.}",
+          "editable": true
+        },
+        {
+          "kind": "note",
+          "text": "A有两个正平方，C、D的秩为3，均不符本题一正一负一零。回查可令y1=y2=0，解得x=t(1,−1,−1)，代原式确为0。若换元可逆性不明，先写三个坐标的系数矩阵查行列式，再返回规范形；考场保留和差配方、可逆性和结论即可。",
+          "styleRole": "旁注"
+        }
+      ]
+    }
+  ],
+  "authorMetadata": {
+    "sourceSnapshots": {
+      "M2-2018-Q22": {
+        "id": "M2-2018-Q22",
+        "legacyKey": "2018:22",
+        "year": 2018,
+        "exam": "全国硕士研究生招生考试",
+        "subject": "数学（二）",
+        "paperIdentity": "用户提供本地题卷，不冒称官方全文逐字认证",
+        "questionNumber": 22,
+        "kind": "solution",
+        "score": 11,
+        "scoreEvidence": {
+          "kind": "previously-verified-complete-stem",
+          "recordId": "new-t18-22",
+          "sourceId": "src2",
+          "page": 4,
+          "exactText": "本题满分11分"
+        },
+        "fullStem": "题干原文 （22）（本题满分11分）设实二次型 \\(f(x_1,x_2,x_3)=(x_1-x_2+x_3)^2+(x_2+x_3)^2+(x_1+ax_3)^2\\)，其中a是参数。 （Ⅰ）求 \\(f(x_1,x_2,x_3)=0\\) 的解； （Ⅱ）求 \\(f(x_1,x_2,x_3)\\) 的规范形。",
+        "fullStemStatus": "原转录逐字保留；待本轮完整原页核验后形成核准题面",
+        "originalTranscriptions": [
+          {
+            "id": "new-t18-22",
+            "stem": "题干原文 （22）（本题满分11分）设实二次型 \\(f(x_1,x_2,x_3)=(x_1-x_2+x_3)^2+(x_2+x_3)^2+(x_1+ax_3)^2\\)，其中a是参数。 （Ⅰ）求 \\(f(x_1,x_2,x_3)=0\\) 的解； （Ⅱ）求 \\(f(x_1,x_2,x_3)\\) 的规范形。",
+            "knowledge": "6 · 考查知识点 非负平方和；齐次线性方程；参数分支；自由变量与零方向。 6 · 考查知识点 平方括号的独立性；可逆线性变换；配方；标准形到规范形的缩放；秩与零方向。",
+            "sourceLinks": [
+              {
+                "id": "src2",
+                "page": 4
+              },
+              {
+                "id": "src15",
+                "page": 6
+              },
+              {
+                "id": "src15",
+                "page": 7
+              }
+            ]
+          }
+        ],
+        "sourceRecordAliases": [
+          "new-t18-22"
+        ],
+        "sources": [
+          {
+            "sourceId": "src15",
+            "kind": "answer",
+            "relativePath": "资料/答案解析/数学二解析2018.pdf",
+            "physicalPage": 6,
+            "printedPage": null,
+            "sha256": "8ae8abbeed79616d36038f5b70f7c69a6a5005c09377327f6b842d9267a4d501",
+            "pageVerification": "历史定位，待本轮逐页核对"
+          },
+          {
+            "sourceId": "src15",
+            "kind": "answer",
+            "relativePath": "资料/答案解析/数学二解析2018.pdf",
+            "physicalPage": 7,
+            "printedPage": null,
+            "sha256": "8ae8abbeed79616d36038f5b70f7c69a6a5005c09377327f6b842d9267a4d501",
+            "pageVerification": "历史定位，待本轮逐页核对"
+          },
+          {
+            "sourceId": "src2",
+            "kind": "paper",
+            "relativePath": "资料/真题原卷/2018年考研数学（二）真题.pdf",
+            "physicalPage": 4,
+            "printedPage": 4,
+            "sha256": "c4d973842c720bc8fcbaf49cc5971dab307bdeafa4a58b181537c59f7dcaa22e",
+            "pageVerification": "主控原页已核"
+          }
+        ],
+        "ranges": [
+          "M2-2018-Q22-P01",
+          "M2-2018-Q22-P02"
+        ],
+        "graphics": {
+          "status": "主控已核无独立原题图",
+          "items": []
+        },
+        "historicalAnalysis": {
+          "key": "2018:22",
+          "completeTarget": "对平方和形式含参实二次型，(Ⅰ)求f(x1,x2,x3)=0的全部解；(Ⅱ)求随a变化的规范形。",
+          "syllabusDomains": [
+            "L6",
+            "L4"
+          ],
+          "requiredAbilities": [
+            "利用实平方和为0转成线性约束求全部解",
+            "按参数确定二次型秩和惯性",
+            "写规范形"
+          ],
+          "dependencyChain": [
+            "平方和零解对应的线性约束给出秩变化→二次型规范形"
+          ],
+          "conditionTraps": [
+            "变量及二次型为实数",
+            "a为参数",
+            "求的是规范形"
+          ],
+          "reviewNotes": "",
+          "stemReadInFull": true,
+          "originalPdfReopened": false,
+          "agentDomainProposal": [
+            "L6",
+            "L4"
+          ],
+          "rootFullTranscriptionRead": true,
+          "rootTaskAndScopeReviewed": true,
+          "analysisStatus": "完整原题任务分析；非教学或原题全解验收"
+        },
+        "materialDifferences": [],
+        "wholeClassification": {
+          "decision": null,
+          "singleMethodAlternative": "待固定粒度并独立求解后审查"
+        },
+        "reviewStatus": {
+          "source": "主控原卷核读完成；材料差异仍按范围保留",
+          "mathematics": "待完整重算",
+          "classification": "候选待裁定",
+          "teaching": "待审",
+          "release": "未发布"
+        },
+        "verifiedStem": "设实二次型 \\(f(x_1,x_2,x_3)=(x_1-x_2+x_3)^2+(x_2+x_3)^2+(x_1+ax_3)^2\\)，其中a是实数。 （Ⅰ）求 \\(f(x_1,x_2,x_3)=0\\) 的解； （Ⅱ）求 \\(f(x_1,x_2,x_3)\\) 的规范形。",
+        "verifiedStemStatus": "主控已实看原卷全部题面核对；历史转录完整保留，作者旁注已与原题分开",
+        "paperReview": {
+          "actor": "/root",
+          "date": "2026-11-01",
+          "physicalPages": [
+            4
+          ],
+          "printedPages": [
+            4
+          ],
+          "images": [
+            "work/agents/2023/source-audit-2016-2018/2018-paper-4.png"
+          ],
+          "sourceHash": "c4d973842c720bc8fcbaf49cc5971dab307bdeafa4a58b181537c59f7dcaa22e",
+          "scope": "完整原题、选项、原问和图示；非数学分类教学验收",
+          "notes": []
+        },
+        "sourceTranscriptionCorrections": [
+          {
+            "before": "其中a是参数",
+            "after": "其中a是实数",
+            "evidence": "qa/2018Q22原题实数措辞纠正.json",
+            "kind": "主控原页核实的转录措辞纠正，不改原题"
+          }
+        ]
+      },
+      "M2-2023-Q09": {
+        "id": "M2-2023-Q09",
+        "legacyKey": "2023:9",
+        "year": 2023,
+        "exam": "全国硕士研究生招生考试",
+        "subject": "数学（二）",
+        "paperIdentity": "用户提供本地题卷，不冒称官方全文逐字认证",
+        "questionNumber": 9,
+        "kind": "choice",
+        "score": 5,
+        "scoreEvidence": {
+          "kind": "pdf-section-heading",
+          "sourceId": "src20",
+          "page": 1,
+          "range": [
+            1,
+            10
+          ],
+          "each": 5,
+          "sectionScore": 50,
+          "exactText": "选择题，1—10题，每题5分，共50分"
+        },
+        "fullStem": "题干原文 设二次型 $f(x_1,x_2,x_3)=(x_1+x_2)^2+(x_1+x_3)^2-4(x_2-x_3)^2$，则该二次型的规范形为（ ）。 $y_1^2+y_2^2$ $y_1^2-y_2^2$ $y_1^2+y_2^2-4y_3^2$ $y_1^2+y_2^2-y_3^2$",
+        "fullStemStatus": "原转录逐字保留；待本轮完整原页核验后形成核准题面",
+        "originalTranscriptions": [
+          {
+            "id": "new-t23-9",
+            "stem": "题干原文 设二次型 $f(x_1,x_2,x_3)=(x_1+x_2)^2+(x_1+x_3)^2-4(x_2-x_3)^2$，则该二次型的规范形为（ ）。 $y_1^2+y_2^2$ $y_1^2-y_2^2$ $y_1^2+y_2^2-4y_3^2$ $y_1^2+y_2^2-y_3^2$",
+            "knowledge": "6 · 考查知识点 二次型的非退化线性替换；规范形；配平方与平方差；惯性指数；二次型的秩。",
+            "sourceLinks": [
+              {
+                "id": "src7",
+                "page": 3
+              },
+              {
+                "id": "src20",
+                "page": 3
+              },
+              {
+                "id": "src20",
+                "page": 4
+              }
+            ]
+          }
+        ],
+        "sourceRecordAliases": [
+          "new-t23-9"
+        ],
+        "sources": [
+          {
+            "sourceId": "src20",
+            "kind": "answer",
+            "relativePath": "资料/答案解析/数学二解析2023.pdf",
+            "physicalPage": 3,
+            "printedPage": null,
+            "sha256": "4c2b6092263b70befba9c18e5c71890faba90e0bef6b60ede08ca108d975c317",
+            "pageVerification": "历史定位，待本轮逐页核对"
+          },
+          {
+            "sourceId": "src20",
+            "kind": "answer",
+            "relativePath": "资料/答案解析/数学二解析2023.pdf",
+            "physicalPage": 4,
+            "printedPage": null,
+            "sha256": "4c2b6092263b70befba9c18e5c71890faba90e0bef6b60ede08ca108d975c317",
+            "pageVerification": "历史定位，待本轮逐页核对"
+          },
+          {
+            "sourceId": "src7",
+            "kind": "paper",
+            "relativePath": "资料/真题原卷/2023年考研数学（二）真题.pdf",
+            "physicalPage": 3,
+            "printedPage": null,
+            "sha256": "393af7b66b5cae23624d6fc1afa22e4545b88516938bfb20e184d8cd35e77505",
+            "pageVerification": "主控原页已核"
+          }
+        ],
+        "ranges": [
+          "M2-2023-Q09-WHOLE"
+        ],
+        "graphics": {
+          "status": "主控已核无独立原题图",
+          "items": []
+        },
+        "historicalAnalysis": {
+          "key": "2023:9",
+          "completeTarget": "确定所给三元二次型的规范形，并从四个备选式中选择。",
+          "syllabusDomains": [
+            "L6"
+          ],
+          "requiredAbilities": [
+            "在可逆线性变换下判断二次型的秩和正负惯性指数",
+            "把非零平方项系数规范化为±1"
+          ],
+          "dependencyChain": [],
+          "conditionTraps": [
+            "所见三组线性式并不相互独立",
+            "规范形与带任意系数的标准形不同",
+            "零平方项可能省略，不能仅数原式平方项"
+          ],
+          "reviewNotes": [
+            "可用配方或谱方法；无需把特征值法设为必需能力。"
+          ],
+          "stemReadInFull": true,
+          "originalPdfReopened": false,
+          "agentDomainProposal": [
+            "L6"
+          ],
+          "rootFullTranscriptionRead": true,
+          "rootTaskAndScopeReviewed": true,
+          "analysisStatus": "完整原题任务分析；非教学或原题全解验收"
+        },
+        "materialDifferences": [],
+        "wholeClassification": {
+          "decision": null,
+          "singleMethodAlternative": "待固定粒度并独立求解后审查"
+        },
+        "reviewStatus": {
+          "source": "主控原卷核读完成；材料差异仍按范围保留",
+          "mathematics": "待完整重算",
+          "classification": "候选待裁定",
+          "teaching": "待审",
+          "release": "未发布"
+        },
+        "verifiedStem": "设二次型 $f(x_1,x_2,x_3)=(x_1+x_2)^2+(x_1+x_3)^2-4(x_2-x_3)^2$，则该二次型的规范形为（ ）。 $y_1^2+y_2^2$ $y_1^2-y_2^2$ $y_1^2+y_2^2-4y_3^2$ $y_1^2+y_2^2-y_3^2$",
+        "verifiedStemStatus": "主控已实看原卷全部题面核对；历史转录完整保留，作者旁注已与原题分开",
+        "paperReview": {
+          "actor": "/root",
+          "date": "2026-11-01",
+          "physicalPages": [
+            3
+          ],
+          "printedPages": [
+            null
+          ],
+          "images": [
+            "work/agents/2023/paper-3.png"
+          ],
+          "sourceHash": "393af7b66b5cae23624d6fc1afa22e4545b88516938bfb20e184d8cd35e77505",
+          "scope": "完整原题、选项、原问和图示；非数学分类教学验收",
+          "notes": []
+        }
+      }
+    },
+    "exportPolicy": "只导出sections",
+    "stage": "隔离完整审稿，不是正式DOCX",
+    "navigation": "后置",
+    "pagePolicy": "单元另起新页，单元内自然续页；段落与公式不挤排"
+  }
+}

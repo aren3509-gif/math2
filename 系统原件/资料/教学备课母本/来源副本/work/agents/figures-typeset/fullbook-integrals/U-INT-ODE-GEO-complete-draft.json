@@ -1,0 +1,540 @@
+{
+  "schemaVersion": "fullbook-unit-draft-v1",
+  "actualModel": "gpt-6.1-sol",
+  "reasoningEffort": "high (inherited dispatch)",
+  "status": "完整作者数学与教学底稿，待主控复核/分类用途/合册实看",
+  "authorEvidence": {
+    "independentFile": "ode-integral-four-independent-before-answer.json",
+    "sourcePages": "source-pages/",
+    "allFourOriginalAndAnswerRead": true,
+    "answerComparison": "四题完整原问主结果与参考解析一致；未从旧mapping冒称已有主解"
+  },
+  "studentFirstReleasePolicy": "questionRecords和各parentLessons中标独立或预留的具体答案均是作者源；主控只有批准带做后才导出对应解。2022Q18的题面、方法、公式、答案均只作者，不进入学生阶段正文。",
+  "unitId": "U-INT-ODE-GEO-draft",
+  "title": "方程输出曲线，再选择体积或弧长微元",
+  "dependsOn": [
+    "D01基础求导",
+    "I01定积分及换元",
+    "一阶线性方程ODE-I01"
+  ],
+  "learningOutcomes": [
+    "将方程解与初值一起核验，再作为几何任务输入。",
+    "根据原所求区分圆盘面积积分与弧长微元。",
+    "对平方和根式保留精确系数与符号。"
+  ],
+  "shortPrerequisites": [
+    {
+      "anchor": "ODE-I01",
+      "title": "一阶线性方程先凑成一个乘积导数",
+      "blocks": [
+        {
+          "text": "方程先化为 $y^\\prime+p(x)y=q(x)$。选一个始终非零的积分因子，使它的导数恰好补出左侧。常数因子任取一个即可。",
+          "latex": "\\mu(x)=e^{\\int p(x)\\,dx},\\quad\\mu^\\prime=p\\mu,\\quad(\\mu y)^\\prime=\\mu q"
+        },
+        {
+          "text": "于是只需积分，再用原初值确定常数；最后代回原方程与初值双重检查。前面除过的量必须在原区间非零，不能不核定义域就套公式。",
+          "latex": "\\mu y=\\int\\mu q\\,dx+C"
+        }
+      ]
+    },
+    {
+      "anchor": "OGEO-B01",
+      "title": "曲线下方绕横轴是圆盘",
+      "blocks": [
+        {
+          "text": "若曲线在区间上非负，区域从横轴到曲线，绕横轴所得横截面为半径 $y(x)$ 的整圆盘；没有内孔才用这一式。",
+          "latex": "V=\\pi\\int_a^b[y(x)]^2\\,dx"
+        }
+      ]
+    },
+    {
+      "anchor": "OGEO-B02",
+      "title": "弧长与面积的微元不同",
+      "blocks": [
+        {
+          "text": "曲线在闭区间具有连续导数时，小横增量与纵增量由勾股关系给弧长；根式包含斜率平方，不是函数值平方。",
+          "latex": "L=\\int_a^b\\sqrt{1+[y^\\prime(x)]^2}\\,dx"
+        },
+        {
+          "text": "根号内若配成平方，先写 $\\sqrt{H^2}=|H|$，再用实际区间判正负。"
+        }
+      ]
+    }
+  ],
+  "methodDefinition": {
+    "candidateIds": [
+      "M-ODE1",
+      "M-VOL",
+      "M-ARC"
+    ],
+    "input": "初值方程及旋转体或曲线弧长原所求",
+    "firstWrittenLine": "标准化方程并核分母非零，选积分因子。",
+    "connections": [
+      "方程与初值输出曲线",
+      "区域定义或弧长目标决定正确微元",
+      "代入后化简再作定积分"
+    ],
+    "classificationPending": "各完整父题分别终裁；不能把弧长题的中间求函数伪造另一个原小问。"
+  },
+  "guidedExample": {
+    "goal": "解指定初值的一阶方程，并将其输出接入曲线下方旋转体体积。",
+    "why": "左边是标准线性方程，积分因子消去指数；区域明确在横轴上方，绕横轴是圆盘，没有内孔。",
+    "firstWrittenLine": "x>0,\\qquad\\mu(x)=e^{-x^2/2},\\qquad(e^{-x^2/2}y)^\\prime=\\frac1{2\\sqrt x}.",
+    "blocks": [
+      {
+        "text": "（Ⅰ）右端根式和分母要求 $x>0$。乘积分因子时指数恰好消掉，左侧按乘积法则验算。",
+        "latex": "(e^{-x^2/2}y)^\\prime=e^{-x^2/2}(y^\\prime-xy)"
+      },
+      {
+        "text": "对两边积分，平方根导数正好是右端。",
+        "latex": "e^{-x^2/2}y=\\sqrt x+C"
+      },
+      {
+        "text": "初值先代入这一式，再得特解。",
+        "latex": "e^{-1/2}y(1)=1=1+C\\Longrightarrow C=0,\\qquad y(x)=\\sqrt x\\,e^{x^2/2}"
+      },
+      {
+        "text": "（Ⅱ）原区域是 $1\\le x\\le2$ 且 $0\\le y\\le y(x)$；函数在此为正。固定横坐标的线段绕横轴形成整圆盘，半径就是 $y(x)$。",
+        "latex": "V=\\pi\\int_1^2[y(x)]^2\\,dx"
+      },
+      {
+        "text": "先平方半径，再积分；平方后的指数变为 $x^2$，而非保留原来的半指数。",
+        "latex": "[y(x)]^2=x e^{x^2},\\qquad V=\\pi\\int_1^2xe^{x^2}\\,dx"
+      },
+      {
+        "text": "令 $u=x^2$，$du=2x\\,dx$，上下限从一到四。完整计算得体积。",
+        "latex": "V=\\frac\\pi2\\int_1^4e^u\\,du=\\frac\\pi2(e^4-e)"
+      }
+    ],
+    "knowledge": [
+      "一阶积分因子",
+      "初值特解",
+      "圆盘体积",
+      "指数换元"
+    ],
+    "difficulty": "前问求函数只是后问半径的输入，还要平方并改积分上下限。",
+    "breakthrough": "把“求出的 $y$”先写到半径处，再平方，而不是从原方程猜体积。",
+    "check": "把特解代回原方程和初值；$e^4-e>0$，体积为正。",
+    "remediation": [
+      {
+        "symptom": "积分因子指数符号错",
+        "returnAnchor": "ODE-I01",
+        "action": "求 $\\mu^\\prime/\\mu$ 检查是否等于 $-x$，返回第一笔。"
+      },
+      {
+        "symptom": "旋转体仍用原半指数",
+        "returnAnchor": "OGEO-B01",
+        "action": "先在单独一行平方半径，再回体积积分。"
+      }
+    ]
+  },
+  "authorReservedLesson": {
+    "parentId": "M2-2022-Q18",
+    "audience": "仅作者，题面/方法/答案均不导出学生阶段版",
+    "teaching": {
+      "goal": "从初值方程确定曲线斜率，再求指定区间弧长；本题仅作者预留卷。",
+      "why": "方程一阶线性，乘幂积分因子后能直接看出原函数；弧长根式可配成完全平方。",
+      "firstWrittenLine": "y^\\prime-\\frac2x y=\\frac{\\ln x-1/2}{x},\\qquad x>0,\\quad\\mu=x^{-2}.",
+      "blocks": [
+        {
+          "text": "原区间为 $[1,e]$，除以 $2x$ 合法。乘积分因子后，右端可以通过乘积导数准确识别。",
+          "latex": "\\left(\\frac y{x^2}\\right)^\\prime=\\frac{\\ln x-1/2}{x^3}=\\left(-\\frac{\\ln x}{2x^2}\\right)^\\prime"
+        },
+        {
+          "text": "积分并用初值得曲线；求函数是原弧长任务中的中间步骤，原题没有编号，不另造第一问。",
+          "latex": "y=Cx^2-\\frac12\\ln x,\\quad y(1)=\\frac14\\Longrightarrow y=\\frac{x^2}{4}-\\frac12\\ln x"
+        },
+        {
+          "text": "求斜率并代弧长公式，完整平方化简。",
+          "latex": "y^\\prime=\\frac12\\left(x-\\frac1x\\right),\\quad1+(y^\\prime)^2=\\frac14\\left(x+\\frac1x\\right)^2"
+        },
+        {
+          "text": "根号开平方本应取绝对值；因为本题 $x>0$，括号正，所以可去绝对值取正。",
+          "latex": "\\sqrt{1+(y^\\prime)^2}=\\frac12\\left|x+\\frac1x\\right|=\\frac12\\left(x+\\frac1x\\right)"
+        },
+        {
+          "text": "按实际区间积分得到弧长。",
+          "latex": "L=\\frac12\\int_1^e\\left(x+\\frac1x\\right)dx=\\left[\\frac{x^2}{4}+\\frac12\\ln x\\right]_1^e=\\frac{e^2+1}{4}"
+        }
+      ],
+      "knowledge": [
+        "一阶线性方程",
+        "弧长微元",
+        "完全平方与绝对值",
+        "定积分"
+      ],
+      "difficulty": "开平方的符号必须由实际定义域决定，不能把平方根普遍当作原表达式。",
+      "breakthrough": "先把 $1+(y^\\prime)^2$ 配成平方，再标明区间全正。",
+      "check": "$2xy^\\prime-4y=2\\ln x-1$，初值为 $1/4$；弧长微元不小于一，本区间结果大于 $e-1$。",
+      "remediation": [
+        {
+          "symptom": "弧长写成函数面积积分",
+          "returnAnchor": "OGEO-B02",
+          "action": "回微元由横向和纵向增量勾股相加，返回弧长公式。"
+        },
+        {
+          "symptom": "根号平方漏绝对值",
+          "returnAnchor": "OGEO-B02",
+          "action": "先写绝对值再用 $x>0$ 判正，返回根式化简。"
+        }
+      ]
+    }
+  },
+  "questionRecords": [
+    {
+      "parentId": "M2-2019-Q17",
+      "rangeIds": [
+        "M2-2019-Q17-P01",
+        "M2-2019-Q17-P02"
+      ],
+      "fullStem": "（17）（本题满分10分）设函数 \\(y(x)\\) 是微分方程 \\(y'-xy=\\frac1{2\\sqrt x}e^{x^2/2}\\) 满足条件 \\(y(1)=\\sqrt e\\) 的特解。 （Ⅰ）求y(x)； （Ⅱ）设平面区域 \\(D=\\{(x,y)\\mid1\\le x\\le2,\\ 0\\le y\\le y(x)\\}\\)，求D绕x轴旋转所成旋转体的体积。",
+      "kind": "solution",
+      "score": 10,
+      "sources": [
+        {
+          "sourceId": "src16",
+          "kind": "answer",
+          "relativePath": "资料/答案解析/数学二解析2019.pdf",
+          "physicalPage": 4,
+          "printedPage": null,
+          "sha256": "9b4d596acfa9e88c1ed468c0af0fbfa05b18d6053ee83da90e7ee01b2473516c",
+          "pageVerification": "本轮已实看此物理页对应完整题面/题解段；原历史定位保留为来源身份，不再表示当前未读。"
+        },
+        {
+          "sourceId": "src3",
+          "kind": "paper",
+          "relativePath": "资料/真题原卷/2019年考研数学（二）真题.pdf",
+          "physicalPage": 2,
+          "printedPage": 2,
+          "sha256": "283a55598e5cc520eff263ae30ed5c5eaf3896bb46435ac720a07871a6cd01a9",
+          "pageVerification": "主控原页已核"
+        }
+      ],
+      "authorOnlyReserved": false,
+      "independentDerivation": [
+        "右端√x分母限制在x>0。原方程一阶线性，乘积分因子exp(−x²/2)，左端正好为乘积导数，右端化为1/(2√x)。",
+        "[e^(−x²/2)y]′=1/(2√x)，积分得e^(−x²/2)y=√x+C。y1=√e给C=0，故y=√x e^(x²/2)。",
+        "II在[1,2]内y正，给定区域是曲线下方到x轴，绕x轴是无内孔圆盘，V=π∫₁²y²dx=π∫₁²x e^(x²)dx=(π/2)(e⁴−e)。",
+        "回代乘积导数式与初值均满足；体积为正，半径必须平方后指数从x²/2变成x²。"
+      ],
+      "answer": "I y=√x e^(x²/2)，x>0；II V=π(e⁴−e)/2",
+      "risk": "不能把指数中的1/2在平方后保留；原区域无内孔，不误减额外内半径。",
+      "teaching": {
+        "goal": "解指定初值的一阶方程，并将其输出接入曲线下方旋转体体积。",
+        "why": "左边是标准线性方程，积分因子消去指数；区域明确在横轴上方，绕横轴是圆盘，没有内孔。",
+        "firstWrittenLine": "x>0,\\qquad\\mu(x)=e^{-x^2/2},\\qquad(e^{-x^2/2}y)^\\prime=\\frac1{2\\sqrt x}.",
+        "blocks": [
+          {
+            "text": "（Ⅰ）右端根式和分母要求 $x>0$。乘积分因子时指数恰好消掉，左侧按乘积法则验算。",
+            "latex": "(e^{-x^2/2}y)^\\prime=e^{-x^2/2}(y^\\prime-xy)"
+          },
+          {
+            "text": "对两边积分，平方根导数正好是右端。",
+            "latex": "e^{-x^2/2}y=\\sqrt x+C"
+          },
+          {
+            "text": "初值先代入这一式，再得特解。",
+            "latex": "e^{-1/2}y(1)=1=1+C\\Longrightarrow C=0,\\qquad y(x)=\\sqrt x\\,e^{x^2/2}"
+          },
+          {
+            "text": "（Ⅱ）原区域是 $1\\le x\\le2$ 且 $0\\le y\\le y(x)$；函数在此为正。固定横坐标的线段绕横轴形成整圆盘，半径就是 $y(x)$。",
+            "latex": "V=\\pi\\int_1^2[y(x)]^2\\,dx"
+          },
+          {
+            "text": "先平方半径，再积分；平方后的指数变为 $x^2$，而非保留原来的半指数。",
+            "latex": "[y(x)]^2=x e^{x^2},\\qquad V=\\pi\\int_1^2xe^{x^2}\\,dx"
+          },
+          {
+            "text": "令 $u=x^2$，$du=2x\\,dx$，上下限从一到四。完整计算得体积。",
+            "latex": "V=\\frac\\pi2\\int_1^4e^u\\,du=\\frac\\pi2(e^4-e)"
+          }
+        ],
+        "knowledge": [
+          "一阶积分因子",
+          "初值特解",
+          "圆盘体积",
+          "指数换元"
+        ],
+        "difficulty": "前问求函数只是后问半径的输入，还要平方并改积分上下限。",
+        "breakthrough": "把“求出的 $y$”先写到半径处，再平方，而不是从原方程猜体积。",
+        "check": "把特解代回原方程和初值；$e^4-e>0$，体积为正。",
+        "remediation": [
+          {
+            "symptom": "积分因子指数符号错",
+            "returnAnchor": "ODE-I01",
+            "action": "求 $\\mu^\\prime/\\mu$ 检查是否等于 $-x$，返回第一笔。"
+          },
+          {
+            "symptom": "旋转体仍用原半指数",
+            "returnAnchor": "OGEO-B01",
+            "action": "先在单独一行平方半径，再回体积积分。"
+          }
+        ]
+      },
+      "answerComparison": "完整原页与解析段已看，主结果一致；独立推导先于本题解析段读取",
+      "status": "施工者自审，待主控独立复核",
+      "completeParentTeaching": [
+        {
+          "goal": "解指定初值的一阶方程，并将其输出接入曲线下方旋转体体积。",
+          "why": "左边是标准线性方程，积分因子消去指数；区域明确在横轴上方，绕横轴是圆盘，没有内孔。",
+          "firstWrittenLine": "x>0,\\qquad\\mu(x)=e^{-x^2/2},\\qquad(e^{-x^2/2}y)^\\prime=\\frac1{2\\sqrt x}.",
+          "blocks": [
+            {
+              "text": "（Ⅰ）右端根式和分母要求 $x>0$。乘积分因子时指数恰好消掉，左侧按乘积法则验算。",
+              "latex": "(e^{-x^2/2}y)^\\prime=e^{-x^2/2}(y^\\prime-xy)"
+            },
+            {
+              "text": "对两边积分，平方根导数正好是右端。",
+              "latex": "e^{-x^2/2}y=\\sqrt x+C"
+            },
+            {
+              "text": "初值先代入这一式，再得特解。",
+              "latex": "e^{-1/2}y(1)=1=1+C\\Longrightarrow C=0,\\qquad y(x)=\\sqrt x\\,e^{x^2/2}"
+            },
+            {
+              "text": "（Ⅱ）原区域是 $1\\le x\\le2$ 且 $0\\le y\\le y(x)$；函数在此为正。固定横坐标的线段绕横轴形成整圆盘，半径就是 $y(x)$。",
+              "latex": "V=\\pi\\int_1^2[y(x)]^2\\,dx"
+            },
+            {
+              "text": "先平方半径，再积分；平方后的指数变为 $x^2$，而非保留原来的半指数。",
+              "latex": "[y(x)]^2=x e^{x^2},\\qquad V=\\pi\\int_1^2xe^{x^2}\\,dx"
+            },
+            {
+              "text": "令 $u=x^2$，$du=2x\\,dx$，上下限从一到四。完整计算得体积。",
+              "latex": "V=\\frac\\pi2\\int_1^4e^u\\,du=\\frac\\pi2(e^4-e)"
+            }
+          ],
+          "knowledge": [
+            "一阶积分因子",
+            "初值特解",
+            "圆盘体积",
+            "指数换元"
+          ],
+          "difficulty": "前问求函数只是后问半径的输入，还要平方并改积分上下限。",
+          "breakthrough": "把“求出的 $y$”先写到半径处，再平方，而不是从原方程猜体积。",
+          "check": "把特解代回原方程和初值；$e^4-e>0$，体积为正。",
+          "remediation": [
+            {
+              "symptom": "积分因子指数符号错",
+              "returnAnchor": "ODE-I01",
+              "action": "求 $\\mu^\\prime/\\mu$ 检查是否等于 $-x$，返回第一笔。"
+            },
+            {
+              "symptom": "旋转体仍用原半指数",
+              "returnAnchor": "OGEO-B01",
+              "action": "先在单独一行平方半径，再回体积积分。"
+            }
+          ],
+          "selectionReason": "左边是标准线性方程，积分因子消去指数；区域明确在横轴上方，绕横轴是圆盘，没有内孔。"
+        }
+      ],
+      "actualOriginalQuestions": [
+        {
+          "id": "M2-2019-Q17-P01",
+          "originalMarker": "（Ⅰ）",
+          "rangeKind": "numbered",
+          "text": "（Ⅰ）求y(x)；",
+          "sharedConditions": "（17）（本题满分10分）设函数 \\(y(x)\\) 是微分方程 \\(y'-xy=\\frac1{2\\sqrt x}e^{x^2/2}\\) 满足条件 \\(y(1)=\\sqrt e\\) 的特解。",
+          "mathematics": {
+            "result": "$y(x)=\\sqrt x\\,e^{x^2/2}$。",
+            "connectedFullParentDerivationRef": "#/questionRecords/0/completeParentTeaching"
+          },
+          "teaching": {
+            "connectedFullParentLessonRef": "#/questionRecords/0/completeParentTeaching",
+            "retainAllOriginalPartsInOrder": true,
+            "notIndependentProblemCount": "原问不另计新父题，未编号多目标保持WHOLE。"
+          }
+        },
+        {
+          "id": "M2-2019-Q17-P02",
+          "originalMarker": "（Ⅱ）",
+          "rangeKind": "numbered",
+          "text": "（Ⅱ）设平面区域 \\(D=\\{(x,y)\\mid1\\le x\\le2,\\ 0\\le y\\le y(x)\\}\\)，求D绕x轴旋转所成旋转体的体积。",
+          "sharedConditions": "（17）（本题满分10分）设函数 \\(y(x)\\) 是微分方程 \\(y'-xy=\\frac1{2\\sqrt x}e^{x^2/2}\\) 满足条件 \\(y(1)=\\sqrt e\\) 的特解。",
+          "mathematics": {
+            "result": "$V=\\pi(e^4-e)/2$。",
+            "connectedFullParentDerivationRef": "#/questionRecords/0/completeParentTeaching"
+          },
+          "teaching": {
+            "connectedFullParentLessonRef": "#/questionRecords/0/completeParentTeaching",
+            "retainAllOriginalPartsInOrder": true,
+            "notIndependentProblemCount": "原问不另计新父题，未编号多目标保持WHOLE。"
+          }
+        }
+      ]
+    },
+    {
+      "parentId": "M2-2022-Q18",
+      "rangeIds": [
+        "M2-2022-Q18-WHOLE"
+      ],
+      "fullStem": "设函数 $y(x)$ 是微分方程 $2xy'-4y=2\\ln x-1$ 的满足条件 $y(1)=\\frac14$ 的解，求曲线 $y=y(x)$（$1\\le x\\le e$）的弧长。",
+      "kind": "solution",
+      "score": 12,
+      "sources": [
+        {
+          "sourceId": "src19",
+          "kind": "answer",
+          "relativePath": "资料/答案解析/数学二解析2022.pdf",
+          "physicalPage": 18,
+          "printedPage": null,
+          "sha256": "48b64e28c1cc881231c846850acf9fd32e376becc5875f5055b570be949a7463",
+          "pageVerification": "本轮已实看此物理页对应完整题面/题解段；原历史定位保留为来源身份，不再表示当前未读。"
+        },
+        {
+          "sourceId": "src19",
+          "kind": "answer",
+          "relativePath": "资料/答案解析/数学二解析2022.pdf",
+          "physicalPage": 19,
+          "printedPage": null,
+          "sha256": "48b64e28c1cc881231c846850acf9fd32e376becc5875f5055b570be949a7463",
+          "pageVerification": "本轮已实看此物理页对应完整题面/题解段；原历史定位保留为来源身份，不再表示当前未读。"
+        },
+        {
+          "sourceId": "src6",
+          "kind": "paper",
+          "relativePath": "资料/真题原卷/2022年考研数学（二）真题.pdf",
+          "physicalPage": 3,
+          "printedPage": 3,
+          "sha256": "9a1648a23f18bf6670168262c113d7e007e5fa30b6dd6df5bcf5dd1ea39c259d",
+          "pageVerification": "主控原页已核"
+        }
+      ],
+      "authorOnlyReserved": true,
+      "independentDerivation": [
+        "x>0；除2x写y′−2y/x=(lnx−1/2)/x。积分因子x^(−2)，得(y/x²)′=(lnx−1/2)/x³。",
+        "右端原函数为−lnx/(2x²)，所以y=Cx²−(1/2)lnx。y1=1/4给C=1/4。于是y′=(x−1/x)/2。",
+        "弧长L=∫₁ᵉ√(1+y′²)dx。1+y′²=(x+1/x)²/4，而x∈[1,e]正，根式=(x+1/x)/2。",
+        "L=[x²/4+(1/2)lnx]₁ᵉ=(e²−1)/4+1/2=(e²+1)/4。",
+        "原方程回验：2xy′−4y=x²−1−x²+2lnx=2lnx−1；初值正确。根式提平方明确取正号。"
+      ],
+      "answer": "弧长(e²+1)/4；中间函数y=x²/4−(1/2)lnx",
+      "risk": "原题无编号，只问弧长；求函数是必要中间输出，不另造第一问或独立题。",
+      "teaching": {
+        "goal": "从初值方程确定曲线斜率，再求指定区间弧长；本题仅作者预留卷。",
+        "why": "方程一阶线性，乘幂积分因子后能直接看出原函数；弧长根式可配成完全平方。",
+        "firstWrittenLine": "y^\\prime-\\frac2x y=\\frac{\\ln x-1/2}{x},\\qquad x>0,\\quad\\mu=x^{-2}.",
+        "blocks": [
+          {
+            "text": "原区间为 $[1,e]$，除以 $2x$ 合法。乘积分因子后，右端可以通过乘积导数准确识别。",
+            "latex": "\\left(\\frac y{x^2}\\right)^\\prime=\\frac{\\ln x-1/2}{x^3}=\\left(-\\frac{\\ln x}{2x^2}\\right)^\\prime"
+          },
+          {
+            "text": "积分并用初值得曲线；求函数是原弧长任务中的中间步骤，原题没有编号，不另造第一问。",
+            "latex": "y=Cx^2-\\frac12\\ln x,\\quad y(1)=\\frac14\\Longrightarrow y=\\frac{x^2}{4}-\\frac12\\ln x"
+          },
+          {
+            "text": "求斜率并代弧长公式，完整平方化简。",
+            "latex": "y^\\prime=\\frac12\\left(x-\\frac1x\\right),\\quad1+(y^\\prime)^2=\\frac14\\left(x+\\frac1x\\right)^2"
+          },
+          {
+            "text": "根号开平方本应取绝对值；因为本题 $x>0$，括号正，所以可去绝对值取正。",
+            "latex": "\\sqrt{1+(y^\\prime)^2}=\\frac12\\left|x+\\frac1x\\right|=\\frac12\\left(x+\\frac1x\\right)"
+          },
+          {
+            "text": "按实际区间积分得到弧长。",
+            "latex": "L=\\frac12\\int_1^e\\left(x+\\frac1x\\right)dx=\\left[\\frac{x^2}{4}+\\frac12\\ln x\\right]_1^e=\\frac{e^2+1}{4}"
+          }
+        ],
+        "knowledge": [
+          "一阶线性方程",
+          "弧长微元",
+          "完全平方与绝对值",
+          "定积分"
+        ],
+        "difficulty": "开平方的符号必须由实际定义域决定，不能把平方根普遍当作原表达式。",
+        "breakthrough": "先把 $1+(y^\\prime)^2$ 配成平方，再标明区间全正。",
+        "check": "$2xy^\\prime-4y=2\\ln x-1$，初值为 $1/4$；弧长微元不小于一，本区间结果大于 $e-1$。",
+        "remediation": [
+          {
+            "symptom": "弧长写成函数面积积分",
+            "returnAnchor": "OGEO-B02",
+            "action": "回微元由横向和纵向增量勾股相加，返回弧长公式。"
+          },
+          {
+            "symptom": "根号平方漏绝对值",
+            "returnAnchor": "OGEO-B02",
+            "action": "先写绝对值再用 $x>0$ 判正，返回根式化简。"
+          }
+        ]
+      },
+      "answerComparison": "完整原页与解析段已看，主结果一致；独立推导先于本题解析段读取",
+      "status": "施工者自审，待主控独立复核",
+      "completeParentTeaching": [
+        {
+          "goal": "从初值方程确定曲线斜率，再求指定区间弧长；本题仅作者预留卷。",
+          "why": "方程一阶线性，乘幂积分因子后能直接看出原函数；弧长根式可配成完全平方。",
+          "firstWrittenLine": "y^\\prime-\\frac2x y=\\frac{\\ln x-1/2}{x},\\qquad x>0,\\quad\\mu=x^{-2}.",
+          "blocks": [
+            {
+              "text": "原区间为 $[1,e]$，除以 $2x$ 合法。乘积分因子后，右端可以通过乘积导数准确识别。",
+              "latex": "\\left(\\frac y{x^2}\\right)^\\prime=\\frac{\\ln x-1/2}{x^3}=\\left(-\\frac{\\ln x}{2x^2}\\right)^\\prime"
+            },
+            {
+              "text": "积分并用初值得曲线；求函数是原弧长任务中的中间步骤，原题没有编号，不另造第一问。",
+              "latex": "y=Cx^2-\\frac12\\ln x,\\quad y(1)=\\frac14\\Longrightarrow y=\\frac{x^2}{4}-\\frac12\\ln x"
+            },
+            {
+              "text": "求斜率并代弧长公式，完整平方化简。",
+              "latex": "y^\\prime=\\frac12\\left(x-\\frac1x\\right),\\quad1+(y^\\prime)^2=\\frac14\\left(x+\\frac1x\\right)^2"
+            },
+            {
+              "text": "根号开平方本应取绝对值；因为本题 $x>0$，括号正，所以可去绝对值取正。",
+              "latex": "\\sqrt{1+(y^\\prime)^2}=\\frac12\\left|x+\\frac1x\\right|=\\frac12\\left(x+\\frac1x\\right)"
+            },
+            {
+              "text": "按实际区间积分得到弧长。",
+              "latex": "L=\\frac12\\int_1^e\\left(x+\\frac1x\\right)dx=\\left[\\frac{x^2}{4}+\\frac12\\ln x\\right]_1^e=\\frac{e^2+1}{4}"
+            }
+          ],
+          "knowledge": [
+            "一阶线性方程",
+            "弧长微元",
+            "完全平方与绝对值",
+            "定积分"
+          ],
+          "difficulty": "开平方的符号必须由实际定义域决定，不能把平方根普遍当作原表达式。",
+          "breakthrough": "先把 $1+(y^\\prime)^2$ 配成平方，再标明区间全正。",
+          "check": "$2xy^\\prime-4y=2\\ln x-1$，初值为 $1/4$；弧长微元不小于一，本区间结果大于 $e-1$。",
+          "remediation": [
+            {
+              "symptom": "弧长写成函数面积积分",
+              "returnAnchor": "OGEO-B02",
+              "action": "回微元由横向和纵向增量勾股相加，返回弧长公式。"
+            },
+            {
+              "symptom": "根号平方漏绝对值",
+              "returnAnchor": "OGEO-B02",
+              "action": "先写绝对值再用 $x>0$ 判正，返回根式化简。"
+            }
+          ],
+          "selectionReason": "方程一阶线性，乘幂积分因子后能直接看出原函数；弧长根式可配成完全平方。"
+        }
+      ],
+      "actualOriginalQuestions": [
+        {
+          "id": "M2-2022-Q18-WHOLE",
+          "originalMarker": null,
+          "rangeKind": "unnumbered-whole",
+          "text": "设函数 $y(x)$ 是微分方程 $2xy'-4y=2\\ln x-1$ 的满足条件 $y(1)=\\frac14$ 的解，求曲线 $y=y(x)$（$1\\le x\\le e$）的弧长。",
+          "sharedConditions": "设函数 $y(x)$ 是微分方程 $2xy'-4y=2\\ln x-1$ 的满足条件 $y(1)=\\frac14$ 的解，求曲线 $y=y(x)$（$1\\le x\\le e$）的弧长。",
+          "mathematics": {
+            "result": "弧长(e²+1)/4；中间函数y=x²/4−(1/2)lnx",
+            "connectedFullParentDerivationRef": "#/questionRecords/1/completeParentTeaching"
+          },
+          "teaching": {
+            "connectedFullParentLessonRef": "#/questionRecords/1/completeParentTeaching",
+            "retainAllOriginalPartsInOrder": true,
+            "notIndependentProblemCount": "原问不另计新父题，未编号多目标保持WHOLE。"
+          }
+        }
+      ]
+    }
+  ],
+  "practiceAndRetention": {
+    "freshIndependent": "本批弧长题在预留年，不能拿来充当阶段独立题；寻找其它已核同完整任务前保持缺口。",
+    "nextDay": "闭卷重建积分因子、初值、几何微元三项，标保持。",
+    "oneWeek": "与已做圆环体积题混合辨有无内孔，不提前释放预留弧长题。"
+  },
+  "visualDecision": "2019原区域已明确逐点位于横轴与正曲线之间，圆盘关系一行公式清楚；可回看2020Q18已画图辨有无内孔，暂不增同类图。"
+}

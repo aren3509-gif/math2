@@ -1,0 +1,278 @@
+{
+  "schemaVersion": "ode-review-v1.0",
+  "actualModel": "gpt-6-astra",
+  "reasoningEffort": "high",
+  "stage": "三稿完整作者侧数学教学审查完成；一处路线与分类一致性必改待闭环",
+  "inputSHA256": {
+    "work/linear-ode-main/U38.json": "329a2366d6265d800c7708a03db82eb3717f4794e2323bf3a70f4278973fcb4e",
+    "work/linear-ode-main/U39.json": "5c5856051ec34138ce5be6d77b06ad0503489b7c74ecacc161bf19ac36990869",
+    "work/linear-ode-main/U40.json": "9293cc51a86ae6282c717144cc725fd8ff81ee9576e9d922346e7fd2749309b4"
+  },
+  "questionInputSHA256": "da13cc04de11b4eb77fa7901ac0813fd692b88f5ff9df5883314d9c611ea2f4c",
+  "independentPath": "work/agents/remaining-math/ode-independent.json",
+  "independentSHA256": "d2f4b3ac6df8b6ac3a70ba58ff27a304df8f407a53b474dbc0c688f44b294b24",
+  "methodLibrarySHA256": "0686467b2b99e0fd0d7dfca91bf03e2f5cea77f41d323c0bc30a2a6b078b1e1e",
+  "scope": [
+    "M2-2016-Q11",
+    "M2-2017-Q04",
+    "M2-2019-Q04",
+    "M2-2020-Q13",
+    "M2-2025-Q03"
+  ],
+  "excluded": {
+    "parentId": "M2-2023-Q04",
+    "reason": "主控已确认原题量词来源歧义，独立队列保留，不从答案C逆造题干，不纳本批完整通过"
+  },
+  "requiredFindings": [
+    {
+      "id": "ODE-U40-TAIL",
+      "file": "work/linear-ode-main/U40.json",
+      "sectionId": "INITIAL_INTEGRAL",
+      "locator": "还要证明尾项消失段",
+      "status": "待修",
+      "severity": "固定尺度与前置复用",
+      "text": "两次FTC积分e^t≥1得到指数下界属于实际ICOMP步骤，与本批ODEC+IMP路线不一致。主控已接受改为复用U11已证ln z/z→0，写ln(R+1)/R→0及ln[(R+1)e^-R]→−∞，随后指数趋0。原数学结果正确，修后仅核本段及a=-1分支调用，不重算其余三稿。",
+      "prerequisite": "content/U11/学习正文.json#PART_IMPROPER_WORKED；第654/659行已用积分比较证明ln y/y→0"
+    }
+  ],
+  "classifications": [
+    {
+      "parentId": "M2-2016-Q11",
+      "rangeId": "M2-2016-Q11-WHOLE",
+      "rangeType": "single",
+      "parentType": "single",
+      "methodIds": [
+        "M-ODES"
+      ],
+      "reason": "复用已批准范围：两非齐次解之差为齐次解，−e^x处处非零才可解p；再代已知特解求q，不需另解一阶ODE。",
+      "result": "y′−y=2x−x²"
+    },
+    {
+      "parentId": "M2-2017-Q04",
+      "rangeId": "M2-2017-Q04-WHOLE",
+      "rangeType": "single",
+      "parentType": "single",
+      "methodIds": [
+        "M-ODEC"
+      ],
+      "reason": "常系数根与非齐次待定系数/共振为候选ODEC原有核心，本题需限定批准。特征根2±2i，常数指数不共振，三角指数共振一次。两右端分别试探再相加，仍同方法。",
+      "result": "C",
+      "alternatives": [
+        "直接令y=e^(2x)v、逐项代四个候选到v″+4v=1+cos2x也完整；只是直接验候选，不需单独ODE转换方法。",
+        "不能把整组统一乘x：e^(2x)与e^(2x)cos2x的共振条件不同。"
+      ]
+    },
+    {
+      "parentId": "M2-2019-Q04",
+      "rangeId": "M2-2019-Q04-WHOLE",
+      "rangeType": "single",
+      "parentType": "single",
+      "methodIds": [
+        "M-ODES"
+      ],
+      "reason": "复用已批准范围：任意常数系数独立匹配或已知解作差后代回即可求a,b,c；不需要实际解未知方程，因此不强加ODEC。",
+      "result": "D；2,1,4"
+    },
+    {
+      "parentId": "M2-2020-Q13",
+      "rangeId": "M2-2020-Q13-WHOLE",
+      "rangeType": "combination",
+      "parentType": "combination",
+      "methodIds": [
+        "M-ODEC",
+        "M-IMP"
+      ],
+      "reason": "ODEC用重根及初值输出唯一y=xe^-x；IMP有限截断后验原函数并取无穷极限。直接验F=−(x+1)e^-x避免IPART。",
+      "handoff": "已满足两初值的唯一显式y→有限[0,R]的积分1−(R+1)e^-R→单坏端极限1。",
+      "singleAlternativeReview": "单ODEC不包含反常积分定义/端限；单IMP不含由方程和两初值确定未知y。对原ODE积分也仍需确定y及其导数的无穷端行为，不能用未证稳定性代替。",
+      "limitPrerequisite": "直接复用已证明ln z/z→0：ln(R+1)/R→0，故ln(R+1)−R→−∞，(R+1)e^-R→0。若现场改用指数多项式积分估计或洛必达，须相应核真实路线，不能隐去。"
+    },
+    {
+      "parentId": "M2-2025-Q03",
+      "rangeId": "M2-2025-Q03-WHOLE",
+      "rangeType": "combination",
+      "parentType": "combination",
+      "methodIds": [
+        "M-ODEC",
+        "M-IMP"
+      ],
+      "reason": "ODEC给三根型的完整实基，IMP逐基解检验截断原函数极限。有限线性组合收敛给充分性，参数外部选一个合法基解积分不收敛给必要性。不是只背实部小于0。",
+      "result": "C；(-2,0)",
+      "handoff": "特征判别d=(a−2)(a+1)及基函数→逐个基函数的有限截断积分→全体解/存在反例解的量词汇总。",
+      "parameterBranches": [
+        {
+          "a": "a<−2",
+          "roots": "两个实根异号",
+          "witness": "正根r>0的e^(rx)积分发散"
+        },
+        {
+          "a": "a=−2",
+          "roots": "0、−4",
+          "witness": "常数解1积分发散"
+        },
+        {
+          "a": "−2<a<−1",
+          "roots": "两个负实根",
+          "witness": "两指数基积分各−1/r有限"
+        },
+        {
+          "a": "a=−1",
+          "roots": "重根−1",
+          "witness": "e^-x及xe^-x积分都1，故全体收敛"
+        },
+        {
+          "a": "−1<a<0",
+          "roots": "a±ib，实部负",
+          "witness": "两三角指数原函数为e^(aR)乘有界三角，端限0"
+        },
+        {
+          "a": "a=0",
+          "roots": "±i√2",
+          "witness": "cos(√2x)截断积分sin(√2R)/√2有两个不同子列极限"
+        },
+        {
+          "a": "0<a<2",
+          "roots": "a±ib，实部正",
+          "witness": "e^(ax)cos bx截断原函数在R_n=2πn/b趋∞"
+        },
+        {
+          "a": "a=2",
+          "roots": "重根2",
+          "witness": "e^(2x)积分发散"
+        },
+        {
+          "a": "a>2",
+          "roots": "两个正实根",
+          "witness": "任一正指数解积分发散"
+        }
+      ],
+      "singleAlternativeReview": "单ODEC虽可输出解族性质，既定范围不能因此吞并反常积分求限；单IMP不构造常系数ODE完整解族。只核y→0也不是通常反常积分收敛证明，更不能把某个零解的收敛当全体。"
+    }
+  ],
+  "proposedLocalDefinitions": [
+    {
+      "methodId": "M-ODEC",
+      "scope": [
+        "M2-2017-Q04-WHOLE",
+        "M2-2020-Q13-WHOLE",
+        "M2-2025-Q03-WHOLE"
+      ],
+      "input": "二阶常系数线性方程、指定初值、或明确全体解量词的参数任务",
+      "core": "特征多项式按根/重数构造完整实基；有限待定系数匹配求特解，按每个右端分别核共振；施初值或输出全参数基函数",
+      "output": "通解、特解可设形式、唯一初值解，或交给后续方法的全参数分支解族",
+      "boundary": "仅三题局部范围；共振倍数按每个指数/三角项对应特征根重数，不统一盲乘x；不吸收反常积分、变系数ODE或来源不明量词。2023Q4不随批准进入范围。"
+    },
+    {
+      "methodId": "M-IMP",
+      "scope": [
+        "M2-2020-Q13-WHOLE",
+        "M2-2025-Q03-WHOLE"
+      ],
+      "input": "ODEC提供的明确指数、多项式指数、指数三角实基函数",
+      "core": "有限截断求值；允许显式候选原函数逐项求导验回；逐端极限判断收敛；全体解用有限线性组合，否定全体用合法反例解",
+      "output": "积分值或所有解积分均收敛的必要充分参数范围",
+      "boundary": "不吸收方程求解，不能只凭解趋0或根实部符号给积分结论。衰减指数乘有界三角用基础夹逼；R e^-R用已有ln z/z前置，不为本题隐加IPART。复根振荡发散须给明确不收敛子列或无界截断值。"
+    }
+  ],
+  "studentStatus": "未验证；作者侧教学仅U38/U39通过，U40待唯一必改闭环；不授WPS/DOCX或学生通过",
+  "independentDerivations": [
+    {
+      "parentId": "M2-2016-Q11",
+      "derivation": [
+        "设首项系数归一的一阶方程y′+p(x)y=q(x)。两个特解作差h=(x²−e^x)−x²=−e^x，满足h′+ph=0。h始终非零，h′=h，故p=−1。",
+        "将y=x²代回得q=2x−x²，所以y′−y=2x−x²。核另一个特解：导数2x−e^x减(x²−e^x)=2x−x²。系数在全实轴成立。乘一个处处非零系数也可给等价方程；标准归一形式足够答题。"
+      ],
+      "result": "y′−y=2x−x²"
+    },
+    {
+      "parentId": "M2-2017-Q04",
+      "derivation": [
+        "齐次特征多项式r²−4r+8=(r−2)²+4，根2±2i各单重。右端是e^(2x)与e^(2x)cos2x之和。2不是特征根，常数指数项无需乘x；2+2i是单根，三角项需乘一次x，并保留cos和sin两个待定系数。候选C。",
+        "不只背共振表：令y=e^(2x)v，则y′=e^(2x)(v′+2v)，y″=e^(2x)(v″+4v′+4v)，原方程化v″+4v=1+cos2x。对v=A+x(Bcos2x+Csin2x)，v″+4v=4A−4Bsin2x+4Ccos2x，匹配得A=1/4、B=0、C=1/4，确有特解。",
+        "四选项逐项：A映为v=A+Bcos2x+Csin2x，左端只有4A，缺cos项；B映为Ax+Bcos2x+Csin2x，左端只有4Ax，不能等于1+cos2x；C上面已验；D映为Ax+x(Bcos2x+Csin2x)，左端4Ax−4Bsin2x+4Ccos2x，没有常数项1，故不能匹配。"
+      ],
+      "result": "C；实际特解(1+x sin2x)e^(2x)/4"
+    },
+    {
+      "parentId": "M2-2019-Q04",
+      "derivation": [
+        "线性方程通解中任意常数项的系数函数u=e^(−x)、v=xe^(−x)都满足齐次方程。代u得1−a+b=0。v′=(1−x)e^(−x)，v″=(x−2)e^(−x)，代v后常数项a−2=0、x项1−a+b=0，故a=2,b=1。",
+        "无常数项e^x是一个非齐次特解，代入得c=1+a+b=4。正确D。A、B的a=1,b=0不容xe^(−x)作为齐次解；C的c=3与e^x代回不符。",
+        "回查r²+2r+1=(r+1)²；两个齐次解确线性无关，且e^x的算子像4e^x，与给定通解一致。"
+      ],
+      "result": "D；a=2,b=1,c=4"
+    },
+    {
+      "parentId": "M2-2020-Q13",
+      "derivation": [
+        "特征方程(r+1)²=0，齐次通解y=(C1+C2x)e^(−x)。y(0)=C1=0；y′=[C2−C1−C2x]e^(−x)，y′(0)=C2−C1=1，得y=xe^(−x)。",
+        "对有限R，原函数F=−(x+1)e^(−x)，直接求导F′=xe^(−x)，无需另行分部积分。∫_0^R y=1−(R+1)e^(−R)。",
+        "证明端项→0可用已教指数幂比较；无需未教Taylor的展开：x≥0由e^x−1=∫_0^x e^t dt≥x，继而e^x≥1+x+x²/2；再积分得e^x≥x³/6，对R≥1有0≤(R+1)e^(−R)≤12/R²→0。也可用已教一次/二次洛必达，但会多方法负担。故反常积分=1。"
+      ],
+      "result": "1"
+    },
+    {
+      "parentId": "M2-2025-Q03",
+      "derivation": [
+        "特征多项式r²−2ar+(a+2)，根r=a±√[(a−2)(a+1)]。记d=(a−2)(a+1)；需每一个解的积分收敛，不是只找一个收敛解。按d正、零、负以及衰减符号完整分类。",
+        "a<−1时两实根。若−2<a<−1，和2a<0、积a+2>0，两个实根皆负；每个基解e^(rx)的截断积分=(e^(rR)−1)/r→−1/r，任意线性组合均收敛。a=−2时根0、−4，取解y=1积分发散。a<−2时积负，一正一负，取正根指数解，其积分→∞，排除。",
+        "a=−1时重根−1，解(C1+C2x)e^(−x)。两个基解积分分别1、1，后者可用直接验原函数−(x+1)e^(−x)及指数支配多项式证明。故任意解均收敛。",
+        "−1<a<2时复根a±ib，b=√[(2−a)(a+1)]>0，解e^(ax)(C1cos bx+C2sin bx)。有限区间原函数分别e^(ax)(a cos bx+b sin bx)/(a²+b²)和e^(ax)(a sin bx−b cos bx)/(a²+b²)，逐项求导可验。−1<a<0时有界三角乘e^(aR)→0，两基解均收敛，任意解收敛。",
+        "a=0时b=√2，取y=cos bx，截断积分sin(bR)/b没有极限：R_n=(π/2+2πn)/b与S_n=(3π/2+2πn)/b给两个不同常值。因此排除0。",
+        "0<a<2时取y=e^(ax)cos bx。上述原函数在R_n=2πn/b处为a e^(aR_n)/(a²+b²)，趋∞；减去下端常数不影响发散，故至少一个解的积分不收敛，排除。",
+        "a=2时重根2，取y=e^(2x)，积分发散；a>2时两实根和2a>0、积a+2>0，两个根均正，取任一正指数解即发散。",
+        "综上充分区间(-2,-1)∪{-1}∪(-1,0)=(-2,0)，必要性在所有外部分支均有合法反例解，选C。A漏(-1,0)中的合格参数；B纳入a≤−2且漏(-1,0)；D纳入a≤−2。"
+      ],
+      "result": "C；−2<a<0"
+    }
+  ],
+  "bodyReviews": [
+    {
+      "path": "work/linear-ode-main/U38.json",
+      "status": "作者侧数学教学通过",
+      "sectionsRead": [
+        "U38_START",
+        "LINEAR_STRUCTURE",
+        "TWO_SOLUTIONS",
+        "GENERAL_BACKWARD"
+      ],
+      "evidence": [
+        "已知解相减、首项归一、e^x非零、两题全部条件与回查齐全。",
+        "2019用任意常数变化给两个齐次解及一个特解，逐项代回系数正确，A/B/C/D辨析准确。",
+        "无题干选项串重复，未丢原问；数学标记和前置足以沿文字执行。"
+      ]
+    },
+    {
+      "path": "work/linear-ode-main/U39.json",
+      "status": "作者侧数学教学通过",
+      "sectionsRead": [
+        "U39_START",
+        "ROOT_FORMS",
+        "RESONANCE"
+      ],
+      "evidence": [
+        "三根型表完整；指数平移公式正确，重根v″=0与复根v″+β²v=0给可核推导。二阶唯一性用于说明全解范围恰当。",
+        "非齐次先去共同指数，再分右端处理，xw导数明确显示为何共振补x，A=1/4、B=0、C=1/4正确。",
+        "四选项均按实际输出解释；D无法产生常数1，B三角项消失，选C唯一。",
+        "ODEC限定定义允许本题待定系数/共振，但不吞反常积分；无额外ODE变换方法。"
+      ]
+    },
+    {
+      "path": "work/linear-ode-main/U40.json",
+      "status": "数学计算正确；唯一必改ODE-U40-TAIL待修",
+      "sectionsRead": [
+        "U40_START",
+        "INITIAL_INTEGRAL",
+        "ALL_MODES"
+      ],
+      "evidence": [
+        "初值通解与导数匹配完整，直接设(Ax+B)e^-x核原函数避免IPART。",
+        "全体解等价于两个基解均可积的正反方向明确；实根的指数积分逐个求值，和/积条件为必要充分。",
+        "a=-2常数解排除，a=-1重根接受，a=0振荡两序列排除，a=2正指数排除；其余分支交并完整。",
+        "复根两显式原函数逐导正确，β>0保障分母正；a<0衰减乘有界量，a=0两个子列，a>0无界子列，均符合通常反常积分定义。",
+        "2025各选项遗漏/误收参数说明正确；未把根实部判据当无证明结论。",
+        "U40尾界当前两次积分估计数学正确，但与选定无ICOMP路线不一致，按唯一必改改用已教极限即可。"
+      ]
+    }
+  ]
+}

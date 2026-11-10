@@ -1,0 +1,151 @@
+{
+  "workflow": "data/正文优选工作流.json",
+  "workflowSHA256": "15d1ee91a1ced0b2e520845c78544d7791411eaedf6daf6ee412a2092365ed5d",
+  "bodies": [
+    {
+      "path": "content/U20/学习正文.json",
+      "reviewedPath": "work/chain-main-review/U20.json",
+      "sha256": "7d9c3fdba1d43306d3fffca55358509439385e4831b1aa8e9e3becf8f237fb08",
+      "replaceExpectedSHA256": "7d9c3fdba1d43306d3fffca55358509439385e4831b1aa8e9e3becf8f237fb08",
+      "candidatePath": "work/chain-main-review/U20.json"
+    },
+    {
+      "path": "content/U21/学习正文.json",
+      "reviewedPath": "work/chain-main-review/U21.json",
+      "sha256": "a73565d6222bd658735e6e9b9b8735040906d2484201e393e449f178a01edd5c",
+      "replaceExpectedSHA256": "a73565d6222bd658735e6e9b9b8735040906d2484201e393e449f178a01edd5c",
+      "candidatePath": "work/chain-main-review/U21.json"
+    },
+    {
+      "path": "content/U22/学习正文.json",
+      "reviewedPath": "work/chain-main-review/U22.json",
+      "sha256": "8fda67b5e66340141c377cd003d01a5b8faaf00ff2a05315ee968dc03ab83caf",
+      "replaceExpectedSHA256": "b871c8d9ba73ce34a127ee6bf74c4f78be3994c7596e3e0ab5fdb01c6d639b4b",
+      "candidatePath": "work/chain-main-review/U22.json"
+    }
+  ],
+  "evidence": [
+    {
+      "path": "work/agents/main-supplement-review/chain-findings.json",
+      "sha256": "4b1605de67198d8f29e7c15dc2c98a8f20ecaec19cd3a019fe27af3317a4c1e8"
+    },
+    {
+      "path": "work/agents/main-supplement-review/chain-closure.json",
+      "sha256": "94cfa365a0e35ec148376a1238703a42e313e252e6d9daa0bcd571eb38840df7"
+    },
+    {
+      "path": "qa/学习主册-复合二阶核后合入.json",
+      "sha256": "f04fd9cf9f4d8ba834ef5ace192a2bba94d7c945afcbdb064b013898713b7ae6"
+    },
+    {
+      "path": "work/agents/main-supplement-review/chain-workflow-closure.json",
+      "sha256": "da31171666bde4ff662c97eb7b11cba70d82b79e31602dbee72204b84e5355a1"
+    }
+  ],
+  "closure": "work/agents/main-supplement-review/chain-workflow-closure.json",
+  "protected": {
+    "delivery/v0.5-20261102-累计U04/考研数学二学习主册.docx": "0405eeecd5f4a10689807117cb7e09fe8665ad3ef0d0edeaf8c0561f91e6b262",
+    "delivery/v0.5-20261102-累计U04/考研数学二无提示练习与测评册.docx": "6dd427a863793d6bd2720491c82fe569d554e5b964ebc30b6d597ab5c3d52085",
+    "资料/逐题分析/question-input.json": "a50592eff2cea02426ce9b47b5e85d3a134b7833d5c30c2cf4ab05beca5406b2",
+    "data/方法与组合总表.json": "a5a22e4b513e4f06e0649fff2cd7611b7c49da64d8e1b55c7732aa8d4b0eb2c7"
+  },
+  "questionDecisions": [
+    {
+      "parentId": "M2-2016-Q06",
+      "originalRangeIds": [
+        "M2-2016-Q06-WHOLE"
+      ],
+      "completeTask": "求偏导组合，判断四个恒等式",
+      "selectedRoute": "负幂链式分别求偏导，再相加抵消",
+      "alternatives": [
+        "直接商法则也能完成，但分母偏导的两次负号更易漏"
+      ],
+      "selectionReasons": [
+        "逐项正负清楚",
+        "易用和与差回查"
+      ],
+      "conditionsAndBranches": [
+        "x≠y",
+        "每次固定另一个变量"
+      ],
+      "checkAction": "相加回原函数，其他项核非恒等",
+      "rootMathApproval": "qa/学习主册-复合二阶核后合入.json",
+      "independentTeachingApproval": "work/agents/main-supplement-review/chain-findings.json",
+      "closure": "work/agents/main-supplement-review/chain-workflow-closure.json",
+      "status": "审定"
+    },
+    {
+      "parentId": "M2-2020-Q11",
+      "originalRangeIds": [
+        "M2-2020-Q11-WHOLE"
+      ],
+      "completeTask": "求指定点的全微分",
+      "selectedRoute": "先记内核h，再求两个偏导系数，最后代点组成全微分",
+      "alternatives": [
+        "直接对长arctan整体分别求偏导也可，但重复抄写多"
+      ],
+      "selectionReasons": [
+        "中间量复用",
+        "不易把增量当坐标"
+      ],
+      "conditionsAndBranches": [
+        "复合函数可微",
+        "系数取(0,π)，dx/dy保留"
+      ],
+      "checkAction": "核h=0及两个偏导后再组装",
+      "rootMathApproval": "qa/学习主册-复合二阶核后合入.json",
+      "independentTeachingApproval": "work/agents/main-supplement-review/chain-findings.json",
+      "closure": "work/agents/main-supplement-review/chain-workflow-closure.json",
+      "status": "审定"
+    },
+    {
+      "parentId": "M2-2017-Q16",
+      "originalRangeIds": [
+        "M2-2017-Q16-WHOLE"
+      ],
+      "completeTask": "求指定点一阶和二阶导数两个结果",
+      "selectedRoute": "保留未代点一阶恒等式，逐乘积再求导",
+      "alternatives": [
+        "直接套五项二阶公式是同主线速写，但初学易漏内层二阶项"
+      ],
+      "selectionReasons": [
+        "每项来源可追查",
+        "先推后代点减少漏项"
+      ],
+      "conditionsAndBranches": [
+        "f二阶连续偏导",
+        "混合偏导可交换",
+        "内层二阶可导"
+      ],
+      "checkAction": "按五项来源代x0，保留−fv",
+      "rootMathApproval": "qa/学习主册-复合二阶核后合入.json",
+      "independentTeachingApproval": "work/agents/main-supplement-review/chain-findings.json",
+      "closure": "work/agents/main-supplement-review/chain-workflow-closure.json",
+      "status": "审定"
+    },
+    {
+      "parentId": "M2-2023-Q13",
+      "originalRangeIds": [
+        "M2-2023-Q13-WHOLE"
+      ],
+      "completeTask": "求二阶隐偏导通式",
+      "selectedRoute": "保留Dzx+z=2，再隐求导，最后代一阶导通分",
+      "alternatives": [
+        "对一阶导的复杂分式用商法则也可，但符号和乘积项更长"
+      ],
+      "selectionReasons": [
+        "两处zx来源明确",
+        "一般恒等式可回验"
+      ],
+      "conditionsAndBranches": [
+        "D=e^z+x≠0的局部分支",
+        "不能替换为解析额外点值"
+      ],
+      "checkAction": "代回Dzxx+e^z(zx)^2+2zx=0",
+      "rootMathApproval": "qa/学习主册-复合二阶核后合入.json",
+      "independentTeachingApproval": "work/agents/main-supplement-review/chain-findings.json",
+      "closure": "work/agents/main-supplement-review/chain-workflow-closure.json",
+      "status": "审定"
+    }
+  ]
+}

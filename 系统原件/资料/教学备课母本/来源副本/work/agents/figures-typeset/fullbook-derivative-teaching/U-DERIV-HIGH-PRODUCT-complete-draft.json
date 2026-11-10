@@ -1,0 +1,606 @@
+{
+  "unitId": "U-DERIV-HIGH-PRODUCT-draft",
+  "title": "高阶乘积求导：先筛零项再算阶乘",
+  "domain": "一元高阶导数",
+  "dependsOn": [
+    "D01乘积与链式",
+    "阶乘及组合系数短补"
+  ],
+  "shortPrerequisites": [
+    {
+      "anchor": "DHIGH-B01",
+      "title": "阶数和阶乘先分清",
+      "blocks": [
+        {
+          "text": "$f^{(n)}$ 表示连续求n次导数，不是函数的n次幂。$n!=1\\cdot2\\cdots n$，两者符号含义不同。求某点高阶导应先求导再代点，不对已经代出的常数继续求导。"
+        }
+      ]
+    },
+    {
+      "anchor": "DHIGH-B02",
+      "title": "乘积高阶导按求导次数分配",
+      "blocks": [
+        {
+          "text": "一次乘积法则给u′v+uv′。重复求导后，每一项对应在左因子求j次、在右因子求n−j次，出现的次数由二项式系数给出。",
+          "latex": "(uv)^{(n)}=\\sum_{j=0}^n\\binom nj u^{(j)}v^{(n-j)},\\qquad \\binom n2=\\frac{n(n-1)}2"
+        },
+        {
+          "text": "若左因子是二次多项式，第三阶起恒为0，整和只需j0、1、2；在特定点某些低阶项还可能为零。先按此筛项再计算。"
+        }
+      ]
+    },
+    {
+      "anchor": "DHIGH-B03",
+      "title": "对数各阶导的负号",
+      "blocks": [
+        {
+          "text": "先求一阶、二阶，找模式后用一次归纳核系数。这里ln(1−x)的所有正阶导都带负号，而非正负交替。",
+          "latex": "g(x)=\\ln(1-x),\\quad g^{(k)}(x)=-\\frac{(k-1)!}{(1-x)^k}\\quad(k\\ge1,x<1)"
+        },
+        {
+          "text": "对右边求导，(1−x)^{-k}的链式负号与幂次负号相消，得到k!的下一式，说明模式成立。"
+        }
+      ]
+    }
+  ],
+  "methodDefinition": {
+    "candidateId": "M-DHIGH",
+    "firstWrittenLine": "分成低次多项式与另一因子，列哪些求导分配可能保留。",
+    "steps": [
+      "拆乘积",
+      "按多项式次数截断",
+      "按评价点继续筛项",
+      "求另因子所需阶导",
+      "合并系数",
+      "最后代点检查"
+    ],
+    "classification": "两题完整目标同为乘积高阶点导数，支持作者同法带做/独立候选；不自动终裁用途。"
+  },
+  "guidedExample": {
+    "parentId": "M2-2020-Q04",
+    "goal": "求n≥3时零点n阶导并完整排项。",
+    "conditionsAndUses": [
+      {
+        "condition": "$n\\ge3$",
+        "use": "筛到g^(n−2)时仍是正阶导，可用对数阶导公式；不套到n2。"
+      },
+      {
+        "condition": "多项式x²在零点",
+        "use": "本身及一阶导都0，高于二阶又恒0，只有一个求导分配项保留。"
+      }
+    ],
+    "selectionReason": "乘积一边是二次多项式，高阶乘积法则几乎全消，不必连续硬求n次或先用无穷级数。",
+    "firstWrittenLine": "u(x)=x^2,\\quad g(x)=\\ln(1-x),\\quad u(0)=u^\\prime(0)=0,\\quad u^{\\prime\\prime}=2.",
+    "blocks": [
+      {
+        "text": "① 对所有j≥3有u^(j)=0。代零点后，Leibniz和中的j0/j1也因u0/u′0归零，因此只剩j2。",
+        "latex": "f^{(n)}(0)=\\binom n2\\,2\\,g^{(n-2)}(0)"
+      },
+      {
+        "text": "② n≥3保证k=n−2≥1，按DHIGH-B03得到对数高阶点值。",
+        "latex": "g^{(n-2)}(0)=-(n-3)!"
+      },
+      {
+        "text": "③ 合并阶乘比例，不把n−2误丢。",
+        "latex": "f^{(n)}(0)=-n(n-1)(n-3)!=-\\frac{n!}{n-2}"
+      },
+      {
+        "text": "④ 选A。B/D符号为正不符；C的系数不是本式，可在原允许n3处检查：应为−6，而C为−1/3。此检查只是同题回验，不另计变式。"
+      }
+    ],
+    "knowledge": [
+      "高阶乘积法则",
+      "多项式截断",
+      "点值筛项",
+      "阶乘"
+    ],
+    "difficulty": "求导阶数分配给两个因子后要保留组合系数，筛项也要先说明为何为0。",
+    "breakthrough": "把所有不可能留下的项先消掉，只算真正唯一的一项。",
+    "check": "n3时x²ln(1−x)的三阶导在零点为−6，与公式一致；n2不属于本题范围。",
+    "errorsAndRemediation": [
+      {
+        "wrong": "把高阶导当幂",
+        "returnAnchor": "DHIGH-B01",
+        "action": "写一次导、二次导作为记号对照。"
+      },
+      {
+        "wrong": "只写2g^(n−2)漏组合数",
+        "returnAnchor": "DHIGH-B02",
+        "action": "标从n次中选哪两次落到x²。"
+      },
+      {
+        "wrong": "对数阶导写成交替符号",
+        "returnAnchor": "DHIGH-B03",
+        "action": "从一阶到二阶验证链式负号。"
+      }
+    ]
+  },
+  "independentPractice": {
+    "neutralQuestionIds": [
+      "M2-2024-Q14"
+    ],
+    "usage": "待主控用途终裁；首次只完整原题，不显示下面三项展开与31e。"
+  },
+  "authorCorrectionAfterAttempt": {
+    "parentId": "M2-2024-Q14",
+    "goal": "完成第五阶导在点1的值，按原卷加号保真。",
+    "conditionsAndUses": [
+      {
+        "condition": "原卷x²(e^x+1)",
+        "use": "先拆成x²e^x+x²，后项五阶导0。"
+      },
+      {
+        "condition": "求第五阶且点为1",
+        "use": "三项保留后最后代1，不能用零点筛项误删x²与2x项。"
+      }
+    ],
+    "selectionReason": "仍用同一高阶乘积规则，但评价点不是0，所以三个低阶分配项都要保留。",
+    "firstWrittenLine": "f(x)=x^2e^x+x^2,\\qquad D^5(x^2)=0.",
+    "blocks": [
+      {
+        "text": "① 指数函数任意阶导都等于本身；多项式只保留j0、1、2。",
+        "latex": "D^5(x^2e^x)=x^2e^x+\\binom51(2x)e^x+\\binom52(2)e^x"
+      },
+      {
+        "text": "② 两个组合系数分别5与10。",
+        "latex": "f^{(5)}(x)=e^x(x^2+10x+20)"
+      },
+      {
+        "text": "③ 完成求导后再代1。",
+        "latex": "f^{(5)}(1)=e(1+10+20)=31e"
+      }
+    ],
+    "knowledge": [
+      "高阶乘积",
+      "指数阶导",
+      "组合系数",
+      "代点"
+    ],
+    "difficulty": "前题在零点消掉的项，在本题点1并不消掉，不能机械照抄只保留j2。",
+    "breakthrough": "先判断“多项式高阶恒零”和“在特定点为零”是两种不同筛项依据。",
+    "check": "用D(e^xP)=e^x(P+P′)逐次核算也得31e；原卷与解析重抄的加/减号差异在作者来源备注保留，不因高阶结果相同宣称全文一致。",
+    "errorsAndRemediation": [
+      {
+        "wrong": "把x²+1整体也按指数导数保留",
+        "returnAnchor": "DHIGH-B02",
+        "action": "先拆乘积与单独多项式。"
+      },
+      {
+        "wrong": "照搬零点前题只留一项",
+        "returnAnchor": "DHIGH-B02",
+        "action": "本题评价点1，逐项代值核。"
+      },
+      {
+        "wrong": "把(e^x+1)^(5)当五次方",
+        "returnAnchor": "DHIGH-B01",
+        "action": "统一用D^5或上标括号表示导数。"
+      }
+    ]
+  },
+  "studentFirstRelease": {
+    "include": [
+      "shortPrerequisites",
+      "methodDefinition",
+      "guidedExample"
+    ],
+    "neutralIndependentQuestionIds": [
+      "M2-2024-Q14"
+    ],
+    "exclude": [
+      "authorCorrectionAfterAttempt",
+      "questionRecords中该独立题答案/推导/针对性补救"
+    ]
+  },
+  "visualDecision": "筛项用原生公式和求导次数标记比额外图更清楚，不配装饰图。",
+  "schemaVersion": "fullbook-teaching-unit-v1",
+  "actualModel": "gpt-6.1-sol",
+  "reasoningEffort": "high (inherited dispatch)",
+  "status": "基于指定既有完整数学补教；可集成作者候选，不代表主控通过或学生效果",
+  "questionRecords": [
+    {
+      "parentId": "M2-2020-Q04",
+      "rangeIds": [
+        "M2-2020-Q04-WHOLE"
+      ],
+      "fullStem": "已知函数 \\(f(x)=x^2\\ln(1-x)\\)，当 \\(n\\ge3\\) 时，\\(f^{(n)}(0)=\\)（ ）。 \\(-\\frac{n!}{n-2}\\) \\(\\frac{n!}{n-2}\\) \\(-\\frac{(n-2)!}{n}\\) \\(\\frac{(n-2)!}{n}\\)",
+      "kind": "choice",
+      "score": 4,
+      "sourceGraphics": {
+        "status": "主控已核无独立原题图",
+        "items": []
+      },
+      "sources": [
+        {
+          "year": 2020,
+          "kind": "paper",
+          "sourceId": "src4",
+          "relativePath": "资料/真题原卷/2020年考研数学（二）真题.pdf",
+          "physicalPage": 2,
+          "sha256": "16418550646092f294bc9e2987f405f26061270ffda0d731ff992c036ae96a69",
+          "image": "work\\agents\\2023\\fullbook-audit\\2020-paper-p2.png",
+          "printedPage": "1",
+          "actuallyViewed": true,
+          "thisAgentActuallyViewed": true,
+          "pageVerification": "本轮作者已实看完整原页；不等于主控验收。",
+          "thisAgentVisualEvidence": "work/agents/figures-typeset/fullbook-derivative-teaching/source-pages/2020-paper-p02.png"
+        },
+        {
+          "year": 2020,
+          "kind": "answer",
+          "sourceId": "src17",
+          "relativePath": "资料/答案解析/数学二解析2020.pdf",
+          "physicalPage": 2,
+          "sha256": "19bea13de6d530127921a3917f0dabdbd5e6f158d3ae6747426611de5b553f2c",
+          "image": "work\\agents\\2023\\fullbook-audit\\2020-answer-p2.png",
+          "printedPage": "180",
+          "actuallyViewed": true,
+          "thisAgentActuallyViewed": true,
+          "pageVerification": "本轮作者已实看完整原页；不等于主控验收。",
+          "thisAgentVisualEvidence": "work/agents/figures-typeset/fullbook-derivative-teaching/source-pages/2020-answer-p02.png"
+        }
+      ],
+      "independence": "基于已经读取的Astra完整数学写教学，并作自身逐步核算；不计独立盲解，不冒称主控通过。",
+      "options": [
+        {
+          "label": "A",
+          "latex": "-n!/(n-2)"
+        },
+        {
+          "label": "B",
+          "latex": "n!/(n-2)"
+        },
+        {
+          "label": "C",
+          "latex": "-(n-2)!/n"
+        },
+        {
+          "label": "D",
+          "latex": "(n-2)!/n"
+        }
+      ],
+      "authorOnlyReserved": false,
+      "completeParentTeaching": [
+        {
+          "parentId": "M2-2020-Q04",
+          "goal": "求n≥3时零点n阶导并完整排项。",
+          "conditionsAndUses": [
+            {
+              "condition": "$n\\ge3$",
+              "use": "筛到g^(n−2)时仍是正阶导，可用对数阶导公式；不套到n2。"
+            },
+            {
+              "condition": "多项式x²在零点",
+              "use": "本身及一阶导都0，高于二阶又恒0，只有一个求导分配项保留。"
+            }
+          ],
+          "selectionReason": "乘积一边是二次多项式，高阶乘积法则几乎全消，不必连续硬求n次或先用无穷级数。",
+          "firstWrittenLine": "u(x)=x^2,\\quad g(x)=\\ln(1-x),\\quad u(0)=u^\\prime(0)=0,\\quad u^{\\prime\\prime}=2.",
+          "blocks": [
+            {
+              "text": "① 对所有j≥3有u^(j)=0。代零点后，Leibniz和中的j0/j1也因u0/u′0归零，因此只剩j2。",
+              "latex": "f^{(n)}(0)=\\binom n2\\,2\\,g^{(n-2)}(0)"
+            },
+            {
+              "text": "② n≥3保证k=n−2≥1，按DHIGH-B03得到对数高阶点值。",
+              "latex": "g^{(n-2)}(0)=-(n-3)!"
+            },
+            {
+              "text": "③ 合并阶乘比例，不把n−2误丢。",
+              "latex": "f^{(n)}(0)=-n(n-1)(n-3)!=-\\frac{n!}{n-2}"
+            },
+            {
+              "text": "④ 选A。B/D符号为正不符；C的系数不是本式，可在原允许n3处检查：应为−6，而C为−1/3。此检查只是同题回验，不另计变式。"
+            }
+          ],
+          "knowledge": [
+            "高阶乘积法则",
+            "多项式截断",
+            "点值筛项",
+            "阶乘"
+          ],
+          "difficulty": "求导阶数分配给两个因子后要保留组合系数，筛项也要先说明为何为0。",
+          "breakthrough": "把所有不可能留下的项先消掉，只算真正唯一的一项。",
+          "check": "n3时x²ln(1−x)的三阶导在零点为−6，与公式一致；n2不属于本题范围。",
+          "errorsAndRemediation": [
+            {
+              "wrong": "忽略组合系数",
+              "returnAnchor": "DHIGH-B02",
+              "action": "保留n选2乘2"
+            },
+            {
+              "wrong": "ln(1−x)阶导符号交替",
+              "returnAnchor": "DHIGH-B03",
+              "action": "逐阶核恒负"
+            }
+          ]
+        }
+      ],
+      "teaching": {
+        "parentId": "M2-2020-Q04",
+        "goal": "求n≥3时零点n阶导并完整排项。",
+        "conditionsAndUses": [
+          {
+            "condition": "$n\\ge3$",
+            "use": "筛到g^(n−2)时仍是正阶导，可用对数阶导公式；不套到n2。"
+          },
+          {
+            "condition": "多项式x²在零点",
+            "use": "本身及一阶导都0，高于二阶又恒0，只有一个求导分配项保留。"
+          }
+        ],
+        "selectionReason": "乘积一边是二次多项式，高阶乘积法则几乎全消，不必连续硬求n次或先用无穷级数。",
+        "firstWrittenLine": "u(x)=x^2,\\quad g(x)=\\ln(1-x),\\quad u(0)=u^\\prime(0)=0,\\quad u^{\\prime\\prime}=2.",
+        "blocks": [
+          {
+            "text": "① 对所有j≥3有u^(j)=0。代零点后，Leibniz和中的j0/j1也因u0/u′0归零，因此只剩j2。",
+            "latex": "f^{(n)}(0)=\\binom n2\\,2\\,g^{(n-2)}(0)"
+          },
+          {
+            "text": "② n≥3保证k=n−2≥1，按DHIGH-B03得到对数高阶点值。",
+            "latex": "g^{(n-2)}(0)=-(n-3)!"
+          },
+          {
+            "text": "③ 合并阶乘比例，不把n−2误丢。",
+            "latex": "f^{(n)}(0)=-n(n-1)(n-3)!=-\\frac{n!}{n-2}"
+          },
+          {
+            "text": "④ 选A。B/D符号为正不符；C的系数不是本式，可在原允许n3处检查：应为−6，而C为−1/3。此检查只是同题回验，不另计变式。"
+          }
+        ],
+        "knowledge": [
+          "高阶乘积法则",
+          "多项式截断",
+          "点值筛项",
+          "阶乘"
+        ],
+        "difficulty": "求导阶数分配给两个因子后要保留组合系数，筛项也要先说明为何为0。",
+        "breakthrough": "把所有不可能留下的项先消掉，只算真正唯一的一项。",
+        "check": "n3时x²ln(1−x)的三阶导在零点为−6，与公式一致；n2不属于本题范围。",
+        "errorsAndRemediation": [
+          {
+            "wrong": "忽略组合系数",
+            "returnAnchor": "DHIGH-B02",
+            "action": "保留n选2乘2"
+          },
+          {
+            "wrong": "ln(1−x)阶导符号交替",
+            "returnAnchor": "DHIGH-B03",
+            "action": "逐阶核恒负"
+          }
+        ]
+      },
+      "mathematicsInterface": {
+        "reportPath": "work/agents/2023/fullbook-audit/batch02-review.json",
+        "reportSha256": "75a0f0ef762766800110240ce767df52c282b338b2c8ddf3ed7d2976b0bde65b",
+        "result": "-n!/(n-2)，A",
+        "stableMainSolution": "f=x²ln(1-x)，定义域x<1。令g=ln(1-x)，g⁽ᵏ⁾(x)=-(k-1)!/(1-x)ᵏ，k≥1；在0为-(k-1)!。Leibniz公式中，在x0处，x²及其一阶导均为0，三阶以上导恒0，只有对x²取二阶导的一项保留。因此n≥3：f⁽ⁿ⁾(0)=C(n,2)·2·g⁽ⁿ⁻²⁾(0)=-n(n-1)(n-3)!=-n!/(n-2)，选A（字母待原页核）。单方法替代为有限阶Taylor系数：g=-x-…-xⁿ⁻²/(n-2)+o(xⁿ⁻²)，乘x²读取xⁿ系数；无需引入无穷级数收敛理论。n=2需另算，不能套分母n-2。",
+        "sourceComparison": "原卷题面与历史完整转录一致；解析主结果与本次独立推导一致。主解补齐有效条件与易错边界。",
+        "actor": "Astra既有完整数学接口；本代理据此复算及写完整教学，不称盲解。"
+      },
+      "actualOriginalQuestions": [
+        {
+          "id": "M2-2020-Q04-WHOLE",
+          "originalMarker": null,
+          "rangeKind": "unnumbered-whole",
+          "text": "已知函数 \\(f(x)=x^2\\ln(1-x)\\)，当 \\(n\\ge3\\) 时，\\(f^{(n)}(0)=\\)（ ）。 \\(-\\frac{n!}{n-2}\\) \\(\\frac{n!}{n-2}\\) \\(-\\frac{(n-2)!}{n}\\) \\(\\frac{(n-2)!}{n}\\)",
+          "sharedConditions": "已知函数 \\(f(x)=x^2\\ln(1-x)\\)，当 \\(n\\ge3\\) 时，\\(f^{(n)}(0)=\\)（ ）。 \\(-\\frac{n!}{n-2}\\) \\(\\frac{n!}{n-2}\\) \\(-\\frac{(n-2)!}{n}\\) \\(\\frac{(n-2)!}{n}\\)",
+          "mathematics": {
+            "result": "-n!/(n-2)，A",
+            "connectedDerivationRef": "#/questionRecords/0/completeParentTeaching"
+          },
+          "teaching": {
+            "goal": "求n≥3时零点n阶导并完整排项。",
+            "conditionsAndUses": [
+              {
+                "condition": "$n\\ge3$",
+                "use": "筛到g^(n−2)时仍是正阶导，可用对数阶导公式；不套到n2。"
+              },
+              {
+                "condition": "多项式x²在零点",
+                "use": "本身及一阶导都0，高于二阶又恒0，只有一个求导分配项保留。"
+              }
+            ],
+            "selectionReason": "乘积一边是二次多项式，高阶乘积法则几乎全消，不必连续硬求n次或先用无穷级数。",
+            "firstWrittenLine": "u(x)=x^2,\\quad g(x)=\\ln(1-x),\\quad u(0)=u^\\prime(0)=0,\\quad u^{\\prime\\prime}=2.",
+            "completeLessonRef": "#/questionRecords/0/completeParentTeaching",
+            "retainAllPartsInOrder": true
+          }
+        }
+      ]
+    },
+    {
+      "parentId": "M2-2024-Q14",
+      "rangeIds": [
+        "M2-2024-Q14-WHOLE"
+      ],
+      "fullStem": "题干原文 已知函数 $f(x)=x^2(e^x+1)$，则 $f^{(5)}(1)=$________。",
+      "kind": "fill",
+      "score": 5,
+      "sourceGraphics": {
+        "status": "主控已核本题无独立题图",
+        "items": []
+      },
+      "sources": [
+        {
+          "year": 2024,
+          "kind": "paper",
+          "sourceId": "src8",
+          "relativePath": "资料/真题原卷/2024年考研数学（二）真题.pdf",
+          "physicalPage": 3,
+          "sha256": "b359bba35eab0ba30433a0da2b3dbb85aa2b05ccaed9ade4a3b08b1933df2279",
+          "image": "work\\agents\\2023\\fullbook-audit\\2024-paper-p3.png",
+          "printedPage": "2",
+          "actuallyViewed": true,
+          "thisAgentActuallyViewed": true,
+          "pageVerification": "本轮作者已实看完整原页；不等于主控验收。",
+          "thisAgentVisualEvidence": "work/agents/figures-typeset/fullbook-derivative-teaching/source-pages/2024-paper-p03.png"
+        },
+        {
+          "year": 2024,
+          "kind": "answer",
+          "sourceId": "src21",
+          "relativePath": "资料/答案解析/数学二解析2024.pdf",
+          "physicalPage": 5,
+          "sha256": "97d7afcdb0a05562d5cba7612fa21e84b6c48fa1dab942c9dc06d5a81f7bd067",
+          "image": "work\\agents\\2023\\fullbook-audit\\2024-answer-p5.png",
+          "printedPage": "5",
+          "actuallyViewed": true,
+          "thisAgentActuallyViewed": true,
+          "pageVerification": "本轮作者已实看完整原页；不等于主控验收。",
+          "thisAgentVisualEvidence": "work/agents/figures-typeset/fullbook-derivative-teaching/source-pages/2024-answer-p05.png"
+        }
+      ],
+      "independence": "基于已经读取的Astra完整数学写教学，并作自身逐步核算；不计独立盲解，不冒称主控通过。",
+      "options": [],
+      "authorOnlyReserved": false,
+      "completeParentTeaching": [
+        {
+          "parentId": "M2-2024-Q14",
+          "goal": "完成第五阶导在点1的值，按原卷加号保真。",
+          "conditionsAndUses": [
+            {
+              "condition": "原卷x²(e^x+1)",
+              "use": "先拆成x²e^x+x²，后项五阶导0。"
+            },
+            {
+              "condition": "求第五阶且点为1",
+              "use": "三项保留后最后代1，不能用零点筛项误删x²与2x项。"
+            }
+          ],
+          "selectionReason": "仍用同一高阶乘积规则，但评价点不是0，所以三个低阶分配项都要保留。",
+          "firstWrittenLine": "f(x)=x^2e^x+x^2,\\qquad D^5(x^2)=0.",
+          "blocks": [
+            {
+              "text": "① 指数函数任意阶导都等于本身；多项式只保留j0、1、2。",
+              "latex": "D^5(x^2e^x)=x^2e^x+\\binom51(2x)e^x+\\binom52(2)e^x"
+            },
+            {
+              "text": "② 两个组合系数分别5与10。",
+              "latex": "f^{(5)}(x)=e^x(x^2+10x+20)"
+            },
+            {
+              "text": "③ 完成求导后再代1。",
+              "latex": "f^{(5)}(1)=e(1+10+20)=31e"
+            }
+          ],
+          "knowledge": [
+            "高阶乘积",
+            "指数阶导",
+            "组合系数",
+            "代点"
+          ],
+          "difficulty": "前题在零点消掉的项，在本题点1并不消掉，不能机械照抄只保留j2。",
+          "breakthrough": "先判断“多项式高阶恒零”和“在特定点为零”是两种不同筛项依据。",
+          "check": "用D(e^xP)=e^x(P+P′)逐次核算也得31e；原卷与解析重抄的加/减号差异在作者来源备注保留，不因高阶结果相同宣称全文一致。",
+          "errorsAndRemediation": [
+            {
+              "wrong": "照搬零点只留j2",
+              "returnAnchor": "DHIGH-B02",
+              "action": "三项都在1非零"
+            },
+            {
+              "wrong": "参考减号替原加号",
+              "returnAnchor": "DHIGH-B01",
+              "action": "题面保持+1再核多项式五阶零"
+            }
+          ]
+        }
+      ],
+      "teaching": {
+        "parentId": "M2-2024-Q14",
+        "goal": "完成第五阶导在点1的值，按原卷加号保真。",
+        "conditionsAndUses": [
+          {
+            "condition": "原卷x²(e^x+1)",
+            "use": "先拆成x²e^x+x²，后项五阶导0。"
+          },
+          {
+            "condition": "求第五阶且点为1",
+            "use": "三项保留后最后代1，不能用零点筛项误删x²与2x项。"
+          }
+        ],
+        "selectionReason": "仍用同一高阶乘积规则，但评价点不是0，所以三个低阶分配项都要保留。",
+        "firstWrittenLine": "f(x)=x^2e^x+x^2,\\qquad D^5(x^2)=0.",
+        "blocks": [
+          {
+            "text": "① 指数函数任意阶导都等于本身；多项式只保留j0、1、2。",
+            "latex": "D^5(x^2e^x)=x^2e^x+\\binom51(2x)e^x+\\binom52(2)e^x"
+          },
+          {
+            "text": "② 两个组合系数分别5与10。",
+            "latex": "f^{(5)}(x)=e^x(x^2+10x+20)"
+          },
+          {
+            "text": "③ 完成求导后再代1。",
+            "latex": "f^{(5)}(1)=e(1+10+20)=31e"
+          }
+        ],
+        "knowledge": [
+          "高阶乘积",
+          "指数阶导",
+          "组合系数",
+          "代点"
+        ],
+        "difficulty": "前题在零点消掉的项，在本题点1并不消掉，不能机械照抄只保留j2。",
+        "breakthrough": "先判断“多项式高阶恒零”和“在特定点为零”是两种不同筛项依据。",
+        "check": "用D(e^xP)=e^x(P+P′)逐次核算也得31e；原卷与解析重抄的加/减号差异在作者来源备注保留，不因高阶结果相同宣称全文一致。",
+        "errorsAndRemediation": [
+          {
+            "wrong": "照搬零点只留j2",
+            "returnAnchor": "DHIGH-B02",
+            "action": "三项都在1非零"
+          },
+          {
+            "wrong": "参考减号替原加号",
+            "returnAnchor": "DHIGH-B01",
+            "action": "题面保持+1再核多项式五阶零"
+          }
+        ]
+      },
+      "mathematicsInterface": {
+        "reportPath": "work/agents/2023/fullbook-audit/batch02-review.json",
+        "reportSha256": "75a0f0ef762766800110240ce767df52c282b338b2c8ddf3ed7d2976b0bde65b",
+        "result": "31e",
+        "stableMainSolution": "f=x²(eˣ+1)=x²eˣ+x²，求f⁽⁵⁾(1)。x²单项第五导为0。Leibniz保留j0,1,2：D⁵(x²eˣ)=eˣ[x²+5·2x+C(5,2)·2]=eˣ(x²+10x+20)。代x1得31e。替代统一递推D(eˣP)=eˣ(P+P′)，对二次多项式迭代五次仍是同一高阶乘积规则；必须先求第五导再代x1，不能对常数f(1)求导。",
+        "sourceComparison": "实核原卷物理3印刷2为x²(eˣ+1)，解析物理5重抄题干为x²(eˣ−1)，其后求解又写eˣ+1；两版本差2x²，第五导均为0，故31e不受影响。解析首项导数记号也不宜照搬，应统一写D⁵或(eˣ+1)⁽⁵⁾。保原卷题干并登记解析差异，不能因答案相同宣称全文一致。",
+        "actor": "Astra既有完整数学接口；本代理据此复算及写完整教学，不称盲解。"
+      },
+      "actualOriginalQuestions": [
+        {
+          "id": "M2-2024-Q14-WHOLE",
+          "originalMarker": null,
+          "rangeKind": "unnumbered-whole",
+          "text": "题干原文 已知函数 $f(x)=x^2(e^x+1)$，则 $f^{(5)}(1)=$________。",
+          "sharedConditions": "题干原文 已知函数 $f(x)=x^2(e^x+1)$，则 $f^{(5)}(1)=$________。",
+          "mathematics": {
+            "result": "31e",
+            "connectedDerivationRef": "#/questionRecords/1/completeParentTeaching"
+          },
+          "teaching": {
+            "goal": "完成第五阶导在点1的值，按原卷加号保真。",
+            "conditionsAndUses": [
+              {
+                "condition": "原卷x²(e^x+1)",
+                "use": "先拆成x²e^x+x²，后项五阶导0。"
+              },
+              {
+                "condition": "求第五阶且点为1",
+                "use": "三项保留后最后代1，不能用零点筛项误删x²与2x项。"
+              }
+            ],
+            "selectionReason": "仍用同一高阶乘积规则，但评价点不是0，所以三个低阶分配项都要保留。",
+            "firstWrittenLine": "f(x)=x^2e^x+x^2,\\qquad D^5(x^2)=0.",
+            "completeLessonRef": "#/questionRecords/1/completeParentTeaching",
+            "retainAllPartsInOrder": true
+          }
+        }
+      ]
+    }
+  ],
+  "sourceAndIndependence": "完整原卷与参考段本代理已复看；指定数学已读后写教学，非独立盲解。数学作者逐题见mathematicsInterface.actor。",
+  "releaseLimits": [
+    "不修改正式内容、总账或用途。",
+    "非预留题首次独立与订正仍由主控终裁，已示范不能称首次独立。",
+    "不新建分单元DOCX；由主控统一两册。"
+  ]
+}

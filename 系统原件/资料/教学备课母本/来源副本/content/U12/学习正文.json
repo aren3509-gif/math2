@@ -1,0 +1,282 @@
+{
+  "schemaVersion": "main-learning-body-v1",
+  "unitId": "U12",
+  "workedParentIds": [
+    "M2-2023-Q16"
+  ],
+  "sections": [
+    {
+      "id": "U12_START",
+      "title": "十二  从方程有解到行列式关系",
+      "level": 1,
+      "blocks": [
+        {
+          "kind": "question",
+          "id": "Q_M2_2023_Q16",
+          "parentId": "M2-2023-Q16",
+          "rangeIds": [
+            "M2-2023-Q16-WHOLE"
+          ],
+          "stem": "方程组 $\\begin{cases}ax_1+x_3=1,\\\\x_1+ax_2+x_3=0,\\\\x_1+2x_2+ax_3=0,\\\\ax_1+bx_2=2\\end{cases}$ 有解，已知 $\\begin{vmatrix}a&0&1\\\\1&a&1\\\\1&2&a\\end{vmatrix}=4$，则 $\\begin{vmatrix}1&a&1\\\\1&2&a\\\\a&b&0\\end{vmatrix}=$________。",
+          "options": null,
+          "score": 5,
+          "originalParts": [],
+          "sources": [
+            {
+              "sourceId": "src7",
+              "path": "资料/真题原卷/2023年考研数学（二）真题.pdf",
+              "sha256": "393af7b66b5cae23624d6fc1afa22e4545b88516938bfb20e184d8cd35e77505",
+              "physicalPage": 4,
+              "printedPage": null,
+              "agentViewed": true
+            },
+            {
+              "sourceId": "src20",
+              "path": "资料/答案解析/数学二解析2023.pdf",
+              "sha256": "4c2b6092263b70befba9c18e5c71890faba90e0bef6b60ede08ca108d975c317",
+              "physicalPage": 6,
+              "printedPage": 6,
+              "agentViewed": true
+            }
+          ]
+        },
+        {
+          "kind": "heading",
+          "text": "学完要能做什么",
+          "id": null,
+          "level": 3
+        },
+        {
+          "kind": "paragraph",
+          "text": "把“同一组未知数满足全部方程”写成列之间的关系，造出一个等于0的行列式；展开后直接得到所求值。"
+        },
+        {
+          "kind": "note",
+          "text": "前置　行列式的列倍加、沿列展开和代数余子式符号。需要时返回第三单元补这三件事。",
+          "styleRole": "旁注"
+        },
+        {
+          "kind": "reference",
+          "text": "补沿列展开与位置符号",
+          "target": "LADET_COFACTOR",
+          "resolution": "正文定位；跳转阶段统一接线"
+        },
+        {
+          "kind": "reference",
+          "text": "补行列式的倍加性质",
+          "target": "LADET_TRANSFORM",
+          "resolution": "正文定位；跳转阶段统一接线"
+        },
+        {
+          "kind": "note",
+          "text": "考点　相容方程、列组合、行列式展开。难点是看出所求式与已知式恰是同一个四阶式的两个子式。",
+          "styleRole": "旁注"
+        }
+      ]
+    },
+    {
+      "id": "DEP_COLUMNS",
+      "title": "先把四条等式合写成一列",
+      "level": 2,
+      "blocks": [
+        {
+          "kind": "paragraph",
+          "text": "列向量就是按顺序竖排的一列数。相加时对应位置相加；乘一个数时每个位置都乘。把原方程中同一个未知数的系数竖着收集："
+        },
+        {
+          "kind": "equation",
+          "latex": "C_1=\\left(\\;\\begin{matrix}a\\\\1\\\\1\\\\a\\end{matrix}\\;\\right),\\quad C_2=\\left(\\;\\begin{matrix}0\\\\a\\\\2\\\\b\\end{matrix}\\;\\right),\\quad C_3=\\left(\\;\\begin{matrix}1\\\\1\\\\a\\\\0\\end{matrix}\\;\\right),\\quad C_4=\\left(\\;\\begin{matrix}1\\\\0\\\\0\\\\2\\end{matrix}\\;\\right)",
+          "editable": true
+        },
+        {
+          "kind": "paragraph",
+          "text": "题目说有解，就是存在同一组数$x_1$、$x_2$、$x_3$，使四个位置的等式同时成立。因此："
+        },
+        {
+          "kind": "equation",
+          "latex": "x_1C_1+x_2C_2+x_3C_3=C_4.",
+          "editable": true
+        },
+        {
+          "kind": "heading",
+          "text": "不用先知道这组解是多少",
+          "id": null,
+          "level": 3
+        },
+        {
+          "kind": "paragraph",
+          "text": "我们只需要它存在。把四列依次排入行列式，在第4列依次减去前三列的相应倍数："
+        },
+        {
+          "kind": "equation",
+          "latex": "C_4\\leftarrow C_4-x_1C_1-x_2C_2-x_3C_3=0.",
+          "editable": true
+        },
+        {
+          "kind": "paragraph",
+          "text": "每次都是列倍加，行列式的值不变。最后第4列全0，沿该列展开每项都为0，所以原来的四阶行列式也是0。"
+        },
+        {
+          "kind": "equation",
+          "latex": "\\left|\\;\\begin{matrix}a&0&1&1\\\\1&a&1&0\\\\1&2&a&0\\\\a&b&0&2\\end{matrix}\\;\\right|=0.",
+          "editable": true
+        },
+        {
+          "kind": "note",
+          "text": "必须是四个方程有共同的解；“每个方程各有解”不能提供同一条列关系。",
+          "styleRole": "旁注"
+        }
+      ]
+    },
+    {
+      "id": "DEP_WORKED",
+      "title": "只展开两个非零位置",
+      "level": 2,
+      "blocks": [
+        {
+          "kind": "reference",
+          "text": "2023年第16题完整题面",
+          "target": "Q_M2_2023_Q16",
+          "resolution": "正文定位；跳转阶段统一接线"
+        },
+        {
+          "kind": "paragraph",
+          "text": "第4列是1、0、0、2，沿它展开。中间两项直接为0；余下两项先核位置符号，再识别删行删列后的三阶式。"
+        },
+        {
+          "kind": "table",
+          "headers": [
+            "位置",
+            "代数余子式符号",
+            "留下什么"
+          ],
+          "rows": [
+            [
+              "第1行、第4列",
+              "$(-1)^{1+4}=-1$",
+              "原第2、3、4行：正是所求式"
+            ],
+            [
+              "第4行、第4列",
+              "$(-1)^{4+4}=+1$",
+              "原第1、2、3行：正是已知值4"
+            ]
+          ]
+        },
+        {
+          "kind": "equation",
+          "latex": "0=-1\\cdot\\left|\\;\\begin{matrix}1&a&1\\\\1&2&a\\\\a&b&0\\end{matrix}\\;\\right|+2\\cdot\\left|\\;\\begin{matrix}a&0&1\\\\1&a&1\\\\1&2&a\\end{matrix}\\;\\right|.",
+          "editable": true
+        },
+        {
+          "kind": "paragraph",
+          "text": "把所求式记为D，代入已知4："
+        },
+        {
+          "kind": "equation",
+          "latex": "0=-D+2\\times4,\\qquad D=8.",
+          "editable": true
+        },
+        {
+          "kind": "heading",
+          "text": "回查所求式的行次序",
+          "id": null,
+          "level": 3
+        },
+        {
+          "kind": "paragraph",
+          "text": "删去四阶式的第1行、第4列后，三行的顺序仍是原第2、3、4行，没有交换，所以不再额外变号。负号已经来自位置(1,4)。"
+        },
+        {
+          "kind": "paragraph",
+          "text": "这条关系没有除a或b，覆盖所有符合题意的参数。只求目标行列式时，到这里已经完整。"
+        },
+        {
+          "kind": "note",
+          "text": "考场保留共同解给出的列关系、四阶行列式为0、沿第4列展开及0=−D+2×4，得到D=8。列向量的逐项解释可压缩，不必另解a、b；两个非零位置的余子式符号和行次序不能省。"
+        }
+      ]
+    },
+    {
+      "id": "DEP_REMEDY",
+      "title": "按列关系与展开位置回查",
+      "level": 2,
+      "blocks": [
+        {
+          "kind": "table",
+          "headers": [
+            "卡在哪里",
+            "短补后返回"
+          ],
+          "rows": [
+            [
+              "不会把方程写成列组合",
+              {
+                "text": "回列组合，逐个位置核一次",
+                "target": "DEP_COLUMNS"
+              }
+            ],
+            [
+              "不知道四阶式为何为0",
+              {
+                "text": "回列倍加，把常数列消为0",
+                "target": "DEP_COLUMNS"
+              }
+            ],
+            [
+              "展开正负号不稳",
+              {
+                "text": "回两个非零位置，先写行号加列号",
+                "target": "DEP_WORKED"
+              }
+            ],
+            [
+              "只记得答案8",
+              {
+                "text": "遮住过程，重写0=−D+2×4的来由",
+                "target": "DEP_WORKED"
+              }
+            ]
+          ]
+        },
+        {
+          "kind": "note",
+          "text": "练习册中回做同题用于保持。尚未安排另一道同任务独立题，不能用本题重做代替迁移测验。",
+          "styleRole": "旁注"
+        }
+      ]
+    }
+  ],
+  "authorMetadata": {
+    "stage": "正文接续并补齐本批桥接；增量独审与页面验收分开记录",
+    "source": "content/U12/正文源.json",
+    "fullOriginalSnapshot": "题干原文 方程组 $\\begin{cases}ax_1+x_3=1,\\\\x_1+ax_2+x_3=0,\\\\x_1+2x_2+ax_3=0,\\\\ax_1+bx_2=2\\end{cases}$ 有解，已知 $\\begin{vmatrix}a&0&1\\\\1&a&1\\\\1&2&a\\end{vmatrix}=4$，则 $\\begin{vmatrix}1&a&1\\\\1&2&a\\\\a&b&0\\end{vmatrix}=$________。",
+    "coveredOriginalRanges": [
+      "M2-2023-Q16-WHOLE"
+    ],
+    "classificationDecisions": [
+      {
+        "parentId": "M2-2023-Q16",
+        "rangeId": "M2-2023-Q16-WHOLE",
+        "decision": {
+          "classification": "单题型",
+          "methodId": "M-DET",
+          "methodIds": [
+            "M-DET"
+          ],
+          "methodVersion": "G3-U12-U13-local-v1.0",
+          "witness": "四条等式共用同一未知向量→常数列是前三列组合→依次列倍加造零列→沿原第四列展开0=−D+2×4。全部动作属于现有M-DET核心，方程按列重写是B-LA定义解释。",
+          "alternativeReview": "先求参数也完整，但要保留a=2,b=−4以及a=−1,b=7/2两支；可用组合路线不影响已存在单法见证。",
+          "reason": "主控按原问全部所求亲算，存在完整单方法见证；未按公式或小问数分类。",
+          "evidence": "qa/全册-U12-U13分类主控终裁.json",
+          "scopeLimit": "固定现有方法核心与B-A/B-LA基础动作；只批准本批范围。"
+        }
+      }
+    ],
+    "sourceMathEvidence": "qa/全册-主控线代六题.json",
+    "priorIndependentTeaching": "work/agents/2023/fullbook-audit/G3-U12-U13-recommendations.json",
+    "visualReview": "实际DOCX未生成，不授G5/G6",
+    "exportPolicy": "只导出sections；原题重复显示不增加题量；作者管理说明不入学生正文",
+    "navigation": "本批保留定位，统一后验"
+  }
+}

@@ -1,0 +1,536 @@
+{
+  "schemaVersion": "main-learning-body-v1",
+  "unitId": "U57",
+  "workedParentIds": [
+    "M2-2017-Q14",
+    "M2-2017-Q07"
+  ],
+  "sections": [
+    {
+      "id": "U57_START",
+      "title": "特征向量：矩阵作用后只乘同一个数",
+      "level": 2,
+      "blocks": [
+        {
+          "kind": "paragraph",
+          "text": "先会矩阵乘列向量、线性组合和可逆矩阵。本节从定义识别特征向量，再把题给相似等式还原成每一列的作用。"
+        }
+      ]
+    },
+    {
+      "id": "EIGEN_DEFINITION",
+      "title": "先写Av=λv，向量不能为零",
+      "level": 2,
+      "blocks": [
+        {
+          "kind": "equation",
+          "latex": "Av=\\lambda v,\\qquad v\\ne0.",
+          "editable": true
+        },
+        {
+          "kind": "paragraph",
+          "text": "满足此式时，数λ叫A的特征值，非零向量v叫对应特征向量。Av与v的每个坐标必须用同一个λ对应；λ可以为0，但v不能为零，否则任意λ都会满足，失去判断作用。"
+        },
+        {
+          "kind": "paragraph",
+          "text": "给定v求参数时，先实际算Av，再与λv逐坐标比较。只在v的某分量非零时才能用该分量求λ；分量为0的位置要检查Av的对应分量也为0，不能相除。"
+        }
+      ]
+    },
+    {
+      "id": "EIGEN_GIVEN_VECTOR",
+      "title": "已知特征向量，不必先求完整特征方程",
+      "level": 2,
+      "blocks": [
+        {
+          "kind": "question",
+          "parentId": "M2-2017-Q14",
+          "rangeIds": [
+            "M2-2017-Q14-WHOLE"
+          ],
+          "stem": "设矩阵 $A=\\begin{pmatrix}4&1&-2\\\\1&2&a\\\\3&1&-1\\end{pmatrix}$ 的一个特征向量为 $\\begin{pmatrix}1\\\\1\\\\2\\end{pmatrix}$，则 $a=$ ______。",
+          "options": [],
+          "score": 4,
+          "sources": [
+            {
+              "sourceId": "src14",
+              "kind": "answer",
+              "relativePath": "资料/答案解析/数学二解析2017.pdf",
+              "physicalPage": 3,
+              "printedPage": null,
+              "sha256": "1d3139cd551956372dec524156132f099a54f23eb05812d07feec9679000bb16",
+              "pageVerification": "历史定位，待本轮逐页核对"
+            },
+            {
+              "sourceId": "src1",
+              "kind": "paper",
+              "relativePath": "资料/真题原卷/2017年考研数学（二）真题.pdf",
+              "physicalPage": 2,
+              "printedPage": 2,
+              "sha256": "a9628443881a31ebeafa9b2e6599adb1e2cfff72c8fe01adc9547ff53663f839",
+              "pageVerification": "主控原页已核"
+            }
+          ],
+          "originalParts": []
+        },
+        {
+          "kind": "note",
+          "text": "考点：特征向量定义与参数。突破：先乘给定向量，再取不含参数的分量定λ。",
+          "styleRole": "旁注"
+        },
+        {
+          "kind": "equation",
+          "latex": "A\\begin{pmatrix}1\\\\1\\\\2\\end{pmatrix}=\\begin{pmatrix}4+1-4\\\\1+2+2a\\\\3+1-2\\end{pmatrix}=\\begin{pmatrix}1\\\\3+2a\\\\2\\end{pmatrix}=\\lambda\\begin{pmatrix}1\\\\1\\\\2\\end{pmatrix}.",
+          "editable": true
+        },
+        {
+          "kind": "paragraph",
+          "text": "第一分量给λ=1，第三分量也要求2=2λ，与它一致；第二分量随后确定参数："
+        },
+        {
+          "kind": "equation",
+          "latex": "3+2a=1\\quad\\Rightarrow\\quad\\boxed{a=-1}.",
+          "editable": true
+        },
+        {
+          "kind": "note",
+          "text": "回代a=−1，三分量整体变成(1,1,2)，因此给定向量确是特征值1的特征向量。只检查一个含参数分量不够，必须使用同一个λ核全部分量。",
+          "styleRole": "旁注"
+        },
+        {
+          "kind": "note",
+          "text": "考场保留 $Av=(1,3+2a,2)^{\\mathrm T}=\\lambda(1,1,2)^{\\mathrm T}$，由第一分量定 $\\lambda=1$，第二分量得 $a=-1$，并核第三分量一致。特征向量定义的重复说明可压缩，不能只核含参数的那一项。",
+          "styleRole": "旁注"
+        }
+      ]
+    },
+    {
+      "id": "EIGEN_SIMILAR_COLUMNS",
+      "title": "左乘P消去P逆，再按列读取",
+      "level": 2,
+      "blocks": [
+        {
+          "kind": "question",
+          "parentId": "M2-2017-Q07",
+          "rangeIds": [
+            "M2-2017-Q07-WHOLE"
+          ],
+          "stem": "设 $A$ 为3阶矩阵，$P=(\\alpha_1,\\alpha_2,\\alpha_3)$ 为可逆矩阵，使得 $P^{-1}AP=\\begin{pmatrix}0&0&0\\\\0&1&0\\\\0&0&2\\end{pmatrix},$ 则 $A(\\alpha_1+\\alpha_2+\\alpha_3)=$（ ）。",
+          "options": [
+            {
+              "label": "A",
+              "text": "$\\alpha_1+\\alpha_2$"
+            },
+            {
+              "label": "B",
+              "text": "$\\alpha_2+2\\alpha_3$"
+            },
+            {
+              "label": "C",
+              "text": "$\\alpha_2+\\alpha_3$"
+            },
+            {
+              "label": "D",
+              "text": "$\\alpha_1+2\\alpha_2$"
+            }
+          ],
+          "score": 4,
+          "sources": [
+            {
+              "sourceId": "src14",
+              "kind": "answer",
+              "relativePath": "资料/答案解析/数学二解析2017.pdf",
+              "physicalPage": 2,
+              "printedPage": null,
+              "sha256": "1d3139cd551956372dec524156132f099a54f23eb05812d07feec9679000bb16",
+              "pageVerification": "历史定位，待本轮逐页核对"
+            },
+            {
+              "sourceId": "src1",
+              "kind": "paper",
+              "relativePath": "资料/真题原卷/2017年考研数学（二）真题.pdf",
+              "physicalPage": 1,
+              "printedPage": 1,
+              "sha256": "a9628443881a31ebeafa9b2e6599adb1e2cfff72c8fe01adc9547ff53663f839",
+              "pageVerification": "主控原页已核"
+            },
+            {
+              "sourceId": "src1",
+              "kind": "paper",
+              "relativePath": "资料/真题原卷/2017年考研数学（二）真题.pdf",
+              "physicalPage": 2,
+              "printedPage": 2,
+              "sha256": "a9628443881a31ebeafa9b2e6599adb1e2cfff72c8fe01adc9547ff53663f839",
+              "pageVerification": "主控原页已核"
+            }
+          ],
+          "originalParts": []
+        },
+        {
+          "kind": "note",
+          "text": "考点：相似等式与特征列对应。难点：特征值必须与P的列顺序对应。",
+          "styleRole": "旁注"
+        },
+        {
+          "kind": "paragraph",
+          "text": "若可逆P使 $P^{-1}AP=C$，称A与C相似。左乘P得到 $AP=PC$，这里不能随意换成PA。当C是对角矩阵Λ时，右乘Λ恰把P每一列分别乘对应的对角元。"
+        },
+        {
+          "kind": "equation",
+          "latex": "AP=P\\begin{pmatrix}0&0&0\\\\0&1&0\\\\0&0&2\\end{pmatrix}=(0\\alpha_1,\\alpha_2,2\\alpha_3).",
+          "editable": true
+        },
+        {
+          "kind": "equation",
+          "latex": "A\\alpha_1=0,\\quad A\\alpha_2=\\alpha_2,\\quad A\\alpha_3=2\\alpha_3.",
+          "editable": true
+        },
+        {
+          "kind": "paragraph",
+          "text": "矩阵乘法对向量加法具有分配律，所以三个结果相加："
+        },
+        {
+          "kind": "equation",
+          "latex": "\\boxed{A(\\alpha_1+\\alpha_2+\\alpha_3)=\\alpha_2+2\\alpha_3,\\qquad\\text{选B}.}",
+          "editable": true
+        },
+        {
+          "kind": "table",
+          "headers": [
+            "选项",
+            "系数对应检查"
+          ],
+          "rows": [
+            [
+              "A",
+              "错误保留了第1列，漏掉第3列。"
+            ],
+            [
+              "B",
+              "第1、2、3列的系数依次为0、1、2，正确。"
+            ],
+            [
+              "C",
+              "第3列的系数应是2。"
+            ],
+            [
+              "D",
+              "第1列系数应为0，并且第3列不能漏。"
+            ]
+          ]
+        },
+        {
+          "kind": "note",
+          "text": "P可逆保证其列独立，因此不同系数不能靠列间关系抵消。若列次序错，返回AP=PΛ，逐列核对，不重新猜A。",
+          "styleRole": "旁注"
+        },
+        {
+          "kind": "note",
+          "text": "考场保留 $AP=P\\operatorname{diag}(0,1,2)$、三个对应的列作用，再相加得到 $A(\\alpha_1+\\alpha_2+\\alpha_3)=\\alpha_2+2\\alpha_3$。左右消去和乘法规则的口头说明可压缩，列的先后对应不能省。",
+          "styleRole": "旁注"
+        }
+      ]
+    }
+  ],
+  "authorMetadata": {
+    "sourceSnapshots": {
+      "M2-2017-Q14": {
+        "id": "M2-2017-Q14",
+        "legacyKey": "2017:14",
+        "year": 2017,
+        "exam": "全国硕士研究生招生考试",
+        "subject": "数学（二）",
+        "paperIdentity": "用户提供本地题卷，不冒称官方全文逐字认证",
+        "questionNumber": 14,
+        "kind": "fill",
+        "score": 4,
+        "scoreEvidence": {
+          "kind": "pdf-section-heading",
+          "sourceId": "src1",
+          "page": 2,
+          "range": [
+            9,
+            14
+          ],
+          "each": 4,
+          "sectionScore": 24,
+          "exactText": "填空题，9—14题，每题4分，共24分"
+        },
+        "fullStem": "题干原文 设矩阵 $A=\\begin{pmatrix}4&1&-2\\\\1&2&a\\\\3&1&-1\\end{pmatrix}$ 的一个特征向量为 $\\begin{pmatrix}1\\\\1\\\\2\\end{pmatrix}$，则 $a=$ ______。",
+        "fullStemStatus": "原转录逐字保留；待本轮完整原页核验后形成核准题面",
+        "originalTranscriptions": [
+          {
+            "id": "new-t17-14",
+            "stem": "题干原文 设矩阵 $A=\\begin{pmatrix}4&1&-2\\\\1&2&a\\\\3&1&-1\\end{pmatrix}$ 的一个特征向量为 $\\begin{pmatrix}1\\\\1\\\\2\\end{pmatrix}$，则 $a=$ ______。",
+            "knowledge": "6 · 考查知识点 特征值与特征向量定义；矩阵乘列向量；参数确定。",
+            "sourceLinks": [
+              {
+                "id": "src1",
+                "page": 2
+              },
+              {
+                "id": "src14",
+                "page": 3
+              }
+            ]
+          }
+        ],
+        "sourceRecordAliases": [
+          "new-t17-14"
+        ],
+        "sources": [
+          {
+            "sourceId": "src14",
+            "kind": "answer",
+            "relativePath": "资料/答案解析/数学二解析2017.pdf",
+            "physicalPage": 3,
+            "printedPage": null,
+            "sha256": "1d3139cd551956372dec524156132f099a54f23eb05812d07feec9679000bb16",
+            "pageVerification": "历史定位，待本轮逐页核对"
+          },
+          {
+            "sourceId": "src1",
+            "kind": "paper",
+            "relativePath": "资料/真题原卷/2017年考研数学（二）真题.pdf",
+            "physicalPage": 2,
+            "printedPage": 2,
+            "sha256": "a9628443881a31ebeafa9b2e6599adb1e2cfff72c8fe01adc9547ff53663f839",
+            "pageVerification": "主控原页已核"
+          }
+        ],
+        "ranges": [
+          "M2-2017-Q14-WHOLE"
+        ],
+        "graphics": {
+          "status": "主控已核无独立原题图",
+          "items": []
+        },
+        "historicalAnalysis": {
+          "key": "2017:14",
+          "completeTarget": "已知指定三阶矩阵的一个特征向量为(1,1,2)ᵀ，求矩阵元素参数a。",
+          "syllabusDomains": [
+            "L5"
+          ],
+          "requiredAbilities": [
+            "把给定向量代入特征向量关系",
+            "联立一致的比例关系确定参数"
+          ],
+          "dependencyChain": [],
+          "conditionTraps": [
+            "特征值未给出",
+            "向量已指定且非零"
+          ],
+          "reviewNotes": "",
+          "stemReadInFull": true,
+          "originalPdfReopened": false,
+          "agentDomainProposal": [
+            "L5"
+          ],
+          "rootFullTranscriptionRead": true,
+          "rootTaskAndScopeReviewed": true,
+          "analysisStatus": "完整原题任务分析；非教学或原题全解验收"
+        },
+        "materialDifferences": [],
+        "wholeClassification": {
+          "decision": null,
+          "singleMethodAlternative": "待固定粒度并独立求解后审查"
+        },
+        "reviewStatus": {
+          "source": "主控原卷核读完成；材料差异仍按范围保留",
+          "mathematics": "待完整重算",
+          "classification": "候选待裁定",
+          "teaching": "待审",
+          "release": "未发布"
+        },
+        "verifiedStem": "设矩阵 $A=\\begin{pmatrix}4&1&-2\\\\1&2&a\\\\3&1&-1\\end{pmatrix}$ 的一个特征向量为 $\\begin{pmatrix}1\\\\1\\\\2\\end{pmatrix}$，则 $a=$ ______。",
+        "verifiedStemStatus": "主控已实看原卷全部题面核对；历史转录完整保留，作者旁注已与原题分开",
+        "paperReview": {
+          "actor": "/root",
+          "date": "2026-11-01",
+          "physicalPages": [
+            2
+          ],
+          "printedPages": [
+            2
+          ],
+          "images": [
+            "work/agents/2023/source-audit-2016-2018/2017-paper-2.png"
+          ],
+          "sourceHash": "a9628443881a31ebeafa9b2e6599adb1e2cfff72c8fe01adc9547ff53663f839",
+          "scope": "完整原题、选项、原问和图示；非数学分类教学验收",
+          "notes": []
+        }
+      },
+      "M2-2017-Q07": {
+        "id": "M2-2017-Q07",
+        "legacyKey": "2017:7",
+        "year": 2017,
+        "exam": "全国硕士研究生招生考试",
+        "subject": "数学（二）",
+        "paperIdentity": "用户提供本地题卷，不冒称官方全文逐字认证",
+        "questionNumber": 7,
+        "kind": "choice",
+        "score": 4,
+        "scoreEvidence": {
+          "kind": "pdf-section-heading",
+          "sourceId": "src1",
+          "page": 1,
+          "range": [
+            1,
+            8
+          ],
+          "each": 4,
+          "sectionScore": 32,
+          "exactText": "选择题，1—8题，每题4分，共32分"
+        },
+        "fullStem": "题干原文 设 \\(A\\) 为3阶矩阵，\\(P=(\\alpha_1,\\alpha_2,\\alpha_3)\\) 为可逆矩阵，使得 \\[P^{-1}AP=\\begin{pmatrix}0&0&0\\\\0&1&0\\\\0&0&2\\end{pmatrix},\\] 则 \\(A(\\alpha_1+\\alpha_2+\\alpha_3)=\\)（ ）。 \\(\\alpha_1+\\alpha_2\\) \\(\\alpha_2+2\\alpha_3\\) \\(\\alpha_2+\\alpha_3\\) \\(\\alpha_1+2\\alpha_2\\)",
+        "fullStemStatus": "原转录逐字保留；待本轮完整原页核验后形成核准题面",
+        "originalTranscriptions": [
+          {
+            "id": "new-t17-7",
+            "stem": "题干原文 设 \\(A\\) 为3阶矩阵，\\(P=(\\alpha_1,\\alpha_2,\\alpha_3)\\) 为可逆矩阵，使得 \\[P^{-1}AP=\\begin{pmatrix}0&0&0\\\\0&1&0\\\\0&0&2\\end{pmatrix},\\] 则 \\(A(\\alpha_1+\\alpha_2+\\alpha_3)=\\)（ ）。 \\(\\alpha_1+\\alpha_2\\) \\(\\alpha_2+2\\alpha_3\\) \\(\\alpha_2+\\alpha_3\\) \\(\\alpha_1+2\\alpha_2\\)",
+            "knowledge": "6 · 考查知识点 对应“相似对角化”的列关系：\\(P^{-1}AP=\\Lambda\\Longleftrightarrow AP=P\\Lambda\\)；对角元与列向量一一对应；矩阵乘法对向量和的线性性。",
+            "sourceLinks": [
+              {
+                "id": "src1",
+                "page": 1
+              },
+              {
+                "id": "src1",
+                "page": 2
+              },
+              {
+                "id": "src14",
+                "page": 2
+              }
+            ]
+          }
+        ],
+        "sourceRecordAliases": [
+          "new-t17-7"
+        ],
+        "sources": [
+          {
+            "sourceId": "src14",
+            "kind": "answer",
+            "relativePath": "资料/答案解析/数学二解析2017.pdf",
+            "physicalPage": 2,
+            "printedPage": null,
+            "sha256": "1d3139cd551956372dec524156132f099a54f23eb05812d07feec9679000bb16",
+            "pageVerification": "历史定位，待本轮逐页核对"
+          },
+          {
+            "sourceId": "src1",
+            "kind": "paper",
+            "relativePath": "资料/真题原卷/2017年考研数学（二）真题.pdf",
+            "physicalPage": 1,
+            "printedPage": 1,
+            "sha256": "a9628443881a31ebeafa9b2e6599adb1e2cfff72c8fe01adc9547ff53663f839",
+            "pageVerification": "主控原页已核"
+          },
+          {
+            "sourceId": "src1",
+            "kind": "paper",
+            "relativePath": "资料/真题原卷/2017年考研数学（二）真题.pdf",
+            "physicalPage": 2,
+            "printedPage": 2,
+            "sha256": "a9628443881a31ebeafa9b2e6599adb1e2cfff72c8fe01adc9547ff53663f839",
+            "pageVerification": "主控原页已核"
+          }
+        ],
+        "ranges": [
+          "M2-2017-Q07-WHOLE"
+        ],
+        "graphics": {
+          "status": "主控已核无独立原题图",
+          "items": []
+        },
+        "historicalAnalysis": {
+          "key": "2017:7",
+          "completeTarget": "由P=(α1,α2,α3)可逆且P^−1AP=diag(0,1,2)，求A(α1+α2+α3)的向量表达式。",
+          "syllabusDomains": [
+            "L5",
+            "L3"
+          ],
+          "requiredAbilities": [
+            "从相似对角关系逐列读取A的作用",
+            "利用线性性计算指定向量的像"
+          ],
+          "dependencyChain": [],
+          "conditionTraps": [
+            "P的列按0、1、2顺序对应",
+            "P可逆"
+          ],
+          "reviewNotes": "",
+          "stemReadInFull": true,
+          "originalPdfReopened": false,
+          "agentDomainProposal": [
+            "L5",
+            "L3"
+          ],
+          "rootFullTranscriptionRead": true,
+          "rootTaskAndScopeReviewed": true,
+          "analysisStatus": "完整原题任务分析；非教学或原题全解验收"
+        },
+        "materialDifferences": [],
+        "wholeClassification": {
+          "decision": null,
+          "singleMethodAlternative": "待固定粒度并独立求解后审查"
+        },
+        "reviewStatus": {
+          "source": "主控原卷核读完成；材料差异仍按范围保留",
+          "mathematics": "待完整重算",
+          "classification": "候选待裁定",
+          "teaching": "待审",
+          "release": "未发布"
+        },
+        "verifiedStem": "设 \\(A\\) 为3阶矩阵，\\(P=(\\alpha_1,\\alpha_2,\\alpha_3)\\) 为可逆矩阵，使得 \\[P^{-1}AP=\\begin{pmatrix}0&0&0\\\\0&1&0\\\\0&0&2\\end{pmatrix},\\] 则 \\(A(\\alpha_1+\\alpha_2+\\alpha_3)=\\)（ ）。 \\(\\alpha_1+\\alpha_2\\) \\(\\alpha_2+2\\alpha_3\\) \\(\\alpha_2+\\alpha_3\\) \\(\\alpha_1+2\\alpha_2\\)",
+        "verifiedStemStatus": "主控已实看原卷全部题面核对；历史转录完整保留，作者旁注已与原题分开",
+        "options": [
+          {
+            "label": "A",
+            "text": "α1+α2",
+            "representation": "顺序核验用规范记法；完整公式仍见fullOriginalTextCandidate及页图"
+          },
+          {
+            "label": "B",
+            "text": "α2+2α3",
+            "representation": "顺序核验用规范记法；完整公式仍见fullOriginalTextCandidate及页图"
+          },
+          {
+            "label": "C",
+            "text": "α2+α3",
+            "representation": "顺序核验用规范记法；完整公式仍见fullOriginalTextCandidate及页图"
+          },
+          {
+            "label": "D",
+            "text": "α1+2α2",
+            "representation": "顺序核验用规范记法；完整公式仍见fullOriginalTextCandidate及页图"
+          }
+        ],
+        "paperReview": {
+          "actor": "/root",
+          "date": "2026-11-01",
+          "physicalPages": [
+            1,
+            2
+          ],
+          "printedPages": [
+            1,
+            2
+          ],
+          "images": [
+            "work/agents/2023/source-audit-2016-2018/2017-paper-1.png",
+            "work/agents/2023/source-audit-2016-2018/2017-paper-2.png"
+          ],
+          "sourceHash": "a9628443881a31ebeafa9b2e6599adb1e2cfff72c8fe01adc9547ff53663f839",
+          "scope": "完整原题、选项、原问和图示；非数学分类教学验收",
+          "notes": []
+        }
+      }
+    },
+    "exportPolicy": "只导出sections",
+    "stage": "隔离审稿，状态以验收总表为准",
+    "navigation": "后置"
+  }
+}

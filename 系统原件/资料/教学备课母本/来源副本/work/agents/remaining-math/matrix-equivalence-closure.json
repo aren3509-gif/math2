@@ -1,0 +1,54 @@
+{
+  "schemaVersion": "matrix-equivalence-closure-v1.0",
+  "actualModel": "gpt-6-astra",
+  "reasoningEffort": "high",
+  "status": "passed",
+  "inputSHA256": {
+    "work/matrix-equivalence-main/U55.json": "74e4fcbc6626173ba332a2fcbe6d68a51b0daab463bc195f0774612213323f6c",
+    "work/matrix-equivalence-main/U56.json": "13557cb20f1ef9b194a5f63107d283377399f3039b4449af63b948fdeff73c1f"
+  },
+  "requiredFindings": [],
+  "baseReview": {
+    "path": "work/agents/remaining-math/matrix-equivalence-review.json",
+    "sha256": "022543ee9063a0dd05eaf06bf553ba4fa8cca444610fbc4eb6db2b74ef9ea898",
+    "reuse": "上轮完整数学/所有参数支/2018真实两原问/原题覆盖/P可逆及乘回；本次只窄核两桥接与完整JSON差异。"
+  },
+  "diffEvidence": {
+    "path": "work/matrix-equivalence-main/fix-diff.json",
+    "sha256": "e46b18a732ee3cbf2f853edc8f2f71fe841b700ce059cc16da65d393349e1faf",
+    "completeJSONCompared": true,
+    "files": [
+      {
+        "file": "work/matrix-equivalence-main/U55.json",
+        "beforeSHA256": "74e4fcbc6626173ba332a2fcbe6d68a51b0daab463bc195f0774612213323f6c",
+        "change": "字节未变",
+        "sourceSnapshotsUnchanged": true
+      },
+      {
+        "file": "work/matrix-equivalence-main/U56.json",
+        "beforeSHA256": "dd1d3a336a00f3b72405d698fe75f9d0a8aa0bddfd190b69c413a431609ce019",
+        "change": "仅两处登记桥接：一段替换、一原段替换三短块",
+        "sourceSnapshotsUnchanged": true
+      }
+    ],
+    "unexpectedChanges": []
+  },
+  "closedFindings": [
+    {
+      "id": "ME-ELEMENTARY-SIDE-BRIDGE",
+      "status": "closed",
+      "location": "U56 COLUMN_RIGHT_MULTIPLY blocks[1]",
+      "verification": "Ri←Ri+kRj所得矩阵I+k e_i e_j^T右乘时恰Cj←Cj+kCi；交换和非零倍乘同号列动作，逆仍初等。可逆P行消元到I给P为逆初等矩阵有序乘积，故右乘该乘积确实现列变换。没有交换乘法顺序。"
+    },
+    {
+      "id": "ME-COLUMN-COEFFICIENT-ORIGIN",
+      "status": "closed",
+      "location": "U56 COLUMN_PARAM_PART2 新blocks[1:4]",
+      "verification": "前两坐标c+2d=z1、c+3d=z2解得d=z2−z1、c=3z1−2z2；这些目标列及α1/α2均满足第三坐标=−第一+3第二，故前两坐标匹配足够。依次(2,0)/(1,0)/(2,1)给(6,−2)/(3,−1)/(4,−1)，与已有三列表示精确一致。现在既说明如何找到系数，也完成第三坐标验证，未增加非所求全部P族。"
+    }
+  ],
+  "sourceAndOriginalTasks": "所有authorMetadata及题干/真实ⅠⅡ原问均与上一审一致，未改来源快照。",
+  "classification": "保持2016单M-ELIM及2018两问/整题单M-MEQ；本次不改库、不增加方法或支持题计数。",
+  "approvalScope": "作者完整数学与必要前置/构造教学闭环通过；不包含WPS/页面跳转/正式发布或学生实测。",
+  "writeBoundary": "只写隔离matrix-equivalence-closure.json，不改正文/正式文件"
+}

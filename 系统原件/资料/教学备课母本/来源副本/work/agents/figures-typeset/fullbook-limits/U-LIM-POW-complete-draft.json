@@ -1,0 +1,631 @@
+{
+  "schemaVersion": "fullbook-unit-draft-v1",
+  "status": "完整可审底稿，非正式已发布",
+  "actualModel": "gpt-6.1-sol",
+  "reasoningEffort": "high (inherited dispatch)",
+  "studentReleaseRule": "预留2021/2022/2026仅作者；首次题册只给中性题号和完整题面，不附方法、答案、针对选项补救。questionRecords为作者订正源，不能整包直接导出学生首版。",
+  "authorEvidence": {
+    "independentFile": "independent-POW-ASY-before-answer.json",
+    "answersComparedAfterIndependentSaved": true,
+    "sourcePages": "source-pages/",
+    "disagreements": [],
+    "limitations": "主控尚未独立复核；全册、WPS及学生表现均不在本代理通过范围。"
+  },
+  "unitId": "U-LIM-POW-draft",
+  "title": "变指数幂：取对数，算指数，再还原",
+  "dependsOn": [
+    "A01",
+    "A02",
+    "L01",
+    "M-EQ"
+  ],
+  "learningOutcomes": [
+    "能核底数局部正，把幂极限转为指数乘对数。",
+    "使用基本极限保留内变量系数。",
+    "遇首项抵消能标注D01后回接，不提前乱套高阶展开。"
+  ],
+  "shortPrerequisites": [
+    {
+      "id": "POW-B01",
+      "title": "为什么能取对数",
+      "body": [
+        {
+          "text": "对于正底数，幂按实指数定义为exp(v ln B)。先算里面的指数乘积，再用指数函数连续性还原；底数趋1不等于整个幂趋1。",
+          "math": "B(x)^{v(x)}=\\exp[v(x)\\ln B(x)]\\quad(B(x)>0)"
+        },
+        {
+          "text": "底数趋1可保证足够小邻域里正；对数指数极限L对应原极限e^L，若原极限是1，则L=0。"
+        }
+      ],
+      "returnTo": "2019Q9第一笔"
+    },
+    {
+      "id": "POW-B02",
+      "title": "一般底数的指数先改成e",
+      "body": [
+        {
+          "text": "当a>0时，a^x=e^(x ln a)，所以基本指数差极限带系数ln a。",
+          "math": "\\frac{a^x-1}{x}=\\ln a\\frac{e^{x\\ln a}-1}{x\\ln a}\\to\\ln a\\quad(a\\ne1)"
+        },
+        {
+          "text": "a=1时差恒为0，另直接处理。教学演示只说明公式，不另计原题。"
+        }
+      ],
+      "returnTo": "2019Q9步骤①"
+    }
+  ],
+  "method": {
+    "id": "M-POW",
+    "input": "趋1正底数及变化指数",
+    "conditions": [
+      "底数局部严格正",
+      "原式在去心邻域可用",
+      "内部指数极限有确定结论"
+    ],
+    "firstWrittenLine": "写B→1并核正，再写原式=exp[v ln B]。",
+    "steps": [
+      "核定义域",
+      "令u=B−1",
+      "先算v u，再乘ln(1+u)/u",
+      "指数连续还原并核结果"
+    ],
+    "branches": [
+      "u=0处对数比以连续补值1处理，或对原幂直接值1。",
+      "v u无有限极限须进一步判断，不把所有1∞型都写成固定e。",
+      "出现低阶抵消，转D01后Taylor或洛必达回接。"
+    ],
+    "output": "原幂式的极限或给定极限下全部参数"
+  },
+  "guidedExampleId": "M2-2019-Q09",
+  "guidedExample": {
+    "goal": "求原变指数幂的极限。",
+    "why": "底数趋1而指数2/x发散，取对数后只需一阶基本极限。",
+    "first": "B=x+2^x\\to1;\\quad u=B-1=x+2^x-1;\\qquad B^{2/x}=\\exp\\!\\left[\\frac2x\\ln(1+u)\\right]",
+    "steps": [
+      {
+        "text": "① 底数趋1，局部为正。设置u后，不求未知阶数，先直接计算u/x。",
+        "math": "\\frac ux=1+\\frac{e^{x\\ln2}-1}{x}=1+\\ln2\\frac{e^{x\\ln2}-1}{x\\ln2}\\to1+\\ln2"
+      },
+      {
+        "text": "② 将对数指数拆成两个已经知道极限的因子。",
+        "math": "\\frac2x\\ln(1+u)=2\\frac ux\\frac{\\ln(1+u)}u\\to2+2\\ln2"
+      },
+      {
+        "text": "③ 由指数函数连续性还原，并把结果化简。",
+        "math": "e^{2+2\\ln2}=4e^2"
+      }
+    ],
+    "difficulty": "指数中的2和底数中的2^x作用不同，不能丢一个。",
+    "mistake": "把2^x−1误记为x，而漏系数ln2。",
+    "repair": "回POW-B02，先把2^x写成e^(x ln2)，返回步骤①。"
+  },
+  "independentPractice": {
+    "neutralQuestionIds": [],
+    "shortage": "本小节非预留题中，另一完整基本幂极限没有同前置新题；不编题补轮次。D01后可用2016Q15检验取对数与更高阶极限串联。"
+  },
+  "allocationProposal": {
+    "guided": "M2-2019-Q09",
+    "reservedAuthorOnly": "M2-2022-Q11",
+    "afterD01Only": [
+      "M2-2016-Q15",
+      "M2-2018-Q01"
+    ]
+  },
+  "errorsAndRemediation": [
+    {
+      "error": "算完指数L就把L当原幂极限。",
+      "repair": "回POW-B01，最后一行必须写exp(L)，返回带做步骤③。"
+    },
+    {
+      "error": "把a^x−1的首项写成x。",
+      "repair": "回POW-B02写指数内变量x ln a，返回步骤①。"
+    }
+  ],
+  "delayedPlan": {
+    "nextDay": "遮住带做重写三行，标保持而非新题。",
+    "oneWeek": "与M-EQ题混合先判断所求是否幂式；新知识未教前不安排高阶题。"
+  },
+  "derivativeReturn": {
+    "dependsOn": [
+      "D01"
+    ],
+    "shortPrerequisites": [
+      {
+        "id": "LH-B01",
+        "title": "洛必达前先核形式与导数条件",
+        "body": [
+          {
+            "text": "有限点0/0型：分子分母在去心邻域可导，分母导数非零；当导数商极限存在或为无穷时，可据洛必达求原商。每用一次都重核条件；不能对乘积、相减或整个幂直接套。"
+          }
+        ],
+        "returnTo": "2016Q15步骤③"
+      },
+      {
+        "id": "TAY-B01",
+        "title": "抵消后要保留足够阶",
+        "body": [
+          {
+            "text": "在已教高阶导数后使用带Peano余项的Taylor公式。已知具体初等函数光滑，可按导数计算系数；若只知一阶可导，不能擅写二阶项。",
+            "math": "f(x)=f(0)+f^\\prime(0)x+\\frac{f^{\\prime\\prime}(0)}{2!}x^2+o(x^2)"
+          },
+          {
+            "text": "分母是x²时，余项至少要除x²后趋0。对ln(1+t)用到t²，对e^x用到x²，按需给公式，不要求无差别背高阶表。",
+            "math": "e^x=1+x+\\frac{x^2}{2}+o(x^2),\\quad\\ln(1+t)=t-\\frac{t^2}{2}+o(t^2)"
+          }
+        ],
+        "returnTo": "2018Q1步骤②；2020Q15步骤②"
+      }
+    ],
+    "questionIds": [
+      "M2-2016-Q15",
+      "M2-2018-Q01",
+      "M2-2020-Q15"
+    ],
+    "boundary": "这是接回极限任务的补充，不能作为D01已经教完的证据；所有题保持完整主解，只按引用索引交接。"
+  },
+  "visualPlan": "此处关键是输入→对数指数→还原的代数关系，三行公式已直接说明，不用框图替代；无需新图。",
+  "questionRecords": [
+    {
+      "parentId": "M2-2016-Q15",
+      "rangeIds": [
+        "M2-2016-Q15-WHOLE"
+      ],
+      "score": 10,
+      "kind": "solution",
+      "stem": "求极限 $\\displaystyle\\lim_{x\\to0}(\\cos2x+2x\\sin x)^{1/x^4}$。",
+      "options": null,
+      "sources": [
+        {
+          "sourceId": "src13",
+          "kind": "answer",
+          "relativePath": "资料/答案解析/数学二解析2016.pdf",
+          "physicalPage": 4,
+          "printedPage": null,
+          "sha256": "8b3ef1bb98131eae2841b6aebb7282a069a8f8113deb954f9eb2f1d39ee7b98e",
+          "pageVerification": "历史定位，待本轮逐页核对"
+        },
+        {
+          "sourceId": "src0",
+          "kind": "paper",
+          "relativePath": "资料/真题原卷/2016年考研数学（二）真题.pdf",
+          "physicalPage": 2,
+          "printedPage": 2,
+          "sha256": "37c1683df5f7df67fa4396468a363dbb79cd1a1bd6c400b3c676acb3685b522c",
+          "pageVerification": "主控原页已核"
+        }
+      ],
+      "sourceStatus": "原卷页完整实看；解析在独立推导保存后实看，一致",
+      "authorOnlyReserved": false,
+      "answer": "e^{1/3}",
+      "prerequisites": [
+        "A01",
+        "L01",
+        "D01"
+      ],
+      "classificationCandidate": "M-POW与消项后更高阶极限回接；存在恒等式+一次洛必达替代Taylor，不宣称Taylor必需",
+      "independentDerivation": [
+        "底数B(x)=cos2x+2x sinx→1，局部正，可取实对数。恒等式B−1=2sinx(x−sinx)。",
+        "先独立核(x−sinx)/x³：分子分母趋0，去心邻域可导且3x²≠0。洛必达给(1−cosx)/(3x²)→1/6。",
+        "(B−1)/x⁴=2(sinx/x)[(x−sinx)/x³]→1/3。",
+        "用ln(1+u)/u在u=0处连续补值为1，lnB/x⁴→1/3；指数还原原极限为e^(1/3)。"
+      ],
+      "teaching": {
+        "goal": "求趋1底数、发散指数的幂极限。",
+        "why": "先取对数变成商，再用恒等式消去二阶抵消；剩余更高阶极限只用一次洛必达。",
+        "first": "B(x)=\\cos2x+2x\\sin x\\to1>0;\\qquad B(x)-1=2\\sin x(x-\\sin x)",
+        "steps": [
+          {
+            "text": "① 底数趋1，所以在足够小邻域内为正，取实对数合法；原幂写成指数函数。",
+            "math": "B(x)^{1/x^4}=\\exp\\!\\left(\\frac{\\ln B(x)}{x^4}\\right)"
+          },
+          {
+            "text": "② 先用恒等式，避免对整个商反复求导。",
+            "math": "\\frac{B(x)-1}{x^4}=2\\frac{\\sin x}{x}\\frac{x-\\sin x}{x^3}"
+          },
+          {
+            "text": "③ 对最后这个0/0商用一次洛必达。分子分母在去心邻域可导，分母导数3x²非零，导数商极限存在。",
+            "math": "\\lim_{x\\to0}\\frac{x-\\sin x}{x^3}=\\lim_{x\\to0}\\frac{1-\\cos x}{3x^2}=\\frac16"
+          },
+          {
+            "text": "④ ln(1+u)/u在u=0补值1后连续，乘法得到指数极限1/3。",
+            "math": "\\lim_{x\\to0}\\frac{\\ln B(x)}{x^4}=\\lim_{x\\to0}\\frac{\\ln B(x)}{B(x)-1}\\frac{B(x)-1}{x^4}=1\\cdot2\\cdot1\\cdot\\frac16=\\frac13"
+          },
+          {
+            "text": "⑤ 还原外层指数，完成原所求。",
+            "math": "\\lim_{x\\to0}B(x)^{1/x^4}=e^{1/3}"
+          }
+        ],
+        "difficulty": "底数与1的差是四阶，直接把sin x换x会把关键差消掉。",
+        "selectionReason": "先精确改写底数差，再求首项",
+        "breakthrough": "保留x−sin x的三阶；按本题第一笔依次落实，不转入本题未要求的其他任务。",
+        "errorsAndRemediation": [
+          {
+            "wrong": "sin x直接换x相减",
+            "returnAnchor": "LH-R01",
+            "action": "算(x−sin x)/x³"
+          },
+          {
+            "wrong": "忘底数正性",
+            "returnAnchor": "POW-B01",
+            "action": "先由底数趋1核局部正"
+          }
+        ]
+      },
+      "check": "B−1的二阶项准确抵消；x−sinx与x同号，B−1局部为正，故极限应大于1。",
+      "audience": "仅作者；主控批准用途后分离首次题面与尝试后订正",
+      "reviewStatus": "施工者自审；待主控数学/教学/用途/集成审查",
+      "completeParentTeaching": [
+        {
+          "goal": "求趋1底数、发散指数的幂极限。",
+          "why": "先取对数变成商，再用恒等式消去二阶抵消；剩余更高阶极限只用一次洛必达。",
+          "first": "B(x)=\\cos2x+2x\\sin x\\to1>0;\\qquad B(x)-1=2\\sin x(x-\\sin x)",
+          "steps": [
+            {
+              "text": "① 底数趋1，所以在足够小邻域内为正，取实对数合法；原幂写成指数函数。",
+              "math": "B(x)^{1/x^4}=\\exp\\!\\left(\\frac{\\ln B(x)}{x^4}\\right)"
+            },
+            {
+              "text": "② 先用恒等式，避免对整个商反复求导。",
+              "math": "\\frac{B(x)-1}{x^4}=2\\frac{\\sin x}{x}\\frac{x-\\sin x}{x^3}"
+            },
+            {
+              "text": "③ 对最后这个0/0商用一次洛必达。分子分母在去心邻域可导，分母导数3x²非零，导数商极限存在。",
+              "math": "\\lim_{x\\to0}\\frac{x-\\sin x}{x^3}=\\lim_{x\\to0}\\frac{1-\\cos x}{3x^2}=\\frac16"
+            },
+            {
+              "text": "④ ln(1+u)/u在u=0补值1后连续，乘法得到指数极限1/3。",
+              "math": "\\lim_{x\\to0}\\frac{\\ln B(x)}{x^4}=\\lim_{x\\to0}\\frac{\\ln B(x)}{B(x)-1}\\frac{B(x)-1}{x^4}=1\\cdot2\\cdot1\\cdot\\frac16=\\frac13"
+            },
+            {
+              "text": "⑤ 还原外层指数，完成原所求。",
+              "math": "\\lim_{x\\to0}B(x)^{1/x^4}=e^{1/3}"
+            }
+          ],
+          "difficulty": "底数与1的差是四阶，直接把sin x换x会把关键差消掉。",
+          "selectionReason": "先精确改写底数差，再求首项",
+          "breakthrough": "保留x−sin x的三阶；按本题第一笔依次落实，不转入本题未要求的其他任务。",
+          "errorsAndRemediation": [
+            {
+              "wrong": "sin x直接换x相减",
+              "returnAnchor": "LH-R01",
+              "action": "算(x−sin x)/x³"
+            },
+            {
+              "wrong": "忘底数正性",
+              "returnAnchor": "POW-B01",
+              "action": "先由底数趋1核局部正"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "parentId": "M2-2018-Q01",
+      "rangeIds": [
+        "M2-2018-Q01-WHOLE"
+      ],
+      "score": 4,
+      "kind": "choice",
+      "stem": "若 $\\lim_{x\\to0}(e^x+ax^2+bx)^{1/x^2}=1$，则（ ）。",
+      "options": [
+        {
+          "label": "A",
+          "text": "$a=\\frac12,b=-1$"
+        },
+        {
+          "label": "B",
+          "text": "$a=-\\frac12,b=-1$"
+        },
+        {
+          "label": "C",
+          "text": "$a=\\frac12,b=1$"
+        },
+        {
+          "label": "D",
+          "text": "$a=-\\frac12,b=1$"
+        }
+      ],
+      "sources": [
+        {
+          "sourceId": "src15",
+          "kind": "answer",
+          "relativePath": "资料/答案解析/数学二解析2018.pdf",
+          "physicalPage": 1,
+          "printedPage": null,
+          "sha256": "8ae8abbeed79616d36038f5b70f7c69a6a5005c09377327f6b842d9267a4d501",
+          "pageVerification": "历史定位，待本轮逐页核对"
+        },
+        {
+          "sourceId": "src2",
+          "kind": "paper",
+          "relativePath": "资料/真题原卷/2018年考研数学（二）真题.pdf",
+          "physicalPage": 1,
+          "printedPage": 1,
+          "sha256": "c4d973842c720bc8fcbaf49cc5971dab307bdeafa4a58b181537c59f7dcaa22e",
+          "pageVerification": "主控原页已核"
+        }
+      ],
+      "sourceStatus": "原卷页完整实看；解析在独立推导保存后实看，一致",
+      "authorOnlyReserved": false,
+      "answer": "B：a=−1/2,b=−1",
+      "prerequisites": [
+        "A01",
+        "L01",
+        "D01"
+      ],
+      "classificationCandidate": "M-POW串联二阶展开；选项四项全部由唯一参数排除",
+      "independentDerivation": [
+        "底数U=e^x+ax²+bx→1，局部正。原幂极限1等价于lnU/x²→0。",
+        "由于连续补值的ln(1+u)/u→1，也等价于(U−1)/x²→0。由e^x=1+x+x²/2+o(x²)，(U−1)/x²=(1+b)/x+(a+1/2)+o(1)。",
+        "若b≠−1，线性项除x²后两侧无有限共同极限，因此必要b=−1；此时必须a+1/2=0。",
+        "a=−1/2,b=−1代回U−1=o(x²)，对数指数趋0，幂趋1，充分。"
+      ],
+      "teaching": {
+        "goal": "由给定幂极限确定全部参数。",
+        "why": "幂极限为1说明对数指数趋0，底数与1之差必须小于x²，按低阶到高阶依次消项。",
+        "first": "U(x)=e^x+ax^2+bx\\to1;\\quad \\frac{\\ln U(x)}{x^2}\\to\\ln1=0",
+        "steps": [
+          {
+            "text": "① 底数局部正。用ln(1+u)/u的连续补值，已知极限等价于底数差除x²趋0。",
+            "math": "\\frac{U(x)-1}{x^2}\\to0"
+          },
+          {
+            "text": "② 此时需要e^x的二阶精度，不能只写e^x≈1+x。",
+            "math": "e^x=1+x+\\frac{x^2}{2}+o(x^2),\\quad\\frac{U(x)-1}{x^2}=\\frac{1+b}{x}+a+\\frac12+o(1)"
+          },
+          {
+            "text": "③ 先消一次项。若1+b非零，第一项左右发散，不能趋0，故b=−1；再消二次项得a=−1/2。",
+            "math": "b=-1,\\qquad a+\\frac12=0"
+          },
+          {
+            "text": "④ 代回验证充分性。余项除x²趋0，对数指数趋0，幂趋1。",
+            "math": "a=-\\frac12,\\ b=-1\\Longrightarrow U(x)-1=o(x^2)\\Longrightarrow U(x)^{1/x^2}\\to1;\\quad\\text{选B}"
+          }
+        ],
+        "difficulty": "必须按低阶到高阶消项，并核参数确实能使极限成立。",
+        "selectionReason": "底数差按一次二次逐阶消去",
+        "breakthrough": "必须同时证必要和充分；按本题第一笔依次落实，不转入本题未要求的其他任务。",
+        "errorsAndRemediation": [
+          {
+            "wrong": "直接令指数趋1",
+            "returnAnchor": "POW-B01",
+            "action": "写目标对数为0"
+          },
+          {
+            "wrong": "只消二次不消一次",
+            "returnAnchor": "TAY-R01",
+            "action": "先令1+b=0再定a"
+          }
+        ]
+      },
+      "check": "必要性与代回充分性均完成；对数极限应为0而非1。",
+      "audience": "仅作者；主控批准用途后分离首次题面与尝试后订正",
+      "reviewStatus": "施工者自审；待主控数学/教学/用途/集成审查",
+      "completeParentTeaching": [
+        {
+          "goal": "由给定幂极限确定全部参数。",
+          "why": "幂极限为1说明对数指数趋0，底数与1之差必须小于x²，按低阶到高阶依次消项。",
+          "first": "U(x)=e^x+ax^2+bx\\to1;\\quad \\frac{\\ln U(x)}{x^2}\\to\\ln1=0",
+          "steps": [
+            {
+              "text": "① 底数局部正。用ln(1+u)/u的连续补值，已知极限等价于底数差除x²趋0。",
+              "math": "\\frac{U(x)-1}{x^2}\\to0"
+            },
+            {
+              "text": "② 此时需要e^x的二阶精度，不能只写e^x≈1+x。",
+              "math": "e^x=1+x+\\frac{x^2}{2}+o(x^2),\\quad\\frac{U(x)-1}{x^2}=\\frac{1+b}{x}+a+\\frac12+o(1)"
+            },
+            {
+              "text": "③ 先消一次项。若1+b非零，第一项左右发散，不能趋0，故b=−1；再消二次项得a=−1/2。",
+              "math": "b=-1,\\qquad a+\\frac12=0"
+            },
+            {
+              "text": "④ 代回验证充分性。余项除x²趋0，对数指数趋0，幂趋1。",
+              "math": "a=-\\frac12,\\ b=-1\\Longrightarrow U(x)-1=o(x^2)\\Longrightarrow U(x)^{1/x^2}\\to1;\\quad\\text{选B}"
+            }
+          ],
+          "difficulty": "必须按低阶到高阶消项，并核参数确实能使极限成立。",
+          "selectionReason": "底数差按一次二次逐阶消去",
+          "breakthrough": "必须同时证必要和充分；按本题第一笔依次落实，不转入本题未要求的其他任务。",
+          "errorsAndRemediation": [
+            {
+              "wrong": "直接令指数趋1",
+              "returnAnchor": "POW-B01",
+              "action": "写目标对数为0"
+            },
+            {
+              "wrong": "只消二次不消一次",
+              "returnAnchor": "TAY-R01",
+              "action": "先令1+b=0再定a"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "parentId": "M2-2019-Q09",
+      "rangeIds": [
+        "M2-2019-Q09-WHOLE"
+      ],
+      "score": 4,
+      "kind": "fill",
+      "stem": "$\\displaystyle\\lim\\limits_{x\\to0}(x+2^x)^{\\frac2x}=$ ______。",
+      "options": null,
+      "sources": [
+        {
+          "sourceId": "src16",
+          "kind": "answer",
+          "relativePath": "资料/答案解析/数学二解析2019.pdf",
+          "physicalPage": 2,
+          "printedPage": null,
+          "sha256": "9b4d596acfa9e88c1ed468c0af0fbfa05b18d6053ee83da90e7ee01b2473516c",
+          "pageVerification": "历史定位，待本轮逐页核对"
+        },
+        {
+          "sourceId": "src3",
+          "kind": "paper",
+          "relativePath": "资料/真题原卷/2019年考研数学（二）真题.pdf",
+          "physicalPage": 1,
+          "printedPage": 1,
+          "sha256": "283a55598e5cc520eff263ae30ed5c5eaf3896bb46435ac720a07871a6cd01a9",
+          "pageVerification": "主控原页已核"
+        }
+      ],
+      "sourceStatus": "原卷页完整实看；解析在独立推导保存后实看，一致",
+      "authorOnlyReserved": false,
+      "answer": "4e²",
+      "prerequisites": [
+        "A01",
+        "A02",
+        "L01"
+      ],
+      "classificationCandidate": "M-POW单方法；内部用基本极限",
+      "independentDerivation": [
+        "底数x+2^x→1且局部正。置u=x+2^x−1，则u/x=1+(e^{x ln2}−1)/x→1+ln2。",
+        "原幂=exp[(2/x)ln(1+u)]；指数=2(u/x)[ln(1+u)/u]→2+2ln2。故极限e^(2+2ln2)=4e²。"
+      ],
+      "teaching": {
+        "goal": "求原变指数幂的极限。",
+        "why": "底数趋1而指数2/x发散，取对数后只需一阶基本极限。",
+        "first": "B=x+2^x\\to1;\\quad u=B-1=x+2^x-1;\\qquad B^{2/x}=\\exp\\!\\left[\\frac2x\\ln(1+u)\\right]",
+        "steps": [
+          {
+            "text": "① 底数趋1，局部为正。设置u后，不求未知阶数，先直接计算u/x。",
+            "math": "\\frac ux=1+\\frac{e^{x\\ln2}-1}{x}=1+\\ln2\\frac{e^{x\\ln2}-1}{x\\ln2}\\to1+\\ln2"
+          },
+          {
+            "text": "② 将对数指数拆成两个已经知道极限的因子。",
+            "math": "\\frac2x\\ln(1+u)=2\\frac ux\\frac{\\ln(1+u)}u\\to2+2\\ln2"
+          },
+          {
+            "text": "③ 由指数函数连续性还原，并把结果化简。",
+            "math": "e^{2+2\\ln2}=4e^2"
+          }
+        ],
+        "difficulty": "指数中的2和底数中的2^x作用不同，不能丢一个。",
+        "selectionReason": "底数差分为x及2^x−1",
+        "breakthrough": "指数2/x系数与ln2都要保留；按本题第一笔依次落实，不转入本题未要求的其他任务。",
+        "errorsAndRemediation": [
+          {
+            "wrong": "把2^x−1首项写x",
+            "returnAnchor": "POW-B02",
+            "action": "写exp(x ln2)"
+          },
+          {
+            "wrong": "忘局部底数正",
+            "returnAnchor": "POW-B01",
+            "action": "由底数趋1先核"
+          }
+        ]
+      },
+      "check": "因1+ln2>0，u在近0处与x同号，商合法；指数2/x中的2不能丢。",
+      "audience": "仅作者；主控批准用途后分离首次题面与尝试后订正",
+      "reviewStatus": "施工者自审；待主控数学/教学/用途/集成审查",
+      "completeParentTeaching": [
+        {
+          "goal": "求原变指数幂的极限。",
+          "why": "底数趋1而指数2/x发散，取对数后只需一阶基本极限。",
+          "first": "B=x+2^x\\to1;\\quad u=B-1=x+2^x-1;\\qquad B^{2/x}=\\exp\\!\\left[\\frac2x\\ln(1+u)\\right]",
+          "steps": [
+            {
+              "text": "① 底数趋1，局部为正。设置u后，不求未知阶数，先直接计算u/x。",
+              "math": "\\frac ux=1+\\frac{e^{x\\ln2}-1}{x}=1+\\ln2\\frac{e^{x\\ln2}-1}{x\\ln2}\\to1+\\ln2"
+            },
+            {
+              "text": "② 将对数指数拆成两个已经知道极限的因子。",
+              "math": "\\frac2x\\ln(1+u)=2\\frac ux\\frac{\\ln(1+u)}u\\to2+2\\ln2"
+            },
+            {
+              "text": "③ 由指数函数连续性还原，并把结果化简。",
+              "math": "e^{2+2\\ln2}=4e^2"
+            }
+          ],
+          "difficulty": "指数中的2和底数中的2^x作用不同，不能丢一个。",
+          "selectionReason": "底数差分为x及2^x−1",
+          "breakthrough": "指数2/x系数与ln2都要保留；按本题第一笔依次落实，不转入本题未要求的其他任务。",
+          "errorsAndRemediation": [
+            {
+              "wrong": "把2^x−1首项写x",
+              "returnAnchor": "POW-B02",
+              "action": "写exp(x ln2)"
+            },
+            {
+              "wrong": "忘局部底数正",
+              "returnAnchor": "POW-B01",
+              "action": "由底数趋1先核"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "parentId": "M2-2022-Q11",
+      "rangeIds": [
+        "M2-2022-Q11-WHOLE"
+      ],
+      "score": 5,
+      "kind": "fill",
+      "stem": "（11）$\\lim\\limits_{x\\to0}\\left(\\frac{1+e^x}{2}\\right)^{\\cot x}=$ ________。",
+      "options": null,
+      "sources": [
+        {
+          "sourceId": "src19",
+          "kind": "answer",
+          "relativePath": "资料/答案解析/数学二解析2022.pdf",
+          "physicalPage": 13,
+          "printedPage": null,
+          "sha256": "48b64e28c1cc881231c846850acf9fd32e376becc5875f5055b570be949a7463",
+          "pageVerification": "历史定位，待本轮逐页核对"
+        },
+        {
+          "sourceId": "src6",
+          "kind": "paper",
+          "relativePath": "资料/真题原卷/2022年考研数学（二）真题.pdf",
+          "physicalPage": 2,
+          "printedPage": 2,
+          "sha256": "9a1648a23f18bf6670168262c113d7e007e5fa30b6dd6df5bcf5dd1ea39c259d",
+          "pageVerification": "主控原页已核"
+        }
+      ],
+      "sourceStatus": "原卷页完整实看；解析在独立推导保存后实看，一致",
+      "authorOnlyReserved": true,
+      "answer": "√e",
+      "prerequisites": [
+        "A01",
+        "A02",
+        "L01"
+      ],
+      "classificationCandidate": "M-POW单方法",
+      "independentDerivation": [
+        "底数(1+e^x)/2在R上正，趋1。指数cotx在小去心邻域有定义。",
+        "设u=(e^x−1)/2，u/x→1/2，x cotx=cosx/(sinx/x)→1。",
+        "cotx ln(1+u)=(x cotx)(u/x)[ln(1+u)/u]→1/2。故原极限e^(1/2)=√e。"
+      ],
+      "teaching": {
+        "goal": "求原幂式极限，仅作者预留卷底稿。",
+        "why": "取对数后转为三个基本比值的乘积。",
+        "first": "u=\\frac{e^x-1}{2}\\to0,\\qquad\\left(\\frac{1+e^x}{2}\\right)^{\\cot x}=\\exp[\\cot x\\ln(1+u)]",
+        "steps": [
+          {
+            "text": "① 底数在所有实数上为正，去心邻域sin x非零，cot x有定义。",
+            "math": "\\frac ux\\to\\frac12,\\qquad x\\cot x=\\frac{\\cos x}{\\sin x/x}\\to1"
+          },
+          {
+            "text": "② 对数指数逐因子求极限。",
+            "math": "\\cot x\\ln(1+u)=(x\\cot x)\\frac ux\\frac{\\ln(1+u)}u\\to\\frac12"
+          },
+          {
+            "text": "③ 指数还原。",
+            "math": "\\lim\\left(\\frac{1+e^x}{2}\\right)^{\\cot x}=e^{1/2}=\\sqrt e"
+          }
+        ],
+        "difficulty": "分母2决定最终指数1/2。",
+        "mistake": "把原底数错写成1+e^x/2。",
+        "repair": "回A01核分式括号，返回第一笔；本条仅作者，不进入学生首版。"
+      },
+      "check": "分母2带来的1/2不能漏；不要求x只从正侧趋近。",
+      "audience": "仅作者；主控批准用途后分离首次题面与尝试后订正",
+      "reviewStatus": "施工者自审；待主控数学/教学/用途/集成审查"
+    }
+  ]
+}

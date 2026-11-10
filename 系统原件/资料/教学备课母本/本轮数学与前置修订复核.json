@@ -1,0 +1,126 @@
+{
+  "date": "2026-11-05",
+  "notLearningFacts": true,
+  "scope": "本代理只修staged母本/effective/概念与方法；未改主规划、每日安排、ledger或容量",
+  "firstTeachingActions": 298,
+  "methodCount": 70,
+  "childIdsNeedingLedgerBinding": [
+    {
+      "id": "S15-04",
+      "eventId": "D12-concept-01",
+      "scope": "有限Taylor展开为什么替换函数，所需阶数/阶乘、小o余项及抵消精度；不在12宣称已完成18的带符号余项证明综合。"
+    },
+    {
+      "id": "S22-03",
+      "eventId": "D05-question-02",
+      "scope": "2025Q17完成有理拆分后，把(x−1)²+1连接arctan并实际求原函数/端值；20日再系统综合配方与不可约二次因子。"
+    },
+    {
+      "id": "S30-05",
+      "eventId": "D06-question-04",
+      "scope": "2020Q10以同一区域0≤y≤x²、0≤x≤1作简单换序；8日再教分块及复杂区域综合。"
+    },
+    {
+      "id": "S03-03",
+      "eventId": "D02-concept-01",
+      "scope": "基础反三角函数是三角函数在指定单调区间的反函数，解释主值与一一对应；13日再系统复访一般反函数。"
+    }
+  ],
+  "budgetReview": {
+    "day2": 115,
+    "day3": 90,
+    "day4": 100,
+    "day13": 130,
+    "transfers": "矩阵20提前2；解结构15提前4；单调40提前13；原题用时不减",
+    "risk": "这是规划预算，不能保证用户按分钟学会；仍需真实接手、超时调整。"
+  },
+  "ledgerLabelRequest": {
+    "eventId": "D28-question-01",
+    "comparisonTaskId": "CMP-2023-Q21-P02",
+    "label": "公开对照版2023Q21第2问：由内部极值证明 |f″(η)|≥|f(a)−f(−a)|/(2a²)；旧原问继续隔离"
+  },
+  "2019Q15CostReview": "当前staged是D17-question-01 teach40分钟，未见18分钟配置；保留40，不以旧历史角色或估算虚构增减。",
+  "fullAnswerBoundary": "本轮按274范围目标与路线做结果/关键依据筛查，45范围有实质修订；新补计算另用恒等式/积分/矩阵操作回验。保留全部既有正确步骤，但不把本轮筛查当274逐行独立数学终审或官方满分评分标准认证。旧损坏P02仍隔离，2020Q21字面0点冲突和2023Q06最大/最小冲突继续明示。",
+  "changedRangeCount": 45,
+  "changedRangeIds": [
+    "M2-2018-Q23-P01",
+    "M2-2020-Q06-WHOLE",
+    "M2-2020-Q19-WHOLE",
+    "M2-2019-Q17-P01",
+    "M2-2024-Q18-P02",
+    "M2-2016-Q02-WHOLE",
+    "M2-2019-Q01-WHOLE",
+    "M2-2019-Q09-WHOLE",
+    "M2-2019-Q10-WHOLE",
+    "M2-2019-Q13-WHOLE",
+    "M2-2019-Q19-WHOLE",
+    "M2-2020-Q15-WHOLE",
+    "M2-2020-Q18-WHOLE",
+    "M2-2023-Q01-WHOLE",
+    "M2-2023-Q11-WHOLE",
+    "M2-2023-Q14-WHOLE",
+    "M2-2023-Q15-WHOLE",
+    "M2-2023-Q17-P01",
+    "M2-2023-Q19-P01",
+    "M2-2023-Q19-P02",
+    "M2-2024-Q02-WHOLE",
+    "M2-2024-Q03-WHOLE",
+    "M2-2024-Q13-WHOLE",
+    "M2-2024-Q15-WHOLE",
+    "M2-2024-Q17-WHOLE",
+    "M2-2024-Q20-P02",
+    "M2-2025-Q01-WHOLE",
+    "M2-2026-Q17-WHOLE",
+    "M2-2026-Q20-WHOLE",
+    "M2-2024-Q04-WHOLE",
+    "M2-2024-Q08-WHOLE",
+    "M2-2025-Q09-WHOLE",
+    "M2-2025-Q17-WHOLE",
+    "M2-2026-Q13-WHOLE",
+    "M2-2020-Q16-WHOLE",
+    "M2-2023-Q21-P02",
+    "M2-2023-Q20-WHOLE",
+    "M2-2025-Q02-WHOLE",
+    "M2-2017-Q08-WHOLE",
+    "M2-2024-Q11-WHOLE",
+    "M2-2018-Q09-WHOLE",
+    "M2-2024-Q18-P01",
+    "M2-2019-Q21-P01",
+    "M2-2025-Q13-WHOLE",
+    "M2-2019-Q18-WHOLE"
+  ],
+  "newCalculationChecks": {
+    "2018Q23-six-legal-column-additions": true,
+    "2024Q18P02": true,
+    "2025Q17": true,
+    "2020Q19-primitive": true,
+    "2019Q17-ODE": true,
+    "2024Q20P02-mixed": true,
+    "2026Q17-radial": true,
+    "2026Q20-volume": true,
+    "2019Q18-final-integral": true
+  },
+  "D1StageBinding": "55→bridge12→25→40；S02/S04到concept02，S40到concept03，其余D1到concept01。",
+  "remainingSpecificGaps": [
+    {
+      "rangeId": "M2-2023-Q21-P02",
+      "gap": "旧本地原问关系符缺失且端点和/差冲突，仍不能恢复其标准解；只可做独立来源comparisonTask，不授旧原问已完成。"
+    },
+    {
+      "rangeId": "M2-2020-Q21-WHOLE",
+      "gap": "若原点也要求严格f′>0，则Cx³不兼容，字面无解；x>0非退化几何条件解Cx³可教，但源解释须保留。"
+    },
+    {
+      "rangeId": "M2-2023-Q06-WHOLE",
+      "gap": "原题最大值不存在，解析最小值版另列；不能给原单选强行评分。"
+    },
+    {
+      "scope": "全部274的正式满分评分",
+      "gap": "没有从可靠官方评分细则核每步给分，不能承诺某种简写一定满分；教师现有完整数学步骤与考试表达须分开说明。"
+    }
+  ],
+  "primaryFollowup": {
+    "rangeId": "M2-2019-Q18-WHOLE",
+    "reason": "独立审读发现积分仅停角积分无终值，主代理补充分步换元与43√2/120并符号核算。"
+  }
+}

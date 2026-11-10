@@ -1,0 +1,113 @@
+{
+  "stage": "P3选法先行，未审不得合入",
+  "decisions": [
+    {
+      "parentId": "M2-2016-Q19",
+      "originalRangeIds": [
+        "M2-2016-Q19-WHOLE"
+      ],
+      "completeTask": "求u并给原方程完整通解",
+      "selectedRoute": "给定指数解作因子，降阶后解一阶线性式，回两点值并查奇点",
+      "alternatives": [
+        "直接猜原方程多项式解也可；只有猜解不保证完整性"
+      ],
+      "selectionReasons": [
+        "跟题给u结构一致；正规区间解完，再明确检查跨奇点二次可导拼接"
+      ],
+      "conditionsAndBranches": [
+        "e^x非零；2x−1不可跨零约；不除v丢零解"
+      ],
+      "checkAction": "通解两基代回，u两值，奇点左右二阶匹配"
+    },
+    {
+      "parentId": "M2-2024-Q13",
+      "originalRangeIds": [
+        "M2-2024-Q13-WHOLE"
+      ],
+      "completeTask": "求经过初值的隐式解并说明有效支",
+      "selectedRoute": "令u=x+y，分离变量，按初值选u正支",
+      "alternatives": [
+        "直接在y上分离不成立；只交隐式关系会夹入另一支"
+      ],
+      "selectionReasons": [
+        "重复和式一次替换就分离；逆映射单调可核最大区间"
+      ],
+      "conditionsAndBranches": [
+        "x+y≠0；u初值1且不能穿0；H′正"
+      ],
+      "checkAction": "隐式求导还原，初值，x>π/4"
+    },
+    {
+      "parentId": "M2-2019-Q12",
+      "originalRangeIds": [
+        "M2-2019-Q12-WHOLE"
+      ],
+      "completeTask": "求指定曲线弧长",
+      "selectedRoute": "先求斜率化ds，正余弦去绝对值，再验对数原函数",
+      "alternatives": [
+        "把lncos当高度积分是面积不是长度"
+      ],
+      "selectionReasons": [
+        "只一条标准弧长主线，所有符号可验"
+      ],
+      "conditionsAndBranches": [
+        "cos正；sec与tan先定义"
+      ],
+      "checkAction": "长度大于横向跨度，原函数逐导"
+    },
+    {
+      "parentId": "M2-2023-Q12",
+      "originalRangeIds": [
+        "M2-2023-Q12-WHOLE"
+      ],
+      "completeTask": "求完整自然实定义域曲线弧长",
+      "selectedRoute": "先定域并FTC求斜率，再弧长积分三角换元",
+      "alternatives": [
+        "可用圆段面积等价求余积分，但与原曲线图像不可混淆"
+      ],
+      "selectionReasons": [
+        "三角换元给显式边界/分支，不猜原函数"
+      ],
+      "conditionsAndBranches": [
+        "x∈[−√3,√3]；u∈[−π/3,π/3]cos正"
+      ],
+      "checkAction": "两边全覆盖，长度至少2√3"
+    },
+    {
+      "parentId": "M2-2016-Q20",
+      "originalRangeIds": [
+        "M2-2016-Q20-WHOLE"
+      ],
+      "completeTask": "求旋转实体体积与全部表面积",
+      "selectedRoute": "同x比较内外半径，圆环外减内；表面积逐边界相加",
+      "alternatives": [
+        "只算外半球遗漏内表面；全部转成x求表面积端点导数反而复杂"
+      ],
+      "selectionReasons": [
+        "体积用显式幂；曲面用参数弧长直接求积"
+      ],
+      "conditionsAndBranches": [
+        "0≤t≤π/2；两端半径相同无端盖；长度非负"
+      ],
+      "checkAction": "V小于半球体积、S大于外曲面"
+    },
+    {
+      "parentId": "M2-2024-Q19",
+      "originalRangeIds": [
+        "M2-2024-Q19-WHOLE"
+      ],
+      "completeTask": "求t>0上V的最大值",
+      "selectedRoute": "先建圆盘积分，FTC逐限求导判全域增减，最后算最大值",
+      "alternatives": [
+        "先积分再求导也可但抄写更多；成品分部公式无需额外引入"
+      ],
+      "selectionReasons": [
+        "最值定位不依赖长积分，值用待定一次式验原函数"
+      ],
+      "conditionsAndBranches": [
+        "t>0；上限2t导数2；先平方整个高度"
+      ],
+      "checkAction": "最优t代回完整V，不只报t"
+    }
+  ]
+}

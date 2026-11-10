@@ -1,0 +1,202 @@
+{
+  "schemaVersion": "rank-system-review-v2.0",
+  "actualModel": "gpt-6-astra",
+  "reasoningEffort": "high",
+  "stage": "完整三单元四题55正文块已审；一处子式判秩证明待补",
+  "inputSHA256": {
+    "work/rank-system-main/U52.json": "b166852687f074e7c764fd57f2a572ef847261ba7eca4ef6fcd6249f79da62a9",
+    "work/rank-system-main/U53.json": "fcb77b449fbef8e19a9d3bc70d0c7cdec65d78229d32f48151e2afdabea00f8d",
+    "work/rank-system-main/U54.json": "1522e7d9c4ed419ee19f0c56f55e3f094b1e711071806bff6e174d4b8509903d"
+  },
+  "requiredFindings": [
+    {
+      "id": "RS-MINOR-CONVERSE-TRANSFER",
+      "status": "open",
+      "severity": "required-proof-bridge",
+      "file": "work/rank-system-main/U53.json",
+      "sectionId": "RANK_MINORS",
+      "blockIndex": 1,
+      "field": "text",
+      "problem": "“从r个独立列进行消元，可以选到r个主元行，对应一个非零r阶子式”只直接得到变换后矩阵的非零子式，尚未交代它为何保证原矩阵有非零r阶子式。若把变换后主元行号直接搬回原矩阵会错；此处又是首次证明秩的子式刻画，后续伴随秩和删列推理依赖它，不能留下这个跳步。",
+      "counterexampleToNaiveRowIndexTransfer": "原3×2矩阵[[0,0],[1,0],[0,1]]两列独立；换行后主元行是1、2，而原矩阵第1、2行的二阶子式为0。正确非零原子式须取第2、3行。",
+      "requiredChange": "保留阶梯形存在非零r阶子式，再补回推理由：每次行倍加后的任一r阶子式，按被改行的多线性展开，是此前r阶子式的线性组合（若出现重复行则该项为0）；换行与非零倍乘也不会把全为0的r阶子式变成非零。因此如果原全部r阶子式为0，消元后仍应全0，与主元子式非零矛盾，故原至少一个非零。可用等价且明确追踪原行的证明；不要只改措辞为“显然对应”。",
+      "localPrerequisiteNote": "首段用“小方阵非零行列式⇒可逆”可直接引用U51伴随恒等式给逆=伴随/行列式；若就地加短括注更便于初学，但不是新增方法。"
+    }
+  ],
+  "classifications": [
+    {
+      "parentId": "M2-2018-Q08",
+      "rangeId": "M2-2018-Q08-WHOLE",
+      "classification": "single",
+      "methodIds": [
+        "M-RANK"
+      ],
+      "preserveExisting": true,
+      "approvedDefinitionVersion": "G3-LA34-local-v1.0",
+      "witness": "AB每列为A各列线性组合，故Col(A,AB)=Col(A)；后三个命题用明确n2矩阵逐项反证。",
+      "boundary": "不额外计MEQ/DET；矩阵列乘法为B-LA，列空间包含与维数是RANK核心。不能从r(A^T)=r(A)推出横拼两块转置后秩相同。"
+    },
+    {
+      "parentId": "M2-2019-Q07",
+      "rangeId": "M2-2019-Q07-WHOLE",
+      "classification": "single",
+      "methodIds": [
+        "M-RANK"
+      ],
+      "preserveExisting": true,
+      "approvedDefinitionVersion": "G3-LA34-local-v1.0",
+      "witness": "4−r(A)=2给rA2，所有3阶子式0，所以伴随零阵秩0。伴随秩三分支已在独推逐支证明。",
+      "boundary": "基础解系个数读取是RANK现行核心rank-nullity，不因提到齐次方程额外计SOL；伴随定义与子式非零刻画仅所需结构前置，不单独计DET。"
+    },
+    {
+      "parentId": "M2-2020-Q07",
+      "rangeId": "M2-2020-Q07-WHOLE",
+      "classification": "single",
+      "methodIds": [
+        "M-RANK"
+      ],
+      "preserveExisting": true,
+      "approvedDefinitionVersion": "G3-LA34-local-v1.0",
+      "witness": "不可逆+非零3阶子式给rA3，伴随秩1；A*A0给列像包含ker A*，删行1/列2留下的列1/3/4独立且维数3，包含加等维补齐全解。",
+      "singleAlternativeAudit": "不机械加SOL：现批准RANK明确包含“由像包含核与维数等式确定核的具体列生成”，本题已在其scope；主线完整达到通解而不只是秩。",
+      "boundary": "必须保留独立性、包含与等维相等三步；A12不等于直接挑列2，更不能误成删第1列。若只写三列都是解，则见证不合格。"
+    },
+    {
+      "parentId": "M2-2025-Q16",
+      "rangeId": "M2-2025-Q16-WHOLE",
+      "classification": "single",
+      "methodIds": [
+        "M-SOL"
+      ],
+      "preserveExisting": true,
+      "approvedDefinitionVersion": "G3-LA34-local-v1.0",
+      "witness": "p=(1,0,0,4)^T，v=(1,1,−1,−1)^T；rA3使齐次方向1，所有解且仅所有解p+kv。",
+      "singleAlternatives": [
+        "把α4=α1+α2−α3代入，独立列比较系数得x=(5−s,4−s,s−4,s)^T，s任意；可作完整性直证，避免只背通解结构。"
+      ],
+      "boundary": "SOL现尺度明确允许简单列系数读取与rank-nullity核方向数，不额外RANK；不能把任意大型参数方程求解都归B-A。A只给4列，不擅自假设4×4方阵。"
+    }
+  ],
+  "methodLibraryDecision": "上述4范围均已在对应局部approvedDefinitions.scope，无需新增定义/批准支持题计数。保持原尺度，不修改库。",
+  "prerequisiteAndCompletenessPlan": [
+    {
+      "topic": "列组合、张成、线性无关、秩",
+      "needed": "先说明Ax就是按x各分量作列组合；无关的含义是零组合只有全零系数；张成空间是全部列组合，秩为最多独立列数。若用e1/e2反证，先解释其具体坐标。"
+    },
+    {
+      "topic": "子式与秩",
+      "needed": "说明k阶子式从k行k列交叉取出，不要求连续；非零k阶子式意味着相应k整列独立。秩r的子式刻画需要有行消元/主元依据，不能把未讲刻画当定义外突然公式。"
+    },
+    {
+      "topic": "齐次、基础解系、维数",
+      "needed": "基础解系是无关且能线性表出所有齐次解的一组；维数是基向量数。m×n矩阵消元有r主元、n−r自由变量，单位自由坐标构造n−r基解解释公式，而非无来由只给4−r。"
+    },
+    {
+      "topic": "伴随秩三分支",
+      "needed": "使用U51伴随恒等式。r=n给非零标量乘可逆逆；r=n−1给非零子式保证A*非零且其列落入1维kerA；r≤n−2给全(n−1)阶子式0。中支不能遗漏非零下界。"
+    },
+    {
+      "topic": "包含与相等",
+      "needed": "2020先用A*A0核每列是解，再用非零A12推出列1/3/4独立；三维空间包含于三维核才相等，须解释独立3向量已经填满全部方向。"
+    },
+    {
+      "topic": "非齐次全解",
+      "needed": "给特解后做任意解减特解进入齐次核，再反向验证任意线性组合；或独立列系数给参数全覆盖。参数任意、列维数相容和4个未知坐标明确。"
+    }
+  ],
+  "correctExpressions": {
+    "M2-2018-Q08": "r(A,AB)=r(A)，第1式",
+    "M2-2019-Q07": "0，第1值",
+    "M2-2020-Q07": "x=k1α1+k2α3+k3α4，第3式",
+    "M2-2025-Q16": "x=(1,0,0,4)^T+k(1,1,−1,−1)^T，k任意"
+  },
+  "independence": "读题面后先完整自主推导冻结，再读方法库；未读旧题解/新正文。任务已有结构风险提示，不冒称无提示盲审。",
+  "sourceStatus": "当前仅读来源元数据，未在本批重渲或实看原卷。",
+  "studentStatus": "本批有一项证明补全待修，不授整批教学通过；无学生实测/WPS声明",
+  "writeBoundary": "只写隔离rank-system-independent.json和rank-system-review.json",
+  "status": "pending-required-finding",
+  "priorInputSHA256": {
+    "work/rank-system-main/questions-only.json": "9113c12193d4e16b77d5447eb4c4169868c310374c559546594374c6fe38d40b",
+    "work/agents/remaining-math/rank-system-independent.json": "9f8262a679c8680f7ab656d582467fe126c27488cc09d4e8fbf6915cb7b31d2c",
+    "data/方法与组合总表.json": "ae2c2bb9b1ece7f750608af3bc72ebf795501cb6bfb5f1f401171a865f923171"
+  },
+  "closedInitialFindings": [
+    {
+      "id": "RS-BODY-PENDING",
+      "status": "closed-review-completed",
+      "reason": "完整U52-U54全部sections已逐条审，新发现的一处证明衔接另列。"
+    },
+    {
+      "id": "RS-LABEL-SOURCE",
+      "status": "closed-with-root-source-evidence",
+      "reason": "采用主控本批实看四原卷页的标签证据；sourceSnapshots所列A-D顺序与学生正文逐项一致，正确A/A/C。本人本轮未重新看原页，不冒称独立页图核验。"
+    }
+  ],
+  "sourceCoverage": {
+    "fullTextComparison": "四个question的stem加按顺序完整options.text，与sourceSnapshot.verifiedStem仅替换数学定界符及移除历史标签后逐字一致。2020每选项的“任意常数”全部保留。",
+    "ranges": "四原题均WHOLE，无拆增问，无缺原条件。",
+    "sourceBoundary": "已读快照题面、范围、来源、选项结构及paperReview；原卷页本批由主控实看，本审不重渲PDF。"
+  },
+  "perUnitReview": [
+    {
+      "unitId": "U52",
+      "parentIds": [
+        "M2-2018-Q08"
+      ],
+      "status": "passed",
+      "blockCount": 18,
+      "checks": [
+        "同长度列向量、线性组合、生成空间、独立、基/维数及列秩按必要顺序说明，未默认空间术语已有。",
+        "AB第j列组合式逐项正确，原A仍包含于拼接且新列全在原空间，双向空间不变的理由完整。",
+        "B反例BA新增第二方向秩2/1；C反例秩2/max1；D反例横拼秩1而分别转置横拼秩2，均为合法2阶矩阵，四选项全核。",
+        "转置的横拼转竖拼解释正确；阶梯主元算法限定非零除数，行变换可逆保持解与列间关系。",
+        "r主元和n−r自由变量对应基础解系：依次自由坐标单位取值能生成全解且独立，向量数与解的数量区分清楚。",
+        "备注只含选法、误区、必要补救；没有作者管理信息。"
+      ]
+    },
+    {
+      "unitId": "U53",
+      "parentIds": [
+        "M2-2019-Q07",
+        "M2-2020-Q07"
+      ],
+      "status": "pending-one-proof-bridge",
+      "blockCount": 22,
+      "checks": [
+        "子式任取等数行列及非零小矩阵推出对应整列独立正确；逆向存在非零原子式需本finding补严。",
+        "伴随秩三分支n≥2条件清楚：满秩用非零标量逆；秩n−1分支有非零子式下界及一维核上界；低秩所有余子式0。",
+        "2019四未知基础解系2个给rA2、A*0，A正确；B/C/D各自排除理由准确。",
+        "2020 A12保留行2/3/4列1/3/4，负号不影响非零；不可逆与非零3阶子式夹出rA3，再给伴随秩1、核维数3。",
+        "A*A0确使原列进入伴随核；三独立列加整个核维数3补齐全部解，不把包含当相等。",
+        "2020三个错项统一反例α2=0，α1=e2、α3=e3、α4=e4；e_i已定义，A12=−1、秩3，错项各只有2方向，反证完整。",
+        "公式、表格和补救聚焦删行列、左右乘次序及维数；原“任意常数”全留，没有把真实题改为练习。"
+      ]
+    },
+    {
+      "unitId": "U54",
+      "parentIds": [
+        "M2-2025-Q16"
+      ],
+      "status": "passed",
+      "blockCount": 15,
+      "checks": [
+        "明确A只有4列、行数未指定，不误加4×4；x四坐标由列数决定。",
+        "α4=α1+α2−α3代入两侧正确，独立列系数唯一由差为0推出，三方程完整等价。",
+        "x4=t任意给(5−t,4−t,t−4,t)^T，k=4−t给p+k v且参数全覆盖。",
+        "任意k代回成立；每个解必满足三系数等式故有相应t/k，双向通解完整性明确。",
+        "特解与齐次方向的解释就地随乘A验证给出，不要求额外秩算法；原SOL尺度完整适用。",
+        "短补救只针对漏自由项/方向符号/独立条件，没有多余管理说明。"
+      ]
+    }
+  ],
+  "notationChecks": {
+    "threeJSONParsed": true,
+    "allMathDollarPairs": true,
+    "sourceStemPlusOptionsExactMatch": true,
+    "matrixRowSeparators": "矩阵示例保留合法双反斜杠，未见减转义",
+    "nativeMathVisuals": "公式/表格足够，不需附加图",
+    "renderBoundary": "未做Word/WPS数学字段实际排版或跳转验收，仅源数学标记审查。"
+  },
+  "classificationDecision": "保持既有RANK/RANK/RANK/SOL及原批准范围，不改变方法定义或增加支持题计数。",
+  "nextReviewScope": "只窄核U53 RANK_MINORS修订及三JSON完整差异；未改正文数学/来源复用本报告。"
+}

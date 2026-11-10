@@ -1,0 +1,849 @@
+{
+  "schemaVersion": "main-learning-body-v1",
+  "unitId": "U23",
+  "workedParentIds": [
+    "M2-2020-Q17"
+  ],
+  "sections": [
+    {
+      "id": "U23_START",
+      "title": "多元函数极值：候选、判别与值",
+      "level": 2,
+      "blocks": [
+        {
+          "kind": "question",
+          "parentId": "M2-2020-Q17",
+          "rangeIds": [
+            "M2-2020-Q17-WHOLE"
+          ],
+          "stem": "（17）（本题满分10分）求函数 \\(f(x,y)=x^3+8y^3-xy\\) 的极值。",
+          "options": [],
+          "score": 10,
+          "sources": [
+            {
+              "sourceId": "src4",
+              "relativePath": "资料/真题原卷/2020年考研数学（二）真题.pdf",
+              "absolutePath": "D:\\ChatGPT\\数二手册\\数二手册word版\\资料\\真题原卷\\2020年考研数学（二）真题.pdf",
+              "physicalPage": 4,
+              "printedPage": "3",
+              "sha256": "16418550646092f294bc9e2987f405f26061270ffda0d731ff992c036ae96a69",
+              "historicalSHA256": "16418550646092f294bc9e2987f405f26061270ffda0d731ff992c036ae96a69",
+              "hashMatchesHistorical": true,
+              "imagePath": "work/agents/2023/fullbook-audit/2020-paper-p4.png",
+              "imageAbsolutePath": "D:\\ChatGPT\\数二手册\\数二手册word版\\work\\agents\\2023\\fullbook-audit\\2020-paper-p4.png",
+              "imageSHA256": "0ff29439658aca6159427f9149dc332e10a217d4c4049a82527f129d61aea28b",
+              "historicalActuallyViewed": true,
+              "actuallyViewedThisCompilation": false,
+              "viewingEvidenceFile": "work/agents/2023/fullbook-audit/batch19-review.json",
+              "viewingEvidenceFileSHA256": "c15481b2d2c9cf07596d39901c457754da27dc5b2d9b0b49a2bee0041073a157"
+            },
+            {
+              "sourceId": "src17",
+              "relativePath": "资料/答案解析/数学二解析2020.pdf",
+              "absolutePath": "D:\\ChatGPT\\数二手册\\数二手册word版\\资料\\答案解析\\数学二解析2020.pdf",
+              "physicalPage": 5,
+              "printedPage": "183",
+              "sha256": "19bea13de6d530127921a3917f0dabdbd5e6f158d3ae6747426611de5b553f2c",
+              "historicalSHA256": "19bea13de6d530127921a3917f0dabdbd5e6f158d3ae6747426611de5b553f2c",
+              "hashMatchesHistorical": true,
+              "imagePath": "work/agents/2023/fullbook-audit/2020-answer-p5.png",
+              "imageAbsolutePath": "D:\\ChatGPT\\数二手册\\数二手册word版\\work\\agents\\2023\\fullbook-audit\\2020-answer-p5.png",
+              "imageSHA256": "2de0a6c8bf9bb0a596a722cc459e15d968f39a16505be1000c3983f2a5894ae1",
+              "historicalActuallyViewed": true,
+              "actuallyViewedThisCompilation": false,
+              "viewingEvidenceFile": "work/agents/2023/fullbook-audit/batch19-review.json",
+              "viewingEvidenceFileSHA256": "c15481b2d2c9cf07596d39901c457754da27dc5b2d9b0b49a2bee0041073a157"
+            },
+            {
+              "sourceId": "src17",
+              "relativePath": "资料/答案解析/数学二解析2020.pdf",
+              "absolutePath": "D:\\ChatGPT\\数二手册\\数二手册word版\\资料\\答案解析\\数学二解析2020.pdf",
+              "physicalPage": 6,
+              "printedPage": "184",
+              "sha256": "19bea13de6d530127921a3917f0dabdbd5e6f158d3ae6747426611de5b553f2c",
+              "historicalSHA256": "19bea13de6d530127921a3917f0dabdbd5e6f158d3ae6747426611de5b553f2c",
+              "hashMatchesHistorical": true,
+              "imagePath": "work/agents/2023/fullbook-audit/2020-answer-p6.png",
+              "imageAbsolutePath": "D:\\ChatGPT\\数二手册\\数二手册word版\\work\\agents\\2023\\fullbook-audit\\2020-answer-p6.png",
+              "imageSHA256": "f8a664d8d91587c2244b673b4f7bcaae95107916bcdce8507f9ebf1ebaf996f2",
+              "historicalActuallyViewed": true,
+              "actuallyViewedThisCompilation": false,
+              "viewingEvidenceFile": "work/agents/2023/fullbook-audit/batch19-review.json",
+              "viewingEvidenceFileSHA256": "c15481b2d2c9cf07596d39901c457754da27dc5b2d9b0b49a2bee0041073a157"
+            }
+          ],
+          "originalParts": []
+        },
+        {
+          "kind": "note",
+          "text": "考点：偏导、驻点与局部极值。先找齐候选，再判断类型，最后代回求值；局部极小不等于全局最小。",
+          "styleRole": "旁注"
+        }
+      ]
+    },
+    {
+      "id": "MEXT_BASIC",
+      "title": "先分清要判断的对象",
+      "level": 2,
+      "blocks": [
+        {
+          "kind": "paragraph",
+          "text": "局部极小：在这个点附近，函数值都不比该点小；局部极大反过来。严格极值要求附近其他点的值严格大于或小于该点。鞍点附近既有更大值，也有更小值。"
+        },
+        {
+          "kind": "paragraph",
+          "text": "函数在内点可微时，局部极值点必须满足 $f_x=f_y=0$。因为沿横向、纵向各自限制成一元函数，都要满足一元极值的导数为0。满足这两式的点叫驻点；它只是候选。"
+        },
+        {
+          "kind": "paragraph",
+          "text": "本题是多项式，定义域为整个平面，所有偏导连续，没有定义域边界或不可微点需要另补候选。"
+        }
+      ]
+    },
+    {
+      "id": "MEXT_STATIONARY",
+      "title": "把全部实驻点解出来",
+      "level": 2,
+      "blocks": [
+        {
+          "kind": "equation",
+          "latex": "f_x=3x^2-y,\\qquad f_y=24y^2-x.",
+          "editable": true
+        },
+        {
+          "kind": "equation",
+          "latex": "y=3x^2,\\qquad24(3x^2)^2-x=x(216x^3-1)=0.",
+          "editable": true
+        },
+        {
+          "kind": "paragraph",
+          "text": "不要先除以 $x$，否则会漏掉原点。分成 $x=0$ 和另一个因子为0两支，再代回 $y$："
+        },
+        {
+          "kind": "equation",
+          "latex": "(x,y)=(0,0),\\quad\\left(\\frac16,\\frac1{12}\\right).",
+          "editable": true
+        },
+        {
+          "kind": "paragraph",
+          "text": "实数立方方程只有一个实根，所以除此以外没有实驻点。"
+        }
+      ]
+    },
+    {
+      "id": "MEXT_TEST",
+      "title": "二阶判别：写出条件再使用",
+      "level": 2,
+      "blocks": [
+        {
+          "kind": "paragraph",
+          "text": "在驻点附近二阶偏导连续时，记 $A=f_{xx}$、$B=f_{xy}$、$C=f_{yy}$，这三个值都取在待判的驻点。令 $\\Delta=AC-B^2$。"
+        },
+        {
+          "kind": "table",
+          "headers": [
+            "二阶数据",
+            "可以判断什么"
+          ],
+          "rows": [
+            [
+              "$\\Delta>0,\\ A>0$",
+              "严格局部极小"
+            ],
+            [
+              "$\\Delta>0,\\ A<0$",
+              "严格局部极大"
+            ],
+            [
+              "$\\Delta<0$",
+              "鞍点"
+            ],
+            [
+              "$\\Delta=0$",
+              "本判别法无结论，须另查"
+            ]
+          ]
+        },
+        {
+          "kind": "note",
+          "text": "判别针对驻点。不能在任意点算出判别式就宣布极值，也不能把判别式为0当作无极值的证明。",
+          "styleRole": "旁注"
+        },
+        {
+          "kind": "equation",
+          "latex": "f_{xx}=6x,\\qquad f_{xy}=-1,\\qquad f_{yy}=48y.",
+          "editable": true
+        },
+        {
+          "kind": "table",
+          "headers": [
+            "驻点",
+            "A、B、C",
+            "判别"
+          ],
+          "rows": [
+            [
+              "(0,0)",
+              "0，−1，0",
+              "$\\Delta=-1<0$，鞍点"
+            ],
+            [
+              "$(1/6,1/12)$",
+              "1，−1，4",
+              "$\\Delta=3>0$ 且 $A>0$，严格局部极小"
+            ]
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "text": "原点也能直接回查：沿 $y=0$ 有 $f(x,0)=x^3$，任意接近0都能找到正值和负值，因此原点不是极值点。"
+        }
+      ]
+    },
+    {
+      "id": "MEXT_VALUE",
+      "title": "函数值另算一行，防止漏负号",
+      "level": 2,
+      "blocks": [
+        {
+          "kind": "equation",
+          "latex": "f\\left(\\frac16,\\frac1{12}\\right)=\\frac1{216}+8\\cdot\\frac1{1728}-\\frac1{72}=\\frac{1+1-3}{216}=-\\frac1{216}.",
+          "editable": true
+        },
+        {
+          "kind": "paragraph",
+          "text": "全部驻点已查完，因此只有这一处局部极小，无局部极大。沿 $y=0$，函数可向正、负无穷变化，所以也没有全局最大值或最小值。"
+        },
+        {
+          "kind": "note",
+          "text": "本题参考解析末步极小值漏了负号。按原函数三项分别代入，极小值为负。",
+          "styleRole": "旁注"
+        },
+        {
+          "kind": "table",
+          "headers": [
+            "最早卡点",
+            "返回动作"
+          ],
+          "rows": [
+            [
+              "驻点漏解",
+              "回未除x的因式分解，保留两支"
+            ],
+            [
+              "有驻点就报极值",
+              "先查二阶条件与判别式"
+            ],
+            [
+              "极小值写成正",
+              "分三项代值再通分"
+            ],
+            [
+              "把局部说成全局",
+              "区分附近与整个定义域，核 $y=0$ 的行为"
+            ]
+          ]
+        },
+        {
+          "kind": "note",
+          "text": "考场保留两条驻点方程、未除x的因式分解、全部驻点及各点的 $A,B,C,\\Delta$，最后给局部极小值 $-1/216$ 并说明无极大值。定义与三项代值的口头说明可压缩，驻点不能直接当极值点。",
+          "styleRole": "旁注"
+        }
+      ]
+    }
+  ],
+  "authorMetadata": {
+    "stage": "隔离审稿",
+    "sourcePackage": "work/agents/2023/fullbook-audit/astra-remaining-compilation.json",
+    "sourcePackageSHA256": "e8e20830f920022cbbfc38cf60fd86ef23468019336c5f4ae852c0b389f7e378",
+    "sourceSnapshots": {
+      "M2-2020-Q17": {
+        "parentId": "M2-2020-Q17",
+        "year": 2020,
+        "kind": "solution",
+        "score": 10,
+        "authorOnlyReserved": false,
+        "fullOriginal": "（17）（本题满分10分）求函数 \\(f(x,y)=x^3+8y^3-xy\\) 的极值。",
+        "options": [],
+        "originalTasks": [
+          {
+            "rangeId": "M2-2020-Q17-WHOLE",
+            "originalMarker": null,
+            "text": "（17）（本题满分10分）求函数 \\(f(x,y)=x^3+8y^3-xy\\) 的极值。",
+            "sharedConditions": "（17）（本题满分10分）求函数 \\(f(x,y)=x^3+8y^3-xy\\) 的极值。",
+            "sourceBlocked": false,
+            "teachingStepIds": [
+              "M2-2020-Q17-STEP-01",
+              "M2-2020-Q17-STEP-02",
+              "M2-2020-Q17-STEP-03",
+              "M2-2020-Q17-STEP-04",
+              "M2-2020-Q17-STEP-05",
+              "M2-2020-Q17-STEP-06"
+            ],
+            "priorPartOutputUsed": null
+          }
+        ],
+        "originalGraphics": {
+          "status": "主控已核无独立原题图",
+          "items": []
+        },
+        "teachingSource": {
+          "file": "work/agents/2023/fullbook-audit/batch19-teaching.json",
+          "pointer": "/lessons/0",
+          "sha256": "6f066ffd5b61eef2e9867538851f608e9520318e55825873fde9d25f30345bfc"
+        },
+        "mathSource": {
+          "file": "work/agents/2023/fullbook-audit/batch19-review.json",
+          "pointer": "/items/0",
+          "sha256": "c15481b2d2c9cf07596d39901c457754da27dc5b2d9b0b49a2bee0041073a157"
+        },
+        "allHistoricalCoveragePointers": [
+          {
+            "rangeId": "M2-2020-Q17-WHOLE",
+            "originalMarker": null,
+            "text": "（17）（本题满分10分）求函数 \\(f(x,y)=x^3+8y^3-xy\\) 的极值。",
+            "sharedConditions": "（17）（本题满分10分）求函数 \\(f(x,y)=x^3+8y^3-xy\\) 的极值。",
+            "mathEvidence": [
+              {
+                "file": "work/agents/2023/fullbook-audit/batch19-review.json",
+                "pointer": "/items/0/stableMainSolution",
+                "basis": "实际完整作者主体字段存在；不是引用路径或旧规范草稿。"
+              },
+              {
+                "file": "work/agents/2023/fullbook-audit/batch19-review.json",
+                "pointer": "/items/0/independentDerivation",
+                "basis": "实际完整作者主体字段存在；不是引用路径或旧规范草稿。"
+              },
+              {
+                "file": "work/agents/2023/fullbook-audit/batch19-teaching.json",
+                "pointer": "/lessons/0/teachingSteps",
+                "basis": "实际完整作者主体字段存在；不是引用路径或旧规范草稿。"
+              }
+            ],
+            "teachingEvidence": [
+              {
+                "file": "work/agents/2023/fullbook-audit/batch19-teaching.json",
+                "pointer": "/lessons/0/teachingSteps",
+                "basis": "实际逐步作者正文；完整性为作者覆盖申报，不等于教学质量验收。"
+              }
+            ]
+          }
+        ],
+        "sources": [
+          {
+            "sourceId": "src4",
+            "relativePath": "资料/真题原卷/2020年考研数学（二）真题.pdf",
+            "absolutePath": "D:\\ChatGPT\\数二手册\\数二手册word版\\资料\\真题原卷\\2020年考研数学（二）真题.pdf",
+            "physicalPage": 4,
+            "printedPage": "3",
+            "sha256": "16418550646092f294bc9e2987f405f26061270ffda0d731ff992c036ae96a69",
+            "historicalSHA256": "16418550646092f294bc9e2987f405f26061270ffda0d731ff992c036ae96a69",
+            "hashMatchesHistorical": true,
+            "imagePath": "work/agents/2023/fullbook-audit/2020-paper-p4.png",
+            "imageAbsolutePath": "D:\\ChatGPT\\数二手册\\数二手册word版\\work\\agents\\2023\\fullbook-audit\\2020-paper-p4.png",
+            "imageSHA256": "0ff29439658aca6159427f9149dc332e10a217d4c4049a82527f129d61aea28b",
+            "historicalActuallyViewed": true,
+            "actuallyViewedThisCompilation": false,
+            "viewingEvidenceFile": "work/agents/2023/fullbook-audit/batch19-review.json",
+            "viewingEvidenceFileSHA256": "c15481b2d2c9cf07596d39901c457754da27dc5b2d9b0b49a2bee0041073a157"
+          },
+          {
+            "sourceId": "src17",
+            "relativePath": "资料/答案解析/数学二解析2020.pdf",
+            "absolutePath": "D:\\ChatGPT\\数二手册\\数二手册word版\\资料\\答案解析\\数学二解析2020.pdf",
+            "physicalPage": 5,
+            "printedPage": "183",
+            "sha256": "19bea13de6d530127921a3917f0dabdbd5e6f158d3ae6747426611de5b553f2c",
+            "historicalSHA256": "19bea13de6d530127921a3917f0dabdbd5e6f158d3ae6747426611de5b553f2c",
+            "hashMatchesHistorical": true,
+            "imagePath": "work/agents/2023/fullbook-audit/2020-answer-p5.png",
+            "imageAbsolutePath": "D:\\ChatGPT\\数二手册\\数二手册word版\\work\\agents\\2023\\fullbook-audit\\2020-answer-p5.png",
+            "imageSHA256": "2de0a6c8bf9bb0a596a722cc459e15d968f39a16505be1000c3983f2a5894ae1",
+            "historicalActuallyViewed": true,
+            "actuallyViewedThisCompilation": false,
+            "viewingEvidenceFile": "work/agents/2023/fullbook-audit/batch19-review.json",
+            "viewingEvidenceFileSHA256": "c15481b2d2c9cf07596d39901c457754da27dc5b2d9b0b49a2bee0041073a157"
+          },
+          {
+            "sourceId": "src17",
+            "relativePath": "资料/答案解析/数学二解析2020.pdf",
+            "absolutePath": "D:\\ChatGPT\\数二手册\\数二手册word版\\资料\\答案解析\\数学二解析2020.pdf",
+            "physicalPage": 6,
+            "printedPage": "184",
+            "sha256": "19bea13de6d530127921a3917f0dabdbd5e6f158d3ae6747426611de5b553f2c",
+            "historicalSHA256": "19bea13de6d530127921a3917f0dabdbd5e6f158d3ae6747426611de5b553f2c",
+            "hashMatchesHistorical": true,
+            "imagePath": "work/agents/2023/fullbook-audit/2020-answer-p6.png",
+            "imageAbsolutePath": "D:\\ChatGPT\\数二手册\\数二手册word版\\work\\agents\\2023\\fullbook-audit\\2020-answer-p6.png",
+            "imageSHA256": "f8a664d8d91587c2244b673b4f7bcaae95107916bcdce8507f9ebf1ebaf996f2",
+            "historicalActuallyViewed": true,
+            "actuallyViewedThisCompilation": false,
+            "viewingEvidenceFile": "work/agents/2023/fullbook-audit/batch19-review.json",
+            "viewingEvidenceFileSHA256": "c15481b2d2c9cf07596d39901c457754da27dc5b2d9b0b49a2bee0041073a157"
+          }
+        ],
+        "priorExposure": "已阅历史原卷、解析及自己完整推导；本批复用已实看证据并重核字节哈希，不称再次看页或盲审。",
+        "sourceComparison": "原卷无误；解析物理6页/印刷184末步把1/6³+1/6³-3/6³写为+1/6³，终值漏负号。正确是-1/216；驻点和Hessian判断其余一致。",
+        "candidateSingleAlternatives": {
+          "candidateExplanation": "驻点与Hessian完整判断，原点可用一条带符号路径替代判别式。",
+          "completeMathematicalDiscussionRetainedAt": "M2-2020-Q17-FULL-MATH",
+          "formalDecision": null
+        },
+        "methodLibrarySnapshot": "candidate-v0.2-with-local-approvals",
+        "originalConditionsVersusInterpretation": "按fullOriginal保留原条件；区间有效性和定理前提在讲解中说明，来源歧义不补成原文。",
+        "finalClassification": null,
+        "finalTeachingApproval": null,
+        "sectionId": "M2-2020-Q17-AFTER"
+      }
+    },
+    "classificationDecisions": {
+      "M2-2020-Q17": {
+        "classification": "单题型",
+        "methodIds": [
+          "M-MEXT"
+        ],
+        "methodId": "M-MEXT",
+        "methodVersion": "G3-differential30-root-v1.0",
+        "reason": "梯度零给(0,0),(1/6,1/12)，Hessian行列式分别−1、3，后点极小−1/216，前点鞍点；无极大。",
+        "alternativeReview": "单MEXT列齐驻点并完整分型，不把附加无全局最小的检查当原问额外方法。",
+        "nonBasicMethodCountUpperBound": 1,
+        "completeWitness": {
+          "sourceFile": "work/astra-87-root-reviewed-content.json",
+          "sha256": "648341a119165f08942578ed25bcf68300654fb777e3613cb41468304f5579f8",
+          "parentId": "M2-2020-Q17",
+          "completeBlocks": [
+            {
+              "id": "M2-2020-Q17-STEP-01",
+              "stepNumber": 1,
+              "title": "列两个一阶偏导",
+              "blocks": [
+                {
+                  "type": "paragraph",
+                  "text": "$f_x=3x^{2}-y$，$f_y=24y^{2}-x$。极值的候选点必须同时使两者为$0$。",
+                  "id": "M2-2020-Q17-STEP-01-body",
+                  "runs": [
+                    {
+                      "type": "math",
+                      "source": "f_x=3x²-y",
+                      "latex": "f_x=3x^{2}-y",
+                      "editable": true,
+                      "conversion": "reviewed-source-math-span"
+                    },
+                    {
+                      "type": "text",
+                      "text": "，"
+                    },
+                    {
+                      "type": "math",
+                      "source": "f_y=24y²-x",
+                      "latex": "f_y=24y^{2}-x",
+                      "editable": true,
+                      "conversion": "reviewed-source-math-span"
+                    },
+                    {
+                      "type": "text",
+                      "text": "。极值的候选点必须同时使两者为"
+                    },
+                    {
+                      "type": "math",
+                      "source": "0",
+                      "latex": "0",
+                      "editable": true,
+                      "conversion": "reviewed-source-math-span"
+                    },
+                    {
+                      "type": "text",
+                      "text": "。"
+                    }
+                  ],
+                  "sourceText": "f_x=3x²-y，f_y=24y²-x。极值的候选点必须同时使两者为0。",
+                  "mathTypesetting": "exact-span-normalized-candidate"
+                }
+              ]
+            },
+            {
+              "id": "M2-2020-Q17-STEP-02",
+              "stepNumber": 2,
+              "title": "把候选点解完整",
+              "blocks": [
+                {
+                  "type": "paragraph",
+                  "text": "由$y=3x^{2}$代入另一式得$x(216x^{3}-1)=0$，所以$x=0$或$1/6$，对应$y=0$或$1/12$。只有两个实驻点。",
+                  "id": "M2-2020-Q17-STEP-02-body",
+                  "runs": [
+                    {
+                      "type": "text",
+                      "text": "由"
+                    },
+                    {
+                      "type": "math",
+                      "source": "y=3x²",
+                      "latex": "y=3x^{2}",
+                      "editable": true,
+                      "conversion": "reviewed-source-math-span"
+                    },
+                    {
+                      "type": "text",
+                      "text": "代入另一式得"
+                    },
+                    {
+                      "type": "math",
+                      "source": "x(216x³-1)=0",
+                      "latex": "x(216x^{3}-1)=0",
+                      "editable": true,
+                      "conversion": "reviewed-source-math-span"
+                    },
+                    {
+                      "type": "text",
+                      "text": "，所以"
+                    },
+                    {
+                      "type": "math",
+                      "source": "x=0",
+                      "latex": "x=0",
+                      "editable": true,
+                      "conversion": "reviewed-source-math-span"
+                    },
+                    {
+                      "type": "text",
+                      "text": "或"
+                    },
+                    {
+                      "type": "math",
+                      "source": "1/6",
+                      "latex": "1/6",
+                      "editable": true,
+                      "conversion": "reviewed-source-math-span"
+                    },
+                    {
+                      "type": "text",
+                      "text": "，对应"
+                    },
+                    {
+                      "type": "math",
+                      "source": "y=0",
+                      "latex": "y=0",
+                      "editable": true,
+                      "conversion": "reviewed-source-math-span"
+                    },
+                    {
+                      "type": "text",
+                      "text": "或"
+                    },
+                    {
+                      "type": "math",
+                      "source": "1/12",
+                      "latex": "1/12",
+                      "editable": true,
+                      "conversion": "reviewed-source-math-span"
+                    },
+                    {
+                      "type": "text",
+                      "text": "。只有两个实驻点。"
+                    }
+                  ],
+                  "sourceText": "由y=3x²代入另一式得x(216x³-1)=0，所以x=0或1/6，对应y=0或1/12。只有两个实驻点。",
+                  "mathTypesetting": "exact-span-normalized-candidate"
+                }
+              ]
+            },
+            {
+              "id": "M2-2020-Q17-STEP-03",
+              "stepNumber": 3,
+              "title": "判断原点",
+              "blocks": [
+                {
+                  "type": "paragraph",
+                  "text": "$f_{xx}=6x$、$f_{xy}=-1$、$f_{yy}=48y$。原点的判别式$0\\cdot 0-(-1)^{2}=-1<0$，为鞍点；也可沿$y=0$看$x^{3}$正负都有，直接排除极值。",
+                  "id": "M2-2020-Q17-STEP-03-body",
+                  "runs": [
+                    {
+                      "type": "math",
+                      "source": "f_xx=6x",
+                      "latex": "f_{xx}=6x",
+                      "editable": true,
+                      "conversion": "reviewed-source-math-span"
+                    },
+                    {
+                      "type": "text",
+                      "text": "、"
+                    },
+                    {
+                      "type": "math",
+                      "source": "f_xy=-1",
+                      "latex": "f_{xy}=-1",
+                      "editable": true,
+                      "conversion": "reviewed-source-math-span"
+                    },
+                    {
+                      "type": "text",
+                      "text": "、"
+                    },
+                    {
+                      "type": "math",
+                      "source": "f_yy=48y",
+                      "latex": "f_{yy}=48y",
+                      "editable": true,
+                      "conversion": "reviewed-source-math-span"
+                    },
+                    {
+                      "type": "text",
+                      "text": "。原点的判别式"
+                    },
+                    {
+                      "type": "math",
+                      "source": "0·0-(-1)²=-1<0",
+                      "latex": "0\\cdot 0-(-1)^{2}=-1<0",
+                      "editable": true,
+                      "conversion": "reviewed-source-math-span"
+                    },
+                    {
+                      "type": "text",
+                      "text": "，为鞍点；也可沿"
+                    },
+                    {
+                      "type": "math",
+                      "source": "y=0",
+                      "latex": "y=0",
+                      "editable": true,
+                      "conversion": "reviewed-source-math-span"
+                    },
+                    {
+                      "type": "text",
+                      "text": "看"
+                    },
+                    {
+                      "type": "math",
+                      "source": "x³",
+                      "latex": "x^{3}",
+                      "editable": true,
+                      "conversion": "reviewed-source-math-span"
+                    },
+                    {
+                      "type": "text",
+                      "text": "正负都有，直接排除极值。"
+                    }
+                  ],
+                  "sourceText": "f_xx=6x、f_xy=-1、f_yy=48y。原点的判别式0·0-(-1)²=-1<0，为鞍点；也可沿y=0看x³正负都有，直接排除极值。",
+                  "mathTypesetting": "exact-span-normalized-candidate"
+                }
+              ]
+            },
+            {
+              "id": "M2-2020-Q17-STEP-04",
+              "stepNumber": 4,
+              "title": "判断另一个驻点",
+              "blocks": [
+                {
+                  "type": "paragraph",
+                  "text": "在$(1/6,1/12)$二阶数据为$1$、$-1$、$4$，判别式$1\\cdot 4-1=3>0$且$f_{xx}>0$，故是严格局部极小点。",
+                  "id": "M2-2020-Q17-STEP-04-body",
+                  "runs": [
+                    {
+                      "type": "text",
+                      "text": "在"
+                    },
+                    {
+                      "type": "math",
+                      "source": "(1/6,1/12)",
+                      "latex": "(1/6,1/12)",
+                      "editable": true,
+                      "conversion": "reviewed-source-math-span"
+                    },
+                    {
+                      "type": "text",
+                      "text": "二阶数据为"
+                    },
+                    {
+                      "type": "math",
+                      "source": "1",
+                      "latex": "1",
+                      "editable": true,
+                      "conversion": "reviewed-source-math-span"
+                    },
+                    {
+                      "type": "text",
+                      "text": "、"
+                    },
+                    {
+                      "type": "math",
+                      "source": "-1",
+                      "latex": "-1",
+                      "editable": true,
+                      "conversion": "reviewed-source-math-span"
+                    },
+                    {
+                      "type": "text",
+                      "text": "、"
+                    },
+                    {
+                      "type": "math",
+                      "source": "4",
+                      "latex": "4",
+                      "editable": true,
+                      "conversion": "reviewed-source-math-span"
+                    },
+                    {
+                      "type": "text",
+                      "text": "，判别式"
+                    },
+                    {
+                      "type": "math",
+                      "source": "1·4-1=3>0",
+                      "latex": "1\\cdot 4-1=3>0",
+                      "editable": true,
+                      "conversion": "reviewed-source-math-span"
+                    },
+                    {
+                      "type": "text",
+                      "text": "且"
+                    },
+                    {
+                      "type": "math",
+                      "source": "f_xx>0",
+                      "latex": "f_{xx}>0",
+                      "editable": true,
+                      "conversion": "reviewed-source-math-span"
+                    },
+                    {
+                      "type": "text",
+                      "text": "，故是严格局部极小点。"
+                    }
+                  ],
+                  "sourceText": "在(1/6,1/12)二阶数据为1、-1、4，判别式1·4-1=3>0且f_xx>0，故是严格局部极小点。",
+                  "mathTypesetting": "exact-span-normalized-candidate"
+                }
+              ]
+            },
+            {
+              "id": "M2-2020-Q17-STEP-05",
+              "stepNumber": 5,
+              "title": "细算函数值",
+              "blocks": [
+                {
+                  "type": "paragraph",
+                  "text": "$x^{3}=1/216$，$8y^{3}=1/216$，$xy=1/72=3/216$，所以极小值$(1+1-3)/216=-1/216$。参考解析末步漏了负号，不能照抄正值。",
+                  "id": "M2-2020-Q17-STEP-05-body",
+                  "runs": [
+                    {
+                      "type": "math",
+                      "source": "x³=1/216",
+                      "latex": "x^{3}=1/216",
+                      "editable": true,
+                      "conversion": "reviewed-source-math-span"
+                    },
+                    {
+                      "type": "text",
+                      "text": "，"
+                    },
+                    {
+                      "type": "math",
+                      "source": "8y³=1/216",
+                      "latex": "8y^{3}=1/216",
+                      "editable": true,
+                      "conversion": "reviewed-source-math-span"
+                    },
+                    {
+                      "type": "text",
+                      "text": "，"
+                    },
+                    {
+                      "type": "math",
+                      "source": "xy=1/72=3/216",
+                      "latex": "xy=1/72=3/216",
+                      "editable": true,
+                      "conversion": "reviewed-source-math-span"
+                    },
+                    {
+                      "type": "text",
+                      "text": "，所以极小值"
+                    },
+                    {
+                      "type": "math",
+                      "source": "(1+1-3)/216=-1/216",
+                      "latex": "(1+1-3)/216=-1/216",
+                      "editable": true,
+                      "conversion": "reviewed-source-math-span"
+                    },
+                    {
+                      "type": "text",
+                      "text": "。参考解析末步漏了负号，不能照抄正值。"
+                    }
+                  ],
+                  "sourceText": "x³=1/216，8y³=1/216，xy=1/72=3/216，所以极小值(1+1-3)/216=-1/216。参考解析末步漏了负号，不能照抄正值。",
+                  "mathTypesetting": "exact-span-normalized-candidate"
+                }
+              ]
+            },
+            {
+              "id": "M2-2020-Q17-STEP-06",
+              "stepNumber": 6,
+              "title": "说明结论范围",
+              "blocks": [
+                {
+                  "type": "paragraph",
+                  "text": "没有其他驻点，所以无极大值。沿$y=0$，$x$趋负无穷使$f$趋负无穷，因此本题的极小是局部极小，不是全局最小。",
+                  "id": "M2-2020-Q17-STEP-06-body",
+                  "runs": [
+                    {
+                      "type": "text",
+                      "text": "没有其他驻点，所以无极大值。沿"
+                    },
+                    {
+                      "type": "math",
+                      "source": "y=0",
+                      "latex": "y=0",
+                      "editable": true,
+                      "conversion": "reviewed-source-math-span"
+                    },
+                    {
+                      "type": "text",
+                      "text": "，"
+                    },
+                    {
+                      "type": "math",
+                      "source": "x",
+                      "latex": "x",
+                      "editable": true,
+                      "conversion": "reviewed-source-math-span"
+                    },
+                    {
+                      "type": "text",
+                      "text": "趋负无穷使"
+                    },
+                    {
+                      "type": "math",
+                      "source": "f",
+                      "latex": "f",
+                      "editable": true,
+                      "conversion": "reviewed-source-math-span"
+                    },
+                    {
+                      "type": "text",
+                      "text": "趋负无穷，因此本题的极小是局部极小，不是全局最小。"
+                    }
+                  ],
+                  "sourceText": "没有其他驻点，所以无极大值。沿y=0，x趋负无穷使f趋负无穷，因此本题的极小是局部极小，不是全局最小。",
+                  "mathTypesetting": "exact-span-normalized-candidate"
+                }
+              ]
+            }
+          ],
+          "stepIds": [
+            "M2-2020-Q17-STEP-01",
+            "M2-2020-Q17-STEP-02",
+            "M2-2020-Q17-STEP-03",
+            "M2-2020-Q17-STEP-04",
+            "M2-2020-Q17-STEP-05",
+            "M2-2020-Q17-STEP-06"
+          ]
+        },
+        "evidence": "qa/全册-微分三十题分类主控终裁.json",
+        "reviewer": "主控完整原题与数学逐项复读仲裁；既有Astra推导已对照，新代理分类审查未取得",
+        "scopeLimit": "固定方法尺度与本册合理路线；不是全册教学、格式或学生通过。"
+      }
+    },
+    "exportPolicy": "只导出sections；作者快照不导出",
+    "navigation": "后置"
+  }
+}

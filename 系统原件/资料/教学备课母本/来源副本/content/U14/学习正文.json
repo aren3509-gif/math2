@@ -1,0 +1,628 @@
+{
+  "schemaVersion": "main-learning-body-v1",
+  "unitId": "U14",
+  "workedParentIds": [
+    "M2-2018-Q16"
+  ],
+  "sections": [
+    {
+      "id": "U14_START",
+      "title": "十四  从积分等式求未知函数",
+      "level": 1,
+      "blocks": [
+        {
+          "kind": "question",
+          "id": "Q_M2_2018_Q16",
+          "parentId": "M2-2018-Q16",
+          "rangeIds": [
+            "M2-2018-Q16-P01",
+            "M2-2018-Q16-P02"
+          ],
+          "stem": "已知连续函数 $f(x)$ 满足 $\\displaystyle\\int_0^xf(t)dt+\\int_0^xtf(x-t)dt=ax^2$。 （Ⅰ）求 $f(x)$； （Ⅱ）若 $f(x)$ 在区间 $[0,1]$ 上的平均值为1，求 $a$ 的值。",
+          "options": null,
+          "score": 10,
+          "sources": [
+            {
+              "sourceId": "src15",
+              "kind": "answer",
+              "relativePath": "资料/答案解析/数学二解析2018.pdf",
+              "physicalPage": 4,
+              "printedPage": null,
+              "sha256": "8ae8abbeed79616d36038f5b70f7c69a6a5005c09377327f6b842d9267a4d501",
+              "pageVerification": "本轮已实看此物理页对应完整题面/题解段；原历史定位保留为来源身份，不再表示当前未读。"
+            },
+            {
+              "sourceId": "src15",
+              "kind": "answer",
+              "relativePath": "资料/答案解析/数学二解析2018.pdf",
+              "physicalPage": 5,
+              "printedPage": null,
+              "sha256": "8ae8abbeed79616d36038f5b70f7c69a6a5005c09377327f6b842d9267a4d501",
+              "pageVerification": "本轮已实看此物理页对应完整题面/题解段；原历史定位保留为来源身份，不再表示当前未读。"
+            },
+            {
+              "sourceId": "src2",
+              "kind": "paper",
+              "relativePath": "资料/真题原卷/2018年考研数学（二）真题.pdf",
+              "physicalPage": 2,
+              "printedPage": 2,
+              "sha256": "c4d973842c720bc8fcbaf49cc5971dab307bdeafa4a58b181537c59f7dcaa22e",
+              "pageVerification": "主控原页已核"
+            }
+          ],
+          "originalParts": [
+            {
+              "rangeId": "M2-2018-Q16-P01",
+              "label": "（Ⅰ）",
+              "originalText": "（Ⅰ）求 $f(x)$；"
+            },
+            {
+              "rangeId": "M2-2018-Q16-P02",
+              "label": "（Ⅱ）",
+              "originalText": "（Ⅱ）若 $f(x)$ 在区间 $[0,1]$ 上的平均值为1，求 $a$ 的值。"
+            }
+          ]
+        },
+        {
+          "kind": "heading",
+          "text": "两问怎样连接",
+          "id": null,
+          "level": 3
+        },
+        {
+          "kind": "paragraph",
+          "text": "第Ⅰ问先从积分等式求出函数，暂时保留参数a；第Ⅱ问把这个函数放入平均值条件，再确定a。"
+        },
+        {
+          "kind": "note",
+          "text": "第Ⅰ问考点　积分换元、变限积分求导、初值方程。难点是最初只知连续；先换元把未知函数留在积分变量里，再合法求导。",
+          "styleRole": "旁注"
+        },
+        {
+          "kind": "note",
+          "text": "第Ⅱ问考点　函数平均值。先写定义，核区间长，再代入前问结果。",
+          "styleRole": "旁注"
+        },
+        {
+          "kind": "reference",
+          "text": "不会换积分变量：回查变量与上下限",
+          "target": "PART_SUB_BASIC",
+          "resolution": "正文定位；跳转阶段统一接线"
+        },
+        {
+          "kind": "reference",
+          "text": "先补变限积分的求导条件",
+          "target": "VOLT_FTC",
+          "resolution": "正文定位；跳转阶段统一接线"
+        },
+        {
+          "kind": "reference",
+          "text": "先补一阶线性方程",
+          "target": "ODE_I01",
+          "resolution": "正文定位；跳转阶段统一接线"
+        }
+      ]
+    },
+    {
+      "id": "VOLT_FTC",
+      "title": "连续函数的积分  可以先求导",
+      "level": 2,
+      "blocks": [
+        {
+          "kind": "paragraph",
+          "text": "在一个包含0的区间内，若 $f$ 连续，定义"
+        },
+        {
+          "kind": "equation",
+          "latex": "F(x)=\\int_0^xf(t)\\,dt.",
+          "editable": true
+        },
+        {
+          "kind": "paragraph",
+          "text": "要算F的导数，先写它的差商。相邻两次积分相减，只留下从x到x+h的那一小段："
+        },
+        {
+          "kind": "equation",
+          "latex": "\\frac{F(x+h)-F(x)}h=\\frac1h\\int_x^{x+h}f(t)\\,dt.",
+          "editable": true
+        },
+        {
+          "kind": "paragraph",
+          "text": "连续性保证：t足够靠近x时，f(t)与f(x)的差可以任意小。上式与f(x)的差，就是这段小区间内这些差的平均；其绝对值也可以任意小。h从左右趋0都成立。"
+        },
+        {
+          "kind": "equation",
+          "latex": "\\left|\\frac1h\\int_x^{x+h}\\bigl[f(t)-f(x)\\bigr]\\,dt\\right|\\le\\sup_{t\\in I_h}|f(t)-f(x)|\\longrightarrow0.",
+          "editable": true
+        },
+        {
+          "kind": "paragraph",
+          "text": "这里 $h\\ne0$，$I_h$ 是端点为 $x$、$x+h$ 的小闭区间。积分方向和 $h$ 的正负一起处理，估计用区间长度 $|h|$，所以左右都成立。"
+        },
+        {
+          "kind": "equation",
+          "latex": "F^\\prime(x)=f(x).",
+          "editable": true
+        },
+        {
+          "kind": "heading",
+          "text": "分清谁已经可导",
+          "id": null,
+          "level": 3
+        },
+        {
+          "kind": "paragraph",
+          "text": "得到的是积分函数F可导；并没有得到原来的f可导。因此，看到f(x−t)不能立即写出f′(x−t)。下面先通过等式把f表示成已知可导函数。"
+        },
+        {
+          "kind": "note",
+          "text": "同理，若 $f$ 连续，则 $u f(u)$ 也连续，所以 $G(x)=\\int_0^xu f(u)\\,du$ 可导，$G^\\prime(x)=x f(x)$。这个规则先用在积分上。",
+          "styleRole": "旁注"
+        },
+        {
+          "kind": "reference",
+          "text": "返回原题换元",
+          "target": "VOLT_SUB",
+          "resolution": "正文定位；跳转阶段统一接线"
+        }
+      ]
+    },
+    {
+      "id": "ODE_I01",
+      "title": "一阶线性方程  凑成乘积导数",
+      "level": 2,
+      "blocks": [
+        {
+          "kind": "paragraph",
+          "text": "微分方程中，未知量是函数。最高只出现一阶导数，并且函数与导数都只出现一次，能写成下面形式时，可使用这一方法："
+        },
+        {
+          "kind": "equation",
+          "latex": "y^\\prime+p(x)y=q(x).",
+          "editable": true
+        },
+        {
+          "kind": "paragraph",
+          "text": "在所求区间内，先核p、q连续。若原方程的y′前还有系数，除它以前先核它不为0；为0的点另查，不能一除了之。"
+        },
+        {
+          "kind": "heading",
+          "text": "找一个不为0的乘数",
+          "id": null,
+          "level": 3
+        },
+        {
+          "kind": "paragraph",
+          "text": "取p的一个原函数P，使P′=p，再设$\\mu=e^{P(x)}$。因为指数总是正数，乘除μ不会丢解。"
+        },
+        {
+          "kind": "equation",
+          "latex": "\\mu=e^{P(x)}>0,\\qquad\\mu^\\prime=p\\mu.",
+          "editable": true
+        },
+        {
+          "kind": "paragraph",
+          "text": "把原方程两边都乘μ。按乘积求导法则，左边恰好是："
+        },
+        {
+          "kind": "equation",
+          "latex": "\\mu y^\\prime+\\mu p y=\\mu y^\\prime+\\mu^\\prime y=(\\mu y)^\\prime.",
+          "editable": true
+        },
+        {
+          "kind": "equation",
+          "latex": "(\\mu y)^\\prime=\\mu q,\\qquad\\mu y=\\int\\mu q\\,dx+C.",
+          "editable": true
+        },
+        {
+          "kind": "paragraph",
+          "text": "最后除以μ得到y；若题目给某点的函数值，就代进去确定C。这就是积分因子法：乘数μ的作用，是把两项凑成一个乘积的导数。"
+        },
+        {
+          "kind": "note",
+          "text": "回查　先验μ′/μ=p，再将求出的y代回原方程和初值。只验方程会漏掉常数是否正确。",
+          "styleRole": "旁注"
+        },
+        {
+          "kind": "reference",
+          "text": "返回本题初值方程",
+          "target": "VOLT_SOLVE",
+          "resolution": "正文定位；跳转阶段统一接线"
+        },
+        {
+          "kind": "heading",
+          "text": "写通解和用初值，是两个动作",
+          "level": 3,
+          "id": null
+        },
+        {
+          "kind": "paragraph",
+          "text": "积分常数 $C$ 在每个所求连通区间内固定。先保留它写通解，再用初值求出它；初值点和所求点必须在同一个系数连续的区间内。"
+        },
+        {
+          "kind": "note",
+          "text": "若标准化时除过可能为零的系数，要回原方程另查零点；本题 $f^\\prime+f=2a$ 的首项系数恒为1，因此无需补除法分支。",
+          "styleRole": "旁注"
+        }
+      ]
+    },
+    {
+      "id": "VOLT_SUB",
+      "title": "第Ⅰ问第一笔  把x移出未知函数",
+      "level": 2,
+      "blocks": [
+        {
+          "kind": "reference",
+          "text": "2018年第16题完整题面",
+          "target": "Q_M2_2018_Q16",
+          "resolution": "正文定位；跳转阶段统一接线"
+        },
+        {
+          "kind": "paragraph",
+          "text": "原式第二项含f(x−t)。取u=x−t，把f的自变量变成积分变量u。此时t=x−u，dt=−du。端点也一起换："
+        },
+        {
+          "kind": "table",
+          "headers": [
+            "原变量t",
+            "新变量u=x−t"
+          ],
+          "rows": [
+            [
+              "$0$",
+              "$x$"
+            ],
+            [
+              "$x$",
+              "$0$"
+            ]
+          ]
+        },
+        {
+          "kind": "equation",
+          "latex": "\\int_0^xtf(x-t)\\,dt=\\int_x^0(x-u)f(u)(-du).",
+          "editable": true
+        },
+        {
+          "kind": "equation",
+          "latex": "=\\int_0^x(x-u)f(u)\\,du=x\\int_0^xf(u)\\,du-\\int_0^xu f(u)\\,du.",
+          "editable": true
+        },
+        {
+          "kind": "paragraph",
+          "text": "这里x是对u积分时固定的参数，可以移到积分号外。拆开后，未知函数内部不再含x；下面只需对变限积分求导。"
+        },
+        {
+          "kind": "equation",
+          "latex": "F(x)=\\int_0^xf(u)\\,du,\\qquad G(x)=\\int_0^xu f(u)\\,du.",
+          "editable": true
+        },
+        {
+          "kind": "equation",
+          "latex": "F(x)+xF(x)-G(x)=ax^2.",
+          "editable": true
+        },
+        {
+          "kind": "note",
+          "text": "检查动作　−du和交换上下限只能一起处理一次。这个定积分换元等式在x为负时也成立，不需要额外假设x>0。",
+          "styleRole": "旁注"
+        }
+      ]
+    },
+    {
+      "id": "VOLT_DERIVE",
+      "title": "第一次求导  同时补出可导与初值",
+      "level": 2,
+      "blocks": [
+        {
+          "kind": "equation",
+          "latex": "F+xF-G=ax^2.",
+          "editable": true
+        },
+        {
+          "kind": "paragraph",
+          "text": "由上一页的连续性，F′=f，G′=xf。对中间的乘积xF求导时，要保留F+xF′两项："
+        },
+        {
+          "kind": "equation",
+          "latex": "f+(F+xf)-xf=2ax,\\qquad f+F=2ax.",
+          "editable": true
+        },
+        {
+          "kind": "heading",
+          "text": "为什么现在才可以再求导",
+          "id": null,
+          "level": 3
+        },
+        {
+          "kind": "equation",
+          "latex": "f=2ax-F.",
+          "editable": true
+        },
+        {
+          "kind": "paragraph",
+          "text": "右边2ax和F都可导，所以与它相等的f也可导。现在对f+F=2ax再求导，才得到合法的一阶方程："
+        },
+        {
+          "kind": "equation",
+          "latex": "f^\\prime+f=2a.",
+          "editable": true
+        },
+        {
+          "kind": "heading",
+          "text": "初值从原关系里找",
+          "id": null,
+          "level": 3
+        },
+        {
+          "kind": "paragraph",
+          "text": "在第一次求导得到的f+F=2ax中，令x=0。上下限相同的积分F(0)=0，因此："
+        },
+        {
+          "kind": "equation",
+          "latex": "f(0)+0=0,\\qquad f(0)=0.",
+          "editable": true
+        },
+        {
+          "kind": "note",
+          "text": "不要直接把原积分式代0当成f(0)=0：那一步只有0=0。初值来自第一次求导后的关系。",
+          "styleRole": "旁注"
+        }
+      ]
+    },
+    {
+      "id": "VOLT_SOLVE",
+      "title": "解初值方程  再返回原等式",
+      "level": 2,
+      "blocks": [
+        {
+          "kind": "equation",
+          "latex": "f^\\prime+f=2a,\\qquad f(0)=0.",
+          "editable": true
+        },
+        {
+          "kind": "paragraph",
+          "text": "这里p=1，取积分因子$\\mu=e^x$。a是常数，乘后右端$2ae^x$可以直接积分："
+        },
+        {
+          "kind": "equation",
+          "latex": "(e^xf)^\\prime=2ae^x,\\qquad e^xf=2ae^x+C.",
+          "editable": true
+        },
+        {
+          "kind": "paragraph",
+          "text": "令x=0并用f(0)=0：0=2a+C，所以C=−2a。第Ⅰ问结果为："
+        },
+        {
+          "kind": "equation",
+          "latex": "\\boxed{f(x)=2a(1-e^{-x})}.",
+          "editable": true
+        },
+        {
+          "kind": "heading",
+          "text": "求导可能丢掉常数  所以回验原积分式",
+          "id": null,
+          "level": 3
+        },
+        {
+          "kind": "paragraph",
+          "text": "由所得函数，$F(x)=2a(x+e^{-x}-1)$，于是 $f+F=2ax$。把原积分式左边减右边记为R："
+        },
+        {
+          "kind": "equation",
+          "latex": "R(x)=F(x)+xF(x)-G(x)-ax^2.",
+          "editable": true
+        },
+        {
+          "kind": "equation",
+          "latex": "R^\\prime(x)=f(x)+F(x)-2ax=0,\\qquad R(0)=0.",
+          "editable": true
+        },
+        {
+          "kind": "paragraph",
+          "text": "导数恒0说明R是常数，再由R(0)=0知它处处为0。因此求出的函数确实满足原积分式，没有多带一个不符合原条件的解。"
+        },
+        {
+          "kind": "note",
+          "text": "考场保留换元后的F+xF−G、一次求导的f+F=2ax，再由f=2ax−F说明f可导，写出f′+f=2a和f(0)=0；随后用积分因子、初值求出f。连续性如何推出可导的长解释可压缩，不能直接假设f可导。",
+          "styleRole": "旁注"
+        }
+      ]
+    },
+    {
+      "id": "VOLT_AVG",
+      "title": "第Ⅱ问  平均值先乘区间长",
+      "level": 2,
+      "blocks": [
+        {
+          "kind": "paragraph",
+          "text": "连续函数在 $[a,b]$ 上的平均值，是定积分除以区间长，其中 $a<b$："
+        },
+        {
+          "kind": "equation",
+          "latex": "\\text{平均值}=\\frac1{b-a}\\int_a^bf(x)\\,dx.",
+          "editable": true
+        },
+        {
+          "kind": "paragraph",
+          "text": "本题区间是[0,1]，长为1，平均值也是1，故所需定积分必须等于1。这里的区间端点与原题参数a含义不同；实际计算直接用0、1。"
+        },
+        {
+          "kind": "equation",
+          "latex": "1=\\int_0^1f(x)\\,dx=2a\\int_0^1(1-e^{-x})\\,dx.",
+          "editable": true
+        },
+        {
+          "kind": "paragraph",
+          "text": "$-e^{-x}$ 的原函数是 $e^{-x}$，求导时会带出负号："
+        },
+        {
+          "kind": "equation",
+          "latex": "1=2a[x+e^{-x}]_0^1=2a[(1+e^{-1})-1]=\\frac{2a}{e}.",
+          "editable": true
+        },
+        {
+          "kind": "equation",
+          "latex": "\\boxed{a=\\frac e2}.",
+          "editable": true
+        },
+        {
+          "kind": "heading",
+          "text": "回查两问是否都答了",
+          "id": null,
+          "level": 3
+        },
+        {
+          "kind": "paragraph",
+          "text": "第Ⅰ问保留参数写出了整个函数；第Ⅱ问才用平均值确定参数。把 $a=e/2$ 代入，$f=e(1-e^{-x})$，在 $[0,1]$ 上的积分确为1。"
+        },
+        {
+          "kind": "note",
+          "text": "考场先写平均值乘区间长等于定积分，再代入前问f并算得1=2a/e，得到a=e/2。积分的逐行口头说明可压缩，平均值条件及原式回验的依据须保留。",
+          "styleRole": "旁注"
+        }
+      ]
+    },
+    {
+      "id": "VOLT_REMEDY",
+      "title": "积分方程  卡点与返回步骤",
+      "level": 2,
+      "blocks": [
+        {
+          "kind": "table",
+          "headers": [
+            "症状",
+            "短补与返回"
+          ],
+          "rows": [
+            [
+              "直接对未知f(x−t)求导",
+              {
+                "text": "先换元，把x从f里面移出来",
+                "target": "VOLT_SUB"
+              }
+            ],
+            [
+              "不清楚连续能推出什么",
+              {
+                "text": "补F′=f，区分F与f",
+                "target": "VOLT_FTC"
+              }
+            ],
+            [
+              "不知道何时能用f′",
+              {
+                "text": "回f=2ax−F，先证明f可导",
+                "target": "VOLT_DERIVE"
+              }
+            ],
+            [
+              "积分后常数没定",
+              {
+                "text": "回一次导数关系取x=0",
+                "target": "VOLT_DERIVE"
+              }
+            ],
+            [
+              "不会凑乘积导数",
+              {
+                "text": "核μ′/μ=p后再乘",
+                "target": "ODE_I01"
+              }
+            ],
+            [
+              "平均值与积分混淆",
+              {
+                "text": "先除区间长，再代本题0、1",
+                "target": "VOLT_AVG"
+              }
+            ]
+          ]
+        },
+        {
+          "kind": "heading",
+          "text": "把方法接起来",
+          "id": null,
+          "level": 3
+        },
+        {
+          "kind": "paragraph",
+          "text": "换元的输出是F+xF−G；连续性使它可导。第一次求导给f+F=2ax，同时推出f可导和初值。第二次求导给一阶方程；解出的f再送入平均值条件。"
+        },
+        {
+          "kind": "reference",
+          "text": "任务　从积分等式求未知函数",
+          "target": "VOLT_SUB",
+          "resolution": "正文定位；跳转阶段统一接线"
+        },
+        {
+          "kind": "reference",
+          "text": "知识　一阶线性方程",
+          "target": "ODE_I01",
+          "resolution": "正文定位；跳转阶段统一接线"
+        },
+        {
+          "kind": "reference",
+          "text": "题号　2018年第16题",
+          "target": "Q_M2_2018_Q16",
+          "resolution": "正文定位；跳转阶段统一接线"
+        }
+      ]
+    }
+  ],
+  "authorMetadata": {
+    "stage": "隔离审查稿，未接入主册",
+    "source": "content/U14/正文源.json",
+    "classificationDecisions": [
+      {
+        "rangeId": "M2-2018-Q16-P01",
+        "decision": {
+          "classification": "组合题型",
+          "methodIds": [
+            "M-ISUB",
+            "M-ODE1"
+          ],
+          "methodId": null,
+          "methodVersion": "G3-U14-U16-local-v1.0",
+          "reason": "先用u=x−t改变被积未知函数的自变量、端点与微分，得到F+xF−G。之后F′=f、G′=xf是已批准B-I；两次有限求导及由f=2ax−F补可导性不额外数方法。最后真正求f′+f=2a的初值解需要M-ODE1。",
+          "alternativeReview": "M-ODE1输入必须已经是一阶方程，不覆盖原积分关系。M-ISUB输出是等价积分式，不求未知函数。M-INTD现输出仅导数关系或等价方程，也不能独自给f。可用已限定的卷积微分算法把前段记M-INTD，但仍要接M-ODE1；不要同时将同一FTC动作重复算作第三方法。",
+          "evidence": "qa/全册-U14-U16分类主控终裁.json",
+          "handoffs": [
+            {
+              "input": "连续f的原积分式",
+              "action": "合法换元与拆分",
+              "output": "F+xF−G=ax²，F′=f，G′=xf"
+            },
+            {
+              "input": "前式与连续性",
+              "action": "基础求导并回补可导性与初值",
+              "output": "f′+f=2a，f(0)=0"
+            },
+            {
+              "input": "此一阶初值方程",
+              "action": "积分因子e^x",
+              "output": "f=2a(1−e^(−x))并回验原积分式"
+            }
+          ]
+        }
+      },
+      {
+        "rangeId": "M2-2018-Q16-P02",
+        "decision": {
+          "classification": "单题型",
+          "methodIds": [
+            "M-AVG"
+          ],
+          "methodId": "M-AVG",
+          "methodVersion": "G3-U14-U16-local-v1.0",
+          "reason": "输入前问f及区间[0,1]；平均值定义给2a/e=1，解一次方程a=e/2。",
+          "alternativeReview": "完全成立；不因代入前问公式再次计解ODE，也不为指数基础积分额外计ISUB。若脱离前问独做，所需f仍须求出，不把条件依赖隐去。",
+          "evidence": "qa/全册-U14-U16分类主控终裁.json"
+        }
+      }
+    ],
+    "rootSourceMathEvidence": "qa/全册-主控方程积分四题.json",
+    "navigation": "后置",
+    "exportPolicy": "只导出sections；预留题2022Q18不导出"
+  }
+}

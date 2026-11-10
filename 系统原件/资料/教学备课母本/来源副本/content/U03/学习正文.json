@@ -1,0 +1,461 @@
+{
+  "schemaVersion": "main-learning-body-v1",
+  "unitId": "U03",
+  "workedParentIds": [
+    "M2-2019-Q14"
+  ],
+  "sections": [
+    {
+      "id": "U03_START",
+      "title": "三  行列式展开与倍加",
+      "level": 1,
+      "blocks": [
+        {
+          "kind": "question",
+          "id": "Q_M2_2019_Q14",
+          "parentId": "M2-2019-Q14",
+          "rangeIds": [
+            "M2-2019-Q14-WHOLE"
+          ],
+          "stem": "已知矩阵 $A=\\begin{pmatrix}1&-1&0&0\\\\-2&1&-1&1\\\\3&-2&2&-1\\\\0&0&3&4\\end{pmatrix}$，$A_{ij}$ 表示 $|A|$ 中 $(i,j)$ 元的代数余子式，则 $A_{11}-A_{12}=$ ______。",
+          "options": null,
+          "score": 4,
+          "sources": [
+            {
+              "sourceId": "src3",
+              "path": "资料/真题原卷/2019年考研数学（二）真题.pdf",
+              "sha256": "283a55598e5cc520eff263ae30ed5c5eaf3896bb46435ac720a07871a6cd01a9",
+              "physicalPage": 2,
+              "printedPage": 2,
+              "agentViewed": true
+            },
+            {
+              "sourceId": "src16",
+              "path": "资料/答案解析/数学二解析2019.pdf",
+              "sha256": "9b4d596acfa9e88c1ed468c0af0fbfa05b18d6053ee83da90e7ee01b2473516c",
+              "physicalPage": 3,
+              "printedPage": 173,
+              "agentViewed": true
+            }
+          ],
+          "originalParts": []
+        },
+        {
+          "kind": "heading",
+          "text": "学完要能做什么",
+          "id": null,
+          "level": 3
+        },
+        {
+          "kind": "paragraph",
+          "text": "读清行和列，认出按行展开，用倍加制造零元，把四阶行列式降到二阶。先补下面的短知识，再完整带做。"
+        },
+        {
+          "kind": "note",
+          "text": "只需会负数乘法和加减；本单元不依赖导数。",
+          "styleRole": "旁注"
+        },
+        {
+          "kind": "reference",
+          "text": "先分清矩阵与行列式",
+          "target": "LADET_BASIC",
+          "resolution": "正文定位；跳转阶段统一接线"
+        },
+        {
+          "kind": "reference",
+          "text": "跟着原题完整算",
+          "target": "LADET_WORKED",
+          "resolution": "正文定位；跳转阶段统一接线"
+        },
+        {
+          "kind": "reference",
+          "text": "做完后的检查与补救",
+          "target": "LADET_REMEDY",
+          "resolution": "正文定位；跳转阶段统一接线"
+        }
+      ]
+    },
+    {
+      "id": "LADET_BASIC",
+      "title": "矩阵  行列式与余子式",
+      "level": 2,
+      "blocks": [
+        {
+          "kind": "paragraph",
+          "text": "矩阵按行和列排放元素。第 $i$ 行第 $j$ 列的元素写 $a_{ij}$；先读行号 $i$，再读列号 $j$。$n$ 行 $n$ 列叫 $n$ 阶方阵。圆括号表示矩阵 $A$，竖线 $|A|$ 表示由这个方阵得到的一个数，叫行列式；不是对每个元素分别取绝对值。"
+        },
+        {
+          "kind": "equation",
+          "latex": "A=\\begin{pmatrix}p&q\\\\r&s\\end{pmatrix},\\qquad |A|=\\begin{vmatrix}p&q\\\\r&s\\end{vmatrix}=ps-qr",
+          "editable": true
+        },
+        {
+          "kind": "paragraph",
+          "text": "二阶行列式先算左上乘右下，再减右上乘左下。四阶式可以通过按行展开降成三阶，再降成二阶，不需要背四阶的长公式。"
+        },
+        {
+          "kind": "heading",
+          "text": "删掉一行一列",
+          "id": "LADET_COFACTOR",
+          "level": 3
+        },
+        {
+          "kind": "paragraph",
+          "text": "删去第 $i$ 行、第 $j$ 列，留下的行列式叫余子式 $M_{ij}$。代数余子式还要乘位置符号："
+        },
+        {
+          "kind": "equation",
+          "latex": "A_{ij}=(-1)^{i+j}M_{ij}",
+          "editable": true
+        },
+        {
+          "kind": "paragraph",
+          "text": "每次展开留下较小的行列式后，下一次展开要把它的行和列从1重新编号，再按当前位置的 $(-1)^{i+j}$ 定符号，不沿用原四阶的行列号。原题的 $A_{ij}$ 仍指原方阵的代数余子式。"
+        },
+        {
+          "kind": "figure",
+          "path": "content/U03/assets/余子式删行删列.png",
+          "sha256": "c7ac006cda9cc5c9097660ca0044d41d089cc7471dc42b82037959f506f3a35e",
+          "role": "教学示意"
+        },
+        {
+          "kind": "note",
+          "text": "偶数次幂取正，奇数次幂取负；位置符号与余子式自身算出的正负要分开。",
+          "styleRole": "旁注"
+        }
+      ]
+    },
+    {
+      "id": "LADET_TRANSFORM",
+      "title": "先制造零元  再按行或列展开",
+      "level": 2,
+      "blocks": [
+        {
+          "kind": "heading",
+          "text": "原元素乘自己的代数余子式",
+          "id": null,
+          "level": 3
+        },
+        {
+          "kind": "equation",
+          "latex": "|A|=a_{i1}A_{i1}+a_{i2}A_{i2}+\\cdots+a_{in}A_{in}",
+          "editable": true
+        },
+        {
+          "kind": "paragraph",
+          "text": "这是沿第 i 行展开；沿一列也可这样算。原元素为0，该项就为0，所以先选零最多的一行或一列。"
+        },
+        {
+          "kind": "paragraph",
+          "text": "把某一行的k倍加到另一行，行列式值不变；列也一样。C₂←C₂+C₁表示只改第2列，第1列不动。每行同一位置的新第2列元素都等于旧第2列加旧第1列。"
+        },
+        {
+          "kind": "paragraph",
+          "text": "另外两条规则要和倍加区分：交换两行或两列，行列式变号；把一行或一列整体乘k，行列式也乘k。本题的倍加不改变行列式值；展开时仍要乘所选元素及其位置符号。"
+        },
+        {
+          "kind": "paragraph",
+          "text": "若某行各项都有公因子a，可把a提出为a乘同阶行列式；沿行或列展开才降阶。这是乘法恒等式，不要求a非零。不要为了消元方便直接两边除以a。"
+        },
+        {
+          "kind": "heading",
+          "text": "负号检查",
+          "id": "LADET_NUMBER",
+          "level": 3
+        },
+        {
+          "kind": "paragraph",
+          "text": "括号外有减号时，减去负数会变成加。"
+        },
+        {
+          "kind": "equation",
+          "latex": "(-1)\\cdot4-1\\cdot3=-4-3=-7,\\qquad -11-(-7)=-11+7=-4",
+          "editable": true
+        },
+        {
+          "kind": "paragraph",
+          "text": "先单独算每个乘积，再做最后的加减。若总把−(−7)写成−7，就停在这一行核对，再返回最后的二阶计算。"
+        },
+        {
+          "kind": "note",
+          "text": "写每次操作时指出只改哪一行或哪一列，未改的部分保持原样。",
+          "styleRole": "旁注"
+        }
+      ]
+    },
+    {
+      "id": "LADET_WORKED",
+      "title": "带做  把余子式组合认回原行列式",
+      "level": 2,
+      "blocks": [
+        {
+          "kind": "reference",
+          "text": "2019年第14题完整题面",
+          "target": "Q_M2_2019_Q14",
+          "resolution": "正文定位；跳转阶段统一接线"
+        },
+        {
+          "kind": "note",
+          "text": "考点　代数余子式、按行展开、行倍加。难点是先认回原行列式，再造出只有一个非零元素的行。",
+          "styleRole": "旁注"
+        },
+        {
+          "kind": "paragraph",
+          "text": "题目只要两个代数余子式的差。先观察第一行：它的四个系数恰好是1、−1、0、0。把目标看成一次按行展开，能避免分别算两个三阶行列式。"
+        },
+        {
+          "kind": "equation",
+          "latex": "A_{11}-A_{12}=1A_{11}+(-1)A_{12}+0A_{13}+0A_{14}=|A|",
+          "editable": true
+        },
+        {
+          "kind": "paragraph",
+          "text": "用行倍加造一行只有一个非零元素，减少展开项。先做 $R_3\\leftarrow R_3+R_2$，只改第3行，得到："
+        },
+        {
+          "kind": "equation",
+          "latex": "|A|=\\begin{vmatrix}1&-1&0&0\\\\-2&1&-1&1\\\\1&-1&1&0\\\\0&0&3&4\\end{vmatrix}.",
+          "editable": true
+        },
+        {
+          "kind": "paragraph",
+          "text": "再用刚得到的第3行减去未变的第1行，做 $R_3\\leftarrow R_3-R_1$："
+        },
+        {
+          "kind": "equation",
+          "latex": "|A|=\\begin{vmatrix}1&-1&0&0\\\\-2&1&-1&1\\\\0&0&1&0\\\\0&0&3&4\\end{vmatrix}.",
+          "editable": true
+        },
+        {
+          "kind": "paragraph",
+          "text": "两次都是倍加，行列式值不变。现在沿第3行展开，只有第(3,3)位置的1有贡献，位置符号为 $(-1)^{3+3}=+1$。删去第3行、第3列："
+        },
+        {
+          "kind": "equation",
+          "latex": "|A|=\\begin{vmatrix}1&-1&0\\\\-2&1&1\\\\0&0&4\\end{vmatrix}.",
+          "editable": true
+        },
+        {
+          "kind": "note",
+          "text": "检查　第3行先变成 $(1,-1,1,0)$，再变成 $(0,0,1,0)$；另外三行保持原样。",
+          "styleRole": "旁注"
+        }
+      ]
+    },
+    {
+      "id": "LADET_RESULT",
+      "title": "带做  降到二阶并检查结果",
+      "level": 2,
+      "blocks": [
+        {
+          "kind": "paragraph",
+          "text": "三阶式的行列从1重新编号。沿它的第3行展开，只有第(3,3)位置的4有贡献，位置符号仍为正；删去这行这列，只需算一个二阶式："
+        },
+        {
+          "kind": "equation",
+          "latex": "|A|=4\\begin{vmatrix}1&-1\\\\-2&1\\end{vmatrix}.",
+          "editable": true
+        },
+        {
+          "kind": "equation",
+          "latex": "=4[1\\cdot1-(-1)\\cdot(-2)]=4(1-2)=-4.",
+          "editable": true
+        },
+        {
+          "kind": "paragraph",
+          "text": "所以原题A₁₁−A₁₂=−4。这里A₁₂本身已经含代数余子式符号，开头识别目标时不要另把它变成普通余子式。"
+        },
+        {
+          "kind": "heading",
+          "text": "回查结果",
+          "id": null,
+          "level": 3
+        },
+        {
+          "kind": "paragraph",
+          "text": "结果是−4，还可分别计算原题两个代数余子式检查。原A₁₁=−3，原A₁₂=1，所以A₁₁−A₁₂=−4。这个检查用于查负号。"
+        },
+        {
+          "kind": "note",
+          "text": "若结果不一致，回到原矩阵分别核两个子式。下面的11和−7，分别来自同一对二阶式；代数余子式的位置符号最后只附一次。",
+          "styleRole": "旁注"
+        },
+        {
+          "kind": "equation",
+          "latex": "\\begin{vmatrix}2&-1\\\\3&4\\end{vmatrix}=11,\\qquad\\begin{vmatrix}-1&1\\\\3&4\\end{vmatrix}=-7.",
+          "editable": true
+        },
+        {
+          "kind": "equation",
+          "latex": "A_{11}=1\\cdot11-(-2)\\cdot(-7)=-3.",
+          "editable": true
+        },
+        {
+          "kind": "equation",
+          "latex": "M_{12}=(-2)\\cdot11-3\\cdot(-7)=-1,\\qquad A_{12}=(-1)^3M_{12}=1.",
+          "editable": true
+        },
+        {
+          "kind": "equation",
+          "latex": "A_{11}-A_{12}=-3-1=-4.",
+          "editable": true
+        },
+        {
+          "kind": "heading",
+          "text": "同一路线的紧凑写法",
+          "id": null,
+          "level": 3
+        },
+        {
+          "kind": "equation",
+          "latex": "A_{11}-A_{12}=|A|\\xrightarrow{R_3\\leftarrow R_3+R_2\\text{，再 }R_3\\leftarrow R_3-R_1}\\begin{vmatrix}1&-1&0&0\\\\-2&1&-1&1\\\\0&0&1&0\\\\0&0&3&4\\end{vmatrix}=\\begin{vmatrix}1&-1&0\\\\-2&1&1\\\\0&0&4\\end{vmatrix}=4(1-2)=-4",
+          "editable": true
+        },
+        {
+          "kind": "paragraph",
+          "text": "箭头中的两次行倍加不改变行列式值或阶数；随后两次沿第(3,3)位置展开，才分别降到三阶、二阶。考场可压缩逐元素的口头说明，保留操作、中间行列式、展开系数4及二阶计算。"
+        },
+        {
+          "kind": "reference",
+          "text": "返回倍加和第一次展开",
+          "target": "LADET_WORKED",
+          "resolution": "正文定位；跳转阶段统一接线"
+        }
+      ]
+    },
+    {
+      "id": "LADET_REMEDY",
+      "title": "行列式练习与定点补救",
+      "level": 2,
+      "blocks": [
+        {
+          "kind": "paragraph",
+          "text": "先在练习册闭卷回做2019年第14题，再按题号完成2020年第14题。保留首次过程；做完再核对帮助记录、实际用时和最早卡点。"
+        },
+        {
+          "kind": "table",
+          "headers": [
+            "卡在哪里",
+            "回到哪里",
+            "回来接着做"
+          ],
+          "rows": [
+            [
+              "分不清元素和代数余子式",
+              {
+                "text": "余子式与位置符号",
+                "target": "LADET_COFACTOR"
+              },
+              "重写原第一行展开"
+            ],
+            [
+              "倍加后的数表不对",
+              {
+                "text": "只改目标行或列",
+                "target": "LADET_TRANSFORM"
+              },
+              "逐个核新元素"
+            ],
+            [
+              "降阶后位置符号错误",
+              {
+                "text": "重新编号与位置符号",
+                "target": "LADET_COFACTOR"
+              },
+              "按当前行列号重新展开"
+            ],
+            [
+              "乘法或外层相减错误",
+              {
+                "text": "负号检查",
+                "target": "LADET_NUMBER"
+              },
+              "分别算乘积，再做外层加减"
+            ],
+            [
+              "不知道先沿哪行展开",
+              {
+                "text": "零最多的一行或列",
+                "target": "LADET_TRANSFORM"
+              },
+              "找最少的非零贡献项"
+            ]
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "text": "次日只凭题面重做错步；约一周后与已学内容混合回查。同题回做记录保持情况，不计作另一道未见题。"
+        },
+        {
+          "kind": "heading",
+          "text": "快速查找",
+          "id": null,
+          "level": 3
+        },
+        {
+          "kind": "reference",
+          "text": "任务  余子式组合与降阶",
+          "target": "LADET_WORKED",
+          "resolution": "正文定位；跳转阶段统一接线"
+        },
+        {
+          "kind": "reference",
+          "text": "知识  矩阵与行列式",
+          "target": "LADET_BASIC",
+          "resolution": "正文定位；跳转阶段统一接线"
+        },
+        {
+          "kind": "reference",
+          "text": "2019年第14题题面",
+          "target": "Q_M2_2019_Q14",
+          "resolution": "正文定位；跳转阶段统一接线"
+        },
+        {
+          "kind": "note",
+          "text": "2020年第14题见练习册。2019题参考解析：PDF第3页，印刷第173页。",
+          "styleRole": "旁注"
+        }
+      ]
+    }
+  ],
+  "authorMetadata": {
+    "stage": "正文已接续并补课；新增段待独立教学复核，未发布",
+    "previousSource": "content/U03/正文源.json",
+    "mathAndClassificationEvidence": "qa/全册-主控行列式首批独立推导.json",
+    "classificationDecision": {
+      "classification": "单题型",
+      "methodIds": [
+        "M-DET"
+      ],
+      "methodVersion": "G3-U03-U11-local-v1.0",
+      "witness": [
+        "原第一行(1,−1,0,0)展开即所求A11−A12=det A。",
+        "C2←C2+C1后沿第一行展开，三阶阵为[[-1,-1,1],[1,2,-1],[0,3,4]]，值−11+7=−4。"
+      ],
+      "alternativeReview": [
+        "直接分别求两余子式同样只用展开。"
+      ],
+      "reason": "余子式转换与展开使用同一恒等式。",
+      "rootAdditionalChecks": [],
+      "evidence": "qa/全册-U03至U11分类主控终裁.json",
+      "reviewer": "主控亲算与逐范围仲裁；Astra High 非盲独立重推对照",
+      "scopeLimit": "固定方法库与面向本册读者的合理路线范围；不宣称排除所有数学解法。",
+      "methodId": "M-DET",
+      "selectedTeachingRoute": {
+        "steps": [
+          "原第一行展开认回detA",
+          "R3←R3+R2，再R3←R3−R1",
+          "沿新四阶(3,3)及三阶(3,3)展开",
+          "4[1−2]=−4"
+        ],
+        "status": "本次新教学主线独核通过",
+        "independentEvidence": "work/agents/remaining-math/U03-row-review.json",
+        "historicalWitnessMeaning": "既有witness与旧evidence保留为有效单M-DET替代见证，不冒充当前学生主线"
+      }
+    },
+    "exportPolicy": "仅sections进入学习主册；作者元数据不进学生正文；独立题原题及解答未转入本主册段",
+    "navigation": "保留逻辑定位，集中后验",
+    "visualReview": "只复用已有单图核看；新DOCX实际页未生成、未验",
+    "reviewReuse": "旧来源、分类尺度和有效替代见证复用；本次新R3行倍加主线按U03-row-independent及U03-row-review重新独核。新增教学和当前候选SHA由本次闭环绑定，未授WPS/发布通过。"
+  }
+}

@@ -1,0 +1,77 @@
+{
+  "stage": "选法完成，待完整教学独审",
+  "decisions": [
+    {
+      "parentId": "M2-2018-Q08",
+      "originalRangeIds": [
+        "M2-2018-Q08-WHOLE"
+      ],
+      "completeTask": "判断四个秩等式何者恒真",
+      "selectedRoute": "按列组合证明AB不增加A的生成范围，逐项给反例",
+      "alternatives": [
+        "分块初等列变换亦可，但列组合直接说明为什么"
+      ],
+      "selectionReasons": [
+        "沿已教列组合、基础解系和伴随恒等，逐处给充分性与完整性，避免额外算法和记忆。"
+      ],
+      "conditionsAndBranches": [
+        "A、B均n阶；区分水平拼接后整体转置与分别转置再水平拼接"
+      ],
+      "checkAction": "A成立；B/C/D各给合法2阶反例"
+    },
+    {
+      "parentId": "M2-2019-Q07",
+      "originalRangeIds": [
+        "M2-2019-Q07-WHOLE"
+      ],
+      "completeTask": "求伴随矩阵的秩",
+      "selectedRoute": "基础解系个数→原矩阵秩→三阶子式全零→伴随为零",
+      "alternatives": [
+        "背三支结论可快捷判断，但正文先证明适用条件"
+      ],
+      "selectionReasons": [
+        "沿已教列组合、基础解系和伴随恒等，逐处给充分性与完整性，避免额外算法和记忆。"
+      ],
+      "conditionsAndBranches": [
+        "四阶、基础解系恰2；不是只有两个解"
+      ],
+      "checkAction": "核A秩2、三阶余子式均零，选A"
+    },
+    {
+      "parentId": "M2-2020-Q07",
+      "originalRangeIds": [
+        "M2-2020-Q07-WHOLE"
+      ],
+      "completeTask": "求伴随齐次方程全部解",
+      "selectedRoute": "非零余子式锁原秩3及指定独立列；伴随恒等给包含，三维补齐",
+      "alternatives": [
+        "可直接读伴随中的非零行解方程，但需恢复未知系数，不如列关系稳"
+      ],
+      "selectionReasons": [
+        "沿已教列组合、基础解系和伴随恒等，逐处给充分性与完整性，避免额外算法和记忆。"
+      ],
+      "conditionsAndBranches": [
+        "不可逆；删第1行、第2列留下列1/3/4；不能只验几个向量就是通解"
+      ],
+      "checkAction": "三个独立解且解维数3；用含零第2列的合法矩阵排三错项"
+    },
+    {
+      "parentId": "M2-2025-Q16",
+      "originalRangeIds": [
+        "M2-2025-Q16-WHOLE"
+      ],
+      "completeTask": "求给定列关系的非齐次通解",
+      "selectedRoute": "把第4列换成前3列，独立列系数逐项比较，保留一自由参数",
+      "alternatives": [
+        "先特解加齐次通解也可，用于回查但不重复两套长解"
+      ],
+      "selectionReasons": [
+        "沿已教列组合、基础解系和伴随恒等，逐处给充分性与完整性，避免额外算法和记忆。"
+      ],
+      "conditionsAndBranches": [
+        "A仅给4列，不擅加行数；前3列独立使系数比较充要"
+      ],
+      "checkAction": "任意参数代回；每个解都被系数等式覆盖"
+    }
+  ]
+}

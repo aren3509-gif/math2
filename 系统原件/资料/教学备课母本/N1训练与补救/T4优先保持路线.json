@@ -1,0 +1,96 @@
+{
+  "schemaVersion": 1,
+  "teacherOnly": true,
+  "notLearningFacts": true,
+  "fixedAddedMinutes": 88,
+  "routes": [
+    {
+      "routeId": "T3-R03",
+      "taskId": "S2-M04",
+      "rangeId": "M2-2025-Q16-WHOLE",
+      "day": 6,
+      "order": 6,
+      "resourceId": "D06-retest-04",
+      "minutes": 17,
+      "teacherPackage": "资料/教学备课母本/N1训练与补救/T4完整保持/M04-教师任务包.json",
+      "notReserved": false,
+      "notCompleted": true,
+      "activation": "固定完整复练计划位已计入基线；RF7入口核真实来源、前问、最近帮助与完整时间。来源未成立则保具体未完并补最早断点；不借旧可选入口叠扣。",
+      "fixedEventId": "D06-retest-04"
+    },
+    {
+      "routeId": "T3-R04",
+      "taskId": "S2-F07",
+      "rangeId": "M2-2025-Q22-P02",
+      "day": 25,
+      "order": 9,
+      "resourceId": "D25-retest-01",
+      "minutes": 23,
+      "teacherPackage": "资料/教学备课母本/N1训练与补救/T4完整保持/F07-教师任务包.json",
+      "notReserved": false,
+      "notCompleted": true,
+      "activation": "固定完整复练计划位已计入基线；RF7入口核真实来源、前问、最近帮助与完整时间。来源未成立则保具体未完并补最早断点；不借旧可选入口叠扣。",
+      "fixedEventId": "D25-retest-01"
+    },
+    {
+      "routeId": "T3-R05",
+      "taskId": "S2-V01",
+      "rangeId": "M2-2020-Q17-WHOLE",
+      "day": 27,
+      "order": 10,
+      "resourceId": "D27-retest-01",
+      "minutes": 17,
+      "teacherPackage": "资料/教学备课母本/N1训练与补救/T4完整保持/V01-教师任务包.json",
+      "notReserved": false,
+      "notCompleted": true,
+      "activation": "固定完整复练计划位已计入基线；RF7入口核真实来源、前问、最近帮助与完整时间。来源未成立则保具体未完并补最早断点；不借旧可选入口叠扣。",
+      "fixedEventId": "D27-retest-01"
+    },
+    {
+      "routeId": "T3-R08",
+      "taskId": "S2-A17",
+      "rangeId": "M2-2017-Q19-P02",
+      "day": 28,
+      "order": 9,
+      "resourceId": "D28-retest-02",
+      "minutes": 14,
+      "teacherPackage": "资料/教学备课母本/N1训练与补救/T4完整保持/A17-教师任务包.json",
+      "notReserved": false,
+      "notCompleted": true,
+      "activation": "固定完整复练计划位已计入基线；RF7入口核真实来源、前问、最近帮助与完整时间。来源未成立则保具体未完并补最早断点；不借旧可选入口叠扣。",
+      "fixedEventId": "D28-retest-02"
+    },
+    {
+      "routeId": "T3-R07",
+      "taskId": "S2-D10",
+      "rangeId": "M2-2016-Q13-WHOLE",
+      "day": 28,
+      "order": 10,
+      "resourceId": "D28-retest-03",
+      "minutes": 17,
+      "teacherPackage": "资料/教学备课母本/N1训练与补救/T4完整保持/D10-教师任务包.json",
+      "notReserved": false,
+      "notCompleted": true,
+      "activation": "固定完整复练计划位已计入基线；RF7入口核真实来源、前问、最近帮助与完整时间。来源未成立则保具体未完并补最早断点；不借旧可选入口叠扣。",
+      "fixedEventId": "D28-retest-03"
+    }
+  ],
+  "protectedRepairMinimums": {
+    "25": 20,
+    "27": 20,
+    "28": 19
+  },
+  "day6MutualExclusion": {
+    "fixedEventId": "D06-retest-04",
+    "fixedMinutes": 17,
+    "remainingHeadroomMinutes": 1,
+    "oldForwardMinutes": 26,
+    "rule": "D6固定17已入299；窗外1不足旧26前移或公共准备20；无真实额外释放不得默认启用。"
+  },
+  "policy": "五项已转RF7固定事件，不与旧S2 select/priority_hold重复计费；材料源失败仍记未完成，不删全部必要补救，也不保证任意失败均在30天完成。",
+  "paperRemainingRepairPools": {
+    "25": 27,
+    "27": 21,
+    "28": 19
+  }
+}

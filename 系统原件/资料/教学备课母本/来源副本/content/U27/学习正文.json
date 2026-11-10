@@ -1,0 +1,570 @@
+{
+  "schemaVersion": "main-learning-body-v1",
+  "unitId": "U27",
+  "workedParentIds": [
+    "M2-2016-Q17",
+    "M2-2025-Q19"
+  ],
+  "sections": [
+    {
+      "id": "U27_START",
+      "title": "先得到函数信息，再判断极值",
+      "level": 2,
+      "blocks": [
+        {
+          "kind": "paragraph",
+          "text": "本节把隐函数求导、全微分恢复与驻点判别接起来。先会保持一般等式求偏导、乘积求导、指数与对数的定义域；需要的恢复动作在第二题就地补齐。"
+        }
+      ]
+    },
+    {
+      "id": "IMPLICIT_EXISTS",
+      "title": "隐式方程先核能否确定正函数",
+      "level": 2,
+      "blocks": [
+        {
+          "kind": "question",
+          "parentId": "M2-2016-Q17",
+          "rangeIds": [
+            "M2-2016-Q17-WHOLE"
+          ],
+          "stem": "已知函数 $z=z(x,y)$ 由方程 $(x^2+y^2)z+\\ln z+2(x+y+1)=0$ 确定，求 $z=z(x,y)$ 的极值。",
+          "options": [],
+          "score": 10,
+          "sources": [
+            {
+              "sourceId": "src0",
+              "relativePath": "资料/真题原卷/2016年考研数学（二）真题.pdf",
+              "absolutePath": "D:\\ChatGPT\\数二手册\\数二手册word版\\资料\\真题原卷\\2016年考研数学（二）真题.pdf",
+              "physicalPage": 2,
+              "printedPage": "2",
+              "sha256": "37c1683df5f7df67fa4396468a363dbb79cd1a1bd6c400b3c676acb3685b522c",
+              "historicalSHA256": "37c1683df5f7df67fa4396468a363dbb79cd1a1bd6c400b3c676acb3685b522c",
+              "hashMatchesHistorical": true,
+              "imagePath": "work/agents/2023/fullbook-audit/2016-paper-p2.png",
+              "imageAbsolutePath": "D:\\ChatGPT\\数二手册\\数二手册word版\\work\\agents\\2023\\fullbook-audit\\2016-paper-p2.png",
+              "imageSHA256": "c32f87c0b6e80c00c5b77af93ac0d5e4d776de91b08e936019436462b2667aaa",
+              "historicalActuallyViewed": true,
+              "actuallyViewedThisCompilation": false,
+              "viewingEvidenceFile": "work/agents/2023/fullbook-audit/batch16-review.json",
+              "viewingEvidenceFileSHA256": "4ac27a016fa9871aaefd8754e2dcd43c09ea828828b0e10b62c01f73ab91dbbb"
+            },
+            {
+              "sourceId": "src13",
+              "relativePath": "资料/答案解析/数学二解析2016.pdf",
+              "absolutePath": "D:\\ChatGPT\\数二手册\\数二手册word版\\资料\\答案解析\\数学二解析2016.pdf",
+              "physicalPage": 5,
+              "printedPage": "153",
+              "sha256": "8b3ef1bb98131eae2841b6aebb7282a069a8f8113deb954f9eb2f1d39ee7b98e",
+              "historicalSHA256": "8b3ef1bb98131eae2841b6aebb7282a069a8f8113deb954f9eb2f1d39ee7b98e",
+              "hashMatchesHistorical": true,
+              "imagePath": "work/agents/2023/fullbook-audit/2016-answer-p5.png",
+              "imageAbsolutePath": "D:\\ChatGPT\\数二手册\\数二手册word版\\work\\agents\\2023\\fullbook-audit\\2016-answer-p5.png",
+              "imageSHA256": "b551024be01237d392a72b2e73854bb8a78a7b83307017cf704bfdf3714ce8ae",
+              "historicalActuallyViewed": true,
+              "actuallyViewedThisCompilation": false,
+              "viewingEvidenceFile": "work/agents/2023/fullbook-audit/batch16-review.json",
+              "viewingEvidenceFileSHA256": "4ac27a016fa9871aaefd8754e2dcd43c09ea828828b0e10b62c01f73ab91dbbb"
+            },
+            {
+              "sourceId": "src13",
+              "relativePath": "资料/答案解析/数学二解析2016.pdf",
+              "absolutePath": "D:\\ChatGPT\\数二手册\\数二手册word版\\资料\\答案解析\\数学二解析2016.pdf",
+              "physicalPage": 6,
+              "printedPage": "154",
+              "sha256": "8b3ef1bb98131eae2841b6aebb7282a069a8f8113deb954f9eb2f1d39ee7b98e",
+              "historicalSHA256": "8b3ef1bb98131eae2841b6aebb7282a069a8f8113deb954f9eb2f1d39ee7b98e",
+              "hashMatchesHistorical": true,
+              "imagePath": "work/agents/2023/fullbook-audit/2016-answer-p6.png",
+              "imageAbsolutePath": "D:\\ChatGPT\\数二手册\\数二手册word版\\work\\agents\\2023\\fullbook-audit\\2016-answer-p6.png",
+              "imageSHA256": "f2ea1a2b8b7968eb2d94f75e83c7d7172cd971fc443e5b4088e7e09d028d8b65",
+              "historicalActuallyViewed": true,
+              "actuallyViewedThisCompilation": false,
+              "viewingEvidenceFile": "work/agents/2023/fullbook-audit/batch16-review.json",
+              "viewingEvidenceFileSHA256": "4ac27a016fa9871aaefd8754e2dcd43c09ea828828b0e10b62c01f73ab91dbbb"
+            }
+          ],
+          "originalParts": []
+        },
+        {
+          "kind": "note",
+          "text": "考点：隐函数、驻点、二阶判别。难点：驻点坐标里还含未知的函数值；必须送回原方程确定，不能停在形式导数。",
+          "styleRole": "旁注"
+        },
+        {
+          "kind": "equation",
+          "latex": "F(x,y,z)=(x^2+y^2)z+\\ln z+2(x+y+1),\\qquad z>0.",
+          "editable": true
+        },
+        {
+          "kind": "paragraph",
+          "text": "固定任意 $x,y$，有 $F_z=x^2+y^2+1/z>0$。又当 $z\\to0^+$，$F\\to-\\infty$；当 $z\\to+\\infty$，$F\\to+\\infty$（若 $x=y=0$，对数项仍趋正无穷）。连续且严格递增，故恰有一个正解。"
+        },
+        {
+          "kind": "paragraph",
+          "text": "$F$ 在 $z>0$ 光滑，且 $F_z$ 始终非零，隐函数定理保证每处能按隐函数规则求导。各处唯一正解彼此一致，得到全平面的光滑 $z(x,y)$，没有定义域边界要另补极值。"
+        }
+      ]
+    },
+    {
+      "id": "IMPLICIT_EXT",
+      "title": "从导数交给驻点判别",
+      "level": 2,
+      "blocks": [
+        {
+          "kind": "equation",
+          "latex": "F_z z_x+2xz+2=0,\\qquad F_z z_y+2yz+2=0.",
+          "editable": true
+        },
+        {
+          "kind": "paragraph",
+          "text": "因为 $F_z>0$，驻点满足 $x=y=-1/z$。将这两式代回原方程："
+        },
+        {
+          "kind": "equation",
+          "latex": "\\ln z+2-\\frac2z=0.",
+          "editable": true
+        },
+        {
+          "kind": "paragraph",
+          "text": "左边记为 $h(z)$，则 $h^{\\prime}(z)=1/z+2/z^2>0$，而 $h(1)=0$，因此唯一解为 $z=1$，驻点只有 $(-1,-1)$。"
+        },
+        {
+          "kind": "paragraph",
+          "text": "二阶数据从未代点的一阶等式求出。在驻点处 $z_x=z_y=0$，含一阶导的项归零，留下："
+        },
+        {
+          "kind": "equation",
+          "latex": "F_z z_{xx}+2z=0,\\qquad F_z z_{xy}=0,\\qquad F_z z_{yy}+2z=0.",
+          "editable": true
+        },
+        {
+          "kind": "equation",
+          "latex": "F_z=3,\\qquad A=-\\frac23,\\quad B=0,\\quad C=-\\frac23,\\quad\\Delta=\\frac49>0.",
+          "editable": true
+        },
+        {
+          "kind": "equation",
+          "latex": "\\boxed{z(-1,-1)=1\\text{ 是极大值；无极小值。}}",
+          "editable": true
+        },
+        {
+          "kind": "paragraph",
+          "text": "交接关系：隐函数求导输出全部驻点及二阶数据；二阶判别接收这些数据与光滑条件，决定类型。驻点已查全，才能排除其他极值。"
+        },
+        {
+          "kind": "note",
+          "text": "回查：$F(x,y,1)=(x+1)^2+(y+1)^2\\ge0$，而 $F$ 随 $z$ 严格增，故正根总满足 $z\\le1$，等号仅在 $(-1,-1)$。若二阶正负算反，返回 $F_z z_{xx}+2z=0$ 先看两项符号。",
+          "styleRole": "旁注"
+        },
+        {
+          "kind": "note",
+          "text": "考场保留$z>0$与$F_z$非零、两条一阶等式、驻点回代唯一性、驻点二阶数据与判别结论；可压缩存在唯一的口头解释及常规整理，不省无其他驻点的依据。",
+          "styleRole": "旁注"
+        }
+      ]
+    },
+    {
+      "id": "RESTORE_BASIC",
+      "title": "全微分恢复：积分常数可以依赖另一变量",
+      "level": 2,
+      "blocks": [
+        {
+          "kind": "question",
+          "parentId": "M2-2025-Q19",
+          "rangeIds": [
+            "M2-2025-Q19-WHOLE"
+          ],
+          "stem": "设函数 $f(x,y)$ 可微且满足 $df(x,y)=-2xe^{-y}\\,dx+e^{-y}(x^2-y-1)\\,dy$，$f(0,0)=2$，求 $f(x,y)$，并求 $f(x,y)$ 的极值。",
+          "options": [],
+          "score": 12,
+          "sources": [
+            {
+              "sourceId": "src9",
+              "relativePath": "资料/真题原卷/2025年考研数学（二）真题.pdf",
+              "absolutePath": "D:\\ChatGPT\\数二手册\\数二手册word版\\资料\\真题原卷\\2025年考研数学（二）真题.pdf",
+              "physicalPage": 4,
+              "printedPage": "4",
+              "sha256": "1830ccc34bd127f76b526222d501f11b63bee69a783a4c5984fd83e0f260fd51",
+              "historicalSHA256": "1830ccc34bd127f76b526222d501f11b63bee69a783a4c5984fd83e0f260fd51",
+              "hashMatchesHistorical": true,
+              "imagePath": "work/agents/2023/fullbook-audit/2025-paper-p4.png",
+              "imageAbsolutePath": "D:\\ChatGPT\\数二手册\\数二手册word版\\work\\agents\\2023\\fullbook-audit\\2025-paper-p4.png",
+              "imageSHA256": "f2e660792adb8ccc63f09ecd254ed00a21e98981963578bfb1ce06fa46e1f197",
+              "historicalActuallyViewed": true,
+              "actuallyViewedThisCompilation": false,
+              "viewingEvidenceFile": "work/agents/2023/fullbook-audit/batch16-review.json",
+              "viewingEvidenceFileSHA256": "4ac27a016fa9871aaefd8754e2dcd43c09ea828828b0e10b62c01f73ab91dbbb"
+            },
+            {
+              "sourceId": "src22",
+              "relativePath": "资料/答案解析/数学二解析2025.pdf",
+              "absolutePath": "D:\\ChatGPT\\数二手册\\数二手册word版\\资料\\答案解析\\数学二解析2025.pdf",
+              "physicalPage": 9,
+              "printedPage": "9",
+              "sha256": "0146c0edf822c6c9d857eb29a81b260f35a6c382340402b71610e893ceef1141",
+              "historicalSHA256": "0146c0edf822c6c9d857eb29a81b260f35a6c382340402b71610e893ceef1141",
+              "hashMatchesHistorical": true,
+              "imagePath": "work/agents/2023/fullbook-audit/2025-answer-p9.png",
+              "imageAbsolutePath": "D:\\ChatGPT\\数二手册\\数二手册word版\\work\\agents\\2023\\fullbook-audit\\2025-answer-p9.png",
+              "imageSHA256": "6c397f4c79dfcab9d3ff42de36c01a4c2dbb9df9387626e2b7aa49aa76ebfa1b",
+              "historicalActuallyViewed": true,
+              "actuallyViewedThisCompilation": false,
+              "viewingEvidenceFile": "work/agents/2023/fullbook-audit/batch16-review.json",
+              "viewingEvidenceFileSHA256": "4ac27a016fa9871aaefd8754e2dcd43c09ea828828b0e10b62c01f73ab91dbbb"
+            }
+          ],
+          "originalParts": []
+        },
+        {
+          "kind": "note",
+          "text": "考点：由全微分恢复函数、初值、极值。难点：对一个变量积分时，另一个变量只是参数；遗漏的部分应是另一变量的函数。",
+          "styleRole": "旁注"
+        },
+        {
+          "kind": "paragraph",
+          "text": "$df=f_x\\,dx+f_y\\,dy$，所以两个系数分别就是两个偏导。先对 $x$ 积分："
+        },
+        {
+          "kind": "equation",
+          "latex": "f_x=-2xe^{-y}\\quad\\Longrightarrow\\quad f=-x^2e^{-y}+C(y).",
+          "editable": true
+        },
+        {
+          "kind": "paragraph",
+          "text": "$C(y)$ 对 $x$ 的偏导为0，因此这一步不会丢掉它。再对 $y$ 求偏导，与原来的 $dy$ 系数匹配："
+        },
+        {
+          "kind": "equation",
+          "latex": "x^2e^{-y}+C^{\\prime}(y)=e^{-y}(x^2-y-1),\\qquad C^{\\prime}(y)=-(y+1)e^{-y}.",
+          "editable": true
+        },
+        {
+          "kind": "paragraph",
+          "text": "找原函数时，可设 $H(y)=(ay+b)e^{-y}$。求导得 $H^{\\prime}=[-ay+(a-b)]e^{-y}$，逐项匹配得到 $a=1,b=2$。所以 $(C-H)^{\\prime}=0$，差为常数。"
+        },
+        {
+          "kind": "equation",
+          "latex": "f=(y+2-x^2)e^{-y}+C_0,\\qquad f(0,0)=2\\Longrightarrow C_0=0.",
+          "editable": true
+        },
+        {
+          "kind": "equation",
+          "latex": "\\boxed{f(x,y)=(y+2-x^2)e^{-y}.}",
+          "editable": true
+        }
+      ]
+    },
+    {
+      "id": "RESTORE_EXT",
+      "title": "恢复结果进入极值步骤",
+      "level": 2,
+      "blocks": [
+        {
+          "kind": "equation",
+          "latex": "f_x=-2xe^{-y}=0,\\quad f_y=e^{-y}(x^2-y-1)=0\\quad\\Longrightarrow\\quad(x,y)=(0,-1).",
+          "editable": true
+        },
+        {
+          "kind": "equation",
+          "latex": "f_{xx}=-2e^{-y},\\quad f_{xy}=2xe^{-y},\\quad f_{yy}=e^{-y}(y-x^2).",
+          "editable": true
+        },
+        {
+          "kind": "equation",
+          "latex": "A=-2e,\\quad B=0,\\quad C=-e,\\quad\\Delta=2e^2>0.",
+          "editable": true
+        },
+        {
+          "kind": "equation",
+          "latex": "\\boxed{f(0,-1)=e\\text{ 是极大值；无极小值。}}",
+          "editable": true
+        },
+        {
+          "kind": "paragraph",
+          "text": "先由恢复法交出显式函数，再由驻点判别交出极值。最后应同时写函数表达式与全部极值，不能只交其中一个。"
+        },
+        {
+          "kind": "note",
+          "text": "回查两条偏导和 $f(0,0)=2$。另有 $f\\le q(y)=(y+2)e^{-y}$，$q^{\\prime}=-(y+1)e^{-y}$ 在 $-1$ 两侧由正转负，故最大值确为 $e$。若恢复式不匹配第二个系数，返回 $C(y)$，不要把它提前改成数。",
+          "styleRole": "旁注"
+        },
+        {
+          "kind": "note",
+          "text": "考场保留由$df$读两偏导、$f=-x^2e^{-y}+C(y)$、匹配$C^{\\prime}$与初值、全部驻点及二阶判别、函数和极值两个结果；系数匹配和常规求导可压缩。",
+          "styleRole": "旁注"
+        }
+      ]
+    }
+  ],
+  "authorMetadata": {
+    "stage": "隔离审稿，不授合入",
+    "sourcePackage": "work/ext-double-remaining/source-questions.json",
+    "sourcePackageSHA256": "4cfa474ace8a331ed8261b6c8c06de04f02fcc3e15feb3a934862d4af9bc6eb9",
+    "sourceSnapshots": {
+      "M2-2016-Q17": {
+        "parentId": "M2-2016-Q17",
+        "year": 2016,
+        "kind": "solution",
+        "score": 10,
+        "authorOnlyReserved": false,
+        "fullOriginal": "已知函数 $z=z(x,y)$ 由方程 $(x^2+y^2)z+\\ln z+2(x+y+1)=0$ 确定，求 $z=z(x,y)$ 的极值。",
+        "options": [],
+        "originalTasks": [
+          {
+            "rangeId": "M2-2016-Q17-WHOLE",
+            "originalMarker": null,
+            "text": "已知函数 $z=z(x,y)$ 由方程 $(x^2+y^2)z+\\ln z+2(x+y+1)=0$ 确定，求 $z=z(x,y)$ 的极值。",
+            "sharedConditions": "已知函数 $z=z(x,y)$ 由方程 $(x^2+y^2)z+\\ln z+2(x+y+1)=0$ 确定，求 $z=z(x,y)$ 的极值。",
+            "sourceBlocked": false,
+            "teachingStepIds": [
+              "M2-2016-Q17-STEP-01",
+              "M2-2016-Q17-STEP-02",
+              "M2-2016-Q17-STEP-03",
+              "M2-2016-Q17-STEP-04",
+              "M2-2016-Q17-STEP-05"
+            ],
+            "priorPartOutputUsed": null
+          }
+        ],
+        "originalGraphics": {
+          "status": "主控已核无独立原题图",
+          "items": []
+        },
+        "teachingSource": {
+          "file": "work/agents/2023/fullbook-audit/batch16-teaching.json",
+          "pointer": "/lessons/0",
+          "sha256": "af6d059d0cbc5dc78581e34599aeb5bfaff06b7c954fede6e2f13c1e9613e8be"
+        },
+        "mathSource": {
+          "file": "work/agents/2023/fullbook-audit/batch16-review.json",
+          "pointer": "/items/0",
+          "sha256": "4ac27a016fa9871aaefd8754e2dcd43c09ea828828b0e10b62c01f73ab91dbbb"
+        },
+        "allHistoricalCoveragePointers": [
+          {
+            "rangeId": "M2-2016-Q17-WHOLE",
+            "originalMarker": null,
+            "text": "已知函数 $z=z(x,y)$ 由方程 $(x^2+y^2)z+\\ln z+2(x+y+1)=0$ 确定，求 $z=z(x,y)$ 的极值。",
+            "sharedConditions": "已知函数 $z=z(x,y)$ 由方程 $(x^2+y^2)z+\\ln z+2(x+y+1)=0$ 确定，求 $z=z(x,y)$ 的极值。",
+            "mathEvidence": [
+              {
+                "file": "work/agents/2023/fullbook-audit/batch16-review.json",
+                "pointer": "/items/0/stableMainSolution",
+                "basis": "实际完整作者主体字段存在；不是引用路径或旧规范草稿。"
+              },
+              {
+                "file": "work/agents/2023/fullbook-audit/batch16-review.json",
+                "pointer": "/items/0/independentDerivation",
+                "basis": "实际完整作者主体字段存在；不是引用路径或旧规范草稿。"
+              },
+              {
+                "file": "work/agents/2023/fullbook-audit/batch16-teaching.json",
+                "pointer": "/lessons/0/teachingSteps",
+                "basis": "实际完整作者主体字段存在；不是引用路径或旧规范草稿。"
+              }
+            ],
+            "teachingEvidence": [
+              {
+                "file": "work/agents/2023/fullbook-audit/batch16-teaching.json",
+                "pointer": "/lessons/0/teachingSteps",
+                "basis": "实际逐步作者正文；完整性为作者覆盖申报，不等于教学质量验收。"
+              }
+            ]
+          }
+        ],
+        "sources": [
+          {
+            "sourceId": "src0",
+            "relativePath": "资料/真题原卷/2016年考研数学（二）真题.pdf",
+            "absolutePath": "D:\\ChatGPT\\数二手册\\数二手册word版\\资料\\真题原卷\\2016年考研数学（二）真题.pdf",
+            "physicalPage": 2,
+            "printedPage": "2",
+            "sha256": "37c1683df5f7df67fa4396468a363dbb79cd1a1bd6c400b3c676acb3685b522c",
+            "historicalSHA256": "37c1683df5f7df67fa4396468a363dbb79cd1a1bd6c400b3c676acb3685b522c",
+            "hashMatchesHistorical": true,
+            "imagePath": "work/agents/2023/fullbook-audit/2016-paper-p2.png",
+            "imageAbsolutePath": "D:\\ChatGPT\\数二手册\\数二手册word版\\work\\agents\\2023\\fullbook-audit\\2016-paper-p2.png",
+            "imageSHA256": "c32f87c0b6e80c00c5b77af93ac0d5e4d776de91b08e936019436462b2667aaa",
+            "historicalActuallyViewed": true,
+            "actuallyViewedThisCompilation": false,
+            "viewingEvidenceFile": "work/agents/2023/fullbook-audit/batch16-review.json",
+            "viewingEvidenceFileSHA256": "4ac27a016fa9871aaefd8754e2dcd43c09ea828828b0e10b62c01f73ab91dbbb"
+          },
+          {
+            "sourceId": "src13",
+            "relativePath": "资料/答案解析/数学二解析2016.pdf",
+            "absolutePath": "D:\\ChatGPT\\数二手册\\数二手册word版\\资料\\答案解析\\数学二解析2016.pdf",
+            "physicalPage": 5,
+            "printedPage": "153",
+            "sha256": "8b3ef1bb98131eae2841b6aebb7282a069a8f8113deb954f9eb2f1d39ee7b98e",
+            "historicalSHA256": "8b3ef1bb98131eae2841b6aebb7282a069a8f8113deb954f9eb2f1d39ee7b98e",
+            "hashMatchesHistorical": true,
+            "imagePath": "work/agents/2023/fullbook-audit/2016-answer-p5.png",
+            "imageAbsolutePath": "D:\\ChatGPT\\数二手册\\数二手册word版\\work\\agents\\2023\\fullbook-audit\\2016-answer-p5.png",
+            "imageSHA256": "b551024be01237d392a72b2e73854bb8a78a7b83307017cf704bfdf3714ce8ae",
+            "historicalActuallyViewed": true,
+            "actuallyViewedThisCompilation": false,
+            "viewingEvidenceFile": "work/agents/2023/fullbook-audit/batch16-review.json",
+            "viewingEvidenceFileSHA256": "4ac27a016fa9871aaefd8754e2dcd43c09ea828828b0e10b62c01f73ab91dbbb"
+          },
+          {
+            "sourceId": "src13",
+            "relativePath": "资料/答案解析/数学二解析2016.pdf",
+            "absolutePath": "D:\\ChatGPT\\数二手册\\数二手册word版\\资料\\答案解析\\数学二解析2016.pdf",
+            "physicalPage": 6,
+            "printedPage": "154",
+            "sha256": "8b3ef1bb98131eae2841b6aebb7282a069a8f8113deb954f9eb2f1d39ee7b98e",
+            "historicalSHA256": "8b3ef1bb98131eae2841b6aebb7282a069a8f8113deb954f9eb2f1d39ee7b98e",
+            "hashMatchesHistorical": true,
+            "imagePath": "work/agents/2023/fullbook-audit/2016-answer-p6.png",
+            "imageAbsolutePath": "D:\\ChatGPT\\数二手册\\数二手册word版\\work\\agents\\2023\\fullbook-audit\\2016-answer-p6.png",
+            "imageSHA256": "f2ea1a2b8b7968eb2d94f75e83c7d7172cd971fc443e5b4088e7e09d028d8b65",
+            "historicalActuallyViewed": true,
+            "actuallyViewedThisCompilation": false,
+            "viewingEvidenceFile": "work/agents/2023/fullbook-audit/batch16-review.json",
+            "viewingEvidenceFileSHA256": "4ac27a016fa9871aaefd8754e2dcd43c09ea828828b0e10b62c01f73ab91dbbb"
+          }
+        ],
+        "priorExposure": "已阅历史原卷、解析及自己完整推导；本批复用已实看证据并重核字节哈希，不称再次看页或盲审。",
+        "sourceComparison": "原题与解析一致；原解析二阶公式中分母确为z²，高倍局部实看后排除了低分辨率误读。补z>0、隐函数全平面存在唯一和驻点方程唯一性。",
+        "candidateSingleAlternatives": {
+          "candidateExplanation": "一阶隐函数求导列全驻点后，F(x,y,1)比较可替代Hessian，仍需完整性质判断。",
+          "completeMathematicalDiscussionRetainedAt": "M2-2016-Q17-FULL-MATH",
+          "formalDecision": null
+        },
+        "methodLibrarySnapshot": "candidate-v0.2-with-local-approvals",
+        "originalConditionsVersusInterpretation": "按fullOriginal保留原条件；区间有效性和定理前提在讲解中说明，来源歧义不补成原文。",
+        "finalClassification": null,
+        "finalTeachingApproval": null,
+        "sectionId": "M2-2016-Q17-AFTER"
+      },
+      "M2-2025-Q19": {
+        "parentId": "M2-2025-Q19",
+        "year": 2025,
+        "kind": "solution",
+        "score": 12,
+        "authorOnlyReserved": false,
+        "fullOriginal": "题干原文 设函数 $f(x,y)$ 可微且满足 $df(x,y)=-2xe^{-y}\\,dx+e^{-y}(x^2-y-1)\\,dy$，$f(0,0)=2$，求 $f(x,y)$，并求 $f(x,y)$ 的极值。",
+        "options": [],
+        "originalTasks": [
+          {
+            "rangeId": "M2-2025-Q19-WHOLE",
+            "originalMarker": null,
+            "text": "题干原文 设函数 $f(x,y)$ 可微且满足 $df(x,y)=-2xe^{-y}\\,dx+e^{-y}(x^2-y-1)\\,dy$，$f(0,0)=2$，求 $f(x,y)$，并求 $f(x,y)$ 的极值。",
+            "sharedConditions": "题干原文 设函数 $f(x,y)$ 可微且满足 $df(x,y)=-2xe^{-y}\\,dx+e^{-y}(x^2-y-1)\\,dy$，$f(0,0)=2$，求 $f(x,y)$，并求 $f(x,y)$ 的极值。",
+            "sourceBlocked": false,
+            "teachingStepIds": [
+              "M2-2025-Q19-STEP-01",
+              "M2-2025-Q19-STEP-02",
+              "M2-2025-Q19-STEP-03",
+              "M2-2025-Q19-STEP-04",
+              "M2-2025-Q19-STEP-05",
+              "M2-2025-Q19-STEP-06",
+              "M2-2025-Q19-STEP-07"
+            ],
+            "priorPartOutputUsed": null
+          }
+        ],
+        "originalGraphics": {
+          "status": "主控已核本题无独立题图",
+          "items": []
+        },
+        "teachingSource": {
+          "file": "work/agents/2023/fullbook-audit/batch16-teaching.json",
+          "pointer": "/lessons/2",
+          "sha256": "af6d059d0cbc5dc78581e34599aeb5bfaff06b7c954fede6e2f13c1e9613e8be"
+        },
+        "mathSource": {
+          "file": "work/agents/2023/fullbook-audit/batch16-review.json",
+          "pointer": "/items/2",
+          "sha256": "4ac27a016fa9871aaefd8754e2dcd43c09ea828828b0e10b62c01f73ab91dbbb"
+        },
+        "allHistoricalCoveragePointers": [
+          {
+            "rangeId": "M2-2025-Q19-WHOLE",
+            "originalMarker": null,
+            "text": "题干原文 设函数 $f(x,y)$ 可微且满足 $df(x,y)=-2xe^{-y}\\,dx+e^{-y}(x^2-y-1)\\,dy$，$f(0,0)=2$，求 $f(x,y)$，并求 $f(x,y)$ 的极值。",
+            "sharedConditions": "题干原文 设函数 $f(x,y)$ 可微且满足 $df(x,y)=-2xe^{-y}\\,dx+e^{-y}(x^2-y-1)\\,dy$，$f(0,0)=2$，求 $f(x,y)$，并求 $f(x,y)$ 的极值。",
+            "mathEvidence": [
+              {
+                "file": "work/agents/2023/fullbook-audit/batch16-review.json",
+                "pointer": "/items/2/stableMainSolution",
+                "basis": "实际完整作者主体字段存在；不是引用路径或旧规范草稿。"
+              },
+              {
+                "file": "work/agents/2023/fullbook-audit/batch16-review.json",
+                "pointer": "/items/2/independentDerivation",
+                "basis": "实际完整作者主体字段存在；不是引用路径或旧规范草稿。"
+              },
+              {
+                "file": "work/agents/2023/fullbook-audit/batch16-teaching.json",
+                "pointer": "/lessons/2/teachingSteps",
+                "basis": "实际完整作者主体字段存在；不是引用路径或旧规范草稿。"
+              }
+            ],
+            "teachingEvidence": [
+              {
+                "file": "work/agents/2023/fullbook-audit/batch16-teaching.json",
+                "pointer": "/lessons/2/teachingSteps",
+                "basis": "实际逐步作者正文；完整性为作者覆盖申报，不等于教学质量验收。"
+              }
+            ]
+          }
+        ],
+        "sources": [
+          {
+            "sourceId": "src9",
+            "relativePath": "资料/真题原卷/2025年考研数学（二）真题.pdf",
+            "absolutePath": "D:\\ChatGPT\\数二手册\\数二手册word版\\资料\\真题原卷\\2025年考研数学（二）真题.pdf",
+            "physicalPage": 4,
+            "printedPage": "4",
+            "sha256": "1830ccc34bd127f76b526222d501f11b63bee69a783a4c5984fd83e0f260fd51",
+            "historicalSHA256": "1830ccc34bd127f76b526222d501f11b63bee69a783a4c5984fd83e0f260fd51",
+            "hashMatchesHistorical": true,
+            "imagePath": "work/agents/2023/fullbook-audit/2025-paper-p4.png",
+            "imageAbsolutePath": "D:\\ChatGPT\\数二手册\\数二手册word版\\work\\agents\\2023\\fullbook-audit\\2025-paper-p4.png",
+            "imageSHA256": "f2e660792adb8ccc63f09ecd254ed00a21e98981963578bfb1ce06fa46e1f197",
+            "historicalActuallyViewed": true,
+            "actuallyViewedThisCompilation": false,
+            "viewingEvidenceFile": "work/agents/2023/fullbook-audit/batch16-review.json",
+            "viewingEvidenceFileSHA256": "4ac27a016fa9871aaefd8754e2dcd43c09ea828828b0e10b62c01f73ab91dbbb"
+          },
+          {
+            "sourceId": "src22",
+            "relativePath": "资料/答案解析/数学二解析2025.pdf",
+            "absolutePath": "D:\\ChatGPT\\数二手册\\数二手册word版\\资料\\答案解析\\数学二解析2025.pdf",
+            "physicalPage": 9,
+            "printedPage": "9",
+            "sha256": "0146c0edf822c6c9d857eb29a81b260f35a6c382340402b71610e893ceef1141",
+            "historicalSHA256": "0146c0edf822c6c9d857eb29a81b260f35a6c382340402b71610e893ceef1141",
+            "hashMatchesHistorical": true,
+            "imagePath": "work/agents/2023/fullbook-audit/2025-answer-p9.png",
+            "imageAbsolutePath": "D:\\ChatGPT\\数二手册\\数二手册word版\\work\\agents\\2023\\fullbook-audit\\2025-answer-p9.png",
+            "imageSHA256": "6c397f4c79dfcab9d3ff42de36c01a4c2dbb9df9387626e2b7aa49aa76ebfa1b",
+            "historicalActuallyViewed": true,
+            "actuallyViewedThisCompilation": false,
+            "viewingEvidenceFile": "work/agents/2023/fullbook-audit/batch16-review.json",
+            "viewingEvidenceFileSHA256": "4ac27a016fa9871aaefd8754e2dcd43c09ea828828b0e10b62c01f73ab91dbbb"
+          }
+        ],
+        "priorExposure": "已阅历史原卷、解析及自己完整推导；本批复用已实看证据并重核字节哈希，不称再次看页或盲审。",
+        "sourceComparison": "原题与解析一致。全微分恢复和极值两个任务都属WHOLE，补全局上界、无其他驻点及偏导反代。",
+        "candidateSingleAlternatives": {
+          "candidateExplanation": "偏导恢复函数后判极值；可用x²非正与一元导数替代Hessian，但仍须覆盖两个任务。",
+          "completeMathematicalDiscussionRetainedAt": "M2-2025-Q19-FULL-MATH",
+          "formalDecision": null
+        },
+        "methodLibrarySnapshot": "candidate-v0.2-with-local-approvals",
+        "originalConditionsVersusInterpretation": "按fullOriginal保留原条件；区间有效性和定理前提在讲解中说明，来源歧义不补成原文。",
+        "finalClassification": null,
+        "finalTeachingApproval": null,
+        "sectionId": "M2-2025-Q19-AFTER"
+      }
+    },
+    "stemNormalization": "仅去作者前缀“题干原文 ”；选择题原选项由options完整显示，stem止于原题占位。未改数学条件；raw fullOriginal留快照。",
+    "choiceDraft": "data/正文优选工单-极值二重剩余-选法草稿.json",
+    "exportPolicy": "只导出sections",
+    "navigation": "后置"
+  }
+}

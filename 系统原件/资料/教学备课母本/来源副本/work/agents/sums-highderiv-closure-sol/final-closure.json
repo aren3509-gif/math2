@@ -1,0 +1,643 @@
+{
+  "reviewType": "非作者末次正文与分类必改闭环",
+  "date": "2026-11-03",
+  "actor": "/root/sums_highderiv_closure_sol",
+  "model": "gpt-6.1-sol",
+  "reasoningEffort": "high",
+  "modelEvidence": "主控回传本次实际spawn参数：model=gpt-6.1-sol, reasoning_effort=high, fork_turns=none；非本人读取或更改UI型号。",
+  "independence": "本人未参与作者稿编写。复用Astra先看完整题面独推封存、后全文审查的有效证据；本次并非另一次盲独推，不伪造先解后比。本人实读三稿全部sections，并逐行复验变更与分类见证。",
+  "inputSHA256": {
+    "U79": {
+      "path": "work/agents/sums-author-20261103/U79.json",
+      "sha256": "756A7FE992689CCF46601FAB99130E63323FE8838656DD09A25B4487BB410976"
+    },
+    "U80": {
+      "path": "work/agents/sums-author-20261103/U80.json",
+      "sha256": "321D5A2733A258CBB1BFC461555E59309603BC3DA9A3AE48E2D17CB4DCAFC3AD"
+    },
+    "U81": {
+      "path": "work/agents/highderiv-author-20261103/U81.json",
+      "sha256": "83EB1BEAF53459BE5B08F44701CE24E7539E1300DD2C7BDCB1D308FFFC54231B"
+    }
+  },
+  "supportingInputs": [
+    {
+      "path": "work/agents/sums-highderiv-independent-20261103/independent-before-comparison.json",
+      "sha256": "868710D76FD3D280CE39DD0C6107B3F485FD0D395B3E618D8A9D688BD6374B44"
+    },
+    {
+      "path": "work/agents/sums-highderiv-independent-20261103/teaching-review.json",
+      "sha256": "D68320FBBE290539086750714EE08A6AC64732EBADFEC8306BE8E3AF97D6A6D4"
+    },
+    {
+      "path": "qa/求和极限与高阶导数-分类主控终裁.json",
+      "sha256": "D83C0382DBACD95C0CAD75104037A1EB7CF7F76171C61B13E904EB7D99C13BB2"
+    },
+    {
+      "path": "qa/求和极限与高阶导数-完整核源.json",
+      "sha256": "12ED8A540831975CB5F24D80CD6E34CFD87D49D6A9B5D1BBF3DBE41F9AA93758"
+    },
+    {
+      "path": "work/agents/sums-author-20261103/route-decisions.json",
+      "sha256": "F4EC977EC5D2FFBE5DDFA3F75414105FC25C610D7503AC488B419D589AD947E4"
+    }
+  ],
+  "changeContainment": {
+    "U79": {
+      "previousSHA256": "CE2FDF02D78EF7DF037F9B31AB95A1E331766BF722F3F9E5833D009E9C3F8606",
+      "finalSHA256": "756A7FE992689CCF46601FAB99130E63323FE8838656DD09A25B4487BB410976",
+      "previousFullBytes": "work/sums-highderivatives-20261103/U79-before-caption-fix.json",
+      "exactDiff": [
+        {
+          "path": "/sections/2/blocks/4/caption",
+          "before": "解析示意：每个矩形的宽度为 $1/n$，高度为 $(k/n)\\sin(k/n)$。图中只画若干小段，原题仍令 $n\\to\\infty$。",
+          "after": "解析示意：每个矩形的宽度为 $\\frac1n$，高度为 $\\frac{k}{n}\\sin\\frac{k}{n}$。图中只画若干小段，原题仍令 $n\\to\\infty$。"
+        }
+      ],
+      "onlyCaptionChanged": true,
+      "decodedOldCaptionSlashCount": 3,
+      "oldCaptionHadDoubleLaTeXBackslashes": false,
+      "changeReason": "把1/n及k/n正规化为横线分式源；原JSON显示层的双斜杠是转义，不是已解码LaTeX错误。",
+      "mathematicalMeaning": "宽1/n、高(k/n)sin(k/n)、原n→∞均不变；图文前后步骤和六题推导无变。",
+      "assetChecks": [
+        {
+          "path": "work/agents/figures-typeset/fullbook-integrals/figures/2016Q10-riemann.png",
+          "sha256": "FDC63A714FCA2568E55BF36447A370B786564F1A446E565237A97049506AC647",
+          "matchesFrozenReference": true
+        },
+        {
+          "path": "work/agents/figures-typeset/fullbook-integrals/figures/2016Q10-riemann.svg",
+          "sha256": "05C5A073FC763B2A1C7D4A51E5B65101BA66476E1FA56DAF826A7384090A0C26",
+          "matchesFrozenReference": true
+        },
+        {
+          "path": "work/agents/figures-typeset/fullbook-integrals/figures/2016Q10-riemann-metadata.json",
+          "sha256": "6D3A0D29A117264152292F78619E4E047878FFD5FA73A0F9A83935058A96E763",
+          "matchesFrozenReference": true
+        }
+      ],
+      "studentMathRecalculated": "未重算无影响六题；复用原独推及全文审查。"
+    },
+    "U81": "字节SHA与Astra评审相同",
+    "U80": {
+      "previousSHA256": "35F5D8BF64AC296365B25BF35F1C42CF20EC0DF389805B351071ACDB9E247155",
+      "reconstructedPreviousSHA256": "35F5D8BF64AC296365B25BF35F1C42CF20EC0DF389805B351071ACDB9E247155",
+      "exactlyTwoStudentTextChangesConfirmed": true,
+      "note": "将当前两处文字精确反向还原后以同JSON编码重建旧字节；哈希与Astra旧输入相同，证实其他公式题面和元数据均未变化。未把重建旧输入写盘。"
+    }
+  },
+  "mustFixClosure": [
+    {
+      "finding": "负项不能推出严格负极限",
+      "status": "关闭",
+      "location": "work/agents/sums-author-20261103/U80.json#sections[id=RIEM_XLOGX].blocks[16]",
+      "evidence": "有限原和负只核极限非正。前文已证φ∈C[0,1]、端点均0，φ在(0,1)严格负：例如φ(1/2)<0，连续性给内邻域上有严格负上界，其余非正，故积分严格负。现回查段的简写合法。"
+    },
+    {
+      "finding": "删除学生正文内部定位代码",
+      "status": "关闭",
+      "location": "work/agents/sums-author-20261103/U80.json#sections[id=U80_START].blocks[1]",
+      "evidence": "PART_IMPROPER_WORKED不在学生sections中；保留U11与中文回查标题，随后就地完整积分比较证明，逻辑可执行。"
+    },
+    {
+      "finding": "后台承认两条合理单方法并与教学主线分开",
+      "status": "关闭",
+      "location": "qa/求和极限与高阶导数-分类主控终裁.json#newMethodDefinitions,decisions",
+      "evidence": "M-TRIG-TELESCOPE与M-STOLZ有完整输入/规则/边界、完整见证；原问与父题均判单，教学仍积分和→分部。作者建议身份保留，输出标签应以主控终裁为准。"
+    }
+  ],
+  "thirteenCriteria": [
+    {
+      "unitId": "U79",
+      "inputSHA256": "756A7FE992689CCF46601FAB99130E63323FE8838656DD09A25B4487BB410976",
+      "status": "作者侧正文适用准则通过；不含成品显示",
+      "reuse": "复用Astra原SHA全文教学评审和本次完整实读；追加窄验仅caption分式正规化，精确结构diff与旧字节哈希证明其他字段未变。",
+      "criteria": {
+        "完整来源与全部所求": "RIEM_SIN/RIEM_LOG1P 两原问完整，题目及来源核独推字段。",
+        "方法粒度与合理路线取舍": "两段主线RIEM输出有限积分，IPART解乘积。2016Q10另有有效单法，见alternativeTests，切勿判必要组合。",
+        "前置实际支持": "RIEM_BASE 先解释下标、宽度与采点，RIEM_SIN 展开u,dv。",
+        "学习目标与第一笔": "U79_START目标→RIEM_SIN、RIEM_LOG1P第一式保留1/n及k/n。",
+        "完整推导与全部结果": "两段分别给 sin1−cos1、1/4；第二段先拆 x²/(1+x)，乘回核验。",
+        "条件分支及定理前提": "RIEM_BASE闭区间连续及同一分割；RIEM_LOG1P 的分母非零。",
+        "考点难点易错": "两题就地标考点和难点，并排除把所有正弦换小角。",
+        "检查与定点补救": "RIEM_SIN验导与正号；RIEM_LOG1P验导及两端。错漏权重、分母、括号有明确返回。",
+        "同线考场表达": "两题末注标记压缩规则，符合W064二选一，宜加紧凑实式便于套写。",
+        "必要图示及数学含义": "RIEM_SIN blocks[4]：caption现以正规LaTeX横线分式写宽1/n和高(k/n)sin(k/n)，数学意义不变；旧caption解码后也是合法单反斜杠，未将JSON转义误判为数学缺陷。图素材三文件SHA均未变，本人仍未打开图，DOCX插入尺寸显示后置。",
+        "表达清楚无无关赘述": "RIEM_BASE区分两个1/n，RIEM_LOG1P的J明确接回I。",
+        "逻辑衔接与返回位置": "第一题“上一节”指RIEM_BASE；第二题返回分式与I正确。",
+        "用途及预留题保护": "U79_START明确两道带做，同题遮解重做用于复习。"
+      },
+      "sectionInventory": [
+        {
+          "id": "U79_START",
+          "blockCount": 2,
+          "read": "全部块文本/公式/题面/选项/图注已读"
+        },
+        {
+          "id": "RIEM_BASE",
+          "blockCount": 9,
+          "read": "全部块文本/公式/题面/选项/图注已读"
+        },
+        {
+          "id": "RIEM_SIN",
+          "blockCount": 13,
+          "read": "全部块文本/公式/题面/选项/图注已读"
+        },
+        {
+          "id": "RIEM_LOG1P",
+          "blockCount": 17,
+          "read": "全部块文本/公式/题面/选项/图注已读"
+        }
+      ]
+    },
+    {
+      "unitId": "U80",
+      "inputSHA256": "321D5A2733A258CBB1BFC461555E59309603BC3DA9A3AE48E2D17CB4DCAFC3AD",
+      "status": "作者侧正文适用准则通过；不含成品显示",
+      "reuse": "复用Astra先独推后全文审查；本复核重新完整读本单元全部sections正文及公式，按13项逐项确认，变化处覆盖旧措辞。",
+      "criteria": {
+        "完整来源与全部所求": "RIEM_XLOGX 保留整题到n−1，答案−1/4。",
+        "方法粒度与合理路线取舍": "RIEM_XLOGX主线RIEM→IPART，Stolz完整单法应另登记。",
+        "前置实际支持": "U80_START blocks[1..3]以中文标题回查并就地完整证明ln y/y→0。本复核未重读U11，复用Astra的U11实核记录；本稿自身前置已足够。",
+        "学习目标与第一笔": "U80_START的目标配RIEM_XLOGX的第一笔拆宽度。",
+        "完整推导与全部结果": "补φ(0)与补k=n是不同动作；正下限分部全部保留，明确ε²ln ε→0。",
+        "条件分支及定理前提": "核φ连续有界，截去短积分趋零，未将ln0代入。",
+        "考点难点易错": "识别整体积分核而非仅ln x；易错到对应式。",
+        "检查与定点补救": "RIEM_XLOGX blocks[16..19]：原和负项仅给有限极限非正；严格负号来自连续延拓核在(0,1)严格负，验导和端点再核−1/4。",
+        "同线考场表达": "末注明确不可压缩的端点条件，宜增紧凑实式。",
+        "必要图示及数学含义": "端点用及时分段定义和截断等式解释，单独插图非必需。",
+        "表达清楚无无关赘述": "U80_START blocks[1]已删除PART_IMPROPER_WORKED，保留U11与中文标题作为必要读者定位；RIEM_XLOGX blocks[16]的符号逻辑已完整。",
+        "逻辑衔接与返回位置": "两条短补极限→返回延拓及端点项→整题重做。",
+        "用途及预留题保护": "RIEM_XLOGX末注明确已讲同题复习非独立。"
+      },
+      "sectionInventory": [
+        {
+          "id": "U80_START",
+          "blockCount": 4,
+          "read": "全部块文本/公式/题面/选项/图注已读"
+        },
+        {
+          "id": "RIEM_XLOGX",
+          "blockCount": 20,
+          "read": "全部块文本/公式/题面/选项/图注已读"
+        }
+      ]
+    },
+    {
+      "unitId": "U81",
+      "inputSHA256": "83EB1BEAF53459BE5B08F44701CE24E7539E1300DD2C7BDCB1D308FFFC54231B",
+      "status": "作者侧正文适用准则通过；不含成品显示",
+      "reuse": "复用Astra先独推后全文审查；本复核重新完整读本单元全部sections正文及公式，按13项逐项确认，变化处覆盖旧措辞。",
+      "criteria": {
+        "完整来源与全部所求": "HD_INTEGRAL/HD_LOG/HD_EXP保三整问，HD_LOG四选项逐项核；2024按原卷+1。",
+        "方法粒度与合理路线取舍": "FTC属于B-I，HD_INTEGRAL有单法；两乘积题均单DHIGH，公式与取系数/逐阶有取舍。",
+        "前置实际支持": "HD_NOTATION 显式阶乘0!和链式负号，HD_PRODUCT先用二阶交叉项再解释组合数。",
+        "学习目标与第一笔": "U81_START列两目标，三段分别以取0、写三项再代0、拆纯多项式后写三项起步。",
+        "完整推导与全部结果": "HD_INTEGRAL起始10，三阶起翻倍；HD_LOG推一般阶负号阶乘，代n−2；HD_EXP三系数1、5、10再乘2，代1得31e。",
+        "条件分支及定理前提": "积分上下限恒等/连续保证FTC；正则逐阶归纳；HD_PRODUCT整数n≥2，HD_LOG的m≥1且x<1。",
+        "考点难点易错": "HD_LOG不先代0，不误用阶乘；HD_EXP比较0点与1点的三项。",
+        "检查与定点补救": "n=2与3查10/20、HD_LOG三阶−6排选项、HD_EXP用P递推核五阶；各题明确错误动作与返回位置。",
+        "同线考场表达": "HD_LOG、HD_EXP短式完整；HD_INTEGRAL列出压缩步骤，建议直接写最后通式。",
+        "必要图示及数学含义": "导数次序及组合数用次数分配和三项算式即可；无原题图。",
+        "表达清楚无无关赘述": "HD_NOTATION区分阶数与幂，HD_PRODUCT解释选两个为什么除2。",
+        "逻辑衔接与返回位置": "HD_RETURN串回对应元错误，翌日闭卷保持，定位清楚。",
+        "用途及预留题保护": "U81_START及HD_RETURN限定三带做，重做不冒充首次未见。"
+      },
+      "sectionInventory": [
+        {
+          "id": "U81_START",
+          "blockCount": 2,
+          "read": "全部块文本/公式/题面/选项/图注已读"
+        },
+        {
+          "id": "HD_NOTATION",
+          "blockCount": 6,
+          "read": "全部块文本/公式/题面/选项/图注已读"
+        },
+        {
+          "id": "HD_PRODUCT",
+          "blockCount": 9,
+          "read": "全部块文本/公式/题面/选项/图注已读"
+        },
+        {
+          "id": "HD_INTEGRAL",
+          "blockCount": 14,
+          "read": "全部块文本/公式/题面/选项/图注已读"
+        },
+        {
+          "id": "HD_LOG",
+          "blockCount": 14,
+          "read": "全部块文本/公式/题面/选项/图注已读"
+        },
+        {
+          "id": "HD_EXP",
+          "blockCount": 10,
+          "read": "全部块文本/公式/题面/选项/图注已读"
+        },
+        {
+          "id": "HD_RETURN",
+          "blockCount": 3,
+          "read": "全部块文本/公式/题面/选项/图注已读"
+        }
+      ]
+    }
+  ],
+  "nineTeachingSkeleton": [
+    {
+      "unitId": "U79",
+      "sectionId": "RIEM_SIN",
+      "parentId": "M2-2016-Q10",
+      "nineElements": {
+        "目标": [
+          "work/agents/sums-author-20261103/U79.json#sections[id=RIEM_SIN].blocks[2]"
+        ],
+        "条件": [
+          "work/agents/sums-author-20261103/U79.json#sections[id=RIEM_SIN].blocks[5]"
+        ],
+        "选法": [
+          "work/agents/sums-author-20261103/U79.json#sections[id=RIEM_SIN].blocks[7]"
+        ],
+        "第一笔": [
+          "work/agents/sums-author-20261103/U79.json#sections[id=RIEM_SIN].blocks[3]"
+        ],
+        "推导": [
+          "work/agents/sums-author-20261103/U79.json#sections[id=RIEM_SIN].blocks[6]",
+          "work/agents/sums-author-20261103/U79.json#sections[id=RIEM_SIN].blocks[8]",
+          "work/agents/sums-author-20261103/U79.json#sections[id=RIEM_SIN].blocks[9]"
+        ],
+        "结果": [
+          "work/agents/sums-author-20261103/U79.json#sections[id=RIEM_SIN].blocks[9]"
+        ],
+        "回查": [
+          "work/agents/sums-author-20261103/U79.json#sections[id=RIEM_SIN].blocks[10]"
+        ],
+        "补救返回": [
+          "work/agents/sums-author-20261103/U79.json#sections[id=RIEM_SIN].blocks[11]"
+        ],
+        "考场表达": [
+          "work/agents/sums-author-20261103/U79.json#sections[id=RIEM_SIN].blocks[12]"
+        ]
+      }
+    },
+    {
+      "unitId": "U79",
+      "sectionId": "RIEM_LOG1P",
+      "parentId": "M2-2017-Q17",
+      "nineElements": {
+        "目标": [
+          "work/agents/sums-author-20261103/U79.json#sections[id=RIEM_LOG1P].blocks[2]"
+        ],
+        "条件": [
+          "work/agents/sums-author-20261103/U79.json#sections[id=RIEM_LOG1P].blocks[4]"
+        ],
+        "选法": [
+          "work/agents/sums-author-20261103/U79.json#sections[id=RIEM_LOG1P].blocks[6]"
+        ],
+        "第一笔": [
+          "work/agents/sums-author-20261103/U79.json#sections[id=RIEM_LOG1P].blocks[3]"
+        ],
+        "推导": [
+          "work/agents/sums-author-20261103/U79.json#sections[id=RIEM_LOG1P].blocks[5]",
+          "work/agents/sums-author-20261103/U79.json#sections[id=RIEM_LOG1P].blocks[7]",
+          "work/agents/sums-author-20261103/U79.json#sections[id=RIEM_LOG1P].blocks[8]",
+          "work/agents/sums-author-20261103/U79.json#sections[id=RIEM_LOG1P].blocks[9]",
+          "work/agents/sums-author-20261103/U79.json#sections[id=RIEM_LOG1P].blocks[10]",
+          "work/agents/sums-author-20261103/U79.json#sections[id=RIEM_LOG1P].blocks[11]"
+        ],
+        "结果": [
+          "work/agents/sums-author-20261103/U79.json#sections[id=RIEM_LOG1P].blocks[11]"
+        ],
+        "回查": [
+          "work/agents/sums-author-20261103/U79.json#sections[id=RIEM_LOG1P].blocks[12]",
+          "work/agents/sums-author-20261103/U79.json#sections[id=RIEM_LOG1P].blocks[13]",
+          "work/agents/sums-author-20261103/U79.json#sections[id=RIEM_LOG1P].blocks[14]"
+        ],
+        "补救返回": [
+          "work/agents/sums-author-20261103/U79.json#sections[id=RIEM_LOG1P].blocks[15]"
+        ],
+        "考场表达": [
+          "work/agents/sums-author-20261103/U79.json#sections[id=RIEM_LOG1P].blocks[16]"
+        ]
+      }
+    },
+    {
+      "unitId": "U80",
+      "sectionId": "RIEM_XLOGX",
+      "parentId": "M2-2025-Q13",
+      "nineElements": {
+        "目标": [
+          "work/agents/sums-author-20261103/U80.json#sections[id=RIEM_XLOGX].blocks[2]"
+        ],
+        "条件": [
+          "work/agents/sums-author-20261103/U80.json#sections[id=RIEM_XLOGX].blocks[4]",
+          "work/agents/sums-author-20261103/U80.json#sections[id=RIEM_XLOGX].blocks[6]",
+          "work/agents/sums-author-20261103/U80.json#sections[id=RIEM_XLOGX].blocks[8]",
+          "work/agents/sums-author-20261103/U80.json#sections[id=RIEM_XLOGX].blocks[10]",
+          "work/agents/sums-author-20261103/U80.json#sections[id=RIEM_XLOGX].blocks[14]"
+        ],
+        "选法": [
+          "work/agents/sums-author-20261103/U80.json#sections[id=RIEM_XLOGX].blocks[10]",
+          "work/agents/sums-author-20261103/U80.json#sections[id=RIEM_XLOGX].blocks[12]"
+        ],
+        "第一笔": [
+          "work/agents/sums-author-20261103/U80.json#sections[id=RIEM_XLOGX].blocks[3]"
+        ],
+        "推导": [
+          "work/agents/sums-author-20261103/U80.json#sections[id=RIEM_XLOGX].blocks[5]",
+          "work/agents/sums-author-20261103/U80.json#sections[id=RIEM_XLOGX].blocks[7]",
+          "work/agents/sums-author-20261103/U80.json#sections[id=RIEM_XLOGX].blocks[9]",
+          "work/agents/sums-author-20261103/U80.json#sections[id=RIEM_XLOGX].blocks[11]",
+          "work/agents/sums-author-20261103/U80.json#sections[id=RIEM_XLOGX].blocks[12]",
+          "work/agents/sums-author-20261103/U80.json#sections[id=RIEM_XLOGX].blocks[13]",
+          "work/agents/sums-author-20261103/U80.json#sections[id=RIEM_XLOGX].blocks[14]"
+        ],
+        "结果": [
+          "work/agents/sums-author-20261103/U80.json#sections[id=RIEM_XLOGX].blocks[15]"
+        ],
+        "回查": [
+          "work/agents/sums-author-20261103/U80.json#sections[id=RIEM_XLOGX].blocks[16]"
+        ],
+        "补救返回": [
+          "work/agents/sums-author-20261103/U80.json#sections[id=RIEM_XLOGX].blocks[17]",
+          "work/agents/sums-author-20261103/U80.json#sections[id=RIEM_XLOGX].blocks[18]"
+        ],
+        "考场表达": [
+          "work/agents/sums-author-20261103/U80.json#sections[id=RIEM_XLOGX].blocks[19]"
+        ]
+      }
+    },
+    {
+      "unitId": "U81",
+      "sectionId": "HD_INTEGRAL",
+      "parentId": "M2-2016-Q12",
+      "nineElements": {
+        "目标": [
+          "work/agents/highderiv-author-20261103/U81.json#sections[id=HD_INTEGRAL].blocks[2]"
+        ],
+        "条件": [
+          "work/agents/highderiv-author-20261103/U81.json#sections[id=HD_INTEGRAL].blocks[3]",
+          "work/agents/highderiv-author-20261103/U81.json#sections[id=HD_INTEGRAL].blocks[5]"
+        ],
+        "选法": [
+          "work/agents/highderiv-author-20261103/U81.json#sections[id=HD_INTEGRAL].blocks[2]"
+        ],
+        "第一笔": [
+          "work/agents/highderiv-author-20261103/U81.json#sections[id=HD_INTEGRAL].blocks[3]"
+        ],
+        "推导": [
+          "work/agents/highderiv-author-20261103/U81.json#sections[id=HD_INTEGRAL].blocks[4]",
+          "work/agents/highderiv-author-20261103/U81.json#sections[id=HD_INTEGRAL].blocks[5]",
+          "work/agents/highderiv-author-20261103/U81.json#sections[id=HD_INTEGRAL].blocks[6]",
+          "work/agents/highderiv-author-20261103/U81.json#sections[id=HD_INTEGRAL].blocks[7]",
+          "work/agents/highderiv-author-20261103/U81.json#sections[id=HD_INTEGRAL].blocks[8]",
+          "work/agents/highderiv-author-20261103/U81.json#sections[id=HD_INTEGRAL].blocks[9]",
+          "work/agents/highderiv-author-20261103/U81.json#sections[id=HD_INTEGRAL].blocks[10]"
+        ],
+        "结果": [
+          "work/agents/highderiv-author-20261103/U81.json#sections[id=HD_INTEGRAL].blocks[11]"
+        ],
+        "回查": [
+          "work/agents/highderiv-author-20261103/U81.json#sections[id=HD_INTEGRAL].blocks[12]"
+        ],
+        "补救返回": [
+          "work/agents/highderiv-author-20261103/U81.json#sections[id=HD_INTEGRAL].blocks[12]"
+        ],
+        "考场表达": [
+          "work/agents/highderiv-author-20261103/U81.json#sections[id=HD_INTEGRAL].blocks[13]"
+        ]
+      }
+    },
+    {
+      "unitId": "U81",
+      "sectionId": "HD_LOG",
+      "parentId": "M2-2020-Q04",
+      "nineElements": {
+        "目标": [
+          "work/agents/highderiv-author-20261103/U81.json#sections[id=HD_LOG].blocks[2]"
+        ],
+        "条件": [
+          "work/agents/highderiv-author-20261103/U81.json#sections[id=HD_LOG].blocks[2]",
+          "work/agents/highderiv-author-20261103/U81.json#sections[id=HD_LOG].blocks[5]"
+        ],
+        "选法": [
+          "work/agents/highderiv-author-20261103/U81.json#sections[id=HD_LOG].blocks[1]",
+          "work/agents/highderiv-author-20261103/U81.json#sections[id=HD_LOG].blocks[2]"
+        ],
+        "第一笔": [
+          "work/agents/highderiv-author-20261103/U81.json#sections[id=HD_LOG].blocks[3]",
+          "work/agents/highderiv-author-20261103/U81.json#sections[id=HD_LOG].blocks[4]"
+        ],
+        "推导": [
+          "work/agents/highderiv-author-20261103/U81.json#sections[id=HD_LOG].blocks[4]",
+          "work/agents/highderiv-author-20261103/U81.json#sections[id=HD_LOG].blocks[5]",
+          "work/agents/highderiv-author-20261103/U81.json#sections[id=HD_LOG].blocks[6]",
+          "work/agents/highderiv-author-20261103/U81.json#sections[id=HD_LOG].blocks[7]",
+          "work/agents/highderiv-author-20261103/U81.json#sections[id=HD_LOG].blocks[8]",
+          "work/agents/highderiv-author-20261103/U81.json#sections[id=HD_LOG].blocks[9]",
+          "work/agents/highderiv-author-20261103/U81.json#sections[id=HD_LOG].blocks[10]"
+        ],
+        "结果": [
+          "work/agents/highderiv-author-20261103/U81.json#sections[id=HD_LOG].blocks[10]",
+          "work/agents/highderiv-author-20261103/U81.json#sections[id=HD_LOG].blocks[11]"
+        ],
+        "回查": [
+          "work/agents/highderiv-author-20261103/U81.json#sections[id=HD_LOG].blocks[11]",
+          "work/agents/highderiv-author-20261103/U81.json#sections[id=HD_LOG].blocks[12]"
+        ],
+        "补救返回": [
+          "work/agents/highderiv-author-20261103/U81.json#sections[id=HD_LOG].blocks[12]"
+        ],
+        "考场表达": [
+          "work/agents/highderiv-author-20261103/U81.json#sections[id=HD_LOG].blocks[13]"
+        ]
+      }
+    },
+    {
+      "unitId": "U81",
+      "sectionId": "HD_EXP",
+      "parentId": "M2-2024-Q14",
+      "nineElements": {
+        "目标": [
+          "work/agents/highderiv-author-20261103/U81.json#sections[id=HD_EXP].blocks[2]"
+        ],
+        "条件": [
+          "work/agents/highderiv-author-20261103/U81.json#sections[id=HD_EXP].blocks[2]"
+        ],
+        "选法": [
+          "work/agents/highderiv-author-20261103/U81.json#sections[id=HD_EXP].blocks[2]"
+        ],
+        "第一笔": [
+          "work/agents/highderiv-author-20261103/U81.json#sections[id=HD_EXP].blocks[3]",
+          "work/agents/highderiv-author-20261103/U81.json#sections[id=HD_EXP].blocks[4]"
+        ],
+        "推导": [
+          "work/agents/highderiv-author-20261103/U81.json#sections[id=HD_EXP].blocks[4]",
+          "work/agents/highderiv-author-20261103/U81.json#sections[id=HD_EXP].blocks[5]"
+        ],
+        "结果": [
+          "work/agents/highderiv-author-20261103/U81.json#sections[id=HD_EXP].blocks[6]"
+        ],
+        "回查": [
+          "work/agents/highderiv-author-20261103/U81.json#sections[id=HD_EXP].blocks[7]"
+        ],
+        "补救返回": [
+          "work/agents/highderiv-author-20261103/U81.json#sections[id=HD_EXP].blocks[8]"
+        ],
+        "考场表达": [
+          "work/agents/highderiv-author-20261103/U81.json#sections[id=HD_EXP].blocks[9]"
+        ]
+      }
+    }
+  ],
+  "classificationRecheck": {
+    "methodVersion": "G3-sums-highderiv6-root-v1.0",
+    "definitionsReadBeforeWitness": true,
+    "wholeAndOriginalRangeSeparate": true,
+    "records": [
+      {
+        "parentId": "M2-2016-Q10",
+        "classification": "单题型",
+        "methods": [
+          "M-TRIG-TELESCOPE"
+        ],
+        "lineReview": [
+          "定义先核：仅同一步长的常数/一次权重正弦余弦和，用相邻半格角差消项；不扩大成任意恒等变形，重复同规则不增加方法数。",
+          "n≥1，h=1/n∈(0,1]，d=2sin(h/2)>0；cos(a−b)−cos(a+b)=2sin a sin b给第一行。",
+          "记c_k=cos((k−1/2)h)，Σ(k=1..n)k(c_k−c_(k+1))=c_1+Σ(k=2..n)[k−(k−1)]c_k−nc_(n+1)=Σc_k−nc_(n+1)；两端均保留。",
+          "sin(kh)−sin((k−1)h)=d c_k，Σ后右端sin(nh)−sin0=sin1，故Σc_k=sin1/d。",
+          "除以n²d，S_n=sin1/(n²d²)−cos(1+h/2)/(nd)；nd=sin(h/2)/(h/2)→1且始终非零，极限sin1−cos1。",
+          "同一见证覆盖唯一WHOLE与完整父题；教学保持RIEM→IPART，不据两法主线误判必要组合。"
+        ],
+        "status": "逐行确认"
+      },
+      {
+        "parentId": "M2-2025-Q13",
+        "classification": "单题型",
+        "methods": [
+          "M-STOLZ"
+        ],
+        "lineReview": [
+          "先核方法定义：b_n严格递增趋+∞，差商有限极限L；无需a_n单调，只批准有限L。",
+          "Σ(k=1..n−1)k=n(n−1)/2，故A_n=Σkln k−n(n−1)ln n/2，原量A_n/n²。",
+          "A_(n+1)−A_n=nln n−n(n+1)ln(n+1)/2+n(n−1)ln n/2=−n(n+1)ln(1+1/n)/2；端点新项nln n不能漏。",
+          "Δn²=2n+1>0，n²→∞；差商=−[(n+1)/(2(2n+1))]nln(1+1/n)→−(1/4)·1=−1/4。",
+          "差分夹逼：ε>0，n≥N时(L−ε)Δb_n≤Δa_n≤(L+ε)Δb_n，依赖Δb_n正。累加N..m−1得到边界a_m−a_N和b_m−b_N；最终b_m>0再除b_m。",
+          "a_N/b_m→0且b_N/b_m→0；liminf≥L−ε，limsup≤L+ε，原商有界并由ε任意得趋L。即使a_n非单调或L负也成立。",
+          "b_n有界/不单调不在本定义保证内；仅有跳跃子列差商不能覆盖全部n；无穷L另论。本题完全满足定义。"
+        ],
+        "status": "逐行确认"
+      },
+      {
+        "parentId": "M2-2017-Q17",
+        "classification": "组合题型",
+        "methods": [
+          "M-RIEM",
+          "M-IPART"
+        ],
+        "lineReview": [
+          "RIEM输入xln(1+x)连续的等宽右端和，输出有限积分I；按固定边界RIEM不自行交付该非基本积分数值。",
+          "IPART取u=ln(1+x),v=x²/2，I=ln2/2−J/2；x²/(1+x)=x−1+1/(1+x)，分母≥1，J=ln2−1/2，I=1/4。",
+          "取v=(x²−1)/2可消边界并简化余项，仍为同一分部规则。直接给候选F验导属于另列ANTI-CHECK，不能凭答案逆推把非基本求积吞入基础动作。",
+          "本地合理尺度中尚无完整单方法替代，保留组合；结论不宣称穷尽全部数学解法。唯一WHOLE与整题分别同核。"
+        ],
+        "status": "确认"
+      },
+      {
+        "parentId": "M2-2016-Q12",
+        "classification": "单题型",
+        "methods": [
+          "M-DHIGH"
+        ],
+        "lineReview": [
+          "连续→基本FTC得到f′=2(x+1)+2f；右端正则逐阶增加，归纳得任意有限阶存在。",
+          "f0=1,f′0=4,f″0=10，k≥3方可f^(k)=2f^(k−1)，n≥2得10·2^(n−2)。基本FTC不另计方法，未引入解微分方程。"
+        ],
+        "status": "确认"
+      },
+      {
+        "parentId": "M2-2020-Q04",
+        "classification": "单题型",
+        "methods": [
+          "M-DHIGH"
+        ],
+        "lineReview": [
+          "x<1邻域光滑；平方乘积只保三项。v^(m)=−(m−1)!/(1−x)^m，由m=1及链式归纳成立。",
+          "先求导后代0，只余n(n−1)v^(n−2)(0)；n≥3使n−2≥1，得−n(n−1)(n−3)!=−n!/(n−2)，选A，n3核−6。"
+        ],
+        "status": "确认"
+      },
+      {
+        "parentId": "M2-2024-Q14",
+        "classification": "单题型",
+        "methods": [
+          "M-DHIGH"
+        ],
+        "lineReview": [
+          "按原卷+1拆x²e^x+x²，后项五阶为0；三项系数1、5、10分别乘x²、2x、2。",
+          "五阶=e^x(x²+10x+20)，代1=31e；P→P+P′五次同核。解析复述−1与原卷相差2x²，不影响五阶，不反改原题。"
+        ],
+        "status": "确认"
+      }
+    ],
+    "requiredFindings": []
+  },
+  "sourceAttribution": {
+    "sourceEvidence": "qa/求和极限与高阶导数-完整核源.json",
+    "records": 6,
+    "rootViewedCompletePaperAndAnswer": true,
+    "thisReviewerViewedPDF": false,
+    "thisReviewerViewedSourceImages": false,
+    "statement": "核源依主控完整原卷/解析页证据；本人只读记录与作者全题，不冒称亲核PDF。2024+1与解析−1的来源差异保留。"
+  },
+  "figureBoundary": {
+    "location": "work/agents/sums-author-20261103/U79.json#sections[id=RIEM_SIN].blocks[4]",
+    "textMeaning": "矩形宽1/n、高(k/n)sin(k/n)，右端点k/n；解决两个1/n所扮演角色的混淆。",
+    "thisReviewerViewedImage": false,
+    "rootViewedAsset": "依据主控派工说明已实看原图；本次不升级本人图像验收",
+    "DOCXAtInsertionSize": "后置待验",
+    "captionNormalization": "仅caption中的宽高改横线分式源；旧LaTeX解码后为单反斜杠，没有复现双反斜杠缺陷。不增加第4条数学必改。"
+  },
+  "requiredFindings": [],
+  "suggestions": "Astra提出增加紧凑连续实式为建议，W064允许明确可压缩步骤；现末注符合二选一，不另造必改。",
+  "conclusion": "本次六题三稿作者侧正文及本地分类末次复验未发现未闭必改；三条mustFix已关闭。可供主控按冻结SHA进行正文受控合入。",
+  "limits": [
+    "未生成或打开DOCX，未做WPS、目录跳转、显示或发布验收。",
+    "无真实学生学习与成绩证据，不授学生掌握、全册完成或G5/G6。",
+    "只写本代理隔离目录，未修改作者稿、正式content/data/项目状态。"
+  ],
+  "captionNarrowReview": {
+    "actor": "/root/sums_highderiv_closure_sol",
+    "model": "gpt-6.1-sol",
+    "reasoningEffort": "high",
+    "priorReportSHA256": "9D79546D9A30EEF0C521280894383A951EC0FE107AECA986547E847787B29B32",
+    "sourceRecord": "qa/求和极限与高阶导数-图注标记修正.json",
+    "sourceRecordSHA256": "1FA167158FEBD556813BADDC6C6335E5CBF1DCD4E6C22A6B0DB5A039D8914811",
+    "exactDiff": [
+      {
+        "path": "/sections/2/blocks/4/caption",
+        "before": "解析示意：每个矩形的宽度为 $1/n$，高度为 $(k/n)\\sin(k/n)$。图中只画若干小段，原题仍令 $n\\to\\infty$。",
+        "after": "解析示意：每个矩形的宽度为 $\\frac1n$，高度为 $\\frac{k}{n}\\sin\\frac{k}{n}$。图中只画若干小段，原题仍令 $n\\to\\infty$。"
+      }
+    ],
+    "assetsUnchanged": [
+      {
+        "path": "work/agents/figures-typeset/fullbook-integrals/figures/2016Q10-riemann.png",
+        "sha256": "FDC63A714FCA2568E55BF36447A370B786564F1A446E565237A97049506AC647",
+        "matchesFrozenReference": true
+      },
+      {
+        "path": "work/agents/figures-typeset/fullbook-integrals/figures/2016Q10-riemann.svg",
+        "sha256": "05C5A073FC763B2A1C7D4A51E5B65101BA66476E1FA56DAF826A7384090A0C26",
+        "matchesFrozenReference": true
+      },
+      {
+        "path": "work/agents/figures-typeset/fullbook-integrals/figures/2016Q10-riemann-metadata.json",
+        "sha256": "6D3A0D29A117264152292F78619E4E047878FFD5FA73A0F9A83935058A96E763",
+        "matchesFrozenReference": true
+      }
+    ],
+    "U80U81Unchanged": true,
+    "requiredFindings": [],
+    "limits": "未看图、PDF或DOCX，不授WPS显示通过。"
+  }
+}

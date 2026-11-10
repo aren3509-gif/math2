@@ -1,0 +1,648 @@
+{
+  "workflow": "data/正文优选工作流.json",
+  "workflowSHA256": "15d1ee91a1ced0b2e520845c78544d7791411eaedf6daf6ee412a2092365ed5d",
+  "bodies": [
+    {
+      "unitId": "U03",
+      "path": "content/U03/学习正文.json",
+      "candidatePath": "work/historical-main/U03.json",
+      "reviewedPath": "work/historical-main/U03.json",
+      "sha256": "dc8e446d1d6f8121f896af639f618f3b84b19ac11118ba9401f270f4729a8b78",
+      "replaceExpectedSHA256": "8636638cc213ea7237b6040ead79a9493328d27af247fe9eabb5ca4cef31a8d2",
+      "authorReview": "work/agents/body-concision/historical-route-review/review.json"
+    },
+    {
+      "unitId": "U05",
+      "path": "content/U05/学习正文.json",
+      "candidatePath": "work/agents/body-concision/historical-route-review/U05.json",
+      "reviewedPath": "work/agents/body-concision/historical-route-review/U05.json",
+      "sha256": "cde0e62548d31c4e680144d7629d5e6e6da4c7d3dbf22cc3eaa908d1cdfd726c",
+      "replaceExpectedSHA256": "11a1dbb2f465bbf82e715884420b56b281f68027a58b6e98308d2df227f0d768",
+      "authorReview": "work/agents/body-concision/historical-route-review/review.json"
+    },
+    {
+      "unitId": "U06",
+      "path": "content/U06/学习正文.json",
+      "candidatePath": "work/agents/body-concision/historical-route-review/U06.json",
+      "reviewedPath": "work/agents/body-concision/historical-route-review/U06.json",
+      "sha256": "060cfb0fc0fcfa3f220072062ba76576869dcb8a349fadeda8ae20135e3cc974",
+      "replaceExpectedSHA256": "59ac0eded863a76ea51e1256047b1afebe857602d8c4fb24f4f4d78c40dc5cda",
+      "authorReview": "work/agents/body-concision/historical-route-review/review.json"
+    },
+    {
+      "unitId": "U07",
+      "path": "content/U07/学习正文.json",
+      "candidatePath": "work/agents/body-concision/historical-route-review/U07.json",
+      "reviewedPath": "work/agents/body-concision/historical-route-review/U07.json",
+      "sha256": "614ccfa351ed6c0bacee8eb3911c7b93aec40efe343c97418b1622a5217443cc",
+      "replaceExpectedSHA256": "428cf19f4af45aea75d3ce96c0ed56b1861e7bacfeb04be90546cbeb2011a48f",
+      "authorReview": "work/agents/body-concision/historical-route-review/review.json"
+    },
+    {
+      "unitId": "U09",
+      "path": "content/U09/学习正文.json",
+      "candidatePath": "work/agents/body-concision/historical-route-review/U09.json",
+      "reviewedPath": "work/agents/body-concision/historical-route-review/U09.json",
+      "sha256": "b1593910f60a854f78fa69775e483b51eb0e9ba13a77c76b7129c12e3a105447",
+      "replaceExpectedSHA256": "1e67d98ad5f85f5ae74a813fb0883e8c4c3b144ad670b526f123ac336dbe5efb",
+      "authorReview": "work/agents/body-concision/historical-route-review/review.json"
+    },
+    {
+      "unitId": "U10",
+      "path": "content/U10/学习正文.json",
+      "candidatePath": "work/agents/body-concision/historical-route-review/U10.json",
+      "reviewedPath": "work/agents/body-concision/historical-route-review/U10.json",
+      "sha256": "d78ad7552d2fe05437985de73c39760fa5b9e6adf9bd096c3def3a54b460b6cb",
+      "replaceExpectedSHA256": "c583b5fdf6b5fcf67f0a87e1625f05c2f7fd6a378c656027c334c76ccde5923f",
+      "authorReview": "work/agents/body-concision/historical-route-review/review.json"
+    },
+    {
+      "unitId": "U11",
+      "path": "content/U11/学习正文.json",
+      "candidatePath": "work/historical-main/U11.json",
+      "reviewedPath": "work/historical-main/U11.json",
+      "sha256": "64524cf4bb496696609390d3c952a57ccf345fa5fd772ad818598f80bb73d737",
+      "replaceExpectedSHA256": "bb1da6d59e33d29d25262cd37bcf8c8797ede898dd4bf855efa6eda070da8961",
+      "authorReview": "work/agents/eigen-basic-review/historical-route-review/review.json"
+    },
+    {
+      "unitId": "U14",
+      "path": "content/U14/学习正文.json",
+      "candidatePath": "work/agents/eigen-basic-review/historical-route-review/U14.json",
+      "reviewedPath": "work/agents/eigen-basic-review/historical-route-review/U14.json",
+      "sha256": "b7564134a6d3ccdd0a834fb0af97864c1c8d77fcd252026da17848f16b8d2b15",
+      "replaceExpectedSHA256": "0086b07ece0a6cfb006efd52e59887f2be2060d1c6458683b34ff6e483390279",
+      "authorReview": "work/agents/eigen-basic-review/historical-route-review/review.json"
+    },
+    {
+      "unitId": "U15",
+      "path": "content/U15/学习正文.json",
+      "candidatePath": "work/agents/eigen-basic-review/historical-route-review/U15.json",
+      "reviewedPath": "work/agents/eigen-basic-review/historical-route-review/U15.json",
+      "sha256": "ff47ba739456c86fda09fe9dd56bd94fbe2fb44b12266999d1afdfd1b5336079",
+      "replaceExpectedSHA256": "2f4a984b033b3e92a44e74937dfc2287d7579178aa20cfec72d9aeaf5447fd40",
+      "authorReview": "work/agents/eigen-basic-review/historical-route-review/review.json"
+    },
+    {
+      "unitId": "U16",
+      "path": "content/U16/学习正文.json",
+      "candidatePath": "work/agents/eigen-basic-review/historical-route-review/U16.json",
+      "reviewedPath": "work/agents/eigen-basic-review/historical-route-review/U16.json",
+      "sha256": "a59bae6f1284c8558a527f848dc0219c1ab9a366bca0eb090dad2aacbbcaef12",
+      "replaceExpectedSHA256": "98af697fc415ac6c10e3ea410225f6a45f5873e2a695bc6bf89ed9538222813f",
+      "authorReview": "work/agents/eigen-basic-review/historical-route-review/review.json"
+    },
+    {
+      "unitId": "U17",
+      "path": "content/U17/学习正文.json",
+      "candidatePath": "work/agents/eigen-basic-review/historical-route-review/U17.json",
+      "reviewedPath": "work/agents/eigen-basic-review/historical-route-review/U17.json",
+      "sha256": "0abdc29673d56459ea01f9cde715e0e24fec16a044e61d30b586fbb6e402af8a",
+      "replaceExpectedSHA256": "5373029c8237fd3320a3802608c3e97adc4debb151b2bad50877142784e24438",
+      "authorReview": "work/agents/eigen-basic-review/historical-route-review/review.json"
+    },
+    {
+      "unitId": "U12",
+      "path": "content/U12/学习正文.json",
+      "candidatePath": "work/agents/remaining-math/historical-route-review/U12.json",
+      "reviewedPath": "work/agents/remaining-math/historical-route-review/U12.json",
+      "sha256": "26565b8dcd6cbbcc260cd64cfc28ffdd56cdfb940fed419dca9832c1b1090d6f",
+      "replaceExpectedSHA256": "4899837d8eb6bc522fe5b2f999e9ff2e17c352b0fbd538838c6261caf95f85fd",
+      "authorReview": "work/agents/remaining-math/historical-route-review/review.json"
+    },
+    {
+      "unitId": "U13",
+      "path": "content/U13/学习正文.json",
+      "candidatePath": "work/agents/remaining-math/historical-route-review/U13.json",
+      "reviewedPath": "work/agents/remaining-math/historical-route-review/U13.json",
+      "sha256": "756ec748125095d86a1c98fdb907768480525bc512390d4e650966acc86335d1",
+      "replaceExpectedSHA256": "c3a766ce4f6c444f44f50f189a18acfad6982b7d19e7ade2b776c33db69ce34c",
+      "authorReview": "work/agents/remaining-math/historical-route-review/review.json"
+    },
+    {
+      "unitId": "U18",
+      "path": "content/U18/学习正文.json",
+      "candidatePath": "work/historical-main/U18.json",
+      "reviewedPath": "work/historical-main/U18.json",
+      "sha256": "81086cd2d0efa713dbacaafc818ee2f8199f4a9fe45890c2a443db542489e95f",
+      "replaceExpectedSHA256": "44a3e14f7243d389095f809c4412ae4b20e72db142324905dbefadf11c557745",
+      "authorReview": "work/agents/remaining-math/historical-route-review/review.json"
+    },
+    {
+      "unitId": "U19",
+      "path": "content/U19/学习正文.json",
+      "candidatePath": "work/agents/remaining-math/historical-route-review/U19.json",
+      "reviewedPath": "work/agents/remaining-math/historical-route-review/U19.json",
+      "sha256": "e6b5ae843e70ea08568b3611012fdcd3f0b4a08e79fe102904d1480a679f0080",
+      "replaceExpectedSHA256": "6468ca192a7d10d4265becac4178c88bd79c1d588abb92f8da441fbf2de5f692",
+      "authorReview": "work/agents/remaining-math/historical-route-review/review.json"
+    }
+  ],
+  "evidence": [
+    {
+      "path": "work/agents/body-concision/historical-route-review/review.json",
+      "sha256": "bf76c58f6034e7f39cfdfbc3b8170656422fad0bf735b1da0bb612376021c653"
+    },
+    {
+      "path": "work/agents/body-concision/historical-route-review/changes.json",
+      "sha256": "2b525080cfaf44637ff93c4533a319b82f4dd20875ff3c94befabf238250eaac"
+    },
+    {
+      "path": "work/agents/body-concision/historical-route-review/independent-derivations.json",
+      "sha256": "2294fd50f5630e9fedd6fe09dfc00c6ab0c710b5a0de0ba3fe740b519c5777d4"
+    },
+    {
+      "path": "work/agents/eigen-basic-review/historical-route-review/review.json",
+      "sha256": "d1ccfeedfaf61beb18d30c1a42c8639cc9f0402df1ff86c7cd696f09759d6f66"
+    },
+    {
+      "path": "work/agents/eigen-basic-review/historical-route-review/closure.json",
+      "sha256": "6535fc43786550a12bdfda801e73aaf9875be4178975107c3083ec8614391824"
+    },
+    {
+      "path": "work/agents/eigen-basic-review/historical-route-review/manifest.json",
+      "sha256": "c933be562db08253a9f1ea62a1a80b17e14a3ccfa7eacc8e14c85080945825e5"
+    },
+    {
+      "path": "work/agents/eigen-basic-review/historical-route-review/diff.json",
+      "sha256": "d0a09ac89c11fbce5a482a9a7a819023c75806b1634062cc798a93b152788ecf"
+    },
+    {
+      "path": "work/agents/eigen-basic-review/historical-route-review/independent.json",
+      "sha256": "b70cfb01bdc6740792097d43e4a30391e08a7d96454729644e3b21672db96aaa"
+    },
+    {
+      "path": "work/agents/remaining-math/historical-route-review/review.json",
+      "sha256": "45f374f8510ba61c7effb8d2c1f1a316a338d88ff7f2c3d81e41ad6faac0b0d1"
+    },
+    {
+      "path": "work/agents/remaining-math/historical-route-review/closure.json",
+      "sha256": "b36a9c5159c9738a359b7efebb0a8d60adc91142a3d5bbbf50bdde9e470bd2b7"
+    },
+    {
+      "path": "work/agents/remaining-math/historical-route-review/diff.json",
+      "sha256": "eaa46d3ce09e068e4ea1cf9e707e2bd33f093cfdf710479202e903f73e121486"
+    },
+    {
+      "path": "work/agents/remaining-math/historical-route-review/independent.json",
+      "sha256": "75432793ae61775d66b3e460b5ac0085cb293f7f25d5baeaf5246ec75dc16d35"
+    },
+    {
+      "path": "work/agents/remaining-math/historical-route-review/route-alternatives.json",
+      "sha256": "59f05b00460e8c21366cd405bbe0f1934d112242137aa103df2c62fa62913e6e"
+    },
+    {
+      "path": "work/agents/remaining-math/U03-row-review.json",
+      "sha256": "ed625910eb77d457bb0680761835057b5c383ea1934b89e1e0825e77f90103e7"
+    },
+    {
+      "path": "work/agents/remaining-math/U03-row-independent.json",
+      "sha256": "c3a518e58032426c5b59d51074a0252acbc1c2a4579b6ee52d2bd29abdcdca67"
+    },
+    {
+      "path": "work/historical-main/U03-meta-fix.json",
+      "sha256": "bd9a78ca5275aa33e5a31b6a70885e14413c5970bd9cdbfe323da1e5509d1e69"
+    },
+    {
+      "path": "work/agents/body-concision/U03-metadata-narrow.json",
+      "sha256": "28fd64551b19dc9467c8f60a556fe119265fc03556ad67c9406d72dc3a91495f"
+    },
+    {
+      "path": "work/agents/body-concision/historical-B-cross-review.json",
+      "sha256": "2b784f6e4650c1e5feb7e8c89776ec5c6a2a8a8806ec2f923b7262ebea1cd11a"
+    },
+    {
+      "path": "work/agents/body-concision/historical-B-independent-before-candidates.json",
+      "sha256": "15156309b80ab8b8189dc5f35935b1f5d8c9c83297b4059a779e2e6451430994"
+    },
+    {
+      "path": "qa/历史19单元-主控优选复验.json",
+      "sha256": "64ce0925d995c321edb6074749cba188d1ba008a382555d0666abda2a8b1593a"
+    },
+    {
+      "path": "work/historical-main/math-markup-fixes.json",
+      "sha256": "5882a22d75f6de6afedccd6d181cbef1e2d7a00dbde5e96fc4fd6f7ea9993628"
+    },
+    {
+      "path": "work/agents/body-concision/historical-markup-closure.json",
+      "sha256": "559c63fee20eba672cd96024a0ebe482840ca7c0b584069ec7bbd5ca814fea33"
+    },
+    {
+      "path": "qa/历史19单元-独审闭环.json",
+      "sha256": "267b800819cbda59abb79a1bf3748ce2e8c09c5877245878ed7b80833860b657"
+    }
+  ],
+  "closure": "qa/历史19单元-独审闭环.json",
+  "protected": {
+    "delivery/v0.5-20261102-累计U04/考研数学二学习主册.docx": "0405eeecd5f4a10689807117cb7e09fe8665ad3ef0d0edeaf8c0561f91e6b262",
+    "delivery/v0.5-20261102-累计U04/考研数学二无提示练习与测评册.docx": "6dd427a863793d6bd2720491c82fe569d554e5b964ebc30b6d597ab5c3d52085",
+    "delivery/v0.5-20261102-累计U04/release.json": "2c5aa59172e98da504f138e3c5a972c99b1aa10248e3fdeba1ed37ae51f2fa18",
+    "执行方案.md": "408856b513eb033c5080ee66957e698e5a440e63f8ebe4bc569d24d995035690",
+    "data/正文优选工作流.json": "15d1ee91a1ced0b2e520845c78544d7791411eaedf6daf6ee412a2092365ed5d",
+    "data/方法与组合总表.json": "ae2c2bb9b1ece7f750608af3bc72ebf795501cb6bfb5f1f401171a865f923171",
+    "data/题目用途表.json": "82342e4ecaae4a76ae1e0c4efd7a8c39c94388952c3e16342ea84c5891a4fd00",
+    "资料/逐题分析/question-input.json": "a50592eff2cea02426ce9b47b5e85d3a134b7833d5c30c2cf4ab05beca5406b2"
+  },
+  "questionDecisions": [
+    {
+      "parentId": "M2-2019-Q14",
+      "originalRangeIds": [
+        "M2-2019-Q14-WHOLE"
+      ],
+      "completeTask": "已知矩阵 $A=\\begin{pmatrix}1&-1&0&0\\\\-2&1&-1&1\\\\3&-2&2&-1\\\\0&0&3&4\\end{pmatrix}$，$A_{ij}$ 表示 $|A|$ 中 $(i,j)$ 元的代数余子式，则 $A_{11}-A_{12}=$ ______。",
+      "selectedRoute": "认回原行列式→两次R3倍加→两次单项展开",
+      "alternatives": [
+        "见本单元完整作者route comparison与既有单法替代；正确旧证据保留"
+      ],
+      "selectionReasons": [
+        "在已比较合理路线内减少新前置或多余分支，计算与回查明确；保留必要证明而非只取短"
+      ],
+      "conditionsAndBranches": [
+        "本单元完整条件、边界和全部原问逐项复验，具体见主控报告及分域完整审查"
+      ],
+      "checkAction": "逐题原计算代回/符号/边界检查及定点返回保留",
+      "rootMathApproval": "qa/历史19单元-主控优选复验.json",
+      "independentTeachingApproval": "work/agents/body-concision/historical-route-review/review.json",
+      "closure": "qa/历史19单元-独审闭环.json",
+      "status": "审定"
+    },
+    {
+      "parentId": "M2-2024-Q01",
+      "originalRangeIds": [
+        "M2-2024-Q01-WHOLE"
+      ],
+      "completeTask": "题干原文 函数 $f(x)=|x|^{1/[(1-x)(x-2)]}$ 的第一类间断点的个数为（ ）。 3 2 1 0",
+      "selectedRoute": "正底数取对数，三点两侧极限分类",
+      "alternatives": [
+        "见本单元完整作者route comparison与既有单法替代；正确旧证据保留"
+      ],
+      "selectionReasons": [
+        "在已比较合理路线内减少新前置或多余分支，计算与回查明确；保留必要证明而非只取短"
+      ],
+      "conditionsAndBranches": [
+        "本单元完整条件、边界和全部原问逐项复验，具体见主控报告及分域完整审查"
+      ],
+      "checkAction": "逐题原计算代回/符号/边界检查及定点返回保留",
+      "rootMathApproval": "qa/历史19单元-主控优选复验.json",
+      "independentTeachingApproval": "work/agents/body-concision/historical-route-review/review.json",
+      "closure": "qa/历史19单元-独审闭环.json",
+      "status": "审定"
+    },
+    {
+      "parentId": "M2-2016-Q09",
+      "originalRangeIds": [
+        "M2-2016-Q09-WHOLE"
+      ],
+      "completeTask": "曲线 $y=\\dfrac{x^3}{1+x^2}+\\arctan(1+x^2)$ 的斜渐近线方程为________。",
+      "selectedRoute": "分式拆出x，k/b双向极限及差趋零",
+      "alternatives": [
+        "见本单元完整作者route comparison与既有单法替代；正确旧证据保留"
+      ],
+      "selectionReasons": [
+        "在已比较合理路线内减少新前置或多余分支，计算与回查明确；保留必要证明而非只取短"
+      ],
+      "conditionsAndBranches": [
+        "本单元完整条件、边界和全部原问逐项复验，具体见主控报告及分域完整审查"
+      ],
+      "checkAction": "逐题原计算代回/符号/边界检查及定点返回保留",
+      "rootMathApproval": "qa/历史19单元-主控优选复验.json",
+      "independentTeachingApproval": "work/agents/body-concision/historical-route-review/review.json",
+      "closure": "qa/历史19单元-独审闭环.json",
+      "status": "审定"
+    },
+    {
+      "parentId": "M2-2025-Q09",
+      "originalRangeIds": [
+        "M2-2025-Q09-WHOLE"
+      ],
+      "completeTask": "题干原文 下列矩阵中，可以经过若干初等行变换得到矩阵 $\\begin{pmatrix}1&1&0&1\\\\0&0&1&2\\\\0&0&0&0\\end{pmatrix}$ 的是（ ）。 $\\begin{pmatrix}1&1&0&1\\\\1&2&1&3\\\\2&3&1&4\\end{pmatrix}$ $\\begin{pmatrix}1&1&0&1\\\\1&1&2&5\\\\1&1&1&3\\end{pmatrix}$ $\\begin{pmatrix}1&0&0&1\\\\0&1&0&3\\\\0&1&0&0\\end{pmatrix}$ $\\begin{pmatrix}1&1&2&3\\\\1&2&2&3\\\\2&3&4&6\\end{pmatrix}$",
+      "selectedRoute": "可逆行操作构造B；列关系与零列排其他",
+      "alternatives": [
+        "见本单元完整作者route comparison与既有单法替代；正确旧证据保留"
+      ],
+      "selectionReasons": [
+        "在已比较合理路线内减少新前置或多余分支，计算与回查明确；保留必要证明而非只取短"
+      ],
+      "conditionsAndBranches": [
+        "本单元完整条件、边界和全部原问逐项复验，具体见主控报告及分域完整审查"
+      ],
+      "checkAction": "逐题原计算代回/符号/边界检查及定点返回保留",
+      "rootMathApproval": "qa/历史19单元-主控优选复验.json",
+      "independentTeachingApproval": "work/agents/body-concision/historical-route-review/review.json",
+      "closure": "qa/历史19单元-独审闭环.json",
+      "status": "审定"
+    },
+    {
+      "parentId": "M2-2016-Q02",
+      "originalRangeIds": [
+        "M2-2016-Q02-WHOLE"
+      ],
+      "completeTask": "已知函数 $f(x)=\\begin{cases}2(x-1),&x<1,\\\\\\ln x,&x\\ge1,\\end{cases}$ 则 $f(x)$ 的一个原函数是（ ）。 $F(x)=\\begin{cases}(x-1)^2,&x<1,\\\\x(\\ln x-1),&x\\ge1.\\end{cases}$ $F(x)=\\begin{cases}(x-1)^2,&x<1,\\\\x(\\ln x+1)-1,&x\\ge1.\\end{cases}$ $F(x)=\\begin{cases}(x-1)^2,&x<1,\\\\x(\\ln x+1)+1,&x\\ge1.\\end{cases}$ $F(x)=\\begin{cases}(x-1)^2,&x<1,\\\\x(\\ln x-1)+1,&x\\ge1.\\end{cases}$",
+      "selectedRoute": "各段导数、连续排项、D接点两侧差商",
+      "alternatives": [
+        "见本单元完整作者route comparison与既有单法替代；正确旧证据保留"
+      ],
+      "selectionReasons": [
+        "在已比较合理路线内减少新前置或多余分支，计算与回查明确；保留必要证明而非只取短"
+      ],
+      "conditionsAndBranches": [
+        "本单元完整条件、边界和全部原问逐项复验，具体见主控报告及分域完整审查"
+      ],
+      "checkAction": "逐题原计算代回/符号/边界检查及定点返回保留",
+      "rootMathApproval": "qa/历史19单元-主控优选复验.json",
+      "independentTeachingApproval": "work/agents/body-concision/historical-route-review/review.json",
+      "closure": "qa/历史19单元-独审闭环.json",
+      "status": "审定"
+    },
+    {
+      "parentId": "M2-2016-Q16",
+      "originalRangeIds": [
+        "M2-2016-Q16-WHOLE"
+      ],
+      "completeTask": "设函数 $f(x)=\\displaystyle\\int_0^1|t^2-x^2|\\,dt$（$x>0$），求 $f'(x)$，并求 $f(x)$ 的最小值。",
+      "selectedRoute": "绝对值按t=x拆段，接点差商及全域导数最小值",
+      "alternatives": [
+        "见本单元完整作者route comparison与既有单法替代；正确旧证据保留"
+      ],
+      "selectionReasons": [
+        "在已比较合理路线内减少新前置或多余分支，计算与回查明确；保留必要证明而非只取短"
+      ],
+      "conditionsAndBranches": [
+        "本单元完整条件、边界和全部原问逐项复验，具体见主控报告及分域完整审查"
+      ],
+      "checkAction": "逐题原计算代回/符号/边界检查及定点返回保留",
+      "rootMathApproval": "qa/历史19单元-主控优选复验.json",
+      "independentTeachingApproval": "work/agents/body-concision/historical-route-review/review.json",
+      "closure": "qa/历史19单元-独审闭环.json",
+      "status": "审定"
+    },
+    {
+      "parentId": "M2-2019-Q13",
+      "originalRangeIds": [
+        "M2-2019-Q13-WHOLE"
+      ],
+      "completeTask": "已知函数 $f(x)=x\\displaystyle\\int_1^x\\dfrac{\\sin t^2}{t}\\,dt$，则 $\\displaystyle\\int_0^1f(x)\\,dx=$ ______。",
+      "selectedRoute": "直接分部并匹配通用复合原函数表；反常题先截断",
+      "alternatives": [
+        "见本单元完整作者route comparison与既有单法替代；正确旧证据保留"
+      ],
+      "selectionReasons": [
+        "在已比较合理路线内减少新前置或多余分支，计算与回查明确；保留必要证明而非只取短"
+      ],
+      "conditionsAndBranches": [
+        "本单元完整条件、边界和全部原问逐项复验，具体见主控报告及分域完整审查"
+      ],
+      "checkAction": "逐题原计算代回/符号/边界检查及定点返回保留",
+      "rootMathApproval": "qa/历史19单元-主控优选复验.json",
+      "independentTeachingApproval": "work/agents/eigen-basic-review/historical-route-review/review.json",
+      "closure": "qa/历史19单元-独审闭环.json",
+      "status": "审定"
+    },
+    {
+      "parentId": "M2-2018-Q15",
+      "originalRangeIds": [
+        "M2-2018-Q15-WHOLE"
+      ],
+      "completeTask": "求不定积分 $\\displaystyle\\int e^{2x}\\arctan\\sqrt{e^x-1}\\,dx$。",
+      "selectedRoute": "直接分部并匹配通用复合原函数表；反常题先截断",
+      "alternatives": [
+        "见本单元完整作者route comparison与既有单法替代；正确旧证据保留"
+      ],
+      "selectionReasons": [
+        "在已比较合理路线内减少新前置或多余分支，计算与回查明确；保留必要证明而非只取短"
+      ],
+      "conditionsAndBranches": [
+        "本单元完整条件、边界和全部原问逐项复验，具体见主控报告及分域完整审查"
+      ],
+      "checkAction": "逐题原计算代回/符号/边界检查及定点返回保留",
+      "rootMathApproval": "qa/历史19单元-主控优选复验.json",
+      "independentTeachingApproval": "work/agents/eigen-basic-review/historical-route-review/review.json",
+      "closure": "qa/历史19单元-独审闭环.json",
+      "status": "审定"
+    },
+    {
+      "parentId": "M2-2017-Q11",
+      "originalRangeIds": [
+        "M2-2017-Q11-WHOLE"
+      ],
+      "completeTask": "$\\displaystyle\\int_0^{+\\infty}\\dfrac{\\ln(1+x)}{(1+x)^2}\\,dx=$ ______。",
+      "selectedRoute": "直接分部并匹配通用复合原函数表；反常题先截断",
+      "alternatives": [
+        "见本单元完整作者route comparison与既有单法替代；正确旧证据保留"
+      ],
+      "selectionReasons": [
+        "在已比较合理路线内减少新前置或多余分支，计算与回查明确；保留必要证明而非只取短"
+      ],
+      "conditionsAndBranches": [
+        "本单元完整条件、边界和全部原问逐项复验，具体见主控报告及分域完整审查"
+      ],
+      "checkAction": "逐题原计算代回/符号/边界检查及定点返回保留",
+      "rootMathApproval": "qa/历史19单元-主控优选复验.json",
+      "independentTeachingApproval": "work/agents/eigen-basic-review/historical-route-review/review.json",
+      "closure": "qa/历史19单元-独审闭环.json",
+      "status": "审定"
+    },
+    {
+      "parentId": "M2-2018-Q16",
+      "originalRangeIds": [
+        "M2-2018-Q16-P01",
+        "M2-2018-Q16-P02"
+      ],
+      "completeTask": "已知连续函数 $f(x)$ 满足 $\\displaystyle\\int_0^xf(t)dt+\\int_0^xtf(x-t)dt=ax^2$。 （Ⅰ）求 $f(x)$； （Ⅱ）若 $f(x)$ 在区间 $[0,1]$ 上的平均值为1，求 $a$ 的值。",
+      "selectedRoute": "卷积换元，先由连续性证明f可导，积分因子及平均值",
+      "alternatives": [
+        "见本单元完整作者route comparison与既有单法替代；正确旧证据保留"
+      ],
+      "selectionReasons": [
+        "在已比较合理路线内减少新前置或多余分支，计算与回查明确；保留必要证明而非只取短"
+      ],
+      "conditionsAndBranches": [
+        "本单元完整条件、边界和全部原问逐项复验，具体见主控报告及分域完整审查"
+      ],
+      "checkAction": "逐题原计算代回/符号/边界检查及定点返回保留",
+      "rootMathApproval": "qa/历史19单元-主控优选复验.json",
+      "independentTeachingApproval": "work/agents/eigen-basic-review/historical-route-review/review.json",
+      "closure": "qa/历史19单元-独审闭环.json",
+      "status": "审定"
+    },
+    {
+      "parentId": "M2-2019-Q17",
+      "originalRangeIds": [
+        "M2-2019-Q17-P01",
+        "M2-2019-Q17-P02"
+      ],
+      "completeTask": "（17）（本题满分10分）设函数 \\(y(x)\\) 是微分方程 \\(y'-xy=\\frac1{2\\sqrt x}e^{x^2/2}\\) 满足条件 \\(y(1)=\\sqrt e\\) 的特解。 （Ⅰ）求y(x)； （Ⅱ）设平面区域 \\(D=\\{(x,y)\\mid1\\le x\\le2,\\ 0\\le y\\le y(x)\\}\\)，求D绕x轴旋转所成旋转体的体积。",
+      "selectedRoute": "积分因子解曲线，再按圆盘半径平方积分",
+      "alternatives": [
+        "见本单元完整作者route comparison与既有单法替代；正确旧证据保留"
+      ],
+      "selectionReasons": [
+        "在已比较合理路线内减少新前置或多余分支，计算与回查明确；保留必要证明而非只取短"
+      ],
+      "conditionsAndBranches": [
+        "本单元完整条件、边界和全部原问逐项复验，具体见主控报告及分域完整审查"
+      ],
+      "checkAction": "逐题原计算代回/符号/边界检查及定点返回保留",
+      "rootMathApproval": "qa/历史19单元-主控优选复验.json",
+      "independentTeachingApproval": "work/agents/eigen-basic-review/historical-route-review/review.json",
+      "closure": "qa/历史19单元-独审闭环.json",
+      "status": "审定"
+    },
+    {
+      "parentId": "M2-2024-Q18",
+      "originalRangeIds": [
+        "M2-2024-Q18-P01",
+        "M2-2024-Q18-P02"
+      ],
+      "completeTask": "题干原文 设 $y(x)$ 为微分方程 $x^2y''+xy'-9y=0$ 满足条件 $y(1)=2,y'(1)=6$ 的解。 （1）利用变换 $x=e^t$ 将上述方程化为常系数线性方程，并求 $y(x)$； （2）计算 $\\displaystyle\\int_1^2y(x)\\sqrt{4-x^2}\\,dx$。",
+      "selectedRoute": "按题指定指数变换，两次一阶完整求解，再积分换限",
+      "alternatives": [
+        "见本单元完整作者route comparison与既有单法替代；正确旧证据保留"
+      ],
+      "selectionReasons": [
+        "在已比较合理路线内减少新前置或多余分支，计算与回查明确；保留必要证明而非只取短"
+      ],
+      "conditionsAndBranches": [
+        "本单元完整条件、边界和全部原问逐项复验，具体见主控报告及分域完整审查"
+      ],
+      "checkAction": "逐题原计算代回/符号/边界检查及定点返回保留",
+      "rootMathApproval": "qa/历史19单元-主控优选复验.json",
+      "independentTeachingApproval": "work/agents/eigen-basic-review/historical-route-review/review.json",
+      "closure": "qa/历史19单元-独审闭环.json",
+      "status": "审定"
+    },
+    {
+      "parentId": "M2-2017-Q03",
+      "originalRangeIds": [
+        "M2-2017-Q03-WHOLE"
+      ],
+      "completeTask": "设数列 \\(\\{x_n\\}\\) 收敛，则（ ）。 当 \\(\\lim\\limits_{n\\to\\infty}\\sin x_n=0\\) 时，\\(\\lim\\limits_{n\\to\\infty}x_n=0\\)。 当 \\(\\lim\\limits_{n\\to\\infty}(x_n+\\sqrt{|x_n|})=0\\) 时，\\(\\lim\\limits_{n\\to\\infty}x_n=0\\)。 当 \\(\\lim\\limits_{n\\to\\infty}(x_n+x_n^2)=0\\) 时，\\(\\lim\\limits_{n\\to\\infty}x_n=0\\)。 当 \\(\\lim\\limits_{n\\to\\infty}(x_n+\\sin x_n)=0\\) 时，\\(\\lim\\limits_{n\\to\\infty}x_n=0\\)。",
+      "selectedRoute": "收敛列设L，反例排项，先缩根域再同号排非零根",
+      "alternatives": [
+        "见本单元完整作者route comparison与既有单法替代；正确旧证据保留"
+      ],
+      "selectionReasons": [
+        "在已比较合理路线内减少新前置或多余分支，计算与回查明确；保留必要证明而非只取短"
+      ],
+      "conditionsAndBranches": [
+        "本单元完整条件、边界和全部原问逐项复验，具体见主控报告及分域完整审查"
+      ],
+      "checkAction": "逐题原计算代回/符号/边界检查及定点返回保留",
+      "rootMathApproval": "qa/历史19单元-主控优选复验.json",
+      "independentTeachingApproval": "work/agents/eigen-basic-review/historical-route-review/review.json",
+      "closure": "qa/历史19单元-独审闭环.json",
+      "status": "审定"
+    },
+    {
+      "parentId": "M2-2023-Q16",
+      "originalRangeIds": [
+        "M2-2023-Q16-WHOLE"
+      ],
+      "completeTask": "方程组 $\\begin{cases}ax_1+x_3=1,\\\\x_1+ax_2+x_3=0,\\\\x_1+2x_2+ax_3=0,\\\\ax_1+bx_2=2\\end{cases}$ 有解，已知 $\\begin{vmatrix}a&0&1\\\\1&a&1\\\\1&2&a\\end{vmatrix}=4$，则 $\\begin{vmatrix}1&a&1\\\\1&2&a\\\\a&b&0\\end{vmatrix}=$________。",
+      "selectedRoute": "共同解给列相关，零四阶沿常数列展开",
+      "alternatives": [
+        "见本单元完整作者route comparison与既有单法替代；正确旧证据保留"
+      ],
+      "selectionReasons": [
+        "在已比较合理路线内减少新前置或多余分支，计算与回查明确；保留必要证明而非只取短"
+      ],
+      "conditionsAndBranches": [
+        "本单元完整条件、边界和全部原问逐项复验，具体见主控报告及分域完整审查"
+      ],
+      "checkAction": "逐题原计算代回/符号/边界检查及定点返回保留",
+      "rootMathApproval": "qa/历史19单元-主控优选复验.json",
+      "independentTeachingApproval": "work/agents/remaining-math/historical-route-review/review.json",
+      "closure": "qa/历史19单元-独审闭环.json",
+      "status": "审定"
+    },
+    {
+      "parentId": "M2-2016-Q22",
+      "originalRangeIds": [
+        "M2-2016-Q22-P01",
+        "M2-2016-Q22-P02"
+      ],
+      "completeTask": "设矩阵 $A=\\begin{pmatrix}1&1&1-a\\\\1&0&a\\\\a+1&1&a+1\\end{pmatrix}$，$\\beta=\\begin{pmatrix}0\\\\1\\\\2a-2\\end{pmatrix}$，且方程组 $Ax=\\beta$ 无解。 （Ⅰ）求 $a$ 的值； （Ⅱ）求方程组 $A^{\\mathrm T}Ax=A^{\\mathrm T}\\beta$ 的通解。",
+      "selectedRoute": "不除参数消元三支，再解指定正规方程全部通解",
+      "alternatives": [
+        "见本单元完整作者route comparison与既有单法替代；正确旧证据保留"
+      ],
+      "selectionReasons": [
+        "在已比较合理路线内减少新前置或多余分支，计算与回查明确；保留必要证明而非只取短"
+      ],
+      "conditionsAndBranches": [
+        "本单元完整条件、边界和全部原问逐项复验，具体见主控报告及分域完整审查"
+      ],
+      "checkAction": "逐题原计算代回/符号/边界检查及定点返回保留",
+      "rootMathApproval": "qa/历史19单元-主控优选复验.json",
+      "independentTeachingApproval": "work/agents/remaining-math/historical-route-review/review.json",
+      "closure": "qa/历史19单元-独审闭环.json",
+      "status": "审定"
+    },
+    {
+      "parentId": "M2-2018-Q21",
+      "originalRangeIds": [
+        "M2-2018-Q21-WHOLE"
+      ],
+      "completeTask": "设数列 \\(\\{x_n\\}\\) 满足：\\(x_1>0\\)，\\(x_ne^{x_{n+1}}=e^{x_n}-1\\)（n=1，2，…）。证明 \\(\\{x_n\\}\\) 收敛，并求 \\(\\lim\\limits_{n\\to\\infty}x_n\\)。",
+      "selectedRoute": "一般指数夹界、正性递减与下界、原式极限正支反证",
+      "alternatives": [
+        "见本单元完整作者route comparison与既有单法替代；正确旧证据保留"
+      ],
+      "selectionReasons": [
+        "在已比较合理路线内减少新前置或多余分支，计算与回查明确；保留必要证明而非只取短"
+      ],
+      "conditionsAndBranches": [
+        "本单元完整条件、边界和全部原问逐项复验，具体见主控报告及分域完整审查"
+      ],
+      "checkAction": "逐题原计算代回/符号/边界检查及定点返回保留",
+      "rootMathApproval": "qa/历史19单元-主控优选复验.json",
+      "independentTeachingApproval": "work/agents/remaining-math/historical-route-review/review.json",
+      "closure": "qa/历史19单元-独审闭环.json",
+      "status": "审定"
+    },
+    {
+      "parentId": "M2-2018-Q13",
+      "originalRangeIds": [
+        "M2-2018-Q13-WHOLE"
+      ],
+      "completeTask": "设函数 $z=z(x,y)$ 由方程 $\\ln z+e^{z-1}=xy$ 确定，则 $\\left.\\dfrac{\\partial z}{\\partial x}\\right|_{(2,\\frac12)}=$ ______。",
+      "selectedRoute": "先核正域/隐式系数，保持一般等式求导，再代点或合并两偏导",
+      "alternatives": [
+        "见本单元完整作者route comparison与既有单法替代；正确旧证据保留"
+      ],
+      "selectionReasons": [
+        "在已比较合理路线内减少新前置或多余分支，计算与回查明确；保留必要证明而非只取短"
+      ],
+      "conditionsAndBranches": [
+        "本单元完整条件、边界和全部原问逐项复验，具体见主控报告及分域完整审查"
+      ],
+      "checkAction": "逐题原计算代回/符号/边界检查及定点返回保留",
+      "rootMathApproval": "qa/历史19单元-主控优选复验.json",
+      "independentTeachingApproval": "work/agents/remaining-math/historical-route-review/review.json",
+      "closure": "qa/历史19单元-独审闭环.json",
+      "status": "审定"
+    },
+    {
+      "parentId": "M2-2025-Q01",
+      "originalRangeIds": [
+        "M2-2025-Q01-WHOLE"
+      ],
+      "completeTask": "题干原文 设函数 $z=z(x,y)$ 由 $z+\\ln z-\\displaystyle\\int_y^x e^{-t^2}\\,dt=0$ 确定，则 $\\dfrac{\\partial z}{\\partial x}+\\dfrac{\\partial z}{\\partial y}=$（ ）。 $\\dfrac z{z+1}(e^{-x^2}-e^{-y^2})$ $\\dfrac z{z+1}(e^{-x^2}+e^{-y^2})$ $-\\dfrac z{z+1}(e^{-x^2}-e^{-y^2})$ $-\\dfrac z{z+1}(e^{-x^2}+e^{-y^2})$",
+      "selectedRoute": "先核正域/隐式系数，保持一般等式求导，再代点或合并两偏导",
+      "alternatives": [
+        "见本单元完整作者route comparison与既有单法替代；正确旧证据保留"
+      ],
+      "selectionReasons": [
+        "在已比较合理路线内减少新前置或多余分支，计算与回查明确；保留必要证明而非只取短"
+      ],
+      "conditionsAndBranches": [
+        "本单元完整条件、边界和全部原问逐项复验，具体见主控报告及分域完整审查"
+      ],
+      "checkAction": "逐题原计算代回/符号/边界检查及定点返回保留",
+      "rootMathApproval": "qa/历史19单元-主控优选复验.json",
+      "independentTeachingApproval": "work/agents/remaining-math/historical-route-review/review.json",
+      "closure": "qa/历史19单元-独审闭环.json",
+      "status": "审定"
+    }
+  ]
+}

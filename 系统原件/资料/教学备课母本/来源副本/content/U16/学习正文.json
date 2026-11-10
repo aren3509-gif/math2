@@ -1,0 +1,453 @@
+{
+  "schemaVersion": "main-learning-body-v1",
+  "unitId": "U16",
+  "workedParentIds": [
+    "M2-2024-Q18"
+  ],
+  "sections": [
+    {
+      "id": "U16_START",
+      "title": "十六  指定变量变换与定积分",
+      "level": 1,
+      "blocks": [
+        {
+          "kind": "question",
+          "id": "Q_M2_2024_Q18",
+          "parentId": "M2-2024-Q18",
+          "rangeIds": [
+            "M2-2024-Q18-P01",
+            "M2-2024-Q18-P02"
+          ],
+          "stem": "设 $y(x)$ 为微分方程 $x^2y''+xy'-9y=0$ 满足条件 $y(1)=2,y'(1)=6$ 的解。 （1）利用变换 $x=e^t$ 将上述方程化为常系数线性方程，并求 $y(x)$； （2）计算 $\\displaystyle\\int_1^2y(x)\\sqrt{4-x^2}\\,dx$。",
+          "options": null,
+          "score": 12,
+          "sources": [
+            {
+              "sourceId": "src8",
+              "kind": "paper",
+              "relativePath": "资料/真题原卷/2024年考研数学（二）真题.pdf",
+              "physicalPage": 4,
+              "printedPage": 3,
+              "sha256": "b359bba35eab0ba30433a0da2b3dbb85aa2b05ccaed9ade4a3b08b1933df2279",
+              "pageVerification": "主控已核"
+            },
+            {
+              "sourceId": "src21",
+              "kind": "answer",
+              "relativePath": "资料/答案解析/数学二解析2024.pdf",
+              "physicalPage": 6,
+              "printedPage": null,
+              "sha256": "97d7afcdb0a05562d5cba7612fa21e84b6c48fa1dab942c9dc06d5a81f7bd067",
+              "pageVerification": "本轮已实看此物理页对应完整题面/题解段；原历史定位保留为来源身份，不再表示当前未读。"
+            }
+          ],
+          "originalParts": [
+            {
+              "rangeId": "M2-2024-Q18-P01",
+              "label": "（1）",
+              "originalText": "（1）利用变换 $x=e^t$ 将上述方程化为常系数线性方程，并求 $y(x)$；"
+            },
+            {
+              "rangeId": "M2-2024-Q18-P02",
+              "label": "（2）",
+              "originalText": "（2）计算 $\\displaystyle\\int_1^2y(x)\\sqrt{4-x^2}\\,dx$。"
+            }
+          ]
+        },
+        {
+          "kind": "heading",
+          "text": "题目指定的动作也必须完成",
+          "id": null,
+          "level": 3
+        },
+        {
+          "kind": "paragraph",
+          "text": "第（1）问明确要求用$x=e^t$化为常系数方程，所以答案中要写出新旧导数关系以及新方程。第（2）问再把求出的y代进定积分。"
+        },
+        {
+          "kind": "note",
+          "text": "第（1）问考点　二阶变量变换、初值方程；难点是导数所对变量改变。第（2）问考点　根式换元；突破是从根号内部4−x²出发，同时换微分与端点。",
+          "styleRole": "旁注"
+        },
+        {
+          "kind": "reference",
+          "text": "先补乘积求导与一阶方程的连接",
+          "target": "ODE_I01",
+          "resolution": "正文定位；跳转阶段统一接线"
+        }
+      ]
+    },
+    {
+      "id": "EULER_CHANGE",
+      "title": "第（1）问  每个导数都标清变量",
+      "level": 2,
+      "blocks": [
+        {
+          "kind": "paragraph",
+          "text": "$x=e^t$取正值，覆盖包含初始点x=1的正半轴。定义新函数$Y(t)=y(e^t)$。下面Y的撇号对t，y的撇号对x："
+        },
+        {
+          "kind": "equation",
+          "latex": "\\frac{dx}{dt}=x,\\qquad Y^\\prime(t)=y^\\prime(x)\\frac{dx}{dt}=xy^\\prime(x).",
+          "editable": true
+        },
+        {
+          "kind": "paragraph",
+          "text": "再对xy′关于t求导：x在变，y′也在变，两部分都要算。"
+        },
+        {
+          "kind": "equation",
+          "latex": "Y^{\\prime\\prime}(t)=\\frac{dx}{dt}y^\\prime(x)+x\\frac{dy^\\prime}{dx}\\frac{dx}{dt}.",
+          "editable": true
+        },
+        {
+          "kind": "equation",
+          "latex": "Y^{\\prime\\prime}(t)=xy^\\prime(x)+x^2y^{\\prime\\prime}(x).",
+          "editable": true
+        },
+        {
+          "kind": "paragraph",
+          "text": "原方程前两项恰好合成Y″，所以转化后的常系数方程为："
+        },
+        {
+          "kind": "equation",
+          "latex": "Y^{\\prime\\prime}-9Y=0.",
+          "editable": true
+        },
+        {
+          "kind": "heading",
+          "text": "初值同样要换",
+          "id": null,
+          "level": 3
+        },
+        {
+          "kind": "paragraph",
+          "text": "x=1对应t=0，并且Y′(0)=1·y′(1)，所以："
+        },
+        {
+          "kind": "equation",
+          "latex": "Y(0)=2,\\qquad Y^\\prime(0)=6.",
+          "editable": true
+        },
+        {
+          "kind": "note",
+          "text": "检查动作　第二次求导不能只写x²y″；少掉的xy′正是本题能合成常系数方程的关键。",
+          "styleRole": "旁注"
+        }
+      ]
+    },
+    {
+      "id": "EULER_SOLVE",
+      "title": "把二阶方程拆成两次一阶方程",
+      "level": 2,
+      "blocks": [
+        {
+          "kind": "paragraph",
+          "text": "这道方程可以沿已学的积分因子法求完整通解。设Z=Y′+3Y，则："
+        },
+        {
+          "kind": "equation",
+          "latex": "Z^\\prime-3Z=Y^{\\prime\\prime}-9Y=0.",
+          "editable": true
+        },
+        {
+          "kind": "paragraph",
+          "text": "第一步取积分因子 $e^{-3t}$，得到 $(e^{-3t}Z)^\\prime=0$，所以 $Z=Ke^{3t}$，K为任意常数。回到Z的定义："
+        },
+        {
+          "kind": "equation",
+          "latex": "Y^\\prime+3Y=Ke^{3t}.",
+          "editable": true
+        },
+        {
+          "kind": "paragraph",
+          "text": "第二步取积分因子$e^{3t}$，再积分："
+        },
+        {
+          "kind": "equation",
+          "latex": "(e^{3t}Y)^\\prime=Ke^{6t},\\qquad e^{3t}Y=\\frac K6e^{6t}+L.",
+          "editable": true
+        },
+        {
+          "kind": "paragraph",
+          "text": "把常数$K/6$、L改记为$C_1$、$C_2$，通解就是："
+        },
+        {
+          "kind": "equation",
+          "latex": "Y=C_1e^{3t}+C_2e^{-3t}.",
+          "editable": true
+        },
+        {
+          "kind": "paragraph",
+          "text": "两次积分中的常数都已保留，所以覆盖所有解。直接求导代回也能确认每一个这样的函数都满足方程。代两条初值："
+        },
+        {
+          "kind": "equation",
+          "latex": "C_1+C_2=2,\\qquad3C_1-3C_2=6.",
+          "editable": true
+        },
+        {
+          "kind": "paragraph",
+          "text": "第二式除3得$C_1-C_2=2$，与第一式相加得$C_1=2$，再得$C_2=0$。因此$Y=2e^{3t}$。用$e^t=x$还原："
+        },
+        {
+          "kind": "equation",
+          "latex": "\\boxed{y(x)=2x^3},\\qquad x>0.",
+          "editable": true
+        },
+        {
+          "kind": "heading",
+          "text": "为什么两次一阶求解没有漏掉解",
+          "level": 3,
+          "id": null
+        },
+        {
+          "kind": "paragraph",
+          "text": "任一原方程解 $Y$ 都会给出 $Z=Y^\\prime+3Y$，且 $Z^\\prime-3Z=0$，因此必能进入第一步的一常数解族。第二步把满足 $Y^\\prime+3Y=Z$ 的全部解再写出；反过来，将所得 $Y$ 求两次导数，确实满足原方程。"
+        },
+        {
+          "kind": "paragraph",
+          "text": "两条初值分别提供一条常数方程。两方程相加、相减唯一确定两个常数，所以本题特解也唯一。"
+        },
+        {
+          "kind": "note",
+          "text": "考场仍须写指定变换Y′=xy′、Y″=xy′+x²y″及Y″−9Y=0；按同线设Z=Y′+3Y，保留两次一阶方程的积分关系和两个常数，再由初值求y=2x³。解释未漏解的长段可压缩，不能只试出一个幂函数便略去题目指定动作。",
+          "styleRole": "旁注"
+        }
+      ]
+    },
+    {
+      "id": "EULER_INTEGRAL",
+      "title": "第（2）问  从根式内部换元",
+      "level": 2,
+      "blocks": [
+        {
+          "kind": "paragraph",
+          "text": "先代入前问的函数，待求积分为："
+        },
+        {
+          "kind": "equation",
+          "latex": "I=\\int_1^2 2x^3\\sqrt{4-x^2}\\,dx.",
+          "editable": true
+        },
+        {
+          "kind": "paragraph",
+          "text": "取u=4−x²，根号变成√u。微分du=−2x dx，而2x³dx=x²(2x dx)，剩下的x²可用4−u代替。"
+        },
+        {
+          "kind": "table",
+          "headers": [
+            "要替换的部分",
+            "新表达式"
+          ],
+          "rows": [
+            [
+              "$\\sqrt{4-x^2}$",
+              "$\\sqrt u$"
+            ],
+            [
+              "$x^2$",
+              "$4-u$"
+            ],
+            [
+              "$2x\\,dx$",
+              "$-du$"
+            ],
+            [
+              "端点x=1、2",
+              "分别对应u=3、0"
+            ]
+          ]
+        },
+        {
+          "kind": "equation",
+          "latex": "I=\\int_3^0(4-u)\\sqrt u(-du)=\\int_0^3(4u^{1/2}-u^{3/2})\\,du.",
+          "editable": true
+        },
+        {
+          "kind": "paragraph",
+          "text": "逐项用幂函数积分。指数加1以后，还要除以新指数："
+        },
+        {
+          "kind": "equation",
+          "latex": "I=\\left[\\frac83u^{3/2}-\\frac25u^{5/2}\\right]_0^3.",
+          "editable": true
+        },
+        {
+          "kind": "equation",
+          "latex": "I=8\\sqrt3-\\frac{18\\sqrt3}5=\\boxed{\\frac{22\\sqrt3}5}.",
+          "editable": true
+        },
+        {
+          "kind": "note",
+          "text": "端点x=2处根号为0，被积函数连续，不是反常积分。负号和反转上下限各处理一次。",
+          "styleRole": "旁注"
+        },
+        {
+          "kind": "heading",
+          "text": "用复合幂原函数再核一次",
+          "level": 3,
+          "id": null
+        },
+        {
+          "kind": "equation",
+          "latex": "\\mathcal F(x)=-\\frac83(4-x^2)^{3/2}+\\frac25(4-x^2)^{5/2}.",
+          "editable": true
+        },
+        {
+          "kind": "equation",
+          "latex": "\\mathcal F^\\prime(x)=8x\\sqrt{4-x^2}-2x(4-x^2)^{3/2}=2x^3\\sqrt{4-x^2}\\quad(1<x<2).",
+          "editable": true
+        },
+        {
+          "kind": "paragraph",
+          "text": "原函数在闭区间 $[1,2]$ 连续，被积函数也连续，代上限减下限同样得到 $22\\sqrt3/5$。这里没有必须另用换元的限制；题目指定的变量变换只属于第（1）问。"
+        },
+        {
+          "kind": "note",
+          "text": "考场保留代入y后的积分、u=4−x²、du=−2x dx及端点3到0，再写幂积分得到22√3/5；替换表与复合幂回验可省，负号和换限必须准确。",
+          "styleRole": "旁注"
+        }
+      ]
+    },
+    {
+      "id": "EULER_REMEDY",
+      "title": "指定变换题  逐项核交付结果",
+      "level": 2,
+      "blocks": [
+        {
+          "kind": "paragraph",
+          "text": "第（1）问交出了新方程Y″−9Y=0和原函数y=2x³；第（2）问交出了定积分。再做三项验算："
+        },
+        {
+          "kind": "equation",
+          "latex": "x^2(12x)+x(6x^2)-9(2x^3)=0.",
+          "editable": true
+        },
+        {
+          "kind": "equation",
+          "latex": "y(1)=2,\\qquad y^\\prime(1)=6,\\qquad I=\\frac{22\\sqrt3}5>0.",
+          "editable": true
+        },
+        {
+          "kind": "paragraph",
+          "text": "积分区间上被积式非负，结果应非负；新变量从3到0倒走，微分前的负号反转一次后，才能按0到3正向积分。"
+        },
+        {
+          "kind": "table",
+          "headers": [
+            "卡点",
+            "短补与返回"
+          ],
+          "rows": [
+            [
+              "只试出幂函数，没写指定变换",
+              {
+                "text": "补Y′、Y″和新方程",
+                "target": "EULER_CHANGE"
+              }
+            ],
+            [
+              "二阶求导漏项",
+              {
+                "text": "对xy′用乘积法则，再用链式法则",
+                "target": "EULER_CHANGE"
+              }
+            ],
+            [
+              "不会求二阶通解",
+              {
+                "text": "先设Z=Y′+3Y，分两次一阶求解",
+                "target": "EULER_SOLVE"
+              }
+            ],
+            [
+              "新旧导数或初值混用",
+              {
+                "text": "核Y′=xy′及x=1对应t=0",
+                "target": "EULER_CHANGE"
+              }
+            ],
+            [
+              "换元后还有x或旧端点",
+              {
+                "text": "逐格核替换表",
+                "target": "EULER_INTEGRAL"
+              }
+            ]
+          ]
+        },
+        {
+          "kind": "reference",
+          "text": "任务　指定变量变换",
+          "target": "EULER_CHANGE",
+          "resolution": "正文定位；跳转阶段统一接线"
+        },
+        {
+          "kind": "reference",
+          "text": "知识　微分与积分端点一起换",
+          "target": "EULER_INTEGRAL",
+          "resolution": "正文定位；跳转阶段统一接线"
+        },
+        {
+          "kind": "reference",
+          "text": "题号　2024年第18题",
+          "target": "Q_M2_2024_Q18",
+          "resolution": "正文定位；跳转阶段统一接线"
+        }
+      ]
+    }
+  ],
+  "authorMetadata": {
+    "stage": "隔离审查稿，未接入主册",
+    "source": "content/U16/正文源.json",
+    "classificationDecisions": [
+      {
+        "rangeId": "M2-2024-Q18-P01",
+        "decision": {
+          "classification": "组合题型",
+          "methodIds": [
+            "M-ODEE",
+            "M-ODE1"
+          ],
+          "methodId": null,
+          "methodVersion": "G3-U14-U16-local-v1.0",
+          "reason": "指定x=e^t的转换是实际原问要求，不能删去。转换后须解Y″−9Y=0；Z=Y′+3Y给Z′−3Z=0再给Y′+3Y=Z，两次均同一个M-ODE1，不因调用两次再数两方法。特征根是替代，非必需。",
+          "alternativeReview": "旧M-ODEE的steps含“解Y”、output写“原方程解”，字面可包住全问，但没有给“解任意常系数方程”的单一核心规则，未获G3批准。若据此直接单法，等同以“解Y”容器吞下独立求解规则；建议将M-ODEE明确限定输出为常系数方程和转换条件，求解器另列。单纯幂试探不完成指定代换；仅M-ODE1不包含指定Euler变量转换。若主控选择另批准完整Euler算法族，须先固定该算法的常系数求解能力、输入条件及失效边界，不能只为此题改单法。",
+          "evidence": "qa/全册-U14-U16分类主控终裁.json",
+          "handoffs": [
+            {
+              "input": "Euler原式与两条初值",
+              "method": "M-ODEE",
+              "output": "Y″−9Y=0,Y(0)=2,Y′(0)=6"
+            },
+            {
+              "input": "前段常系数式",
+              "method": "M-ODE1两次",
+              "output": "Z=Y′+3Y，先解Z′−3Z=0再解Y′+3Y=Z，得到全通解后定初值y=2x³"
+            }
+          ]
+        }
+      },
+      {
+        "rangeId": "M2-2024-Q18-P02",
+        "decision": {
+          "classification": "单题型",
+          "methodIds": [
+            "M-ISUB"
+          ],
+          "methodId": "M-ISUB",
+          "methodVersion": "G3-U14-U16-local-v1.0",
+          "reason": "所展示M-ISUB完整完成本问，符合单题型；另有仅B-A/B-I的直接原函数路线，换元并非必需。接收前问y=2x³。",
+          "alternativeReview": "这是当前B-I明确已批准的复合幂直接原函数，完整上下限核验。可以保留M-ISUB作为学生主路/检索标签，但不可写换元是本问必需方法；也不能为了分类强造一个“直接积分方法”名称。可记录为basic-only（接收前问输出）或单方法上限1，并清楚说明0个独立非基础节点。",
+          "evidence": "qa/全册-U14-U16分类主控终裁.json",
+          "minimumNonBasicMethods": 0,
+          "alternativeWitness": "g=4−x²；2x³√g=8xg^(1/2)−2xg^(3/2)；F=−8g^(3/2)/3+2g^(5/2)/5，F′=2x³√g，F(2)−F(1)=22√3/5。"
+        }
+      }
+    ],
+    "rootSourceMathEvidence": "qa/全册-主控方程积分四题.json",
+    "navigation": "后置",
+    "exportPolicy": "只导出sections；预留题2022Q18不导出"
+  }
+}

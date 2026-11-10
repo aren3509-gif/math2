@@ -1,0 +1,140 @@
+{
+  "reviewId": "main-supplement-review-remaining-U26-U31-closure",
+  "date": "2026-11-02",
+  "actualModel": "gpt-6.1-sol",
+  "reasoningEffort": "high",
+  "scope": "仅3个text修订上下文和6份完整JSON差异窄复验；图未改，继承既有实际查看；不重算14题或重核源页。",
+  "inputSHA256": {
+    "work/ext-double-remaining/U26.json": "c0b849e8972b42a29aef6fa479dfc94a1dd45167091e48043b8f6af646481d5c",
+    "work/ext-double-remaining/U27.json": "f1ba5a45c4f65d4fbbb8849dacf0e04aacb7c6eccfbc9ad6ab64542a3c7b8bc0",
+    "work/ext-double-remaining/U28.json": "cd84f41b11eabbe210a005da1e0bddb4eea801773b73cd91067e3f2e692a4371",
+    "work/ext-double-remaining/U29.json": "95d62b10dc548794feb947ce7c9c4c23a31c78e1e1b658053d73fc19d8c0e1ae",
+    "work/ext-double-remaining/U30.json": "7aaf1a84dbeba785ddf944f19123a336619098584a9d90c014e35e592a2cb792",
+    "work/ext-double-remaining/U31.json": "edf721bdb021d07a925ccfbfc42c1112c76640c82a9fa0365f2864ba396d8719",
+    "work/agents/figures-typeset/remaining-regions/01-change-order-two-panels.png": "2c0842752bde90228d21998b8f0badde909ce61b75eea7385985c9ee903d1a93",
+    "work/agents/figures-typeset/remaining-regions/01-change-order-two-panels.svg": "b562bd09cada02135c4ceb04c9323ab7594af77868b0eda5ef8f43bfff286fd9",
+    "work/agents/figures-typeset/remaining-regions/02-cycloid-one-arch.png": "c9f4aa16161cfdb5bd91c1f0f88ba38fe0220d635e9c7acda425a4e815ae9e20",
+    "work/agents/figures-typeset/remaining-regions/02-cycloid-one-arch.svg": "1a1a16b0ef874c76068f6b0ea338ea03a2c6c3e2f0a260fc765a597446ad4f61",
+    "work/agents/figures-typeset/remaining-regions/03-polar-two-panels.png": "c76800f905c2fc25ccdd32f45a75592e3f1f49d504803f6bafda8424672f4c65",
+    "work/agents/figures-typeset/remaining-regions/03-polar-two-panels.svg": "2da2966e980ef8014a4a8860bbd8631d24cf115f6316764fb2551a3494061c1e",
+    "work/agents/figures-typeset/remaining-regions/04-two-disks-intersection.png": "436a1223d181ed35914d3ec95770e2cbe600a4d80e0016c1d32fa13022c63bcd",
+    "work/agents/figures-typeset/remaining-regions/04-two-disks-intersection.svg": "2e9b7f8581e498a2547c28ce34f014b32daefdc85423fcf5061e69fc054dbdec"
+  },
+  "requiredFindings": [],
+  "closedFindings": [
+    {
+      "id": "REMAINING-DOMAIN-POINT-01",
+      "status": "关闭",
+      "basis": "当前字段逐字等于冻结报告minimalReplacement；完整JSON还原这些字段后与修前备份完全相同。"
+    },
+    {
+      "id": "REMAINING-TRIG-NOTATION-02",
+      "status": "关闭",
+      "basis": "当前字段逐字等于冻结报告minimalReplacement；完整JSON还原这些字段后与修前备份完全相同。"
+    }
+  ],
+  "changedTextVerification": [
+    {
+      "file": "work/ext-double-remaining/U29.json",
+      "sectionId": "CHANGE_EXP",
+      "block0Based": 8,
+      "field": "text",
+      "matchesFrozenMinimalReplacement": true,
+      "contextCheck": "原域中任意点的唯一性主语准确，未改逆映射论证。"
+    },
+    {
+      "file": "work/ext-double-remaining/U30.json",
+      "sectionId": "POLAR_TRIANGLE",
+      "block0Based": 3,
+      "field": "text",
+      "matchesFrozenMinimalReplacement": true,
+      "contextCheck": "csc/cot定义已在b3，先于b5首次使用；原点有界性段和后续公式衔接正常。"
+    },
+    {
+      "file": "work/ext-double-remaining/U30.json",
+      "sectionId": "POLAR_TRIANGLE",
+      "block0Based": 8,
+      "field": "text",
+      "matchesFrozenMinimalReplacement": true,
+      "contextCheck": "末尾只移走前置定义，端点、符号和补救回查完整保留。"
+    }
+  ],
+  "fullJSONDifferenceVerification": [
+    {
+      "file": "work/ext-double-remaining/U26.json",
+      "backup": "work/ext-double-remaining/pre-fix/U26.json",
+      "backupSHA256": "c0b849e8972b42a29aef6fa479dfc94a1dd45167091e48043b8f6af646481d5c",
+      "currentSHA256": "c0b849e8972b42a29aef6fa479dfc94a1dd45167091e48043b8f6af646481d5c",
+      "currentByteIdenticalToBackup": true,
+      "afterRestoringOnlyAuthorizedTextFieldsFullJSONEqualsBackup": true
+    },
+    {
+      "file": "work/ext-double-remaining/U27.json",
+      "backup": "work/ext-double-remaining/pre-fix/U27.json",
+      "backupSHA256": "f1ba5a45c4f65d4fbbb8849dacf0e04aacb7c6eccfbc9ad6ab64542a3c7b8bc0",
+      "currentSHA256": "f1ba5a45c4f65d4fbbb8849dacf0e04aacb7c6eccfbc9ad6ab64542a3c7b8bc0",
+      "currentByteIdenticalToBackup": true,
+      "afterRestoringOnlyAuthorizedTextFieldsFullJSONEqualsBackup": true
+    },
+    {
+      "file": "work/ext-double-remaining/U28.json",
+      "backup": "work/ext-double-remaining/pre-fix/U28.json",
+      "backupSHA256": "cd84f41b11eabbe210a005da1e0bddb4eea801773b73cd91067e3f2e692a4371",
+      "currentSHA256": "cd84f41b11eabbe210a005da1e0bddb4eea801773b73cd91067e3f2e692a4371",
+      "currentByteIdenticalToBackup": true,
+      "afterRestoringOnlyAuthorizedTextFieldsFullJSONEqualsBackup": true
+    },
+    {
+      "file": "work/ext-double-remaining/U29.json",
+      "backup": "work/ext-double-remaining/pre-fix/U29.json",
+      "backupSHA256": "0f3fd871bc92871898c9f1e75d70a28f5b4ee3912262d5c67f29eaf9f287de80",
+      "currentSHA256": "95d62b10dc548794feb947ce7c9c4c23a31c78e1e1b658053d73fc19d8c0e1ae",
+      "currentByteIdenticalToBackup": false,
+      "afterRestoringOnlyAuthorizedTextFieldsFullJSONEqualsBackup": true
+    },
+    {
+      "file": "work/ext-double-remaining/U30.json",
+      "backup": "work/ext-double-remaining/pre-fix/U30.json",
+      "backupSHA256": "a057676ff907ae46f3d611a7af1b4e4eec16e1c008c2c69f5d4e24930e6e9c0a",
+      "currentSHA256": "7aaf1a84dbeba785ddf944f19123a336619098584a9d90c014e35e592a2cb792",
+      "currentByteIdenticalToBackup": false,
+      "afterRestoringOnlyAuthorizedTextFieldsFullJSONEqualsBackup": true
+    },
+    {
+      "file": "work/ext-double-remaining/U31.json",
+      "backup": "work/ext-double-remaining/pre-fix/U31.json",
+      "backupSHA256": "edf721bdb021d07a925ccfbfc42c1112c76640c82a9fa0365f2864ba396d8719",
+      "currentSHA256": "edf721bdb021d07a925ccfbfc42c1112c76640c82a9fa0365f2864ba396d8719",
+      "currentByteIdenticalToBackup": true,
+      "afterRestoringOnlyAuthorizedTextFieldsFullJSONEqualsBackup": true
+    }
+  ],
+  "unchangedContent": {
+    "equations": true,
+    "questionStems": true,
+    "options": true,
+    "questionSources": true,
+    "originalRanges": true,
+    "routesAndHandoffs": true,
+    "allOtherFields": true,
+    "proof": "逐份递归对象比较：仅将3个已授权text恢复为冻结before，6份完整JSON均与哈希匹配的修前备份相等。U26/U27/U28/U31亦为字节相同。"
+  },
+  "unchangedFigures": {
+    "PNGCount": 4,
+    "SVGCount": 4,
+    "allSHA256MatchFrozenFindings": true,
+    "priorActualVisualReviewInherited": true,
+    "notViewedAgainBecauseBytesUnchanged": true
+  },
+  "inheritedEvidence": {
+    "work/agents/main-supplement-review/remaining-findings.json": "016163666fbd38286d3b86992fe60deffc16d4b39a7f191dd7ceee82c58d2da4",
+    "work/agents/main-supplement-review/remaining-independent.json": "fc79fa9fafc04c98dddeb0cbb665c9ecd06aa4d6a00f92edaad6fee77ade002b",
+    "work/ext-double-remaining/pre-fix/remaining-findings.json": "016163666fbd38286d3b86992fe60deffc16d4b39a7f191dd7ceee82c58d2da4"
+  },
+  "conclusion": "两项必改均已关闭。6稿其余字段、全部公式/原题/选项/来源与路线未变，4PNG/4SVG哈希仍匹配；本轮内容复核可供主控后续分类终裁、准入和同字节合入。",
+  "limits": [
+    "未执行分类终裁/准入或合入",
+    "未改正文、总账、方案或正式文档",
+    "不授G5/G6、DOCX/WPS页验收、发布或学生通过"
+  ]
+}

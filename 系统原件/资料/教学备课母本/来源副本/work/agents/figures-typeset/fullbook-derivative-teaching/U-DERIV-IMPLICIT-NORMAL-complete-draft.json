@@ -1,0 +1,340 @@
+{
+  "unitId": "U-DERIV-IMPLICIT-NORMAL-draft",
+  "title": "隐曲线法线：点值、链式求导、负倒数",
+  "domain": "一元隐函数微分",
+  "dependsOn": [
+    "D01链式",
+    "直线垂直关系"
+  ],
+  "shortPrerequisites": [
+    {
+      "anchor": "DNORMAL-B01",
+      "title": "隐式曲线先把y看成y(x)",
+      "blocks": [
+        {
+          "text": "对等式每一边关于x求导，含y的幂都要乘y′；x²直接导为2x。在相关隐变量系数不为零的点，可解出局部y′。",
+          "latex": "\\frac d{dx}y^k=ky^{k-1}y^\\prime"
+        }
+      ]
+    },
+    {
+      "anchor": "DNORMAL-B02",
+      "title": "法线与切线垂直 先查斜率是否能取倒数",
+      "blocks": [
+        {
+          "text": "切线有限斜率m且m≠0时，法线斜率为−1/m。如果m=0，切线水平而法线竖直，法线没有有限斜率，不能除以0。",
+          "latex": "m_{\\rm n}=-\\frac1{m_{\\rm t}}\\quad(m_{\\rm t}\\ne0)"
+        }
+      ]
+    }
+  ],
+  "methodDefinition": {
+    "candidateId": "M-IMPLICIT-NORMAL",
+    "firstWrittenLine": "先代原x定位y，再对原式隐导。",
+    "steps": [
+      "原式核目标点",
+      "隐变量系数非零",
+      "求切线斜率",
+      "查可否取负倒数",
+      "给法线斜率并回验"
+    ],
+    "classification": "可作为完整隐曲线法线模板候选，梯度法为另一个完整备选，不因多个术语自动判组合。"
+  },
+  "guidedExample": {
+    "parentId": "M2-2023-Q14",
+    "goal": "按指定原卷3x²版本求x1处法线斜率。",
+    "conditionsAndUses": [
+      {
+        "condition": "原式左边为3x²",
+        "use": "求导是6x，不移用解析所改3x³的9x²。"
+      },
+      {
+        "condition": "x1处的y值",
+        "use": "先代回原式并核唯一y1。"
+      },
+      {
+        "condition": "法线斜率需要切线非零斜率",
+        "use": "实际y′=6/11，负倒数合法。"
+      }
+    ],
+    "selectionReason": "直接隐导求切线斜率，定位点和非零条件完成后再取负倒数。",
+    "firstWrittenLine": "x=1\\Longrightarrow y^3(2+y^2)=3\\Longrightarrow y=1.",
+    "blocks": [
+      {
+        "text": "① 左式y³与2+y²的符号相乘说明y必须正。在y>0上，y³(2+y²)导数为y²(6+5y²)>0，所以y1是唯一解。"
+      },
+      {
+        "text": "② 对原等式关于x求导，不把y当独立常数。",
+        "latex": "6x=(6y^2+5y^4)y^\\prime"
+      },
+      {
+        "text": "③ 目标点隐变量系数11非零，局部可导并可求出切线斜率。",
+        "latex": "y^\\prime(1)=\\frac6{6+5}=\\frac6{11}\\ne0"
+      },
+      {
+        "text": "④ 法线斜率为负倒数。",
+        "latex": "m_{\\rm n}=-\\frac1{6/11}=-\\frac{11}{6}"
+      }
+    ],
+    "knowledge": [
+      "隐函数求导",
+      "目标点唯一性",
+      "切线法线",
+      "非零条件"
+    ],
+    "difficulty": "原卷和参考重抄幂次不同会导致不同答案，须先按原条件固定左边导数。",
+    "breakthrough": "用完整“点值→隐导→非零斜率→负倒数”链，不先背答案比例。",
+    "check": "原式点(1,1)成立；切线6/11乘法线−11/6等于−1。解析−11/9属于3x³版本，作者来源区另记。",
+    "errorsAndRemediation": [
+      {
+        "wrong": "含y的幂求导漏y′",
+        "returnAnchor": "DNORMAL-B01",
+        "action": "先标y=y(x)，逐层链式。"
+      },
+      {
+        "wrong": "法线斜率直接写y′",
+        "returnAnchor": "DNORMAL-B02",
+        "action": "核两斜率乘积应为−1。"
+      },
+      {
+        "wrong": "不查m0就取倒数",
+        "returnAnchor": "DNORMAL-B02",
+        "action": "先区分竖直法线情况。"
+      }
+    ]
+  },
+  "authorSourceDifference": {
+    "original": "src7物理4为3x²=2y³+y⁵，独立数学−11/6。",
+    "reference": "src20物理5重抄3x³并据9x²求导，给−11/9。",
+    "preservation": "两版本分别保留，不改原PDF或静默移用参考答案。"
+  },
+  "studentFirstRelease": {
+    "include": [
+      "shortPrerequisites",
+      "guidedExample"
+    ],
+    "exclude": [
+      "authorSourceDifference"
+    ],
+    "independentQuestionIds": []
+  },
+  "visualDecision": "本题一个隐导点与法线斜率，等式及垂直乘积检查足够，不强配未知全曲线。",
+  "schemaVersion": "fullbook-teaching-unit-v1",
+  "actualModel": "gpt-6.1-sol",
+  "reasoningEffort": "high (inherited dispatch)",
+  "status": "基于指定既有完整数学补教；可集成作者候选，不代表主控通过或学生效果",
+  "questionRecords": [
+    {
+      "parentId": "M2-2023-Q14",
+      "rangeIds": [
+        "M2-2023-Q14-WHOLE"
+      ],
+      "fullStem": "$3x^2=2y^3+y^5$ 确定 $y=y(x)$，则 $y=y(x)$ 在 $x=1$ 处的法线斜率为________。",
+      "kind": "fill",
+      "score": 5,
+      "sourceGraphics": {
+        "status": "主控已核无独立原题图",
+        "items": []
+      },
+      "sources": [
+        {
+          "year": 2023,
+          "kind": "paper",
+          "sourceId": "src7",
+          "relativePath": "资料/真题原卷/2023年考研数学（二）真题.pdf",
+          "physicalPage": 4,
+          "sha256": "393af7b66b5cae23624d6fc1afa22e4545b88516938bfb20e184d8cd35e77505",
+          "image": "work\\agents\\2023\\fullbook-audit\\2023-paper-p4.png",
+          "actuallyViewed": true,
+          "printedPage": "无页脚印刷页码",
+          "thisAgentActuallyViewed": true,
+          "pageVerification": "本轮作者已实看完整原页；不等于主控验收。",
+          "thisAgentVisualEvidence": "work/agents/figures-typeset/fullbook-derivative-teaching/source-pages/2023-paper-p04.png"
+        },
+        {
+          "year": 2023,
+          "kind": "answer",
+          "sourceId": "src20",
+          "relativePath": "资料/答案解析/数学二解析2023.pdf",
+          "physicalPage": 5,
+          "sha256": "4c2b6092263b70befba9c18e5c71890faba90e0bef6b60ede08ca108d975c317",
+          "image": "work\\agents\\2023\\fullbook-audit\\2023-answer-p5.png",
+          "actuallyViewed": true,
+          "printedPage": "5",
+          "thisAgentActuallyViewed": true,
+          "pageVerification": "本轮作者已实看完整原页；不等于主控验收。",
+          "thisAgentVisualEvidence": "work/agents/figures-typeset/fullbook-derivative-teaching/source-pages/2023-answer-p05.png"
+        }
+      ],
+      "independence": "基于已经读取的Astra完整数学写教学，并作自身逐步核算；不计独立盲解，不冒称主控通过。",
+      "options": [],
+      "authorOnlyReserved": false,
+      "completeParentTeaching": [
+        {
+          "parentId": "M2-2023-Q14",
+          "goal": "按指定原卷3x²版本求x1处法线斜率。",
+          "conditionsAndUses": [
+            {
+              "condition": "原式左边为3x²",
+              "use": "求导是6x，不移用解析所改3x³的9x²。"
+            },
+            {
+              "condition": "x1处的y值",
+              "use": "先代回原式并核唯一y1。"
+            },
+            {
+              "condition": "法线斜率需要切线非零斜率",
+              "use": "实际y′=6/11，负倒数合法。"
+            }
+          ],
+          "selectionReason": "直接隐导求切线斜率，定位点和非零条件完成后再取负倒数。",
+          "firstWrittenLine": "x=1\\Longrightarrow y^3(2+y^2)=3\\Longrightarrow y=1.",
+          "blocks": [
+            {
+              "text": "① 左式y³与2+y²的符号相乘说明y必须正。在y>0上，y³(2+y²)导数为y²(6+5y²)>0，所以y1是唯一解。"
+            },
+            {
+              "text": "② 对原等式关于x求导，不把y当独立常数。",
+              "latex": "6x=(6y^2+5y^4)y^\\prime"
+            },
+            {
+              "text": "③ 目标点隐变量系数11非零，局部可导并可求出切线斜率。",
+              "latex": "y^\\prime(1)=\\frac6{6+5}=\\frac6{11}\\ne0"
+            },
+            {
+              "text": "④ 法线斜率为负倒数。",
+              "latex": "m_{\\rm n}=-\\frac1{6/11}=-\\frac{11}{6}"
+            }
+          ],
+          "knowledge": [
+            "隐函数求导",
+            "目标点唯一性",
+            "切线法线",
+            "非零条件"
+          ],
+          "difficulty": "原卷和参考重抄幂次不同会导致不同答案，须先按原条件固定左边导数。",
+          "breakthrough": "用完整“点值→隐导→非零斜率→负倒数”链，不先背答案比例。",
+          "check": "原式点(1,1)成立；切线6/11乘法线−11/6等于−1。解析−11/9属于3x³版本，作者来源区另记。",
+          "errorsAndRemediation": [
+            {
+              "wrong": "左边求导写9x²",
+              "returnAnchor": "DNORMAL-B01",
+              "action": "按原卷6x"
+            },
+            {
+              "wrong": "把切线6/11当法线",
+              "returnAnchor": "DNORMAL-B02",
+              "action": "核非零后取−11/6"
+            }
+          ]
+        }
+      ],
+      "teaching": {
+        "parentId": "M2-2023-Q14",
+        "goal": "按指定原卷3x²版本求x1处法线斜率。",
+        "conditionsAndUses": [
+          {
+            "condition": "原式左边为3x²",
+            "use": "求导是6x，不移用解析所改3x³的9x²。"
+          },
+          {
+            "condition": "x1处的y值",
+            "use": "先代回原式并核唯一y1。"
+          },
+          {
+            "condition": "法线斜率需要切线非零斜率",
+            "use": "实际y′=6/11，负倒数合法。"
+          }
+        ],
+        "selectionReason": "直接隐导求切线斜率，定位点和非零条件完成后再取负倒数。",
+        "firstWrittenLine": "x=1\\Longrightarrow y^3(2+y^2)=3\\Longrightarrow y=1.",
+        "blocks": [
+          {
+            "text": "① 左式y³与2+y²的符号相乘说明y必须正。在y>0上，y³(2+y²)导数为y²(6+5y²)>0，所以y1是唯一解。"
+          },
+          {
+            "text": "② 对原等式关于x求导，不把y当独立常数。",
+            "latex": "6x=(6y^2+5y^4)y^\\prime"
+          },
+          {
+            "text": "③ 目标点隐变量系数11非零，局部可导并可求出切线斜率。",
+            "latex": "y^\\prime(1)=\\frac6{6+5}=\\frac6{11}\\ne0"
+          },
+          {
+            "text": "④ 法线斜率为负倒数。",
+            "latex": "m_{\\rm n}=-\\frac1{6/11}=-\\frac{11}{6}"
+          }
+        ],
+        "knowledge": [
+          "隐函数求导",
+          "目标点唯一性",
+          "切线法线",
+          "非零条件"
+        ],
+        "difficulty": "原卷和参考重抄幂次不同会导致不同答案，须先按原条件固定左边导数。",
+        "breakthrough": "用完整“点值→隐导→非零斜率→负倒数”链，不先背答案比例。",
+        "check": "原式点(1,1)成立；切线6/11乘法线−11/6等于−1。解析−11/9属于3x³版本，作者来源区另记。",
+        "errorsAndRemediation": [
+          {
+            "wrong": "左边求导写9x²",
+            "returnAnchor": "DNORMAL-B01",
+            "action": "按原卷6x"
+          },
+          {
+            "wrong": "把切线6/11当法线",
+            "returnAnchor": "DNORMAL-B02",
+            "action": "核非零后取−11/6"
+          }
+        ]
+      },
+      "mathematicsInterface": {
+        "reportPath": "work/agents/2023/fullbook-audit/batch03-review.json",
+        "reportSha256": "d666b97120f2d96d0028f55978f52613b6db6572b8ef4095233bdae16d44c749",
+        "result": "原卷-11/6；解析改题-11/9",
+        "stableMainSolution": "按原卷：3x²=2y³+y⁵，求x1处法线斜率。先y³(2+y²)=3；右端关于y严格递增（导数y²(6+5y²)非负，仅0处零；亦可分正负及积分判严格增），y1为唯一解。点(1,1)处F_y=-11≠0，切线斜率y′=6x/(6y²+5y⁴)=6/11≠0，所以法线斜率=-1/y′=-11/6。若用解析所改3x³则y′=9/11，法线-11/9；这是不同题条件，不能移用答案。更直接单方法替代：隐曲线F=3x²-2y³-y⁵的梯度(6,-11)是法线方向，法线斜率-11/6。此处“求导+几何关系”可整体作为隐曲线法线模板，不能仅因两术语强制判组合。以原卷条件给数学主解，但来源冲突须由主控保留原解析差异，不抹平。",
+        "sourceComparison": "原卷src7物理4为3x²；解析src20物理5明确3x³并据9x²求导，结果-11/9，仅属于解析变题。原卷可清晰辨读且独立数学答案-11/6。",
+        "actor": "Astra既有完整数学接口；本代理据此复算及写完整教学，不称盲解。"
+      },
+      "actualOriginalQuestions": [
+        {
+          "id": "M2-2023-Q14-WHOLE",
+          "originalMarker": null,
+          "rangeKind": "unnumbered-whole",
+          "text": "$3x^2=2y^3+y^5$ 确定 $y=y(x)$，则 $y=y(x)$ 在 $x=1$ 处的法线斜率为________。",
+          "sharedConditions": "$3x^2=2y^3+y^5$ 确定 $y=y(x)$，则 $y=y(x)$ 在 $x=1$ 处的法线斜率为________。",
+          "mathematics": {
+            "result": "原卷-11/6；解析改题-11/9",
+            "connectedDerivationRef": "#/questionRecords/0/completeParentTeaching"
+          },
+          "teaching": {
+            "goal": "按指定原卷3x²版本求x1处法线斜率。",
+            "conditionsAndUses": [
+              {
+                "condition": "原式左边为3x²",
+                "use": "求导是6x，不移用解析所改3x³的9x²。"
+              },
+              {
+                "condition": "x1处的y值",
+                "use": "先代回原式并核唯一y1。"
+              },
+              {
+                "condition": "法线斜率需要切线非零斜率",
+                "use": "实际y′=6/11，负倒数合法。"
+              }
+            ],
+            "selectionReason": "直接隐导求切线斜率，定位点和非零条件完成后再取负倒数。",
+            "firstWrittenLine": "x=1\\Longrightarrow y^3(2+y^2)=3\\Longrightarrow y=1.",
+            "completeLessonRef": "#/questionRecords/0/completeParentTeaching",
+            "retainAllPartsInOrder": true
+          }
+        }
+      ]
+    }
+  ],
+  "sourceAndIndependence": "完整原卷与参考段本代理已复看；指定数学已读后写教学，非独立盲解。数学作者逐题见mathematicsInterface.actor。",
+  "releaseLimits": [
+    "不修改正式内容、总账或用途。",
+    "非预留题首次独立与订正仍由主控终裁，已示范不能称首次独立。",
+    "不新建分单元DOCX；由主控统一两册。"
+  ]
+}

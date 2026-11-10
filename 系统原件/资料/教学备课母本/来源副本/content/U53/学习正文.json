@@ -1,0 +1,626 @@
+{
+  "schemaVersion": "main-learning-body-v1",
+  "unitId": "U53",
+  "workedParentIds": [
+    "M2-2019-Q07",
+    "M2-2020-Q07"
+  ],
+  "sections": [
+    {
+      "id": "U53_START",
+      "title": "伴随矩阵：先判秩，再挑能生成全部解的列",
+      "level": 2,
+      "blocks": [
+        {
+          "kind": "paragraph",
+          "text": "先会U50的代数余子式、U51的伴随恒等式以及U52的秩与基础解系。非零余子式既能判秩，也能指出哪些原列一定独立。"
+        }
+      ]
+    },
+    {
+      "id": "RANK_MINORS",
+      "title": "非零子式告诉你哪些列独立",
+      "level": 2,
+      "blocks": [
+        {
+          "kind": "paragraph",
+          "text": "任取相同数目的行与列，交叉位置构成的小方阵的行列式叫子式。r阶子式非零，则所取r列独立：若整列有非零系数组合为0，限制到这些行仍为0，会与这个小方阵可逆矛盾。"
+        },
+        {
+          "kind": "paragraph",
+          "text": "反过来，取一组最多的r个独立列，即r为矩阵的秩，经消元后有r个主元，能选到非零r阶子式。但主元所在的行已经变过，不能把行号直接搬回原矩阵。要回到原矩阵，用行列式对单独一行的线性性：固定其他行，将某行u换为u+kv时，"
+        },
+        {
+          "kind": "equation",
+          "latex": "D(\\ldots,u+kv,\\ldots)=D(\\ldots,u,\\ldots)+kD(\\ldots,v,\\ldots).",
+          "editable": true
+        },
+        {
+          "kind": "paragraph",
+          "text": "因此行倍加后的任一r阶子式，是此前r阶子式的线性组合：若加进来的源行 $v$ 已在所选行内，多出的项有重复行，值为0；若不在，就得到另一组原行的子式，至多差一个换行符号。换行或非零倍乘也保持“所有r阶子式全为0”。若原矩阵所有r阶子式都为0，消元后也必全为0，与主元子式非零矛盾。所以原矩阵确有非零r阶子式。"
+        },
+        {
+          "kind": "paragraph",
+          "text": "再多取列便线性相关，所以所有更高阶子式都为0。结合两个方向，秩等于非零子式的最高阶数；零矩阵的秩为0。"
+        },
+        {
+          "kind": "paragraph",
+          "text": "对 $n\\ge2$ 的方阵，伴随由 $n-1$ 阶代数余子式组成。结合 $AA^*=A^*A=|A|E$，得到三种情况："
+        },
+        {
+          "kind": "table",
+          "headers": [
+            "原矩阵的秩",
+            "伴随矩阵的秩与原因"
+          ],
+          "rows": [
+            [
+              "$r(A)=n$",
+              "A可逆，$A^*=|A|A^{-1}$ 也是可逆矩阵，秩为n。"
+            ],
+            [
+              "$r(A)=n-1$",
+              "至少一个n−1阶子式非零，故伴随非零；又每一伴随列满足Ax=0，该解空间只有一维，故伴随秩恰为1。"
+            ],
+            [
+              "$r(A)\\le n-2$",
+              "所有n−1阶子式为0，伴随就是零矩阵，秩为0。"
+            ]
+          ]
+        },
+        {
+          "kind": "note",
+          "text": "中间分支须同时证“不超过1”和“不是0”。不要只由行列式为0就断言伴随的秩为1。",
+          "styleRole": "旁注"
+        }
+      ]
+    },
+    {
+      "id": "ADJ_RANK_WORKED",
+      "title": "基础解系个数先换成原矩阵的秩",
+      "level": 2,
+      "blocks": [
+        {
+          "kind": "question",
+          "parentId": "M2-2019-Q07",
+          "rangeIds": [
+            "M2-2019-Q07-WHOLE"
+          ],
+          "stem": "设 $A$ 是4阶矩阵，$A^*$ 是 $A$ 的伴随矩阵，若线性方程组 $Ax=0$ 的基础解系中只有2个向量，则 $r(A^*)=$（ ）。",
+          "options": [
+            {
+              "label": "A",
+              "text": "$0$"
+            },
+            {
+              "label": "B",
+              "text": "$1$"
+            },
+            {
+              "label": "C",
+              "text": "$2$"
+            },
+            {
+              "label": "D",
+              "text": "$3$"
+            }
+          ],
+          "score": 4,
+          "sources": [
+            {
+              "sourceId": "src16",
+              "kind": "answer",
+              "relativePath": "资料/答案解析/数学二解析2019.pdf",
+              "physicalPage": 2,
+              "printedPage": null,
+              "sha256": "9b4d596acfa9e88c1ed468c0af0fbfa05b18d6053ee83da90e7ee01b2473516c",
+              "pageVerification": "历史定位，待本轮逐页核对"
+            },
+            {
+              "sourceId": "src3",
+              "kind": "paper",
+              "relativePath": "资料/真题原卷/2019年考研数学（二）真题.pdf",
+              "physicalPage": 1,
+              "printedPage": 1,
+              "sha256": "283a55598e5cc520eff263ae30ed5c5eaf3896bb46435ac720a07871a6cd01a9",
+              "pageVerification": "主控原页已核"
+            }
+          ],
+          "originalParts": []
+        },
+        {
+          "kind": "note",
+          "text": "考点：基础解系向量数、原矩阵秩及伴随秩。",
+          "styleRole": "旁注"
+        },
+        {
+          "kind": "equation",
+          "latex": "4-r(A)=2\\Rightarrow r(A)=2.",
+          "editable": true
+        },
+        {
+          "kind": "paragraph",
+          "text": "三阶子式全为0，所以所有代数余子式为0，四阶伴随矩阵是零矩阵。"
+        },
+        {
+          "kind": "equation",
+          "latex": "\\boxed{r(A^*)=0,\\qquad\\text{选A}.}",
+          "editable": true
+        },
+        {
+          "kind": "note",
+          "text": "B的1对应原秩3；C、D的2和3都不是四阶伴随可能出现的秩。若直接把基础解系的2填成伴随秩，返回4−r(A)=2。",
+          "styleRole": "旁注"
+        },
+        {
+          "kind": "note",
+          "text": "考场保留 $4-r(A)=2$，得 $r(A)=2$；再写三阶子式全为零，所以 $A^*=O$，得到 $r(A^*)=0$。基础解系定义的重复说明可压缩，不能把两个不同的秩混写。",
+          "styleRole": "旁注"
+        }
+      ]
+    },
+    {
+      "id": "ADJ_KERNEL_WORKED",
+      "title": "非零A12删的是第1行和第2列",
+      "level": 2,
+      "blocks": [
+        {
+          "kind": "question",
+          "parentId": "M2-2020-Q07",
+          "rangeIds": [
+            "M2-2020-Q07-WHOLE"
+          ],
+          "stem": "设4阶矩阵 $A=(a_{ij})$ 不可逆，$a_{12}$ 的代数余子式 $A_{12}\\ne0$，$\\alpha_1,\\alpha_2,\\alpha_3,\\alpha_4$ 为矩阵 $A$ 的列向量组，$A^*$ 为 $A$ 的伴随矩阵，则方程组 $A^*x=0$ 的通解为（ ）。",
+          "options": [
+            {
+              "label": "A",
+              "text": "$x=k_1\\alpha_1+k_2\\alpha_2+k_3\\alpha_3$，其中 $k_1,k_2,k_3$ 为任意常数。"
+            },
+            {
+              "label": "B",
+              "text": "$x=k_1\\alpha_1+k_2\\alpha_2+k_3\\alpha_4$，其中 $k_1,k_2,k_3$ 为任意常数。"
+            },
+            {
+              "label": "C",
+              "text": "$x=k_1\\alpha_1+k_2\\alpha_3+k_3\\alpha_4$，其中 $k_1,k_2,k_3$ 为任意常数。"
+            },
+            {
+              "label": "D",
+              "text": "$x=k_1\\alpha_2+k_2\\alpha_3+k_3\\alpha_4$，其中 $k_1,k_2,k_3$ 为任意常数。"
+            }
+          ],
+          "score": 4,
+          "sources": [
+            {
+              "sourceId": "src17",
+              "kind": "answer",
+              "relativePath": "资料/答案解析/数学二解析2020.pdf",
+              "physicalPage": 3,
+              "printedPage": null,
+              "sha256": "19bea13de6d530127921a3917f0dabdbd5e6f158d3ae6747426611de5b553f2c",
+              "pageVerification": "历史定位，待本轮逐页核对"
+            },
+            {
+              "sourceId": "src4",
+              "kind": "paper",
+              "relativePath": "资料/真题原卷/2020年考研数学（二）真题.pdf",
+              "physicalPage": 2,
+              "printedPage": 1,
+              "sha256": "16418550646092f294bc9e2987f405f26061270ffda0d731ff992c036ae96a69",
+              "pageVerification": "主控原页已核"
+            }
+          ],
+          "originalParts": []
+        },
+        {
+          "kind": "note",
+          "text": "考点：非零余子式、伴随齐次解及完整性。难点：找到几个解，还必须证明它们生成所有解。",
+          "styleRole": "旁注"
+        },
+        {
+          "kind": "paragraph",
+          "text": "$A_{12}$ 已含位置负号，但非零性与对应三阶子式相同。删去原矩阵第1行、第2列后，留下的行列是："
+        },
+        {
+          "kind": "table",
+          "headers": [
+            "保留的行",
+            "保留的列",
+            "得到的独立列"
+          ],
+          "rows": [
+            [
+              "2、3、4",
+              "1、3、4",
+              "$\\alpha_1,\\alpha_3,\\alpha_4$"
+            ]
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "text": "该三阶子式非零，故原矩阵秩至少3；原矩阵不可逆，秩又小于4，所以原秩恰为3，伴随秩恰为1。"
+        },
+        {
+          "kind": "equation",
+          "latex": "r(A)=3,\\qquad r(A^*)=1,\\qquad\\dim\\{x:A^*x=0\\}=4-1=3.",
+          "editable": true
+        },
+        {
+          "kind": "paragraph",
+          "text": "由 $A^*A=0$，原矩阵的每一列都满足 $A^*\\alpha_j=0$。特别是列1、3、4是三个独立解；解空间恰好三维，所以它们构成一组基础解系，任一解都能由它们组合。"
+        },
+        {
+          "kind": "equation",
+          "latex": "\\boxed{x=k_1\\alpha_1+k_2\\alpha_3+k_3\\alpha_4,\\quad k_1,k_2,k_3\\in\\mathbb R,\\qquad\\text{选C}.}",
+          "editable": true
+        },
+        {
+          "kind": "paragraph",
+          "text": "其余三项都含第2列，但题目不保证它能替换任一已知独立列。辨错演示：令 $e_i$ 表示四阶单位矩阵的第i列，取 $\\alpha_1=e_2,\\alpha_2=0,\\alpha_3=e_3,\\alpha_4=e_4$。此时A不可逆且 $A_{12}=-1\\ne0$，三个错项各自只有两个非零独立方向，不能生成三维通解。"
+        },
+        {
+          "kind": "note",
+          "text": "若选错列，返回删行删列表；若只写 $A^*A=0$ 就宣布通解，补上“三个独立解＋全部解只有三维”。若误用 $AA^*=0$ 推原列是解，注意应以 $A^*$ 在左乘原列，故这里用 $A^*A=0$。",
+          "styleRole": "旁注"
+        },
+        {
+          "kind": "note",
+          "text": "考场保留非零 $A_{12}$ 对应第1、3、4列独立，以及 $r(A)=3$、$r(A^*)=1$；用 $A^*A=O$ 说明这三列都是解，再由解空间维数 $4-1=3$ 证明它们生成全部解。删行删列的口头说明可压缩，独立性和通解完整性的理由不能省。",
+          "styleRole": "旁注"
+        }
+      ]
+    }
+  ],
+  "authorMetadata": {
+    "sourceSnapshots": {
+      "M2-2019-Q07": {
+        "id": "M2-2019-Q07",
+        "legacyKey": "2019:7",
+        "year": 2019,
+        "exam": "全国硕士研究生招生考试",
+        "subject": "数学（二）",
+        "paperIdentity": "用户提供本地题卷，不冒称官方全文逐字认证",
+        "questionNumber": 7,
+        "kind": "choice",
+        "score": 4,
+        "scoreEvidence": {
+          "kind": "pdf-section-heading",
+          "sourceId": "src3",
+          "page": 1,
+          "range": [
+            1,
+            8
+          ],
+          "each": 4,
+          "sectionScore": 32,
+          "exactText": "选择题，1—8题，每题4分，共32分"
+        },
+        "fullStem": "题干原文 设 \\(A\\) 是4阶矩阵，\\(A^*\\) 是 \\(A\\) 的伴随矩阵，若线性方程组 \\(Ax=0\\) 的基础解系中只有2个向量，则 \\(r(A^*)=\\)（ ）。 \\(0\\) \\(1\\) \\(2\\) \\(3\\)",
+        "fullStemStatus": "原转录逐字保留；待本轮完整原页核验后形成核准题面",
+        "originalTranscriptions": [
+          {
+            "id": "new-t19-7",
+            "stem": "题干原文 设 \\(A\\) 是4阶矩阵，\\(A^*\\) 是 \\(A\\) 的伴随矩阵，若线性方程组 \\(Ax=0\\) 的基础解系中只有2个向量，则 \\(r(A^*)=\\)（ ）。 \\(0\\) \\(1\\) \\(2\\) \\(3\\)",
+            "knowledge": "6 · 考查知识点 对应“伴随矩阵”的秩分类：齐次解空间维数 \\(n-r(A)\\)；原秩不超过 \\(n-2\\) 时全部 \\(n-1\\) 阶子式为零，伴随矩阵为零。",
+            "sourceLinks": [
+              {
+                "id": "src3",
+                "page": 1
+              },
+              {
+                "id": "src16",
+                "page": 2
+              }
+            ]
+          }
+        ],
+        "sourceRecordAliases": [
+          "new-t19-7"
+        ],
+        "sources": [
+          {
+            "sourceId": "src16",
+            "kind": "answer",
+            "relativePath": "资料/答案解析/数学二解析2019.pdf",
+            "physicalPage": 2,
+            "printedPage": null,
+            "sha256": "9b4d596acfa9e88c1ed468c0af0fbfa05b18d6053ee83da90e7ee01b2473516c",
+            "pageVerification": "历史定位，待本轮逐页核对"
+          },
+          {
+            "sourceId": "src3",
+            "kind": "paper",
+            "relativePath": "资料/真题原卷/2019年考研数学（二）真题.pdf",
+            "physicalPage": 1,
+            "printedPage": 1,
+            "sha256": "283a55598e5cc520eff263ae30ed5c5eaf3896bb46435ac720a07871a6cd01a9",
+            "pageVerification": "主控原页已核"
+          }
+        ],
+        "ranges": [
+          "M2-2019-Q07-WHOLE"
+        ],
+        "graphics": {
+          "status": "主控已核无独立原题图",
+          "items": []
+        },
+        "historicalAnalysis": {
+          "key": "2019:7",
+          "completeTarget": "已知四阶A的齐次方程Ax=0基础解系仅有两个向量，求其伴随矩阵A*的秩。",
+          "syllabusDomains": [
+            "L4",
+            "L2"
+          ],
+          "requiredAbilities": [
+            "由基础解系维数确定A的秩",
+            "由原矩阵秩判断伴随矩阵秩"
+          ],
+          "dependencyChain": [
+            "基础解系有2个向量→r(A)=2→伴随矩阵秩"
+          ],
+          "conditionTraps": [
+            "A为4阶",
+            "题中基础解系恰有2个向量"
+          ],
+          "reviewNotes": "",
+          "stemReadInFull": true,
+          "originalPdfReopened": false,
+          "agentDomainProposal": [
+            "L4",
+            "L2"
+          ],
+          "rootFullTranscriptionRead": true,
+          "rootTaskAndScopeReviewed": true,
+          "analysisStatus": "完整原题任务分析；非教学或原题全解验收"
+        },
+        "materialDifferences": [],
+        "wholeClassification": {
+          "decision": null,
+          "singleMethodAlternative": "待固定粒度并独立求解后审查"
+        },
+        "reviewStatus": {
+          "source": "主控原卷核读完成；材料差异仍按范围保留",
+          "mathematics": "待完整重算",
+          "classification": "候选待裁定",
+          "teaching": "待审",
+          "release": "未发布"
+        },
+        "sourceAuditCandidate": {
+          "parentId": "M2-2019-Q07",
+          "paperPhysicalPages": [
+            1
+          ],
+          "answerPhysicalPages": [
+            2
+          ],
+          "paperPageImage": [
+            "work/agents/2019/paper-1.png"
+          ],
+          "answerPageImage": [
+            "work/agents/2019/answer-2.png"
+          ],
+          "visualReview": true,
+          "checkedItems": [
+            "题号与分值",
+            "完整条件与所求",
+            "选项字母和公式",
+            "上下标、区间、导数、积分界、矩阵全部分量",
+            "全部原编号",
+            "无独立图示"
+          ],
+          "rangeCount": 1,
+          "numbering": "无编号；保留WHOLE，不以多任务自造原问",
+          "transcriptionActions": [
+            "原输入无选项字母；本轮按原页补回A/B/C/D映射"
+          ],
+          "differences": [],
+          "comparison": "已对照解析；数学主控仍须独立重算，不能将本记录当教学通过。"
+        },
+        "verifiedStem": "设 \\(A\\) 是4阶矩阵，\\(A^*\\) 是 \\(A\\) 的伴随矩阵，若线性方程组 \\(Ax=0\\) 的基础解系中只有2个向量，则 \\(r(A^*)=\\)（ ）。 \\(0\\) \\(1\\) \\(2\\) \\(3\\)",
+        "verifiedStemStatus": "主控已实看原卷全部题面核对；历史转录完整保留，作者旁注已与原题分开",
+        "options": [
+          {
+            "label": "A",
+            "text": "0"
+          },
+          {
+            "label": "B",
+            "text": "1"
+          },
+          {
+            "label": "C",
+            "text": "2"
+          },
+          {
+            "label": "D",
+            "text": "3"
+          }
+        ],
+        "paperReview": {
+          "actor": "/root",
+          "date": "2026-11-01",
+          "physicalPages": [
+            1
+          ],
+          "printedPages": [
+            1
+          ],
+          "images": [
+            "work/agents/2019/paper-1.png"
+          ],
+          "sourceHash": "283a55598e5cc520eff263ae30ed5c5eaf3896bb46435ac720a07871a6cd01a9",
+          "scope": "完整原题、选项、原问和图示；非数学分类教学验收",
+          "notes": []
+        }
+      },
+      "M2-2020-Q07": {
+        "id": "M2-2020-Q07",
+        "legacyKey": "2020:7",
+        "year": 2020,
+        "exam": "全国硕士研究生招生考试",
+        "subject": "数学（二）",
+        "paperIdentity": "用户提供本地题卷，不冒称官方全文逐字认证",
+        "questionNumber": 7,
+        "kind": "choice",
+        "score": 4,
+        "scoreEvidence": {
+          "kind": "pdf-section-heading",
+          "sourceId": "src4",
+          "page": 2,
+          "range": [
+            1,
+            8
+          ],
+          "each": 4,
+          "sectionScore": 32,
+          "exactText": "选择题，1—8题，每题4分，共32分"
+        },
+        "fullStem": "题干原文 设4阶矩阵 \\(A=(a_{ij})\\) 不可逆，\\(a_{12}\\) 的代数余子式 \\(A_{12}\\ne0\\)，\\(\\alpha_1,\\alpha_2,\\alpha_3,\\alpha_4\\) 为矩阵 \\(A\\) 的列向量组，\\(A^*\\) 为 \\(A\\) 的伴随矩阵，则方程组 \\(A^*x=0\\) 的通解为（ ）。 \\(x=k_1\\alpha_1+k_2\\alpha_2+k_3\\alpha_3\\)，其中 \\(k_1,k_2,k_3\\) 为任意常数。 \\(x=k_1\\alpha_1+k_2\\alpha_2+k_3\\alpha_4\\)，其中 \\(k_1,k_2,k_3\\) 为任意常数。 \\(x=k_1\\alpha_1+k_2\\alpha_3+k_3\\alpha_4\\)，其中 \\(k_1,k_2,k_3\\) 为任意常数。 \\(x=k_1\\alpha_2+k_2\\alpha_3+k_3\\alpha_4\\)，其中 \\(k_1,k_2,k_3\\) 为任意常数。",
+        "fullStemStatus": "原转录逐字保留；待本轮完整原页核验后形成核准题面",
+        "originalTranscriptions": [
+          {
+            "id": "new-t20-7",
+            "stem": "题干原文 设4阶矩阵 \\(A=(a_{ij})\\) 不可逆，\\(a_{12}\\) 的代数余子式 \\(A_{12}\\ne0\\)，\\(\\alpha_1,\\alpha_2,\\alpha_3,\\alpha_4\\) 为矩阵 \\(A\\) 的列向量组，\\(A^*\\) 为 \\(A\\) 的伴随矩阵，则方程组 \\(A^*x=0\\) 的通解为（ ）。 \\(x=k_1\\alpha_1+k_2\\alpha_2+k_3\\alpha_3\\)，其中 \\(k_1,k_2,k_3\\) 为任意常数。 \\(x=k_1\\alpha_1+k_2\\alpha_2+k_3\\alpha_4\\)，其中 \\(k_1,k_2,k_3\\) 为任意常数。 \\(x=k_1\\alpha_1+k_2\\alpha_3+k_3\\alpha_4\\)，其中 \\(k_1,k_2,k_3\\) 为任意常数。 \\(x=k_1\\alpha_2+k_2\\alpha_3+k_3\\alpha_4\\)，其中 \\(k_1,k_2,k_3\\) 为任意常数。",
+            "knowledge": "6 · 考查知识点 对应“伴随矩阵”中的奇异矩阵分支：非零三阶子式与 \\(|A|=0\\) 确定 \\(r(A)=3\\)，进而 \\(r(A^*)=1\\)；\\(A^*A=0\\) 提供候选解；非零子式提供独立性；齐次方程解空间维数完成通解核验。",
+            "sourceLinks": [
+              {
+                "id": "src4",
+                "page": 2
+              },
+              {
+                "id": "src17",
+                "page": 3
+              }
+            ]
+          }
+        ],
+        "sourceRecordAliases": [
+          "new-t20-7"
+        ],
+        "sources": [
+          {
+            "sourceId": "src17",
+            "kind": "answer",
+            "relativePath": "资料/答案解析/数学二解析2020.pdf",
+            "physicalPage": 3,
+            "printedPage": null,
+            "sha256": "19bea13de6d530127921a3917f0dabdbd5e6f158d3ae6747426611de5b553f2c",
+            "pageVerification": "历史定位，待本轮逐页核对"
+          },
+          {
+            "sourceId": "src4",
+            "kind": "paper",
+            "relativePath": "资料/真题原卷/2020年考研数学（二）真题.pdf",
+            "physicalPage": 2,
+            "printedPage": 1,
+            "sha256": "16418550646092f294bc9e2987f405f26061270ffda0d731ff992c036ae96a69",
+            "pageVerification": "主控原页已核"
+          }
+        ],
+        "ranges": [
+          "M2-2020-Q07-WHOLE"
+        ],
+        "graphics": {
+          "status": "主控已核无独立原题图",
+          "items": []
+        },
+        "historicalAnalysis": {
+          "key": "2020:7",
+          "completeTarget": "四阶不可逆A的代数余子式A12≠0，αi是A各列，求A*x=0的通解所对应的列向量组合选项。",
+          "syllabusDomains": [
+            "L2",
+            "L3",
+            "L4"
+          ],
+          "requiredAbilities": [
+            "由非零代数余子式确定秩及独立列",
+            "确定伴随矩阵核与原矩阵列空间的关系",
+            "写齐次通解"
+          ],
+          "dependencyChain": [
+            "不可逆与A12≠0给出r(A)=3及独立列→伴随矩阵齐次方程通解"
+          ],
+          "conditionTraps": [
+            "A为4阶且不可逆",
+            "非零的是代数余子式A12",
+            "选项均用A的列向量表达"
+          ],
+          "reviewNotes": "",
+          "stemReadInFull": true,
+          "originalPdfReopened": false,
+          "agentDomainProposal": [
+            "L2",
+            "L3",
+            "L4"
+          ],
+          "rootFullTranscriptionRead": true,
+          "rootTaskAndScopeReviewed": true,
+          "analysisStatus": "完整原题任务分析；非教学或原题全解验收"
+        },
+        "materialDifferences": [],
+        "wholeClassification": {
+          "decision": null,
+          "singleMethodAlternative": "待固定粒度并独立求解后审查"
+        },
+        "reviewStatus": {
+          "source": "主控原卷核读完成；材料差异仍按范围保留",
+          "mathematics": "待完整重算",
+          "classification": "候选待裁定",
+          "teaching": "待审",
+          "release": "未发布"
+        },
+        "verifiedStem": "设4阶矩阵 \\(A=(a_{ij})\\) 不可逆，\\(a_{12}\\) 的代数余子式 \\(A_{12}\\ne0\\)，\\(\\alpha_1,\\alpha_2,\\alpha_3,\\alpha_4\\) 为矩阵 \\(A\\) 的列向量组，\\(A^*\\) 为 \\(A\\) 的伴随矩阵，则方程组 \\(A^*x=0\\) 的通解为（ ）。 \\(x=k_1\\alpha_1+k_2\\alpha_2+k_3\\alpha_3\\)，其中 \\(k_1,k_2,k_3\\) 为任意常数。 \\(x=k_1\\alpha_1+k_2\\alpha_2+k_3\\alpha_4\\)，其中 \\(k_1,k_2,k_3\\) 为任意常数。 \\(x=k_1\\alpha_1+k_2\\alpha_3+k_3\\alpha_4\\)，其中 \\(k_1,k_2,k_3\\) 为任意常数。 \\(x=k_1\\alpha_2+k_2\\alpha_3+k_3\\alpha_4\\)，其中 \\(k_1,k_2,k_3\\) 为任意常数。",
+        "verifiedStemStatus": "主控已实看原卷全部题面核对；历史转录完整保留，作者旁注已与原题分开",
+        "options": [
+          {
+            "label": "A",
+            "text": "x=k₁α₁+k₂α₂+k₃α₃",
+            "commonSuffix": "其中k₁,k₂,k₃为任意常数。"
+          },
+          {
+            "label": "B",
+            "text": "x=k₁α₁+k₂α₂+k₃α₄",
+            "commonSuffix": "其中k₁,k₂,k₃为任意常数。"
+          },
+          {
+            "label": "C",
+            "text": "x=k₁α₁+k₂α₃+k₃α₄",
+            "commonSuffix": "其中k₁,k₂,k₃为任意常数。"
+          },
+          {
+            "label": "D",
+            "text": "x=k₁α₂+k₂α₃+k₃α₄",
+            "commonSuffix": "其中k₁,k₂,k₃为任意常数。"
+          }
+        ],
+        "paperReview": {
+          "actor": "/root",
+          "date": "2026-11-01",
+          "physicalPages": [
+            2
+          ],
+          "printedPages": [
+            1
+          ],
+          "images": [
+            "work/agents/2019/source-audit-2020-2021/paper-2020-2.png"
+          ],
+          "sourceHash": "16418550646092f294bc9e2987f405f26061270ffda0d731ff992c036ae96a69",
+          "scope": "完整原题、选项、原问和图示；非数学分类教学验收",
+          "notes": [
+            {
+              "kind": "转录结构补全",
+              "original": "原卷选项明确标A、B、C、D。",
+              "input": "旧转录只顺序列选项，未将字母设为独立字段。",
+              "action": "本记录按原页顺序补label，保留所有原选项，不改变内容。",
+              "affectsMathematicalTask": false
+            }
+          ]
+        }
+      }
+    },
+    "exportPolicy": "只导出sections",
+    "navigation": "后置",
+    "stage": "隔离待审"
+  }
+}

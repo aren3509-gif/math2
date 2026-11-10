@@ -1,0 +1,393 @@
+{
+  "unitId": "U-DERIV-ORIGINAL-GRAPH-AFTER-ATTEMPT-draft",
+  "title": "2016年第4题：保留原图的作者详细订正",
+  "domain": "U02已教的导数性态读图回接",
+  "dependsOn": [
+    "content/U02/正文源.json/main第6节一般读图基础"
+  ],
+  "shortPrerequisites": [
+    {
+      "anchor": "DGRAPH-B01",
+      "title": "同一张导函数图 分两遍读",
+      "blocks": [
+        {
+          "text": "图的纵坐标是f′而非f。第一次只看曲线在横轴上/下，得到原函数递增/递减；第二次只看导函数自身升/降，得到原函数切线斜率的增/减，即弯曲方向。两次读法不要混在一次数零点里。"
+        }
+      ]
+    },
+    {
+      "anchor": "DGRAPH-B02",
+      "title": "连续连接点处不要求导数必须存在",
+      "blocks": [
+        {
+          "text": "原f连续，若其两侧单调性正好换向，可在不可导点取得极值；若弯曲方向换向，也应检查拐点。导函数的虚线、缺口或无界性不能让你跳过该横坐标。候选是否成立必须继续看两侧。"
+        }
+      ]
+    }
+  ],
+  "afterAttemptOnlyTeaching": {
+    "parentId": "M2-2016-Q04",
+    "goal": "首次作答结束后，按原图完整解释2个极值与3个拐点并排四选项。",
+    "conditionsAndUses": [
+      {
+        "condition": "f在全实轴连续",
+        "use": "导函数无定义的横坐标仍可比较f两侧弯曲/单调，不能直接排除。"
+      },
+      {
+        "condition": "给的是导函数图",
+        "use": "轴上轴下用于极值，导函数增减用于拐点。"
+      },
+      {
+        "condition": "原图无候选点字母",
+        "use": "文字仅按从左到右定位，不改图或新增原题参数。"
+      }
+    ],
+    "selectionReason": "把一张导函数图分为“符号表”和“增减表”两次阅读，分别完成两个计数目标。",
+    "firstWrittenLine": "\\text{第一遍只看 }f^\\prime\\text{ 正负；第二遍只看 }f^\\prime\\text{ 自身的升降。}",
+    "blocks": [
+      {
+        "text": "① 先确认纵轴画的是f′。导函数在横轴上方表示原f递增，在下方表示原f递减，不是在判断f本身的正负。"
+      },
+      {
+        "text": "② 从左往右，前两处真正穿过横轴时，导函数分别由正到负、由负到正，因此原f分别先增后减、先减后增，产生两个极值点。"
+      },
+      {
+        "text": "③ 最右侧谷底仅贴到横轴，导函数两侧都为正，原f在两边都增加，不产生第三个极值。竖虚线两侧导函数都在轴下方，原f两边都减少，也不再产生极值。"
+      },
+      {
+        "text": "④ 第二遍把正负暂时放下，只看导函数自身的升降。在竖虚线附近，它左侧下降、右侧上升；原f连续且两侧斜率变化趋势改变，因此这里要计一个拐点，不能因该点导数可能不存在而漏掉。"
+      },
+      {
+        "text": "⑤ 导函数右侧峰顶处由升转降，原f从斜率增加转为斜率减少，又有一个拐点。最右谷底由降转升，再有一个拐点；该谷底虽不产生极值，却产生弯曲方向改变。"
+      },
+      {
+        "text": "⑥ 合计极值点2个、拐点3个，完整对应B。A漏了虚线处的拐点；C/D既把触轴谷底误计作第三极值，又少算弯曲变化。"
+      },
+      {
+        "text": "⑦ 回查每类的判断对象：极值看f′是否跨轴换号，拐点看f′是否换增减。不能用同一个“数过轴点”动作同时回答两问。"
+      }
+    ],
+    "knowledge": [
+      "导函数图",
+      "导数变号",
+      "导函数单调",
+      "连续不可导连接点",
+      "极值与拐点计数"
+    ],
+    "difficulty": "右侧谷底对两类目标给不同结论，虚线处没有有限导数却仍可能是拐点。",
+    "breakthrough": "每次只数一种变化，先符号再趋势；用原f连续性把虚线横坐标的两侧联系起来。",
+    "check": "两个极值都对应f′换号；三个拐点都对应f′增减趋势改变。原图最右触轴点只进入拐点计数，不进入极值计数。",
+    "errorsAndRemediation": [
+      {
+        "wrong": "同一零点同时计极值拐点",
+        "returnAnchor": "DGRAPH-B01",
+        "action": "分两遍分别查换号与换增减。"
+      },
+      {
+        "wrong": "虚线处导数不存在就略过",
+        "returnAnchor": "DGRAPH-B02",
+        "action": "先用题给f连续，再比较两侧。"
+      },
+      {
+        "wrong": "把导函数在上方当f值为正",
+        "returnAnchor": "DGRAPH-B01",
+        "action": "读题中对象，纵轴是变化率。"
+      }
+    ]
+  },
+  "existingTeachingReference": {
+    "path": "content/U02/正文源.json",
+    "sha256": "9f1fbbb7369e03c737b251bb2b378501d178a88005a19d12e925ed0781b6f8b6",
+    "scope": "main中“换成导函数图怎样读”已有通用零基础规则；本稿只补本题首次尝试后的完整计数、排项与补救，不重复主册规则。"
+  },
+  "originalGraphic": {
+    "path": "content/U02/assets/2016Q4原图.png",
+    "sha256": "1f27ebe5306c2a7be7bf8668b74414ca051d0da58af551f67ad7840638333721",
+    "operation": "只读引用，不改字、不加字母/箭头/色块，不重绘，保持原卷裁图。"
+  },
+  "studentFirstRelease": {
+    "include": [
+      "existingTeachingReference仅通用规则"
+    ],
+    "neutralIndependentQuestionIds": [
+      "M2-2016-Q04"
+    ],
+    "exclude": [
+      "afterAttemptOnlyTeaching",
+      "questionRecords中具体计数/答案/推导",
+      "本题针对性补救"
+    ],
+    "note": "当前U02独立题保持中性题面和原图，详细订正只在首次尝试完成后开放。"
+  },
+  "visualDecision": "禁止改原卷图；只引用现有忠实原图。",
+  "schemaVersion": "fullbook-teaching-unit-v1",
+  "actualModel": "gpt-6.1-sol",
+  "reasoningEffort": "high (inherited dispatch)",
+  "status": "基于指定既有完整数学补教；可集成作者候选，不代表主控通过或学生效果",
+  "questionRecords": [
+    {
+      "parentId": "M2-2016-Q04",
+      "rangeIds": [
+        "M2-2016-Q04-WHOLE"
+      ],
+      "fullStem": "设函数 $f(x)$ 在 $(-\\infty,+\\infty)$ 内连续，其导函数的图形如图所示，则（ ）。 函数 $f(x)$ 有2个极值点，曲线 $y=f(x)$ 有2个拐点。 函数 $f(x)$ 有2个极值点，曲线 $y=f(x)$ 有3个拐点。 函数 $f(x)$ 有3个极值点，曲线 $y=f(x)$ 有1个拐点。 函数 $f(x)$ 有3个极值点，曲线 $y=f(x)$ 有2个拐点。",
+      "kind": "choice",
+      "score": 4,
+      "sourceGraphics": {
+        "status": "主控已核原题图",
+        "items": [
+          {
+            "physicalPage": 1,
+            "printedPage": 1,
+            "pageImage": "2016-paper-1.png",
+            "cropImage": "2016-Q04-figure.png",
+            "cropBox": [
+              800,
+              740,
+              1055,
+              950
+            ],
+            "description": "导函数原图；保留坐标轴Oxy、竖虚线、左右分支与相切点，禁止由示意比例增添定量条件。",
+            "relativeDirectory": "work/agents/2023/source-audit-2016-2018"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "sourceId": "src13",
+          "kind": "answer",
+          "relativePath": "资料/答案解析/数学二解析2016.pdf",
+          "physicalPage": 1,
+          "printedPage": null,
+          "sha256": "8b3ef1bb98131eae2841b6aebb7282a069a8f8113deb954f9eb2f1d39ee7b98e",
+          "pageVerification": "本轮作者已实看完整原页；不等于主控验收。",
+          "thisAgentActuallyViewed": true,
+          "inheritedPageVerificationHistory": "历史定位，待本轮逐页核对",
+          "thisAgentVisualEvidence": "work/agents/figures-typeset/fullbook-derivative-teaching/source-pages/2016-answer-p01.png"
+        },
+        {
+          "sourceId": "src0",
+          "kind": "paper",
+          "relativePath": "资料/真题原卷/2016年考研数学（二）真题.pdf",
+          "physicalPage": 1,
+          "printedPage": 1,
+          "sha256": "37c1683df5f7df67fa4396468a363dbb79cd1a1bd6c400b3c676acb3685b522c",
+          "pageVerification": "本轮作者已实看完整原页；不等于主控验收。",
+          "thisAgentActuallyViewed": true,
+          "inheritedPageVerificationHistory": "主控原页已核",
+          "thisAgentVisualEvidence": "work/agents/figures-typeset/fullbook-derivative-teaching/source-pages/2016-paper-p01.png"
+        }
+      ],
+      "independence": "本代理先前制作U02教学配图，已接触主控Q4数学；本次按既有数学与原图补详细作者订正，不计盲审。",
+      "options": [
+        {
+          "label": "A",
+          "text": "f有2个极值点，曲线有2个拐点"
+        },
+        {
+          "label": "B",
+          "text": "f有2个极值点，曲线有3个拐点"
+        },
+        {
+          "label": "C",
+          "text": "f有3个极值点，曲线有1个拐点"
+        },
+        {
+          "label": "D",
+          "text": "f有3个极值点，曲线有2个拐点"
+        }
+      ],
+      "authorOnlyReserved": false,
+      "completeParentTeaching": [
+        {
+          "parentId": "M2-2016-Q04",
+          "goal": "首次作答结束后，按原图完整解释2个极值与3个拐点并排四选项。",
+          "conditionsAndUses": [
+            {
+              "condition": "f在全实轴连续",
+              "use": "导函数无定义的横坐标仍可比较f两侧弯曲/单调，不能直接排除。"
+            },
+            {
+              "condition": "给的是导函数图",
+              "use": "轴上轴下用于极值，导函数增减用于拐点。"
+            },
+            {
+              "condition": "原图无候选点字母",
+              "use": "文字仅按从左到右定位，不改图或新增原题参数。"
+            }
+          ],
+          "selectionReason": "把一张导函数图分为“符号表”和“增减表”两次阅读，分别完成两个计数目标。",
+          "firstWrittenLine": "\\text{第一遍只看 }f^\\prime\\text{ 正负；第二遍只看 }f^\\prime\\text{ 自身的升降。}",
+          "blocks": [
+            {
+              "text": "① 先确认纵轴画的是f′。导函数在横轴上方表示原f递增，在下方表示原f递减，不是在判断f本身的正负。"
+            },
+            {
+              "text": "② 从左往右，前两处真正穿过横轴时，导函数分别由正到负、由负到正，因此原f分别先增后减、先减后增，产生两个极值点。"
+            },
+            {
+              "text": "③ 最右侧谷底仅贴到横轴，导函数两侧都为正，原f在两边都增加，不产生第三个极值。竖虚线两侧导函数都在轴下方，原f两边都减少，也不再产生极值。"
+            },
+            {
+              "text": "④ 第二遍把正负暂时放下，只看导函数自身的升降。在竖虚线附近，它左侧下降、右侧上升；原f连续且两侧斜率变化趋势改变，因此这里要计一个拐点，不能因该点导数可能不存在而漏掉。"
+            },
+            {
+              "text": "⑤ 导函数右侧峰顶处由升转降，原f从斜率增加转为斜率减少，又有一个拐点。最右谷底由降转升，再有一个拐点；该谷底虽不产生极值，却产生弯曲方向改变。"
+            },
+            {
+              "text": "⑥ 合计极值点2个、拐点3个，完整对应B。A漏了虚线处的拐点；C/D既把触轴谷底误计作第三极值，又少算弯曲变化。"
+            },
+            {
+              "text": "⑦ 回查每类的判断对象：极值看f′是否跨轴换号，拐点看f′是否换增减。不能用同一个“数过轴点”动作同时回答两问。"
+            }
+          ],
+          "knowledge": [
+            "导函数图",
+            "导数变号",
+            "导函数单调",
+            "连续不可导连接点",
+            "极值与拐点计数"
+          ],
+          "difficulty": "右侧谷底对两类目标给不同结论，虚线处没有有限导数却仍可能是拐点。",
+          "breakthrough": "每次只数一种变化，先符号再趋势；用原f连续性把虚线横坐标的两侧联系起来。",
+          "check": "两个极值都对应f′换号；三个拐点都对应f′增减趋势改变。原图最右触轴点只进入拐点计数，不进入极值计数。",
+          "errorsAndRemediation": [
+            {
+              "wrong": "同一零点同时计极值拐点",
+              "returnAnchor": "DGRAPH-B01",
+              "action": "分两遍分别查换号与换增减。"
+            },
+            {
+              "wrong": "虚线处导数不存在就略过",
+              "returnAnchor": "DGRAPH-B02",
+              "action": "先用题给f连续，再比较两侧。"
+            },
+            {
+              "wrong": "把导函数在上方当f值为正",
+              "returnAnchor": "DGRAPH-B01",
+              "action": "读题中对象，纵轴是变化率。"
+            }
+          ]
+        }
+      ],
+      "teaching": {
+        "parentId": "M2-2016-Q04",
+        "goal": "首次作答结束后，按原图完整解释2个极值与3个拐点并排四选项。",
+        "conditionsAndUses": [
+          {
+            "condition": "f在全实轴连续",
+            "use": "导函数无定义的横坐标仍可比较f两侧弯曲/单调，不能直接排除。"
+          },
+          {
+            "condition": "给的是导函数图",
+            "use": "轴上轴下用于极值，导函数增减用于拐点。"
+          },
+          {
+            "condition": "原图无候选点字母",
+            "use": "文字仅按从左到右定位，不改图或新增原题参数。"
+          }
+        ],
+        "selectionReason": "把一张导函数图分为“符号表”和“增减表”两次阅读，分别完成两个计数目标。",
+        "firstWrittenLine": "\\text{第一遍只看 }f^\\prime\\text{ 正负；第二遍只看 }f^\\prime\\text{ 自身的升降。}",
+        "blocks": [
+          {
+            "text": "① 先确认纵轴画的是f′。导函数在横轴上方表示原f递增，在下方表示原f递减，不是在判断f本身的正负。"
+          },
+          {
+            "text": "② 从左往右，前两处真正穿过横轴时，导函数分别由正到负、由负到正，因此原f分别先增后减、先减后增，产生两个极值点。"
+          },
+          {
+            "text": "③ 最右侧谷底仅贴到横轴，导函数两侧都为正，原f在两边都增加，不产生第三个极值。竖虚线两侧导函数都在轴下方，原f两边都减少，也不再产生极值。"
+          },
+          {
+            "text": "④ 第二遍把正负暂时放下，只看导函数自身的升降。在竖虚线附近，它左侧下降、右侧上升；原f连续且两侧斜率变化趋势改变，因此这里要计一个拐点，不能因该点导数可能不存在而漏掉。"
+          },
+          {
+            "text": "⑤ 导函数右侧峰顶处由升转降，原f从斜率增加转为斜率减少，又有一个拐点。最右谷底由降转升，再有一个拐点；该谷底虽不产生极值，却产生弯曲方向改变。"
+          },
+          {
+            "text": "⑥ 合计极值点2个、拐点3个，完整对应B。A漏了虚线处的拐点；C/D既把触轴谷底误计作第三极值，又少算弯曲变化。"
+          },
+          {
+            "text": "⑦ 回查每类的判断对象：极值看f′是否跨轴换号，拐点看f′是否换增减。不能用同一个“数过轴点”动作同时回答两问。"
+          }
+        ],
+        "knowledge": [
+          "导函数图",
+          "导数变号",
+          "导函数单调",
+          "连续不可导连接点",
+          "极值与拐点计数"
+        ],
+        "difficulty": "右侧谷底对两类目标给不同结论，虚线处没有有限导数却仍可能是拐点。",
+        "breakthrough": "每次只数一种变化，先符号再趋势；用原f连续性把虚线横坐标的两侧联系起来。",
+        "check": "两个极值都对应f′换号；三个拐点都对应f′增减趋势改变。原图最右触轴点只进入拐点计数，不进入极值计数。",
+        "errorsAndRemediation": [
+          {
+            "wrong": "同一零点同时计极值拐点",
+            "returnAnchor": "DGRAPH-B01",
+            "action": "分两遍分别查换号与换增减。"
+          },
+          {
+            "wrong": "虚线处导数不存在就略过",
+            "returnAnchor": "DGRAPH-B02",
+            "action": "先用题给f连续，再比较两侧。"
+          },
+          {
+            "wrong": "把导函数在上方当f值为正",
+            "returnAnchor": "DGRAPH-B01",
+            "action": "读题中对象，纵轴是变化率。"
+          }
+        ]
+      },
+      "mathematicsInterface": {
+        "reportPath": "qa/U02-来源数学分类教学.json",
+        "reportSha256": "55f2b48f854e88ea14a7aa9856d89fd552c0ecf47c777dbe273921adc69b8ce7",
+        "result": "B：2个极值点、3个拐点。",
+        "stableMainSolution": "原f全轴连续；导函数两次过轴变号，所以2极值。最右触轴不变号。\n导函数在竖虚线左右、峰顶、谷底三处改变增减，原曲线三次改变凹凸，3拐点，B。虚线处导数可以不存在但原f连续；不得漏计。\n答案与作者推导不进入首次学生练习页。",
+        "sourceComparison": "指定原卷图与解析结果一致；完整原图保留，不采用解析加标图。",
+        "actor": "主控既有完整数学qa/U02-来源数学分类教学.json/rootMathematics/2016Q4，本代理复核并补作者订正。"
+      },
+      "actualOriginalQuestions": [
+        {
+          "id": "M2-2016-Q04-WHOLE",
+          "originalMarker": null,
+          "rangeKind": "unnumbered-whole",
+          "text": "设函数 $f(x)$ 在 $(-\\infty,+\\infty)$ 内连续，其导函数的图形如图所示，则（ ）。 函数 $f(x)$ 有2个极值点，曲线 $y=f(x)$ 有2个拐点。 函数 $f(x)$ 有2个极值点，曲线 $y=f(x)$ 有3个拐点。 函数 $f(x)$ 有3个极值点，曲线 $y=f(x)$ 有1个拐点。 函数 $f(x)$ 有3个极值点，曲线 $y=f(x)$ 有2个拐点。",
+          "sharedConditions": "设函数 $f(x)$ 在 $(-\\infty,+\\infty)$ 内连续，其导函数的图形如图所示，则（ ）。 函数 $f(x)$ 有2个极值点，曲线 $y=f(x)$ 有2个拐点。 函数 $f(x)$ 有2个极值点，曲线 $y=f(x)$ 有3个拐点。 函数 $f(x)$ 有3个极值点，曲线 $y=f(x)$ 有1个拐点。 函数 $f(x)$ 有3个极值点，曲线 $y=f(x)$ 有2个拐点。",
+          "mathematics": {
+            "result": "B：2个极值点、3个拐点。",
+            "connectedDerivationRef": "#/questionRecords/0/completeParentTeaching"
+          },
+          "teaching": {
+            "goal": "首次作答结束后，按原图完整解释2个极值与3个拐点并排四选项。",
+            "conditionsAndUses": [
+              {
+                "condition": "f在全实轴连续",
+                "use": "导函数无定义的横坐标仍可比较f两侧弯曲/单调，不能直接排除。"
+              },
+              {
+                "condition": "给的是导函数图",
+                "use": "轴上轴下用于极值，导函数增减用于拐点。"
+              },
+              {
+                "condition": "原图无候选点字母",
+                "use": "文字仅按从左到右定位，不改图或新增原题参数。"
+              }
+            ],
+            "selectionReason": "把一张导函数图分为“符号表”和“增减表”两次阅读，分别完成两个计数目标。",
+            "firstWrittenLine": "\\text{第一遍只看 }f^\\prime\\text{ 正负；第二遍只看 }f^\\prime\\text{ 自身的升降。}",
+            "completeLessonRef": "#/questionRecords/0/completeParentTeaching",
+            "retainAllPartsInOrder": true
+          }
+        }
+      ]
+    }
+  ],
+  "sourceAndIndependence": "完整原卷与参考段本代理已复看；指定数学已读后写教学，非独立盲解。数学作者逐题见mathematicsInterface.actor。",
+  "releaseLimits": [
+    "不修改正式内容、总账或用途。",
+    "非预留题首次独立与订正仍由主控终裁，已示范不能称首次独立。",
+    "不新建分单元DOCX；由主控统一两册。"
+  ]
+}

@@ -1,0 +1,674 @@
+{
+  "schemaVersion": "main-learning-body-v1",
+  "unitId": "U21",
+  "workedParentIds": [
+    "M2-2017-Q16"
+  ],
+  "sections": [
+    {
+      "id": "U21_START",
+      "title": "二阶复合求导：每个乘积再算两类变化",
+      "level": 2,
+      "blocks": [
+        {
+          "kind": "question",
+          "parentId": "M2-2017-Q16",
+          "rangeIds": [
+            "M2-2017-Q16-WHOLE"
+          ],
+          "stem": "设函数 $f(u,v)$ 具有2阶连续偏导数，$y=f(e^x,\\cos x)$，求 $\\left.\\dfrac{dy}{dx}\\right|_{x=0}$、$\\left.\\dfrac{d^2y}{dx^2}\\right|_{x=0}$。",
+          "options": [],
+          "score": 10,
+          "sources": [
+            {
+              "sourceId": "src1",
+              "relativePath": "资料/真题原卷/2017年考研数学（二）真题.pdf",
+              "absolutePath": "D:\\ChatGPT\\数二手册\\数二手册word版\\资料\\真题原卷\\2017年考研数学（二）真题.pdf",
+              "physicalPage": 2,
+              "printedPage": "2",
+              "sha256": "a9628443881a31ebeafa9b2e6599adb1e2cfff72c8fe01adc9547ff53663f839",
+              "historicalSHA256": "a9628443881a31ebeafa9b2e6599adb1e2cfff72c8fe01adc9547ff53663f839",
+              "hashMatchesHistorical": true,
+              "imagePath": "work/agents/2023/fullbook-audit/2017-paper-p2.png",
+              "imageAbsolutePath": "D:\\ChatGPT\\数二手册\\数二手册word版\\work\\agents\\2023\\fullbook-audit\\2017-paper-p2.png",
+              "imageSHA256": "04f520cfef6cd2dde00e9752e23e5871f1235b3cbbcee5583abc7000062a18bd",
+              "historicalActuallyViewed": true,
+              "actuallyViewedThisCompilation": false,
+              "viewingEvidenceFile": "work/agents/2023/fullbook-audit/batch17-review.json",
+              "viewingEvidenceFileSHA256": "a34c5b39397cd25fc8383ef48a161194b36ea166e2142fcd0bcb8cddb2d02973"
+            },
+            {
+              "sourceId": "src14",
+              "relativePath": "资料/答案解析/数学二解析2017.pdf",
+              "absolutePath": "D:\\ChatGPT\\数二手册\\数二手册word版\\资料\\答案解析\\数学二解析2017.pdf",
+              "physicalPage": 4,
+              "printedPage": "161",
+              "sha256": "1d3139cd551956372dec524156132f099a54f23eb05812d07feec9679000bb16",
+              "historicalSHA256": "1d3139cd551956372dec524156132f099a54f23eb05812d07feec9679000bb16",
+              "hashMatchesHistorical": true,
+              "imagePath": "work/agents/2023/fullbook-audit/2017-answer-p4.png",
+              "imageAbsolutePath": "D:\\ChatGPT\\数二手册\\数二手册word版\\work\\agents\\2023\\fullbook-audit\\2017-answer-p4.png",
+              "imageSHA256": "e6f9b127f57493edd642293bbb8969a303416b8f6d1fa24714f9522bd1148ca4",
+              "historicalActuallyViewed": true,
+              "actuallyViewedThisCompilation": false,
+              "viewingEvidenceFile": "work/agents/2023/fullbook-audit/batch17-review.json",
+              "viewingEvidenceFileSHA256": "a34c5b39397cd25fc8383ef48a161194b36ea166e2142fcd0bcb8cddb2d02973"
+            }
+          ],
+          "originalParts": []
+        },
+        {
+          "kind": "note",
+          "text": "本题要求一阶、二阶两个结果，都要交。考点是二阶链式法则，突破是保留未代点的一阶恒等式。",
+          "styleRole": "旁注"
+        }
+      ]
+    },
+    {
+      "id": "CHAIN_SECOND_RULE",
+      "title": "从一阶式推完整二阶式",
+      "level": 2,
+      "blocks": [
+        {
+          "kind": "paragraph",
+          "text": "先写一般结构 $y=f(u(x),v(x))$。假定f在对应内层点的邻域有二阶连续偏导，u、v二阶可导。令 $f_{uv}=\\partial(f_u)/\\partial v$，其余记号同理。所有f的偏导均取在 $(u(x),v(x))$ 处。"
+        },
+        {
+          "kind": "equation",
+          "latex": "y^\\prime=f_u u^\\prime+f_v v^\\prime.",
+          "editable": true
+        },
+        {
+          "kind": "paragraph",
+          "text": "第二次求导时，fu、fv会随内层变量变化；u′、v′本身也会变化。先把两类变化分开："
+        },
+        {
+          "kind": "equation",
+          "latex": "\\frac{d}{dx}f_u=f_{uu}u^\\prime+f_{uv}v^\\prime,\\qquad\\frac{d}{dx}f_v=f_{vu}u^\\prime+f_{vv}v^\\prime.",
+          "editable": true
+        },
+        {
+          "kind": "equation",
+          "latex": "y^{\\prime\\prime}=(f_{uu}u^\\prime+f_{uv}v^\\prime)u^\\prime+f_u u^{\\prime\\prime}+(f_{vu}u^\\prime+f_{vv}v^\\prime)v^\\prime+f_v v^{\\prime\\prime}.",
+          "editable": true
+        },
+        {
+          "kind": "paragraph",
+          "text": "二阶偏导在邻域连续，才可使用混合偏导相等 $f_{uv}=f_{vu}$，把两条交叉路径合并："
+        },
+        {
+          "kind": "equation",
+          "latex": "y^{\\prime\\prime}=f_{uu}(u^\\prime)^2+2f_{uv}u^\\prime v^\\prime+f_{vv}(v^\\prime)^2+f_u u^{\\prime\\prime}+f_v v^{\\prime\\prime}.",
+          "editable": true
+        },
+        {
+          "kind": "note",
+          "text": "末两项是内层导数本身在变化，不能只保留含二阶偏导的前三项。这里沿用上一节路径图的同一规则，只把内层改为仅依赖x。",
+          "styleRole": "旁注"
+        }
+      ]
+    },
+    {
+      "id": "CHAIN_SECOND_WORKED",
+      "title": "先列内层，再逐层代入",
+      "level": 2,
+      "blocks": [
+        {
+          "kind": "equation",
+          "latex": "u=e^x,\\quad v=\\cos x,\\quad u^\\prime=e^x,\\quad v^\\prime=-\\sin x,\\quad u^{\\prime\\prime}=e^x,\\quad v^{\\prime\\prime}=-\\cos x.",
+          "editable": true
+        },
+        {
+          "kind": "equation",
+          "latex": "x=0\\quad\\Longrightarrow\\quad(u,v)=(1,1),\\quad u^\\prime=1,\\ v^\\prime=0,\\ u^{\\prime\\prime}=1,\\ v^{\\prime\\prime}=-1.",
+          "editable": true
+        },
+        {
+          "kind": "paragraph",
+          "text": "先保留一般的一阶式："
+        },
+        {
+          "kind": "equation",
+          "latex": "y^\\prime=f_u e^x-f_v\\sin x,\\qquad\\boxed{y^\\prime(0)=f_u(1,1)}.",
+          "editable": true
+        },
+        {
+          "kind": "paragraph",
+          "text": "再对这条未代点的一阶恒等式求导。分别展开两个乘积，负号保留在第二个乘积前："
+        },
+        {
+          "kind": "equation",
+          "latex": "(f_u e^x)^\\prime=(f_{uu}e^x-f_{uv}\\sin x)e^x+f_u e^x.",
+          "editable": true
+        },
+        {
+          "kind": "equation",
+          "latex": "(-f_v\\sin x)^\\prime=-(f_{vu}e^x-f_{vv}\\sin x)\\sin x-f_v\\cos x.",
+          "editable": true
+        },
+        {
+          "kind": "equation",
+          "latex": "y^{\\prime\\prime}=f_{uu}e^{2x}-2f_{uv}e^x\\sin x+f_{vv}\\sin^2x+f_u e^x-f_v\\cos x.",
+          "editable": true
+        },
+        {
+          "kind": "equation",
+          "latex": "\\boxed{y^{\\prime\\prime}(0)=f_{uu}(1,1)+f_u(1,1)-f_v(1,1)}.",
+          "editable": true
+        },
+        {
+          "kind": "paragraph",
+          "text": "所有f的偏导都应落在(1,1)，不是(0,0)。v′(0)=0只消去含sin x的项；v″(0)=−1，所以最后的−fv必须保留。"
+        },
+        {
+          "kind": "note",
+          "text": "考场保留未代点的一阶式、两个乘积再求导的完整二阶式，以及在 $(u,v)=(1,1)$ 处的一、二阶结果。五项来源的重复解释可压缩，内层二阶导产生的 $f_u-f_v$ 不能省。",
+          "styleRole": "旁注"
+        }
+      ]
+    },
+    {
+      "id": "CHAIN_SECOND_REMEDY",
+      "title": "按来源检查五项",
+      "level": 2,
+      "blocks": [
+        {
+          "kind": "table",
+          "headers": [
+            "项的来源",
+            "代x=0后的去向"
+          ],
+          "rows": [
+            [
+              "$f_{uu}(u^\\prime)^2$",
+              "$f_{uu}(1,1)$"
+            ],
+            [
+              "$2f_{uv}u^\\prime v^\\prime$",
+              "因v′为0消失"
+            ],
+            [
+              "$f_{vv}(v^\\prime)^2$",
+              "因v′为0消失"
+            ],
+            [
+              "$f_u u^{\\prime\\prime}$",
+              "$f_u(1,1)$"
+            ],
+            [
+              "$f_v v^{\\prime\\prime}$",
+              "$-f_v(1,1)$"
+            ]
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "text": "漏项时回到未合并的两个乘积，分别写“偏导系数变化”和“内层导数变化”。不要对已经代成一个点值的一阶结果再求导。"
+        }
+      ]
+    }
+  ],
+  "authorMetadata": {
+    "stage": "隔离审稿，复核后接入",
+    "sourcePackage": "work/agents/2023/fullbook-audit/astra-remaining-compilation.json",
+    "sourcePackageSHA256": "e8e20830f920022cbbfc38cf60fd86ef23468019336c5f4ae852c0b389f7e378",
+    "sourceSnapshots": {
+      "M2-2017-Q16": {
+        "parentId": "M2-2017-Q16",
+        "year": 2017,
+        "kind": "solution",
+        "score": 10,
+        "authorOnlyReserved": false,
+        "fullOriginal": "设函数 $f(u,v)$ 具有2阶连续偏导数，$y=f(e^x,\\cos x)$，求 $\\left.\\dfrac{dy}{dx}\\right|_{x=0}$、$\\left.\\dfrac{d^2y}{dx^2}\\right|_{x=0}$。",
+        "options": [],
+        "originalTasks": [
+          {
+            "rangeId": "M2-2017-Q16-WHOLE",
+            "originalMarker": null,
+            "text": "设函数 $f(u,v)$ 具有2阶连续偏导数，$y=f(e^x,\\cos x)$，求 $\\left.\\dfrac{dy}{dx}\\right|_{x=0}$、$\\left.\\dfrac{d^2y}{dx^2}\\right|_{x=0}$。",
+            "sharedConditions": "设函数 $f(u,v)$ 具有2阶连续偏导数，$y=f(e^x,\\cos x)$，求 $\\left.\\dfrac{dy}{dx}\\right|_{x=0}$、$\\left.\\dfrac{d^2y}{dx^2}\\right|_{x=0}$。",
+            "sourceBlocked": false,
+            "teachingStepIds": [
+              "M2-2017-Q16-STEP-01",
+              "M2-2017-Q16-STEP-02",
+              "M2-2017-Q16-STEP-03",
+              "M2-2017-Q16-STEP-04",
+              "M2-2017-Q16-STEP-05"
+            ],
+            "priorPartOutputUsed": null
+          }
+        ],
+        "originalGraphics": {
+          "status": "主控已核无独立原题图",
+          "items": []
+        },
+        "teachingSource": {
+          "file": "work/agents/2023/fullbook-audit/batch17-teaching.json",
+          "pointer": "/lessons/3",
+          "sha256": "ae3c533f0517fc77c50c54459ce99e6e425b94c9107107c620c6a6097b4f771c"
+        },
+        "mathSource": {
+          "file": "work/agents/2023/fullbook-audit/batch17-review.json",
+          "pointer": "/items/3",
+          "sha256": "a34c5b39397cd25fc8383ef48a161194b36ea166e2142fcd0bcb8cddb2d02973"
+        },
+        "allHistoricalCoveragePointers": [
+          {
+            "rangeId": "M2-2017-Q16-WHOLE",
+            "originalMarker": null,
+            "text": "设函数 $f(u,v)$ 具有2阶连续偏导数，$y=f(e^x,\\cos x)$，求 $\\left.\\dfrac{dy}{dx}\\right|_{x=0}$、$\\left.\\dfrac{d^2y}{dx^2}\\right|_{x=0}$。",
+            "sharedConditions": "设函数 $f(u,v)$ 具有2阶连续偏导数，$y=f(e^x,\\cos x)$，求 $\\left.\\dfrac{dy}{dx}\\right|_{x=0}$、$\\left.\\dfrac{d^2y}{dx^2}\\right|_{x=0}$。",
+            "mathEvidence": [
+              {
+                "file": "work/agents/2023/fullbook-audit/batch17-review.json",
+                "pointer": "/items/3/stableMainSolution",
+                "basis": "实际完整作者主体字段存在；不是引用路径或旧规范草稿。"
+              },
+              {
+                "file": "work/agents/2023/fullbook-audit/batch17-review.json",
+                "pointer": "/items/3/independentDerivation",
+                "basis": "实际完整作者主体字段存在；不是引用路径或旧规范草稿。"
+              },
+              {
+                "file": "work/agents/2023/fullbook-audit/batch17-teaching.json",
+                "pointer": "/lessons/3/teachingSteps",
+                "basis": "实际完整作者主体字段存在；不是引用路径或旧规范草稿。"
+              }
+            ],
+            "teachingEvidence": [
+              {
+                "file": "work/agents/2023/fullbook-audit/batch17-teaching.json",
+                "pointer": "/lessons/3/teachingSteps",
+                "basis": "实际逐步作者正文；完整性为作者覆盖申报，不等于教学质量验收。"
+              }
+            ]
+          }
+        ],
+        "sources": [
+          {
+            "sourceId": "src1",
+            "relativePath": "资料/真题原卷/2017年考研数学（二）真题.pdf",
+            "absolutePath": "D:\\ChatGPT\\数二手册\\数二手册word版\\资料\\真题原卷\\2017年考研数学（二）真题.pdf",
+            "physicalPage": 2,
+            "printedPage": "2",
+            "sha256": "a9628443881a31ebeafa9b2e6599adb1e2cfff72c8fe01adc9547ff53663f839",
+            "historicalSHA256": "a9628443881a31ebeafa9b2e6599adb1e2cfff72c8fe01adc9547ff53663f839",
+            "hashMatchesHistorical": true,
+            "imagePath": "work/agents/2023/fullbook-audit/2017-paper-p2.png",
+            "imageAbsolutePath": "D:\\ChatGPT\\数二手册\\数二手册word版\\work\\agents\\2023\\fullbook-audit\\2017-paper-p2.png",
+            "imageSHA256": "04f520cfef6cd2dde00e9752e23e5871f1235b3cbbcee5583abc7000062a18bd",
+            "historicalActuallyViewed": true,
+            "actuallyViewedThisCompilation": false,
+            "viewingEvidenceFile": "work/agents/2023/fullbook-audit/batch17-review.json",
+            "viewingEvidenceFileSHA256": "a34c5b39397cd25fc8383ef48a161194b36ea166e2142fcd0bcb8cddb2d02973"
+          },
+          {
+            "sourceId": "src14",
+            "relativePath": "资料/答案解析/数学二解析2017.pdf",
+            "absolutePath": "D:\\ChatGPT\\数二手册\\数二手册word版\\资料\\答案解析\\数学二解析2017.pdf",
+            "physicalPage": 4,
+            "printedPage": "161",
+            "sha256": "1d3139cd551956372dec524156132f099a54f23eb05812d07feec9679000bb16",
+            "historicalSHA256": "1d3139cd551956372dec524156132f099a54f23eb05812d07feec9679000bb16",
+            "hashMatchesHistorical": true,
+            "imagePath": "work/agents/2023/fullbook-audit/2017-answer-p4.png",
+            "imageAbsolutePath": "D:\\ChatGPT\\数二手册\\数二手册word版\\work\\agents\\2023\\fullbook-audit\\2017-answer-p4.png",
+            "imageSHA256": "e6f9b127f57493edd642293bbb8969a303416b8f6d1fa24714f9522bd1148ca4",
+            "historicalActuallyViewed": true,
+            "actuallyViewedThisCompilation": false,
+            "viewingEvidenceFile": "work/agents/2023/fullbook-audit/batch17-review.json",
+            "viewingEvidenceFileSHA256": "a34c5b39397cd25fc8383ef48a161194b36ea166e2142fcd0bcb8cddb2d02973"
+          }
+        ],
+        "priorExposure": "已阅历史原卷、解析及自己完整推导；本批复用已实看证据并重核字节哈希，不称再次看页或盲审。",
+        "sourceComparison": "原卷两项未另编号，按WHOLE；解析一二阶导公式与结果一致。",
+        "candidateSingleAlternatives": {
+          "candidateExplanation": "二阶链式求导单模板，保留内层二阶导。",
+          "completeMathematicalDiscussionRetainedAt": "M2-2017-Q16-FULL-MATH",
+          "formalDecision": null
+        },
+        "methodLibrarySnapshot": "candidate-v0.2-with-local-approvals",
+        "originalConditionsVersusInterpretation": "按fullOriginal保留原条件；区间有效性和定理前提在讲解中说明，来源歧义不补成原文。",
+        "finalClassification": null,
+        "finalTeachingApproval": null,
+        "sectionId": "M2-2017-Q16-AFTER"
+      }
+    },
+    "classificationDecisions": {
+      "M2-2017-Q16": {
+        "classification": "单题型",
+        "methodIds": [
+          "M-CHAIN"
+        ],
+        "methodId": "M-CHAIN",
+        "methodVersion": "G3-differential30-root-v1.0",
+        "reason": "内点(1,1)，y′0=fu；完整二阶链式含路径加速度，y″0=fuu+fu−fv，所有偏导在(1,1)。",
+        "alternativeReview": "二阶连续偏导允许混合交换；同一CHAIN同时给两个未编号要求，不拆成两个原问。",
+        "nonBasicMethodCountUpperBound": 1,
+        "completeWitness": {
+          "sourceFile": "work/astra-87-root-reviewed-content.json",
+          "sha256": "648341a119165f08942578ed25bcf68300654fb777e3613cb41468304f5579f8",
+          "parentId": "M2-2017-Q16",
+          "completeBlocks": [
+            {
+              "id": "M2-2017-Q16-STEP-01",
+              "stepNumber": 1,
+              "title": "先列内层与取值点",
+              "blocks": [
+                {
+                  "type": "paragraph",
+                  "text": "$u=e^x$、$v=\\cos x$，$x=0$对应$(u,v)=(1,1)$。$u'=e^x$，$v'=-\\sin x$，$u''=e^x$，$v''=-\\cos x$。",
+                  "id": "M2-2017-Q16-STEP-01-body",
+                  "runs": [
+                    {
+                      "type": "math",
+                      "source": "u=e^x",
+                      "latex": "u=e^x",
+                      "editable": true,
+                      "conversion": "reviewed-source-math-span"
+                    },
+                    {
+                      "type": "text",
+                      "text": "、"
+                    },
+                    {
+                      "type": "math",
+                      "source": "v=cosx",
+                      "latex": "v=\\cos x",
+                      "editable": true,
+                      "conversion": "reviewed-source-math-span"
+                    },
+                    {
+                      "type": "text",
+                      "text": "，"
+                    },
+                    {
+                      "type": "math",
+                      "source": "x=0",
+                      "latex": "x=0",
+                      "editable": true,
+                      "conversion": "reviewed-source-math-span"
+                    },
+                    {
+                      "type": "text",
+                      "text": "对应"
+                    },
+                    {
+                      "type": "math",
+                      "source": "(u,v)=(1,1)",
+                      "latex": "(u,v)=(1,1)",
+                      "editable": true,
+                      "conversion": "reviewed-source-math-span"
+                    },
+                    {
+                      "type": "text",
+                      "text": "。"
+                    },
+                    {
+                      "type": "math",
+                      "source": "u′=e^x",
+                      "latex": "u'=e^x",
+                      "editable": true,
+                      "conversion": "reviewed-source-math-span"
+                    },
+                    {
+                      "type": "text",
+                      "text": "，"
+                    },
+                    {
+                      "type": "math",
+                      "source": "v′=-sinx",
+                      "latex": "v'=-\\sin x",
+                      "editable": true,
+                      "conversion": "reviewed-source-math-span"
+                    },
+                    {
+                      "type": "text",
+                      "text": "，"
+                    },
+                    {
+                      "type": "math",
+                      "source": "u″=e^x",
+                      "latex": "u''=e^x",
+                      "editable": true,
+                      "conversion": "reviewed-source-math-span"
+                    },
+                    {
+                      "type": "text",
+                      "text": "，"
+                    },
+                    {
+                      "type": "math",
+                      "source": "v″=-cosx",
+                      "latex": "v''=-\\cos x",
+                      "editable": true,
+                      "conversion": "reviewed-source-math-span"
+                    },
+                    {
+                      "type": "text",
+                      "text": "。"
+                    }
+                  ],
+                  "sourceText": "u=e^x、v=cosx，x=0对应(u,v)=(1,1)。u′=e^x，v′=-sinx，u″=e^x，v″=-cosx。",
+                  "mathTypesetting": "exact-span-normalized-candidate"
+                }
+              ]
+            },
+            {
+              "id": "M2-2017-Q16-STEP-02",
+              "stepNumber": 2,
+              "title": "求一般一阶导，再给第一答案",
+              "blocks": [
+                {
+                  "type": "paragraph",
+                  "text": "$y'=f_u e^x-f_v \\sin x$，所以$y'(0)=f_u(1,1)$。还要保存未代$0$的一阶式，供下一次求导。",
+                  "id": "M2-2017-Q16-STEP-02-body",
+                  "runs": [
+                    {
+                      "type": "math",
+                      "source": "y′=f_u e^x-f_v sinx",
+                      "latex": "y'=f_u e^x-f_v \\sin x",
+                      "editable": true,
+                      "conversion": "reviewed-source-math-span"
+                    },
+                    {
+                      "type": "text",
+                      "text": "，所以"
+                    },
+                    {
+                      "type": "math",
+                      "source": "y′(0)=f_u(1,1)",
+                      "latex": "y'(0)=f_u(1,1)",
+                      "editable": true,
+                      "conversion": "reviewed-source-math-span"
+                    },
+                    {
+                      "type": "text",
+                      "text": "。还要保存未代"
+                    },
+                    {
+                      "type": "math",
+                      "source": "0",
+                      "latex": "0",
+                      "editable": true,
+                      "conversion": "reviewed-source-math-span"
+                    },
+                    {
+                      "type": "text",
+                      "text": "的一阶式，供下一次求导。"
+                    }
+                  ],
+                  "sourceText": "y′=f_u e^x-f_v sinx，所以y′(0)=f_u(1,1)。还要保存未代0的一阶式，供下一次求导。",
+                  "mathTypesetting": "exact-span-normalized-candidate"
+                }
+              ]
+            },
+            {
+              "id": "M2-2017-Q16-STEP-03",
+              "stepNumber": 3,
+              "title": "对两项分别再用链式和乘积法则",
+              "blocks": [
+                {
+                  "type": "paragraph",
+                  "text": "$(f_u e^x)'=(f_{uu} e^x-f_{uv} \\sin x)e^x+f_u e^x$；$(-f_v \\sin x)'=-(f_{vu} e^x-f_{vv} \\sin x)\\sin x-f_v \\cos x$。",
+                  "id": "M2-2017-Q16-STEP-03-body",
+                  "runs": [
+                    {
+                      "type": "math",
+                      "source": "(f_u e^x)′=(f_uu e^x-f_uv sinx)e^x+f_u e^x",
+                      "latex": "(f_u e^x)'=(f_{uu} e^x-f_{uv} \\sin x)e^x+f_u e^x",
+                      "editable": true,
+                      "conversion": "reviewed-source-math-span"
+                    },
+                    {
+                      "type": "text",
+                      "text": "；"
+                    },
+                    {
+                      "type": "math",
+                      "source": "(-f_v sinx)′=-(f_vu e^x-f_vv sinx)sinx-f_v cosx",
+                      "latex": "(-f_v \\sin x)'=-(f_{vu} e^x-f_{vv} \\sin x)\\sin x-f_v \\cos x",
+                      "editable": true,
+                      "conversion": "reviewed-source-math-span"
+                    },
+                    {
+                      "type": "text",
+                      "text": "。"
+                    }
+                  ],
+                  "sourceText": "(f_u e^x)′=(f_uu e^x-f_uv sinx)e^x+f_u e^x；(-f_v sinx)′=-(f_vu e^x-f_vv sinx)sinx-f_v cosx。",
+                  "mathTypesetting": "exact-span-normalized-candidate"
+                }
+              ]
+            },
+            {
+              "id": "M2-2017-Q16-STEP-04",
+              "stepNumber": 4,
+              "title": "合并后二阶代点",
+              "blocks": [
+                {
+                  "type": "paragraph",
+                  "text": "混合偏导相等，合并得$y''=f_{uu} e^{2x}-2f_{uv} e^x\\sin x+f_{vv} \\sin ^{2}x+f_u e^x-f_v \\cos x$。$x=0$时得到$f_{uu}(1,1)+f_u(1,1)-f_v(1,1)$。",
+                  "id": "M2-2017-Q16-STEP-04-body",
+                  "runs": [
+                    {
+                      "type": "text",
+                      "text": "混合偏导相等，合并得"
+                    },
+                    {
+                      "type": "math",
+                      "source": "y″=f_uu e^(2x)-2f_uv e^xsinx+f_vv sin²x+f_u e^x-f_v cosx",
+                      "latex": "y''=f_{uu} e^{2x}-2f_{uv} e^x\\sin x+f_{vv} \\sin ^{2}x+f_u e^x-f_v \\cos x",
+                      "editable": true,
+                      "conversion": "reviewed-source-math-span"
+                    },
+                    {
+                      "type": "text",
+                      "text": "。"
+                    },
+                    {
+                      "type": "math",
+                      "source": "x=0",
+                      "latex": "x=0",
+                      "editable": true,
+                      "conversion": "reviewed-source-math-span"
+                    },
+                    {
+                      "type": "text",
+                      "text": "时得到"
+                    },
+                    {
+                      "type": "math",
+                      "source": "f_uu(1,1)+f_u(1,1)-f_v(1,1)",
+                      "latex": "f_{uu}(1,1)+f_u(1,1)-f_v(1,1)",
+                      "editable": true,
+                      "conversion": "reviewed-source-math-span"
+                    },
+                    {
+                      "type": "text",
+                      "text": "。"
+                    }
+                  ],
+                  "sourceText": "混合偏导相等，合并得y″=f_uu e^(2x)-2f_uv e^xsinx+f_vv sin²x+f_u e^x-f_v cosx。x=0时得到f_uu(1,1)+f_u(1,1)-f_v(1,1)。",
+                  "mathTypesetting": "exact-span-normalized-candidate"
+                }
+              ]
+            },
+            {
+              "id": "M2-2017-Q16-STEP-05",
+              "stepNumber": 5,
+              "title": "核容易漏的项",
+              "blocks": [
+                {
+                  "type": "paragraph",
+                  "text": "$v'(0)=0$只让含$\\sin x$的项消失；$v''(0)=-1$，所以$-f_v$项必须存在。两个导数都已求出，整题才完成。",
+                  "id": "M2-2017-Q16-STEP-05-body",
+                  "runs": [
+                    {
+                      "type": "math",
+                      "source": "v′(0)=0",
+                      "latex": "v'(0)=0",
+                      "editable": true,
+                      "conversion": "reviewed-source-math-span"
+                    },
+                    {
+                      "type": "text",
+                      "text": "只让含"
+                    },
+                    {
+                      "type": "math",
+                      "source": "sinx",
+                      "latex": "\\sin x",
+                      "editable": true,
+                      "conversion": "reviewed-source-math-span"
+                    },
+                    {
+                      "type": "text",
+                      "text": "的项消失；"
+                    },
+                    {
+                      "type": "math",
+                      "source": "v″(0)=-1",
+                      "latex": "v''(0)=-1",
+                      "editable": true,
+                      "conversion": "reviewed-source-math-span"
+                    },
+                    {
+                      "type": "text",
+                      "text": "，所以"
+                    },
+                    {
+                      "type": "math",
+                      "source": "-f_v",
+                      "latex": "-f_v",
+                      "editable": true,
+                      "conversion": "reviewed-source-math-span"
+                    },
+                    {
+                      "type": "text",
+                      "text": "项必须存在。两个导数都已求出，整题才完成。"
+                    }
+                  ],
+                  "sourceText": "v′(0)=0只让含sinx的项消失；v″(0)=-1，所以-f_v项必须存在。两个导数都已求出，整题才完成。",
+                  "mathTypesetting": "exact-span-normalized-candidate"
+                }
+              ]
+            }
+          ],
+          "stepIds": [
+            "M2-2017-Q16-STEP-01",
+            "M2-2017-Q16-STEP-02",
+            "M2-2017-Q16-STEP-03",
+            "M2-2017-Q16-STEP-04",
+            "M2-2017-Q16-STEP-05"
+          ]
+        },
+        "evidence": "qa/全册-微分三十题分类主控终裁.json",
+        "reviewer": "主控完整原题与数学逐项复读仲裁；既有Astra推导已对照，新代理分类审查未取得",
+        "scopeLimit": "固定方法尺度与本册合理路线；不是全册教学、格式或学生通过。"
+      }
+    },
+    "exportPolicy": "只导出sections，作者快照不导出",
+    "navigation": "后置"
+  }
+}

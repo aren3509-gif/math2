@@ -1,0 +1,58 @@
+{
+  "schemaVersion": "ode-closure-v1.0",
+  "actualModel": "gpt-6-astra",
+  "reasoningEffort": "high",
+  "reviewType": "唯一修正段与直接引用的窄范围返审，复用已完成的三稿全文审查，不重算未变数学",
+  "inputSHA256": {
+    "work/linear-ode-main/U38.json": "329a2366d6265d800c7708a03db82eb3717f4794e2323bf3a70f4278973fcb4e",
+    "work/linear-ode-main/U39.json": "5c5856051ec34138ce5be6d77b06ad0503489b7c74ecacc161bf19ac36990869",
+    "work/linear-ode-main/U40.json": "8026852fc7b438007669a4060089eef005332f41d0fb01f0fd1fe93640ba2dcc"
+  },
+  "priorReview": {
+    "path": "work/agents/remaining-math/ode-review.json",
+    "sha256": "afc392d245cfd171996a45018d51566d504920db9e5a911f88d22053a5065518"
+  },
+  "reusedPrerequisite": {
+    "path": "content/U11/学习正文.json",
+    "sha256": "06c6fa7c02a07493bcd3da140cedc9d30c89a3d3df30fac2283fbafd95877291",
+    "sectionId": "PART_IMPROPER_WORKED",
+    "title": "有限区间分部  完整保留边界项",
+    "content": "该已教小节用0≤ln y=∫_1^y1/t dt≤∫_1^y1/√t dt=2(√y−1)，得0≤ln y/y≤2/√y→0。现只调用其已证结论，不重新引入ICOMP。"
+  },
+  "fullJsonDiff": {
+    "U38": "与pre-fix/U38.json同字节；完整JSON差异0",
+    "U39": "与pre-fix/U39.json同字节；完整JSON差异0",
+    "U40": {
+      "oldSHA256": "9293cc51a86ae6282c717144cc725fd8ff81ee9576e9d922346e7fd2749309b4",
+      "changedPointers": [
+        "/sections/1/blocks/7/text"
+      ],
+      "differenceCount": 1,
+      "meaning": "仅INITIAL_INTEGRAL尾项论证由现场积分估计改为调用已教对数增长极限；其余所有键和值一致。"
+    }
+  },
+  "closedFindings": [
+    {
+      "id": "ODE-U40-TAIL",
+      "status": "已关闭",
+      "evidence": [
+        "R→+∞时R+1→+∞，已有ln z/z→0应用于z=R+1；再乘(R+1)/R→1，得到ln(R+1)/R→0。",
+        "(R+1)e^-R>0，故取对数合法；其对数为R[ln(R+1)/R−1]。方括号趋−1，最终可界于−1/2以下，乘R→∞得对数→−∞，指数还原得到尾项→0。",
+        "本段数学标记成对，前置名称与U11真实section匹配；不再使用现场积分估计，因此ODEC+IMP路线完整且无遗漏ICOMP。",
+        "ALL_MODES的a=-1支未改：e^-x积分1属直接指数表及端限；xe^-x积分1调用已在上题修正闭合的证明，两条基函数均可积，有限线性组合论证仍有效。"
+      ]
+    }
+  ],
+  "requiredFindings": [],
+  "result": "本批5题三稿作者侧数学与教学闭环通过，可按所绑定字节进入主控受控入册检查",
+  "classification": "沿用ode-review：2016Q11及2019Q4单ODES；2017Q4单ODEC；2020Q13及2025Q3为ODEC+IMP。局部ODEC允许本题待定系数/共振，不吸收IMP。",
+  "excluded": {
+    "parentId": "M2-2023-Q04",
+    "status": "来源量词歧义队列保持，不纳入本批完整通过，不从答案逆造题干"
+  },
+  "limitations": [
+    "未修改源PDF、正式库、正文或学生记录。",
+    "仅闭合作者侧文本审查，不授真实学生掌握或DOCX/WPS排版发布通过。",
+    "主控仍负责按当前SHA执行入册门槛与同字节受控合入；本文件不等于已经合入。"
+  ]
+}

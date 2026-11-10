@@ -1,0 +1,821 @@
+{
+  "schemaVersion": "main-learning-body-v1",
+  "unitId": "U11",
+  "workedParentIds": [
+    "M2-2019-Q13",
+    "M2-2018-Q15",
+    "M2-2017-Q11"
+  ],
+  "sections": [
+    {
+      "id": "U11_START",
+      "title": "十一  分部积分及方法连接",
+      "level": 1,
+      "blocks": [
+        {
+          "kind": "question",
+          "id": "Q_M2_2019_Q13",
+          "parentId": "M2-2019-Q13",
+          "rangeIds": [
+            "M2-2019-Q13-WHOLE"
+          ],
+          "stem": "已知函数 $f(x)=x\\displaystyle\\int_1^x\\dfrac{\\sin t^2}{t}\\,dt$，则 $\\displaystyle\\int_0^1f(x)\\,dx=$ ______。",
+          "options": null,
+          "score": 4,
+          "sources": [
+            {
+              "sourceId": "src16",
+              "kind": "answer",
+              "relativePath": "资料/答案解析/数学二解析2019.pdf",
+              "physicalPage": 3,
+              "printedPage": 173,
+              "sha256": "9b4d596acfa9e88c1ed468c0af0fbfa05b18d6053ee83da90e7ee01b2473516c",
+              "pageVerification": "本轮对应完整题段已实看，页定位见physicalPage；参考结果已比较。"
+            },
+            {
+              "sourceId": "src3",
+              "kind": "paper",
+              "relativePath": "资料/真题原卷/2019年考研数学（二）真题.pdf",
+              "physicalPage": 2,
+              "printedPage": 2,
+              "sha256": "283a55598e5cc520eff263ae30ed5c5eaf3896bb46435ac720a07871a6cd01a9",
+              "pageVerification": "本轮对应完整题段已实看，页定位见physicalPage；参考结果已比较。"
+            }
+          ],
+          "originalParts": []
+        },
+        {
+          "kind": "heading",
+          "text": "本节要解决的困难",
+          "id": null,
+          "level": 3
+        },
+        {
+          "kind": "paragraph",
+          "text": "里面的积分不容易直接求出来，但它的导数是已知的。分部积分可以让这个内层积分被求导，从而把计算变简单。"
+        },
+        {
+          "kind": "note",
+          "text": "先补变限积分求导和分部公式，再回接换元、反常积分。三道原题的新增前置分别讲清。",
+          "styleRole": "旁注"
+        },
+        {
+          "kind": "reference",
+          "text": "变限积分与分部公式",
+          "target": "PART_BASIC",
+          "resolution": "正文定位；跳转阶段统一接线"
+        },
+        {
+          "kind": "reference",
+          "text": "本题完整带做",
+          "target": "PART_WORKED",
+          "resolution": "正文定位；跳转阶段统一接线"
+        },
+        {
+          "kind": "reference",
+          "text": "换元连接",
+          "target": "PART_SUB",
+          "resolution": "正文定位；跳转阶段统一接线"
+        },
+        {
+          "kind": "reference",
+          "text": "反常积分连接",
+          "target": "PART_IMPROPER",
+          "resolution": "正文定位；跳转阶段统一接线"
+        }
+      ]
+    },
+    {
+      "id": "PART_BASIC",
+      "title": "让难积分的部分去求导",
+      "level": 2,
+      "blocks": [
+        {
+          "kind": "heading",
+          "text": "连续内核的变限积分",
+          "id": null,
+          "level": 3
+        },
+        {
+          "kind": "paragraph",
+          "text": "若 $g$ 在所用区间连续，令 $A(x)=\\int_c^xg(t)\\,dt$，则基本定理给出内部点的导数："
+        },
+        {
+          "kind": "equation",
+          "latex": "A^\\prime(x)=g(x).",
+          "editable": true
+        },
+        {
+          "kind": "paragraph",
+          "text": "不需要先把A写成初等函数。上下限相同时积分为0；调换上下限会改变符号。"
+        },
+        {
+          "kind": "heading",
+          "text": "从乘积求导推出分部积分",
+          "id": null,
+          "level": 3
+        },
+        {
+          "kind": "equation",
+          "latex": "\\left(uv\\right)^\\prime=u^\\prime v+uv^\\prime.",
+          "editable": true
+        },
+        {
+          "kind": "paragraph",
+          "text": "若 $u,v$ 在闭区间上连续可导，把上式积分并移项，得："
+        },
+        {
+          "kind": "equation",
+          "latex": "\\int_a^b u(x)v^\\prime(x)\\,dx=\\left[u(x)v(x)\\right]_a^b-\\int_a^b v(x)u^\\prime(x)\\,dx.",
+          "editable": true
+        },
+        {
+          "kind": "equation",
+          "latex": "\\int_a^b u\\,dv=\\left[uv\\right]_a^b-\\int_a^b v\\,du.",
+          "editable": true
+        },
+        {
+          "kind": "paragraph",
+          "text": "$du=u^\\prime(x)dx$，$dv=v^\\prime(x)dx$。取 $u$ 的部分应在求导后更简单；取 $dv$ 的部分应容易积分。"
+        },
+        {
+          "kind": "note",
+          "text": "不定积分用同一关系，最终加C。反常积分先截为有限区间，再取极限。公式给出改写，剩余积分仍要算完。",
+          "styleRole": "旁注"
+        }
+      ]
+    },
+    {
+      "id": "PART_COMPOSITE_TABLE",
+      "title": "短补  把链式求导倒着认出来",
+      "level": 2,
+      "blocks": [
+        {
+          "kind": "paragraph",
+          "text": "遇到复合函数，先看前面是否正好带着内层导数。下面的式子只用链式法则就能逐项核验。"
+        },
+        {
+          "kind": "equation",
+          "latex": "\\int g^\\prime(x)g(x)^p\\,dx=\\frac{g(x)^{p+1}}{p+1}+C\\qquad(p\\ne-1).",
+          "editable": true
+        },
+        {
+          "kind": "paragraph",
+          "text": "在所用开区间上要求 $g$ 可导；对任意实数幂统一采用 $g(x)>0$。本页的正弦、余弦公式不要求 $g>0$："
+        },
+        {
+          "kind": "equation",
+          "latex": "\\int g^\\prime(x)\\sin g(x)\\,dx=-\\cos g(x)+C.",
+          "editable": true
+        },
+        {
+          "kind": "equation",
+          "latex": "\\int g^\\prime(x)\\cos g(x)\\,dx=\\sin g(x)+C.",
+          "editable": true
+        },
+        {
+          "kind": "heading",
+          "text": "核验动作  外层求导，再乘内层导数",
+          "id": null,
+          "level": 3
+        },
+        {
+          "kind": "equation",
+          "latex": "\\frac{d}{dx}\\left[\\frac{g(x)^{p+1}}{p+1}\\right]=g(x)^p g^\\prime(x).",
+          "editable": true
+        },
+        {
+          "kind": "paragraph",
+          "text": "只有式子完全匹配，才能直接使用；缺少一个常数因子就先补乘再补除。匹配不了时，回到完整换元，不能把任何余积分都说成“看得出来”。"
+        },
+        {
+          "kind": "reference",
+          "text": "完整换元及上下限",
+          "target": "PART_SUB_BASIC",
+          "resolution": "正文定位；跳转阶段统一接线"
+        },
+        {
+          "kind": "note",
+          "text": "2019年第13题的余积分可直接匹配正弦这一行；2018年第15题的主线则在直接分部后匹配幂函数表。",
+          "styleRole": "旁注"
+        }
+      ]
+    },
+    {
+      "id": "PART_WORKED",
+      "title": "带做  内层不展开，先检查端点",
+      "level": 2,
+      "blocks": [
+        {
+          "kind": "reference",
+          "text": "2019年第13题完整题面",
+          "target": "Q_M2_2019_Q13",
+          "resolution": "正文定位；跳转阶段统一接线"
+        },
+        {
+          "kind": "note",
+          "text": "考点　变限积分求导、分部积分、换元。难点是不要强求内层积分的显式式子，并核零端点的有限性。",
+          "styleRole": "旁注"
+        },
+        {
+          "kind": "paragraph",
+          "text": "第一笔先记内核与变限积分，避免反复抄长式："
+        },
+        {
+          "kind": "equation",
+          "latex": "g(t)=\\frac{\\sin(t^2)}t,\\quad A(x)=\\int_1^xg(t)\\,dt,\\quad I=\\int_0^1xA(x)\\,dx.",
+          "editable": true
+        },
+        {
+          "kind": "paragraph",
+          "text": "内核在0处表面上分母为0，但有可去极限："
+        },
+        {
+          "kind": "equation",
+          "latex": "g(t)=t\\frac{\\sin(t^2)}{t^2}\\longrightarrow0.",
+          "editable": true
+        },
+        {
+          "kind": "note",
+          "text": "原式在零端点含表面未定义的内核。这里先证明可去，再补端值；所得 $A(0)$ 有限，且 $xA(x)\\to0$。单点连续延拓只用于合法计算端点，不向原题增加额外函数条件。",
+          "styleRole": "旁注"
+        },
+        {
+          "kind": "paragraph",
+          "text": "补 $g(0)=0$ 后它连续，因此 $A$ 在 $[0,1]$ 上有限连续，可以使用基本定理和分部公式。"
+        },
+        {
+          "kind": "equation",
+          "latex": "u=A(x),\\quad du=g(x)\\,dx,\\qquad dv=x\\,dx,\\quad v=\\frac{x^2}{2}.",
+          "editable": true
+        },
+        {
+          "kind": "equation",
+          "latex": "I=\\left[\\frac{x^2A(x)}2\\right]_0^1-\\frac12\\int_0^1x^2g(x)\\,dx.",
+          "editable": true
+        },
+        {
+          "kind": "paragraph",
+          "text": "上端 $A(1)=0$；下端 $A$ 有限而 $x^2=0$，两处边界项均为0。"
+        },
+        {
+          "kind": "equation",
+          "latex": "I=-\\frac12\\int_0^1 x\\sin(x^2)\\,dx.",
+          "editable": true
+        },
+        {
+          "kind": "heading",
+          "text": "已学复合三角表时，可直接算完",
+          "level": 3,
+          "id": null
+        },
+        {
+          "kind": "equation",
+          "latex": "\\int_0^1x\\sin(x^2)\\,dx=\\left[-\\frac12\\cos(x^2)\\right]_0^1=\\frac{1-\\cos1}{2}.",
+          "editable": true
+        },
+        {
+          "kind": "equation",
+          "latex": "I=-\\frac12\\cdot\\frac{1-\\cos1}{2}=\\frac{\\cos1-1}{4}.",
+          "editable": true
+        },
+        {
+          "kind": "paragraph",
+          "text": "这是分部后直接用已教的逆链式原函数，已完成整题。下一节再用同一道题说明换元的微分和上下限怎样一起更换。"
+        },
+        {
+          "kind": "note",
+          "text": "考场保留内核在0处可去、$A(1)=0$ 与下端边界项为0，再写一次分部和余积分原函数，得到 $(\\cos1-1)/4$；内层积分不必求显式式子。",
+          "styleRole": "旁注"
+        }
+      ]
+    },
+    {
+      "id": "PART_SUB_BASIC",
+      "title": "换元时  微分和上下限一起换",
+      "level": 2,
+      "blocks": [
+        {
+          "kind": "paragraph",
+          "text": "若看见复合函数及其内层导数，可以令内层为新变量。$s=\\phi(x)$ 时，$ds=\\phi^\\prime(x)dx$；连续被积函数和连续可导的换元在对应区间满足："
+        },
+        {
+          "kind": "equation",
+          "latex": "\\int_a^b F(\\phi(x))\\phi^\\prime(x)\\,dx=\\int_{\\phi(a)}^{\\phi(b)}F(s)\\,ds.",
+          "editable": true
+        },
+        {
+          "kind": "paragraph",
+          "text": "上限和下限随新变量改变，不能把新变量公式留在旧上下限里。若需要反解x，还要核所选区间的分支。"
+        },
+        {
+          "kind": "heading",
+          "text": "接回2019年第13题",
+          "id": null,
+          "level": 3
+        },
+        {
+          "kind": "equation",
+          "latex": "s=x^2,\\quad ds=2x\\,dx,\\quad x=0\\Rightarrow s=0,\\quad x=1\\Rightarrow s=1.",
+          "editable": true
+        },
+        {
+          "kind": "equation",
+          "latex": "I=-\\frac14\\int_0^1\\sin s\\,ds=\\frac14\\left[\\cos s\\right]_0^1=\\frac{\\cos1-1}{4}.",
+          "editable": true
+        },
+        {
+          "kind": "paragraph",
+          "text": "检查符号：$0<x<1$ 时内核为正，而 $\\int_1^x$ 反向积分使 $A(x)<0$。原外积分应为负，结果确实为负。"
+        },
+        {
+          "kind": "heading",
+          "text": "方法之间怎样连接",
+          "id": null,
+          "level": 3
+        },
+        {
+          "kind": "table",
+          "headers": [
+            "动作",
+            "输入",
+            "输出交给谁"
+          ],
+          "rows": [
+            [
+              "分部积分",
+              "外层 $x$ 乘变限积分 $A$",
+              "变成可计算的正弦复合积分"
+            ],
+            [
+              "平方换元",
+              "含 $x$ 与 $\\sin(x^2)$ 的积分",
+              "转为基本三角函数积分"
+            ],
+            [
+              "上下限代值",
+              "原函数 $\\cos s$",
+              "完整数值与符号检查"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "PART_SUB",
+      "title": "根式反正切  先直接分部",
+      "level": 2,
+      "blocks": [
+        {
+          "kind": "question",
+          "id": "Q_M2_2018_Q15",
+          "parentId": "M2-2018-Q15",
+          "rangeIds": [
+            "M2-2018-Q15-WHOLE"
+          ],
+          "stem": "求不定积分 $\\displaystyle\\int e^{2x}\\arctan\\sqrt{e^x-1}\\,dx$。",
+          "options": null,
+          "score": 10,
+          "sources": [
+            {
+              "sourceId": "src15",
+              "kind": "answer",
+              "relativePath": "资料/答案解析/数学二解析2018.pdf",
+              "physicalPage": 4,
+              "printedPage": 167,
+              "sha256": "8ae8abbeed79616d36038f5b70f7c69a6a5005c09377327f6b842d9267a4d501",
+              "pageVerification": "本轮对应完整题段已实看，页定位见physicalPage；参考结果已比较。"
+            },
+            {
+              "sourceId": "src2",
+              "kind": "paper",
+              "relativePath": "资料/真题原卷/2018年考研数学（二）真题.pdf",
+              "physicalPage": 2,
+              "printedPage": 2,
+              "sha256": "c4d973842c720bc8fcbaf49cc5971dab307bdeafa4a58b181537c59f7dcaa22e",
+              "pageVerification": "本轮对应完整题段已实看，页定位见physicalPage；参考结果已比较。"
+            }
+          ],
+          "originalParts": []
+        },
+        {
+          "kind": "note",
+          "text": "考点：分部积分与复合幂原函数。难点：先把反正切的导数化简，再识别余积分里的内层导数。",
+          "styleRole": "旁注"
+        },
+        {
+          "kind": "paragraph",
+          "text": "根式要求 $x\\ge0$，先在开区间 $x>0$ 求原函数。反正切求导后，分母中的 $e^x$ 会相消；而 $e^{2x}$ 容易积分，因此直接让反正切去求导。"
+        },
+        {
+          "kind": "equation",
+          "latex": "U=\\arctan\\sqrt{e^x-1},\\qquad U^\\prime=\\frac{e^x}{2\\sqrt{e^x-1}[1+(e^x-1)]}=\\frac1{2\\sqrt{e^x-1}}.",
+          "editable": true
+        },
+        {
+          "kind": "equation",
+          "latex": "dV=e^{2x}dx,\\qquad V=\\frac12e^{2x}.",
+          "editable": true
+        },
+        {
+          "kind": "equation",
+          "latex": "I=\\frac{e^{2x}}2\\arctan\\sqrt{e^x-1}-\\frac14\\int\\frac{e^{2x}}{\\sqrt{e^x-1}}\\,dx.",
+          "editable": true
+        }
+      ]
+    },
+    {
+      "id": "PART_SUB_WORKED",
+      "title": "把余积分整理成已学复合幂表",
+      "level": 2,
+      "blocks": [
+        {
+          "kind": "paragraph",
+          "text": "暂记 $v=e^x-1>0$；这一步只是缩短书写，积分变量仍为x，$v^\\prime=e^x$。把多出的一个 $e^x$ 写成 $v+1$："
+        },
+        {
+          "kind": "equation",
+          "latex": "\\frac{e^{2x}}{\\sqrt v}=e^x\\frac{v+1}{\\sqrt v}=v^\\prime\\left(v^{1/2}+v^{-1/2}\\right).",
+          "editable": true
+        },
+        {
+          "kind": "paragraph",
+          "text": "两项都匹配前面的复合幂表，分别把幂指数加1，再除以新指数："
+        },
+        {
+          "kind": "equation",
+          "latex": "\\int\\frac{e^{2x}}{\\sqrt v}\\,dx=\\frac23v^{3/2}+2v^{1/2}+C.",
+          "editable": true
+        },
+        {
+          "kind": "paragraph",
+          "text": "乘回分部式中的−1/4，再还原v。最终只保留一个任意常数C："
+        },
+        {
+          "kind": "equation",
+          "latex": "I=\\frac{e^{2x}}2\\arctan\\sqrt{e^x-1}-\\frac16(e^x-1)^{3/2}-\\frac12\\sqrt{e^x-1}+C.",
+          "editable": true
+        },
+        {
+          "kind": "equation",
+          "latex": "=\\frac{e^{2x}}2\\arctan\\sqrt{e^x-1}-\\frac{e^x+2}{6}\\sqrt{e^x-1}+C.",
+          "editable": true
+        },
+        {
+          "kind": "paragraph",
+          "text": "回查时记 $r=\\sqrt{e^x-1}$，则 $r^\\prime=e^x/(2r)$。第一项求导多出 $e^{2x}/(4r)$，后两项求导恰好抵消它，剩下原被积函数。"
+        },
+        {
+          "kind": "note",
+          "text": "x=0是实定义域端点，这里在x>0求原函数；可向0作右侧连续延拓，不声称端点有双侧导数。考场保留反正切导数、分部式、余积分的复合幂识别及还原后的答案，逐项求导检查可压缩。",
+          "styleRole": "旁注"
+        }
+      ]
+    },
+    {
+      "id": "PART_DIRECT_ALTERNATIVE",
+      "title": "辅助核验  把根式整体换成新变量",
+      "level": 2,
+      "blocks": [
+        {
+          "kind": "paragraph",
+          "text": "若需要用新变量核验，可令 $u=\\sqrt{e^x-1}>0$，得到 $e^x=u^2+1$、$e^x\\,dx=2u\\,du$，原积分化为："
+        },
+        {
+          "kind": "equation",
+          "latex": "I=\\int2u(u^2+1)\\arctan u\\,du.",
+          "editable": true
+        },
+        {
+          "kind": "paragraph",
+          "text": "将上面的答案写成u的形式，直接求导："
+        },
+        {
+          "kind": "equation",
+          "latex": "\\frac{d}{du}\\left[\\frac12(u^2+1)^2\\arctan u-\\frac{u^3}{6}-\\frac u2\\right]=2u(u^2+1)\\arctan u.",
+          "editable": true
+        },
+        {
+          "kind": "paragraph",
+          "text": "再乘 $du/dx=e^x/(2u)$，即回到原被积函数。直接分部已能算完；这条换元只作核验，不必再抄第二套完整分部过程。"
+        }
+      ]
+    },
+    {
+      "id": "PART_IMPROPER",
+      "title": "反常积分  先截断，再求极限",
+      "level": 2,
+      "blocks": [
+        {
+          "kind": "question",
+          "id": "Q_M2_2017_Q11",
+          "parentId": "M2-2017-Q11",
+          "rangeIds": [
+            "M2-2017-Q11-WHOLE"
+          ],
+          "stem": "$\\displaystyle\\int_0^{+\\infty}\\dfrac{\\ln(1+x)}{(1+x)^2}\\,dx=$ ______。",
+          "options": null,
+          "score": 4,
+          "sources": [
+            {
+              "sourceId": "src14",
+              "kind": "answer",
+              "relativePath": "资料/答案解析/数学二解析2017.pdf",
+              "physicalPage": 3,
+              "printedPage": 160,
+              "sha256": "1d3139cd551956372dec524156132f099a54f23eb05812d07feec9679000bb16",
+              "pageVerification": "本轮对应完整题段已实看，页定位见physicalPage；参考结果已比较。"
+            },
+            {
+              "sourceId": "src1",
+              "kind": "paper",
+              "relativePath": "资料/真题原卷/2017年考研数学（二）真题.pdf",
+              "physicalPage": 2,
+              "printedPage": 2,
+              "sha256": "a9628443881a31ebeafa9b2e6599adb1e2cfff72c8fe01adc9547ff53663f839",
+              "pageVerification": "本轮对应完整题段已实看，页定位见physicalPage；参考结果已比较。"
+            }
+          ],
+          "originalParts": []
+        },
+        {
+          "kind": "paragraph",
+          "text": "上限无穷大不是可直接代入的数。先在有限区间算积分，再让上限趋于无穷大；极限是有限数才叫收敛。"
+        },
+        {
+          "kind": "equation",
+          "latex": "\\int_0^{+\\infty}g(x)\\,dx=\\lim_{B\\to+\\infty}\\int_0^B g(x)\\,dx.",
+          "editable": true
+        },
+        {
+          "kind": "paragraph",
+          "text": "本题0端被积函数连续，只需处理无穷上限。第一笔保留有限的B："
+        },
+        {
+          "kind": "equation",
+          "latex": "J(B)=\\int_0^B\\frac{\\ln(1+x)}{(1+x)^2}\\,dx,\\qquad B>0.",
+          "editable": true
+        },
+        {
+          "kind": "note",
+          "text": "考点　反常定义与分部积分。难点是边界项需要作为整体取极限；不能直接写“代入无穷”。",
+          "styleRole": "旁注"
+        }
+      ]
+    },
+    {
+      "id": "PART_IMPROPER_WORKED",
+      "title": "有限区间分部  完整保留边界项",
+      "level": 2,
+      "blocks": [
+        {
+          "kind": "paragraph",
+          "text": "让对数去求导，倒数幂去积分："
+        },
+        {
+          "kind": "equation",
+          "latex": "u=\\ln(1+x),\\quad du=\\frac{dx}{1+x},\\quad dv=\\frac{dx}{(1+x)^2},\\quad v=-\\frac1{1+x}.",
+          "editable": true
+        },
+        {
+          "kind": "equation",
+          "latex": "J(B)=\\left[-\\frac{\\ln(1+x)}{1+x}\\right]_0^B+\\int_0^B\\frac{dx}{(1+x)^2}.",
+          "editable": true
+        },
+        {
+          "kind": "equation",
+          "latex": "=-\\frac{\\ln(1+B)}{1+B}+1-\\frac1{1+B}=1-\\frac{\\ln(1+B)+1}{1+B}.",
+          "editable": true
+        },
+        {
+          "kind": "heading",
+          "text": "说明尾项为什么趋零",
+          "id": null,
+          "level": 3
+        },
+        {
+          "kind": "paragraph",
+          "text": "本次比较用到定积分的保序性：在同一有限区间上，两连续函数处处满足大小关系，积分也保持这个关系。先在有限区间比较，再取无穷极限。"
+        },
+        {
+          "kind": "paragraph",
+          "text": "对 $y\\ge1$，用 $1/t\\le1/\\sqrt t$ 比较积分："
+        },
+        {
+          "kind": "equation",
+          "latex": "0\\le\\ln y=\\int_1^y\\frac{dt}{t}\\le\\int_1^y\\frac{dt}{\\sqrt t}=2(\\sqrt y-1).",
+          "editable": true
+        },
+        {
+          "kind": "equation",
+          "latex": "0\\le\\frac{\\ln y}{y}\\le\\frac2{\\sqrt y}\\longrightarrow0.",
+          "editable": true
+        },
+        {
+          "kind": "paragraph",
+          "text": "令 $y=1+B$，便得到完整结果："
+        },
+        {
+          "kind": "equation",
+          "latex": "\\lim_{B\\to+\\infty}J(B)=1.\\qquad\\text{原反常积分收敛，值为1。}",
+          "editable": true
+        },
+        {
+          "kind": "paragraph",
+          "text": "被积函数非负，截断积分应递增。所得式子的导数正好等于原被积函数，并且趋于1，可再次核对符号与边界。"
+        },
+        {
+          "kind": "note",
+          "text": "考场先写有限上限B的分部式，再写完整尾项[ln(1+B)+1]/(1+B)→0，交代收敛且积分为1；尾项估计的推导熟练后可压缩，截断与边界项不能省。",
+          "styleRole": "旁注"
+        }
+      ]
+    },
+    {
+      "id": "PART_REMEDY",
+      "title": "分部与连接任务的回查",
+      "level": 2,
+      "blocks": [
+        {
+          "kind": "table",
+          "headers": [
+            "最早卡点",
+            "短补入口",
+            "返回动作"
+          ],
+          "rows": [
+            [
+              "硬要先求内层原函数",
+              {
+                "text": "变限积分与分部",
+                "target": "PART_BASIC"
+              },
+              "把内层积分记A，求导看是否简化"
+            ],
+            [
+              "漏uv或把负号写反",
+              {
+                "text": "分部公式",
+                "target": "PART_BASIC"
+              },
+              "从乘积求导移项重建一次"
+            ],
+            [
+              "换元漏微分或上下限",
+              {
+                "text": "完整换元",
+                "target": "PART_SUB_BASIC"
+              },
+              "旧变量、新变量及微分写成三行"
+            ],
+            [
+              "答案仍含临时记号v或u",
+              {
+                "text": "根式任务结尾",
+                "target": "PART_SUB_WORKED"
+              },
+              "还原所有临时记号，最终加C"
+            ],
+            [
+              "把无穷当数代入",
+              {
+                "text": "截断定义",
+                "target": "PART_IMPROPER"
+              },
+              "先写有限B，算完再取极限"
+            ]
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "text": "到练习册分别闭卷回做2019年第13题、2018年第15题、2017年第11题。先判断有没有新增的换元或反常条件，再写第一笔。三题已经带做，回做用于保持。"
+        },
+        {
+          "kind": "note",
+          "text": "三题的完整任务不同。做过其中一题，不能据此声称另外两种连接任务已独立掌握。",
+          "styleRole": "旁注"
+        },
+        {
+          "kind": "reference",
+          "text": "任务　变限积分乘积",
+          "target": "PART_WORKED",
+          "resolution": "正文定位；跳转阶段统一接线"
+        },
+        {
+          "kind": "reference",
+          "text": "知识　分部公式",
+          "target": "PART_BASIC",
+          "resolution": "正文定位；跳转阶段统一接线"
+        },
+        {
+          "kind": "reference",
+          "text": "2019年第13题题面",
+          "target": "Q_M2_2019_Q13",
+          "resolution": "正文定位；跳转阶段统一接线"
+        },
+        {
+          "kind": "reference",
+          "text": "2018年第15题题面",
+          "target": "Q_M2_2018_Q15",
+          "resolution": "正文定位；跳转阶段统一接线"
+        },
+        {
+          "kind": "reference",
+          "text": "2017年第11题题面",
+          "target": "Q_M2_2017_Q11",
+          "resolution": "正文定位；跳转阶段统一接线"
+        }
+      ]
+    }
+  ],
+  "authorMetadata": {
+    "stage": "隔离审查稿；未合入正文源",
+    "source": "content/U11/正文源.json",
+    "rootMathEvidence": "qa/全册-主控积分六题.json",
+    "classificationDecisions": [
+      {
+        "rangeId": "M2-2019-Q13-WHOLE",
+        "parentId": "M2-2019-Q13",
+        "decision": {
+          "classification": "单题型",
+          "methodIds": [
+            "M-IPART"
+          ],
+          "methodVersion": "G3-U03-U11-local-v1.0",
+          "witness": [
+            "g(t)=sin(t²)/t延拓g(0)=0，A(x)=∫1^xg有限连续。",
+            "I=∫0¹xA dx，取v=x²/2，端点项均0，I=−(1/2)∫0¹x sin(x²)dx=(cos1−1)/4。"
+          ],
+          "alternativeReview": [
+            "余积分可直接由[cos(x²)]′=−2x sin(x²)取原函数；写u=x²也可但不是独立换元必需。"
+          ],
+          "reason": "FTC为已教基础求导，逆链式一行即可完整，不因写法符号改变量判组合。",
+          "rootAdditionalChecks": [],
+          "evidence": "qa/全册-U03至U11分类主控终裁.json",
+          "reviewer": "主控亲算与逐范围仲裁；Astra High 非盲独立重推对照",
+          "scopeLimit": "固定方法库与面向本册读者的合理路线范围；不宣称排除所有数学解法。",
+          "methodId": "M-IPART"
+        },
+        "fullOriginalEvidence": "content/U11/正文源.json"
+      },
+      {
+        "rangeId": "M2-2018-Q15-WHOLE",
+        "parentId": "M2-2018-Q15",
+        "decision": {
+          "classification": "单题型",
+          "methodIds": [
+            "M-IPART"
+          ],
+          "methodVersion": "G3-U03-U11-local-v1.0",
+          "witness": [
+            "实域x≥0，在x>0上令v=e^x−1仅简记，U=atan√v，U′=1/(2√v)，dV=e2x dx，V=e2x/2。",
+            "I=e2x atan√v/2−(1/4)∫e2x/√v dx。余式=e^x(v^(1/2)+v^(−1/2))=v′(v^(1/2)+v^(−1/2))。",
+            "按固定B-I复合幂表余积分=(2/3)v^(3/2)+2v^(1/2)，得I=e2x atan√(e^x−1)/2−(e^x+2)√(e^x−1)/6+C。",
+            "求导验回；0仅单侧端值，不扩到x<0。"
+          ],
+          "alternativeReview": [
+            "先令u=√(e^x−1)再分部是完整组合路线，但直接分部已给合格单法见证。"
+          ],
+          "reason": "必须在方法库统一登记复合幂表基础动作；不能只为本题临时把任意余积分称基础。",
+          "rootAdditionalChecks": [
+            "直接分部时d(arctan sqrt(e^x−1))/dx=1/(2sqrt(e^x−1))，不是漏指数因子。",
+            "令v=e^x−1只作简记；e^(2x)/sqrt(v)=v′(v^(1/2)+v^(−1/2))，通用复合幂表直接给2v^(3/2)/3+2sqrt(v)。全式求导验回。"
+          ],
+          "evidence": "qa/全册-U03至U11分类主控终裁.json",
+          "reviewer": "主控亲算与逐范围仲裁；Astra High 非盲独立重推对照",
+          "scopeLimit": "固定方法库与面向本册读者的合理路线范围；不宣称排除所有数学解法。",
+          "methodId": "M-IPART"
+        },
+        "fullOriginalEvidence": "content/U11/正文源.json"
+      },
+      {
+        "rangeId": "M2-2017-Q11-WHOLE",
+        "parentId": "M2-2017-Q11",
+        "decision": {
+          "classification": "单题型",
+          "methodIds": [
+            "M-IPART"
+          ],
+          "methodVersion": "G3-U03-U11-local-v1.0",
+          "witness": [
+            "0连续，取有限B；u=ln(1+x),dv=(1+x)^−2dx,v=−(1+x)^−1。",
+            "J(B)=1−[ln(1+B)+1]/(1+B)；用已教log增长极限趋1，收敛。"
+          ],
+          "alternativeReview": [
+            "若学生未学ln z/z→0，须先一般短补，可用ln z=2ln√z≤2(√z−1)证明；不把新独立判敛任务混入。"
+          ],
+          "reason": "一个坏端点的合法截断是分部法域条件；本题不另需参数收敛判别。",
+          "rootAdditionalChecks": [],
+          "evidence": "qa/全册-U03至U11分类主控终裁.json",
+          "reviewer": "主控亲算与逐范围仲裁；Astra High 非盲独立重推对照",
+          "scopeLimit": "固定方法库与面向本册读者的合理路线范围；不宣称排除所有数学解法。",
+          "methodId": "M-IPART"
+        },
+        "fullOriginalEvidence": "content/U11/正文源.json"
+      }
+    ],
+    "independentProtected": [],
+    "exportPolicy": "只导出sections；作者说明不进入学生主册",
+    "navigation": "统一后验"
+  }
+}

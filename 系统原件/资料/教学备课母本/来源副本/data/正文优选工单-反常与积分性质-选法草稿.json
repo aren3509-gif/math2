@@ -1,0 +1,132 @@
+{
+  "stage": "P3选法先行，待完整新正文独审",
+  "decisions": [
+    {
+      "parentId": "M2-2018-Q05",
+      "originalRangeIds": [
+        "M2-2018-Q05-WHOLE"
+      ],
+      "completeTask": "比较三个积分并核四选项",
+      "selectedRoute": "以π作标尺；M用对数端点算准，N用指数切线界，K用正性",
+      "alternatives": [
+        "反射配对可算M，但无需额外对称；精算N也可但分部更长"
+      ],
+      "selectionReasons": [
+        "避免计算非初等K，只比较原问所需大小"
+      ],
+      "conditionsAndBranches": [
+        "同区间；cos非负；除e^x正；严格性在子区间成立"
+      ],
+      "checkAction": "M=π、N<π、K>π"
+    },
+    {
+      "parentId": "M2-2024-Q03",
+      "originalRangeIds": [
+        "M2-2024-Q03-WHOLE"
+      ],
+      "completeTask": "判断f、g奇偶性并核四选项",
+      "selectedRoute": "给内层命名H，按负输入反射逐层核",
+      "alternatives": [
+        "只看内核奇性直接判f会漏积分反向负号"
+      ],
+      "selectionReasons": [
+        "每一层符号都有来源"
+      ],
+      "conditionsAndBranches": [
+        "h奇；积分方向；正弦奇；f非零"
+      ],
+      "checkAction": "小正x时f、g均正，排恒零的双重奇偶"
+    },
+    {
+      "parentId": "M2-2016-Q03",
+      "originalRangeIds": [
+        "M2-2016-Q03-WHOLE"
+      ],
+      "completeTask": "分别判两个反常积分并核四选项",
+      "selectedRoute": "先验原函数，以内点把两个坏端分别检查",
+      "alternatives": [
+        "直接u=1/x也可，但多一次换限和方向"
+      ],
+      "selectionReasons": [
+        "分清0左右的指数行为，保留两坏端定义"
+      ],
+      "conditionsAndBranches": [
+        "每一坏端独立有限才收敛"
+      ],
+      "checkAction": "正积分各有限截断非负；第一值1"
+    },
+    {
+      "parentId": "M2-2020-Q03",
+      "originalRangeIds": [
+        "M2-2020-Q03-WHOLE"
+      ],
+      "completeTask": "计算有端点缺定义的积分并核四选项",
+      "selectedRoute": "直接核(arcsin√x)²导数，分别取端点极限",
+      "alternatives": [
+        "设u=arcsin√x也可；不是必需额外方法"
+      ],
+      "selectionReasons": [
+        "微分链式正好匹配，避免换限遗漏1/2"
+      ],
+      "conditionsAndBranches": [
+        "内部0<x<1；两端分别；零端可补值，一端无界"
+      ],
+      "checkAction": "原函数求导验回，答案π²/4"
+    },
+    {
+      "parentId": "M2-2018-Q11",
+      "originalRangeIds": [
+        "M2-2018-Q11-WHOLE"
+      ],
+      "completeTask": "计算无穷上限有理式积分",
+      "selectedRoute": "同一有限截断内部分分式、合对数、再取限",
+      "alternatives": [
+        "直接猜对数比值可行，分式系数显解更可迁移"
+      ],
+      "selectionReasons": [
+        "不把两个发散反常积分相减"
+      ],
+      "conditionsAndBranches": [
+        "x≥5无极点；两项共用截断B"
+      ],
+      "checkAction": "比值趋1且积分为正"
+    },
+    {
+      "parentId": "M2-2025-Q11",
+      "originalRangeIds": [
+        "M2-2025-Q11-WHOLE"
+      ],
+      "completeTask": "求参数所有解并核积分合法域",
+      "selectedRoute": "先查移动极点，再共截断拆分并解参数",
+      "alternatives": [
+        "先算通式后筛域容易引入内部极点主值"
+      ],
+      "selectionReasons": [
+        "先限定a>-2；a0直接查，整个过程不除a"
+      ],
+      "conditionsAndBranches": [
+        "a=-2端点极点；a<-2内部极点；a0值0"
+      ],
+      "checkAction": "解a2回代为ln2且无极点"
+    },
+    {
+      "parentId": "M2-2023-Q19",
+      "originalRangeIds": [
+        "M2-2023-Q19-P01",
+        "M2-2023-Q19-P02"
+      ],
+      "completeTask": "求完整区域面积及绕x轴体积两问",
+      "selectedRoute": "同一有限截断分别建h和πh²，算原函数后取极限",
+      "alternatives": [
+        "面积倒数换元亦可；主线用已核对数根式原函数减少转变量"
+      ],
+      "selectionReasons": [
+        "两问连贯且微元差异清楚"
+      ],
+      "conditionsAndBranches": [
+        "x≥1高度正；不因趋0默认可积；分别有限极限"
+      ],
+      "checkAction": "体积与面积均正；h≤1/√2给V≤πS/√2"
+    }
+  ]
+}

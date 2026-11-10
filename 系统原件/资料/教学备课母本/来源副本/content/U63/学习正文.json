@@ -1,0 +1,291 @@
+{
+  "schemaVersion": "main-learning-body-v1",
+  "unitId": "U63",
+  "workedParentIds": [
+    "M2-2020-Q23"
+  ],
+  "sections": [
+    {
+      "id": "U63_START",
+      "title": "给定α与Aα：先证成基，再按作用写矩阵",
+      "level": 2,
+      "blocks": [
+        {
+          "kind": "paragraph",
+          "text": "先会U58的基下系数矩阵与U62的特征向量独立性。对角化就是找到足够多的独立特征向量，把A在这组基下写成对角阵。"
+        }
+      ]
+    },
+    {
+      "id": "DIAG_CRITERION",
+      "title": "对角化的可操作条件",
+      "level": 2,
+      "blocks": [
+        {
+          "kind": "paragraph",
+          "text": "若 $P=(p_1,\\ldots,p_n)$ 可逆，则 $P^{-1}AP=\\operatorname{diag}(\\lambda_1,\\ldots,\\lambda_n)$ 等价于每列 $Ap_j=\\lambda_jp_j$。所以n阶矩阵能够相似于对角阵，当且仅当能找到n个独立特征向量。"
+        },
+        {
+          "kind": "paragraph",
+          "text": "n个互异特征值可以直接提供n个独立特征向量；有重特征值时则要解对应齐次方程，核各特征空间的独立向量总数，不能只数特征值的重复次数。"
+        }
+      ]
+    },
+    {
+      "id": "CYCLIC_BASIS",
+      "title": "2020年第23题：无需知道α的坐标",
+      "level": 2,
+      "blocks": [
+        {
+          "kind": "question",
+          "parentId": "M2-2020-Q23",
+          "rangeIds": [
+            "M2-2020-Q23-P01",
+            "M2-2020-Q23-P02"
+          ],
+          "stem": "（23）（本题满分11分）设 $A$ 为2阶矩阵，$P=(\\alpha,A\\alpha)$，其中 $\\alpha$ 是非零向量且不是 $A$ 的特征向量。 （Ⅰ）证明P为可逆矩阵； （Ⅱ）若 $A^2\\alpha+A\\alpha-6\\alpha=0$，求 $P^{-1}AP$，并判断 $A$ 是否相似于对角阵。",
+          "options": [],
+          "score": 11,
+          "sources": [
+            {
+              "sourceId": "src17",
+              "kind": "answer",
+              "relativePath": "资料/答案解析/数学二解析2020.pdf",
+              "physicalPage": 8,
+              "printedPage": null,
+              "sha256": "19bea13de6d530127921a3917f0dabdbd5e6f158d3ae6747426611de5b553f2c",
+              "pageVerification": "历史定位，待本轮逐页核对"
+            },
+            {
+              "sourceId": "src4",
+              "kind": "paper",
+              "relativePath": "资料/真题原卷/2020年考研数学（二）真题.pdf",
+              "physicalPage": 5,
+              "printedPage": 4,
+              "sha256": "16418550646092f294bc9e2987f405f26061270ffda0d731ff992c036ae96a69",
+              "pageVerification": "主控原页已核"
+            }
+          ],
+          "originalParts": [
+            {
+              "rangeId": "M2-2020-Q23-P01",
+              "marker": "（Ⅰ）"
+            },
+            {
+              "rangeId": "M2-2020-Q23-P02",
+              "marker": "（Ⅱ）"
+            }
+          ]
+        },
+        {
+          "kind": "note",
+          "text": "第Ⅰ问考点：两列独立与特征向量定义。突破：相关就会把Aα写成α的数倍，与题设矛盾。",
+          "styleRole": "旁注"
+        },
+        {
+          "kind": "paragraph",
+          "text": "若P不可逆，存在不全为0的c1、c2，使c1α+c2Aα=0。若c2=0，由α非零会推出c1=0，矛盾；所以c2非零，可移项："
+        },
+        {
+          "kind": "equation",
+          "latex": "A\\alpha=-\\frac{c_1}{c_2}\\alpha.",
+          "editable": true
+        },
+        {
+          "kind": "paragraph",
+          "text": "这会使α成为A的特征向量，与题设不符。因此P的两列独立，P可逆。"
+        },
+        {
+          "kind": "note",
+          "text": "第Ⅱ问考点：按基下系数构造相似矩阵并判断对角化。输入是第Ⅰ问的P可逆；题给二次作用关系提供第二列系数。",
+          "styleRole": "旁注"
+        },
+        {
+          "kind": "equation",
+          "latex": "A^2\\alpha=6\\alpha-A\\alpha,\\qquad AP=(A\\alpha,A^2\\alpha)=(\\alpha,A\\alpha)\\begin{pmatrix}0&6\\\\1&-1\\end{pmatrix}.",
+          "editable": true
+        },
+        {
+          "kind": "equation",
+          "latex": "\\boxed{P^{-1}AP=C=\\begin{pmatrix}0&6\\\\1&-1\\end{pmatrix}.}",
+          "editable": true
+        },
+        {
+          "kind": "paragraph",
+          "text": "C的特征方程为："
+        },
+        {
+          "kind": "equation",
+          "latex": "|C-\\lambda E|=\\lambda(1+\\lambda)-6=(\\lambda-2)(\\lambda+3)=0.",
+          "editable": true
+        },
+        {
+          "kind": "paragraph",
+          "text": "两个不同实特征值2、−3各有一个非零特征向量，二者独立，所以C可对角化。具体可取："
+        },
+        {
+          "kind": "equation",
+          "latex": "Q=\\begin{pmatrix}3&-2\\\\1&1\\end{pmatrix},\\quad |Q|=5,\\quad CQ=Q\\begin{pmatrix}2&0\\\\0&-3\\end{pmatrix}.",
+          "editable": true
+        },
+        {
+          "kind": "paragraph",
+          "text": "因此PQ可逆，且A(PQ)=(PQ)diag(2,−3)，A也相似于对角阵。"
+        },
+        {
+          "kind": "equation",
+          "latex": "\\boxed{A\\text{可对角化}.}",
+          "editable": true
+        },
+        {
+          "kind": "note",
+          "text": "回查C的第一列(0,1)表示Aα，第二列(6,−1)表示A²α；系数必须按列放。若把题给关系写成A²+A−6E=O却没有证明它对所有向量成立，返回AP=PC即可，不需要扩大已知条件。",
+          "styleRole": "旁注"
+        },
+        {
+          "kind": "note",
+          "text": "考场保留相关反证中的c2≠0，写出AP=PC和C的两个不同根2、−3，即可判定A可对角化；显式Q与PQ用于进一步核验，可以省去。",
+          "styleRole": "旁注"
+        }
+      ]
+    }
+  ],
+  "authorMetadata": {
+    "sourceSnapshots": {
+      "M2-2020-Q23": {
+        "id": "M2-2020-Q23",
+        "legacyKey": "2020:23",
+        "year": 2020,
+        "exam": "全国硕士研究生招生考试",
+        "subject": "数学（二）",
+        "paperIdentity": "用户提供本地题卷，不冒称官方全文逐字认证",
+        "questionNumber": 23,
+        "kind": "solution",
+        "score": 11,
+        "scoreEvidence": {
+          "kind": "previously-verified-complete-stem",
+          "recordId": "new-t20-23",
+          "sourceId": "src4",
+          "page": 5,
+          "exactText": "本题满分11分"
+        },
+        "fullStem": "题干原文 （23）（本题满分11分）设 \\(A\\) 为2阶矩阵，\\(P=(\\alpha,A\\alpha)\\)，其中 \\(\\alpha\\) 是非零向量且不是 \\(A\\) 的特征向量。 （Ⅰ）证明P为可逆矩阵； （Ⅱ）若 \\(A^2\\alpha+A\\alpha-6\\alpha=0\\)，求 \\(P^{-1}AP\\)，并判断 \\(A\\) 是否相似于对角阵。",
+        "fullStemStatus": "原转录逐字保留；待本轮完整原页核验后形成核准题面",
+        "originalTranscriptions": [
+          {
+            "id": "new-t20-23",
+            "stem": "题干原文 （23）（本题满分11分）设 \\(A\\) 为2阶矩阵，\\(P=(\\alpha,A\\alpha)\\)，其中 \\(\\alpha\\) 是非零向量且不是 \\(A\\) 的特征向量。 （Ⅰ）证明P为可逆矩阵； （Ⅱ）若 \\(A^2\\alpha+A\\alpha-6\\alpha=0\\)，求 \\(P^{-1}AP\\)，并判断 \\(A\\) 是否相似于对角阵。",
+            "knowledge": "6 · 考查知识点 特征向量定义；向量组线性无关；方阵列无关与可逆的等价性。 6 · 考查知识点 基下的矩阵表示；AP=PB与相似关系；特征多项式；互异特征值保证可对角化。",
+            "sourceLinks": [
+              {
+                "id": "src4",
+                "page": 5
+              },
+              {
+                "id": "src17",
+                "page": 8
+              }
+            ]
+          }
+        ],
+        "sourceRecordAliases": [
+          "new-t20-23"
+        ],
+        "sources": [
+          {
+            "sourceId": "src17",
+            "kind": "answer",
+            "relativePath": "资料/答案解析/数学二解析2020.pdf",
+            "physicalPage": 8,
+            "printedPage": null,
+            "sha256": "19bea13de6d530127921a3917f0dabdbd5e6f158d3ae6747426611de5b553f2c",
+            "pageVerification": "历史定位，待本轮逐页核对"
+          },
+          {
+            "sourceId": "src4",
+            "kind": "paper",
+            "relativePath": "资料/真题原卷/2020年考研数学（二）真题.pdf",
+            "physicalPage": 5,
+            "printedPage": 4,
+            "sha256": "16418550646092f294bc9e2987f405f26061270ffda0d731ff992c036ae96a69",
+            "pageVerification": "主控原页已核"
+          }
+        ],
+        "ranges": [
+          "M2-2020-Q23-P01",
+          "M2-2020-Q23-P02"
+        ],
+        "graphics": {
+          "status": "主控已核无独立原题图",
+          "items": []
+        },
+        "historicalAnalysis": {
+          "key": "2020:23",
+          "completeTarget": "对二阶A与非零且不是A特征向量的α，P=(α,Aα)，(Ⅰ)证明P可逆；(Ⅱ)若A²α+Aα−6α=0，求P^−1AP并判断A是否相似于对角阵。",
+          "syllabusDomains": [
+            "L3",
+            "L2",
+            "L5"
+          ],
+          "requiredAbilities": [
+            "从非特征向量条件证明两列独立",
+            "由基向量的像求相似表示",
+            "判断矩阵可对角化性"
+          ],
+          "dependencyChain": [
+            "α与Aα独立给出可逆基→由二次关系求基下矩阵→判断可对角化"
+          ],
+          "conditionTraps": [
+            "A为2阶",
+            "α非零且不是特征向量",
+            "二次关系只先给在α上"
+          ],
+          "reviewNotes": "",
+          "stemReadInFull": true,
+          "originalPdfReopened": false,
+          "agentDomainProposal": [
+            "L3",
+            "L2",
+            "L5"
+          ],
+          "rootFullTranscriptionRead": true,
+          "rootTaskAndScopeReviewed": true,
+          "analysisStatus": "完整原题任务分析；非教学或原题全解验收"
+        },
+        "materialDifferences": [],
+        "wholeClassification": {
+          "decision": null,
+          "singleMethodAlternative": "待固定粒度并独立求解后审查"
+        },
+        "reviewStatus": {
+          "source": "主控原卷核读完成；材料差异仍按范围保留",
+          "mathematics": "待完整重算",
+          "classification": "候选待裁定",
+          "teaching": "待审",
+          "release": "未发布"
+        },
+        "verifiedStem": "（23）（本题满分11分）设 \\(A\\) 为2阶矩阵，\\(P=(\\alpha,A\\alpha)\\)，其中 \\(\\alpha\\) 是非零向量且不是 \\(A\\) 的特征向量。 （Ⅰ）证明P为可逆矩阵； （Ⅱ）若 \\(A^2\\alpha+A\\alpha-6\\alpha=0\\)，求 \\(P^{-1}AP\\)，并判断 \\(A\\) 是否相似于对角阵。",
+        "verifiedStemStatus": "主控已实看原卷全部题面核对；历史转录完整保留，作者旁注已与原题分开",
+        "paperReview": {
+          "actor": "/root",
+          "date": "2026-11-01",
+          "physicalPages": [
+            5
+          ],
+          "printedPages": [
+            4
+          ],
+          "images": [
+            "work/agents/2019/source-audit-2020-2021/paper-2020-5.png"
+          ],
+          "sourceHash": "16418550646092f294bc9e2987f405f26061270ffda0d731ff992c036ae96a69",
+          "scope": "完整原题、选项、原问和图示；非数学分类教学验收",
+          "notes": []
+        }
+      }
+    },
+    "exportPolicy": "只导出sections",
+    "stage": "隔离审稿，状态以验收总表为准",
+    "navigation": "后置"
+  }
+}

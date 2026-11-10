@@ -1,0 +1,288 @@
+{
+  "schemaVersion": "main-learning-body-v1",
+  "unitId": "U71",
+  "workedParentIds": [
+    "M2-2020-Q22"
+  ],
+  "sections": [
+    {
+      "id": "U71_START",
+      "title": "把一种二次型变成另一种：先核合同，再反解P",
+      "level": 2,
+      "blocks": [
+        {
+          "kind": "paragraph",
+          "text": "先会U67的合同、秩与全1矩阵结构，以及U69的平方配方。目标仍有交叉项时，P不必正交，不可要求两边特征值完全相同。"
+        }
+      ]
+    },
+    {
+      "id": "CONGRUENCE_TARGET",
+      "title": "2020年第22题：保留一个零方向，反解简单变换",
+      "level": 2,
+      "blocks": [
+        {
+          "kind": "question",
+          "parentId": "M2-2020-Q22",
+          "rangeIds": [
+            "M2-2020-Q22-P01",
+            "M2-2020-Q22-P02"
+          ],
+          "stem": "（22）（本题满分11分）设二次型 $f(x_1,x_2,x_3)=x_1^2+x_2^2+x_3^2+2ax_1x_2+2ax_1x_3+2ax_2x_3$ 经可逆线性变换 $\\begin{pmatrix}x_1\\\\x_2\\\\x_3\\end{pmatrix}=P\\begin{pmatrix}y_1\\\\y_2\\\\y_3\\end{pmatrix}$ 化为二次型 $g(y_1,y_2,y_3)=y_1^2+y_2^2+4y_3^2+2y_1y_2$。 （Ⅰ）求a的值； （Ⅱ）求可逆矩阵P。",
+          "options": [],
+          "score": 11,
+          "sources": [
+            {
+              "sourceId": "src17",
+              "kind": "answer",
+              "relativePath": "资料/答案解析/数学二解析2020.pdf",
+              "physicalPage": 7,
+              "printedPage": null,
+              "sha256": "19bea13de6d530127921a3917f0dabdbd5e6f158d3ae6747426611de5b553f2c",
+              "pageVerification": "历史定位，待本轮逐页核对"
+            },
+            {
+              "sourceId": "src17",
+              "kind": "answer",
+              "relativePath": "资料/答案解析/数学二解析2020.pdf",
+              "physicalPage": 8,
+              "printedPage": null,
+              "sha256": "19bea13de6d530127921a3917f0dabdbd5e6f158d3ae6747426611de5b553f2c",
+              "pageVerification": "历史定位，待本轮逐页核对"
+            },
+            {
+              "sourceId": "src4",
+              "kind": "paper",
+              "relativePath": "资料/真题原卷/2020年考研数学（二）真题.pdf",
+              "physicalPage": 5,
+              "printedPage": 4,
+              "sha256": "16418550646092f294bc9e2987f405f26061270ffda0d731ff992c036ae96a69",
+              "pageVerification": "主控原页已核"
+            }
+          ],
+          "originalParts": [
+            {
+              "rangeId": "M2-2020-Q22-P01",
+              "marker": "（Ⅰ）"
+            },
+            {
+              "rangeId": "M2-2020-Q22-P02",
+              "marker": "（Ⅱ）"
+            }
+          ]
+        },
+        {
+          "kind": "note",
+          "text": "第Ⅰ问考点：合同保秩与参数。突破：目标g=(y1+y2)²+4y3²，只有两个独立平方，秩为2。",
+          "styleRole": "旁注"
+        },
+        {
+          "kind": "equation",
+          "latex": "H=\\begin{pmatrix}1&a&a\\\\a&1&a\\\\a&a&1\\end{pmatrix}=(1-a)E+aJ,\\qquad K=\\begin{pmatrix}1&1&0\\\\1&1&0\\\\0&0&4\\end{pmatrix}.",
+          "editable": true
+        },
+        {
+          "kind": "paragraph",
+          "text": "K的第一、二列相同，第三列与它们独立，故秩2。上式J是U67的三阶全1矩阵：J把任意向量变成其坐标和乘(1,1,1)。于是H沿(1,1,1)的特征值为1+2a；在坐标和为0的平面内，取独立的(1,−1,0)、(1,1,−2)，H在这两个方向的特征值均为1−a。这三方向独立，已经给出全部三个特征值。合同要求H秩2，因此："
+        },
+        {
+          "kind": "equation",
+          "latex": "|H|=(1-a)^2(1+2a)=0\\quad\\Rightarrow\\quad a=1\\text{或}-\\frac12.",
+          "editable": true
+        },
+        {
+          "kind": "paragraph",
+          "text": "a=1时H为全1阵，秩1，不符；a=−1/2时两个特征值为3/2，另一个为0，秩2，后面构造P验证确实可行。"
+        },
+        {
+          "kind": "equation",
+          "latex": "\\boxed{a=-\\frac12}. ",
+          "editable": true
+        },
+        {
+          "kind": "note",
+          "text": "第Ⅱ问考点：公共平方表达与可逆反解。输入为第Ⅰ问的a；突破：f配成两个平方，分别对应g的两个平方。",
+          "styleRole": "旁注"
+        },
+        {
+          "kind": "equation",
+          "latex": "f=\\left(x_1-\\frac{x_2+x_3}{2}\\right)^2+\\frac34(x_2-x_3)^2,\\qquad g=(y_1+y_2)^2+4y_3^2.",
+          "editable": true
+        },
+        {
+          "kind": "paragraph",
+          "text": "让x1=y1，(x2+x3)/2=−y2，x2−x3=4y3/√3。前两个条件使第一个括号为y1+y2，第三个使第二项为4y3²；三条线性条件还能分别解出全部x："
+        },
+        {
+          "kind": "equation",
+          "latex": "x_1=y_1,\\quad x_2=-y_2+\\frac2{\\sqrt3}y_3,\\quad x_3=-y_2-\\frac2{\\sqrt3}y_3.",
+          "editable": true
+        },
+        {
+          "kind": "equation",
+          "latex": "\\boxed{P=\\begin{pmatrix}1&0&0\\\\0&-1&\\frac2{\\sqrt3}\\\\0&-1&-\\frac2{\\sqrt3}\\end{pmatrix},\\qquad |P|=\\frac4{\\sqrt3}\\ne0.}",
+          "editable": true
+        },
+        {
+          "kind": "paragraph",
+          "text": "代回上面的两个平方，确得f(Py)=g(y)，等价于P转置HP=K。P不是正交阵，题目只要求可逆，已经足够。"
+        },
+        {
+          "kind": "note",
+          "text": "回查同时核|P|非零和两个平方的输入，不能只核秩相同。若反解时少一个条件，先给自由零方向补一个独立坐标，再回到三条线性条件。考场保留a的两支排除、配方、P与代回；选择线性条件的探索解释可压缩。",
+          "styleRole": "旁注"
+        }
+      ]
+    }
+  ],
+  "authorMetadata": {
+    "sourceSnapshots": {
+      "M2-2020-Q22": {
+        "id": "M2-2020-Q22",
+        "legacyKey": "2020:22",
+        "year": 2020,
+        "exam": "全国硕士研究生招生考试",
+        "subject": "数学（二）",
+        "paperIdentity": "用户提供本地题卷，不冒称官方全文逐字认证",
+        "questionNumber": 22,
+        "kind": "solution",
+        "score": 11,
+        "scoreEvidence": {
+          "kind": "previously-verified-complete-stem",
+          "recordId": "new-t20-22",
+          "sourceId": "src4",
+          "page": 5,
+          "exactText": "本题满分11分"
+        },
+        "fullStem": "题干原文 （22）（本题满分11分）设二次型 \\(f(x_1,x_2,x_3)=x_1^2+x_2^2+x_3^2+2ax_1x_2+2ax_1x_3+2ax_2x_3\\) 经可逆线性变换 \\(\\begin{pmatrix}x_1\\\\x_2\\\\x_3\\end{pmatrix}=P\\begin{pmatrix}y_1\\\\y_2\\\\y_3\\end{pmatrix}\\) 化为二次型 \\(g(y_1,y_2,y_3)=y_1^2+y_2^2+4y_3^2+2y_1y_2\\)。 （Ⅰ）求a的值； （Ⅱ）求可逆矩阵P。",
+        "fullStemStatus": "原转录逐字保留；待本轮完整原页核验后形成核准题面",
+        "originalTranscriptions": [
+          {
+            "id": "new-t20-22",
+            "stem": "题干原文 （22）（本题满分11分）设二次型 \\(f(x_1,x_2,x_3)=x_1^2+x_2^2+x_3^2+2ax_1x_2+2ax_1x_3+2ax_2x_3\\) 经可逆线性变换 \\(\\begin{pmatrix}x_1\\\\x_2\\\\x_3\\end{pmatrix}=P\\begin{pmatrix}y_1\\\\y_2\\\\y_3\\end{pmatrix}\\) 化为二次型 \\(g(y_1,y_2,y_3)=y_1^2+y_2^2+4y_3^2+2y_1y_2\\)。 （Ⅰ）求a的值； （Ⅱ）求可逆矩阵P。",
+            "knowledge": "6 · 考查知识点 二次型对称矩阵；可逆合同变换；秩不变性；含参数行列式与秩。 6 · 考查知识点 二次型配方；共同规范形；变量反解；合同矩阵构造；行列式与回代验算。",
+            "sourceLinks": [
+              {
+                "id": "src4",
+                "page": 5
+              },
+              {
+                "id": "src17",
+                "page": 7
+              },
+              {
+                "id": "src17",
+                "page": 8
+              }
+            ]
+          }
+        ],
+        "sourceRecordAliases": [
+          "new-t20-22"
+        ],
+        "sources": [
+          {
+            "sourceId": "src17",
+            "kind": "answer",
+            "relativePath": "资料/答案解析/数学二解析2020.pdf",
+            "physicalPage": 7,
+            "printedPage": null,
+            "sha256": "19bea13de6d530127921a3917f0dabdbd5e6f158d3ae6747426611de5b553f2c",
+            "pageVerification": "历史定位，待本轮逐页核对"
+          },
+          {
+            "sourceId": "src17",
+            "kind": "answer",
+            "relativePath": "资料/答案解析/数学二解析2020.pdf",
+            "physicalPage": 8,
+            "printedPage": null,
+            "sha256": "19bea13de6d530127921a3917f0dabdbd5e6f158d3ae6747426611de5b553f2c",
+            "pageVerification": "历史定位，待本轮逐页核对"
+          },
+          {
+            "sourceId": "src4",
+            "kind": "paper",
+            "relativePath": "资料/真题原卷/2020年考研数学（二）真题.pdf",
+            "physicalPage": 5,
+            "printedPage": 4,
+            "sha256": "16418550646092f294bc9e2987f405f26061270ffda0d731ff992c036ae96a69",
+            "pageVerification": "主控原页已核"
+          }
+        ],
+        "ranges": [
+          "M2-2020-Q22-P01",
+          "M2-2020-Q22-P02"
+        ],
+        "graphics": {
+          "status": "主控已核无独立原题图",
+          "items": []
+        },
+        "historicalAnalysis": {
+          "key": "2020:22",
+          "completeTarget": "给定含参二次型f经可逆变换x=Py化为y1²+y2²+4y3²+2y1y2，(Ⅰ)求a；(Ⅱ)求一个符合要求的可逆P。",
+          "syllabusDomains": [
+            "L6",
+            "L2"
+          ],
+          "requiredAbilities": [
+            "利用合同不变量确定参数",
+            "构造可逆合同变换",
+            "验证变换后完整二次型"
+          ],
+          "dependencyChain": [
+            "合同的秩与惯性约束确定a→构造该参数下的合同矩阵P"
+          ],
+          "conditionTraps": [
+            "要求可逆线性变换而非正交变换",
+            "目标二次型仍有交叉项",
+            "两个二次型必须合同"
+          ],
+          "reviewNotes": "",
+          "stemReadInFull": true,
+          "originalPdfReopened": false,
+          "agentDomainProposal": [
+            "L6",
+            "L2"
+          ],
+          "rootFullTranscriptionRead": true,
+          "rootTaskAndScopeReviewed": true,
+          "analysisStatus": "完整原题任务分析；非教学或原题全解验收"
+        },
+        "materialDifferences": [],
+        "wholeClassification": {
+          "decision": null,
+          "singleMethodAlternative": "待固定粒度并独立求解后审查"
+        },
+        "reviewStatus": {
+          "source": "主控原卷核读完成；材料差异仍按范围保留",
+          "mathematics": "待完整重算",
+          "classification": "候选待裁定",
+          "teaching": "待审",
+          "release": "未发布"
+        },
+        "verifiedStem": "（22）（本题满分11分）设二次型 \\(f(x_1,x_2,x_3)=x_1^2+x_2^2+x_3^2+2ax_1x_2+2ax_1x_3+2ax_2x_3\\) 经可逆线性变换 \\(\\begin{pmatrix}x_1\\\\x_2\\\\x_3\\end{pmatrix}=P\\begin{pmatrix}y_1\\\\y_2\\\\y_3\\end{pmatrix}\\) 化为二次型 \\(g(y_1,y_2,y_3)=y_1^2+y_2^2+4y_3^2+2y_1y_2\\)。 （Ⅰ）求a的值； （Ⅱ）求可逆矩阵P。",
+        "verifiedStemStatus": "主控已实看原卷全部题面核对；历史转录完整保留，作者旁注已与原题分开",
+        "paperReview": {
+          "actor": "/root",
+          "date": "2026-11-01",
+          "physicalPages": [
+            5
+          ],
+          "printedPages": [
+            4
+          ],
+          "images": [
+            "work/agents/2019/source-audit-2020-2021/paper-2020-5.png"
+          ],
+          "sourceHash": "16418550646092f294bc9e2987f405f26061270ffda0d731ff992c036ae96a69",
+          "scope": "完整原题、选项、原问和图示；非数学分类教学验收",
+          "notes": []
+        }
+      }
+    },
+    "exportPolicy": "只导出sections",
+    "stage": "隔离完整审稿，不是正式DOCX",
+    "navigation": "后置",
+    "pagePolicy": "单元另起新页，单元内自然续页；段落与公式不挤排"
+  }
+}

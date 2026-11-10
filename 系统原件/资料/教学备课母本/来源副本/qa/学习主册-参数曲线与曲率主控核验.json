@@ -1,0 +1,161 @@
+{
+  "date": "2026-11-03",
+  "actor": "/root",
+  "completeDerivations": {
+    "M2-2017-Q10": {
+      "derivation": "x_t=1+e^t; y_t=cos t; y_x=cos t/(1+e^t); y_xx=[-sin t(1+e^t)-cos t e^t]/(1+e^t)^3; t0 gives -1/8.",
+      "conditions": "x_t>0 all real t, local curve function and second derivative valid.",
+      "route": "parameter second derivative direct, no unnecessary inverse t."
+    },
+    "M2-2020-Q09": {
+      "derivation": "s=sqrt(t^2+1); x_t=t/s; y_t=1/s by log differentiation; y_x=1/t; y_xx=(-1/t^2)/(t/s)=-s/t^3. t1 gives -sqrt2.",
+      "conditions": "log argument t+s>0 all real; x_t nonzero near1; do not use t0 or confuse negative parameter branch.",
+      "route": "simplify first derivative before differentiating."
+    },
+    "M2-2019-Q10": {
+      "derivation": "x_t=1-cos t; y_t=sin t; t=3pi/2: x0=3pi/2+1,y0=1,slope=-1; tangent y-1=-(x-3pi/2-1); intercept=3pi/2+2.",
+      "conditions": "x_t=1 at chosen point, slope finite.",
+      "route": "point then slope then intercept, avoid inverting cycloid."
+    },
+    "M2-2023-Q14": {
+      "derivation": "At x1, y^3(2+y^2)=3; negative/zero impossible and positive function strictly increasing, y1 unique; 6x=(6y^2+5y^4)y_x, so slope6/11, normal -11/6.",
+      "conditions": "implicit partial in y=11 nonzero at(1,1), tangent slope6/11 nonzero thus normal finite.",
+      "route": "differentiate implicit once, evaluate correct point first."
+    },
+    "M2-2025-Q14": {
+      "derivation": "t0 -> integral1^y exp(-u^2)du=0 -> y1 by integrand positive. Derivative wrt t: 2-exp(-(y+t^2)^2)(y_t+2t)=0; y_t=2e at0. x_t=2/(1+2t)=2 so y_x=e.",
+      "conditions": "log requires t>-1/2; implicit derivative in y=-exp(-(y+t^2)^2) nonzero; x_t nonzero near0.",
+      "route": "keep implicit endpoint y+t^2 as whole, chain rule once; no nonexistent elementary antiderivative."
+    },
+    "M2-2016-Q13": {
+      "derivation": "l^2=x^2+y^2; dx/dt=v0, y=x^3 ->dy/dt=3x^2v0. 2l dl/dt=2xv0+2y(3x^2v0). At(1,1),l=sqrt2 ->dl/dt=2sqrt2 v0.",
+      "conditions": "near(1,1),l>0 so division safe. Signed rate v0 need not be assumed positive.",
+      "route": "differentiate squared distance, avoids absolute value in sqrt(x^2+x^6)."
+    },
+    "M2-2018-Q12": {
+      "derivation": "x_t=-3cos^2t sin t, y_t=3sin^2t cos t; x_tt=6cos t sin^2t-3cos^3t, y_tt=6sin t cos^2t-3sin^3t. At pi/4 x_t=-3/(2sqrt2),y_t=x_tt=y_tt=3/(2sqrt2). Numerator abs determinant9/4; speed squared9/4; curvature=(9/4)/(27/8)=2/3.",
+      "conditions": "curve twice differentiable and velocity vector nonzero at pi/4.",
+      "route": "parameter curvature formula avoids fraction derivative cubed; compare graph curvature equivalent."
+    },
+    "M2-2024-Q11": {
+      "derivation": "Parametrize x=t^2,y=t, t0. Velocity(0,1),accel(2,0), curvature2, radius1/2; tangent vertical x0, normal horizontal. Bend toward positive x so center(1/2,0), circle(x-1/2)^2+y^2=1/4. Crosscheck oriented normal vperp=(-1,0),cross=-2 ->center point+speed^2/cross*vperp=(1/2,0).",
+      "conditions": "At vertex cannot use y as differentiable function of x; parameter regular. Circle center direction must use curvature bend, not arbitrary sign.",
+      "route": "x=y^2 or regular t avoids infinite graph slope."
+    },
+    "M2-2018-Q10": {
+      "derivation": "Domain x>0; y_x=2x+2/x; y_xx=2-2/x^2=2(x-1)(x+1)/x^2. Only1 has sign negative thenpositive, genuine inflection. Point(1,1),slope4,tangent y=4x-3.",
+      "conditions": "domain excludes -1 and0; second derivative zero alone insufficient, verify change of sign.",
+      "route": "domain ->second derivative sign ->point+slope, no high derivative."
+    }
+  },
+  "independentBeforeCandidates": {
+    "path": "work/curve-main/root-independent.json",
+    "sha256": "e523de6a8fa58531b2f9e2fade09ad2244c43a245812456378148611f062ce53"
+  },
+  "fullSourceSHA256": {
+    "资料/答案解析/数学二解析2016.pdf": "8b3ef1bb98131eae2841b6aebb7282a069a8f8113deb954f9eb2f1d39ee7b98e",
+    "资料/真题原卷/2016年考研数学（二）真题.pdf": "37c1683df5f7df67fa4396468a363dbb79cd1a1bd6c400b3c676acb3685b522c",
+    "资料/答案解析/数学二解析2017.pdf": "1d3139cd551956372dec524156132f099a54f23eb05812d07feec9679000bb16",
+    "资料/真题原卷/2017年考研数学（二）真题.pdf": "a9628443881a31ebeafa9b2e6599adb1e2cfff72c8fe01adc9547ff53663f839",
+    "资料/答案解析/数学二解析2018.pdf": "8ae8abbeed79616d36038f5b70f7c69a6a5005c09377327f6b842d9267a4d501",
+    "资料/真题原卷/2018年考研数学（二）真题.pdf": "c4d973842c720bc8fcbaf49cc5971dab307bdeafa4a58b181537c59f7dcaa22e",
+    "资料/答案解析/数学二解析2019.pdf": "9b4d596acfa9e88c1ed468c0af0fbfa05b18d6053ee83da90e7ee01b2473516c",
+    "资料/真题原卷/2019年考研数学（二）真题.pdf": "283a55598e5cc520eff263ae30ed5c5eaf3896bb46435ac720a07871a6cd01a9",
+    "资料/答案解析/数学二解析2020.pdf": "19bea13de6d530127921a3917f0dabdbd5e6f158d3ae6747426611de5b553f2c",
+    "资料/真题原卷/2020年考研数学（二）真题.pdf": "16418550646092f294bc9e2987f405f26061270ffda0d731ff992c036ae96a69",
+    "资料/答案解析/数学二解析2023.pdf": "4c2b6092263b70befba9c18e5c71890faba90e0bef6b60ede08ca108d975c317",
+    "资料/真题原卷/2023年考研数学（二）真题.pdf": "393af7b66b5cae23624d6fc1afa22e4545b88516938bfb20e184d8cd35e77505",
+    "资料/真题原卷/2024年考研数学（二）真题.pdf": "b359bba35eab0ba30433a0da2b3dbb85aa2b05ccaed9ade4a3b08b1933df2279",
+    "资料/答案解析/数学二解析2024.pdf": "97d7afcdb0a05562d5cba7612fa21e84b6c48fa1dab942c9dc06d5a81f7bd067",
+    "资料/真题原卷/2025年考研数学（二）真题.pdf": "1830ccc34bd127f76b526222d501f11b63bee69a783a4c5984fd83e0f260fd51",
+    "资料/答案解析/数学二解析2025.pdf": "0146c0edf822c6c9d857eb29a81b260f35a6c382340402b71610e893ceef1141"
+  },
+  "rootActuallyViewedSourcePages": [
+    {
+      "path": "work/agents/figures-typeset/fullbook-limits/source-pages/2016-paper-p02.png",
+      "sha256": "eea66639f550a6079904e3f444205007525691201b176ce32ceccb81d6d12f4d"
+    },
+    {
+      "path": "work/agents/figures-typeset/fullbook-limits/source-pages/2017-paper-p02.png",
+      "sha256": "8762f403aea49dd80e49fcdff51cd2832b2742698776ca4ad58b1e9904315fb8"
+    },
+    {
+      "path": "work/agents/2019/fullbook-linear/paper-2018-2.png",
+      "sha256": "f6f52a5341ab1052b2d1f868d98731b049cde4156351c90e62cb2c8d738c8d1b"
+    },
+    {
+      "path": "work/agents/figures-typeset/fullbook-limits/source-pages/2019-paper-p01.png",
+      "sha256": "1315b94ac949ad1b9f208428c3b3ebe9cf49e04f9da3060b1b7133b4031a4fa0"
+    },
+    {
+      "path": "work/agents/figures-typeset/fullbook-limits/source-pages/2020-paper-p03.png",
+      "sha256": "c42b9a50b4ea439ba502fb1a7bc5aba47ddb41a8126b36f3e007fe93fee5050a"
+    },
+    {
+      "path": "work/agents/figures-typeset/fullbook-limits/source-pages/2023-paper-p04.png",
+      "sha256": "a9e0b86caf0cff36c23e5433587b207a413538a58915f401fe6d15f6a43ba303"
+    },
+    {
+      "path": "work/source-pages/2024-paper-p03.png",
+      "sha256": "99dcf0a2235e89157e438eea4d574bc4af3d5e6a634140a5abb1cb712ab58697"
+    },
+    {
+      "path": "work/agents/figures-typeset/fullbook-limits/source-pages/2025-paper-p03.png",
+      "sha256": "33797ecaa3acc4568aa3dad933a706c6e2e4f8cc01b1c7d6322eeb36c72caf74"
+    },
+    {
+      "path": "work/agents/2019/fullbook-linear/answer-2016-4.png",
+      "sha256": "57f9a85c0e257c2c2a95f47ed3d0783bd1353c7889a7d11fc15a82687eb9c6f4"
+    },
+    {
+      "path": "work/agents/2019/fullbook-linear/answer-2017-2.png",
+      "sha256": "32e82e557cb14e125bf9e27668c47eb85470e947329191f1810bfcbe0e96a679"
+    },
+    {
+      "path": "work/agents/2019/fullbook-linear/answer-2017-3.png",
+      "sha256": "fc345001263882157889096285eac3345a7ce9fd755eb9fffc1c72235b7c8f26"
+    },
+    {
+      "path": "work/agents/2019/fullbook-linear/answer-2018-3.png",
+      "sha256": "20ddd9590f94a84b65c92830b6364c3af6d97b269d0d9259ba98255b3881712e"
+    },
+    {
+      "path": "work/agents/2023/fullbook-audit/2023-answer-p5.png",
+      "sha256": "b496c551cd8165b8ed90a3dd16a4ffe6ba5420b965ec96d5e77c3d7b07c0326e"
+    },
+    {
+      "path": "work/agents/2023/fullbook-audit/2024-answer-p4.png",
+      "sha256": "695301ee202710858f0b37708659aa11b9b706c2427486c63f331614dbe7ce73"
+    },
+    {
+      "path": "work/agents/2023/fullbook-audit/2025-answer-p7.png",
+      "sha256": "9f33d2906ccb1eb652eacbb65404ccfb3f2bbc3b0656d0ec20a59c5b7a7dee9e"
+    },
+    {
+      "path": "work/agents/2019/fullbook-linear/answer-2020-3.png",
+      "sha256": "08de0f91e6370d0a5ea476340a5e3b5212af59d56dc19d726ff34be30e078df7"
+    }
+  ],
+  "rootSourceReview": "题卷9完整原问实际看图与独算，完整相关解析页对照；OCR无文本的2023/24/25解析另实看。2019解析跨页提取保留，不从答案补题。",
+  "sourceDifferences": {
+    "M2-2023-Q14": "原题卷3x²，解析3x³；保留题卷，法线−11/6，原总表materialDifferences已有该差异。",
+    "M2-2016-Q13": "原表解析历史定位p3不含本题，本次亲核p4印刷152页，学生question来源已明确纠正，旧作者快照保留。"
+  },
+  "routeComparison": "参数二阶先约简再换导；相关变化率对距离平方求导；曲率直接参数四项、曲率圆交换自变量；隐导先点和非零系数；拐点先变号再点斜式。具体各题见工单decisions。",
+  "inputSHA256": {
+    "work/curve-main/U74.json": "a8f3a7daf719a1f709533c37237d5b4cca403a003e4db4a27d88be2ae3bec5ca",
+    "work/curve-main/U75.json": "bb31430908bb7916eb105de18c702ed8be5c0ac3aab6515b6595e3a29e2216e0",
+    "work/curve-main/U76.json": "4044974347e8da7af480841f8483c5eca84329f518ed8715a825b794ed48d52c",
+    "work/curve-main/U77.json": "82d01746e32b5f184db8b4556b7225e381e1e89796bdfc38310549ec723320b0",
+    "work/curve-main/U78.json": "b3c51380f2d8d883b504195ee7739f8874fa971cecea95253e6ac6945088798b"
+  },
+  "rootFullBodyRead": true,
+  "figure": {
+    "path": "work/curve-main/assets/曲率圆圆心方向.png",
+    "rootActuallyViewed": true,
+    "mathematics": "等比坐标x=y²，C(.5,0)，R.5，原点共同竖切线；法线水平，右侧弯向清楚",
+    "documentInsertionSize": "待WPS全页验收"
+  },
+  "requiredFindings": [],
+  "approval": "九父题九原问作者正文核验通过；不授文档/发布/学生通过"
+}

@@ -1,0 +1,277 @@
+{
+  "schemaVersion": "main-learning-body-v1",
+  "unitId": "U68",
+  "workedParentIds": [
+    "M2-2017-Q23"
+  ],
+  "sections": [
+    {
+      "id": "U68_START",
+      "title": "求正交矩阵：特征列既要独立，也要单位正交",
+      "level": 2,
+      "blocks": [
+        {
+          "kind": "paragraph",
+          "text": "先会U67的二次型矩阵与实对称正交对角化，以及U64的特征方程求解。正交题中的Q不能只证明可逆，每列还必须长度1、各列两两正交。"
+        }
+      ]
+    },
+    {
+      "id": "ORTHOGONAL_WORKED",
+      "title": "2017年第23题：缺少第三个平方项，先锁定参数",
+      "level": 2,
+      "blocks": [
+        {
+          "kind": "question",
+          "parentId": "M2-2017-Q23",
+          "rangeIds": [
+            "M2-2017-Q23-WHOLE"
+          ],
+          "stem": "设二次型 $f(x_1,x_2,x_3)=2x_1^2-x_2^2+ax_3^2+2x_1x_2-8x_1x_3+2x_2x_3$ 在正交变换 $x=Qy$ 下的标准形为 $\\lambda_1y_1^2+\\lambda_2y_2^2$，求 $a$ 的值及一个正交矩阵 $Q$。",
+          "options": [],
+          "score": 11,
+          "sources": [
+            {
+              "sourceId": "src14",
+              "kind": "answer",
+              "relativePath": "资料/答案解析/数学二解析2017.pdf",
+              "physicalPage": 6,
+              "printedPage": null,
+              "sha256": "1d3139cd551956372dec524156132f099a54f23eb05812d07feec9679000bb16",
+              "pageVerification": "历史定位，待本轮逐页核对"
+            },
+            {
+              "sourceId": "src1",
+              "kind": "paper",
+              "relativePath": "资料/真题原卷/2017年考研数学（二）真题.pdf",
+              "physicalPage": 4,
+              "printedPage": 4,
+              "sha256": "a9628443881a31ebeafa9b2e6599adb1e2cfff72c8fe01adc9547ff53663f839",
+              "pageVerification": "主控原页已核"
+            }
+          ],
+          "originalParts": []
+        },
+        {
+          "kind": "note",
+          "text": "考点：二次型矩阵、零特征值与正交对角化。突破：原标准形缺y3²项，因此第三个对角元为0，先由行列式定a。",
+          "styleRole": "旁注"
+        },
+        {
+          "kind": "equation",
+          "latex": "H=\\begin{pmatrix}2&1&-4\\\\1&-1&1\\\\-4&1&a\\end{pmatrix},\\qquad Q^{\\mathrm T}HQ=\\operatorname{diag}(\\lambda_1,\\lambda_2,0).",
+          "editable": true
+        },
+        {
+          "kind": "paragraph",
+          "text": "Q正交，属于可逆变换，故行列式为零这一性质保留。沿H第一行展开："
+        },
+        {
+          "kind": "equation",
+          "latex": "|H|=2(-a-1)-(a+4)+(-4)(-3)=6-3a=0\\quad\\Rightarrow\\quad\\boxed{a=2}.",
+          "editable": true
+        },
+        {
+          "kind": "paragraph",
+          "text": "代回a=2，沿第一行展开特征行列式并合并同次项："
+        },
+        {
+          "kind": "equation",
+          "latex": "|H-\\lambda E|=(2-\\lambda)[(-1-\\lambda)(2-\\lambda)-1]-(6-\\lambda)-4(-3-4\\lambda)",
+          "editable": true
+        },
+        {
+          "kind": "equation",
+          "latex": "=-\\lambda^3+3\\lambda^2+18\\lambda=-\\lambda(\\lambda-6)(\\lambda+3).",
+          "editable": true
+        },
+        {
+          "kind": "paragraph",
+          "text": "特征值为6、−3、0。对每个值解(H−λE)v=0，取如下向量："
+        },
+        {
+          "kind": "table",
+          "headers": [
+            "λ",
+            "方程关系与所取向量",
+            "长度"
+          ],
+          "rows": [
+            [
+              "6",
+              "u+w=0，v=0，取(1,0,−1)",
+              "√2"
+            ],
+            [
+              "−3",
+              "由三行得u=w、v=−u，取(1,−1,1)",
+              "√3"
+            ],
+            [
+              "0",
+              "第二行v=u+w，第一行再给u=w，取(1,2,1)",
+              "√6"
+            ]
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "text": "这里u、v、w是待求特征向量的三个坐标。三个特征值不同，相应列正交；直接相乘内积也都为0。各列除以上表长度："
+        },
+        {
+          "kind": "equation",
+          "latex": "\\boxed{Q=\\begin{pmatrix}\\frac1{\\sqrt2}&\\frac1{\\sqrt3}&\\frac1{\\sqrt6}\\\\0&-\\frac1{\\sqrt3}&\\frac2{\\sqrt6}\\\\-\\frac1{\\sqrt2}&\\frac1{\\sqrt3}&\\frac1{\\sqrt6}\\end{pmatrix}.}",
+          "editable": true
+        },
+        {
+          "kind": "equation",
+          "latex": "Q^{\\mathrm T}Q=E,\\qquad HQ=Q\\operatorname{diag}(6,-3,0),\\qquad f(Qy)=6y_1^2-3y_2^2.",
+          "editable": true
+        },
+        {
+          "kind": "note",
+          "text": "检查两件事：Q转置Q=E核正交，HQ=QΛ核各列对应的特征值。列交换时标准形的系数顺序也要交换。若忘记单位化，返回长度一栏。考场可压缩展开的口头说明，必须保留a、特征值、所取Q与正交/配列依据。",
+          "styleRole": "旁注"
+        }
+      ]
+    }
+  ],
+  "authorMetadata": {
+    "sourceSnapshots": {
+      "M2-2017-Q23": {
+        "id": "M2-2017-Q23",
+        "legacyKey": "2017:23",
+        "year": 2017,
+        "exam": "全国硕士研究生招生考试",
+        "subject": "数学（二）",
+        "paperIdentity": "用户提供本地题卷，不冒称官方全文逐字认证",
+        "questionNumber": 23,
+        "kind": "solution",
+        "score": 11,
+        "scoreEvidence": {
+          "kind": "previously-verified-complete-stem",
+          "recordId": "new-t17-23",
+          "sourceId": "src1",
+          "page": 4,
+          "exactText": "本题满分11分"
+        },
+        "fullStem": "题干原文 （23）（本题满分11分）设二次型 \\(f(x_1,x_2,x_3)=2x_1^2-x_2^2+ax_3^2+2x_1x_2-8x_1x_3+2x_2x_3\\) 在正交变换 \\(x=Qy\\) 下的标准形为 \\(\\lambda_1y_1^2+\\lambda_2y_2^2\\)，求 \\(a\\) 的值及一个正交矩阵 \\(Q\\)。",
+        "fullStemStatus": "原转录逐字保留；待本轮完整原页核验后形成核准题面",
+        "originalTranscriptions": [
+          {
+            "id": "new-t17-23",
+            "stem": "题干原文 （23）（本题满分11分）设二次型 \\(f(x_1,x_2,x_3)=2x_1^2-x_2^2+ax_3^2+2x_1x_2-8x_1x_3+2x_2x_3\\) 在正交变换 \\(x=Qy\\) 下的标准形为 \\(\\lambda_1y_1^2+\\lambda_2y_2^2\\)，求 \\(a\\) 的值及一个正交矩阵 \\(Q\\)。",
+            "knowledge": "6 · 考查知识点 对应“二次型正交标准形”：交叉项对半建立实对称矩阵、零标准形系数给零特征值、含参数行列式、求特征空间、不同特征值正交、单位化、按列排序以及 \\(Q^{\\mathrm T}Q=I\\)、\\(AQ=Q\\Lambda\\) 的双重核验。",
+            "sourceLinks": [
+              {
+                "id": "src1",
+                "page": 4
+              },
+              {
+                "id": "src14",
+                "page": 6
+              }
+            ]
+          }
+        ],
+        "sourceRecordAliases": [
+          "new-t17-23"
+        ],
+        "sources": [
+          {
+            "sourceId": "src14",
+            "kind": "answer",
+            "relativePath": "资料/答案解析/数学二解析2017.pdf",
+            "physicalPage": 6,
+            "printedPage": null,
+            "sha256": "1d3139cd551956372dec524156132f099a54f23eb05812d07feec9679000bb16",
+            "pageVerification": "历史定位，待本轮逐页核对"
+          },
+          {
+            "sourceId": "src1",
+            "kind": "paper",
+            "relativePath": "资料/真题原卷/2017年考研数学（二）真题.pdf",
+            "physicalPage": 4,
+            "printedPage": 4,
+            "sha256": "a9628443881a31ebeafa9b2e6599adb1e2cfff72c8fe01adc9547ff53663f839",
+            "pageVerification": "主控原页已核"
+          }
+        ],
+        "ranges": [
+          "M2-2017-Q23-WHOLE"
+        ],
+        "graphics": {
+          "status": "主控已核无独立原题图",
+          "items": []
+        },
+        "historicalAnalysis": {
+          "key": "2017:23",
+          "completeTarget": "给定含参三元二次型在正交变换x=Qy下的标准形只有λ1y1²+λ2y2²，求参数a及一个符合要求的正交矩阵Q。",
+          "syllabusDomains": [
+            "L6",
+            "L5",
+            "L3"
+          ],
+          "requiredAbilities": [
+            "由标准形缺少一项确定参数约束",
+            "求适合的正交特征向量组",
+            "给出正交矩阵并对应标准形"
+          ],
+          "dependencyChain": [
+            "二次型的秩约束确定a→该参数下构造正交标准化矩阵"
+          ],
+          "conditionTraps": [
+            "变换必须正交",
+            "题中标准形未给出两个非零系数具体值",
+            "标准形不含y3²"
+          ],
+          "reviewNotes": "",
+          "stemReadInFull": true,
+          "originalPdfReopened": false,
+          "agentDomainProposal": [
+            "L6",
+            "L5",
+            "L3"
+          ],
+          "rootFullTranscriptionRead": true,
+          "rootTaskAndScopeReviewed": true,
+          "analysisStatus": "完整原题任务分析；非教学或原题全解验收"
+        },
+        "materialDifferences": [],
+        "wholeClassification": {
+          "decision": null,
+          "singleMethodAlternative": "待固定粒度并独立求解后审查"
+        },
+        "reviewStatus": {
+          "source": "主控原卷核读完成；材料差异仍按范围保留",
+          "mathematics": "待完整重算",
+          "classification": "候选待裁定",
+          "teaching": "待审",
+          "release": "未发布"
+        },
+        "verifiedStem": "设二次型 \\(f(x_1,x_2,x_3)=2x_1^2-x_2^2+ax_3^2+2x_1x_2-8x_1x_3+2x_2x_3\\) 在正交变换 \\(x=Qy\\) 下的标准形为 \\(\\lambda_1y_1^2+\\lambda_2y_2^2\\)，求 \\(a\\) 的值及一个正交矩阵 \\(Q\\)。",
+        "verifiedStemStatus": "主控已实看原卷全部题面核对；历史转录完整保留，作者旁注已与原题分开",
+        "paperReview": {
+          "actor": "/root",
+          "date": "2026-11-01",
+          "physicalPages": [
+            4
+          ],
+          "printedPages": [
+            4
+          ],
+          "images": [
+            "work/agents/2023/source-audit-2016-2018/2017-paper-4.png"
+          ],
+          "sourceHash": "a9628443881a31ebeafa9b2e6599adb1e2cfff72c8fe01adc9547ff53663f839",
+          "scope": "完整原题、选项、原问和图示；非数学分类教学验收",
+          "notes": []
+        }
+      }
+    },
+    "exportPolicy": "只导出sections",
+    "stage": "隔离完整审稿，不是正式DOCX",
+    "navigation": "后置",
+    "pagePolicy": "单元另起新页，单元内自然续页；段落与公式不挤排"
+  }
+}

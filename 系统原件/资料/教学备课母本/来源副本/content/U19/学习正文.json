@@ -1,0 +1,724 @@
+{
+  "schemaVersion": "main-learning-body-v1",
+  "unitId": "U19",
+  "workedParentIds": [
+    "M2-2018-Q13",
+    "M2-2025-Q01"
+  ],
+  "sections": [
+    {
+      "id": "U19_START",
+      "title": "多元隐函数偏导：固定另一个显变量",
+      "level": 2,
+      "blocks": [
+        {
+          "kind": "question",
+          "parentId": "M2-2018-Q13",
+          "rangeIds": [
+            "M2-2018-Q13-WHOLE"
+          ],
+          "stem": "设函数 $z=z(x,y)$ 由方程 $\\ln z+e^{z-1}=xy$ 确定，则 $\\left.\\dfrac{\\partial z}{\\partial x}\\right|_{(2,\\frac12)}=$ ______。",
+          "options": [],
+          "score": 4,
+          "sources": [
+            {
+              "sourceId": "src2",
+              "relativePath": "资料/真题原卷/2018年考研数学（二）真题.pdf",
+              "physicalPage": 2,
+              "printedPage": "2",
+              "sha256": "c4d973842c720bc8fcbaf49cc5971dab307bdeafa4a58b181537c59f7dcaa22e",
+              "image": "work\\agents\\2023\\fullbook-audit\\2018-paper-p2.png",
+              "actuallyViewed": true,
+              "kind": "paper",
+              "thisAgentActuallyViewed": true,
+              "pageVerification": "本轮作者已实看完整原页；不等于主控验收。",
+              "thisAgentVisualEvidence": "work/agents/figures-typeset/fullbook-derivative-teaching/source-pages/2018-paper-p02.png"
+            },
+            {
+              "sourceId": "src15",
+              "relativePath": "资料/答案解析/数学二解析2018.pdf",
+              "physicalPage": 4,
+              "printedPage": "167",
+              "sha256": "8ae8abbeed79616d36038f5b70f7c69a6a5005c09377327f6b842d9267a4d501",
+              "image": "work\\agents\\2023\\fullbook-audit\\2018-answer-p4.png",
+              "actuallyViewed": true,
+              "kind": "answer",
+              "thisAgentActuallyViewed": true,
+              "pageVerification": "本轮作者已实看完整原页；不等于主控验收。",
+              "thisAgentVisualEvidence": "work/agents/figures-typeset/fullbook-derivative-teaching/source-pages/2018-answer-p04.png"
+            }
+          ],
+          "originalParts": []
+        },
+        {
+          "kind": "note",
+          "text": "考点：隐变量点值、偏导、链式法则和非零系数。难点：固定y以后，z仍随x改变。",
+          "styleRole": "旁注"
+        }
+      ]
+    },
+    {
+      "id": "PARTIAL_BASIC",
+      "title": "偏导、可微与链式规则",
+      "level": 2,
+      "blocks": [
+        {
+          "kind": "paragraph",
+          "text": "函数 $z=z(x,y)$ 有两个输入。求x偏导时固定y，只让x变化："
+        },
+        {
+          "kind": "equation",
+          "latex": "z_x(x,y)=\\lim_{h\\to0}\\frac{z(x+h,y)-z(x,y)}h.",
+          "editable": true
+        },
+        {
+          "kind": "paragraph",
+          "text": "求y偏导则固定x。若函数可微，它在该点有统一的一阶线性近似，记作全微分："
+        },
+        {
+          "kind": "equation",
+          "latex": "\\Delta z=z_x\\Delta x+z_y\\Delta y+o(r),\\quad r=\\sqrt{(\\Delta x)^2+(\\Delta y)^2},\\qquad dz=z_xdx+z_ydy.",
+          "editable": true
+        },
+        {
+          "kind": "paragraph",
+          "text": "$o(r)$ 表示余项除以r趋0。仅有两个偏导存在，不足以推出可微；偏导在邻域存在并在该点连续，是可微的充分条件。下列题目通过隐函数正则条件保证局部可微。"
+        },
+        {
+          "kind": "equation",
+          "latex": "\\frac\\partial{\\partial x}\\ln z=\\frac{z_x}{z},\\quad\\frac\\partial{\\partial x}e^{z-1}=e^{z-1}z_x,\\quad\\frac\\partial{\\partial x}(xy)=y.",
+          "editable": true
+        },
+        {
+          "kind": "paragraph",
+          "text": "前两式在z可偏导且 $z>0$ 时使用。外层先求导，再乘内层 $z_x$；固定y只使y不变，不能把z当常量。"
+        }
+      ]
+    },
+    {
+      "id": "PARTIAL_REGULAR",
+      "title": "隐函数求导先核合法性",
+      "level": 2,
+      "blocks": [
+        {
+          "kind": "paragraph",
+          "text": "把原关系记为 $F(x,y,z)=0$。若F在该点邻域有连续的一阶偏导，点在方程上，且 $F_z\\ne0$，隐函数定理保证该点附近存在唯一可微的 $z(x,y)$。"
+        },
+        {
+          "kind": "equation",
+          "latex": "F_x+F_z z_x=0,\\qquad F_y+F_z z_y=0.",
+          "editable": true
+        },
+        {
+          "kind": "paragraph",
+          "text": "这些Fx、Fy是把z也作为独立变量时求的偏导；zx、zy是隐函数的偏导。非零的Fz允许解出后两者。若Fz为0，这套除法失效，要另查原关系。"
+        }
+      ]
+    },
+    {
+      "id": "PARTIAL_POINT_WORKED",
+      "title": "先定位点值，再符号求导",
+      "level": 2,
+      "blocks": [
+        {
+          "kind": "paragraph",
+          "text": "对数要求z>0。代入目标点 $(x,y)=(2,1/2)$，有xy=1；z=1使原等式成立。左边关于z的导数为："
+        },
+        {
+          "kind": "equation",
+          "latex": "\\frac1z+e^{z-1}>0\\qquad(z>0).",
+          "editable": true
+        },
+        {
+          "kind": "paragraph",
+          "text": "函数 $h(z)=\\ln z+e^{z-1}$ 在 $z>0$ 上严格递增，所以这个正解唯一；非零的 $h^\\prime(z)$ 也满足局部隐函数定理条件。定位 $z$ 的值完成后，仍回到一般等式求导，不把 $z$ 先替成1："
+        },
+        {
+          "kind": "equation",
+          "latex": "\\left(\\frac1z+e^{z-1}\\right)z_x=y.",
+          "editable": true
+        },
+        {
+          "kind": "equation",
+          "latex": "\\left.z_x\\right|_{(2,1/2)}=\\frac{1/2}{1+1}=\\boxed{\\frac14}.",
+          "editable": true
+        },
+        {
+          "kind": "paragraph",
+          "text": "回查：系数2乘1/4等于右端1/2，原方程在该点也成立。"
+        },
+        {
+          "kind": "note",
+          "text": "考场保留z>0、点上z=1及其唯一性，写一般隐式求导等式，核系数非零后代点得1/4。偏导定义与链式规则的逐层解释可压缩，不能先把z替成常数再求导。"
+        }
+      ]
+    },
+    {
+      "id": "PARTIAL_FTC",
+      "title": "上下限各由谁控制",
+      "level": 2,
+      "blocks": [
+        {
+          "kind": "paragraph",
+          "text": "连续内核 $g(t)$ 的积分可写成一个原函数A的差："
+        },
+        {
+          "kind": "equation",
+          "latex": "\\int_y^xg(t)\\,dt=A(x)-A(y),\\qquad A^\\prime=g.",
+          "editable": true
+        },
+        {
+          "kind": "equation",
+          "latex": "\\frac\\partial{\\partial x}\\int_y^xg(t)\\,dt=g(x),\\qquad\\frac\\partial{\\partial y}\\int_y^xg(t)\\,dt=-g(y).",
+          "editable": true
+        },
+        {
+          "kind": "paragraph",
+          "text": "上限项为正，下限项为负；先固定另一个变量，只求当前变量对应的一项。这里用连续内核的基本定理，不需要先求A的显式公式。"
+        }
+      ]
+    },
+    {
+      "id": "PARTIAL_INTEGRAL_WORKED",
+      "title": "积分隐关系：分别求导再相加",
+      "level": 2,
+      "blocks": [
+        {
+          "kind": "question",
+          "parentId": "M2-2025-Q01",
+          "rangeIds": [
+            "M2-2025-Q01-WHOLE"
+          ],
+          "stem": "设函数 $z=z(x,y)$ 由 $z+\\ln z-\\displaystyle\\int_y^x e^{-t^2}\\,dt=0$ 确定，则 $\\dfrac{\\partial z}{\\partial x}+\\dfrac{\\partial z}{\\partial y}=$（ ）。",
+          "options": [
+            {
+              "label": "A",
+              "latex": "\\frac z{z+1}(e^{-x^2}-e^{-y^2})"
+            },
+            {
+              "label": "B",
+              "latex": "\\frac z{z+1}(e^{-x^2}+e^{-y^2})"
+            },
+            {
+              "label": "C",
+              "latex": "-\\frac z{z+1}(e^{-x^2}-e^{-y^2})"
+            },
+            {
+              "label": "D",
+              "latex": "-\\frac z{z+1}(e^{-x^2}+e^{-y^2})"
+            }
+          ],
+          "score": 5,
+          "sources": [
+            {
+              "sourceId": "src9",
+              "relativePath": "资料/真题原卷/2025年考研数学（二）真题.pdf",
+              "physicalPage": 2,
+              "printedPage": "2",
+              "sha256": "1830ccc34bd127f76b526222d501f11b63bee69a783a4c5984fd83e0f260fd51",
+              "image": "work\\agents\\2023\\fullbook-audit\\2025-paper-p2.png",
+              "actuallyViewed": true,
+              "kind": "paper",
+              "thisAgentActuallyViewed": true,
+              "pageVerification": "本轮作者已实看完整原页；不等于主控验收。",
+              "thisAgentVisualEvidence": "work/agents/figures-typeset/fullbook-derivative-teaching/source-pages/2025-paper-p02.png"
+            },
+            {
+              "sourceId": "src22",
+              "relativePath": "资料/答案解析/数学二解析2025.pdf",
+              "physicalPage": 1,
+              "printedPage": "1",
+              "sha256": "0146c0edf822c6c9d857eb29a81b260f35a6c382340402b71610e893ceef1141",
+              "image": "work\\agents\\2023\\fullbook-audit\\2025-answer-p1.png",
+              "actuallyViewed": true,
+              "kind": "answer",
+              "thisAgentActuallyViewed": true,
+              "pageVerification": "本轮作者已实看完整原页；不等于主控验收。",
+              "thisAgentVisualEvidence": "work/agents/figures-typeset/fullbook-derivative-teaching/source-pages/2025-answer-p01.png"
+            }
+          ],
+          "originalParts": []
+        },
+        {
+          "kind": "equation",
+          "latex": "z+\\ln z=\\int_y^xe^{-t^2}\\,dt,\\qquad z>0.",
+          "editable": true
+        },
+        {
+          "kind": "paragraph",
+          "text": "令 $h(z)=z+\\ln z$。在 $z>0$ 上，$h^\\prime(z)=1+1/z>0$；当 $z\\to0^+$ 时，$h(z)\\to-\\infty$，当 $z\\to+\\infty$ 时，$h(z)\\to+\\infty$。所以对任意有限右端有唯一正解；内核光滑，非零系数保证局部隐函数可微。"
+        },
+        {
+          "kind": "equation",
+          "latex": "\\left(1+\\frac1z\\right)z_x=e^{-x^2},\\qquad\\left(1+\\frac1z\\right)z_y=-e^{-y^2}.",
+          "editable": true
+        },
+        {
+          "kind": "equation",
+          "latex": "z_x+z_y=\\boxed{\\frac z{z+1}\\left(e^{-x^2}-e^{-y^2}\\right)}.",
+          "editable": true
+        },
+        {
+          "kind": "paragraph",
+          "text": "选A。B把下限项写成正；C把整体符号反转；D两处都不符。系数z/(z+1)为正，所以zx为正、zy为负，与提高上限使积分增、提高下限使积分减一致。"
+        },
+        {
+          "kind": "note",
+          "text": "考场保留z>0及1+1/z非零，分别写x、y两条偏导等式，再相加选A。原函数差的解释可压缩；上限正号、下限负号和含z的链式因子不能省。"
+        }
+      ]
+    },
+    {
+      "id": "PARTIAL_REMEDY",
+      "title": "检查动作与定点短补",
+      "level": 2,
+      "blocks": [
+        {
+          "kind": "table",
+          "headers": [
+            "症状",
+            "补什么",
+            "返回动作"
+          ],
+          "rows": [
+            [
+              "把z当常数",
+              "偏导与链式规则",
+              "每个含z的项带上zx或zy"
+            ],
+            [
+              "先代z=1再求导",
+              "点值与通式分开",
+              "回一般等式求导，最后代点"
+            ],
+            [
+              "分母直接约掉",
+              "隐函数非零系数",
+              "先查z>0及Fz≠0"
+            ],
+            [
+              "下限也用正号",
+              "原函数差A(x)−A(y)",
+              "固定x后对−A(y)求导"
+            ]
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "text": "完整答案要对应原题的点值或通式要求。两个偏导相加之前，各写一行完整方程；同题回做用于保持。"
+        }
+      ]
+    }
+  ],
+  "authorMetadata": {
+    "stage": "隔离审稿；分类及教学复核后接入",
+    "sourceFiles": [
+      "work/agents/figures-typeset/fullbook-limits/U-SEQ-COMP-complete-draft.json",
+      "work/agents/figures-typeset/fullbook-limits/U-SEQ-REC-complete-draft.json",
+      "work/agents/figures-typeset/fullbook-derivative-teaching/U-DERIV-PARTIAL-IMPLICIT-complete-draft.json"
+    ],
+    "originalSnapshots": {
+      "M2-2018-Q13": {
+        "parentId": "M2-2018-Q13",
+        "rangeIds": [
+          "M2-2018-Q13-WHOLE"
+        ],
+        "fullStem": "设函数 $z=z(x,y)$ 由方程 $\\ln z+e^{z-1}=xy$ 确定，则 $\\left.\\dfrac{\\partial z}{\\partial x}\\right|_{(2,\\frac12)}=$ ______。",
+        "kind": "fill",
+        "score": 4,
+        "sourceGraphics": {
+          "status": "主控已核无独立原题图",
+          "items": []
+        },
+        "sources": [
+          {
+            "sourceId": "src2",
+            "relativePath": "资料/真题原卷/2018年考研数学（二）真题.pdf",
+            "physicalPage": 2,
+            "printedPage": "2",
+            "sha256": "c4d973842c720bc8fcbaf49cc5971dab307bdeafa4a58b181537c59f7dcaa22e",
+            "image": "work\\agents\\2023\\fullbook-audit\\2018-paper-p2.png",
+            "actuallyViewed": true,
+            "kind": "paper",
+            "thisAgentActuallyViewed": true,
+            "pageVerification": "本轮作者已实看完整原页；不等于主控验收。",
+            "thisAgentVisualEvidence": "work/agents/figures-typeset/fullbook-derivative-teaching/source-pages/2018-paper-p02.png"
+          },
+          {
+            "sourceId": "src15",
+            "relativePath": "资料/答案解析/数学二解析2018.pdf",
+            "physicalPage": 4,
+            "printedPage": "167",
+            "sha256": "8ae8abbeed79616d36038f5b70f7c69a6a5005c09377327f6b842d9267a4d501",
+            "image": "work\\agents\\2023\\fullbook-audit\\2018-answer-p4.png",
+            "actuallyViewed": true,
+            "kind": "answer",
+            "thisAgentActuallyViewed": true,
+            "pageVerification": "本轮作者已实看完整原页；不等于主控验收。",
+            "thisAgentVisualEvidence": "work/agents/figures-typeset/fullbook-derivative-teaching/source-pages/2018-answer-p04.png"
+          }
+        ],
+        "independence": "基于已经读取的Astra完整数学写教学，并作自身逐步核算；不计独立盲解，不冒称主控通过。",
+        "options": [],
+        "authorOnlyReserved": false,
+        "completeParentTeaching": [
+          {
+            "parentId": "M2-2018-Q13",
+            "goal": "先确定目标点的z值，再求固定y时的x偏导。",
+            "conditionsAndUses": [
+              {
+                "condition": "lnz限定z>0",
+                "use": "求出的隐变量值和除式都在合法实域。"
+              },
+              {
+                "condition": "目标点 $(2,1/2)$",
+                "use": "先有xy=1，再由原式确认z1，不能直接把z当常数1后求导。"
+              }
+            ],
+            "selectionReason": "原方程已把z隐含确定，直接固定y按链式求导，最后代点。",
+            "firstWrittenLine": "x=2,\\ y=\\frac12\\Longrightarrow \\ln z+e^{z-1}=1,\\quad z=1.",
+            "blocks": [
+              {
+                "text": "① z=1满足原式。左边关于正z的导数为1/z+e^{z−1}>0，所以至多有一个正解，目标点的z确为1。这个同一非零系数也保证局部隐导合法。"
+              },
+              {
+                "text": "② 求偏导时y固定，但z是x的函数，左边每个z层都要乘z_x。",
+                "latex": "\\left(\\frac1z+e^{z-1}\\right)z_x=y"
+              },
+              {
+                "text": "③ 求导完成后代z1、y1/2。",
+                "latex": "(1+1)z_x=\\frac12\\Longrightarrow\\left.z_x\\right|_{(2,1/2)}=\\frac14"
+              }
+            ],
+            "knowledge": [
+              "隐变量点值",
+              "固定另一变量",
+              "链式偏导",
+              "非零系数"
+            ],
+            "difficulty": "如果先把z代成1再求偏导，会把隐变量的变化误删掉。",
+            "breakthrough": "把“定位z的值”和“符号求导”分两步，代数式求导后才代点。",
+            "check": "原方程在目标点成立，系数2非零；代回导数等式两边均1/2。",
+            "errorsAndRemediation": [
+              {
+                "wrong": "lnz导成1/z无zx",
+                "returnAnchor": "DPART-B01",
+                "action": "每项带zx"
+              },
+              {
+                "wrong": "把z点值猜为xy",
+                "returnAnchor": "DPART-B02",
+                "action": "先解lnz+e^(z−1)=1"
+              }
+            ]
+          }
+        ],
+        "teaching": {
+          "parentId": "M2-2018-Q13",
+          "goal": "先确定目标点的z值，再求固定y时的x偏导。",
+          "conditionsAndUses": [
+            {
+              "condition": "lnz限定z>0",
+              "use": "求出的隐变量值和除式都在合法实域。"
+            },
+            {
+              "condition": "目标点 $(2,1/2)$",
+              "use": "先有xy=1，再由原式确认z1，不能直接把z当常数1后求导。"
+            }
+          ],
+          "selectionReason": "原方程已把z隐含确定，直接固定y按链式求导，最后代点。",
+          "firstWrittenLine": "x=2,\\ y=\\frac12\\Longrightarrow \\ln z+e^{z-1}=1,\\quad z=1.",
+          "blocks": [
+            {
+              "text": "① z=1满足原式。左边关于正z的导数为1/z+e^{z−1}>0，所以至多有一个正解，目标点的z确为1。这个同一非零系数也保证局部隐导合法。"
+            },
+            {
+              "text": "② 求偏导时y固定，但z是x的函数，左边每个z层都要乘z_x。",
+              "latex": "\\left(\\frac1z+e^{z-1}\\right)z_x=y"
+            },
+            {
+              "text": "③ 求导完成后代z1、y1/2。",
+              "latex": "(1+1)z_x=\\frac12\\Longrightarrow\\left.z_x\\right|_{(2,1/2)}=\\frac14"
+            }
+          ],
+          "knowledge": [
+            "隐变量点值",
+            "固定另一变量",
+            "链式偏导",
+            "非零系数"
+          ],
+          "difficulty": "如果先把z代成1再求偏导，会把隐变量的变化误删掉。",
+          "breakthrough": "把“定位z的值”和“符号求导”分两步，代数式求导后才代点。",
+          "check": "原方程在目标点成立，系数2非零；代回导数等式两边均1/2。",
+          "errorsAndRemediation": [
+            {
+              "wrong": "lnz导成1/z无zx",
+              "returnAnchor": "DPART-B01",
+              "action": "每项带zx"
+            },
+            {
+              "wrong": "把z点值猜为xy",
+              "returnAnchor": "DPART-B02",
+              "action": "先解lnz+e^(z−1)=1"
+            }
+          ]
+        },
+        "mathematicsInterface": {
+          "reportPath": "work/agents/2023/fullbook-audit/batch01-review.json",
+          "reportSha256": "6880f5d6d845e1b47aa3ec6507de7b1e762d79e973914e910bf9befff28fb699",
+          "result": "1/4",
+          "stableMainSolution": "ln z+exp(z-1)=xy。在(2,1/2)，xy=1，z=1满足；左侧对z导数1/z+exp(z-1)>0（z>0）故值唯一且隐函数条件成立。固定y对x求导：(1/z+exp(z-1))zₓ=y；代z1,y1/2得1/4。先求z再代导数，不可把z当常数。这是多元隐函数偏导，与一元隐函数规则相关但知识域不能混为一元。",
+          "sourceComparison": "本批完整原卷及解析页实际查看；题干/结果一致，主解补齐条件。",
+          "actor": "Astra既有完整数学接口；本代理据此复算及写完整教学，不称盲解。"
+        },
+        "actualOriginalQuestions": [
+          {
+            "id": "M2-2018-Q13-WHOLE",
+            "originalMarker": null,
+            "rangeKind": "unnumbered-whole",
+            "text": "设函数 $z=z(x,y)$ 由方程 $\\ln z+e^{z-1}=xy$ 确定，则 $\\left.\\dfrac{\\partial z}{\\partial x}\\right|_{(2,\\frac12)}=$ ______。",
+            "sharedConditions": "设函数 $z=z(x,y)$ 由方程 $\\ln z+e^{z-1}=xy$ 确定，则 $\\left.\\dfrac{\\partial z}{\\partial x}\\right|_{(2,\\frac12)}=$ ______。",
+            "mathematics": {
+              "result": "1/4",
+              "connectedDerivationRef": "#/questionRecords/0/completeParentTeaching"
+            },
+            "teaching": {
+              "goal": "先确定目标点的z值，再求固定y时的x偏导。",
+              "conditionsAndUses": [
+                {
+                  "condition": "lnz限定z>0",
+                  "use": "求出的隐变量值和除式都在合法实域。"
+                },
+                {
+                  "condition": "目标点 $(2,1/2)$",
+                  "use": "先有xy=1，再由原式确认z1，不能直接把z当常数1后求导。"
+                }
+              ],
+              "selectionReason": "原方程已把z隐含确定，直接固定y按链式求导，最后代点。",
+              "firstWrittenLine": "x=2,\\ y=\\frac12\\Longrightarrow \\ln z+e^{z-1}=1,\\quad z=1.",
+              "completeLessonRef": "#/questionRecords/0/completeParentTeaching",
+              "retainAllPartsInOrder": true
+            }
+          }
+        ]
+      },
+      "M2-2025-Q01": {
+        "parentId": "M2-2025-Q01",
+        "rangeIds": [
+          "M2-2025-Q01-WHOLE"
+        ],
+        "fullStem": "题干原文 设函数 $z=z(x,y)$ 由 $z+\\ln z-\\displaystyle\\int_y^x e^{-t^2}\\,dt=0$ 确定，则 $\\dfrac{\\partial z}{\\partial x}+\\dfrac{\\partial z}{\\partial y}=$（ ）。 $\\dfrac z{z+1}(e^{-x^2}-e^{-y^2})$ $\\dfrac z{z+1}(e^{-x^2}+e^{-y^2})$ $-\\dfrac z{z+1}(e^{-x^2}-e^{-y^2})$ $-\\dfrac z{z+1}(e^{-x^2}+e^{-y^2})$",
+        "kind": "choice",
+        "score": 5,
+        "sourceGraphics": {
+          "status": "主控已核本题无独立题图",
+          "items": []
+        },
+        "sources": [
+          {
+            "sourceId": "src9",
+            "relativePath": "资料/真题原卷/2025年考研数学（二）真题.pdf",
+            "physicalPage": 2,
+            "printedPage": "2",
+            "sha256": "1830ccc34bd127f76b526222d501f11b63bee69a783a4c5984fd83e0f260fd51",
+            "image": "work\\agents\\2023\\fullbook-audit\\2025-paper-p2.png",
+            "actuallyViewed": true,
+            "kind": "paper",
+            "thisAgentActuallyViewed": true,
+            "pageVerification": "本轮作者已实看完整原页；不等于主控验收。",
+            "thisAgentVisualEvidence": "work/agents/figures-typeset/fullbook-derivative-teaching/source-pages/2025-paper-p02.png"
+          },
+          {
+            "sourceId": "src22",
+            "relativePath": "资料/答案解析/数学二解析2025.pdf",
+            "physicalPage": 1,
+            "printedPage": "1",
+            "sha256": "0146c0edf822c6c9d857eb29a81b260f35a6c382340402b71610e893ceef1141",
+            "image": "work\\agents\\2023\\fullbook-audit\\2025-answer-p1.png",
+            "actuallyViewed": true,
+            "kind": "answer",
+            "thisAgentActuallyViewed": true,
+            "pageVerification": "本轮作者已实看完整原页；不等于主控验收。",
+            "thisAgentVisualEvidence": "work/agents/figures-typeset/fullbook-derivative-teaching/source-pages/2025-answer-p01.png"
+          }
+        ],
+        "independence": "基于已经读取的Astra完整数学写教学，并作自身逐步核算；不计独立盲解，不冒称主控通过。",
+        "options": [
+          {
+            "label": "A",
+            "latex": "\\frac z{z+1}(e^{-x^2}-e^{-y^2})"
+          },
+          {
+            "label": "B",
+            "latex": "\\frac z{z+1}(e^{-x^2}+e^{-y^2})"
+          },
+          {
+            "label": "C",
+            "latex": "-\\frac z{z+1}(e^{-x^2}-e^{-y^2})"
+          },
+          {
+            "label": "D",
+            "latex": "-\\frac z{z+1}(e^{-x^2}+e^{-y^2})"
+          }
+        ],
+        "authorOnlyReserved": false,
+        "completeParentTeaching": [
+          {
+            "parentId": "M2-2025-Q01",
+            "goal": "完整求两个偏导之和并核四选项。",
+            "conditionsAndUses": [
+              {
+                "condition": "z>0",
+                "use": "系数1+1/z为正，可解偏导。"
+              },
+              {
+                "condition": "积分同时含x上限和y下限",
+                "use": "固定变量分别求导，跟踪下限负号。"
+              }
+            ],
+            "selectionReason": "先把积分移到等式一侧，左右变量角色清楚后分别求偏导再相加。",
+            "firstWrittenLine": "z+\\ln z=\\int_y^xe^{-t^2}dt,\\qquad z>0.",
+            "blocks": [
+              {
+                "text": "① 左侧对z导数为1+1/z>0，且函数从负无穷严格增加到正无穷，因此对任一有限积分值有唯一正z；所需局部可微也成立。"
+              },
+              {
+                "text": "② 固定y求x偏导。积分只有上限x变化。",
+                "latex": "\\left(1+\\frac1z\\right)z_x=e^{-x^2}\\Longrightarrow z_x=\\frac z{z+1}e^{-x^2}"
+              },
+              {
+                "text": "③ 固定x求y偏导，积分下限变化给负号。",
+                "latex": "\\left(1+\\frac1z\\right)z_y=-e^{-y^2}\\Longrightarrow z_y=-\\frac z{z+1}e^{-y^2}"
+              },
+              {
+                "text": "④ 提取公因子相加，得到A。B把下限项误写正，C把整体方向翻转，D两处都不符。",
+                "latex": "z_x+z_y=\\frac z{z+1}\\left(e^{-x^2}-e^{-y^2}\\right)"
+              }
+            ],
+            "knowledge": [
+              "隐偏导",
+              "上下限基本定理",
+              "固定变量",
+              "符号合并"
+            ],
+            "difficulty": "积分前负号与下限负号常被混写，先移项后求偏导更容易保持同一等式方向。",
+            "breakthrough": "每次只让一个显变量动，再把两条已经求出的等式相加。",
+            "check": "z/(z+1)>0；z_x为正、z_y为负，与上限增加积分增、下限增加积分减相符。",
+            "errorsAndRemediation": [
+              {
+                "wrong": "下限项也取正",
+                "returnAnchor": "DPART-B03",
+                "action": "用A(x)−A(y)"
+              },
+              {
+                "wrong": "lnz少带zx或zy",
+                "returnAnchor": "DPART-B01",
+                "action": "系数统一1+1/z"
+              }
+            ]
+          }
+        ],
+        "teaching": {
+          "parentId": "M2-2025-Q01",
+          "goal": "完整求两个偏导之和并核四选项。",
+          "conditionsAndUses": [
+            {
+              "condition": "z>0",
+              "use": "系数1+1/z为正，可解偏导。"
+            },
+            {
+              "condition": "积分同时含x上限和y下限",
+              "use": "固定变量分别求导，跟踪下限负号。"
+            }
+          ],
+          "selectionReason": "先把积分移到等式一侧，左右变量角色清楚后分别求偏导再相加。",
+          "firstWrittenLine": "z+\\ln z=\\int_y^xe^{-t^2}dt,\\qquad z>0.",
+          "blocks": [
+            {
+              "text": "① 左侧对z导数为1+1/z>0，且函数从负无穷严格增加到正无穷，因此对任一有限积分值有唯一正z；所需局部可微也成立。"
+            },
+            {
+              "text": "② 固定y求x偏导。积分只有上限x变化。",
+              "latex": "\\left(1+\\frac1z\\right)z_x=e^{-x^2}\\Longrightarrow z_x=\\frac z{z+1}e^{-x^2}"
+            },
+            {
+              "text": "③ 固定x求y偏导，积分下限变化给负号。",
+              "latex": "\\left(1+\\frac1z\\right)z_y=-e^{-y^2}\\Longrightarrow z_y=-\\frac z{z+1}e^{-y^2}"
+            },
+            {
+              "text": "④ 提取公因子相加，得到A。B把下限项误写正，C把整体方向翻转，D两处都不符。",
+              "latex": "z_x+z_y=\\frac z{z+1}\\left(e^{-x^2}-e^{-y^2}\\right)"
+            }
+          ],
+          "knowledge": [
+            "隐偏导",
+            "上下限基本定理",
+            "固定变量",
+            "符号合并"
+          ],
+          "difficulty": "积分前负号与下限负号常被混写，先移项后求偏导更容易保持同一等式方向。",
+          "breakthrough": "每次只让一个显变量动，再把两条已经求出的等式相加。",
+          "check": "z/(z+1)>0；z_x为正、z_y为负，与上限增加积分增、下限增加积分减相符。",
+          "errorsAndRemediation": [
+            {
+              "wrong": "下限项也取正",
+              "returnAnchor": "DPART-B03",
+              "action": "用A(x)−A(y)"
+            },
+            {
+              "wrong": "lnz少带zx或zy",
+              "returnAnchor": "DPART-B01",
+              "action": "系数统一1+1/z"
+            }
+          ]
+        },
+        "mathematicsInterface": {
+          "reportPath": "work/agents/2023/fullbook-audit/batch01-review.json",
+          "reportSha256": "6880f5d6d845e1b47aa3ec6507de7b1e762d79e973914e910bf9befff28fb699",
+          "result": "A",
+          "stableMainSolution": "F=z+lnz-∫_y^x exp(-t²)dt=0，z>0，F_z=1+1/z>0。固定y对x求导：(1+1/z)zₓ=exp(-x²)；固定x对y求导：(1+1/z)zᵧ=-exp(-y²)。所以和=z/(z+1)[exp(-x²)-exp(-y²)]，选A。下限导数的负号应与原式积分前负号一并跟踪。z+lnz从-∞严格增至+∞，故对任意有限x,y皆有唯一正解；无z=-1分支。",
+          "sourceComparison": "本批完整原卷及解析页实际查看；题干/结果一致，主解补齐条件。",
+          "actor": "Astra既有完整数学接口；本代理据此复算及写完整教学，不称盲解。"
+        },
+        "actualOriginalQuestions": [
+          {
+            "id": "M2-2025-Q01-WHOLE",
+            "originalMarker": null,
+            "rangeKind": "unnumbered-whole",
+            "text": "题干原文 设函数 $z=z(x,y)$ 由 $z+\\ln z-\\displaystyle\\int_y^x e^{-t^2}\\,dt=0$ 确定，则 $\\dfrac{\\partial z}{\\partial x}+\\dfrac{\\partial z}{\\partial y}=$（ ）。 $\\dfrac z{z+1}(e^{-x^2}-e^{-y^2})$ $\\dfrac z{z+1}(e^{-x^2}+e^{-y^2})$ $-\\dfrac z{z+1}(e^{-x^2}-e^{-y^2})$ $-\\dfrac z{z+1}(e^{-x^2}+e^{-y^2})$",
+            "sharedConditions": "题干原文 设函数 $z=z(x,y)$ 由 $z+\\ln z-\\displaystyle\\int_y^x e^{-t^2}\\,dt=0$ 确定，则 $\\dfrac{\\partial z}{\\partial x}+\\dfrac{\\partial z}{\\partial y}=$（ ）。 $\\dfrac z{z+1}(e^{-x^2}-e^{-y^2})$ $\\dfrac z{z+1}(e^{-x^2}+e^{-y^2})$ $-\\dfrac z{z+1}(e^{-x^2}-e^{-y^2})$ $-\\dfrac z{z+1}(e^{-x^2}+e^{-y^2})$",
+            "mathematics": {
+              "result": "A",
+              "connectedDerivationRef": "#/questionRecords/1/completeParentTeaching"
+            },
+            "teaching": {
+              "goal": "完整求两个偏导之和并核四选项。",
+              "conditionsAndUses": [
+                {
+                  "condition": "z>0",
+                  "use": "系数1+1/z为正，可解偏导。"
+                },
+                {
+                  "condition": "积分同时含x上限和y下限",
+                  "use": "固定变量分别求导，跟踪下限负号。"
+                }
+              ],
+              "selectionReason": "先把积分移到等式一侧，左右变量角色清楚后分别求偏导再相加。",
+              "firstWrittenLine": "z+\\ln z=\\int_y^xe^{-t^2}dt,\\qquad z>0.",
+              "completeLessonRef": "#/questionRecords/1/completeParentTeaching",
+              "retainAllPartsInOrder": true
+            }
+          }
+        ]
+      }
+    },
+    "reservedIndependent": [
+      "M2-2023-Q03",
+      "M2-2024-Q04",
+      "M2-2020-Q05",
+      "M2-2024-Q05"
+    ],
+    "exportPolicy": "只导出sections；作者快照和独立题不导出",
+    "navigation": "后置"
+  }
+}

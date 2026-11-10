@@ -1,0 +1,357 @@
+{
+  "schemaVersion": "main-learning-body-v1",
+  "unitId": "U66",
+  "workedParentIds": [
+    "M2-2019-Q23"
+  ],
+  "sections": [
+    {
+      "id": "U66_START",
+      "title": "目标不是对角阵：直接把AP=PB拆成列方程",
+      "level": 2,
+      "blocks": [
+        {
+          "kind": "paragraph",
+          "text": "先会U60的相似不变量、U64的特征向量求法及U13“把常数列带着一起算”及自由变量部分的方程求解。目标B含非对角元时，P的列未必全是A的特征向量；应先看右乘B怎样组合P的列。"
+        }
+      ]
+    },
+    {
+      "id": "TRACE_INVARIANT",
+      "title": "求参数可先用迹与行列式",
+      "level": 2,
+      "blocks": [
+        {
+          "kind": "paragraph",
+          "text": "方阵的迹就是主对角元之和，记tr(A)。由矩阵乘法，tr(XY)是所有xijyji之和，交换两重求和顺序便得到tr(XY)=tr(YX)。所以："
+        },
+        {
+          "kind": "equation",
+          "latex": "\\operatorname{tr}(P^{-1}AP)=\\operatorname{tr}(PP^{-1}A)=\\operatorname{tr}(A).",
+          "editable": true
+        },
+        {
+          "kind": "paragraph",
+          "text": "相似也保持行列式。迹与行列式常能先锁定参数，但它们相同只是必要条件；存在所求可逆P仍要验证。"
+        }
+      ]
+    },
+    {
+      "id": "NOND_DIAGONAL_TARGET",
+      "title": "2019年第23题：非对角元会把前一列带入",
+      "level": 2,
+      "blocks": [
+        {
+          "kind": "question",
+          "parentId": "M2-2019-Q23",
+          "rangeIds": [
+            "M2-2019-Q23-P01",
+            "M2-2019-Q23-P02"
+          ],
+          "stem": "（23）（本题满分11分）已知矩阵 $A=\\begin{pmatrix}-2&-2&1\\\\2&x&-2\\\\0&0&-2\\end{pmatrix}$ 与 $B=\\begin{pmatrix}2&1&0\\\\0&-1&0\\\\0&0&y\\end{pmatrix}$ 相似。 （Ⅰ）求x，y； （Ⅱ）求可逆矩阵P，使得 $P^{-1}AP=B$。",
+          "options": [],
+          "score": 11,
+          "sources": [
+            {
+              "sourceId": "src16",
+              "kind": "answer",
+              "relativePath": "资料/答案解析/数学二解析2019.pdf",
+              "physicalPage": 7,
+              "printedPage": null,
+              "sha256": "9b4d596acfa9e88c1ed468c0af0fbfa05b18d6053ee83da90e7ee01b2473516c",
+              "pageVerification": "历史定位，待本轮逐页核对"
+            },
+            {
+              "sourceId": "src16",
+              "kind": "answer",
+              "relativePath": "资料/答案解析/数学二解析2019.pdf",
+              "physicalPage": 8,
+              "printedPage": null,
+              "sha256": "9b4d596acfa9e88c1ed468c0af0fbfa05b18d6053ee83da90e7ee01b2473516c",
+              "pageVerification": "历史定位，待本轮逐页核对"
+            },
+            {
+              "sourceId": "src3",
+              "kind": "paper",
+              "relativePath": "资料/真题原卷/2019年考研数学（二）真题.pdf",
+              "physicalPage": 4,
+              "printedPage": 4,
+              "sha256": "283a55598e5cc520eff263ae30ed5c5eaf3896bb46435ac720a07871a6cd01a9",
+              "pageVerification": "主控原页已核"
+            }
+          ],
+          "originalParts": [
+            {
+              "rangeId": "M2-2019-Q23-P01",
+              "marker": "（Ⅰ）"
+            },
+            {
+              "rangeId": "M2-2019-Q23-P02",
+              "marker": "（Ⅱ）"
+            }
+          ]
+        },
+        {
+          "kind": "note",
+          "text": "第Ⅰ问考点：相似保持迹与行列式。突破：先列两个简单标量关系，避免一开始解九个未知数。",
+          "styleRole": "旁注"
+        },
+        {
+          "kind": "equation",
+          "latex": "\\operatorname{tr}(A)=x-4,\\quad\\operatorname{tr}(B)=1+y,\\quad |A|=(-2)(-2x+4)=4x-8,\\quad |B|=-2y.",
+          "editable": true
+        },
+        {
+          "kind": "equation",
+          "latex": "x-4=1+y,\\qquad4x-8=-2y\\quad\\Rightarrow\\quad\\boxed{x=3,\\ y=-2}.",
+          "editable": true
+        },
+        {
+          "kind": "note",
+          "text": "第Ⅱ问考点：AP=PB的列对应。输入是第Ⅰ问的具体A、B；难点在第二列混入第一列，不能照搬对角化。",
+          "styleRole": "旁注"
+        },
+        {
+          "kind": "paragraph",
+          "text": "设 $P=(p_1,p_2,p_3)$。目标B的三列依次为(2,0,0)、(1,−1,0)、(0,0,−2)，所以："
+        },
+        {
+          "kind": "equation",
+          "latex": "Ap_1=2p_1,\\qquad Ap_2=p_1-p_2,\\qquad Ap_3=-2p_3.",
+          "editable": true
+        },
+        {
+          "kind": "paragraph",
+          "text": "先求p1。解(A−2E)p1=0，第三行给w=0，第一行给−4u−2v=0。取u=1得p1=(1,−2,0)。再求p3："
+        },
+        {
+          "kind": "equation",
+          "latex": "(A+2E)p_3=0\\quad\\Rightarrow\\quad-2v+w=0,\\quad2u+5v-2w=0.",
+          "editable": true
+        },
+        {
+          "kind": "paragraph",
+          "text": "取v=2得u=−1、w=4，故p3=(−1,2,4)。第二列须解非齐次方程(A+E)p2=p1："
+        },
+        {
+          "kind": "equation",
+          "latex": "\\begin{pmatrix}-1&-2&1\\\\2&4&-2\\\\0&0&-1\\end{pmatrix}\\begin{pmatrix}u\\\\v\\\\w\\end{pmatrix}=\\begin{pmatrix}1\\\\-2\\\\0\\end{pmatrix}.",
+          "editable": true
+        },
+        {
+          "kind": "paragraph",
+          "text": "第三行给w=0，第一行给−u−2v=1；第二行正好是第一行的−2倍，不添新限制。取v=0得p2=(−1,0,0)。于是："
+        },
+        {
+          "kind": "equation",
+          "latex": "\\boxed{P=\\begin{pmatrix}1&-1&-1\\\\-2&0&2\\\\0&0&4\\end{pmatrix},\\qquad |P|=-8\\ne0.}",
+          "editable": true
+        },
+        {
+          "kind": "equation",
+          "latex": "Ap_1=\\begin{pmatrix}2\\\\-4\\\\0\\end{pmatrix}=2p_1,\\quad Ap_2=\\begin{pmatrix}2\\\\-2\\\\0\\end{pmatrix}=p_1-p_2,\\quad Ap_3=\\begin{pmatrix}2\\\\-4\\\\-8\\end{pmatrix}=-2p_3.",
+          "editable": true
+        },
+        {
+          "kind": "paragraph",
+          "text": "三列核完给AP=PB，再由P可逆得到P逆AP=B，也证实第Ⅰ问的参数确实可行。"
+        },
+        {
+          "kind": "note",
+          "text": "不必求P逆来回查，逐列乘A更省算。若第二列错成−p2，返回B的第二列(1,−1,0)，它要求p1−p2；若求得P行列式为0，须更换方程解的自由参数，不能直接使用。",
+          "styleRole": "旁注"
+        },
+        {
+          "kind": "note",
+          "text": "考场保留迹、行列式的两条参数方程与x、y结果，再写三条列方程、所取P及其非零行列式；自由参数如何试选的说明可压缩，AP=PB的核对须保留。",
+          "styleRole": "旁注"
+        }
+      ]
+    }
+  ],
+  "authorMetadata": {
+    "sourceSnapshots": {
+      "M2-2019-Q23": {
+        "id": "M2-2019-Q23",
+        "legacyKey": "2019:23",
+        "year": 2019,
+        "exam": "全国硕士研究生招生考试",
+        "subject": "数学（二）",
+        "paperIdentity": "用户提供本地题卷，不冒称官方全文逐字认证",
+        "questionNumber": 23,
+        "kind": "solution",
+        "score": 11,
+        "scoreEvidence": {
+          "kind": "previously-verified-complete-stem",
+          "recordId": "new-t19-23",
+          "sourceId": "src3",
+          "page": 4,
+          "exactText": "本题满分11分"
+        },
+        "fullStem": "题干原文 （23）（本题满分11分）已知矩阵 \\(A=\\begin{pmatrix}-2&-2&1\\\\2&x&-2\\\\0&0&-2\\end{pmatrix}\\) 与 \\(B=\\begin{pmatrix}2&1&0\\\\0&-1&0\\\\0&0&y\\end{pmatrix}\\) 相似。 （Ⅰ）求x，y； （Ⅱ）求可逆矩阵P，使得 \\(P^{-1}AP=B\\)。",
+        "fullStemStatus": "原转录逐字保留；待本轮完整原页核验后形成核准题面",
+        "originalTranscriptions": [
+          {
+            "id": "new-t19-23",
+            "stem": "题干原文 （23）（本题满分11分）已知矩阵 \\(A=\\begin{pmatrix}-2&-2&1\\\\2&x&-2\\\\0&0&-2\\end{pmatrix}\\) 与 \\(B=\\begin{pmatrix}2&1&0\\\\0&-1&0\\\\0&0&y\\end{pmatrix}\\) 相似。 （Ⅰ）求x，y； （Ⅱ）求可逆矩阵P，使得 \\(P^{-1}AP=B\\)。",
+            "knowledge": "6 · 考查知识点 相似关系；迹与行列式不变性；三角矩阵行列式；参数联立。 6 · 考查知识点 相似变换矩阵构造；矩阵右乘的列组合；非对角目标矩阵；线性方程组；可逆性与AP=PB验算。",
+            "sourceLinks": [
+              {
+                "id": "src3",
+                "page": 4
+              },
+              {
+                "id": "src16",
+                "page": 7
+              },
+              {
+                "id": "src16",
+                "page": 8
+              }
+            ]
+          }
+        ],
+        "sourceRecordAliases": [
+          "new-t19-23"
+        ],
+        "sources": [
+          {
+            "sourceId": "src16",
+            "kind": "answer",
+            "relativePath": "资料/答案解析/数学二解析2019.pdf",
+            "physicalPage": 7,
+            "printedPage": null,
+            "sha256": "9b4d596acfa9e88c1ed468c0af0fbfa05b18d6053ee83da90e7ee01b2473516c",
+            "pageVerification": "历史定位，待本轮逐页核对"
+          },
+          {
+            "sourceId": "src16",
+            "kind": "answer",
+            "relativePath": "资料/答案解析/数学二解析2019.pdf",
+            "physicalPage": 8,
+            "printedPage": null,
+            "sha256": "9b4d596acfa9e88c1ed468c0af0fbfa05b18d6053ee83da90e7ee01b2473516c",
+            "pageVerification": "历史定位，待本轮逐页核对"
+          },
+          {
+            "sourceId": "src3",
+            "kind": "paper",
+            "relativePath": "资料/真题原卷/2019年考研数学（二）真题.pdf",
+            "physicalPage": 4,
+            "printedPage": 4,
+            "sha256": "283a55598e5cc520eff263ae30ed5c5eaf3896bb46435ac720a07871a6cd01a9",
+            "pageVerification": "主控原页已核"
+          }
+        ],
+        "ranges": [
+          "M2-2019-Q23-P01",
+          "M2-2019-Q23-P02"
+        ],
+        "graphics": {
+          "status": "主控已核无独立原题图",
+          "items": []
+        },
+        "historicalAnalysis": {
+          "key": "2019:23",
+          "completeTarget": "已知给定含参A与B相似，(Ⅰ)求x、y；(Ⅱ)求满足P^−1AP=B的一个可逆矩阵P。",
+          "syllabusDomains": [
+            "L5",
+            "L4",
+            "L2"
+          ],
+          "requiredAbilities": [
+            "用相似不变量确定参数",
+            "求解AP=PB并选可逆解",
+            "验证相似变换"
+          ],
+          "dependencyChain": [
+            "相似不变量确定x、y→在确定矩阵间构造相似矩阵P"
+          ],
+          "conditionTraps": [
+            "A与B含不同参数",
+            "B不是对角矩阵",
+            "P要求可逆"
+          ],
+          "reviewNotes": "",
+          "stemReadInFull": true,
+          "originalPdfReopened": false,
+          "agentDomainProposal": [
+            "L5",
+            "L4",
+            "L2"
+          ],
+          "rootFullTranscriptionRead": true,
+          "rootTaskAndScopeReviewed": true,
+          "analysisStatus": "完整原题任务分析；非教学或原题全解验收"
+        },
+        "materialDifferences": [],
+        "wholeClassification": {
+          "decision": null,
+          "singleMethodAlternative": "待固定粒度并独立求解后审查"
+        },
+        "reviewStatus": {
+          "source": "主控原卷核读完成；材料差异仍按范围保留",
+          "mathematics": "待完整重算",
+          "classification": "候选待裁定",
+          "teaching": "待审",
+          "release": "未发布"
+        },
+        "sourceAuditCandidate": {
+          "parentId": "M2-2019-Q23",
+          "paperPhysicalPages": [
+            4
+          ],
+          "answerPhysicalPages": [
+            7,
+            8
+          ],
+          "paperPageImage": [
+            "work/agents/2019/paper-4.png"
+          ],
+          "answerPageImage": [
+            "work/agents/2019/answer-7.png",
+            "work/agents/2019/answer-8.png"
+          ],
+          "visualReview": true,
+          "checkedItems": [
+            "题号与分值",
+            "完整条件与所求",
+            "无选项",
+            "上下标、区间、导数、积分界、矩阵全部分量",
+            "全部原编号",
+            "无独立图示"
+          ],
+          "rangeCount": 2,
+          "numbering": [
+            "（Ⅰ）求x，y；",
+            "（Ⅱ）求可逆矩阵P，使得P⁻¹AP=B。"
+          ],
+          "transcriptionActions": [],
+          "differences": [],
+          "comparison": "已对照解析；数学主控仍须独立重算，不能将本记录当教学通过。"
+        },
+        "verifiedStem": "（23）（本题满分11分）已知矩阵 \\(A=\\begin{pmatrix}-2&-2&1\\\\2&x&-2\\\\0&0&-2\\end{pmatrix}\\) 与 \\(B=\\begin{pmatrix}2&1&0\\\\0&-1&0\\\\0&0&y\\end{pmatrix}\\) 相似。 （Ⅰ）求x，y； （Ⅱ）求可逆矩阵P，使得 \\(P^{-1}AP=B\\)。",
+        "verifiedStemStatus": "主控已实看原卷全部题面核对；历史转录完整保留，作者旁注已与原题分开",
+        "paperReview": {
+          "actor": "/root",
+          "date": "2026-11-01",
+          "physicalPages": [
+            4
+          ],
+          "printedPages": [
+            4
+          ],
+          "images": [
+            "work/agents/2019/paper-4.png"
+          ],
+          "sourceHash": "283a55598e5cc520eff263ae30ed5c5eaf3896bb46435ac720a07871a6cd01a9",
+          "scope": "完整原题、选项、原问和图示；非数学分类教学验收",
+          "notes": []
+        }
+      }
+    },
+    "exportPolicy": "只导出sections",
+    "stage": "隔离审稿，状态以验收总表为准",
+    "navigation": "后置"
+  }
+}

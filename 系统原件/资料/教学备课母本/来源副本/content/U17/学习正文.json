@@ -1,0 +1,358 @@
+{
+  "schemaVersion": "main-learning-body-v1",
+  "unitId": "U17",
+  "workedParentIds": [
+    "M2-2017-Q03"
+  ],
+  "sections": [
+    {
+      "id": "U17_START",
+      "title": "复合数列极限：先用已知收敛",
+      "level": 2,
+      "blocks": [
+        {
+          "kind": "question",
+          "parentId": "M2-2017-Q03",
+          "rangeIds": [
+            "M2-2017-Q03-WHOLE"
+          ],
+          "stem": "设数列 \\(\\{x_n\\}\\) 收敛，则（ ）。",
+          "options": [
+            {
+              "label": "A",
+              "text": "当 $\\lim_{n\\to\\infty}(\\sin x_n)=0$ 时，$\\lim_{n\\to\\infty}x_n=0$。"
+            },
+            {
+              "label": "B",
+              "text": "当 $\\lim_{n\\to\\infty}(x_n+\\sqrt{|x_n|})=0$ 时，$\\lim_{n\\to\\infty}x_n=0$。"
+            },
+            {
+              "label": "C",
+              "text": "当 $\\lim_{n\\to\\infty}(x_n+x_n^2)=0$ 时，$\\lim_{n\\to\\infty}x_n=0$。"
+            },
+            {
+              "label": "D",
+              "text": "当 $\\lim_{n\\to\\infty}(x_n+\\sin x_n)=0$ 时，$\\lim_{n\\to\\infty}x_n=0$。"
+            }
+          ],
+          "score": 4,
+          "sources": [
+            {
+              "sourceId": "src14",
+              "kind": "answer",
+              "relativePath": "资料/答案解析/数学二解析2017.pdf",
+              "physicalPage": 1,
+              "printedPage": null,
+              "sha256": "1d3139cd551956372dec524156132f099a54f23eb05812d07feec9679000bb16",
+              "pageVerification": "历史定位，待本轮逐页核对"
+            },
+            {
+              "sourceId": "src1",
+              "kind": "paper",
+              "relativePath": "资料/真题原卷/2017年考研数学（二）真题.pdf",
+              "physicalPage": 1,
+              "printedPage": 1,
+              "sha256": "a9628443881a31ebeafa9b2e6599adb1e2cfff72c8fe01adc9547ff53663f839",
+              "pageVerification": "主控原页已核"
+            }
+          ],
+          "originalParts": []
+        },
+        {
+          "kind": "paragraph",
+          "text": "目标是判断哪一项条件能保证原极限为0。已知原列收敛，第一笔可以设有限极限；逐项核外函数方程是否还有非零根。"
+        },
+        {
+          "kind": "note",
+          "text": "考点：连续函数传递极限、充分条件和反例。难点：复合式趋0，不等于里面的数也趋0。",
+          "styleRole": "旁注"
+        }
+      ]
+    },
+    {
+      "id": "SEQ_LIMIT_BASIC",
+      "title": "收敛、常数列与连续代入",
+      "level": 2,
+      "blocks": [
+        {
+          "kind": "paragraph",
+          "text": "数列是一串按序号排列的数。写 $x_n\\to L$，表示任给正误差，序号足够大后，所有后面的项都落在 $L$ 两侧这个误差内。这里的收敛指有限实数极限。"
+        },
+        {
+          "kind": "equation",
+          "latex": "\\forall\\varepsilon>0,\\ \\exists N,\\ n>N\\Rightarrow |x_n-L|<\\varepsilon.",
+          "editable": true
+        },
+        {
+          "kind": "paragraph",
+          "text": "常数列 $x_n=c$ 每一项相同，它收敛于 $c$。若外函数 $H$ 在 $L$ 连续，可以从内向外传递极限："
+        },
+        {
+          "kind": "equation",
+          "latex": "x_n\\to L\\quad\\Longrightarrow\\quad H(x_n)\\to H(L).",
+          "editable": true
+        },
+        {
+          "kind": "paragraph",
+          "text": "倒过来要小心：同一个外值可能由不同的内值产生。错误选项只需一个满足全部条件的反例；正确选项则要覆盖任意满足条件的数列。"
+        }
+      ]
+    },
+    {
+      "id": "SEQ_COMP_WORKED",
+      "title": "四个选项逐一核对",
+      "level": 2,
+      "blocks": [
+        {
+          "kind": "equation",
+          "latex": "\\text{已知收敛，设}\\quad\\lim_{n\\to\\infty}x_n=L.",
+          "editable": true
+        },
+        {
+          "kind": "table",
+          "headers": [
+            "选项",
+            "极限条件变成什么",
+            "完整判断"
+          ],
+          "rows": [
+            [
+              "A",
+              "$\\sin L=0$",
+              "取常数列 $x_n=\\pi$，前提成立但极限非0，排除"
+            ],
+            [
+              "B",
+              "$L+\\sqrt{|L|}=0$",
+              "取常数列 $x_n=-1$，$-1+1=0$，排除"
+            ],
+            [
+              "C",
+              "$L+L^2=0$",
+              "仍取 $x_n=-1$，排除"
+            ],
+            [
+              "D",
+              "$L+\\sin L=0$",
+              "下面证明只能有零根"
+            ]
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "text": "对D，根方程给 $L=-\\sin L$。由 $|\\sin L|\\le1$，先得到 $|L|\\le1$。只需在 $[-1,1]$ 内检查根。"
+        },
+        {
+          "kind": "paragraph",
+          "text": "若 $0<L\\le1$，单位圆的符号给 $\\sin L>0$，故 $L+\\sin L>0$；若 $-1\\le L<0$，两项都负，和小于0。非零L均不可能使和为0，因此只能 $L=0$，D正确。"
+        },
+        {
+          "kind": "note",
+          "text": "反例是验证原命题的教学算式。原列收敛是题设，不能在别的题里擅自补上。",
+          "styleRole": "旁注"
+        },
+        {
+          "kind": "note",
+          "text": "考场先设有限L并用连续性代入。A/B/C各保留一个满足原条件的常数列反例；D写|L|≤1和正负同号的排除理由，再得L=0。连续代入的口头解释可压缩，不能只给选D或只举一个零数列。",
+          "styleRole": "旁注"
+        }
+      ]
+    },
+    {
+      "id": "SEQ_COMP_REMEDY",
+      "title": "检查与短补",
+      "level": 2,
+      "blocks": [
+        {
+          "kind": "table",
+          "headers": [
+            "最早卡点",
+            "补什么",
+            "返回动作"
+          ],
+          "rows": [
+            [
+              "没用题给收敛",
+              "收敛与连续代入",
+              "先设有限L，再写外函数方程"
+            ],
+            [
+              "以为外值0就能倒推",
+              "逐项反例",
+              "核π或−1是否满足前提"
+            ],
+            [
+              "只举例证明D",
+              "正负两类的符号证明",
+              "对任意非零L说明H不为0"
+            ]
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "text": "合上主册回做时，要同时写出前三项的合法反例和D的全范围理由。同题重做只检验保持；独立题的具体条件和解答在此不提前展示。"
+        }
+      ]
+    }
+  ],
+  "authorMetadata": {
+    "stage": "隔离审稿；分类及教学复核后接入",
+    "sourceFiles": [
+      "work/agents/figures-typeset/fullbook-limits/U-SEQ-COMP-complete-draft.json",
+      "work/agents/figures-typeset/fullbook-limits/U-SEQ-REC-complete-draft.json",
+      "work/agents/figures-typeset/fullbook-derivative-teaching/U-DERIV-PARTIAL-IMPLICIT-complete-draft.json"
+    ],
+    "originalSnapshots": {
+      "M2-2017-Q03": {
+        "parentId": "M2-2017-Q03",
+        "rangeIds": [
+          "M2-2017-Q03-WHOLE"
+        ],
+        "stem": "设数列 \\(\\{x_n\\}\\) 收敛，则（ ）。",
+        "options": [
+          {
+            "label": "A",
+            "text": "lim sin xn=0⇒lim xn=0",
+            "representation": "顺序核验用规范记法；完整公式仍见fullOriginalTextCandidate及页图"
+          },
+          {
+            "label": "B",
+            "text": "lim(xn+√|xn|)=0⇒lim xn=0",
+            "representation": "顺序核验用规范记法；完整公式仍见fullOriginalTextCandidate及页图"
+          },
+          {
+            "label": "C",
+            "text": "lim(xn+xn²)=0⇒lim xn=0",
+            "representation": "顺序核验用规范记法；完整公式仍见fullOriginalTextCandidate及页图"
+          },
+          {
+            "label": "D",
+            "text": "lim(xn+sin xn)=0⇒lim xn=0",
+            "representation": "顺序核验用规范记法；完整公式仍见fullOriginalTextCandidate及页图"
+          }
+        ],
+        "score": 4,
+        "kind": "choice",
+        "sources": [
+          {
+            "sourceId": "src14",
+            "kind": "answer",
+            "relativePath": "资料/答案解析/数学二解析2017.pdf",
+            "physicalPage": 1,
+            "printedPage": null,
+            "sha256": "1d3139cd551956372dec524156132f099a54f23eb05812d07feec9679000bb16",
+            "pageVerification": "历史定位，待本轮逐页核对"
+          },
+          {
+            "sourceId": "src1",
+            "kind": "paper",
+            "relativePath": "资料/真题原卷/2017年考研数学（二）真题.pdf",
+            "physicalPage": 1,
+            "printedPage": 1,
+            "sha256": "a9628443881a31ebeafa9b2e6599adb1e2cfff72c8fe01adc9547ff53663f839",
+            "pageVerification": "主控原页已核"
+          }
+        ],
+        "authorOnlyReserved": false,
+        "audience": "作者完整主解；独立题仅在完成尝试后导出订正",
+        "prerequisites": [
+          "A01",
+          "A02",
+          "L01"
+        ],
+        "answer": "D",
+        "independentDerivation": [
+          "已知原数列收敛，设极限L。连续性允许将四个复合表达式的极限改写为对应函数在L的值。",
+          "A假：理论反例常数列x_n=π，sin x_n=0而L=π非0。",
+          "B假：常数列x_n=−1给L+√|L|=0，L仍非0。",
+          "C假：同一常数列−1给L+L²=0，L非0。",
+          "D真：L+sinL=0。若L≠0，|sinL|<|L|，矛盾。严格不等式在0<|L|≤1时由基本三角不等式成立，|L|>1时由|sinL|≤1<|L|成立，|L|=1时|sin1|<1。故L=0。"
+        ],
+        "check": "不能擅自去掉题设收敛；A、B、C各用满足原条件的完整反例，D给出唯一根而不从sinL=0错误反推L=0。",
+        "classificationCandidate": "连续复合与反解极限；不以递推法硬套",
+        "teaching": {
+          "first": "\\text{由已知收敛，设 }\\lim_{n\\to\\infty}x_n=L.",
+          "steps": [
+            {
+              "text": "① 原数列收敛，才能设有限极限L；四个外函数都连续，所以条件化为对应关于L的方程。"
+            },
+            {
+              "text": "② A只给sin L=0，不保证L=0；常数列π满足条件却不满足结论。B和C同取常数列−1，分别有−1+√1=0、−1+1=0，均不能推出L=0。"
+            },
+            {
+              "text": "③ D的方程是L+sin L=0；若L非0，由|sin L|<|L|矛盾，故L=0。",
+              "math": "L+\\sin L=0\\Longrightarrow |L|=|\\sin L|\\Longrightarrow L=0"
+            },
+            {
+              "text": "④ D正确。反例只是理论说明，未新增练习题。"
+            }
+          ],
+          "goal": "判断哪种复合极限条件足以推出已收敛数列的极限为0。",
+          "why": "先用已有收敛条件把问题降为一个常数方程，再核方程是否有额外根。",
+          "difficulty": "外函数可能把多个原值压成同一值，不能随意反推。",
+          "selectionReason": "先设有限L再逐项解外函数方程",
+          "breakthrough": "反推要核唯一范围；按本题第一笔依次落实，不转入本题未要求的其他任务。",
+          "errorsAndRemediation": [
+            {
+              "wrong": "不设已知极限就猜列",
+              "returnAnchor": "SEQ-C01",
+              "action": "先设L"
+            },
+            {
+              "wrong": "平方后漏负解",
+              "returnAnchor": "SEQ-C02",
+              "action": "保留实范围内全部根"
+            }
+          ]
+        },
+        "sourceAnswerComparison": "答案一致，已先独立落盘再实看对应解析",
+        "reviewStatus": "待主控独立复核与用途批准，不授发布",
+        "completeParentTeaching": [
+          {
+            "first": "\\text{由已知收敛，设 }\\lim_{n\\to\\infty}x_n=L.",
+            "steps": [
+              {
+                "text": "① 原数列收敛，才能设有限极限L；四个外函数都连续，所以条件化为对应关于L的方程。"
+              },
+              {
+                "text": "② A只给sin L=0，不保证L=0；常数列π满足条件却不满足结论。B和C同取常数列−1，分别有−1+√1=0、−1+1=0，均不能推出L=0。"
+              },
+              {
+                "text": "③ D的方程是L+sin L=0；若L非0，由|sin L|<|L|矛盾，故L=0。",
+                "math": "L+\\sin L=0\\Longrightarrow |L|=|\\sin L|\\Longrightarrow L=0"
+              },
+              {
+                "text": "④ D正确。反例只是理论说明，未新增练习题。"
+              }
+            ],
+            "goal": "判断哪种复合极限条件足以推出已收敛数列的极限为0。",
+            "why": "先用已有收敛条件把问题降为一个常数方程，再核方程是否有额外根。",
+            "difficulty": "外函数可能把多个原值压成同一值，不能随意反推。",
+            "selectionReason": "先设有限L再逐项解外函数方程",
+            "breakthrough": "反推要核唯一范围；按本题第一笔依次落实，不转入本题未要求的其他任务。",
+            "errorsAndRemediation": [
+              {
+                "wrong": "不设已知极限就猜列",
+                "returnAnchor": "SEQ-C01",
+                "action": "先设L"
+              },
+              {
+                "wrong": "平方后漏负解",
+                "returnAnchor": "SEQ-C02",
+                "action": "保留实范围内全部根"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "reservedIndependent": [
+      "M2-2023-Q03",
+      "M2-2024-Q04",
+      "M2-2020-Q05",
+      "M2-2024-Q05"
+    ],
+    "exportPolicy": "只导出sections；作者快照和独立题不导出",
+    "navigation": "后置"
+  }
+}

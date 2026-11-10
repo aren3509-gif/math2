@@ -1,0 +1,77 @@
+{
+  "stage": "选法完成，待完整独审",
+  "decisions": [
+    {
+      "parentId": "M2-2017-Q14",
+      "originalRangeIds": [
+        "M2-2017-Q14-WHOLE"
+      ],
+      "completeTask": "由给定特征向量求参数a",
+      "selectedRoute": "先乘Av，按同一λ逐分量比较",
+      "alternatives": [
+        "求完整特征多项式可行但多余；逐分量除法有零分量风险"
+      ],
+      "selectionReasons": [
+        "利用已知非零向量，第一分量立即定λ，最少运算"
+      ],
+      "conditionsAndBranches": [
+        "特征向量非零；同一λ满足全部分量；不将零分量作除数"
+      ],
+      "checkAction": "a−1时Av=(1,1,2)，所有分量同时符合"
+    },
+    {
+      "parentId": "M2-2017-Q07",
+      "originalRangeIds": [
+        "M2-2017-Q07-WHOLE"
+      ],
+      "completeTask": "求A作用于三个给定列向量之和",
+      "selectedRoute": "先左乘P得AP=PΛ，按列对应，再线性相加",
+      "alternatives": [
+        "显式求P逆或A均无必要且P的数值也未给"
+      ],
+      "selectionReasons": [
+        "列顺序直接对应λ，不依赖新坐标或猜向量"
+      ],
+      "conditionsAndBranches": [
+        "P可逆，列独立；先乘A再线性相加"
+      ],
+      "checkAction": "列作用0/1/2对应位置固定，逐项排四选项"
+    },
+    {
+      "parentId": "M2-2018-Q14",
+      "originalRangeIds": [
+        "M2-2018-Q14-WHOLE"
+      ],
+      "completeTask": "求完整实特征值",
+      "selectedRoute": "把三个作用系数按列排C，证明相似保特征值，再按第一行展开",
+      "alternatives": [
+        "直接设v为基向量组合并比较系数亦可；两路线同一系数关系"
+      ],
+      "selectionReasons": [
+        "无需恢复A原坐标，实根问题不引无关复数前置"
+      ],
+      "conditionsAndBranches": [
+        "三基向量独立使P可逆；对实λ二次因子始终正"
+      ],
+      "checkAction": "λ2回验非零向量α1+α3；不能把C对角元都当特征值"
+    },
+    {
+      "parentId": "M2-2024-Q09",
+      "originalRangeIds": [
+        "M2-2024-Q09-WHOLE"
+      ],
+      "completeTask": "找全部可能秩并选项",
+      "selectedRoute": "先排可逆与零矩阵，由伴随恒等得A²0，以列空间包含核限秩，再给可达演示",
+      "alternatives": [
+        "按伴随秩三支逐一讨论也可但分支更多"
+      ],
+      "selectionReasons": [
+        "必要范围和实际取到分开验证；先用不等条件缩短讨论"
+      ],
+      "conditionsAndBranches": [
+        "四阶伴随；A≠A*同时排可逆与零；A²0不能推出A0"
+      ],
+      "checkAction": "块J演示秩1/2都可达且满足全部原条件"
+    }
+  ]
+}
