@@ -1,20 +1,100 @@
-"""GPT/Claude 共用的接手、核验、授课权和显式文件保存入口。仅标准库。
+"""GPT/Claude 共用的接手、核验、授课权和显式文件保存入口（数学二）。仅标准库。
 
-授课权（授课权.json）：同一时刻只有一端持有。start --actor 接手时领取并推送；
-save --release 在换端或日末保存时释放。另一端未释放时 start 拒绝，避免两边同时授课；
-确认放弃另一端未保存内容后才可 --takeover 接管，并记入授课权历史。
-"""
+用法：start --actor 领取授课权；save 只允许当前持有会话写入，--release 释放；
+上一会话未释放时，须用户确认后 --takeover "原因" 接管。
+安全检查（移植自 831 仓库 8b5f3a3，经 GPT 非作者复审）：
+- 权限只认已核对提交中的授课权.json，不认工作区；授课权文件只能由 start 和 save --release 写入。
+- 领取时生成凭据，只存本检出的 .git 内，仓库只存摘要；凭据绑定检出目录，每个聊天会话须使用独立检出。
+- save 提交前任何失败都撤销暂存、恢复授课权原样，保留其他修改，可直接重试；只释放时预演也列出授课权变化。
+- 只有提交中确实没有授课权文件才算首次无锁；读取失败、格式错误、缺 holder/since/history、历史条目异常一律停止。"""
 import argparse
-from datetime import datetime, timedelta, timezone
 import hashlib
 import json
+import secrets
 import subprocess
 import sys
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
-LOCK = ROOT / '授课权.json'
+LOCK = '授课权.json'
 BJ = timezone(timedelta(hours=8))
+
+
+def now():
+    return datetime.now(BJ).isoformat(timespec='seconds')
+
+
+def git_dir():
+    return Path(run('git', 'rev-parse', '--absolute-git-dir'))
+
+
+def lock_at(commit):
+    """从已核对的提交读取授课权；工作区文件不作权限依据。
+    只有该提交确实不含授课权文件时才视为首次无锁；其余读取或结构错误一律停止。"""
+    commit = git('rev-parse', '--verify', commit + '^{commit}')
+    listed = git('ls-tree', '-z', '--name-only', commit, '--', LOCK).rstrip('\0')
+    if not listed:
+        return {'holder': None, 'since': None, 'history': []}
+    demand(listed == LOCK, '授课权文件路径异常；停止操作。')
+    p = subprocess.run(['git', 'show', f'{commit}:{LOCK}'], cwd=ROOT, capture_output=True, text=True)
+    demand(p.returncode == 0, '读取授课权失败；不能当作无人持有，先诊断。')
+    try:
+        lock = json.loads(p.stdout)
+    except json.JSONDecodeError:
+        raise RuntimeError('授课权文件不是有效 JSON；停止操作，先诊断。')
+    demand(isinstance(lock, dict) and {'holder', 'since', 'history'} <= lock.keys(),
+           '授课权文件缺少必需字段（holder/since/history）；停止操作，先诊断。')
+    holder = lock['holder']
+    demand(all(isinstance(e, dict) and e.get('event') in ('claim', 'release', 'takeover') and e.get('actor')
+               in ('GPT', 'Claude') and e.get('at') for e in lock['history'] if isinstance(lock['history'], list)),
+           '授课权历史记录结构异常；停止操作，先诊断。')
+    demand(holder in (None, 'GPT', 'Claude')
+           and isinstance(lock.get('history'), list)
+           and (holder is None) == (lock.get('sessionHash') is None)
+           and (holder is None or (isinstance(lock.get('sessionHash'), str)
+                                   and len(lock['sessionHash']) == 64 and lock.get('since'))),
+           '授课权文件结构异常；停止操作，先诊断。')
+    return lock
+
+
+def token_hash(token):
+    return hashlib.sha256(token.encode()).hexdigest()
+
+
+def my_token():
+    return SESSION_FILE.read_text(encoding='utf-8').strip() if SESSION_FILE.is_file() else None
+
+
+def mine(lock, actor):
+    t = my_token()
+    return lock.get('holder') == actor and bool(t) and lock.get('sessionHash') == token_hash(t)
+
+
+def public(lock):
+    return {k: v for k, v in lock.items() if k not in ('history', 'sessionHash')} | \
+        {'historyCount': len(lock.get('history', []))}
+
+
+def write_lock(lock):
+    (ROOT / LOCK).write_text(json.dumps(lock, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
+
+
+def restore_lock(base):
+    git('reset', '--quiet')
+    for name in (LOCK,):
+        if subprocess.run(['git', 'cat-file', '-e', f'{base}:{name}'], cwd=ROOT).returncode == 0:
+            git('checkout', base, '--', name)
+        else:
+            (ROOT / name).unlink(missing_ok=True)
+
+
+def push_and_readback():
+    commit = git('rev-parse', 'HEAD')
+    git('push', 'origin', 'HEAD:refs/heads/main')
+    demand(git('ls-remote', 'origin', 'refs/heads/main').split()[0] == commit,
+           '推送后远端已变化；本地提交保留，须重新核对远端，不能宣称完成。')
+    return commit
 
 
 def run(*args):
@@ -42,30 +122,6 @@ def remote_head():
     return git('rev-parse', 'refs/remotes/origin/main')
 
 
-def now():
-    return datetime.now(BJ).isoformat(timespec='seconds')
-
-
-def read_lock():
-    if LOCK.is_file():
-        return json.loads(LOCK.read_text(encoding='utf-8'))
-    return dict(holder=None, history=[])
-
-
-def write_lock(lock):
-    lock['history'] = lock.get('history', [])[-30:]
-    LOCK.write_bytes((json.dumps(lock, ensure_ascii=False, indent=2) + '\n').encode('utf-8'))
-
-
-def push_and_readback(message, actor):
-    git('commit', '-m', message + '\n\nTeaching-Client: ' + actor)
-    commit = git('rev-parse', 'HEAD')
-    git('push', 'origin', 'HEAD:refs/heads/main')
-    observed = git('ls-remote', 'origin', 'refs/heads/main').split()[0]
-    demand(observed == commit, '推送后远端已变化；本地提交保留，须重新核对远端，不能宣称完成交接。')
-    return commit
-
-
 def check():
     if (ROOT / '原件清单.json').is_file():
         commands = [
@@ -85,21 +141,27 @@ def check():
     return len(commands)
 
 
+SESSION_FILE = git_dir() / 'math2-teaching-session'
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     sub = parser.add_subparsers(dest='action', required=True)
     start = sub.add_parser('start')
-    start.add_argument('--actor', required=True, choices=['GPT', 'Claude'])
-    start.add_argument('--takeover', default='', help='另一端未释放授课权时，写明已确认放弃或已补记的原因')
+    start.add_argument('--actor', required=True, choices=['GPT', 'Claude'], help='领取授课权')
+    start.add_argument('--takeover', default='', help='上一会话未释放时，写明用户确认放弃或已补记的原因')
     sub.add_parser('check')
     save = sub.add_parser('save')
-    save.add_argument('--base', required=True, help='本次 start 输出的完整提交号')
+    save.add_argument('--base', required=True, help='start 或上一次 save 输出的 nextBase')
     save.add_argument('--actor', required=True, choices=['GPT', 'Claude'])
     save.add_argument('--message', required=True)
     save.add_argument('--dry-run', action='store_true')
     save.add_argument('--release', action='store_true', help='换端或日末：保存同时释放授课权')
     save.add_argument('files', nargs='*', help='明确列出的仓库相对文件路径；禁止目录和通配符')
     args = parser.parse_args()
+    if args.action == 'check':
+        print(json.dumps(dict(passed=True, checks=check()), ensure_ascii=False))
+        return
     if args.action == 'start':
         clean()
         remote = remote_head()
@@ -107,47 +169,52 @@ def main():
         git('merge', '--ff-only', remote)
         count = check()
         clean()
-        lock = read_lock()
+        base = git('rev-parse', 'HEAD')
+        lock = lock_at(base)
         holder = lock.get('holder')
-        if holder and holder != args.actor and not args.takeover:
-            raise RuntimeError(f'授课权仍在{holder}（自{lock.get("since")}起），上一端没有保存释放。请先回到{holder}保存并释放；'
-                               f'若确认那边最后保存后的内容已放弃或已带来补记，再加 --takeover "原因" 接管。')
-        claimed = None
-        if holder != args.actor:
-            lock['history'] = lock.get('history', []) + [dict(event='takeover' if holder else 'claim', actor=args.actor,
-                                                            at=now(), previousHolder=holder, reason=args.takeover or None)]
-            lock.update(holder=args.actor, since=now())
-            write_lock(lock)
-            git('add', '--', LOCK.name)
-            claimed = push_and_readback(f'授课权：{args.actor}接手', args.actor)
-        print(json.dumps(dict(passed=True, base=git('rev-parse', 'HEAD'), checks=count, holder=args.actor,
-                              claimCommit=claimed), ensure_ascii=False))
+        if mine(lock, args.actor):
+            print(json.dumps(dict(passed=True, base=base, nextBase=base, checks=count, lock=public(lock),
+                                  heldByThisSession=bool(args.actor)), ensure_ascii=False))
+            return
+        if holder:
+            demand(bool(args.takeover.strip()),
+                   f'授课权仍在{holder}的另一会话（自{lock.get("since")}起），没有保存释放。请先回到那里保存并释放；'
+                   '若用户确认那边最后保存后的内容已放弃或已带来补记，再加 --takeover "原因" 接管。')
+        token = secrets.token_hex(16)
+        event = dict(event='takeover' if holder else 'claim', actor=args.actor, at=now(),
+                     previousHolder=holder, reason=args.takeover.strip() or None)
+        new = dict(holder=args.actor, since=event['at'], sessionHash=token_hash(token),
+                   history=lock.get('history', []) + [event])
+        try:
+            write_lock(new)
+            git('add', '--', LOCK)
+            git('commit', '-m', f'授课权：{args.actor}接手\n\nTeaching-Client: {args.actor}')
+        except Exception:
+            restore_lock(base)
+            raise
+        SESSION_FILE.write_text(token, encoding='utf-8')
+        commit = push_and_readback()
+        print(json.dumps(dict(passed=True, base=commit, nextBase=commit, checks=count, lock=public(new),
+                              heldByThisSession=True), ensure_ascii=False))
         return
-    if args.action == 'check':
-        print(json.dumps(dict(passed=True, checks=check()), ensure_ascii=False))
-        return
-    demand(git('rev-parse', 'HEAD') == args.base, '本地提交与接手版本不同；保留修改并重新核对。')
+    # save
+    demand(git('rev-parse', 'HEAD') == args.base, '本地提交与 --base 不同；保留修改并重新核对。')
     demand(remote_head() == args.base, '另一端已更新 main；保留本地修改，合并并核对真实学习事实后重新核验，禁止强推。')
     demand(not git('diff', '--cached', '--name-only'), '暂存区已有内容；先人工核对，禁止混入别的提交。')
-    lock = read_lock()
-    demand(lock.get('holder') == args.actor, f'授课权不在{args.actor}（当前：{lock.get("holder")}）；先 start 领取，不能替另一端写入。')
+    lock = lock_at(args.base)
+    demand(mine(lock, args.actor),
+           f'授课权不在本会话（当前：{lock.get("holder")}）；先 start --actor 领取，不能替另一端写入。')
     files = set(args.files)
-    if args.release:
-        lock['history'] = lock.get('history', []) + [dict(event='release', actor=args.actor, at=now())]
-        lock.update(holder=None, since=None, releasedBy=args.actor, releasedAt=now())
-        if not args.dry_run:
-            write_lock(lock)
-        files.add(LOCK.name)
+    demand(LOCK not in files, '授课权.json 只能由 start/save --release 写入，不能列入保存。')
     for name in files:
-        p = Path(name)
-        demand(not p.is_absolute() and '..' not in p.parts and p.parts and p.parts[0] != '.git', '文件路径无效。')
-        target = ROOT / p
+        q = Path(name)
+        demand(not q.is_absolute() and '..' not in q.parts and q.parts and q.parts[0] != '.git', '文件路径无效。')
+        target = ROOT / q
         demand(target.resolve().is_relative_to(ROOT) and not target.is_symlink() and not target.is_dir(), '只允许仓库内明确文件。')
     changed = set(filter(None, git('diff', '--name-only', '-z').split('\0')))
     changed.update(filter(None, git('ls-files', '--others', '--exclude-standard', '-z').split('\0')))
-    if args.release and args.dry_run:
-        changed.add(LOCK.name)
-    demand(changed and changed <= files, '没有变更，或还有未列入的变更；核清全部文件后再保存。')
+    demand(LOCK not in changed, '工作区的授课权文件被改动；先恢复为 base 版本，禁止手改。')
+    demand((changed or args.release) and changed <= files, '没有变更，或还有未列入的变更；核清全部文件后再保存。')
     def snapshot():
         return (git('status', '--porcelain', '-z'), {
             name: hashlib.sha256((ROOT / name).read_bytes()).hexdigest()
@@ -155,17 +222,33 @@ def main():
     before = snapshot()
     count = check()
     demand(snapshot() == before, '核验期间文件发生变化；停止保存，请重新核验。')
+    planned = sorted(changed | ({LOCK} if args.release else set()))
     if args.dry_run:
-        print(json.dumps(dict(passed=True, dryRun=True, checks=count, files=sorted(changed)), ensure_ascii=False))
+        print(json.dumps(dict(passed=True, dryRun=True, checks=count, files=planned, release=args.release),
+                         ensure_ascii=False))
         return
-    git('add', '--', *sorted(files))
-    demand(snapshot()[1] == before[1] and not git('diff', '--name-only'),
-           '暂存期间文件发生变化；保留暂存区，人工核对后重新核验。')
-    demand(set(filter(None, git('diff', '--cached', '--name-only', '-z').split('\0'))) == changed,
-           '暂存文件集合变化；保留暂存区，先人工核对。')
-    commit = push_and_readback(args.message, args.actor)
-    print(json.dumps(dict(passed=True, pushed=True, commit=commit, checks=count, released=args.release,
-                          nextBase=commit), ensure_ascii=False))
+    try:
+        if args.release:
+            at = now()
+            write_lock(dict(holder=None, since=None,
+                            history=lock.get('history', []) + [dict(event='release', actor=args.actor, at=at)],
+                            releasedBy=args.actor, releasedAt=at))
+        stage = sorted(files | ({LOCK} if args.release else set()))
+        git('add', '--', *stage)
+        demand(snapshot()[1] == before[1] and not git('diff', '--name-only'),
+               '暂存期间文件发生变化；人工核对后重新核验。')
+        demand(set(filter(None, git('diff', '--cached', '--name-only', '-z').split('\0'))) == set(planned),
+               '暂存文件集合变化；先人工核对。')
+        git('commit', '-m', args.message + '\n\nTeaching-Client: ' + args.actor)
+    except Exception:
+        # 提交前失败：撤销暂存、锁恢复为 base 版本，保留其他修改，可直接重试
+        restore_lock(args.base)
+        raise
+    if args.release:
+        SESSION_FILE.unlink(missing_ok=True)
+    commit = push_and_readback()
+    print(json.dumps(dict(passed=True, pushed=True, commit=commit, nextBase=commit, checks=count,
+                          released=args.release), ensure_ascii=False))
 
 
 if __name__ == '__main__':
