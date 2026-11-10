@@ -27,7 +27,7 @@ if MODE == 'prepare':
     a = copy.deepcopy(st['activeMaintenance'])
     a.update(batch=BATCH,
              status='K1开课状态叙述统一已完成，定向核验及独立复核通过；正式已于2026-11-10开课，第2天待开场',
-             scope='把规则、主规划、每日安排、AGENTS及课堂执行文件中“正式未开课/日0/等开课口令”的现在时旧叙述统一为2026-11-10已开课事实；带日期历史记录与版本表保留；未改数学、日序、题目、分钟、保护或学习事实',
+             scope='把规则、主规划、每日安排、AGENTS、课堂执行、备课母本、覆盖与容量、教学内容记录、入口说明及核验工具固定文字中“正式未开课/日0/等开课口令”的现在时旧叙述统一为2026-11-10已开课事实；带日期历史记录、版本表、会话交接、核验记录保留，学习记录只在文末追加注记；未改数学、日序、题目、分钟、保护或学习事实',
              overallAccepted=True,
              executionEntry=BDREL + '/本轮说明.json',
              verificationReceipt=BDREL + '/定向验收结果.json',

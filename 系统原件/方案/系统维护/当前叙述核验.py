@@ -65,7 +65,7 @@ def first_day_json_view(root, current):
     """兼容原正式执行字段；只同步当前事实，不删除旧动作与帮助身份。"""
     facts = first_day_facts(root)
     result = copy.deepcopy(current)
-    result['formalStartGate'] = '用户明确正式开课才设日历；正式状态与试课停点读取学习记录/系统状态.json，不由准备接受自动启动。'
+    result['formalStartGate'] = '用户于2026-11-10明确正式开课并设日历；正式状态与停点读取学习记录/系统状态.json，准备接受不改变开课状态。'
     result['basis'] = facts['evidence']
     result['baseline']['day'] = 1
     result['baseline']['minutes'] = facts['minutes']

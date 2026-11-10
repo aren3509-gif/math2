@@ -3,8 +3,42 @@
   "reviewer": "未施工独立代理（Claude Sonnet，只读）",
   "passed": true,
   "rounds": [
-    {"round": 1, "passed": false, "remainingIssues": ["教学规则R004末句仍要求等口令设第1天", "课堂启动与提交约定首句同上", "30天规划第255、355行仍写待口令启动", "课前证据复用与正式首日接续.md第11行", "DOT云端运行与维护约定第23行“未开课状态”", "方案/系统维护/__pycache__ 3个pyc导致仓库续接核验unexpectedExtra"]},
-    {"round": 2, "passed": true, "checks": ["差分只涉及开课状态叙述与版本号/日期，未改数学、分钟、日序、保护规则；补修处矛盾已消除", "现在时未开课残留已清除，剩余命中为带日期历史与通用用法", "18个改动文件preparationFiles哈希、versions 1.66/3.15/1.28、系统状态rules.sha256与activeMaintenance.versions一致", "仓库续接核验passed，无__pycache__"]}
+    {
+      "round": 1,
+      "passed": false,
+      "remainingIssues": [
+        "教学规则R004末句仍要求等口令设第1天",
+        "课堂启动与提交约定首句同上",
+        "30天规划第255、355行仍写待口令启动",
+        "课前证据复用与正式首日接续.md第11行",
+        "DOT云端运行与维护约定第23行“未开课状态”",
+        "方案/系统维护/__pycache__ 3个pyc导致仓库续接核验unexpectedExtra"
+      ]
+    },
+    {
+      "round": 2,
+      "passed": true,
+      "checks": [
+        "差分只涉及开课状态叙述与版本号/日期，未改数学、分钟、日序、保护规则；补修处矛盾已消除",
+        "现在时未开课残留已清除，剩余命中为带日期历史与通用用法",
+        "18个改动文件preparationFiles哈希、versions 1.66/3.15/1.28、系统状态rules.sha256与activeMaintenance.versions一致",
+        "仓库续接核验passed，无__pycache__"
+      ]
+    },
+    {
+      "round": 3,
+      "scope": "第三部分（k1_batch3.py及全量真题覆盖规划补改，共113个修改前文件）",
+      "independentReview": "用户中止，未进行独立复核",
+      "mainControllerChecks": [
+        "S2训练任务.json仍为合法JSON",
+        "三份学习记录md既有文字为新文件前缀，只在文末追加",
+        "N1窄屏公式18处改动源的sourceSHA256等于当前原始字节哈希，originalLatex仍在源文中",
+        "ready、仓库续接核验、开课简报--核入口（第2天全部入口）通过"
+      ],
+      "passedBasis": "主控核验；第三部分未经未施工代理独审，如需可由GPT复核"
+    }
   ],
-  "nonBlocking": ["课前证据复用与正式首日接续.json的formalStartGate文字由当前叙述核验.py固定生成，仍写“用户明确正式开课才设日历”，下批顺带统一"]
+  "nonBlocking": [
+    "N1窄屏公式呈现.json中另有243个实例的sourceSHA256在本批之前（350e277）就与源文件不符，相应窄屏变体会被取用工具停用；非本批引入，留待专门维护批次"
+  ]
 }
