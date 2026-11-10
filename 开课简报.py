@@ -149,7 +149,9 @@ def rule_changes():
             rc, blob = git('show', f'{c}:{f}', binary=True)
             if rc == 0 and sha_bytes(blob) == old:  # 基准提交里的字节确是复核版本，差分才可靠
                 how = f'只读改动：git diff {c[:12]} -- {f}，改动涉及的条目回原文读完整条'
-        out.append((f, how, pending.get(f) == cur))
+        if cur is None:
+            how = '文件缺失：开讲前先查明是误删还是有意删除，不能当作无变化'
+        out.append((f, how, cur is not None and f in pending and pending[f] == cur))
     return out
 
 
@@ -159,7 +161,20 @@ def write_baseline(base):
     BASELINE.write_text(json.dumps(base, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
 
 
+def require_lock(actor):
+    """登记、复核都须由本检出里持有授课权的一端执行，防止一端冒用另一端身份。"""
+    try:
+        lock = json.loads((ROOT / '授课权.json').read_text(encoding='utf-8'))
+        rc, gdir = git('rev-parse', '--absolute-git-dir')
+        token = (Path(gdir) / 'math2-teaching-session').read_text(encoding='utf-8').strip()
+    except Exception:
+        sys.exit('本检出没有授课权凭据：先运行 python3 -B 协作同步.py start --actor 本端 领取授课权。')
+    if lock.get('holder') != actor or lock.get('sessionHash') != hashlib.sha256(token.encode()).hexdigest():
+        sys.exit(f'授课权持有者是 {lock.get("holder")}，且须是本检出领取的；--actor {actor} 不符。')
+
+
 def summary_updated(actor, note, files):
+    require_lock(actor)
     base = read_baseline()
     bad = [f for f in files if f not in RULE_FILES or not (ROOT / f).is_file()]
     if not files or bad:
@@ -171,6 +186,7 @@ def summary_updated(actor, note, files):
 
 
 def review(actor, note):
+    require_lock(actor)
     base = read_baseline()
     pend = base.get('pending', [])
     authors = {p['by'] for p in pend}
@@ -179,9 +195,13 @@ def review(actor, note):
     uncovered = [f for f, _, ok in rule_changes() if not ok]
     if uncovered:
         sys.exit(f'以下改动没有作者登记的摘要更新，先由作者运行 --摘要已更新：{uncovered}')
+    missing = [f for f in RULE_FILES if not (ROOT / f).is_file()]
+    if missing:
+        sys.exit(f'规则文件缺失，不能复核：{missing}。先恢复；有意删除须同时改开课简报.py 的监控清单并登记、复核。')
     rc, head = git('rev-parse', 'HEAD')
-    dirty = [f for f in RULE_FILES if (ROOT / f).is_file()
-             and sha_bytes(git('show', f'HEAD:{f}', binary=True)[1]) != sha(ROOT / f)]
+    dirty = [f for f in RULE_FILES
+             if git('show', f'HEAD:{f}', binary=True)[0] != 0
+             or sha_bytes(git('show', f'HEAD:{f}', binary=True)[1]) != sha(ROOT / f)]
     if dirty:
         sys.exit(f'这些规则文件有未提交修改，先提交再复核：{dirty}')
     base['reviewed'] = dict(by=actor, at=now(), note=note, commit=head,
@@ -197,8 +217,15 @@ def s2(day):
     r = subprocess.run([sys.executable, '-B', 'phone_runtime.py', 's2', 'view', '--day', str(day)],
                        cwd=ROOT, capture_output=True, text=True, env=ENV)
     try:
-        return json.loads(r.stdout), 'S2实时入口'
-    except Exception:
+        view = json.loads(r.stdout)
+        ok = (r.returncode == 0 and isinstance(view, dict) and view.get('day') == day
+              and isinstance(view.get('events'), list) and view['events']
+              and all(isinstance(e, dict) and e.get('day') == day for e in view['events']))
+        if ok:
+            return view, 'S2实时入口'
+        raise ValueError(f'退出码{r.returncode}或输出结构/日号不符')
+    except Exception as exc:
+        r.stderr = f'{exc}；{r.stderr}'
         ev = load('方案/覆盖与容量/逐日执行事件.json')['events']
         return {'events': sorted([e for e in ev if e.get('day') == day], key=lambda e: e['order'])}, \
             f'事件底账（S2入口失败，开讲前须诊断：{r.stderr.strip()[-200:]}）'
@@ -285,6 +312,8 @@ def build():
     out.append(f"- 续做任务：{json.dumps(resume, ensure_ascii=False) if resume else '无'}")
     handoff = text(ROOT / '交接状态.md')
     stop = section(handoff, '停点', 2)
+    if not stop:
+        out.append('- **缺失：《交接状态.md》没有“停点”节，无法核对恢复位置，开讲前先问用户。**')
     log_text = text(SYS / '学习记录/学习事件记录.md')
     for msg in conflicts(ct, cur, stop, log_text):
         out.append(f'- **冲突：{msg}开讲前先核对学习事件记录末尾和交接，拿不准问用户。**')
@@ -309,7 +338,8 @@ def build():
     out.append(DIGEST)
 
     out.append('\n## 四、用户约定与发送前核对（原文全文，优先执行）\n')
-    out.append(section(text(SYS / '方案/教学规则.md'), r'^D1F', 2))
+    d1f = section(text(SYS / '方案/教学规则.md'), r'^D1F', 2)
+    out.append(d1f or '**缺失：教学规则.md 里找不到“D1F”用户约定节，开讲前先查明原因并读教学规则原文。**')
     out.append('\n' + text(SYS / '方案/课堂执行/课堂发送前核对.md').strip())
 
     draft, t3map, retests = day_inputs(day)
@@ -356,6 +386,13 @@ def check_entries():
     bad = []
     if source != 'S2实时入口':
         bad.append(('S2', source))
+    if not section(text(SYS / '方案/教学规则.md'), r'^D1F', 2):
+        bad.append(('简报', '教学规则.md 缺 D1F 用户约定节'))
+    if not section(text(ROOT / '交接状态.md'), '停点', 2):
+        bad.append(('简报', '交接状态.md 缺停点节'))
+    missing = [f for f in RULE_FILES if not (ROOT / f).is_file()]
+    if missing:
+        bad.append(('规则文件缺失', missing))
     if not view.get('events'):
         bad.append(('S2', f'第{day}天没有取到任何事件'))
     for e in view['events']:
