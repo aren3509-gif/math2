@@ -117,6 +117,19 @@
       }
     ]
   },
-  "pending": [],
+  "pending": [
+    {
+      "by": "Claude",
+      "at": "2026-11-11T16:13:57+08:00",
+      "note": "用户要求新会话先完整读系统，只有固定两会话换端可只读简报；规则印在简报第二节开头和第八节报告，摘要无需另改",
+      "files": {
+        "AGENTS.md": "02a7c7d500759cd6b7d90ceab6296140f064b614fc29c026bbb6f8a68a2f3cd1",
+        "CLAUDE.md": "efb861212129ba1f13f92939b2d1078d8969dbae2f64c566ef5c4bcc8718aeb6",
+        "协作入口.md": "1157ace5c832aef7116f5eb239046ca39df5f9094fae34d8269331f713f7685d",
+        "开课简报.py": "649ae17712ef520e75b182bc41be7b5d5d3ddeac871df603291c81f904c8417f",
+        "进度/进度说明.md": "8efa2277b955ae3733bb2d35cbc2381c3e8dd21f81d461b50de69dae8e182de8"
+      }
+    }
+  ],
   "note": "reviewed=经非作者复核、摘要已覆盖的规则版本；pending=作者已更新摘要、待另一端复核的改动。与 reviewed 不同的规则文件，新会话都须读改动部分。"
 }
