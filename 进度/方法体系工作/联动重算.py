@@ -99,7 +99,7 @@ if report['t3Updated']:
 
 # 3. 通用绑定
 PAIRS = [('path', 'sha256'), ('relativePath', 'sha256'), ('source', 'sourceSHA256'), ('sourcePath', 'sourceSHA256'),
-         ('methodSourcePath', 'methodSourceSHA256'), ('file', 'sha256')]
+         ('methodSourcePath', 'methodSourceSHA256'), ('file', 'sha256'), ('source', 'sha256')]
 
 
 def walk(o, hits):
@@ -107,6 +107,7 @@ def walk(o, hits):
         for pk, hk in PAIRS:
             p = o.get(pk)
             if isinstance(p, str) and hk in o:
+                p = p.replace('\\', '/')
                 rel = p[len('系统原件/'):] if p.startswith('系统原件/') else p
                 if rel in changed and (SYS / rel).is_file():
                     new = sha((SYS / rel).read_bytes())
@@ -136,6 +137,8 @@ for _ in range(2):  # 两轮：第一轮改动的 JSON 自身也可能被别处�
 
 # 4. 当前版本清单
 ver, fmt = read_json(VER)
+head_ver = json.loads(subprocess.run(['git', '-C', str(W), 'show', 'HEAD:系统原件/' + VER], capture_output=True).stdout.decode('utf-8-sig'))
+ver['preparationFiles'] = dict(head_ver['preparationFiles'])  # 以主线清单为底，只登记本轮改过的文件
 for rel in sorted(changed):
     if rel in (VER, STATE):
         continue
