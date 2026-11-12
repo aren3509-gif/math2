@@ -1,4 +1,4 @@
-"""把改写工作区里 JSON 的分钟类数值还原为主线原值（只动键名含“inute”的数，文字改动保留）；容量计算.json 整份还原。
+"""把改写工作区里 JSON 的分钟类数值还原为主线原值（只动键名含“inute”的数，文字改动保留）；容量计算.json 也只还原分钟数（文字改动保留）。
 用法：python3 -I 分钟还原.py /tmp/m2w"""
 import json, subprocess, sys
 from pathlib import Path
@@ -18,22 +18,22 @@ def restore(old, new, path=''):
                 else:
                     n += restore(old[k], new[k], path + '/' + k)
     elif isinstance(old, list) and isinstance(new, list):
-        key = next((k for k in ('id', 'eventId', 'rangeId', 'parentId', 'typeId', 'day') if new and isinstance(new[0], dict) and k in new[0]), None)
+        if len(old) == len(new):  # 长度相同按位置对齐，最可靠
+            for o, x in zip(old, new):
+                n += restore(o, x, path)
+            return n
+        key = next((k for k in ('id', 'eventId', 'rangeId', 'parentId', 'typeId', 'taskId') if new and isinstance(new[0], dict) and k in new[0]), None)
         if key:
-            om = {o[key]: o for o in old if isinstance(o, dict) and key in o and isinstance(o[key], (str, int))}
+            ids = [o.get(key) for o in old if isinstance(o, dict)]
+            om = {o[key]: o for o in old if isinstance(o, dict) and key in o and isinstance(o[key], (str, int)) and ids.count(o[key]) == 1}
             for x in new:
                 if isinstance(x, dict) and key in x and isinstance(x[key], (str, int)) and x[key] in om:
                     n += restore(om[x[key]], x, path)
-        elif len(old) == len(new):
-            for o, x in zip(old, new):
-                n += restore(o, x, path)
     return n
 for rel in changed:
     if not rel.endswith('.json'):
         continue
     p = W / rel
-    if rel.endswith('方案/覆盖与容量/容量计算.json'):
-        p.write_bytes(git('show', f'HEAD:{rel}', binary=True)); out.append((rel, '整份还原')); continue
     raw = p.read_bytes(); bom = raw.startswith(b'\xef\xbb\xbf'); text = raw.decode('utf-8-sig')
     nl = '\r\n' if '\r\n' in text else '\n'
     oldtext = git('show', f'HEAD:{rel}', binary=True).decode('utf-8-sig')
