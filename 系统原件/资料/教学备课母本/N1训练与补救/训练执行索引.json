@@ -22729,7 +22729,8 @@
           ],
           "firstAction": "画第一象限两弧，标出外半径√(1−x²)与内半径\\(\\left(1-x^{\\frac23}\\right)^{\\frac32}\\)。",
           "checks": [
-            "表面积不能像体积一样相减；旋转所得空腔内壁也计入。"
+            "垫圈外半径平方减内半径平方；体积满足$0<V<\\frac{2\\pi}{3}$，不能把上界当精确值",
+            "内外实际旋转曲面去重后相加，端面依原题；表面积不是体积的平方差"
           ],
           "failureReturn": {
             "teacherText": "资料/教学备课母本/逐题备课/M2-2016-Q20.md",
@@ -22758,7 +22759,7 @@
           "firstAttempt": "完整原问；按真实接触和提示区分首次未见、已见或受助，不据日期预授独立",
           "requiredOutputs": "求D绕x轴旋转所得体积和全部表面积。",
           "conditionChangeAgainstMother": "母例本身，不另记异题",
-          "rangeSpecificFramework": "画旋转区域与内外边界→体积用环面积之差→表面积各实际边界分别相加→计算并交全部所求",
+          "rangeSpecificFramework": "定真实区域与旋转轴→取垂直切片写垫圈外圆减内圆→分别列实际边界的周长乘微弧长→积分→核体积上界、全部表面及是否重复计面",
           "hasRangeSpecificFramework": true,
           "postSubmissionPreparation": null,
           "sameParentAsMother": true,
@@ -22846,7 +22847,8 @@
           ],
           "firstAction": "L=∫₀^(\\(\\frac{\\pi}{6}\\))√(1+y′²)dx。",
           "checks": [
-            "弧长>\\(\\frac{\\pi}{6}\\)，且≤(\\(\\frac{\\pi}{6}\\))sec(\\(\\frac{\\pi}{6}\\))；结果符合。"
+            "先算$1+\\tan^2x=\\sec^2x$，再用$\\cos x>0$把$\\sqrt{\\sec^2x}=|\\sec x|$化为$\\sec x$",
+            "核弦长不超过L，且$\\frac\\pi6<L\\le\\frac\\pi6\\sec\\frac\\pi6$；结果单位是长度"
           ],
           "failureReturn": {
             "teacherText": "资料/教学备课母本/逐题备课/M2-2019-Q12.md",
@@ -22875,7 +22877,7 @@
           "firstAttempt": "完整原问；按真实接触和提示区分首次未见、已见或受助，不据日期预授独立",
           "requiredOutputs": "求曲线弧长",
           "conditionChangeAgainstMother": "母例本身，不另记异题",
-          "rangeSpecificFramework": "选合法曲线表示与端点范围→写微弧长→化简后计算积分→核根号符号及整条实曲线范围",
+          "rangeSpecificFramework": "定曲线合法范围→按同一变量求导并写微弧长→先查根号能否化完全平方，开方保绝对值→积分→核弦长下界、斜率因子上界与长度单位",
           "hasRangeSpecificFramework": true,
           "postSubmissionPreparation": null,
           "sameParentAsMother": true,
@@ -22903,7 +22905,8 @@
           ],
           "firstAction": "−√3≤x≤√3，y′=√(3−x²)。",
           "checks": [
-            "弧长大于水平跨度2√3；结果为正，端点均在根式定义域内。"
+            "先核整条实曲线范围$[-\\sqrt3,\\sqrt3]$；根号合并后为$\\sqrt{4-x^2}$，并非所有题都能化完全平方",
+            "$2\\sqrt3<L\\le4\\sqrt3$，其中上界用最大弧长因子2；端点在定义域内，量纲长度"
           ],
           "failureReturn": {
             "teacherText": "资料/教学备课母本/逐题备课/M2-2023-Q12.md",
@@ -22932,7 +22935,7 @@
           "firstAttempt": "完整原问；按真实接触和提示区分首次未见、已见或受助，不据日期预授独立",
           "requiredOutputs": "求由y(x)=∫₋√3ˣ√(3−t²)dt确定的整条实曲线的弧长，实定义域为[−√3,√3]。",
           "conditionChangeAgainstMother": "须对照本问完整条件与输出：求由y(x)=∫₋√3ˣ√(3−t²)dt确定的整条实曲线的弧长，实定义域为[−√3,√3]。；母例所求：求曲线弧长",
-          "rangeSpecificFramework": "选合法曲线表示与端点范围→写微弧长→化简后计算积分→核根号符号及整条实曲线范围",
+          "rangeSpecificFramework": "定曲线合法范围→按同一变量求导并写微弧长→先查根号能否化完全平方，开方保绝对值→积分→核弦长下界、斜率因子上界与长度单位",
           "hasRangeSpecificFramework": true,
           "postSubmissionPreparation": null,
           "sameParentAsMother": false,
@@ -23021,7 +23024,8 @@
           ],
           "firstAction": "两边求导得$\\frac{f(x)}{\\sqrt{x}}=\\frac{x}{3}-1$，所以$f=\\frac{x^{\\frac{3}{2}}}{3}-\\sqrt{x}$。",
           "checks": [
-            "用本题$x\\ge4$核$\\sqrt{(x+1)^2}=|x+1|=x+1$；曲面面积计算$2\\pi f\\,ds$，不误写为旋转体体积。"
+            "每步求导核合法范围，开方先写绝对值；既有$x\\ge4$可确定符号",
+            "侧面积满足$2\\pi r_{\\min}L\\le A\\le2\\pi r_{\\max}L$，其中r为真实到轴距离；量纲面积不是体积"
           ],
           "failureReturn": {
             "teacherText": "资料/教学备课母本/教师专用预留题/M2-2021-Q19.md",
@@ -23114,7 +23118,7 @@
           "firstAttempt": "完整原问；按真实接触和提示区分首次未见、已见或受助，不据日期预授独立",
           "requiredOutputs": "由不定积分恒等式恢复f(x)，求曲线y=f(x)、4≤x≤9的弧长s，以及该曲线绕x轴旋转一周形成的曲面面积A。",
           "conditionChangeAgainstMother": "母例本身，不另记异题",
-          "rangeSpecificFramework": "对不定积分关系求导恢复曲线→在给定区间核实定义与旋转半径符号→计算弧长元并分别列弧长、旋转曲面面积→核积分端点及原问是否仅为曲线旋转所得曲面",
+          "rangeSpecificFramework": "先由原关系恢复曲线并核条件→按弧长卡列ds→若求侧面积再乘真实到轴距离和2π→积分→核长度、面积单位及半径上下界",
           "hasRangeSpecificFramework": true,
           "postSubmissionPreparation": null,
           "sameParentAsMother": true,
@@ -23470,7 +23474,8 @@
           ],
           "firstAction": "x>0，方程除2x得$y'-(\\frac{2}{x})y=\\frac{\\ln x-\\frac{1}{2}}{x}$，积分因子x⁻²。",
           "checks": [
-            "代回2xy′-4y=2ln x-1且$y(1)=\\frac{1}{4}$；弧长大于横向跨度e-1。"
+            "解出的函数代回原微分方程和初值，开方符号依区间判断",
+            "曲线不是水平线时弧长严格大于横向跨度$e-1$；结果单位长度"
           ],
           "failureReturn": {
             "teacherText": "资料/教学备课母本/教师专用预留题/M2-2022-Q18.md",
@@ -23510,7 +23515,7 @@
           "firstAttempt": "完整原问；按真实接触和提示区分首次未见、已见或受助，不据日期预授独立",
           "requiredOutputs": "求由初值ODE确定的曲线在[1,e]上的弧长",
           "conditionChangeAgainstMother": "母例本身，不另记异题",
-          "rangeSpecificFramework": "先解初值方程且保留区间→求曲线导数→列指定区间弧长积分→计算并代回核曲线条件",
+          "rangeSpecificFramework": "按微分方程主干恢复满足初值的曲线→核合法范围→写ds并查平方根符号→积分→代回原方程、初值及弧长下界",
           "hasRangeSpecificFramework": true,
           "postSubmissionPreparation": null,
           "sameParentAsMother": true,
@@ -23744,14 +23749,15 @@
           "conditions": [
             "x积分上限为+∞；绕x轴旋转，体积半径为区域上边界；题目求体积而非曲面面积"
           ],
-          "firstAction": "\\(V=\\pi\\displaystyle\\int_1^{+\\infty}\\frac1{x^2(1+x^2)}\\,dx\\)。",
+          "firstAction": "先取R>1，写有限圆盘体积$V_R=\\pi\\int_1^R\\frac{dx}{x^2(1+x^2)}$，再写$V=\\lim_{R\\to\\infty}V_R$。",
           "checks": [
-            "正值且V<π∫_1^∞x^(−4)dx=\\(\\frac{\\pi}{3}\\)；面积结果不是本问输入。。"
+            "有限截断中每一等式仍带$\\lim_{R\\to\\infty}$，直到求出上端极限；面积不充作半径",
+            "正值且$V<\\pi/3$；原函数求导核$1/[x^2(1+x^2)]$，圆盘π不漏"
           ],
           "failureReturn": {
             "teacherText": "资料/教学备课母本/逐题备课/M2-2023-Q19.md",
             "section": "本原问的为什么先这样做、第一动作、有效步骤、核对",
-            "specificStart": "\\(V=\\pi\\displaystyle\\int_1^{+\\infty}\\frac1{x^2(1+x^2)}\\,dx\\)。",
+            "specificStart": "先取R>1，写有限圆盘体积$V_R=\\pi\\int_1^R\\frac{dx}{x^2(1+x^2)}$，再写$V=\\lim_{R\\to\\infty}V_R$。",
             "returnTask": "求 $D$ 绕 $x$ 轴旋转一周的旋转体体积。",
             "budget": {
               "primary": [
@@ -23775,7 +23781,7 @@
           "firstAttempt": "完整原问；按真实接触和提示区分首次未见、已见或受助，不据日期预授独立",
           "requiredOutputs": "求 $D$ 绕 $x$ 轴旋转一周的旋转体体积。",
           "conditionChangeAgainstMother": "母例本身，不另记异题",
-          "rangeSpecificFramework": "从题给上边界重新读取绕x轴的非负半径→平方写圆盘截面积→先取有限上限再令其趋∞→交体积并核收敛；P01的面积数值不是本问输入",
+          "rangeSpecificFramework": "从原边界读非负到轴距离→垂直切片写π乘半径平方差→无界先截断再取极限→交完整体积→核收敛、符号、单位和估界",
           "hasRangeSpecificFramework": true,
           "postSubmissionPreparation": null,
           "sameParentAsMother": true,
@@ -23804,7 +23810,8 @@
           ],
           "firstAction": "V=π∫₁²[y(x)]²dx。",
           "checks": [
-            "特解代回微分方程与初值；体积必须正，半径须平方。"
+            "先代回恢复函数所满足的微分方程与初值，再核体积半径平方及非负",
+            "求得原函数后求导核回被积式，不能以前问面积数值充作半径"
           ],
           "failureReturn": {
             "teacherText": "资料/教学备课母本/逐题备课/M2-2019-Q17.md",
@@ -23833,7 +23840,7 @@
           "firstAttempt": "完整原问；按真实接触和提示区分首次未见、已见或受助，不据日期预授独立",
           "requiredOutputs": "求绕x轴旋转体积",
           "conditionChangeAgainstMother": "须对照本问完整条件与输出：求绕x轴旋转体积；母例所求：求 $D$ 绕 $x$ 轴旋转一周的旋转体体积。",
-          "rangeSpecificFramework": "调用前问已求曲线→明确旋转轴及内外半径→列体积微元与上下限→计算并核前后问对应",
+          "rangeSpecificFramework": "从原边界读非负到轴距离→垂直切片写π乘半径平方差→无界先截断再取极限→交完整体积→核收敛、符号、单位和估界",
           "hasRangeSpecificFramework": true,
           "postSubmissionPreparation": null,
           "sameParentAsMother": false,
@@ -23920,7 +23927,8 @@
           ],
           "firstAction": "将原恒等式的自变量整体换为\\(\\frac1x\\)，用\\(x>0\\)化简根号，再把所得第二式与原式联立。",
           "checks": [
-            "定义域为正半轴；区域有两条水平边界及y轴；绕x轴旋转；水平条绕x轴用壳法，不能把x(y)直接当圆盘半径。"
+            "恢复函数代回原恒等式，平方反解保留$x>0$；柱壳半径为$y$，条长为$x(y)$",
+            "垫圈按$x=1/\\sqrt3$分两段互核，与柱壳均得$\\pi^2/6$；正确异解接受，不强改路线"
           ],
           "failureReturn": {
             "teacherText": "资料/教学备课母本/逐题备课/M2-2020-Q18.md",
@@ -23949,7 +23957,7 @@
           "firstAttempt": "完整原问；按真实接触和提示区分首次未见、已见或受助，不据日期预授独立",
           "requiredOutputs": "由(0,+∞)上2f(x)+x²f(\\(\\frac1x\\))=\\(\\frac{x^2+2x}{\\sqrt{1+x^2}}\\)，求f(x)；再求y=f(x)、y=\\(\\frac{1}{2}\\)、y=\\(\\frac{\\sqrt3}2\\)及y轴所围区域绕x轴旋转的体积。",
           "conditionChangeAgainstMother": "母例本身，不另记异题",
-          "rangeSpecificFramework": "利用函数关系联立恢复曲线→由水平边界确定区域并反解横坐标→水平条绕横轴用壳法，写半径、壳高与厚度→按两条水平界积分并核范围；若改圆环法，另核垂直切片的分段和内外半径",
+          "rangeSpecificFramework": "由原函数关系合法联立恢复曲线→按穿线比较横竖切法→水平条平行于轴时用柱壳，分清半径、条长与厚度→积分→代回函数关系并用垫圈分段互核",
           "hasRangeSpecificFramework": true,
           "postSubmissionPreparation": null,
           "sameParentAsMother": true,
@@ -24037,7 +24045,8 @@
           ],
           "firstAction": "\\(S=\\lim_{R\\to+\\infty}\\displaystyle\\int_1^R\\frac1{x\\sqrt{1+x^2}}\\,dx\\)。",
           "checks": [
-            "原积分被积函数≤\\(\\frac1{x^2}\\)，收敛；换元后界限方向正确。。"
+            "$\\frac1{\\sqrt2x^2}\\le\\frac1{x\\sqrt{1+x^2}}\\le\\frac1{x^2}$对$x\\ge1$成立，故$1/\\sqrt2\\le S\\le1$并有比较收敛",
+            "换元从有限截断开始，方向翻转与上下限同步；在u=0连续后才可用闭区间积分代替极限"
           ],
           "failureReturn": {
             "teacherText": "资料/教学备课母本/逐题备课/M2-2023-Q19.md",
@@ -24066,7 +24075,7 @@
           "firstAttempt": "完整原问；按真实接触和提示区分首次未见、已见或受助，不据日期预授独立",
           "requiredOutputs": "求平面区域 $D$ 的面积；",
           "conditionChangeAgainstMother": "母例本身，不另记异题",
-          "rangeSpecificFramework": "画反常区域与上下曲线→先截断面积积分→求有限面积再取极限→明确收敛依据",
+          "rangeSpecificFramework": "画真实无界区域→先截断列面积→按一元积分凑里层换元并同步限→保留极限到可连续延拓后求值→核收敛及双侧估界",
           "hasRangeSpecificFramework": true,
           "postSubmissionPreparation": null,
           "sameParentAsMother": true,
@@ -24162,7 +24171,8 @@
           ],
           "firstAction": "$0\\le \\theta \\le \\frac{\\pi}{3}$时r=sin3θ≥0，只有端点r=0，不需乘花瓣数。",
           "checks": [
-            "一瓣面积$\\le (\\frac{1}{2})(\\frac{\\pi}{3})=\\frac{\\pi}{6}$，与结果相容。"
+            "角域内$r\\ge0$，一瓣只描一次，不能额外乘花瓣数",
+            "面积为$\\frac12\\int r^2d\\theta$且不超过对应最大半径扇形面积，完整角域据原条件而不是套模板"
           ],
           "failureReturn": {
             "teacherText": "资料/教学备课母本/教师专用预留题/M2-2022-Q15.md",
@@ -24202,7 +24212,7 @@
           "firstAttempt": "完整原问；按真实接触和提示区分首次未见、已见或受助，不据日期预授独立",
           "requiredOutputs": "求指定极坐标区间围成区域的面积",
           "conditionChangeAgainstMother": "母例本身，不另记异题",
-          "rangeSpecificFramework": "先读极径及完整角域→写极坐标面积元并积分径向→处理分块/重复扫掠→交区域面积",
+          "rangeSpecificFramework": "按DI-2核角域、非负径界和只描一次→先积r得上下径界平方差的一半→角积分→核扇形上界与面积单位",
           "hasRangeSpecificFramework": true,
           "postSubmissionPreparation": null,
           "sameParentAsMother": true,
@@ -24445,7 +24455,8 @@
           ],
           "firstAction": "列V(t)=π∫ₜ^{2t}x e^{-2x}dx",
           "checks": [
-            "上限求导保留系数2，旋转体积用半径平方；对驻点及区间边界作比较后交最值。"
+            "变限求导的上端2t必须再乘2，半径先平方；对驻点两侧核V′符号",
+            "t趋0与趋无穷时体积均趋0，且体积为正，才可把内部峰值作为全局最大"
           ],
           "failureReturn": {
             "teacherText": "资料/教学备课母本/逐题备课/M2-2024-Q19.md",
@@ -24474,7 +24485,7 @@
           "firstAttempt": "完整原问；按真实接触和提示区分首次未见、已见或受助，不据日期预授独立",
           "requiredOutputs": "求t>0时旋转体积V(t)的最大值。",
           "conditionChangeAgainstMother": "母例本身，不另记异题",
-          "rangeSpecificFramework": "先将体积写成参数函数→核参数域及可达性→求导找候选并比较边界→交最大值及对应参数",
+          "rangeSpecificFramework": "取切片写体积函数V(t)→按变限积分求导核上下限系数→在允许域找驻点→比较单调与端部极限→交全局最值并核体积正负",
           "hasRangeSpecificFramework": true,
           "postSubmissionPreparation": null,
           "sameParentAsMother": true,
@@ -24561,7 +24572,8 @@
           ],
           "firstAction": "求$y^{\\prime\\prime}=\\frac{2(3x^2-1)}{(1+x^2)^3}$并核变号，得$M=(\\frac{1}{\\sqrt{3}},\\frac{3}{4})$",
           "checks": [
-            "按原区域确定无界部分与分段边界，每段使用实际边界曲线或直线；旋转体积保留半径平方并核收敛。"
+            "拐点先核二阶导两侧变号，垫圈各段按真实边界取平方再作差",
+            "无界段比较收敛且限符号保留；教师可用不重复覆盖的柱壳作互核，不提前释放保护题方法"
           ],
           "failureReturn": {
             "teacherText": "资料/教学备课母本/教师专用预留题/M2-2026-Q20.md",
@@ -24601,7 +24613,7 @@
           "firstAttempt": "完整原问；按真实接触和提示区分首次未见、已见或受助，不据日期预授独立",
           "requiredOutputs": "求由曲线拐点确定边界的无界区域绕x轴旋转体积。",
           "conditionChangeAgainstMother": "母例本身，不另记异题",
-          "rangeSpecificFramework": "先证凹凸改变确定拐点边界→画反常区域和旋转半径→列截断体积→判敛后求值",
+          "rangeSpecificFramework": "先由凹凸变号确定真实边界→按切片分段写垫圈→无界段先截断取极限→积分求体积→核收敛、单位及教师侧另一切法",
           "hasRangeSpecificFramework": true,
           "postSubmissionPreparation": null,
           "sameParentAsMother": true,
@@ -24870,14 +24882,15 @@
           "conditions": [
             "n为正整数；求几何面积须取正负波段绝对贡献；区间含n个半周期"
           ],
-          "firstAction": "S_n=Σ_(k=0)^(n−1)(−1)^k∫_(kπ)^((k+1)π)e^(−x)sin x dx。",
+          "firstAction": "先写首段面积A₀=∫₀^πe^(−u)sin u du，再将第k段取x=u+kπ，核新限为0到π。",
           "checks": [
-            "n=1回到首半波面积；S_n随n递增且小于极限；无符号交替抵消。。"
+            "n=1回到首段面积；各段非负，S_n随n递增且不超过最终有限和",
+            "第k段平移后绝对正弦在[0,π]为正，指数比例为e^(−kπ)，无交替符号抵消"
           ],
           "failureReturn": {
             "teacherText": "资料/教学备课母本/逐题备课/M2-2019-Q19.md",
             "section": "本原问的为什么先这样做、第一动作、有效步骤、核对",
-            "specificStart": "S_n=Σ_(k=0)^(n−1)(−1)^k∫_(kπ)^((k+1)π)e^(−x)sin x dx。",
+            "specificStart": "先写首段面积A₀=∫₀^πe^(−u)sin u du，再将第k段取x=u+kπ，核新限为0到π。",
             "returnTask": "求n个半波总面积及极限",
             "budget": {
               "primary": [
@@ -24901,7 +24914,7 @@
           "firstAttempt": "完整原问；按真实接触和提示区分首次未见、已见或受助，不据日期预授独立",
           "requiredOutputs": "求n个半波总面积及极限",
           "conditionChangeAgainstMother": "母例本身，不另记异题",
-          "rangeSpecificFramework": "按每个半波的符号写正面积→求首块及相邻块比例→写有限等比和S_n→用0<q<1求极限，并分别回答两个所求",
+          "rangeSpecificFramework": "按半周期写正面积→先算首段→第k段平移换元化为首段乘指数比例→写有限等比和→核n=1、单调有界并取极限交第二问",
           "hasRangeSpecificFramework": true,
           "postSubmissionPreparation": null,
           "sameParentAsMother": true,
@@ -25018,7 +25031,7 @@
           "firstAttempt": "完整原问；按真实接触和提示区分首次未见、已见或受助，不据日期预授独立",
           "requiredOutputs": "在 $L$ 上求一点使该点处的切线与两坐标轴所围三角形的面积最小并求此最小面积。",
           "conditionChangeAgainstMother": "母例本身，不另记异题",
-          "rangeSpecificFramework": "用原题指定的切线或法线求相关截距→按原所求写截距或几何量的目标函数→核可达域并比较驻点与边界→交所需点和最值而不强加其他几何量",
+          "rangeSpecificFramework": "跨章：按YD-5由切法线求真实截距→在允许域建几何目标→按性态与最值主干比较驻点及端部→交点坐标和所求量并代回验算（不属积分微元）",
           "hasRangeSpecificFramework": true,
           "postSubmissionPreparation": null,
           "sameParentAsMother": true,
@@ -25139,7 +25152,7 @@
           "firstAttempt": "完整原问；按真实接触和提示区分首次未见、已见或受助，不据日期预授独立",
           "requiredOutputs": "求使第一问曲线上法线的y轴截距最小的点P。",
           "conditionChangeAgainstMother": "须对照本问完整条件与输出：求使第一问曲线上法线的y轴截距最小的点P。；母例所求：在 $L$ 上求一点使该点处的切线与两坐标轴所围三角形的面积最小并求此最小面积。",
-          "rangeSpecificFramework": "求曲线上点的切线斜率并核法线表达合法→用法线与y轴相交求纵截距→将截距视为点参数的函数→在允许范围比较临界点与边界→交使截距最小的点。",
+          "rangeSpecificFramework": "跨章：按YD-5由切法线求真实截距→在允许域建几何目标→按性态与最值主干比较驻点及端部→交点坐标和所求量并代回验算（不属积分微元）",
           "hasRangeSpecificFramework": true,
           "postSubmissionPreparation": null,
           "sameParentAsMother": false,
@@ -25227,8 +25240,8 @@
           ],
           "firstAction": "写d(t)=−10+∫0^t(v乙−v甲)ds。",
           "checks": [
-            "阴影数值是绝对面积，需先赋正负",
-            "不能把第一块面积10直接抵消初距"
+            "位置差含初始距离，速度图阴影先按v乙−v甲赋正负再累加",
+            "逐段核位置差单调，所求为首次为零，不能把后一交点当首次"
           ],
           "failureReturn": {
             "teacherText": "资料/教学备课母本/逐题备课/M2-2017-Q06.md",
@@ -25257,7 +25270,7 @@
           "firstAttempt": "完整原问；按真实接触和提示区分首次未见、已见或受助，不据日期预授独立",
           "requiredOutputs": "结合原图与初始距离，确定乙首次追上甲的时刻。",
           "conditionChangeAgainstMother": "母例本身，不另记异题",
-          "rangeSpecificFramework": "先约定追及的位移差方向→由速度差图列累积位移→与初始距离联立找首次相遇→核更早时段及单位",
+          "rangeSpecificFramework": "定初始位置差和方向→取速度差的带符号微位移→按时间区间累加→找首次位置差为零→核前段单调及初距不漏",
           "hasRangeSpecificFramework": true,
           "postSubmissionPreparation": null,
           "sameParentAsMother": true,
@@ -25340,14 +25353,15 @@
           "conditions": [
             "斜边长为2a；斜边与水面相齐；所求为一侧压力"
           ],
-          "firstAction": "设距水面深度h，三角形高a、条带宽2(a-h)",
+          "firstAction": "标水面为h=0、向下为深度正方向；由三角形面积与相似性求真实竖直高和条带宽，不能把斜边当深度。",
           "checks": [
-            "斜边长为2a；斜边与水面相齐；所求为一侧压力；斜边2a对应高a，不能当作高2a。"
+            "斜边$2a$给竖直高$a$，不是高$2a$；深度向下量，水压按单侧算",
+            "同一三角板形心深度为$a/3$、面积$a^2$，故$F=\\rho g(a/3)a^2$与积分值一致；量纲为力"
           ],
           "failureReturn": {
             "teacherText": "资料/教学备课母本/逐题备课/M2-2020-Q12.md",
             "section": "本原问的为什么先这样做、第一动作、有效步骤、核对",
-            "specificStart": "设距水面深度h，三角形高a、条带宽2(a-h)",
+            "specificStart": "标水面为h=0、向下为深度正方向；由三角形面积与相似性求真实竖直高和条带宽，不能把斜边当深度。",
             "returnTask": "斜边长2a的等腰直角三角形平板竖直浸在水中且斜边齐水面，求平板一侧所受水压力，用ρ、g、a表示。",
             "budget": {
               "primary": [
@@ -25371,7 +25385,7 @@
           "firstAttempt": "完整原问；按真实接触和提示区分首次未见、已见或受助，不据日期预授独立",
           "requiredOutputs": "斜边长2a的等腰直角三角形平板竖直浸在水中且斜边齐水面，求平板一侧所受水压力，用ρ、g、a表示。",
           "conditionChangeAgainstMother": "母例本身，不另记异题",
-          "rangeSpecificFramework": "画水面与板的条带→用深度乘液体重度得压强→乘随深度变的条宽和厚度→积分并核量纲",
+          "rangeSpecificFramework": "画水面与板→以竖直深度取同压强条带→写ρgh乘真实小面积→积分→核力单位、单侧与形心深度压强乘面积",
           "hasRangeSpecificFramework": true,
           "postSubmissionPreparation": null,
           "sameParentAsMother": true,
@@ -25458,7 +25472,9 @@
           ],
           "firstAction": "\\(P=(x,0)\\) 时距 \\(Q\\) 为 \\(\\sqrt{1+x^2}\\)，引力大小为 \\(\\dfrac G{1+x^2}\\)。先区分斜向总力与水平方向分量。",
           "checks": [
-            "功按力在位移方向上的分量积分，核位移方向与符号；克服引力所做功按题设约定给正值。"
+            "距离平方反比再乘方向余弦，额外一因子r来自投影，不是改成了立方反比定律",
+            "x=0处水平分力必须为0；可据此排除非零起点的选项，未锁定唯一项则回完整推导",
+            "克服引力的外力做功为正，力乘位移才是功；不以量纲检查代替受力分析"
           ],
           "failureReturn": {
             "teacherText": "资料/教学备课母本/逐题备课/M2-2025-Q06.md",
@@ -25487,7 +25503,7 @@
           "firstAttempt": "完整原问；按真实接触和提示区分首次未见、已见或受助，不据日期预授独立",
           "requiredOutputs": "选出P克服Q引力从(0,0)移到(1,0)所做功的积分。",
           "conditionChangeAgainstMother": "母例本身，不另记异题",
-          "rangeSpecificFramework": "画局部引力及运动方向→将分力投影到运动方向→沿路径积分并保正负→核克服力与自然做功的区别",
+          "rangeSpecificFramework": "定受力对象和方向→取点力或质量微元→平方反比力乘所求方向的方向余弦→必要时对称合分量，再按分布积分或沿位移求功→核单位、特殊位置和符号；小题反例只能排除",
           "hasRangeSpecificFramework": true,
           "postSubmissionPreparation": null,
           "sameParentAsMother": true,
@@ -25520,7 +25536,8 @@
           ],
           "firstAction": "在线段 \\((x,0)\\) 处取长dx的小段，质量 \\(dm=dx\\)，到质点的距离 \\(r=\\sqrt{1+x^2}\\)。",
           "checks": [
-            "按竖直方向取每份引力的投影，投影因子对应竖直距离；先求分量再相加，不直接累加大小。"
+            "只在交卷后核：质量微元对应分布，竖直投影用竖直距离除总距离，水平分量对称抵消",
+            "x=0处竖直投影为1而不是0；平方反比乘方向余弦给正确径幂；单位是力不是功"
           ],
           "failureReturn": {
             "teacherText": "资料/教学备课母本/教师专用预留题/M2-2026-Q04.md",
@@ -25560,7 +25577,7 @@
           "firstAttempt": "完整原问；按真实接触和提示区分首次未见、已见或受助，不据日期预授独立",
           "requiredOutputs": "按原题求(0,1)处质量m的质点对x轴上线段的引力大小，选择相应积分；受力对象是线段。",
           "conditionChangeAgainstMother": "须对照本问完整条件与输出：按原题求(0,1)处质量m的质点对x轴上线段的引力大小，选择相应积分；受力对象是线段。；母例所求：选出P克服Q引力从(0,0)移到(1,0)所做功的积分。",
-          "rangeSpecificFramework": "先确认受力对象和源分布→取质量微元→由距离写引力并按所求方向投影→利用对称消分量→对质量分布积分合成总力；做功另须位移，不混用。",
+          "rangeSpecificFramework": "定受力对象和方向→取点力或质量微元→平方反比力乘所求方向的方向余弦→必要时对称合分量，再按分布积分或沿位移求功→核单位、特殊位置和符号；小题反例只能排除",
           "hasRangeSpecificFramework": true,
           "postSubmissionPreparation": {
             "teacherOnly": true,
@@ -25671,7 +25688,8 @@
           ],
           "firstAction": "列(\\(\\frac{1}{3}\\))∫₀³(t+k sinπt)dt=\\(\\frac{5}{2}\\)",
           "checks": [
-            "本题平均速度用位移除以总时长3，直接积分速度而不先取绝对值；平均速率才需对速度取绝对值，二者不可混同。"
+            "平均速度用带符号位移除总时长3，不先取绝对值；平均速率是另一所求",
+            "将$k=3\\pi/2$回代原0到3积分，再除3应得$5/2$"
           ],
           "failureReturn": {
             "teacherText": "资料/教学备课母本/逐题备课/M2-2024-Q15.md",
@@ -25700,7 +25718,7 @@
           "firstAttempt": "完整原问；按真实接触和提示区分首次未见、已见或受助，不据日期预授独立",
           "requiredOutputs": "由[0,3]上平均速度\\(\\frac{5}{2}\\)求k。",
           "conditionChangeAgainstMother": "母例本身，不另记异题",
-          "rangeSpecificFramework": "写速度在区间的积分→除实际时间长度得平均速度→解参数→回核原平均条件及单位",
+          "rangeSpecificFramework": "定时间区间与方向→积分带符号速度得位移→除总时间列平均速度→解参数→回代原积分核数值；平均速率才取绝对值",
           "hasRangeSpecificFramework": true,
           "postSubmissionPreparation": null,
           "sameParentAsMother": true,
