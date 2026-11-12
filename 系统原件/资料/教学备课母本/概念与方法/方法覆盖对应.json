@@ -731,7 +731,9 @@
         27,
         29
       ],
-      "preparationAddition": [],
+      "preparationAddition": [
+        "主干表YD-1；接点两问先核该侧普通公式可导且同点值，差商才可逐项替换；第18天前不拿导函数极限定理代替接点定义。"
+      ],
       "status": "计划中的教学/应用对应；学生实际学习与历史方法分类终裁分开，不据方法目录把所有替代解法强制全教。",
       "previousPlannedDays": [
         15,
@@ -872,7 +874,9 @@
         25,
         29
       ],
-      "preparationAddition": [],
+      "preparationAddition": [
+        "主干表YD-2/YD-4A/YD-4B；单链逐层核因子，四则先分项；中心点系数乘阶乘，小阶验算不替代一般通式证明。"
+      ],
       "status": "计划中的教学/应用对应；学生实际学习与历史方法分类终裁分开，不据方法目录把所有替代解法强制全教。",
       "previousPlannedDays": [
         15,
@@ -939,14 +943,14 @@
       "notAllAlternativesMandatory": true,
       "firstTeachingEvent": "D02-concept-02",
       "firstTeachingDay": 2,
-      "firstTeachingScope": "求导规则与一阶链式；第12日有限展开，第13日D13-concept-03实际讲一般Leibniz及高阶筛选。",
+      "firstTeachingScope": "第2天一阶三行与链式；第12天有限泰勒系数；第13天D13-concept-03建莱布尼茨通法，D13-question-06提交后核答首教中心点系数读法。",
       "stages": [
         {
-          "eventId": "D12-concept-01",
+          "eventId": "D12-concept-02",
           "scope": "二阶/具体四阶、阶乘与有限展开系数，早于12原题。"
         },
         {
-          "eventId": "D13-concept-01",
+          "eventId": "D13-concept-03",
           "scope": "一般n阶Leibniz、C(n,k)、多项式零项筛选；2020Q04/2024Q14所需必教，不删成选学。"
         }
       ],
@@ -994,7 +998,9 @@
         19,
         25
       ],
-      "preparationAddition": [],
+      "preparationAddition": [
+        "主干表YD-3；每次对x求导均为对t求导再除x_t，核非零并乘回检查；不另背参数二阶公式。"
+      ],
       "status": "计划中的教学/应用对应；学生实际学习与历史方法分类终裁分开，不据方法目录把所有替代解法强制全教。",
       "previousPlannedDays": [
         15,
@@ -1107,7 +1113,9 @@
         27,
         29
       ],
-      "preparationAddition": [],
+      "preparationAddition": [
+        "主干表YD-3；随自变量变化的量当里层，二阶回未解出的一阶关系再求导；偏导商式留多元作核验。"
+      ],
       "status": "计划中的教学/应用对应；学生实际学习与历史方法分类终裁分开，不据方法目录把所有替代解法强制全教。",
       "previousPlannedDays": [
         12,
@@ -1610,7 +1618,9 @@
         27,
         29
       ],
-      "preparationAddition": [],
+      "preparationAddition": [
+        "主干表YD-2/YD-3；只连续被积函数先提参或换元到上下限，不能写未给的导数；零点回差商，满足条件的积分商只用一次洛必达，复用结果核导函数连续。"
+      ],
       "status": "计划中的教学/应用对应；学生实际学习与历史方法分类终裁分开，不据方法目录把所有替代解法强制全教。",
       "previousPlannedDays": [
         15,
@@ -2862,7 +2872,8 @@
       "firstTeachingDay": 5,
       "firstTeachingScope": "平移与反射的合法换元；第6日奇偶对称专题及原题再使用。",
       "independentPaperEvents": [],
-      "historicalAssociationBoundary": "rangeIds/关联日保留历史方法候选身份；不是当前每题必须使用该方法。当前主线以有效备课、逐范围前置和题型框架为准。"
+      "historicalAssociationBoundary": "rangeIds/关联日保留历史方法候选身份；不是当前每题必须使用该方法。当前主线以有效备课、逐范围前置和题型框架为准。",
+      "currentTrunkRelation": "YJ-2：一元平移/反射为换元法的区间变换子类，不新增独立主法；二重对称仍按相应区域与雅可比核验。奇被积从0积分得偶、偶被积得奇；复合按负自变量逐层核，不能说偶外层套任意内层都偶。"
     },
     {
       "methodId": "M-DFUB",
@@ -2976,7 +2987,7 @@
       "notAllAlternativesMandatory": true,
       "firstTeachingEvent": "D06-concept-01",
       "firstTeachingDay": 5,
-      "firstTeachingScope": "第5日已实际讲直角坐标区域与截线；换序和分段由D08-concept-01继续展开。",
+      "firstTeachingScope": "第5日计划讲直角区域、五步定限和一线两段相加，分块完整计算由D08-concept-01继续展开；备课安排不冒称已实际讲。",
       "independentPaperEvents": [
         {
           "eventId": "D25-paper-01",
@@ -3003,7 +3014,8 @@
           "protection": "原卷独立作答前不释放方法、题面或答案；交卷后按真实需要讲评，不计新增原题/用时"
         }
       ],
-      "historicalAssociationBoundary": "rangeIds/关联日保留历史方法候选身份；不是当前每题必须使用该方法。当前主线以有效备课、逐范围前置和题型框架为准。"
+      "historicalAssociationBoundary": "rangeIds/关联日保留历史方法候选身份；不是当前每题必须使用该方法。当前主线以有效备课、逐范围前置和题型框架为准。",
+      "trunkMethod": "DI-1"
     },
     {
       "methodId": "M-DPOL",
@@ -3132,7 +3144,9 @@
           "protection": "原卷独立作答前不释放方法、题面或答案；交卷后按真实需要讲评，不计新增原题/用时"
         }
       ],
-      "historicalAssociationBoundary": "rangeIds/关联日保留历史方法候选身份；不是当前每题必须使用该方法。当前主线以有效备课、逐范围前置和题型框架为准。"
+      "historicalAssociationBoundary": "rangeIds/关联日保留历史方法候选身份；不是当前每题必须使用该方法。当前主线以有效备课、逐范围前置和题型框架为准。",
+      "trunkMethod": "DI-2",
+      "currentRouteBoundary": "M2-2016-Q18现行首用早于极坐标首教，使用直角坐标与内层一元比例换元；面积快版来自先积r。"
     },
     {
       "methodId": "M-DGEN",
@@ -3204,7 +3218,8 @@
       "firstTeachingDay": null,
       "firstTeachingScope": "可选一般化，未新增课时；平移与一元内层换元仍按现行原题教学。",
       "independentPaperEvents": [],
-      "historicalAssociationBoundary": "rangeIds/关联日保留历史方法候选身份；不是当前每题必须使用该方法。当前主线以有效备课、逐范围前置和题型框架为准。"
+      "historicalAssociationBoundary": "rangeIds/关联日保留历史方法候选身份；不是当前每题必须使用该方法。当前主线以有效备课、逐范围前置和题型框架为准。",
+      "currentRouteBoundary": "只保留历史候选，不作当前二重积分主干。"
     },
     {
       "methodId": "M-AREA",
@@ -3571,7 +3586,7 @@
       "notAllAlternativesMandatory": true,
       "firstTeachingEvent": "D02-question-03",
       "firstTeachingDay": 2,
-      "firstTeachingScope": "2016Q13的完整距离变化率任务，承接当日链式并实际用已绑定图。",
+      "firstTeachingScope": "2016Q13写关系、认里层、对时间求导、最后代时刻，核符号与单位；多个量独立变化时不强行消元。",
       "independentPaperEvents": [
         {
           "eventId": "D25-paper-01",
@@ -3655,7 +3670,8 @@
           "protection": "原卷独立作答前不释放方法、题面或答案；交卷后按真实需要讲评，不计新增原题/用时"
         }
       ],
-      "historicalAssociationBoundary": "rangeIds/关联日保留历史方法候选身份；不是当前每题必须使用该方法。当前主线以有效备课、逐范围前置和题型框架为准。"
+      "historicalAssociationBoundary": "rangeIds/关联日保留历史方法候选身份；不是当前每题必须使用该方法。当前主线以有效备课、逐范围前置和题型框架为准。",
+      "currentTrunkRelation": "YJ-5：平均值为定积分端点计算的子步骤：总积分除以区间长度，不新增独立主法。"
     },
     {
       "methodId": "M-ODE1",
@@ -6042,7 +6058,8 @@
       "historicalAssociationBoundary": "rangeIds/关联日保留历史方法候选身份；不是当前每题必须使用该方法。当前主线以有效备课、逐范围前置和题型框架为准。",
       "developmentEventIds": [
         "D14-question-04"
-      ]
+      ],
+      "currentTrunkRelation": "YJ-5：绝对值分段为定积分端点计算的子步骤：按零点/参数分支拆，核符号后去绝对值，不新增主法。"
     },
     {
       "methodId": "M-LH",

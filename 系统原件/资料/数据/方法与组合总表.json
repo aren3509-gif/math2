@@ -35971,7 +35971,14 @@
         "publication": "作者候选，未发布",
         "student": "学生自述2016—2026未接触，非客观核验；掌握未测"
       },
-      "useRestriction": "作者地图；2021/2022/2026拟预留全卷不作为已定示范，其他用途也须主控分配。"
+      "useRestriction": "作者地图；2021/2022/2026拟预留全卷不作为已定示范，其他用途也须主控分配。",
+      "trunkMethodRegistration": {
+        "currentTeachingFramework": "小题按区间分段→用已证弦上界的积分结论→相加比较→合法特例排除左右关系→通法点态界兜底",
+        "currentTeachingReason": "凸性把每个半区间的图像压在本段端点弦下，端点平均乘长度即可控制积分；左右大小是否固定则用合法特例检验。",
+        "currentTeachingChecks": [
+          "分别用半区间弦，不能只用大区间总弦；凸性不等于偶性，核特例的所有条件。"
+        ]
+      }
     },
     {
       "id": "M2-2017-Q03-WHOLE",
@@ -39631,7 +39638,14 @@
       ],
       "approvedMethodIds": [
         "M-ICOMP"
-      ]
+      ],
+      "trunkMethodRegistration": {
+        "currentTeachingFramework": "识别非负权→把另一因子夹于常数→积分保序→除正尺度→两端同极限夹逼→缩放核尺度",
+        "currentTeachingReason": "一个因子在缩小区间上可被两个趋于同值的常数夹住，另一个因子非负，所以可以直接夹整个积分；这样不必缩放变量，也避免漏换微分。",
+        "currentTeachingChecks": [
+          "先核 $x>0$、权函数非负、分母为正；每条极限等式保留lim，不把夹逼不等式误写成恒等式。"
+        ]
+      }
     },
     {
       "id": "M2-2017-Q16-WHOLE",
@@ -40589,7 +40603,14 @@
       "approvedMethodIds": [
         "M-RIEM",
         "M-IPART"
-      ]
+      ],
+      "trunkMethodRegistration": {
+        "currentTeachingFramework": "提宽度→样值写成同一连续函数→核区间与常函数权重总长→写定积分→分部选可用原函数→求导/边界核对后交极限",
+        "currentTeachingReason": "所求是和式极限，系数中同时含样点与小段宽度，因此先恢复积分和。转成定积分后，选择分部是为了让对数求导变成有理式；原函数常数可用来简化余项。",
+        "currentTeachingChecks": [
+          "先核权重总长为1，再核 $v'=x$ 与边界；$\\ln(1+\\frac kn)$ 的内变量并非一致趋0，不能逐项换成 $\\frac kn$。"
+        ]
+      }
     },
     {
       "id": "M2-2017-Q18-WHOLE",
@@ -41833,7 +41854,29 @@
       ],
       "approvedMethodIds": [
         "M-DPOL"
-      ]
+      ],
+      "trunkMethodRegistration": {
+        "k4bCurrentRoute": {
+          "why": "区域给出单个圆盘，先确定真实圆心；画域后先查对称，可减少需积的项。剩余部分选能让径界固定的圆心极坐标，并与原点坐标比较计算负担。",
+          "firstAction": "把x²+y²≤2y配成x²+(y−1)²≤1，确定圆心(0,1)与半径1，给下一步平移极坐标提供正确中心。",
+          "steps": [
+            "先找圆心",
+            "$x^{2}+y^{2}\\le 2y$改写为$x^{2}+(y-1)^{2}\\le 1$。圆心$(0,1)$、半径$1$；不要误作以原点为圆心。",
+            "查对称后只积剩余项",
+            "圆盘关于$y$轴对称，反射$(x,y)\\mapsto(-x,y)$保持区域和面积，$2x$整项变号，因此$\\iint_D2x=0$。先展开$(x+1)^2=x^2+2x+1$，常数项贡献面积$\\pi$，剩下只算$x^2$。设$x=r\\cos\\theta,y=1+r\\sin\\theta$，$0\\le r\\le1,0\\le\\theta\\le2\\pi$，面积元仍是$r\\,dr\\,d\\theta$。",
+            "计算剩余平方项并加回面积",
+            "$\\iint_Dx^2=\\int_0^{2\\pi}\\int_0^1r^3\\cos^2\\theta\\,dr\\,d\\theta=\\frac\\pi4$，故$I=\\frac\\pi4+\\pi=\\frac{5\\pi}4$。原完整展开$(r\\cos\\theta+1)^2r$逐项积分的路线也正确，仍接受。",
+            "检查方法的必要性",
+            "有圆或径向式时比较极坐标；不过原点的竖横线、抛物线通常先比直角。单个完整圆盘且平移不破坏被积式结构时可选圆心极坐标，不是所有含圆区域都必须平移。两圆盘交集等情形可继续用原点，依径界取交集。当前原点极坐标也可做，但径界$2\\sin\\theta$、角域$[0,\\pi]$引入较高幂，更长。核常数项面积$\\pi$、平方项非负、结果不小于$\\pi$，并检查面积元$r$没有漏。"
+          ],
+          "checks": [
+            "反射核区域、面积和整项变号，常数项不能被消去",
+            "真实圆心为(0,1)，面积元仍乘r",
+            "平方项非负，结果不小于圆面积π；完整展开也是可接受异解"
+          ],
+          "framework": "写域画域→选极点与坐标→图和径界非负共同定角域→沿射线定进出径界→被积式、面积元r与上下限三件套同换→积分后核面积和符号"
+        }
+      }
     },
     {
       "id": "M2-2017-Q21-WHOLE",
@@ -43110,7 +43153,14 @@
         "publication": "作者候选，未发布",
         "student": "学生自述2016—2026未接触，非客观核验；掌握未测"
       },
-      "useRestriction": "作者地图；2021/2022/2026拟预留全卷不作为已定示范，其他用途也须主控分配。"
+      "useRestriction": "作者地图；2021/2022/2026拟预留全卷不作为已定示范，其他用途也须主控分配。",
+      "trunkMethodRegistration": {
+        "currentTeachingFramework": "小题核凸性→直接用已证中点/平均值界→特例排除非必然项→拿不准回切线或弦的积分证明",
+        "currentTeachingReason": "题目只要求判断必然成立项，凸性提供可复用的中点与平均值比较；其余候选可用满足条件的简单函数否定，避免逐项重复构造长证明。",
+        "currentTeachingChecks": [
+          "各反例先核积分条件和导数符号；严格中点界不是仅凭单调；最终选D。"
+        ]
+      }
     },
     {
       "id": "M2-2018-Q05-WHOLE",
@@ -44208,7 +44258,27 @@
       ],
       "approvedMethodIds": [
         "M-ISYM"
-      ]
+      ],
+      "trunkMethodRegistration": {
+        "k4bCurrentRoute": {
+          "why": "同一区域中的混合被积式先查反射：区域、面积和整项变号关系同时成立时，可以先消去奇项，再把剩余常数项化为面积；小题不必逐项重复积分。",
+          "firstAction": "写D={−1≤x≤1，|x|≤y≤2−x²}。",
+          "steps": [
+            "先合并区域",
+            "$x\\le 0$时下界$-x$，$x\\ge 0$时下界$x$，统一为$|x|$。两段合起来是$-1\\le x\\le 1$、$|x|\\le y\\le 2-x^{2}$。两边界交点满足$|x|=2-x^{2}$，得$x=\\pm 1$。",
+            "逐项使用对称性",
+            "把$1-xy$拆成$1$和$-xy$。反射$(x,y)\\to (-x,y)$使区域不变、面积不变，而$xy$变号，所以其积分与自身相反，只能为$0$。常数$1$不会变号，不能一起删去。",
+            "剩下的是面积",
+            "区域左右对称，面积$=2\\int _{0}^{1}[(2-x^{2})-x]dx=2[2x-\\frac{x^3}{3}-\\frac{x^2}{2}]_{0}^{1}=\\frac73$。因此选$C$。",
+            "不用对称性也能完成",
+            "可按原题两个积分先积$y$：原函数为$y-\\frac{xy^2}{2}$，再代各自上下限，最后逐段对$x$积分。反射$x=-u$时$dx=-du$，反向端点一同调换，左段变为$\\int_0^1du\\int_u^{2-u^2}(1+uy)\\,dy$；右段只把外层变量改名为$u$，两段相加为$\\int_0^1du\\int_u^{2-u^2}[(1+uy)+(1-uy)]\\,dy=2\\int_0^1(2-u^2-u)\\,du=\\frac73$。它是同一原题的替代路线，不增新练习。"
+          ],
+          "checks": [
+            "不能仅因xy含x就忽略区域对称核验；|x|不能在全区间直接改成x。"
+          ],
+          "framework": "画域→查对称三核（区域不变、面积不变、整项变号）→只消满足条件的整项→剩余按直角或极坐标主干定限计算并验算"
+        }
+      }
     },
     {
       "id": "M2-2018-Q07-WHOLE",
@@ -52434,7 +52504,29 @@
       ],
       "approvedMethodIds": [
         "M-ICOMP"
-      ]
+      ],
+      "trunkMethodRegistration": {
+        "k4bCurrentRoute": {
+          "why": "三个积分同域且只比较大小，不必求出各积分；试一个中间值只帮助猜测顺序，随后必须以整个区间成立的不等式及正面积严格性确认。",
+          "firstAction": "令r=√(x²+y²)，由r≤|x|+|y|≤\\(\\frac{\\pi}{2}\\)。",
+          "steps": [
+            "统一变量与允许区间",
+            "令$r=\\sqrt{x^2+y^2}$。由$r\\le |x|+|y|\\le\\frac\\pi2$，得$0\\le r\\le\\frac\\pi2$，三个被积函数写成$r,\\sin r,1-\\cos r$。",
+            "中间值只试序，区间不等式才定序",
+            "取$r=\\frac\\pi4$可试出候选次序，但单点不能推出积分大小。在$0<r<\\frac\\pi2$，已有$\\sin r<r$；又$r+\\frac\\pi4\\in(\\frac\\pi4,\\frac{3\\pi}4)$，故$\\sin r+\\cos r=\\sqrt2\\sin(r+\\frac\\pi4)>1$。于是$1-\\cos r<\\sin r<r$；两端允许等号。",
+            "由正面积上的正差推出严格积分序",
+            "菱形内有正面积开区域满足$0<r<\\frac\\pi2$，两相邻差函数连续且严格正，故积分差严格正，得到$I_3<I_2<I_1$，选$A$。不能只凭处处非负就省去严格性的依据。",
+            "通法兜底与验算",
+            "若忘常用不等式，令$h(r)=r-\\sin r$，由$h(0)=0,h\\prime(r)=1-\\cos r>0$得前一比较；由$(\\sin r+\\cos r)^2=1+\\sin2r>1$且两项为正得后一比较。核$r=0,\\frac\\pi2$允许等号，正面积内部仍严格。"
+          ],
+          "checks": [
+            "中间值只猜次序，必须补整个区间的不等式",
+            "积分严格不等式须有连续正差及正面积依据",
+            "不得用积分中值定理给三个积分强行选同一个中值点"
+          ],
+          "framework": "统一区域与径向变量范围→中间值只试猜次序→用区间恒成立的不等式确认不交叉→以正面积上的严格正差推积分序；拿不准回求导证明"
+        }
+      }
     },
     {
       "id": "M2-2019-Q06-WHOLE",
@@ -52770,7 +52862,7 @@
         "M-RANK"
       ],
       "trunkMethodRegistration": {
-        "chapter": "线代乙（秩、方程组、向量组）",
+        "chapter": "线代甲-行列式与矩阵",
         "typeId": "M17",
         "smallQuestionMethod": "线乙-4",
         "largeQuestionMethod": "",
@@ -52782,7 +52874,9 @@
         "reason": "伴随秩结论，需与线代甲对齐",
         "table": "资料/教学备课母本/主干方法/线代乙-秩方程组向量组.md",
         "date": "2026-11-12",
-        "boundary": "本登记表示现行主干方法；classificationDecision、completeWitness等为历史作者见证，现行主法与步骤以逐题备课为准。"
+        "boundary": "本登记表示现行主干方法；classificationDecision、completeWitness等为历史作者见证，现行主法与步骤以逐题备课为准。",
+        "primaryMethod": "线甲-3速",
+        "selectionReason": "按本章主干方法表及K4b现行逐题核答执行；早期selectedRoute、selectionEvidence、solutionEvidence保留历史身份，不作当前课堂路线。"
       }
     },
     {
@@ -54291,7 +54385,12 @@
       ],
       "approvedMethodIds": [
         "M-DET"
-      ]
+      ],
+      "trunkMethodRegistration": {
+        "chapter": "线代甲-行列式与矩阵",
+        "primaryMethod": "线甲-1",
+        "selectionReason": "按本章主干方法表及K4b现行逐题核答执行；早期selectedRoute、selectionEvidence、solutionEvidence保留历史身份，不作当前课堂路线。"
+      }
     },
     {
       "id": "M2-2019-Q15-WHOLE",
@@ -54499,7 +54598,14 @@
         "publication": "作者候选，未发布",
         "student": "学生自述2016—2026未接触，非客观核验；掌握未测"
       },
-      "useRestriction": "作者地图；2021/2022/2026拟预留全卷不作为已定示范，其他用途也须主控分配。"
+      "useRestriction": "作者地图；2021/2022/2026拟预留全卷不作为已定示范，其他用途也须主控分配。",
+      "trunkMethodRegistration": {
+        "currentTeachingFramework": "核区间与因子→列足全部分式→乘回代根比首末项再代值核→逐项积分→求导回核并保常数与定义域",
+        "currentTeachingReason": "分母已分解，重因子要求列足各级分式；乘回后的多项式恒等式允许在分母根处代值，先消掉多数未知数，再用少量系数关系补齐，避免直接解四元组。",
+        "currentTeachingChecks": [
+          "重因子各级列齐；代 $x=2$ 核系数，逐项求导并通分回原式；常数分区间保留。"
+        ]
+      }
     },
     {
       "id": "M2-2019-Q17-P01",
@@ -58243,7 +58349,14 @@
       ],
       "approvedMethodIds": [
         "M-IMP"
-      ]
+      ],
+      "trunkMethodRegistration": {
+        "currentTeachingFramework": "检查坏端→内部截断识别整体微分→求原函数→两端独立单侧极限→都有限才端值相减并求导核",
+        "currentTeachingReason": "端点原式无定义，必须先在内部运算并独立检查两端；分子整体的导数结构也出现在分母，所以换元可接到基本积分。",
+        "currentTeachingChecks": [
+          "微分系数2、换限成套、两端极限各自有限；求导核原被积式。"
+        ]
+      }
     },
     {
       "id": "M2-2020-Q04-WHOLE",
@@ -60297,7 +60410,29 @@
       ],
       "approvedMethodIds": [
         "M-DFUB"
-      ]
+      ],
+      "trunkMethodRegistration": {
+        "k4bCurrentRoute": {
+          "why": "原次序先积的变量出现在复合根式中，直接换元缺少里层导数因子；保留同一区域换方向，能先求切片长度，再回到已学一元换元。",
+          "firstAction": "先写旧域0≤y≤1、√y≤x≤1，列边界y=0、x=1、y=x²，求交点(0,0)、(1,0)、(1,1)。",
+          "steps": [
+            "从原上下限写区域并画边界",
+            "旧域是$0\\le y\\le1,\\sqrt y\\le x\\le1$。边界交于$(0,0),(1,0),(1,1)$；由$x\\ge\\sqrt y\\ge0$得$y\\le x^2$。反过来，$0\\le x\\le1,0\\le y\\le x^2$推出$y\\le1$及$\\sqrt y\\le x$，所以两组不等式等价，没有负$x$分支。",
+            "选择内层能算的次序",
+            "里层$u=1+x^3$的微分是$du=3x^2dx$，原式没有$x^2$因子。改成先积$y$，固定$x$时从$y=0$进入、从$y=x^2$离开，根式对$y$是常数，故$I=\\int_0^1x^2\\sqrt{1+x^3}\\,dx$。这里乘的是切片长度，不是把被积函数改掉。",
+            "换元时同时换微分与上下限",
+            "令$u=1+x^3$，$du=3x^2dx$；$x=0,1$对应$u=1,2$。于是$I=\\frac13\\int_1^2\\sqrt u\\,du=\\frac29(2\\sqrt2-1)$。",
+            "用内外点、面积和符号验算",
+            "$(\\frac12,\\frac18)$满足新旧两组不等式，$(\\frac12,\\frac12)$两组都不满足。区域面积$S=\\int_0^1x^2dx=\\frac13$，且$1\\le\\sqrt{1+x^3}\\le\\sqrt2$，故$\\frac13\\le I\\le\\frac{\\sqrt2}3$；所得约$0.406$符合必要界。代点和估值只能查错，不能代替区域等价与计算。"
+          ],
+          "checks": [
+            "内点(1/2,1/8)和外点(1/2,1/2)在新旧两种域描述中判断一致",
+            "结果在[1/3,√2/3]且为正；估值通过不等于已证明结果",
+            "填空快版只在被积函数不含内层变量时直接乘切片长度"
+          ],
+          "framework": "写域→画域（边界、交点、内点）→选次序（先核内层可算）→穿线定限（进下出上，换界分块，两段相加）→代内外点核域，再积分或匹配选项；填空可乘切片长度并估值，选择只定限，必要时代点或代函数排除"
+        }
+      }
     },
     {
       "id": "M2-2020-Q11-WHOLE",
@@ -61381,7 +61516,12 @@
       ],
       "approvedMethodIds": [
         "M-DET"
-      ]
+      ],
+      "trunkMethodRegistration": {
+        "chapter": "线代甲-行列式与矩阵",
+        "primaryMethod": "线甲-1",
+        "selectionReason": "按本章主干方法表及K4b现行逐题核答执行；早期selectedRoute、selectionEvidence、solutionEvidence保留历史身份，不作当前课堂路线。"
+      }
     },
     {
       "id": "M2-2020-Q15-WHOLE",
@@ -68057,7 +68197,12 @@
       ],
       "approvedMethodIds": [
         "M-ELIM"
-      ]
+      ],
+      "trunkMethodRegistration": {
+        "chapter": "线代甲-行列式与矩阵",
+        "primaryMethod": "线甲-2",
+        "selectionReason": "按本章主干方法表及K4b现行逐题核答执行；早期selectedRoute、selectionEvidence、solutionEvidence保留历史身份，不作当前课堂路线。"
+      }
     },
     {
       "id": "M2-2021-Q11-WHOLE",
@@ -71124,7 +71269,12 @@
       ],
       "approvedMethodIds": [
         "M-DET"
-      ]
+      ],
+      "trunkMethodRegistration": {
+        "chapter": "线代甲-行列式与矩阵",
+        "primaryMethod": "线甲-1",
+        "selectionReason": "按本章主干方法表及K4b现行逐题核答执行；早期selectedRoute、selectionEvidence、solutionEvidence保留历史身份，不作当前课堂路线。"
+      }
     },
     {
       "id": "M2-2021-Q17-WHOLE",
@@ -81307,7 +81457,12 @@
       ],
       "approvedMethodIds": [
         "M-MEQ"
-      ]
+      ],
+      "trunkMethodRegistration": {
+        "chapter": "线代甲-行列式与矩阵",
+        "primaryMethod": "线甲-3",
+        "selectionReason": "按本章主干方法表及K4b现行逐题核答执行；早期selectedRoute、selectionEvidence、solutionEvidence保留历史身份，不作当前课堂路线。"
+      }
     },
     {
       "id": "M2-2023-Q09-WHOLE",
@@ -83494,7 +83649,7 @@
         "M-DET"
       ],
       "trunkMethodRegistration": {
-        "chapter": "线代乙（秩、方程组、向量组）",
+        "chapter": "线代甲-行列式与矩阵",
         "typeId": "M26",
         "smallQuestionMethod": "线乙-3",
         "largeQuestionMethod": "",
@@ -83505,7 +83660,9 @@
         "reason": "快；展开符号需与线代甲对齐",
         "table": "资料/教学备课母本/主干方法/线代乙-秩方程组向量组.md",
         "date": "2026-11-12",
-        "boundary": "本登记表示现行主干方法；classificationDecision、completeWitness等为历史作者见证，现行主法与步骤以逐题备课为准。"
+        "boundary": "本登记表示现行主干方法；classificationDecision、completeWitness等为历史作者见证，现行主法与步骤以逐题备课为准。",
+        "primaryMethod": "线甲-1",
+        "selectionReason": "按本章主干方法表及K4b现行逐题核答执行；早期selectedRoute、selectionEvidence、solutionEvidence保留历史身份，不作当前课堂路线。"
       }
     },
     {
@@ -86214,7 +86371,14 @@
       ],
       "approvedMethodIds": [
         "M-ISYM"
-      ]
+      ],
+      "trunkMethodRegistration": {
+        "currentTeachingFramework": "核对称定义域→积分奇偶结论判外层→按内层负自变量核复合→再用积分奇偶结论→不确定时换元兜底",
+        "currentTeachingReason": "从0开始的积分可用已解释的奇偶结论判定，复合时再核内层变号如何进入外层；不必对每一层都重做换元。拿不准时回定义验证。",
+        "currentTeachingChecks": [
+          "先核定义域关于0对称；奇被积从0积分得偶、偶被积得奇，复合逐层核负自变量。"
+        ]
+      }
     },
     {
       "id": "M2-2024-Q04-WHOLE",
@@ -87544,7 +87708,29 @@
       ],
       "approvedMethodIds": [
         "M-DFUB"
-      ]
+      ],
+      "trunkMethodRegistration": {
+        "k4bCurrentRoute": {
+          "why": "所求只选等价式，先核同一区域与正弦在给定区间的单调性，再用水平切片反解；选择题可用一个确属原域的内点快速排除漏域项。",
+          "firstAction": "先写π/6≤x≤π/2、sin x≤y≤1，标边界及最低交点，再求y投影。",
+          "steps": [
+            "还原区域",
+            "$\\frac{\\pi}{6}\\le x\\le \\frac{\\pi}{2}$，$\\sin x\\le y\\le 1$。原积分是沿竖直线从正弦曲线上升到直线$y=1$。区域最低处$y=\\sin (\\frac{\\pi}{6})=\\frac{1}{2}$，最高$y=1$。",
+            "固定y反求x",
+            "因为$\\sin$在$[\\frac{\\pi}{6},\\frac{\\pi}{2}]$递增，$\\sin x\\le y$等价$x\\le \\arcsin y$。还要保留原来的$x\\ge \\frac{\\pi}{6}$，因此水平线从$x=\\frac{\\pi}{6}$走到$x=\\arcsin y$。",
+            "写成换序结果",
+            "原式$=\\int_{\\frac{1}{2}}^{1}dy\\int _{\\frac{\\pi}{6}}^{\\arcsin y}f(x,y)dx$，选$A$。上下限必须与内积分变量$x$对应；只写$\\arcsin y$不能代替完整边界。",
+            "代内点排除并核端点",
+            "取$(\\frac\\pi3,0.9)$，因$\\sin\\frac\\pi3=\\frac{\\sqrt3}2<0.9<1$，该点在原域内。$B$要求$x\\ge\\arcsin0.9>\\frac\\pi3$，漏此点；$C,D$仅取$y\\le\\frac12$，也漏此点，所以三者排除。$y=\\frac12$时截线退成一点，$y=1$时为$[\\frac\\pi6,\\frac\\pi2]$，与通法一致。本题代函数会引入含反三角的面积计算，不如代点快；反例排除不替代通法的边界依据。"
+          ],
+          "checks": [
+            "内点(π/3,0.9)应被正确换序域包含",
+            "sin在原x区间递增，反解为x≤arcsin y，不反向",
+            "反例只排除；边界等价仍由完整上下限说明"
+          ],
+          "framework": "写域→画域（边界、交点、内点）→选次序（先核内层可算）→穿线定限（进下出上，换界分块，两段相加）→代内外点核域，再积分或匹配选项；填空可乘切片长度并估值，选择只定限，必要时代点或代函数排除"
+        }
+      }
     },
     {
       "id": "M2-2024-Q07-WHOLE",
@@ -87866,7 +88052,12 @@
       ],
       "approvedMethodIds": [
         "M-MEQ"
-      ]
+      ],
+      "trunkMethodRegistration": {
+        "chapter": "线代甲-行列式与矩阵",
+        "primaryMethod": "线甲-2速",
+        "selectionReason": "按本章主干方法表及K4b现行逐题核答执行；早期selectedRoute、selectionEvidence、solutionEvidence保留历史身份，不作当前课堂路线。"
+      }
     },
     {
       "id": "M2-2024-Q09-WHOLE",
@@ -90833,7 +91024,24 @@
       ],
       "approvedMethodIds": [
         "M-DGEN"
-      ]
+      ],
+      "trunkMethodRegistration": {
+        "k4bCurrentRoute": {
+          "why": "边界在交换两个坐标后仍描述同一区域，先查完整被积式的变号关系以减少运算；射线和乘积边界在极坐标中易定限，再算余项。",
+          "firstAction": "写第一象限、乘积界与比值界，逐条验证交换x、y保持区域，再查面积和被积项。",
+          "steps": [
+            "交换$x,y$保持$xy$不变，正比值$\\frac yx$变倒数，而区间$[\\frac13,3]$在取倒数下不变；区域不变。交换坐标面积不变，整项$x-y$变号，故此项积分为0，常数1保留，原积分化为面积。这是区域、面积、整项变号三核，不能只凭图形。",
+            "边界是过原点射线与$xy=c$，极坐标把前者化为固定角域、后者化为径界，故选择原点极坐标。由第一象限和比值界得$\\theta\\in[\\arctan\\frac13,\\arctan3]$，且$r^2$介于$\\frac{1/3}{\\sin\\theta\\cos\\theta}$与$\\frac3{\\sin\\theta\\cos\\theta}$；分母在此角域为正。",
+            "利用面积元 $dx\\,dy=r\\,dr\\,d\\theta$，先对半径积分得到上下界平方差的一半，再对上述完整角域积分；不能把面积积分与未积分的面积元写成相等。",
+            "I=区域面积=(\\(\\frac{1}{2}\\))(3−\\(\\frac{1}{3}\\))∫[arctan(\\(\\frac{1}{3}\\)),arctan3]\\(\\frac{d\\theta}{\\sin\\theta\\cos\\theta}\\)。",
+            "[ln tanθ]′=\\(\\frac1{\\sin\\theta\\cos\\theta}\\)，所以I=(\\(\\frac{4}{3}\\))ln(\\(\\frac3{\\frac13}\\))=(\\(\\frac{8}{3}\\))ln3。"
+          ],
+          "checks": [
+            "先核区域在所用对称变换下保持不变，再处理相反被积项；完整保留第一象限限制。"
+          ],
+          "framework": "画域→查对称三核（区域不变、面积不变、整项变号）→只消满足条件的整项→剩余按直角或极坐标主干定限计算并验算"
+        }
+      }
     },
     {
       "id": "M2-2024-Q18-P01",
@@ -93839,7 +94047,29 @@
       ],
       "approvedMethodIds": [
         "M-DFUB"
-      ]
+      ],
+      "trunkMethodRegistration": {
+        "k4bCurrentRoute": {
+          "why": "只需选等价表达式，先把上下限还原成区域，再检查水平线穿过哪些部分；选项还可由反例严格排除，不必对未知函数硬求原函数。",
+          "firstAction": "写原域−2≤x≤2、4−x²≤y≤4，列边界和交点，再取水平切片。",
+          "steps": [
+            "读原区域并求投影",
+            "$-2\\le x\\le 2$，$4-x^{2}\\le y\\le 4$。抛物线在$(0,4)$达到顶点，在$x=\\pm 2$时到$y=0$，故$y$投影为$[0,4]$。",
+            "解固定高度的横截线",
+            "$4-x^{2}\\le y$等价$x^{2}\\ge 4-y$。令$s=\\sqrt{4-y}\\ge 0$，得到$x\\le -s$或$x\\ge s$；再与$[-2,2]$相交，得$[-2,-s]$及$[s,2]$，中间不能积分进去。",
+            "把两段相加",
+            "因此原式$=\\int _{0}^{4}[\\int _{-2}^{-\\sqrt{4-y}}f(x,y)dx+\\int _{\\sqrt{4-y}}^{2}f(x,y)dx]dy$，选$A$。积分区域分开时积分相加，端点只交于零面积边界不影响结果。",
+            "用反例严格排除错误选项",
+            "选择题可先以$(0,2)$查区域：原域需$y\\ge4-x^2$，该点不在原域，$B$却包含它，故$B$错。对任意连续$f$成立的公式，可取$f=1$：原值$\\frac{16}3$，$C$为0，故$C$错；再取$f=x$：原值0，$D$为8，故$D$错。单选题排除三项，锁定$A$；完整换序式如第6步。反例只能否定，测试相等不能证明公式；若两项都未排除，回五步定限。右半乘2须另有两侧积分相等的依据，不能由区域对称单独推出。"
+          ],
+          "checks": [
+            "水平切片的左右两段要相加，不填满中间空白",
+            "代点或代函数只能排除；若未锁定唯一项，返回五步定限",
+            "区域对称不保证任意连续f两侧积分相等"
+          ],
+          "framework": "写域→画域（边界、交点、内点）→选次序（先核内层可算）→穿线定限（进下出上，换界分块，两段相加）→代内外点核域，再积分或匹配选项；填空可乘切片长度并估值，选择只定限，必要时代点或代函数排除"
+        }
+      }
     },
     {
       "id": "M2-2025-Q06-WHOLE",
@@ -95834,7 +96064,14 @@
         "publication": "作者候选，未发布",
         "student": "学生自述2016—2026未接触，非客观核验；掌握未测"
       },
-      "useRestriction": "作者地图；2021/2022/2026拟预留全卷不作为已定示范，其他用途也须主控分配。"
+      "useRestriction": "作者地图；2021/2022/2026拟预留全卷不作为已定示范，其他用途也须主控分配。",
+      "trunkMethodRegistration": {
+        "currentTeachingFramework": "先核区间→按因子设项→乘回代根与比首末项→多代一值并通分核→逐项积分与求导核→按上下限计算并估值核",
+        "currentTeachingReason": "要计算定积分，先确认原区间允许用端值差；分母的因子结构决定拆分项，乘回后用根和少量系数关系求常数，最后把每项接到已学原函数。",
+        "currentTeachingChecks": [
+          "代 $x=1$ 核拆分，再逐项求导核原函数；二次因子分子须设一次式，定积分粗界为 $[\\frac14,1]$。"
+        ]
+      }
     },
     {
       "id": "M2-2025-Q18-WHOLE",
