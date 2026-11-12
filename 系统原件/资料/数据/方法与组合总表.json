@@ -32398,7 +32398,14 @@
       ],
       "approvedMethodIds": [
         "M-ODES"
-      ]
+      ],
+      "trunkMethodRegistration": {
+        "currentTeachingFramework": "设未知一阶线性方程→将两个给定特解分别代入→相减消右端求系数→回代另一式并验两解",
+        "currentTeachingChecks": [
+          "两解相加不是齐次解",
+          "题目只要求写方程，无需另求通解"
+        ]
+      }
     },
     {
       "id": "M2-2016-Q12-WHOLE",
@@ -34367,7 +34374,13 @@
       ],
       "approvedMethodIds": [
         "M-ODER"
-      ]
+      ],
+      "trunkMethodRegistration": {
+        "currentTeachingFramework": "给定解乘未知函数→单列一二阶导并消u→令v=u′成一阶线性→积分带常数且保零支→按实际两点条件定u→写原方程通解并核独立性/区间",
+        "currentTeachingChecks": [
+          "核μ'=Pμ、K=0支；u两点值分别代回，y的两个基解逐个代回；区间不能跨最高阶系数零点。"
+        ]
+      }
     },
     {
       "id": "M2-2016-Q20-WHOLE",
@@ -51564,7 +51577,13 @@
       ],
       "approvedMethodIds": [
         "M-ODES"
-      ]
+      ],
+      "trunkMethodRegistration": {
+        "currentTeachingFramework": "分出任意常数部分与特解→小题按根型反读特征式→特解代回求右端→两齐次模式代入兜底→交全部参数",
+        "currentTeachingChecks": [
+          "两个齐次模式代回为0，特解代回为4e^x；特解与任意常数方向分清，交齐a、b、c。"
+        ]
+      }
     },
     {
       "id": "M2-2019-Q05-WHOLE",
@@ -54619,7 +54638,13 @@
       ],
       "approvedMethodIds": [
         "M-ODE1"
-      ]
+      ],
+      "trunkMethodRegistration": {
+        "currentTeachingFramework": "识别可分离/线性或结构代换→核合法除法与解域→积分并保留常数→用初值选解再代原方程",
+        "currentTeachingChecks": [
+          "特解代回微分方程与初值；体积必须正，半径须平方。"
+        ]
+      }
     },
     {
       "id": "M2-2019-Q17-P02",
@@ -61241,7 +61266,14 @@
       "approvedMethodIds": [
         "M-ODEC",
         "M-IMP"
-      ]
+      ],
+      "trunkMethodRegistration": {
+        "currentTeachingFramework": "先求含初值的具体解→在有限上限积分→取无穷端极限→同时核微分方程与积分值",
+        "currentTeachingChecks": [
+          "两个初值均在0；方程特征根重复；积分上限为+∞；重根须有x倍项，求出曲线不等于已算积分。",
+          "已求得y=xe^(−x)，y、y′在+∞都趋0；原方程在[0,R]积分，令R→∞得积分=y′(0)+2y(0)=1，与截断分部结果一致。"
+        ]
+      }
     },
     {
       "id": "M2-2020-Q14-WHOLE",
@@ -80603,7 +80635,16 @@
         "publication": "作者候选，未发布",
         "student": "学生自述2016—2026未接触，非客观核验；掌握未测"
       },
-      "useRestriction": "作者地图；2021/2022/2026拟预留全卷不作为已定示范，其他用途也须主控分配。"
+      "useRestriction": "作者地图；2021/2022/2026拟预留全卷不作为已定示范，其他用途也须主控分配。",
+      "trunkMethodRegistration": {
+        "currentTeachingFramework": "明确解的量词和输入范围→写特征根及通解→选具体解查两端增长和重根项→复根非零实部用余弦等于1的输入，零实部给固定界→译回参数并核边界与充分性",
+        "currentTeachingChecks": [
+          "非零实部必须有一串合法输入上的增长证据",
+          "零重根的线性项不能漏",
+          "给出实际固定界并排除b=0",
+          "仅实系数二阶齐次、每个固定解、全实轴有界时可用p=0且q>0；A取(a,b)=(−2,1)、B取(2,1)、D取(0,−1)均有无界指数解反例。"
+        ]
+      }
     },
     {
       "id": "M2-2023-Q05-WHOLE",
@@ -83626,7 +83667,13 @@
         "publication": "作者候选，未发布",
         "student": "学生自述2016—2026未接触，非客观核验；掌握未测"
       },
-      "useRestriction": "作者地图；2021/2022/2026拟预留全卷不作为已定示范，其他用途也须主控分配。"
+      "useRestriction": "作者地图；2021/2022/2026拟预留全卷不作为已定示范，其他用途也须主控分配。",
+      "trunkMethodRegistration": {
+        "currentTeachingFramework": "画切法线并从方程读截距→将几何等式译为微分方程→合法求解并用初值→回核原几何范围",
+        "currentTeachingChecks": [
+          "代回y−xy′=x并核y(e²)=0。"
+        ]
+      }
     },
     {
       "id": "M2-2023-Q17-P02",
@@ -90089,7 +90136,13 @@
       ],
       "approvedMethodIds": [
         "M-ODESUB"
-      ]
+      ],
+      "trunkMethodRegistration": {
+        "currentTeachingFramework": "识别可分离/线性或结构代换→核合法除法与解域→积分并保留常数→用初值选解再代原方程",
+        "currentTeachingChecks": [
+          "展开u′时保留常数项1；先核x+y≠0再作除法，最后核所求点满足条件。"
+        ]
+      }
     },
     {
       "id": "M2-2024-Q14-WHOLE",
@@ -90968,7 +91021,13 @@
       "approvedMethodIds": [
         "M-ODEE",
         "M-ODE1"
-      ]
+      ],
+      "trunkMethodRegistration": {
+        "currentTeachingFramework": "明确指定对数参数代换及x>0→逐次换算一二阶导并化为常系数方程→把全部初值转换到对应参数点并确定常数→换回原变量并回代原方程及初值",
+        "currentTeachingChecks": [
+          "初值同时换到t=0，Y'(0)=1·y'(1)；解还原后代原方程和两初值。额外可试y=x^r，得r(r−1)+r−9=r²−9=0核根，但题目指定代换的答卷不能省。"
+        ]
+      }
     },
     {
       "id": "M2-2024-Q18-P02",
@@ -92672,7 +92731,13 @@
       "approvedMethodIds": [
         "M-ODEC",
         "M-IMP"
-      ]
+      ],
+      "trunkMethodRegistration": {
+        "currentTeachingFramework": "读量词和半轴→二阶根型规则p>0q>0→参数条件取交集→端点坏模式→拿不准回各模式截断积分→交范围与选项",
+        "currentTeachingChecks": [
+          "p、q带符号代入；两端点各给一个不合格解；每个解可积与存在可积解、全轴有界均不同。"
+        ]
+      }
     },
     {
       "id": "M2-2025-Q04-WHOLE",
@@ -95439,7 +95504,13 @@
         "publication": "作者候选，未发布",
         "student": "学生自述2016—2026未接触，非客观核验；掌握未测"
       },
-      "useRestriction": "作者地图；2021/2022/2026拟预留全卷不作为已定示范，其他用途也须主控分配。"
+      "useRestriction": "作者地图；2021/2022/2026拟预留全卷不作为已定示范，其他用途也须主控分配。",
+      "trunkMethodRegistration": {
+        "currentTeachingFramework": "四问识别齐次→含初值区间核x与原除式→y=xu并写导数关系→查直线解/除零支→分离积分→还原初值选支→求导代回与区间核",
+        "currentTeachingChecks": [
+          "核y'=u+xu'及除式非零；分母导数匹配的−1/2不漏；初值只取正号，代回原方程、初值和可导区间。"
+        ]
+      }
     },
     {
       "id": "M2-2025-Q16-WHOLE",
@@ -105608,7 +105679,13 @@
         "publication": "作者候选，未发布",
         "student": "学生自述2016—2026未接触，非客观核验；掌握未测"
       },
-      "useRestriction": "作者地图；2021/2022/2026拟预留全卷不作为已定示范，其他用途也须主控分配。"
+      "useRestriction": "作者地图；2021/2022/2026拟预留全卷不作为已定示范，其他用途也须主控分配。",
+      "trunkMethodRegistration": {
+        "currentTeachingFramework": "教师提交后：缺y令p=y′→齐次p=xu并写导数关系→查u=0/−1支→分离并用导数初值→积分还原y再用函数初值→原方程/初值/区间三核",
+        "currentTeachingChecks": [
+          "除u(1+u)前先查两支，导数初值与函数初值分别定常数；最终式代原二阶方程、两初值及x>2区间。"
+        ]
+      }
     },
     {
       "id": "M2-2026-Q22-P01",
