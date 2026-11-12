@@ -33570,7 +33570,22 @@
       ],
       "approvedMethodIds": [
         "M-ELIM"
-      ]
+      ],
+      "trunkMethodRegistration": {
+        "chapter": "线代乙（秩、方程组、向量组）",
+        "typeId": "M01",
+        "smallQuestionMethod": "线乙-3",
+        "largeQuestionMethod": "",
+        "trunkMethods": [
+          "线乙-1",
+          "线乙-3"
+        ],
+        "changedMainMethod": false,
+        "reason": "官方同法；求秩用线乙-1方阵含参路线；行列式技巧需与线代甲对齐",
+        "table": "资料/教学备课母本/主干方法/线代乙-秩方程组向量组.md",
+        "date": "2026-11-12",
+        "boundary": "本登记表示现行主干方法；classificationDecision、completeWitness等为历史作者见证，现行主法与步骤以逐题备课为准。"
+      }
     },
     {
       "id": "M2-2016-Q15-WHOLE",
@@ -34869,7 +34884,22 @@
       ],
       "approvedMethodIds": [
         "M-ELIM"
-      ]
+      ],
+      "trunkMethodRegistration": {
+        "chapter": "线代乙（秩、方程组、向量组）",
+        "typeId": "M02",
+        "smallQuestionMethod": "线乙-1",
+        "largeQuestionMethod": "线乙-1",
+        "trunkMethods": [
+          "线乙-1",
+          "线乙-3"
+        ],
+        "changedMainMethod": false,
+        "reason": "大题依据句“无解⇒r(A)<r(A|β)≤3⇒|A|=0”写全即满分；小题行关系可作快法，(A|C)消元兜底",
+        "table": "资料/教学备课母本/主干方法/线代乙-秩方程组向量组.md",
+        "date": "2026-11-12",
+        "boundary": "本登记表示现行主干方法；classificationDecision、completeWitness等为历史作者见证，现行主法与步骤以逐题备课为准。"
+      }
     },
     {
       "id": "M2-2016-Q22-P02",
@@ -34997,7 +35027,22 @@
       ],
       "approvedMethodIds": [
         "M-ELIM"
-      ]
+      ],
+      "trunkMethodRegistration": {
+        "chapter": "线代乙（秩、方程组、向量组）",
+        "typeId": "M03",
+        "smallQuestionMethod": "",
+        "largeQuestionMethod": "线乙-1",
+        "trunkMethods": [
+          "线乙-1",
+          "线乙-2"
+        ],
+        "changedMainMethod": false,
+        "reason": "通法直接；第8天后可加r(AᵀA)=r(A)验算自由量个数",
+        "table": "资料/教学备课母本/主干方法/线代乙-秩方程组向量组.md",
+        "date": "2026-11-12",
+        "boundary": "本登记表示现行主干方法；classificationDecision、completeWitness等为历史作者见证，现行主法与步骤以逐题备课为准。"
+      }
     },
     {
       "id": "M2-2016-Q23-P01",
@@ -42122,7 +42167,21 @@
       ],
       "approvedMethodIds": [
         "M-RANK"
-      ]
+      ],
+      "trunkMethodRegistration": {
+        "chapter": "线代乙（秩、方程组、向量组）",
+        "typeId": "M16",
+        "smallQuestionMethod": "",
+        "largeQuestionMethod": "线乙-4",
+        "trunkMethods": [
+          "线乙-4"
+        ],
+        "changedMainMethod": false,
+        "reason": "通用夹逼，不依赖相似保秩；官方相似法作对比",
+        "table": "资料/教学备课母本/主干方法/线代乙-秩方程组向量组.md",
+        "date": "2026-11-12",
+        "boundary": "本登记表示现行主干方法；classificationDecision、completeWitness等为历史作者见证，现行主法与步骤以逐题备课为准。"
+      }
     },
     {
       "id": "M2-2017-Q22-P02",
@@ -42353,7 +42412,21 @@
       ],
       "approvedMethodIds": [
         "M-SOL"
-      ]
+      ],
+      "trunkMethodRegistration": {
+        "chapter": "线代乙（秩、方程组、向量组）",
+        "typeId": "M04",
+        "smallQuestionMethod": "线乙-2",
+        "largeQuestionMethod": "线乙-2",
+        "trunkMethods": [
+          "线乙-2"
+        ],
+        "changedMainMethod": false,
+        "reason": "已是最快通法；大题加固定依据句",
+        "table": "资料/教学备课母本/主干方法/线代乙-秩方程组向量组.md",
+        "date": "2026-11-12",
+        "boundary": "本登记表示现行主干方法；classificationDecision、completeWitness等为历史作者见证，现行主法与步骤以逐题备课为准。"
+      }
     },
     {
       "id": "M2-2017-Q23-WHOLE",
@@ -44706,7 +44779,22 @@
       ],
       "approvedMethodIds": [
         "M-RANK"
-      ]
+      ],
+      "trunkMethodRegistration": {
+        "chapter": "线代乙（秩、方程组、向量组）",
+        "typeId": "M15",
+        "smallQuestionMethod": "线乙-4",
+        "largeQuestionMethod": "",
+        "trunkMethods": [
+          "线乙-3",
+          "线乙-4"
+        ],
+        "changedMainMethod": false,
+        "reason": "结论加反例，最快",
+        "table": "资料/教学备课母本/主干方法/线代乙-秩方程组向量组.md",
+        "date": "2026-11-12",
+        "boundary": "本登记表示现行主干方法；classificationDecision、completeWitness等为历史作者见证，现行主法与步骤以逐题备课为准。"
+      }
     },
     {
       "id": "M2-2018-Q09-WHOLE",
@@ -48471,7 +48559,22 @@
       ],
       "approvedMethodIds": [
         "M-ELIM"
-      ]
+      ],
+      "trunkMethodRegistration": {
+        "chapter": "线代乙（秩、方程组、向量组）",
+        "typeId": "M05",
+        "smallQuestionMethod": "",
+        "largeQuestionMethod": "线乙-1",
+        "trunkMethods": [
+          "线乙-1",
+          "线乙-2"
+        ],
+        "changedMainMethod": false,
+        "reason": "官方同法；建议答卷写成系数矩阵消元，便于读秩与自由量",
+        "table": "资料/教学备课母本/主干方法/线代乙-秩方程组向量组.md",
+        "date": "2026-11-12",
+        "boundary": "本登记表示现行主干方法；classificationDecision、completeWitness等为历史作者见证，现行主法与步骤以逐题备课为准。"
+      }
     },
     {
       "id": "M2-2018-Q22-P02",
@@ -48987,7 +49090,22 @@
       ],
       "approvedMethodIds": [
         "M-MEQ"
-      ]
+      ],
+      "trunkMethodRegistration": {
+        "chapter": "线代乙（秩、方程组、向量组）",
+        "typeId": "M13",
+        "smallQuestionMethod": "",
+        "largeQuestionMethod": "线乙-3",
+        "trunkMethods": [
+          "线乙-1",
+          "线乙-3"
+        ],
+        "changedMainMethod": true,
+        "reason": "列变换可达⇒同秩，两次消元求秩定a=2；官方同法，用当天所学判据，次日2016Q14同法，六步列变换易错且非得分必需",
+        "table": "资料/教学备课母本/主干方法/线代乙-秩方程组向量组.md",
+        "date": "2026-11-12",
+        "boundary": "本登记表示现行主干方法；classificationDecision、completeWitness等为历史作者见证，现行主法与步骤以逐题备课为准。"
+      }
     },
     {
       "id": "M2-2018-Q23-P02",
@@ -48995,9 +49113,9 @@
       "version": "candidate-v0.1",
       "originalMarker": "（Ⅱ）",
       "rangeKind": "numbered",
-      "completeTask": "求一个可逆P使AP=B。",
+      "completeTask": "求满足AP=B的可逆矩阵P（交出全部，并写清可逆条件）。",
       "taskList": [
-        "求一个可逆P使AP=B。"
+        "求满足AP=B的可逆矩阵P（交出全部，并写清可逆条件）。"
       ],
       "originalScopeTextCandidate": "（Ⅱ）求满足AP=B的可逆矩阵P。",
       "sharedConditionsCandidate": "已知a是常数，且矩阵 \\(A=\\begin{pmatrix}1&2&a\\\\1&3&0\\\\2&7&-a\\end{pmatrix}\\) 可经初等列变换化为矩阵 \\(B=\\begin{pmatrix}1&a&2\\\\0&1&1\\\\-1&1&1\\end{pmatrix}\\)。",
@@ -49323,7 +49441,23 @@
       ],
       "approvedMethodIds": [
         "M-MEQ"
-      ]
+      ],
+      "trunkMethodRegistration": {
+        "chapter": "线代乙（秩、方程组、向量组）",
+        "typeId": "M24",
+        "smallQuestionMethod": "",
+        "largeQuestionMethod": "线乙-1",
+        "trunkMethods": [
+          "线乙-1",
+          "线乙-2",
+          "线乙-3"
+        ],
+        "changedMainMethod": true,
+        "reason": "(A|B)一次消元写全部P及|P|=k3−k2≠0；与2019Q22同一动作，答案与官方一致；需与线代甲M-MEQ对齐",
+        "table": "资料/教学备课母本/主干方法/线代乙-秩方程组向量组.md",
+        "date": "2026-11-12",
+        "boundary": "本登记表示现行主干方法；classificationDecision、completeWitness等为历史作者见证，现行主法与步骤以逐题备课为准。"
+      }
     },
     {
       "id": "M2-2019-Q01-WHOLE",
@@ -52634,7 +52768,22 @@
       ],
       "approvedMethodIds": [
         "M-RANK"
-      ]
+      ],
+      "trunkMethodRegistration": {
+        "chapter": "线代乙（秩、方程组、向量组）",
+        "typeId": "M17",
+        "smallQuestionMethod": "线乙-4",
+        "largeQuestionMethod": "",
+        "trunkMethods": [
+          "线乙-2",
+          "线乙-4"
+        ],
+        "changedMainMethod": false,
+        "reason": "伴随秩结论，需与线代甲对齐",
+        "table": "资料/教学备课母本/主干方法/线代乙-秩方程组向量组.md",
+        "date": "2026-11-12",
+        "boundary": "本登记表示现行主干方法；classificationDecision、completeWitness等为历史作者见证，现行主法与步骤以逐题备课为准。"
+      }
     },
     {
       "id": "M2-2019-Q08-WHOLE",
@@ -56712,7 +56861,7 @@
       "version": "candidate-v0.1",
       "originalMarker": null,
       "rangeKind": "unnumbered-whole",
-      "completeTask": "求向量组等价的参数并给线性表示",
+      "completeTask": "求a的取值，并将β₃用α₁,α₂,α₃线性表示（表示不唯一时写出全部）",
       "taskList": [
         "求a取值",
         "线性表示β₃"
@@ -57073,7 +57222,22 @@
       ],
       "approvedMethodIds": [
         "M-SPAN"
-      ]
+      ],
+      "trunkMethodRegistration": {
+        "chapter": "线代乙（秩、方程组、向量组）",
+        "typeId": "M08",
+        "smallQuestionMethod": "线乙-3",
+        "largeQuestionMethod": "线乙-3",
+        "trunkMethods": [
+          "线乙-1",
+          "线乙-3"
+        ],
+        "changedMainMethod": true,
+        "reason": "拼(Ⅰ|Ⅱ)一次消元比三秩，β3从同表解出、参数取特殊值时写全部表示；一张表办完，与官方一致，避免漏全部表示失分",
+        "table": "资料/教学备课母本/主干方法/线代乙-秩方程组向量组.md",
+        "date": "2026-11-12",
+        "boundary": "本登记表示现行主干方法；classificationDecision、completeWitness等为历史作者见证，现行主法与步骤以逐题备课为准。"
+      }
     },
     {
       "id": "M2-2019-Q23-P01",
@@ -59008,7 +59172,22 @@
       ],
       "approvedMethodIds": [
         "M-RANK"
-      ]
+      ],
+      "trunkMethodRegistration": {
+        "chapter": "线代乙（秩、方程组、向量组）",
+        "typeId": "M31",
+        "smallQuestionMethod": "线乙-4",
+        "largeQuestionMethod": "",
+        "trunkMethods": [
+          "线乙-2",
+          "线乙-4"
+        ],
+        "changedMainMethod": false,
+        "reason": "结论链短；需与线代甲对齐",
+        "table": "资料/教学备课母本/主干方法/线代乙-秩方程组向量组.md",
+        "date": "2026-11-12",
+        "boundary": "本登记表示现行主干方法；classificationDecision、completeWitness等为历史作者见证，现行主法与步骤以逐题备课为准。"
+      }
     },
     {
       "id": "M2-2020-Q08-WHOLE",
@@ -63706,7 +63885,21 @@
       ],
       "approvedMethodIds": [
         "M-SPAN"
-      ]
+      ],
+      "trunkMethodRegistration": {
+        "chapter": "线代乙（秩、方程组、向量组）",
+        "typeId": "M20",
+        "smallQuestionMethod": "",
+        "largeQuestionMethod": "线乙-5",
+        "trunkMethods": [
+          "线乙-5"
+        ],
+        "changedMainMethod": false,
+        "reason": "标准证明",
+        "table": "资料/教学备课母本/主干方法/线代乙-秩方程组向量组.md",
+        "date": "2026-11-12",
+        "boundary": "本登记表示现行主干方法；classificationDecision、completeWitness等为历史作者见证，现行主法与步骤以逐题备课为准。"
+      }
     },
     {
       "id": "M2-2020-Q23-P02",
@@ -67505,7 +67698,21 @@
       ],
       "approvedMethodIds": [
         "M-MEQ"
-      ]
+      ],
+      "trunkMethodRegistration": {
+        "chapter": "线代乙（秩、方程组、向量组）",
+        "typeId": "M09",
+        "smallQuestionMethod": "线乙-3",
+        "largeQuestionMethod": "",
+        "trunkMethods": [
+          "线乙-3"
+        ],
+        "changedMainMethod": false,
+        "reason": "一行完成",
+        "table": "资料/教学备课母本/主干方法/线代乙-秩方程组向量组.md",
+        "date": "2026-11-12",
+        "boundary": "本登记表示现行主干方法；classificationDecision、completeWitness等为历史作者见证，现行主法与步骤以逐题备课为准。"
+      }
     },
     {
       "id": "M2-2021-Q10-WHOLE",
@@ -75133,7 +75340,21 @@
       ],
       "approvedMethodIds": [
         "M-ELIM"
-      ]
+      ],
+      "trunkMethodRegistration": {
+        "chapter": "线代乙（秩、方程组、向量组）",
+        "typeId": "M06",
+        "smallQuestionMethod": "线乙-1",
+        "largeQuestionMethod": "",
+        "trunkMethods": [
+          "线乙-1"
+        ],
+        "changedMainMethod": false,
+        "reason": "快且普遍可靠",
+        "table": "资料/教学备课母本/主干方法/线代乙-秩方程组向量组.md",
+        "date": "2026-11-12",
+        "boundary": "本登记表示现行主干方法；classificationDecision、completeWitness等为历史作者见证，现行主法与步骤以逐题备课为准。"
+      }
     },
     {
       "id": "M2-2022-Q10-WHOLE",
@@ -75666,7 +75887,21 @@
       ],
       "approvedMethodIds": [
         "M-SPAN"
-      ]
+      ],
+      "trunkMethodRegistration": {
+        "chapter": "线代乙（秩、方程组、向量组）",
+        "typeId": "M08",
+        "smallQuestionMethod": "线乙-3",
+        "largeQuestionMethod": "线乙-3",
+        "trunkMethods": [
+          "线乙-3"
+        ],
+        "changedMainMethod": true,
+        "reason": "拼(Ⅰ|Ⅱ)一次消元比三秩，β3从同表解出、参数取特殊值时写全部表示；一张表办完，与官方一致，避免漏全部表示失分",
+        "table": "资料/教学备课母本/主干方法/线代乙-秩方程组向量组.md",
+        "date": "2026-11-12",
+        "boundary": "本登记表示现行主干方法；classificationDecision、completeWitness等为历史作者见证，现行主法与步骤以逐题备课为准。"
+      }
     },
     {
       "id": "M2-2022-Q11-WHOLE",
@@ -81693,7 +81928,22 @@
       ],
       "approvedMethodIds": [
         "M-SPAN"
-      ]
+      ],
+      "trunkMethodRegistration": {
+        "chapter": "线代乙（秩、方程组、向量组）",
+        "typeId": "M10",
+        "smallQuestionMethod": "线乙-1",
+        "largeQuestionMethod": "",
+        "trunkMethods": [
+          "线乙-1",
+          "线乙-3"
+        ],
+        "changedMainMethod": false,
+        "reason": "与选项代入用时相近；选项代入（两个三阶行列式为零）作验算，两组都要核",
+        "table": "资料/教学备课母本/主干方法/线代乙-秩方程组向量组.md",
+        "date": "2026-11-12",
+        "boundary": "本登记表示现行主干方法；classificationDecision、completeWitness等为历史作者见证，现行主法与步骤以逐题备课为准。"
+      }
     },
     {
       "id": "M2-2023-Q11-WHOLE",
@@ -83242,7 +83492,21 @@
       ],
       "approvedMethodIds": [
         "M-DET"
-      ]
+      ],
+      "trunkMethodRegistration": {
+        "chapter": "线代乙（秩、方程组、向量组）",
+        "typeId": "M26",
+        "smallQuestionMethod": "线乙-3",
+        "largeQuestionMethod": "",
+        "trunkMethods": [
+          "线乙-3"
+        ],
+        "changedMainMethod": false,
+        "reason": "快；展开符号需与线代甲对齐",
+        "table": "资料/教学备课母本/主干方法/线代乙-秩方程组向量组.md",
+        "date": "2026-11-12",
+        "boundary": "本登记表示现行主干方法；classificationDecision、completeWitness等为历史作者见证，现行主法与步骤以逐题备课为准。"
+      }
     },
     {
       "id": "M2-2023-Q17-P01",
@@ -87880,7 +88144,21 @@
       ],
       "approvedMethodIds": [
         "M-RANK"
-      ]
+      ],
+      "trunkMethodRegistration": {
+        "chapter": "线代乙（秩、方程组、向量组）",
+        "typeId": "M32",
+        "smallQuestionMethod": "线乙-4",
+        "largeQuestionMethod": "",
+        "trunkMethods": [
+          "线乙-4"
+        ],
+        "changedMainMethod": true,
+        "reason": "小题用A²=O加r(A)+r(B)≤n得1≤r≤2再对选项，不需构造例子；证明改作结论来历；需与线代甲对齐，日程见存疑",
+        "table": "资料/教学备课母本/主干方法/线代乙-秩方程组向量组.md",
+        "date": "2026-11-12",
+        "boundary": "本登记表示现行主干方法；classificationDecision、completeWitness等为历史作者见证，现行主法与步骤以逐题备课为准。"
+      }
     },
     {
       "id": "M2-2024-Q10-WHOLE",
@@ -90394,7 +90672,22 @@
       ],
       "approvedMethodIds": [
         "M-ELIM"
-      ]
+      ],
+      "trunkMethodRegistration": {
+        "chapter": "线代乙（秩、方程组、向量组）",
+        "typeId": "M11",
+        "smallQuestionMethod": "线乙-5",
+        "largeQuestionMethod": "",
+        "trunkMethods": [
+          "线乙-1",
+          "线乙-5"
+        ],
+        "changedMainMethod": false,
+        "reason": "比含两参数的4×3消元短、分支少",
+        "table": "资料/教学备课母本/主干方法/线代乙-秩方程组向量组.md",
+        "date": "2026-11-12",
+        "boundary": "本登记表示现行主干方法；classificationDecision、completeWitness等为历史作者见证，现行主法与步骤以逐题备课为准。"
+      }
     },
     {
       "id": "M2-2024-Q17-WHOLE",
@@ -91610,7 +91903,23 @@
       ],
       "approvedMethodIds": [
         "M-ELIM"
-      ]
+      ],
+      "trunkMethodRegistration": {
+        "chapter": "线代乙（秩、方程组、向量组）",
+        "typeId": "M07",
+        "smallQuestionMethod": "",
+        "largeQuestionMethod": "线乙-3",
+        "trunkMethods": [
+          "线乙-1",
+          "线乙-2",
+          "线乙-3"
+        ],
+        "changedMainMethod": false,
+        "reason": "过程完整；不同解也可用维数写",
+        "table": "资料/教学备课母本/主干方法/线代乙-秩方程组向量组.md",
+        "date": "2026-11-12",
+        "boundary": "本登记表示现行主干方法；classificationDecision、completeWitness等为历史作者见证，现行主法与步骤以逐题备课为准。"
+      }
     },
     {
       "id": "M2-2024-Q22-P02",
@@ -94139,7 +94448,22 @@
       ],
       "approvedMethodIds": [
         "M-ELIM"
-      ]
+      ],
+      "trunkMethodRegistration": {
+        "chapter": "线代乙（秩、方程组、向量组）",
+        "typeId": "M12",
+        "smallQuestionMethod": "线乙-3",
+        "largeQuestionMethod": "",
+        "trunkMethods": [
+          "线乙-1",
+          "线乙-3"
+        ],
+        "changedMainMethod": true,
+        "reason": "依据改为已学的“行变换不改变齐次解”：目标的齐次解代入选项排除，约快4倍，不依赖未讲的行最简形唯一；原法兜底",
+        "table": "资料/教学备课母本/主干方法/线代乙-秩方程组向量组.md",
+        "date": "2026-11-12",
+        "boundary": "本登记表示现行主干方法；classificationDecision、completeWitness等为历史作者见证，现行主法与步骤以逐题备课为准。"
+      }
     },
     {
       "id": "M2-2025-Q10-WHOLE",
@@ -94415,7 +94739,21 @@
       ],
       "approvedMethodIds": [
         "M-RANK"
-      ]
+      ],
+      "trunkMethodRegistration": {
+        "chapter": "线代乙（秩、方程组、向量组）",
+        "typeId": "M18",
+        "smallQuestionMethod": "线乙-4",
+        "largeQuestionMethod": "",
+        "trunkMethods": [
+          "线乙-4"
+        ],
+        "changedMainMethod": false,
+        "reason": "已是结论加反例",
+        "table": "资料/教学备课母本/主干方法/线代乙-秩方程组向量组.md",
+        "date": "2026-11-12",
+        "boundary": "本登记表示现行主干方法；classificationDecision、completeWitness等为历史作者见证，现行主法与步骤以逐题备课为准。"
+      }
     },
     {
       "id": "M2-2025-Q11-WHOLE",
@@ -95391,7 +95729,22 @@
       ],
       "approvedMethodIds": [
         "M-SOL"
-      ]
+      ],
+      "trunkMethodRegistration": {
+        "chapter": "线代乙（秩、方程组、向量组）",
+        "typeId": "M04",
+        "smallQuestionMethod": "线乙-2",
+        "largeQuestionMethod": "线乙-2",
+        "trunkMethods": [
+          "线乙-2",
+          "线乙-5"
+        ],
+        "changedMainMethod": false,
+        "reason": "已是最快通法；大题加固定依据句",
+        "table": "资料/教学备课母本/主干方法/线代乙-秩方程组向量组.md",
+        "date": "2026-11-12",
+        "boundary": "本登记表示现行主干方法；classificationDecision、completeWitness等为历史作者见证，现行主法与步骤以逐题备课为准。"
+      }
     },
     {
       "id": "M2-2025-Q17-WHOLE",
@@ -101074,7 +101427,22 @@
       ],
       "approvedMethodIds": [
         "M-MEQ"
-      ]
+      ],
+      "trunkMethodRegistration": {
+        "chapter": "线代乙（秩、方程组、向量组）",
+        "typeId": "M02",
+        "smallQuestionMethod": "线乙-1",
+        "largeQuestionMethod": "线乙-1",
+        "trunkMethods": [
+          "线乙-1",
+          "线乙-3"
+        ],
+        "changedMainMethod": false,
+        "reason": "大题依据句“无解⇒r(A)<r(A|β)≤3⇒|A|=0”写全即满分；小题行关系可作快法，(A|C)消元兜底",
+        "table": "资料/教学备课母本/主干方法/线代乙-秩方程组向量组.md",
+        "date": "2026-11-12",
+        "boundary": "本登记表示现行主干方法；classificationDecision、completeWitness等为历史作者见证，现行主法与步骤以逐题备课为准。"
+      }
     },
     {
       "id": "M2-2026-Q10-WHOLE",
@@ -101748,7 +102116,22 @@
       ],
       "approvedMethodIds": [
         "M-RANK"
-      ]
+      ],
+      "trunkMethodRegistration": {
+        "chapter": "线代乙（秩、方程组、向量组）",
+        "typeId": "M19",
+        "smallQuestionMethod": "线乙-4",
+        "largeQuestionMethod": "",
+        "trunkMethods": [
+          "线乙-2",
+          "线乙-4"
+        ],
+        "changedMainMethod": false,
+        "reason": "即AB=O结论",
+        "table": "资料/教学备课母本/主干方法/线代乙-秩方程组向量组.md",
+        "date": "2026-11-12",
+        "boundary": "本登记表示现行主干方法；classificationDecision、completeWitness等为历史作者见证，现行主法与步骤以逐题备课为准。"
+      }
     },
     {
       "id": "M2-2026-Q11-WHOLE",
@@ -103661,7 +104044,21 @@
       ],
       "approvedMethodIds": [
         "M-GRAM"
-      ]
+      ],
+      "trunkMethodRegistration": {
+        "chapter": "线代乙（秩、方程组、向量组）",
+        "typeId": "F09",
+        "smallQuestionMethod": "线乙-4",
+        "largeQuestionMethod": "",
+        "trunkMethods": [
+          "线乙-4"
+        ],
+        "changedMainMethod": false,
+        "reason": "方法不改，但该等式在公开题中尚无首教，需在第8天补3行证明及公开应用",
+        "table": "资料/教学备课母本/主干方法/线代乙-秩方程组向量组.md",
+        "date": "2026-11-12",
+        "boundary": "本登记表示现行主干方法；classificationDecision、completeWitness等为历史作者见证，现行主法与步骤以逐题备课为准。"
+      }
     },
     {
       "id": "M2-2026-Q17-WHOLE",
@@ -105651,7 +106048,22 @@
       ],
       "approvedMethodIds": [
         "M-SPAN"
-      ]
+      ],
+      "trunkMethodRegistration": {
+        "chapter": "线代乙（秩、方程组、向量组）",
+        "typeId": "M21",
+        "smallQuestionMethod": "",
+        "largeQuestionMethod": "线乙-5",
+        "trunkMethods": [
+          "线乙-3",
+          "线乙-5"
+        ],
+        "changedMainMethod": false,
+        "reason": "两件都写，满分过程",
+        "table": "资料/教学备课母本/主干方法/线代乙-秩方程组向量组.md",
+        "date": "2026-11-12",
+        "boundary": "本登记表示现行主干方法；classificationDecision、completeWitness等为历史作者见证，现行主法与步骤以逐题备课为准。"
+      }
     },
     {
       "id": "M2-2026-Q22-P02",
