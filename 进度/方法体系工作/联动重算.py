@@ -99,7 +99,8 @@ if report['t3Updated']:
 
 # 3. 通用绑定
 PAIRS = [('path', 'sha256'), ('relativePath', 'sha256'), ('source', 'sourceSHA256'), ('sourcePath', 'sourceSHA256'),
-         ('methodSourcePath', 'methodSourceSHA256'), ('file', 'sha256'), ('source', 'sha256')]
+         ('methodSourcePath', 'methodSourceSHA256'), ('file', 'sha256'), ('source', 'sha256'),
+         ('t4PriorityPackage', 't4PackageSHA256')]
 
 
 def walk(o, hits):
