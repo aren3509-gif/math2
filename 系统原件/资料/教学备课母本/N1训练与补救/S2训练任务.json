@@ -28841,7 +28841,7 @@
       "studentRequest": "独立阅读本次原题面，自己决定起笔和方法，交齐本原问全部所求及必要依据。提交前不显示方法、类型或核对点。",
       "completeRequiredOutputs": "分别判断A、B是否与C相似。",
       "teacherOnlyChecks": [
-        "特征多项式相同不能直接判相似。"
+        "核A、B与C的特征值和都为5、积都为4，但这不保证相似；关键核重根处维数分别为2与1。可用给出的P逐列乘回验A。"
       ],
       "prerequisites": [
         "D06-concept-02",
@@ -29460,7 +29460,7 @@
       "studentRequest": "独立阅读本次原题面，自己决定起笔和方法，交齐本原问全部所求及必要依据。提交前不显示方法、类型或核对点。",
       "completeRequiredOutputs": "求可逆矩阵 $P$ 和对角矩阵 $\\Lambda$，使得 $P^{-1}AP=\\Lambda$。",
       "teacherOnlyChecks": [
-        "AP=PΛ及detP≠0已证明P^(-1)AP=Λ；无须真的算P逆。"
+        "特征值和−1＝trA，积4＝|A|；AP=PΛ和|P|≠0须一起核，Λ次序与P列对应，无须真的求P逆。"
       ],
       "prerequisites": [
         "D06-concept-02",
@@ -29719,7 +29719,7 @@
       "studentRequest": "独立阅读本次原题面，自己决定起笔和方法，交齐本原问全部所求及必要依据。提交前不显示方法、类型或核对点。",
       "completeRequiredOutputs": "由相似确定参数x、y",
       "teacherOnlyChecks": [
-        "P不唯一；本稿选取与参考P不同的列向量及相应耦合列，须按AP=PB整体核而非逐元素比答案。"
+        "参数代回完整特征多项式，不能只核迹、行列式两数；与B同谱后，第Ⅱ问另用可逆P的AP=PB确证相似。"
       ],
       "prerequisites": [
         "D06-concept-02",
@@ -29842,7 +29842,7 @@
       "studentRequest": "独立阅读本次原题面，自己决定起笔和方法，交齐本原问全部所求及必要依据。提交前不显示方法、类型或核对点。",
       "completeRequiredOutputs": "构造可逆P使P⁻¹AP=B",
       "teacherOnlyChecks": [
-        "P不唯一；本稿选取与参考P不同的列向量及相应耦合列，须按AP=PB整体核而非逐元素比答案。"
+        "参数代回完整特征多项式，不能只核迹、行列式两数；与B同谱后，第Ⅱ问另用可逆P的AP=PB确证相似。"
       ],
       "prerequisites": [
         "D06-concept-02",

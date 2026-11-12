@@ -45571,7 +45571,7 @@
         "M2-2018-Q07-WHOLE"
       ],
       "family": "特征、相似与矩阵幂",
-      "framework": "先核目标矩阵及允许的相似关系→可用迹、行列式、谱及幂秩排除；需证相似时按目标构造独立作用方向或相同标准形→核重根的特征空间与可逆性→分别交全部判断",
+      "framework": "小题先比特征值及每个重根处的r(X−λE)等不变量，不同即排除→对角目标以实数域可对角化四步及同特征值判相似→单选排除后交唯一项；证明题另给充分依据，不能把不变量相同当一般充分条件",
       "definition": "按完整任务与主线组织的训练类型；组内条件、输出和工具变化仍逐题核，不声称同组每题用完全同一套公式。",
       "boundary": "同一知识点或方法名不自动同型；先读每题完整条件和下列差异，不满足前置不释放。",
       "members": [
@@ -45594,10 +45594,9 @@
       "differentParentCount": 2,
       "trainingEvidenceBoundary": "只有一个不同父题时，不凭同题重做认定异题迁移；当前可释放同型不足时如实保留，后置前置或保护不解除。",
       "frameworkSteps": [
-        "先核目标矩阵及允许的相似关系",
-        "可用迹、行列式、谱及幂秩排除；需证相似时按目标构造独立作用方向或相同标准形",
-        "核重根的特征空间与可逆性",
-        "分别交全部判断"
+        "小题先比特征值及每个重根处的r(X−λE)等不变量，不同即排除",
+        "对角目标以实数域可对角化四步及同特征值判相似",
+        "单选排除后交唯一项；证明题另给充分依据，不能把不变量相同当一般充分条件"
       ],
       "frameworkBoundary": "具体条件、分支和全部输出逐成员核；此为可迁移书写主线，不是把母题数值答案照抄。定义/证明/选择题仍按原问交付。",
       "knowledgePrerequisiteEventIds": [
@@ -45659,16 +45658,16 @@
             ],
             "withinParentPrerequisiteRangeIds": [],
             "conditions": [
-              "相同的特征值列表2、2、1只是必要条件；本题实际用可逆P的AP=PC证明A与C相似，用减2I后的秩不同否定B与C相似。条件核查沿这条当前路线，不额外改做整套特征空间维数计算。"
+              "A、B、C均为三阶实矩阵；C为对角目标。相同特征值列表只给必要信息，须另核实数域可对角化。"
             ],
-            "firstAction": "先按C的列系数构造可逆P验证AP=PC；B能否相似则比较减2I后的秩。与本题当前有效步骤一致，不先引入特征空间维数。",
+            "firstAction": "先读两上三角矩阵和目标对角阵的特征值及重数；对重根求r(2E−X)，比较特征空间维数与重数。",
             "checks": [
-              "特征多项式相同不能直接判相似。"
+              "核A、B与C的特征值和都为5、积都为4，但这不保证相似；关键核重根处维数分别为2与1。可用给出的P逐列乘回验A。"
             ],
             "failureReturn": {
               "teacherText": "资料/教学备课母本/逐题备课/M2-2017-Q08.md",
               "section": "本原问的为什么先这样做、第一动作、有效步骤、核对",
-              "specificStart": "先按C的列系数构造可逆P验证AP=PC；B能否相似则比较减2I后的秩。与本题当前有效步骤一致，不先引入特征空间维数。",
+              "specificStart": "先读两上三角矩阵和目标对角阵的特征值及重数；对重根求r(2E−X)，比较特征空间维数与重数。",
               "returnTask": "分别判断A、B是否与C相似。",
               "budget": {
                 "primary": [
@@ -45692,7 +45691,7 @@
             "firstAttempt": "完整原问；按真实接触和提示区分首次未见、已见或受助，不据日期预授独立",
             "requiredOutputs": "分别判断A、B是否与C相似。",
             "conditionChangeAgainstMother": "母例本身，不另记异题",
-            "rangeSpecificFramework": "按目标对角元顺序构造独立列并核AP=PC→检查P可逆以证相似→对另一矩阵比较同一λ下减λI的秩等必要不变量→分别交全部判断；相同特征值列表不足以保证相似",
+            "rangeSpecificFramework": "小题先比特征值及每个重根处的r(X−λE)等不变量，不同即排除→对角目标以实数域可对角化四步及同特征值判相似→单选排除后交唯一项；证明题另给充分依据，不能把不变量相同当一般充分条件",
             "hasRangeSpecificFramework": true,
             "postSubmissionPreparation": null,
             "sameParentAsMother": true,
@@ -45716,17 +45715,16 @@
             ],
             "withinParentPrerequisiteRangeIds": [],
             "conditions": [
-              "只对本组3阶且仅特征值1的矩阵使用该筛选；一般矩阵同特征值不够。"
+              "本题是单项选择，四个选项中恰有一个符合；秩不同可否定相似，秩相同不能一般证明相似。"
             ],
-            "firstAction": "令N=A−I，算N²并记N²≠0。",
+            "firstAction": "记原矩阵为J，分别对J和各选项减E，求秩并比较。",
             "checks": [
-              "不能把特征值相同当充分条件",
-              "同秩一般也不足以保证相似"
+              "先核原矩阵与选项减的是同一个E；秩分别2、2、1、1、1。需要独立证明正面结论时用可逆P的JP=PT，不能仅写秩相同。"
             ],
             "failureReturn": {
               "teacherText": "资料/教学备课母本/逐题备课/M2-2018-Q07.md",
               "section": "本原问的为什么先这样做、第一动作、有效步骤、核对",
-              "specificStart": "令N=A−I，算N²并记N²≠0。",
+              "specificStart": "记原矩阵为J，分别对J和各选项减E，求秩并比较。",
               "returnTask": "选出与给定三阶上三角矩阵相似者。",
               "budget": {
                 "primary": [
@@ -45750,7 +45748,7 @@
             "firstAttempt": "完整原问；按真实接触和提示区分首次未见、已见或受助，不据日期预授独立",
             "requiredOutputs": "选出与给定三阶上三角矩阵相似者。",
             "conditionChangeAgainstMother": "须对照本问完整条件与输出：选出与给定三阶上三角矩阵相似者。；母例所求：分别判断A、B是否与C相似。",
-            "rangeSpecificFramework": "先用相似不变量排除不合者→重根还需核特征空间/幂秩→对保留者构造可逆共轭见证→分别交全部判断",
+            "rangeSpecificFramework": "小题先比特征值及每个重根处的r(X−λE)等不变量，不同即排除→对角目标以实数域可对角化四步及同特征值判相似→单选排除后交唯一项；证明题另给充分依据，不能把不变量相同当一般充分条件",
             "hasRangeSpecificFramework": true,
             "postSubmissionPreparation": null,
             "sameParentAsMother": false,
@@ -45784,9 +45782,9 @@
         },
         "ordinaryFailureReturn": {
           "source": "资料/教学备课母本/逐题备课/M2-2017-Q08.md",
-          "firstAction": "先按C的列系数构造可逆P验证AP=PC；B能否相似则比较减2I后的秩。与本题当前有效步骤一致，不先引入特征空间维数。",
+          "firstAction": "先读两上三角矩阵和目标对角阵的特征值及重数；对重根求r(2E−X)，比较特征空间维数与重数。",
           "conditions": [
-            "相同的特征值列表2、2、1只是必要条件；本题实际用可逆P的AP=PC证明A与C相似，用减2I后的秩不同否定B与C相似。条件核查沿这条当前路线，不额外改做整套特征空间维数计算。"
+            "A、B、C均为三阶实矩阵；C为对角目标。相同特征值列表只给必要信息，须另核实数域可对角化。"
           ],
           "returnTo": "原问M2-2017-Q08-WHOLE全部未交输出：分别判断A、B是否与C相似。",
           "slot": {
@@ -45815,12 +45813,12 @@
         {
           "rangeId": "M2-2017-Q08-WHOLE",
           "task": "分别判断A、B是否与C相似。",
-          "framework": "按目标对角元顺序构造独立列并核AP=PC→检查P可逆以证相似→对另一矩阵比较同一λ下减λI的秩等必要不变量→分别交全部判断；相同特征值列表不足以保证相似"
+          "framework": "小题先比特征值及每个重根处的r(X−λE)等不变量，不同即排除→对角目标以实数域可对角化四步及同特征值判相似→单选排除后交唯一项；证明题另给充分依据，不能把不变量相同当一般充分条件"
         },
         {
           "rangeId": "M2-2018-Q07-WHOLE",
           "task": "选出与给定三阶上三角矩阵相似者。",
-          "framework": "先用相似不变量排除不合者→重根还需核特征空间/幂秩→对保留者构造可逆共轭见证→分别交全部判断"
+          "framework": "小题先比特征值及每个重根处的r(X−λE)等不变量，不同即排除→对角目标以实数域可对角化四步及同特征值判相似→单选排除后交唯一项；证明题另给充分依据，不能把不变量相同当一般充分条件"
         }
       ],
       "frameworkUse": "共用主线先识别任务；课堂交付本成员已核的rangeFrameworks，不把同组不同条件的步骤机械互换。"
@@ -46024,7 +46022,7 @@
         "M2-2018-Q14-WHOLE"
       ],
       "family": "特征、相似与矩阵幂",
-      "framework": "由基向量作用按列写坐标关系→用系数唯一性求所问实特征值→证明没有遗漏→不擅加原问未要的复根",
+      "framework": "把基向量作用系数按列写AP=PC→核P可逆得A与C相似→求|λE−C|的实根→核实根确有非零特征向量并按所问作答",
       "definition": "按完整任务与主线组织的训练类型；组内条件、输出和工具变化仍逐题核，不声称同组每题用完全同一套公式。",
       "boundary": "同一知识点或方法名不自动同型；先读每题完整条件和下列差异，不满足前置不释放。",
       "members": [
@@ -46041,10 +46039,10 @@
       "differentParentCount": 1,
       "trainingEvidenceBoundary": "只有一个不同父题时，不凭同题重做认定异题迁移；当前可释放同型不足时如实保留，后置前置或保护不解除。",
       "frameworkSteps": [
-        "由基向量作用按列写坐标关系",
-        "用系数唯一性求所问实特征值",
-        "证明没有遗漏",
-        "不擅加原问未要的复根"
+        "把基向量作用系数按列写AP=PC",
+        "核P可逆得A与C相似",
+        "求|λE−C|的实根",
+        "核实根确有非零特征向量并按所问作答"
       ],
       "frameworkBoundary": "本库当前可用样本有限；框架按具体任务、条件和所求使用。无不同合法父题不能授异题迁移，保护候选不提前释放。",
       "knowledgePrerequisiteEventIds": [
@@ -46101,17 +46099,16 @@
             ],
             "withinParentPrerequisiteRangeIds": [],
             "conditions": [
-              "P=(α1,α2,α3)可逆；相似矩阵特征值相同。"
+              "α₁、α₂、α₃线性无关，故P可逆；只求实特征值，不额外计算复根。"
             ],
-            "firstAction": "令\\(P=(\\alpha_1,\\alpha_2,\\alpha_3)\\)，按给定作用的系数逐列写\\(AP=PC\\)，其中\\(C=\\begin{pmatrix}2&0&0\\\\1&1&-1\\\\1&2&1\\end{pmatrix}\\)。",
+            "firstAction": "令P=(α₁,α₂,α₃)，按三个像的系数逐列写AP=PC，再用P可逆把所求转到C。",
             "checks": [
-              "系数不能按行排",
-              "只问实特征值，非全部复根"
+              "系数按列排，不横排；原作用相加核2的非零特征向量。只问实根，不能强求实根的和等于迹4；多项式λ²系数−4核对迹。"
             ],
             "failureReturn": {
               "teacherText": "资料/教学备课母本/逐题备课/M2-2018-Q14.md",
               "section": "本原问的为什么先这样做、第一动作、有效步骤、核对",
-              "specificStart": "令\\(P=(\\alpha_1,\\alpha_2,\\alpha_3)\\)，按给定作用的系数逐列写\\(AP=PC\\)，其中\\(C=\\begin{pmatrix}2&0&0\\\\1&1&-1\\\\1&2&1\\end{pmatrix}\\)。",
+              "specificStart": "令P=(α₁,α₂,α₃)，按三个像的系数逐列写AP=PC，再用P可逆把所求转到C。",
               "returnTask": "由A对基向量的作用求实特征值。",
               "budget": {
                 "primary": [
@@ -46135,7 +46132,7 @@
             "firstAttempt": "完整原问；按真实接触和提示区分首次未见、已见或受助，不据日期预授独立",
             "requiredOutputs": "由A对基向量的作用求实特征值。",
             "conditionChangeAgainstMother": "母例本身，不另记异题",
-            "rangeSpecificFramework": "由基向量作用按列写坐标关系→用系数唯一性求所问实特征值→证明没有遗漏→不擅加原问未要的复根",
+            "rangeSpecificFramework": "把基向量作用系数按列写AP=PC→核P可逆得A与C相似→求|λE−C|的实根→核实根确有非零特征向量并按所问作答",
             "hasRangeSpecificFramework": true,
             "postSubmissionPreparation": null,
             "sameParentAsMother": true,
@@ -46167,9 +46164,9 @@
         },
         "ordinaryFailureReturn": {
           "source": "资料/教学备课母本/逐题备课/M2-2018-Q14.md",
-          "firstAction": "令\\(P=(\\alpha_1,\\alpha_2,\\alpha_3)\\)，按给定作用的系数逐列写\\(AP=PC\\)，其中\\(C=\\begin{pmatrix}2&0&0\\\\1&1&-1\\\\1&2&1\\end{pmatrix}\\)。",
+          "firstAction": "令P=(α₁,α₂,α₃)，按三个像的系数逐列写AP=PC，再用P可逆把所求转到C。",
           "conditions": [
-            "P=(α1,α2,α3)可逆；相似矩阵特征值相同。"
+            "α₁、α₂、α₃线性无关，故P可逆；只求实特征值，不额外计算复根。"
           ],
           "returnTo": "原问M2-2018-Q14-WHOLE全部未交输出：由A对基向量的作用求实特征值。",
           "slot": {
@@ -46198,7 +46195,7 @@
         {
           "rangeId": "M2-2018-Q14-WHOLE",
           "task": "由A对基向量的作用求实特征值。",
-          "framework": "由基向量作用按列写坐标关系→用系数唯一性求所问实特征值→证明没有遗漏→不擅加原问未要的复根"
+          "framework": "把基向量作用系数按列写AP=PC→核P可逆得A与C相似→求|λE−C|的实根→核实根确有非零特征向量并按所问作答"
         }
       ],
       "frameworkUse": "共用主线先识别任务；课堂交付本成员已核的rangeFrameworks，不把同组不同条件的步骤机械互换。"
@@ -46593,7 +46590,7 @@
         "M2-2023-Q22-P02"
       ],
       "family": "特征、相似与矩阵幂",
-      "framework": "算特征值并解各特征空间→核独立列总数够维数→按列拼P与同序Λ→回验可逆和相似关系",
+      "framework": "写|λE−A|按四看展开，括号不急乘开→和＝迹、积＝行列式两核→逐个消元求特征向量→按列拼P且Λ同序→核P可逆与AP=PΛ",
       "definition": "按完整任务与主线组织的训练类型；组内条件、输出和工具变化仍逐题核，不声称同组每题用完全同一套公式。",
       "boundary": "同一知识点或方法名不自动同型；先读每题完整条件和下列差异，不满足前置不释放。",
       "members": [
@@ -46610,10 +46607,11 @@
       "differentParentCount": 1,
       "trainingEvidenceBoundary": "只有一个不同父题时，不凭同题重做认定异题迁移；当前可释放同型不足时如实保留，后置前置或保护不解除。",
       "frameworkSteps": [
-        "算特征值并解各特征空间",
-        "核独立列总数够维数",
-        "按列拼P与同序Λ",
-        "回验可逆和相似关系"
+        "写|λE−A|按四看展开，括号不急乘开",
+        "和＝迹、积＝行列式两核",
+        "逐个消元求特征向量",
+        "按列拼P且Λ同序",
+        "核P可逆与AP=PΛ"
       ],
       "frameworkBoundary": "本库当前可用样本有限；框架按具体任务、条件和所求使用。无不同合法父题不能授异题迁移，保护候选不提前释放。",
       "knowledgePrerequisiteEventIds": [
@@ -46674,14 +46672,14 @@
               "要求P可逆而没有正交要求",
               "P各列特征向量顺序须与Λ对角顺序对应"
             ],
-            "firstAction": "det(λI−A)=(λ+2)(λ+1)(λ−2)。",
+            "firstAction": "写出λE−A；沿含零元的行展开，括号先保留，再检查有没有公共因子。",
             "checks": [
-              "AP=PΛ及detP≠0已证明P^(-1)AP=Λ；无须真的算P逆。"
+              "特征值和−1＝trA，积4＝|A|；AP=PΛ和|P|≠0须一起核，Λ次序与P列对应，无须真的求P逆。"
             ],
             "failureReturn": {
               "teacherText": "资料/教学备课母本/逐题备课/M2-2023-Q22.md",
               "section": "本原问的为什么先这样做、第一动作、有效步骤、核对",
-              "specificStart": "det(λI−A)=(λ+2)(λ+1)(λ−2)。",
+              "specificStart": "写出λE−A；沿含零元的行展开，括号先保留，再检查有没有公共因子。",
               "returnTask": "求可逆矩阵 $P$ 和对角矩阵 $\\Lambda$，使得 $P^{-1}AP=\\Lambda$。",
               "budget": {
                 "primary": [
@@ -46705,7 +46703,7 @@
             "firstAttempt": "完整原问；按真实接触和提示区分首次未见、已见或受助，不据日期预授独立",
             "requiredOutputs": "求可逆矩阵 $P$ 和对角矩阵 $\\Lambda$，使得 $P^{-1}AP=\\Lambda$。",
             "conditionChangeAgainstMother": "母例本身，不另记异题",
-            "rangeSpecificFramework": "算特征值并解各特征空间→核独立列总数够维数→按列拼P与同序Λ→回验可逆和相似关系",
+            "rangeSpecificFramework": "写|λE−A|按四看展开，括号不急乘开→和＝迹、积＝行列式两核→逐个消元求特征向量→按列拼P且Λ同序→核P可逆与AP=PΛ",
             "hasRangeSpecificFramework": true,
             "postSubmissionPreparation": null,
             "sameParentAsMother": true,
@@ -46756,7 +46754,7 @@
         },
         "ordinaryFailureReturn": {
           "source": "资料/教学备课母本/逐题备课/M2-2023-Q22.md",
-          "firstAction": "det(λI−A)=(λ+2)(λ+1)(λ−2)。",
+          "firstAction": "写出λE−A；沿含零元的行展开，括号先保留，再检查有没有公共因子。",
           "conditions": [
             "作用等式对所有x成立，不是只给某一个向量像",
             "要求P可逆而没有正交要求",
@@ -46789,7 +46787,7 @@
         {
           "rangeId": "M2-2023-Q22-P02",
           "task": "求可逆矩阵 $P$ 和对角矩阵 $\\Lambda$，使得 $P^{-1}AP=\\Lambda$。",
-          "framework": "算特征值并解各特征空间→核独立列总数够维数→按列拼P与同序Λ→回验可逆和相似关系"
+          "framework": "写|λE−A|按四看展开，括号不急乘开→和＝迹、积＝行列式两核→逐个消元求特征向量→按列拼P且Λ同序→核P可逆与AP=PΛ"
         }
       ],
       "frameworkUse": "共用主线先识别任务；课堂交付本成员已核的rangeFrameworks，不把同组不同条件的步骤机械互换。"
@@ -46877,11 +46875,12 @@
             ],
             "withinParentPrerequisiteRangeIds": [],
             "conditions": [
-              "特征多项式=(λ−1)(λ−3)(λ−b)"
+              "A为三阶实矩阵，恰有两个不同特征值，并要求可相似对角化；全部合法参数分支须给可逆换基矩阵。"
             ],
-            "firstAction": "由分块三角结构，$\\det(\\lambda I-A)=(\\lambda-b)((\\lambda-2)^2-1)=(\\lambda-1)(\\lambda-3)(\\lambda-b)$。已有不同根$1,3$，仅两个不同特征值要求$b=1$或$b=3$。",
+            "firstAction": "利用分块三角结构写λE−A的行列式，求候选特征值及其重数，随后逐重根查秩。",
             "checks": [
-              "不能仅凭b=1或3就结束；P列次序与Λ必须一致"
+              "不能仅凭b=1或3就结束；P列次序与Λ必须一致",
+              "依据句必须写出：每个二重根处 $3-r(\\lambda E-A)=2$，该空间才有足够独立列。逐支核 $|P|\\ne0$ 与 $AP=P\\Lambda$，不能仅凭特征根个数判断。"
             ],
             "failureReturn": {
               "teacherText": "资料/教学备课母本/教师专用预留题/M2-2021-Q22.md",
@@ -47123,7 +47122,7 @@
               "answer": "资料/教学备课母本/逐题备课/M2-2023-Q22.md",
               "identity": "公开邻类的工具/条件支持，不是本类型直接异题",
               "completeTask": "求可逆矩阵 $P$ 和对角矩阵 $\\Lambda$，使得 $P^{-1}AP=\\Lambda$。",
-              "actualFirstAction": "det(λI−A)=(λ+2)(λ+1)(λ−2)。",
+              "actualFirstAction": "写出λE−A；沿含零元的行展开，括号先保留，再检查有没有公共因子。",
               "preparedSteps": [
                 "要同时给P和Λ，先找特征值，再为每个值解非零方向。写λI−A的行列式，沿第1行展开并完整保留负号。",
                 "\\[\n|\\lambda I-A|=\\begin{vmatrix}\\lambda-1&-1&-1\\\\-2&\\lambda+1&-1\\\\0&-1&\\lambda+1\\end{vmatrix}=(\\lambda-1)[(\\lambda+1)^2-1]-2(\\lambda+1)-2\n\\]",
@@ -47410,7 +47409,7 @@
             ],
             "firstAction": "由tr A=tr B，写x−4=1+y。",
             "checks": [
-              "P不唯一；本稿选取与参考P不同的列向量及相应耦合列，须按AP=PB整体核而非逐元素比答案。"
+              "参数代回完整特征多项式，不能只核迹、行列式两数；与B同谱后，第Ⅱ问另用可逆P的AP=PB确证相似。"
             ],
             "failureReturn": {
               "teacherText": "资料/教学备课母本/逐题备课/M2-2019-Q23.md",
@@ -47599,7 +47598,8 @@
             ],
             "firstAction": "设P=(p₁,p₂,p₃)，写AP=PB的逐列关系。",
             "checks": [
-              "P不唯一；本稿选取与参考P不同的列向量及相应耦合列，须按AP=PB整体核而非逐元素比答案。"
+              "P不唯一；本稿选取与参考P不同的列向量及相应耦合列，须按AP=PB整体核而非逐元素比答案。",
+              "目标为三角阵，本题逐列解约束较省算；非三角目标逐列可能耦合，若两者都可对角化且同谱，可分别A=P₁ΛP₁⁻¹、B=P₂ΛP₂⁻¹，再取P=P₁P₂⁻¹，不把此作为非三角题必需另学的方法。"
             ],
             "failureReturn": {
               "teacherText": "资料/教学备课母本/逐题备课/M2-2019-Q23.md",
@@ -47705,7 +47705,7 @@
         "M2-2020-Q23-P02"
       ],
       "family": "特征、相似与矩阵幂",
-      "framework": "调用已证的基矩阵可逆→将各列像唯一表示为基系数→写P逆AP→按完整空间维数判可对角化",
+      "framework": "调用已证可逆的基矩阵→把各列像按基坐标写C→由AP=PC得P⁻¹AP=C→以互异实特征值或四步判可对角化，构造另一换基只作可选验算",
       "definition": "按完整任务与主线组织的训练类型；组内条件、输出和工具变化仍逐题核，不声称同组每题用完全同一套公式。",
       "boundary": "同一知识点或方法名不自动同型；先读每题完整条件和下列差异，不满足前置不释放。",
       "members": [
@@ -47722,10 +47722,10 @@
       "differentParentCount": 1,
       "trainingEvidenceBoundary": "只有一个不同父题时，不凭同题重做认定异题迁移；当前可释放同型不足时如实保留，后置前置或保护不解除。",
       "frameworkSteps": [
-        "调用已证的基矩阵可逆",
-        "将各列像唯一表示为基系数",
-        "写P逆AP",
-        "按完整空间维数判可对角化"
+        "调用已证可逆的基矩阵",
+        "把各列像按基坐标写C",
+        "由AP=PC得P⁻¹AP=C",
+        "以互异实特征值或四步判可对角化，构造另一换基只作可选验算"
       ],
       "frameworkBoundary": "本库当前可用样本有限；框架按具体任务、条件和所求使用。无不同合法父题不能授异题迁移，保护候选不提前释放。",
       "knowledgePrerequisiteEventIds": [
@@ -47784,17 +47784,14 @@
             "conditions": [
               "A为2阶；α非零且不是特征向量；二次关系只先给在α上"
             ],
-            "firstAction": "承接P可逆，以(α,Aα)为基，Aα坐标(0,1)，A²α=6α-Aα坐标(6,-1)",
+            "firstAction": "调用前问P可逆，将Aα及A²α按P的两列表示，按列写AP=PC。",
             "checks": [
-              "A为2阶",
-              "α非零且不是特征向量",
-              "二次关系只先给在α上",
-              "列为基向量像的坐标，不能横排成行"
+              "P是原题固定的基矩阵，不能把其下非对角的C换成另一个S下的对角矩阵；两个不同实根保证二阶可对角化。"
             ],
             "failureReturn": {
               "teacherText": "资料/教学备课母本/逐题备课/M2-2020-Q23.md",
               "section": "本原问的为什么先这样做、第一动作、有效步骤、核对",
-              "specificStart": "承接P可逆，以(α,Aα)为基，Aα坐标(0,1)，A²α=6α-Aα坐标(6,-1)",
+              "specificStart": "调用前问P可逆，将Aα及A²α按P的两列表示，按列写AP=PC。",
               "returnTask": "求P^-1AP并判断A是否可相似对角化",
               "budget": {
                 "primary": [
@@ -47818,7 +47815,7 @@
             "firstAttempt": "完整原问；按真实接触和提示区分首次未见、已见或受助，不据日期预授独立",
             "requiredOutputs": "求P^-1AP并判断A是否可相似对角化",
             "conditionChangeAgainstMother": "母例本身，不另记异题",
-            "rangeSpecificFramework": "调用已证的基矩阵可逆→将各列像唯一表示为基系数→写P逆AP→按完整空间维数判可对角化",
+            "rangeSpecificFramework": "调用已证可逆的基矩阵→把各列像按基坐标写C→由AP=PC得P⁻¹AP=C→以互异实特征值或四步判可对角化，构造另一换基只作可选验算",
             "hasRangeSpecificFramework": true,
             "postSubmissionPreparation": null,
             "sameParentAsMother": true,
@@ -47850,7 +47847,7 @@
         },
         "ordinaryFailureReturn": {
           "source": "资料/教学备课母本/逐题备课/M2-2020-Q23.md",
-          "firstAction": "承接P可逆，以(α,Aα)为基，Aα坐标(0,1)，A²α=6α-Aα坐标(6,-1)",
+          "firstAction": "调用前问P可逆，将Aα及A²α按P的两列表示，按列写AP=PC。",
           "conditions": [
             "A为2阶；α非零且不是特征向量；二次关系只先给在α上"
           ],
@@ -47881,7 +47878,7 @@
         {
           "rangeId": "M2-2020-Q23-P02",
           "task": "求P^-1AP并判断A是否可相似对角化",
-          "framework": "调用已证的基矩阵可逆→将各列像唯一表示为基系数→写P逆AP→按完整空间维数判可对角化"
+          "framework": "调用已证可逆的基矩阵→把各列像按基坐标写C→由AP=PC得P⁻¹AP=C→以互异实特征值或四步判可对角化，构造另一换基只作可选验算"
         }
       ],
       "frameworkUse": "共用主线先识别任务；课堂交付本成员已核的rangeFrameworks，不把同组不同条件的步骤机械互换。"
@@ -48519,7 +48516,8 @@
             "firstAction": "写det(λI−A)=0，求A的特征值。",
             "checks": [
               "99为奇数，(−2)^99带负号",
-              "不能逐元素求99次幂"
+              "不能逐元素求99次幂",
+              "由(P|E)求逆后两侧乘回；根0、−1、−2的和−3核迹、积0核行列式；幂式代n=1还原A。"
             ],
             "failureReturn": {
               "teacherText": "资料/教学备课母本/逐题备课/M2-2016-Q23.md",
@@ -49206,7 +49204,7 @@
         "M2-2025-Q08-WHOLE"
       ],
       "family": "二次型与正交合同",
-      "framework": "将二次型/谱条件化为全部特征值符号→分参数正负零支→按正负惯性指数筛选→核端点与充分性",
+      "framework": "先写实对称矩阵→特征值能直接读时看符号，否则配方→按正负零个数列全部参数条件→核端点与条件充分性",
       "definition": "按完整任务与主线组织的训练类型；组内条件、输出和工具变化仍逐题核，不声称同组每题用完全同一套公式。",
       "boundary": "同一知识点或方法名不自动同型；先读每题完整条件和下列差异，不满足前置不释放。",
       "members": [
@@ -49229,10 +49227,10 @@
       "differentParentCount": 2,
       "trainingEvidenceBoundary": "只有一个不同父题时，不凭同题重做认定异题迁移；当前可释放同型不足时如实保留，后置前置或保护不解除。",
       "frameworkSteps": [
-        "将二次型/谱条件化为全部特征值符号",
-        "分参数正负零支",
-        "按正负惯性指数筛选",
-        "核端点与充分性"
+        "先写实对称矩阵",
+        "特征值能直接读时看符号，否则配方",
+        "按正负零个数列全部参数条件",
+        "核端点与条件充分性"
       ],
       "frameworkBoundary": "具体条件、分支和全部输出逐成员核；此为可迁移书写主线，不是把母题数值答案照抄。定义/证明/选择题仍按原问交付。",
       "knowledgePrerequisiteEventIds": [
@@ -49327,7 +49325,7 @@
             "firstAttempt": "完整原问；按真实接触和提示区分首次未见、已见或受助，不据日期预授独立",
             "requiredOutputs": "确定矩阵恰有一正两负特征值时a,b条件并选项。",
             "conditionChangeAgainstMother": "母例本身，不另记异题",
-            "rangeSpecificFramework": "将二次型/谱条件化为全部特征值符号→分参数正负零支→按正负惯性指数筛选→核端点与充分性",
+            "rangeSpecificFramework": "先写实对称矩阵→特征值能直接读时看符号，否则配方→按正负零个数列全部参数条件→核端点与条件充分性",
             "hasRangeSpecificFramework": true,
             "postSubmissionPreparation": null,
             "sameParentAsMother": true,
@@ -49357,7 +49355,7 @@
             ],
             "firstAction": "写M=(a−1)I+J，其中J的每个元素都是1。",
             "checks": [
-              "交叉项系数要除2；不能仅由行列式符号判断三个符号。"
+              "a=0时特征值2、−1、−1，一正两负；端点a=−2或1出现零值不满足。特殊值只作排错，完整范围仍由符号分类得到。"
             ],
             "failureReturn": {
               "teacherText": "资料/教学备课母本/逐题备课/M2-2016-Q08.md",
@@ -49386,7 +49384,7 @@
             "firstAttempt": "完整原问；按真实接触和提示区分首次未见、已见或受助，不据日期预授独立",
             "requiredOutputs": "求使正、负惯性指数分别为1、2的a范围。",
             "conditionChangeAgainstMother": "须对照本问完整条件与输出：求使正、负惯性指数分别为1、2的a范围。；母例所求：确定矩阵恰有一正两负特征值时a,b条件并选项。",
-            "rangeSpecificFramework": "将二次型/谱条件化为全部特征值符号→分参数正负零支→按正负惯性指数筛选→核端点与充分性",
+            "rangeSpecificFramework": "先写实对称矩阵→特征值能直接读时看符号，否则配方→按正负零个数列全部参数条件→核端点与条件充分性",
             "hasRangeSpecificFramework": true,
             "postSubmissionPreparation": null,
             "sameParentAsMother": false,
@@ -49452,12 +49450,12 @@
         {
           "rangeId": "M2-2016-Q08-WHOLE",
           "task": "求使正、负惯性指数分别为1、2的a范围。",
-          "framework": "将二次型/谱条件化为全部特征值符号→分参数正负零支→按正负惯性指数筛选→核端点与充分性"
+          "framework": "先写实对称矩阵→特征值能直接读时看符号，否则配方→按正负零个数列全部参数条件→核端点与条件充分性"
         },
         {
           "rangeId": "M2-2025-Q08-WHOLE",
           "task": "确定矩阵恰有一正两负特征值时a,b条件并选项。",
-          "framework": "将二次型/谱条件化为全部特征值符号→分参数正负零支→按正负惯性指数筛选→核端点与充分性"
+          "framework": "先写实对称矩阵→特征值能直接读时看符号，否则配方→按正负零个数列全部参数条件→核端点与条件充分性"
         }
       ],
       "frameworkUse": "共用主线先识别任务；课堂交付本成员已核的rangeFrameworks，不把同组不同条件的步骤机械互换。"
@@ -50183,7 +50181,7 @@
         "M2-2025-Q22-P01"
       ],
       "family": "二次型与正交合同",
-      "framework": "先明确合同保惯性而非保数值特征值→求两边正负零指数→分参数匹配→核各支可实现",
+      "framework": "合同保持正负惯性指数→先用秩或行列式缩参数→配方或已教快读法核惯性→由惯性定理证明充分性并交全部参数",
       "definition": "按完整任务与主线组织的训练类型；组内条件、输出和工具变化仍逐题核，不声称同组每题用完全同一套公式。",
       "boundary": "同一知识点或方法名不自动同型；先读每题完整条件和下列差异，不满足前置不释放。",
       "members": [
@@ -50206,10 +50204,10 @@
       "differentParentCount": 2,
       "trainingEvidenceBoundary": "只有一个不同父题时，不凭同题重做认定异题迁移；当前可释放同型不足时如实保留，后置前置或保护不解除。",
       "frameworkSteps": [
-        "先明确合同保惯性而非保数值特征值",
-        "求两边正负零指数",
-        "分参数匹配",
-        "核各支可实现"
+        "合同保持正负惯性指数",
+        "先用秩或行列式缩参数",
+        "配方或已教快读法核惯性",
+        "由惯性定理证明充分性并交全部参数"
       ],
       "frameworkBoundary": "具体条件、分支和全部输出逐成员核；此为可迁移书写主线，不是把母题数值答案照抄。定义/证明/选择题仍按原问交付。",
       "knowledgePrerequisiteEventIds": [
@@ -50330,7 +50328,7 @@
             ],
             "firstAction": "由合同关系det B=(det P)²det A及P可逆，先用det B=0得到det A=0；求出a后用实际配平方核惯性。",
             "checks": [
-              "合同条件核秩和正负惯性指数；行列式为0仅是必要信息，不能直接要求逐个特征值相等。"
+              "惯性定理的对象为实对称矩阵，配方换元须可逆；由合同得到零行列式只筛出候选a，不把零行列式当充分条件；k>0的充分性按相同惯性证明。"
             ],
             "failureReturn": {
               "teacherText": "资料/教学备课母本/逐题备课/M2-2025-Q22.md",
@@ -50359,7 +50357,7 @@
             "firstAttempt": "完整原问；按真实接触和提示区分首次未见、已见或受助，不据日期预授独立",
             "requiredOutputs": "由A与diag(k,6,0)合同求a及k的全部范围。",
             "conditionChangeAgainstMother": "须对照本问完整条件与输出：由A与diag(k,6,0)合同求a及k的全部范围。；母例所求：求使题给二次型合同的参数a",
-            "rangeSpecificFramework": "由合同可逆性和目标行列式为零求参数→实际配平方核正负零惯性→与目标对角式分参数匹配→用可逆配方换元及正缩放证明每个允许参数都可实现",
+            "rangeSpecificFramework": "合同保持正负惯性指数→先用秩或行列式缩参数→配方或已教快读法核惯性→由惯性定理证明充分性并交全部参数",
             "hasRangeSpecificFramework": true,
             "postSubmissionPreparation": null,
             "sameParentAsMother": false,
@@ -50429,7 +50427,7 @@
         {
           "rangeId": "M2-2025-Q22-P01",
           "task": "由A与diag(k,6,0)合同求a及k的全部范围。",
-          "framework": "由合同可逆性和目标行列式为零求参数→实际配平方核正负零惯性→与目标对角式分参数匹配→用可逆配方换元及正缩放证明每个允许参数都可实现"
+          "framework": "合同保持正负惯性指数→先用秩或行列式缩参数→配方或已教快读法核惯性→由惯性定理证明充分性并交全部参数"
         }
       ],
       "frameworkUse": "共用主线先识别任务；课堂交付本成员已核的rangeFrameworks，不把同组不同条件的步骤机械互换。"
@@ -50626,7 +50624,7 @@
         "M2-2022-Q22-P01"
       ],
       "family": "二次型与正交合同",
-      "framework": "写实对称矩阵→求特征空间→重根内正交化后单位化→按目标顺序拼Q并验Q转置Q与Q转置AQ",
+      "framework": "写实对称矩阵→四看求特征值并核迹与行列式→逐个特征空间，重根空间可加正交方程→单位化、按题设顺序拼Q→核点积及AQ=QΛ",
       "definition": "按完整任务与主线组织的训练类型；组内条件、输出和工具变化仍逐题核，不声称同组每题用完全同一套公式。",
       "boundary": "同一知识点或方法名不自动同型；先读每题完整条件和下列差异，不满足前置不释放。",
       "members": [
@@ -50661,9 +50659,10 @@
       "trainingEvidenceBoundary": "只有一个不同父题时，不凭同题重做认定异题迁移；当前可释放同型不足时如实保留，后置前置或保护不解除。",
       "frameworkSteps": [
         "写实对称矩阵",
-        "求特征空间",
-        "重根内正交化后单位化",
-        "按目标顺序拼Q并验Q转置Q与Q转置AQ"
+        "四看求特征值并核迹与行列式",
+        "逐个特征空间，重根空间可加正交方程",
+        "单位化、按题设顺序拼Q",
+        "核点积及AQ=QΛ"
       ],
       "frameworkBoundary": "具体条件、分支和全部输出逐成员核；此为可迁移书写主线，不是把母题数值答案照抄。定义/证明/选择题仍按原问交付。",
       "knowledgePrerequisiteEventIds": [
@@ -50739,7 +50738,8 @@
             ],
             "firstAction": "承接第一问a=4；由Q正交得Qᵀ=Q⁻¹，因此QᵀAQ=B同时是相似关系。先比较迹trA=9、trB=k+6，得到k=3，再按目标对角顺序求特征方向。",
             "checks": [
-              "重新核本问新增条件对k的限制，不沿用前问全部正值范围；变换矩阵的列顺序与目标B对应并乘回。"
+              "重新核本问新增条件对k的限制，不沿用前问全部正值范围；变换矩阵的列顺序与目标B对应并乘回。",
+              "特征多项式由整行相减再提因子得出，不除λ−6；根和9、积0核迹与行列式。"
             ],
             "failureReturn": {
               "teacherText": "资料/教学备课母本/逐题备课/M2-2025-Q22.md",
@@ -50768,7 +50768,7 @@
             "firstAttempt": "完整原问；按真实接触和提示区分首次未见、已见或受助，不据日期预授独立",
             "requiredOutputs": "在存在正交Q满足QᵀAQ=B时求k及Q。",
             "conditionChangeAgainstMother": "母例本身，不另记异题",
-            "rangeSpecificFramework": "利用正交把合同写成相似并先比较迹定参数→按目标固定顺序求各特征空间→核方向正交并单位化→按顺序拼Q→验QᵀQ=I和AQ=QB",
+            "rangeSpecificFramework": "写实对称矩阵→四看求特征值并核迹与行列式→逐个特征空间，重根空间可加正交方程→单位化、按题设顺序拼Q→核点积及AQ=QΛ",
             "hasRangeSpecificFramework": true,
             "postSubmissionPreparation": null,
             "sameParentAsMother": true,
@@ -50796,7 +50796,8 @@
             ],
             "firstAction": "把交叉项系数除2写出对称矩阵M。",
             "checks": [
-              "普通可逆矩阵不能代替正交矩阵；Q列顺序须与标准形对应。"
+              "普通可逆矩阵不能代替正交矩阵；Q列顺序须与标准形对应。",
+              "以三角倍加记账核特征多项式：R₁减R₃值不变，提因子λ−6不除参数；根和3、积0核迹与行列式。"
             ],
             "failureReturn": {
               "teacherText": "资料/教学备课母本/逐题备课/M2-2017-Q23.md",
@@ -50825,7 +50826,7 @@
             "firstAttempt": "完整原问；按真实接触和提示区分首次未见、已见或受助，不据日期预授独立",
             "requiredOutputs": "求a及使二次型成为指定标准形的正交矩阵Q。",
             "conditionChangeAgainstMother": "须对照本问完整条件与输出：求a及使二次型成为指定标准形的正交矩阵Q。；母例所求：在存在正交Q满足QᵀAQ=B时求k及Q。",
-            "rangeSpecificFramework": "交叉系数对半写实对称矩阵→由缺失第三平方项列零特征条件求a并核秩→在该参数下求全部特征向量并单位化→将零方向放第3列、其他列与系数同序→验Q转置Q与Q转置AQ，交a及Q两项",
+            "rangeSpecificFramework": "写实对称矩阵→四看求特征值并核迹与行列式→逐个特征空间，重根空间可加正交方程→单位化、按题设顺序拼Q→核点积及AQ=QΛ",
             "hasRangeSpecificFramework": true,
             "postSubmissionPreparation": null,
             "sameParentAsMother": false,
@@ -50853,7 +50854,8 @@
             ],
             "firstAction": "计算BA=(1,1,2)ᵀ(1,1,2)，确认对称、秩1",
             "checks": [
-              "先从原二次式确定正确的对称矩阵，再求并交Q；核Q列已单位化且互相正交，变换后结果符合原问。"
+              "先从原二次式确定正确的对称矩阵，再求并交Q；核Q列已单位化且互相正交，变换后结果符合原问。",
+              "核零方向同时满足vᵀw=0及两零方向彼此正交；以Qdiag(6,0,0)Qᵀ乘回BA。"
             ],
             "failureReturn": {
               "teacherText": "资料/教学备课母本/逐题备课/M2-2024-Q22.md",
@@ -50882,7 +50884,7 @@
             "firstAttempt": "完整原问；按真实接触和提示区分首次未见、已见或受助，不据日期预授独立",
             "requiredOutputs": "求正交变换x=Qy将同题二次型化为标准形。",
             "conditionChangeAgainstMother": "须对照本问完整条件与输出：求正交变换x=Qy将同题二次型化为标准形。；母例所求：在存在正交Q满足QᵀAQ=B时求k及Q。",
-            "rangeSpecificFramework": "代参数算BA=vvᵀ并写线性式平方→取沿v的单位方向及两个互相垂直的零方向→逐点积核Q正交→由vᵀQ直接得到标准形并核Qᵀ(BA)Q",
+            "rangeSpecificFramework": "写实对称矩阵→四看求特征值并核迹与行列式→逐个特征空间，重根空间可加正交方程→单位化、按题设顺序拼Q→核点积及AQ=QΛ",
             "hasRangeSpecificFramework": true,
             "postSubmissionPreparation": null,
             "sameParentAsMother": false,
@@ -51028,17 +51030,17 @@
         {
           "rangeId": "M2-2017-Q23-WHOLE",
           "task": "求a及使二次型成为指定标准形的正交矩阵Q。",
-          "framework": "交叉系数对半写实对称矩阵→由缺失第三平方项列零特征条件求a并核秩→在该参数下求全部特征向量并单位化→将零方向放第3列、其他列与系数同序→验Q转置Q与Q转置AQ，交a及Q两项"
+          "framework": "写实对称矩阵→四看求特征值并核迹与行列式→逐个特征空间，重根空间可加正交方程→单位化、按题设顺序拼Q→核点积及AQ=QΛ"
         },
         {
           "rangeId": "M2-2024-Q22-P02",
           "task": "求正交变换x=Qy将同题二次型化为标准形。",
-          "framework": "代参数算BA=vvᵀ并写线性式平方→取沿v的单位方向及两个互相垂直的零方向→逐点积核Q正交→由vᵀQ直接得到标准形并核Qᵀ(BA)Q"
+          "framework": "写实对称矩阵→四看求特征值并核迹与行列式→逐个特征空间，重根空间可加正交方程→单位化、按题设顺序拼Q→核点积及AQ=QΛ"
         },
         {
           "rangeId": "M2-2025-Q22-P02",
           "task": "在存在正交Q满足QᵀAQ=B时求k及Q。",
-          "framework": "利用正交把合同写成相似并先比较迹定参数→按目标固定顺序求各特征空间→核方向正交并单位化→按顺序拼Q→验QᵀQ=I和AQ=QB"
+          "framework": "写实对称矩阵→四看求特征值并核迹与行列式→逐个特征空间，重根空间可加正交方程→单位化、按题设顺序拼Q→核点积及AQ=QΛ"
         },
         {
           "rangeId": "M2-2022-Q22-P01",
@@ -61341,9 +61343,9 @@
       "methodNames": [
         "含重特征值矩阵与对角矩阵的相似判定"
       ],
-      "firstAction": "先按C的列系数构造可逆P验证AP=PC；B能否相似则比较减2I后的秩。与本题当前有效步骤一致，不先引入特征空间维数。",
+      "firstAction": "先读两上三角矩阵和目标对角阵的特征值及重数；对重根求r(2E−X)，比较特征空间维数与重数。",
       "conditions": [
-        "相同的特征值列表2、2、1只是必要条件；本题实际用可逆P的AP=PC证明A与C相似，用减2I后的秩不同否定B与C相似。条件核查沿这条当前路线，不额外改做整套特征空间维数计算。"
+        "A、B、C均为三阶实矩阵；C为对角目标。相同特征值列表只给必要信息，须另核实数域可对角化。"
       ],
       "requiredOutputs": "分别判断A、B是否与C相似。",
       "stepsSource": "资料/教学备课母本/逐题备课/M2-2017-Q08.md",
@@ -61355,7 +61357,7 @@
       "sourceLimitation": null,
       "subTaskIdentity": "原小问或原整题范围，不由分类拆出新原问",
       "learningEvidence": "仅按学习记录逐事件核，归类不等于接触/完成/掌握",
-      "typeFramework": "按目标对角元顺序构造独立列并核AP=PC→检查P可逆以证相似→对另一矩阵比较同一λ下减λI的秩等必要不变量→分别交全部判断；相同特征值列表不足以保证相似",
+      "typeFramework": "小题先比特征值及每个重根处的r(X−λE)等不变量，不同即排除→对角目标以实数域可对角化四步及同特征值判相似→单选排除后交唯一项；证明题另给充分依据，不能把不变量相同当一般充分条件",
       "knowledgePrerequisiteEventIds": [
         "D06-concept-02",
         "D07-concept-02"
@@ -61364,8 +61366,8 @@
       "answerDeliveryEventId": "D07-question-05",
       "referenceAnswerSource": "资料/教学备课母本/逐题备课/M2-2017-Q08.md",
       "deliveryBoundary": "实际尝试/独立提交后给规范参考答卷和当前类型框架；源页中的简写需按全横线分式与条件重排，不能整页提前发学生。",
-      "why": "C是对角矩阵，按其对角元构造A的三个独立作用方向可直接证明A与C相似；对B则比较减2I后的秩，相似必须保留这一秩。",
-      "effectiveAnswerFramework": "按目标对角元顺序构造独立列并核AP=PC→检查P可逆以证相似→对另一矩阵比较同一λ下减λI的秩等必要不变量→分别交全部判断；相同特征值列表不足以保证相似",
+      "why": "目标是对角阵，相似问题可转成能否找到足够独立的实特征方向；重根处的齐次方程维数能直接作出判断，无需先猜换基矩阵。",
+      "effectiveAnswerFramework": "小题先比特征值及每个重根处的r(X−λE)等不变量，不同即排除→对角目标以实数域可对角化四步及同特征值判相似→单选排除后交唯一项；证明题另给充分依据，不能把不变量相同当一般充分条件",
       "cleanQuestionSource": "资料/课堂题面/按当课释放/M2-2017-Q08.md",
       "evidenceScope": "完整原问范围；有编号小问不等于整个父题，来源隔离范围不进入原题完成统计",
       "N1TaskExecutionIndex": "资料/教学备课母本/N1训练与补救/训练执行索引.json"
@@ -61380,9 +61382,9 @@
       "methodNames": [
         "相似矩阵判定"
       ],
-      "firstAction": "令N=A−I，算N²并记N²≠0。",
+      "firstAction": "记原矩阵为J，分别对J和各选项减E，求秩并比较。",
       "conditions": [
-        "只对本组3阶且仅特征值1的矩阵使用该筛选；一般矩阵同特征值不够。"
+        "本题是单项选择，四个选项中恰有一个符合；秩不同可否定相似，秩相同不能一般证明相似。"
       ],
       "requiredOutputs": "选出与给定三阶上三角矩阵相似者。",
       "stepsSource": "资料/教学备课母本/逐题备课/M2-2018-Q07.md",
@@ -61394,7 +61396,7 @@
       "sourceLimitation": null,
       "subTaskIdentity": "原小问或原整题范围，不由分类拆出新原问",
       "learningEvidence": "仅按学习记录逐事件核，归类不等于接触/完成/掌握",
-      "typeFramework": "先用相似不变量排除不合者→重根还需核特征空间/幂秩→对保留者构造可逆共轭见证→分别交全部判断",
+      "typeFramework": "小题先比特征值及每个重根处的r(X−λE)等不变量，不同即排除→对角目标以实数域可对角化四步及同特征值判相似→单选排除后交唯一项；证明题另给充分依据，不能把不变量相同当一般充分条件",
       "knowledgePrerequisiteEventIds": [
         "D06-concept-02",
         "D07-concept-02"
@@ -61403,8 +61405,8 @@
       "answerDeliveryEventId": "D07-question-06",
       "referenceAnswerSource": "资料/教学备课母本/逐题备课/M2-2018-Q07.md",
       "deliveryBoundary": "实际尝试/独立提交后给规范参考答卷和当前类型框架；源页中的简写需按全横线分式与条件重排，不能整页提前发学生。",
-      "why": "都只有特征值1；用(A−I)²是否为0区分本组候选。",
-      "effectiveAnswerFramework": "先用相似不变量排除不合者→重根还需核特征空间/幂秩→对保留者构造可逆共轭见证→分别交全部判断",
+      "why": "所有候选都具有相同的唯一特征值，要再找相似必保留的量；减该特征值单位阵后的秩就是已在可对角化判别中使用的量，可以直接排除候选。",
+      "effectiveAnswerFramework": "小题先比特征值及每个重根处的r(X−λE)等不变量，不同即排除→对角目标以实数域可对角化四步及同特征值判相似→单选排除后交唯一项；证明题另给充分依据，不能把不变量相同当一般充分条件",
       "cleanQuestionSource": "资料/课堂题面/按当课释放/M2-2018-Q07.md",
       "evidenceScope": "完整原问范围；有编号小问不等于整个父题，来源隔离范围不进入原题完成统计",
       "N1TaskExecutionIndex": "资料/教学备课母本/N1训练与补救/训练执行索引.json"
@@ -61457,9 +61459,9 @@
       "methodNames": [
         "特征值计算"
       ],
-      "firstAction": "令\\(P=(\\alpha_1,\\alpha_2,\\alpha_3)\\)，按给定作用的系数逐列写\\(AP=PC\\)，其中\\(C=\\begin{pmatrix}2&0&0\\\\1&1&-1\\\\1&2&1\\end{pmatrix}\\)。",
+      "firstAction": "令P=(α₁,α₂,α₃)，按三个像的系数逐列写AP=PC，再用P可逆把所求转到C。",
       "conditions": [
-        "P=(α1,α2,α3)可逆；相似矩阵特征值相同。"
+        "α₁、α₂、α₃线性无关，故P可逆；只求实特征值，不额外计算复根。"
       ],
       "requiredOutputs": "由A对基向量的作用求实特征值。",
       "stepsSource": "资料/教学备课母本/逐题备课/M2-2018-Q14.md",
@@ -61471,7 +61473,7 @@
       "sourceLimitation": null,
       "subTaskIdentity": "原小问或原整题范围，不由分类拆出新原问",
       "learningEvidence": "仅按学习记录逐事件核，归类不等于接触/完成/掌握",
-      "typeFramework": "由基向量作用按列写坐标关系→用系数唯一性求所问实特征值→证明没有遗漏→不擅加原问未要的复根",
+      "typeFramework": "把基向量作用系数按列写AP=PC→核P可逆得A与C相似→求|λE−C|的实根→核实根确有非零特征向量并按所问作答",
       "knowledgePrerequisiteEventIds": [
         "D06-concept-02",
         "D04-concept-02"
@@ -61480,8 +61482,8 @@
       "answerDeliveryEventId": "D07-question-07",
       "referenceAnswerSource": "资料/教学备课母本/逐题备课/M2-2018-Q14.md",
       "deliveryBoundary": "实际尝试/独立提交后给规范参考答卷和当前类型框架；源页中的简写需按全横线分式与条件重排，不能整页提前发学生。",
-      "why": "三个向量线性无关，可作为一组基，将每个作用系数按列写矩阵。",
-      "effectiveAnswerFramework": "由基向量作用按列写坐标关系→用系数唯一性求所问实特征值→证明没有遗漏→不擅加原问未要的复根",
+      "why": "三列独立使题给作用可用作基坐标；把同一次作用写成相似的坐标矩阵，便能直接用其特征多项式筛出全部实根，避免重新证明坐标方程唯一性。",
+      "effectiveAnswerFramework": "把基向量作用系数按列写AP=PC→核P可逆得A与C相似→求|λE−C|的实根→核实根确有非零特征向量并按所问作答",
       "cleanQuestionSource": "资料/课堂题面/按当课释放/M2-2018-Q14.md",
       "evidenceScope": "完整原问范围；有编号小问不等于整个父题，来源隔离范围不进入原题完成统计",
       "N1TaskExecutionIndex": "资料/教学备课母本/N1训练与补救/训练执行索引.json"
@@ -61574,7 +61576,7 @@
       "methodNames": [
         "特征向量构造相似对角化"
       ],
-      "firstAction": "det(λI−A)=(λ+2)(λ+1)(λ−2)。",
+      "firstAction": "写出λE−A；沿含零元的行展开，括号先保留，再检查有没有公共因子。",
       "conditions": [
         "作用等式对所有x成立，不是只给某一个向量像",
         "要求P可逆而没有正交要求",
@@ -61590,7 +61592,7 @@
       "sourceLimitation": null,
       "subTaskIdentity": "原小问或原整题范围，不由分类拆出新原问",
       "learningEvidence": "仅按学习记录逐事件核，归类不等于接触/完成/掌握",
-      "typeFramework": "算特征值并解各特征空间→核独立列总数够维数→按列拼P与同序Λ→回验可逆和相似关系",
+      "typeFramework": "写|λE−A|按四看展开，括号不急乘开→和＝迹、积＝行列式两核→逐个消元求特征向量→按列拼P且Λ同序→核P可逆与AP=PΛ",
       "knowledgePrerequisiteEventIds": [
         "D06-concept-02",
         "D07-concept-02"
@@ -61599,8 +61601,8 @@
       "answerDeliveryEventId": "D07-question-03",
       "referenceAnswerSource": "资料/教学备课母本/逐题备课/M2-2023-Q22.md",
       "deliveryBoundary": "实际尝试/独立提交后给规范参考答卷和当前类型框架；源页中的简写需按全横线分式与条件重排，不能整页提前发学生。",
-      "why": "调用P01矩阵，三相异特征值确保可对角化",
-      "effectiveAnswerFramework": "算特征值并解各特征空间→核独立列总数够维数→按列拼P与同序Λ→回验可逆和相似关系",
+      "why": "需要同时交出可逆换基矩阵和对角阵，故先确定全部特征值，再按每个特征空间取列；展开时先找公因子可减少乘开后再分解的负担。",
+      "effectiveAnswerFramework": "写|λE−A|按四看展开，括号不急乘开→和＝迹、积＝行列式两核→逐个消元求特征向量→按列拼P且Λ同序→核P可逆与AP=PΛ",
       "cleanQuestionSource": "资料/课堂题面/按当课释放/M2-2023-Q22.md",
       "evidenceScope": "完整原问范围；有编号小问不等于整个父题，来源隔离范围不进入原题完成统计",
       "N1TaskExecutionIndex": "资料/教学备课母本/N1训练与补救/训练执行索引.json"
@@ -61615,9 +61617,9 @@
       "methodNames": [
         "含参矩阵的可对角化条件"
       ],
-      "firstAction": "由分块三角结构，$\\det(\\lambda I-A)=(\\lambda-b)((\\lambda-2)^2-1)=(\\lambda-1)(\\lambda-3)(\\lambda-b)$。已有不同根$1,3$，仅两个不同特征值要求$b=1$或$b=3$。",
+      "firstAction": "利用分块三角结构写λE−A的行列式，求候选特征值及其重数，随后逐重根查秩。",
       "conditions": [
-        "特征多项式=(λ−1)(λ−3)(λ−b)"
+        "A为三阶实矩阵，恰有两个不同特征值，并要求可相似对角化；全部合法参数分支须给可逆换基矩阵。"
       ],
       "requiredOutputs": "在A仅有两个不同特征值且可相似对角化的条件下，求a、b的全部可能取值，并为各情形给出使P⁻¹AP为对角矩阵的可逆P。",
       "stepsSource": "资料/教学备课母本/教师专用预留题/M2-2021-Q22.md",
@@ -61638,7 +61640,7 @@
       "answerDeliveryEventId": "D26-paper_teach-01",
       "referenceAnswerSource": "资料/教学备课母本/教师专用预留题/M2-2021-Q22.md",
       "deliveryBoundary": "实际尝试/独立提交后给规范参考答卷和当前类型框架；源页中的简写需按全横线分式与条件重排，不能整页提前发学生。",
-      "why": "由分块三角结构，$\\det(\\lambda I-A)=(\\lambda-b)((\\lambda-2)^2-1)=(\\lambda-1)(\\lambda-3)(\\lambda-b)$。已有不同根$1,3$，仅两个不同特征值要求$b=1$或$b=3$。",
+      "why": "题目限制不同特征值个数，先由分块结构找全部根；允许的重根分支还须有足够独立特征方向，所以逐支比较特征空间维数与代数重数，再构造换基。",
       "effectiveAnswerFramework": "分参数求特征根及空间维数→逐重根判对角化充要条件→各合法支构造P→核退化参数不漏",
       "cleanQuestionSource": "资料/课堂题面/待独立时释放/M2-2021-Q22.md",
       "evidenceScope": "完整原问范围；有编号小问不等于整个父题，来源隔离范围不进入原题完成统计",
@@ -61737,7 +61739,7 @@
         "基像坐标求相似矩阵",
         "特征子空间判定可对角化"
       ],
-      "firstAction": "承接P可逆，以(α,Aα)为基，Aα坐标(0,1)，A²α=6α-Aα坐标(6,-1)",
+      "firstAction": "调用前问P可逆，将Aα及A²α按P的两列表示，按列写AP=PC。",
       "conditions": [
         "A为2阶；α非零且不是特征向量；二次关系只先给在α上"
       ],
@@ -61751,7 +61753,7 @@
       "sourceLimitation": null,
       "subTaskIdentity": "原小问或原整题范围，不由分类拆出新原问",
       "learningEvidence": "仅按学习记录逐事件核，归类不等于接触/完成/掌握",
-      "typeFramework": "调用已证的基矩阵可逆→将各列像唯一表示为基系数→写P逆AP→按完整空间维数判可对角化",
+      "typeFramework": "调用已证可逆的基矩阵→把各列像按基坐标写C→由AP=PC得P⁻¹AP=C→以互异实特征值或四步判可对角化，构造另一换基只作可选验算",
       "knowledgePrerequisiteEventIds": [
         "D06-concept-02",
         "D07-concept-02"
@@ -61760,8 +61762,8 @@
       "answerDeliveryEventId": "D23-question-03",
       "referenceAnswerSource": "资料/教学备课母本/逐题备课/M2-2020-Q23.md",
       "deliveryBoundary": "实际尝试/独立提交后给规范参考答卷和当前类型框架；源页中的简写需按全横线分式与条件重排，不能整页提前发学生。",
-      "why": "已知一组基及各基向量在A下的像；只给α的关系不能先当矩阵恒等式。承接P可逆，以(α,Aα)为基，Aα坐标(0,1)，A²α=6α-Aα坐标(6,-1)",
-      "effectiveAnswerFramework": "调用已证的基矩阵可逆→将各列像唯一表示为基系数→写P逆AP→按完整空间维数判可对角化",
+      "why": "前问已给一组基，只需把各基向量的像按同一组基表示；相似保留能否对角化，再核坐标矩阵的实特征根即可判断，不必为判断另造换基矩阵。",
+      "effectiveAnswerFramework": "调用已证可逆的基矩阵→把各列像按基坐标写C→由AP=PC得P⁻¹AP=C→以互异实特征值或四步判可对角化，构造另一换基只作可选验算",
       "cleanQuestionSource": "资料/课堂题面/按当课释放/M2-2020-Q23.md",
       "evidenceScope": "完整原问范围；有编号小问不等于整个父题，来源隔离范围不进入原题完成统计",
       "N1TaskExecutionIndex": "资料/教学备课母本/N1训练与补救/训练执行索引.json"
@@ -61989,7 +61991,7 @@
       "sourceLimitation": null,
       "subTaskIdentity": "原小问或原整题范围，不由分类拆出新原问",
       "learningEvidence": "仅按学习记录逐事件核，归类不等于接触/完成/掌握",
-      "typeFramework": "将二次型/谱条件化为全部特征值符号→分参数正负零支→按正负惯性指数筛选→核端点与充分性",
+      "typeFramework": "先写实对称矩阵→特征值能直接读时看符号，否则配方→按正负零个数列全部参数条件→核端点与条件充分性",
       "knowledgePrerequisiteEventIds": [
         "D09-concept-02",
         "D06-concept-02"
@@ -61998,8 +62000,8 @@
       "answerDeliveryEventId": "D10-question-01",
       "referenceAnswerSource": "资料/教学备课母本/逐题备课/M2-2016-Q08.md",
       "deliveryBoundary": "实际尝试/独立提交后给规范参考答卷和当前类型框架；源页中的简写需按全横线分式与条件重排，不能整页提前发学生。",
-      "why": "系数矩阵为(a−1)I加全1矩阵，特征值可直接分成一个特殊方向和它的正交补。",
-      "effectiveAnswerFramework": "将二次型/谱条件化为全部特征值符号→分参数正负零支→按正负惯性指数筛选→核端点与充分性",
+      "why": "系数矩阵含秩一的全1结构，其作用与零空间可直接给出全部特征值；题目只问惯性参数，不要求正交变换，所以可省掉构造Q，把符号分类作为主线。",
+      "effectiveAnswerFramework": "先写实对称矩阵→特征值能直接读时看符号，否则配方→按正负零个数列全部参数条件→核端点与条件充分性",
       "cleanQuestionSource": "资料/课堂题面/按当课释放/M2-2016-Q08.md",
       "evidenceScope": "完整原问范围；有编号小问不等于整个父题，来源隔离范围不进入原题完成统计",
       "N1TaskExecutionIndex": "资料/教学备课母本/N1训练与补救/训练执行索引.json"
@@ -62028,7 +62030,7 @@
       "sourceLimitation": "B/C重复，仍有D唯一成立；保留原选项。",
       "subTaskIdentity": "原小问或原整题范围，不由分类拆出新原问",
       "learningEvidence": "仅按学习记录逐事件核，归类不等于接触/完成/掌握",
-      "typeFramework": "将二次型/谱条件化为全部特征值符号→分参数正负零支→按正负惯性指数筛选→核端点与充分性",
+      "typeFramework": "先写实对称矩阵→特征值能直接读时看符号，否则配方→按正负零个数列全部参数条件→核端点与条件充分性",
       "knowledgePrerequisiteEventIds": [
         "D09-concept-02",
         "D06-concept-02"
@@ -62038,7 +62040,7 @@
       "referenceAnswerSource": "资料/教学备课母本/逐题备课/M2-2025-Q08.md",
       "deliveryBoundary": "实际尝试/独立提交后给规范参考答卷和当前类型框架；源页中的简写需按全横线分式与条件重排，不能整页提前发学生。",
       "why": "实对称阵的特征值正负数等于二次型惯性指数；先把交叉项配入一个平方，剩余两个系数的符号就决定是否一正两负。",
-      "effectiveAnswerFramework": "将二次型/谱条件化为全部特征值符号→分参数正负零支→按正负惯性指数筛选→核端点与充分性",
+      "effectiveAnswerFramework": "先写实对称矩阵→特征值能直接读时看符号，否则配方→按正负零个数列全部参数条件→核端点与条件充分性",
       "cleanQuestionSource": "资料/课堂题面/按当课释放/M2-2025-Q08.md",
       "evidenceScope": "完整原问范围；有编号小问不等于整个父题，来源隔离范围不进入原题完成统计",
       "N1TaskExecutionIndex": "资料/教学备课母本/N1训练与补救/训练执行索引.json"
@@ -62225,7 +62227,7 @@
       "sourceLimitation": null,
       "subTaskIdentity": "原小问或原整题范围，不由分类拆出新原问",
       "learningEvidence": "仅按学习记录逐事件核，归类不等于接触/完成/掌握",
-      "typeFramework": "先明确合同保惯性而非保数值特征值→求两边正负零指数→分参数匹配→核各支可实现",
+      "typeFramework": "合同保持正负惯性指数→先用秩或行列式缩参数→配方或已教快读法核惯性→由惯性定理证明充分性并交全部参数",
       "knowledgePrerequisiteEventIds": [
         "D09-concept-02"
       ],
@@ -62234,7 +62236,7 @@
       "referenceAnswerSource": "资料/教学备课母本/逐题备课/M2-2020-Q22.md",
       "deliveryBoundary": "实际尝试/独立提交后给规范参考答卷和当前类型框架；源页中的简写需按全横线分式与条件重排，不能整页提前发学生。",
       "why": "可逆合同只保惯性，不保特征值数值；目标可先配方。目标g=(y1+y2)²+4y3²，惯性(2正,0负,1零)",
-      "effectiveAnswerFramework": "先明确合同保惯性而非保数值特征值→求两边正负零指数→分参数匹配→核各支可实现",
+      "effectiveAnswerFramework": "合同保持正负惯性指数→先用秩或行列式缩参数→配方或已教快读法核惯性→由惯性定理证明充分性并交全部参数",
       "cleanQuestionSource": "资料/课堂题面/按当课释放/M2-2020-Q22.md",
       "evidenceScope": "完整原问范围；有编号小问不等于整个父题，来源隔离范围不进入原题完成统计",
       "N1TaskExecutionIndex": "资料/教学备课母本/N1训练与补救/训练执行索引.json"
@@ -62263,7 +62265,7 @@
       "sourceLimitation": null,
       "subTaskIdentity": "原小问或原整题范围，不由分类拆出新原问",
       "learningEvidence": "仅按学习记录逐事件核，归类不等于接触/完成/掌握",
-      "typeFramework": "由合同可逆性和目标行列式为零求参数→实际配平方核正负零惯性→与目标对角式分参数匹配→用可逆配方换元及正缩放证明每个允许参数都可实现",
+      "typeFramework": "合同保持正负惯性指数→先用秩或行列式缩参数→配方或已教快读法核惯性→由惯性定理证明充分性并交全部参数",
       "knowledgePrerequisiteEventIds": [
         "D09-concept-02"
       ],
@@ -62272,7 +62274,7 @@
       "referenceAnswerSource": "资料/教学备课母本/逐题备课/M2-2025-Q22.md",
       "deliveryBoundary": "实际尝试/独立提交后给规范参考答卷和当前类型框架；源页中的简写需按全横线分式与条件重排，不能整页提前发学生。",
       "why": "一般合同保持秩和正负惯性数，不保持特征值。",
-      "effectiveAnswerFramework": "由合同可逆性和目标行列式为零求参数→实际配平方核正负零惯性→与目标对角式分参数匹配→用可逆配方换元及正缩放证明每个允许参数都可实现",
+      "effectiveAnswerFramework": "合同保持正负惯性指数→先用秩或行列式缩参数→配方或已教快读法核惯性→由惯性定理证明充分性并交全部参数",
       "cleanQuestionSource": "资料/课堂题面/按当课释放/M2-2025-Q22.md",
       "evidenceScope": "完整原问范围；有编号小问不等于整个父题，来源隔离范围不进入原题完成统计",
       "N1TaskExecutionIndex": "资料/教学备课母本/N1训练与补救/训练执行索引.json"
@@ -62339,7 +62341,7 @@
       "sourceLimitation": null,
       "subTaskIdentity": "原小问或原整题范围，不由分类拆出新原问",
       "learningEvidence": "仅按学习记录逐事件核，归类不等于接触/完成/掌握",
-      "typeFramework": "交叉系数对半写实对称矩阵→由缺失第三平方项列零特征条件求a并核秩→在该参数下求全部特征向量并单位化→将零方向放第3列、其他列与系数同序→验Q转置Q与Q转置AQ，交a及Q两项",
+      "typeFramework": "写实对称矩阵→四看求特征值并核迹与行列式→逐个特征空间，重根空间可加正交方程→单位化、按题设顺序拼Q→核点积及AQ=QΛ",
       "knowledgePrerequisiteEventIds": [
         "D08-concept-02",
         "D09-concept-02"
@@ -62349,7 +62351,7 @@
       "referenceAnswerSource": "资料/教学备课母本/逐题备课/M2-2017-Q23.md",
       "deliveryBoundary": "实际尝试/独立提交后给规范参考答卷和当前类型框架；源页中的简写需按全横线分式与条件重排，不能整页提前发学生。",
       "why": "标准形缺第三个平方项意味着矩阵有零特征值，先由行列式求参数，再找正交特征向量。",
-      "effectiveAnswerFramework": "交叉系数对半写实对称矩阵→由缺失第三平方项列零特征条件求a并核秩→在该参数下求全部特征向量并单位化→将零方向放第3列、其他列与系数同序→验Q转置Q与Q转置AQ，交a及Q两项",
+      "effectiveAnswerFramework": "写实对称矩阵→四看求特征值并核迹与行列式→逐个特征空间，重根空间可加正交方程→单位化、按题设顺序拼Q→核点积及AQ=QΛ",
       "cleanQuestionSource": "资料/课堂题面/按当课释放/M2-2017-Q23.md",
       "evidenceScope": "完整原问范围；有编号小问不等于整个父题，来源隔离范围不进入原题完成统计",
       "N1TaskExecutionIndex": "资料/教学备课母本/N1训练与补救/训练执行索引.json",
@@ -62379,7 +62381,7 @@
       "sourceLimitation": null,
       "subTaskIdentity": "原小问或原整题范围，不由分类拆出新原问",
       "learningEvidence": "仅按学习记录逐事件核，归类不等于接触/完成/掌握",
-      "typeFramework": "代参数算BA=vvᵀ并写线性式平方→取沿v的单位方向及两个互相垂直的零方向→逐点积核Q正交→由vᵀQ直接得到标准形并核Qᵀ(BA)Q",
+      "typeFramework": "写实对称矩阵→四看求特征值并核迹与行列式→逐个特征空间，重根空间可加正交方程→单位化、按题设顺序拼Q→核点积及AQ=QΛ",
       "knowledgePrerequisiteEventIds": [
         "D08-concept-02",
         "D09-concept-02"
@@ -62389,7 +62391,7 @@
       "referenceAnswerSource": "资料/教学备课母本/逐题备课/M2-2024-Q22.md",
       "deliveryBoundary": "实际尝试/独立提交后给规范参考答卷和当前类型框架；源页中的简写需按全横线分式与条件重排，不能整页提前发学生。",
       "why": "代前问参数先确定二次型矩阵，再按特征向量组成正交矩阵。",
-      "effectiveAnswerFramework": "代参数算BA=vvᵀ并写线性式平方→取沿v的单位方向及两个互相垂直的零方向→逐点积核Q正交→由vᵀQ直接得到标准形并核Qᵀ(BA)Q",
+      "effectiveAnswerFramework": "写实对称矩阵→四看求特征值并核迹与行列式→逐个特征空间，重根空间可加正交方程→单位化、按题设顺序拼Q→核点积及AQ=QΛ",
       "cleanQuestionSource": "资料/课堂题面/按当课释放/M2-2024-Q22.md",
       "evidenceScope": "完整原问范围；有编号小问不等于整个父题，来源隔离范围不进入原题完成统计",
       "N1TaskExecutionIndex": "资料/教学备课母本/N1训练与补救/训练执行索引.json",
@@ -62419,7 +62421,7 @@
       "sourceLimitation": null,
       "subTaskIdentity": "原小问或原整题范围，不由分类拆出新原问",
       "learningEvidence": "仅按学习记录逐事件核，归类不等于接触/完成/掌握",
-      "typeFramework": "利用正交把合同写成相似并先比较迹定参数→按目标固定顺序求各特征空间→核方向正交并单位化→按顺序拼Q→验QᵀQ=I和AQ=QB",
+      "typeFramework": "写实对称矩阵→四看求特征值并核迹与行列式→逐个特征空间，重根空间可加正交方程→单位化、按题设顺序拼Q→核点积及AQ=QΛ",
       "knowledgePrerequisiteEventIds": [
         "D08-concept-02",
         "D09-concept-02"
@@ -62429,7 +62431,7 @@
       "referenceAnswerSource": "资料/教学备课母本/逐题备课/M2-2025-Q22.md",
       "deliveryBoundary": "实际尝试/独立提交后给规范参考答卷和当前类型框架；源页中的简写需按全横线分式与条件重排，不能整页提前发学生。",
       "why": "正交条件使合同同时成为相似，才可用特征值匹配指定对角元。",
-      "effectiveAnswerFramework": "利用正交把合同写成相似并先比较迹定参数→按目标固定顺序求各特征空间→核方向正交并单位化→按顺序拼Q→验QᵀQ=I和AQ=QB",
+      "effectiveAnswerFramework": "写实对称矩阵→四看求特征值并核迹与行列式→逐个特征空间，重根空间可加正交方程→单位化、按题设顺序拼Q→核点积及AQ=QΛ",
       "cleanQuestionSource": "资料/课堂题面/按当课释放/M2-2025-Q22.md",
       "evidenceScope": "完整原问范围；有编号小问不等于整个父题，来源隔离范围不进入原题完成统计",
       "N1TaskExecutionIndex": "资料/教学备课母本/N1训练与补救/训练执行索引.json"
@@ -62458,7 +62460,7 @@
       "sourceLimitation": null,
       "subTaskIdentity": "原小问或原整题范围，不由分类拆出新原问",
       "learningEvidence": "仅按学习记录逐事件核，归类不等于接触/完成/掌握",
-      "typeFramework": "写实对称矩阵→求特征空间→重根内正交化后单位化→按目标顺序拼Q并验Q转置Q与Q转置AQ",
+      "typeFramework": "写实对称矩阵→四看求特征值并核迹与行列式→逐个特征空间，重根空间可加正交方程→单位化、按题设顺序拼Q→核点积及AQ=QΛ",
       "knowledgePrerequisiteEventIds": [
         "D08-concept-02",
         "D09-concept-02"
@@ -62468,7 +62470,7 @@
       "referenceAnswerSource": "资料/教学备课母本/教师专用预留题/M2-2022-Q22.md",
       "deliveryBoundary": "实际尝试/独立提交后给规范参考答卷和当前类型框架；源页中的简写需按全横线分式与条件重排，不能整页提前发学生。",
       "why": "原题明确要求正交变换；任意可逆配方不保证正交。",
-      "effectiveAnswerFramework": "写实对称矩阵→求特征空间→重根内正交化后单位化→按目标顺序拼Q并验Q转置Q与Q转置AQ",
+      "effectiveAnswerFramework": "写实对称矩阵→四看求特征值并核迹与行列式→逐个特征空间，重根空间可加正交方程→单位化、按题设顺序拼Q→核点积及AQ=QΛ",
       "cleanQuestionSource": "资料/课堂题面/待独立时释放/M2-2022-Q22.md",
       "evidenceScope": "完整原问范围；有编号小问不等于整个父题，来源隔离范围不进入原题完成统计",
       "N1TaskExecutionIndex": "资料/教学备课母本/N1训练与补救/训练执行索引.json"
