@@ -4267,7 +4267,36 @@
           "protection": "原卷独立作答前不释放方法、题面或答案；交卷后按真实需要讲评，不计新增原题/用时"
         }
       ],
-      "historicalAssociationBoundary": "rangeIds/关联日保留历史方法候选身份；不是当前每题必须使用该方法。当前主线以有效备课、逐范围前置和题型框架为准。"
+      "historicalAssociationBoundary": "rangeIds/关联日保留历史方法候选身份；不是当前每题必须使用该方法。当前主线以有效备课、逐范围前置和题型框架为准。",
+      "trunkMethods": [
+        {
+          "code": "线乙-1",
+          "name": "消元（初等行变换化阶梯形）",
+          "usedFor": [
+            "选择",
+            "填空",
+            "解答"
+          ],
+          "trunkRangeIds": [
+            "M2-2016-Q14-WHOLE",
+            "M2-2016-Q22-P01",
+            "M2-2016-Q22-P02",
+            "M2-2018-Q22-P01",
+            "M2-2018-Q23-P01",
+            "M2-2018-Q23-P02",
+            "M2-2019-Q22-WHOLE",
+            "M2-2023-Q10-WHOLE",
+            "M2-2024-Q16-WHOLE",
+            "M2-2024-Q22-P01",
+            "M2-2025-Q09-WHOLE",
+            "M2-2026-Q09-WHOLE",
+            "M2-2022-Q09-WHOLE"
+          ],
+          "table": "资料/教学备课母本/主干方法/线代乙-秩方程组向量组.md",
+          "date": "2026-11-12",
+          "boundary": "现行主法以主干方法表与逐题备课为准；rangeIds保留历史方法候选身份。保护范围只供教师统计，交卷前不释放方法。"
+        }
+      ]
     },
     {
       "methodId": "M-SOL",
@@ -4352,7 +4381,32 @@
           "protection": "原卷独立作答前不释放方法、题面或答案；交卷后按真实需要讲评，不计新增原题/用时"
         }
       ],
-      "historicalAssociationBoundary": "rangeIds/关联日保留历史方法候选身份；不是当前每题必须使用该方法。当前主线以有效备课、逐范围前置和题型框架为准。"
+      "historicalAssociationBoundary": "rangeIds/关联日保留历史方法候选身份；不是当前每题必须使用该方法。当前主线以有效备课、逐范围前置和题型框架为准。",
+      "trunkMethods": [
+        {
+          "code": "线乙-2",
+          "name": "解的结构",
+          "usedFor": [
+            "选择",
+            "填空",
+            "解答"
+          ],
+          "trunkRangeIds": [
+            "M2-2025-Q16-WHOLE",
+            "M2-2017-Q22-P02",
+            "M2-2020-Q07-WHOLE",
+            "M2-2019-Q07-WHOLE",
+            "M2-2024-Q22-P01",
+            "M2-2016-Q22-P02",
+            "M2-2018-Q22-P01",
+            "M2-2018-Q23-P02",
+            "M2-2026-Q10-WHOLE"
+          ],
+          "table": "资料/教学备课母本/主干方法/线代乙-秩方程组向量组.md",
+          "date": "2026-11-12",
+          "boundary": "现行主法以主干方法表与逐题备课为准；rangeIds保留历史方法候选身份。保护范围只供教师统计，交卷前不释放方法。"
+        }
+      ]
     },
     {
       "methodId": "M-RANK",
@@ -4464,7 +4518,7 @@
       "notAllAlternativesMandatory": true,
       "firstTeachingEvent": "D03-concept-02",
       "firstTeachingDay": 2,
-      "firstTeachingScope": "第2日先有消元与秩；核、像和伴随的进一步结论依第3日对应正文及当前题。",
+      "firstTeachingScope": "第2日先有消元与秩；核、像和伴随的进一步结论依第3日对应正文及当前题。；2026-11-12线代乙主干：AB=O⇒r(A)+r(B)≤n在第3天D09-question-07题内首教，引理“被表示的组秩不超过表示它的组”与三条推论在第5天D05-concept-02正式首教；伴随秩三种情况按线代甲在第4天2020Q07、第5天2019Q07题内推出。",
       "independentPaperEvents": [
         {
           "eventId": "D25-paper-01",
@@ -4483,7 +4537,31 @@
           "protection": "原卷独立作答前不释放方法、题面或答案；交卷后按真实需要讲评，不计新增原题/用时"
         }
       ],
-      "historicalAssociationBoundary": "rangeIds/关联日保留历史方法候选身份；不是当前每题必须使用该方法。当前主线以有效备课、逐范围前置和题型框架为准。"
+      "historicalAssociationBoundary": "rangeIds/关联日保留历史方法候选身份；不是当前每题必须使用该方法。当前主线以有效备课、逐范围前置和题型框架为准。",
+      "trunkMethods": [
+        {
+          "code": "线乙-4",
+          "name": "秩的结论与夹逼",
+          "usedFor": [
+            "选择",
+            "填空",
+            "解答"
+          ],
+          "trunkRangeIds": [
+            "M2-2017-Q22-P01",
+            "M2-2019-Q07-WHOLE",
+            "M2-2020-Q07-WHOLE",
+            "M2-2024-Q09-WHOLE",
+            "M2-2025-Q10-WHOLE",
+            "M2-2018-Q08-WHOLE",
+            "M2-2026-Q10-WHOLE",
+            "M2-2026-Q16-WHOLE"
+          ],
+          "table": "资料/教学备课母本/主干方法/线代乙-秩方程组向量组.md",
+          "date": "2026-11-12",
+          "boundary": "现行主法以主干方法表与逐题备课为准；rangeIds保留历史方法候选身份。保护范围只供教师统计，交卷前不释放方法。"
+        }
+      ]
     },
     {
       "methodId": "M-SPAN",
@@ -4581,7 +4659,52 @@
           "protection": "原卷独立作答前不释放方法、题面或答案；交卷后按真实需要讲评，不计新增原题/用时"
         }
       ],
-      "historicalAssociationBoundary": "rangeIds/关联日保留历史方法候选身份；不是当前每题必须使用该方法。当前主线以有效备课、逐范围前置和题型框架为准。"
+      "historicalAssociationBoundary": "rangeIds/关联日保留历史方法候选身份；不是当前每题必须使用该方法。当前主线以有效备课、逐范围前置和题型框架为准。",
+      "trunkMethods": [
+        {
+          "code": "线乙-3",
+          "name": "比秩判关系（等价、表示、可达、包含）",
+          "usedFor": [
+            "选择",
+            "填空",
+            "解答"
+          ],
+          "trunkRangeIds": [
+            "M2-2016-Q14-WHOLE",
+            "M2-2018-Q23-P01",
+            "M2-2018-Q23-P02",
+            "M2-2019-Q22-WHOLE",
+            "M2-2025-Q09-WHOLE",
+            "M2-2018-Q08-WHOLE",
+            "M2-2023-Q16-WHOLE",
+            "M2-2023-Q10-WHOLE",
+            "M2-2022-Q10-WHOLE",
+            "M2-2021-Q09-WHOLE",
+            "M2-2026-Q09-WHOLE",
+            "M2-2026-Q22-P01"
+          ],
+          "table": "资料/教学备课母本/主干方法/线代乙-秩方程组向量组.md",
+          "date": "2026-11-12",
+          "boundary": "现行主法以主干方法表与逐题备课为准；rangeIds保留历史方法候选身份。保护范围只供教师统计，交卷前不释放方法。"
+        },
+        {
+          "code": "线乙-5",
+          "name": "定义法",
+          "usedFor": [
+            "填空",
+            "解答"
+          ],
+          "trunkRangeIds": [
+            "M2-2020-Q23-P01",
+            "M2-2024-Q16-WHOLE",
+            "M2-2025-Q16-WHOLE",
+            "M2-2026-Q22-P01"
+          ],
+          "table": "资料/教学备课母本/主干方法/线代乙-秩方程组向量组.md",
+          "date": "2026-11-12",
+          "boundary": "现行主法以主干方法表与逐题备课为准；rangeIds保留历史方法候选身份。保护范围只供教师统计，交卷前不释放方法。"
+        }
+      ]
     },
     {
       "methodId": "M-DET",
@@ -5450,7 +5573,7 @@
       "notAllAlternativesMandatory": true,
       "firstTeachingEvent": "D08-concept-02",
       "firstTeachingDay": 8,
-      "firstTeachingScope": "D8仅先接实内积、长度和矩阵乘法；Gram秩等式在实际需用的原问讲评中证明，不把D8施密特包冒充该证明，也不提前释放保护题专属比例。",
+      "firstTeachingScope": "D8仅先接实内积、长度和矩阵乘法；Gram秩等式在第10天D10-concept-02事件内首教证明，不把D8施密特包冒充该证明，也不提前释放保护题专属比例。；2026-11-12线代乙主干：按全局决定在第10天D10-concept-02（正定判据）事件内首教r(AᵀA)=r(A)（约5分钟，计划分钟不变，由第10天微分方程省下的时间承担）。",
       "independentPaperEvents": [
         {
           "eventId": "D29-paper-01",
@@ -5461,7 +5584,31 @@
           "protection": "原卷独立作答前不释放方法、题面或答案；交卷后按真实需要讲评，不计新增原题/用时"
         }
       ],
-      "historicalAssociationBoundary": "rangeIds/关联日保留历史方法候选身份；不是当前每题必须使用该方法。当前主线以有效备课、逐范围前置和题型框架为准。"
+      "historicalAssociationBoundary": "rangeIds/关联日保留历史方法候选身份；不是当前每题必须使用该方法。当前主线以有效备课、逐范围前置和题型框架为准。",
+      "trunkMethods": [
+        {
+          "code": "线乙-4",
+          "name": "秩的结论与夹逼",
+          "usedFor": [
+            "选择",
+            "填空",
+            "解答"
+          ],
+          "trunkRangeIds": [
+            "M2-2017-Q22-P01",
+            "M2-2019-Q07-WHOLE",
+            "M2-2020-Q07-WHOLE",
+            "M2-2024-Q09-WHOLE",
+            "M2-2025-Q10-WHOLE",
+            "M2-2018-Q08-WHOLE",
+            "M2-2026-Q10-WHOLE",
+            "M2-2026-Q16-WHOLE"
+          ],
+          "table": "资料/教学备课母本/主干方法/线代乙-秩方程组向量组.md",
+          "date": "2026-11-12",
+          "boundary": "现行主法以主干方法表与逐题备课为准；rangeIds保留历史方法候选身份。保护范围只供教师统计，交卷前不释放方法。"
+        }
+      ]
     },
     {
       "methodId": "M-OPT",

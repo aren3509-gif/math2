@@ -967,7 +967,7 @@
         "M13"
       ],
       "visualDelivery": "原题自带图随完整无解答题面呈现；讲解图按当前原问几何/区域/依赖对象核对后嵌入并解释。保护任务提交前不出提示图，缺图就补绘实看后展示，不能仅说已备。",
-      "localPrerequisiteInstruction": "固定行关系在同一列操作下保持，须逐类说明交换、非零倍乘、倍加为何保关系；按既有六次合法列倍加实际验证可达B，完成第I问必要与充分。无需第4日向量组合概念；第II问仍留第4日，不重复收费。",
+      "localPrerequisiteInstruction": "初等变换（行、列）不改变秩，故“可经初等列变换化为”⇒r(A)=r(B)（必要）；两次行消元求秩（r(A)对任意a为2，B末行2−a）定a=2；题设已断言可达，唯一候选即答案，可达性按题设已保证（线代甲第3天补讲“可逆矩阵是初等矩阵的乘积”后可改为直接引用第Ⅱ问的可逆P）。验算：a=2代回B末行为零行，并用|B|=2−a核一次。不再讲“列操作保留固定行关系”与六次列倍加。第II问仍留第4日，不重复收费。",
       "N1Reschedule": {
         "previousDay": 3,
         "newDay": 2,
@@ -2082,7 +2082,7 @@
       "day": 4,
       "kind": "question",
       "minutes": 25,
-      "label": "求一个可逆P使AP=B。",
+      "label": "求满足AP=B的可逆矩阵P（交出全部，并写清可逆条件）。",
       "notObserved": true,
       "parentId": "M2-2018-Q23",
       "rangeIds": [
@@ -2116,7 +2116,7 @@
       "day": 4,
       "kind": "question",
       "minutes": 25,
-      "label": "求向量组等价的参数并给线性表示",
+      "label": "求a的取值，并将β₃用α₁,α₂,α₃线性表示（表示不唯一时写出全部）",
       "notObserved": true,
       "parentId": "M2-2019-Q22",
       "rangeIds": [
@@ -16642,7 +16642,7 @@
               "rangeIds": [
                 "M2-2018-Q23-P02"
               ],
-              "label": "求一个可逆P使AP=B。",
+              "label": "求满足AP=B的可逆矩阵P（交出全部，并写清可逆条件）。",
               "requiredPriorEventIds": [
                 "D04-concept-03",
                 "D03-concept-03"
@@ -16655,7 +16655,7 @@
               "rangeIds": [
                 "M2-2019-Q22-WHOLE"
               ],
-              "label": "求向量组等价的参数并给线性表示",
+              "label": "求a的取值，并将β₃用α₁,α₂,α₃线性表示（表示不唯一时写出全部）",
               "requiredPriorEventIds": [
                 "D04-concept-02",
                 "D04-concept-03"

@@ -67,7 +67,7 @@ DIGEST = """\
 1. 授权：已正式开课（2026-11-10 为第1天），以系统状态和执行账本为准，禁止重开第1天。用户说的日号与系统不一致，先告诉用户再教。授课权在另一端就停下问用户。
 2. 模型：Claude端每日默认 Claude Opus 5.5·High，GPT/Codex端按系统状态 teachingModelPolicy（见第六节）；第3/8/13/17/22/24天校准、第26/29天整卷讲评、难证明批改、改规则时，开场或当场提醒用户是否切换。按实际所用模型如实说明，不冒称。
 3. 顺序：开场5分钟说今天在30天里的位置、上次真实停点、今天顺序和欠账，不长测；然后从第一节“恢复位置”起，严格按第五节 order 逐项推进。必要前置没通过，先补最早断点，暂停真正依赖它的后继。时间不够停在完整任务处，不线性压缩；跳过、挪动、增删范围、整天移动先问用户。
-4. 取材：每项开讲前读第五节所列日稿节和正文原文，用所列命令现取题面、讲稿、核答和图；不凭记忆复述题目、答案或图。入口报错就停下诊断，不靠记忆发材料。
+4. 取材：每项开讲前读第五节所列日稿节和正文原文，用所列命令现取题面、讲稿、核答和图；不凭记忆复述题目、答案或图。入口报错就停下诊断，不靠记忆发材料。选方法以第五节所列“主干方法”及其主干方法表为准；逐题备课等处旧写法与主干方法表不一致时，按主干方法表讲，并在日结时记下待改处。
 5. 每段次序：分段的事件逐段走“讲解示范→用户接手作答→提交→教师核答反馈→（标了必讲续讲的，讲完续讲）”，这一段核清才进下一段；不把多段合并成一次讲完再一起做，也不跳过核答。第五节列出每个分段事件的段数、各段估计分钟和必讲续讲段。
 6. 教法：一轮只给一个完整小目标，够用户接手才交回；不灌整章，也不每笔碎问。每段按第四节 D1F“讲课框架”组织：段首三句→题目与条件（题干和要讲的那一问给完整原文，注明出处，不删不改写；用不上的其他小问可不写但注明讲第几问；自编改编须明说）→思路（只讲为什么，不列步骤、不写结论）→步骤（照思路做）→接手作答→规范答卷（照步骤写，核完接手后给）→小总结固定五行→段尾；学生先做的题交卷前只发中性标题、题目和作答要求。示例见 进度/讲课框架.md。
 7. 保护：独立题、复验提交前只发净题和作答要求，不给类型、方法、核答点、提示图，也不提醒个人检查点（如“检查lim”），这些留到提交后核答时用；提交后给完整规范答卷、同类框架、小结。正确异解按原题条件逐步评，不按参考路线强改；拿不准先核等价再判。
@@ -100,6 +100,10 @@ def _monitored():
             full = '系统原件/' + rel
             if (ROOT / full).is_file() and full not in files:
                 files.append(full)
+    for p in sorted((ROOT / '系统原件/资料/教学备课母本/主干方法').glob('*.md')):
+        rel = p.relative_to(ROOT).as_posix()
+        if rel not in files:
+            files.append(rel)
     return files
 
 
@@ -264,6 +268,25 @@ def s2(day):
             f'事件底账（S2入口失败，开讲前须诊断：{r.stderr.strip()[-200:]}）'
 
 
+_TRUNK = {}
+
+
+def trunk_line(ranges):
+    """按题型挂靠表给出本题的主干方法（教师用）；没有挂靠就不显示。"""
+    if not _TRUNK:
+        idx = load('资料/教学备课母本/同型训练索引.json')
+        _TRUNK['type'] = {m['rangeId']: g['typeId'] for g in idx['groups'] for m in g['members']}
+        p = SYS / '资料/教学备课母本/主干方法/题型挂靠.json'
+        _TRUNK['map'] = json.loads(p.read_text(encoding='utf-8'))['题型'] if p.is_file() else {}
+    out = []
+    for r in ranges:
+        tid = _TRUNK['type'].get(r)
+        for x in _TRUNK['map'].get(tid, []):
+            part = '；'.join(f'{k}{x[k]}' for k in ('小题主法', '大题主法') if x.get(k))
+            out.append(f'题型{tid}：{part}（主干方法表 资料/教学备课母本/主干方法/{x["章"]}.md，复习卡在表内）')
+    return '；'.join(dict.fromkeys(out))
+
+
 def entries(e, day, draft, t3map, retests):
     """返回 [(说明, 命令或None)]。日稿节总列出；有专用入口再加命令。"""
     eid, kind, ranges = e['id'], e['kind'], e.get('rangeIds') or []
@@ -286,6 +309,10 @@ def entries(e, day, draft, t3map, retests):
         out += [(f'第{i + 1}段', f'phone_runtime.py t3 --prepare --event {eid} --stage {i + 1}') for i in range(len(st))]
     elif kind in ('question', 'bridge') and ranges:
         out += [('取题与教师材料', f'phone_runtime.py t1 prepare --event {eid} --range {r}') for r in ranges]
+    if kind in ('question', 'bridge', 'retest') and ranges:
+        line = trunk_line(ranges)
+        if line:
+            out.append((f'主干方法：{line}', None))
     elif kind == 'retest' and eid in retests:
         r = retests[eid]
         out.append((f'提交前只发净题 {r["cleanDelivery"]}；提交后核答 {r["teacherAnswer"]}', None))
