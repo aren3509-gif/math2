@@ -922,7 +922,7 @@
               "得到\\(\\alpha_1\\sim-\\frac{x^2}{2}\\)、\\(\\alpha_2\\sim x^{\\frac56}\\)、\\(\\alpha_3\\sim\\frac x3\\)。",
               "指数从小到大排为α2、α3、α1；检查“低阶”指衰减更慢。 故选择B。"
             ],
-            "sourceSHA256": "c234d09c0dceb2409e6ed13405074da21544bbd5a8c8ec347481d1a477a4df9e",
+            "sourceSHA256": "40169f9694bce745ef01f013c0cae6c357cca9e387ae5c2169dee1adf693d4ae",
             "section": "参考推导与答卷依据（教师使用）"
           },
           {
@@ -1137,12 +1137,58 @@
               ],
               "exhausted": "未获得真实剩余或明确置换则未安排，不借保持、休息或其他任务重复计时；依赖未通的后继暂停。"
             },
-            "releaseBoundary": "保护原问先完整提交；不在独立作答窗口调用教师补救"
+            "releaseBoundary": "保护原问先完整提交；不在独立作答窗口调用教师补救",
+            "afterFeedback": {
+              "identity": "核答后补充的考场快法：等价替换",
+              "phase": "afterFeedback",
+              "teacherOnlyUntilFeedback": true,
+              "teacherSource": "资料/教学备课母本/逐题备课/M2-2019-Q09.md",
+              "section": "核答后：考场快法（等价替换）",
+              "classroomPracticeMethodIds": [
+                "JL-3",
+                "JL-2"
+              ],
+              "examPreferredMethodIds": [
+                "JL-3",
+                "JL-1"
+              ],
+              "examFallbackMethodIds": [
+                "JL-2"
+              ],
+              "releaseBoundary": "先完成本题取对数加一次洛必达的讲练和规范核答；随后才展示本快法。独立题/复验提交前仅完整净题，不加类型、起笔或快法提示。",
+              "conditions": [
+                "原题$x\\to0$两侧；$x+2^x\\to1$保证局部正底，去心时$x\\ne0$。",
+                "$u=x+(2^x-1)\\to0$，$u/x\\to1+\\ln2>0$保证$u$最终非零，$1+u=x+2^x>0$。",
+                "仅在商中对完整$\\ln(1+u)$用等价；不把和差里的各项分别粗略替换，不需要有限泰勒。"
+              ],
+              "steps": [
+                "由$x+2^x\\to1>0$核局部正性，定义$Y=(x+2^x)^{\\frac2x}$，逐点有$\\ln Y=\\frac{2\\ln(x+2^x)}x$，不预设原极限存在。",
+                "令$u=x+(2^x-1)\\to0$，则$x+2^x=1+u$。先识别完整的$\\ln(1+u)$，不是在和差里逐项作等价替换。",
+                "令$w=x\\ln2$，由$\\frac{e^w-1}{w}\\to1$得$\\frac{2^x-1}{x}\\to\\ln2$，故$\\frac ux\\to1+\\ln2>0$；因此在足够小去心邻域$u\\ne0$。",
+                "因$u\\to0$且$1+u>0$，$\\frac{\\ln(1+u)}u\\to1$。于是$\\lim_{x\\to0}\\ln Y=2\\lim_{x\\to0}\\frac{\\ln(1+u)}u\\frac ux=2(1+\\ln2)$。",
+                "由指数连续性，$\\lim_{x\\to0}Y=e^{2(1+\\ln2)}=4e^2$；两侧方向、外系数2和原幂式所求均保留。"
+              ],
+              "framework": "考场JL-3取对数→先JL-1识别并替换完整ln(1+u)→由u/x保留两项贡献→指数还原；整块等价不能简化时，核洛必达四条件后用JL-2兜底",
+              "checks": [
+                "两个贡献1与ln2都在u/x中保留",
+                "外系数2、两侧方向及指数还原均保留",
+                "整块替换要核内变量趋零和所写分母最终非零",
+                "洛必达兜底仍核型、去心可导、分母及其导数非零、导数比极限"
+              ],
+              "reviewCard": [
+                "信号：正底变指数幂，取对数后有完整ln(1+u)",
+                "步骤：取对数→整块等价→保u/x两项→指数还原",
+                "验算：系数2、贡献1+ln2、两侧与原幂结果",
+                "兜底：整块等价不能简化才核四条件用洛必达"
+              ],
+              "timing": "保持D12-question-12原10分钟；预计未实测，仅在不挤压原实做与反馈的真实余量内补快法，放不下留核答后复习卡并保留待教，不暗加分钟。",
+              "notLearningEvidence": true
+            }
           },
           "firstAttempt": "完整原问；按真实接触和提示区分首次未见、已见或受助，不据日期预授独立",
           "requiredOutputs": "求幂指型极限",
           "conditionChangeAgainstMother": "须对照本问完整条件与输出：求幂指型极限；母例所求：求(cos2x+2x sinx)^(1/x⁴)的极限。",
-          "rangeSpecificFramework": "JL-3＋JL-2（一次洛必达）：核方向与底数局部正性→定义幂并取对数→核零比零、去心可导与分母导数非零→一次分别求导求导数比极限→指数还原并核原所求",
+          "rangeSpecificFramework": "课堂讲练JL-3＋JL-2：核方向与局部正性→定义幂并取对数→核洛必达条件→一次分别求导→指数还原并完成规范核答；核答后补考场JL-3取对数→先JL-1识别并替换完整ln(1+u)→由u/x保留两项贡献→指数还原；整块等价不能简化时，核洛必达四条件后用JL-2兜底",
           "hasRangeSpecificFramework": true,
           "postSubmissionPreparation": null,
           "sameParentAsMother": false,
@@ -1150,7 +1196,53 @@
           "preparationAdditions": [
             "取指数后结果为exp(2+2ln2)=4e²。"
           ],
-          "N2ReviewSource": "方案/系统维护/整理记录/20261107-N2-全247独立复核/全247任务与接收清单.json"
+          "N2ReviewSource": "方案/系统维护/整理记录/20261107-N2-全247独立复核/全247任务与接收清单.json",
+          "afterFeedback": {
+            "identity": "核答后补充的考场快法：等价替换",
+            "phase": "afterFeedback",
+            "teacherOnlyUntilFeedback": true,
+            "teacherSource": "资料/教学备课母本/逐题备课/M2-2019-Q09.md",
+            "section": "核答后：考场快法（等价替换）",
+            "classroomPracticeMethodIds": [
+              "JL-3",
+              "JL-2"
+            ],
+            "examPreferredMethodIds": [
+              "JL-3",
+              "JL-1"
+            ],
+            "examFallbackMethodIds": [
+              "JL-2"
+            ],
+            "releaseBoundary": "先完成本题取对数加一次洛必达的讲练和规范核答；随后才展示本快法。独立题/复验提交前仅完整净题，不加类型、起笔或快法提示。",
+            "conditions": [
+              "原题$x\\to0$两侧；$x+2^x\\to1$保证局部正底，去心时$x\\ne0$。",
+              "$u=x+(2^x-1)\\to0$，$u/x\\to1+\\ln2>0$保证$u$最终非零，$1+u=x+2^x>0$。",
+              "仅在商中对完整$\\ln(1+u)$用等价；不把和差里的各项分别粗略替换，不需要有限泰勒。"
+            ],
+            "steps": [
+              "由$x+2^x\\to1>0$核局部正性，定义$Y=(x+2^x)^{\\frac2x}$，逐点有$\\ln Y=\\frac{2\\ln(x+2^x)}x$，不预设原极限存在。",
+              "令$u=x+(2^x-1)\\to0$，则$x+2^x=1+u$。先识别完整的$\\ln(1+u)$，不是在和差里逐项作等价替换。",
+              "令$w=x\\ln2$，由$\\frac{e^w-1}{w}\\to1$得$\\frac{2^x-1}{x}\\to\\ln2$，故$\\frac ux\\to1+\\ln2>0$；因此在足够小去心邻域$u\\ne0$。",
+              "因$u\\to0$且$1+u>0$，$\\frac{\\ln(1+u)}u\\to1$。于是$\\lim_{x\\to0}\\ln Y=2\\lim_{x\\to0}\\frac{\\ln(1+u)}u\\frac ux=2(1+\\ln2)$。",
+              "由指数连续性，$\\lim_{x\\to0}Y=e^{2(1+\\ln2)}=4e^2$；两侧方向、外系数2和原幂式所求均保留。"
+            ],
+            "framework": "考场JL-3取对数→先JL-1识别并替换完整ln(1+u)→由u/x保留两项贡献→指数还原；整块等价不能简化时，核洛必达四条件后用JL-2兜底",
+            "checks": [
+              "两个贡献1与ln2都在u/x中保留",
+              "外系数2、两侧方向及指数还原均保留",
+              "整块替换要核内变量趋零和所写分母最终非零",
+              "洛必达兜底仍核型、去心可导、分母及其导数非零、导数比极限"
+            ],
+            "reviewCard": [
+              "信号：正底变指数幂，取对数后有完整ln(1+u)",
+              "步骤：取对数→整块等价→保u/x两项→指数还原",
+              "验算：系数2、贡献1+ln2、两侧与原幂结果",
+              "兜底：整块等价不能简化才核四条件用洛必达"
+            ],
+            "timing": "保持D12-question-12原10分钟；预计未实测，仅在不挤压原实做与反馈的真实余量内补快法，放不下留核答后复习卡并保留待教，不暗加分钟。",
+            "notLearningEvidence": true
+          }
         },
         {
           "rangeId": "M2-2022-Q11-WHOLE",
@@ -1278,7 +1370,55 @@
         "section": "参考推导与答卷依据（教师使用）"
       },
       "executionFile": "资料/教学备课母本/N1训练与补救/训练执行索引.json",
-      "notLearningFacts": true
+      "notLearningFacts": true,
+      "afterFeedbackByRange": {
+        "M2-2019-Q09-WHOLE": {
+          "identity": "核答后补充的考场快法：等价替换",
+          "phase": "afterFeedback",
+          "teacherOnlyUntilFeedback": true,
+          "teacherSource": "资料/教学备课母本/逐题备课/M2-2019-Q09.md",
+          "section": "核答后：考场快法（等价替换）",
+          "classroomPracticeMethodIds": [
+            "JL-3",
+            "JL-2"
+          ],
+          "examPreferredMethodIds": [
+            "JL-3",
+            "JL-1"
+          ],
+          "examFallbackMethodIds": [
+            "JL-2"
+          ],
+          "releaseBoundary": "先完成本题取对数加一次洛必达的讲练和规范核答；随后才展示本快法。独立题/复验提交前仅完整净题，不加类型、起笔或快法提示。",
+          "conditions": [
+            "原题$x\\to0$两侧；$x+2^x\\to1$保证局部正底，去心时$x\\ne0$。",
+            "$u=x+(2^x-1)\\to0$，$u/x\\to1+\\ln2>0$保证$u$最终非零，$1+u=x+2^x>0$。",
+            "仅在商中对完整$\\ln(1+u)$用等价；不把和差里的各项分别粗略替换，不需要有限泰勒。"
+          ],
+          "steps": [
+            "由$x+2^x\\to1>0$核局部正性，定义$Y=(x+2^x)^{\\frac2x}$，逐点有$\\ln Y=\\frac{2\\ln(x+2^x)}x$，不预设原极限存在。",
+            "令$u=x+(2^x-1)\\to0$，则$x+2^x=1+u$。先识别完整的$\\ln(1+u)$，不是在和差里逐项作等价替换。",
+            "令$w=x\\ln2$，由$\\frac{e^w-1}{w}\\to1$得$\\frac{2^x-1}{x}\\to\\ln2$，故$\\frac ux\\to1+\\ln2>0$；因此在足够小去心邻域$u\\ne0$。",
+            "因$u\\to0$且$1+u>0$，$\\frac{\\ln(1+u)}u\\to1$。于是$\\lim_{x\\to0}\\ln Y=2\\lim_{x\\to0}\\frac{\\ln(1+u)}u\\frac ux=2(1+\\ln2)$。",
+            "由指数连续性，$\\lim_{x\\to0}Y=e^{2(1+\\ln2)}=4e^2$；两侧方向、外系数2和原幂式所求均保留。"
+          ],
+          "framework": "考场JL-3取对数→先JL-1识别并替换完整ln(1+u)→由u/x保留两项贡献→指数还原；整块等价不能简化时，核洛必达四条件后用JL-2兜底",
+          "checks": [
+            "两个贡献1与ln2都在u/x中保留",
+            "外系数2、两侧方向及指数还原均保留",
+            "整块替换要核内变量趋零和所写分母最终非零",
+            "洛必达兜底仍核型、去心可导、分母及其导数非零、导数比极限"
+          ],
+          "reviewCard": [
+            "信号：正底变指数幂，取对数后有完整ln(1+u)",
+            "步骤：取对数→整块等价→保u/x两项→指数还原",
+            "验算：系数2、贡献1+ln2、两侧与原幂结果",
+            "兜底：整块等价不能简化才核四条件用洛必达"
+          ],
+          "timing": "保持D12-question-12原10分钟；预计未实测，仅在不挤压原实做与反馈的真实余量内补快法，放不下留核答后复习卡并保留待教，不暗加分钟。",
+          "notLearningEvidence": true
+        }
+      }
     },
     {
       "typeId": "L06",
@@ -1685,7 +1825,7 @@
               "若 \\(L<0\\)，则 \\(-L>0\\)。由正弦奇性 \\(h(L)=-h(-L)\\)，而已证 \\(h(-L)>0\\)，故 \\(h(L)<0\\)。再核 \\(h(0)=0\\)，得到 \\(h(L)=0\\) 当且仅当 \\(L=0\\)。",
               "因此只有D项必能推出原数列极限为0，选D。正负两侧已分别排除非零解；没有把函数值为0直接当作输入为0。"
             ],
-            "sourceSHA256": "dae98220d570dc6a74205103bb25143a86c5329500b4cc6b5f534cfd09dbe1c3",
+            "sourceSHA256": "2722189b00e16b33301311887eeb6715994d47dd61a7ba8ddd35ad936aa50663",
             "section": "参考推导与答卷依据（教师使用）"
           },
           {
@@ -1703,7 +1843,7 @@
               "B不必发散：取$a_n$在$1$和$-1$之间交替，$a_n-\\frac1{a_n}$恒为0。C用同一个反例，$e^{a_n}+e^{-a_n}$恒为$e+e^{-1}$。两个反例均满足原条件。",
               "所以唯一必然发散的是D。反例用于否定“每个发散原列都产生发散变换列”，一个合条件反例就足够；证明D则必须覆盖所有原列。"
             ],
-            "sourceSHA256": "eec91817a9636e679fe7825996ab084762ba32cb4947a90ec11e3534575ab11e",
+            "sourceSHA256": "b91699f4338cc9faeb67d8fa58a40baff0793346b677f3c2aa933347c55aa9e9",
             "section": "参考推导与答卷依据（教师使用）"
           }
         ],
@@ -2431,7 +2571,7 @@
               "两端边界项都为0，$I=-\\frac12\\int_0^1\\frac{x^2-1}{x+1}\\,dx=-\\frac12\\int_0^1(x-1)\\,dx=\\frac14$。$v'=x$，且 $x+1>0$，约分合法。",
               "若2016年第21题第Ⅰ问尚未讲到，兜底取 $v=\\frac{x^2}2$：$I=\\frac{\\ln2}2-\\frac12\\int_0^1\\frac{x^2}{1+x}\\,dx$；用 $\\frac{x^2}{1+x}=x-1+\\frac1{1+x}$ 算得同一结果 $\\frac14$。不把未学的选择技巧硬作前置。"
             ],
-            "sourceSHA256": "537f1b15a65f2e27d186ba8992bf59f0ea366cb58c908e71d2fcfcc16c3c3050"
+            "sourceSHA256": "944ae513625647e31f35fa04c04b425e45c8fce4bcbad95e53594e40ff67f5a4"
           }
         ],
         "teacherExplanationMinutes": 8.5,
@@ -2768,7 +2908,7 @@
               "I=区域面积=(\\(\\frac{1}{2}\\))(3−\\(\\frac{1}{3}\\))∫[arctan(\\(\\frac{1}{3}\\)),arctan3]\\(\\frac{d\\theta}{\\sin\\theta\\cos\\theta}\\)。",
               "[ln tanθ]′=\\(\\frac1{\\sin\\theta\\cos\\theta}\\)，所以I=(\\(\\frac{4}{3}\\))ln(\\(\\frac3{\\frac13}\\))=(\\(\\frac{8}{3}\\))ln3。"
             ],
-            "sourceSHA256": "f9da9222f8f31249de4dbbb76438e6f6652a2a2445fd9493dd0e813d1fc21952"
+            "sourceSHA256": "c5ced2b5f17c23e143581342c0625c515f789c744b764a4663d2452c5c4a6ce6"
           }
         ],
         "teacherExplanationMinutes": 12,
@@ -3468,7 +3608,7 @@
               "分母 $\\cos x\\to1$，故 $x-\\tan x\\sim-\\frac13x^3$；与 $x^3$ 的比值趋于 $-\\frac13$，是有限非零数。",
               "候选k=1、2时比值趋0，k=4时没有有限非零两侧极限；因此k=3，选C。"
             ],
-            "sourceSHA256": "15e33c4075c55a81b7d0f3e731da89bf6e18079b76e34279f1eae40039381d73",
+            "sourceSHA256": "af290f922912727603dff03984be5eb73dc85f4bd54438ba0fbf62a0a7dd983e",
             "section": "参考推导与答卷依据（教师使用）"
           }
         ],
@@ -4381,7 +4521,7 @@
               "连续要求$b=\\frac{1}{2a}=f(0)$，故$ab=\\frac12$，选A。",
               "代回$ab=\\frac12$核$a\\ne0$，点值、左极限、右极限三者一致；不使用尚未首教的展开或洛必达。"
             ],
-            "sourceSHA256": "9531803f883abbaf8ed1894cd0fcda5f585d3072f2dbcd196c82fd71f98bfd63",
+            "sourceSHA256": "df199f7bc4c0e6ea28a4b564d986069ee033d494e9cb7c1ce1f04a6c6beb4611",
             "section": "参考推导与答卷依据（教师使用）"
           },
           {
@@ -4398,7 +4538,7 @@
               "x>0时f′=(\\(\\frac{1}{3}\\))sin(\\(\\frac x3\\))+(\\(\\frac x9\\))cos(\\(\\frac x3\\))；x<0时f′=−sin x−x cos x，两侧极限0，f′连续。",
               "\\(\\frac{f'(h)}h\\)右极限\\(\\frac29\\)、左极限−2，不等，故f″(0)不存在。因此f′(x)连续而f″(0)不存在，选C。"
             ],
-            "sourceSHA256": "8e82b69920475021b1adad9a5ca38627d1d20c6caa945fdca407b33d49890cf3"
+            "sourceSHA256": "d9801ec2ce288460cf46e51a07b63b4f19f54974c4eac5a247e036a1195b0c16"
           }
         ],
         "teacherExplanationMinutes": 10.5,
@@ -5745,7 +5885,7 @@
               "所以法线斜率=−\\(\\frac{11}{6}\\)。本结果依据原题3x²，不沿用解析改成3x³后的数值。",
               "填空写 $-\\frac{11}{6}$。"
             ],
-            "sourceSHA256": "f3ce517eaa2ec195aa3244afe982ddb75783413fd9adb173c9eeb7a3124fc1d2"
+            "sourceSHA256": "ae554ca2d5c33bad0e808cd650ba0c8de4667c0d84af72cb158b5ad051ec21d0"
           },
           {
             "rangeId": "M2-2023-Q13-WHOLE",
@@ -6020,7 +6160,7 @@
               "所以法线斜率=−\\(\\frac{11}{6}\\)。本结果依据原题3x²，不沿用解析改成3x³后的数值。",
               "填空写 $-\\frac{11}{6}$。"
             ],
-            "sourceSHA256": "f3ce517eaa2ec195aa3244afe982ddb75783413fd9adb173c9eeb7a3124fc1d2"
+            "sourceSHA256": "ae554ca2d5c33bad0e808cd650ba0c8de4667c0d84af72cb158b5ad051ec21d0"
           },
           {
             "rangeId": "M2-2019-Q10-WHOLE",
@@ -6035,7 +6175,7 @@
               "切线y−1=−(x−\\(\\frac{3\\pi}2\\)−1)，令x=0。",
               "令x=0得y轴截距\\(\\frac{3\\pi}2\\)+2。"
             ],
-            "sourceSHA256": "be1af68a9adbdda64c3c5f86979d70ba73bc55069341d63e27be3f960275e37b"
+            "sourceSHA256": "59f9f96e480318db8147ac1fc8fae2bd7487be8b067035c40bc8334cd596ab6e"
           }
         ],
         "teacherExplanationMinutes": 8,
@@ -6566,7 +6706,7 @@
               "分母 $\\cos x\\to1$，故 $x-\\tan x\\sim-\\frac13x^3$；与 $x^3$ 的比值趋于 $-\\frac13$，是有限非零数。",
               "候选k=1、2时比值趋0，k=4时没有有限非零两侧极限；因此k=3，选C。"
             ],
-            "sourceSHA256": "15e33c4075c55a81b7d0f3e731da89bf6e18079b76e34279f1eae40039381d73",
+            "sourceSHA256": "af290f922912727603dff03984be5eb73dc85f4bd54438ba0fbf62a0a7dd983e",
             "section": "参考推导与答卷依据（教师使用）"
           },
           {
@@ -11543,7 +11683,7 @@
               "f″=e^x[(x+2)²+a−2]，只有a<2时两简单根变号有拐点；a=2重根不变号。",
               "两要求取交集a≥1且a<2，即a∈[1,2)，选C；左端能取，右端不能取。"
             ],
-            "sourceSHA256": "7f6622cf865a285431694434024f2d9c460b2a3bb083709c766d5fe5cc0c8532"
+            "sourceSHA256": "a1902b5ab4a81e5270438df7a3bd022d221364bc2f7093974d5ebf3ba5ddc70e"
           }
         ],
         "teacherExplanationMinutes": 10,
@@ -12324,7 +12464,7 @@
               "f″=e^x[(x+2)²+a−2]，只有a<2时两简单根变号有拐点；a=2重根不变号。",
               "两要求取交集a≥1且a<2，即a∈[1,2)，选C；左端能取，右端不能取。"
             ],
-            "sourceSHA256": "7f6622cf865a285431694434024f2d9c460b2a3bb083709c766d5fe5cc0c8532"
+            "sourceSHA256": "a1902b5ab4a81e5270438df7a3bd022d221364bc2f7093974d5ebf3ba5ddc70e"
           }
         ],
         "teacherExplanationMinutes": 12,
@@ -14134,17 +14274,19 @@
           ],
           "withinParentPrerequisiteRangeIds": [],
           "conditions": [
-            "保留原题f具有二阶导数、f′(0)=f′(1)、|f″|≤1；x∈(0,1)保证x(x−1)≠0；不另加f″连续。"
+            "原题f具有二阶导数、f′(0)=f′(1)、|f″|≤1全部保留。",
+            "二阶可导保证f′在连接区间连续、f″在内部存在，二阶拉格朗日余项可用；不额外要求f″连续。",
+            "固定0<x<1，权重1−x与x均为正且和为1；各余项分别取界，不将两个余项点合并。"
           ],
-          "firstAction": "固定$x\\in(0,1)$，令$E(t)=f(t)-(1-t)f(0)-tf(1)$。端点误差为0；用通过$0,x,1$的二次比较项补出第三个零点。",
+          "firstAction": "固定$x\\in(0,1)$，在同一个$x$处分别向0、1展开；两个余项点分别记为$\\xi_0\\in(0,x)$、$\\xi_1\\in(x,1)$。",
           "checks": [
-            "逐一代0、x、1核G三点为0；二次比较项对t求二阶导带系数2，x(x−1)不为0。",
-            "两层罗尔的连续、可导及内点区间齐全；合法一次函数满足原全部条件，另用x²/2只核放宽条件后的系数，不称原题取等。"
+            "核两次展开中−x与1−x的符号及两个余项点各自区间；加权后f′(x)的系数恰抵消，权重之和为1。",
+            "分别用|f″|≤1取界，不合并两个余项点。一次函数满足全部原条件可核零误差；x²/2不满足端点导数相等，仅用于放宽条件后的系数核验，不据此说原题取等。"
           ],
           "failureReturn": {
             "teacherText": "资料/教学备课母本/逐题备课/M2-2024-Q21.md",
             "section": "## M2-2024-Q21-P01",
-            "specificStart": "固定$x\\in(0,1)$，令$E(t)=f(t)-(1-t)f(0)-tf(1)$。端点误差为0；用通过$0,x,1$的二次比较项补出第三个零点。",
+            "specificStart": "固定$x\\in(0,1)$，在同一个$x$处分别向0、1展开；两个余项点分别记为$\\xi_0\\in(0,x)$、$\\xi_1\\in(x,1)$。",
             "returnTask": "证明f与端点连线的误差绝对值不超过\\(\\frac{x(1-x)}2\\)。",
             "budget": {
               "primary": [
@@ -14168,7 +14310,7 @@
           "firstAttempt": "完整原问；按真实接触和提示区分首次未见、已见或受助，不据日期预授独立",
           "requiredOutputs": "证明f与端点连线的误差绝对值不超过\\(\\frac{x(1-x)}2\\)。",
           "conditionChangeAgainstMother": "母例本身，不另记异题",
-          "rangeSpecificFramework": "固定所求内点x并定义端点线误差E→减去通过0、x、1的二次比较项，使G三点为零→两层罗尔取得G″(η)=0→还原精确误差并用二阶导界→核分母、系数2与内点区间",
+          "rangeSpecificFramework": "固定所求动点x→在x处分别向0、1写二阶拉格朗日余项，标两个内点区间→乘1−x与x相加消f′(x)→写端点线误差→各余项用|f″|≤1取界并核权重和为1",
           "hasRangeSpecificFramework": true,
           "postSubmissionPreparation": null,
           "sameParentAsMother": true,
@@ -14200,9 +14342,11 @@
       },
       "ordinaryFailureReturn": {
         "source": "资料/教学备课母本/逐题备课/M2-2024-Q21.md",
-        "firstAction": "固定$x\\in(0,1)$，令$E(t)=f(t)-(1-t)f(0)-tf(1)$。端点误差为0；用通过$0,x,1$的二次比较项补出第三个零点。",
+        "firstAction": "固定$x\\in(0,1)$，在同一个$x$处分别向0、1展开；两个余项点分别记为$\\xi_0\\in(0,x)$、$\\xi_1\\in(x,1)$。",
         "conditions": [
-          "保留原题f具有二阶导数、f′(0)=f′(1)、|f″|≤1；x∈(0,1)保证x(x−1)≠0；不另加f″连续。"
+          "原题f具有二阶导数、f′(0)=f′(1)、|f″|≤1全部保留。",
+          "二阶可导保证f′在连接区间连续、f″在内部存在，二阶拉格朗日余项可用；不额外要求f″连续。",
+          "固定0<x<1，权重1−x与x均为正且和为1；各余项分别取界，不将两个余项点合并。"
         ],
         "returnTo": "原问M2-2024-Q21-P01全部未交输出：证明f与端点连线的误差绝对值不超过\\(\\frac{x(1-x)}2\\)。",
         "slot": {
@@ -14540,15 +14684,15 @@
             "answer": "资料/教学备课母本/逐题备课/M2-2024-Q21.md",
             "identity": "公开邻类的工具/条件支持，不是本类型直接异题",
             "completeTask": "证明f与端点连线的误差绝对值不超过\\(\\frac{x(1-x)}2\\)。",
-            "actualFirstAction": "固定$x\\in(0,1)$，令$E(t)=f(t)-(1-t)f(0)-tf(1)$。端点误差为0；用通过$0,x,1$的二次比较项补出第三个零点。",
+            "actualFirstAction": "固定$x\\in(0,1)$，在同一个$x$处分别向0、1展开；两个余项点分别记为$\\xi_0\\in(0,x)$、$\\xi_1\\in(x,1)$。",
             "preparedSteps": [
-              "固定任意$x\\in(0,1)$，令$E(t)=f(t)-(1-t)f(0)-tf(1)$，则$E(0)=E(1)=0$且$E^{\\prime\\prime}(t)=f^{\\prime\\prime}(t)$。保留题给$f^{\\prime}(0)=f^{\\prime}(1)$与$|f^{\\prime\\prime}|\\le1$，不另假设二阶导连续。",
-              "为把第三个已定值也变成0，定义\n\\[\nG(t)=E(t)-\\frac{E(x)}{x(x-1)}t(t-1).\n\\]\n分母非零，且$G(0)=G(x)=G(1)=0$。此处$x$固定，求导自变量是$t$。",
-              "$G$在$[0,1]$连续、内部二阶可导。分别在$[0,x]$、$[x,1]$用罗尔，得$u\\in(0,x)$、$v\\in(x,1)$且$G^{\\prime}(u)=G^{\\prime}(v)=0$。$G^{\\prime}$在$[u,v]$连续、内部可导（由二阶可导），再用罗尔得$\\eta\\in(u,v)\\subset(0,1)$，$G^{\\prime\\prime}(\\eta)=0$。",
-              "由于$[t(t-1)]^{\\prime\\prime}=2$，有\n\\[\n0=f^{\\prime\\prime}(\\eta)-\\frac{2E(x)}{x(x-1)},\\qquad E(x)=\\frac12 f^{\\prime\\prime}(\\eta)x(x-1).\n\\]\n",
-              "由$|f^{\\prime\\prime}(\\eta)|\\le1$及$0<x<1$，\n\\[\n|f(x)-(1-x)f(0)-xf(1)|\\le\\frac{x(1-x)}2.\n\\]\n原条件均保留；此证明无需额外使用端点导数相等，也不需把不同余项点合并。"
+              "固定任意$x\\in(0,1)$。保留题给$f$具有二阶导数、$f^{\\prime}(0)=f^{\\prime}(1)$及$|f^{\\prime\\prime}|\\le1$。二阶可导保证各连接闭区间上的$f^{\\prime}$连续、内部二阶导存在，以下拉格朗日余项成立；不要求$f^{\\prime\\prime}$连续。",
+              "在同一动点$x$处分别向0、1展开，存在$\\xi_0\\in(0,x)$、$\\xi_1\\in(x,1)$，使\n\\[\nf(0)=f(x)-xf^{\\prime}(x)+\\frac{x^2}{2}f^{\\prime\\prime}(\\xi_0),\n\\]\n\n\\[\nf(1)=f(x)+(1-x)f^{\\prime}(x)+\\frac{(1-x)^2}{2}f^{\\prime\\prime}(\\xi_1).\n\\]\n",
+              "第一式乘$1-x$，第二式乘$x$后相加。一阶项系数$-x(1-x)+x(1-x)=0$，函数值系数$(1-x)+x=1$，所以\n\\[\n(1-x)f(0)+xf(1)=f(x)+\\frac{x(1-x)}2\\bigl[xf^{\\prime\\prime}(\\xi_0)+(1-x)f^{\\prime\\prime}(\\xi_1)\\bigr].\n\\]\n",
+              "令$E(x)=f(x)-(1-x)f(0)-xf(1)$，移项得\n\\[\nE(x)=-\\frac{x(1-x)}2\\bigl[xf^{\\prime\\prime}(\\xi_0)+(1-x)f^{\\prime\\prime}(\\xi_1)\\bigr].\n\\]\n两个余项点各有自己的区间，直接分别估计，不需要另找一个共同余项点。",
+              "因$x,1-x>0$且$|f^{\\prime\\prime}(\\xi_i)|\\le1$，\n\\[\n|E(x)|\\le\\frac{x(1-x)}2\\bigl[x|f^{\\prime\\prime}(\\xi_0)|+(1-x)|f^{\\prime\\prime}(\\xi_1)|\\bigr]\\le\\frac{x(1-x)}2.\n\\]\n这就是第一问；原端点导数相等条件保留，但本问推导无需额外使用它。"
             ],
-            "sourceSHA256": "52a0609c1edddbaa8a6a4a86f288ccee27c0d9d93a2f2496534e1efaf098c62b"
+            "sourceSHA256": "bb8074649329900092728d8faf40fbe88232c585408710a48584e05538248e78"
           },
           {
             "rangeId": "M2-2024-Q21-P02",
@@ -14565,7 +14709,7 @@
               "计算右端=(\\(\\frac{1}{2}\\))[\\(\\frac{x^2}{2}\\)-\\(\\frac{x^3}3\\)]₀¹=(\\(\\frac{1}{2}\\))(\\(\\frac{1}{2}\\)-\\(\\frac{1}{3}\\))=\\(\\frac{1}{12}\\)，得到原问全部结论。",
               "回查：|∫E|≤∫|E|一般不是等号；第一问的界在整个积分区间适用；保留端点导数相等条件，但这条推导无需额外使用它，也不假设f″连续。"
             ],
-            "sourceSHA256": "52a0609c1edddbaa8a6a4a86f288ccee27c0d9d93a2f2496534e1efaf098c62b"
+            "sourceSHA256": "bb8074649329900092728d8faf40fbe88232c585408710a48584e05538248e78"
           }
         ],
         "teacherExplanationMinutes": 25,
@@ -14604,7 +14748,7 @@
           ],
           "exhausted": "未获得真实剩余或明确置换则未安排，不借保持、休息或其他任务重复计时；依赖未通的后继暂停。"
         },
-        "preparedPublicActions": "2025Q21已备导数单调与割线；2024Q21已备三点两层罗尔误差界（不要求二阶导连续）；D18概念已备二阶展开余项",
+        "preparedPublicActions": "2025Q21已备导数单调与割线；2024Q21已备动点泰勒加权误差界（分别用二阶导界，不要求二阶导连续）；D18概念已备二阶展开余项",
         "newConditionsOrCombination": "把凸性与任意区间积分均值组成充要证明，反向用二阶导连续取得负邻域，再对Taylor余项积分反证",
         "prerequisitePreparation": {
           "actualSourceEntries": [
@@ -24499,7 +24643,7 @@
               "径向积分为ln√2=\\(\\frac{\\ln2}2\\)；令u=tanθ，角积分=∫_0^(√3)\\(\\frac{du}{3+u^2}\\)=\\(\\frac{\\pi}{4\\sqrt3}\\)。",
               "两段结果相乘，原积分I=\\(\\frac{\\pi\\ln2}{8\\sqrt3}\\)。q在径向上下限中消去，不应把ln√2忘掉。"
             ],
-            "sourceSHA256": "e52ddf7c95ee2d729a61f14ea1dd5708921039dba1f0c853f6fecd23ef26cc5d"
+            "sourceSHA256": "8bafcee64e481c62a8170b27e4072f54bee294f4fb3ed9fac39396a4a46e6a04"
           }
         ],
         "teacherExplanationMinutes": 10,
@@ -24886,7 +25030,7 @@
               "f″=e^x[(x+2)²+a−2]，只有a<2时两简单根变号有拐点；a=2重根不变号。",
               "两要求取交集a≥1且a<2，即a∈[1,2)，选C；左端能取，右端不能取。"
             ],
-            "sourceSHA256": "7f6622cf865a285431694434024f2d9c460b2a3bb083709c766d5fe5cc0c8532"
+            "sourceSHA256": "a1902b5ab4a81e5270438df7a3bd022d221364bc2f7093974d5ebf3ba5ddc70e"
           },
           {
             "rangeId": "M2-2023-Q19-P01",
@@ -32519,7 +32663,7 @@
               "利用A*=(det A)A⁻¹、B*=(det B)B⁻¹，化为$T^*=\\begin{pmatrix}(\\det B)A^*&-A^*B^*\\\\0&(\\det A)B^*\\end{pmatrix}$，匹配原卷D；解析字母B不继承。",
               "直接按块乘回：TT*及T*T的对角块均为det A·det B倍单位阵，右上块分别以AA*=det A I、B*B=det B I消成0。"
             ],
-            "sourceSHA256": "b88e5c3861b852a71a57c5f9e16ee97b1ec04970d1ec8e39dc3fef2b103399e1"
+            "sourceSHA256": "d297fb32773b2ba0d95cbc8f7e204512a73a74f616218309be3e8840b6d00c49"
           }
         ],
         "teacherExplanationMinutes": 8,
@@ -41580,7 +41724,7 @@
             "得到\\(\\alpha_1\\sim-\\frac{x^2}{2}\\)、\\(\\alpha_2\\sim x^{\\frac56}\\)、\\(\\alpha_3\\sim\\frac x3\\)。",
             "指数从小到大排为α2、α3、α1；检查“低阶”指衰减更慢。 故选择B。"
           ],
-          "sourceSHA256": "c234d09c0dceb2409e6ed13405074da21544bbd5a8c8ec347481d1a477a4df9e",
+          "sourceSHA256": "40169f9694bce745ef01f013c0cae6c357cca9e387ae5c2169dee1adf693d4ae",
           "section": "参考推导与答卷依据（教师使用）"
         },
         {
@@ -41705,7 +41849,7 @@
             "若 \\(L<0\\)，则 \\(-L>0\\)。由正弦奇性 \\(h(L)=-h(-L)\\)，而已证 \\(h(-L)>0\\)，故 \\(h(L)<0\\)。再核 \\(h(0)=0\\)，得到 \\(h(L)=0\\) 当且仅当 \\(L=0\\)。",
             "因此只有D项必能推出原数列极限为0，选D。正负两侧已分别排除非零解；没有把函数值为0直接当作输入为0。"
           ],
-          "sourceSHA256": "dae98220d570dc6a74205103bb25143a86c5329500b4cc6b5f534cfd09dbe1c3",
+          "sourceSHA256": "2722189b00e16b33301311887eeb6715994d47dd61a7ba8ddd35ad936aa50663",
           "section": "参考推导与答卷依据（教师使用）"
         },
         {
@@ -41723,7 +41867,7 @@
             "B不必发散：取$a_n$在$1$和$-1$之间交替，$a_n-\\frac1{a_n}$恒为0。C用同一个反例，$e^{a_n}+e^{-a_n}$恒为$e+e^{-1}$。两个反例均满足原条件。",
             "所以唯一必然发散的是D。反例用于否定“每个发散原列都产生发散变换列”，一个合条件反例就足够；证明D则必须覆盖所有原列。"
           ],
-          "sourceSHA256": "eec91817a9636e679fe7825996ab084762ba32cb4947a90ec11e3534575ab11e",
+          "sourceSHA256": "b91699f4338cc9faeb67d8fa58a40baff0793346b677f3c2aa933347c55aa9e9",
           "section": "参考推导与答卷依据（教师使用）"
         }
       ],
@@ -41857,7 +42001,7 @@
             "两端边界项都为0，$I=-\\frac12\\int_0^1\\frac{x^2-1}{x+1}\\,dx=-\\frac12\\int_0^1(x-1)\\,dx=\\frac14$。$v'=x$，且 $x+1>0$，约分合法。",
             "若2016年第21题第Ⅰ问尚未讲到，兜底取 $v=\\frac{x^2}2$：$I=\\frac{\\ln2}2-\\frac12\\int_0^1\\frac{x^2}{1+x}\\,dx$；用 $\\frac{x^2}{1+x}=x-1+\\frac1{1+x}$ 算得同一结果 $\\frac14$。不把未学的选择技巧硬作前置。"
           ],
-          "sourceSHA256": "537f1b15a65f2e27d186ba8992bf59f0ea366cb58c908e71d2fcfcc16c3c3050"
+          "sourceSHA256": "944ae513625647e31f35fa04c04b425e45c8fce4bcbad95e53594e40ff67f5a4"
         }
       ],
       "teacherExplanationMinutes": 8.5,
@@ -42057,7 +42201,7 @@
             "I=区域面积=(\\(\\frac{1}{2}\\))(3−\\(\\frac{1}{3}\\))∫[arctan(\\(\\frac{1}{3}\\)),arctan3]\\(\\frac{d\\theta}{\\sin\\theta\\cos\\theta}\\)。",
             "[ln tanθ]′=\\(\\frac1{\\sin\\theta\\cos\\theta}\\)，所以I=(\\(\\frac{4}{3}\\))ln(\\(\\frac3{\\frac13}\\))=(\\(\\frac{8}{3}\\))ln3。"
           ],
-          "sourceSHA256": "f9da9222f8f31249de4dbbb76438e6f6652a2a2445fd9493dd0e813d1fc21952"
+          "sourceSHA256": "c5ced2b5f17c23e143581342c0625c515f789c744b764a4663d2452c5c4a6ce6"
         }
       ],
       "teacherExplanationMinutes": 12,
@@ -42202,7 +42346,7 @@
             "分母 $\\cos x\\to1$，故 $x-\\tan x\\sim-\\frac13x^3$；与 $x^3$ 的比值趋于 $-\\frac13$，是有限非零数。",
             "候选k=1、2时比值趋0，k=4时没有有限非零两侧极限；因此k=3，选C。"
           ],
-          "sourceSHA256": "15e33c4075c55a81b7d0f3e731da89bf6e18079b76e34279f1eae40039381d73",
+          "sourceSHA256": "af290f922912727603dff03984be5eb73dc85f4bd54438ba0fbf62a0a7dd983e",
           "section": "参考推导与答卷依据（教师使用）"
         }
       ],
@@ -42383,7 +42527,7 @@
             "连续要求$b=\\frac{1}{2a}=f(0)$，故$ab=\\frac12$，选A。",
             "代回$ab=\\frac12$核$a\\ne0$，点值、左极限、右极限三者一致；不使用尚未首教的展开或洛必达。"
           ],
-          "sourceSHA256": "9531803f883abbaf8ed1894cd0fcda5f585d3072f2dbcd196c82fd71f98bfd63",
+          "sourceSHA256": "df199f7bc4c0e6ea28a4b564d986069ee033d494e9cb7c1ce1f04a6c6beb4611",
           "section": "参考推导与答卷依据（教师使用）"
         },
         {
@@ -42400,7 +42544,7 @@
             "x>0时f′=(\\(\\frac{1}{3}\\))sin(\\(\\frac x3\\))+(\\(\\frac x9\\))cos(\\(\\frac x3\\))；x<0时f′=−sin x−x cos x，两侧极限0，f′连续。",
             "\\(\\frac{f'(h)}h\\)右极限\\(\\frac29\\)、左极限−2，不等，故f″(0)不存在。因此f′(x)连续而f″(0)不存在，选C。"
           ],
-          "sourceSHA256": "8e82b69920475021b1adad9a5ca38627d1d20c6caa945fdca407b33d49890cf3"
+          "sourceSHA256": "d9801ec2ce288460cf46e51a07b63b4f19f54974c4eac5a247e036a1195b0c16"
         }
       ],
       "teacherExplanationMinutes": 10.5,
@@ -42580,7 +42724,7 @@
             "所以法线斜率=−\\(\\frac{11}{6}\\)。本结果依据原题3x²，不沿用解析改成3x³后的数值。",
             "填空写 $-\\frac{11}{6}$。"
           ],
-          "sourceSHA256": "f3ce517eaa2ec195aa3244afe982ddb75783413fd9adb173c9eeb7a3124fc1d2"
+          "sourceSHA256": "ae554ca2d5c33bad0e808cd650ba0c8de4667c0d84af72cb158b5ad051ec21d0"
         },
         {
           "rangeId": "M2-2023-Q13-WHOLE",
@@ -42721,7 +42865,7 @@
             "所以法线斜率=−\\(\\frac{11}{6}\\)。本结果依据原题3x²，不沿用解析改成3x³后的数值。",
             "填空写 $-\\frac{11}{6}$。"
           ],
-          "sourceSHA256": "f3ce517eaa2ec195aa3244afe982ddb75783413fd9adb173c9eeb7a3124fc1d2"
+          "sourceSHA256": "ae554ca2d5c33bad0e808cd650ba0c8de4667c0d84af72cb158b5ad051ec21d0"
         },
         {
           "rangeId": "M2-2019-Q10-WHOLE",
@@ -42736,7 +42880,7 @@
             "切线y−1=−(x−\\(\\frac{3\\pi}2\\)−1)，令x=0。",
             "令x=0得y轴截距\\(\\frac{3\\pi}2\\)+2。"
           ],
-          "sourceSHA256": "be1af68a9adbdda64c3c5f86979d70ba73bc55069341d63e27be3f960275e37b"
+          "sourceSHA256": "59f9f96e480318db8147ac1fc8fae2bd7487be8b067035c40bc8334cd596ab6e"
         }
       ],
       "teacherExplanationMinutes": 8,
@@ -42853,7 +42997,7 @@
             "分母 $\\cos x\\to1$，故 $x-\\tan x\\sim-\\frac13x^3$；与 $x^3$ 的比值趋于 $-\\frac13$，是有限非零数。",
             "候选k=1、2时比值趋0，k=4时没有有限非零两侧极限；因此k=3，选C。"
           ],
-          "sourceSHA256": "15e33c4075c55a81b7d0f3e731da89bf6e18079b76e34279f1eae40039381d73",
+          "sourceSHA256": "af290f922912727603dff03984be5eb73dc85f4bd54438ba0fbf62a0a7dd983e",
           "section": "参考推导与答卷依据（教师使用）"
         },
         {
@@ -43547,7 +43691,7 @@
             "f″=e^x[(x+2)²+a−2]，只有a<2时两简单根变号有拐点；a=2重根不变号。",
             "两要求取交集a≥1且a<2，即a∈[1,2)，选C；左端能取，右端不能取。"
           ],
-          "sourceSHA256": "7f6622cf865a285431694434024f2d9c460b2a3bb083709c766d5fe5cc0c8532"
+          "sourceSHA256": "a1902b5ab4a81e5270438df7a3bd022d221364bc2f7093974d5ebf3ba5ddc70e"
         }
       ],
       "teacherExplanationMinutes": 10,
@@ -43878,7 +44022,7 @@
             "f″=e^x[(x+2)²+a−2]，只有a<2时两简单根变号有拐点；a=2重根不变号。",
             "两要求取交集a≥1且a<2，即a∈[1,2)，选C；左端能取，右端不能取。"
           ],
-          "sourceSHA256": "7f6622cf865a285431694434024f2d9c460b2a3bb083709c766d5fe5cc0c8532"
+          "sourceSHA256": "a1902b5ab4a81e5270438df7a3bd022d221364bc2f7093974d5ebf3ba5ddc70e"
         }
       ],
       "teacherExplanationMinutes": 12,
@@ -44208,15 +44352,15 @@
           "answer": "资料/教学备课母本/逐题备课/M2-2024-Q21.md",
           "identity": "公开邻类的工具/条件支持，不是本类型直接异题",
           "completeTask": "证明f与端点连线的误差绝对值不超过\\(\\frac{x(1-x)}2\\)。",
-          "actualFirstAction": "固定$x\\in(0,1)$，令$E(t)=f(t)-(1-t)f(0)-tf(1)$。端点误差为0；用通过$0,x,1$的二次比较项补出第三个零点。",
+          "actualFirstAction": "固定$x\\in(0,1)$，在同一个$x$处分别向0、1展开；两个余项点分别记为$\\xi_0\\in(0,x)$、$\\xi_1\\in(x,1)$。",
           "preparedSteps": [
-            "固定任意$x\\in(0,1)$，令$E(t)=f(t)-(1-t)f(0)-tf(1)$，则$E(0)=E(1)=0$且$E^{\\prime\\prime}(t)=f^{\\prime\\prime}(t)$。保留题给$f^{\\prime}(0)=f^{\\prime}(1)$与$|f^{\\prime\\prime}|\\le1$，不另假设二阶导连续。",
-            "为把第三个已定值也变成0，定义\n\\[\nG(t)=E(t)-\\frac{E(x)}{x(x-1)}t(t-1).\n\\]\n分母非零，且$G(0)=G(x)=G(1)=0$。此处$x$固定，求导自变量是$t$。",
-            "$G$在$[0,1]$连续、内部二阶可导。分别在$[0,x]$、$[x,1]$用罗尔，得$u\\in(0,x)$、$v\\in(x,1)$且$G^{\\prime}(u)=G^{\\prime}(v)=0$。$G^{\\prime}$在$[u,v]$连续、内部可导（由二阶可导），再用罗尔得$\\eta\\in(u,v)\\subset(0,1)$，$G^{\\prime\\prime}(\\eta)=0$。",
-            "由于$[t(t-1)]^{\\prime\\prime}=2$，有\n\\[\n0=f^{\\prime\\prime}(\\eta)-\\frac{2E(x)}{x(x-1)},\\qquad E(x)=\\frac12 f^{\\prime\\prime}(\\eta)x(x-1).\n\\]\n",
-            "由$|f^{\\prime\\prime}(\\eta)|\\le1$及$0<x<1$，\n\\[\n|f(x)-(1-x)f(0)-xf(1)|\\le\\frac{x(1-x)}2.\n\\]\n原条件均保留；此证明无需额外使用端点导数相等，也不需把不同余项点合并。"
+            "固定任意$x\\in(0,1)$。保留题给$f$具有二阶导数、$f^{\\prime}(0)=f^{\\prime}(1)$及$|f^{\\prime\\prime}|\\le1$。二阶可导保证各连接闭区间上的$f^{\\prime}$连续、内部二阶导存在，以下拉格朗日余项成立；不要求$f^{\\prime\\prime}$连续。",
+            "在同一动点$x$处分别向0、1展开，存在$\\xi_0\\in(0,x)$、$\\xi_1\\in(x,1)$，使\n\\[\nf(0)=f(x)-xf^{\\prime}(x)+\\frac{x^2}{2}f^{\\prime\\prime}(\\xi_0),\n\\]\n\n\\[\nf(1)=f(x)+(1-x)f^{\\prime}(x)+\\frac{(1-x)^2}{2}f^{\\prime\\prime}(\\xi_1).\n\\]\n",
+            "第一式乘$1-x$，第二式乘$x$后相加。一阶项系数$-x(1-x)+x(1-x)=0$，函数值系数$(1-x)+x=1$，所以\n\\[\n(1-x)f(0)+xf(1)=f(x)+\\frac{x(1-x)}2\\bigl[xf^{\\prime\\prime}(\\xi_0)+(1-x)f^{\\prime\\prime}(\\xi_1)\\bigr].\n\\]\n",
+            "令$E(x)=f(x)-(1-x)f(0)-xf(1)$，移项得\n\\[\nE(x)=-\\frac{x(1-x)}2\\bigl[xf^{\\prime\\prime}(\\xi_0)+(1-x)f^{\\prime\\prime}(\\xi_1)\\bigr].\n\\]\n两个余项点各有自己的区间，直接分别估计，不需要另找一个共同余项点。",
+            "因$x,1-x>0$且$|f^{\\prime\\prime}(\\xi_i)|\\le1$，\n\\[\n|E(x)|\\le\\frac{x(1-x)}2\\bigl[x|f^{\\prime\\prime}(\\xi_0)|+(1-x)|f^{\\prime\\prime}(\\xi_1)|\\bigr]\\le\\frac{x(1-x)}2.\n\\]\n这就是第一问；原端点导数相等条件保留，但本问推导无需额外使用它。"
           ],
-          "sourceSHA256": "52a0609c1edddbaa8a6a4a86f288ccee27c0d9d93a2f2496534e1efaf098c62b"
+          "sourceSHA256": "bb8074649329900092728d8faf40fbe88232c585408710a48584e05538248e78"
         },
         {
           "rangeId": "M2-2024-Q21-P02",
@@ -44233,7 +44377,7 @@
             "计算右端=(\\(\\frac{1}{2}\\))[\\(\\frac{x^2}{2}\\)-\\(\\frac{x^3}3\\)]₀¹=(\\(\\frac{1}{2}\\))(\\(\\frac{1}{2}\\)-\\(\\frac{1}{3}\\))=\\(\\frac{1}{12}\\)，得到原问全部结论。",
             "回查：|∫E|≤∫|E|一般不是等号；第一问的界在整个积分区间适用；保留端点导数相等条件，但这条推导无需额外使用它，也不假设f″连续。"
           ],
-          "sourceSHA256": "52a0609c1edddbaa8a6a4a86f288ccee27c0d9d93a2f2496534e1efaf098c62b"
+          "sourceSHA256": "bb8074649329900092728d8faf40fbe88232c585408710a48584e05538248e78"
         }
       ],
       "teacherExplanationMinutes": 25,
@@ -44272,7 +44416,7 @@
         ],
         "exhausted": "未获得真实剩余或明确置换则未安排，不借保持、休息或其他任务重复计时；依赖未通的后继暂停。"
       },
-      "preparedPublicActions": "2025Q21已备导数单调与割线；2024Q21已备三点两层罗尔误差界（不要求二阶导连续）；D18概念已备二阶展开余项",
+      "preparedPublicActions": "2025Q21已备导数单调与割线；2024Q21已备动点泰勒加权误差界（分别用二阶导界，不要求二阶导连续）；D18概念已备二阶展开余项",
       "newConditionsOrCombination": "把凸性与任意区间积分均值组成充要证明，反向用二阶导连续取得负邻域，再对Taylor余项积分反证",
       "prerequisitePreparation": {
         "actualSourceEntries": [
@@ -45391,7 +45535,7 @@
             "径向积分为ln√2=\\(\\frac{\\ln2}2\\)；令u=tanθ，角积分=∫_0^(√3)\\(\\frac{du}{3+u^2}\\)=\\(\\frac{\\pi}{4\\sqrt3}\\)。",
             "两段结果相乘，原积分I=\\(\\frac{\\pi\\ln2}{8\\sqrt3}\\)。q在径向上下限中消去，不应把ln√2忘掉。"
           ],
-          "sourceSHA256": "e52ddf7c95ee2d729a61f14ea1dd5708921039dba1f0c853f6fecd23ef26cc5d"
+          "sourceSHA256": "8bafcee64e481c62a8170b27e4072f54bee294f4fb3ed9fac39396a4a46e6a04"
         }
       ],
       "teacherExplanationMinutes": 10,
@@ -45523,7 +45667,7 @@
             "f″=e^x[(x+2)²+a−2]，只有a<2时两简单根变号有拐点；a=2重根不变号。",
             "两要求取交集a≥1且a<2，即a∈[1,2)，选C；左端能取，右端不能取。"
           ],
-          "sourceSHA256": "7f6622cf865a285431694434024f2d9c460b2a3bb083709c766d5fe5cc0c8532"
+          "sourceSHA256": "a1902b5ab4a81e5270438df7a3bd022d221364bc2f7093974d5ebf3ba5ddc70e"
         },
         {
           "rangeId": "M2-2023-Q19-P01",
@@ -46937,7 +47081,7 @@
             "利用A*=(det A)A⁻¹、B*=(det B)B⁻¹，化为$T^*=\\begin{pmatrix}(\\det B)A^*&-A^*B^*\\\\0&(\\det A)B^*\\end{pmatrix}$，匹配原卷D；解析字母B不继承。",
             "直接按块乘回：TT*及T*T的对角块均为det A·det B倍单位阵，右上块分别以AA*=det A I、B*B=det B I消成0。"
           ],
-          "sourceSHA256": "b88e5c3861b852a71a57c5f9e16ee97b1ec04970d1ec8e39dc3fef2b103399e1"
+          "sourceSHA256": "d297fb32773b2ba0d95cbc8f7e204512a73a74f616218309be3e8840b6d00c49"
         }
       ],
       "teacherExplanationMinutes": 8,

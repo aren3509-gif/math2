@@ -1,0 +1,9 @@
+{
+  "relatedReports": [
+    "/tmp/K5Audit-math-final-review-round3.json",
+    "/tmp/K5Audit-math-final-review-round3-addendum.json"
+  ],
+  "correction": "前述文字把JSON旧字段说成day、并称releaseDay正确，描述不准；精确指针清单始终是17个motherExample.releaseDay，root按清单修正确。最终已逐190母例确认day/releaseDay各匹配自身eventId；另有17个MD发生日、19个MD前置摘要。属于派生元数据修正，不是实际事件日序变动。",
+  "exactSource": "/tmp/K5Audit-math-MD-summary-fixes.json",
+  "finalCheck": "/tmp/K5Audit-math-final-summary-check.json"
+}

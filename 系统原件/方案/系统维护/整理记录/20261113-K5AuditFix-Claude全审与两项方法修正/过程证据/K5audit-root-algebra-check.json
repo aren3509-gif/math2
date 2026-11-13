@@ -1,0 +1,13 @@
+{
+  "passed": true,
+  "TaylorDerivativeCoefficient": "0",
+  "TaylorPositiveWeightBound": "-x*(x - 1)/2",
+  "quadraticSignedError": "x*(x - 1)/2",
+  "quadraticOriginalDerivativeEndpointCondition": false,
+  "quadraticUse": "仅放宽条件后核系数；不作为原题取等见证",
+  "originalConditionAffineCheck": "f=ax+b: f′(0)=f′(1), f″=0，误差0",
+  "Q09wholeSmallQuantity": "2**x + x - 1",
+  "Q09logLimit": "2*log(2) + 2",
+  "Q09limit": "4*exp(2)",
+  "method": "主控直接符号验算；不代替前提、定义域与余项区间的人工数学复核"
+}

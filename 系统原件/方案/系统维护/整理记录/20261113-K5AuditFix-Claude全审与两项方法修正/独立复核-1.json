@@ -1,0 +1,310 @@
+{
+  "reviewKind": "method_change_and_consumer_review",
+  "passed": true,
+  "reviewer": "/root/system_method_audit",
+  "reviewedAtUTC": "2026-11-13T13:11:18.033250+00:00",
+  "sourceRoot": "/workspace/math2-k4b-release",
+  "baselineCommit": "7999a288dd2b9a64e06473e33d87a368bd0d31a9",
+  "frozenHead": "09cbdde751ed77165e4d06960c6ad0f3af9d7ccf",
+  "scope": "本批五域准备增量独审：首教/深化日稿；32组框架和两MD生产投影；2025Q12余项；2024Q21P01动点Taylor；2019Q09核答后整块等价。不是整体系重新认证、学生学习效果或分数验收。",
+  "independence": "未施工真实源、未领授课权、未运行sync/构建/接受器或push；先从原式独立复算，再读作者冻结Git差分、统一发布源和实际只读取卡。审查建议由root/作者实施。",
+  "reviewedFiles": {
+    "phone_runtime.py": "7fc5901e89e258be94bf0328e01170ba34386d674c7005297d10c5af3077adee",
+    "系统原件/方案/覆盖与容量/逐日执行事件.json": "a614beae24e5101cfed81432b3d4a36814a00a5d7c1d949d697727738df7e2f9",
+    "系统原件/方案/覆盖与容量/题型母题逐日分配.json": "1b9903a9980b49b2ac1c59af28355a027e653333504538cf556d21463ecf72c4",
+    "系统原件/方案/覆盖与容量/题型母题逐日分配.md": "6338443c73ec983edd4513d6e2ae5571310b59877942625e416e340467c28bbf",
+    "系统原件/方案/课堂执行/T1课堂任务.py": "016a28d8c14966696ef322a5f30455c4c2ec3ebd58b2e4756d476f5854f2bd34",
+    "系统原件/资料/教学备课母本/M1概念实做/微分应用-D09-一阶方程.md": "9cdfc5f668ae67d7b8fb43f920170f6cdcc3b5dbe58d4eab8362d170cade5457",
+    "系统原件/资料/教学备课母本/M1概念实做/微分应用-D11-降阶与建模.md": "18eae441865c1d67d4e384b3978127be64c6aeba7ed9f706e0604b95ca209992",
+    "系统原件/资料/教学备课母本/M1概念实做/微分应用-D18-中值与构造.md": "9156c22df4e11cd0e8994806823af59e84807f7ada969daf09ebf1ec9f17b3cf",
+    "系统原件/资料/教学备课母本/N1训练与补救/S2训练任务.json": "be367519510f65bbc085d9c067d41398493ff07202bde2691819a6e582993592",
+    "系统原件/资料/教学备课母本/N1训练与补救/S2训练执行.py": "d9514b5b4585a205564cf29621942bc4410ce84119f0e93496d14b829d434a58",
+    "系统原件/资料/教学备课母本/N1训练与补救/n1_training_build.py": "3f717d3916d92a9b8854eb9b941fe495a596dd20cf372e295fd8bd3dc7496d9f",
+    "系统原件/资料/教学备课母本/N1训练与补救/保护后讲练/A22.md": "50d2f010f25c5cb09d4f9e6875a4a25854977b01b094e8e11a74d3b25fdca621",
+    "系统原件/资料/教学备课母本/N1训练与补救/训练执行索引.json": "59ad436518fcb69f96ccc0186128865a81706e4d48414998220859c16dab1b53",
+    "系统原件/资料/教学备课母本/主干方法/一元性质证明与最值.md": "8384e07e807fe2376c3fa06537feb9392d48a46fb50e8c8246694ab161849fae",
+    "系统原件/资料/教学备课母本/主干方法/微分方程.md": "57b9ac7710f72666d8531261df5b59e7850a3a03346cb753b265e44f0e6b66c1",
+    "系统原件/资料/教学备课母本/主干方法/极限与连续.md": "01f5b69a0aede34e24e4e30d4add3f6e005bd0bf4880dfe7dff6f047d9cc16db",
+    "系统原件/资料/教学备课母本/主干方法/题型挂靠.json": "477ec75b44e27b85cbcf3974fe6a99db4e2135e7d3d0bd159f08a99d208c4ad6",
+    "系统原件/资料/教学备课母本/同型训练索引.json": "1e33af8ea02289a04241da45f79168d7bd90b847dcbe8013ecbd0d08f0c57aa6",
+    "系统原件/资料/教学备课母本/同型训练索引.md": "df04d94cb6e6d0fe5c29134083972a0982437962ac31a05b000a6d31dec95679",
+    "系统原件/资料/教学备课母本/教师专用预留题/M2-2022-Q11.md": "afb2f40ed632c04c52d21c4ba3de83f35df290843a55d3b62daae12696f5fb34",
+    "系统原件/资料/教学备课母本/教师专用预留题/M2-2022-Q21.md": "58013144ba8859e9cbc9ddbe36eeb9cb4120fe822419beee459cc270ff6a3781",
+    "系统原件/资料/教学备课母本/有效备课修订.json": "58989668e861356635d556498add76e5fee2b457dbc05b19b3f1bb623ff9bb91",
+    "系统原件/资料/教学备课母本/概念与方法/方法覆盖对应.json": "d1779e7cafdc22ffeedb27293e1802d5f77d448573491144420f4110876c21ba",
+    "系统原件/资料/教学备课母本/概念与方法/方法选择与边界.md": "ab7210e8709de5564d63fa19e14942a6037ecba0587d9b3d50af06f33d4afb6b",
+    "系统原件/资料/教学备课母本/概念与方法/洛必达合法使用与未定式转商.md": "b46932043278ac5ab1c3a7b619b49768c13305f4c297696ebc7968fe60d202b6",
+    "系统原件/资料/教学备课母本/概念与方法/考纲子项对应.json": "a542100f3bf529190a256e5336de2ec7a0955cdaf6d6452458284e0d3c4abb61",
+    "系统原件/资料/教学备课母本/概念与方法/考纲子项概念与操作.md": "511f6fbffe4e60b369d9d9dbfb752a365c6c6373e1ef4b63831e0dd9d007b085",
+    "系统原件/资料/教学备课母本/逐日实施稿/第01天.md": "7ad69cebe7cd97581849ad55252bb1e73f005bccf7908dab1d61434d1cab80ba",
+    "系统原件/资料/教学备课母本/逐日实施稿/第04天.md": "2226734b6b763022a2d52b6ff4dffa0a3073c03e22ca2dffc6d54d5230cbeb94",
+    "系统原件/资料/教学备课母本/逐日实施稿/第11天.md": "6c74729d08e28adf68cf1037f9db5868e2f2307d7a623fe59986bccbecb99f95",
+    "系统原件/资料/教学备课母本/逐日实施稿/第12天.md": "30f65371f534639a6bb98d6bd84a98bfb36295fd8dc13eb78601dcc5d73ded7c",
+    "系统原件/资料/教学备课母本/逐日实施稿/第13天.md": "958665a312c6f060eb880ada2744ad3c54f27eaa924c28956abd3acee9dfb09b",
+    "系统原件/资料/教学备课母本/逐日实施稿/第23天.md": "59ba0b5e4578ebebd63ca628f0fe5227815b070e82a8482f191bde2f21015bd3",
+    "系统原件/资料/教学备课母本/逐题备课/M2-2016-Q15.md": "87bb0c3396b21fae1e5cfb19bdb479d216bb1312442c91dbe6177e0b4bd20cb1",
+    "系统原件/资料/教学备课母本/逐题备课/M2-2016-Q19.md": "5517b503b863f1ffe8aeb2d61a8b0aa8c2c3ff6dc7ebd254bb7c2014d75de77f",
+    "系统原件/资料/教学备课母本/逐题备课/M2-2018-Q14.md": "9e131670c1eb04bfa4f19909d19c05d8f6e1655e995116d56a1901951a8d6f12",
+    "系统原件/资料/教学备课母本/逐题备课/M2-2019-Q05.md": "6d5719d570fd8ef2c3457d25fbe6f3bcea2e91bb19c862f0db064b0d5a16bcd4",
+    "系统原件/资料/教学备课母本/逐题备课/M2-2019-Q09.md": "f4c0fb97e0a09fbc7ada98168f7d7e49240508c05e1e29183a0a16a331306445",
+    "系统原件/资料/教学备课母本/逐题备课/M2-2019-Q21.md": "016f0c6fad8e612a80999d4b2756816999305e2ea502d2b7161b8c851690d57c",
+    "系统原件/资料/教学备课母本/逐题备课/M2-2023-Q21.md": "789d0d40b0490f97d6d64fefc09970bc84283bfa449e506401ec58e881e99ff2",
+    "系统原件/资料/教学备课母本/逐题备课/M2-2024-Q21.md": "bb8074649329900092728d8faf40fbe88232c585408710a48584e05538248e78",
+    "系统原件/资料/教学备课母本/逐题备课/M2-2025-Q12.md": "26a23b980fe457747450e13ae029875540d044fcc1e0a2546b26bc0a81c5f367",
+    "系统原件/资料/教学备课母本/逐题教师备课.json": "690874ef7c91ce7f5e95c4e8502e27f6efa735823049f0d5901efccc1f1af9e9",
+    "系统原件/资料/教学备课母本/首课与前五天/2016Q02-分段原函数完整讲练.md": "ebe14aac3ccd880fb33d024ec2616bb5fa6204b8cf894759c6f3b7f6a601f033",
+    "系统原件/资料/教学备课母本/首课与前五天/2017Q01-完整认可讲解与答卷框架.md": "36200e14ed98772945a95cf1705ed911603751e4d5c59da51f49573fb6dbdf2d",
+    "系统原件/资料/数据/方法与组合总表.json": "9fbf1bf67798b38edf1172e20bbb767a5050aa6e8670400f018afe962353eacf",
+    "系统原件/资料/课堂题面/待独立时释放/M2-2022-Q11.md": "d89d2c7c99d92f6f26968be8db3835a402010cd494a307fb24c21965259c7b3a",
+    "系统原件/资料/课堂题面/按当课释放/M2-2016-Q15.md": "2f6951f67b623aecd3cb0e5a6840ef32d7c99073a3173b9b2a4962be3cf06bad",
+    "系统原件/资料/课堂题面/按当课释放/M2-2018-Q14.md": "2d10b4119b65b8e834a93d9aa29cc1f446847c075f36dd8a12d52da0833e5d92",
+    "系统原件/资料/课堂题面/按当课释放/M2-2019-Q09.md": "4e571d3afecf059df5c0428be23cb95c806e0355ac57d984f4ba9dc2e503362d",
+    "系统原件/资料/课堂题面/按当课释放/M2-2024-Q21.md": "e1f523a36007350d9efa63a8a4425ea7c36f6f734d6cb331cd0c3767d7b516ea",
+    "系统原件/资料/课堂题面/按当课释放/M2-2025-Q12.md": "65a5f64f52eac488ff1f41884f811350d71d41eab3ba946389fe3ed78b08e14e",
+    "进度/方法体系工作/一元性质证明与最值.json": "de6707b442739b0c91a17fd8e07dc813db295e2869cdad20adcdb61d277e850b",
+    "进度/方法体系工作/一元性质证明与最值.md": "ab5096cd22001fd1b66a02c0cc8bdef80687cdb63d8d6f2ba96676968103af91",
+    "进度/方法体系工作/极限与连续.json": "41dfe8751ee7a46fa421852974330c8ff5ce433599f79b46e393010e39639d52",
+    "进度/方法体系工作/极限与连续.md": "0a39bdd71d747004cd28fb69684f7eec238c7656045ed6684c968a5d9eec8b3b"
+  },
+  "errors": [],
+  "findings": [],
+  "methodJudgments": {
+    "2024Q21P01": {
+      "passed": true,
+      "judgment": "在所求x向0、1分别写拉格朗日余项，ξ0∈(0,x)、ξ1∈(x,1)；乘1−x与x消一次项。E=−x(1−x)[x f″(ξ0)+(1−x)f″(ξ1)]/2，两正权分别取界，不需f″连续，不合点。",
+      "retainedConditions": "保f′(0)=f′(1)、|f″|≤1；x²/2只核放宽条件系数，不能作原题取等例；罗尔备选移整篇文末并明确只第一问，不强制双做。",
+      "consumerScope": "逐题/有效修订/中央方法表、YX5/6、A20/A21挂靠、D18先讲准确条件、D23、三sequence和失败返回、S2五个实际动作、四公开支持与A22当前起笔、两份当前施工依据。"
+    },
+    "2019Q09": {
+      "passed": true,
+      "judgment": "u=x+(2^x−1)，u/x→1+ln2>0保证u最终非零；底1+u>0，整块ln(1+u)/u→1；lnY→2(1+ln2)，指数还原4e²，两侧成立，无需Taylor。",
+      "deliveryBoundary": "原第一笔、条件、三步LH课堂讲练与10分钟保持；快法在完整核答后作为JL3+JL1考场首选，条件齐全的JL2兜底；真实余量不足留卡/待教，不挤反馈、不加分钟。",
+      "consumerScope": "完整教师页、有效来源afterFeedback、T1 teacherOnly实际可读、组内Q09范围键、训练/S2类型后补映射、主干/方法目录/日稿/两MD/现行依据；2016Q15和2022Q11个体未混入Q09后补。"
+    },
+    "2025Q12": {
+      "passed": true,
+      "judgment": "第三步四当前副本仅y=x−1+o(1)。实立方根全实连续，无竖线；正负无穷y/x→1，立方差给y−x→−1，全部渐近线仅y=x−1，无水平线。原多列1/(3x²)不可当真实下一项；独立误差核y−(x−1)∼−1/x。"
+    },
+    "firstTeachingAndDeepening": {
+      "passed": true,
+      "eventLocalChecks": [
+        {
+          "day": 1,
+          "eventId": "D01-question-02",
+          "role": "首教",
+          "subitems": [
+            "S06-03",
+            "S06-04",
+            "S10-01",
+            "S10-02"
+          ],
+          "presentInOwnEvent": true
+        },
+        {
+          "day": 4,
+          "eventId": "D03-question-07",
+          "role": "首教",
+          "subitems": [
+            "S14-01",
+            "S14-02"
+          ],
+          "presentInOwnEvent": true
+        },
+        {
+          "day": 13,
+          "eventId": "D09-question-04",
+          "role": "首教",
+          "subitems": [
+            "S30-03"
+          ],
+          "presentInOwnEvent": true
+        },
+        {
+          "day": 11,
+          "eventId": "D12-concept-01",
+          "role": "深化",
+          "subitems": [
+            "S06-03",
+            "S06-04"
+          ],
+          "presentInOwnEvent": true
+        },
+        {
+          "day": 12,
+          "eventId": "D13-concept-01",
+          "role": "深化",
+          "subitems": [
+            "S10-01",
+            "S10-02"
+          ],
+          "presentInOwnEvent": true
+        },
+        {
+          "day": 13,
+          "eventId": "D13-concept-02",
+          "role": "深化",
+          "subitems": [
+            "S14-01",
+            "S14-02"
+          ],
+          "presentInOwnEvent": true
+        }
+      ],
+      "judgment": "D1四局部动作沿2017Q01认可稿，D4两局部动作沿2016Q02普通求导与实际点值差商，后续六项标深化。D13 S30-03在2019Q05核答后接连续单函数、闭有界连通正面积、存在非唯一的续讲，不共用不同函数中值点；原8分钟内约2分钟未实测估计。"
+    },
+    "frameworkAndMDProjection": {
+      "passed": true,
+      "originalGroupSync": "32组framework与31组frameworkSteps按当前同型同步；I01另把两JSON步骤对齐选择题唯一即可选、讲练/解答再差商。现190组framework和frameworkSteps均一致。",
+      "currentMDs": "两MD各190组/274成员，所有当前框架存在、四列表格完整；全部成员公式/完整所求/净题与核答来源原留，实际日/前置按现行JSON投影正确，6处范围专框和固定复验保留。",
+      "summaryCorrections": "精确17个JSON motherExample.releaseDay、17个MD发生日、19个MD母例前置摘要已修，逐190母例day/releaseDay分别核真实eventId均0差；不是事件排程变化。E04四旧JSON前置镜像补齐D07C2，实际T1/S2原已具备该门控。"
+    }
+  },
+  "sourceSemantics": {
+    "passed": true,
+    "currentMethodSourceSHA256": "9fbf1bf67798b38edf1172e20bbb767a5050aa6e8670400f018afe962353eacf",
+    "judgment": "两题q.routeSource.methodSourceSHA256均等中央方法表当前rawSHA；六张T1卡的题面/讲稿/核答rawSHA及effectiveRevision均实匹配当前源。T1.source直接读文件并算rawSHA，prepare把有效修订纳入sourceFingerprint；不解析MD历史内嵌methodSourceSHA256。",
+    "historicalInlineHashes": "两教师页已明确旧内嵌hash仅原备课核源登记；Q09取消待同步身份。保原字串追溯，不把它声称为当前raw绑定，不全库改历史hash。"
+  },
+  "runtimeConsumers": {
+    "passed": true,
+    "actualReadOnlyEntry": "python3 -B phone_runtime.py t1 prepare",
+    "cases": {
+      "P01": {
+        "teacherOnly": true,
+        "route": "first_teaching",
+        "minutes": 25,
+        "currentSourceRawMatches": true,
+        "afterFeedback": false,
+        "studentPayloadIsNull": false
+      },
+      "Q09": {
+        "teacherOnly": true,
+        "route": "first_teaching",
+        "minutes": 10,
+        "currentSourceRawMatches": true,
+        "afterFeedback": true,
+        "studentPayloadIsNull": false
+      },
+      "Q15_2016": {
+        "teacherOnly": true,
+        "route": "first_teaching",
+        "minutes": 25,
+        "currentSourceRawMatches": true,
+        "afterFeedback": false,
+        "studentPayloadIsNull": false
+      },
+      "Q11_2022": {
+        "teacherOnly": true,
+        "route": "protected_wait",
+        "minutes": 180,
+        "currentSourceRawMatches": true,
+        "afterFeedback": false,
+        "studentPayloadIsNull": true
+      },
+      "Q12_2025": {
+        "teacherOnly": true,
+        "route": "first_teaching",
+        "minutes": 10,
+        "currentSourceRawMatches": true,
+        "afterFeedback": false,
+        "studentPayloadIsNull": false
+      },
+      "E04": {
+        "teacherOnly": true,
+        "route": "first_teaching",
+        "minutes": 10,
+        "currentSourceRawMatches": true,
+        "afterFeedback": false,
+        "studentPayloadIsNull": false
+      }
+    },
+    "studentDelivery": "实际studentPayload仅完整净题，无方法/快法/答案提示；2022保护卷成员为protected_wait且无studentPayload。180分钟是该整卷事件，不是该单题新增分钟。"
+  },
+  "preservation": {
+    "passed": true,
+    "eventProjection": {
+      "unchanged": true,
+      "events": 454,
+      "minutes": 8982,
+      "maxDay": 300
+    },
+    "S2TaskMinuteScopeProtectionProjectionUnchanged": true,
+    "relatedMathematics": {
+      "M2-2024-Q21-P02": true,
+      "M2-2019-Q21-P02": true,
+      "M2-2016-Q15-WHOLE": true,
+      "M2-2022-Q11-WHOLE": true
+    },
+    "exactReusedProtectedSources": {
+      "系统原件/资料/教学备课母本/逐题备课/M2-2023-Q21.md": true,
+      "系统原件/资料/教学备课母本/教师专用预留题/M2-2022-Q21.md": true,
+      "系统原件/资料/教学备课母本/主干方法/微分方程.md": true,
+      "系统原件/资料/教学备课母本/M1概念实做/微分应用-D09-一阶方程.md": true,
+      "系统原件/资料/教学备课母本/M1概念实做/微分应用-D11-降阶与建模.md": true,
+      "系统原件/资料/教学备课母本/逐题备课/M2-2016-Q19.md": true
+    },
+    "judgment": "2023/2022正确C²证明、ODE连续性条件及2016Q19源原字节保持，相关P02和2019Q21P02的数学字段原样；原问/保护/来源和事件投影保持。未重审247原PDF，也未擅自判定学生掌握。"
+  },
+  "resolvedFindings": [
+    {
+      "id": "INC01",
+      "closed": true,
+      "description": "A22当前公开支持起笔遗漏已换动点Taylor，四JSON支持与当前规范五步一致。",
+      "firstFrozenSHA256": "9a23402f86e186b9b962abceb862c1728e0d647f30c5b45d26b509e0a4d9cdf7"
+    },
+    {
+      "id": "INC02",
+      "closed": true,
+      "description": "两MD旧内嵌hash身份已明确，当前可执行raw绑定实核。"
+    },
+    {
+      "id": "INC03",
+      "closed": true,
+      "description": "E04四前置镜像与当前真实训练一致；未虚报为运行漏门。"
+    },
+    {
+      "id": "INC04",
+      "closed": true,
+      "description": "17 releaseDay+17 MD发生日+19 MD前置摘要全关闭；早前文字中day/releaseDay混称已单独更正，精确指针清单保留。",
+      "errata": "/tmp/K5Audit-math-failure-note-errata.json"
+    }
+  ],
+  "evidence": {
+    "independentMath": "/tmp/K5Claude-independent-math-precheck.md",
+    "independentAuthorJSONDiffs": [
+      "/tmp/K5Claude-Taylor-independent-leafdiff.json",
+      "/tmp/K5Claude-Q09-independent-leafdiff.json"
+    ],
+    "finalIndependentReadback": "/tmp/K5Audit-math-final-independent-check.json",
+    "summaryReadback": "/tmp/K5Audit-math-final-summary-check.json",
+    "actualRegression": {
+      "path": "/tmp/K5audit-regression.json",
+      "passed": true
+    },
+    "strict7999Invariants": {
+      "path": "/tmp/K5audit-invariants.json",
+      "passed": true
+    },
+    "executedSourceDigest": "14616566ae8bcd9682dbf5ddd26339b1547528fe852a3f07db6e311dbe6ebef0",
+    "matchingReviewedRawEntriesInRuntimeManifest": 52,
+    "independentlyRawBoundOutsideRuntimeManifest": "4份现行施工依据md/json独立绑定；非维护state/version。"
+  },
+  "previousReportsPreserved": {
+    "failedReports": {
+      "/tmp/K5Claude-substantive-findings-round1.json": "f5b5be0080f6e8b2d7e239a5f7e2744ea16163e6b71e171f72b63c967d62877a",
+      "/tmp/K5Audit-math-final-review-round2.json": "cc3ffd0ad76d248efaac2b9ae3b5f72bc20b7834a09acd9352b993dd8e1b515f",
+      "/tmp/K5Audit-math-final-review-round3.json": "6647df1d2fb303105523f81cdab22353ca8ba4baaf49fe2670e68895a550eb52",
+      "/tmp/K5Audit-math-final-review-round3-addendum.json": "db2307764ed5dd891ad806b2cdcb9134f9f98946f3b14d81ff165158a10808b6"
+    },
+    "previousFullK5": {
+      "path": "/tmp/K5-system-final-audit.json",
+      "sha256": "e6a31bc0bd476e4d71c4c92f7707b78b55d1f30d230ff4158f97535e839f0978",
+      "meaning": "仅复用未变数学证据，未覆盖或冒充本批新审。"
+    }
+  },
+  "unknowns": [
+    "学生尚未发生的真实作答、帮助、用时、保持和迁移仍未知；所有计划省时/2分钟口述与快法余量均未实测。",
+    "不认证140/150或任何分数，不把程序通过当数学理解或考场稳定。",
+    "本报告只覆盖声明五域增量；其他8项公共清理由独立公共审查处理。"
+  ]
+}

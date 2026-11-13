@@ -91,6 +91,25 @@
       "trunkMethodSource": "资料/教学备课母本/主干方法/极限与连续.md",
       "trunkMethodIds": [
         "JL-1"
+      ],
+      "afterFeedbackApplications": [
+        {
+          "rangeId": "M2-2019-Q09-WHOLE",
+          "identity": "核答后补充的考场快法：等价替换",
+          "phase": "afterFeedback",
+          "teacherSource": "资料/教学备课母本/逐题备课/M2-2019-Q09.md",
+          "section": "核答后：考场快法（等价替换）",
+          "examPreferredMethodIds": [
+            "JL-3",
+            "JL-1"
+          ],
+          "classroomPracticeMethodIds": [
+            "JL-3",
+            "JL-2"
+          ],
+          "framework": "考场JL-3取对数→先JL-1识别并替换完整ln(1+u)→由u/x保留两项贡献→指数还原；整块等价不能简化时，核洛必达四条件后用JL-2兜底",
+          "releaseBoundary": "先完成本题取对数加一次洛必达的讲练和规范核答；随后才展示本快法。独立题/复验提交前仅完整净题，不加类型、起笔或快法提示。"
+        }
       ]
     },
     {
@@ -339,6 +358,25 @@
       "trunkMethodSource": "资料/教学备课母本/主干方法/极限与连续.md",
       "trunkMethodIds": [
         "JL-3"
+      ],
+      "afterFeedbackApplications": [
+        {
+          "rangeId": "M2-2019-Q09-WHOLE",
+          "identity": "核答后补充的考场快法：等价替换",
+          "phase": "afterFeedback",
+          "teacherSource": "资料/教学备课母本/逐题备课/M2-2019-Q09.md",
+          "section": "核答后：考场快法（等价替换）",
+          "examPreferredMethodIds": [
+            "JL-3",
+            "JL-1"
+          ],
+          "classroomPracticeMethodIds": [
+            "JL-3",
+            "JL-2"
+          ],
+          "framework": "考场JL-3取对数→先JL-1识别并替换完整ln(1+u)→由u/x保留两项贡献→指数还原；整块等价不能简化时，核洛必达四条件后用JL-2兜底",
+          "releaseBoundary": "先完成本题取对数加一次洛必达的讲练和规范核答；随后才展示本快法。独立题/复验提交前仅完整净题，不加类型、起笔或快法提示。"
+        }
       ]
     },
     {
@@ -2113,8 +2151,7 @@
         "M2-2020-Q20-P01",
         "M2-2020-Q20-P02",
         "M2-2023-Q21-P01",
-        "M2-2025-Q21-WHOLE",
-        "M2-2024-Q21-P01"
+        "M2-2025-Q21-WHOLE"
       ],
       "plannedDays": [
         12,
@@ -2221,17 +2258,22 @@
       "firstTeachingScope": "分别核Rolle、Lagrange、Cauchy的输入条件，再使用各自结论。",
       "independentPaperEvents": [],
       "historicalAssociationBoundary": "rangeIds/关联日保留历史方法候选身份；不是当前每题必须使用该方法。当前主线以有效备课、逐范围前置和题型框架为准。",
-      "mainMethodBinding": "一元性质证明与最值 YX-5；A20以三点零值两层罗尔取精确误差，不加二阶导连续。"
+      "mainMethodBinding": "一元性质证明与最值YX-5；2024Q21P01的三点两层罗尔只作教师备选与学生合法异解，当前主法取YX-6动点泰勒。",
+      "alternateRangeIds": [
+        "M2-2024-Q21-P01"
+      ]
     },
     {
       "methodId": "M-TBOUND",
       "name": "带符号余项的Taylor估计",
       "rangeIds": [
         "M2-2022-Q21-WHOLE",
-        "M2-2023-Q21-P01"
+        "M2-2023-Q21-P01",
+        "M2-2024-Q21-P01"
       ],
       "plannedDays": [
         18,
+        23,
         27
       ],
       "preparationAddition": [],
@@ -2249,6 +2291,16 @@
           ],
           "identity": "standard_original",
           "role": "supplement",
+          "notObserved": true
+        },
+        {
+          "id": "D23-question-10",
+          "day": 23,
+          "rangeIds": [
+            "M2-2024-Q21-P01"
+          ],
+          "identity": "standard_original",
+          "role": "teach",
           "notObserved": true
         }
       ],
@@ -2268,7 +2320,8 @@
           "protection": "原卷独立作答前不释放方法、题面或答案；交卷后按真实需要讲评，不计新增原题/用时"
         }
       ],
-      "historicalAssociationBoundary": "rangeIds/关联日保留历史方法候选身份；不是当前每题必须使用该方法。当前主线以有效备课、逐范围前置和题型框架为准。"
+      "historicalAssociationBoundary": "rangeIds/关联日保留历史方法候选身份；不是当前每题必须使用该方法。当前主线以有效备课、逐范围前置和题型框架为准。",
+      "mainMethodBinding": "一元性质证明与最值YX-6：动点泰勒、目标权重消一次项、二阶导界逐项取界；不额外要求f″连续。"
     },
     {
       "methodId": "M-ISUB",
@@ -6269,7 +6322,7 @@
         }
       ],
       "teachingRequirement": "syllabus-required-method-optional-per-question",
-      "teachingBoundary": "洛必达是本地考纲明确要求，不能因为2019Q09基本极限更短而删去其教学；该题具体主线不必强制使用洛必达。",
+      "teachingBoundary": "洛必达按考纲必教；2019Q09第12天仍保课堂一次洛必达练习和10分钟，核答后补考场首选整块等价，不能简化才核四条件用洛必达兜底。",
       "notAllAlternativesMandatory": true,
       "firstTeachingEvent": "D12-concept-03",
       "firstTeachingDay": 12,
@@ -6280,7 +6333,26 @@
       "trunkMethodIds": [
         "JL-2"
       ],
-      "effectiveRouteBoundary": "第12天概念首教后，2019Q09用合法取对数加一次洛必达主线并指数还原；基本极限仅核验。其他题按逐题有效路线，不向第1/2天倒灌。"
+      "effectiveRouteBoundary": "课堂讲练JL-3＋JL-2及原首教出口不变；核答后考场先JL-3＋JL-1整块等价。2016Q15仍四阶展开，不向首教前倒灌洛必达。",
+      "afterFeedbackApplications": [
+        {
+          "rangeId": "M2-2019-Q09-WHOLE",
+          "identity": "核答后补充的考场快法：等价替换",
+          "phase": "afterFeedback",
+          "teacherSource": "资料/教学备课母本/逐题备课/M2-2019-Q09.md",
+          "section": "核答后：考场快法（等价替换）",
+          "examPreferredMethodIds": [
+            "JL-3",
+            "JL-1"
+          ],
+          "classroomPracticeMethodIds": [
+            "JL-3",
+            "JL-2"
+          ],
+          "framework": "考场JL-3取对数→先JL-1识别并替换完整ln(1+u)→由u/x保留两项贡献→指数还原；整块等价不能简化时，核洛必达四条件后用JL-2兜底",
+          "releaseBoundary": "先完成本题取对数加一次洛必达的讲练和规范核答；随后才展示本快法。独立题/复验提交前仅完整净题，不加类型、起笔或快法提示。"
+        }
+      ]
     },
     {
       "methodId": "M-SEQ-COMP",

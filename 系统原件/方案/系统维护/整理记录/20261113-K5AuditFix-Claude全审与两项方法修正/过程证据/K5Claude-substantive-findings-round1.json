@@ -1,0 +1,31 @@
+{
+  "reviewKind": "system_method_incremental_audit",
+  "stage": "author_frozen_premerge_round1",
+  "passed": false,
+  "scope": "本批首教日稿、32组框架/MD、2025Q12、动点Taylor、2019Q09五域准备；当前仅作者冻结Taylor增量亲读发现，不是全批最终结论",
+  "sourceRoot": "/workspace/math2-properties",
+  "sourceCommit": "2dfd87e019ed99a09e03556c84eceac45107bf0e",
+  "reviewedFiles": {
+    "系统原件/资料/教学备课母本/逐题备课/M2-2024-Q21.md": "d6f16d72be2c2d68918bc48164d1d22dc808015c83d574fc4690047a02c6a3cc",
+    "系统原件/资料/教学备课母本/M1概念实做/微分应用-D18-中值与构造.md": "6279c41247a74a68695f512ff681ac3dd75c0924575bb1915a3cf00ba193b800",
+    "系统原件/资料/教学备课母本/主干方法/一元性质证明与最值.md": "8384e07e807fe2376c3fa06537feb9392d48a46fb50e8c8246694ab161849fae",
+    "系统原件/资料/教学备课母本/概念与方法/方法选择与边界.md": "ef17a37c4bee38147b70ea48f3185f160aa97322176140c33a23458f1c2c227b",
+    "系统原件/资料/教学备课母本/逐日实施稿/第23天.md": "59ba0b5e4578ebebd63ca628f0fe5227815b070e82a8482f191bde2f21015bd3",
+    "系统原件/资料/教学备课母本/N1训练与补救/保护后讲练/A22.md": "9a23402f86e186b9b962abceb862c1728e0d647f30c5b45d26b509e0a4d9cdf7"
+  },
+  "findings": [
+    {
+      "id": "INC01",
+      "severity": "blocking_preparation",
+      "file": "系统原件/资料/教学备课母本/N1训练与补救/保护后讲练/A22.md",
+      "line": 15,
+      "problem": "当前公开支持M2-2024-Q21-P01的实际起笔仍强指三点Rolle旧主线，未标备选；与本批主法动点Taylor及同页新可复用动作不一致",
+      "old": "固定$x\\in(0,1)$，令$E(t)=f(t)-(1-t)f(0)-tf(1)$。端点误差为0；用通过$0,x,1$的二次比较项补出第三个零点。",
+      "expected": "采用P01当前动点Taylor firstAction；三点Rolle只在教师备选或学生合法异解身份出现"
+    }
+  ],
+  "limitations": [
+    "等待root统一发布树冻结后实读最终源、绑定rawSHA；尚未完成150叶及其他四域终审",
+    "不是学生掌握、保持或140分验收"
+  ]
+}
