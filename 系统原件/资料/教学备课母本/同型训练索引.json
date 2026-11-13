@@ -21118,7 +21118,7 @@
         "M2-2024-Q18-P02"
       ],
       "family": "一元积分与积分关系",
-      "framework": "检查坏端→内部截断识别整体微分→求原函数→两端独立单侧极限→都有限才端值相减并求导核",
+      "framework": "核积分区间及端点（异常时先分段截断）→识别整体内变量及匹配微分→同步换限计算→有异常端点时分别取极限→交所求并核系数与端点",
       "definition": "按完整任务与主线组织的训练类型；组内条件、输出和工具变化仍逐题核，不声称同组每题用完全同一套公式。",
       "boundary": "同一知识点或方法名不自动同型；先读每题完整条件和下列差异，不满足前置不释放。",
       "members": [
@@ -21160,7 +21160,7 @@
         "protected": false,
         "comparisonTaskId": null,
         "answerAndFrameworkReleaseEventId": "D05-question-06",
-        "releaseDay": 5,
+        "releaseDay": 6,
         "timingBoundary": "题面按原用途；保护母例仅提交后核答/讲评并给框架，绝不提前作为讲解题。"
       },
       "allTrainingMembers": [
@@ -21343,9 +21343,9 @@
           "slot": {
             "primary": [
               {
-                "eventId": "D05-repair-01",
+                "eventId": "D06-repair-01",
                 "capacityMinutes": 15,
-                "use": "该日所有断点共享一次；本任务尚未预占"
+                "use": "当前实际同日唯一资源；完整补讲和返回足额才占；不足保未完，不回用过去日槽"
               }
             ],
             "reviewPair": null,

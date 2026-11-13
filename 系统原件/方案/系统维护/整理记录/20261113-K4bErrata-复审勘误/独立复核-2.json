@@ -1,0 +1,28 @@
+{
+  "passed": true,
+  "scope": "只读复核本次勘误维护脚本相对上一批已审脚本的适配；不代表正文独审、实际维护运行或发布通过",
+  "reviewer": {
+    "identity": "GPT独立复核代理 /root/errata_review",
+    "independentOfImplementation": true
+  },
+  "baseline": "1b08ff60f329fc12b084e220fce73e98c45e0bfe",
+  "batch": "20261113-K4bErrata-复审勘误",
+  "checks": [
+    "维护脚本仅用户授权说明变更；batch分段生成新previousMaintenanceBeforeK4bErrata，不会覆盖旧previousMaintenanceBeforeK4b",
+    "在现行树和明确基线中实际核到旧previousMaintenanceBeforeK4b存在、新previousMaintenanceBeforeK4bErrata不存在；原activeMaintenance无未完项",
+    "facts排除本次新增维护备份字段，旧previousMaintenanceBeforeK4b仍纳入绑定；全部非系统状态学习记录仍逐文件SHA绑定",
+    "不变项核验由少数学习字段加强为全状态键并集比较，仅豁免已列维护字段；旧维护备份及其他真实学习字段受保护",
+    "独审文件SHA、实际报告执行目录/命令/基线/全内容manifest/学习事实摘要绑定、最终回执核验和异常回滚逻辑均保留",
+    "三份脚本均通过AST语法解析，未执行prepare/final或产生学习事实"
+  ],
+  "issues": [],
+  "limits": [
+    "本结论只适用于batch=20261113-K4bErrata-复审勘误，须显式传--base 1b08ff60f329fc12b084e220fce73e98c45e0bfe或同树授课权领取提交；k4_invariants.py默认仍是原旧基线，不能省略--base",
+    "此为只读代码复核，实际运行及最终ready由主控执行；不将脚本复核当作发布验收"
+  ],
+  "reviewedFiles": {
+    "/tmp/math2-errata-tools/finish_math2_package.py": "7ff8f76c98734d33a83458353c66be2119f5cfc6ada89e744b4c272b0032d6ec",
+    "/tmp/math2-errata-tools/math2_evidence.py": "6c32a40edc4c1271d97e65527a23b8aeb59ed59fd39133878ffb2b33383ec70c",
+    "/tmp/math2-errata-tools/k4_invariants.py": "9bd6b5942a3eaa3fa7cff866b35ff0ea67d8b5521c4e8b24322cf4c8fbd425a7"
+  }
+}
