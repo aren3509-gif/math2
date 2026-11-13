@@ -1114,7 +1114,8 @@
         29
       ],
       "preparationAddition": [
-        "主干表YD-3；随自变量变化的量当里层，二阶回未解出的一阶关系再求导；偏导商式留多元作核验。"
+        "主干表YD-3；随自变量变化的量当里层，二阶回未解出的一阶关系再求导；偏导商式留多元作核验。",
+        "DW-4：多元固定另一变量两边求导；F光滑且F_z非零；二阶对未除开一次关系再求导，−F_x/F_z仅作独立核。"
       ],
       "status": "计划中的教学/应用对应；学生实际学习与历史方法分类终裁分开，不据方法目录把所有替代解法强制全教。",
       "previousPlannedDays": [
@@ -1222,7 +1223,8 @@
           "protection": "原卷独立作答前不释放方法、题面或答案；交卷后按真实需要讲评，不计新增原题/用时"
         }
       ],
-      "historicalAssociationBoundary": "rangeIds/关联日保留历史方法候选身份；不是当前每题必须使用该方法。当前主线以有效备课、逐范围前置和题型框架为准。"
+      "historicalAssociationBoundary": "rangeIds/关联日保留历史方法候选身份；不是当前每题必须使用该方法。当前主线以有效备课、逐范围前置和题型框架为准。",
+      "currentMultivariableMethodSource": "资料/教学备课母本/主干方法/多元微分.md"
     },
     {
       "methodId": "M-CHAIN",
@@ -1247,7 +1249,9 @@
         27,
         29
       ],
-      "preparationAddition": [],
+      "preparationAddition": [
+        "DW-3：单链仍是里层→外层/里层导数分写→相乘三行；多路径分写后逐路径求和，二阶再乘积/链式，外层可微与混合偏导条件分别核。D14只用已学一元单链，不提前首教多元二阶。"
+      ],
       "status": "计划中的教学/应用对应；学生实际学习与历史方法分类终裁分开，不据方法目录把所有替代解法强制全教。",
       "previousPlannedDays": [
         12,
@@ -1323,7 +1327,7 @@
       "notAllAlternativesMandatory": true,
       "firstTeachingEvent": "D15-concept-01",
       "firstTeachingDay": 15,
-      "firstTeachingScope": "先列变量依赖和取值点，再写一阶和二阶链式。",
+      "firstTeachingScope": "第2天已教一元单链三行；第14天固定变量和含外乘因子的单链直接迁移；第15天D15-concept-01首教多路径与二阶，不把D14应用算成提前学过多元二阶。",
       "independentPaperEvents": [
         {
           "eventId": "D25-paper-01",
@@ -1351,7 +1355,8 @@
           "protection": "原卷独立作答前不释放方法、题面或答案；交卷后按真实需要讲评，不计新增原题/用时"
         }
       ],
-      "historicalAssociationBoundary": "rangeIds/关联日保留历史方法候选身份；不是当前每题必须使用该方法。当前主线以有效备课、逐范围前置和题型框架为准。"
+      "historicalAssociationBoundary": "rangeIds/关联日保留历史方法候选身份；不是当前每题必须使用该方法。当前主线以有效备课、逐范围前置和题型框架为准。",
+      "currentMultivariableMethodSource": "资料/教学备课母本/主干方法/多元微分.md"
     },
     {
       "methodId": "M-MDEF",
@@ -1364,7 +1369,9 @@
         14,
         15
       ],
-      "preparationAddition": [],
+      "preparationAddition": [
+        "DW-1/DW-2：实际分段点值、两轴差商、余项统一界；偏导连续另核。单选排除须在合法点或用满足整个题设的函数，借唯一正确项作答，不冒充一般证明。"
+      ],
       "status": "计划中的教学/应用对应；学生实际学习与历史方法分类终裁分开，不据方法目录把所有替代解法强制全教。",
       "previousPlannedDays": [
         12
@@ -1401,7 +1408,8 @@
       "historicalAssociationBoundary": "rangeIds/关联日保留历史方法候选身份；不是当前每题必须使用该方法。当前主线以有效备课、逐范围前置和题型框架为准。",
       "developmentEventIds": [
         "D14-concept-02"
-      ]
+      ],
+      "currentMultivariableMethodSource": "资料/教学备课母本/主干方法/多元微分.md"
     },
     {
       "methodId": "M-MEXT",
@@ -1421,7 +1429,9 @@
         27,
         29
       ],
-      "preparationAddition": [],
+      "preparationAddition": [
+        "DW-6：全部驻点逐点列A、B、C、AC−B²；退化回增量，核值及局部/全局区别；隐函数先核F_z非零再作驻点简化。"
+      ],
       "status": "计划中的教学/应用对应；学生实际学习与历史方法分类终裁分开，不据方法目录把所有替代解法强制全教。",
       "previousPlannedDays": [
         13,
@@ -1504,7 +1514,8 @@
           "protection": "原卷独立作答前不释放方法、题面或答案；交卷后按真实需要讲评，不计新增原题/用时"
         }
       ],
-      "historicalAssociationBoundary": "rangeIds/关联日保留历史方法候选身份；不是当前每题必须使用该方法。当前主线以有效备课、逐范围前置和题型框架为准。"
+      "historicalAssociationBoundary": "rangeIds/关联日保留历史方法候选身份；不是当前每题必须使用该方法。当前主线以有效备课、逐范围前置和题型框架为准。",
+      "currentMultivariableMethodSource": "资料/教学备课母本/主干方法/多元微分.md"
     },
     {
       "methodId": "M-POT",
@@ -1523,7 +1534,9 @@
         16,
         27
       ],
-      "preparationAddition": [],
+      "preparationAddition": [
+        "DW-5：固定另一变量后的连通区间内积分并留任意单变量函数；另一偏导和初/边值匹配，两偏导全部求回，不跨分支合并常数。"
+      ],
       "status": "计划中的教学/应用对应；学生实际学习与历史方法分类终裁分开，不据方法目录把所有替代解法强制全教。",
       "previousPlannedDays": [
         9,
@@ -1579,7 +1592,7 @@
       "notAllAlternativesMandatory": true,
       "firstTeachingEvent": "D14-question-07",
       "firstTeachingDay": 14,
-      "firstTeachingScope": "先具D4一元积分与D14-concept-02偏导，再在2017Q12完整原问中实际恢复函数并定常数。",
+      "firstTeachingScope": "D14-question-07首教二元偏积分恢复；D09-question-02的一元积分另属一阶方程，不提前要求二元恢复函数。",
       "independentPaperEvents": [
         {
           "eventId": "D27-paper-01",
@@ -1590,7 +1603,8 @@
           "protection": "原卷独立作答前不释放方法、题面或答案；交卷后按真实需要讲评，不计新增原题/用时"
         }
       ],
-      "historicalAssociationBoundary": "rangeIds/关联日保留历史方法候选身份；不是当前每题必须使用该方法。当前主线以有效备课、逐范围前置和题型框架为准。"
+      "historicalAssociationBoundary": "rangeIds/关联日保留历史方法候选身份；不是当前每题必须使用该方法。当前主线以有效备课、逐范围前置和题型框架为准。",
+      "currentMultivariableMethodSource": "资料/教学备课母本/主干方法/多元微分.md"
     },
     {
       "methodId": "M-INTD",
@@ -5646,7 +5660,9 @@
         23,
         25
       ],
-      "preparationAddition": [],
+      "preparationAddition": [
+        "DW-7：剩一元且无分支时消元，否则正则约束用乘数法，交叉相乘并查奇点；2018Q19用乘数候选＋可行增量平方和证全局最小确实达到。"
+      ],
       "status": "计划中的教学/应用对应；学生实际学习与历史方法分类终裁分开，不据方法目录把所有替代解法强制全教。",
       "previousPlannedDays": [
         13,
@@ -5712,7 +5728,7 @@
       "notAllAlternativesMandatory": true,
       "firstTeachingEvent": "D13-concept-04",
       "firstTeachingDay": 13,
-      "firstTeachingScope": "目标、可行域、候选与端点比较；约束梯度法按D16实际正文另用。",
+      "firstTeachingScope": "第13天一元可行域、候选与端点；第16天D16-concept-02首教多元约束、乘数条件与全局取得性，2018Q19在原问内接增量代回。",
       "independentPaperEvents": [
         {
           "eventId": "D25-paper-01",
@@ -5723,7 +5739,11 @@
           "protection": "原卷独立作答前不释放方法、题面或答案；交卷后按真实需要讲评，不计新增原题/用时"
         }
       ],
-      "historicalAssociationBoundary": "rangeIds/关联日保留历史方法候选身份；不是当前每题必须使用该方法。当前主线以有效备课、逐范围前置和题型框架为准。"
+      "historicalAssociationBoundary": "rangeIds/关联日保留历史方法候选身份；不是当前每题必须使用该方法。当前主线以有效备课、逐范围前置和题型框架为准。",
+      "currentMultivariableMethodSource": "资料/教学备课母本/主干方法/多元微分.md",
+      "developmentEventIds": [
+        "D16-concept-02"
+      ]
     },
     {
       "methodId": "M-LOGIC",

@@ -9066,7 +9066,7 @@
         "M2-2017-Q12-WHOLE"
       ],
       "family": "导数与多元微分",
-      "framework": "先对一个偏导积分并留另一变量的函数→再求另一偏导匹配→用初值定常数→两个偏导都验回",
+      "framework": "读全微分两系数→偏积分留另一变量的函数→另一偏导匹配并用初值→两偏导和初值全部回验；小题可短看能否凑微分，猜出仍须求回核对",
       "definition": "按完整任务与主线组织的训练类型；组内条件、输出和工具变化仍逐题核，不声称同组每题用完全同一套公式。",
       "boundary": "同一知识点或方法名不自动同型；先读每题完整条件和下列差异，不满足前置不释放。",
       "members": [
@@ -9083,10 +9083,10 @@
       "differentParentCount": 1,
       "trainingEvidenceBoundary": "只有一个不同父题时，不凭同题重做认定异题迁移；当前可释放同型不足时如实保留，后置前置或保护不解除。",
       "frameworkSteps": [
-        "先对一个偏导积分并留另一变量的函数",
-        "再求另一偏导匹配",
-        "用初值定常数",
-        "两个偏导都验回"
+        "读全微分两系数",
+        "偏积分留另一变量的函数",
+        "另一偏导匹配并用初值",
+        "两偏导和初值全部回验；小题可短看能否凑微分，猜出仍须求回核对"
       ],
       "frameworkBoundary": "本库当前可用样本有限；框架按具体任务、条件和所求使用。无不同合法父题不能授异题迁移，保护候选不提前释放。",
       "knowledgePrerequisiteEventIds": [
@@ -9143,11 +9143,14 @@
             ],
             "withinParentPrerequisiteRangeIds": [],
             "conditions": [
-              "一阶偏导连续；初值f(0,0)=0用于固定最终常数。"
+              "一阶偏导连续；初值f(0,0)=0用于固定最终常数。",
+              "积分在固定另一变量后的连通区间内进行；本题在题给定义域逐支处理，不能跨不连通分支合并积分常数。"
             ],
             "firstAction": "由fx=ye^y写f=xye^y+C(y)。",
             "checks": [
-              "对x积分的常数不能立即当成数值常数"
+              "对x积分的常数不能立即当成数值常数",
+              "两偏导分别求回，与题给全微分系数比对，初值也代回；若观察猜到乘积，猜测不代替回验。",
+              "求回$f_x=ye^y,f_y=x(1+y)e^y$并代初值；可短看出乘积微分$d(xye^y)$作提速，猜出后仍核两偏导。"
             ],
             "failureReturn": {
               "teacherText": "资料/教学备课母本/逐题备课/M2-2017-Q12.md",
@@ -9176,7 +9179,7 @@
             "firstAttempt": "完整原问；按真实接触和提示区分首次未见、已见或受助，不据日期预授独立",
             "requiredOutputs": "求满足给定全微分和初值的f(x,y)。",
             "conditionChangeAgainstMother": "母例本身，不另记异题",
-            "rangeSpecificFramework": "先对一个偏导积分并留另一变量的函数→再求另一偏导匹配→用初值定常数→两个偏导都验回",
+            "rangeSpecificFramework": "读全微分两系数→偏积分留另一变量的函数→另一偏导匹配并用初值→两偏导和初值全部回验；小题可短看能否凑微分，猜出仍须求回核对",
             "hasRangeSpecificFramework": true,
             "postSubmissionPreparation": null,
             "sameParentAsMother": true,
@@ -9210,7 +9213,8 @@
           "source": "资料/教学备课母本/逐题备课/M2-2017-Q12.md",
           "firstAction": "由fx=ye^y写f=xye^y+C(y)。",
           "conditions": [
-            "一阶偏导连续；初值f(0,0)=0用于固定最终常数。"
+            "一阶偏导连续；初值f(0,0)=0用于固定最终常数。",
+            "积分在固定另一变量后的连通区间内进行；本题在题给定义域逐支处理，不能跨不连通分支合并积分常数。"
           ],
           "returnTo": "原问M2-2017-Q12-WHOLE全部未交输出：求满足给定全微分和初值的f(x,y)。",
           "slot": {
@@ -9246,7 +9250,7 @@
         "M2-2022-Q20-P01"
       ],
       "family": "导数与多元微分",
-      "framework": "固定其他独立变量逐个求偏导→按原组合保留系数和取值点→合法合并→核定义域与链式符号",
+      "framework": "具体恒等式单选取合法点排除，剩不唯一回通法；单链复合保留三行，含乘积先认外乘因子；多路径按依赖图三行展开→代原组合→核条件与结果。各范围专用框架优先，排除不能代替填空或解答的一般推导",
       "definition": "按完整任务与主线组织的训练类型；组内条件、输出和工具变化仍逐题核，不声称同组每题用完全同一套公式。",
       "boundary": "同一知识点或方法名不自动同型；先读每题完整条件和下列差异，不满足前置不释放。",
       "members": [
@@ -9279,10 +9283,9 @@
       "differentParentCount": 4,
       "trainingEvidenceBoundary": "只有一个不同父题时，不凭同题重做认定异题迁移；当前可释放同型不足时如实保留，后置前置或保护不解除。",
       "frameworkSteps": [
-        "固定其他独立变量逐个求偏导",
-        "按原组合保留系数和取值点",
-        "合法合并",
-        "核定义域与链式符号"
+        "具体恒等式单选取合法点排除，剩不唯一回通法；单链复合保留三行，含乘积先认外乘因子；多路径按依赖图三行展开",
+        "代原组合",
+        "核条件与结果。各范围专用框架优先，排除不能代替填空或解答的一般推导"
       ],
       "frameworkBoundary": "具体条件、分支和全部输出逐成员核；此为可迁移书写主线，不是把母题数值答案照抄。定义/证明/选择题仍按原问交付。",
       "knowledgePrerequisiteEventIds": [
@@ -9351,16 +9354,18 @@
             ],
             "withinParentPrerequisiteRangeIds": [],
             "conditions": [
-              "定义域x≠y；对x求导时e^x与分母都变化，对y求导时e^x不变。"
+              "定义域x≠y；点附近所需两条坐标切片都在定义域内；只固定另一变量。",
+              "排除到唯一依赖本题单选且有唯一正确项；一点成立不证明恒等式。"
             ],
-            "firstAction": "写fx并注明对x求导时y固定。",
+            "firstAction": "核x≠y后，取方便合法点，分别固定另一变量用一元导数求该点的f、f_x、f_y。",
             "checks": [
-              "对y求偏导时固定x，核分母x−y求导引入的负号，再与对x的偏导合并核原问等式。"
+              "对y求偏导时固定x，核分母x−y求导引入的负号，再与对x的偏导合并核原问等式。",
+              "求偏导时只固定另一独立变量；含外乘因子先用乘积法则；特殊点或特殊函数只作排除/查错，不证明一般恒等式。"
             ],
             "failureReturn": {
               "teacherText": "资料/教学备课母本/逐题备课/M2-2016-Q06.md",
               "section": "本原问的为什么先这样做、第一动作、有效步骤、核对",
-              "specificStart": "写fx并注明对x求导时y固定。",
+              "specificStart": "核x≠y后，取方便合法点，分别固定另一变量用一元导数求该点的f、f_x、f_y。",
               "returnTask": "选出fx、fy与f之间成立的等式。",
               "budget": {
                 "primary": [
@@ -9384,7 +9389,7 @@
             "firstAttempt": "完整原问；按真实接触和提示区分首次未见、已见或受助，不据日期预授独立",
             "requiredOutputs": "选出fx、fy与f之间成立的等式。",
             "conditionChangeAgainstMother": "母例本身，不另记异题",
-            "rangeSpecificFramework": "固定其他独立变量逐个求偏导→按原组合保留系数和取值点→合法合并→核定义域与链式符号",
+            "rangeSpecificFramework": "先核定义域与所求→恒等式选择题取合法特殊点排除，剩不唯一回固定变量的一元求导通法→外乘因子和里层都保留→按原组合与对应点合并并验算；特殊点只能排除不能证明恒等式",
             "hasRangeSpecificFramework": true,
             "postSubmissionPreparation": null,
             "sameParentAsMother": true,
@@ -9407,18 +9412,18 @@
             ],
             "withinParentPrerequisiteRangeIds": [],
             "conditions": [
-              "x≠0",
-              "z前有外乘因子y",
-              "f仅假定一元可导"
+              "x≠0，且u=y²/x处于f可导的定义区间；所讨论点需有合法坐标邻域。",
+              "f仅为一元可导，不另假设二阶；外乘因子y对y求导时也变化。"
             ],
-            "firstAction": "令u=\\(\\frac{y^2}x\\)，在原表达式定义的x≠0处求偏导。",
+            "firstAction": "先核x≠0及y²/x位于f的定义区间，第一行写u=y²/x与z=yf(u)；分别固定另一变量，按单链三行求导。",
             "checks": [
-              "链式项完全抵消；在缩放参数t≠0且原表达式有定义时，可由加权齐次缩放z(t²x,ty)=t z(x,y)辅助核验。"
+              "取同一定义区间内的简单外层$f(u)=u$核链式系数；取$f\\equiv1$核外乘$y$项。它们只是查错，不替代任意$f$的推导。",
+              "可取$t$在1附近且使所有输入仍合法，检查$z(t^2x,ty)=tz(x,y)$；不跨定义域分支，不将有限点测试当填空恒等式证明。"
             ],
             "failureReturn": {
               "teacherText": "资料/教学备课母本/逐题备课/M2-2019-Q11.md",
               "section": "本原问的为什么先这样做、第一动作、有效步骤、核对",
-              "specificStart": "令u=\\(\\frac{y^2}x\\)，在原表达式定义的x≠0处求偏导。",
+              "specificStart": "先核x≠0及y²/x位于f的定义区间，第一行写u=y²/x与z=yf(u)；分别固定另一变量，按单链三行求导。",
               "returnTask": "计算偏导数组合",
               "budget": {
                 "primary": [
@@ -9442,7 +9447,7 @@
             "firstAttempt": "完整原问；按真实接触和提示区分首次未见、已见或受助，不据日期预授独立",
             "requiredOutputs": "计算偏导数组合",
             "conditionChangeAgainstMother": "须对照本问完整条件与输出：计算偏导数组合；母例所求：选出fx、fy与f之间成立的等式。",
-            "rangeSpecificFramework": "固定其他独立变量逐个求偏导→按原组合保留系数和取值点→合法合并→核定义域与链式符号",
+            "rangeSpecificFramework": "核x≠0及内层定义域→第一行写u=y²/x及外乘y→第二行分写f′(u)、u_x、u_y→第三行链式相乘，求y偏导另用乘积法则→代原组合合并→合法简单外层或局部缩放仅作验算",
             "hasRangeSpecificFramework": true,
             "postSubmissionPreparation": null,
             "sameParentAsMother": false,
@@ -9465,11 +9470,13 @@
             ],
             "withinParentPrerequisiteRangeIds": [],
             "conditions": [
-              "见独立推导各步的显式前提与分支；不得删去原题条件"
+              "f在题给积分所需区间连续，包含0至x−y间的整段；只用连续性，不求f的导数。",
+              "一阶与二阶来自同一个内变量s=x−y；特殊函数满足题给整个定义域条件才可排除，不能证明一般关系。"
             ],
             "firstAction": "令s=x-y，H(s)=∫₀ˢ(s-t)f(t)dt=s∫₀ˢf(t)dt-∫₀ˢtf(t)dt。",
             "checks": [
-              "取f(t)=1时$F=\\frac{(x-y)^2}{2}$，偏导符号与结果一致（理论检查）。"
+              "合法特例$f\\equiv1$给$F=(x-y)^2/2$，在$x-y=1$处可排除错误选项；有限测试只作排除/验算，通式仍由单链三行推出。",
+              "二阶求导再次乘里层导数−1，因此F_yy符号恢复为正；不用f′。"
             ],
             "failureReturn": {
               "teacherText": "资料/教学备课母本/教师专用预留题/M2-2022-Q04.md",
@@ -9509,7 +9516,7 @@
             "firstAttempt": "完整原问；按真实接触和提示区分首次未见、已见或受助，不据日期预授独立",
             "requiredOutputs": "比较F的两个一阶偏导与两个二阶纯偏导",
             "conditionChangeAgainstMother": "须对照本问完整条件与输出：比较F的两个一阶偏导与两个二阶纯偏导；母例所求：选出fx、fy与f之间成立的等式。",
-            "rangeSpecificFramework": "固定其他独立变量逐个求偏导→按原组合保留系数和取值点→合法合并→核定义域与链式符号",
+            "rangeSpecificFramework": "保留单链三行：写s=x−y与F=H(s)→由连续性及变上限求H′、H″，分写s_x、s_y→链式求一阶及二阶纯偏导→对照选项；合法特殊函数仅作排除或验算",
             "hasRangeSpecificFramework": true,
             "postSubmissionPreparation": null,
             "sameParentAsMother": false,
@@ -9536,7 +9543,8 @@
             ],
             "firstAction": "对x求偏导时y固定；u=x,v=y-x，u_x=1,v_x=-1。",
             "checks": [
-              "y固定时指数与x无关，后续积分可验证。"
+              "y固定时指数与x无关，后续积分可验证。",
+              "求偏导时只固定另一独立变量；含外乘因子先用乘积法则；特殊点或特殊函数只作排除/查错，不证明一般恒等式。"
             ],
             "failureReturn": {
               "teacherText": "资料/教学备课母本/教师专用预留题/M2-2022-Q20.md",
@@ -9576,7 +9584,7 @@
             "firstAttempt": "完整原问；按真实接触和提示区分首次未见、已见或受助，不据日期预授独立",
             "requiredOutputs": "求g(x,y)=f(x,y-x)的x偏导",
             "conditionChangeAgainstMother": "须对照本问完整条件与输出：求g(x,y)=f(x,y-x)的x偏导；母例所求：选出fx、fy与f之间成立的等式。",
-            "rangeSpecificFramework": "固定其他独立变量逐个求偏导→按原组合保留系数和取值点→合法合并→核定义域与链式符号",
+            "rangeSpecificFramework": "写全部里层u=x、v=y−x及外层g=f(u,v)→分写f_u、f_v和u_x、v_x→每条路径相乘再相加→在同一内层点代题给偏导组合并化简→回验",
             "hasRangeSpecificFramework": true,
             "postSubmissionPreparation": null,
             "sameParentAsMother": false,
@@ -9612,9 +9620,10 @@
         },
         "ordinaryFailureReturn": {
           "source": "资料/教学备课母本/逐题备课/M2-2016-Q06.md",
-          "firstAction": "写fx并注明对x求导时y固定。",
+          "firstAction": "核x≠y后，取方便合法点，分别固定另一变量用一元导数求该点的f、f_x、f_y。",
           "conditions": [
-            "定义域x≠y；对x求导时e^x与分母都变化，对y求导时e^x不变。"
+            "定义域x≠y；点附近所需两条坐标切片都在定义域内；只固定另一变量。",
+            "排除到唯一依赖本题单选且有唯一正确项；一点成立不证明恒等式。"
           ],
           "returnTo": "原问M2-2016-Q06-WHOLE全部未交输出：选出fx、fy与f之间成立的等式。",
           "slot": {
@@ -9647,7 +9656,7 @@
         "M2-2017-Q16-WHOLE"
       ],
       "family": "导数与多元微分",
-      "framework": "列内层一二阶导数和对应点→链式求一阶→乘积/链式逐项求二阶→保留内层二阶项后代点",
+      "framework": "写所有里层与对应点→分写外层偏导和里层导数→每条路径相乘再相加→二阶对每项再用乘积与链式→核可交换混合偏导的条件后合并→最后代对应点，以特殊函数作检查",
       "definition": "按完整任务与主线组织的训练类型；组内条件、输出和工具变化仍逐题核，不声称同组每题用完全同一套公式。",
       "boundary": "同一知识点或方法名不自动同型；先读每题完整条件和下列差异，不满足前置不释放。",
       "members": [
@@ -9664,10 +9673,12 @@
       "differentParentCount": 1,
       "trainingEvidenceBoundary": "只有一个不同父题时，不凭同题重做认定异题迁移；当前可释放同型不足时如实保留，后置前置或保护不解除。",
       "frameworkSteps": [
-        "列内层一二阶导数和对应点",
-        "链式求一阶",
-        "乘积/链式逐项求二阶",
-        "保留内层二阶项后代点"
+        "写所有里层与对应点",
+        "分写外层偏导和里层导数",
+        "每条路径相乘再相加",
+        "二阶对每项再用乘积与链式",
+        "核可交换混合偏导的条件后合并",
+        "最后代对应点，以特殊函数作检查"
       ],
       "frameworkBoundary": "本库当前可用样本有限；框架按具体任务、条件和所求使用。无不同合法父题不能授异题迁移，保护候选不提前释放。",
       "knowledgePrerequisiteEventIds": [
@@ -9723,15 +9734,17 @@
             "conditions": [
               "f有二阶连续偏导，混合偏导相等；x=0对应(u,v)=(1,1)。"
             ],
-            "firstAction": "设u=e^x、v=cosx，写y′=fu u′+fv v′。",
+            "firstAction": "第一行写u=e^x、v=cos x及x=0对应(u,v)=(1,1)；第二行分写外层偏导与u′、v′；第三行写完整y′再求二阶。",
             "checks": [
               "v′(0)=0不代表v″(0)=0",
-              "偏导取值点是(1,1)，不是(0,0)"
+              "偏导取值点是(1,1)，不是(0,0)",
+              "外层偏导取里层对应点。检查未化简路径项；用外层f=u、f=v核一阶系数和内层二阶项，再任选f=u²或uv核交叉系数，有限个检查不代替一般推导。",
+              "取外层$f(u,v)=u$，原复合是$e^x$，0处二阶值1；取$f=v$，复合为cos x，0处二阶值−1；取$f=u^2$，复合为e^{2x}，二阶值4，各与一般公式一致。"
             ],
             "failureReturn": {
               "teacherText": "资料/教学备课母本/逐题备课/M2-2017-Q16.md",
               "section": "本原问的为什么先这样做、第一动作、有效步骤、核对",
-              "specificStart": "设u=e^x、v=cosx，写y′=fu u′+fv v′。",
+              "specificStart": "第一行写u=e^x、v=cos x及x=0对应(u,v)=(1,1)；第二行分写外层偏导与u′、v′；第三行写完整y′再求二阶。",
               "returnTask": "求y=f(e^x,cos x)在0的一阶、二阶导数。",
               "budget": {
                 "primary": [
@@ -9755,7 +9768,7 @@
             "firstAttempt": "完整原问；按真实接触和提示区分首次未见、已见或受助，不据日期预授独立",
             "requiredOutputs": "求y=f(e^x,cos x)在0的一阶、二阶导数。",
             "conditionChangeAgainstMother": "母例本身，不另记异题",
-            "rangeSpecificFramework": "列内层一二阶导数和对应点→链式求一阶→乘积/链式逐项求二阶→保留内层二阶项后代点",
+            "rangeSpecificFramework": "写所有里层与对应点→分写外层偏导和里层导数→每条路径相乘再相加→二阶对每项再用乘积与链式→核可交换混合偏导的条件后合并→最后代对应点，以特殊函数作检查",
             "hasRangeSpecificFramework": true,
             "postSubmissionPreparation": null,
             "sameParentAsMother": true,
@@ -9787,7 +9800,7 @@
         },
         "ordinaryFailureReturn": {
           "source": "资料/教学备课母本/逐题备课/M2-2017-Q16.md",
-          "firstAction": "设u=e^x、v=cosx，写y′=fu u′+fv v′。",
+          "firstAction": "第一行写u=e^x、v=cos x及x=0对应(u,v)=(1,1)；第二行分写外层偏导与u′、v′；第三行写完整y′再求二阶。",
           "conditions": [
             "f有二阶连续偏导，混合偏导相等；x=0对应(u,v)=(1,1)。"
           ],
@@ -9823,7 +9836,7 @@
         "M2-2021-Q13-WHOLE"
       ],
       "family": "导数与多元微分",
-      "framework": "先求隐式关系对应的函数值→核所除偏导非零→固定另一变量求导→代点并回核关系",
+      "framework": "原式求函数值并核分支→核隐函数条件及所除偏导非零→固定另一变量两边求导→最后代点→把z当独立输入算-F_x/F_z独立核",
       "definition": "按完整任务与主线组织的训练类型；组内条件、输出和工具变化仍逐题核，不声称同组每题用完全同一套公式。",
       "boundary": "同一知识点或方法名不自动同型；先读每题完整条件和下列差异，不满足前置不释放。",
       "members": [
@@ -9845,10 +9858,11 @@
       "differentParentCount": 2,
       "trainingEvidenceBoundary": "只有一个不同父题时，不凭同题重做认定异题迁移；当前可释放同型不足时如实保留，后置前置或保护不解除。",
       "frameworkSteps": [
-        "先求隐式关系对应的函数值",
-        "核所除偏导非零",
-        "固定另一变量求导",
-        "代点并回核关系"
+        "原式求函数值并核分支",
+        "核隐函数条件及所除偏导非零",
+        "固定另一变量两边求导",
+        "最后代点",
+        "把z当独立输入算-F_x/F_z独立核"
       ],
       "frameworkBoundary": "本库当前可用样本有限；框架按具体任务、条件和所求使用。无不同合法父题不能授异题迁移，保护候选不提前释放。",
       "knowledgePrerequisiteEventIds": [
@@ -9912,7 +9926,9 @@
             "firstAction": "先代\\(x=2,\\ y=\\frac12\\)到原关系，利用\\(z>0\\)及\\(\\frac1z+e^{z-1}>0\\)确定唯一\\(z=1\\)；再固定y对原式求x偏导。",
             "checks": [
               "不能把z直接当常量求导",
-              "z的值不可由xy=1误写成z=xy"
+              "z的值不可由xy=1误写成z=xy",
+              "将z当独立输入求F_x、F_z，再用$z_x=-\\frac{F_x}{F_z}$独立核，须先核F_z非零；点值代回原式。",
+              "独立取$F=\\ln z+e^{z-1}-xy$，$F_x=-y$、$F_z=1/z+e^{z-1}$；指定点正根为1，代$-F_x/F_z$得1/4。"
             ],
             "failureReturn": {
               "teacherText": "资料/教学备课母本/逐题备课/M2-2018-Q13.md",
@@ -9941,7 +9957,7 @@
             "firstAttempt": "完整原问；按真实接触和提示区分首次未见、已见或受助，不据日期预授独立",
             "requiredOutputs": "求隐函数在(2,\\(\\frac{1}{2}\\))处的zx。",
             "conditionChangeAgainstMother": "母例本身，不另记异题",
-            "rangeSpecificFramework": "先求隐式关系对应的函数值→核所除偏导非零→固定另一变量求导→代点并回核关系",
+            "rangeSpecificFramework": "原式求函数值并核分支→核隐函数条件及所除偏导非零→固定另一变量两边求导→最后代点→把z当独立输入算-F_x/F_z独立核",
             "hasRangeSpecificFramework": true,
             "postSubmissionPreparation": null,
             "sameParentAsMother": true,
@@ -9968,7 +9984,8 @@
             ],
             "firstAction": "在(0,2)代入得z+2 ln z=1；左端对z>0严格增，唯一z=1。",
             "checks": [
-              "ln z的偏导含$\\frac{z_x}{z}$；arctan内层导数是2y"
+              "ln z的偏导含$\\frac{z_x}{z}$；arctan内层导数是2y",
+              "将z当独立输入求F_x、F_z，再用$z_x=-\\frac{F_x}{F_z}$独立核，须先核F_z非零；点值代回原式。"
             ],
             "failureReturn": {
               "teacherText": "资料/教学备课母本/教师专用预留题/M2-2021-Q13.md",
@@ -10061,7 +10078,7 @@
             "firstAttempt": "完整原问；按真实接触和提示区分首次未见、已见或受助，不据日期预授独立",
             "requiredOutputs": "求由(x+1)z+y ln z−arctan(2xy)=1确定的z(x,y)在(0,2)处的x偏导数。",
             "conditionChangeAgainstMother": "须对照本问完整条件与输出：求由(x+1)z+y ln z−arctan(2xy)=1确定的z(x,y)在(0,2)处的x偏导数。；母例所求：求隐函数在(2,\\(\\frac{1}{2}\\))处的zx。",
-            "rangeSpecificFramework": "先求隐式关系对应的函数值→核所除偏导非零→固定另一变量求导→代点并回核关系",
+            "rangeSpecificFramework": "原式求函数值并核分支→核隐函数条件及所除偏导非零→固定另一变量两边求导→最后代点→把z当独立输入算-F_x/F_z独立核",
             "hasRangeSpecificFramework": true,
             "postSubmissionPreparation": null,
             "sameParentAsMother": false,
@@ -10129,7 +10146,7 @@
         "M2-2026-Q03-WHOLE"
       ],
       "family": "导数与多元微分",
-      "framework": "说明哪些量独立哪些量隐含依赖→对每个自变量求一阶关系→在非零条件下解偏导→比较原问关系",
+      "framework": "说明独立变量与z的依赖→核隐函数正则条件→分别对原关系求一阶偏导→非零条件下解出后按原问组合→用-F_x/F_z与-F_y/F_z独立核",
       "definition": "按完整任务与主线组织的训练类型；组内条件、输出和工具变化仍逐题核，不声称同组每题用完全同一套公式。",
       "boundary": "同一知识点或方法名不自动同型；先读每题完整条件和下列差异，不满足前置不释放。",
       "members": [
@@ -10144,10 +10161,11 @@
       "differentParentCount": 1,
       "trainingEvidenceBoundary": "只有一个不同父题时，不凭同题重做认定异题迁移；当前可释放同型不足时如实保留，后置前置或保护不解除。",
       "frameworkSteps": [
-        "说明哪些量独立哪些量隐含依赖",
-        "对每个自变量求一阶关系",
-        "在非零条件下解偏导",
-        "比较原问关系"
+        "说明独立变量与z的依赖",
+        "核隐函数正则条件",
+        "分别对原关系求一阶偏导",
+        "非零条件下解出后按原问组合",
+        "用-F_x/F_z与-F_y/F_z独立核"
       ],
       "frameworkBoundary": "本库当前可用样本有限；框架按具体任务、条件和所求使用。无不同合法父题不能授异题迁移，保护候选不提前释放。",
       "knowledgePrerequisiteEventIds": [
@@ -10206,7 +10224,8 @@
             ],
             "firstAction": "记 \\(E=e^{y+az}>0\\)。a非零，故后面解偏导时要除的 \\(a(1+E)\\ne0\\)。",
             "checks": [
-              "对含az的指数项求导保留内层导数；按原式重新核相加还是相减及对应符号。"
+              "对含az的指数项求导保留内层导数；按原式重新核相加还是相减及对应符号。",
+              "分别将z当独立输入求F_x、F_y、F_z，用$z_x=-\\frac{F_x}{F_z}$、$z_y=-\\frac{F_y}{F_z}$核原问组合；除前核非零。"
             ],
             "failureReturn": {
               "teacherText": "资料/教学备课母本/教师专用预留题/M2-2026-Q03.md",
@@ -10246,7 +10265,7 @@
             "firstAttempt": "完整原问；按真实接触和提示区分首次未见、已见或受助，不据日期预授独立",
             "requiredOutputs": "确定隐函数z的两偏导间正确线性关系。",
             "conditionChangeAgainstMother": "母例本身，不另记异题",
-            "rangeSpecificFramework": "说明哪些量独立哪些量隐含依赖→对每个自变量求一阶关系→在非零条件下解偏导→比较原问关系",
+            "rangeSpecificFramework": "说明独立变量与z的依赖→核隐函数正则条件→分别对原关系求一阶偏导→非零条件下解出后按原问组合→用-F_x/F_z与-F_y/F_z独立核",
             "hasRangeSpecificFramework": true,
             "postSubmissionPreparation": null,
             "sameParentAsMother": true,
@@ -10332,10 +10351,10 @@
           "publicSupports": [
             {
               "rangeId": "M2-2018-Q13-WHOLE",
-              "day": 16,
+              "day": 30,
               "cleanQuestion": "资料/课堂题面/按当课释放/M2-2018-Q13.md",
               "answer": "资料/教学备课母本/逐题备课/M2-2018-Q13.md",
-              "identity": "公开邻类的工具/条件支持，不是本类型直接异题",
+              "identity": "迟到的可选支持：D15-question-03在第30天第7序，须该原问真实首教完成后才可取；不能用于第28天独立卷、第29天讲评或第30天第5序重建的在前前置。 公开邻类工具/条件支持，不是同型异题。",
               "completeTask": "求隐函数在(2,\\(\\frac{1}{2}\\))处的zx。",
               "actualFirstAction": "先代\\(x=2,\\ y=\\frac12\\)到原关系，利用\\(z>0\\)及\\(\\frac1z+e^{z-1}>0\\)确定唯一\\(z=1\\)；再固定y对原式求x偏导。",
               "preparedSteps": [
@@ -10343,7 +10362,9 @@
                 "对原式作x偏导，得(\\(\\frac1z\\)+e^(z−1))zx=y。",
                 "代z=1、y=\\(\\frac{1}{2}\\)，得到zx=\\(\\frac{1}{4}\\)。"
               ],
-              "sourceSHA256": "9f7d83daf8957df0527d5f689dd4286ea96154c1b0d67e4babad4572538289f3"
+              "sourceSHA256": "9f7d83daf8957df0527d5f689dd4286ea96154c1b0d67e4babad4572538289f3",
+              "sourceTeachingEventId": "D15-question-03",
+              "sourceTeachingOrder": 7
             },
             {
               "rangeId": "M2-2023-Q13-WHOLE",
@@ -10405,7 +10426,7 @@
             ],
             "exhausted": "未获得真实剩余或明确置换则未安排，不借保持、休息或其他任务重复计时；依赖未通的后继暂停。"
           },
-          "preparedPublicActions": "2018Q13、2023Q13已备固定另一独立变量的隐式偏导和合法除法",
+          "preparedPublicActions": "在前支持优先取第15天第6序D15-question-02（2023Q13）及D15-concept-02的真实完成证据；2018Q13只在第30天第7序真实首教后作可选邻类支持，不倒灌为已学或已教。",
           "newConditionsOrCombination": "同时写两个一阶偏导并比较其线性关系，保留题中参数与非零条件",
           "prerequisitePreparation": {
             "actualSourceEntries": [
@@ -10417,7 +10438,7 @@
             ],
             "missingSourceEventIds": [],
             "status": "公开完整任务与概念正文已准备；尚无学生正式已学或已会事实",
-            "firstInstructionBoundary": "子类首次出现不等于全部数学能力首次教。本题新增组合由下列三档及完整核答承担；关键前置真未通时使用上列具体正文且按完整档或明确额外分钟记账，不直接抵扣。"
+            "firstInstructionBoundary": "在前支持优先取第15天第6序D15-question-02（2023Q13）及D15-concept-02的真实完成证据；2018Q13只在第30天第7序真实首教后作可选邻类支持，不倒灌为已学或已教。 关键前置未通时回实际概念正文及2023Q13的最早断点，按原档取真实容量。"
           },
           "responseTiers": {
             "completeIndependentCorrect": {
@@ -10461,7 +10482,7 @@
         "M2-2025-Q01-WHOLE"
       ],
       "family": "导数与多元微分",
-      "framework": "区分积分哑变量与上下限依赖→先用基本定理及链式求导→联立解隐式偏导→核隐函数分母与所有边界项",
+      "framework": "区分积分变量与上下限→基本定理核上限和下限的符号→固定另一变量对原隐式关系求导→核F_z非零后解偏导→用-F_x/F_z独立核边界项",
       "definition": "按完整任务与主线组织的训练类型；组内条件、输出和工具变化仍逐题核，不声称同组每题用完全同一套公式。",
       "boundary": "同一知识点或方法名不自动同型；先读每题完整条件和下列差异，不满足前置不释放。",
       "members": [
@@ -10478,10 +10499,11 @@
       "differentParentCount": 1,
       "trainingEvidenceBoundary": "只有一个不同父题时，不凭同题重做认定异题迁移；当前可释放同型不足时如实保留，后置前置或保护不解除。",
       "frameworkSteps": [
-        "区分积分哑变量与上下限依赖",
-        "先用基本定理及链式求导",
-        "联立解隐式偏导",
-        "核隐函数分母与所有边界项"
+        "区分积分变量与上下限",
+        "基本定理核上限和下限的符号",
+        "固定另一变量对原隐式关系求导",
+        "核F_z非零后解偏导",
+        "用-F_x/F_z独立核边界项"
       ],
       "frameworkBoundary": "本库当前可用样本有限；框架按具体任务、条件和所求使用。无不同合法父题不能授异题迁移，保护候选不提前释放。",
       "knowledgePrerequisiteEventIds": [
@@ -10542,7 +10564,9 @@
             ],
             "firstAction": "分别求积分对x、y的偏导为e^{-x²}、-e^{-y²}",
             "checks": [
-              "分别核变上限积分的下限负号与方程前的负号；对ln z求导保留内层导数。"
+              "分别核变上限积分的下限负号与方程前的负号；对ln z求导保留内层导数。",
+              "用$-F_x/F_z$与$-F_y/F_z$独立核；积分下限求导先出负号，再与原式前的符号合并，不向仅连续被积函数索要导数。",
+              "独立取$F=z+\\ln z-\\int_y^xe^{-t^2}dt$，$F_x=-e^{-x^2},F_y=+e^{-y^2},F_z=1+1/z>0$，以$-F_x/F_z$、$-F_y/F_z$核两偏导之和及下限负号。"
             ],
             "failureReturn": {
               "teacherText": "资料/教学备课母本/逐题备课/M2-2025-Q01.md",
@@ -10571,7 +10595,7 @@
             "firstAttempt": "完整原问；按真实接触和提示区分首次未见、已见或受助，不据日期预授独立",
             "requiredOutputs": "求积分隐方程确定的z(x,y)的z_x+z_y。",
             "conditionChangeAgainstMother": "母例本身，不另记异题",
-            "rangeSpecificFramework": "区分积分哑变量与上下限依赖→先用基本定理及链式求导→联立解隐式偏导→核隐函数分母与所有边界项",
+            "rangeSpecificFramework": "区分积分变量与上下限→基本定理核上限和下限的符号→固定另一变量对原隐式关系求导→核F_z非零后解偏导→用-F_x/F_z独立核边界项",
             "hasRangeSpecificFramework": true,
             "postSubmissionPreparation": null,
             "sameParentAsMother": true,
@@ -10638,7 +10662,7 @@
         "M2-2023-Q13-WHOLE"
       ],
       "family": "导数与多元微分",
-      "framework": "写一阶隐式偏导通式→对指定变量再求导并保留隐函数项→解出二阶通式→不得用一个数值代替通式",
+      "framework": "核隐函数正则分支→固定另一变量写一次隐导关系→对未除开的一次式再求导并保留z的全部链式项→最后解二阶通式→把一阶公式代回独立核，不以单点代替通式",
       "definition": "按完整任务与主线组织的训练类型；组内条件、输出和工具变化仍逐题核，不声称同组每题用完全同一套公式。",
       "boundary": "同一知识点或方法名不自动同型；先读每题完整条件和下列差异，不满足前置不释放。",
       "members": [
@@ -10655,10 +10679,11 @@
       "differentParentCount": 1,
       "trainingEvidenceBoundary": "只有一个不同父题时，不凭同题重做认定异题迁移；当前可释放同型不足时如实保留，后置前置或保护不解除。",
       "frameworkSteps": [
-        "写一阶隐式偏导通式",
-        "对指定变量再求导并保留隐函数项",
-        "解出二阶通式",
-        "不得用一个数值代替通式"
+        "核隐函数正则分支",
+        "固定另一变量写一次隐导关系",
+        "对未除开的一次式再求导并保留z的全部链式项",
+        "最后解二阶通式",
+        "把一阶公式代回独立核，不以单点代替通式"
       ],
       "frameworkBoundary": "本库当前可用样本有限；框架按具体任务、条件和所求使用。无不同合法父题不能授异题迁移，保护候选不提前释放。",
       "knowledgePrerequisiteEventIds": [
@@ -10718,7 +10743,9 @@
             ],
             "firstAction": "先记$D=e^z+x$并核$D\\ne0$；在该可微隐函数分支固定$y$，第一次求$x$偏导得$Dz_x+z=2$，再相除。",
             "checks": [
-              "先核$D=e^z+x\\ne0$再相除；二次求导保留两个$z_x$项，最后交一般通式。解析新增点$(1,1)$给$z=0$和$-\\frac32$，仅用于版本核验。"
+              "先核$D=e^z+x\\ne0$再相除；二次求导保留两个$z_x$项，最后交一般通式。解析新增点$(1,1)$给$z=0$和$-\\frac32$，仅用于版本核验。",
+              "由一阶隐导公式乘回一次关系，二阶对未除开的一次式重算，核所有含z_x的项；通式题不得只代点。",
+              "独立求$F_x=z-2,F_z=e^z+x$，核一次式$z_x=(2-z)/(e^z+x)$，再代回二次未除开等式；不把原问通式改为某个点值。"
             ],
             "failureReturn": {
               "teacherText": "资料/教学备课母本/逐题备课/M2-2023-Q13.md",
@@ -10747,7 +10774,7 @@
             "firstAttempt": "完整原问；按真实接触和提示区分首次未见、已见或受助，不据日期预授独立",
             "requiredOutputs": "按原题求eᶻ+xz=2x−y确定的z(x,y)的二阶偏导zxx通式；不得以解析另加(1,1)的数值代替。",
             "conditionChangeAgainstMother": "母例本身，不另记异题",
-            "rangeSpecificFramework": "先核可微隐函数分支与相除所需偏导非零→固定其余变量写一阶隐式偏导关系→再次求导并保留所有隐函数项→解出二阶通式且不得以单点数值替代",
+            "rangeSpecificFramework": "核隐函数正则分支→固定另一变量写一次隐导关系→对未除开的一次式再求导并保留z的全部链式项→最后解二阶通式→把一阶公式代回独立核，不以单点代替通式",
             "hasRangeSpecificFramework": true,
             "postSubmissionPreparation": null,
             "sameParentAsMother": true,
@@ -10826,7 +10853,7 @@
         "M2-2020-Q11-WHOLE"
       ],
       "family": "导数与多元微分",
-      "framework": "先求两个一阶偏导→取对应点的两个系数→写系数乘dx与dy之和→核增量符号齐全",
+      "framework": "固定另一变量求两偏导→核可微条件并取目标点系数→写完整dz且保留dx、dy→只代另一变量再求导互核，不能把被求导变量也代成常数",
       "definition": "按完整任务与主线组织的训练类型；组内条件、输出和工具变化仍逐题核，不声称同组每题用完全同一套公式。",
       "boundary": "同一知识点或方法名不自动同型；先读每题完整条件和下列差异，不满足前置不释放。",
       "members": [
@@ -10843,10 +10870,10 @@
       "differentParentCount": 1,
       "trainingEvidenceBoundary": "只有一个不同父题时，不凭同题重做认定异题迁移；当前可释放同型不足时如实保留，后置前置或保护不解除。",
       "frameworkSteps": [
-        "先求两个一阶偏导",
-        "取对应点的两个系数",
-        "写系数乘dx与dy之和",
-        "核增量符号齐全"
+        "固定另一变量求两偏导",
+        "核可微条件并取目标点系数",
+        "写完整dz且保留dx、dy",
+        "只代另一变量再求导互核，不能把被求导变量也代成常数"
       ],
       "frameworkBoundary": "本库当前可用样本有限；框架按具体任务、条件和所求使用。无不同合法父题不能授异题迁移，保护候选不提前释放。",
       "knowledgePrerequisiteEventIds": [
@@ -10905,7 +10932,9 @@
             "firstAction": "先看所求是全微分，目标为两个偏导系数乘dx、dy；对括号内h分别固定另一个变量求偏导，再接arctan的外层导数。",
             "checks": [
               "先求偏导再代点，核分母1+h²=1；结果保留dx、dy，两个系数为π−1和−1。",
-              "历史正文把z_x dx写进了下标z_{xdx}，属排版错误；原来源副本保留，当前有效教学必须用本补正。"
+              "历史正文把z_x dx写进了下标z_{xdx}，属排版错误；原来源副本保留，当前有效教学必须用本补正。",
+              "只把另一变量固定为目标点坐标，再作一元求导，与先求后代两偏导互核；dx、dy仍为增量。",
+              "先代另一变量互核：$z(x,\\pi)=\\arctan(\\pi x-\\sin x)$在0的一元导数为$\\pi-1$；$z(0,y)=\\arctan(\\sin y)$在π的一元导数为−1，与通式相同。"
             ],
             "failureReturn": {
               "teacherText": "资料/教学备课母本/逐题备课/M2-2020-Q11.md",
@@ -10934,7 +10963,7 @@
             "firstAttempt": "完整原问；按真实接触和提示区分首次未见、已见或受助，不据日期预授独立",
             "requiredOutputs": "对z=arctan[xy+sin(x+y)]，求(0,π)处的全微分dz。",
             "conditionChangeAgainstMother": "母例本身，不另记异题",
-            "rangeSpecificFramework": "先求两个一阶偏导→取对应点的两个系数→写系数乘dx与dy之和→核增量符号齐全",
+            "rangeSpecificFramework": "固定另一变量求两偏导→核可微条件并取目标点系数→写完整dz且保留dx、dy→只代另一变量再求导互核，不能把被求导变量也代成常数",
             "hasRangeSpecificFramework": true,
             "postSubmissionPreparation": null,
             "sameParentAsMother": true,
@@ -11029,7 +11058,7 @@
         "M2-2021-Q06-WHOLE"
       ],
       "family": "导数与多元微分",
-      "framework": "把各限制曲线写成参数路径→对路径复合关系求导→联立求该点偏导→写全微分并核路径信息是否充分",
+      "framework": "各曲线参数另记t→列里层及各自经过目标点的参数值→分写外层偏导和路径速度→逐条路径相乘再相加→联立后写全微分并回验各路径",
       "definition": "按完整任务与主线组织的训练类型；组内条件、输出和工具变化仍逐题核，不声称同组每题用完全同一套公式。",
       "boundary": "同一知识点或方法名不自动同型；先读每题完整条件和下列差异，不满足前置不释放。",
       "members": [
@@ -11044,10 +11073,11 @@
       "differentParentCount": 1,
       "trainingEvidenceBoundary": "只有一个不同父题时，不凭同题重做认定异题迁移；当前可释放同型不足时如实保留，后置前置或保护不解除。",
       "frameworkSteps": [
-        "把各限制曲线写成参数路径",
-        "对路径复合关系求导",
-        "联立求该点偏导",
-        "写全微分并核路径信息是否充分"
+        "各曲线参数另记t",
+        "列里层及各自经过目标点的参数值",
+        "分写外层偏导和路径速度",
+        "逐条路径相乘再相加",
+        "联立后写全微分并回验各路径"
       ],
       "frameworkBoundary": "本库当前可用样本有限；框架按具体任务、条件和所求使用。无不同合法父题不能授异题迁移，保护候选不提前释放。",
       "knowledgePrerequisiteEventIds": [
@@ -11109,7 +11139,8 @@
             ],
             "firstAction": "把路径参数另记t，先核 $(t+1,e^t)=(1,1)$ 对应 $t=0$，$(t,t^2)=(1,1)$ 对应 $t=1>0$，再分别沿路径求导。",
             "checks": [
-              "不能把两式都代x=1；右端也须求导"
+              "不能把两式都代x=1；右端也须求导",
+              "两条路径各用自己的参数值与目标点，解出的两偏导代回每一条路径的一阶关系；外层偏导下标指外层输入。"
             ],
             "failureReturn": {
               "teacherText": "资料/教学备课母本/教师专用预留题/M2-2021-Q06.md",
@@ -11202,7 +11233,7 @@
             "firstAttempt": "完整原问；按真实接触和提示区分首次未见、已见或受助，不据日期预授独立",
             "requiredOutputs": "由两条曲线上的复合函数等式，求二元可微函数在(1,1)处的全微分df(1,1)。",
             "conditionChangeAgainstMother": "母例本身，不另记异题",
-            "rangeSpecificFramework": "把各限制曲线写成参数路径→对路径复合关系求导→联立求该点偏导→写全微分并核路径信息是否充分",
+            "rangeSpecificFramework": "各曲线参数另记t→列里层及各自经过目标点的参数值→分写外层偏导和路径速度→逐条路径相乘再相加→联立后写全微分并回验各路径",
             "hasRangeSpecificFramework": true,
             "postSubmissionPreparation": null,
             "sameParentAsMother": true,
@@ -11351,7 +11382,7 @@
               "answer": "资料/教学备课母本/逐题备课/M2-2017-Q16.md",
               "identity": "公开邻类的工具/条件支持，不是本类型直接异题",
               "completeTask": "求y=f(e^x,cos x)在0的一阶、二阶导数。",
-              "actualFirstAction": "设u=e^x、v=cosx，写y′=fu u′+fv v′。",
+              "actualFirstAction": "第一行写u=e^x、v=cos x及x=0对应(u,v)=(1,1)；第二行分写外层偏导与u′、v′；第三行写完整y′再求二阶。",
               "preparedSteps": [
                 "先列内层与取值点",
                 "$u=e^x$、$v=\\cos x$，$x=0$对应$(u,v)=(1,1)$。$u'=e^x$，$v'=-\\sin x$，$u''=e^x$，$v''=-\\cos x$。",
@@ -11360,7 +11391,7 @@
                 "对两项分别再用链式和乘积法则",
                 "$(f_u e^x)'=(f_{uu} e^x-f_{uv} \\sin x)e^x+f_u e^x$；$(-f_v \\sin x)'=-(f_{vu} e^x-f_{vv} \\sin x)\\sin x-f_v \\cos x$。",
                 "合并后二阶代点",
-                "混合偏导相等，合并得$y''=f_{uu} e^{2x}-2f_{uv} e^x\\sin x+f_{vv} \\sin ^{2}x+f_u e^x-f_v \\cos x$。$x=0$时得到$f_{uu}(1,1)+f_u(1,1)-f_v(1,1)$。",
+                "题给二阶偏导连续，故混合偏导相等，合并得$y''=f_{uu} e^{2x}-2f_{uv} e^x\\sin x+f_{vv} \\sin ^{2}x+f_u e^x-f_v \\cos x$。$x=0$时得到$f_{uu}(1,1)+f_u(1,1)-f_v(1,1)$。",
                 "核容易漏的项",
                 "$v'(0)=0$只让含$\\sin x$的项消失；$v''(0)=-1$，所以$-f_v$项必须存在。两个导数都已求出，整题才完成。"
               ],
@@ -11532,7 +11563,7 @@
         "M2-2019-Q20-WHOLE"
       ],
       "family": "导数与多元微分",
-      "framework": "画原变量到代换变量的依赖→逐项写一二阶链式→汇总目标偏导组合→由消项条件定代换参数",
+      "framework": "先记共同指数并核非零→一阶写外乘因子与里层，二阶再乘积及链式→代回按v及各偏导收集→按题意逐个消一阶系数→代v=1、v=x核零阶与一阶项，不另解方程",
       "definition": "按完整任务与主线组织的训练类型；组内条件、输出和工具变化仍逐题核，不声称同组每题用完全同一套公式。",
       "boundary": "同一知识点或方法名不自动同型；先读每题完整条件和下列差异，不满足前置不释放。",
       "members": [
@@ -11549,10 +11580,11 @@
       "differentParentCount": 1,
       "trainingEvidenceBoundary": "只有一个不同父题时，不凭同题重做认定异题迁移；当前可释放同型不足时如实保留，后置前置或保护不解除。",
       "frameworkSteps": [
-        "画原变量到代换变量的依赖",
-        "逐项写一二阶链式",
-        "汇总目标偏导组合",
-        "由消项条件定代换参数"
+        "先记共同指数并核非零",
+        "一阶写外乘因子与里层，二阶再乘积及链式",
+        "代回按v及各偏导收集",
+        "按题意逐个消一阶系数",
+        "代v=1、v=x核零阶与一阶项，不另解方程"
       ],
       "frameworkBoundary": "本库当前可用样本有限；框架按具体任务、条件和所求使用。无不同合法父题不能授异题迁移，保护候选不提前释放。",
       "knowledgePrerequisiteEventIds": [
@@ -11612,7 +11644,9 @@
             ],
             "firstAction": "设E=e^(ax+by)，u_x=E(v_x+av)，u_y=E(v_y+bv)。",
             "checks": [
-              "代入时a²=b²、a+b=0，零阶项也为0；原题只要求消一阶项。"
+              "代入时a²=b²、a+b=0，零阶项也为0；原题只要求消一阶项。",
+              "把v临时取1、x各直接代换回原微分表达式，分别核零阶与x一阶项系数；只是查错，不把测试函数当未知v的真实形式。",
+              "临时取$v=1$，直接对$e^{ax+by}$求导核零阶系数；取$v=x$，直接对$xe^{ax+by}$求导核x一阶系数。两次查错不能把未知v定成这些函数。"
             ],
             "failureReturn": {
               "teacherText": "资料/教学备课母本/逐题备课/M2-2019-Q20.md",
@@ -11641,7 +11675,7 @@
             "firstAttempt": "完整原问；按真实接触和提示区分首次未见、已见或受助，不据日期预授独立",
             "requiredOutputs": "选指数代换参数消去一阶偏导项",
             "conditionChangeAgainstMother": "母例本身，不另记异题",
-            "rangeSpecificFramework": "先记正的共同指数因子并核可约去→用乘积与链式法则写原函数的一、二阶偏导→代回后按v及各偏导分别合并系数→分别令需消去的一阶项系数为零→代参数核回目标方程",
+            "rangeSpecificFramework": "先记共同指数并核非零→一阶写外乘因子与里层，二阶再乘积及链式→代回按v及各偏导收集→按题意逐个消一阶系数→代v=1、v=x核零阶与一阶项，不另解方程",
             "hasRangeSpecificFramework": true,
             "postSubmissionPreparation": null,
             "sameParentAsMother": true,
@@ -11712,7 +11746,7 @@
         "M2-2017-Q05-WHOLE"
       ],
       "family": "导数与多元微分",
-      "framework": "只改一个坐标比较一段函数值→用该偏导符号确定增减→分段连接两点→合并严格/非严格方向",
+      "framework": "取满足全部条件的简单函数排除必然命题选项→剩唯一可按单选作答；剩多项或不确定回折线→一次只改一个坐标用偏导符号判断→连接两点并核方向",
       "definition": "按完整任务与主线组织的训练类型；组内条件、输出和工具变化仍逐题核，不声称同组每题用完全同一套公式。",
       "boundary": "同一知识点或方法名不自动同型；先读每题完整条件和下列差异，不满足前置不释放。",
       "members": [
@@ -11729,10 +11763,10 @@
       "differentParentCount": 1,
       "trainingEvidenceBoundary": "只有一个不同父题时，不凭同题重做认定异题迁移；当前可释放同型不足时如实保留，后置前置或保护不解除。",
       "frameworkSteps": [
-        "只改一个坐标比较一段函数值",
-        "用该偏导符号确定增减",
-        "分段连接两点",
-        "合并严格/非严格方向"
+        "取满足全部条件的简单函数排除必然命题选项",
+        "剩唯一可按单选作答；剩多项或不确定回折线",
+        "一次只改一个坐标用偏导符号判断",
+        "连接两点并核方向"
       ],
       "frameworkBoundary": "本库当前可用样本有限；框架按具体任务、条件和所求使用。无不同合法父题不能授异题迁移，保护候选不提前释放。",
       "knowledgePrerequisiteEventIds": [
@@ -11789,16 +11823,18 @@
             ],
             "withinParentPrerequisiteRangeIds": [],
             "conditions": [
-              "对任意点fx>0说明随x增大而增大；fy<0说明随y增大而减小。"
+              "题设在全部(x,y)∈R²上给f_x>0、f_y<0，所用水平及竖直线段均在定义域内。",
+              "反例必须在题给整个定义域满足全部条件；只在个别点满足偏导符号不够。"
             ],
-            "firstAction": "写f(0,1)<f(1,1)，固定y先增大x。",
+            "firstAction": "先选满足全部偏导符号条件的简单函数，并代原选项所比较的点，不另加题设。",
             "checks": [
-              "不能把fx>0解释为沿任意方向都增大"
+              "不能把fx>0解释为沿任意方向都增大",
+              "反例函数必须满足题设对全部点的偏导符号条件；排除到唯一借助单选约定，证明正确项仍用固定另一坐标的单调性。"
             ],
             "failureReturn": {
               "teacherText": "资料/教学备课母本/逐题备课/M2-2017-Q05.md",
               "section": "本原问的为什么先这样做、第一动作、有效步骤、核对",
-              "specificStart": "写f(0,1)<f(1,1)，固定y先增大x。",
+              "specificStart": "先选满足全部偏导符号条件的简单函数，并代原选项所比较的点，不另加题设。",
               "returnTask": "选出由fx>0、fy<0必然成立的函数值大小关系。",
               "budget": {
                 "primary": [
@@ -11822,7 +11858,7 @@
             "firstAttempt": "完整原问；按真实接触和提示区分首次未见、已见或受助，不据日期预授独立",
             "requiredOutputs": "选出由fx>0、fy<0必然成立的函数值大小关系。",
             "conditionChangeAgainstMother": "母例本身，不另记异题",
-            "rangeSpecificFramework": "只改一个坐标比较一段函数值→用该偏导符号确定增减→分段连接两点→合并严格/非严格方向",
+            "rangeSpecificFramework": "取满足全部条件的简单函数排除必然命题选项→剩唯一可按单选作答；剩多项或不确定回折线→一次只改一个坐标用偏导符号判断→连接两点并核方向",
             "hasRangeSpecificFramework": true,
             "postSubmissionPreparation": null,
             "sameParentAsMother": true,
@@ -11854,9 +11890,10 @@
         },
         "ordinaryFailureReturn": {
           "source": "资料/教学备课母本/逐题备课/M2-2017-Q05.md",
-          "firstAction": "写f(0,1)<f(1,1)，固定y先增大x。",
+          "firstAction": "先选满足全部偏导符号条件的简单函数，并代原选项所比较的点，不另加题设。",
           "conditions": [
-            "对任意点fx>0说明随x增大而增大；fy<0说明随y增大而减小。"
+            "题设在全部(x,y)∈R²上给f_x>0、f_y<0，所用水平及竖直线段均在定义域内。",
+            "反例必须在题给整个定义域满足全部条件；只在个别点满足偏导符号不够。"
           ],
           "returnTo": "原问M2-2017-Q05-WHOLE全部未交输出：选出由fx>0、fy<0必然成立的函数值大小关系。",
           "slot": {
@@ -11889,7 +11926,7 @@
         "M2-2020-Q05-WHOLE"
       ],
       "family": "导数与多元微分",
-      "framework": "原点偏导用定义→混合偏导保留求导次序→联合极限用路径/统一估计→累次极限单算后分别交判断",
+      "framework": "点值按分段原定义→两轴非零增量差商→混合偏导先查内层存在再按次序→联合极限用统一界、累次极限另算→用可微/连续/偏导存在逻辑链回核",
       "definition": "按完整任务与主线组织的训练类型；组内条件、输出和工具变化仍逐题核，不声称同组每题用完全同一套公式。",
       "boundary": "同一知识点或方法名不自动同型；先读每题完整条件和下列差异，不满足前置不释放。",
       "members": [
@@ -11906,10 +11943,11 @@
       "differentParentCount": 1,
       "trainingEvidenceBoundary": "只有一个不同父题时，不凭同题重做认定异题迁移；当前可释放同型不足时如实保留，后置前置或保护不解除。",
       "frameworkSteps": [
-        "原点偏导用定义",
-        "混合偏导保留求导次序",
-        "联合极限用路径/统一估计",
-        "累次极限单算后分别交判断"
+        "点值按分段原定义",
+        "两轴非零增量差商",
+        "混合偏导先查内层存在再按次序",
+        "联合极限用统一界、累次极限另算",
+        "用可微/连续/偏导存在逻辑链回核"
       ],
       "frameworkBoundary": "本库当前可用样本有限；框架按具体任务、条件和所求使用。无不同合法父题不能授异题迁移，保护候选不提前释放。",
       "knowledgePrerequisiteEventIds": [
@@ -11973,7 +12011,8 @@
               "轴外为xy、y=0时为x、x=0时为y",
               "原点各段值相同",
               "累次极限次序已给定",
-              "混合偏导要以一阶偏导函数为输入，不能直接把xy求两次"
+              "混合偏导要以一阶偏导函数为输入，不能直接把xy求两次",
+              "核可微必连续且两偏导存在；偏导在邻域存在且点处连续为可微的充分条件，不能反向使用；混合偏导先检查内层存在。"
             ],
             "failureReturn": {
               "teacherText": "资料/教学备课母本/逐题备课/M2-2020-Q05.md",
@@ -12002,7 +12041,7 @@
             "firstAttempt": "完整原问；按真实接触和提示区分首次未见、已见或受助，不据日期预授独立",
             "requiredOutputs": "对题给二元分段函数，分别判断原点x偏导=1、指定混合二阶偏导=1、二元极限=0、先x后y的累次极限=0四个命题，选择正确命题个数。",
             "conditionChangeAgainstMother": "母例本身，不另记异题",
-            "rangeSpecificFramework": "原点偏导用定义→混合偏导保留求导次序→联合极限用路径/统一估计→累次极限单算后分别交判断",
+            "rangeSpecificFramework": "点值按分段原定义→两轴非零增量差商→混合偏导先查内层存在再按次序→联合极限用统一界、累次极限另算→用可微/连续/偏导存在逻辑链回核",
             "hasRangeSpecificFramework": true,
             "postSubmissionPreparation": null,
             "sameParentAsMother": true,
@@ -12071,7 +12110,7 @@
         "M2-2024-Q05-WHOLE"
       ],
       "family": "导数与多元微分",
-      "framework": "先用定义求原点偏导→求邻近偏导并核其极限→按全微分余项或充分条件判可微→两项分别下结论",
+      "framework": "实际点值和两轴差商→余项除以距离，用覆盖全部增量的界判可微→合法区域内求邻近偏导，点列或路径核连续→分开下结论，用逻辑链验算，不能反用充分条件",
       "definition": "按完整任务与主线组织的训练类型；组内条件、输出和工具变化仍逐题核，不声称同组每题用完全同一套公式。",
       "boundary": "同一知识点或方法名不自动同型；先读每题完整条件和下列差异，不满足前置不释放。",
       "members": [
@@ -12088,10 +12127,10 @@
       "differentParentCount": 1,
       "trainingEvidenceBoundary": "只有一个不同父题时，不凭同题重做认定异题迁移；当前可释放同型不足时如实保留，后置前置或保护不解除。",
       "frameworkSteps": [
-        "先用定义求原点偏导",
-        "求邻近偏导并核其极限",
-        "按全微分余项或充分条件判可微",
-        "两项分别下结论"
+        "实际点值和两轴差商",
+        "余项除以距离，用覆盖全部增量的界判可微",
+        "合法区域内求邻近偏导，点列或路径核连续",
+        "分开下结论，用逻辑链验算，不能反用充分条件"
       ],
       "frameworkBoundary": "本库当前可用样本有限；框架按具体任务、条件和所求使用。无不同合法父题不能授异题迁移，保护候选不提前释放。",
       "knowledgePrerequisiteEventIds": [
@@ -12153,7 +12192,8 @@
             "firstAction": "先由f(h,0)=f(0,h)=f(0,0)=0，按偏导定义得到f_x(0,0)=f_y(0,0)=0。",
             "checks": [
               "偏导不连续不等于函数不可微",
-              "不能将非轴公式直接代原点"
+              "不能将非轴公式直接代原点",
+              "可微与某偏导不连续可以同时成立；有限条路径同极限不能证明联合极限存在；统一估计要覆盖全部邻近点。"
             ],
             "failureReturn": {
               "teacherText": "资料/教学备课母本/逐题备课/M2-2024-Q05.md",
@@ -12182,7 +12222,7 @@
             "firstAttempt": "完整原问；按真实接触和提示区分首次未见、已见或受助，不据日期预授独立",
             "requiredOutputs": "同时判断原点处f_x的连续性和f的可微性。",
             "conditionChangeAgainstMother": "母例本身，不另记异题",
-            "rangeSpecificFramework": "先用定义求原点偏导→用除以距离的余项证明可微→在合法区域求邻近偏导并用路径或点列核连续性→将可微与偏导连续性分别下结论",
+            "rangeSpecificFramework": "实际点值和两轴差商→余项除以距离，用覆盖全部增量的界判可微→合法区域内求邻近偏导，点列或路径核连续→分开下结论，用逻辑链验算，不能反用充分条件",
             "hasRangeSpecificFramework": true,
             "postSubmissionPreparation": null,
             "sameParentAsMother": true,
@@ -12602,7 +12642,7 @@
         "M2-2024-Q20-P02"
       ],
       "family": "导数与多元微分",
-      "framework": "先对混合偏导积分并保留任意函数→再对另一变量积分→用两条边界定函数与常数→回验偏导及边界",
+      "framework": "对混合偏导积分留任意单变量函数→再积分→分别使用导数边界和函数值边界→回验混合偏导、两条边界，不能混淆边界所给对象",
       "definition": "按完整任务与主线组织的训练类型；组内条件、输出和工具变化仍逐题核，不声称同组每题用完全同一套公式。",
       "boundary": "同一知识点或方法名不自动同型；先读每题完整条件和下列差异，不满足前置不释放。",
       "members": [
@@ -12619,10 +12659,10 @@
       "differentParentCount": 1,
       "trainingEvidenceBoundary": "只有一个不同父题时，不凭同题重做认定异题迁移；当前可释放同型不足时如实保留，后置前置或保护不解除。",
       "frameworkSteps": [
-        "先对混合偏导积分并保留任意函数",
-        "再对另一变量积分",
-        "用两条边界定函数与常数",
-        "回验偏导及边界"
+        "对混合偏导积分留任意单变量函数",
+        "再积分",
+        "分别使用导数边界和函数值边界",
+        "回验混合偏导、两条边界，不能混淆边界所给对象"
       ],
       "frameworkBoundary": "本库当前可用样本有限；框架按具体任务、条件和所求使用。无不同合法父题不能授异题迁移，保护候选不提前释放。",
       "knowledgePrerequisiteEventIds": [
@@ -12679,11 +12719,13 @@
             ],
             "withinParentPrerequisiteRangeIds": [],
             "conditions": [
-              "前问f_uv=\\(\\frac{1}{25}\\)；给定的是f_u(u,0)及f(0,v)，两者身份不同。"
+              "前问f_uv=\\(\\frac{1}{25}\\)；给定的是f_u(u,0)及f(0,v)，两者身份不同。",
+              "积分在固定另一变量后的连通区间内进行；本题在题给定义域逐支处理，不能跨不连通分支合并积分常数。"
             ],
             "firstAction": "由混合偏导写f(u,v)=\\(\\frac{uv}{25}\\)+A(u)+B(v)",
             "checks": [
-              "对一变量积分时保留另一变量的任意函数；按实际导数边界确定它，不把导数边界改成函数值边界。"
+              "对一变量积分时保留另一变量的任意函数；按实际导数边界确定它，不把导数边界改成函数值边界。",
+              "混合偏导求回，导数边界与函数值边界分别代回；积分常数可依赖未积分变量。"
             ],
             "failureReturn": {
               "teacherText": "资料/教学备课母本/逐题备课/M2-2024-Q20.md",
@@ -12712,7 +12754,7 @@
             "firstAttempt": "完整原问；按真实接触和提示区分首次未见、已见或受助，不据日期预授独立",
             "requiredOutputs": "利用前问混合偏导及两条边界信息求f(u,v)。",
             "conditionChangeAgainstMother": "母例本身，不另记异题",
-            "rangeSpecificFramework": "先对混合偏导积分并保留任意函数→再对另一变量积分→用两条边界定函数与常数→回验偏导及边界",
+            "rangeSpecificFramework": "对混合偏导积分留任意单变量函数→再积分→分别使用导数边界和函数值边界→回验混合偏导、两条边界，不能混淆边界所给对象",
             "hasRangeSpecificFramework": true,
             "postSubmissionPreparation": null,
             "sameParentAsMother": true,
@@ -12748,7 +12790,8 @@
           "source": "资料/教学备课母本/逐题备课/M2-2024-Q20.md",
           "firstAction": "由混合偏导写f(u,v)=\\(\\frac{uv}{25}\\)+A(u)+B(v)",
           "conditions": [
-            "前问f_uv=\\(\\frac{1}{25}\\)；给定的是f_u(u,0)及f(0,v)，两者身份不同。"
+            "前问f_uv=\\(\\frac{1}{25}\\)；给定的是f_u(u,0)及f(0,v)，两者身份不同。",
+            "积分在固定另一变量后的连通区间内进行；本题在题给定义域逐支处理，不能跨不连通分支合并积分常数。"
           ],
           "returnTo": "原问M2-2024-Q20-P02全部未交输出：利用前问混合偏导及两条边界信息求f(u,v)。",
           "slot": {
@@ -12781,7 +12824,7 @@
         "M2-2024-Q20-P01"
       ],
       "family": "导数与多元微分",
-      "framework": "展开外层复合的各个二阶偏导→代入原线性组合→识别系数相消后得到的内层偏导→核变量对应与目标",
+      "framework": "里层及对应域→分写外层和里层偏导→逐路径求一阶，二阶再逐项走链式→条件允许后合混合项→代原线性组合收系数→核变量对应，代简单外层函数检查系数",
       "definition": "按完整任务与主线组织的训练类型；组内条件、输出和工具变化仍逐题核，不声称同组每题用完全同一套公式。",
       "boundary": "同一知识点或方法名不自动同型；先读每题完整条件和下列差异，不满足前置不释放。",
       "members": [
@@ -12798,10 +12841,12 @@
       "differentParentCount": 1,
       "trainingEvidenceBoundary": "只有一个不同父题时，不凭同题重做认定异题迁移；当前可释放同型不足时如实保留，后置前置或保护不解除。",
       "frameworkSteps": [
-        "展开外层复合的各个二阶偏导",
-        "代入原线性组合",
-        "识别系数相消后得到的内层偏导",
-        "核变量对应与目标"
+        "里层及对应域",
+        "分写外层和里层偏导",
+        "逐路径求一阶，二阶再逐项走链式",
+        "条件允许后合混合项",
+        "代原线性组合收系数",
+        "核变量对应，代简单外层函数检查系数"
       ],
       "frameworkBoundary": "本库当前可用样本有限；框架按具体任务、条件和所求使用。无不同合法父题不能授异题迁移，保护候选不提前释放。",
       "knowledgePrerequisiteEventIds": [
@@ -12857,14 +12902,16 @@
             "conditions": [
               "u=2x+y、v=3x-y；二阶连续偏导使f_uv=f_vu。"
             ],
-            "firstAction": "先记u=2x+y、v=3x−y，按链式求g_x=2f_u+3f_v、g_y=f_u−f_v，再对指定变量分别求一次；不以未解释的微分算子记号代替实际求导。",
+            "firstAction": "第一行记u=2x+y、v=3x−y；第二行分写外层偏导与里层导数；第三行写g_x、g_y，再对指定变量逐项求一次。",
             "checks": [
-              "二阶展开核交叉项系数2；交换混合偏导前核所需条件，不未经核验直接交换。"
+              "二阶展开核交叉项系数2；交换混合偏导前核所需条件，不未经核验直接交换。",
+              "用外层f=u²及f=uv逐项直接展开核二阶线性组合；先写混合偏导可交换依据；同时核变换可逆与对应区域。",
+              "取$f=u^2$，直接展开原g，线性组合应为0；取$f=uv$，$g=6x^2+xy-y^2$，组合为$12+1+12=25$，核混合项系数；一般结论仍来自链式展开。"
             ],
             "failureReturn": {
               "teacherText": "资料/教学备课母本/逐题备课/M2-2024-Q20.md",
               "section": "本原问的为什么先这样做、第一动作、有效步骤、核对",
-              "specificStart": "先记u=2x+y、v=3x−y，按链式求g_x=2f_u+3f_v、g_y=f_u−f_v，再对指定变量分别求一次；不以未解释的微分算子记号代替实际求导。",
+              "specificStart": "第一行记u=2x+y、v=3x−y；第二行分写外层偏导与里层导数；第三行写g_x、g_y，再对指定变量逐项求一次。",
               "returnTask": "由给定g的二阶偏导组合求f_uv。",
               "budget": {
                 "primary": [
@@ -12888,7 +12935,7 @@
             "firstAttempt": "完整原问；按真实接触和提示区分首次未见、已见或受助，不据日期预授独立",
             "requiredOutputs": "由给定g的二阶偏导组合求f_uv。",
             "conditionChangeAgainstMother": "母例本身，不另记异题",
-            "rangeSpecificFramework": "展开外层复合的各个二阶偏导→代入原线性组合→识别系数相消后得到的内层偏导→核变量对应与目标",
+            "rangeSpecificFramework": "里层及对应域→分写外层和里层偏导→逐路径求一阶，二阶再逐项走链式→条件允许后合混合项→代原线性组合收系数→核变量对应，代简单外层函数检查系数",
             "hasRangeSpecificFramework": true,
             "postSubmissionPreparation": null,
             "sameParentAsMother": true,
@@ -12922,7 +12969,7 @@
         },
         "ordinaryFailureReturn": {
           "source": "资料/教学备课母本/逐题备课/M2-2024-Q20.md",
-          "firstAction": "先记u=2x+y、v=3x−y，按链式求g_x=2f_u+3f_v、g_y=f_u−f_v，再对指定变量分别求一次；不以未解释的微分算子记号代替实际求导。",
+          "firstAction": "第一行记u=2x+y、v=3x−y；第二行分写外层偏导与里层导数；第三行写g_x、g_y，再对指定变量逐项求一次。",
           "conditions": [
             "u=2x+y、v=3x-y；二阶连续偏导使f_uv=f_vu。"
           ],
@@ -12957,7 +13004,7 @@
         "M2-2026-Q14-WHOLE"
       ],
       "family": "导数与多元微分",
-      "framework": "先从全微分读出各偏导→代路径的一阶速度并相加→核取值点→交曲线复合导数而非全微分",
+      "framework": "曲线参数另记t并列里层→核路径对应点→全微分读该点外层偏导，分写里层速度→逐路径相乘相加→交指定点导数并核每层因子",
       "definition": "按完整任务与主线组织的训练类型；组内条件、输出和工具变化仍逐题核，不声称同组每题用完全同一套公式。",
       "boundary": "同一知识点或方法名不自动同型；先读每题完整条件和下列差异，不满足前置不释放。",
       "members": [
@@ -12972,10 +13019,11 @@
       "differentParentCount": 1,
       "trainingEvidenceBoundary": "只有一个不同父题时，不凭同题重做认定异题迁移；当前可释放同型不足时如实保留，后置前置或保护不解除。",
       "frameworkSteps": [
-        "先从全微分读出各偏导",
-        "代路径的一阶速度并相加",
-        "核取值点",
-        "交曲线复合导数而非全微分"
+        "曲线参数另记t并列里层",
+        "核路径对应点",
+        "全微分读该点外层偏导，分写里层速度",
+        "逐路径相乘相加",
+        "交指定点导数并核每层因子"
       ],
       "frameworkBoundary": "本库当前可用样本有限；框架按具体任务、条件和所求使用。无不同合法父题不能授异题迁移，保护候选不提前释放。",
       "knowledgePrerequisiteEventIds": [
@@ -13037,7 +13085,8 @@
             ],
             "firstAction": "先核$t=1$时$(\\ln t,\\sin\\pi t)=(0,0)$，再由全微分读$f_x(0,0)=\\pi$、$f_y(0,0)=3$",
             "checks": [
-              "sin(πx)求导保留π；先核路径实际经过的点，再取对应点的偏导数。"
+              "sin(πx)求导保留π；先核路径实际经过的点，再取对应点的偏导数。",
+              "分别核每个里层的值与导数，导数数据来自对应点的全微分；链式所需可微条件先核。"
             ],
             "failureReturn": {
               "teacherText": "资料/教学备课母本/教师专用预留题/M2-2026-Q14.md",
@@ -13077,7 +13126,7 @@
             "firstAttempt": "完整原问；按真实接触和提示区分首次未见、已见或受助，不据日期预授独立",
             "requiredOutputs": "由df(0,0)求复合函数g在1处导数。",
             "conditionChangeAgainstMother": "母例本身，不另记异题",
-            "rangeSpecificFramework": "先核路径对应点→从该点全微分读出偏导→写完整链式并代路径速度→交复合函数在指定点的导数",
+            "rangeSpecificFramework": "曲线参数另记t并列里层→核路径对应点→全微分读该点外层偏导，分写里层速度→逐路径相乘相加→交指定点导数并核每层因子",
             "hasRangeSpecificFramework": true,
             "postSubmissionPreparation": null,
             "sameParentAsMother": true,
@@ -13189,7 +13238,7 @@
               "answer": "资料/教学备课母本/逐题备课/M2-2017-Q16.md",
               "identity": "公开邻类的工具/条件支持，不是本类型直接异题",
               "completeTask": "求y=f(e^x,cos x)在0的一阶、二阶导数。",
-              "actualFirstAction": "设u=e^x、v=cosx，写y′=fu u′+fv v′。",
+              "actualFirstAction": "第一行写u=e^x、v=cos x及x=0对应(u,v)=(1,1)；第二行分写外层偏导与u′、v′；第三行写完整y′再求二阶。",
               "preparedSteps": [
                 "先列内层与取值点",
                 "$u=e^x$、$v=\\cos x$，$x=0$对应$(u,v)=(1,1)$。$u'=e^x$，$v'=-\\sin x$，$u''=e^x$，$v''=-\\cos x$。",
@@ -13198,7 +13247,7 @@
                 "对两项分别再用链式和乘积法则",
                 "$(f_u e^x)'=(f_{uu} e^x-f_{uv} \\sin x)e^x+f_u e^x$；$(-f_v \\sin x)'=-(f_{vu} e^x-f_{vv} \\sin x)\\sin x-f_v \\cos x$。",
                 "合并后二阶代点",
-                "混合偏导相等，合并得$y''=f_{uu} e^{2x}-2f_{uv} e^x\\sin x+f_{vv} \\sin ^{2}x+f_u e^x-f_v \\cos x$。$x=0$时得到$f_{uu}(1,1)+f_u(1,1)-f_v(1,1)$。",
+                "题给二阶偏导连续，故混合偏导相等，合并得$y''=f_{uu} e^{2x}-2f_{uv} e^x\\sin x+f_{vv} \\sin ^{2}x+f_u e^x-f_v \\cos x$。$x=0$时得到$f_{uu}(1,1)+f_u(1,1)-f_v(1,1)$。",
                 "核容易漏的项",
                 "$v'(0)=0$只让含$\\sin x$的项消失；$v''(0)=-1$，所以$-f_v$项必须存在。两个导数都已求出，整题才完成。"
               ],
@@ -34506,7 +34555,7 @@
         "M2-2026-Q19-WHOLE"
       ],
       "family": "极值与最值",
-      "framework": "求一阶偏导并解全部驻点→逐点核二阶判别→退化点另按定义/路径→交全部极值点及极值",
+      "framework": "核光滑内点及局部/全局所求→解全部驻点→逐点列A、B、C、AC-B²及结论表→退化点回增量或路径→原式核值，按所求交全部点、值及否定结论",
       "definition": "按完整任务与主线组织的训练类型；组内条件、输出和工具变化仍逐题核，不声称同组每题用完全同一套公式。",
       "boundary": "同一知识点或方法名不自动同型；先读每题完整条件和下列差异，不满足前置不释放。",
       "members": [
@@ -34540,10 +34589,11 @@
       "differentParentCount": 4,
       "trainingEvidenceBoundary": "只有一个不同父题时，不凭同题重做认定异题迁移；当前可释放同型不足时如实保留，后置前置或保护不解除。",
       "frameworkSteps": [
-        "求一阶偏导并解全部驻点",
-        "逐点核二阶判别",
-        "退化点另按定义/路径",
-        "交全部极值点及极值"
+        "核光滑内点及局部/全局所求",
+        "解全部驻点",
+        "逐点列A、B、C、AC-B²及结论表",
+        "退化点回增量或路径",
+        "原式核值，按所求交全部点、值及否定结论"
       ],
       "frameworkBoundary": "具体条件、分支和全部输出逐成员核；此为可迁移书写主线，不是把母题数值答案照抄。定义/证明/选择题仍按原问交付。",
       "knowledgePrerequisiteEventIds": [
@@ -34616,7 +34666,8 @@
             ],
             "firstAction": "求f_x=3x²-y、f_y=24y²-x并联立为0，先列全驻点。",
             "checks": [
-              "两个驻点分别判断；极小值逐项同分母代回，旧草稿-\\(\\frac{1}{432}\\)错误，不得再作有效答案。"
+              "两个驻点分别判断；极小值逐项同分母代回，旧草稿-\\(\\frac{1}{432}\\)错误，不得再作有效答案。",
+              "每个驻点代回两一阶偏导，逐点核A、B、C与判别式，再把极值代回原函数；局部极值不自动称全局最值。"
             ],
             "failureReturn": {
               "teacherText": "资料/教学备课母本/逐题备课/M2-2020-Q17.md",
@@ -34645,7 +34696,7 @@
             "firstAttempt": "完整原问；按真实接触和提示区分首次未见、已见或受助，不据日期预授独立",
             "requiredOutputs": "求二元函数f(x,y)=x³+8y³−xy的极值。",
             "conditionChangeAgainstMother": "母例本身，不另记异题",
-            "rangeSpecificFramework": "求一阶偏导并解全部驻点→逐点核二阶判别→退化点另按定义/路径→交全部极值点及极值",
+            "rangeSpecificFramework": "核光滑内点及局部/全局所求→解全部驻点→逐点列A、B、C、AC-B²及结论表→退化点回增量或路径→原式核值，按所求交全部点、值及否定结论",
             "hasRangeSpecificFramework": true,
             "postSubmissionPreparation": null,
             "sameParentAsMother": true,
@@ -34672,7 +34723,8 @@
             ],
             "firstAction": "fx=x+e^(cos y)，fy=−x e^(cos y)sin y。",
             "checks": [
-              "配方\\(f=\\frac{(x+e^{\\cos y})^2}{2}-\\frac{e^{2\\cos y}}2\\ge-\\frac{e^2}{2}\\)，确认全局下界。。"
+              "配方\\(f=\\frac{(x+e^{\\cos y})^2}{2}-\\frac{e^{2\\cos y}}2\\ge-\\frac{e^2}{2}\\)，确认全局下界。。",
+              "每个驻点代回两一阶偏导，逐点核A、B、C与判别式，再把极值代回原函数；局部极值不自动称全局最值。"
             ],
             "failureReturn": {
               "teacherText": "资料/教学备课母本/逐题备课/M2-2023-Q18.md",
@@ -34701,7 +34753,7 @@
             "firstAttempt": "完整原问；按真实接触和提示区分首次未见、已见或受助，不据日期预授独立",
             "requiredOutputs": "求二元函数f(x,y)=xe^(cos y)+\\(\\frac{x^2}{2}\\)的全部极值，并给出相应取值点。",
             "conditionChangeAgainstMother": "须对照本问完整条件与输出：求二元函数f(x,y)=xe^(cos y)+\\(\\frac{x^2}{2}\\)的全部极值，并给出相应取值点。；母例所求：求二元函数f(x,y)=x³+8y³−xy的极值。",
-            "rangeSpecificFramework": "求一阶偏导并解全部驻点→逐点核二阶判别→退化点另按定义/路径→交全部极值点及极值",
+            "rangeSpecificFramework": "核光滑内点及局部/全局所求→解全部驻点→逐点列A、B、C、AC-B²及结论表→退化点回增量或路径→原式核值，按所求交全部点、值及否定结论",
             "hasRangeSpecificFramework": true,
             "postSubmissionPreparation": null,
             "sameParentAsMother": false,
@@ -34728,7 +34780,8 @@
             ],
             "firstAction": "由f_x=6(x-1)(x-2)、f_y=24(1-y³)得驻点(1,1)、(2,1)",
             "checks": [
-              "对每个驻点作分类，最终按所求报告极值点坐标，不把所有驻点或仅极值数值列作答案。"
+              "对每个驻点作分类，最终按所求报告极值点坐标，不把所有驻点或仅极值数值列作答案。",
+              "每个驻点代回两一阶偏导，逐点核A、B、C与判别式，再把极值代回原函数；局部极值不自动称全局最值。"
             ],
             "failureReturn": {
               "teacherText": "资料/教学备课母本/逐题备课/M2-2024-Q12.md",
@@ -34757,7 +34810,7 @@
             "firstAttempt": "完整原问；按真实接触和提示区分首次未见、已见或受助，不据日期预授独立",
             "requiredOutputs": "求给定二元多项式函数的全部极值点。",
             "conditionChangeAgainstMother": "须对照本问完整条件与输出：求给定二元多项式函数的全部极值点。；母例所求：求二元函数f(x,y)=x³+8y³−xy的极值。",
-            "rangeSpecificFramework": "求一阶偏导并解全部驻点→逐点核二阶判别→退化点另按定义/路径→按本题所求只交全部极值点坐标；函数值作为辅助核验",
+            "rangeSpecificFramework": "核光滑内点及局部/全局所求→解全部驻点→逐点列A、B、C、AC-B²及结论表→退化点回增量或路径→原式核值，按所求交全部点、值及否定结论",
             "hasRangeSpecificFramework": true,
             "postSubmissionPreparation": null,
             "sameParentAsMother": false,
@@ -34784,7 +34837,8 @@
             ],
             "firstAction": "求f_x=eˣ(2x²+4x-y²)、f_y=-2yeˣ，得(0,0)、(-2,0)",
             "checks": [
-              "对x求导时将含x的指数项一并求导；对全部驻点分类后只报告确为极值的点。"
+              "对x求导时将含x的指数项一并求导；对全部驻点分类后只报告确为极值的点。",
+              "每个驻点代回两一阶偏导，逐点核A、B、C与判别式，再把极值代回原函数；局部极值不自动称全局最值。"
             ],
             "failureReturn": {
               "teacherText": "资料/教学备课母本/教师专用预留题/M2-2026-Q19.md",
@@ -34824,7 +34878,7 @@
             "firstAttempt": "完整原问；按真实接触和提示区分首次未见、已见或受助，不据日期预授独立",
             "requiredOutputs": "求(2x²-y²)eˣ的全部极值。",
             "conditionChangeAgainstMother": "须对照本问完整条件与输出：求(2x²-y²)eˣ的全部极值。；母例所求：求二元函数f(x,y)=x³+8y³−xy的极值。",
-            "rangeSpecificFramework": "求一阶偏导并解全部驻点→逐点核二阶判别→退化点另按定义/路径→交全部极值点及极值",
+            "rangeSpecificFramework": "核光滑内点及局部/全局所求→解全部驻点→逐点列A、B、C、AC-B²及结论表→退化点回增量或路径→原式核值，按所求交全部点、值及否定结论",
             "hasRangeSpecificFramework": true,
             "postSubmissionPreparation": null,
             "sameParentAsMother": false,
@@ -34933,7 +34987,7 @@
         "M2-2016-Q17-WHOLE"
       ],
       "family": "极值与最值",
-      "framework": "先核隐函数存在条件→由一阶隐导列驻点并回原方程→求驻点二阶型→交合法分支全部极值",
+      "framework": "核F_z非零与隐函数条件→一阶隐导找全部驻点并回原式定分支值→对一次关系再求导，驻点处用z_x=z_y=0简化→逐点列二阶判别表→交全部合法极值并回验",
       "definition": "按完整任务与主线组织的训练类型；组内条件、输出和工具变化仍逐题核，不声称同组每题用完全同一套公式。",
       "boundary": "同一知识点或方法名不自动同型；先读每题完整条件和下列差异，不满足前置不释放。",
       "members": [
@@ -34950,10 +35004,11 @@
       "differentParentCount": 1,
       "trainingEvidenceBoundary": "只有一个不同父题时，不凭同题重做认定异题迁移；当前可释放同型不足时如实保留，后置前置或保护不解除。",
       "frameworkSteps": [
-        "先核隐函数存在条件",
-        "由一阶隐导列驻点并回原方程",
-        "求驻点二阶型",
-        "交合法分支全部极值"
+        "核F_z非零与隐函数条件",
+        "一阶隐导找全部驻点并回原式定分支值",
+        "对一次关系再求导，驻点处用z_x=z_y=0简化",
+        "逐点列二阶判别表",
+        "交全部合法极值并回验"
       ],
       "frameworkBoundary": "本库当前可用样本有限；框架按具体任务、条件和所求使用。无不同合法父题不能授异题迁移，保护候选不提前释放。",
       "knowledgePrerequisiteEventIds": [
@@ -35015,7 +35070,8 @@
             "firstAction": "把原式移左成F(x,y,z)=0，先算Fz。",
             "checks": [
               "驻点坐标含z，须回代原方程",
-              "不可把极大值写成极小值"
+              "不可把极大值写成极小值",
+              "驻点代回原隐式方程，核z>0等分支；二阶简化公式必须先由一次关系再求导，不能跳过正则条件。"
             ],
             "failureReturn": {
               "teacherText": "资料/教学备课母本/逐题备课/M2-2016-Q17.md",
@@ -35044,7 +35100,7 @@
             "firstAttempt": "完整原问；按真实接触和提示区分首次未见、已见或受助，不据日期预授独立",
             "requiredOutputs": "求由题给方程确定的z(x,y)的极值。",
             "conditionChangeAgainstMother": "母例本身，不另记异题",
-            "rangeSpecificFramework": "先核隐函数存在条件→由一阶隐导列驻点并回原方程→求驻点二阶型→交合法分支全部极值",
+            "rangeSpecificFramework": "核F_z非零与隐函数条件→一阶隐导找全部驻点并回原式定分支值→对一次关系再求导，驻点处用z_x=z_y=0简化→逐点列二阶判别表→交全部合法极值并回验",
             "hasRangeSpecificFramework": true,
             "postSubmissionPreparation": null,
             "sameParentAsMother": true,
@@ -35111,7 +35167,7 @@
         "M2-2018-Q19-WHOLE"
       ],
       "family": "极值与最值",
-      "framework": "把几何条件译为目标与约束→核可行域与边界可达性→用消元/乘数求候选→比较全部边界并说明最值存在",
+      "framework": "设三段周长写目标、正长度范围和约束→核约束梯度非零→乘数条件用交叉相乘消元，不除可能为零式→代约束定候选→增量代回证明全域下界确实取得→代回约束与可行点比较核单位",
       "definition": "按完整任务与主线组织的训练类型；组内条件、输出和工具变化仍逐题核，不声称同组每题用完全同一套公式。",
       "boundary": "同一知识点或方法名不自动同型；先读每题完整条件和下列差异，不满足前置不释放。",
       "members": [
@@ -35128,10 +35184,12 @@
       "differentParentCount": 1,
       "trainingEvidenceBoundary": "只有一个不同父题时，不凭同题重做认定异题迁移；当前可释放同型不足时如实保留，后置前置或保护不解除。",
       "frameworkSteps": [
-        "把几何条件译为目标与约束",
-        "核可行域与边界可达性",
-        "用消元/乘数求候选",
-        "比较全部边界并说明最值存在"
+        "设三段周长写目标、正长度范围和约束",
+        "核约束梯度非零",
+        "乘数条件用交叉相乘消元，不除可能为零式",
+        "代约束定候选",
+        "增量代回证明全域下界确实取得",
+        "代回约束与可行点比较核单位"
       ],
       "frameworkBoundary": "本库当前可用样本有限；框架按具体任务、条件和所求使用。无不同合法父题不能授异题迁移，保护候选不提前释放。",
       "knowledgePrerequisiteEventIds": [
@@ -35185,16 +35243,17 @@
             ],
             "withinParentPrerequisiteRangeIds": [],
             "conditions": [
-              "设c,s,t>0且c+s+t=2，单位米；等号长度均正所以符合三段要求。"
+              "三段周长c、s、t严格为正，和为2，不能混用边长与周长。",
+              "约束梯度(1,1,1)非零；开可行域不直接套闭有界最值定理，需另证全域下界在候选处取得。"
             ],
-            "firstAction": "写A=\\(\\frac{c^2}{4\\pi}\\)+\\(\\frac{s^2}{16}\\)+\\(\\frac{t^2}{12\\sqrt3}\\)。",
+            "firstAction": "把三段都设为周长，写目标面积、严格正范围与总长度约束，再核约束梯度。",
             "checks": [
-              "本路线已证明全可行域的共同下界，再给满足c,s,t>0且和为2的等号长度，就足以证明最小值存在；不另要求已被全局不等式覆盖的边界逐一比较。按题意区分周长与边长，代回长度关系核验。"
+              "候选三段都正且和为2；面积代回等于λ。取可行均分点$c=s=t=\\frac23$，面积约0.0845，大于最小值约0.0811；此数值只作检查，全域取得由增量平方和证明。"
             ],
             "failureReturn": {
               "teacherText": "资料/教学备课母本/逐题备课/M2-2018-Q19.md",
               "section": "本原问的为什么先这样做、第一动作、有效步骤、核对",
-              "specificStart": "写A=\\(\\frac{c^2}{4\\pi}\\)+\\(\\frac{s^2}{16}\\)+\\(\\frac{t^2}{12\\sqrt3}\\)。",
+              "specificStart": "把三段都设为周长，写目标面积、严格正范围与总长度约束，再核约束梯度。",
               "returnTask": "判断面积和最小值是否存在并求最小值。",
               "budget": {
                 "primary": [
@@ -35218,13 +35277,18 @@
             "firstAttempt": "完整原问；按真实接触和提示区分首次未见、已见或受助，不据日期预授独立",
             "requiredOutputs": "判断面积和最小值是否存在并求最小值。",
             "conditionChangeAgainstMother": "母例本身，不另记异题",
-            "rangeSpecificFramework": "把三段周长译为面积和及正长度约束→用具体加权柯西给全可行域下界→解等号长度并核三段正且总长2→由下界实际取得报告最小值与单位",
+            "rangeSpecificFramework": "设三段周长写目标、正长度范围和约束→核约束梯度非零→乘数条件用交叉相乘消元，不除可能为零式→代约束定候选→增量代回证明全域下界确实取得→代回约束与可行点比较核单位",
             "hasRangeSpecificFramework": true,
-            "postSubmissionPreparation": null,
+            "postSubmissionPreparation": {
+              "teacherOnly": true,
+              "releaseBoundary": "实际尝试/提交后在本原问事件内取用",
+              "concreteHandoff": "本题具体接手：教师解释目标、正长度范围、约束和乘数条件后停，由学生解三个比例式并代总长2定候选；核答后再让学生写可行增量之和为0，展开面积差并说明剩余平方和为何非负。若把唯一候选当全局证明，回任意可行分法的增量展开；若混淆周长与边长，回三个面积公式，不另加题。"
+            },
             "sameParentAsMother": true,
             "notObserved": true,
             "preparationAdditions": [
-              "本题具体接手：教师讲到共同下界后停，由学生用“柯西取等时两组三项成同一比例”写三段长度关系，结合总长2求出全部长度，再判断下界是否取得。教师核答见第4—5步，不在接手前发出。若直接答“有下界所以有最小值”，回D16长方形开区间例，让学生检查本题三段等号长度是否都严格正；若把c、s、t当边长，回圆周长与正方形四边总长的定义，再重写目标，不另加题。"
+              "柯西不等式路线保留于历史见证，只供教师对比或正确异解，不再作为当前首教主法。",
+              "本题具体接手：教师解释目标、正长度范围、约束和乘数条件后停，由学生解三个比例式并代总长2定候选；核答后再让学生写可行增量之和为0，展开面积差并说明剩余平方和为何非负。若把唯一候选当全局证明，回任意可行分法的增量展开；若混淆周长与边长，回三个面积公式，不另加题。"
             ],
             "N2ReviewSource": "方案/系统维护/整理记录/20261107-N2-全247独立复核/全247任务与接收清单.json"
           }
@@ -35252,9 +35316,10 @@
         },
         "ordinaryFailureReturn": {
           "source": "资料/教学备课母本/逐题备课/M2-2018-Q19.md",
-          "firstAction": "写A=\\(\\frac{c^2}{4\\pi}\\)+\\(\\frac{s^2}{16}\\)+\\(\\frac{t^2}{12\\sqrt3}\\)。",
+          "firstAction": "把三段都设为周长，写目标面积、严格正范围与总长度约束，再核约束梯度。",
           "conditions": [
-            "设c,s,t>0且c+s+t=2，单位米；等号长度均正所以符合三段要求。"
+            "三段周长c、s、t严格为正，和为2，不能混用边长与周长。",
+            "约束梯度(1,1,1)非零；开可行域不直接套闭有界最值定理，需另证全域下界在候选处取得。"
           ],
           "returnTo": "原问M2-2018-Q19-WHOLE全部未交输出：判断面积和最小值是否存在并求最小值。",
           "slot": {
@@ -35288,7 +35353,7 @@
         "M2-2022-Q20-P02"
       ],
       "family": "极值与最值",
-      "framework": "从全微分/偏导与初值恢复函数→两个偏导回验→解全部驻点→逐点分类并交值及坐标",
+      "framework": "从全微分或偏导恢复函数并保留任意单变量函数→两偏导与初值回验→解全部驻点→逐点列二阶判别表→交函数及全部极值点、值与否定结论",
       "definition": "按完整任务与主线组织的训练类型；组内条件、输出和工具变化仍逐题核，不声称同组每题用完全同一套公式。",
       "boundary": "同一知识点或方法名不自动同型；先读每题完整条件和下列差异，不满足前置不释放。",
       "members": [
@@ -35310,10 +35375,11 @@
       "differentParentCount": 2,
       "trainingEvidenceBoundary": "只有一个不同父题时，不凭同题重做认定异题迁移；当前可释放同型不足时如实保留，后置前置或保护不解除。",
       "frameworkSteps": [
-        "从全微分/偏导与初值恢复函数",
-        "两个偏导回验",
+        "从全微分或偏导恢复函数并保留任意单变量函数",
+        "两偏导与初值回验",
         "解全部驻点",
-        "逐点分类并交值及坐标"
+        "逐点列二阶判别表",
+        "交函数及全部极值点、值与否定结论"
       ],
       "frameworkBoundary": "本库当前可用样本有限；框架按具体任务、条件和所求使用。无不同合法父题不能授异题迁移，保护候选不提前释放。",
       "knowledgePrerequisiteEventIds": [
@@ -35375,11 +35441,13 @@
             ],
             "withinParentPrerequisiteRangeIds": [],
             "conditions": [
-              "f_x=-2xe^{-y}、f_y=e^{-y}(x²-y-1)，f(0,0)=2；原题没有编号小问。"
+              "f_x=-2xe^{-y}、f_y=e^{-y}(x²-y-1)，f(0,0)=2；原题没有编号小问。",
+              "积分在固定另一变量后的连通区间内进行；本题在题给定义域逐支处理，不能跨不连通分支合并积分常数。"
             ],
             "firstAction": "对x积分得f=-x²e^{-y}+h(y)，与f_y比较得h′=-(y+1)e^{-y}，结合初值求f=(y+2-x²)e^{-y}",
             "checks": [
-              "对x积分时保留关于另一变量的任意函数，用条件确定；恢复函数后继续求并分类极值候选。"
+              "对x积分时保留关于另一变量的任意函数，用条件确定；恢复函数后继续求并分类极值候选。",
+              "恢复函数后两个偏导和初值逐项回验，再核全部驻点与二阶数据；不能漏同一原问后半极值任务。"
             ],
             "failureReturn": {
               "teacherText": "资料/教学备课母本/逐题备课/M2-2025-Q19.md",
@@ -35408,7 +35476,7 @@
             "firstAttempt": "完整原问；按真实接触和提示区分首次未见、已见或受助，不据日期预授独立",
             "requiredOutputs": "由全微分与初值求f(x,y)，并求其全部极值。",
             "conditionChangeAgainstMother": "母例本身，不另记异题",
-            "rangeSpecificFramework": "从全微分系数按一变量积分并保留另一变量函数→比较另一个偏导并用初值恢复f→解全部驻点→逐点分类并交值及坐标→回验两个偏导与初值",
+            "rangeSpecificFramework": "从全微分或偏导恢复函数并保留任意单变量函数→两偏导与初值回验→解全部驻点→逐点列二阶判别表→交函数及全部极值点、值与否定结论",
             "hasRangeSpecificFramework": true,
             "postSubmissionPreparation": null,
             "sameParentAsMother": true,
@@ -35434,11 +35502,13 @@
             ],
             "withinParentPrerequisiteRangeIds": [],
             "conditions": [
-              "见独立推导各步的显式前提与分支；不得删去原题条件"
+              "见独立推导各步的显式前提与分支；不得删去原题条件",
+              "积分在固定另一变量后的连通区间内进行；本题在题给定义域逐支处理，不能跨不连通分支合并积分常数。"
             ],
             "firstAction": "承用P01：g_x=(4x-2y)e^-y。固定y积分得g=(2x²-2xy)e^-y+C(y)。",
             "checks": [
-              "代入边界成立；fu-fv=2(u-v)e^-s成立。"
+              "代入边界成立；fu-fv=2(u-v)e^-s成立。",
+              "恢复函数后两个偏导和初值逐项回验，再核全部驻点与二阶数据；不能漏同一原问后半极值任务。"
             ],
             "failureReturn": {
               "teacherText": "资料/教学备课母本/教师专用预留题/M2-2022-Q20.md",
@@ -35478,7 +35548,7 @@
             "firstAttempt": "完整原问；按真实接触和提示区分首次未见、已见或受助，不据日期预授独立",
             "requiredOutputs": "求f的表达式与全部极值",
             "conditionChangeAgainstMother": "须对照本问完整条件与输出：求f的表达式与全部极值；母例所求：由全微分与初值求f(x,y)，并求其全部极值。",
-            "rangeSpecificFramework": "从全微分/偏导与初值恢复函数→两个偏导回验→解全部驻点→逐点分类并交值及坐标",
+            "rangeSpecificFramework": "从全微分或偏导恢复函数并保留任意单变量函数→两偏导与初值回验→解全部驻点→逐点列二阶判别表→交函数及全部极值点、值与否定结论",
             "hasRangeSpecificFramework": true,
             "postSubmissionPreparation": null,
             "sameParentAsMother": false,
@@ -35513,7 +35583,8 @@
           "source": "资料/教学备课母本/逐题备课/M2-2025-Q19.md",
           "firstAction": "对x积分得f=-x²e^{-y}+h(y)，与f_y比较得h′=-(y+1)e^{-y}，结合初值求f=(y+2-x²)e^{-y}",
           "conditions": [
-            "f_x=-2xe^{-y}、f_y=e^{-y}(x²-y-1)，f(0,0)=2；原题没有编号小问。"
+            "f_x=-2xe^{-y}、f_y=e^{-y}(x²-y-1)，f(0,0)=2；原题没有编号小问。",
+            "积分在固定另一变量后的连通区间内进行；本题在题给定义域逐支处理，不能跨不连通分支合并积分常数。"
           ],
           "returnTo": "原问M2-2025-Q19-WHOLE全部未交输出：由全微分与初值求f(x,y)，并求其全部极值。",
           "slot": {
@@ -51855,7 +51926,8 @@
       ],
       "firstAction": "由fx=ye^y写f=xye^y+C(y)。",
       "conditions": [
-        "一阶偏导连续；初值f(0,0)=0用于固定最终常数。"
+        "一阶偏导连续；初值f(0,0)=0用于固定最终常数。",
+        "积分在固定另一变量后的连通区间内进行；本题在题给定义域逐支处理，不能跨不连通分支合并积分常数。"
       ],
       "requiredOutputs": "求满足给定全微分和初值的f(x,y)。",
       "stepsSource": "资料/教学备课母本/逐题备课/M2-2017-Q12.md",
@@ -51867,7 +51939,7 @@
       "sourceLimitation": null,
       "subTaskIdentity": "原小问或原整题范围，不由分类拆出新原问",
       "learningEvidence": "仅按学习记录逐事件核，归类不等于接触/完成/掌握",
-      "typeFramework": "先对一个偏导积分并留另一变量的函数→再求另一偏导匹配→用初值定常数→两个偏导都验回",
+      "typeFramework": "读全微分两系数→偏积分留另一变量的函数→另一偏导匹配并用初值→两偏导和初值全部回验；小题可短看能否凑微分，猜出仍须求回核对",
       "knowledgePrerequisiteEventIds": [
         "D14-concept-02",
         "D04-concept-01"
@@ -51877,7 +51949,7 @@
       "referenceAnswerSource": "资料/教学备课母本/逐题备课/M2-2017-Q12.md",
       "deliveryBoundary": "实际尝试/独立提交后给规范参考答卷和当前类型框架；源页中的简写需按全横线分式与条件重排，不能整页提前发学生。",
       "why": "从fx积分时常数可能依赖y，再用fy确定该函数。",
-      "effectiveAnswerFramework": "先对一个偏导积分并留另一变量的函数→再求另一偏导匹配→用初值定常数→两个偏导都验回",
+      "effectiveAnswerFramework": "读全微分两系数→偏积分留另一变量的函数→另一偏导匹配并用初值→两偏导和初值全部回验；小题可短看能否凑微分，猜出仍须求回核对",
       "cleanQuestionSource": "资料/课堂题面/按当课释放/M2-2017-Q12.md",
       "evidenceScope": "完整原问范围；有编号小问不等于整个父题，来源隔离范围不进入原题完成统计",
       "N1TaskExecutionIndex": "资料/教学备课母本/N1训练与补救/训练执行索引.json"
@@ -51890,11 +51962,13 @@
       "task": "选出fx、fy与f之间成立的等式。",
       "conditionSources": "已知函数 $f(x,y)=\\dfrac{e^x}{x-y}$，则（ ）。 $f_x'-f_y'=0$ $f_x'+f_y'=0$ $f_x'-f_y'=f$ $f_x'+f_y'=f$",
       "methodNames": [
-        "偏导数组合恒等式判定"
+        "合法特殊点排除（单选）",
+        "固定变量求偏导（通法）"
       ],
-      "firstAction": "写fx并注明对x求导时y固定。",
+      "firstAction": "核x≠y后，取方便合法点，分别固定另一变量用一元导数求该点的f、f_x、f_y。",
       "conditions": [
-        "定义域x≠y；对x求导时e^x与分母都变化，对y求导时e^x不变。"
+        "定义域x≠y；点附近所需两条坐标切片都在定义域内；只固定另一变量。",
+        "排除到唯一依赖本题单选且有唯一正确项；一点成立不证明恒等式。"
       ],
       "requiredOutputs": "选出fx、fy与f之间成立的等式。",
       "stepsSource": "资料/教学备课母本/逐题备课/M2-2016-Q06.md",
@@ -51906,7 +51980,7 @@
       "sourceLimitation": null,
       "subTaskIdentity": "原小问或原整题范围，不由分类拆出新原问",
       "learningEvidence": "仅按学习记录逐事件核，归类不等于接触/完成/掌握",
-      "typeFramework": "固定其他独立变量逐个求偏导→按原组合保留系数和取值点→合法合并→核定义域与链式符号",
+      "typeFramework": "先核定义域与所求→恒等式选择题取合法特殊点排除，剩不唯一回固定变量的一元求导通法→外乘因子和里层都保留→按原组合与对应点合并并验算；特殊点只能排除不能证明恒等式",
       "knowledgePrerequisiteEventIds": [
         "D14-concept-02"
       ],
@@ -51914,8 +51988,8 @@
       "answerDeliveryEventId": "D14-question-01",
       "referenceAnswerSource": "资料/教学备课母本/逐题备课/M2-2016-Q06.md",
       "deliveryBoundary": "实际尝试/独立提交后给规范参考答卷和当前类型框架；源页中的简写需按全横线分式与条件重排，不能整页提前发学生。",
-      "why": "直接求两项偏导，找分母平方项是否抵消。",
-      "effectiveAnswerFramework": "固定其他独立变量逐个求偏导→按原组合保留系数和取值点→合法合并→核定义域与链式符号",
+      "why": "选项声称恒等式，对每个合法点都须成立；一个方便点能迅速排除错误项。剩不唯一时再回固定变量求导通法，不把单点测试当成恒等式证明。",
+      "effectiveAnswerFramework": "先核定义域与所求→恒等式选择题取合法特殊点排除，剩不唯一回固定变量的一元求导通法→外乘因子和里层都保留→按原组合与对应点合并并验算；特殊点只能排除不能证明恒等式",
       "cleanQuestionSource": "资料/课堂题面/按当课释放/M2-2016-Q06.md",
       "evidenceScope": "完整原问范围；有编号小问不等于整个父题，来源隔离范围不进入原题完成统计",
       "N1TaskExecutionIndex": "资料/教学备课母本/N1训练与补救/训练执行索引.json"
@@ -51928,13 +52002,12 @@
       "task": "计算偏导数组合",
       "conditionSources": "设函数 $f(u)$ 可导，$z=yf\\!\\left(\\dfrac{y^2}{x}\\right)$，则 $2x\\dfrac{\\partial z}{\\partial x}+y\\dfrac{\\partial z}{\\partial y}=$ ______。",
       "methodNames": [
-        "复合函数偏导链式法则"
+        "单链三行求导与乘积法则"
       ],
-      "firstAction": "令u=\\(\\frac{y^2}x\\)，在原表达式定义的x≠0处求偏导。",
+      "firstAction": "先核x≠0及y²/x位于f的定义区间，第一行写u=y²/x与z=yf(u)；分别固定另一变量，按单链三行求导。",
       "conditions": [
-        "x≠0",
-        "z前有外乘因子y",
-        "f仅假定一元可导"
+        "x≠0，且u=y²/x处于f可导的定义区间；所讨论点需有合法坐标邻域。",
+        "f仅为一元可导，不另假设二阶；外乘因子y对y求导时也变化。"
       ],
       "requiredOutputs": "计算偏导数组合",
       "stepsSource": "资料/教学备课母本/逐题备课/M2-2019-Q11.md",
@@ -51946,7 +52019,7 @@
       "sourceLimitation": null,
       "subTaskIdentity": "原小问或原整题范围，不由分类拆出新原问",
       "learningEvidence": "仅按学习记录逐事件核，归类不等于接触/完成/掌握",
-      "typeFramework": "固定其他独立变量逐个求偏导→按原组合保留系数和取值点→合法合并→核定义域与链式符号",
+      "typeFramework": "核x≠0及内层定义域→第一行写u=y²/x及外乘y→第二行分写f′(u)、u_x、u_y→第三行链式相乘，求y偏导另用乘积法则→代原组合合并→合法简单外层或局部缩放仅作验算",
       "knowledgePrerequisiteEventIds": [
         "D14-concept-02"
       ],
@@ -51954,8 +52027,8 @@
       "answerDeliveryEventId": "D15-question-04",
       "referenceAnswerSource": "资料/教学备课母本/逐题备课/M2-2019-Q11.md",
       "deliveryBoundary": "实际尝试/独立提交后给规范参考答卷和当前类型框架；源页中的简写需按全横线分式与条件重排，不能整页提前发学生。",
-      "why": "变量通过\\(\\frac{y^2}x\\)进入f，偏导链式法则可完整控制两项的抵消。",
-      "effectiveAnswerFramework": "固定其他独立变量逐个求偏导→按原组合保留系数和取值点→合法合并→核定义域与链式符号",
+      "why": "这是含外乘因子的单链复合填空，未知f必须保持任意；沿已学三行链式分别求偏导，再代原组合，能控制外乘因子与里层导数。",
+      "effectiveAnswerFramework": "核x≠0及内层定义域→第一行写u=y²/x及外乘y→第二行分写f′(u)、u_x、u_y→第三行链式相乘，求y偏导另用乘积法则→代原组合合并→合法简单外层或局部缩放仅作验算",
       "cleanQuestionSource": "资料/课堂题面/按当课释放/M2-2019-Q11.md",
       "evidenceScope": "完整原问范围；有编号小问不等于整个父题，来源隔离范围不进入原题完成统计",
       "N1TaskExecutionIndex": "资料/教学备课母本/N1训练与补救/训练执行索引.json"
@@ -51968,11 +52041,13 @@
       "task": "比较F的两个一阶偏导与两个二阶纯偏导",
       "conditionSources": "已知 $f(t)$ 连续，令 $\\displaystyle F(x,y)=\\int_0^{x-y}(x-y-t)f(t)dt$，则（ ）。 $\\dfrac{\\partial F}{\\partial x}=\\dfrac{\\partial F}{\\partial y}$，$\\dfrac{\\partial^2F}{\\partial x^2}=\\dfrac{\\partial^2F}{\\partial y^2}$。 $\\dfrac{\\partial F}{\\partial x}=\\dfrac{\\partial F}{\\partial y}$，$\\dfrac{\\partial^2F}{\\partial x^2}=-\\dfrac{\\partial^2F}{\\partial y^2}$。 $\\dfrac{\\partial F}{\\partial x}=-\\dfrac{\\partial F}{\\partial y}$，$\\dfrac{\\partial^2F}{\\partial x^2}=\\dfrac{\\partial^2F}{\\partial y^2}$。 $\\dfrac{\\partial F}{\\partial x}=-\\dfrac{\\partial F}{\\partial y}$，$\\dfrac{\\partial^2F}{\\partial x^2}=-\\dfrac{\\partial^2F}{\\partial y^2}$。",
       "methodNames": [
-        "把x-y视为中间变量求导"
+        "单链三行求导",
+        "变上限积分基本定理"
       ],
       "firstAction": "令s=x-y，H(s)=∫₀ˢ(s-t)f(t)dt=s∫₀ˢf(t)dt-∫₀ˢtf(t)dt。",
       "conditions": [
-        "见独立推导各步的显式前提与分支；不得删去原题条件"
+        "f在题给积分所需区间连续，包含0至x−y间的整段；只用连续性，不求f的导数。",
+        "一阶与二阶来自同一个内变量s=x−y；特殊函数满足题给整个定义域条件才可排除，不能证明一般关系。"
       ],
       "requiredOutputs": "比较F的两个一阶偏导与两个二阶纯偏导",
       "stepsSource": "资料/教学备课母本/教师专用预留题/M2-2022-Q04.md",
@@ -51984,7 +52059,7 @@
       "sourceLimitation": null,
       "subTaskIdentity": "原小问或原整题范围，不由分类拆出新原问",
       "learningEvidence": "仅按学习记录逐事件核，归类不等于接触/完成/掌握",
-      "typeFramework": "固定其他独立变量逐个求偏导→按原组合保留系数和取值点→合法合并→核定义域与链式符号",
+      "typeFramework": "保留单链三行：写s=x−y与F=H(s)→由连续性及变上限求H′、H″，分写s_x、s_y→链式求一阶及二阶纯偏导→对照选项；合法特殊函数仅作排除或验算",
       "knowledgePrerequisiteEventIds": [
         "D14-concept-02"
       ],
@@ -51993,7 +52068,7 @@
       "referenceAnswerSource": "资料/教学备课母本/教师专用预留题/M2-2022-Q04.md",
       "deliveryBoundary": "实际尝试/独立提交后给规范参考答卷和当前类型框架；源页中的简写需按全横线分式与条件重排，不能整页提前发学生。",
       "why": "积分中x、y只以同一个差出现，先降为一元H(s)最能控制负号。",
-      "effectiveAnswerFramework": "固定其他独立变量逐个求偏导→按原组合保留系数和取值点→合法合并→核定义域与链式符号",
+      "effectiveAnswerFramework": "保留单链三行：写s=x−y与F=H(s)→由连续性及变上限求H′、H″，分写s_x、s_y→链式求一阶及二阶纯偏导→对照选项；合法特殊函数仅作排除或验算",
       "cleanQuestionSource": "资料/课堂题面/待独立时释放/M2-2022-Q04.md",
       "evidenceScope": "完整原问范围；有编号小问不等于整个父题，来源隔离范围不进入原题完成统计",
       "N1TaskExecutionIndex": "资料/教学备课母本/N1训练与补救/训练执行索引.json"
@@ -52006,7 +52081,7 @@
       "task": "求g(x,y)=f(x,y-x)的x偏导",
       "conditionSources": "（本题满分12分）已知可微函数 $f(u,v)$ 满足 $\\frac{\\partial f(u,v)}{\\partial u}-\\frac{\\partial f(u,v)}{\\partial v}=2(u-v)e^{-(u+v)}$，且 $f(u,0)=u^2e^{-u}$。 （Ⅰ）记 $g(x,y)=f(x,y-x)$，求 $\\frac{\\partial g(x,y)}{\\partial x}$； （Ⅱ）求 $f(u,v)$ 的表达式与极值。",
       "methodNames": [
-        "对二元复合函数按链式法则求偏导"
+        "依赖图三行链式"
       ],
       "firstAction": "对x求偏导时y固定；u=x,v=y-x，u_x=1,v_x=-1。",
       "conditions": [
@@ -52022,7 +52097,7 @@
       "sourceLimitation": null,
       "subTaskIdentity": "原小问或原整题范围，不由分类拆出新原问",
       "learningEvidence": "仅按学习记录逐事件核，归类不等于接触/完成/掌握",
-      "typeFramework": "固定其他独立变量逐个求偏导→按原组合保留系数和取值点→合法合并→核定义域与链式符号",
+      "typeFramework": "写全部里层u=x、v=y−x及外层g=f(u,v)→分写f_u、f_v和u_x、v_x→每条路径相乘再相加→在同一内层点代题给偏导组合并化简→回验",
       "knowledgePrerequisiteEventIds": [
         "D14-concept-02"
       ],
@@ -52031,7 +52106,7 @@
       "referenceAnswerSource": "资料/教学备课母本/教师专用预留题/M2-2022-Q20.md",
       "deliveryBoundary": "实际尝试/独立提交后给规范参考答卷和当前类型框架；源页中的简写需按全横线分式与条件重排，不能整页提前发学生。",
       "why": "内层导数恰为1与-1，可直接调用题给fu-fv。",
-      "effectiveAnswerFramework": "固定其他独立变量逐个求偏导→按原组合保留系数和取值点→合法合并→核定义域与链式符号",
+      "effectiveAnswerFramework": "写全部里层u=x、v=y−x及外层g=f(u,v)→分写f_u、f_v和u_x、v_x→每条路径相乘再相加→在同一内层点代题给偏导组合并化简→回验",
       "cleanQuestionSource": "资料/课堂题面/待独立时释放/M2-2022-Q20.md",
       "evidenceScope": "完整原问范围；有编号小问不等于整个父题，来源隔离范围不进入原题完成统计",
       "N1TaskExecutionIndex": "资料/教学备课母本/N1训练与补救/训练执行索引.json"
@@ -52046,7 +52121,7 @@
       "methodNames": [
         "多元复合函数求导"
       ],
-      "firstAction": "设u=e^x、v=cosx，写y′=fu u′+fv v′。",
+      "firstAction": "第一行写u=e^x、v=cos x及x=0对应(u,v)=(1,1)；第二行分写外层偏导与u′、v′；第三行写完整y′再求二阶。",
       "conditions": [
         "f有二阶连续偏导，混合偏导相等；x=0对应(u,v)=(1,1)。"
       ],
@@ -52060,7 +52135,7 @@
       "sourceLimitation": null,
       "subTaskIdentity": "原小问或原整题范围，不由分类拆出新原问",
       "learningEvidence": "仅按学习记录逐事件核，归类不等于接触/完成/掌握",
-      "typeFramework": "列内层一二阶导数和对应点→链式求一阶→乘积/链式逐项求二阶→保留内层二阶项后代点",
+      "typeFramework": "写所有里层与对应点→分写外层偏导和里层导数→每条路径相乘再相加→二阶对每项再用乘积与链式→核可交换混合偏导的条件后合并→最后代对应点，以特殊函数作检查",
       "knowledgePrerequisiteEventIds": [
         "D15-concept-01"
       ],
@@ -52069,7 +52144,7 @@
       "referenceAnswerSource": "资料/教学备课母本/逐题备课/M2-2017-Q16.md",
       "deliveryBoundary": "实际尝试/独立提交后给规范参考答卷和当前类型框架；源页中的简写需按全横线分式与条件重排，不能整页提前发学生。",
       "why": "先沿复合路径完整求导，再代点；二阶时既有f的二阶项也有内函数二阶项。",
-      "effectiveAnswerFramework": "列内层一二阶导数和对应点→链式求一阶→乘积/链式逐项求二阶→保留内层二阶项后代点",
+      "effectiveAnswerFramework": "写所有里层与对应点→分写外层偏导和里层导数→每条路径相乘再相加→二阶对每项再用乘积与链式→核可交换混合偏导的条件后合并→最后代对应点，以特殊函数作检查",
       "cleanQuestionSource": "资料/课堂题面/按当课释放/M2-2017-Q16.md",
       "evidenceScope": "完整原问范围；有编号小问不等于整个父题，来源隔离范围不进入原题完成统计",
       "N1TaskExecutionIndex": "资料/教学备课母本/N1训练与补救/训练执行索引.json"
@@ -52084,7 +52159,7 @@
       "methodNames": [
         "隐函数偏导"
       ],
-      "firstAction": "写(\\(\\frac1z\\)+e^(z−1))zx=y。",
+      "firstAction": "先代\\(x=2,\\ y=\\frac12\\)到原关系，利用\\(z>0\\)及\\(\\frac1z+e^{z-1}>0\\)确定唯一\\(z=1\\)；再固定y对原式求x偏导。",
       "conditions": [
         "z>0且Fz=\\(\\frac1z\\)+e^(z−1)>0，局部可解。"
       ],
@@ -52098,7 +52173,7 @@
       "sourceLimitation": null,
       "subTaskIdentity": "原小问或原整题范围，不由分类拆出新原问",
       "learningEvidence": "仅按学习记录逐事件核，归类不等于接触/完成/掌握",
-      "typeFramework": "先求隐式关系对应的函数值→核所除偏导非零→固定另一变量求导→代点并回核关系",
+      "typeFramework": "原式求函数值并核分支→核隐函数条件及所除偏导非零→固定另一变量两边求导→最后代点→把z当独立输入算-F_x/F_z独立核",
       "knowledgePrerequisiteEventIds": [
         "D15-concept-02"
       ],
@@ -52106,8 +52181,8 @@
       "answerDeliveryEventId": "D15-question-03",
       "referenceAnswerSource": "资料/教学备课母本/逐题备课/M2-2018-Q13.md",
       "deliveryBoundary": "实际尝试/独立提交后给规范参考答卷和当前类型框架；源页中的简写需按全横线分式与条件重排，不能整页提前发学生。",
-      "why": "ln z+e^(z−1)严格递增，先确定z=1。",
-      "effectiveAnswerFramework": "先求隐式关系对应的函数值→核所除偏导非零→固定另一变量求导→代点并回核关系",
+      "why": "所求偏导在指定位置取值，先要从原关系确定对应函数值；正数分支的单调性用于核唯一性，随后才能合法代入隐式求导关系。",
+      "effectiveAnswerFramework": "原式求函数值并核分支→核隐函数条件及所除偏导非零→固定另一变量两边求导→最后代点→把z当独立输入算-F_x/F_z独立核",
       "cleanQuestionSource": "资料/课堂题面/按当课释放/M2-2018-Q13.md",
       "evidenceScope": "完整原问范围；有编号小问不等于整个父题，来源隔离范围不进入原题完成统计",
       "N1TaskExecutionIndex": "资料/教学备课母本/N1训练与补救/训练执行索引.json"
@@ -52136,7 +52211,7 @@
       "sourceLimitation": null,
       "subTaskIdentity": "原小问或原整题范围，不由分类拆出新原问",
       "learningEvidence": "仅按学习记录逐事件核，归类不等于接触/完成/掌握",
-      "typeFramework": "先求隐式关系对应的函数值→核所除偏导非零→固定另一变量求导→代点并回核关系",
+      "typeFramework": "原式求函数值并核分支→核隐函数条件及所除偏导非零→固定另一变量两边求导→最后代点→把z当独立输入算-F_x/F_z独立核",
       "knowledgePrerequisiteEventIds": [
         "D15-concept-02"
       ],
@@ -52145,7 +52220,7 @@
       "referenceAnswerSource": "资料/教学备课母本/教师专用预留题/M2-2021-Q13.md",
       "deliveryBoundary": "实际尝试/独立提交后给规范参考答卷和当前类型框架；源页中的简写需按全横线分式与条件重排，不能整页提前发学生。",
       "why": "在(0,2)代入得z+2 ln z=1；左端对z>0严格增，唯一z=1。",
-      "effectiveAnswerFramework": "先求隐式关系对应的函数值→核所除偏导非零→固定另一变量求导→代点并回核关系",
+      "effectiveAnswerFramework": "原式求函数值并核分支→核隐函数条件及所除偏导非零→固定另一变量两边求导→最后代点→把z当独立输入算-F_x/F_z独立核",
       "cleanQuestionSource": "资料/课堂题面/待独立时释放/M2-2021-Q13.md",
       "evidenceScope": "完整原问范围；有编号小问不等于整个父题，来源隔离范围不进入原题完成统计",
       "N1TaskExecutionIndex": "资料/教学备课母本/N1训练与补救/训练执行索引.json"
@@ -52174,7 +52249,7 @@
       "sourceLimitation": null,
       "subTaskIdentity": "原小问或原整题范围，不由分类拆出新原问",
       "learningEvidence": "仅按学习记录逐事件核，归类不等于接触/完成/掌握",
-      "typeFramework": "说明哪些量独立哪些量隐含依赖→对每个自变量求一阶关系→在非零条件下解偏导→比较原问关系",
+      "typeFramework": "说明独立变量与z的依赖→核隐函数正则条件→分别对原关系求一阶偏导→非零条件下解出后按原问组合→用-F_x/F_z与-F_y/F_z独立核",
       "knowledgePrerequisiteEventIds": [
         "D15-concept-02"
       ],
@@ -52183,7 +52258,7 @@
       "referenceAnswerSource": "资料/教学备课母本/教师专用预留题/M2-2026-Q03.md",
       "deliveryBoundary": "实际尝试/独立提交后给规范参考答卷和当前类型框架；源页中的简写需按全横线分式与条件重排，不能整页提前发学生。",
       "why": "分别求偏导后相减，消去公共指数因子。",
-      "effectiveAnswerFramework": "说明哪些量独立哪些量隐含依赖→对每个自变量求一阶关系→在非零条件下解偏导→比较原问关系",
+      "effectiveAnswerFramework": "说明独立变量与z的依赖→核隐函数正则条件→分别对原关系求一阶偏导→非零条件下解出后按原问组合→用-F_x/F_z与-F_y/F_z独立核",
       "cleanQuestionSource": "资料/课堂题面/待独立时释放/M2-2026-Q03.md",
       "evidenceScope": "完整原问范围；有编号小问不等于整个父题，来源隔离范围不进入原题完成统计",
       "N1TaskExecutionIndex": "资料/教学备课母本/N1训练与补救/训练执行索引.json"
@@ -52212,7 +52287,7 @@
       "sourceLimitation": null,
       "subTaskIdentity": "原小问或原整题范围，不由分类拆出新原问",
       "learningEvidence": "仅按学习记录逐事件核，归类不等于接触/完成/掌握",
-      "typeFramework": "区分积分哑变量与上下限依赖→先用基本定理及链式求导→联立解隐式偏导→核隐函数分母与所有边界项",
+      "typeFramework": "区分积分变量与上下限→基本定理核上限和下限的符号→固定另一变量对原隐式关系求导→核F_z非零后解偏导→用-F_x/F_z独立核边界项",
       "knowledgePrerequisiteEventIds": [
         "D15-concept-02",
         "D19-concept-01"
@@ -52222,7 +52297,7 @@
       "referenceAnswerSource": "资料/教学备课母本/逐题备课/M2-2025-Q01.md",
       "deliveryBoundary": "实际尝试/独立提交后给规范参考答卷和当前类型框架；源页中的简写需按全横线分式与条件重排，不能整页提前发学生。",
       "why": "先把积分上下限的导数算准，再对z的复合项求导。",
-      "effectiveAnswerFramework": "区分积分哑变量与上下限依赖→先用基本定理及链式求导→联立解隐式偏导→核隐函数分母与所有边界项",
+      "effectiveAnswerFramework": "区分积分变量与上下限→基本定理核上限和下限的符号→固定另一变量对原隐式关系求导→核F_z非零后解偏导→用-F_x/F_z独立核边界项",
       "cleanQuestionSource": "资料/课堂题面/按当课释放/M2-2025-Q01.md",
       "evidenceScope": "完整原问范围；有编号小问不等于整个父题，来源隔离范围不进入原题完成统计",
       "N1TaskExecutionIndex": "资料/教学备课母本/N1训练与补救/训练执行索引.json"
@@ -52237,7 +52312,7 @@
       "methodNames": [
         "隐函数连续两次偏导"
       ],
-      "firstAction": "固定y，(e^z+x)zx+z=2，令d=e^z+x≠0，zx=\\(\\frac{2-z}d\\)。",
+      "firstAction": "先记$D=e^z+x$并核$D\\ne0$；在该可微隐函数分支固定$y$，第一次求$x$偏导得$Dz_x+z=2$，再相除。",
       "conditions": [
         "原题没有取值点",
         "需要eᶻ+x≠0才能按通常隐函数求导公式相除",
@@ -52253,7 +52328,7 @@
       "sourceLimitation": "按原题交一般z_xx，不添加解析的指定点。",
       "subTaskIdentity": "原小问或原整题范围，不由分类拆出新原问",
       "learningEvidence": "仅按学习记录逐事件核，归类不等于接触/完成/掌握",
-      "typeFramework": "写一阶隐式偏导通式→对指定变量再求导并保留隐函数项→解出二阶通式→不得用一个数值代替通式",
+      "typeFramework": "核隐函数正则分支→固定另一变量写一次隐导关系→对未除开的一次式再求导并保留z的全部链式项→最后解二阶通式→把一阶公式代回独立核，不以单点代替通式",
       "knowledgePrerequisiteEventIds": [
         "D15-concept-02"
       ],
@@ -52262,7 +52337,7 @@
       "referenceAnswerSource": "资料/教学备课母本/逐题备课/M2-2023-Q13.md",
       "deliveryBoundary": "实际尝试/独立提交后给规范参考答卷和当前类型框架；源页中的简写需按全横线分式与条件重排，不能整页提前发学生。",
       "why": "所求为通式，没有指定点",
-      "effectiveAnswerFramework": "写一阶隐式偏导通式→对指定变量再求导并保留隐函数项→解出二阶通式→不得用一个数值代替通式",
+      "effectiveAnswerFramework": "核隐函数正则分支→固定另一变量写一次隐导关系→对未除开的一次式再求导并保留z的全部链式项→最后解二阶通式→把一阶公式代回独立核，不以单点代替通式",
       "cleanQuestionSource": "资料/课堂题面/按当课释放/M2-2023-Q13.md",
       "evidenceScope": "完整原问范围；有编号小问不等于整个父题，来源隔离范围不进入原题完成统计",
       "N1TaskExecutionIndex": "资料/教学备课母本/N1训练与补救/训练执行索引.json"
@@ -52291,7 +52366,7 @@
       "sourceLimitation": null,
       "subTaskIdentity": "原小问或原整题范围，不由分类拆出新原问",
       "learningEvidence": "仅按学习记录逐事件核，归类不等于接触/完成/掌握",
-      "typeFramework": "先求两个一阶偏导→取对应点的两个系数→写系数乘dx与dy之和→核增量符号齐全",
+      "typeFramework": "固定另一变量求两偏导→核可微条件并取目标点系数→写完整dz且保留dx、dy→只代另一变量再求导互核，不能把被求导变量也代成常数",
       "knowledgePrerequisiteEventIds": [
         "D14-concept-02"
       ],
@@ -52300,7 +52375,7 @@
       "referenceAnswerSource": "资料/教学备课母本/逐题备课/M2-2020-Q11.md",
       "deliveryBoundary": "实际尝试/独立提交后给规范参考答卷和当前类型框架；源页中的简写需按全横线分式与条件重排，不能整页提前发学生。",
       "why": "全微分需要指定点的两个偏导；单一外层复合的每个偏导可用已学一元链式，不依赖先讲完整多元复合图。",
-      "effectiveAnswerFramework": "先求两个一阶偏导→取对应点的两个系数→写系数乘dx与dy之和→核增量符号齐全",
+      "effectiveAnswerFramework": "固定另一变量求两偏导→核可微条件并取目标点系数→写完整dz且保留dx、dy→只代另一变量再求导互核，不能把被求导变量也代成常数",
       "cleanQuestionSource": "资料/课堂题面/按当课释放/M2-2020-Q11.md",
       "evidenceScope": "完整原问范围；有编号小问不等于整个父题，来源隔离范围不进入原题完成统计",
       "N1TaskExecutionIndex": "资料/教学备课母本/N1训练与补救/训练执行索引.json"
@@ -52315,7 +52390,7 @@
       "methodNames": [
         "已知曲线限制求全微分"
       ],
-      "firstAction": "第一式在x=0求导得f₁(1,1)+f₂(1,1)=1。",
+      "firstAction": "把路径参数另记t，先核 $(t+1,e^t)=(1,1)$ 对应 $t=0$，$(t,t^2)=(1,1)$ 对应 $t=1>0$，再分别沿路径求导。",
       "conditions": [
         "f可微；两条曲线都须通过(1,1)"
       ],
@@ -52329,7 +52404,7 @@
       "sourceLimitation": null,
       "subTaskIdentity": "原小问或原整题范围，不由分类拆出新原问",
       "learningEvidence": "仅按学习记录逐事件核，归类不等于接触/完成/掌握",
-      "typeFramework": "把各限制曲线写成参数路径→对路径复合关系求导→联立求该点偏导→写全微分并核路径信息是否充分",
+      "typeFramework": "各曲线参数另记t→列里层及各自经过目标点的参数值→分写外层偏导和路径速度→逐条路径相乘再相加→联立后写全微分并回验各路径",
       "knowledgePrerequisiteEventIds": [
         "D14-concept-02",
         "D15-concept-01"
@@ -52339,7 +52414,7 @@
       "referenceAnswerSource": "资料/教学备课母本/教师专用预留题/M2-2021-Q06.md",
       "deliveryBoundary": "实际尝试/独立提交后给规范参考答卷和当前类型框架；源页中的简写需按全横线分式与条件重排，不能整页提前发学生。",
       "why": "第一式在x=0求导得f₁(1,1)+f₂(1,1)=1。",
-      "effectiveAnswerFramework": "把各限制曲线写成参数路径→对路径复合关系求导→联立求该点偏导→写全微分并核路径信息是否充分",
+      "effectiveAnswerFramework": "各曲线参数另记t→列里层及各自经过目标点的参数值→分写外层偏导和路径速度→逐条路径相乘再相加→联立后写全微分并回验各路径",
       "cleanQuestionSource": "资料/课堂题面/待独立时释放/M2-2021-Q06.md",
       "evidenceScope": "完整原问范围；有编号小问不等于整个父题，来源隔离范围不进入原题完成统计",
       "N1TaskExecutionIndex": "资料/教学备课母本/N1训练与补救/训练执行索引.json"
@@ -52370,7 +52445,7 @@
       "sourceLimitation": null,
       "subTaskIdentity": "原小问或原整题范围，不由分类拆出新原问",
       "learningEvidence": "仅按学习记录逐事件核，归类不等于接触/完成/掌握",
-      "typeFramework": "画原变量到代换变量的依赖→逐项写一二阶链式→汇总目标偏导组合→由消项条件定代换参数",
+      "typeFramework": "先记共同指数并核非零→一阶写外乘因子与里层，二阶再乘积及链式→代回按v及各偏导收集→按题意逐个消一阶系数→代v=1、v=x核零阶与一阶项，不另解方程",
       "knowledgePrerequisiteEventIds": [
         "D15-concept-01"
       ],
@@ -52379,7 +52454,7 @@
       "referenceAnswerSource": "资料/教学备课母本/逐题备课/M2-2019-Q20.md",
       "deliveryBoundary": "实际尝试/独立提交后给规范参考答卷和当前类型框架；源页中的简写需按全横线分式与条件重排，不能整页提前发学生。",
       "why": "题意只消偏导系数，展开代换后匹配v_x与v_y的系数即可，无需解偏微分方程。",
-      "effectiveAnswerFramework": "画原变量到代换变量的依赖→逐项写一二阶链式→汇总目标偏导组合→由消项条件定代换参数",
+      "effectiveAnswerFramework": "先记共同指数并核非零→一阶写外乘因子与里层，二阶再乘积及链式→代回按v及各偏导收集→按题意逐个消一阶系数→代v=1、v=x核零阶与一阶项，不另解方程",
       "cleanQuestionSource": "资料/课堂题面/按当课释放/M2-2019-Q20.md",
       "evidenceScope": "完整原问范围；有编号小问不等于整个父题，来源隔离范围不进入原题完成统计",
       "N1TaskExecutionIndex": "资料/教学备课母本/N1训练与补救/训练执行索引.json"
@@ -52392,11 +52467,13 @@
       "task": "选出由fx>0、fy<0必然成立的函数值大小关系。",
       "conditionSources": "设 \\(f(x,y)\\) 具有一阶偏导数，且对任意的 \\((x,y)\\)，都有 \\(\\frac{\\partial f(x,y)}{\\partial x}>0\\)，\\(\\frac{\\partial f(x,y)}{\\partial y}<0\\)，则（ ）。 \\(f(0,0)>f(1,1)\\) \\(f(0,0)<f(1,1)\\) \\(f(0,1)>f(1,0)\\) \\(f(0,1)<f(1,0)\\)",
       "methodNames": [
-        "由偏导数符号比较二元函数值"
+        "合法特殊函数排除（单选）",
+        "折线逐段单调（通法）"
       ],
-      "firstAction": "写f(0,1)<f(1,1)，固定y先增大x。",
+      "firstAction": "先选满足全部偏导符号条件的简单函数，并代原选项所比较的点，不另加题设。",
       "conditions": [
-        "对任意点fx>0说明随x增大而增大；fy<0说明随y增大而减小。"
+        "题设在全部(x,y)∈R²上给f_x>0、f_y<0，所用水平及竖直线段均在定义域内。",
+        "反例必须在题给整个定义域满足全部条件；只在个别点满足偏导符号不够。"
       ],
       "requiredOutputs": "选出由fx>0、fy<0必然成立的函数值大小关系。",
       "stepsSource": "资料/教学备课母本/逐题备课/M2-2017-Q05.md",
@@ -52408,7 +52485,7 @@
       "sourceLimitation": null,
       "subTaskIdentity": "原小问或原整题范围，不由分类拆出新原问",
       "learningEvidence": "仅按学习记录逐事件核，归类不等于接触/完成/掌握",
-      "typeFramework": "只改一个坐标比较一段函数值→用该偏导符号确定增减→分段连接两点→合并严格/非严格方向",
+      "typeFramework": "取满足全部条件的简单函数排除必然命题选项→剩唯一可按单选作答；剩多项或不确定回折线→一次只改一个坐标用偏导符号判断→连接两点并核方向",
       "knowledgePrerequisiteEventIds": [
         "D14-concept-02",
         "D13-concept-04"
@@ -52417,8 +52494,8 @@
       "answerDeliveryEventId": "D14-question-06",
       "referenceAnswerSource": "资料/教学备课母本/逐题备课/M2-2017-Q05.md",
       "deliveryBoundary": "实际尝试/独立提交后给规范参考答卷和当前类型框架；源页中的简写需按全横线分式与条件重排，不能整页提前发学生。",
-      "why": "一次只改一个坐标，沿坐标方向的单调性才可直接使用。",
-      "effectiveAnswerFramework": "只改一个坐标比较一段函数值→用该偏导符号确定增减→分段连接两点→合并严格/非严格方向",
+      "why": "题问必然成立，错误项只需一个符合全部条件的反例；特殊函数能快速排除，无法排除到唯一时再用单调性的折线通法。",
+      "effectiveAnswerFramework": "取满足全部条件的简单函数排除必然命题选项→剩唯一可按单选作答；剩多项或不确定回折线→一次只改一个坐标用偏导符号判断→连接两点并核方向",
       "cleanQuestionSource": "资料/课堂题面/按当课释放/M2-2017-Q05.md",
       "evidenceScope": "完整原问范围；有编号小问不等于整个父题，来源隔离范围不进入原题完成统计",
       "N1TaskExecutionIndex": "资料/教学备课母本/N1训练与补救/训练执行索引.json"
@@ -52447,7 +52524,7 @@
       "sourceLimitation": null,
       "subTaskIdentity": "原小问或原整题范围，不由分类拆出新原问",
       "learningEvidence": "仅按学习记录逐事件核，归类不等于接触/完成/掌握",
-      "typeFramework": "原点偏导用定义→混合偏导保留求导次序→联合极限用路径/统一估计→累次极限单算后分别交判断",
+      "typeFramework": "点值按分段原定义→两轴非零增量差商→混合偏导先查内层存在再按次序→联合极限用统一界、累次极限另算→用可微/连续/偏导存在逻辑链回核",
       "knowledgePrerequisiteEventIds": [
         "D14-concept-01",
         "D15-concept-01"
@@ -52456,8 +52533,8 @@
       "answerDeliveryEventId": "D15-question-06",
       "referenceAnswerSource": "资料/教学备课母本/逐题备课/M2-2020-Q05.md",
       "deliveryBoundary": "实际尝试/独立提交后给规范参考答卷和当前类型框架；源页中的简写需按全横线分式与条件重排，不能整页提前发学生。",
-      "why": "轴线与轴外表达式不同；不能用轴外公式直接代原点。沿x轴差商得fx(0,0)=1",
-      "effectiveAnswerFramework": "原点偏导用定义→混合偏导保留求导次序→联合极限用路径/统一估计→累次极限单算后分别交判断",
+      "why": "轴线与轴外的规则不同，定义中的基点与邻点必须分别选对；各结论涉及不同对象，应按定义逐项核，不能用轴外公式直接代原点。",
+      "effectiveAnswerFramework": "点值按分段原定义→两轴非零增量差商→混合偏导先查内层存在再按次序→联合极限用统一界、累次极限另算→用可微/连续/偏导存在逻辑链回核",
       "cleanQuestionSource": "资料/课堂题面/按当课释放/M2-2020-Q05.md",
       "evidenceScope": "完整原问范围；有编号小问不等于整个父题，来源隔离范围不进入原题完成统计",
       "N1TaskExecutionIndex": "资料/教学备课母本/N1训练与补救/训练执行索引.json"
@@ -52487,7 +52564,7 @@
       "sourceLimitation": null,
       "subTaskIdentity": "原小问或原整题范围，不由分类拆出新原问",
       "learningEvidence": "仅按学习记录逐事件核，归类不等于接触/完成/掌握",
-      "typeFramework": "先用定义求原点偏导→求邻近偏导并核其极限→按全微分余项或充分条件判可微→两项分别下结论",
+      "typeFramework": "实际点值和两轴差商→余项除以距离，用覆盖全部增量的界判可微→合法区域内求邻近偏导，点列或路径核连续→分开下结论，用逻辑链验算，不能反用充分条件",
       "knowledgePrerequisiteEventIds": [
         "D14-concept-01",
         "D14-concept-02"
@@ -52497,7 +52574,7 @@
       "referenceAnswerSource": "资料/教学备课母本/逐题备课/M2-2024-Q05.md",
       "deliveryBoundary": "实际尝试/独立提交后给规范参考答卷和当前类型框架；源页中的简写需按全横线分式与条件重排，不能整页提前发学生。",
       "why": "可微用余项定义，偏导连续性另算，两个结论不能互相替代。",
-      "effectiveAnswerFramework": "先用定义求原点偏导→求邻近偏导并核其极限→按全微分余项或充分条件判可微→两项分别下结论",
+      "effectiveAnswerFramework": "实际点值和两轴差商→余项除以距离，用覆盖全部增量的界判可微→合法区域内求邻近偏导，点列或路径核连续→分开下结论，用逻辑链验算，不能反用充分条件",
       "cleanQuestionSource": "资料/课堂题面/按当课释放/M2-2024-Q05.md",
       "evidenceScope": "完整原问范围；有编号小问不等于整个父题，来源隔离范围不进入原题完成统计",
       "N1TaskExecutionIndex": "资料/教学备课母本/N1训练与补救/训练执行索引.json"
@@ -52593,7 +52670,8 @@
       ],
       "firstAction": "由混合偏导写f(u,v)=\\(\\frac{uv}{25}\\)+A(u)+B(v)",
       "conditions": [
-        "前问f_uv=\\(\\frac{1}{25}\\)；给定的是f_u(u,0)及f(0,v)，两者身份不同。"
+        "前问f_uv=\\(\\frac{1}{25}\\)；给定的是f_u(u,0)及f(0,v)，两者身份不同。",
+        "积分在固定另一变量后的连通区间内进行；本题在题给定义域逐支处理，不能跨不连通分支合并积分常数。"
       ],
       "requiredOutputs": "利用前问混合偏导及两条边界信息求f(u,v)。",
       "stepsSource": "资料/教学备课母本/逐题备课/M2-2024-Q20.md",
@@ -52605,7 +52683,7 @@
       "sourceLimitation": null,
       "subTaskIdentity": "原小问或原整题范围，不由分类拆出新原问",
       "learningEvidence": "仅按学习记录逐事件核，归类不等于接触/完成/掌握",
-      "typeFramework": "先对混合偏导积分并保留任意函数→再对另一变量积分→用两条边界定函数与常数→回验偏导及边界",
+      "typeFramework": "对混合偏导积分留任意单变量函数→再积分→分别使用导数边界和函数值边界→回验混合偏导、两条边界，不能混淆边界所给对象",
       "knowledgePrerequisiteEventIds": [
         "D15-concept-01",
         "D04-concept-01"
@@ -52615,7 +52693,7 @@
       "referenceAnswerSource": "资料/教学备课母本/逐题备课/M2-2024-Q20.md",
       "deliveryBoundary": "实际尝试/独立提交后给规范参考答卷和当前类型框架；源页中的简写需按全横线分式与条件重排，不能整页提前发学生。",
       "why": "对混合偏导积分会留下单变量函数，两条边界恰好分别确定它们。",
-      "effectiveAnswerFramework": "先对混合偏导积分并保留任意函数→再对另一变量积分→用两条边界定函数与常数→回验偏导及边界",
+      "effectiveAnswerFramework": "对混合偏导积分留任意单变量函数→再积分→分别使用导数边界和函数值边界→回验混合偏导、两条边界，不能混淆边界所给对象",
       "cleanQuestionSource": "资料/课堂题面/按当课释放/M2-2024-Q20.md",
       "evidenceScope": "完整原问范围；有编号小问不等于整个父题，来源隔离范围不进入原题完成统计",
       "N1TaskExecutionIndex": "资料/教学备课母本/N1训练与补救/训练执行索引.json"
@@ -52630,7 +52708,7 @@
       "methodNames": [
         "多元复合求导"
       ],
-      "firstAction": "先记u=2x+y、v=3x−y，按链式求g_x=2f_u+3f_v、g_y=f_u−f_v，再对指定变量分别求一次；不以未解释的微分算子记号代替实际求导。",
+      "firstAction": "第一行记u=2x+y、v=3x−y；第二行分写外层偏导与里层导数；第三行写g_x、g_y，再对指定变量逐项求一次。",
       "conditions": [
         "u=2x+y、v=3x-y；二阶连续偏导使f_uv=f_vu。"
       ],
@@ -52644,7 +52722,7 @@
       "sourceLimitation": null,
       "subTaskIdentity": "原小问或原整题范围，不由分类拆出新原问",
       "learningEvidence": "仅按学习记录逐事件核，归类不等于接触/完成/掌握",
-      "typeFramework": "展开外层复合的各个二阶偏导→代入原线性组合→识别系数相消后得到的内层偏导→核变量对应与目标",
+      "typeFramework": "里层及对应域→分写外层和里层偏导→逐路径求一阶，二阶再逐项走链式→条件允许后合混合项→代原线性组合收系数→核变量对应，代简单外层函数检查系数",
       "knowledgePrerequisiteEventIds": [
         "D15-concept-01"
       ],
@@ -52653,7 +52731,7 @@
       "referenceAnswerSource": "资料/教学备课母本/逐题备课/M2-2024-Q20.md",
       "deliveryBoundary": "实际尝试/独立提交后给规范参考答卷和当前类型框架；源页中的简写需按全横线分式与条件重排，不能整页提前发学生。",
       "why": "把三个二阶导数都展开到同一组f_uu、f_uv、f_vv，再合并。",
-      "effectiveAnswerFramework": "展开外层复合的各个二阶偏导→代入原线性组合→识别系数相消后得到的内层偏导→核变量对应与目标",
+      "effectiveAnswerFramework": "里层及对应域→分写外层和里层偏导→逐路径求一阶，二阶再逐项走链式→条件允许后合混合项→代原线性组合收系数→核变量对应，代简单外层函数检查系数",
       "cleanQuestionSource": "资料/课堂题面/按当课释放/M2-2024-Q20.md",
       "evidenceScope": "完整原问范围；有编号小问不等于整个父题，来源隔离范围不进入原题完成统计",
       "N1TaskExecutionIndex": "资料/教学备课母本/N1训练与补救/训练执行索引.json"
@@ -52668,7 +52746,7 @@
       "methodNames": [
         "多元复合求导"
       ],
-      "firstAction": "从df读f_x(0,0)=π、f_y(0,0)=3",
+      "firstAction": "先核$t=1$时$(\\ln t,\\sin\\pi t)=(0,0)$，再由全微分读$f_x(0,0)=\\pi$、$f_y(0,0)=3$",
       "conditions": [
         "x=1时(ln x,sinπx)=(0,0)，故已知偏导可用。"
       ],
@@ -52682,7 +52760,7 @@
       "sourceLimitation": null,
       "subTaskIdentity": "原小问或原整题范围，不由分类拆出新原问",
       "learningEvidence": "仅按学习记录逐事件核，归类不等于接触/完成/掌握",
-      "typeFramework": "先从全微分读出各偏导→代路径的一阶速度并相加→核取值点→交曲线复合导数而非全微分",
+      "typeFramework": "曲线参数另记t并列里层→核路径对应点→全微分读该点外层偏导，分写里层速度→逐路径相乘相加→交指定点导数并核每层因子",
       "knowledgePrerequisiteEventIds": [
         "D14-concept-02",
         "D15-concept-01"
@@ -52692,7 +52770,7 @@
       "referenceAnswerSource": "资料/教学备课母本/教师专用预留题/M2-2026-Q14.md",
       "deliveryBoundary": "实际尝试/独立提交后给规范参考答卷和当前类型框架；源页中的简写需按全横线分式与条件重排，不能整页提前发学生。",
       "why": "全微分系数就是该点偏导，路径经过该点即可套链式法则。",
-      "effectiveAnswerFramework": "先从全微分读出各偏导→代路径的一阶速度并相加→核取值点→交曲线复合导数而非全微分",
+      "effectiveAnswerFramework": "曲线参数另记t并列里层→核路径对应点→全微分读该点外层偏导，分写里层速度→逐路径相乘相加→交指定点导数并核每层因子",
       "cleanQuestionSource": "资料/课堂题面/待独立时释放/M2-2026-Q14.md",
       "evidenceScope": "完整原问范围；有编号小问不等于整个父题，来源隔离范围不进入原题完成统计",
       "N1TaskExecutionIndex": "资料/教学备课母本/N1训练与补救/训练执行索引.json"
@@ -57669,7 +57747,7 @@
       "sourceLimitation": null,
       "subTaskIdentity": "原小问或原整题范围，不由分类拆出新原问",
       "learningEvidence": "仅按学习记录逐事件核，归类不等于接触/完成/掌握",
-      "typeFramework": "求一阶偏导并解全部驻点→逐点核二阶判别→退化点另按定义/路径→交全部极值点及极值",
+      "typeFramework": "核光滑内点及局部/全局所求→解全部驻点→逐点列A、B、C、AC-B²及结论表→退化点回增量或路径→原式核值，按所求交全部点、值及否定结论",
       "knowledgePrerequisiteEventIds": [
         "D16-concept-01"
       ],
@@ -57677,8 +57755,8 @@
       "answerDeliveryEventId": "D16-question-01",
       "referenceAnswerSource": "资料/教学备课母本/逐题备课/M2-2020-Q17.md",
       "deliveryBoundary": "实际尝试/独立提交后给规范参考答卷和当前类型框架；源页中的简写需按全横线分式与条件重排，不能整页提前发学生。",
-      "why": "定义域内部可二次求偏导；驻点只是候选需判别。联立3x²-y=0与24y²-x=0得(0,0)、(\\(\\frac{1}{6}\\),\\(\\frac{1}{12}\\))",
-      "effectiveAnswerFramework": "求一阶偏导并解全部驻点→逐点核二阶判别→退化点另按定义/路径→交全部极值点及极值",
+      "why": "光滑内点的极值必须是驻点，但驻点未必是极值；要收齐候选并逐点判别，再按原问分别交位置和值。",
+      "effectiveAnswerFramework": "核光滑内点及局部/全局所求→解全部驻点→逐点列A、B、C、AC-B²及结论表→退化点回增量或路径→原式核值，按所求交全部点、值及否定结论",
       "cleanQuestionSource": "资料/课堂题面/按当课释放/M2-2020-Q17.md",
       "evidenceScope": "完整原问范围；有编号小问不等于整个父题，来源隔离范围不进入原题完成统计",
       "N1TaskExecutionIndex": "资料/教学备课母本/N1训练与补救/训练执行索引.json"
@@ -57707,7 +57785,7 @@
       "sourceLimitation": null,
       "subTaskIdentity": "原小问或原整题范围，不由分类拆出新原问",
       "learningEvidence": "仅按学习记录逐事件核，归类不等于接触/完成/掌握",
-      "typeFramework": "求一阶偏导并解全部驻点→逐点核二阶判别→退化点另按定义/路径→交全部极值点及极值",
+      "typeFramework": "核光滑内点及局部/全局所求→解全部驻点→逐点列A、B、C、AC-B²及结论表→退化点回增量或路径→原式核值，按所求交全部点、值及否定结论",
       "knowledgePrerequisiteEventIds": [
         "D16-concept-01"
       ],
@@ -57716,7 +57794,7 @@
       "referenceAnswerSource": "资料/教学备课母本/逐题备课/M2-2023-Q18.md",
       "deliveryBoundary": "实际尝试/独立提交后给规范参考答卷和当前类型框架；源页中的简写需按全横线分式与条件重排，不能整页提前发学生。",
       "why": "函数处处光滑，全体极值必在驻点族",
-      "effectiveAnswerFramework": "求一阶偏导并解全部驻点→逐点核二阶判别→退化点另按定义/路径→交全部极值点及极值",
+      "effectiveAnswerFramework": "核光滑内点及局部/全局所求→解全部驻点→逐点列A、B、C、AC-B²及结论表→退化点回增量或路径→原式核值，按所求交全部点、值及否定结论",
       "cleanQuestionSource": "资料/课堂题面/按当课释放/M2-2023-Q18.md",
       "evidenceScope": "完整原问范围；有编号小问不等于整个父题，来源隔离范围不进入原题完成统计",
       "N1TaskExecutionIndex": "资料/教学备课母本/N1训练与补救/训练执行索引.json"
@@ -57745,7 +57823,7 @@
       "sourceLimitation": null,
       "subTaskIdentity": "原小问或原整题范围，不由分类拆出新原问",
       "learningEvidence": "仅按学习记录逐事件核，归类不等于接触/完成/掌握",
-      "typeFramework": "求一阶偏导并解全部驻点→逐点核二阶判别→退化点另按定义/路径→交全部极值点及极值",
+      "typeFramework": "核光滑内点及局部/全局所求→解全部驻点→逐点列A、B、C、AC-B²及结论表→退化点回增量或路径→原式核值，按所求交全部点、值及否定结论",
       "knowledgePrerequisiteEventIds": [
         "D16-concept-01"
       ],
@@ -57754,11 +57832,11 @@
       "referenceAnswerSource": "资料/教学备课母本/逐题备课/M2-2024-Q12.md",
       "deliveryBoundary": "实际尝试/独立提交后给规范参考答卷和当前类型框架；源页中的简写需按全横线分式与条件重排，不能整页提前发学生。",
       "why": "先列全驻点，再用二阶偏导区别极值与鞍点。",
-      "effectiveAnswerFramework": "求一阶偏导并解全部驻点→逐点核二阶判别→退化点另按定义/路径→按本题所求只交全部极值点坐标；函数值作为辅助核验",
+      "effectiveAnswerFramework": "核光滑内点及局部/全局所求→解全部驻点→逐点列A、B、C、AC-B²及结论表→退化点回增量或路径→原式核值，按所求交全部点、值及否定结论",
       "cleanQuestionSource": "资料/课堂题面/按当课释放/M2-2024-Q12.md",
       "evidenceScope": "完整原问范围；有编号小问不等于整个父题，来源隔离范围不进入原题完成统计",
       "N1TaskExecutionIndex": "资料/教学备课母本/N1训练与补救/训练执行索引.json",
-      "rangeSpecificFramework": true
+      "rangeSpecificFramework": "核光滑内点及局部/全局所求→解全部驻点→逐点列A、B、C、AC-B²及结论表→退化点回增量或路径→原式核值，按所求交全部点、值及否定结论"
     },
     {
       "rangeId": "M2-2026-Q19-WHOLE",
@@ -57784,7 +57862,7 @@
       "sourceLimitation": null,
       "subTaskIdentity": "原小问或原整题范围，不由分类拆出新原问",
       "learningEvidence": "仅按学习记录逐事件核，归类不等于接触/完成/掌握",
-      "typeFramework": "求一阶偏导并解全部驻点→逐点核二阶判别→退化点另按定义/路径→交全部极值点及极值",
+      "typeFramework": "核光滑内点及局部/全局所求→解全部驻点→逐点列A、B、C、AC-B²及结论表→退化点回增量或路径→原式核值，按所求交全部点、值及否定结论",
       "knowledgePrerequisiteEventIds": [
         "D16-concept-01"
       ],
@@ -57793,7 +57871,7 @@
       "referenceAnswerSource": "资料/教学备课母本/教师专用预留题/M2-2026-Q19.md",
       "deliveryBoundary": "实际尝试/独立提交后给规范参考答卷和当前类型框架；源页中的简写需按全横线分式与条件重排，不能整页提前发学生。",
       "why": "指数恒正可帮助解驻点，但求x偏导仍须乘积法则。",
-      "effectiveAnswerFramework": "求一阶偏导并解全部驻点→逐点核二阶判别→退化点另按定义/路径→交全部极值点及极值",
+      "effectiveAnswerFramework": "核光滑内点及局部/全局所求→解全部驻点→逐点列A、B、C、AC-B²及结论表→退化点回增量或路径→原式核值，按所求交全部点、值及否定结论",
       "cleanQuestionSource": "资料/课堂题面/待独立时释放/M2-2026-Q19.md",
       "evidenceScope": "完整原问范围；有编号小问不等于整个父题，来源隔离范围不进入原题完成统计",
       "N1TaskExecutionIndex": "资料/教学备课母本/N1训练与补救/训练执行索引.json"
@@ -57822,7 +57900,7 @@
       "sourceLimitation": null,
       "subTaskIdentity": "原小问或原整题范围，不由分类拆出新原问",
       "learningEvidence": "仅按学习记录逐事件核，归类不等于接触/完成/掌握",
-      "typeFramework": "先核隐函数存在条件→由一阶隐导列驻点并回原方程→求驻点二阶型→交合法分支全部极值",
+      "typeFramework": "核F_z非零与隐函数条件→一阶隐导找全部驻点并回原式定分支值→对一次关系再求导，驻点处用z_x=z_y=0简化→逐点列二阶判别表→交全部合法极值并回验",
       "knowledgePrerequisiteEventIds": [
         "D15-concept-02",
         "D16-concept-01"
@@ -57832,7 +57910,7 @@
       "referenceAnswerSource": "资料/教学备课母本/逐题备课/M2-2016-Q17.md",
       "deliveryBoundary": "实际尝试/独立提交后给规范参考答卷和当前类型框架；源页中的简写需按全横线分式与条件重排，不能整页提前发学生。",
       "why": "先隐式求偏导找驻点，再把驻点条件送回原方程确定z。",
-      "effectiveAnswerFramework": "先核隐函数存在条件→由一阶隐导列驻点并回原方程→求驻点二阶型→交合法分支全部极值",
+      "effectiveAnswerFramework": "核F_z非零与隐函数条件→一阶隐导找全部驻点并回原式定分支值→对一次关系再求导，驻点处用z_x=z_y=0简化→逐点列二阶判别表→交全部合法极值并回验",
       "cleanQuestionSource": "资料/课堂题面/按当课释放/M2-2016-Q17.md",
       "evidenceScope": "完整原问范围；有编号小问不等于整个父题，来源隔离范围不进入原题完成统计",
       "N1TaskExecutionIndex": "资料/教学备课母本/N1训练与补救/训练执行索引.json"
@@ -57845,11 +57923,12 @@
       "task": "判断面积和最小值是否存在并求最小值。",
       "conditionSources": "将长为2m的铁丝分成三段，依次围成圆、正方形与正三角形。三个图形的面积之和是否存在最小值？若存在，求出最小值。",
       "methodNames": [
-        "约束最值"
+        "拉格朗日乘数法与增量代回证明取得"
       ],
-      "firstAction": "写A=\\(\\frac{c^2}{4\\pi}\\)+\\(\\frac{s^2}{16}\\)+\\(\\frac{t^2}{12\\sqrt3}\\)。",
+      "firstAction": "把三段都设为周长，写目标面积、严格正范围与总长度约束，再核约束梯度。",
       "conditions": [
-        "设c,s,t>0且c+s+t=2，单位米；等号长度均正所以符合三段要求。"
+        "三段周长c、s、t严格为正，和为2，不能混用边长与周长。",
+        "约束梯度(1,1,1)非零；开可行域不直接套闭有界最值定理，需另证全域下界在候选处取得。"
       ],
       "requiredOutputs": "判断面积和最小值是否存在并求最小值。",
       "stepsSource": "资料/教学备课母本/逐题备课/M2-2018-Q19.md",
@@ -57861,7 +57940,7 @@
       "sourceLimitation": null,
       "subTaskIdentity": "原小问或原整题范围，不由分类拆出新原问",
       "learningEvidence": "仅按学习记录逐事件核，归类不等于接触/完成/掌握",
-      "typeFramework": "把几何条件译为目标与约束→核可行域与边界可达性→用消元/乘数求候选→比较全部边界并说明最值存在",
+      "typeFramework": "设三段周长写目标、正长度范围和约束→核约束梯度非零→乘数条件用交叉相乘消元，不除可能为零式→代约束定候选→增量代回证明全域下界确实取得→代回约束与可行点比较核单位",
       "knowledgePrerequisiteEventIds": [
         "D16-concept-02"
       ],
@@ -57869,12 +57948,12 @@
       "answerDeliveryEventId": "D16-question-05",
       "referenceAnswerSource": "资料/教学备课母本/逐题备课/M2-2018-Q19.md",
       "deliveryBoundary": "实际尝试/独立提交后给规范参考答卷和当前类型框架；源页中的简写需按全横线分式与条件重排，不能整页提前发学生。",
-      "why": "以三段周长为变量，把几何问题化为正二次式。",
-      "effectiveAnswerFramework": "把三段周长译为面积和及正长度约束→用具体加权柯西给全可行域下界→解等号长度并核三段正且总长2→由下界实际取得报告最小值与单位",
+      "why": "三段长度相互约束，不能只找无约束驻点。乘数条件给出可行候选，但允许范围是开集，必须再给全范围比较，才能回答最小值是否取得。",
+      "effectiveAnswerFramework": "设三段周长写目标、正长度范围和约束→核约束梯度非零→乘数条件用交叉相乘消元，不除可能为零式→代约束定候选→增量代回证明全域下界确实取得→代回约束与可行点比较核单位",
       "cleanQuestionSource": "资料/课堂题面/按当课释放/M2-2018-Q19.md",
       "evidenceScope": "完整原问范围；有编号小问不等于整个父题，来源隔离范围不进入原题完成统计",
       "N1TaskExecutionIndex": "资料/教学备课母本/N1训练与补救/训练执行索引.json",
-      "rangeSpecificFramework": true
+      "rangeSpecificFramework": "设三段周长写目标、正长度范围和约束→核约束梯度非零→乘数条件用交叉相乘消元，不除可能为零式→代约束定候选→增量代回证明全域下界确实取得→代回约束与可行点比较核单位"
     },
     {
       "rangeId": "M2-2025-Q19-WHOLE",
@@ -57889,7 +57968,8 @@
       ],
       "firstAction": "对x积分得f=-x²e^{-y}+h(y)，与f_y比较得h′=-(y+1)e^{-y}，结合初值求f=(y+2-x²)e^{-y}",
       "conditions": [
-        "f_x=-2xe^{-y}、f_y=e^{-y}(x²-y-1)，f(0,0)=2；原题没有编号小问。"
+        "f_x=-2xe^{-y}、f_y=e^{-y}(x²-y-1)，f(0,0)=2；原题没有编号小问。",
+        "积分在固定另一变量后的连通区间内进行；本题在题给定义域逐支处理，不能跨不连通分支合并积分常数。"
       ],
       "requiredOutputs": "由全微分与初值求f(x,y)，并求其全部极值。",
       "stepsSource": "资料/教学备课母本/逐题备课/M2-2025-Q19.md",
@@ -57901,7 +57981,7 @@
       "sourceLimitation": null,
       "subTaskIdentity": "原小问或原整题范围，不由分类拆出新原问",
       "learningEvidence": "仅按学习记录逐事件核，归类不等于接触/完成/掌握",
-      "typeFramework": "从全微分/偏导与初值恢复函数→两个偏导回验→解全部驻点→逐点分类并交值及坐标",
+      "typeFramework": "从全微分或偏导恢复函数并保留任意单变量函数→两偏导与初值回验→解全部驻点→逐点列二阶判别表→交函数及全部极值点、值与否定结论",
       "knowledgePrerequisiteEventIds": [
         "D14-concept-02",
         "D16-concept-01"
@@ -57911,7 +57991,7 @@
       "referenceAnswerSource": "资料/教学备课母本/逐题备课/M2-2025-Q19.md",
       "deliveryBoundary": "实际尝试/独立提交后给规范参考答卷和当前类型框架；源页中的简写需按全横线分式与条件重排，不能整页提前发学生。",
       "why": "全微分先确定函数，再把完整函数交给驻点判别。",
-      "effectiveAnswerFramework": "从全微分/偏导与初值恢复函数→两个偏导回验→解全部驻点→逐点分类并交值及坐标",
+      "effectiveAnswerFramework": "从全微分或偏导恢复函数并保留任意单变量函数→两偏导与初值回验→解全部驻点→逐点列二阶判别表→交函数及全部极值点、值与否定结论",
       "cleanQuestionSource": "资料/课堂题面/按当课释放/M2-2025-Q19.md",
       "evidenceScope": "完整原问范围；有编号小问不等于整个父题，来源隔离范围不进入原题完成统计",
       "N1TaskExecutionIndex": "资料/教学备课母本/N1训练与补救/训练执行索引.json"
@@ -57928,7 +58008,8 @@
       ],
       "firstAction": "承用P01：g_x=(4x-2y)e^-y。固定y积分得g=(2x²-2xy)e^-y+C(y)。",
       "conditions": [
-        "见独立推导各步的显式前提与分支；不得删去原题条件"
+        "见独立推导各步的显式前提与分支；不得删去原题条件",
+        "积分在固定另一变量后的连通区间内进行；本题在题给定义域逐支处理，不能跨不连通分支合并积分常数。"
       ],
       "requiredOutputs": "求f的表达式与全部极值",
       "stepsSource": "资料/教学备课母本/教师专用预留题/M2-2022-Q20.md",
@@ -57940,7 +58021,7 @@
       "sourceLimitation": null,
       "subTaskIdentity": "原小问或原整题范围，不由分类拆出新原问",
       "learningEvidence": "仅按学习记录逐事件核，归类不等于接触/完成/掌握",
-      "typeFramework": "从全微分/偏导与初值恢复函数→两个偏导回验→解全部驻点→逐点分类并交值及坐标",
+      "typeFramework": "从全微分或偏导恢复函数并保留任意单变量函数→两偏导与初值回验→解全部驻点→逐点列二阶判别表→交函数及全部极值点、值与否定结论",
       "knowledgePrerequisiteEventIds": [
         "D14-concept-02",
         "D16-concept-01"
@@ -57950,7 +58031,7 @@
       "referenceAnswerSource": "资料/教学备课母本/教师专用预留题/M2-2022-Q20.md",
       "deliveryBoundary": "实际尝试/独立提交后给规范参考答卷和当前类型框架；源页中的简写需按全横线分式与条件重排，不能整页提前发学生。",
       "why": "第一问输出g_x可直接积分，但积分常数是另一个变量的函数。",
-      "effectiveAnswerFramework": "从全微分/偏导与初值恢复函数→两个偏导回验→解全部驻点→逐点分类并交值及坐标",
+      "effectiveAnswerFramework": "从全微分或偏导恢复函数并保留任意单变量函数→两偏导与初值回验→解全部驻点→逐点列二阶判别表→交函数及全部极值点、值与否定结论",
       "cleanQuestionSource": "资料/课堂题面/待独立时释放/M2-2022-Q20.md",
       "evidenceScope": "完整原问范围；有编号小问不等于整个父题，来源隔离范围不进入原题完成统计",
       "N1TaskExecutionIndex": "资料/教学备课母本/N1训练与补救/训练执行索引.json"
