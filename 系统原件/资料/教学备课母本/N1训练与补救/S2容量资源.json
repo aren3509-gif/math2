@@ -3,7 +3,7 @@
   "notLearningFacts": true,
   "notLearnerTiming": true,
   "source": "方案\\覆盖与容量\\逐日执行事件.json",
-  "sourceSHA256": "ea7ab100493d47247841138fdd31ea2e4bed78bbbaa8c9307ed8456bae8d8225",
+  "sourceSHA256": "a614beae24e5101cfed81432b3d4a36814a00a5d7c1d949d697727738df7e2f9",
   "status": "容量及来源保留；当前是否准备接受只读系统状态activeMaintenance及本批实际回执，不在资源文件另存已通过/待通过副本。",
   "daily": [
     {
@@ -1255,7 +1255,9 @@
       "replacementMaximumMinutes": 25,
       "repairExampleMinutes": 20,
       "repairExampleRemainder": 5,
-      "conditions": "原问未开始；D30共享仅1，默认没有25分钟返回位置。先锁足额真实返回和前置，才可释放原位25。"
+      "conditions": [
+        "Fy=3(y²+1)>0，隐函数局部唯一可导；驻点只由x²−1决定。"
+      ]
     },
     {
       "routeId": "D28-repair40-return40",
@@ -1267,7 +1269,11 @@
       "returnMinutes": 40,
       "replacementResourceId": "S2-borrow-D28-question-01",
       "replacementMaximumMinutes": 40,
-      "conditions": "原问未开始且前问真实完成；当前D30共享1不够40，默认未获返回容量。必须先实际获得不少于40的单一完整返回资源再置换；不能预授25与40共65。",
+      "conditions": [
+        "\\(a>0\\)，\\(f\\) 在 \\([-a,a]\\) 具有二阶连续导数。",
+        "本问在开区间内取得极值，故存在内部极值点 \\(c\\)；不要求 \\(f(0)=0\\)。",
+        "目标是 \\(\\ge\\) 及端点差 \\(|f(a)-f(-a)|\\)。"
+      ],
       "defaultReturnCapacityAvailable": false
     }
   ],

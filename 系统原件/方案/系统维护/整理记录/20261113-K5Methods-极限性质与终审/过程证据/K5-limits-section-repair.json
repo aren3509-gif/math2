@@ -1,0 +1,88 @@
+{
+  "authorRepairOnly": true,
+  "notIndependentAcceptance": true,
+  "files": [
+    {
+      "path": "系统原件/资料/教学备课母本/教师专用预留题/M2-2021-Q01.md",
+      "beforeSHA256": "1c7d3574849a1e01caf699a7ae2c89f43fd81af6de9aa3d1f25b65cb3ecf0bf1",
+      "afterSHA256": "be13c62d9141311b12360bc07a471d5e0028e8129614a7492d5f8781f56fd03e",
+      "insertedHeading": "#### 参考推导与答卷依据（教师使用）",
+      "parentHeading": "### 提交后的实际讲解与规范答卷",
+      "otherBytesRestorableExactly": true,
+      "proofBodyCharacters": 239,
+      "proofStart": "1. 由 \\(e^{t^3}-1\\sim t^3\\) 且 \\(t\\ge0\\)，积分的比较给出 \\(J(u)\\sim\\frac{u^4}{4}\\)。也可用洛必达核 \\(\\lim_{u\\to0^+}\\frac{J(u)}{u^4}=\\lim_{u\\to0^+}\\frac{e^{u^3}-1}{4u^3}=\\frac14\\)。\n\n2. 代回 \\(u=x^2\\)，原"
+    },
+    {
+      "path": "系统原件/资料/教学备课母本/逐题备课/M2-2023-Q11.md",
+      "beforeSHA256": "e9a2ba80a3038e2d128cd73b2beb9ca53980b70f52ddc7e582a2ce0a8cc9b141",
+      "afterSHA256": "1f3fe328acdeb40ac8009f9728e5af963784efdb96b6d600c97ff6efc726d548",
+      "insertedHeading": "#### 参考推导与答卷依据（教师使用）",
+      "parentHeading": "### 提交后的实际讲解与规范答卷",
+      "otherBytesRestorableExactly": true,
+      "proofBodyCharacters": 917,
+      "proofStart": "1. 由等价无穷小知$g(x)\\to0$。因为$0\\le e^{x^2}-1\\le e^{x^2}-\\cos x=g(x)$，夹逼得$e^{x^2}\\to1$，再取连续的对数得$x^2\\to0$，所以$x\\to0$。 此时$f=(a+1)x+(b-\\frac12)x^2+o(x^2)$。\n\n2. g=(1+x²+o(x²))−(1−\\(\\frac{x^2}{"
+    },
+    {
+      "path": "系统原件/资料/教学备课母本/教师专用预留题/M2-2026-Q12.md",
+      "beforeSHA256": "790767e4f40e52c10150d8f6075c2032b48e8c31b976a5edc12027fea39f48f9",
+      "afterSHA256": "effaf7cc753ed3f61e86dcb648dcf506ce46b01d81013b35d1efee455cf934bc",
+      "insertedHeading": "#### 参考推导与答卷依据（教师使用）",
+      "parentHeading": "### 提交后的实际讲解与规范答卷",
+      "otherBytesRestorableExactly": true,
+      "proofBodyCharacters": 799,
+      "proofStart": "1. 通分为$\\frac{\\sin x-\\ln(1+x)}{x\\sin x}$\n\n2. 展开sin x=x+O(x³)、$\\ln (1+x)=x-\\frac{x^2}{2}+O(x^{3})$，故分子$=\\frac{x^2}{2}+O(x^{3})$\n\n3. 分母∼x²，得极限$\\frac{1}{2}$；核不能分别对发散两项取极限\n\n本题不可省的依据与输出："
+    },
+    {
+      "path": "系统原件/资料/教学备课母本/教师专用预留题/M2-2020-Q02.md",
+      "beforeSHA256": "0ffd9a3283f412ef0915ddd7249daaa7c6e8ef27473a85968278132933be988c",
+      "afterSHA256": "5a2b66ef7393df82b089ef444e54594805475c50310345b8461445e0ccbae40b",
+      "insertedHeading": "#### 参考推导与答卷依据（教师使用）",
+      "parentHeading": "### 提交后的实际讲解与规范答卷",
+      "otherBytesRestorableExactly": true,
+      "proofBodyCharacters": 496,
+      "proofStart": "1. 在 \\(x=0\\) 附近 \\(|1+x|=1+x\\)，且 \\(\\frac{\\ln(1+x)}{e^x-1}\\to1\\)。故 \\(\\lim_{x\\to0}f(x)=-\\frac1{2e}\\)，为可去间断点，不计入第二类。\n\n2. 在 \\(x=-1\\)，指数趋 \\(e^{-\\frac{1}{2}}>0\\)，分母趋 \\(3(1-e^{-1})>0\\)，而 \\"
+    },
+    {
+      "path": "系统原件/资料/教学备课母本/逐题备课/M2-2023-Q03.md",
+      "beforeSHA256": "b46acc3c59386c0f5ee01d39ab80d8e10559d7ddfa45c23f251d62670d5be6b0",
+      "afterSHA256": "9f53bcef7bcff11ce331fbdc53c4f4b81e56f4a009283d7b18eef1c599ed1a9b",
+      "insertedHeading": "#### 参考推导与答卷依据（教师使用）",
+      "parentHeading": "### 交流后给的规范参考答卷",
+      "otherBytesRestorableExactly": true,
+      "proofBodyCharacters": 514,
+      "proofStart": "由首项及对正的第一象限角成立的0小于sin t小于t，\n\\[\n0<x_{n+1}<x_n\\le\\frac12.\n\\]\n故x_n收敛，设极限为L，则\n\\[\nL\\in\\left[0,\\frac12\\right],\\qquad L=\\sin L,\n\\]\n从而L=0。又\n\\[\n0<y_n\\le\\frac12,\\qquad\ny_{n+1}\\le\\frac12y_n,\n"
+    },
+    {
+      "path": "系统原件/资料/教学备课母本/逐题备课/M2-2016-Q15.md",
+      "beforeSHA256": "fad653f9ec818d320dff1a20ecb721f5ff9522123c6b75582d4ba886e5f5a5a7",
+      "afterSHA256": "87bb0c3396b21fae1e5cfb19bdb479d216bb1312442c91dbe6177e0b4bd20cb1",
+      "insertedHeading": "### 参考推导与答卷依据（教师使用）",
+      "parentHeading": "## 接手交流后：完整规范参考答卷",
+      "otherBytesRestorableExactly": true,
+      "proofBodyCharacters": 680,
+      "proofStart": "因\\(B(x)=\\cos2x+2x\\sin x\\to1>0\\)，在0的某个去心邻域内可定义\n\n\\[\nY(x)=B(x)^{\\frac1{x^4}},\\qquad\n\\ln Y(x)=\\frac{\\ln B(x)}{x^4}.\n\\]\n\n由有限泰勒展开，\n\n\\[\n\\begin{aligned}\nB(x)\n&=\\left(1-2x^2+\\frac23x^4+o(x^"
+    },
+    {
+      "path": "系统原件/资料/教学备课母本/逐题备课/M2-2019-Q09.md",
+      "beforeSHA256": "5e370dc0f1b6449157a4270b1120b16d09e1ffe342764b4f6deebb4efaa9ea6b",
+      "afterSHA256": "c21d73e1049c0ab31e1d3d5781cac83a1b10dbfc70f9b61b3381c57dbabb603c",
+      "insertedHeading": "### 参考推导与答卷依据（教师使用）",
+      "parentHeading": "## 接手交流后：完整规范参考答卷",
+      "otherBytesRestorableExactly": true,
+      "proofBodyCharacters": 513,
+      "proofStart": "因\\(x+2^x\\to1\\)，在0的某个去心邻域内有\\(x+2^x>0\\)。设\n\n\\[\nY(x)=(x+2^x)^{\\frac2x}.\n\\]\n\n则\n\n\\[\n\\ln Y(x)=\\frac{2\\ln(x+2^x)}x.\n\\]\n\n这是零比零型；分子分母在该去心邻域可导，分母导数为1。由洛必达法则，\n\n\\[\n\\begin{aligned}\n\\lim_{x\\to0}\\"
+    },
+    {
+      "path": "系统原件/资料/教学备课母本/逐题备课/M2-2019-Q01.md",
+      "beforeSHA256": "28d5d6d1326c5d1e52907cf6ea4f7400c594b7b0803411a1ba2343456fe6ac35",
+      "afterSHA256": "15e33c4075c55a81b7d0f3e731da89bf6e18079b76e34279f1eae40039381d73",
+      "insertedHeading": "### 参考推导与答卷依据（教师使用）",
+      "parentHeading": "## M2-2019-Q01-WHOLE；正式编号推导之前",
+      "otherBytesRestorableExactly": true,
+      "proofBodyCharacters": 510,
+      "proofStart": "1. 由 $\\cos x\\to1$ 先核0附近非零，写 $x-\\tan x=\\frac{x\\cos x-\\sin x}{\\cos x}$，再使用C2已教的正弦、余弦展开；不直接调用未教的正切展开表。\n\n2. 用 $\\cos x=1-\\frac{x^2}{2}+o(x^2)$、$\\sin x=x-\\frac{x^3}{6}+o(x^3)$，得 $x\\cos x"
+    }
+  ],
+  "affectedFieldPlan": "/tmp/K5-limits-section-plan-fields.json",
+  "sharedJSONWritten": false
+}

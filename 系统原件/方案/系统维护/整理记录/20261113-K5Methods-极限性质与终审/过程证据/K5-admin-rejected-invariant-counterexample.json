@@ -1,0 +1,10 @@
+{
+  "passed": false,
+  "scope": "已修复的中间脚本漏检反例，保留失败证据",
+  "scriptRawSHA256": "8c712c2e0aa9aa53565f3dfa9d089966c35262408f21605dbf5597f805382adc",
+  "case": "一处当前eventId=D30-review_spare-01但capacityMinutes仍旧15，另三处已正确1",
+  "observedScriptPassed": true,
+  "acceptedCorrectionCount": 3,
+  "expectedScriptPassed": false,
+  "resolvedBy": "最终脚本强制四条referenceCorrections全部实际匹配；最终同反例已拒绝"
+}

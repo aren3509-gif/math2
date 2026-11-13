@@ -1,0 +1,184 @@
+
+### M2-2016-Q01-WHOLE L01
+原题：设 $\alpha_1=x(\cos\sqrt{x}-1)$，$\alpha_2=\sqrt{x}\ln(1+\sqrt[3]{x})$，$\alpha_3=\sqrt[3]{x+1}-1$。当 $x\to0^+$ 时，以上3个无穷小量按照从低阶到高阶的排序是（ ）。 $\alpha_1,\alpha_2,\alpha_3$ $\alpha_2,\alpha_3,\alpha_1$ $\alpha_2,\alpha_1,\alpha_3$ $\alpha_3,\alpha_2,\alpha_1$
+target：将三个无穷小按从低阶到高阶排序。
+why：JL-1＋JL-4。先各找最先不为零的一项，再比较x的指数，避免直接比三个复杂式。
+firstAction：写α1=x(cos√x−1)，并在旁标u=√x。
+conditions：['x→0+保证分数幂有定义，并使幂次比较适用。']
+effectiveAnswerFramework：JL-1＋JL-4：逐个确定内变量趋向→求首个非零主项并保系数→用比值/阶次比较→按题目高低顺序交结果
+
+### M2-2016-Q15-WHOLE L05
+原题：求极限 $\displaystyle\lim_{x\to0}(\cos2x+2x\sin x)^{1/x^4}$。
+target：求(cos2x+2x sinx)^(1/x⁴)的极限。
+why：JL-3＋JL-1（四阶展开）。正底数趋1，取对数将幂转为除以四次幂的商；实际二阶相消，需要四阶首项与余项，最后指数还原。
+firstAction：记 $B(x)=\cos2x+2x\sin x$，由 $B(x)\to1>0$ 核邻域正性，设 $Y(x)=B(x)^{\frac1{x^4}}$ 并写 $\ln Y(x)=\frac{\ln B(x)}{x^4}$；不先设原极限存在。
+conditions：['底数在0附近为正，x非零，原题两侧趋近', '有限泰勒余项保到四阶，相消后再定首项', 'u非零由u与x四次幂的比值极限为正推出', '最后由指数连续性确认存在']
+effectiveAnswerFramework：JL-3＋JL-1（四阶展开）：核方向与局部正性→定义正底幂并取对数→保四阶与余项、合并相消项→用已教对数比值求极限→指数还原并核原所求
+
+### M2-2017-Q01-WHOLE C01
+原题：若函数 \[f(x)=\begin{cases}\frac{1-\cos\sqrt x}{ax},&x>0,\\b,&x\le0,\end{cases}\] 在 \(x=0\) 处连续，则（ ）。 \(ab=\frac12\) \(ab=-\frac12\) \(ab=0\) \(ab=2\)
+target：确定使f在0连续的a、b关系。
+why：JL-6＋JL-1（第1天整块等价）。连续要点值与各侧极限匹配；右段先核分母，再把整个一减余弦对应已教结构，不拆开常数和余弦各算。
+firstAction：先由右段$x>0$及$ax\ne0$得$a\ne0$，列$f(0)$与左、右极限；右侧对应$u=\sqrt{x}\to0^+$的整体$1-\cos u$。
+conditions：['$a\\ne0$在首次使用右段分式前推出；约分时还须$x>0$。', '$u=\\sqrt{x}\\to0^+$；只替换完整的$1-\\cos u$，第1天已教的局部等价足够。']
+effectiveAnswerFramework：JL-6（本题工具按实际前置）：先找出分段交接位置及各段公式的必要条件→在每个交接位置求点值和两侧极限→列三者相等并解参数→把结果与最初列出的条件对照
+
+### M2-2017-Q03-WHOLE L07
+原题：设数列 \(\{x_n\}\) 收敛，则（ ）。 当 \(\lim\limits_{n\to\infty}\sin x_n=0\) 时，\(\lim\limits_{n\to\infty}x_n=0\)。 当 \(\lim\limits_{n\to\infty}(x_n+\sqrt{|x_n|})=0\) 时，\(\lim\limits_{n\to\infty}x_n=0\)。 当 \(\lim\limits_{n\to\infty}(x_n+x_n^2)=0\) 时，\(\lim\limits_{n\to\infty}x_n=0\)。 当 \(\lim\limits_{n\to\infty}(x_n+\sin x_n)=0\) 时，\(\lim\limits_{n\to\infty}x_n=0\)。
+target：在数列已收敛条件下，判断哪个复合极限为0能推出原极限为0。
+why：JL-5。已知原数列收敛，先把四个复合极限化为关于极限值的方程；反推原极限为零，须排除方程的所有非零解。本题用正弦的正负、界限和奇性即可完成。
+firstAction：设xn→L，对四个连续复合式分别写h(L)=0。
+conditions：['先由已知收敛设 \\(x_n\\to L\\in\\mathbb R\\)；本题四个外层函数均在实数上连续，所以输入趋 \\(L\\) 时输出趋向代入 \\(L\\) 的值。', '正弦按弧度理解：\\(0<t\\le1<\\pi\\) 时 \\(\\sin t>0\\)，全实数上 \\(-1\\le\\sin t\\le1\\)，并且 \\(\\sin(-t)=-\\sin t\\)。']
+effectiveAnswerFramework：JL-5：保留已知原数列收敛条件→把复合极限写成极限值方程→核是否唯一迫使原极限为零→排除其他解
+
+### M2-2018-Q01-WHOLE L06
+原题：若 \(\displaystyle\lim\limits_{x\to0}(e^x+ax^2+bx)^{\frac1{x^2}}=1\)，则（ ）。 \(a=\frac12,b=-1\) \(a=-\frac12,b=-1\) \(a=\frac12,b=1\) \(a=-\frac12,b=1\)
+target：由给定极限等于1确定a、b。
+why：JL-3＋JL-1。底数趋1，取对数后要求二阶归一化极限等于0。
+firstAction：先记\(B(x)=e^x+ax^2+bx\)，由\(B(x)\to1>0\)核近零正性；设\(Y(x)=B(x)^{\frac1{x^2}}\)，再写\(\ln Y(x)=\frac{\ln B(x)}{x^2}\)。
+conditions：['底数在0附近趋1因而为正；x从两侧趋0。']
+effectiveAnswerFramework：JL-3＋JL-1：取对数把目标转成对数极限→消除导致发散的低阶系数→匹配剩余系数求参数→代回核正性与原极限
+
+### M2-2018-Q03-WHOLE C01
+原题：设函数 \[f(x)=\begin{cases}-1,&x<0,\\1,&x\ge0,\end{cases}\qquad g(x)=\begin{cases}2-ax,&x\le-1,\\x,&-1<x<0,\\x-b,&x\ge0,\end{cases}\] 若 \(f(x)+g(x)\) 在 \(\mathbb R\) 上连续，则（ ）。 \(a=3,b=1\) \(a=3,b=2\) \(a=-3,b=1\) \(a=-3,b=2\)
+target：确定使f+g全实轴连续的a、b。
+why：JL-6（本题工具按实际前置）。先把f+g在各段写出，连续只需查−1与0。
+firstAction：写h=f+g并圈出x=−1、0。
+conditions：['各开区间表达式连续；−1和0点值所属分段不同。']
+effectiveAnswerFramework：JL-6（本题工具按实际前置）：先找出分段交接位置及各段公式的必要条件→在每个交接位置求点值和两侧极限→列三者相等并解参数→把结果与最初列出的条件对照
+
+### M2-2018-Q21-WHOLE L16
+原题：设数列 \(\{x_n\}\) 满足：\(x_1>0\)，\(x_ne^{x_{n+1}}=e^{x_n}-1\)（n=1，2，…）。证明 \(\{x_n\}\) 收敛，并求 \(\lim\limits_{n\to\infty}x_n\)。
+target：证明递推数列收敛并求极限。
+why：JL-5＋JL-4。从指数平均斜率夹在1与e^x之间得到下一项正且更小。
+firstAction：以\(x_1>0\)为归纳起点；在当前\(x_n>0\)的假设下，先证\(1<\frac{e^{x_n}-1}{x_n}<e^{x_n}\)，再合法取对数表示\(x_{n+1}\)。
+conditions：['初值\\(x_1>0\\)；每一步先在\\(x_n>0\\)下证明对数真数大于1，再得\\(0<x_{n+1}<x_n\\)，由归纳保证全列正性，不能以未证全列正性作前提。']
+effectiveAnswerFramework：JL-5＋JL-4：证明递推保持定义域→分别证明有界与单调→先获收敛→解极限方程并排除不可达根
+
+### M2-2019-Q01-WHOLE L02
+原题：当 \(x\to0\) 时，若 \(x-\tan x\) 与 \(x^k\) 是同阶无穷小，则 \(k=\)（ ）。 \(1\) \(2\) \(3\) \(4\)
+target：确定同阶无穷小的指数k
+why：JL-1。同阶要比较整个差与候选幂的比值；直接把正切替成x会丢掉抵消后首项，改写为正弦/余弦能使用刚教的有限展开。
+firstAction：由 $\cos x\to1$ 先核0附近非零，写 $x-\tan x=\frac{x\cos x-\sin x}{\cos x}$，再使用C2已教的正弦、余弦展开；不直接调用未教的正切展开表。
+conditions：['原题两侧趋0，cos在邻域非零', '正弦保三阶、余弦保二阶并连同外乘x保留余项', '同阶只要求比值有限非零，不要求正数或等于1']
+effectiveAnswerFramework：JL-1：先核趋近方向及分母非零→把相消式展开到首个非零项并保留余项→逐个比较与候选幂的比值→按有限非零定义确定同阶并交选项
+
+### M2-2019-Q09-WHOLE L05
+原题：$\displaystyle\lim\limits_{x\to0}(x+2^x)^{\frac2x}=$ ______。
+target：求幂指型极限
+why：JL-3＋JL-2（一次洛必达）。底数趋1且在邻域正，先对正表达式取对数得到零比零商，一次洛必达求出对数极限，再由指数连续性还原。
+firstAction：由 $x+2^x\to1>0$ 核邻域正性，对 $x\ne0$ 设 $Y(x)=(x+2^x)^{\frac2x}$，写 $\ln Y(x)=\frac{2\ln(x+2^x)}x$；没有预先假设原极限存在。
+conditions：['原题两侧趋0，底数在某邻域为正且x非零', '对数商零比零、去心可导、分母导数1非零，导数比两侧极限存在', '先求对数表达式极限，最后指数还原']
+effectiveAnswerFramework：JL-3＋JL-2（一次洛必达）：核方向与底数局部正性→定义幂并取对数→核零比零、去心可导与分母导数非零→一次分别求导求导数比极限→指数还原并核原所求
+
+### M2-2020-Q01-WHOLE L01
+原题：当 \(x\to0^+\) 时，下列无穷小量中最高阶的是（ ）。 \(\displaystyle\int_0^x(e^{t^2}-1)\,dt\) \(\displaystyle\int_0^x\ln(1+\sqrt{t^3})\,dt\) \(\displaystyle\int_0^{\sin x}\sin t^2\,dt\) \(\displaystyle\int_0^{1-\cos x}\sqrt{\sin^3t}\,dt\)
+target：当x→0+时，比较四个题给变上限积分无穷小量，选出最高阶者。
+why：JL-1＋JL-4。被积函数可等价为幂函数且变上限趋零；必须先计入上限的阶。将被积函数写成c t^p，积分主项为\(\frac{c u^{p+1}}{p+1}\)，要求p>-1
+firstAction：将被积函数写成c t^p，积分主项为\(\frac{c u^{p+1}}{p+1}\)，要求p>-1
+conditions：['x→0+；四项上限并不相同；选的是最高阶']
+effectiveAnswerFramework：JL-1＋JL-4：逐个确定内变量趋向→求首个非零主项并保系数→用比值/阶次比较→按题目高低顺序交结果
+
+### M2-2020-Q02-WHOLE C02
+原题：函数 \(f(x)=\frac{e^{\frac{1}{x-1}}\ln|1+x|}{(e^x-1)(x-2)}\) 的第二类间断点的个数为（ ）。 \(1\) \(2\) \(3\) \(4\)
+target：求题给分式函数$\frac{e^{\frac{1}{x-1}}\ln|1+x|}{(e^x-1)(x-2)}$的第二类间断点个数。
+why：JL-6＋JL-3。这些是表达式可能失去意义的全部有限位置；每个其余开区间内各因子连续，所以只需逐点检查这些位置的单侧极限。
+firstAction：分别从 \(\ln|1+x|\)、\(\frac1{x-1}\) 和分母找出 \(-1,1,0,2\)，按从小到大列为 \(-1,0,1,2\)。
+conditions：['候选点为−1、0、1、2；对数含绝对值；只计第二类间断点']
+effectiveAnswerFramework：JL-6＋JL-3：从定义域/分母/分段找全异常点→分别求左右极限与点值→先判第一/第二类→再分可去与跳跃
+
+### M2-2021-Q01-WHOLE L01
+原题：当 $x\to0$ 时，$\displaystyle\int_0^{x^2}(e^{t^3}-1)dt$ 是 $x^7$ 的（ ）。 低阶无穷小 等价无穷小 高阶无穷小 同阶但非等价无穷小
+target：判断∫₀^(x²)(e^(t³)−1)dt在x→0时相对于x⁷是低阶、等价、高阶还是同阶非等价无穷小。
+why：JL-1＋JL-4。所求是相对于一个已知幂次的阶，先把积分的首个非零量级求出，再作比值；积分上限是平方，不能只看被积函数的次数。
+firstAction：令 \(u=x^2\)，先考察 \(J(u)=\int_0^u(e^{t^3}-1)\,dt\) 在 \(u\to0^+\) 时的量级。
+conditions：['x→0；上限x²≥0']
+effectiveAnswerFramework：JL-1＋JL-4：逐个确定内变量趋向→求首个非零主项并保系数→用比值/阶次比较→按题目高低顺序交结果
+
+### M2-2021-Q17-WHOLE L15
+原题：（17）（本题满分10分） 求极限 $\lim\limits_{x\to0}\left(\frac{1+\int_0^x e^{t^2}\,dt}{e^x-1}-\frac{1}{\sin x}\right)$。
+target：求x→0时$\left[\frac{1+\int_0^xe^{t^2}\,dt}{e^x-1}-\frac{1}{\sin x}\right]$的极限。
+why：JL-1。两项分别发散，先通分才能看清差的低阶抵消；分母主阶决定分子须保留到二阶。
+firstAction：将两项通分，分子为sin x[1+∫₀ˣe^(t²)dt]−(e^x−1)。
+conditions：['$x\\to0$两侧；在足够小去心邻域$e^x-1$、$\\sin x$非零。', '由$|e^{t^2}-1|\\le Ct^2$在$0$与$x$之间积分，得$\\int_0^xe^{t^2}\\,dt=x+O(|x|^3)$，负$x$按区间方向取绝对误差。']
+effectiveAnswerFramework：JL-1：先通分或组合相消项→确定必须保留的有限展开阶→带余项求首个非零系数→核趋近方向
+
+### M2-2022-Q01-WHOLE L04
+原题：若当 $x\to0$ 时，$\alpha(x),\beta(x)$ 是非零无穷小量，则以下的命题中， ①若 $\alpha(x)\sim\beta(x)$，则 $\alpha^2(x)\sim\beta^2(x)$； ②若 $\alpha^2(x)\sim\beta^2(x)$，则 $\alpha(x)\sim\beta(x)$； ③若 $\alpha(x)\sim\beta(x)$，则 $\alpha(x)-\beta(x)=o(\alpha(x))$； ④若 $\alpha(x)-\beta(x)=o(\alpha(x))$，则 $\alpha(x)\sim\beta(x)$， 真命题的序号为（ ）。 ①③。 ①④。 ①③④。 ②③④。
+target：辨别四个无穷小命题并选择全部真命题的序号
+why：JL-1。题面直接给等价或小o，定义能保留正负号，避免凭阶数猜测。
+firstAction：把α~β写成$\lim  \frac{\alpha}{\beta}=1$，把α-β=o(α)写成$\lim \frac{\alpha-\beta}{\alpha}=0$。非零无穷小保证去心邻域比值有意义。
+conditions：['$\\alpha,\\beta$同一趋向均趋0且去心邻域非零，各商与倒数才合法。', '平方只控制比值的平方，不能无条件恢复比值符号；反例须同时保留非零与无穷小。']
+effectiveAnswerFramework：JL-1：把小o/同阶/等价改写为比值定义→核分母最终非零→逐命题证明或给合条件反例→汇总真假
+
+### M2-2022-Q06-WHOLE L08
+原题：设数列 $\{x_n\}$ 满足 $-\dfrac\pi2\le x_n\le\dfrac\pi2$，则（ ） 若 $\displaystyle\lim_{n\to\infty}\cos(\sin x_n)$ 存在，则 $\displaystyle\lim_{n\to\infty}x_n$ 存在。 若 $\displaystyle\lim_{n\to\infty}\sin(\cos x_n)$ 存在，则 $\displaystyle\lim_{n\to\infty}x_n$ 存在。 若 $\displaystyle\lim_{n\to\infty}\cos(\sin x_n)$ 存在，则 $\displaystyle\lim_{n\to\infty}\sin x_n$ 存在，但 $\displaystyle\lim_{n\to\infty}x_n$ 不一定存在。 若 $\displaystyle\lim_{n\to\infty}\sin(\cos x_n)$ 存在，则 $\displaystyle\lim_{n\to\infty}\cos x_n$ 存在，但 $\displaystyle\lim_{n\to\infty}x_n$ 不一定存在。
+target：判复合数列收敛能推出哪些内层或原数列收敛
+why：JL-5。sin在cos x_n的实际值域[0,1]单调，而cos(sin x_n)不能辨认sin x_n的正负。
+firstAction：由$|x_n|\le \frac{\pi}{2}$得cos x_n∈[0,1]，sin(cos x_n)∈[0,sin1]。
+conditions：['$x_n\\in[-\\frac\\pi2,\\frac\\pi2]$，故$\\cos x_n\\in[0,1]$。', '$\\sin$在$[0,1]$上单射，其像$[0,\\sin1]$上的$\\arcsin$连续；恢复$\\cos x_n$不能再恢复$x_n$正负。']
+effectiveAnswerFramework：JL-5：逐项核复合函数连续与逆推所需条件→比较极限原像是否唯一→对不充分条件给数列反例→不把复合收敛当原列必收敛
+
+### M2-2022-Q11-WHOLE L05
+原题：（11）$\lim\limits_{x\to0}\left(\frac{1+e^x}{2}\right)^{\cot x}=$ ________。
+target：求1^∞型幂指极限
+why：JL-3＋JL-1（基本等价）。底数始终正，指数cot x发散；幂的直接代入无意义。
+firstAction：设$L(x)=\left(\frac{1+e^x}{2}\right)^{\cot x}>0$，$\ln  L=\frac{\ln(1+\frac{e^x-1}{2})}{\tan x}$。
+conditions：['底数$\\frac{1+e^x}{2}>0$；足够小去心邻域内$\\sin x$及$\\cos x$均非零，$\\cot x$和转成的商合法。', '$u=\\frac{e^x-1}{2}\\to0$且$1+u>0$；求对数极限后用指数连续性还原，两侧都须成立。']
+effectiveAnswerFramework：JL-3＋JL-1（基本等价）：核正底与去心定义域→定义幂并取对数、化成商→对应已教基本比值并核内变量趋零→求对数极限→指数还原并核两侧
+
+### M2-2023-Q03-WHOLE L03
+原题：设数列 $\{x_n\}$、$\{y_n\}$ 满足 $x_1=y_1=\dfrac12$，$x_{n+1}=\sin x_n$，$y_{n+1}=y_n^2$，当 $n\to\infty$ 时，（ ）。 $x_n$ 是 $y_n$ 的高阶无穷小。 $y_n$ 是 $x_n$ 的高阶无穷小。 $x_n$ 是 $y_n$ 的等价无穷小。 $x_n$ 是 $y_n$ 的同阶但非等价无穷小。
+target：比较同初值为1/2的递推数列xₙ₊₁=sin xₙ与yₙ₊₁=yₙ²在n→∞时的无穷小阶关系。
+why：JL-5＋JL-1。先确认两列都趋零，按阶的定义比较两列之商；题给递推则比较比值的下一项与本项，用最终固定比例衰减证明比值趋零。
+firstAction：先用首项和 $0<\sin t<t$ 锁定 $0<x_{n+1}<x_n\le\frac12$，由单调有界证明极限存在后再代递推求极限。
+conditions：['两列从二分之一出发，递推保持正数与区间', '先证明收敛才能在递推关系取极限', '比值分母与约分因子均已证明正', '倍率小于二分之一只保证从某项以后']
+effectiveAnswerFramework：JL-5＋JL-1：先核递推合法域并证两列趋零→选商明确相对对象→写下一项除本项的倍率→建立最终固定小于1的正上界并几何夹逼→按商的方向判阶，倍率趋1时另查
+
+### M2-2023-Q11-WHOLE L02
+原题：设 $f(x)=ax+bx^2+\ln(1+x)$，$g(x)=e^{x^2}-\cos x$，且 $f(x)$ 与 $g(x)$ 为等价无穷小，则 $ab=$________。
+target：求使ax+bx²+ln(1+x)与e^(x²)−cos x在0附近等价无穷小的参数乘积ab。
+why：JL-1。等价要求最低阶与系数同时相同
+firstAction：由等价无穷小知$g(x)\to0$。因为$0\le e^{x^2}-1\le e^{x^2}-\cos x=g(x)$，夹逼得$e^{x^2}\to1$，再取连续的对数得$x^2\to0$，所以$x\to0$。
+conditions：['原卷未单列趋近点；由g为无穷小和0≤e^(x²)−1≤g可推出x→0，无须从相似题补入条件', '未知的是a、b但最终只填ab；等价要求系数比为1，不只是同阶']
+effectiveAnswerFramework：JL-1：先核或由无穷小条件确定趋近情境→展开到抵消后的首个可能非零阶→令必要的低阶系数消失→匹配所求阶与系数→代回核充分性
+
+### M2-2024-Q01-WHOLE C02
+原题：题干原文 函数 $f(x)=|x|^{1/[(1-x)(x-2)]}$ 的第一类间断点的个数为（ ）。 3 2 1 0
+target：确定给定幂指函数的第一类间断点个数并选项。
+why：JL-6＋JL-3。先列可能断开的点，再看两侧极限是否都有限；不用逐点猜图形。
+firstAction：定义域为实数去掉0、1、2；在其余各区间，正底数幂是连续初等函数，只需检查0、1、2。
+conditions：['底数含绝对值，指数在1、2失去定义；0也须单独考查。']
+effectiveAnswerFramework：JL-6＋JL-3：从定义域/分母/分段找全异常点→分别求左右极限与点值→先判第一/第二类→再分可去与跳跃
+
+### M2-2024-Q04-WHOLE L09
+原题：题干原文 已知数列 $\{a_n\}$（$a_n\ne0$），若 $\{a_n\}$ 发散，则（ ）。 $\left\{a_n+\dfrac1{a_n}\right\}$ 发散。 $\left\{a_n-\dfrac1{a_n}\right\}$ 发散。 $\left\{e^{a_n}+\dfrac1{e^{a_n}}\right\}$ 发散。 $\left\{e^{a_n}-\dfrac1{e^{a_n}}\right\}$ 发散。
+target：在非零发散数列条件下选出必然发散的变换数列。
+why：JL-5。用逆变换反证“必发散”，用反例排除可能遮住振荡的变换。
+firstAction：对e^{a_n}-e^{-a_n}假设收敛，用连续反函数a=ln(\(\frac{s+\sqrt{s^2+4}}2\))反推a_n收敛，形成矛盾
+conditions：['a_n非零使倒数合法；发散可以是振荡也可以无界。']
+effectiveAnswerFramework：JL-5：明确发散包括无界或有界振荡→必然项用逆否或定义证明→其他项给满足非零发散条件的反例→交全判断
+
+### M2-2025-Q04-WHOLE L04
+原题：题干原文 设函数 $f(x)$，$g(x)$ 在 $x=0$ 的某去心邻域内有定义且恒不为零。若当 $x\to0$ 时，$f(x)$ 是 $g(x)$ 的高阶无穷小，则当 $x\to0$ 时，（ ）。 $f(x)+g(x)=o(g(x))$ $f(x)g(x)=o(f^2(x))$ $f(x)=o(e^{g(x)}-1)$ $f(x)=o(g^2(x))$
+target：从f=o(g)选出必然成立的小o关系。
+why：JL-1。把每个小o命题变成比值趋零，再使用已知$\frac{f}{g}\to 0$。
+firstAction：写$\frac{f+g}{g}=\frac{f}{g}+1$以排除第一条
+conditions：['所比较的f、g均为无穷小，去心邻域内非零。']
+effectiveAnswerFramework：JL-1：把小o/同阶/等价改写为比值定义→核分母最终非零→逐命题证明或给合条件反例→汇总真假
+
+### M2-2026-Q01-WHOLE L02
+原题：题干原文 当 $x\to0$ 时，$ax^2+bx+\arcsin x$ 与 $\sqrt[3]{1+x^2}-1$ 是等价无穷小，则（ ）。 $a=\frac13$，$b=-1$ $a=\frac13$，$b=1$ $a=\frac23$，$b=-1$ $a=\frac23$，$b=1$
+target：求使两无穷小等价的a,b。
+why：JL-1。先消除较低阶项，再令首个非零系数相同。
+firstAction：写arcsin x=x+O(x³)、$\sqrt[3]{1+x^{2}}-1=\frac{x^2}{3}+O(x^{4})$
+conditions：['目标∛(1+x²)-1为二阶，等价要求比值为1。']
+effectiveAnswerFramework：JL-1：展开到抵消后的首个可能非零阶→令必要的低阶系数消失→匹配所求阶/系数→代回核充分性
+
+### M2-2026-Q12-WHOLE L15
+原题：题干原文 极限 $\displaystyle\lim_{x\to0}\left[\frac1x-\frac{\ln(x+1)}{x\sin x}\right]=\underline{\qquad}$。
+target：求$\frac{1}{x}-\frac{\ln(1+x)}{x\sin x}$在0处的极限。
+why：JL-1。先通分，把两个发散量的差变成小量之比，再保留相消后的首项。
+firstAction：通分为$\frac{\sin x-\ln(1+x)}{x\sin x}$
+conditions：['$x\\to0$两侧，取足够小邻域$x>-1$；去心时$x\\sin x\\ne0$。', '先通分；分母二阶，分子必须保留抵消后的二阶项及高阶余项。']
+effectiveAnswerFramework：JL-1：先通分或组合相消项→确定必须保留的有限展开阶→带余项求首个非零系数→核趋近方向

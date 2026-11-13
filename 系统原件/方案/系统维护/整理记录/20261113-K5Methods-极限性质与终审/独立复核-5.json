@@ -1,0 +1,660 @@
+{
+  "passed": true,
+  "reviewKind": "administrative_tools_delta_audit",
+  "scope": "K5Methods四行政/执行工具最终独立只读审查，含四个精确派生槽引用纠错与九个过期候选派生容量引用撤除；不代表实际prepare/final或数学/全体系接受已完成",
+  "reviewer": {
+    "identity": "GPT独立只读复核代理 /root/k5_release_review",
+    "independentOfImplementation": true
+  },
+  "baseline": "17ebba484091289540e525d4b6b9edb61391f707",
+  "checks": [
+    "finish与evidence原始字节仍精确匹配先前已通过独审，复用其源绑定、事实保护、终审kind门槛、归档与异常回滚验证。",
+    "runner相对Rest仅替换本批base、不变项脚本路径及输出名；执行返回码和passed双校验、before/after manifest、执行目录/命令/基线和facts证据封装逻辑保留。",
+    "新invariants仅列出四个文件各一个精确capacityMinutes路径；条件同时要求原D17-repair-01/15、当前D30-review_spare-01/1及真实D30事件day=30/minutes=1；其他分钟改动仍报错，真实事件投影核验保留。",
+    "收尾强制四个实际纠错全部匹配，拒绝仍留15或遗漏的情况；未广泛豁免capacityMinutes。",
+    "在真实17eb基线和冻结发布树逐个核四路径原/当前parent对象与修正清单完全相同，真实D30底账1。",
+    "新增旧minute数字缺失分支默认拒绝；唯一撤除例外限定S2 task48的九个精确指针与旧数值，且旧候选完整resourceId/day/capacity字典数组必须逐项相等。",
+    "撤除还须当前candidates=[]、type=A01、taughtSourceEventId=D17-question-03、真实源事件day30、earliestDelayedDay31同时成立，并强制九条实际撤除完整匹配；不删除实际事件、不暗加第31天。",
+    "与17eb逐项核原九候选及冻结源当前空候选、A01身份和真实来源日；全部吻合独立枚举的九个缺失叶，没有其他缺失minute数字。",
+    "最终完整脚本在29个临时独立Git夹具正反例中全部符合预期：正确4+9通过，错原对象/ID/日/数值/额外候选、未实际撤除、错当前身份/来源/延迟、清单外数字删除与真实事件分钟/日序/学习/历史变动均拒绝；缺--base亦拒绝。"
+  ],
+  "tests": {
+    "passed": true,
+    "scriptRawSHA256": "02fe6e96130072e2d75116c640ff9fa7e4c01f55faf988b798795f00dfdfaa46",
+    "executionMode": "Complete frozen invariants script executed against separate temporary Git fixtures; no repository mutation",
+    "caseCount": 29,
+    "cases": [
+      {
+        "name": "all_four_exact_D17_15_to_D30_1",
+        "expectedPassed": true,
+        "observedPassed": true,
+        "exitCode": 0,
+        "structuredReceiptEmitted": true,
+        "acceptedCorrections": 4,
+        "acceptedRetirements": 9,
+        "errors": [],
+        "testPassed": true
+      },
+      {
+        "name": "one_capacity_left_at_old_15",
+        "expectedPassed": false,
+        "observedPassed": false,
+        "exitCode": 1,
+        "structuredReceiptEmitted": true,
+        "acceptedCorrections": 3,
+        "acceptedRetirements": 9,
+        "errors": [
+          "本批4个派生槽引用纠错未完整匹配"
+        ],
+        "testPassed": true
+      },
+      {
+        "name": "one_current_capacity_wrong_2",
+        "expectedPassed": false,
+        "observedPassed": false,
+        "exitCode": 1,
+        "structuredReceiptEmitted": true,
+        "acceptedCorrections": 3,
+        "acceptedRetirements": 9,
+        "errors": [
+          "派生槽引用不符合已审精确纠错：系统原件/方案/覆盖与容量/题型母题逐日分配.json/types/48/N1ExecutionPlan/ordinaryFailureReturn/slot/primary/0/capacityMinutes",
+          "本批4个派生槽引用纠错未完整匹配"
+        ],
+        "testPassed": true
+      },
+      {
+        "name": "one_current_event_wrong_D29",
+        "expectedPassed": false,
+        "observedPassed": false,
+        "exitCode": 1,
+        "structuredReceiptEmitted": true,
+        "acceptedCorrections": 3,
+        "acceptedRetirements": 9,
+        "errors": [
+          "派生槽引用不符合已审精确纠错：系统原件/方案/覆盖与容量/题型母题逐日分配.json/types/48/N1ExecutionPlan/ordinaryFailureReturn/slot/primary/0/capacityMinutes",
+          "本批4个派生槽引用纠错未完整匹配"
+        ],
+        "testPassed": true
+      },
+      {
+        "name": "one_old_event_wrong_D16",
+        "expectedPassed": false,
+        "observedPassed": false,
+        "exitCode": 1,
+        "structuredReceiptEmitted": true,
+        "acceptedCorrections": 3,
+        "acceptedRetirements": 9,
+        "errors": [
+          "派生槽引用不符合已审精确纠错：系统原件/方案/覆盖与容量/题型母题逐日分配.json/types/48/N1ExecutionPlan/ordinaryFailureReturn/slot/primary/0/capacityMinutes",
+          "本批4个派生槽引用纠错未完整匹配"
+        ],
+        "testPassed": true
+      },
+      {
+        "name": "one_old_capacity_wrong_14",
+        "expectedPassed": false,
+        "observedPassed": false,
+        "exitCode": 1,
+        "structuredReceiptEmitted": true,
+        "acceptedCorrections": 3,
+        "acceptedRetirements": 9,
+        "errors": [
+          "派生槽引用不符合已审精确纠错：系统原件/方案/覆盖与容量/题型母题逐日分配.json/types/48/N1ExecutionPlan/ordinaryFailureReturn/slot/primary/0/capacityMinutes",
+          "本批4个派生槽引用纠错未完整匹配"
+        ],
+        "testPassed": true
+      },
+      {
+        "name": "capacity_change_outside_whitelisted_pointer",
+        "expectedPassed": false,
+        "observedPassed": false,
+        "exitCode": 1,
+        "structuredReceiptEmitted": true,
+        "acceptedCorrections": 4,
+        "acceptedRetirements": 9,
+        "errors": [
+          "计划分钟改变：系统原件/方案/覆盖与容量/题型母题逐日分配.json/fixtureOther/capacityMinutes 15→1"
+        ],
+        "testPassed": true
+      },
+      {
+        "name": "capacity_change_outside_whitelisted_file",
+        "expectedPassed": false,
+        "observedPassed": false,
+        "exitCode": 1,
+        "structuredReceiptEmitted": true,
+        "acceptedCorrections": 4,
+        "acceptedRetirements": 9,
+        "errors": [
+          "计划分钟改变：系统原件/其他容量引用.json/capacityMinutes 15→1"
+        ],
+        "testPassed": true
+      },
+      {
+        "name": "real_D30_minutes_changed",
+        "expectedPassed": false,
+        "observedPassed": false,
+        "exitCode": 1,
+        "structuredReceiptEmitted": true,
+        "acceptedCorrections": 0,
+        "acceptedRetirements": 9,
+        "errors": [
+          "计划分钟改变：系统原件/方案/覆盖与容量/逐日执行事件.json/events/1/minutes 1→2",
+          "事件日序/分钟/原问范围改变",
+          "派生槽引用不符合已审精确纠错：系统原件/方案/覆盖与容量/题型母题逐日分配.json/types/48/N1ExecutionPlan/ordinaryFailureReturn/slot/primary/0/capacityMinutes",
+          "派生槽引用不符合已审精确纠错：系统原件/资料/教学备课母本/N1训练与补救/S2训练任务.json/tasks/48/failure/sourceBudget/primary/0/capacityMinutes",
+          "派生槽引用不符合已审精确纠错：系统原件/资料/教学备课母本/N1训练与补救/训练执行索引.json/types/48/ordinaryFailureReturn/slot/primary/0/capacityMinutes",
+          "派生槽引用不符合已审精确纠错：系统原件/资料/教学备课母本/同型训练索引.json/groups/48/N1ExecutionPlan/ordinaryFailureReturn/slot/primary/0/capacityMinutes",
+          "本批4个派生槽引用纠错未完整匹配"
+        ],
+        "testPassed": true
+      },
+      {
+        "name": "real_D30_day_changed",
+        "expectedPassed": false,
+        "observedPassed": false,
+        "exitCode": 1,
+        "structuredReceiptEmitted": true,
+        "acceptedCorrections": 0,
+        "acceptedRetirements": 9,
+        "errors": [
+          "事件日序/分钟/原问范围改变",
+          "派生槽引用不符合已审精确纠错：系统原件/方案/覆盖与容量/题型母题逐日分配.json/types/48/N1ExecutionPlan/ordinaryFailureReturn/slot/primary/0/capacityMinutes",
+          "派生槽引用不符合已审精确纠错：系统原件/资料/教学备课母本/N1训练与补救/S2训练任务.json/tasks/48/failure/sourceBudget/primary/0/capacityMinutes",
+          "派生槽引用不符合已审精确纠错：系统原件/资料/教学备课母本/N1训练与补救/训练执行索引.json/types/48/ordinaryFailureReturn/slot/primary/0/capacityMinutes",
+          "派生槽引用不符合已审精确纠错：系统原件/资料/教学备课母本/同型训练索引.json/groups/48/N1ExecutionPlan/ordinaryFailureReturn/slot/primary/0/capacityMinutes",
+          "本批4个派生槽引用纠错未完整匹配"
+        ],
+        "testPassed": true
+      },
+      {
+        "name": "real_D17_minutes_changed",
+        "expectedPassed": false,
+        "observedPassed": false,
+        "exitCode": 1,
+        "structuredReceiptEmitted": true,
+        "acceptedCorrections": 4,
+        "acceptedRetirements": 9,
+        "errors": [
+          "计划分钟改变：系统原件/方案/覆盖与容量/逐日执行事件.json/events/0/minutes 15→16",
+          "事件日序/分钟/原问范围改变"
+        ],
+        "testPassed": true
+      },
+      {
+        "name": "real_D30_order_changed",
+        "expectedPassed": false,
+        "observedPassed": false,
+        "exitCode": 1,
+        "structuredReceiptEmitted": true,
+        "acceptedCorrections": 4,
+        "acceptedRetirements": 9,
+        "errors": [
+          "事件日序/分钟/原问范围改变"
+        ],
+        "testPassed": true
+      },
+      {
+        "name": "learning_state_changed",
+        "expectedPassed": false,
+        "observedPassed": false,
+        "exitCode": 1,
+        "structuredReceiptEmitted": true,
+        "acceptedCorrections": 4,
+        "acceptedRetirements": 9,
+        "errors": [
+          "真实学习字段改变：currentTask"
+        ],
+        "testPassed": true
+      },
+      {
+        "name": "old_maintenance_backup_changed",
+        "expectedPassed": false,
+        "observedPassed": false,
+        "exitCode": 1,
+        "structuredReceiptEmitted": true,
+        "acceptedCorrections": 4,
+        "acceptedRetirements": 9,
+        "errors": [
+          "真实学习字段改变：previousMaintenanceBeforeK4cRest"
+        ],
+        "testPassed": true
+      },
+      {
+        "name": "historical_raw_bytes_changed",
+        "expectedPassed": false,
+        "observedPassed": false,
+        "exitCode": 1,
+        "structuredReceiptEmitted": true,
+        "acceptedCorrections": 4,
+        "acceptedRetirements": 9,
+        "errors": [
+          "既有历史/学习证据被修改：系统原件/方案/系统维护/整理记录/previous/receipt.md"
+        ],
+        "testPassed": true
+      },
+      {
+        "name": "unlisted_minute_field_deleted_in_whitelisted_file",
+        "expectedPassed": false,
+        "observedPassed": false,
+        "exitCode": 1,
+        "structuredReceiptEmitted": true,
+        "acceptedCorrections": 4,
+        "acceptedRetirements": 9,
+        "errors": [
+          "原分钟数字字段缺失且非已审过期候选撤除：系统原件/方案/覆盖与容量/题型母题逐日分配.json/fixtureOther/capacityMinutes"
+        ],
+        "testPassed": true
+      },
+      {
+        "name": "unlisted_minute_field_deleted_in_other_file",
+        "expectedPassed": false,
+        "observedPassed": false,
+        "exitCode": 1,
+        "structuredReceiptEmitted": true,
+        "acceptedCorrections": 4,
+        "acceptedRetirements": 9,
+        "errors": [
+          "原分钟数字字段缺失且非已审过期候选撤除：系统原件/其他容量引用.json/capacityMinutes"
+        ],
+        "testPassed": true
+      },
+      {
+        "name": "retired_old_resource_ID_mismatch",
+        "expectedPassed": false,
+        "observedPassed": false,
+        "exitCode": 1,
+        "structuredReceiptEmitted": true,
+        "acceptedCorrections": 4,
+        "acceptedRetirements": 0,
+        "errors": [
+          "原分钟数字字段缺失且非已审过期候选撤除：系统原件/资料/教学备课母本/N1训练与补救/S2训练任务.json/tasks/48/candidates/0/capacityMinutes",
+          "原分钟数字字段缺失且非已审过期候选撤除：系统原件/资料/教学备课母本/N1训练与补救/S2训练任务.json/tasks/48/candidates/1/capacityMinutes",
+          "原分钟数字字段缺失且非已审过期候选撤除：系统原件/资料/教学备课母本/N1训练与补救/S2训练任务.json/tasks/48/candidates/2/capacityMinutes",
+          "原分钟数字字段缺失且非已审过期候选撤除：系统原件/资料/教学备课母本/N1训练与补救/S2训练任务.json/tasks/48/candidates/3/capacityMinutes",
+          "原分钟数字字段缺失且非已审过期候选撤除：系统原件/资料/教学备课母本/N1训练与补救/S2训练任务.json/tasks/48/candidates/4/capacityMinutes",
+          "原分钟数字字段缺失且非已审过期候选撤除：系统原件/资料/教学备课母本/N1训练与补救/S2训练任务.json/tasks/48/candidates/5/capacityMinutes",
+          "原分钟数字字段缺失且非已审过期候选撤除：系统原件/资料/教学备课母本/N1训练与补救/S2训练任务.json/tasks/48/candidates/6/capacityMinutes",
+          "原分钟数字字段缺失且非已审过期候选撤除：系统原件/资料/教学备课母本/N1训练与补救/S2训练任务.json/tasks/48/candidates/7/capacityMinutes",
+          "原分钟数字字段缺失且非已审过期候选撤除：系统原件/资料/教学备课母本/N1训练与补救/S2训练任务.json/tasks/48/candidates/8/capacityMinutes",
+          "本批9个A01过期候选引用撤除未完整匹配"
+        ],
+        "testPassed": true
+      },
+      {
+        "name": "retired_old_resource_day_mismatch",
+        "expectedPassed": false,
+        "observedPassed": false,
+        "exitCode": 1,
+        "structuredReceiptEmitted": true,
+        "acceptedCorrections": 4,
+        "acceptedRetirements": 0,
+        "errors": [
+          "原分钟数字字段缺失且非已审过期候选撤除：系统原件/资料/教学备课母本/N1训练与补救/S2训练任务.json/tasks/48/candidates/0/capacityMinutes",
+          "原分钟数字字段缺失且非已审过期候选撤除：系统原件/资料/教学备课母本/N1训练与补救/S2训练任务.json/tasks/48/candidates/1/capacityMinutes",
+          "原分钟数字字段缺失且非已审过期候选撤除：系统原件/资料/教学备课母本/N1训练与补救/S2训练任务.json/tasks/48/candidates/2/capacityMinutes",
+          "原分钟数字字段缺失且非已审过期候选撤除：系统原件/资料/教学备课母本/N1训练与补救/S2训练任务.json/tasks/48/candidates/3/capacityMinutes",
+          "原分钟数字字段缺失且非已审过期候选撤除：系统原件/资料/教学备课母本/N1训练与补救/S2训练任务.json/tasks/48/candidates/4/capacityMinutes",
+          "原分钟数字字段缺失且非已审过期候选撤除：系统原件/资料/教学备课母本/N1训练与补救/S2训练任务.json/tasks/48/candidates/5/capacityMinutes",
+          "原分钟数字字段缺失且非已审过期候选撤除：系统原件/资料/教学备课母本/N1训练与补救/S2训练任务.json/tasks/48/candidates/6/capacityMinutes",
+          "原分钟数字字段缺失且非已审过期候选撤除：系统原件/资料/教学备课母本/N1训练与补救/S2训练任务.json/tasks/48/candidates/7/capacityMinutes",
+          "原分钟数字字段缺失且非已审过期候选撤除：系统原件/资料/教学备课母本/N1训练与补救/S2训练任务.json/tasks/48/candidates/8/capacityMinutes",
+          "本批9个A01过期候选引用撤除未完整匹配"
+        ],
+        "testPassed": true
+      },
+      {
+        "name": "retired_old_capacity_mismatch",
+        "expectedPassed": false,
+        "observedPassed": false,
+        "exitCode": 1,
+        "structuredReceiptEmitted": true,
+        "acceptedCorrections": 4,
+        "acceptedRetirements": 0,
+        "errors": [
+          "原分钟数字字段缺失且非已审过期候选撤除：系统原件/资料/教学备课母本/N1训练与补救/S2训练任务.json/tasks/48/candidates/0/capacityMinutes",
+          "原分钟数字字段缺失且非已审过期候选撤除：系统原件/资料/教学备课母本/N1训练与补救/S2训练任务.json/tasks/48/candidates/1/capacityMinutes",
+          "原分钟数字字段缺失且非已审过期候选撤除：系统原件/资料/教学备课母本/N1训练与补救/S2训练任务.json/tasks/48/candidates/2/capacityMinutes",
+          "原分钟数字字段缺失且非已审过期候选撤除：系统原件/资料/教学备课母本/N1训练与补救/S2训练任务.json/tasks/48/candidates/3/capacityMinutes",
+          "原分钟数字字段缺失且非已审过期候选撤除：系统原件/资料/教学备课母本/N1训练与补救/S2训练任务.json/tasks/48/candidates/4/capacityMinutes",
+          "原分钟数字字段缺失且非已审过期候选撤除：系统原件/资料/教学备课母本/N1训练与补救/S2训练任务.json/tasks/48/candidates/5/capacityMinutes",
+          "原分钟数字字段缺失且非已审过期候选撤除：系统原件/资料/教学备课母本/N1训练与补救/S2训练任务.json/tasks/48/candidates/6/capacityMinutes",
+          "原分钟数字字段缺失且非已审过期候选撤除：系统原件/资料/教学备课母本/N1训练与补救/S2训练任务.json/tasks/48/candidates/7/capacityMinutes",
+          "原分钟数字字段缺失且非已审过期候选撤除：系统原件/资料/教学备课母本/N1训练与补救/S2训练任务.json/tasks/48/candidates/8/capacityMinutes",
+          "本批9个A01过期候选引用撤除未完整匹配"
+        ],
+        "testPassed": true
+      },
+      {
+        "name": "retired_old_array_extra_candidate",
+        "expectedPassed": false,
+        "observedPassed": false,
+        "exitCode": 1,
+        "structuredReceiptEmitted": true,
+        "acceptedCorrections": 4,
+        "acceptedRetirements": 0,
+        "errors": [
+          "原分钟数字字段缺失且非已审过期候选撤除：系统原件/资料/教学备课母本/N1训练与补救/S2训练任务.json/tasks/48/candidates/0/capacityMinutes",
+          "原分钟数字字段缺失且非已审过期候选撤除：系统原件/资料/教学备课母本/N1训练与补救/S2训练任务.json/tasks/48/candidates/1/capacityMinutes",
+          "原分钟数字字段缺失且非已审过期候选撤除：系统原件/资料/教学备课母本/N1训练与补救/S2训练任务.json/tasks/48/candidates/2/capacityMinutes",
+          "原分钟数字字段缺失且非已审过期候选撤除：系统原件/资料/教学备课母本/N1训练与补救/S2训练任务.json/tasks/48/candidates/3/capacityMinutes",
+          "原分钟数字字段缺失且非已审过期候选撤除：系统原件/资料/教学备课母本/N1训练与补救/S2训练任务.json/tasks/48/candidates/4/capacityMinutes",
+          "原分钟数字字段缺失且非已审过期候选撤除：系统原件/资料/教学备课母本/N1训练与补救/S2训练任务.json/tasks/48/candidates/5/capacityMinutes",
+          "原分钟数字字段缺失且非已审过期候选撤除：系统原件/资料/教学备课母本/N1训练与补救/S2训练任务.json/tasks/48/candidates/6/capacityMinutes",
+          "原分钟数字字段缺失且非已审过期候选撤除：系统原件/资料/教学备课母本/N1训练与补救/S2训练任务.json/tasks/48/candidates/7/capacityMinutes",
+          "原分钟数字字段缺失且非已审过期候选撤除：系统原件/资料/教学备课母本/N1训练与补救/S2训练任务.json/tasks/48/candidates/8/capacityMinutes",
+          "原分钟数字字段缺失且非已审过期候选撤除：系统原件/资料/教学备课母本/N1训练与补救/S2训练任务.json/tasks/48/candidates/9/capacityMinutes",
+          "本批9个A01过期候选引用撤除未完整匹配"
+        ],
+        "testPassed": true
+      },
+      {
+        "name": "retired_candidates_not_actually_removed",
+        "expectedPassed": false,
+        "observedPassed": false,
+        "exitCode": 1,
+        "structuredReceiptEmitted": true,
+        "acceptedCorrections": 4,
+        "acceptedRetirements": 0,
+        "errors": [
+          "本批9个A01过期候选引用撤除未完整匹配"
+        ],
+        "testPassed": true
+      },
+      {
+        "name": "current_candidates_nonempty_partial",
+        "expectedPassed": false,
+        "observedPassed": false,
+        "exitCode": 1,
+        "structuredReceiptEmitted": true,
+        "acceptedCorrections": 4,
+        "acceptedRetirements": 0,
+        "errors": [
+          "计划分钟改变：系统原件/资料/教学备课母本/N1训练与补救/S2训练任务.json/tasks/48/candidates/0/capacityMinutes 15→1",
+          "原分钟数字字段缺失且非已审过期候选撤除：系统原件/资料/教学备课母本/N1训练与补救/S2训练任务.json/tasks/48/candidates/1/capacityMinutes",
+          "原分钟数字字段缺失且非已审过期候选撤除：系统原件/资料/教学备课母本/N1训练与补救/S2训练任务.json/tasks/48/candidates/2/capacityMinutes",
+          "原分钟数字字段缺失且非已审过期候选撤除：系统原件/资料/教学备课母本/N1训练与补救/S2训练任务.json/tasks/48/candidates/3/capacityMinutes",
+          "原分钟数字字段缺失且非已审过期候选撤除：系统原件/资料/教学备课母本/N1训练与补救/S2训练任务.json/tasks/48/candidates/4/capacityMinutes",
+          "原分钟数字字段缺失且非已审过期候选撤除：系统原件/资料/教学备课母本/N1训练与补救/S2训练任务.json/tasks/48/candidates/5/capacityMinutes",
+          "原分钟数字字段缺失且非已审过期候选撤除：系统原件/资料/教学备课母本/N1训练与补救/S2训练任务.json/tasks/48/candidates/6/capacityMinutes",
+          "原分钟数字字段缺失且非已审过期候选撤除：系统原件/资料/教学备课母本/N1训练与补救/S2训练任务.json/tasks/48/candidates/7/capacityMinutes",
+          "原分钟数字字段缺失且非已审过期候选撤除：系统原件/资料/教学备课母本/N1训练与补救/S2训练任务.json/tasks/48/candidates/8/capacityMinutes",
+          "本批9个A01过期候选引用撤除未完整匹配"
+        ],
+        "testPassed": true
+      },
+      {
+        "name": "retired_current_type_wrong",
+        "expectedPassed": false,
+        "observedPassed": false,
+        "exitCode": 1,
+        "structuredReceiptEmitted": true,
+        "acceptedCorrections": 4,
+        "acceptedRetirements": 0,
+        "errors": [
+          "原分钟数字字段缺失且非已审过期候选撤除：系统原件/资料/教学备课母本/N1训练与补救/S2训练任务.json/tasks/48/candidates/0/capacityMinutes",
+          "原分钟数字字段缺失且非已审过期候选撤除：系统原件/资料/教学备课母本/N1训练与补救/S2训练任务.json/tasks/48/candidates/1/capacityMinutes",
+          "原分钟数字字段缺失且非已审过期候选撤除：系统原件/资料/教学备课母本/N1训练与补救/S2训练任务.json/tasks/48/candidates/2/capacityMinutes",
+          "原分钟数字字段缺失且非已审过期候选撤除：系统原件/资料/教学备课母本/N1训练与补救/S2训练任务.json/tasks/48/candidates/3/capacityMinutes",
+          "原分钟数字字段缺失且非已审过期候选撤除：系统原件/资料/教学备课母本/N1训练与补救/S2训练任务.json/tasks/48/candidates/4/capacityMinutes",
+          "原分钟数字字段缺失且非已审过期候选撤除：系统原件/资料/教学备课母本/N1训练与补救/S2训练任务.json/tasks/48/candidates/5/capacityMinutes",
+          "原分钟数字字段缺失且非已审过期候选撤除：系统原件/资料/教学备课母本/N1训练与补救/S2训练任务.json/tasks/48/candidates/6/capacityMinutes",
+          "原分钟数字字段缺失且非已审过期候选撤除：系统原件/资料/教学备课母本/N1训练与补救/S2训练任务.json/tasks/48/candidates/7/capacityMinutes",
+          "原分钟数字字段缺失且非已审过期候选撤除：系统原件/资料/教学备课母本/N1训练与补救/S2训练任务.json/tasks/48/candidates/8/capacityMinutes",
+          "本批9个A01过期候选引用撤除未完整匹配"
+        ],
+        "testPassed": true
+      },
+      {
+        "name": "retired_current_source_ID_wrong",
+        "expectedPassed": false,
+        "observedPassed": false,
+        "exitCode": 1,
+        "structuredReceiptEmitted": true,
+        "acceptedCorrections": 4,
+        "acceptedRetirements": 0,
+        "errors": [
+          "原分钟数字字段缺失且非已审过期候选撤除：系统原件/资料/教学备课母本/N1训练与补救/S2训练任务.json/tasks/48/candidates/0/capacityMinutes",
+          "原分钟数字字段缺失且非已审过期候选撤除：系统原件/资料/教学备课母本/N1训练与补救/S2训练任务.json/tasks/48/candidates/1/capacityMinutes",
+          "原分钟数字字段缺失且非已审过期候选撤除：系统原件/资料/教学备课母本/N1训练与补救/S2训练任务.json/tasks/48/candidates/2/capacityMinutes",
+          "原分钟数字字段缺失且非已审过期候选撤除：系统原件/资料/教学备课母本/N1训练与补救/S2训练任务.json/tasks/48/candidates/3/capacityMinutes",
+          "原分钟数字字段缺失且非已审过期候选撤除：系统原件/资料/教学备课母本/N1训练与补救/S2训练任务.json/tasks/48/candidates/4/capacityMinutes",
+          "原分钟数字字段缺失且非已审过期候选撤除：系统原件/资料/教学备课母本/N1训练与补救/S2训练任务.json/tasks/48/candidates/5/capacityMinutes",
+          "原分钟数字字段缺失且非已审过期候选撤除：系统原件/资料/教学备课母本/N1训练与补救/S2训练任务.json/tasks/48/candidates/6/capacityMinutes",
+          "原分钟数字字段缺失且非已审过期候选撤除：系统原件/资料/教学备课母本/N1训练与补救/S2训练任务.json/tasks/48/candidates/7/capacityMinutes",
+          "原分钟数字字段缺失且非已审过期候选撤除：系统原件/资料/教学备课母本/N1训练与补救/S2训练任务.json/tasks/48/candidates/8/capacityMinutes",
+          "本批9个A01过期候选引用撤除未完整匹配"
+        ],
+        "testPassed": true
+      },
+      {
+        "name": "retired_source_actual_day_wrong",
+        "expectedPassed": false,
+        "observedPassed": false,
+        "exitCode": 1,
+        "structuredReceiptEmitted": true,
+        "acceptedCorrections": 4,
+        "acceptedRetirements": 0,
+        "errors": [
+          "事件日序/分钟/原问范围改变",
+          "原分钟数字字段缺失且非已审过期候选撤除：系统原件/资料/教学备课母本/N1训练与补救/S2训练任务.json/tasks/48/candidates/0/capacityMinutes",
+          "原分钟数字字段缺失且非已审过期候选撤除：系统原件/资料/教学备课母本/N1训练与补救/S2训练任务.json/tasks/48/candidates/1/capacityMinutes",
+          "原分钟数字字段缺失且非已审过期候选撤除：系统原件/资料/教学备课母本/N1训练与补救/S2训练任务.json/tasks/48/candidates/2/capacityMinutes",
+          "原分钟数字字段缺失且非已审过期候选撤除：系统原件/资料/教学备课母本/N1训练与补救/S2训练任务.json/tasks/48/candidates/3/capacityMinutes",
+          "原分钟数字字段缺失且非已审过期候选撤除：系统原件/资料/教学备课母本/N1训练与补救/S2训练任务.json/tasks/48/candidates/4/capacityMinutes",
+          "原分钟数字字段缺失且非已审过期候选撤除：系统原件/资料/教学备课母本/N1训练与补救/S2训练任务.json/tasks/48/candidates/5/capacityMinutes",
+          "原分钟数字字段缺失且非已审过期候选撤除：系统原件/资料/教学备课母本/N1训练与补救/S2训练任务.json/tasks/48/candidates/6/capacityMinutes",
+          "原分钟数字字段缺失且非已审过期候选撤除：系统原件/资料/教学备课母本/N1训练与补救/S2训练任务.json/tasks/48/candidates/7/capacityMinutes",
+          "原分钟数字字段缺失且非已审过期候选撤除：系统原件/资料/教学备课母本/N1训练与补救/S2训练任务.json/tasks/48/candidates/8/capacityMinutes",
+          "本批9个A01过期候选引用撤除未完整匹配"
+        ],
+        "testPassed": true
+      },
+      {
+        "name": "retired_source_missing_from_actual_ledger",
+        "expectedPassed": false,
+        "observedPassed": false,
+        "exitCode": 1,
+        "structuredReceiptEmitted": true,
+        "acceptedCorrections": 4,
+        "acceptedRetirements": 0,
+        "errors": [
+          "原分钟数字字段缺失且非已审过期候选撤除：系统原件/方案/覆盖与容量/逐日执行事件.json/events/2/minutes",
+          "事件日序/分钟/原问范围改变",
+          "原分钟数字字段缺失且非已审过期候选撤除：系统原件/资料/教学备课母本/N1训练与补救/S2训练任务.json/tasks/48/candidates/0/capacityMinutes",
+          "原分钟数字字段缺失且非已审过期候选撤除：系统原件/资料/教学备课母本/N1训练与补救/S2训练任务.json/tasks/48/candidates/1/capacityMinutes",
+          "原分钟数字字段缺失且非已审过期候选撤除：系统原件/资料/教学备课母本/N1训练与补救/S2训练任务.json/tasks/48/candidates/2/capacityMinutes",
+          "原分钟数字字段缺失且非已审过期候选撤除：系统原件/资料/教学备课母本/N1训练与补救/S2训练任务.json/tasks/48/candidates/3/capacityMinutes",
+          "原分钟数字字段缺失且非已审过期候选撤除：系统原件/资料/教学备课母本/N1训练与补救/S2训练任务.json/tasks/48/candidates/4/capacityMinutes",
+          "原分钟数字字段缺失且非已审过期候选撤除：系统原件/资料/教学备课母本/N1训练与补救/S2训练任务.json/tasks/48/candidates/5/capacityMinutes",
+          "原分钟数字字段缺失且非已审过期候选撤除：系统原件/资料/教学备课母本/N1训练与补救/S2训练任务.json/tasks/48/candidates/6/capacityMinutes",
+          "原分钟数字字段缺失且非已审过期候选撤除：系统原件/资料/教学备课母本/N1训练与补救/S2训练任务.json/tasks/48/candidates/7/capacityMinutes",
+          "原分钟数字字段缺失且非已审过期候选撤除：系统原件/资料/教学备课母本/N1训练与补救/S2训练任务.json/tasks/48/candidates/8/capacityMinutes",
+          "本批9个A01过期候选引用撤除未完整匹配"
+        ],
+        "testPassed": true
+      },
+      {
+        "name": "retired_earliest_delay_not_31",
+        "expectedPassed": false,
+        "observedPassed": false,
+        "exitCode": 1,
+        "structuredReceiptEmitted": true,
+        "acceptedCorrections": 4,
+        "acceptedRetirements": 0,
+        "errors": [
+          "原分钟数字字段缺失且非已审过期候选撤除：系统原件/资料/教学备课母本/N1训练与补救/S2训练任务.json/tasks/48/candidates/0/capacityMinutes",
+          "原分钟数字字段缺失且非已审过期候选撤除：系统原件/资料/教学备课母本/N1训练与补救/S2训练任务.json/tasks/48/candidates/1/capacityMinutes",
+          "原分钟数字字段缺失且非已审过期候选撤除：系统原件/资料/教学备课母本/N1训练与补救/S2训练任务.json/tasks/48/candidates/2/capacityMinutes",
+          "原分钟数字字段缺失且非已审过期候选撤除：系统原件/资料/教学备课母本/N1训练与补救/S2训练任务.json/tasks/48/candidates/3/capacityMinutes",
+          "原分钟数字字段缺失且非已审过期候选撤除：系统原件/资料/教学备课母本/N1训练与补救/S2训练任务.json/tasks/48/candidates/4/capacityMinutes",
+          "原分钟数字字段缺失且非已审过期候选撤除：系统原件/资料/教学备课母本/N1训练与补救/S2训练任务.json/tasks/48/candidates/5/capacityMinutes",
+          "原分钟数字字段缺失且非已审过期候选撤除：系统原件/资料/教学备课母本/N1训练与补救/S2训练任务.json/tasks/48/candidates/6/capacityMinutes",
+          "原分钟数字字段缺失且非已审过期候选撤除：系统原件/资料/教学备课母本/N1训练与补救/S2训练任务.json/tasks/48/candidates/7/capacityMinutes",
+          "原分钟数字字段缺失且非已审过期候选撤除：系统原件/资料/教学备课母本/N1训练与补救/S2训练任务.json/tasks/48/candidates/8/capacityMinutes",
+          "本批9个A01过期候选引用撤除未完整匹配"
+        ],
+        "testPassed": true
+      },
+      {
+        "name": "actual_event_minute_field_deleted",
+        "expectedPassed": false,
+        "observedPassed": false,
+        "exitCode": 1,
+        "structuredReceiptEmitted": false,
+        "acceptedCorrections": 0,
+        "acceptedRetirements": 0,
+        "errors": [
+          "Nonzero failure before receipt: KeyError: 'minutes'"
+        ],
+        "testPassed": true
+      }
+    ],
+    "requiredBaseArgumentRejected": true
+  },
+  "actualReferenceCorrections": [
+    {
+      "file": "系统原件/方案/覆盖与容量/题型母题逐日分配.json",
+      "pointer": "/types/48/N1ExecutionPlan/ordinaryFailureReturn/slot/primary/0/capacityMinutes",
+      "baseline": {
+        "eventId": "D17-repair-01",
+        "capacityMinutes": 15,
+        "use": "该日所有断点共享一次；本任务尚未预占"
+      },
+      "current": {
+        "eventId": "D30-review_spare-01",
+        "capacityMinutes": 1,
+        "use": "当前实际同日唯一资源；完整补讲和返回足额才占；不足保未完，不回用过去日槽"
+      }
+    },
+    {
+      "file": "系统原件/资料/教学备课母本/N1训练与补救/S2训练任务.json",
+      "pointer": "/tasks/48/failure/sourceBudget/primary/0/capacityMinutes",
+      "baseline": {
+        "eventId": "D17-repair-01",
+        "capacityMinutes": 15,
+        "use": "该日所有断点共享一次；本任务尚未预占"
+      },
+      "current": {
+        "eventId": "D30-review_spare-01",
+        "capacityMinutes": 1,
+        "use": "当前实际同日唯一资源；完整补讲和返回足额才占；不足保未完，不回用过去日槽"
+      }
+    },
+    {
+      "file": "系统原件/资料/教学备课母本/N1训练与补救/训练执行索引.json",
+      "pointer": "/types/48/ordinaryFailureReturn/slot/primary/0/capacityMinutes",
+      "baseline": {
+        "eventId": "D17-repair-01",
+        "capacityMinutes": 15,
+        "use": "该日所有断点共享一次；本任务尚未预占"
+      },
+      "current": {
+        "eventId": "D30-review_spare-01",
+        "capacityMinutes": 1,
+        "use": "当前实际同日唯一资源；完整补讲和返回足额才占；不足保未完，不回用过去日槽"
+      }
+    },
+    {
+      "file": "系统原件/资料/教学备课母本/同型训练索引.json",
+      "pointer": "/groups/48/N1ExecutionPlan/ordinaryFailureReturn/slot/primary/0/capacityMinutes",
+      "baseline": {
+        "eventId": "D17-repair-01",
+        "capacityMinutes": 15,
+        "use": "该日所有断点共享一次；本任务尚未预占"
+      },
+      "current": {
+        "eventId": "D30-review_spare-01",
+        "capacityMinutes": 1,
+        "use": "当前实际同日唯一资源；完整补讲和返回足额才占；不足保未完，不回用过去日槽"
+      }
+    }
+  ],
+  "resolvedIssues": [
+    {
+      "issue": "中间8c712c脚本遇一处D30引用仍15时遗漏该路径校验，实际隔离反例误报passed且只登记3条。",
+      "resolution": "最终19ad05脚本强制完整4条；该反例和其余边界反例全部拒绝。",
+      "retainedEvidence": "/tmp/K5-admin-rejected-invariant-counterexample.json"
+    },
+    {
+      "issue": "更严格全量检查发现S2 A01九个旧候选容量叶随过期候选撤除而缺失，旧通用分钟检查仅比较交集。",
+      "resolution": "精确登记九原对象/指针/数值、真实D30源和空候选；其他原minute叶删除默认拒绝，并实际验证29个正反例。",
+      "retainedPriorReview": "/tmp/K5-admin-before-removals-review.json",
+      "retainedPriorScript": "/tmp/K5-admin-invariants-before-removals.py",
+      "observation": "/tmp/K5-derived-minute-reference-removals-observed.json"
+    }
+  ],
+  "issues": [],
+  "administrativeExecutionStatus": "待root实际prepare、final及同批ready；本报告只批准冻结工具的实现审查，不宣称行政已实际通过。",
+  "priorEvidence": "原K5-admin-review.json、K5-admin-before-removals-review.json及两份中间脚本/反例均保留原字节；本报告绑定最后02fe6e版本作为接受依据。",
+  "reviewedFiles": {
+    "/tmp/math2-K5-tools/finish_math2_package.py": "a802f06ef4f8cf541a4bd6ea0ce1c80c85e147b4355201e5aad2bcc79343ee12",
+    "/tmp/math2-K5-tools/math2_evidence.py": "e645ae156e60e93537d056e1de79c9996feb715e244e70cf7fda70e11bf6cfe5",
+    "/tmp/math2-K5-tools/k4_invariants.py": "02fe6e96130072e2d75116c640ff9fa7e4c01f55faf988b798795f00dfdfaa46",
+    "/tmp/math2-K5-tools/run_evidence.py": "cb46bfd3054dcb92443150d2e885c81bcb3bc6ddb73146da85e15f52cedc2856",
+    "/tmp/K5-admin-review.json": "bd26036ddca4e93fde5d3a2820f29d5c9bdfdc360c12316ab46e48dc287c2808",
+    "/tmp/K5-admin-before-removals-review.json": "0c52c9f920745e628bdb79847eaaa4f5a3e8b435efb1b3706c09838dd90a9c6e",
+    "/tmp/K5-admin-invariants-before-removals.py": "19ad05af847f1b6a0b6e2ac025cdc2aa5eb3345a0de2f7513d28fcb67741ba00",
+    "/tmp/K5-admin-reference-countertests.json": "ce72ee43168f7db6e3150793c09725cbca179f1d20bb6663016fc872e02fb9a6",
+    "/tmp/K5-admin-removal-tests.py": "ea4e6c9590df5cff27026f20ad4217c4e2a60aedc2a73963d09d28267cca75a0",
+    "/tmp/K5-admin-removal-countertests.json": "265fa86858114c678f7fe5101f9da09943eaeda226ba89ed313e3303abfeec5c",
+    "/tmp/K5-admin-rejected-invariant-counterexample.json": "d552500d976d0bf3fad04f197aca3948ad8955518d5805ed399ef23adf89a228",
+    "/tmp/K5-admin-invariants-before-reference-exceptions.py": "8c712c2e0aa9aa53565f3dfa9d089966c35262408f21605dbf5597f805382adc",
+    "/tmp/K5-derived-minute-reference-removals-observed.json": "60a8b3161e2c9b5cdd2d609e6c5f154142197c4d6f90a03e234b440042472fca"
+  },
+  "actualRetiredCandidateReferences": {
+    "file": "系统原件/资料/教学备课母本/N1训练与补救/S2训练任务.json",
+    "oldCandidates": [
+      {
+        "resourceId": "D18-repair-01",
+        "day": 18,
+        "capacityMinutes": 15
+      },
+      {
+        "resourceId": "D19-repair-01",
+        "day": 19,
+        "capacityMinutes": 15
+      },
+      {
+        "resourceId": "D20-repair-01",
+        "day": 20,
+        "capacityMinutes": 15
+      },
+      {
+        "resourceId": "D21-repair-01",
+        "day": 21,
+        "capacityMinutes": 15
+      },
+      {
+        "resourceId": "D22-repair-01",
+        "day": 22,
+        "capacityMinutes": 15
+      },
+      {
+        "resourceId": "D23-repair-01",
+        "day": 23,
+        "capacityMinutes": 15
+      },
+      {
+        "resourceId": "S2-D23-headroom",
+        "day": 23,
+        "capacityMinutes": 25
+      },
+      {
+        "resourceId": "D24-repair-01",
+        "day": 24,
+        "capacityMinutes": 60
+      },
+      {
+        "resourceId": "D30-review_spare-01",
+        "day": 30,
+        "capacityMinutes": 1
+      }
+    ],
+    "currentCandidates": [],
+    "currentTypeId": "A01",
+    "currentSourceEventId": "D17-question-03",
+    "sourceActualDay": 30,
+    "earliestDelayedDay": 31
+  }
+}

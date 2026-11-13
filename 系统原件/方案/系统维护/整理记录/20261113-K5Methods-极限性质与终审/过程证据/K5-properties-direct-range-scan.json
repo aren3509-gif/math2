@@ -1,0 +1,1528 @@
+{
+  "scannedRanges": 36,
+  "records": 1680,
+  "issues": [
+    {
+      "file": "资料/教学备课母本/同型训练索引.json",
+      "path": "/ranges/72/firstAction",
+      "rangeId": "M2-2017-Q09-WHOLE",
+      "field": "firstAction",
+      "actual": "写k=lim \\(\\frac yx\\)、b=lim(y−kx)，分别标±∞。",
+      "expected": "写$k=\\lim  \\frac{y}{x}$、b=lim(y−kx)，分别标±∞。",
+      "motherRangeId": "M2-2016-Q09-WHOLE"
+    },
+    {
+      "file": "资料/教学备课母本/同型训练索引.json",
+      "path": "/ranges/72/conditions",
+      "rangeId": "M2-2017-Q09-WHOLE",
+      "field": "conditions",
+      "actual": [
+        "x→±∞两端均需检查；arctan(1+x²)两端均趋\\(\\frac{\\pi}{2}\\)。"
+      ],
+      "expected": [
+        "实数定义域|x|≥2；正负无穷两端均使$\\frac{2}{x}\\to 0$。"
+      ],
+      "motherRangeId": "M2-2016-Q09-WHOLE"
+    },
+    {
+      "file": "资料/教学备课母本/同型训练索引.json",
+      "path": "/ranges/72/requiredOutputs",
+      "rangeId": "M2-2017-Q09-WHOLE",
+      "field": "requiredOutputs",
+      "actual": "求曲线的斜渐近线方程。",
+      "expected": "求$y=x(1+\\arcsin (\\frac{2}{x}))$的斜渐近线。",
+      "motherRangeId": "M2-2016-Q09-WHOLE"
+    },
+    {
+      "file": "资料/教学备课母本/同型训练索引.json",
+      "path": "/ranges/72/why",
+      "rangeId": "M2-2017-Q09-WHOLE",
+      "field": "why",
+      "actual": "拆出线性主项比连续两次洛必达更直接。",
+      "expected": "先拆出x，余项用arcsin u∼u求常数截距。",
+      "motherRangeId": "M2-2016-Q09-WHOLE"
+    },
+    {
+      "file": "资料/教学备课母本/同型训练索引.json",
+      "path": "/ranges/73/firstAction",
+      "rangeId": "M2-2020-Q15-WHOLE",
+      "field": "firstAction",
+      "actual": "写k=lim \\(\\frac yx\\)、b=lim(y−kx)，分别标±∞。",
+      "expected": "写f=x exp[-x ln(1+\\(\\frac1x\\))]",
+      "motherRangeId": "M2-2016-Q09-WHOLE"
+    },
+    {
+      "file": "资料/教学备课母本/同型训练索引.json",
+      "path": "/ranges/73/conditions",
+      "rangeId": "M2-2020-Q15-WHOLE",
+      "field": "conditions",
+      "actual": [
+        "x→±∞两端均需检查；arctan(1+x²)两端均趋\\(\\frac{\\pi}{2}\\)。"
+      ],
+      "expected": [
+        "定义域x>0；分子为x^(1+x)；分母为(1+x)^x"
+      ],
+      "motherRangeId": "M2-2016-Q09-WHOLE"
+    },
+    {
+      "file": "资料/教学备课母本/同型训练索引.json",
+      "path": "/ranges/73/requiredOutputs",
+      "rangeId": "M2-2020-Q15-WHOLE",
+      "field": "requiredOutputs",
+      "actual": "求曲线的斜渐近线方程。",
+      "expected": "求x>0时曲线y=\\(\\frac{x^{1+x}}{(1+x)^x}\\)的斜渐近线方程。",
+      "motherRangeId": "M2-2016-Q09-WHOLE"
+    },
+    {
+      "file": "资料/教学备课母本/同型训练索引.json",
+      "path": "/ranges/73/typeFramework",
+      "rangeId": "M2-2020-Q15-WHOLE",
+      "field": "typeFramework",
+      "actual": "先找定义域与有限异常点→分别查两端斜率极限→求减去主斜线后的截距→列全有效渐近线→核：同一趋向核y−(kx+b)→0；正负远端分开，原域不存在的方向不补；竖线候选须有合法单侧无穷极限。",
+      "expected": "由x>0确定在+∞求斜渐近线→以函数值与x的比求斜率→为f−kx保留下一阶求截距→写出直线并核差趋0→核：同一趋向核y−(kx+b)→0；正负远端分开，原域不存在的方向不补；竖线候选须有合法单侧无穷极限。",
+      "motherRangeId": "M2-2016-Q09-WHOLE"
+    },
+    {
+      "file": "资料/教学备课母本/同型训练索引.json",
+      "path": "/ranges/73/why",
+      "rangeId": "M2-2020-Q15-WHOLE",
+      "field": "why",
+      "actual": "拆出线性主项比连续两次洛必达更直接。",
+      "expected": "函数在无穷处近似kx，截距要继续保留常数精度。写f=x exp[-x ln(1+\\(\\frac1x\\))]",
+      "motherRangeId": "M2-2016-Q09-WHOLE"
+    },
+    {
+      "file": "资料/教学备课母本/同型训练索引.json",
+      "path": "/ranges/73/effectiveAnswerFramework",
+      "rangeId": "M2-2020-Q15-WHOLE",
+      "field": "effectiveAnswerFramework",
+      "actual": "先找定义域与有限异常点→分别查两端斜率极限→求减去主斜线后的截距→列全有效渐近线→核：同一趋向核y−(kx+b)→0；正负远端分开，原域不存在的方向不补；竖线候选须有合法单侧无穷极限。",
+      "expected": "由x>0确定在+∞求斜渐近线→以函数值与x的比求斜率→为f−kx保留下一阶求截距→写出直线并核差趋0→核：同一趋向核y−(kx+b)→0；正负远端分开，原域不存在的方向不补；竖线候选须有合法单侧无穷极限。",
+      "motherRangeId": "M2-2016-Q09-WHOLE"
+    },
+    {
+      "file": "资料/教学备课母本/同型训练索引.json",
+      "path": "/ranges/73/rangeSpecificFramework",
+      "rangeId": "M2-2020-Q15-WHOLE",
+      "field": "rangeSpecificFramework",
+      "actual": "先找定义域与有限异常点→分别查两端斜率极限→求减去主斜线后的截距→列全有效渐近线→核：同一趋向核y−(kx+b)→0；正负远端分开，原域不存在的方向不补；竖线候选须有合法单侧无穷极限。",
+      "expected": "由x>0确定在+∞求斜渐近线→以函数值与x的比求斜率→为f−kx保留下一阶求截距→写出直线并核差趋0→核：同一趋向核y−(kx+b)→0；正负远端分开，原域不存在的方向不补；竖线候选须有合法单侧无穷极限。",
+      "motherRangeId": "M2-2016-Q09-WHOLE"
+    },
+    {
+      "file": "资料/教学备课母本/同型训练索引.json",
+      "path": "/ranges/74/firstAction",
+      "rangeId": "M2-2023-Q01-WHOLE",
+      "field": "firstAction",
+      "actual": "写k=lim \\(\\frac yx\\)、b=lim(y−kx)，分别标±∞。",
+      "expected": "k=lim(\\(\\frac yx\\))=1（x→±∞）。",
+      "motherRangeId": "M2-2016-Q09-WHOLE"
+    },
+    {
+      "file": "资料/教学备课母本/同型训练索引.json",
+      "path": "/ranges/74/conditions",
+      "rangeId": "M2-2023-Q01-WHOLE",
+      "field": "conditions",
+      "actual": [
+        "x→±∞两端均需检查；arctan(1+x²)两端均趋\\(\\frac{\\pi}{2}\\)。"
+      ],
+      "expected": [
+        "对数真数须为正且x≠1",
+        "不能仅由ln(e+o(1))→1忽略乘x后的截距"
+      ],
+      "motherRangeId": "M2-2016-Q09-WHOLE"
+    },
+    {
+      "file": "资料/教学备课母本/同型训练索引.json",
+      "path": "/ranges/74/requiredOutputs",
+      "rangeId": "M2-2023-Q01-WHOLE",
+      "field": "requiredOutputs",
+      "actual": "求曲线的斜渐近线方程。",
+      "expected": "求y=x ln(e+\\(\\frac1{x-1}\\))的斜渐近线方程，并在四个选项中选择。",
+      "motherRangeId": "M2-2016-Q09-WHOLE"
+    },
+    {
+      "file": "资料/教学备课母本/同型训练索引.json",
+      "path": "/ranges/74/typeFramework",
+      "rangeId": "M2-2023-Q01-WHOLE",
+      "field": "typeFramework",
+      "actual": "先找定义域与有限异常点→分别查两端斜率极限→求减去主斜线后的截距→列全有效渐近线→核：同一趋向核y−(kx+b)→0；正负远端分开，原域不存在的方向不补；竖线候选须有合法单侧无穷极限。",
+      "expected": "先核两端无穷远附近的定义域→分别求斜率极限与减去主斜线后的截距极限→写完整斜渐近线方程→核函数与该直线之差趋零并对应选项→核：同一趋向核y−(kx+b)→0；正负远端分开，原域不存在的方向不补；竖线候选须有合法单侧无穷极限。",
+      "motherRangeId": "M2-2016-Q09-WHOLE"
+    },
+    {
+      "file": "资料/教学备课母本/同型训练索引.json",
+      "path": "/ranges/74/why",
+      "rangeId": "M2-2023-Q01-WHOLE",
+      "field": "why",
+      "actual": "拆出线性主项比连续两次洛必达更直接。",
+      "expected": "所求是整条直线，必须同时找斜率和截距",
+      "motherRangeId": "M2-2016-Q09-WHOLE"
+    },
+    {
+      "file": "资料/教学备课母本/同型训练索引.json",
+      "path": "/ranges/74/effectiveAnswerFramework",
+      "rangeId": "M2-2023-Q01-WHOLE",
+      "field": "effectiveAnswerFramework",
+      "actual": "先找定义域与有限异常点→分别查两端斜率极限→求减去主斜线后的截距→列全有效渐近线→核：同一趋向核y−(kx+b)→0；正负远端分开，原域不存在的方向不补；竖线候选须有合法单侧无穷极限。",
+      "expected": "先核两端无穷远附近的定义域→分别求斜率极限与减去主斜线后的截距极限→写完整斜渐近线方程→核函数与该直线之差趋零并对应选项→核：同一趋向核y−(kx+b)→0；正负远端分开，原域不存在的方向不补；竖线候选须有合法单侧无穷极限。",
+      "motherRangeId": "M2-2016-Q09-WHOLE"
+    },
+    {
+      "file": "资料/教学备课母本/同型训练索引.json",
+      "path": "/ranges/75/firstAction",
+      "rangeId": "M2-2025-Q12-WHOLE",
+      "field": "firstAction",
+      "actual": "写k=lim \\(\\frac yx\\)、b=lim(y−kx)，分别标±∞。",
+      "expected": "连续性排除有限点竖直渐近线",
+      "motherRangeId": "M2-2016-Q09-WHOLE"
+    },
+    {
+      "file": "资料/教学备课母本/同型训练索引.json",
+      "path": "/ranges/75/conditions",
+      "rangeId": "M2-2025-Q12-WHOLE",
+      "field": "conditions",
+      "actual": [
+        "x→±∞两端均需检查；arctan(1+x²)两端均趋\\(\\frac{\\pi}{2}\\)。"
+      ],
+      "expected": [
+        "立方根不是平方根，负x也合法。"
+      ],
+      "motherRangeId": "M2-2016-Q09-WHOLE"
+    },
+    {
+      "file": "资料/教学备课母本/同型训练索引.json",
+      "path": "/ranges/75/requiredOutputs",
+      "rangeId": "M2-2025-Q12-WHOLE",
+      "field": "requiredOutputs",
+      "actual": "求曲线的斜渐近线方程。",
+      "expected": "求实立方根曲线的全部渐近线。",
+      "motherRangeId": "M2-2016-Q09-WHOLE"
+    },
+    {
+      "file": "资料/教学备课母本/同型训练索引.json",
+      "path": "/ranges/75/typeFramework",
+      "rangeId": "M2-2025-Q12-WHOLE",
+      "field": "typeFramework",
+      "actual": "先找定义域与有限异常点→分别查两端斜率极限→求减去主斜线后的截距→列全有效渐近线→核：同一趋向核y−(kx+b)→0；正负远端分开，原域不存在的方向不补；竖线候选须有合法单侧无穷极限。",
+      "expected": "核全实域有限连续性→两远端分写实立方根为x乘有限展开→保到乘回后的常数项→读斜率截距→立方差核回差极限",
+      "motherRangeId": "M2-2016-Q09-WHOLE"
+    },
+    {
+      "file": "资料/教学备课母本/同型训练索引.json",
+      "path": "/ranges/75/why",
+      "rangeId": "M2-2025-Q12-WHOLE",
+      "field": "why",
+      "actual": "拆出线性主项比连续两次洛必达更直接。",
+      "expected": "先核全实域的有限连续性，再在两远端展开到常数项；同一次展开读斜率和截距，立方差作为独立验算。",
+      "motherRangeId": "M2-2016-Q09-WHOLE"
+    },
+    {
+      "file": "资料/教学备课母本/同型训练索引.json",
+      "path": "/ranges/75/effectiveAnswerFramework",
+      "rangeId": "M2-2025-Q12-WHOLE",
+      "field": "effectiveAnswerFramework",
+      "actual": "先找定义域与有限异常点→分别查两端斜率极限→求减去主斜线后的截距→列全有效渐近线→核：同一趋向核y−(kx+b)→0；正负远端分开，原域不存在的方向不补；竖线候选须有合法单侧无穷极限。",
+      "expected": "核全实域有限连续性→两远端分写实立方根为x乘有限展开→保到乘回后的常数项→读斜率截距→立方差核回差极限",
+      "motherRangeId": "M2-2016-Q09-WHOLE"
+    },
+    {
+      "file": "资料/教学备课母本/同型训练索引.json",
+      "path": "/ranges/76/firstAction",
+      "rangeId": "M2-2018-Q10-WHOLE",
+      "field": "firstAction",
+      "actual": "y′=x cos x−sin x，y″=−x sin x。",
+      "expected": "写y′=2x+\\(\\frac2x\\)，y″=2−\\(\\frac2{x^2}\\)。",
+      "motherRangeId": "M2-2019-Q02-WHOLE"
+    },
+    {
+      "file": "资料/教学备课母本/同型训练索引.json",
+      "path": "/ranges/76/conditions",
+      "rangeId": "M2-2018-Q10-WHOLE",
+      "field": "conditions",
+      "actual": [
+        "区间为开区间(−\\(\\frac{\\pi}{2}\\),2π)；需检验凹凸改变"
+      ],
+      "expected": [
+        "ln x要求x>0；二阶导为零仅提供候选点。"
+      ],
+      "motherRangeId": "M2-2019-Q02-WHOLE"
+    },
+    {
+      "file": "资料/教学备课母本/同型训练索引.json",
+      "path": "/ranges/76/requiredOutputs",
+      "rangeId": "M2-2018-Q10-WHOLE",
+      "field": "requiredOutputs",
+      "actual": "确定拐点坐标",
+      "expected": "求曲线拐点处的切线。",
+      "motherRangeId": "M2-2019-Q02-WHOLE"
+    },
+    {
+      "file": "资料/教学备课母本/同型训练索引.json",
+      "path": "/ranges/76/typeFramework",
+      "rangeId": "M2-2018-Q10-WHOLE",
+      "field": "typeFramework",
+      "actual": "先保留原开区间→找全部二阶导为零的内部候选→分别核左右变号→代原函数给拐点坐标并判断选项；本问不另求切线→核：每个候选左右各代一点核二阶导符号；切点纵坐标代原函数，切线再代切点。",
+      "expected": "找二阶导零或不存在的候选→核两侧凹凸确实改变→求拐点坐标→写该点切线并核斜率→核：每个候选左右各代一点核二阶导符号；切点纵坐标代原函数，切线再代切点。",
+      "motherRangeId": "M2-2019-Q02-WHOLE"
+    },
+    {
+      "file": "资料/教学备课母本/同型训练索引.json",
+      "path": "/ranges/76/why",
+      "rangeId": "M2-2018-Q10-WHOLE",
+      "field": "why",
+      "actual": "拐点的核心是凹凸改变，二阶导变号比只找零点可靠。",
+      "expected": "先求二阶导数并检查变号，再求该点斜率。",
+      "motherRangeId": "M2-2019-Q02-WHOLE"
+    },
+    {
+      "file": "资料/教学备课母本/同型训练索引.json",
+      "path": "/ranges/76/effectiveAnswerFramework",
+      "rangeId": "M2-2018-Q10-WHOLE",
+      "field": "effectiveAnswerFramework",
+      "actual": "先保留原开区间→找全部二阶导为零的内部候选→分别核左右变号→代原函数给拐点坐标并判断选项；本问不另求切线→核：每个候选左右各代一点核二阶导符号；切点纵坐标代原函数，切线再代切点。",
+      "expected": "找二阶导零或不存在的候选→核两侧凹凸确实改变→求拐点坐标→写该点切线并核斜率→核：每个候选左右各代一点核二阶导符号；切点纵坐标代原函数，切线再代切点。",
+      "motherRangeId": "M2-2019-Q02-WHOLE"
+    },
+    {
+      "file": "资料/教学备课母本/同型训练索引.json",
+      "path": "/ranges/80/firstAction",
+      "rangeId": "M2-2026-Q13-WHOLE",
+      "field": "firstAction",
+      "actual": "改用x=φ(y)=y²，求φ′(0)=0、φ″(0)=2；交换坐标计算曲率，再由法线及向右弯曲确定圆心。",
+      "expected": "配方为 \\((y+\\sqrt3x)^2=1+2x^2\\)。由 \\((0,1)\\) 选择正根分支 \\(y=-\\sqrt3x+\\sqrt{1+2x^2}\\)。",
+      "motherRangeId": "M2-2024-Q11-WHOLE"
+    },
+    {
+      "file": "资料/教学备课母本/同型训练索引.json",
+      "path": "/ranges/80/conditions",
+      "rangeId": "M2-2026-Q13-WHOLE",
+      "field": "conditions",
+      "actual": [
+        "参数可取(x,y)=(t²,t)，t=0对应原点且参数速度非零。"
+      ],
+      "expected": [
+        "F_y(0,1)=2≠0，局部可把y看作x函数。"
+      ],
+      "motherRangeId": "M2-2024-Q11-WHOLE"
+    },
+    {
+      "file": "资料/教学备课母本/同型训练索引.json",
+      "path": "/ranges/80/requiredOutputs",
+      "rangeId": "M2-2026-Q13-WHOLE",
+      "field": "requiredOutputs",
+      "actual": "求y²=x在原点的曲率圆方程。",
+      "expected": "求隐式曲线在(0,1)处的曲率半径。",
+      "motherRangeId": "M2-2024-Q11-WHOLE"
+    },
+    {
+      "file": "资料/教学备课母本/同型训练索引.json",
+      "path": "/ranges/80/typeFramework",
+      "rangeId": "M2-2026-Q13-WHOLE",
+      "field": "typeFramework",
+      "actual": "选能覆盖该点的合法曲线表示→求曲率和法线方向→由局部凹向定圆心→写半径/圆方程并核相切→核：圆心到切点距离应等于半径，半径垂直切线；仅求半径时核κR=1，不漏取倒数。",
+      "expected": "选择通过指定点且可微的局部曲线表示→求一、二阶导数→代入曲率公式并核绝对值→按原问取倒数交曲率半径；本问不另求圆心或圆方程。→核：圆心到切点距离应等于半径，半径垂直切线；仅求半径时核κR=1，不漏取倒数。",
+      "motherRangeId": "M2-2024-Q11-WHOLE"
+    },
+    {
+      "file": "资料/教学备课母本/同型训练索引.json",
+      "path": "/ranges/80/why",
+      "rangeId": "M2-2026-Q13-WHOLE",
+      "field": "why",
+      "actual": "原点切线竖直，改用y作参数来求曲率和弯向。",
+      "expected": "原式关于y是二次式，配方后可直接选取经过指定点的显式分支，再求两阶导数；原问只要求曲率半径。",
+      "motherRangeId": "M2-2024-Q11-WHOLE"
+    },
+    {
+      "file": "资料/教学备课母本/同型训练索引.json",
+      "path": "/ranges/80/effectiveAnswerFramework",
+      "rangeId": "M2-2026-Q13-WHOLE",
+      "field": "effectiveAnswerFramework",
+      "actual": "选能覆盖该点的合法曲线表示→求曲率和法线方向→由局部凹向定圆心→写半径/圆方程并核相切→核：圆心到切点距离应等于半径，半径垂直切线；仅求半径时核κR=1，不漏取倒数。",
+      "expected": "选择通过指定点且可微的局部曲线表示→求一、二阶导数→代入曲率公式并核绝对值→按原问取倒数交曲率半径；本问不另求圆心或圆方程。→核：圆心到切点距离应等于半径，半径垂直切线；仅求半径时核κR=1，不漏取倒数。",
+      "motherRangeId": "M2-2024-Q11-WHOLE"
+    },
+    {
+      "file": "资料/教学备课母本/同型训练索引.json",
+      "path": "/ranges/87/firstAction",
+      "rangeId": "M2-2026-Q05-WHOLE",
+      "field": "firstAction",
+      "actual": "由f″(x0)存在，f′在x0可导，从而在x0连续。若f′(x0)>0，则存在δ>0使|x-x0|<δ时f′(x)>0，由中值定理f在该邻域严格增加，B成立。",
+      "expected": "第一条可取x≠0时f(x)=abs(x)、f(0)=1，两侧满足单调却使0不是极小值，说明缺连续条件",
+      "motherRangeId": "M2-2022-Q03-WHOLE"
+    },
+    {
+      "file": "资料/教学备课母本/同型训练索引.json",
+      "path": "/ranges/87/conditions",
+      "rangeId": "M2-2026-Q05-WHOLE",
+      "field": "conditions",
+      "actual": [
+        "见独立推导各步的显式前提与分支；不得删去原题条件"
+      ],
+      "expected": [
+        "未给连续可导；割线商实际区间为[-1,1)，按原卷半开区间理解。"
+      ],
+      "motherRangeId": "M2-2022-Q03-WHOLE"
+    },
+    {
+      "file": "资料/教学备课母本/同型训练索引.json",
+      "path": "/ranges/87/requiredOutputs",
+      "rangeId": "M2-2026-Q05-WHOLE",
+      "field": "requiredOutputs",
+      "actual": "在仅有x0处二阶导数条件下判四个局部性质命题",
+      "expected": "在仅有定义条件下判断极小值、单调性及凹性割线性质的四命题。",
+      "motherRangeId": "M2-2022-Q03-WHOLE"
+    },
+    {
+      "file": "资料/教学备课母本/同型训练索引.json",
+      "path": "/ranges/87/typeFramework",
+      "rangeId": "M2-2026-Q05-WHOLE",
+      "field": "typeFramework",
+      "actual": "先辨给的是点上导数还是邻域条件→从定义/有限展开导出可得性质→对不足的推论给合条件反例→交完整真假→核：每个反例逐项核原题前提；点上二阶可导不额外变成二阶导在邻域连续。",
+      "expected": "逐命题列已有条件→成立项用相应定义或割线关系证明→不成立项给满足原条件的反例→分别核局部性质与整个指定区间→汇总真假并核半开端点→核：每个反例逐项核原题前提；点上二阶可导不额外变成二阶导在邻域连续。",
+      "motherRangeId": "M2-2022-Q03-WHOLE"
+    },
+    {
+      "file": "资料/教学备课母本/同型训练索引.json",
+      "path": "/ranges/87/why",
+      "rangeId": "M2-2026-Q05-WHOLE",
+      "field": "why",
+      "actual": "存在二阶导数不保证二阶导数在点连续；一阶导数却因在该点可导而连续。",
+      "expected": "只给有定义，不能加连续或可导条件。判断普遍命题时，成立的用定义推导，不成立的给满足原条件的简单反例。",
+      "motherRangeId": "M2-2022-Q03-WHOLE"
+    },
+    {
+      "file": "资料/教学备课母本/同型训练索引.json",
+      "path": "/ranges/87/effectiveAnswerFramework",
+      "rangeId": "M2-2026-Q05-WHOLE",
+      "field": "effectiveAnswerFramework",
+      "actual": "先辨给的是点上导数还是邻域条件→从定义/有限展开导出可得性质→对不足的推论给合条件反例→交完整真假→核：每个反例逐项核原题前提；点上二阶可导不额外变成二阶导在邻域连续。",
+      "expected": "逐命题列已有条件→成立项用相应定义或割线关系证明→不成立项给满足原条件的反例→分别核局部性质与整个指定区间→汇总真假并核半开端点→核：每个反例逐项核原题前提；点上二阶可导不额外变成二阶导在邻域连续。",
+      "motherRangeId": "M2-2022-Q03-WHOLE"
+    },
+    {
+      "file": "资料/教学备课母本/同型训练索引.json",
+      "path": "/ranges/87/rangeSpecificFramework",
+      "rangeId": "M2-2026-Q05-WHOLE",
+      "field": "rangeSpecificFramework",
+      "actual": "先辨给的是点上导数还是邻域条件→从定义/有限展开导出可得性质→对不足的推论给合条件反例→交完整真假→核：每个反例逐项核原题前提；点上二阶可导不额外变成二阶导在邻域连续。",
+      "expected": "逐命题列已有条件→成立项用相应定义或割线关系证明→不成立项给满足原条件的反例→分别核局部性质与整个指定区间→汇总真假并核半开端点→核：每个反例逐项核原题前提；点上二阶可导不额外变成二阶导在邻域连续。",
+      "motherRangeId": "M2-2022-Q03-WHOLE"
+    },
+    {
+      "file": "资料/教学备课母本/同型训练索引.json",
+      "path": "/ranges/89/firstAction",
+      "rangeId": "M2-2020-Q06-WHOLE",
+      "field": "firstAction",
+      "actual": "设h(x)=x−(ln x)²+2k ln x−1，写h(1)=0。",
+      "expected": "先取$f(x)=e^{2x}$，核$f^{\\prime}=2e^{2x}>f>0$且在$[-2,2]$可导，代入全部选项。",
+      "motherRangeId": "M2-2018-Q18-WHOLE"
+    },
+    {
+      "file": "资料/教学备课母本/同型训练索引.json",
+      "path": "/ranges/89/conditions",
+      "rangeId": "M2-2020-Q06-WHOLE",
+      "field": "conditions",
+      "actual": [
+        "实数定义域x>0；k≥ln2−1。"
+      ],
+      "expected": [
+        "f与f'均严格为正；f'>f；定义区间为[−2,2]"
+      ],
+      "motherRangeId": "M2-2018-Q18-WHOLE"
+    },
+    {
+      "file": "资料/教学备课母本/同型训练索引.json",
+      "path": "/ranges/89/requiredOutputs",
+      "rangeId": "M2-2020-Q06-WHOLE",
+      "field": "requiredOutputs",
+      "actual": "证明题给对数不等式。",
+      "expected": "已知f在[−2,2]可导且f'>f>0，从题给四个函数值比与指数的比较中选择必然成立项。",
+      "motherRangeId": "M2-2018-Q18-WHOLE"
+    },
+    {
+      "file": "资料/教学备课母本/同型训练索引.json",
+      "path": "/ranges/89/typeFramework",
+      "rangeId": "M2-2020-Q06-WHOLE",
+      "field": "typeFramework",
+      "actual": "把目标差或比值改为辅助函数→核其定义域并求导→证明所需单调与端值→按原问还原严格或非严格不等式，并检查等号情形→核：辅助函数求导逐项核回；h′≥0只先给非递减，原不等式的等号与分母符号单查。",
+      "expected": "选择题先核特殊函数全部前提并排除→未锁定时回通法：按f′−f取积分因子e^(−x)→求导核回恒正量，严格增比较端值→正分母还原全部选项",
+      "motherRangeId": "M2-2018-Q18-WHOLE"
+    },
+    {
+      "file": "资料/教学备课母本/同型训练索引.json",
+      "path": "/ranges/89/why",
+      "rangeId": "M2-2020-Q06-WHOLE",
+      "field": "why",
+      "actual": "原式含x−1，证明另一因子与x−1同号即可。",
+      "expected": "选择题先用满足全部前提的最简单指数函数排除；留下的一项再以已学积分因子构造说明必然成立。",
+      "motherRangeId": "M2-2018-Q18-WHOLE"
+    },
+    {
+      "file": "资料/教学备课母本/同型训练索引.json",
+      "path": "/ranges/89/effectiveAnswerFramework",
+      "rangeId": "M2-2020-Q06-WHOLE",
+      "field": "effectiveAnswerFramework",
+      "actual": "把目标差或比值改为辅助函数→核其定义域并求导→证明所需单调与端值→按原问还原严格或非严格不等式，并检查等号情形→核：辅助函数求导逐项核回；h′≥0只先给非递减，原不等式的等号与分母符号单查。",
+      "expected": "选择题先核特殊函数全部前提并排除→未锁定时回通法：按f′−f取积分因子e^(−x)→求导核回恒正量，严格增比较端值→正分母还原全部选项",
+      "motherRangeId": "M2-2018-Q18-WHOLE"
+    },
+    {
+      "file": "资料/教学备课母本/同型训练索引.json",
+      "path": "/ranges/91/firstAction",
+      "rangeId": "M2-2016-Q05-WHOLE",
+      "field": "firstAction",
+      "actual": "令h=x−a，展开f(a+h)−g(a+h)。",
+      "expected": "取$g=0$、$f_1=-(x-x_0)^2$、$f_2=-\\frac12(x-x_0)^2$；先核全部前提，再代四项。",
+      "motherRangeId": "M2-2019-Q06-WHOLE"
+    },
+    {
+      "file": "资料/教学备课母本/同型训练索引.json",
+      "path": "/ranges/91/conditions",
+      "rangeId": "M2-2016-Q05-WHOLE",
+      "field": "conditions",
+      "actual": [
+        "f、g二阶可导且二阶导在a连续",
+        "曲率为非负量",
+        "要求判断充分性与必要性两方向"
+      ],
+      "expected": [
+        "公切给出相同函数值与一阶导数；两个二阶导均负，所以曲率越大，二阶导越负。"
+      ],
+      "motherRangeId": "M2-2019-Q06-WHOLE"
+    },
+    {
+      "file": "资料/教学备课母本/同型训练索引.json",
+      "path": "/ranges/91/requiredOutputs",
+      "rangeId": "M2-2016-Q05-WHOLE",
+      "field": "requiredOutputs",
+      "actual": "判断极限条件与相切且曲率相等的充分必要性",
+      "expected": "确定f1、f2和公切线g在x0邻域内的大小次序。",
+      "motherRangeId": "M2-2019-Q06-WHOLE"
+    },
+    {
+      "file": "资料/教学备课母本/同型训练索引.json",
+      "path": "/ranges/91/typeFramework",
+      "rangeId": "M2-2016-Q05-WHOLE",
+      "field": "typeFramework",
+      "actual": "令h=x-a，将函数差展开至二阶→由商的极限逐级约束函数值、斜率及二阶导→用曲率的绝对值公式验证充分性→构造同点同切线且二阶导相反的反例核必要性→交逻辑关系和选项→核：曲率相等只给二阶导绝对值相等；反例须满足原连续性，同切点相等须保留。",
+      "expected": "小题先核合法抛物线例排除→通法由同切同点消去低阶项，曲率与二阶导均负确定次序→两个差各写合法二阶首项，除h²核负→保中心同值并交选项",
+      "motherRangeId": "M2-2019-Q06-WHOLE"
+    },
+    {
+      "file": "资料/教学备课母本/同型训练索引.json",
+      "path": "/ranges/91/why",
+      "rangeId": "M2-2016-Q05-WHOLE",
+      "field": "why",
+      "actual": "极限分母是二次幂，二阶展开能逐级约束函数值、斜率和二阶导；再比较曲率的绝对值信息。",
+      "expected": "选择题可先用满足同切、负二阶导及曲率次序的简单抛物线排除；通法由相同曲率分母还原二阶项符号。",
+      "motherRangeId": "M2-2019-Q06-WHOLE"
+    },
+    {
+      "file": "资料/教学备课母本/同型训练索引.json",
+      "path": "/ranges/91/effectiveAnswerFramework",
+      "rangeId": "M2-2016-Q05-WHOLE",
+      "field": "effectiveAnswerFramework",
+      "actual": "令h=x-a，将函数差展开至二阶→由商的极限逐级约束函数值、斜率及二阶导→用曲率的绝对值公式验证充分性→构造同点同切线且二阶导相反的反例核必要性→交逻辑关系和选项→核：曲率相等只给二阶导绝对值相等；反例须满足原连续性，同切点相等须保留。",
+      "expected": "小题先核合法抛物线例排除→通法由同切同点消去低阶项，曲率与二阶导均负确定次序→两个差各写合法二阶首项，除h²核负→保中心同值并交选项",
+      "motherRangeId": "M2-2019-Q06-WHOLE"
+    },
+    {
+      "file": "资料/教学备课母本/同型训练索引.json",
+      "path": "/ranges/97/firstAction",
+      "rangeId": "M2-2020-Q20-P01",
+      "field": "firstAction",
+      "actual": "先在[0,c]对f用罗尔定理，取f′(d)=0。",
+      "expected": "取H(x)=(2-x)f(x)，因f(1)=0得H(1)=H(2)=0",
+      "motherRangeId": "M2-2017-Q19-P02"
+    },
+    {
+      "file": "资料/教学备课母本/同型训练索引.json",
+      "path": "/ranges/97/conditions",
+      "rangeId": "M2-2020-Q20-P01",
+      "field": "conditions",
+      "actual": [
+        "已有f(0)=0与第一问内点c；f在靠近0处为负，且二阶可导。"
+      ],
+      "expected": [
+        "两点ξ与η均须在(1,2)；f的积分下限为1；第二问含系数ln2"
+      ],
+      "motherRangeId": "M2-2017-Q19-P02"
+    },
+    {
+      "file": "资料/教学备课母本/同型训练索引.json",
+      "path": "/ranges/97/requiredOutputs",
+      "rangeId": "M2-2020-Q20-P01",
+      "field": "requiredOutputs",
+      "actual": "证明ff″+(f′)²在(0,1)至少有两个不同零点。",
+      "expected": "证明存在ξ∈(1,2)使f(ξ)=(2-ξ)e^(ξ²)",
+      "motherRangeId": "M2-2017-Q19-P02"
+    },
+    {
+      "file": "资料/教学备课母本/同型训练索引.json",
+      "path": "/ranges/97/typeFramework",
+      "rangeId": "M2-2020-Q20-P01",
+      "field": "typeFramework",
+      "actual": "将目标表达识别为辅助函数导数→找出辅助函数的端点等值→核连续与可导→用互不重叠区间保证不同点→核：辅助函数求导核回目标，代回全部等值点；要两个不同点时写出不相交开区间。",
+      "expected": "把目标移项识别成乘积导数→以原积分下限和2−x分别制造两端零值→核罗尔条件→取得一个内点并还原目标→核：辅助函数求导核回目标，代回全部等值点；要两个不同点时写出不相交开区间。",
+      "motherRangeId": "M2-2017-Q19-P02"
+    },
+    {
+      "file": "资料/教学备课母本/同型训练索引.json",
+      "path": "/ranges/97/why",
+      "rangeId": "M2-2020-Q20-P01",
+      "field": "why",
+      "actual": "目标两项逐项匹配乘积导数(ff′)′；先取得f′的内点零点，使ff′具有三个有序零点，再两段罗尔保证目标的两个不同零点。",
+      "expected": "先按乘积求导核(2−x)f′−f=[(2−x)f]′；两端同值由积分下限与因子零点直接给出，再用罗尔。",
+      "motherRangeId": "M2-2017-Q19-P02"
+    },
+    {
+      "file": "资料/教学备课母本/同型训练索引.json",
+      "path": "/ranges/97/effectiveAnswerFramework",
+      "rangeId": "M2-2020-Q20-P01",
+      "field": "effectiveAnswerFramework",
+      "actual": "将目标表达识别为辅助函数导数→找出辅助函数的端点等值→核连续与可导→用互不重叠区间保证不同点→核：辅助函数求导核回目标，代回全部等值点；要两个不同点时写出不相交开区间。",
+      "expected": "把目标移项识别成乘积导数→以原积分下限和2−x分别制造两端零值→核罗尔条件→取得一个内点并还原目标→核：辅助函数求导核回目标，代回全部等值点；要两个不同点时写出不相交开区间。",
+      "motherRangeId": "M2-2017-Q19-P02"
+    },
+    {
+      "file": "资料/教学备课母本/同型训练索引.json",
+      "path": "/ranges/97/rangeSpecificFramework",
+      "rangeId": "M2-2020-Q20-P01",
+      "field": "rangeSpecificFramework",
+      "actual": "将目标表达识别为辅助函数导数→找出辅助函数的端点等值→核连续与可导→用互不重叠区间保证不同点→核：辅助函数求导核回目标，代回全部等值点；要两个不同点时写出不相交开区间。",
+      "expected": "把目标移项识别成乘积导数→以原积分下限和2−x分别制造两端零值→核罗尔条件→取得一个内点并还原目标→核：辅助函数求导核回目标，代回全部等值点；要两个不同点时写出不相交开区间。",
+      "motherRangeId": "M2-2017-Q19-P02"
+    },
+    {
+      "file": "资料/教学备课母本/同型训练索引.json",
+      "path": "/ranges/98/firstAction",
+      "rangeId": "M2-2019-Q21-P01",
+      "field": "firstAction",
+      "actual": "先在[0,c]对f用罗尔定理，取f′(d)=0。",
+      "expected": "令F(x)=∫₀ˣf(t)dt。",
+      "motherRangeId": "M2-2017-Q19-P02"
+    },
+    {
+      "file": "资料/教学备课母本/同型训练索引.json",
+      "path": "/ranges/98/conditions",
+      "rangeId": "M2-2019-Q21-P01",
+      "field": "conditions",
+      "actual": [
+        "已有f(0)=0与第一问内点c；f在靠近0处为负，且二阶可导。"
+      ],
+      "expected": [
+        "三个约束同时成立；二阶导无需预设连续；第二问是严格小于−2"
+      ],
+      "motherRangeId": "M2-2017-Q19-P02"
+    },
+    {
+      "file": "资料/教学备课母本/同型训练索引.json",
+      "path": "/ranges/98/requiredOutputs",
+      "rangeId": "M2-2019-Q21-P01",
+      "field": "requiredOutputs",
+      "actual": "证明ff″+(f′)²在(0,1)至少有两个不同零点。",
+      "expected": "证明一阶导内点零值",
+      "motherRangeId": "M2-2017-Q19-P02"
+    },
+    {
+      "file": "资料/教学备课母本/同型训练索引.json",
+      "path": "/ranges/98/typeFramework",
+      "rangeId": "M2-2019-Q21-P01",
+      "field": "typeFramework",
+      "actual": "将目标表达识别为辅助函数导数→找出辅助函数的端点等值→核连续与可导→用互不重叠区间保证不同点→核：辅助函数求导核回目标，代回全部等值点；要两个不同点时写出不相交开区间。",
+      "expected": "由积分定义F并核F′=f→在[0,1]用拉格朗日得到内点f(c)=1→利用f(c)=f(1)在[c,1]用罗尔→交一个ξ∈(0,1)及f′(ξ)=0→核：辅助函数求导核回目标，代回全部等值点；要两个不同点时写出不相交开区间。",
+      "motherRangeId": "M2-2017-Q19-P02"
+    },
+    {
+      "file": "资料/教学备课母本/同型训练索引.json",
+      "path": "/ranges/98/why",
+      "rangeId": "M2-2019-Q21-P01",
+      "field": "why",
+      "actual": "目标两项逐项匹配乘积导数(ff′)′；先取得f′的内点零点，使ff′具有三个有序零点，再两段罗尔保证目标的两个不同零点。",
+      "expected": "积分平均值为1，而右端f(1)也为1；先由积分对应的原函数找到内部c使f(c)=1，再在[c,1]以端值相等用罗尔得到导数零点。",
+      "motherRangeId": "M2-2017-Q19-P02"
+    },
+    {
+      "file": "资料/教学备课母本/同型训练索引.json",
+      "path": "/ranges/98/effectiveAnswerFramework",
+      "rangeId": "M2-2019-Q21-P01",
+      "field": "effectiveAnswerFramework",
+      "actual": "将目标表达识别为辅助函数导数→找出辅助函数的端点等值→核连续与可导→用互不重叠区间保证不同点→核：辅助函数求导核回目标，代回全部等值点；要两个不同点时写出不相交开区间。",
+      "expected": "由积分定义F并核F′=f→在[0,1]用拉格朗日得到内点f(c)=1→利用f(c)=f(1)在[c,1]用罗尔→交一个ξ∈(0,1)及f′(ξ)=0→核：辅助函数求导核回目标，代回全部等值点；要两个不同点时写出不相交开区间。",
+      "motherRangeId": "M2-2017-Q19-P02"
+    },
+    {
+      "file": "资料/教学备课母本/同型训练索引.json",
+      "path": "/ranges/98/rangeSpecificFramework",
+      "rangeId": "M2-2019-Q21-P01",
+      "field": "rangeSpecificFramework",
+      "actual": "将目标表达识别为辅助函数导数→找出辅助函数的端点等值→核连续与可导→用互不重叠区间保证不同点→核：辅助函数求导核回目标，代回全部等值点；要两个不同点时写出不相交开区间。",
+      "expected": "由积分定义F并核F′=f→在[0,1]用拉格朗日得到内点f(c)=1→利用f(c)=f(1)在[c,1]用罗尔→交一个ξ∈(0,1)及f′(ξ)=0→核：辅助函数求导核回目标，代回全部等值点；要两个不同点时写出不相交开区间。",
+      "motherRangeId": "M2-2017-Q19-P02"
+    },
+    {
+      "file": "资料/教学备课母本/同型训练索引.json",
+      "path": "/ranges/99/firstAction",
+      "rangeId": "M2-2019-Q21-P02",
+      "field": "firstAction",
+      "actual": "区间有内部，取 \\(a>0\\)。在0处分别向 \\(a\\)、\\(-a\\) 作带拉格朗日余项的二阶泰勒展开。",
+      "expected": "令φ(x)=f(x)+x²，沿用前段构造的c∈(0,1)及f(c)=1。",
+      "motherRangeId": "M2-2023-Q21-P01"
+    },
+    {
+      "file": "资料/教学备课母本/同型训练索引.json",
+      "path": "/ranges/99/conditions",
+      "rangeId": "M2-2019-Q21-P02",
+      "field": "conditions",
+      "actual": [
+        "\\(a>0\\)，\\(f\\) 在 \\([-a,a]\\) 具有二阶连续导数。",
+        "本问给 \\(f(0)=0\\)，消去展开中的常数项；第二问不继承该条件。"
+      ],
+      "expected": [
+        "三个约束同时成立；二阶导无需预设连续；第二问是严格小于−2"
+      ],
+      "motherRangeId": "M2-2023-Q21-P01"
+    },
+    {
+      "file": "资料/教学备课母本/同型训练索引.json",
+      "path": "/ranges/99/requiredOutputs",
+      "rangeId": "M2-2019-Q21-P02",
+      "field": "requiredOutputs",
+      "actual": "若 \\(f(0)=0\\)，则存在 \\(\\xi\\in(-a,a)\\)，使得 \\(f^{\\prime\\prime}(\\xi)=\\dfrac{f(a)+f(-a)}{a^2}\\)。",
+      "expected": "证明二阶导严格小于−2的存在性",
+      "motherRangeId": "M2-2023-Q21-P01"
+    },
+    {
+      "file": "资料/教学备课母本/同型训练索引.json",
+      "path": "/ranges/99/typeFramework",
+      "rangeId": "M2-2019-Q21-P02",
+      "field": "typeFramework",
+      "actual": "辨认端点和、差与已知零值→选择共同展开点→组合展开式消去低阶项→按连续性和介值定理取得所需内点→核等式与点的范围。→核：严格界核分母正和分子严格负；泰勒合点只在题给二阶导连续时介值，所有点须在原开区间。",
+      "expected": "将f″<−2转为φ=f+x²的二阶导负→沿用P01的c比较左右两段割线斜率→两次拉格朗日得到p<q及φ′(p)>φ′(q)→对φ′再用拉格朗日并还原严格界→核：严格界核分母正和分子严格负；泰勒合点只在题给二阶导连续时介值，所有点须在原开区间。",
+      "motherRangeId": "M2-2023-Q21-P01"
+    },
+    {
+      "file": "资料/教学备课母本/同型训练索引.json",
+      "path": "/ranges/99/why",
+      "rangeId": "M2-2019-Q21-P02",
+      "field": "why",
+      "actual": "目标是两个对称端点函数值的和。在0分别展开，两式相加可消去一阶项，再用二阶导数的连续性合并两个余项值。",
+      "expected": "目标f″(η)<−2等价于(f+x²)″(η)<0，所以把+x²放进辅助函数。要得到某处二阶导负，先让一阶导在两个有序内点间下降；已知0、c、1三处函数值正好给两段割线斜率，再两次使用拉格朗日中值定理。",
+      "motherRangeId": "M2-2023-Q21-P01"
+    },
+    {
+      "file": "资料/教学备课母本/同型训练索引.json",
+      "path": "/ranges/99/effectiveAnswerFramework",
+      "rangeId": "M2-2019-Q21-P02",
+      "field": "effectiveAnswerFramework",
+      "actual": "辨认端点和、差与已知零值→选择共同展开点→组合展开式消去低阶项→按连续性和介值定理取得所需内点→核等式与点的范围。→核：严格界核分母正和分子严格负；泰勒合点只在题给二阶导连续时介值，所有点须在原开区间。",
+      "expected": "将f″<−2转为φ=f+x²的二阶导负→沿用P01的c比较左右两段割线斜率→两次拉格朗日得到p<q及φ′(p)>φ′(q)→对φ′再用拉格朗日并还原严格界→核：严格界核分母正和分子严格负；泰勒合点只在题给二阶导连续时介值，所有点须在原开区间。",
+      "motherRangeId": "M2-2023-Q21-P01"
+    },
+    {
+      "file": "资料/教学备课母本/同型训练索引.json",
+      "path": "/ranges/99/rangeSpecificFramework",
+      "rangeId": "M2-2019-Q21-P02",
+      "field": "rangeSpecificFramework",
+      "actual": "辨认端点和、差与已知零值→选择共同展开点→组合展开式消去低阶项→按连续性和介值定理取得所需内点→核等式与点的范围。→核：严格界核分母正和分子严格负；泰勒合点只在题给二阶导连续时介值，所有点须在原开区间。",
+      "expected": "将f″<−2转为φ=f+x²的二阶导负→沿用P01的c比较左右两段割线斜率→两次拉格朗日得到p<q及φ′(p)>φ′(q)→对φ′再用拉格朗日并还原严格界→核：严格界核分母正和分子严格负；泰勒合点只在题给二阶导连续时介值，所有点须在原开区间。",
+      "motherRangeId": "M2-2023-Q21-P01"
+    },
+    {
+      "file": "资料/教学备课母本/有效备课修订.json",
+      "path": "/ranges/M2-2020-Q15-WHOLE/rangeSpecificFramework",
+      "rangeId": "M2-2020-Q15-WHOLE",
+      "field": "rangeSpecificFramework",
+      "actual": true,
+      "expected": "由x>0确定在+∞求斜渐近线→以函数值与x的比求斜率→为f−kx保留下一阶求截距→写出直线并核差趋0→核：同一趋向核y−(kx+b)→0；正负远端分开，原域不存在的方向不补；竖线候选须有合法单侧无穷极限。",
+      "motherRangeId": null
+    },
+    {
+      "file": "资料/教学备课母本/有效备课修订.json",
+      "path": "/ranges/M2-2019-Q21-P01/rangeSpecificFramework",
+      "rangeId": "M2-2019-Q21-P01",
+      "field": "rangeSpecificFramework",
+      "actual": true,
+      "expected": "由积分定义F并核F′=f→在[0,1]用拉格朗日得到内点f(c)=1→利用f(c)=f(1)在[c,1]用罗尔→交一个ξ∈(0,1)及f′(ξ)=0→核：辅助函数求导核回目标，代回全部等值点；要两个不同点时写出不相交开区间。",
+      "motherRangeId": null
+    },
+    {
+      "file": "资料/教学备课母本/有效备课修订.json",
+      "path": "/ranges/M2-2026-Q05-WHOLE/rangeSpecificFramework",
+      "rangeId": "M2-2026-Q05-WHOLE",
+      "field": "rangeSpecificFramework",
+      "actual": true,
+      "expected": "逐命题列已有条件→成立项用相应定义或割线关系证明→不成立项给满足原条件的反例→分别核局部性质与整个指定区间→汇总真假并核半开端点→核：每个反例逐项核原题前提；点上二阶可导不额外变成二阶导在邻域连续。",
+      "motherRangeId": null
+    },
+    {
+      "file": "资料/教学备课母本/有效备课修订.json",
+      "path": "/ranges/M2-2019-Q02-WHOLE/rangeSpecificFramework",
+      "rangeId": "M2-2019-Q02-WHOLE",
+      "field": "rangeSpecificFramework",
+      "actual": true,
+      "expected": "先保留原开区间→找全部二阶导为零的内部候选→分别核左右变号→代原函数给拐点坐标并判断选项；本问不另求切线→核：每个候选左右各代一点核二阶导符号；切点纵坐标代原函数，切线再代切点。",
+      "motherRangeId": null
+    },
+    {
+      "file": "资料/教学备课母本/有效备课修订.json",
+      "path": "/ranges/M2-2019-Q21-P02/rangeSpecificFramework",
+      "rangeId": "M2-2019-Q21-P02",
+      "field": "rangeSpecificFramework",
+      "actual": true,
+      "expected": "将f″<−2转为φ=f+x²的二阶导负→沿用P01的c比较左右两段割线斜率→两次拉格朗日得到p<q及φ′(p)>φ′(q)→对φ′再用拉格朗日并还原严格界→核：严格界核分母正和分子严格负；泰勒合点只在题给二阶导连续时介值，所有点须在原开区间。",
+      "motherRangeId": null
+    },
+    {
+      "file": "资料/教学备课母本/有效备课修订.json",
+      "path": "/ranges/M2-2020-Q20-P01/rangeSpecificFramework",
+      "rangeId": "M2-2020-Q20-P01",
+      "field": "rangeSpecificFramework",
+      "actual": true,
+      "expected": "把目标移项识别成乘积导数→以原积分下限和2−x分别制造两端零值→核罗尔条件→取得一个内点并还原目标→核：辅助函数求导核回目标，代回全部等值点；要两个不同点时写出不相交开区间。",
+      "motherRangeId": null
+    },
+    {
+      "file": "资料/教学备课母本/N1训练与补救/T4完整保持/A17-教师任务包.json",
+      "path": "/requiredOutputs",
+      "rangeId": "M2-2017-Q19-P02",
+      "field": "requiredOutputs",
+      "actual": [
+        "合法给出f(0)=0与内点c来源",
+        "在(0,c)取得d使f′(d)=0",
+        "自主构造g=ff′并验证三个零点及定理条件",
+        "得到落在(0,d)、(d,c)的两个不同点并还原目标"
+      ],
+      "expected": "证明ff″+(f′)²在(0,1)至少有两个不同零点。",
+      "motherRangeId": null
+    },
+    {
+      "file": "方案/覆盖与容量/题型母题逐日分配.json",
+      "path": "/ranges/72/firstAction",
+      "rangeId": "M2-2017-Q09-WHOLE",
+      "field": "firstAction",
+      "actual": "写k=lim \\(\\frac yx\\)、b=lim(y−kx)，分别标±∞。",
+      "expected": "写$k=\\lim  \\frac{y}{x}$、b=lim(y−kx)，分别标±∞。",
+      "motherRangeId": "M2-2016-Q09-WHOLE"
+    },
+    {
+      "file": "方案/覆盖与容量/题型母题逐日分配.json",
+      "path": "/ranges/72/conditions",
+      "rangeId": "M2-2017-Q09-WHOLE",
+      "field": "conditions",
+      "actual": [
+        "x→±∞两端均需检查；arctan(1+x²)两端均趋\\(\\frac{\\pi}{2}\\)。"
+      ],
+      "expected": [
+        "实数定义域|x|≥2；正负无穷两端均使$\\frac{2}{x}\\to 0$。"
+      ],
+      "motherRangeId": "M2-2016-Q09-WHOLE"
+    },
+    {
+      "file": "方案/覆盖与容量/题型母题逐日分配.json",
+      "path": "/ranges/72/requiredOutputs",
+      "rangeId": "M2-2017-Q09-WHOLE",
+      "field": "requiredOutputs",
+      "actual": "求曲线的斜渐近线方程。",
+      "expected": "求$y=x(1+\\arcsin (\\frac{2}{x}))$的斜渐近线。",
+      "motherRangeId": "M2-2016-Q09-WHOLE"
+    },
+    {
+      "file": "方案/覆盖与容量/题型母题逐日分配.json",
+      "path": "/ranges/72/why",
+      "rangeId": "M2-2017-Q09-WHOLE",
+      "field": "why",
+      "actual": "拆出线性主项比连续两次洛必达更直接。",
+      "expected": "先拆出x，余项用arcsin u∼u求常数截距。",
+      "motherRangeId": "M2-2016-Q09-WHOLE"
+    },
+    {
+      "file": "方案/覆盖与容量/题型母题逐日分配.json",
+      "path": "/ranges/73/firstAction",
+      "rangeId": "M2-2020-Q15-WHOLE",
+      "field": "firstAction",
+      "actual": "写k=lim \\(\\frac yx\\)、b=lim(y−kx)，分别标±∞。",
+      "expected": "写f=x exp[-x ln(1+\\(\\frac1x\\))]",
+      "motherRangeId": "M2-2016-Q09-WHOLE"
+    },
+    {
+      "file": "方案/覆盖与容量/题型母题逐日分配.json",
+      "path": "/ranges/73/conditions",
+      "rangeId": "M2-2020-Q15-WHOLE",
+      "field": "conditions",
+      "actual": [
+        "x→±∞两端均需检查；arctan(1+x²)两端均趋\\(\\frac{\\pi}{2}\\)。"
+      ],
+      "expected": [
+        "定义域x>0；分子为x^(1+x)；分母为(1+x)^x"
+      ],
+      "motherRangeId": "M2-2016-Q09-WHOLE"
+    },
+    {
+      "file": "方案/覆盖与容量/题型母题逐日分配.json",
+      "path": "/ranges/73/requiredOutputs",
+      "rangeId": "M2-2020-Q15-WHOLE",
+      "field": "requiredOutputs",
+      "actual": "求曲线的斜渐近线方程。",
+      "expected": "求x>0时曲线y=\\(\\frac{x^{1+x}}{(1+x)^x}\\)的斜渐近线方程。",
+      "motherRangeId": "M2-2016-Q09-WHOLE"
+    },
+    {
+      "file": "方案/覆盖与容量/题型母题逐日分配.json",
+      "path": "/ranges/73/typeFramework",
+      "rangeId": "M2-2020-Q15-WHOLE",
+      "field": "typeFramework",
+      "actual": "先找定义域与有限异常点→分别查两端斜率极限→求减去主斜线后的截距→列全有效渐近线→核：同一趋向核y−(kx+b)→0；正负远端分开，原域不存在的方向不补；竖线候选须有合法单侧无穷极限。",
+      "expected": "由x>0确定在+∞求斜渐近线→以函数值与x的比求斜率→为f−kx保留下一阶求截距→写出直线并核差趋0→核：同一趋向核y−(kx+b)→0；正负远端分开，原域不存在的方向不补；竖线候选须有合法单侧无穷极限。",
+      "motherRangeId": "M2-2016-Q09-WHOLE"
+    },
+    {
+      "file": "方案/覆盖与容量/题型母题逐日分配.json",
+      "path": "/ranges/73/why",
+      "rangeId": "M2-2020-Q15-WHOLE",
+      "field": "why",
+      "actual": "拆出线性主项比连续两次洛必达更直接。",
+      "expected": "函数在无穷处近似kx，截距要继续保留常数精度。写f=x exp[-x ln(1+\\(\\frac1x\\))]",
+      "motherRangeId": "M2-2016-Q09-WHOLE"
+    },
+    {
+      "file": "方案/覆盖与容量/题型母题逐日分配.json",
+      "path": "/ranges/73/effectiveAnswerFramework",
+      "rangeId": "M2-2020-Q15-WHOLE",
+      "field": "effectiveAnswerFramework",
+      "actual": "先找定义域与有限异常点→分别查两端斜率极限→求减去主斜线后的截距→列全有效渐近线→核：同一趋向核y−(kx+b)→0；正负远端分开，原域不存在的方向不补；竖线候选须有合法单侧无穷极限。",
+      "expected": "由x>0确定在+∞求斜渐近线→以函数值与x的比求斜率→为f−kx保留下一阶求截距→写出直线并核差趋0→核：同一趋向核y−(kx+b)→0；正负远端分开，原域不存在的方向不补；竖线候选须有合法单侧无穷极限。",
+      "motherRangeId": "M2-2016-Q09-WHOLE"
+    },
+    {
+      "file": "方案/覆盖与容量/题型母题逐日分配.json",
+      "path": "/ranges/73/rangeSpecificFramework",
+      "rangeId": "M2-2020-Q15-WHOLE",
+      "field": "rangeSpecificFramework",
+      "actual": "先找定义域与有限异常点→分别查两端斜率极限→求减去主斜线后的截距→列全有效渐近线→核：同一趋向核y−(kx+b)→0；正负远端分开，原域不存在的方向不补；竖线候选须有合法单侧无穷极限。",
+      "expected": "由x>0确定在+∞求斜渐近线→以函数值与x的比求斜率→为f−kx保留下一阶求截距→写出直线并核差趋0→核：同一趋向核y−(kx+b)→0；正负远端分开，原域不存在的方向不补；竖线候选须有合法单侧无穷极限。",
+      "motherRangeId": "M2-2016-Q09-WHOLE"
+    },
+    {
+      "file": "方案/覆盖与容量/题型母题逐日分配.json",
+      "path": "/ranges/74/firstAction",
+      "rangeId": "M2-2023-Q01-WHOLE",
+      "field": "firstAction",
+      "actual": "写k=lim \\(\\frac yx\\)、b=lim(y−kx)，分别标±∞。",
+      "expected": "k=lim(\\(\\frac yx\\))=1（x→±∞）。",
+      "motherRangeId": "M2-2016-Q09-WHOLE"
+    },
+    {
+      "file": "方案/覆盖与容量/题型母题逐日分配.json",
+      "path": "/ranges/74/conditions",
+      "rangeId": "M2-2023-Q01-WHOLE",
+      "field": "conditions",
+      "actual": [
+        "x→±∞两端均需检查；arctan(1+x²)两端均趋\\(\\frac{\\pi}{2}\\)。"
+      ],
+      "expected": [
+        "对数真数须为正且x≠1",
+        "不能仅由ln(e+o(1))→1忽略乘x后的截距"
+      ],
+      "motherRangeId": "M2-2016-Q09-WHOLE"
+    },
+    {
+      "file": "方案/覆盖与容量/题型母题逐日分配.json",
+      "path": "/ranges/74/requiredOutputs",
+      "rangeId": "M2-2023-Q01-WHOLE",
+      "field": "requiredOutputs",
+      "actual": "求曲线的斜渐近线方程。",
+      "expected": "求y=x ln(e+\\(\\frac1{x-1}\\))的斜渐近线方程，并在四个选项中选择。",
+      "motherRangeId": "M2-2016-Q09-WHOLE"
+    },
+    {
+      "file": "方案/覆盖与容量/题型母题逐日分配.json",
+      "path": "/ranges/74/typeFramework",
+      "rangeId": "M2-2023-Q01-WHOLE",
+      "field": "typeFramework",
+      "actual": "先找定义域与有限异常点→分别查两端斜率极限→求减去主斜线后的截距→列全有效渐近线→核：同一趋向核y−(kx+b)→0；正负远端分开，原域不存在的方向不补；竖线候选须有合法单侧无穷极限。",
+      "expected": "先核两端无穷远附近的定义域→分别求斜率极限与减去主斜线后的截距极限→写完整斜渐近线方程→核函数与该直线之差趋零并对应选项→核：同一趋向核y−(kx+b)→0；正负远端分开，原域不存在的方向不补；竖线候选须有合法单侧无穷极限。",
+      "motherRangeId": "M2-2016-Q09-WHOLE"
+    },
+    {
+      "file": "方案/覆盖与容量/题型母题逐日分配.json",
+      "path": "/ranges/74/why",
+      "rangeId": "M2-2023-Q01-WHOLE",
+      "field": "why",
+      "actual": "拆出线性主项比连续两次洛必达更直接。",
+      "expected": "所求是整条直线，必须同时找斜率和截距",
+      "motherRangeId": "M2-2016-Q09-WHOLE"
+    },
+    {
+      "file": "方案/覆盖与容量/题型母题逐日分配.json",
+      "path": "/ranges/74/effectiveAnswerFramework",
+      "rangeId": "M2-2023-Q01-WHOLE",
+      "field": "effectiveAnswerFramework",
+      "actual": "先找定义域与有限异常点→分别查两端斜率极限→求减去主斜线后的截距→列全有效渐近线→核：同一趋向核y−(kx+b)→0；正负远端分开，原域不存在的方向不补；竖线候选须有合法单侧无穷极限。",
+      "expected": "先核两端无穷远附近的定义域→分别求斜率极限与减去主斜线后的截距极限→写完整斜渐近线方程→核函数与该直线之差趋零并对应选项→核：同一趋向核y−(kx+b)→0；正负远端分开，原域不存在的方向不补；竖线候选须有合法单侧无穷极限。",
+      "motherRangeId": "M2-2016-Q09-WHOLE"
+    },
+    {
+      "file": "方案/覆盖与容量/题型母题逐日分配.json",
+      "path": "/ranges/75/firstAction",
+      "rangeId": "M2-2025-Q12-WHOLE",
+      "field": "firstAction",
+      "actual": "写k=lim \\(\\frac yx\\)、b=lim(y−kx)，分别标±∞。",
+      "expected": "连续性排除有限点竖直渐近线",
+      "motherRangeId": "M2-2016-Q09-WHOLE"
+    },
+    {
+      "file": "方案/覆盖与容量/题型母题逐日分配.json",
+      "path": "/ranges/75/conditions",
+      "rangeId": "M2-2025-Q12-WHOLE",
+      "field": "conditions",
+      "actual": [
+        "x→±∞两端均需检查；arctan(1+x²)两端均趋\\(\\frac{\\pi}{2}\\)。"
+      ],
+      "expected": [
+        "立方根不是平方根，负x也合法。"
+      ],
+      "motherRangeId": "M2-2016-Q09-WHOLE"
+    },
+    {
+      "file": "方案/覆盖与容量/题型母题逐日分配.json",
+      "path": "/ranges/75/requiredOutputs",
+      "rangeId": "M2-2025-Q12-WHOLE",
+      "field": "requiredOutputs",
+      "actual": "求曲线的斜渐近线方程。",
+      "expected": "求实立方根曲线的全部渐近线。",
+      "motherRangeId": "M2-2016-Q09-WHOLE"
+    },
+    {
+      "file": "方案/覆盖与容量/题型母题逐日分配.json",
+      "path": "/ranges/75/typeFramework",
+      "rangeId": "M2-2025-Q12-WHOLE",
+      "field": "typeFramework",
+      "actual": "先找定义域与有限异常点→分别查两端斜率极限→求减去主斜线后的截距→列全有效渐近线→核：同一趋向核y−(kx+b)→0；正负远端分开，原域不存在的方向不补；竖线候选须有合法单侧无穷极限。",
+      "expected": "核全实域有限连续性→两远端分写实立方根为x乘有限展开→保到乘回后的常数项→读斜率截距→立方差核回差极限",
+      "motherRangeId": "M2-2016-Q09-WHOLE"
+    },
+    {
+      "file": "方案/覆盖与容量/题型母题逐日分配.json",
+      "path": "/ranges/75/why",
+      "rangeId": "M2-2025-Q12-WHOLE",
+      "field": "why",
+      "actual": "拆出线性主项比连续两次洛必达更直接。",
+      "expected": "先核全实域的有限连续性，再在两远端展开到常数项；同一次展开读斜率和截距，立方差作为独立验算。",
+      "motherRangeId": "M2-2016-Q09-WHOLE"
+    },
+    {
+      "file": "方案/覆盖与容量/题型母题逐日分配.json",
+      "path": "/ranges/75/effectiveAnswerFramework",
+      "rangeId": "M2-2025-Q12-WHOLE",
+      "field": "effectiveAnswerFramework",
+      "actual": "先找定义域与有限异常点→分别查两端斜率极限→求减去主斜线后的截距→列全有效渐近线→核：同一趋向核y−(kx+b)→0；正负远端分开，原域不存在的方向不补；竖线候选须有合法单侧无穷极限。",
+      "expected": "核全实域有限连续性→两远端分写实立方根为x乘有限展开→保到乘回后的常数项→读斜率截距→立方差核回差极限",
+      "motherRangeId": "M2-2016-Q09-WHOLE"
+    },
+    {
+      "file": "方案/覆盖与容量/题型母题逐日分配.json",
+      "path": "/ranges/76/firstAction",
+      "rangeId": "M2-2018-Q10-WHOLE",
+      "field": "firstAction",
+      "actual": "y′=x cos x−sin x，y″=−x sin x。",
+      "expected": "写y′=2x+\\(\\frac2x\\)，y″=2−\\(\\frac2{x^2}\\)。",
+      "motherRangeId": "M2-2019-Q02-WHOLE"
+    },
+    {
+      "file": "方案/覆盖与容量/题型母题逐日分配.json",
+      "path": "/ranges/76/conditions",
+      "rangeId": "M2-2018-Q10-WHOLE",
+      "field": "conditions",
+      "actual": [
+        "区间为开区间(−\\(\\frac{\\pi}{2}\\),2π)；需检验凹凸改变"
+      ],
+      "expected": [
+        "ln x要求x>0；二阶导为零仅提供候选点。"
+      ],
+      "motherRangeId": "M2-2019-Q02-WHOLE"
+    },
+    {
+      "file": "方案/覆盖与容量/题型母题逐日分配.json",
+      "path": "/ranges/76/requiredOutputs",
+      "rangeId": "M2-2018-Q10-WHOLE",
+      "field": "requiredOutputs",
+      "actual": "确定拐点坐标",
+      "expected": "求曲线拐点处的切线。",
+      "motherRangeId": "M2-2019-Q02-WHOLE"
+    },
+    {
+      "file": "方案/覆盖与容量/题型母题逐日分配.json",
+      "path": "/ranges/76/typeFramework",
+      "rangeId": "M2-2018-Q10-WHOLE",
+      "field": "typeFramework",
+      "actual": "先保留原开区间→找全部二阶导为零的内部候选→分别核左右变号→代原函数给拐点坐标并判断选项；本问不另求切线→核：每个候选左右各代一点核二阶导符号；切点纵坐标代原函数，切线再代切点。",
+      "expected": "找二阶导零或不存在的候选→核两侧凹凸确实改变→求拐点坐标→写该点切线并核斜率→核：每个候选左右各代一点核二阶导符号；切点纵坐标代原函数，切线再代切点。",
+      "motherRangeId": "M2-2019-Q02-WHOLE"
+    },
+    {
+      "file": "方案/覆盖与容量/题型母题逐日分配.json",
+      "path": "/ranges/76/why",
+      "rangeId": "M2-2018-Q10-WHOLE",
+      "field": "why",
+      "actual": "拐点的核心是凹凸改变，二阶导变号比只找零点可靠。",
+      "expected": "先求二阶导数并检查变号，再求该点斜率。",
+      "motherRangeId": "M2-2019-Q02-WHOLE"
+    },
+    {
+      "file": "方案/覆盖与容量/题型母题逐日分配.json",
+      "path": "/ranges/76/effectiveAnswerFramework",
+      "rangeId": "M2-2018-Q10-WHOLE",
+      "field": "effectiveAnswerFramework",
+      "actual": "先保留原开区间→找全部二阶导为零的内部候选→分别核左右变号→代原函数给拐点坐标并判断选项；本问不另求切线→核：每个候选左右各代一点核二阶导符号；切点纵坐标代原函数，切线再代切点。",
+      "expected": "找二阶导零或不存在的候选→核两侧凹凸确实改变→求拐点坐标→写该点切线并核斜率→核：每个候选左右各代一点核二阶导符号；切点纵坐标代原函数，切线再代切点。",
+      "motherRangeId": "M2-2019-Q02-WHOLE"
+    },
+    {
+      "file": "方案/覆盖与容量/题型母题逐日分配.json",
+      "path": "/ranges/80/firstAction",
+      "rangeId": "M2-2026-Q13-WHOLE",
+      "field": "firstAction",
+      "actual": "改用x=φ(y)=y²，求φ′(0)=0、φ″(0)=2；交换坐标计算曲率，再由法线及向右弯曲确定圆心。",
+      "expected": "配方为 \\((y+\\sqrt3x)^2=1+2x^2\\)。由 \\((0,1)\\) 选择正根分支 \\(y=-\\sqrt3x+\\sqrt{1+2x^2}\\)。",
+      "motherRangeId": "M2-2024-Q11-WHOLE"
+    },
+    {
+      "file": "方案/覆盖与容量/题型母题逐日分配.json",
+      "path": "/ranges/80/conditions",
+      "rangeId": "M2-2026-Q13-WHOLE",
+      "field": "conditions",
+      "actual": [
+        "参数可取(x,y)=(t²,t)，t=0对应原点且参数速度非零。"
+      ],
+      "expected": [
+        "F_y(0,1)=2≠0，局部可把y看作x函数。"
+      ],
+      "motherRangeId": "M2-2024-Q11-WHOLE"
+    },
+    {
+      "file": "方案/覆盖与容量/题型母题逐日分配.json",
+      "path": "/ranges/80/requiredOutputs",
+      "rangeId": "M2-2026-Q13-WHOLE",
+      "field": "requiredOutputs",
+      "actual": "求y²=x在原点的曲率圆方程。",
+      "expected": "求隐式曲线在(0,1)处的曲率半径。",
+      "motherRangeId": "M2-2024-Q11-WHOLE"
+    },
+    {
+      "file": "方案/覆盖与容量/题型母题逐日分配.json",
+      "path": "/ranges/80/typeFramework",
+      "rangeId": "M2-2026-Q13-WHOLE",
+      "field": "typeFramework",
+      "actual": "选能覆盖该点的合法曲线表示→求曲率和法线方向→由局部凹向定圆心→写半径/圆方程并核相切→核：圆心到切点距离应等于半径，半径垂直切线；仅求半径时核κR=1，不漏取倒数。",
+      "expected": "选择通过指定点且可微的局部曲线表示→求一、二阶导数→代入曲率公式并核绝对值→按原问取倒数交曲率半径；本问不另求圆心或圆方程。→核：圆心到切点距离应等于半径，半径垂直切线；仅求半径时核κR=1，不漏取倒数。",
+      "motherRangeId": "M2-2024-Q11-WHOLE"
+    },
+    {
+      "file": "方案/覆盖与容量/题型母题逐日分配.json",
+      "path": "/ranges/80/why",
+      "rangeId": "M2-2026-Q13-WHOLE",
+      "field": "why",
+      "actual": "原点切线竖直，改用y作参数来求曲率和弯向。",
+      "expected": "原式关于y是二次式，配方后可直接选取经过指定点的显式分支，再求两阶导数；原问只要求曲率半径。",
+      "motherRangeId": "M2-2024-Q11-WHOLE"
+    },
+    {
+      "file": "方案/覆盖与容量/题型母题逐日分配.json",
+      "path": "/ranges/80/effectiveAnswerFramework",
+      "rangeId": "M2-2026-Q13-WHOLE",
+      "field": "effectiveAnswerFramework",
+      "actual": "选能覆盖该点的合法曲线表示→求曲率和法线方向→由局部凹向定圆心→写半径/圆方程并核相切→核：圆心到切点距离应等于半径，半径垂直切线；仅求半径时核κR=1，不漏取倒数。",
+      "expected": "选择通过指定点且可微的局部曲线表示→求一、二阶导数→代入曲率公式并核绝对值→按原问取倒数交曲率半径；本问不另求圆心或圆方程。→核：圆心到切点距离应等于半径，半径垂直切线；仅求半径时核κR=1，不漏取倒数。",
+      "motherRangeId": "M2-2024-Q11-WHOLE"
+    },
+    {
+      "file": "方案/覆盖与容量/题型母题逐日分配.json",
+      "path": "/ranges/87/firstAction",
+      "rangeId": "M2-2026-Q05-WHOLE",
+      "field": "firstAction",
+      "actual": "由f″(x0)存在，f′在x0可导，从而在x0连续。若f′(x0)>0，则存在δ>0使|x-x0|<δ时f′(x)>0，由中值定理f在该邻域严格增加，B成立。",
+      "expected": "第一条可取x≠0时f(x)=abs(x)、f(0)=1，两侧满足单调却使0不是极小值，说明缺连续条件",
+      "motherRangeId": "M2-2022-Q03-WHOLE"
+    },
+    {
+      "file": "方案/覆盖与容量/题型母题逐日分配.json",
+      "path": "/ranges/87/conditions",
+      "rangeId": "M2-2026-Q05-WHOLE",
+      "field": "conditions",
+      "actual": [
+        "见独立推导各步的显式前提与分支；不得删去原题条件"
+      ],
+      "expected": [
+        "未给连续可导；割线商实际区间为[-1,1)，按原卷半开区间理解。"
+      ],
+      "motherRangeId": "M2-2022-Q03-WHOLE"
+    },
+    {
+      "file": "方案/覆盖与容量/题型母题逐日分配.json",
+      "path": "/ranges/87/requiredOutputs",
+      "rangeId": "M2-2026-Q05-WHOLE",
+      "field": "requiredOutputs",
+      "actual": "在仅有x0处二阶导数条件下判四个局部性质命题",
+      "expected": "在仅有定义条件下判断极小值、单调性及凹性割线性质的四命题。",
+      "motherRangeId": "M2-2022-Q03-WHOLE"
+    },
+    {
+      "file": "方案/覆盖与容量/题型母题逐日分配.json",
+      "path": "/ranges/87/typeFramework",
+      "rangeId": "M2-2026-Q05-WHOLE",
+      "field": "typeFramework",
+      "actual": "先辨给的是点上导数还是邻域条件→从定义/有限展开导出可得性质→对不足的推论给合条件反例→交完整真假→核：每个反例逐项核原题前提；点上二阶可导不额外变成二阶导在邻域连续。",
+      "expected": "逐命题列已有条件→成立项用相应定义或割线关系证明→不成立项给满足原条件的反例→分别核局部性质与整个指定区间→汇总真假并核半开端点→核：每个反例逐项核原题前提；点上二阶可导不额外变成二阶导在邻域连续。",
+      "motherRangeId": "M2-2022-Q03-WHOLE"
+    },
+    {
+      "file": "方案/覆盖与容量/题型母题逐日分配.json",
+      "path": "/ranges/87/why",
+      "rangeId": "M2-2026-Q05-WHOLE",
+      "field": "why",
+      "actual": "存在二阶导数不保证二阶导数在点连续；一阶导数却因在该点可导而连续。",
+      "expected": "只给有定义，不能加连续或可导条件。判断普遍命题时，成立的用定义推导，不成立的给满足原条件的简单反例。",
+      "motherRangeId": "M2-2022-Q03-WHOLE"
+    },
+    {
+      "file": "方案/覆盖与容量/题型母题逐日分配.json",
+      "path": "/ranges/87/effectiveAnswerFramework",
+      "rangeId": "M2-2026-Q05-WHOLE",
+      "field": "effectiveAnswerFramework",
+      "actual": "先辨给的是点上导数还是邻域条件→从定义/有限展开导出可得性质→对不足的推论给合条件反例→交完整真假→核：每个反例逐项核原题前提；点上二阶可导不额外变成二阶导在邻域连续。",
+      "expected": "逐命题列已有条件→成立项用相应定义或割线关系证明→不成立项给满足原条件的反例→分别核局部性质与整个指定区间→汇总真假并核半开端点→核：每个反例逐项核原题前提；点上二阶可导不额外变成二阶导在邻域连续。",
+      "motherRangeId": "M2-2022-Q03-WHOLE"
+    },
+    {
+      "file": "方案/覆盖与容量/题型母题逐日分配.json",
+      "path": "/ranges/87/rangeSpecificFramework",
+      "rangeId": "M2-2026-Q05-WHOLE",
+      "field": "rangeSpecificFramework",
+      "actual": "先辨给的是点上导数还是邻域条件→从定义/有限展开导出可得性质→对不足的推论给合条件反例→交完整真假→核：每个反例逐项核原题前提；点上二阶可导不额外变成二阶导在邻域连续。",
+      "expected": "逐命题列已有条件→成立项用相应定义或割线关系证明→不成立项给满足原条件的反例→分别核局部性质与整个指定区间→汇总真假并核半开端点→核：每个反例逐项核原题前提；点上二阶可导不额外变成二阶导在邻域连续。",
+      "motherRangeId": "M2-2022-Q03-WHOLE"
+    },
+    {
+      "file": "方案/覆盖与容量/题型母题逐日分配.json",
+      "path": "/ranges/89/firstAction",
+      "rangeId": "M2-2020-Q06-WHOLE",
+      "field": "firstAction",
+      "actual": "设h(x)=x−(ln x)²+2k ln x−1，写h(1)=0。",
+      "expected": "先取$f(x)=e^{2x}$，核$f^{\\prime}=2e^{2x}>f>0$且在$[-2,2]$可导，代入全部选项。",
+      "motherRangeId": "M2-2018-Q18-WHOLE"
+    },
+    {
+      "file": "方案/覆盖与容量/题型母题逐日分配.json",
+      "path": "/ranges/89/conditions",
+      "rangeId": "M2-2020-Q06-WHOLE",
+      "field": "conditions",
+      "actual": [
+        "实数定义域x>0；k≥ln2−1。"
+      ],
+      "expected": [
+        "f与f'均严格为正；f'>f；定义区间为[−2,2]"
+      ],
+      "motherRangeId": "M2-2018-Q18-WHOLE"
+    },
+    {
+      "file": "方案/覆盖与容量/题型母题逐日分配.json",
+      "path": "/ranges/89/requiredOutputs",
+      "rangeId": "M2-2020-Q06-WHOLE",
+      "field": "requiredOutputs",
+      "actual": "证明题给对数不等式。",
+      "expected": "已知f在[−2,2]可导且f'>f>0，从题给四个函数值比与指数的比较中选择必然成立项。",
+      "motherRangeId": "M2-2018-Q18-WHOLE"
+    },
+    {
+      "file": "方案/覆盖与容量/题型母题逐日分配.json",
+      "path": "/ranges/89/typeFramework",
+      "rangeId": "M2-2020-Q06-WHOLE",
+      "field": "typeFramework",
+      "actual": "把目标差或比值改为辅助函数→核其定义域并求导→证明所需单调与端值→按原问还原严格或非严格不等式，并检查等号情形→核：辅助函数求导逐项核回；h′≥0只先给非递减，原不等式的等号与分母符号单查。",
+      "expected": "选择题先核特殊函数全部前提并排除→未锁定时回通法：按f′−f取积分因子e^(−x)→求导核回恒正量，严格增比较端值→正分母还原全部选项",
+      "motherRangeId": "M2-2018-Q18-WHOLE"
+    },
+    {
+      "file": "方案/覆盖与容量/题型母题逐日分配.json",
+      "path": "/ranges/89/why",
+      "rangeId": "M2-2020-Q06-WHOLE",
+      "field": "why",
+      "actual": "原式含x−1，证明另一因子与x−1同号即可。",
+      "expected": "选择题先用满足全部前提的最简单指数函数排除；留下的一项再以已学积分因子构造说明必然成立。",
+      "motherRangeId": "M2-2018-Q18-WHOLE"
+    },
+    {
+      "file": "方案/覆盖与容量/题型母题逐日分配.json",
+      "path": "/ranges/89/effectiveAnswerFramework",
+      "rangeId": "M2-2020-Q06-WHOLE",
+      "field": "effectiveAnswerFramework",
+      "actual": "把目标差或比值改为辅助函数→核其定义域并求导→证明所需单调与端值→按原问还原严格或非严格不等式，并检查等号情形→核：辅助函数求导逐项核回；h′≥0只先给非递减，原不等式的等号与分母符号单查。",
+      "expected": "选择题先核特殊函数全部前提并排除→未锁定时回通法：按f′−f取积分因子e^(−x)→求导核回恒正量，严格增比较端值→正分母还原全部选项",
+      "motherRangeId": "M2-2018-Q18-WHOLE"
+    },
+    {
+      "file": "方案/覆盖与容量/题型母题逐日分配.json",
+      "path": "/ranges/91/firstAction",
+      "rangeId": "M2-2016-Q05-WHOLE",
+      "field": "firstAction",
+      "actual": "令h=x−a，展开f(a+h)−g(a+h)。",
+      "expected": "取$g=0$、$f_1=-(x-x_0)^2$、$f_2=-\\frac12(x-x_0)^2$；先核全部前提，再代四项。",
+      "motherRangeId": "M2-2019-Q06-WHOLE"
+    },
+    {
+      "file": "方案/覆盖与容量/题型母题逐日分配.json",
+      "path": "/ranges/91/conditions",
+      "rangeId": "M2-2016-Q05-WHOLE",
+      "field": "conditions",
+      "actual": [
+        "f、g二阶可导且二阶导在a连续",
+        "曲率为非负量",
+        "要求判断充分性与必要性两方向"
+      ],
+      "expected": [
+        "公切给出相同函数值与一阶导数；两个二阶导均负，所以曲率越大，二阶导越负。"
+      ],
+      "motherRangeId": "M2-2019-Q06-WHOLE"
+    },
+    {
+      "file": "方案/覆盖与容量/题型母题逐日分配.json",
+      "path": "/ranges/91/requiredOutputs",
+      "rangeId": "M2-2016-Q05-WHOLE",
+      "field": "requiredOutputs",
+      "actual": "判断极限条件与相切且曲率相等的充分必要性",
+      "expected": "确定f1、f2和公切线g在x0邻域内的大小次序。",
+      "motherRangeId": "M2-2019-Q06-WHOLE"
+    },
+    {
+      "file": "方案/覆盖与容量/题型母题逐日分配.json",
+      "path": "/ranges/91/typeFramework",
+      "rangeId": "M2-2016-Q05-WHOLE",
+      "field": "typeFramework",
+      "actual": "令h=x-a，将函数差展开至二阶→由商的极限逐级约束函数值、斜率及二阶导→用曲率的绝对值公式验证充分性→构造同点同切线且二阶导相反的反例核必要性→交逻辑关系和选项→核：曲率相等只给二阶导绝对值相等；反例须满足原连续性，同切点相等须保留。",
+      "expected": "小题先核合法抛物线例排除→通法由同切同点消去低阶项，曲率与二阶导均负确定次序→两个差各写合法二阶首项，除h²核负→保中心同值并交选项",
+      "motherRangeId": "M2-2019-Q06-WHOLE"
+    },
+    {
+      "file": "方案/覆盖与容量/题型母题逐日分配.json",
+      "path": "/ranges/91/why",
+      "rangeId": "M2-2016-Q05-WHOLE",
+      "field": "why",
+      "actual": "极限分母是二次幂，二阶展开能逐级约束函数值、斜率和二阶导；再比较曲率的绝对值信息。",
+      "expected": "选择题可先用满足同切、负二阶导及曲率次序的简单抛物线排除；通法由相同曲率分母还原二阶项符号。",
+      "motherRangeId": "M2-2019-Q06-WHOLE"
+    },
+    {
+      "file": "方案/覆盖与容量/题型母题逐日分配.json",
+      "path": "/ranges/91/effectiveAnswerFramework",
+      "rangeId": "M2-2016-Q05-WHOLE",
+      "field": "effectiveAnswerFramework",
+      "actual": "令h=x-a，将函数差展开至二阶→由商的极限逐级约束函数值、斜率及二阶导→用曲率的绝对值公式验证充分性→构造同点同切线且二阶导相反的反例核必要性→交逻辑关系和选项→核：曲率相等只给二阶导绝对值相等；反例须满足原连续性，同切点相等须保留。",
+      "expected": "小题先核合法抛物线例排除→通法由同切同点消去低阶项，曲率与二阶导均负确定次序→两个差各写合法二阶首项，除h²核负→保中心同值并交选项",
+      "motherRangeId": "M2-2019-Q06-WHOLE"
+    },
+    {
+      "file": "方案/覆盖与容量/题型母题逐日分配.json",
+      "path": "/ranges/97/firstAction",
+      "rangeId": "M2-2020-Q20-P01",
+      "field": "firstAction",
+      "actual": "先在[0,c]对f用罗尔定理，取f′(d)=0。",
+      "expected": "取H(x)=(2-x)f(x)，因f(1)=0得H(1)=H(2)=0",
+      "motherRangeId": "M2-2017-Q19-P02"
+    },
+    {
+      "file": "方案/覆盖与容量/题型母题逐日分配.json",
+      "path": "/ranges/97/conditions",
+      "rangeId": "M2-2020-Q20-P01",
+      "field": "conditions",
+      "actual": [
+        "已有f(0)=0与第一问内点c；f在靠近0处为负，且二阶可导。"
+      ],
+      "expected": [
+        "两点ξ与η均须在(1,2)；f的积分下限为1；第二问含系数ln2"
+      ],
+      "motherRangeId": "M2-2017-Q19-P02"
+    },
+    {
+      "file": "方案/覆盖与容量/题型母题逐日分配.json",
+      "path": "/ranges/97/requiredOutputs",
+      "rangeId": "M2-2020-Q20-P01",
+      "field": "requiredOutputs",
+      "actual": "证明ff″+(f′)²在(0,1)至少有两个不同零点。",
+      "expected": "证明存在ξ∈(1,2)使f(ξ)=(2-ξ)e^(ξ²)",
+      "motherRangeId": "M2-2017-Q19-P02"
+    },
+    {
+      "file": "方案/覆盖与容量/题型母题逐日分配.json",
+      "path": "/ranges/97/typeFramework",
+      "rangeId": "M2-2020-Q20-P01",
+      "field": "typeFramework",
+      "actual": "将目标表达识别为辅助函数导数→找出辅助函数的端点等值→核连续与可导→用互不重叠区间保证不同点→核：辅助函数求导核回目标，代回全部等值点；要两个不同点时写出不相交开区间。",
+      "expected": "把目标移项识别成乘积导数→以原积分下限和2−x分别制造两端零值→核罗尔条件→取得一个内点并还原目标→核：辅助函数求导核回目标，代回全部等值点；要两个不同点时写出不相交开区间。",
+      "motherRangeId": "M2-2017-Q19-P02"
+    },
+    {
+      "file": "方案/覆盖与容量/题型母题逐日分配.json",
+      "path": "/ranges/97/why",
+      "rangeId": "M2-2020-Q20-P01",
+      "field": "why",
+      "actual": "目标两项逐项匹配乘积导数(ff′)′；先取得f′的内点零点，使ff′具有三个有序零点，再两段罗尔保证目标的两个不同零点。",
+      "expected": "先按乘积求导核(2−x)f′−f=[(2−x)f]′；两端同值由积分下限与因子零点直接给出，再用罗尔。",
+      "motherRangeId": "M2-2017-Q19-P02"
+    },
+    {
+      "file": "方案/覆盖与容量/题型母题逐日分配.json",
+      "path": "/ranges/97/effectiveAnswerFramework",
+      "rangeId": "M2-2020-Q20-P01",
+      "field": "effectiveAnswerFramework",
+      "actual": "将目标表达识别为辅助函数导数→找出辅助函数的端点等值→核连续与可导→用互不重叠区间保证不同点→核：辅助函数求导核回目标，代回全部等值点；要两个不同点时写出不相交开区间。",
+      "expected": "把目标移项识别成乘积导数→以原积分下限和2−x分别制造两端零值→核罗尔条件→取得一个内点并还原目标→核：辅助函数求导核回目标，代回全部等值点；要两个不同点时写出不相交开区间。",
+      "motherRangeId": "M2-2017-Q19-P02"
+    },
+    {
+      "file": "方案/覆盖与容量/题型母题逐日分配.json",
+      "path": "/ranges/97/rangeSpecificFramework",
+      "rangeId": "M2-2020-Q20-P01",
+      "field": "rangeSpecificFramework",
+      "actual": "将目标表达识别为辅助函数导数→找出辅助函数的端点等值→核连续与可导→用互不重叠区间保证不同点→核：辅助函数求导核回目标，代回全部等值点；要两个不同点时写出不相交开区间。",
+      "expected": "把目标移项识别成乘积导数→以原积分下限和2−x分别制造两端零值→核罗尔条件→取得一个内点并还原目标→核：辅助函数求导核回目标，代回全部等值点；要两个不同点时写出不相交开区间。",
+      "motherRangeId": "M2-2017-Q19-P02"
+    },
+    {
+      "file": "方案/覆盖与容量/题型母题逐日分配.json",
+      "path": "/ranges/98/firstAction",
+      "rangeId": "M2-2019-Q21-P01",
+      "field": "firstAction",
+      "actual": "先在[0,c]对f用罗尔定理，取f′(d)=0。",
+      "expected": "令F(x)=∫₀ˣf(t)dt。",
+      "motherRangeId": "M2-2017-Q19-P02"
+    },
+    {
+      "file": "方案/覆盖与容量/题型母题逐日分配.json",
+      "path": "/ranges/98/conditions",
+      "rangeId": "M2-2019-Q21-P01",
+      "field": "conditions",
+      "actual": [
+        "已有f(0)=0与第一问内点c；f在靠近0处为负，且二阶可导。"
+      ],
+      "expected": [
+        "三个约束同时成立；二阶导无需预设连续；第二问是严格小于−2"
+      ],
+      "motherRangeId": "M2-2017-Q19-P02"
+    },
+    {
+      "file": "方案/覆盖与容量/题型母题逐日分配.json",
+      "path": "/ranges/98/requiredOutputs",
+      "rangeId": "M2-2019-Q21-P01",
+      "field": "requiredOutputs",
+      "actual": "证明ff″+(f′)²在(0,1)至少有两个不同零点。",
+      "expected": "证明一阶导内点零值",
+      "motherRangeId": "M2-2017-Q19-P02"
+    },
+    {
+      "file": "方案/覆盖与容量/题型母题逐日分配.json",
+      "path": "/ranges/98/typeFramework",
+      "rangeId": "M2-2019-Q21-P01",
+      "field": "typeFramework",
+      "actual": "将目标表达识别为辅助函数导数→找出辅助函数的端点等值→核连续与可导→用互不重叠区间保证不同点→核：辅助函数求导核回目标，代回全部等值点；要两个不同点时写出不相交开区间。",
+      "expected": "由积分定义F并核F′=f→在[0,1]用拉格朗日得到内点f(c)=1→利用f(c)=f(1)在[c,1]用罗尔→交一个ξ∈(0,1)及f′(ξ)=0→核：辅助函数求导核回目标，代回全部等值点；要两个不同点时写出不相交开区间。",
+      "motherRangeId": "M2-2017-Q19-P02"
+    },
+    {
+      "file": "方案/覆盖与容量/题型母题逐日分配.json",
+      "path": "/ranges/98/why",
+      "rangeId": "M2-2019-Q21-P01",
+      "field": "why",
+      "actual": "目标两项逐项匹配乘积导数(ff′)′；先取得f′的内点零点，使ff′具有三个有序零点，再两段罗尔保证目标的两个不同零点。",
+      "expected": "积分平均值为1，而右端f(1)也为1；先由积分对应的原函数找到内部c使f(c)=1，再在[c,1]以端值相等用罗尔得到导数零点。",
+      "motherRangeId": "M2-2017-Q19-P02"
+    },
+    {
+      "file": "方案/覆盖与容量/题型母题逐日分配.json",
+      "path": "/ranges/98/effectiveAnswerFramework",
+      "rangeId": "M2-2019-Q21-P01",
+      "field": "effectiveAnswerFramework",
+      "actual": "将目标表达识别为辅助函数导数→找出辅助函数的端点等值→核连续与可导→用互不重叠区间保证不同点→核：辅助函数求导核回目标，代回全部等值点；要两个不同点时写出不相交开区间。",
+      "expected": "由积分定义F并核F′=f→在[0,1]用拉格朗日得到内点f(c)=1→利用f(c)=f(1)在[c,1]用罗尔→交一个ξ∈(0,1)及f′(ξ)=0→核：辅助函数求导核回目标，代回全部等值点；要两个不同点时写出不相交开区间。",
+      "motherRangeId": "M2-2017-Q19-P02"
+    },
+    {
+      "file": "方案/覆盖与容量/题型母题逐日分配.json",
+      "path": "/ranges/98/rangeSpecificFramework",
+      "rangeId": "M2-2019-Q21-P01",
+      "field": "rangeSpecificFramework",
+      "actual": "将目标表达识别为辅助函数导数→找出辅助函数的端点等值→核连续与可导→用互不重叠区间保证不同点→核：辅助函数求导核回目标，代回全部等值点；要两个不同点时写出不相交开区间。",
+      "expected": "由积分定义F并核F′=f→在[0,1]用拉格朗日得到内点f(c)=1→利用f(c)=f(1)在[c,1]用罗尔→交一个ξ∈(0,1)及f′(ξ)=0→核：辅助函数求导核回目标，代回全部等值点；要两个不同点时写出不相交开区间。",
+      "motherRangeId": "M2-2017-Q19-P02"
+    },
+    {
+      "file": "方案/覆盖与容量/题型母题逐日分配.json",
+      "path": "/ranges/99/firstAction",
+      "rangeId": "M2-2019-Q21-P02",
+      "field": "firstAction",
+      "actual": "区间有内部，取 \\(a>0\\)。在0处分别向 \\(a\\)、\\(-a\\) 作带拉格朗日余项的二阶泰勒展开。",
+      "expected": "令φ(x)=f(x)+x²，沿用前段构造的c∈(0,1)及f(c)=1。",
+      "motherRangeId": "M2-2023-Q21-P01"
+    },
+    {
+      "file": "方案/覆盖与容量/题型母题逐日分配.json",
+      "path": "/ranges/99/conditions",
+      "rangeId": "M2-2019-Q21-P02",
+      "field": "conditions",
+      "actual": [
+        "\\(a>0\\)，\\(f\\) 在 \\([-a,a]\\) 具有二阶连续导数。",
+        "本问给 \\(f(0)=0\\)，消去展开中的常数项；第二问不继承该条件。"
+      ],
+      "expected": [
+        "三个约束同时成立；二阶导无需预设连续；第二问是严格小于−2"
+      ],
+      "motherRangeId": "M2-2023-Q21-P01"
+    },
+    {
+      "file": "方案/覆盖与容量/题型母题逐日分配.json",
+      "path": "/ranges/99/requiredOutputs",
+      "rangeId": "M2-2019-Q21-P02",
+      "field": "requiredOutputs",
+      "actual": "若 \\(f(0)=0\\)，则存在 \\(\\xi\\in(-a,a)\\)，使得 \\(f^{\\prime\\prime}(\\xi)=\\dfrac{f(a)+f(-a)}{a^2}\\)。",
+      "expected": "证明二阶导严格小于−2的存在性",
+      "motherRangeId": "M2-2023-Q21-P01"
+    },
+    {
+      "file": "方案/覆盖与容量/题型母题逐日分配.json",
+      "path": "/ranges/99/typeFramework",
+      "rangeId": "M2-2019-Q21-P02",
+      "field": "typeFramework",
+      "actual": "辨认端点和、差与已知零值→选择共同展开点→组合展开式消去低阶项→按连续性和介值定理取得所需内点→核等式与点的范围。→核：严格界核分母正和分子严格负；泰勒合点只在题给二阶导连续时介值，所有点须在原开区间。",
+      "expected": "将f″<−2转为φ=f+x²的二阶导负→沿用P01的c比较左右两段割线斜率→两次拉格朗日得到p<q及φ′(p)>φ′(q)→对φ′再用拉格朗日并还原严格界→核：严格界核分母正和分子严格负；泰勒合点只在题给二阶导连续时介值，所有点须在原开区间。",
+      "motherRangeId": "M2-2023-Q21-P01"
+    },
+    {
+      "file": "方案/覆盖与容量/题型母题逐日分配.json",
+      "path": "/ranges/99/why",
+      "rangeId": "M2-2019-Q21-P02",
+      "field": "why",
+      "actual": "目标是两个对称端点函数值的和。在0分别展开，两式相加可消去一阶项，再用二阶导数的连续性合并两个余项值。",
+      "expected": "目标f″(η)<−2等价于(f+x²)″(η)<0，所以把+x²放进辅助函数。要得到某处二阶导负，先让一阶导在两个有序内点间下降；已知0、c、1三处函数值正好给两段割线斜率，再两次使用拉格朗日中值定理。",
+      "motherRangeId": "M2-2023-Q21-P01"
+    },
+    {
+      "file": "方案/覆盖与容量/题型母题逐日分配.json",
+      "path": "/ranges/99/effectiveAnswerFramework",
+      "rangeId": "M2-2019-Q21-P02",
+      "field": "effectiveAnswerFramework",
+      "actual": "辨认端点和、差与已知零值→选择共同展开点→组合展开式消去低阶项→按连续性和介值定理取得所需内点→核等式与点的范围。→核：严格界核分母正和分子严格负；泰勒合点只在题给二阶导连续时介值，所有点须在原开区间。",
+      "expected": "将f″<−2转为φ=f+x²的二阶导负→沿用P01的c比较左右两段割线斜率→两次拉格朗日得到p<q及φ′(p)>φ′(q)→对φ′再用拉格朗日并还原严格界→核：严格界核分母正和分子严格负；泰勒合点只在题给二阶导连续时介值，所有点须在原开区间。",
+      "motherRangeId": "M2-2023-Q21-P01"
+    },
+    {
+      "file": "方案/覆盖与容量/题型母题逐日分配.json",
+      "path": "/ranges/99/rangeSpecificFramework",
+      "rangeId": "M2-2019-Q21-P02",
+      "field": "rangeSpecificFramework",
+      "actual": "辨认端点和、差与已知零值→选择共同展开点→组合展开式消去低阶项→按连续性和介值定理取得所需内点→核等式与点的范围。→核：严格界核分母正和分子严格负；泰勒合点只在题给二阶导连续时介值，所有点须在原开区间。",
+      "expected": "将f″<−2转为φ=f+x²的二阶导负→沿用P01的c比较左右两段割线斜率→两次拉格朗日得到p<q及φ′(p)>φ′(q)→对φ′再用拉格朗日并还原严格界→核：严格界核分母正和分子严格负；泰勒合点只在题给二阶导连续时介值，所有点须在原开区间。",
+      "motherRangeId": "M2-2023-Q21-P01"
+    }
+  ]
+}

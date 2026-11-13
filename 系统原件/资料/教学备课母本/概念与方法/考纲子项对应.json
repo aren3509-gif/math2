@@ -993,6 +993,7 @@
       "action": "核四则运算和分母非零极限",
       "card": "K05",
       "plannedDays": [
+        1,
         11
       ],
       "candidateQuestionKeys": [
@@ -1005,21 +1006,39 @@
       "previousPlannedDays": [
         14
       ],
-      "firstTeachingEvent": "D12-concept-01",
-      "firstTeachingDay": 11,
-      "teachingEvidence": "计划中的解释与操作，不是已教或掌握记录",
-      "firstTeachingScope": "核四则运算和分母非零极限；只在当前必要对象与条件下接通，完整适用范围按本条后续任务展开。",
+      "firstTeachingEvent": "D01-question-02",
+      "firstTeachingDay": 1,
+      "teachingEvidence": "教师准备路径：首日仅本对象局部动作，后续按列明来源深化；真实是否讲完和掌握只读学习事件。",
+      "firstTeachingScope": "仅2017Q01这一对象：在a≠0、x>0下整块等价后约分，商化为常数再取限；不是一般极限四则运算法则完整已教。",
       "firstTeachingOperation": {
         "action": "核四则运算和分母非零极限",
         "explanationCard": "K05",
-        "eventId": "D12-concept-01",
-        "eventKind": "concept",
-        "instruction": "先解释该动作中的陌生词和输入/输出，再说明条件如何支持动作；示范一个完整阶段后让用户接手，撤提示检查；不得仅报术语或由候选题相关性判覆盖。",
-        "acceptance": "能说明本子项对象、适用条件并完成相应动作；实际真题适配时再检验独立/保持/迁移。只听讲或认识名词不记掌握。"
+        "eventId": "D01-question-02",
+        "eventKind": "question",
+        "instruction": "使用该已认可正文中的具体对象解释必要动作并完成本题；一般性质按后续深化来源执行。路径登记不是已教、独立、保持或掌握证据。",
+        "acceptance": "能说明本子项对象、适用条件并完成相应动作；实际真题适配时再检验独立/保持/迁移。只听讲或认识名词不记掌握。",
+        "source": "资料/教学备课母本/首课与前五天/2017Q01-完整认可讲解与答卷框架.md",
+        "scope": "仅2017Q01这一对象：在a≠0、x>0下整块等价后约分，商化为常数再取限；不是一般极限四则运算法则完整已教。"
       },
-      "coverageState": "已安排首教任务；真实教学与独立/保持/迁移证据待发生",
-      "scheduledEventId": "D12-concept-01",
-      "notLearningFact": true
+      "coverageState": "局部首教与后续深化来源均已登记；不是学生学习完成或掌握证据",
+      "scheduledEventId": "D01-question-02",
+      "notLearningFact": true,
+      "firstTeachingScopes": [
+        {
+          "eventId": "D01-question-02",
+          "day": 1,
+          "source": "资料/教学备课母本/首课与前五天/2017Q01-完整认可讲解与答卷框架.md",
+          "scope": "仅2017Q01这一对象：在a≠0、x>0下整块等价后约分，商化为常数再取限；不是一般极限四则运算法则完整已教。",
+          "role": "本对象局部首教"
+        },
+        {
+          "eventId": "D12-concept-01",
+          "day": 11,
+          "source": "资料/教学备课母本/概念与方法/极限比值与等价替换入口.md",
+          "scope": "一般有限极限的和差积商与分母非零条件，结合接手完成运算合法性核对。",
+          "role": "后续完整首教或深化"
+        }
+      ]
     },
     {
       "id": "S06-04",
@@ -1029,6 +1048,7 @@
       "action": "识别不能直接拆开的未定式",
       "card": "K05",
       "plannedDays": [
+        1,
         11
       ],
       "candidateQuestionKeys": [
@@ -1041,21 +1061,39 @@
       "previousPlannedDays": [
         14
       ],
-      "firstTeachingEvent": "D12-concept-01",
-      "firstTeachingDay": 11,
-      "teachingEvidence": "计划中的解释与操作，不是已教或掌握记录",
-      "firstTeachingScope": "识别不能直接拆开的未定式；只在当前必要对象与条件下接通，完整适用范围按本条后续任务展开。",
+      "firstTeachingEvent": "D01-question-02",
+      "firstTeachingDay": 1,
+      "teachingEvidence": "教师准备路径：首日仅本对象局部动作，后续按列明来源深化；真实是否讲完和掌握只读学习事件。",
+      "firstTeachingScope": "仅2017Q01这一对象：识别分子分母都趋0而不能直接定商，借x/x例说明还需看比例；不表示所有未定式转化已教。",
       "firstTeachingOperation": {
         "action": "识别不能直接拆开的未定式",
         "explanationCard": "K05",
-        "eventId": "D12-concept-01",
-        "eventKind": "concept",
-        "instruction": "先解释该动作中的陌生词和输入/输出，再说明条件如何支持动作；示范一个完整阶段后让用户接手，撤提示检查；不得仅报术语或由候选题相关性判覆盖。",
-        "acceptance": "能说明本子项对象、适用条件并完成相应动作；实际真题适配时再检验独立/保持/迁移。只听讲或认识名词不记掌握。"
+        "eventId": "D01-question-02",
+        "eventKind": "question",
+        "instruction": "使用该已认可正文中的具体对象解释必要动作并完成本题；一般性质按后续深化来源执行。路径登记不是已教、独立、保持或掌握证据。",
+        "acceptance": "能说明本子项对象、适用条件并完成相应动作；实际真题适配时再检验独立/保持/迁移。只听讲或认识名词不记掌握。",
+        "source": "资料/教学备课母本/首课与前五天/2017Q01-完整认可讲解与答卷框架.md",
+        "scope": "仅2017Q01这一对象：识别分子分母都趋0而不能直接定商，借x/x例说明还需看比例；不表示所有未定式转化已教。"
       },
-      "coverageState": "已安排首教任务；真实教学与独立/保持/迁移证据待发生",
-      "scheduledEventId": "D12-concept-01",
-      "notLearningFact": true
+      "coverageState": "局部首教与后续深化来源均已登记；不是学生学习完成或掌握证据",
+      "scheduledEventId": "D01-question-02",
+      "notLearningFact": true,
+      "firstTeachingScopes": [
+        {
+          "eventId": "D01-question-02",
+          "day": 1,
+          "source": "资料/教学备课母本/首课与前五天/2017Q01-完整认可讲解与答卷框架.md",
+          "scope": "仅2017Q01这一对象：识别分子分母都趋0而不能直接定商，借x/x例说明还需看比例；不表示所有未定式转化已教。",
+          "role": "本对象局部首教"
+        },
+        {
+          "eventId": "D12-concept-01",
+          "day": 11,
+          "source": "资料/教学备课母本/概念与方法/极限比值与等价替换入口.md",
+          "scope": "一般未定商与比值、替换边界；第12天按有限展开和洛必达各自条件继续分流。",
+          "role": "后续完整首教或深化"
+        }
+      ]
     },
     {
       "id": "S07-01",
@@ -1613,6 +1651,8 @@
       "action": "用连续函数四则复合性质",
       "card": "K09",
       "plannedDays": [
+        1,
+        4,
         12
       ],
       "candidateQuestionKeys": [
@@ -1626,21 +1666,46 @@
         15,
         17
       ],
-      "firstTeachingEvent": "D13-concept-01",
-      "firstTeachingDay": 12,
-      "teachingEvidence": "计划中的解释与操作，不是已教或掌握记录",
-      "firstTeachingScope": "用连续函数四则复合性质；只在当前必要对象与条件下接通，完整适用范围按本条后续任务展开。",
+      "firstTeachingEvent": "D01-question-02",
+      "firstTeachingDay": 1,
+      "teachingEvidence": "教师准备路径：首日仅本对象局部动作，后续按列明来源深化；真实是否讲完和掌握只读学习事件。",
+      "firstTeachingScope": "仅2017Q01这一对象：沿x→0⁺先由√x→0再到cos√x→1，并处理1−cos√x与ax的趋向；不是连续函数一般四则与复合封闭性质完整已教。",
       "firstTeachingOperation": {
         "action": "用连续函数四则复合性质",
         "explanationCard": "K09",
-        "eventId": "D13-concept-01",
-        "eventKind": "concept",
-        "instruction": "先解释该动作中的陌生词和输入/输出，再说明条件如何支持动作；示范一个完整阶段后让用户接手，撤提示检查；不得仅报术语或由候选题相关性判覆盖。",
-        "acceptance": "能说明本子项对象、适用条件并完成相应动作；实际真题适配时再检验独立/保持/迁移。只听讲或认识名词不记掌握。"
+        "eventId": "D01-question-02",
+        "eventKind": "question",
+        "instruction": "使用该已认可正文中的具体对象解释必要动作并完成本题；一般性质按后续深化来源执行。路径登记不是已教、独立、保持或掌握证据。",
+        "acceptance": "能说明本子项对象、适用条件并完成相应动作；实际真题适配时再检验独立/保持/迁移。只听讲或认识名词不记掌握。",
+        "source": "资料/教学备课母本/首课与前五天/2017Q01-完整认可讲解与答卷框架.md",
+        "scope": "仅2017Q01这一对象：沿x→0⁺先由√x→0再到cos√x→1，并处理1−cos√x与ax的趋向；不是连续函数一般四则与复合封闭性质完整已教。"
       },
-      "coverageState": "已安排首教任务；真实教学与独立/保持/迁移证据待发生",
-      "scheduledEventId": "D13-concept-01",
-      "notLearningFact": true
+      "coverageState": "局部首教与后续深化来源均已登记；不是学生学习完成或掌握证据",
+      "scheduledEventId": "D01-question-02",
+      "notLearningFact": true,
+      "firstTeachingScopes": [
+        {
+          "eventId": "D01-question-02",
+          "day": 1,
+          "source": "资料/教学备课母本/首课与前五天/2017Q01-完整认可讲解与答卷框架.md",
+          "scope": "仅2017Q01这一对象：沿x→0⁺先由√x→0再到cos√x→1，并处理1−cos√x与ax的趋向；不是连续函数一般四则与复合封闭性质完整已教。",
+          "role": "本对象局部首教"
+        },
+        {
+          "eventId": "D03-question-07",
+          "day": 4,
+          "source": "资料/教学备课母本/首课与前五天/2016Q02-分段原函数完整讲练.md",
+          "scope": "2016Q02只在各段合法域内用多项式、对数与乘积普通求导；接点分开核点值、连续和差商。由段内可导支持连续，不以此代替第12天一般性质课。",
+          "role": "原问内必要迁用与解释"
+        },
+        {
+          "eventId": "D13-concept-01",
+          "day": 12,
+          "source": "资料/教学备课母本/M1概念实做/一元-D13-连续间断与根.md",
+          "scope": "连续函数四则与复合的定义域和分母条件，和完整间断分类、闭区间性质分清。",
+          "role": "后续完整首教或深化"
+        }
+      ]
     },
     {
       "id": "S10-02",
@@ -1650,6 +1715,8 @@
       "action": "核初等函数在定义域内连续",
       "card": "K09",
       "plannedDays": [
+        1,
+        4,
         12
       ],
       "candidateQuestionKeys": [
@@ -1663,21 +1730,46 @@
         15,
         17
       ],
-      "firstTeachingEvent": "D13-concept-01",
-      "firstTeachingDay": 12,
-      "teachingEvidence": "计划中的解释与操作，不是已教或掌握记录",
-      "firstTeachingScope": "核初等函数在定义域内连续；只在当前必要对象与条件下接通，完整适用范围按本条后续任务展开。",
+      "firstTeachingEvent": "D01-question-02",
+      "firstTeachingDay": 1,
+      "teachingEvidence": "教师准备路径：首日仅本对象局部动作，后续按列明来源深化；真实是否讲完和掌握只读学习事件。",
+      "firstTeachingScope": "仅2017Q01这一对象：核√x在右侧合法、余弦在内变量0处的趋近行为和常数段；不是初等函数全部定义区间连续性完整已教。",
       "firstTeachingOperation": {
         "action": "核初等函数在定义域内连续",
         "explanationCard": "K09",
-        "eventId": "D13-concept-01",
-        "eventKind": "concept",
-        "instruction": "先解释该动作中的陌生词和输入/输出，再说明条件如何支持动作；示范一个完整阶段后让用户接手，撤提示检查；不得仅报术语或由候选题相关性判覆盖。",
-        "acceptance": "能说明本子项对象、适用条件并完成相应动作；实际真题适配时再检验独立/保持/迁移。只听讲或认识名词不记掌握。"
+        "eventId": "D01-question-02",
+        "eventKind": "question",
+        "instruction": "使用该已认可正文中的具体对象解释必要动作并完成本题；一般性质按后续深化来源执行。路径登记不是已教、独立、保持或掌握证据。",
+        "acceptance": "能说明本子项对象、适用条件并完成相应动作；实际真题适配时再检验独立/保持/迁移。只听讲或认识名词不记掌握。",
+        "source": "资料/教学备课母本/首课与前五天/2017Q01-完整认可讲解与答卷框架.md",
+        "scope": "仅2017Q01这一对象：核√x在右侧合法、余弦在内变量0处的趋近行为和常数段；不是初等函数全部定义区间连续性完整已教。"
       },
-      "coverageState": "已安排首教任务；真实教学与独立/保持/迁移证据待发生",
-      "scheduledEventId": "D13-concept-01",
-      "notLearningFact": true
+      "coverageState": "局部首教与后续深化来源均已登记；不是学生学习完成或掌握证据",
+      "scheduledEventId": "D01-question-02",
+      "notLearningFact": true,
+      "firstTeachingScopes": [
+        {
+          "eventId": "D01-question-02",
+          "day": 1,
+          "source": "资料/教学备课母本/首课与前五天/2017Q01-完整认可讲解与答卷框架.md",
+          "scope": "仅2017Q01这一对象：核√x在右侧合法、余弦在内变量0处的趋近行为和常数段；不是初等函数全部定义区间连续性完整已教。",
+          "role": "本对象局部首教"
+        },
+        {
+          "eventId": "D03-question-07",
+          "day": 4,
+          "source": "资料/教学备课母本/首课与前五天/2016Q02-分段原函数完整讲练.md",
+          "scope": "2016Q02只在各段合法域内用多项式、对数与乘积普通求导；接点分开核点值、连续和差商。由段内可导支持连续，不以此代替第12天一般性质课。",
+          "role": "原问内必要迁用与解释"
+        },
+        {
+          "eventId": "D13-concept-01",
+          "day": 12,
+          "source": "资料/教学备课母本/M1概念实做/一元-D13-连续间断与根.md",
+          "scope": "初等函数在定义区间连续及全部候选异常点的系统检查。",
+          "role": "后续完整首教或深化"
+        }
+      ]
     },
     {
       "id": "S10-03",
@@ -2430,6 +2522,7 @@
       "action": "分段内部按式求导",
       "card": "K13",
       "plannedDays": [
+        4,
         13
       ],
       "candidateQuestionKeys": [
@@ -2446,21 +2539,29 @@
         15,
         20
       ],
-      "firstTeachingEvent": "D13-concept-02",
-      "firstTeachingDay": 13,
-      "teachingEvidence": "计划中的解释与操作，不是已教或掌握记录",
-      "firstTeachingScope": "分段内部按式求导；只在当前必要对象与条件下接通，完整适用范围按本条后续任务展开。",
+      "firstTeachingEvent": "D03-question-07",
+      "firstTeachingDay": 4,
+      "teachingEvidence": "当前正文已准备该必要动作；设计首教位置，不是学生已听讲、完成或掌握证据。",
+      "firstTeachingScope": "第4天2016Q02完整原题内只接通必要子动作：分段内部用已学普通规则核原函数候选的导数；第13天D13-concept-02在其他表示求导课中归纳/深化，不将隐函数、参数、反函数整章提前首教。",
       "firstTeachingOperation": {
-        "action": "分段内部按式求导",
+        "action": "分段内部用已学普通规则核原函数候选的导数",
         "explanationCard": "K13",
-        "eventId": "D13-concept-02",
-        "eventKind": "concept",
-        "instruction": "先解释该动作中的陌生词和输入/输出，再说明条件如何支持动作；示范一个完整阶段后让用户接手，撤提示检查；不得仅报术语或由候选题相关性判覆盖。",
-        "acceptance": "能说明本子项对象、适用条件并完成相应动作；实际真题适配时再检验独立/保持/迁移。只听讲或认识名词不记掌握。"
+        "eventId": "D03-question-07",
+        "eventKind": "question",
+        "instruction": "先用原函数定义F′=f接通分段候选核验；只调用第2天已教求导规则与差商定义。第4天原完整讲练两段接手与核答按真实发生记录，不以计划文字授已教。",
+        "acceptance": "能说明本子项对象、适用条件并完成相应动作；实际真题适配时再检验独立/保持/迁移。只听讲或认识名词不记掌握。",
+        "source": "资料/教学备课母本/首课与前五天/2016Q02-分段原函数完整讲练.md",
+        "section": "第一笔写F′=f，并把讨论分成x<1、x>1、x=1。"
       },
       "coverageState": "已安排首教任务；真实教学与独立/保持/迁移证据待发生",
-      "scheduledEventId": "D13-concept-02",
-      "notLearningFact": true
+      "scheduledEventId": "D03-question-07",
+      "notLearningFact": true,
+      "laterGeneralization": {
+        "eventId": "D13-concept-02",
+        "day": 13,
+        "scope": "沿既有第13天原正文归纳分段与其他表示求导；不改原事件或分钟。",
+        "notLearningFact": true
+      }
     },
     {
       "id": "S14-02",
@@ -2470,6 +2571,7 @@
       "action": "接点用差商核可导",
       "card": "K13",
       "plannedDays": [
+        4,
         13
       ],
       "candidateQuestionKeys": [
@@ -2486,21 +2588,29 @@
         15,
         20
       ],
-      "firstTeachingEvent": "D13-concept-02",
-      "firstTeachingDay": 13,
-      "teachingEvidence": "计划中的解释与操作，不是已教或掌握记录",
-      "firstTeachingScope": "接点用差商核可导；只在当前必要对象与条件下接通，完整适用范围按本条后续任务展开。",
+      "firstTeachingEvent": "D03-question-07",
+      "firstTeachingDay": 4,
+      "teachingEvidence": "当前正文已准备该必要动作；设计首教位置，不是学生已听讲、完成或掌握证据。",
+      "firstTeachingScope": "第4天2016Q02完整原题内只接通必要子动作：接点先核实际点值，再按左右差商核可导；合法同公式替换须先说明点值相同；第13天D13-concept-02在其他表示求导课中归纳/深化，不将隐函数、参数、反函数整章提前首教。",
       "firstTeachingOperation": {
-        "action": "接点用差商核可导",
+        "action": "接点先核实际点值，再按左右差商核可导；合法同公式替换须先说明点值相同",
         "explanationCard": "K13",
-        "eventId": "D13-concept-02",
-        "eventKind": "concept",
-        "instruction": "先解释该动作中的陌生词和输入/输出，再说明条件如何支持动作；示范一个完整阶段后让用户接手，撤提示检查；不得仅报术语或由候选题相关性判覆盖。",
-        "acceptance": "能说明本子项对象、适用条件并完成相应动作；实际真题适配时再检验独立/保持/迁移。只听讲或认识名词不记掌握。"
+        "eventId": "D03-question-07",
+        "eventKind": "question",
+        "instruction": "先用原函数定义F′=f接通分段候选核验；只调用第2天已教求导规则与差商定义。第4天原完整讲练两段接手与核答按真实发生记录，不以计划文字授已教。",
+        "acceptance": "能说明本子项对象、适用条件并完成相应动作；实际真题适配时再检验独立/保持/迁移。只听讲或认识名词不记掌握。",
+        "source": "资料/教学备课母本/首课与前五天/2016Q02-分段原函数完整讲练.md",
+        "section": "第一笔写F′=f，并把讨论分成x<1、x>1、x=1。"
       },
       "coverageState": "已安排首教任务；真实教学与独立/保持/迁移证据待发生",
-      "scheduledEventId": "D13-concept-02",
-      "notLearningFact": true
+      "scheduledEventId": "D03-question-07",
+      "notLearningFact": true,
+      "laterGeneralization": {
+        "eventId": "D13-concept-02",
+        "day": 13,
+        "scope": "沿既有第13天原正文归纳分段与其他表示求导；不改原事件或分钟。",
+        "notLearningFact": true
+      }
     },
     {
       "id": "S14-03",

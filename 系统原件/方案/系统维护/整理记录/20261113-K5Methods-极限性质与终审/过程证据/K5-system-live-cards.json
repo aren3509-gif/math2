@@ -1,0 +1,175 @@
+[
+  {
+    "rangeId": "M2-2016-Q21-P02",
+    "eventId": "D23-question-04",
+    "day": 23,
+    "passed": true,
+    "requiredAdded": [
+      "D18-concept-01"
+    ],
+    "actualDependencies": [
+      "D13-concept-01",
+      "D13-concept-04",
+      "D18-concept-01",
+      "D05-question-03"
+    ],
+    "missingGivenTrueCurrentState": [
+      "D13-concept-01",
+      "D13-concept-04",
+      "D18-concept-01",
+      "D05-question-03"
+    ],
+    "sourceFingerprint": "f3938fe90140b6e362e9282edb5fd10f6e0b62422021ff19579b65b0efd2c2eb",
+    "framework": "由原导数分段核至多一个→设F为f的变上限积分，用拉格朗日取得开区间正值点→与已知负值点在连续闭区间介值→严格单调得唯一→排除端点零点",
+    "lesson": "资料/教学备课母本/逐题备课/M2-2016-Q21.md",
+    "command": "python3 -B phone_runtime.py t1 prepare --event D23-question-04 --range M2-2016-Q21-P02"
+  },
+  {
+    "rangeId": "M2-2020-Q15-WHOLE",
+    "eventId": "D17-question-08",
+    "day": 17,
+    "passed": true,
+    "requiredAdded": [
+      "D12-concept-02"
+    ],
+    "actualDependencies": [
+      "D17-concept-02",
+      "D12-concept-01",
+      "D12-concept-02"
+    ],
+    "missingGivenTrueCurrentState": [
+      "D17-concept-02",
+      "D12-concept-01",
+      "D12-concept-02"
+    ],
+    "sourceFingerprint": "54838db0d1b5d5594ed3d3858d23166c3c30589170705fc10de3ebc5c0d8e0ea",
+    "framework": "由x>0确定在+∞求斜渐近线→以函数值与x的比求斜率→为f−kx保留下一阶求截距→写出直线并核差趋0→核：同一趋向核y−(kx+b)→0；正负远端分开，原域不存在的方向不补；竖线候选须有合法单侧无穷极限。",
+    "lesson": "资料/教学备课母本/逐题备课/M2-2020-Q15.md",
+    "command": "python3 -B phone_runtime.py t1 prepare --event D17-question-08 --range M2-2020-Q15-WHOLE"
+  },
+  {
+    "rangeId": "M2-2020-Q06-WHOLE",
+    "eventId": "D18-question-07",
+    "day": 18,
+    "passed": true,
+    "requiredAdded": [
+      "D18-concept-02",
+      "D09-concept-01"
+    ],
+    "actualDependencies": [
+      "D13-concept-04",
+      "D18-concept-02",
+      "D09-concept-01",
+      "D18-concept-01",
+      "D12-concept-02"
+    ],
+    "missingGivenTrueCurrentState": [
+      "D13-concept-04",
+      "D18-concept-02",
+      "D09-concept-01",
+      "D18-concept-01",
+      "D12-concept-02"
+    ],
+    "sourceFingerprint": "5978b186bded972372aff7b138af9c1c4af90ec6ba372408f1952fcaf73cd768",
+    "framework": "选择题先核特殊函数全部前提并排除→未锁定时回通法：按f′−f取积分因子e^(−x)→求导核回恒正量，严格增比较端值→正分母还原全部选项",
+    "lesson": "资料/教学备课母本/逐题备课/M2-2020-Q06.md",
+    "command": "python3 -B phone_runtime.py t1 prepare --event D18-question-07 --range M2-2020-Q06-WHOLE"
+  },
+  {
+    "rangeId": "M2-2017-Q08-WHOLE",
+    "eventId": "D07-question-05",
+    "day": 7,
+    "passed": true,
+    "requiredAdded": [],
+    "actualDependencies": [
+      "D06-concept-02",
+      "D07-concept-02"
+    ],
+    "missingGivenTrueCurrentState": [
+      "D06-concept-02",
+      "D07-concept-02"
+    ],
+    "sourceFingerprint": "ac8c87efa7be7d1f376dfb5bd80b5a092635066d16755aa6b8f1c66cad454ea0",
+    "framework": "读A、B、C的实特征值2（二重）与1→分别求r(2E−A)、r(2E−B)→以3−r比较重数2，判各自能否对角化→与对角目标C比较并选项→核A的两空间维数和为3、B的方向不足",
+    "lesson": "资料/教学备课母本/逐题备课/M2-2017-Q08.md",
+    "command": "python3 -B phone_runtime.py t1 prepare --event D07-question-05 --range M2-2017-Q08-WHOLE"
+  },
+  {
+    "rangeId": "M2-2018-Q07-WHOLE",
+    "eventId": "D07-question-06",
+    "day": 7,
+    "passed": true,
+    "requiredAdded": [],
+    "actualDependencies": [
+      "D06-concept-02",
+      "D07-concept-02"
+    ],
+    "missingGivenTrueCurrentState": [
+      "D06-concept-02",
+      "D07-concept-02"
+    ],
+    "sourceFingerprint": "8a86d5c1628d793a009a94f447606bb97201e8fca7ee75ef42a4276f6cdca942",
+    "framework": "五个上三角矩阵先读唯一特征值1→逐个减E并求秩→用相似保r(X−E)排除秩不符的三个选项→按单选唯一性交余项→需要充分性验算时另核可逆P的JP=PT",
+    "lesson": "资料/教学备课母本/逐题备课/M2-2018-Q07.md",
+    "command": "python3 -B phone_runtime.py t1 prepare --event D07-question-06 --range M2-2018-Q07-WHOLE"
+  },
+  {
+    "rangeId": "M2-2025-Q22-P02",
+    "eventId": "D09-question-09",
+    "day": 9,
+    "passed": true,
+    "requiredAdded": [],
+    "actualDependencies": [
+      "D08-concept-02",
+      "D09-concept-02",
+      "D09-question-08"
+    ],
+    "missingGivenTrueCurrentState": [
+      "D08-concept-02",
+      "D09-concept-02",
+      "D09-question-08"
+    ],
+    "sourceFingerprint": "08ec290b8f8258b313dd3b0b41c9234de4e79cada358a24623376635e70e7ffd",
+    "framework": "承接a=4→由Q正交把合同接成相似，先核迹求k→λE−A₄作R₁减R₃提λ−6并核根和积→按目标3、6、0求方向、单位化拼Q→核QᵀQ及A₄Q=QB→分别交k和Q",
+    "lesson": "资料/教学备课母本/逐题备课/M2-2025-Q22.md",
+    "command": "python3 -B phone_runtime.py t1 prepare --event D09-question-09 --range M2-2025-Q22-P02"
+  },
+  {
+    "rangeId": "M2-2016-Q02-WHOLE",
+    "eventId": "D03-question-07",
+    "day": 4,
+    "passed": true,
+    "requiredAdded": [],
+    "actualDependencies": [
+      "D03-concept-01",
+      "D02-concept-02",
+      "D01-question-02"
+    ],
+    "missingGivenTrueCurrentState": [
+      "D03-concept-01",
+      "D02-concept-02",
+      "D01-question-02"
+    ],
+    "sourceFingerprint": "fc458a66fb42aae40b74ff0cd2340b179b91e0bd1f66817de643ee304b6b9ff8",
+    "framework": "各段先核导数等于题给函数f→接点先核实际点值与连续性→选择题排除到唯一即可选；讲练或解答题用左右差商（或接点两问）核导数→给全域结论",
+    "lesson": "资料/教学备课母本/逐题备课/M2-2016-Q02.md",
+    "command": "python3 -B phone_runtime.py t1 prepare --event D03-question-07 --range M2-2016-Q02-WHOLE"
+  },
+  {
+    "rangeId": "M2-2016-Q13-WHOLE",
+    "eventId": "D02-question-03",
+    "day": 2,
+    "passed": true,
+    "requiredAdded": [],
+    "actualDependencies": [
+      "D02-concept-02"
+    ],
+    "missingGivenTrueCurrentState": [
+      "D02-concept-02"
+    ],
+    "sourceFingerprint": "6eda552f919d3658417585fa4d54d4e5f1c546dca1d1a74643f962abebd9e754",
+    "framework": "写清所求量与各会变量的关系（能消元先消元）→对时间t求导，各会变量乘自己的导数→最后代目标时刻→核符号、单位和所求对象",
+    "lesson": "资料/教学备课母本/逐题备课/M2-2016-Q13.md",
+    "command": "python3 -B phone_runtime.py t1 prepare --event D02-question-03 --range M2-2016-Q13-WHOLE"
+  }
+]

@@ -1,0 +1,38 @@
+{
+  "passed": true,
+  "scope": "K5Methods行政三脚本相对已审K4cRest基线的独立只读差分审查；不代表两章正文、全系统终审或发布执行验收",
+  "reviewer": {
+    "identity": "GPT独立只读复核代理 /root/k5_release_review",
+    "independentOfImplementation": true
+  },
+  "batchIdentity": "K5Methods",
+  "checks": [
+    "维护备份名由原继承表达式previousMaintenanceBefore+batch第二段生成；本轮须使用20261113-K5Methods-…身份，当前源无同名键，不覆写旧K4b/Errata/Chain/Spectrum/Rest备份。",
+    "math2_evidence.facts与k4_invariants状态忽略清单只把本批新备份键排除；旧维护备份、真实任务、其他学习记录保留绑定。",
+    "userAuthorization覆盖两章先选法后联动、第2—7天优先、两处记号及双句号、摘要登记与全体系终审；不扩展分钟/课序/保护/学习事实。",
+    "followUpBatches清空前新增的system_method_final_audit条件在全部实际报告passed=True、非空reviewedFiles及当前rawSHA逐个校验之后执行。",
+    "invariants --base由旧硬编码默认改成required=True；报告来源、基线、manifest、facts、归档证据、最终rawSHA核验、ready及异常回滚逻辑其余逐字保留。"
+  ],
+  "tests": [
+    "AST:finish_math2_package.py",
+    "AST:math2_evidence.py",
+    "AST:k4_invariants.py",
+    "facts隔离反例：新K5Methods备份可排除；K4b/Errata/Chain/Spectrum/Rest、当前任务与记录字节变化均改变摘要",
+    "实际抽取门槛隔离反例：仅passed=True、非空且当前rawSHA匹配的system_method_final_audit可通过；未过/错kind/空源/陈旧SHA拒绝",
+    "invariants不提供--base在参数解析阶段拒绝，消除旧默认基线"
+  ],
+  "issues": [],
+  "limits": [
+    "本报告只审脚本适配。实际prepare/final须在统一发布源冻结后，取得完整且绑定该源的独审、system_method_final_audit、全量回归及本批17ebba484091289540e525d4b6b9edb61391f707基线不变项报告。",
+    "未运行prepare/final，未修改仓库、领取授课权或推送。",
+    "沿用脚本依赖batch第二段生成备份身份；仅适用于K5Methods身份，本轮执行前应确认该新键尚不存在。"
+  ],
+  "reviewedFiles": {
+    "/tmp/math2-K5-tools/finish_math2_package.py": "a802f06ef4f8cf541a4bd6ea0ce1c80c85e147b4355201e5aad2bcc79343ee12",
+    "/tmp/math2-K5-tools/math2_evidence.py": "e645ae156e60e93537d056e1de79c9996feb715e244e70cf7fda70e11bf6cfe5",
+    "/tmp/math2-K5-tools/k4_invariants.py": "3ce3a6f9867697360c492343c790b59d3d4b547c3a9c3fe1de11e6dde27a9cf0",
+    "/tmp/math2-k4crest-tools/finish_math2_package.py": "024e73dfbea010aa4e5ec34b6cfbc89c2261ad9bd11496c2f8e8d5acf77af3cb",
+    "/tmp/math2-k4crest-tools/math2_evidence.py": "4c60c6a6ef722498811af27c0e853c97376f4242449595af3a2fafebcbba29bc",
+    "/tmp/math2-k4crest-tools/k4_invariants.py": "90a12303841589dbbfd2c70256e927bff248a5aef0183338e4e46312bd0becb1"
+  }
+}

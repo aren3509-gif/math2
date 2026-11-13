@@ -1,0 +1,34 @@
+{
+  "passed": false,
+  "reviewedFiles": {
+    "系统原件/资料/教学备课母本/N1训练与补救/训练执行索引.json": "602123fd21cb25f19c1d03a3662a0949264ed113cd5b76fd282e7a4f3b5ea895",
+    "系统原件/资料/教学备课母本/N1训练与补救/S2训练任务.json": "31481c00488d933cdc26f48108eae9f07b29662c69fdab468ed8ed04aba261de",
+    "系统原件/方案/覆盖与容量/逐日执行事件.json": "ea7ab100493d47247841138fdd31ea2e4bed78bbbaa8c9307ed8456bae8d8225"
+  },
+  "readScope": "首次冻结的实际消费者定位、实际day派生及A15前置门控；不替代其余数学复核",
+  "issues": [
+    {
+      "id": "K5-PROPS-02",
+      "severity": "blocking",
+      "file": "系统原件/资料/教学备课母本/N1训练与补救/训练执行索引.json",
+      "pointer": "/types/70/sequence/0/failureReturn/section",
+      "found": "本问的条件用途、第一笔、规范答卷",
+      "detail": "对应M2-2023-Q21-P02正文无该标题；S2/tasks/70/failure/section与同型、分配嵌套同源，须指向实际P02段。"
+    },
+    {
+      "id": "K5-PROPS-03",
+      "severity": "blocking",
+      "file": "系统原件/资料/教学备课母本/N1训练与补救/S2训练任务.json",
+      "pointer": "/tasks/48",
+      "detail": "S2-A01首教来源D17-question-03实际第30天，earliestDelayedDay仍18、D18—D24候选及D17补救源不可能发生在来源之后。A11源第20天而earliestDelayedDay18；母例releaseDay也有旧17。修改派生路由应不增加分钟、不编第31天。"
+    },
+    {
+      "id": "K5-PROPS-04",
+      "severity": "blocking",
+      "file": "系统原件/方案/覆盖与容量/逐日执行事件.json",
+      "pointer": "/events/364/knowledgePrerequisiteEventIds",
+      "detail": "A15 M2-2016-Q21-P02新主法必须用F加拉格朗日；当前D23-question-04前置未含D18-concept-01。实际事件索引应以id再定位，此pointer待根控定位；全部派生前置同步。",
+      "reportedBy": "root转系统审查，并由本审独立核题稿和底账确认"
+    }
+  ]
+}

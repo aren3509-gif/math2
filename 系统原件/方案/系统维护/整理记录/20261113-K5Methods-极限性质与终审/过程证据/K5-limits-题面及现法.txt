@@ -1,0 +1,168 @@
+
+## L01 无穷小首项和阶数比较
+{'rangeId': 'M2-2016-Q01-WHOLE', 'plannedDay': 11, 'protected': False}
+设 $\alpha_1=x(\cos\sqrt{x}-1)$，$\alpha_2=\sqrt{x}\ln(1+\sqrt[3]{x})$，$\alpha_3=\sqrt[3]{x+1}-1$。当 $x\to0^+$ 时，以上3个无穷小量按照从低阶到高阶的排序是（ ）。 $\alpha_1,\alpha_2,\alpha_3$ $\alpha_2,\alpha_3,\alpha_1$ $\alpha_2,\alpha_1,\alpha_3$ $\alpha_3,\alpha_2,\alpha_1$
+解：['用\\(\\cos u-1\\sim-\\frac{u^2}{2}\\)、ln(1+u)∼u及\\((1+x)^{\\frac13}-1\\sim\\frac x3\\)。', '得到\\(\\alpha_1\\sim-\\frac{x^2}{2}\\)、\\(\\alpha_2\\sim x^{\\frac56}\\)、\\(\\alpha_3\\sim\\frac x3\\)。', '指数从小到大排为α2、α3、α1；检查“低阶”指衰减更慢。 故选择B。']
+验：['α1外乘的x不能漏', '无穷小可为负，阶数比较用比值的非零有限性']
+{'rangeId': 'M2-2020-Q01-WHOLE', 'plannedDay': 19, 'protected': False}
+当 \(x\to0^+\) 时，下列无穷小量中最高阶的是（ ）。 \(\displaystyle\int_0^x(e^{t^2}-1)\,dt\) \(\displaystyle\int_0^x\ln(1+\sqrt{t^3})\,dt\) \(\displaystyle\int_0^{\sin x}\sin t^2\,dt\) \(\displaystyle\int_0^{1-\cos x}\sqrt{\sin^3t}\,dt\)
+解：['四项均从0积到一个趋于0的正上限。先说明所用规则：若$q(t)\\sim c t^p$（$t\\to0^+$，本题$c>0,p>-1$），则$\\int_0^u q(t)dt\\sim \\frac{c u^{p+1}}{p+1}$。原因是任意小正数$\\varepsilon$下，足够小的正$t$都满足$(1-\\varepsilon)ct^p\\le q(t)\\le(1+\\varepsilon)ct^p$；在$[0,u]$积分，再除正的$\\frac{c u^{p+1}}{p+1}$并夹逼。这样有条件地积分主项，不把一切等价式都当成可以随意运算。', 'A项：$e^{t^2}-1\\sim t^2$，上限为$x$，故$A(x)\\sim \\frac{x^3}{3}$。', 'B项：$\\ln(1+\\sqrt{t^3})=\\ln(1+t^{\\frac32})\\sim t^{\\frac32}$，故$B(x)\\sim\\frac25x^{\\frac52}$。', 'C项：$\\sin t^2=\\sin(t^2)\\sim t^2$，先以$u=\\sin x$积分得$\\frac{u^3}{3}$，再用$\\sin x\\sim x$，所以$C(x)\\sim \\frac{x^3}{3}$。这里是$\\sin(t^2)$，不是$(\\sin t)^2$；二者本题同主阶，也不能混写原式。', 'D项：在足够小的正$t$上，$\\sqrt{\\sin^3t}=(\\sin t)^{\\frac32}\\sim t^{\\frac32}$。上限$u=1-\\cos x\\sim \\frac{x^2}{2}$，故\n\\[\nD(x)\\sim\\frac25(1-\\cos x)^{\\frac52}\\sim\\frac{1}{10\\sqrt2}x^5.\n\\]', '四项都是正系数乘正幂的主项，幂次依次为$3,\\frac52,3,5$。$x\\to0^+$时$x^5$与其余三个主幂的比值均趋0，故第四项是最高阶无穷小，选D。最高阶表示趋零更快，不是数值更大。']
+验：['x→0+；四项上限并不相同；选的是最高阶；外层上限变为二阶会把积分主阶再乘2，不能只比较被积函数。']
+{'rangeId': 'M2-2021-Q01-WHOLE', 'plannedDay': 25, 'protected': True}
+当 $x\to0$ 时，$\displaystyle\int_0^{x^2}(e^{t^3}-1)dt$ 是 $x^7$ 的（ ）。 低阶无穷小 等价无穷小 高阶无穷小 同阶但非等价无穷小
+解：['由 \\(e^{t^3}-1\\sim t^3\\) 且 \\(t\\ge0\\)，积分的比较给出 \\(J(u)\\sim\\frac{u^4}{4}\\)。也可用洛必达核 \\(\\lim_{u\\to0^+}\\frac{J(u)}{u^4}=\\lim_{u\\to0^+}\\frac{e^{u^3}-1}{4u^3}=\\frac14\\)。', '代回 \\(u=x^2\\)，原积分 \\(\\sim\\frac{x^8}{4}\\)。除以 \\(x^7\\) 后极限为0，两侧均成立，故为高阶无穷小，选C。']
+验：['不能写成$\\frac{x^4}{4}$；双侧比值趋0仍成立']
+
+## L02 抵消阶数反求参数或指数
+{'rangeId': 'M2-2019-Q01-WHOLE', 'plannedDay': 12, 'protected': False}
+当 \(x\to0\) 时，若 \(x-\tan x\) 与 \(x^k\) 是同阶无穷小，则 \(k=\)（ ）。 \(1\) \(2\) \(3\) \(4\)
+解：['由 $\\cos x\\to1$ 先核0附近非零，写 $x-\\tan x=\\frac{x\\cos x-\\sin x}{\\cos x}$，再使用C2已教的正弦、余弦展开；不直接调用未教的正切展开表。', '用 $\\cos x=1-\\frac{x^2}{2}+o(x^2)$、$\\sin x=x-\\frac{x^3}{6}+o(x^3)$，得 $x\\cos x-\\sin x=-\\frac13x^3+o(x^3)$。', '分母 $\\cos x\\to1$，故 $x-\\tan x\\sim-\\frac13x^3$；与 $x^3$ 的比值趋于 $-\\frac13$，是有限非零数。', '候选k=1、2时比值趋0，k=4时没有有限非零两侧极限；因此k=3，选C。']
+验：['核对同阶只要求比值有限非零，不要求等于1。']
+{'rangeId': 'M2-2023-Q11-WHOLE', 'plannedDay': 22, 'protected': False}
+设 $f(x)=ax+bx^2+\ln(1+x)$，$g(x)=e^{x^2}-\cos x$，且 $f(x)$ 与 $g(x)$ 为等价无穷小，则 $ab=$________。
+解：['由等价无穷小知$g(x)\\to0$。因为$0\\le e^{x^2}-1\\le e^{x^2}-\\cos x=g(x)$，夹逼得$e^{x^2}\\to1$，再取连续的对数得$x^2\\to0$，所以$x\\to0$。 此时$f=(a+1)x+(b-\\frac12)x^2+o(x^2)$。', 'g=(1+x²+o(x²))−(1−\\(\\frac{x^2}{2}\\)+o(x²))=(\\(\\frac{3}{2}\\))x²+o(x²)。', '先令a+1=0消低阶，再令b−\\(\\frac{1}{2}\\)=\\(\\frac{3}{2}\\)匹配，得a=−1,b=2。', '原问要ab，故ab=−2，不能只留下a、b。', '填空写 $-2$。']
+验：['代回\\(\\frac fg\\)→1。']
+{'rangeId': 'M2-2026-Q01-WHOLE', 'plannedDay': 28, 'protected': True}
+题干原文 当 $x\to0$ 时，$ax^2+bx+\arcsin x$ 与 $\sqrt[3]{1+x^2}-1$ 是等价无穷小，则（ ）。 $a=\frac13$，$b=-1$ $a=\frac13$，$b=1$ $a=\frac23$，$b=-1$ $a=\frac23$，$b=1$
+解：['写arcsin x=x+O(x³)、$\\sqrt[3]{1+x^{2}}-1=\\frac{x^2}{3}+O(x^{4})$', '一次项系数b+1须为0，二次系数a须等于$\\frac{1}{3}$', '代回分子为$\\frac{x^2}{3}+O(x^3)$，分母为$\\frac{x^2}{3}+O(x^4)$，比值趋$1$，所以$a=\\frac13$、$b=-1$，选A。']
+验：['按原所需阶先消一次项，再同时匹配阶数与首项系数。']
+
+## L03 递推数列的无穷小阶比较
+{'rangeId': 'M2-2023-Q03-WHOLE', 'plannedDay': 12, 'protected': False}
+设数列 $\{x_n\}$、$\{y_n\}$ 满足 $x_1=y_1=\dfrac12$，$x_{n+1}=\sin x_n$，$y_{n+1}=y_n^2$，当 $n\to\infty$ 时，（ ）。 $x_n$ 是 $y_n$ 的高阶无穷小。 $y_n$ 是 $x_n$ 的高阶无穷小。 $x_n$ 是 $y_n$ 的等价无穷小。 $x_n$ 是 $y_n$ 的同阶但非等价无穷小。
+解：['在 $0<t\\le\\frac12$ 时，由第一象限性质及积分比较有 $0<\\sin t=\\int_0^t\\cos u\\,du<t$。因此 $0<x_{n+1}<x_n\\le\\frac12$，单调有界得收敛；设极限L，取极限得 $L=\\sin L$，由严格不等式得L=0。', '由 $0<y_n\\le\\frac12$ 及 $y_{n+1}=y_n^2\\le\\frac12y_n$，归纳得 $0<y_n\\le(\\frac12)^n\\to0$。', '令 $r_n=\\frac{y_n}{x_n}>0$，由递推式 $\\frac{r_{n+1}}{r_n}=y_n\\frac{x_n}{\\sin x_n}\\to0$；正弦重要极限的内变量x_n已证明趋于0。', '故存在N，使 $n\\ge N$ 时 $0<r_{n+1}\\le\\frac12r_n$。逐次比较得 $0<r_{N+k}\\le r_N(\\frac12)^k\\to0$，故 $\\frac{y_n}{x_n}\\to0$。', '分子y_n是分母x_n的高阶无穷小，选B。倍率趋零是推出比值趋零的依据；倍率若趋1，不能直接判断同阶。']
+验：['先证存在极限，不能只解固定点', '减半界覆盖尾部，不冒称从第一项成立', '商的分子与高阶对象方向一致']
+
+## L04 无穷小与小o关系命题判别
+{'rangeId': 'M2-2025-Q04-WHOLE', 'plannedDay': 24, 'protected': True}
+题干原文 设函数 $f(x)$，$g(x)$ 在 $x=0$ 的某去心邻域内有定义且恒不为零。若当 $x\to0$ 时，$f(x)$ 是 $g(x)$ 的高阶无穷小，则当 $x\to0$ 时，（ ）。 $f(x)+g(x)=o(g(x))$ $f(x)g(x)=o(f^2(x))$ $f(x)=o(e^{g(x)}-1)$ $f(x)=o(g^2(x))$
+解：['写$\\frac{f+g}{g}=\\frac{f}{g}+1$以排除第一条', '写$\\frac{fg}{f^2}=\\frac{g}{f}$检查第二条，不能由原条件推出趋零', '利用e^g-1与g等价，得$\\frac{f}{e^g-1}=(\\frac{f}{g})\\cdot \\frac{g}{e^g-1}\\to 0$', '用$f=g^{\\frac{3}{2}}$且g>0趋零等反例检验不能随意提高到g² 因此只有C必然成立，选择C。']
+验：['同时核两个量趋零及其比值关系；高阶结论只用于原比较对象，不未经推导改作平方后的关系。']
+{'rangeId': 'M2-2022-Q01-WHOLE', 'plannedDay': 27, 'protected': True}
+若当 $x\to0$ 时，$\alpha(x),\beta(x)$ 是非零无穷小量，则以下的命题中， ①若 $\alpha(x)\sim\beta(x)$，则 $\alpha^2(x)\sim\beta^2(x)$； ②若 $\alpha^2(x)\sim\beta^2(x)$，则 $\alpha(x)\sim\beta(x)$； ③若 $\alpha(x)\sim\beta(x)$，则 $\alpha(x)-\beta(x)=o(\alpha(x))$； ④若 $\alpha(x)-\beta(x)=o(\alpha(x))$，则 $\alpha(x)\sim\beta(x)$， 真命题的序号为（ ）。 ①③。 ①④。 ①③④。 ②③④。
+解：['把α~β写成$\\lim  \\frac{\\alpha}{\\beta}=1$，把α-β=o(α)写成$\\lim \\frac{\\alpha-\\beta}{\\alpha}=0$。非零无穷小保证去心邻域比值有意义。', '①：$(\\frac{\\alpha}{\\beta})^{2}\\to 1$，故平方等价。②：α=x,β=-x满足平方等价，但$\\frac{\\alpha}{\\beta}=-1$，故②假。', '③：$\\frac{\\alpha-\\beta}{\\alpha}=1-\\frac{\\beta}{\\alpha}\\to 0$。④：由$1-\\frac{\\beta}{\\alpha}\\to 0$知$\\frac{\\beta}{\\alpha}\\to 1$，取倒数得$\\frac{\\alpha}{\\beta}\\to 1$。', '答题卡填 **C**。']
+验：['反例α=x,β=-x只反驳②，不破坏非零无穷小前提。']
+
+## L05 幂指型极限取对数求值
+{'rangeId': 'M2-2016-Q15-WHOLE', 'plannedDay': 12, 'protected': False}
+求极限 $\displaystyle\lim_{x\to0}(\cos2x+2x\sin x)^{1/x^4}$。
+解：['由 $B(x)=\\cos2x+2x\\sin x\\to1>0$，在去心邻域定义 $Y(x)=B(x)^{\\frac1{x^4}}>0$，有 $\\ln Y(x)=\\frac{\\ln B(x)}{x^4}$。', '有限展开给 $\\cos2x=1-2x^2+\\frac23x^4+o(x^4)$，$2x\\sin x=2x^2-\\frac13x^4+o(x^4)$。', '二阶项相消，故 $B(x)=1+\\frac13x^4+o(x^4)$；不能只留二阶便结束。', '设 $u(x)=B(x)-1$，则 $u(x)\\to0$ 且 $\\frac{u(x)}{x^4}\\to\\frac13$，故u在充分小去心邻域非零；$\\lim\\ln Y(x)=\\lim\\frac{\\ln(1+u(x))}{u(x)}\\frac{u(x)}{x^4}=\\frac13$。', '由 $Y(x)=e^{\\ln Y(x)}$ 及指数连续性，确认原两侧极限存在且等于 $e^{\\frac13}$。']
+验：['内层2进入二次及四次幂', '二阶项确实相消，四阶系数为三分之一', '小o不作0，不先假设原极限存在', '最终指数还原']
+{'rangeId': 'M2-2019-Q09-WHOLE', 'plannedDay': 12, 'protected': False}
+$\displaystyle\lim\limits_{x\to0}(x+2^x)^{\frac2x}=$ ______。
+解：['由 $x+2^x\\to1>0$，可在0的某个去心邻域定义 $Y(x)=(x+2^x)^{\\frac2x}>0$，逐点有 $\\ln Y(x)=\\frac{2\\ln(x+2^x)}x$。', '这是零比零型，分子分母在该邻域可导，分母导数为1非零；由洛必达得 $\\lim_{x\\to0}\\ln Y(x)=\\lim_{x\\to0}\\frac{2(1+2^x\\ln2)}{x+2^x}=2(1+\\ln2)$。', '由 $Y(x)=e^{\\ln Y(x)}$ 及指数连续性，原极限为 $e^{2(1+\\ln2)}=4e^2$；两个导数贡献、系数2与原两侧方向均保留。']
+验：['x与2的x次幂两项导数都保留', '外层系数2不漏', '最终交原幂极限而非对数极限']
+{'rangeId': 'M2-2022-Q11-WHOLE', 'plannedDay': 27, 'protected': True}
+（11）$\lim\limits_{x\to0}\left(\frac{1+e^x}{2}\right)^{\cot x}=$ ________。
+解：['设$L(x)=\\left(\\frac{1+e^x}{2}\\right)^{\\cot x}>0$，$\\ln  L=\\frac{\\ln(1+\\frac{e^x-1}{2})}{\\tan x}$。', 'x→0时$\\frac{e^x-1}{2}\\to 0$，ln(1+u)~u，eˣ-1~x，tan x~x，故$\\ln  L\\to \\frac{1}{2}$。', '指数函数连续，$L\\to \\exp (\\frac{1}{2})=\\sqrt{e}$。', '填空写 $\\sqrt e$。']
+验：['从左右两侧cot与对数同变号，乘积均趋正$\\frac{1}{2}$。']
+
+## L06 幂指型极限反求参数
+{'rangeId': 'M2-2018-Q01-WHOLE', 'plannedDay': 12, 'protected': False}
+若 \(\displaystyle\lim\limits_{x\to0}(e^x+ax^2+bx)^{\frac1{x^2}}=1\)，则（ ）。 \(a=\frac12,b=-1\) \(a=-\frac12,b=-1\) \(a=\frac12,b=1\) \(a=-\frac12,b=1\)
+解：['展开底数为1+(1+b)x+(a+\\(\\frac{1}{2}\\))x²+o(x²)。', '若1+b≠0，对数除x²含\\(\\frac{1+b}x\\)，不可能趋0，所以b=−1。', '此时对数除x²趋a+\\(\\frac{1}{2}\\)，令其为0得a=−\\(\\frac{1}{2}\\)；代回核底数正性与极限1。 故选B。']
+验：['不能只使一次项为0就停止', '极限1对应对数极限0，不能写成1']
+
+## L07 复合数列零极限反推原极限
+{'rangeId': 'M2-2017-Q03-WHOLE', 'plannedDay': 12, 'protected': False}
+设数列 \(\{x_n\}\) 收敛，则（ ）。 当 \(\lim\limits_{n\to\infty}\sin x_n=0\) 时，\(\lim\limits_{n\to\infty}x_n=0\)。 当 \(\lim\limits_{n\to\infty}(x_n+\sqrt{|x_n|})=0\) 时，\(\lim\limits_{n\to\infty}x_n=0\)。 当 \(\lim\limits_{n\to\infty}(x_n+x_n^2)=0\) 时，\(\lim\limits_{n\to\infty}x_n=0\)。 当 \(\lim\limits_{n\to\infty}(x_n+\sin x_n)=0\) 时，\(\lim\limits_{n\to\infty}x_n=0\)。
+解：['设 \\(x_n\\to L\\)。利用本题四个外层函数的连续性，各选项假设分别变为 \\(\\sin L=0\\)、\\(L+\\sqrt{|L|}=0\\)、\\(L+L^2=0\\)、\\(L+\\sin L=0\\)。', 'A项取常值数列 \\(x_n=\\pi\\)，复合极限为0而原极限为 \\(\\pi\\ne0\\)；B、C项均取 \\(x_n=-1\\)，相应复合式为0而原极限为 \\(-1\\ne0\\)。三个反例都保留了已知收敛条件。', '对D项记 \\(h(L)=L+\\sin L\\)。若 \\(0<L\\le1\\)，则 \\(0<L<\\pi\\)，故 \\(\\sin L>0\\)，于是 \\(h(L)>0\\)；若 \\(L>1\\)，由 \\(\\sin L\\ge-1\\) 得 \\(h(L)\\ge L-1>0\\)。因此所有 \\(L>0\\) 都不可能使 \\(h(L)=0\\)。', '若 \\(L<0\\)，则 \\(-L>0\\)。由正弦奇性 \\(h(L)=-h(-L)\\)，而已证 \\(h(-L)>0\\)，故 \\(h(L)<0\\)。再核 \\(h(0)=0\\)，得到 \\(h(L)=0\\) 当且仅当 \\(L=0\\)。', '因此只有D项必能推出原数列极限为0，选D。正负两侧已分别排除非零解；没有把函数值为0直接当作输入为0。']
+验：['按 \\(0<L\\le1\\)、\\(L>1\\)、\\(L<0\\)、\\(L=0\\) 核分支覆盖；由 \\(h(-L)>0\\) 推 \\(h(L)<0\\) 时保留负号。', '把A的常值数列 \\(\\pi\\) 及B、C的常值数列 \\(-1\\) 分别代入对应复合式，同时写出原数列的非零极限。']
+
+## L08 复合数列收敛的逆推条件
+{'rangeId': 'M2-2022-Q06-WHOLE', 'plannedDay': 27, 'protected': True}
+设数列 $\{x_n\}$ 满足 $-\dfrac\pi2\le x_n\le\dfrac\pi2$，则（ ） 若 $\displaystyle\lim_{n\to\infty}\cos(\sin x_n)$ 存在，则 $\displaystyle\lim_{n\to\infty}x_n$ 存在。 若 $\displaystyle\lim_{n\to\infty}\sin(\cos x_n)$ 存在，则 $\displaystyle\lim_{n\to\infty}x_n$ 存在。 若 $\displaystyle\lim_{n\to\infty}\cos(\sin x_n)$ 存在，则 $\displaystyle\lim_{n\to\infty}\sin x_n$ 存在，但 $\displaystyle\lim_{n\to\infty}x_n$ 不一定存在。 若 $\displaystyle\lim_{n\to\infty}\sin(\cos x_n)$ 存在，则 $\displaystyle\lim_{n\to\infty}\cos x_n$ 存在，但 $\displaystyle\lim_{n\to\infty}x_n$ 不一定存在。
+解：['由$|x_n|\\le \\frac{\\pi}{2}$得cos x_n∈[0,1]，sin(cos x_n)∈[0,sin1]。', '若sin(cos x_n)→a，连续反函数arcsin在[0,sin1]上给cos x_n=arcsin(sin(cos x_n))→arcsin a。', '令$x_n=(-1)^n\\frac{\\pi}{2}$，则sin(cos x_n)=0收敛，x_n不收敛，故B的原数列结论错误且D中“不一定存在”成立。', '同一反例下cos(sin x_n)=cos1收敛，但sin x_n=(-1)^n、x_n均不收敛，A、C都假。', '答题卡填 **D**。']
+验：['arcsin只恢复cos x_n，不能再凭此唯一恢复x_n的正负。']
+
+## L09 数列发散与变换后发散判别
+{'rangeId': 'M2-2024-Q04-WHOLE', 'plannedDay': 11, 'protected': False}
+题干原文 已知数列 $\{a_n\}$（$a_n\ne0$），若 $\{a_n\}$ 发散，则（ ）。 $\left\{a_n+\dfrac1{a_n}\right\}$ 发散。 $\left\{a_n-\dfrac1{a_n}\right\}$ 发散。 $\left\{e^{a_n}+\dfrac1{e^{a_n}}\right\}$ 发散。 $\left\{e^{a_n}-\dfrac1{e^{a_n}}\right\}$ 发散。
+解：['对D令$s_n=e^{a_n}-e^{-a_n}$。若它有有限极限$s$，能否反过来求出$a_n$并迫使$a_n$收敛？先记$w=e^a>0$，从$s=w-\\frac1w$得到$w^2-sw-1=0$。两根为$\\frac{s\\pm\\sqrt{s^2+4}}2$，因$\\sqrt{s^2+4}>|s|$，只有加号根为正，所以\n\\[\na=\\ln\\frac{s+\\sqrt{s^2+4}}2.\n\\]\n这个表达式对每个实$s$都有正对数真数，并且连续。', '因此若$s_n\\to s$，便有$a_n\\to\\ln[\\frac{s+\\sqrt{s^2+4}}2]$，与题设$a_n$发散矛盾。故D的变换数列必发散；不是只检查$a_n\\to+\\infty$一种情况。', 'A不必发散：取$a_n$在$2$和$\\frac12$之间交替，原列非零且不收敛，而$a_n+\\frac1{a_n}$恒为$\\frac52$。', 'B不必发散：取$a_n$在$1$和$-1$之间交替，$a_n-\\frac1{a_n}$恒为0。C用同一个反例，$e^{a_n}+e^{-a_n}$恒为$e+e^{-1}$。两个反例均满足原条件。', '所以唯一必然发散的是D。反例用于否定“每个发散原列都产生发散变换列”，一个合条件反例就足够；证明D则必须覆盖所有原列。']
+验：['发散同时考虑无界与振荡；分别核a减其倒数在正、负半轴及跨两半轴的原像，不预设它在全非零实轴单射。']
+
+## L10 积分和式转定积分求极限
+{'rangeId': 'M2-2025-Q13-WHOLE', 'plannedDay': 19, 'protected': False}
+题干原文 $\displaystyle\lim_{n\to\infty}\frac1{n^2}\left[\ln\frac1n+2\ln\frac2n+\cdots+(n-1)\ln\frac{n-1}n\right]=$________。
+解：['记\\(h(t)=t\\ln t\\)（\\(t>0\\)）。原量为\\(\\frac1n\\sum_{k=1}^{n-1}h\\!\\left(\\frac{k}{n}\\right)\\)。由\\(\\lim_{t\\to0^+}t\\ln t=0\\)，令\\(h(0)=0\\)后\\(h\\)在\\([0,1]\\)连续；\\(h(1)=0\\)，补入第\\(n\\)项不改变和。', '因此这是\\([0,1]\\)上右端取样的黎曼和，极限为\\(\\int_0^1 t\\ln t\\,dt\\)。连续延拓确保积分存在，不把\\(\\ln t\\)本身在\\(0\\)有定义说成前提。', '先在\\([\\varepsilon,1]\\)分部积分：取\\(u=\\ln t\\)、\\(dv=t\\,dt\\)，得\\(\\int_{\\varepsilon}^1 t\\ln t\\,dt=\\left[\\frac{t^2}{2}\\ln t-\\frac{t^2}{4}\\right]_{\\varepsilon}^1\\)。', '由\\(\\varepsilon^2\\ln\\varepsilon\\to0\\)（\\(\\varepsilon\\to0^+\\)），所求极限为\\(-\\frac14\\)。结果负，原和式各项在\\(0<\\frac{k}{n}<1\\)上也负。', '原离散差商/Stolz路线完整保留为教师备选；主线无需强制教授该扩展定理，原题预算不减。']
+验：['逐项核采样权重中的n因子；求和保留实际下标范围与端点含义，不直接写无定义的ln0。']
+{'rangeId': 'M2-2017-Q17-WHOLE', 'plannedDay': 5, 'protected': False}
+求 \(\lim\limits_{n\to\infty}\sum\limits_{k=1}^n\frac{k}{n^2}\ln\left(1+\frac kn\right)\)。
+解：['记 $g(x)=x\\ln(1+x)$，原和为 $\\sum_{k=1}^ng(\\frac kn)\\frac1n$；$g$ 在 $[0,1]$ 连续，故所求 $=\\int_0^1x\\ln(1+x)\\,dx$。把 $g$ 换成1时权重和为1，核对区间长；增减有限项的贡献至多是常数乘 $\\frac1n$，不影响极限。', '同日2016年第21题第Ⅰ问已讲“分部的 $v$ 可选常数”时，取 $u=\\ln(1+x)$、$dv=x\\,dx$、$v=\\frac{x^2-1}2$，且 $du=\\frac{dx}{1+x}$。', "两端边界项都为0，$I=-\\frac12\\int_0^1\\frac{x^2-1}{x+1}\\,dx=-\\frac12\\int_0^1(x-1)\\,dx=\\frac14$。$v'=x$，且 $x+1>0$，约分合法。", '若2016年第21题第Ⅰ问尚未讲到，兜底取 $v=\\frac{x^2}2$：$I=\\frac{\\ln2}2-\\frac12\\int_0^1\\frac{x^2}{1+x}\\,dx$；用 $\\frac{x^2}{1+x}=x-1+\\frac1{1+x}$ 算得同一结果 $\\frac14$。不把未学的选择技巧硬作前置。']
+验：["先核权重总长为1，再核 $v'=x$ 与边界；$\\ln(1+\\frac kn)$ 的内变量并非一致趋0，不能逐项换成 $\\frac kn$。"]
+{'rangeId': 'M2-2016-Q10-WHOLE', 'plannedDay': 22, 'protected': False}
+极限 $\displaystyle\lim_{n\to\infty}\frac1{n^2}\left(\sin\frac1n+2\sin\frac2n+\cdots+n\sin\frac nn\right)=$________。
+解：['令 $t_k=\\frac{k}{n}$、$\\Delta t=\\frac1n$，原和写成 $\\sum_{k=1}^{n}t_k\\sin t_k\\,\\Delta t$。', '$t\\sin t$ 在 $[0,1]$ 连续，故极限为 $\\int_0^1t\\sin t\\,dt$。', '分部积分给 $[-t\\cos t+\\sin t]_0^1=\\sin1-\\cos1$。', '核原权重为 $\\frac{k}{n^2}=\\frac{k}{n}\\frac1n$；不能将全部 $\\sin\\frac{k}{n}$ 逐项当作 $\\frac{k}{n}$，因为内变量不一致趋零。']
+验：['不能对sin(\\(\\frac{k}{n}\\))统一用sin u∼u，\\(\\frac{k}{n}\\)不一致趋0']
+
+## L11 识别一般连续函数的黎曼和
+{'rangeId': 'M2-2021-Q07-WHOLE', 'plannedDay': 25, 'protected': True}
+设函数 \(f(x)\) 在 \([0,1]\) 上连续，则 \(\displaystyle\int_0^1 f(x)\,dx=(\quad)\)。 \(\displaystyle\lim\limits_{n\to\infty}\sum_{k=1}^{n}f\!\left(\frac{2k-1}{2n}\right)\frac{1}{2n}\) \(\displaystyle\lim\limits_{n\to\infty}\sum_{k=1}^{n}f\!\left(\frac{2k-1}{2n}\right)\frac{1}{n}\) \(\displaystyle\lim\limits_{n\to\infty}\sum_{k=1}^{2n}f\!\left(\frac{k-1}{2n}\right)\frac{1}{n}\) \(\displaystyle\lim\limits_{n\to\infty}\sum_{k=1}^{2n}f\!\left(\frac{k}{2n}\right)\frac{2}{n}\)
+解：['写$\\int_0^1f(x)\\,dx=\\lim_{n\\to\\infty}\\sum_{k=1}^nf\\left(\\frac{2k-1}{2n}\\right)\\frac{1}{n}$。', '这是n份中点取样，选B；其余选项权重总长分别为$\\frac{1}{2}$、2、4。']
+验：['必须同时看项数、采样点、权重']
+
+## L12 识别二重积分的求和极限
+{'rangeId': 'M2-2026-Q07-WHOLE', 'plannedDay': 28, 'protected': True}
+题干原文 设函数 $f(x,y)$ 在区域 $D=\{(x,y)\mid0\le x\le1,0\le y\le1\}$ 上连续，且 $f(x,y)=f(y,x)$，则 $\displaystyle\iint_D f(x,y)\,dx\,dy=$（ ）。 $\displaystyle2\lim_{n\to\infty}\sum_{i=1}^{n}\sum_{j=n+1-i}^{n}f\!\left(\frac in,\frac jn\right)\frac1{n^2}$ $\displaystyle\frac12\lim_{n\to\infty}\sum_{i=1}^{n}\sum_{j=1}^{n}f\!\left(\frac in,\frac jn\right)\frac1{n^2}$ $\displaystyle2\lim_{n\to\infty}\sum_{i=1}^{2n}\sum_{j=1}^{2n+1-i}f\!\left(\frac i{2n},\frac j{2n}\right)\frac1{n^2}$ $\displaystyle\frac12\lim_{n\to\infty}\sum_{i=1}^{2n}\sum_{j=1}^{i}f\!\left(\frac i{2n},\frac j{2n}\right)\frac1{n^2}$
+解：['令 \\(T=\\{(x,y):0\\le y\\le x\\le1\\}\\)。D选项可写成 \\(2\\lim_{n\\to\\infty}\\sum_{i=1}^{2n}\\sum_{j=1}^{i}f\\!\\left(\\frac i{2n},\\frac j{2n}\\right)\\frac1{4n^2}=2\\iint_T f(x,y)\\,dx\\,dy\\)。连续性保证黎曼和收敛。', '交换x、y把T映到单位正方形中另一半，且 \\(f(x,y)=f(y,x)\\)，故两半积分相等，对角线不影响二重积分。因此D等于全域积分，是正确选项。', 'A的下标对应 \\(x+y\\ge1\\)，交换x、y并不能把它映到补域。取对称函数 \\(f=x+y\\)，全域积分为1，A的极限为 \\(\\frac43\\)，不成立。', 'B取 \\(f\\equiv1\\)，极限为 \\(\\frac12\\)，而全域积分为1。C的实际格面积为 \\(\\frac1{4n^2}\\)，外系数和权重合起来是8倍格面积；取 \\(f\\equiv1\\) 得4，也不成立。', '斜边的取等改变至多常数倍n个网格，连续函数在单位正方形有界，所致误差随 \\(\\frac1n\\) 趋零；不能因此省去步长与面积系数的计算。']
+验：['区域和面积权重一起变换核验；交换x、y的对称性不自动推广为关于x+y=1的反射对称。']
+
+## L13 同一函数端点差的极限
+{'rangeId': 'M2-2018-Q09-WHOLE', 'plannedDay': 12, 'protected': False}
+$\displaystyle\lim\limits_{x\to+\infty}x^2[\arctan(x+1)-\arctan x]=$ ______。
+解：['当 $x>0$ 时，由 $F(t)=\\arctan t$ 与 $F\\prime(t)=\\frac1{1+t^2}$，有 $\\arctan(x+1)-\\arctan x=\\int_x^{x+1}\\frac1{1+t^2}\\,dt$。', '由 $x\\le t\\le x+1$ 且三者为正，得 $\\frac1{1+(x+1)^2}\\le\\frac1{1+t^2}\\le\\frac1{1+x^2}$。', '在长度为1的区间上积分并乘正数 $x^2$，得 $\\frac{x^2}{1+(x+1)^2}\\le x^2[\\arctan(x+1)-\\arctan x]\\le\\frac{x^2}{1+x^2}$。', '两端均趋于1，由夹逼准则原极限为1；检查倒数方向、区间长度和原题整个乘积。']
+验：['取正数倒数后不等号反向', '积分常数界需乘区间长度', '乘x²不改变方向，最后比较的是整个原式']
+
+## L14 含参积分的缩放极限
+{'rangeId': 'M2-2017-Q15-WHOLE', 'plannedDay': 13, 'protected': False}
+求 $\displaystyle\lim\limits_{x\to0^+}\dfrac{\int_0^x\sqrt{x-t}\,e^t dt}{\sqrt{x^3}}$。
+解：['$x>0$ 时，$0\\le t\\le x$ 上 $1\\le e^t\\le e^x$ 且 $\\sqrt{x-t}\\ge0$。积分保序，$\\int_0^x\\sqrt{x-t}\\,dt=\\frac23x^{3/2}$。', '因此 $\\frac23x^{3/2}\\le\\int_0^xe^t\\sqrt{x-t}\\,dt\\le\\frac23e^xx^{3/2}$。除以正数 $x^{3/2}$，两端均趋 $\\frac23$，故所求右极限为 $\\frac23$。', '验算路线可令 $t=xs$，核 $dt=x\\,ds$ 与根号多出的 $x^{1/2}$，得到同一 $x^{3/2}$ 尺度；这是核对，不调用积分与极限交换或未学变限求导。']
+验：['先核 $x>0$、权函数非负、分母为正；每条极限等式保留lim，不把夹逼不等式误写成恒等式。']
+
+## L15 通分及有限展开消去主项的极限
+{'rangeId': 'M2-2021-Q17-WHOLE', 'plannedDay': 25, 'protected': True}
+（17）（本题满分10分） 求极限 $\lim\limits_{x\to0}\left(\frac{1+\int_0^x e^{t^2}\,dt}{e^x-1}-\frac{1}{\sin x}\right)$。
+解：['将两项通分，分子为sin x[1+∫₀ˣe^(t²)dt]−(e^x−1)。', '代sin x=x+O(x³)、积分=x+O(x³)、$e^x-1=x+\\frac{x^2}{2}+O(x^{3})$，得分子$=\\frac{x^2}{2}+O(x^{3})$。', '分母(e^x−1)sin x∼x²，故极限$\\frac{1}{2}$。']
+验：['等价代换不能对相减项逐个粗略替换后得到0']
+{'rangeId': 'M2-2026-Q12-WHOLE', 'plannedDay': 28, 'protected': True}
+题干原文 极限 $\displaystyle\lim_{x\to0}\left[\frac1x-\frac{\ln(x+1)}{x\sin x}\right]=\underline{\qquad}$。
+解：['通分为$\\frac{\\sin x-\\ln(1+x)}{x\\sin x}$', '展开sin x=x+O(x³)、$\\ln (1+x)=x-\\frac{x^2}{2}+O(x^{3})$，故分子$=\\frac{x^2}{2}+O(x^{3})$', '分母∼x²，得极限$\\frac{1}{2}$；核不能分别对发散两项取极限', '$\\frac12$。']
+验：['先核相减后低阶项是否抵消，保留足以确定差值首项的展开精度，不把两个函数都粗略换成x。']
+
+## L16 递推数列收敛性与极限值
+{'rangeId': 'M2-2018-Q21-WHOLE', 'plannedDay': 14, 'protected': False}
+设数列 \(\{x_n\}\) 满足：\(x_1>0\)，\(x_ne^{x_{n+1}}=e^{x_n}-1\)（n=1，2，…）。证明 \(\{x_n\}\) 收敛，并求 \(\lim\limits_{n\to\infty}x_n\)。
+解：['对任意x>0，由积分夹逼得1<\\(\\frac{e^x-1}x\\)<e^x。', '取对数得0<xn+1<xn，归纳知数列正且严格递减，所以收敛于L≥0。', '若L>0，原递推取极限得1−e^−L=L。', '但L>0时1−e^−L=∫0^L e^−t dt<L，矛盾，故L=0。']
+验：['未证收敛不能直接设极限求解', '将原式除L须先分L=0与L>0']
+
+## C01 分段接点连续求参数
+{'rangeId': 'M2-2017-Q01-WHOLE', 'plannedDay': 1, 'protected': False}
+若函数 \[f(x)=\begin{cases}\frac{1-\cos\sqrt x}{ax},&x>0,\\b,&x\le0,\end{cases}\] 在 \(x=0\) 处连续，则（ ）。 \(ab=\frac12\) \(ab=-\frac12\) \(ab=0\) \(ab=2\)
+解：['先得a≠0；f(0)=b，左极限=b。', '先列结构1−cos u、u→0，再对应u=√x，整体分子等价于\\(\\frac x2\\)。', '在a≠0、x>0下约去x，右极限为\\(\\frac1{2a}\\)。', '由左极限=右极限=f(0)，得ab=\\(\\frac{1}{2}\\)，选A。', '把结果与最初条件对照：ab=\\(\\frac{1}{2}\\)保证a≠0，没有使右段分母失去意义。']
+验：['本题只有交接位置0，已在求极限前定位。不能把首次判断a条件拖至最后；也不把解后核对省成无解释的“回查”。', '不能把 \\(1-\\cos\\sqrt x\\) 误写成 \\(\\frac{x^2}{2}\\)。']
+{'rangeId': 'M2-2018-Q03-WHOLE', 'plannedDay': 23, 'protected': True}
+设函数 \[f(x)=\begin{cases}-1,&x<0,\\1,&x\ge0,\end{cases}\qquad g(x)=\begin{cases}2-ax,&x\le-1,\\x,&-1<x<0,\\x-b,&x\ge0,\end{cases}\] 若 \(f(x)+g(x)\) 在 \(\mathbb R\) 上连续，则（ ）。 \(a=3,b=1\) \(a=3,b=2\) \(a=-3,b=1\) \(a=-3,b=2\)
+解：['在−1处左段h=1−ax，左值1+a；右段h=x−1，右极限−2，得a=−3。', '在0处左极限−1，点值及右极限1−b，得b=2。', '将a、b代回，核两处左右极限与点值均相等。 因此选择D。']
+验：['不可分别要求f和g连续', '不能漏−1处点值']
+
+## C02 定位异常点并分类间断
+{'rangeId': 'M2-2024-Q01-WHOLE', 'plannedDay': 12, 'protected': False}
+题干原文 函数 $f(x)=|x|^{1/[(1-x)(x-2)]}$ 的第一类间断点的个数为（ ）。 3 2 1 0
+解：['定义域为实数去掉0、1、2；在其余各区间，正底数幂是连续初等函数，只需检查0、1、2。', '对定义域内的 $x$，写 $f(x)=\\exp\\!\\left(\\frac{\\ln|x|}{(1-x)(x-2)}\\right)$，绝对值必须完整保留。', 'x趋于0的两侧时，ln|x|趋于负无穷，(1-x)(x-2)趋于-2；指数趋于正无穷，f两侧均趋于正无穷，所以0是第二类间断点。', 'x趋于1时附近x>0，\\(\\frac{\\ln x}{x-1}\\)趋于1；(1-x)(x-2)=(x-1)(2-x)，故指数趋于1，f的左右极限均为e；1是可去间断点，属于第一类。', 'x趋于2左侧时，分母为正且趋于0，分子趋于ln2>0，f趋于正无穷；从右侧趋于2时分母为负且趋于0，f趋于0。因此2为第二类间断点。', '只有x=1为第一类间断点，个数为1，对照原卷A.3、B.2、C.1、D.0，选C。回查：0未漏列，2的左右极限分别计算，非定义点不自动判第一类。']
+验：['将0与其他候选异常点一并检查；单侧无穷极限按第二类间断处理。']
+{'rangeId': 'M2-2020-Q02-WHOLE', 'plannedDay': 23, 'protected': True}
+函数 \(f(x)=\frac{e^{\frac{1}{x-1}}\ln|1+x|}{(e^x-1)(x-2)}\) 的第二类间断点的个数为（ ）。 \(1\) \(2\) \(3\) \(4\)
+解：['在 \\(x=0\\) 附近 \\(|1+x|=1+x\\)，且 \\(\\frac{\\ln(1+x)}{e^x-1}\\to1\\)。故 \\(\\lim_{x\\to0}f(x)=-\\frac1{2e}\\)，为可去间断点，不计入第二类。', '在 \\(x=-1\\)，指数趋 \\(e^{-\\frac{1}{2}}>0\\)，分母趋 \\(3(1-e^{-1})>0\\)，而 \\(\\ln|1+x|\\to-\\infty\\)，故两侧均趋 \\(-\\infty\\)。', '在 \\(x=1\\)，\\(\\lim_{x\\to1^-}e^{\\frac1{x-1}}=0\\)，\\(\\lim_{x\\to1^+}e^{\\frac1{x-1}}=+\\infty\\)；其余因子之比趋 \\(-\\frac{\\ln2}{e-1}<0\\)。所以左极限为0，右极限为 \\(-\\infty\\)。', '在 \\(x=2\\)，除 \\(x-2\\) 外的因子之比趋 \\(\\frac{e\\ln3}{e^2-1}>0\\)，所以左极限为 \\(-\\infty\\)，右极限为 \\(+\\infty\\)。', '第二类间断点为 \\(-1,1,2\\)，共3个，选C。']
+验：['不是只看失定义点个数；x=0虽失定义但有限双侧极限存在。x=1只要一侧不是有限极限，就属于第二类。']
+
+## C03 补点函数的连续极值及可导性质
+{'rangeId': 'M2-2021-Q02-WHOLE', 'plannedDay': 25, 'protected': True}
+函数 $f(x)=\begin{cases}\dfrac{e^x-1}{x},&x\ne0,\\1,&x=0\end{cases}$ 在 $x=0$ 处（ ）。 连续且取最大值 连续且取最小值 可导且导数等于零 可导且导数不为零
+解：['对 $x\\ne0$ 用 $e^x=1+x+\\frac{x^2}{2}+o(x^2)$，除以x得 $f(x)=1+\\frac x2+o(x)$；再与已给 $f(0)=1$ 比较。', "写$\\frac{f(x)-1}{x}\\to\\frac{1}{2}$，故$f'(0)=\\frac{1}{2}\\ne0$。", '内点可导极值必须导数为0，所以0不是极值点，选D。']
+验：['只用e^x−1∼x只能证明连续，不能求导数']
+
+## C04 分段参数曲线多阶可导与连续性质
+{'rangeId': 'M2-2023-Q05-WHOLE', 'plannedDay': 13, 'protected': False}
+设函数 $y=f(x)$ 由 $\begin{cases}x=2t+|t|,\\y=|t|\sin t\end{cases}$ 确定，则（ ）。 $f(x)$ 连续，$f'(0)$ 不存在。 $f'(0)$ 存在，$f'(x)$ 在 $x=0$ 处不连续。 $f'(x)$ 连续，$f''(0)$ 不存在。 $f''(0)$ 存在，$f''(x)$ 在 $x=0$ 处不连续。
+解：['t≥0时x=3t，f(x)=(\\(\\frac x3\\))sin(\\(\\frac x3\\))；t<0时x=t，f(x)=−x sin x。', 'f(0)=0且两侧趋0。差商\\(\\frac{f(h)}h\\)两侧趋0，故f′(0)=0。', 'x>0时f′=(\\(\\frac{1}{3}\\))sin(\\(\\frac x3\\))+(\\(\\frac x9\\))cos(\\(\\frac x3\\))；x<0时f′=−sin x−x cos x，两侧极限0，f′连续。', "\\(\\frac{f'(h)}h\\)右极限\\(\\frac29\\)、左极限−2，不等，故f″(0)不存在。因此f′(x)连续而f″(0)不存在，选C。"]
+验：['二阶检查用f′差商，不能以\\(\\frac{f(h)}{h^2}\\)替代而漏2。。']

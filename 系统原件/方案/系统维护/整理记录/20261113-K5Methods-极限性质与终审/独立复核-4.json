@@ -1,0 +1,404 @@
+{
+  "passed": true,
+  "reviewKind": "common_public_delta_audit",
+  "scope": "K5统一发布树的公共文字/标点/引用/交接/摘要登记及不变边界独立只读终审；不替代两章数学与全系统方法准备独审，不宣称行政prepare/final已经实际完成",
+  "reviewer": {
+    "identity": "GPT独立只读复核代理 /root/k5_release_review",
+    "independentOfImplementation": true
+  },
+  "reviewedWorkdir": "/workspace/math2-k4b-release",
+  "baseline": "17ebba484091289540e525d4b6b9edb61391f707",
+  "claimCommit": "44c2bf8b68ad9c8db877e1ac10b59b93a9f405eb",
+  "checks": [
+    "两处齐次方程仅作A−λE→λE−A整体取负的等价记号替换，其他原始字节不变。",
+    "49源110处重复中文句号逐源计数准确，两现行目录无残留；与两章正文及返回条件重叠的修改分层核查，不代两章数学独审。",
+    "一元积分可选导函数极限定理改到第18天、保留第4天差商全稿；线乙5卡明确候选防错；M14主挂/衔接无冲突，M26仅甲乙顺序调整；第15天叙述按真实299，不增分钟。",
+    "四表14处本生易错改本卡防错并声明候选风险；原固定动作文字和真实学习档案均保留。",
+    "418条D30条件的真实原值和D30/25父对象逐项核实，390 JSON+28 MD精确修改；324个余量1字段及其他分钟值保持，不将25请求当已取得容量，不借保持/休息或第31天。",
+    "A09分配显示26→27.5与既有15.5+12及三JSON成本一致；19源公共阶段before→after为精确原始字节替换，其他文本及非清单71未泛改。",
+    "最后同型/分配两MD仅修A09成员表格列位，原题公式、保护及来源单元格与17eb一致；前置进入实际前置列。",
+    "谱章25字段的快照旧值和当前值精确吻合清单；仅方法准备字段与必要SHA重绑变化。方法内容由系统独审负责，本报告仅核其不变边界。",
+    "实际事件id/day/order/minutes/range/kind/coversOriginalRange完整投影不变；新增前置均先于使用，A15 earliestDay13→18为准备门控，不挪实际第23天事件。",
+    "四个派生capacityMinutes仅校正原D17/15引用到真实D30/1；A01原9个过去/重复候选的派生容量引用撤除，当前candidates=[]；除此以外其他已有minute字段不变。原净题、学习原答/帮助、历史/来源副本/照片逐字节保持。",
+    "根交接/进度仅追加当前维护说明，真实停点D02-retest-02/F010、T025已补保持；旧工作稿降为历史，接受只取本批最终实际回执。",
+    "旧Claude reviewed基准及前两次GPT pending登记均保留，第三次GPT增量登记的最终合并SHA全部匹配；未冒用Claude新复核。"
+  ],
+  "metrics": {
+    "notationFiles": 2,
+    "punctuationFiles": 49,
+    "duplicateFullStopsRemoved": 110,
+    "riskLabelsCorrectedInFourTables": 14,
+    "D30Conditions": 418,
+    "D30JsonConditions": 390,
+    "D30MdConditions": 28,
+    "unallocatedOneFieldsPreserved": 324,
+    "A09DisplayCorrections": 1,
+    "derivedMdRowsRepaired": 2,
+    "spectrumPreparationPatches": 25,
+    "preservedOriginalFileCounts": {
+      "answerPhotos": 14,
+      "learning": 11,
+      "handoffHistory": 172,
+      "acceptanceHistory": 7,
+      "maintenanceHistory": 928,
+      "sourceCopies": 226,
+      "sourceVerificationHistory": 10,
+      "questionSources": 252
+    },
+    "preservedOriginalFileTotal": 1620,
+    "originalQuestionFieldChecks": 4033,
+    "existingMinuteFieldChecks": 12217,
+    "derivedMinuteReferenceCorrections": [
+      {
+        "file": "系统原件/方案/覆盖与容量/题型母题逐日分配.json",
+        "pointer": "/types/48/N1ExecutionPlan/ordinaryFailureReturn/slot/primary/0/capacityMinutes",
+        "old": 15,
+        "new": 1
+      },
+      {
+        "file": "系统原件/资料/教学备课母本/N1训练与补救/S2训练任务.json",
+        "pointer": "/tasks/48/failure/sourceBudget/primary/0/capacityMinutes",
+        "old": 15,
+        "new": 1
+      },
+      {
+        "file": "系统原件/资料/教学备课母本/N1训练与补救/训练执行索引.json",
+        "pointer": "/types/48/ordinaryFailureReturn/slot/primary/0/capacityMinutes",
+        "old": 15,
+        "new": 1
+      },
+      {
+        "file": "系统原件/资料/教学备课母本/同型训练索引.json",
+        "pointer": "/groups/48/N1ExecutionPlan/ordinaryFailureReturn/slot/primary/0/capacityMinutes",
+        "old": 15,
+        "new": 1
+      }
+    ],
+    "removedObsoleteCapacityCandidateReferences": [
+      {
+        "file": "系统原件/资料/教学备课母本/N1训练与补救/S2训练任务.json",
+        "pointer": "/tasks/48/candidates/0/capacityMinutes",
+        "old": 15,
+        "oldParent": {
+          "resourceId": "D18-repair-01",
+          "day": 18,
+          "capacityMinutes": 15
+        },
+        "newCandidates": []
+      },
+      {
+        "file": "系统原件/资料/教学备课母本/N1训练与补救/S2训练任务.json",
+        "pointer": "/tasks/48/candidates/1/capacityMinutes",
+        "old": 15,
+        "oldParent": {
+          "resourceId": "D19-repair-01",
+          "day": 19,
+          "capacityMinutes": 15
+        },
+        "newCandidates": []
+      },
+      {
+        "file": "系统原件/资料/教学备课母本/N1训练与补救/S2训练任务.json",
+        "pointer": "/tasks/48/candidates/2/capacityMinutes",
+        "old": 15,
+        "oldParent": {
+          "resourceId": "D20-repair-01",
+          "day": 20,
+          "capacityMinutes": 15
+        },
+        "newCandidates": []
+      },
+      {
+        "file": "系统原件/资料/教学备课母本/N1训练与补救/S2训练任务.json",
+        "pointer": "/tasks/48/candidates/3/capacityMinutes",
+        "old": 15,
+        "oldParent": {
+          "resourceId": "D21-repair-01",
+          "day": 21,
+          "capacityMinutes": 15
+        },
+        "newCandidates": []
+      },
+      {
+        "file": "系统原件/资料/教学备课母本/N1训练与补救/S2训练任务.json",
+        "pointer": "/tasks/48/candidates/4/capacityMinutes",
+        "old": 15,
+        "oldParent": {
+          "resourceId": "D22-repair-01",
+          "day": 22,
+          "capacityMinutes": 15
+        },
+        "newCandidates": []
+      },
+      {
+        "file": "系统原件/资料/教学备课母本/N1训练与补救/S2训练任务.json",
+        "pointer": "/tasks/48/candidates/5/capacityMinutes",
+        "old": 15,
+        "oldParent": {
+          "resourceId": "D23-repair-01",
+          "day": 23,
+          "capacityMinutes": 15
+        },
+        "newCandidates": []
+      },
+      {
+        "file": "系统原件/资料/教学备课母本/N1训练与补救/S2训练任务.json",
+        "pointer": "/tasks/48/candidates/6/capacityMinutes",
+        "old": 25,
+        "oldParent": {
+          "resourceId": "S2-D23-headroom",
+          "day": 23,
+          "capacityMinutes": 25
+        },
+        "newCandidates": []
+      },
+      {
+        "file": "系统原件/资料/教学备课母本/N1训练与补救/S2训练任务.json",
+        "pointer": "/tasks/48/candidates/7/capacityMinutes",
+        "old": 60,
+        "oldParent": {
+          "resourceId": "D24-repair-01",
+          "day": 24,
+          "capacityMinutes": 60
+        },
+        "newCandidates": []
+      },
+      {
+        "file": "系统原件/资料/教学备课母本/N1训练与补救/S2训练任务.json",
+        "pointer": "/tasks/48/candidates/8/capacityMinutes",
+        "old": 1,
+        "oldParent": {
+          "resourceId": "D30-review_spare-01",
+          "day": 30,
+          "capacityMinutes": 1
+        },
+        "newCandidates": []
+      }
+    ],
+    "eventCount": 454,
+    "plannedMinutes": 8982,
+    "day15Minutes": 299,
+    "largestDailyMinutes": 300,
+    "changedEventPreparationFields": [
+      {
+        "id": "D17-concept-02",
+        "fields": [
+          "budgetDependsOnEventIds",
+          "knowledgePrerequisiteEventIds"
+        ]
+      },
+      {
+        "id": "D17-question-08",
+        "fields": [
+          "budgetDependsOnEventIds",
+          "knowledgePrerequisiteEventIds"
+        ]
+      },
+      {
+        "id": "D17-question-09",
+        "fields": [
+          "budgetDependsOnEventIds",
+          "knowledgePrerequisiteEventIds"
+        ]
+      },
+      {
+        "id": "D17-question-12",
+        "fields": [
+          "budgetDependsOnEventIds",
+          "knowledgePrerequisiteEventIds"
+        ]
+      },
+      {
+        "id": "D18-concept-02",
+        "fields": [
+          "budgetDependsOnEventIds",
+          "knowledgePrerequisiteEventIds"
+        ]
+      },
+      {
+        "id": "D18-question-02",
+        "fields": [
+          "budgetDependsOnEventIds",
+          "knowledgePrerequisiteEventIds"
+        ]
+      },
+      {
+        "id": "D18-question-07",
+        "fields": [
+          "budgetDependsOnEventIds",
+          "knowledgePrerequisiteEventIds"
+        ]
+      },
+      {
+        "id": "D19-question-06",
+        "fields": [
+          "budgetDependsOnEventIds",
+          "knowledgePrerequisiteEventIds"
+        ]
+      },
+      {
+        "id": "D22-question-02",
+        "fields": [
+          "budgetDependsOnEventIds",
+          "knowledgePrerequisiteEventIds"
+        ]
+      },
+      {
+        "id": "D23-question-04",
+        "fields": [
+          "budgetDependsOnEventIds",
+          "earliestDay",
+          "knowledgePrerequisiteEventIds"
+        ]
+      },
+      {
+        "id": "D23-question-10",
+        "fields": [
+          "budgetDependsOnEventIds",
+          "knowledgePrerequisiteEventIds"
+        ]
+      },
+      {
+        "id": "D23-question-11",
+        "fields": [
+          "budgetDependsOnEventIds",
+          "knowledgePrerequisiteEventIds"
+        ]
+      },
+      {
+        "id": "D24-question-02",
+        "fields": [
+          "budgetDependsOnEventIds",
+          "knowledgePrerequisiteEventIds"
+        ]
+      },
+      {
+        "id": "D27-paper-01",
+        "fields": [
+          "budgetDependsOnEventIds",
+          "knowledgePrerequisiteEventIds"
+        ]
+      },
+      {
+        "id": "D28-question-01",
+        "fields": [
+          "budgetDependsOnEventIds",
+          "knowledgePrerequisiteEventIds"
+        ]
+      },
+      {
+        "id": "D17-question-03",
+        "fields": [
+          "budgetDependsOnEventIds",
+          "knowledgePrerequisiteEventIds"
+        ]
+      }
+    ],
+    "postPublicApplyDeltaKinds": {
+      "sourceRawSHARebinding": 40,
+      "spectrum25PreparationLeaves": 32
+    },
+    "pendingSummaryRegistrations": 3
+  },
+  "issues": [],
+  "administrativeExecutionStatus": "行政工具审查见K5-admin-final-review.json；本报告时实际prepare/final及同批最终ready仍须root真实执行并取得回执，不能以本报告或程序passed替代。",
+  "limits": [
+    "两章数学、成员选法/失败定位和谱章方法内容由对应独立数学/系统审查负责；本报告只核上述公共变化与原问、计划和学习事实边界。",
+    "系统状态和当前版本清单会由行政收口更新维护元数据，故未纳入reviewedFiles冻结；其非维护学习事实本次独立投影与17eb一致。",
+    "保留历史失败、第一次行政报告和中间脚本漏检反例；本报告不改写历史通过状态。"
+  ],
+  "evidenceFiles": {
+    "/tmp/K5-public-applied.json": "219c299935ff29c43cbf82ddcba558698e657f10499691ea9754a81242146c36",
+    "/tmp/K5-public-apply-independent-check.json": "5a41315426208cf2725833ceeadbaae6d0c5aa3b75566ffbc235703f30f8bee5",
+    "/tmp/K5-D30-stale-return-conditions.json": "8b86b80d73e5a1b42d8e139941584ecf00dba01cb8d13b25f608bb468f63cb61",
+    "/tmp/K5-D30-review-before.json": "9bf81074120115baca7495bd8dc08ae42e8567d6304fc055ac3f15e6ebe21b23",
+    "/tmp/K5-D30-current-md-observation.json": "27a36db788f097b8c0c0fa156ba9ce3235664c3f7dfad73de957a687a8dc66e6",
+    "/tmp/K5-derived-capacity-reference-fix.json": "8127ac822852f69651f9d385b17fe934569996e3a005964bf342970bbe65db2a",
+    "/tmp/K5-spectrum-allocation-fix.json": "34f9cbafe3b104c0e13fd6be8bb7e01905443d2d89533bf60f0f2fa94f5bf272",
+    "/tmp/K5-spectrum-allocation-before.json": "ca71c8359c48087dfb435b82b18c906de9b5c8ba037fa1cdb980e81ce8a78ee2",
+    "/tmp/K5-md-column-fix.json": "23b0719e0ec47d43f0ca571158e98ac78a391fd867b8dde2eb9530b0ed53bdbe",
+    "/tmp/K5-admin-final-review.json": "3b075ad147ac1b576becb3d82d7246b0bd1e4054ad2a067c8334fe69fbf9c74b",
+    "/tmp/K5-derived-minute-reference-removals-observed.json": "60a8b3161e2c9b5cdd2d609e6c5f154142197c4d6f90a03e234b440042472fca"
+  },
+  "reviewedFiles": {
+    "交接状态.md": "20d0c1f5ed86a1d5e9e6c15f8cca80e5d55dad4892705d8d0de03631e18bfa4a",
+    "开课简报.py": "7db295fc89e5be0ccbccec4dd171ffd3affa952fc7392d5e37ea8f6e7f16bb78",
+    "开课简报基准.json": "b3d9354ae13645a1d905949349f7ee016a31d1ace162b5ba9c86a9fb81149867",
+    "系统原件/方案/30天带学规划.md": "18496244426b1e8dc61be1a7c3ba43386b1be2d303c8ac14e73f30aec4a7f655",
+    "系统原件/方案/覆盖与容量/容量计算.json": "e04ee95653ca4b703427f04ed46b04ac01cbcbaed9deed907e50d3f69bddc2d5",
+    "系统原件/方案/覆盖与容量/逐日执行事件.json": "a614beae24e5101cfed81432b3d4a36814a00a5d7c1d949d697727738df7e2f9",
+    "系统原件/方案/覆盖与容量/题型母题逐日分配.json": "4300245e669b67b3ef43be9da0647808909b670b48322877b96f7628db82ecca",
+    "系统原件/方案/覆盖与容量/题型母题逐日分配.md": "82af5257a966250a0dfb1eeeba347d4220f50d7077ed56d8e3942c1a4fe81e15",
+    "系统原件/资料/教学备课母本/M1概念实做/线代-D08-施密特与正交对角化.md": "f916c7fcce371f680b53553c631bd5739407f11a35f364a460dcdaa41557060d",
+    "系统原件/资料/教学备课母本/N1训练与补救/S2训练任务.json": "6d405b642778ebf905420a5b28e6fb21368fe68170383b55e8eef54d50ef2d92",
+    "系统原件/资料/教学备课母本/N1训练与补救/保护后讲练/A08.md": "2e4b95f0588ddca3e831fe268d9e2d039800749412a3f521384cfad154f0f1e6",
+    "系统原件/资料/教学备课母本/N1训练与补救/保护后讲练/A09.md": "2498033518b77d84f874140e5a94b8c3772b2eabcb77137a2aea7aa50d6a5419",
+    "系统原件/资料/教学备课母本/N1训练与补救/保护后讲练/A10.md": "dfe2ace500b37fdd66232604c3e97c4866480b5ce351fbd4c3d6a18057830b34",
+    "系统原件/资料/教学备课母本/N1训练与补救/保护后讲练/A14.md": "8d9ada3c9e367b39a99b4f917f9b507c146d980457fcd55d6e2a1f1225ccb5fd",
+    "系统原件/资料/教学备课母本/N1训练与补救/保护后讲练/A22.md": "ca23f9cc2f80afbb98a0f20c2ac1fe5441f79ecc76842467415d8a36a6d577c8",
+    "系统原件/资料/教学备课母本/N1训练与补救/保护后讲练/C03.md": "29ee393517d15c588151769d1bfa1783210103f439e4542c4267e052e85e801d",
+    "系统原件/资料/教学备课母本/N1训练与补救/保护后讲练/D06.md": "26d1439fb3f06e4d0dfb339a7e2b0d60a231d2e20fd946d4fe5f42235f550519",
+    "系统原件/资料/教学备课母本/N1训练与补救/保护后讲练/D07.md": "c3b3b2d94eedd2a60bb3197f7ae752959b50b1819c34c0653578054373ccfd58",
+    "系统原件/资料/教学备课母本/N1训练与补救/保护后讲练/D09.md": "0d1d26b47881340eadf336bb4cf7a6437d0e4a8b3b292d8dfc6d326dbf5fda38",
+    "系统原件/资料/教学备课母本/N1训练与补救/保护后讲练/D19.md": "4fd2c7344160e78fb52dfd9bb416e122251ada1d19eab061ab0171d2732b03de",
+    "系统原件/资料/教学备课母本/N1训练与补救/保护后讲练/E08.md": "51732d63397d18822d82f3dc79a97e9e7cc3576df252fdec2d356246523e396b",
+    "系统原件/资料/教学备课母本/N1训练与补救/保护后讲练/E12.md": "c8e92d78394fae15af778f26b2a9750c1a649ae4021cd086192b615e169cd6c5",
+    "系统原件/资料/教学备课母本/N1训练与补救/保护后讲练/E16.md": "b2828dac267e062b47e6cead8efc74c8272219e7ecec9d46ad7d90574e82cb20",
+    "系统原件/资料/教学备课母本/N1训练与补救/保护后讲练/F08.md": "fa96b27eea302d8773c35259b65b054c9ec5b821259653cbe5096828e99aa9cd",
+    "系统原件/资料/教学备课母本/N1训练与补救/保护后讲练/F09.md": "6502e1dae74159dc5893d03532b0320c6c55198fe1de63eaaa535401cca21514",
+    "系统原件/资料/教学备课母本/N1训练与补救/保护后讲练/G03.md": "168fc94bfe8fdb0f14f0a480808a889b3a1a17d4d27326d6556291c81454940c",
+    "系统原件/资料/教学备课母本/N1训练与补救/保护后讲练/G04.md": "1f0689fff605f274509c28303c39ed6df6a97b9834ed20909bb51687ee484e90",
+    "系统原件/资料/教学备课母本/N1训练与补救/保护后讲练/G08.md": "e6b2b92ad58cce59a18912e7abe2427ec73dfde8f5058837fc12f3b9f48e776d",
+    "系统原件/资料/教学备课母本/N1训练与补救/保护后讲练/G10.md": "ae9dd992a543744364eca0b5c9d843d7840d2102feedaf7552ab6ccec51c2aa6",
+    "系统原件/资料/教学备课母本/N1训练与补救/保护后讲练/I13.md": "9a2f358fc76814f7b325dd738f88d45d7ffb2ad974b21c14a4a646d7170f8f57",
+    "系统原件/资料/教学备课母本/N1训练与补救/保护后讲练/I18.md": "690f2022ea5c2995cb1384bf6e77d9915223ec6ba40e9b4abfb82525246ba805",
+    "系统原件/资料/教学备课母本/N1训练与补救/保护后讲练/L04.md": "c25e2c085ed3c406ab6c6f56e0bf46484e69bb0eda891775d96b1d7c17f1bcb9",
+    "系统原件/资料/教学备课母本/N1训练与补救/保护后讲练/L08.md": "1db12ed48423ed819bb0d0501b31948d4c37485878db7876b0e04023f55e880f",
+    "系统原件/资料/教学备课母本/N1训练与补救/保护后讲练/L11.md": "c87605a01717038ceb63c2cb7e5dd2bdcccb059afd36a643aa2c0c1e53cc18b2",
+    "系统原件/资料/教学备课母本/N1训练与补救/保护后讲练/L12.md": "6b7b44f4c7987c30907a487c42f63719ee18050ba6f8ce2bad460d5dd01289ad",
+    "系统原件/资料/教学备课母本/N1训练与补救/保护后讲练/L15.md": "f4277208c5d85f20c35ab5249d7679614c044c0deac3ee4e5e2cf076fc94c2cd",
+    "系统原件/资料/教学备课母本/N1训练与补救/保护后讲练/M06.md": "b92e80512d46e8865f7240157d87bf976d7dc20e194046512314a3237a0e9feb",
+    "系统原件/资料/教学备课母本/N1训练与补救/保护后讲练/M09.md": "efa6f9c574ddf30fc184540b88da53a645d78b6fce0570b34648a452b3fba326",
+    "系统原件/资料/教学备课母本/N1训练与补救/保护后讲练/M14.md": "5277dd53c6510dc5d0b3e1369dd0fafc2cea1bdaa92c28df428b57885a7a9a6f",
+    "系统原件/资料/教学备课母本/N1训练与补救/保护后讲练/M19.md": "0729f8f1586379a448afa5c631bd284ada9724e178186abe6644a521488cca51",
+    "系统原件/资料/教学备课母本/N1训练与补救/保护后讲练/M27.md": "0c69dafd319bc6d9e1f6b6cc71c218bc7391b4a5f4deed12d3cf88671bba94a3",
+    "系统原件/资料/教学备课母本/N1训练与补救/保护后讲练/M28.md": "af0dd921553cd7ac1cf88ac2d1ded3a310848aae8eeb80bd234f37833be799ee",
+    "系统原件/资料/教学备课母本/N1训练与补救/保护后讲练/M30.md": "832dc1e7994af587a9170f6d16977867420b035f06ba1ef6d42476054d1fed87",
+    "系统原件/资料/教学备课母本/N1训练与补救/保护后讲练/O04.md": "8262a4cdfade78dbf890e732edc0f893098e5a32ab63a9e44c4f06c9445827b3",
+    "系统原件/资料/教学备课母本/N1训练与补救/保护后讲练/O13.md": "c9d0e39658210788d1e3a06fb6cb5abfbf6705f9c09c46568efc5e38d2dac296",
+    "系统原件/资料/教学备课母本/N1训练与补救/训练执行索引.json": "5cf179be0ffd2458db36e9c5805ab1544f5a9e85f208f94040c49d9036c4dbe6",
+    "系统原件/资料/教学备课母本/主干方法/一元性质证明与最值.md": "9248a7c65c0c450544b7322c7620a6159d765ea2435cbd885a013177a3c84056",
+    "系统原件/资料/教学备课母本/主干方法/一元积分与黎曼和.md": "8362f3120928abf4b85e984a17ef9d5a6bcf5aaca4f88c3ff7a1d57832acf321",
+    "系统原件/资料/教学备课母本/主干方法/二重积分.md": "522fffa4f964ee53c80c4c2ce7a8517d7efe367aec1c6ec3dab2dada3d06b22a",
+    "系统原件/资料/教学备课母本/主干方法/几何积分与物理应用.md": "1628e50a4c499954061c7768f74543839d1e3dfa6f7f31486bf3a2fe1e2e5ca1",
+    "系统原件/资料/教学备课母本/主干方法/极限与连续.md": "a94e8d57bbcfc5e5790aec41ad093fdcb55fdd861914cdf8d8cfa689424d463e",
+    "系统原件/资料/教学备课母本/主干方法/线代乙-秩方程组向量组.md": "55d273a19b9090731c02f7bfdaa6e1d99640135ecae55478a2b70adf6d98448a",
+    "系统原件/资料/教学备课母本/主干方法/线代甲-行列式与矩阵.md": "211dbf5ac87e999e8b7c45da0717c5fc15047c05a9fdaf86d12916279c269d39",
+    "系统原件/资料/教学备课母本/主干方法/题型挂靠.json": "26e1f48e3ced16a7c7450840f56da237cd7973ccaebcbcb3e17352ea787b94d5",
+    "系统原件/资料/教学备课母本/同型训练索引.json": "e04e38511da5b995a7d2d3af8de6a4b3e4bc6043928b46e5e51c828bc0e1551c",
+    "系统原件/资料/教学备课母本/同型训练索引.md": "f062f25c29fe03e28e46ad077582c009a94c12dc4efc699e3afd4188de8b7aa7",
+    "系统原件/资料/教学备课母本/逐日实施稿/第01天.md": "d6a7dd6bbbe73cda2f197a6ff2ed7b585b0593097d489283594026f131f67737",
+    "系统原件/资料/教学备课母本/逐日实施稿/第02天.md": "c823c6fdac5da83d3b6f5ef711cdf9d17a9ab6da8664c538e7611fc8811c5d93",
+    "系统原件/资料/教学备课母本/逐日实施稿/第03天.md": "099f2124de808c994841d41da82239f18218312919324cdbc85640b51c04d86e",
+    "系统原件/资料/教学备课母本/逐日实施稿/第04天.md": "eaa60d4a9f5ac8d9a756c466f5d7516a8a89104c4a73dee2c7bbc2f44319b304",
+    "系统原件/资料/教学备课母本/逐日实施稿/第06天.md": "1c981fb89f2aadcb0ea3450b9ec9a6ec0cbe301fb09a18c52e088a1c1b4b4476",
+    "系统原件/资料/教学备课母本/逐日实施稿/第07天.md": "6ca71d64396e54e7e22c871efef48137a5712a88bbe3ea2ded7753438db10c57",
+    "系统原件/资料/教学备课母本/逐日实施稿/第08天.md": "327f60bebe3722446c62bd59919319b1944bdf8676c25b8254952536a12d6f33",
+    "系统原件/资料/教学备课母本/逐日实施稿/第09天.md": "9602792340b6c6d8e915df6cee68fe1949cba66323bbe2aba6b6e27444cc0837",
+    "系统原件/资料/教学备课母本/逐日实施稿/第10天.md": "fb061cc85b79284cbd0952f8459f563bb81a5fb86b6384f74a5ab734943461bc",
+    "系统原件/资料/教学备课母本/逐日实施稿/第11天.md": "12cb8623c967a997bd6846ad61e873444d92a42713e219092387d5327d207048",
+    "系统原件/资料/教学备课母本/逐日实施稿/第12天.md": "54889114e10373f621f84a9effb8d048f63986414545d7c53dbd9f5bb4357147",
+    "系统原件/资料/教学备课母本/逐日实施稿/第17天.md": "4ca869f080ed2e10f62495229b1a0a06797596ff14e9a644aa63ddab3bbc6dca",
+    "系统原件/资料/教学备课母本/逐日实施稿/第18天.md": "f72d1317a2cce334a67a5c2a6bf4eed9751ae1ee1427a039c9ce0f8fc1f59da8",
+    "系统原件/资料/教学备课母本/逐日实施稿/第19天.md": "3c07b7b3a3559e31a59d522f2d05f7fd90a6a66445a856eb2a1a4b3e10ee97a8",
+    "系统原件/资料/教学备课母本/逐日实施稿/第20天.md": "e60df0b7ca081e7d414e52776bf6a0fa5e6e65b65ac59d5553cbb4f7433994db",
+    "系统原件/资料/教学备课母本/逐日实施稿/第21天.md": "64827593fce1ebfabe00514c2813b549dc61489563275ca8d3396676041b0f60",
+    "系统原件/资料/教学备课母本/逐日实施稿/第22天.md": "fdaaa3c84de809cf43f1b89edac6b77ecd79f69930180473a90ce0575d6b7551",
+    "系统原件/资料/教学备课母本/逐题备课/M2-2023-Q22.md": "cf84a4fa89ed90b20d8dd6b56774a5b3c4fffe02bcf6d17130c7d6789fa65b4f",
+    "系统原件/资料/教学备课母本/逐题教师备课.json": "71d95c823a8eb8adc7e9e17270a516073f12e52c680d568acd3727507d4c0cf5",
+    "系统原件/资料/教学备课母本/首课与前五天/2016Q02-分段原函数完整讲练.md": "ebe14aac3ccd880fb33d024ec2616bb5fa6204b8cf894759c6f3b7f6a601f033",
+    "进度/方法体系工作/全局决定.md": "e69e1d37267f019a1db0fbbda8650ad9ca0dd372331218e21837ed7e808c8bf8",
+    "进度/方法体系工作/工作稿状态.md": "893fde715b96bffb9f1b434d1546c5e9d3901cd2c78df4e5a40a179f8a9e1f7d",
+    "进度/进度说明.md": "802e29c18646232b1e4b3ff7cd6cb386b7844470dc343670589c684176fd0244"
+  }
+}
