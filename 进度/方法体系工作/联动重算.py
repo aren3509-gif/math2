@@ -8,7 +8,7 @@ import hashlib, json, re, subprocess, sys
 from pathlib import Path
 
 W = Path(sys.argv[1]); SYS = W / '系统原件'
-HIST = ('学习记录/', '方案/系统维护/整理记录/', '方案/准备验收/核验记录/', '方案/会话交接/', '资料/核源记录/')
+HIST = ('学习记录/', '方案/系统维护/整理记录/', '方案/准备验收/核验记录/', '方案/会话交接/', '资料/核源记录/', '资料/来源副本/')
 N1 = '方案/课堂执行/N1窄屏公式呈现.json'
 T3 = '资料/教学备课母本/分阶段课堂/T3概念分段映射.json'
 VER = '方案/系统维护/当前版本清单.json'
@@ -105,6 +105,19 @@ PAIRS = [('path', 'sha256'), ('relativePath', 'sha256'), ('source', 'sourceSHA25
 
 def walk(o, hits):
     if isinstance(o, dict):
+        # builder 的 publicSupports.sourceSHA256 绑定 answer 原字节。
+        # 完整 schema 才处理；复验 parts 的 sourceSHA256 仍绑定净题，不能误改。
+        if (all(k in o for k in ('rangeId', 'cleanQuestion', 'answer', 'actualFirstAction',
+                                  'preparedSteps', 'sourceSHA256'))
+                and isinstance(o['answer'], str)):
+            rel = o['answer'].replace('\\', '/')
+            rel = rel[len('系统原件/'):] if rel.startswith('系统原件/') else rel
+            target = (SYS / rel).resolve()
+            if not target.is_relative_to(SYS.resolve()) or not target.is_file():
+                raise ValueError('公开支持答案来源不在当前系统或不存在：' + rel)
+            current = sha(target.read_bytes())
+            if o['sourceSHA256'] != current:
+                o['sourceSHA256'] = current; hits.append(rel)
         for pk, hk in PAIRS:
             p = o.get(pk)
             if isinstance(p, str) and hk in o:
@@ -121,7 +134,8 @@ def walk(o, hits):
             walk(v, hits)
 
 
-for _ in range(2):  # 两轮：第一轮改动的 JSON 自身也可能被别处绑定
+for _ in range(6):  # 按实际依赖闭包收敛，禁止用固定两轮冒称全部绑定完成。
+    updated_this_round = False
     for p in sorted(SYS.rglob('*.json')):
         rel = p.relative_to(SYS).as_posix()
         if rel.startswith(HIST) or rel in (N1, VER, STATE):
@@ -133,8 +147,14 @@ for _ in range(2):  # 两轮：第一轮改动的 JSON 自身也可能被别处�
         hits = []
         walk(data, hits)
         if hits:
-            write_json(rel, data, fmt); changed.add(rel)
+            write_json(rel, data, fmt); changed.add(rel); updated_this_round = True
             report['genericUpdated'].append(f'{rel} ← {sorted(set(hits))}')
+
+    if not updated_this_round:
+        break
+else:
+    raise RuntimeError('当前来源绑定六轮内未收敛；请检查依赖环，不继续维护发布。')
+report['genericClosureRounds'] = _ + 1
 
 # 4. 当前版本清单
 ver, fmt = read_json(VER)
