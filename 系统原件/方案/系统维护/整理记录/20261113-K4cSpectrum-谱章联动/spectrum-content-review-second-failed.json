@@ -1,0 +1,29 @@
+{
+  "passed": false,
+  "scope": "谱章只读独审第二项问题快照，独立数学与消费者核验继续进行",
+  "reviewer": {
+    "identity": "GPT独立复核代理 /root/errata_review",
+    "independentOfImplementation": true
+  },
+  "baseline": "61d54dac",
+  "issues": [
+    {
+      "id": "SPECTRUM-HIST-02",
+      "severity": "blocking",
+      "finding": "M2-2020-Q23-P02两份completeWitness内文被改为当前口径，但仍带原sourceFile、sha256及field。历史见证应保留原文，执行改法由当前高优先级正文覆盖。",
+      "paths": [
+        "classificationDecision/completeWitness/completeBlocks/3/text",
+        "classificationDecision/alternativeReview/0/evidence/completeWitness/completeBlocks/3/text"
+      ],
+      "observedTexts": [
+        "接着判断A能否相似于对角阵。因为A已与C相似，只需判C能否对角化，不要求另求换基。其特征值方程是：",
+        "接着判断A能否相似于对角阵。因为A已与C相似，只需判C能否对角化，不要求另求换基。其特征值方程是："
+      ],
+      "resolution": "仅将两处见证内文恢复明确基线，不撤销当前route、有效修订或MD改法。"
+    }
+  ],
+  "observedFileSha256": {
+    "系统原件/资料/数据/方法与组合总表.json": "88c233e865d4c323edf17be368bca72618d0f5fca3a1c6a68a0b776b1403edcd"
+  },
+  "snapshotWasStillDefectiveAtCapture": true
+}

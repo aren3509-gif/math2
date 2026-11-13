@@ -1,0 +1,42 @@
+{
+  "passed": false,
+  "reviewer": {
+    "identity": "GPT独立复核代理 /root/errata_review",
+    "independentOfImplementation": true
+  },
+  "baseline": "61d54dac",
+  "issues": [
+    {
+      "id": "SPECTRUM-REF-01",
+      "severity": "blocking",
+      "finding": "当前活跃conceptSources/requiredPublicTeaching等分支仍引用不存在的旧D07标题“为什么昨天找出的两列有用”；现行源标题为“为什么第3天特征空间包找出的两列有用”。日稿已同步但深层保护包与MD副本未同步，完整联动未闭环。",
+      "affectedFiles": [
+        "系统原件/资料/教学备课母本/同型训练索引.json",
+        "系统原件/资料/教学备课母本/N1训练与补救/训练执行索引.json",
+        "系统原件/资料/教学备课母本/N1训练与补救/保护后讲练/E08.md",
+        "系统原件/资料/教学备课母本/N1训练与补救/保护后讲练/M19.md",
+        "系统原件/资料/教学备课母本/N1训练与补救/保护后讲练/E12.md",
+        "系统原件/资料/教学备课母本/N1训练与补救/保护后讲练/E16.md"
+      ],
+      "resolution": "仅同步当前消费者的同源标题引用，不改历史验收和数学。"
+    }
+  ],
+  "notFinalMathematicalAcceptance": true,
+  "reviewedFilesAtReportWriteAfterRepair": {
+    "系统原件/资料/教学备课母本/同型训练索引.json": "1a24a084a7ff67be44300cd34af0247f5d41d854c97c8b8a6227a41962275fb5",
+    "系统原件/资料/教学备课母本/N1训练与补救/训练执行索引.json": "64c4c6b67314698d15611dbe7dcff8098145bc7fea89aa4d185cf65f96fee87a",
+    "系统原件/资料/教学备课母本/N1训练与补救/保护后讲练/E08.md": "5438032fa4ba514c4596a1c2ddb2a23334fbba9e9c4af370e7e81d7991385ccc",
+    "系统原件/资料/教学备课母本/N1训练与补救/保护后讲练/M19.md": "89dc8f12ba25ccb1f3e6e5e89946a3aa8322a68fde099ec083ef9b982a6e3c50",
+    "系统原件/资料/教学备课母本/N1训练与补救/保护后讲练/E12.md": "a5e6b0cdda58aba55ce8e1e895f81ede2d68cd8239550e3a1fd5f8f92b708510",
+    "系统原件/资料/教学备课母本/N1训练与补救/保护后讲练/E16.md": "4b56aaf8d3841266e5f498d923a196d5822c583ef39d2a104e5201bc677bd450"
+  },
+  "observedSourceSha256FromPreRepairExecutionManifest": {
+    "系统原件/资料/教学备课母本/同型训练索引.json": "0fc3263afc7f79d87ef07fb5acd0539098b84c3acbcf8e560cca38f8853d09bf",
+    "系统原件/资料/教学备课母本/N1训练与补救/训练执行索引.json": "e360f61ee3cf2d4b3b7c8e4e6dfb021e03e4c8db71a59372445878d1861a5786",
+    "系统原件/资料/教学备课母本/N1训练与补救/保护后讲练/E08.md": "26019acff008be8359a3404b420386765e088b15cca2236d9624e1c8c6cb6f48",
+    "系统原件/资料/教学备课母本/N1训练与补救/保护后讲练/M19.md": "5c59d18a6ea21c96194136b49250c3e4b0e08117ba3cf5447557c001a390cab6",
+    "系统原件/资料/教学备课母本/N1训练与补救/保护后讲练/E12.md": "531d93ba41f783667afe7bed5f700a4c2224207521e502b3ad65b481b20fe4fb",
+    "系统原件/资料/教学备课母本/N1训练与补救/保护后讲练/E16.md": "f2c21fc026d1af5d9def554f1a9d81a34a82a095738fa102523eb70582f1c349"
+  },
+  "captureNote": "缺陷于修复前实际读取定位；报告落盘时主控已并行完成修复。为不将新字节绑定为旧失败源，区分落盘时修后SHA与修前执行源manifest所留SHA。此失败快照不作为任何冻结正文或放行回执。"
+}

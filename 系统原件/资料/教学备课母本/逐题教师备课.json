@@ -125,7 +125,7 @@
             "priority": "本轮明确补正 > 已有完整数学见证 > 历史候选路线；原始来源不改写",
             "effectiveRoute": "历史路线及本轮逐题补充",
             "methodSourcePath": "资料/数据/方法与组合总表.json",
-            "methodSourceSHA256": "2588aa31779446416675540bd2d3f373942a102e2358bfad42b73ce5229b83a4",
+            "methodSourceSHA256": "bd53c786d49beb594216f000da55c3431349b7dff231a52547c0286fe304bb41",
             "methodRangeId": "M2-2016-Q01-WHOLE",
             "witnessSource": null,
             "witnessSHA256": null
@@ -332,7 +332,7 @@
             "priority": "本轮明确补正 > 已有完整数学见证 > 历史候选路线；原始来源不改写",
             "effectiveRoute": "历史路线及本轮逐题补充",
             "methodSourcePath": "资料/数据/方法与组合总表.json",
-            "methodSourceSHA256": "2588aa31779446416675540bd2d3f373942a102e2358bfad42b73ce5229b83a4",
+            "methodSourceSHA256": "bd53c786d49beb594216f000da55c3431349b7dff231a52547c0286fe304bb41",
             "methodRangeId": "M2-2016-Q02-WHOLE",
             "witnessSource": null,
             "witnessSHA256": null
@@ -567,7 +567,7 @@
             "priority": "本轮明确补正 > 已有完整数学见证 > 历史候选路线；原始来源不改写",
             "effectiveRoute": "历史路线及本轮逐题补充",
             "methodSourcePath": "资料/数据/方法与组合总表.json",
-            "methodSourceSHA256": "2588aa31779446416675540bd2d3f373942a102e2358bfad42b73ce5229b83a4",
+            "methodSourceSHA256": "bd53c786d49beb594216f000da55c3431349b7dff231a52547c0286fe304bb41",
             "methodRangeId": "M2-2016-Q03-WHOLE",
             "witnessSource": "work/agents/remaining-math/improper-classification.json",
             "witnessSHA256": "4ca51c8e546273cefe87a016aea41de356c6a5f1233df782de116de09513d9bd"
@@ -753,7 +753,7 @@
             "priority": "本轮明确补正 > 已有完整数学见证 > 历史候选路线；原始来源不改写",
             "effectiveRoute": "历史路线及本轮逐题补充",
             "methodSourcePath": "资料/数据/方法与组合总表.json",
-            "methodSourceSHA256": "2588aa31779446416675540bd2d3f373942a102e2358bfad42b73ce5229b83a4",
+            "methodSourceSHA256": "bd53c786d49beb594216f000da55c3431349b7dff231a52547c0286fe304bb41",
             "methodRangeId": "M2-2016-Q04-WHOLE",
             "witnessSource": null,
             "witnessSHA256": null
@@ -925,7 +925,7 @@
             "priority": "本轮明确补正 > 已有完整数学见证 > 历史候选路线；原始来源不改写",
             "effectiveRoute": "历史路线及本轮逐题补充",
             "methodSourcePath": "资料/数据/方法与组合总表.json",
-            "methodSourceSHA256": "2588aa31779446416675540bd2d3f373942a102e2358bfad42b73ce5229b83a4",
+            "methodSourceSHA256": "bd53c786d49beb594216f000da55c3431349b7dff231a52547c0286fe304bb41",
             "methodRangeId": "M2-2016-Q05-WHOLE",
             "witnessSource": null,
             "witnessSHA256": null
@@ -1162,7 +1162,7 @@
             "priority": "本轮明确补正 > 已有完整数学见证 > 历史候选路线；原始来源不改写",
             "effectiveRoute": "既有完整数学见证",
             "methodSourcePath": "资料/数据/方法与组合总表.json",
-            "methodSourceSHA256": "2588aa31779446416675540bd2d3f373942a102e2358bfad42b73ce5229b83a4",
+            "methodSourceSHA256": "bd53c786d49beb594216f000da55c3431349b7dff231a52547c0286fe304bb41",
             "methodRangeId": "M2-2016-Q06-WHOLE",
             "witnessSource": "work/astra-87-root-reviewed-content.json",
             "witnessSHA256": "648341a119165f08942578ed25bcf68300654fb777e3613cb41468304f5579f8"
@@ -1372,14 +1372,15 @@
           ],
           "steps": [
             "由相似定义，存在可逆P使B=P⁻¹AP。A项取转置时乘积次序会反过来，所以换基矩阵也要相应改变。",
-            "\\[\nB^{\\mathrm T}=P^{\\mathrm T}A^{\\mathrm T}(P^{\\mathrm T})^{-1}=Q^{-1}A^{\\mathrm T}Q,\\quad Q=(P^{\\mathrm T})^{-1}\n\\]",
+            "\n\n\\[\n\nB^{\\mathrm T}=P^{\\mathrm T}A^{\\mathrm T}(P^{\\mathrm T})^{-1}=Q^{-1}A^{\\mathrm T}Q,\\quad Q=(P^{\\mathrm T})^{-1}\n\n\\]\n\n",
             "因此A项必正确。B项因A、B可逆，乘积求逆保顺序反转，两边可写同一个P的相似式。D项同样能提出同一个P。",
-            "\\[\nB^{-1}=P^{-1}A^{-1}P\n\\]",
-            "\\[\nB+B^{-1}=P^{-1}(A+A^{-1})P\n\\]",
+            "\n\n\\[\n\nB^{-1}=P^{-1}A^{-1}P\n\n\\]\n\n",
+            "\n\n\\[\n\nB+B^{-1}=P^{-1}(A+A^{-1})P\n\n\\]\n\n",
             "故B、D也必正确。C不能因为A项正确就相加：A、B的相似与它们转置的相似通常使用不同换基矩阵。给一个满足原条件的反例直接否定C。",
-            "\\[\nA=\\begin{pmatrix}1&0\\\\0&2\\end{pmatrix},\\quad P=\\begin{pmatrix}1&1\\\\0&1\\end{pmatrix},\\quad P^{-1}=\\begin{pmatrix}1&-1\\\\0&1\\end{pmatrix},\\quad B=P^{-1}AP=\\begin{pmatrix}1&-1\\\\0&2\\end{pmatrix}\n\\]",
-            "\\[\n|A|=|B|=2\\ne0,\\quad |A+A^{\\mathrm T}|=\\begin{vmatrix}2&0\\\\0&4\\end{vmatrix}=8,\\quad |B+B^{\\mathrm T}|=\\begin{vmatrix}2&-1\\\\-1&4\\end{vmatrix}=7\n\\]",
-            "行列式不同，A+Aᵀ与B+Bᵀ不相似。错误结论为C。这里反例保持了可逆与原相似全部条件。"
+            "\n\n\\[\n\nA=\\begin{pmatrix}1&0\\\\0&2\\end{pmatrix},\\quad P=\\begin{pmatrix}1&1\\\\0&1\\end{pmatrix},\\quad P^{-1}=\\begin{pmatrix}1&-1\\\\0&1\\end{pmatrix},\\quad B=P^{-1}AP=\\begin{pmatrix}1&-1\\\\0&2\\end{pmatrix}\n\n\\]\n\n",
+            "\n\n\\[\n\n|A|=|B|=2\\ne0,\\quad |A+A^{\\mathrm T}|=\\begin{vmatrix}2&0\\\\0&4\\end{vmatrix}=8,\\quad |B+B^{\\mathrm T}|=\\begin{vmatrix}2&-1\\\\-1&4\\end{vmatrix}=7\n\n\\]\n\n",
+            "行列式不同，A+Aᵀ与B+Bᵀ不相似。错误结论为C。这里反例保持了可逆与原相似全部条件。",
+            "核答后的共用派生：若 $Av=\\lambda v$、$v\\ne0$ 且A可逆，则λ≠0。左乘A⁻¹得 $A^{-1}v=\\frac1{\\lambda}v$；由 $A^*=|A|A^{-1}$ 得 $A^*v=\\frac{|A|}{\\lambda}v$。两个结论均核原可逆条件，不对零特征值取倒数。"
           ],
           "preparationAdditions": [],
           "checks": [
@@ -1396,14 +1397,14 @@
           "sourceGapIsolated": false,
           "routeSource": {
             "priority": "本轮明确补正 > 已有完整数学见证 > 历史候选路线；原始来源不改写",
-            "effectiveRoute": "既有完整数学见证",
+            "effectiveRoute": "K4c当前主干方法与本范围已改正文；原完整见证保留供追溯",
             "methodSourcePath": "资料/数据/方法与组合总表.json",
-            "methodSourceSHA256": "2588aa31779446416675540bd2d3f373942a102e2358bfad42b73ce5229b83a4",
+            "methodSourceSHA256": "bd53c786d49beb594216f000da55c3431349b7dff231a52547c0286fe304bb41",
             "methodRangeId": "M2-2016-Q07-WHOLE",
             "witnessSource": "unit-LA-SIM-TEST-01.json",
             "witnessSHA256": "191c7ec0540e7a3965803cae69a3014b00484b025cd62141539138b6cd27fbec"
           },
-          "review": "历史完整路线复用并核本轮差异",
+          "review": "本分支已自算与联动核读，独立复核待主控组织；不授已验收或学习完成",
           "typeId": "E01",
           "typeFramework": "写同一个可逆共轭关系→对转置/逆/多项式逐项合法变换→不能将不同换基直接相加→否定项给反例",
           "knowledgePrerequisiteEventIds": [
@@ -1576,24 +1577,22 @@
             }
           },
           "target": "求使正、负惯性指数分别为1、2的a范围。",
-          "why": "系数矩阵为(a−1)I加全1矩阵，特征值可直接分成一个特殊方向和它的正交补。",
+          "why": "系数矩阵含秩一的全1结构，其作用与零空间可直接给出全部特征值；题目只问惯性参数，不要求正交变换，所以可省掉构造Q，把符号分类作为主线。",
           "firstAction": "写M=(a−1)I+J，其中J的每个元素都是1。",
           "conditions": [
             "交叉项2xixj对应矩阵非对角元1；题给正、负惯性指数1与2之和已等于变量数3，所以零惯性指数为0，不能有零特征值。"
           ],
           "steps": [
-            "对角系数a，非对角系数1，故C=(a−1)I+J。全1阵J把v送成“v的分量和”乘全1列。",
-            "\\[\nJv=(v_1+v_2+v_3)\\begin{pmatrix}1\\\\1\\\\1\\end{pmatrix}\n\\]",
-            "因此全1方向的J特征值为3，分量和0的平面上为0。为给出完整正交基，可取下列三个方向并单位化。",
-            "\\[\nq_1=\\frac1{\\sqrt3}(1,1,1)^{\\mathrm T},\\quad q_2=\\frac1{\\sqrt2}(1,-1,0)^{\\mathrm T},\\quad q_3=\\frac1{\\sqrt6}(1,1,-2)^{\\mathrm T}\n\\]",
-            "\\[\nQ^{\\mathrm T}Q=I,\\quad Q^{\\mathrm T}CQ=\\operatorname{diag}(a+2,a-1,a-1)\n\\]",
+            "对角系数a，非对角系数1，故M=(a−1)I+J。全1阵J把v送成“v的分量和”乘全1列。",
+            "\n\n\\[\n\nJv=(v_1+v_2+v_3)\\begin{pmatrix}1\\\\1\\\\1\\end{pmatrix}\n\n\\]\n\n",
+            "J的秩为1，零空间是分量和为零的二维平面；全1向量的特征值为3。三个方向已够维数，所以J的全部特征值为3、0、0，和3等于迹，积0等于行列式。由 $Mv=((a-1)E+J)v$，M的特征值为a+2、a−1、a−1；无需构造正交Q。",
             "若a−1正，则至少两个正方向，不满足；若a−1为0则有零方向，也不满足。故a−1必须负；要补足唯一正方向，a+2必须正。",
-            "\\[\na-1<0,\\quad a+2>0\\iff -2<a<1\n\\]",
+            "\n\n\\[\n\na-1<0,\\quad a+2>0\\iff -2<a<1\n\n\\]\n\n",
             "反过来该区间内确有一正两负。a>1三正；a<−2三负；a=1或−2有零方向。全部四选项已核，选C。"
           ],
           "preparationAdditions": [],
           "checks": [
-            "交叉项系数要除2；不能仅由行列式符号判断三个符号。"
+            "a=0时特征值2、−1、−1，一正两负；端点a=−2或1出现零值不满足。特殊值只作排错，完整范围仍由符号分类得到。"
           ],
           "pitfalls": [
             "交叉项系数要除2",
@@ -1605,16 +1604,16 @@
           "sourceGapIsolated": false,
           "routeSource": {
             "priority": "本轮明确补正 > 已有完整数学见证 > 历史候选路线；原始来源不改写",
-            "effectiveRoute": "既有完整数学见证",
+            "effectiveRoute": "K4c当前主干方法与本范围已改正文；原完整见证保留供追溯",
             "methodSourcePath": "资料/数据/方法与组合总表.json",
-            "methodSourceSHA256": "2588aa31779446416675540bd2d3f373942a102e2358bfad42b73ce5229b83a4",
+            "methodSourceSHA256": "bd53c786d49beb594216f000da55c3431349b7dff231a52547c0286fe304bb41",
             "methodRangeId": "M2-2016-Q08-WHOLE",
             "witnessSource": "unit-LA-QUAD-SPECTRAL-01.json",
             "witnessSHA256": "8070372bd41ac9a0cc1d74066b90f1ddf7bd5479d8d157bdbe78f38ad66b2429"
           },
-          "review": "历史完整路线复用并核本轮差异",
+          "review": "本分支已自算与联动核读，独立复核待主控组织；不授已验收或学习完成",
           "typeId": "F01",
-          "typeFramework": "将二次型/谱条件化为全部特征值符号→分参数正负零支→按正负惯性指数筛选→核端点与充分性",
+          "typeFramework": "先写实对称矩阵→特征值能直接读时看符号，否则配方→按正负零个数列全部参数条件→核端点与条件充分性",
           "knowledgePrerequisiteEventIds": [
             "D09-concept-02",
             "D06-concept-02"
@@ -1648,7 +1647,8 @@
             "day": 10,
             "order": 6
           },
-          "effectiveAnswerFramework": "将二次型/谱条件化为全部特征值符号→分参数正负零支→按正负惯性指数筛选→核端点与充分性"
+          "effectiveAnswerFramework": "把对称矩阵写为(a−1)E+J→由J的全1方向和二维零空间读3、0、0→平移为a+2、a−1、a−1→按一正两负且无零解全部a范围→核两端点及a=0，不必构造Q",
+          "rangeSpecificFramework": true
         }
       ],
       "classroomReadiness": "教师资料与路线已定位；每次实际释放时按本日实施稿及真实反馈展开；完整教学成效待实学。",
@@ -1791,7 +1791,7 @@
             "priority": "本轮明确补正 > 已有完整数学见证 > 历史候选路线；原始来源不改写",
             "effectiveRoute": "历史路线及本轮逐题补充",
             "methodSourcePath": "资料/数据/方法与组合总表.json",
-            "methodSourceSHA256": "2588aa31779446416675540bd2d3f373942a102e2358bfad42b73ce5229b83a4",
+            "methodSourceSHA256": "bd53c786d49beb594216f000da55c3431349b7dff231a52547c0286fe304bb41",
             "methodRangeId": "M2-2016-Q09-WHOLE",
             "witnessSource": null,
             "witnessSHA256": null
@@ -2009,7 +2009,7 @@
             "priority": "本轮明确补正 > 已有完整数学见证 > 历史候选路线；原始来源不改写",
             "effectiveRoute": "2026-11-06再审计：主线统一黎曼和与分部，乘差仅历史备选",
             "methodSourcePath": "资料/数据/方法与组合总表.json",
-            "methodSourceSHA256": "2588aa31779446416675540bd2d3f373942a102e2358bfad42b73ce5229b83a4",
+            "methodSourceSHA256": "bd53c786d49beb594216f000da55c3431349b7dff231a52547c0286fe304bb41",
             "methodRangeId": "M2-2016-Q10-WHOLE",
             "witnessSource": "qa/求和极限与高阶导数-分类主控终裁.json",
             "witnessSHA256": "d83c0382dbacd95c0cad75104037a1eb7cf7f76171c61b13e904eb7d99c13bb2"
@@ -2223,7 +2223,7 @@
             "priority": "本轮明确补正 > 已有完整数学见证 > 历史候选路线；原始来源不改写",
             "effectiveRoute": "既有完整数学见证",
             "methodSourcePath": "资料/数据/方法与组合总表.json",
-            "methodSourceSHA256": "2588aa31779446416675540bd2d3f373942a102e2358bfad42b73ce5229b83a4",
+            "methodSourceSHA256": "bd53c786d49beb594216f000da55c3431349b7dff231a52547c0286fe304bb41",
             "methodRangeId": "M2-2016-Q11-WHOLE",
             "witnessSource": "work/astra-87-root-reviewed-content.json",
             "witnessSHA256": "648341a119165f08942578ed25bcf68300654fb777e3613cb41468304f5579f8"
@@ -2434,7 +2434,7 @@
             "priority": "本轮明确补正 > 已有完整数学见证 > 历史候选路线；原始来源不改写",
             "effectiveRoute": "既有完整数学见证",
             "methodSourcePath": "资料/数据/方法与组合总表.json",
-            "methodSourceSHA256": "2588aa31779446416675540bd2d3f373942a102e2358bfad42b73ce5229b83a4",
+            "methodSourceSHA256": "bd53c786d49beb594216f000da55c3431349b7dff231a52547c0286fe304bb41",
             "methodRangeId": "M2-2016-Q12-WHOLE",
             "witnessSource": "qa/求和极限与高阶导数-分类主控终裁.json",
             "witnessSHA256": "d83c0382dbacd95c0cad75104037a1eb7cf7f76171c61b13e904eb7d99c13bb2"
@@ -2622,7 +2622,7 @@
             "priority": "本轮明确补正 > 已有完整数学见证 > 历史候选路线；原始来源不改写",
             "effectiveRoute": "R5当前明确修订，历史来源保留但不回灌旧路线",
             "methodSourcePath": "资料/数据/方法与组合总表.json",
-            "methodSourceSHA256": "2588aa31779446416675540bd2d3f373942a102e2358bfad42b73ce5229b83a4",
+            "methodSourceSHA256": "bd53c786d49beb594216f000da55c3431349b7dff231a52547c0286fe304bb41",
             "methodRangeId": "M2-2016-Q13-WHOLE",
             "witnessSource": "work/astra-87-root-reviewed-content.json",
             "witnessSHA256": "648341a119165f08942578ed25bcf68300654fb777e3613cb41468304f5579f8",
@@ -2847,7 +2847,7 @@
             "priority": "本轮明确补正 > 已有完整数学见证 > 历史候选路线；原始来源不改写",
             "effectiveRoute": "既有完整数学见证",
             "methodSourcePath": "资料/数据/方法与组合总表.json",
-            "methodSourceSHA256": "2588aa31779446416675540bd2d3f373942a102e2358bfad42b73ce5229b83a4",
+            "methodSourceSHA256": "bd53c786d49beb594216f000da55c3431349b7dff231a52547c0286fe304bb41",
             "methodRangeId": "M2-2016-Q14-WHOLE",
             "witnessSource": "unit-LA-RANK-01.json",
             "witnessSHA256": "5121326c5f253598b5f3e308a66e7a00694bb01865666aed204e163a67d7b1fc"
@@ -3007,7 +3007,7 @@
             "priority": "本轮明确补正 > 已有完整数学见证 > 历史候选路线；原始来源不改写",
             "effectiveRoute": "R5当前明确修订，历史来源保留但不回灌旧路线",
             "methodSourcePath": "资料/数据/方法与组合总表.json",
-            "methodSourceSHA256": "2588aa31779446416675540bd2d3f373942a102e2358bfad42b73ce5229b83a4",
+            "methodSourceSHA256": "bd53c786d49beb594216f000da55c3431349b7dff231a52547c0286fe304bb41",
             "methodRangeId": "M2-2016-Q15-WHOLE",
             "witnessSource": null,
             "witnessSHA256": null,
@@ -3195,7 +3195,7 @@
             "priority": "本轮明确补正 > 已有完整数学见证 > 历史候选路线；原始来源不改写",
             "effectiveRoute": "历史路线及本轮逐题补充",
             "methodSourcePath": "资料/数据/方法与组合总表.json",
-            "methodSourceSHA256": "2588aa31779446416675540bd2d3f373942a102e2358bfad42b73ce5229b83a4",
+            "methodSourceSHA256": "bd53c786d49beb594216f000da55c3431349b7dff231a52547c0286fe304bb41",
             "methodRangeId": "M2-2016-Q16-WHOLE",
             "witnessSource": null,
             "witnessSHA256": null
@@ -3445,7 +3445,7 @@
             "priority": "本轮明确补正 > 已有完整数学见证 > 历史候选路线；原始来源不改写",
             "effectiveRoute": "历史路线及本轮逐题补充",
             "methodSourcePath": "资料/数据/方法与组合总表.json",
-            "methodSourceSHA256": "2588aa31779446416675540bd2d3f373942a102e2358bfad42b73ce5229b83a4",
+            "methodSourceSHA256": "bd53c786d49beb594216f000da55c3431349b7dff231a52547c0286fe304bb41",
             "methodRangeId": "M2-2016-Q17-WHOLE",
             "witnessSource": "work/agents/remaining-math/route-closure.json",
             "witnessSHA256": "223e6cf2c4d2209f126b52739d2d924c51fa26b7c45b14fd059ed7a3916fb0c4"
@@ -3685,7 +3685,7 @@
             "priority": "本轮明确补正 > 已有完整数学见证 > 历史候选路线；原始来源不改写",
             "effectiveRoute": "历史路线及本轮逐题补充",
             "methodSourcePath": "资料/数据/方法与组合总表.json",
-            "methodSourceSHA256": "2588aa31779446416675540bd2d3f373942a102e2358bfad42b73ce5229b83a4",
+            "methodSourceSHA256": "bd53c786d49beb594216f000da55c3431349b7dff231a52547c0286fe304bb41",
             "methodRangeId": "M2-2016-Q18-WHOLE",
             "witnessSource": "work/agents/remaining-math/findings.json",
             "witnessSHA256": "d598bfcc8476ca6596a069c58be472453b29b2f84e95d91329430b9a64c73699"
@@ -3917,7 +3917,7 @@
             "priority": "本轮明确补正 > 已有完整数学见证 > 历史候选路线；原始来源不改写",
             "effectiveRoute": "历史路线及本轮逐题补充",
             "methodSourcePath": "资料/数据/方法与组合总表.json",
-            "methodSourceSHA256": "2588aa31779446416675540bd2d3f373942a102e2358bfad42b73ce5229b83a4",
+            "methodSourceSHA256": "bd53c786d49beb594216f000da55c3431349b7dff231a52547c0286fe304bb41",
             "methodRangeId": "M2-2016-Q19-WHOLE",
             "witnessSource": "qa/学习主册-降阶弧长旋转体主控核验.json",
             "witnessSHA256": "86bd1019a7b1a35da5caa85c26a064d96938984d078ae40b6720cff0cfdefee9"
@@ -4129,7 +4129,7 @@
             "priority": "本轮明确补正 > 已有完整数学见证 > 历史候选路线；原始来源不改写",
             "effectiveRoute": "历史路线及本轮逐题补充",
             "methodSourcePath": "资料/数据/方法与组合总表.json",
-            "methodSourceSHA256": "2588aa31779446416675540bd2d3f373942a102e2358bfad42b73ce5229b83a4",
+            "methodSourceSHA256": "bd53c786d49beb594216f000da55c3431349b7dff231a52547c0286fe304bb41",
             "methodRangeId": "M2-2016-Q20-WHOLE",
             "witnessSource": "qa/学习主册-降阶弧长旋转体主控核验.json",
             "witnessSHA256": "86bd1019a7b1a35da5caa85c26a064d96938984d078ae40b6720cff0cfdefee9"
@@ -4293,7 +4293,7 @@
             "priority": "本轮明确补正 > 已有完整数学见证 > 历史候选路线；原始来源不改写",
             "effectiveRoute": "历史路线及本轮逐题补充",
             "methodSourcePath": "资料/数据/方法与组合总表.json",
-            "methodSourceSHA256": "2588aa31779446416675540bd2d3f373942a102e2358bfad42b73ce5229b83a4",
+            "methodSourceSHA256": "bd53c786d49beb594216f000da55c3431349b7dff231a52547c0286fe304bb41",
             "methodRangeId": "M2-2016-Q21-P01",
             "witnessSource": null,
             "witnessSHA256": null
@@ -4396,7 +4396,7 @@
             "priority": "本轮明确补正 > 已有完整数学见证 > 历史候选路线；原始来源不改写",
             "effectiveRoute": "历史路线及本轮逐题补充",
             "methodSourcePath": "资料/数据/方法与组合总表.json",
-            "methodSourceSHA256": "2588aa31779446416675540bd2d3f373942a102e2358bfad42b73ce5229b83a4",
+            "methodSourceSHA256": "bd53c786d49beb594216f000da55c3431349b7dff231a52547c0286fe304bb41",
             "methodRangeId": "M2-2016-Q21-P02",
             "witnessSource": null,
             "witnessSHA256": null
@@ -4581,7 +4581,7 @@
             "priority": "本轮明确补正 > 已有完整数学见证 > 历史候选路线；原始来源不改写",
             "effectiveRoute": "历史路线及本轮逐题补充",
             "methodSourcePath": "资料/数据/方法与组合总表.json",
-            "methodSourceSHA256": "2588aa31779446416675540bd2d3f373942a102e2358bfad42b73ce5229b83a4",
+            "methodSourceSHA256": "bd53c786d49beb594216f000da55c3431349b7dff231a52547c0286fe304bb41",
             "methodRangeId": "M2-2016-Q22-P01",
             "witnessSource": null,
             "witnessSHA256": null
@@ -4682,7 +4682,7 @@
             "priority": "本轮明确补正 > 已有完整数学见证 > 历史候选路线；原始来源不改写",
             "effectiveRoute": "历史路线及本轮逐题补充",
             "methodSourcePath": "资料/数据/方法与组合总表.json",
-            "methodSourceSHA256": "2588aa31779446416675540bd2d3f373942a102e2358bfad42b73ce5229b83a4",
+            "methodSourceSHA256": "bd53c786d49beb594216f000da55c3431349b7dff231a52547c0286fe304bb41",
             "methodRangeId": "M2-2016-Q22-P02",
             "witnessSource": null,
             "witnessSHA256": null
@@ -4876,20 +4876,22 @@
           ],
           "steps": [
             "矩阵幂不能对每个元素分别取99次方。先把A相似化为对角阵，连乘时中间P⁻¹P消去，才可只对对角元取幂。",
-            "\\[\n|\\lambda I-A|=\\lambda[(\\lambda)(\\lambda+3)+2]=\\lambda(\\lambda+1)(\\lambda+2)\n\\]",
+            "\n\n\\[\n\n|\\lambda I-A|=\\lambda[(\\lambda)(\\lambda+3)+2]=\\lambda(\\lambda+1)(\\lambda+2)\n\n\\]\n\n",
             "λ=−1时解(A+I)v=0得v₁=v₂,v₃=0，取(1,1,0)。λ=−2时得v₂=2v₁,v₃=0，取(1,2,0)。λ=0时得v₂=v₃且2v₁=3v₂，取(3,2,2)。",
-            "\\[\nP=\\begin{pmatrix}1&1&3\\\\1&2&2\\\\0&0&2\\end{pmatrix},\\quad |P|=2,\\quad P^{-1}=\\begin{pmatrix}2&-1&-2\\\\-1&1&\\frac{1}{2}\\\\0&0&\\frac{1}{2}\\end{pmatrix}\n\\]",
-            "\\[\nAP=P\\operatorname{diag}(-1,-2,0),\\quad A^n=P\\operatorname{diag}((-1)^n,(-2)^n,0)P^{-1}\\quad(n\\ge1)\n\\]",
+            "求P⁻¹沿已教主干：对 $(P\\mid E)$ 只作行变换把左边化到E，右边即逆。写出逆之后先核 $PP^{-1}=P^{-1}P=E$，再代入幂式。",
+            "\n\n\\[\n\nP=\\begin{pmatrix}1&1&3\\\\1&2&2\\\\0&0&2\\end{pmatrix},\\quad |P|=2,\\quad P^{-1}=\\begin{pmatrix}2&-1&-2\\\\-1&1&\\frac{1}{2}\\\\0&0&\\frac{1}{2}\\end{pmatrix}\n\n\\]\n\n",
+            "\n\n\\[\n\nAP=P\\operatorname{diag}(-1,-2,0),\\quad A^n=P\\operatorname{diag}((-1)^n,(-2)^n,0)P^{-1}\\quad(n\\ge1)\n\n\\]\n\n",
             "记s=(−1)ⁿ，t=(−2)ⁿ，先把PDⁿ按列乘，再右乘P⁻¹，得到完整通式，第三列也必须算。",
-            "\\[\nA^n=\\begin{pmatrix}2s-t&-s+t&-2s+\\frac t2\\\\2s-2t&-s+2t&-2s+t\\\\0&0&0\\end{pmatrix}\\quad(n\\ge1)\n\\]",
+            "\n\n\\[\n\nA^n=\\begin{pmatrix}2s-t&-s+t&-2s+\\frac t2\\\\2s-2t&-s+2t&-2s+t\\\\0&0&0\\end{pmatrix}\\quad(n\\ge1)\n\n\\]\n\n",
             "n=99为奇数，s=−1，t=−2⁹⁹，逐项代入。",
-            "\\[\nA^{99}=\\begin{pmatrix}2^{99}-2&1-2^{99}&2-2^{98}\\\\2^{100}-2&1-2^{100}&2-2^{99}\\\\0&0&0\\end{pmatrix}\n\\]",
+            "\n\n\\[\n\nA^{99}=\\begin{pmatrix}2^{99}-2&1-2^{99}&2-2^{98}\\\\2^{100}-2&1-2^{100}&2-2^{99}\\\\0&0&0\\end{pmatrix}\n\n\\]\n\n",
             "回验：n=1通式应还原A；n=2应还原直接相乘的A²。指数99只在最后代入，避免提前大数运算。"
           ],
           "preparationAdditions": [],
           "checks": [
             "99为奇数，(−2)^99带负号",
-            "不能逐元素求99次幂"
+            "不能逐元素求99次幂",
+            "由(P|E)求逆后两侧乘回；根0、−1、−2的和−3核迹、积0核行列式；幂式代n=1还原A。"
           ],
           "pitfalls": [
             "99为奇数，(−2)^99带负号",
@@ -4901,14 +4903,14 @@
           "sourceGapIsolated": false,
           "routeSource": {
             "priority": "本轮明确补正 > 已有完整数学见证 > 历史候选路线；原始来源不改写",
-            "effectiveRoute": "既有完整数学见证",
+            "effectiveRoute": "K4c当前主干方法与本范围已改正文；原完整见证保留供追溯",
             "methodSourcePath": "资料/数据/方法与组合总表.json",
-            "methodSourceSHA256": "2588aa31779446416675540bd2d3f373942a102e2358bfad42b73ce5229b83a4",
+            "methodSourceSHA256": "bd53c786d49beb594216f000da55c3431349b7dff231a52547c0286fe304bb41",
             "methodRangeId": "M2-2016-Q23-P01",
             "witnessSource": "unit-LA-POWER-01.json",
             "witnessSHA256": "1f05d2e9b8acacdd55ea401256adc2c70803b3b1537247f03440306651ea6e21"
           },
-          "review": "历史完整路线复用并核本轮差异",
+          "review": "本分支已自算与联动核读，独立复核待主控组织；不授已验收或学习完成",
           "typeId": "E14",
           "typeFramework": "先选对角化/低阶关系的合法简化→推一般正整数幂→最后代高指数→用一二次幂乘回检查",
           "knowledgePrerequisiteEventIds": [
@@ -4943,7 +4945,8 @@
             "day": 8,
             "order": 10
           },
-          "effectiveAnswerFramework": "先选对角化/低阶关系的合法简化→推一般正整数幂→最后代高指数→用一二次幂乘回检查"
+          "effectiveAnswerFramework": "沿零多行求特征值0、−1、−2并核迹、积→逐根消元按−1、−2、0排P→由(P|E)消元求逆并乘回→先写正整数n的幂式→代99并核通式n=1、2，零次幂另写",
+          "rangeSpecificFramework": true
         },
         {
           "id": "M2-2016-Q23-P02",
@@ -5011,7 +5014,7 @@
             "priority": "本轮明确补正 > 已有完整数学见证 > 历史候选路线；原始来源不改写",
             "effectiveRoute": "既有完整数学见证",
             "methodSourcePath": "资料/数据/方法与组合总表.json",
-            "methodSourceSHA256": "2588aa31779446416675540bd2d3f373942a102e2358bfad42b73ce5229b83a4",
+            "methodSourceSHA256": "bd53c786d49beb594216f000da55c3431349b7dff231a52547c0286fe304bb41",
             "methodRangeId": "M2-2016-Q23-P02",
             "witnessSource": "unit-LA-POWER-01.json",
             "witnessSHA256": "1f05d2e9b8acacdd55ea401256adc2c70803b3b1537247f03440306651ea6e21"
@@ -5195,7 +5198,7 @@
             "priority": "本轮明确补正 > 已有完整数学见证 > 历史候选路线；原始来源不改写",
             "effectiveRoute": "历史路线及本轮逐题补充",
             "methodSourcePath": "资料/数据/方法与组合总表.json",
-            "methodSourceSHA256": "2588aa31779446416675540bd2d3f373942a102e2358bfad42b73ce5229b83a4",
+            "methodSourceSHA256": "bd53c786d49beb594216f000da55c3431349b7dff231a52547c0286fe304bb41",
             "methodRangeId": "M2-2017-Q01-WHOLE",
             "witnessSource": null,
             "witnessSHA256": null
@@ -5380,7 +5383,7 @@
             "priority": "本轮明确补正 > 已有完整数学见证 > 历史候选路线；原始来源不改写",
             "effectiveRoute": "历史路线及本轮逐题补充",
             "methodSourcePath": "资料/数据/方法与组合总表.json",
-            "methodSourceSHA256": "2588aa31779446416675540bd2d3f373942a102e2358bfad42b73ce5229b83a4",
+            "methodSourceSHA256": "bd53c786d49beb594216f000da55c3431349b7dff231a52547c0286fe304bb41",
             "methodRangeId": "M2-2017-Q02-WHOLE",
             "witnessSource": null,
             "witnessSHA256": null
@@ -5590,7 +5593,7 @@
             "priority": "本轮明确补正 > 已有完整数学见证 > 历史候选路线；原始来源不改写",
             "effectiveRoute": "历史路线及本轮逐题补充",
             "methodSourcePath": "资料/数据/方法与组合总表.json",
-            "methodSourceSHA256": "2588aa31779446416675540bd2d3f373942a102e2358bfad42b73ce5229b83a4",
+            "methodSourceSHA256": "bd53c786d49beb594216f000da55c3431349b7dff231a52547c0286fe304bb41",
             "methodRangeId": "M2-2017-Q03-WHOLE",
             "witnessSource": null,
             "witnessSHA256": null
@@ -5819,7 +5822,7 @@
             "priority": "本轮明确补正 > 已有完整数学见证 > 历史候选路线；原始来源不改写",
             "effectiveRoute": "历史路线及本轮逐题补充",
             "methodSourcePath": "资料/数据/方法与组合总表.json",
-            "methodSourceSHA256": "2588aa31779446416675540bd2d3f373942a102e2358bfad42b73ce5229b83a4",
+            "methodSourceSHA256": "bd53c786d49beb594216f000da55c3431349b7dff231a52547c0286fe304bb41",
             "methodRangeId": "M2-2017-Q04-WHOLE",
             "witnessSource": "qa/学习主册-线性方程积分主控核验.json",
             "witnessSHA256": "9b740679f2d8e6d9a23d03986a99bc50120a1495a25b1a8bccd03352a8178734"
@@ -5987,7 +5990,7 @@
             "priority": "本轮明确补正 > 已有完整数学见证 > 历史候选路线；原始来源不改写",
             "effectiveRoute": "历史路线及本轮逐题补充",
             "methodSourcePath": "资料/数据/方法与组合总表.json",
-            "methodSourceSHA256": "2588aa31779446416675540bd2d3f373942a102e2358bfad42b73ce5229b83a4",
+            "methodSourceSHA256": "bd53c786d49beb594216f000da55c3431349b7dff231a52547c0286fe304bb41",
             "methodRangeId": "M2-2017-Q05-WHOLE",
             "witnessSource": null,
             "witnessSHA256": null
@@ -6218,7 +6221,7 @@
             "priority": "本轮明确补正 > 已有完整数学见证 > 历史候选路线；原始来源不改写",
             "effectiveRoute": "历史路线及本轮逐题补充",
             "methodSourcePath": "资料/数据/方法与组合总表.json",
-            "methodSourceSHA256": "2588aa31779446416675540bd2d3f373942a102e2358bfad42b73ce5229b83a4",
+            "methodSourceSHA256": "bd53c786d49beb594216f000da55c3431349b7dff231a52547c0286fe304bb41",
             "methodRangeId": "M2-2017-Q06-WHOLE",
             "witnessSource": "qa/学习主册-面积物理微元主控核验.json",
             "witnessSHA256": "f14637d7b953397745b77f7f7f7ab25ed6e0e9e0b92a412fc2a9bbf9297fc33b"
@@ -6456,7 +6459,7 @@
             "priority": "本轮明确补正 > 已有完整数学见证 > 历史候选路线；原始来源不改写",
             "effectiveRoute": "既有完整数学见证",
             "methodSourcePath": "资料/数据/方法与组合总表.json",
-            "methodSourceSHA256": "2588aa31779446416675540bd2d3f373942a102e2358bfad42b73ce5229b83a4",
+            "methodSourceSHA256": "bd53c786d49beb594216f000da55c3431349b7dff231a52547c0286fe304bb41",
             "methodRangeId": "M2-2017-Q07-WHOLE",
             "witnessSource": "unit-LA-EIG-ACT-01.json",
             "witnessSHA256": "a5f43e4123f705cc01f1b04fcb6954455d00d2b9c968cd4837e79c78b9f61c52"
@@ -6660,23 +6663,20 @@
             }
           },
           "target": "分别判断A、B是否与C相似。",
-          "why": "C是对角矩阵，按其对角元构造A的三个独立作用方向可直接证明A与C相似；对B则比较减2I后的秩，相似必须保留这一秩。",
-          "firstAction": "先按C的列系数构造可逆P验证AP=PC；B能否相似则比较减2I后的秩。与本题当前有效步骤一致，不先引入特征空间维数。",
+          "why": "目标是对角阵，相似问题可转成能否找到足够独立的实特征方向；重根处的齐次方程维数能直接作出判断，无需先猜换基矩阵。",
+          "firstAction": "先读两上三角矩阵和目标对角阵的特征值及重数；对重根求r(2E−X)，比较特征空间维数与重数。",
           "conditions": [
-            "相同的特征值列表2、2、1只是必要条件；本题实际用可逆P的AP=PC证明A与C相似，用减2I后的秩不同否定B与C相似。条件核查沿这条当前路线，不额外改做整套特征空间维数计算。"
+            "A、B、C均为三阶实矩阵；C为对角目标。相同特征值列表只给必要信息，须另核实数域可对角化。"
           ],
           "steps": [
-            "先证A与C相似，而不是只比它们对角线。C的第1、2、3对角元为1、2、2，要构造对应的三个独立列。A对(0,−1,1)ᵀ作用为它本身，对e₁、e₂作用分别为2倍。",
-            "e₁=(1,0,0)ᵀ、e₂=(0,1,0)ᵀ。取这些向量为P的列。",
-            "\\[\nP=\\begin{pmatrix}0&1&0\\\\-1&0&1\\\\1&0&0\\end{pmatrix},\\quad |P|=1,\\quad AP=PC\n\\]",
-            "所以A与C相似。再比较B和C。若相似，减2I后仍相似，秩也应相同；但实际不等。",
-            "\\[\nB-2I=\\begin{pmatrix}0&1&0\\\\0&0&0\\\\0&0&-1\\end{pmatrix},\\quad r(B-2I)=2\n\\]",
-            "\\[\nC-2I=\\begin{pmatrix}-1&0&0\\\\0&0&0\\\\0&0&0\\end{pmatrix},\\quad r(C-2I)=1\n\\]",
-            "因此B与C不相似，正确为B项。它们虽然对角特征值列表相同，仍不能据此判相似；A的相似由明确P证实，B的不相似由必要秩条件否定。"
+            "三个矩阵的特征值均为2（二重）和1（单根）。单根有一个独立特征方向，只需检查二重根2。",
+            "$A-2E=\\begin{pmatrix}0&0&0\\\\0&0&1\\\\0&0&-1\\end{pmatrix}$，秩为1；特征空间维数 $3-1=2$ 等于重数。所有根均为实数，各空间维数之和为3，故A可对角化并与C相似。",
+            "$B-2E=\\begin{pmatrix}0&1&0\\\\0&0&0\\\\0&0&-1\\end{pmatrix}$，秩为2，维数 $3-2=1<2$。B不能对角化，而C是对角阵，故B与C不相似，选B。",
+            "可选验算：$P=\\begin{pmatrix}0&1&0\\\\-1&0&1\\\\1&0&0\\end{pmatrix}$ 满足 $|P|=1$ 与 $AP=PC$；本题主法不再要求先构造P。"
           ],
           "preparationAdditions": [],
           "checks": [
-            "特征多项式相同不能直接判相似。"
+            "核A、B与C的特征值和都为5、积都为4，但这不保证相似；关键核重根处维数分别为2与1。可用给出的P逐列乘回验A。"
           ],
           "pitfalls": [
             "特征多项式相同不能直接判相似"
@@ -6687,16 +6687,16 @@
           "sourceGapIsolated": false,
           "routeSource": {
             "priority": "本轮明确补正 > 已有完整数学见证 > 历史候选路线；原始来源不改写",
-            "effectiveRoute": "既有完整数学见证",
+            "effectiveRoute": "K4c当前主干方法与本范围已改正文；原完整见证保留供追溯",
             "methodSourcePath": "资料/数据/方法与组合总表.json",
-            "methodSourceSHA256": "2588aa31779446416675540bd2d3f373942a102e2358bfad42b73ce5229b83a4",
+            "methodSourceSHA256": "bd53c786d49beb594216f000da55c3431349b7dff231a52547c0286fe304bb41",
             "methodRangeId": "M2-2017-Q08-WHOLE",
             "witnessSource": "unit-LA-SIM-TEST-01.json",
             "witnessSHA256": "191c7ec0540e7a3965803cae69a3014b00484b025cd62141539138b6cd27fbec"
           },
-          "review": "历史完整路线复用并核本轮差异",
+          "review": "本分支已自算与联动核读，独立复核待主控组织；不授已验收或学习完成",
           "typeId": "E02",
-          "typeFramework": "按目标对角元顺序构造独立列并核AP=PC→检查P可逆以证相似→对另一矩阵比较同一λ下减λI的秩等必要不变量→分别交全部判断；相同特征值列表不足以保证相似",
+          "typeFramework": "小题先比特征值及每个重根处的r(X−λE)等不变量，不同即排除→对角目标以实数域可对角化四步及同特征值判相似→单选排除后交唯一项；证明题另给充分依据，不能把不变量相同当一般充分条件",
           "knowledgePrerequisiteEventIds": [
             "D06-concept-02",
             "D07-concept-02"
@@ -6730,7 +6730,8 @@
             "day": 7,
             "order": 8
           },
-          "effectiveAnswerFramework": "按目标对角元顺序构造独立列并核AP=PC→检查P可逆以证相似→对另一矩阵比较同一λ下减λI的秩等必要不变量→分别交全部判断；相同特征值列表不足以保证相似"
+          "effectiveAnswerFramework": "读A、B、C的实特征值2（二重）与1→分别求r(2E−A)、r(2E−B)→以3−r比较重数2，判各自能否对角化→与对角目标C比较并选项→核A的两空间维数和为3、B的方向不足",
+          "rangeSpecificFramework": true
         }
       ],
       "classroomReadiness": "教师资料与路线已定位；每次实际释放时按本日实施稿及真实反馈展开；完整教学成效待实学。",
@@ -6839,7 +6840,7 @@
             "priority": "本轮明确补正 > 已有完整数学见证 > 历史候选路线；原始来源不改写",
             "effectiveRoute": "历史路线及本轮逐题补充",
             "methodSourcePath": "资料/数据/方法与组合总表.json",
-            "methodSourceSHA256": "2588aa31779446416675540bd2d3f373942a102e2358bfad42b73ce5229b83a4",
+            "methodSourceSHA256": "bd53c786d49beb594216f000da55c3431349b7dff231a52547c0286fe304bb41",
             "methodRangeId": "M2-2017-Q09-WHOLE",
             "witnessSource": null,
             "witnessSHA256": null
@@ -7040,7 +7041,7 @@
             "priority": "本轮明确补正 > 已有完整数学见证 > 历史候选路线；原始来源不改写",
             "effectiveRoute": "既有完整数学见证",
             "methodSourcePath": "资料/数据/方法与组合总表.json",
-            "methodSourceSHA256": "2588aa31779446416675540bd2d3f373942a102e2358bfad42b73ce5229b83a4",
+            "methodSourceSHA256": "bd53c786d49beb594216f000da55c3431349b7dff231a52547c0286fe304bb41",
             "methodRangeId": "M2-2017-Q10-WHOLE",
             "witnessSource": "work/astra-87-root-reviewed-content.json",
             "witnessSHA256": "648341a119165f08942578ed25bcf68300654fb777e3613cb41468304f5579f8"
@@ -7224,7 +7225,7 @@
             "priority": "本轮明确补正 > 已有完整数学见证 > 历史候选路线；原始来源不改写",
             "effectiveRoute": "历史路线及本轮逐题补充",
             "methodSourcePath": "资料/数据/方法与组合总表.json",
-            "methodSourceSHA256": "2588aa31779446416675540bd2d3f373942a102e2358bfad42b73ce5229b83a4",
+            "methodSourceSHA256": "bd53c786d49beb594216f000da55c3431349b7dff231a52547c0286fe304bb41",
             "methodRangeId": "M2-2017-Q11-WHOLE",
             "witnessSource": null,
             "witnessSHA256": null
@@ -7372,7 +7373,7 @@
             "priority": "本轮明确补正 > 已有完整数学见证 > 历史候选路线；原始来源不改写",
             "effectiveRoute": "历史路线及本轮逐题补充",
             "methodSourcePath": "资料/数据/方法与组合总表.json",
-            "methodSourceSHA256": "2588aa31779446416675540bd2d3f373942a102e2358bfad42b73ce5229b83a4",
+            "methodSourceSHA256": "bd53c786d49beb594216f000da55c3431349b7dff231a52547c0286fe304bb41",
             "methodRangeId": "M2-2017-Q12-WHOLE",
             "witnessSource": null,
             "witnessSHA256": null
@@ -7590,7 +7591,7 @@
             "priority": "本轮明确补正 > 已有完整数学见证 > 历史候选路线；原始来源不改写",
             "effectiveRoute": "既有完整数学见证",
             "methodSourcePath": "资料/数据/方法与组合总表.json",
-            "methodSourceSHA256": "2588aa31779446416675540bd2d3f373942a102e2358bfad42b73ce5229b83a4",
+            "methodSourceSHA256": "bd53c786d49beb594216f000da55c3431349b7dff231a52547c0286fe304bb41",
             "methodRangeId": "M2-2017-Q13-WHOLE",
             "witnessSource": "work/astra-87-root-reviewed-content.json",
             "witnessSHA256": "648341a119165f08942578ed25bcf68300654fb777e3613cb41468304f5579f8"
@@ -7799,7 +7800,7 @@
             "priority": "本轮明确补正 > 已有完整数学见证 > 历史候选路线；原始来源不改写",
             "effectiveRoute": "既有完整数学见证",
             "methodSourcePath": "资料/数据/方法与组合总表.json",
-            "methodSourceSHA256": "2588aa31779446416675540bd2d3f373942a102e2358bfad42b73ce5229b83a4",
+            "methodSourceSHA256": "bd53c786d49beb594216f000da55c3431349b7dff231a52547c0286fe304bb41",
             "methodRangeId": "M2-2017-Q14-WHOLE",
             "witnessSource": "unit-LA-EIG-ACT-01.json",
             "witnessSHA256": "a5f43e4123f705cc01f1b04fcb6954455d00d2b9c968cd4837e79c78b9f61c52"
@@ -8010,7 +8011,7 @@
             "priority": "本轮明确补正 > 已有完整数学见证 > 历史候选路线；原始来源不改写",
             "effectiveRoute": "历史路线及本轮逐题补充",
             "methodSourcePath": "资料/数据/方法与组合总表.json",
-            "methodSourceSHA256": "2588aa31779446416675540bd2d3f373942a102e2358bfad42b73ce5229b83a4",
+            "methodSourceSHA256": "bd53c786d49beb594216f000da55c3431349b7dff231a52547c0286fe304bb41",
             "methodRangeId": "M2-2017-Q15-WHOLE",
             "witnessSource": "qa/学习主册-积分估计判敛主控核验.json",
             "witnessSHA256": "2eea0775c994a01cba4d853a4d6b36253280b4371748bf18f6222bed8502b7e2"
@@ -8233,7 +8234,7 @@
             "priority": "本轮明确补正 > 已有完整数学见证 > 历史候选路线；原始来源不改写",
             "effectiveRoute": "既有完整数学见证",
             "methodSourcePath": "资料/数据/方法与组合总表.json",
-            "methodSourceSHA256": "2588aa31779446416675540bd2d3f373942a102e2358bfad42b73ce5229b83a4",
+            "methodSourceSHA256": "bd53c786d49beb594216f000da55c3431349b7dff231a52547c0286fe304bb41",
             "methodRangeId": "M2-2017-Q16-WHOLE",
             "witnessSource": "work/astra-87-root-reviewed-content.json",
             "witnessSHA256": "648341a119165f08942578ed25bcf68300654fb777e3613cb41468304f5579f8"
@@ -8451,7 +8452,7 @@
             "priority": "本轮明确补正 > 已有完整数学见证 > 历史候选路线；原始来源不改写",
             "effectiveRoute": "既有完整数学见证",
             "methodSourcePath": "资料/数据/方法与组合总表.json",
-            "methodSourceSHA256": "2588aa31779446416675540bd2d3f373942a102e2358bfad42b73ce5229b83a4",
+            "methodSourceSHA256": "bd53c786d49beb594216f000da55c3431349b7dff231a52547c0286fe304bb41",
             "methodRangeId": "M2-2017-Q17-WHOLE",
             "witnessSource": "qa/求和极限与高阶导数-分类主控终裁.json",
             "witnessSHA256": "d83c0382dbacd95c0cad75104037a1eb7cf7f76171c61b13e904eb7d99c13bb2"
@@ -8604,7 +8605,7 @@
             "priority": "本轮明确补正 > 已有完整数学见证 > 历史候选路线；原始来源不改写",
             "effectiveRoute": "本轮补正",
             "methodSourcePath": "资料/数据/方法与组合总表.json",
-            "methodSourceSHA256": "2588aa31779446416675540bd2d3f373942a102e2358bfad42b73ce5229b83a4",
+            "methodSourceSHA256": "bd53c786d49beb594216f000da55c3431349b7dff231a52547c0286fe304bb41",
             "methodRangeId": "M2-2017-Q18-WHOLE",
             "witnessSource": null,
             "witnessSHA256": null
@@ -8755,7 +8756,7 @@
             "priority": "本轮明确补正 > 已有完整数学见证 > 历史候选路线；原始来源不改写",
             "effectiveRoute": "历史路线及本轮逐题补充",
             "methodSourcePath": "资料/数据/方法与组合总表.json",
-            "methodSourceSHA256": "2588aa31779446416675540bd2d3f373942a102e2358bfad42b73ce5229b83a4",
+            "methodSourceSHA256": "bd53c786d49beb594216f000da55c3431349b7dff231a52547c0286fe304bb41",
             "methodRangeId": "M2-2017-Q19-P01",
             "witnessSource": null,
             "witnessSHA256": null
@@ -8857,7 +8858,7 @@
             "priority": "本轮明确补正 > 已有完整数学见证 > 历史候选路线；原始来源不改写",
             "effectiveRoute": "历史路线及本轮逐题补充",
             "methodSourcePath": "资料/数据/方法与组合总表.json",
-            "methodSourceSHA256": "2588aa31779446416675540bd2d3f373942a102e2358bfad42b73ce5229b83a4",
+            "methodSourceSHA256": "bd53c786d49beb594216f000da55c3431349b7dff231a52547c0286fe304bb41",
             "methodRangeId": "M2-2017-Q19-P02",
             "witnessSource": null,
             "witnessSHA256": null
@@ -9080,7 +9081,7 @@
             "priority": "本轮明确补正 > 已有完整数学见证 > 历史候选路线；原始来源不改写",
             "effectiveRoute": "既有完整数学见证",
             "methodSourcePath": "资料/数据/方法与组合总表.json",
-            "methodSourceSHA256": "2588aa31779446416675540bd2d3f373942a102e2358bfad42b73ce5229b83a4",
+            "methodSourceSHA256": "bd53c786d49beb594216f000da55c3431349b7dff231a52547c0286fe304bb41",
             "methodRangeId": "M2-2017-Q20-WHOLE",
             "witnessSource": "work/astra-87-root-reviewed-content.json",
             "witnessSHA256": "648341a119165f08942578ed25bcf68300654fb777e3613cb41468304f5579f8"
@@ -9235,7 +9236,7 @@
             "priority": "本轮明确补正 > 已有完整数学见证 > 历史候选路线；原始来源不改写",
             "effectiveRoute": "历史路线及本轮逐题补充",
             "methodSourcePath": "资料/数据/方法与组合总表.json",
-            "methodSourceSHA256": "2588aa31779446416675540bd2d3f373942a102e2358bfad42b73ce5229b83a4",
+            "methodSourceSHA256": "bd53c786d49beb594216f000da55c3431349b7dff231a52547c0286fe304bb41",
             "methodRangeId": "M2-2017-Q21-WHOLE",
             "witnessSource": null,
             "witnessSHA256": null
@@ -9447,7 +9448,7 @@
             "priority": "本轮明确补正 > 已有完整数学见证 > 历史候选路线；原始来源不改写",
             "effectiveRoute": "既有完整数学见证",
             "methodSourcePath": "资料/数据/方法与组合总表.json",
-            "methodSourceSHA256": "2588aa31779446416675540bd2d3f373942a102e2358bfad42b73ce5229b83a4",
+            "methodSourceSHA256": "bd53c786d49beb594216f000da55c3431349b7dff231a52547c0286fe304bb41",
             "methodRangeId": "M2-2017-Q22-P01",
             "witnessSource": "unit-LA-COLUMN-SOL-01.json",
             "witnessSHA256": "7aece4e0dd168fee3821a3cb20c1320316312d670c7a075098517da605763598"
@@ -9554,7 +9555,7 @@
             "priority": "本轮明确补正 > 已有完整数学见证 > 历史候选路线；原始来源不改写",
             "effectiveRoute": "既有完整数学见证",
             "methodSourcePath": "资料/数据/方法与组合总表.json",
-            "methodSourceSHA256": "2588aa31779446416675540bd2d3f373942a102e2358bfad42b73ce5229b83a4",
+            "methodSourceSHA256": "bd53c786d49beb594216f000da55c3431349b7dff231a52547c0286fe304bb41",
             "methodRangeId": "M2-2017-Q22-P02",
             "witnessSource": "unit-LA-COLUMN-SOL-01.json",
             "witnessSHA256": "7aece4e0dd168fee3821a3cb20c1320316312d670c7a075098517da605763598"
@@ -9713,23 +9714,24 @@
           },
           "target": "求a及使二次型成为指定标准形的正交矩阵Q。",
           "why": "标准形缺第三个平方项意味着矩阵有零特征值，先由行列式求参数，再找正交特征向量。",
-          "firstAction": "把交叉项系数除2写出对称矩阵M。",
+          "firstAction": "把交叉项系数除2写出对称矩阵C。",
           "conditions": [
             "交叉项系数除2组成对称矩阵；正交变换必须用单位正交特征向量作列。"
           ],
           "steps": [
             "交叉项系数对半填成实对称C。正交标准形只有前两平方，第三系数为0，故C至少一个零特征值，detC=0。",
-            "\\[\n|C|=2(-a-1)-(a+4)-4(1-4)=6-3a=0\\Longrightarrow a=2\n\\]",
+            "\n\n\\[\n\n|C|=2(-a-1)-(a+4)-4(1-4)=6-3a=0\\Longrightarrow a=2\n\n\\]\n\n",
             "左上2阶子式为−3≠0，所以此时秩确为2，恰一个零方向。代a=2求全部特征值。",
-            "\\[\n|\\lambda I-C|=\\begin{vmatrix}\\lambda-2&-1&4\\\\-1&\\lambda+1&-1\\\\4&-1&\\lambda-2\\end{vmatrix}=\\lambda(\\lambda-6)(\\lambda+3)\n\\]",
+            "\n\n\\[\n\n|\\lambda I-C|=\\begin{vmatrix}\\lambda-2&-1&4\\\\-1&\\lambda+1&-1\\\\4&-1&\\lambda-2\\end{vmatrix}=\\lambda(\\lambda-6)(\\lambda+3)\n\n\\]\n\n写法按“四看”的相减提因子：在λE−C中作R₁←R₁−R₃，首行变为(λ−6,0,−(λ−6))，提出λ−6；沿该行展开后剩λ(λ+3)。根6、−3、0的和3等于trC，积0等于|C|。",
             "λ=6：解(C−6I)v=0，得到v₂=0、v₃=−v₁，取(1,0,−1)。λ=−3：得到v₃=v₁、v₂=−v₁，取(1,−1,1)。λ=0：得到v₃=v₁、v₂=2v₁，取(1,2,1)。三个方向两两点积0，长度分别√2、√3、√6。",
-            "\\[\nQ=\\begin{pmatrix}\\frac1{\\sqrt2}&\\frac1{\\sqrt3}&\\frac1{\\sqrt6}\\\\0&-\\frac1{\\sqrt3}&\\frac2{\\sqrt6}\\\\-\\frac1{\\sqrt2}&\\frac1{\\sqrt3}&\\frac1{\\sqrt6}\\end{pmatrix}\n\\]",
-            "\\[\nQ^{\\mathrm T}Q=I,\\quad CQ=Q\\operatorname{diag}(6,-3,0),\\quad Q^{\\mathrm T}CQ=\\operatorname{diag}(6,-3,0)\n\\]",
+            "\n\n\\[\n\nQ=\\begin{pmatrix}\\frac1{\\sqrt2}&\\frac1{\\sqrt3}&\\frac1{\\sqrt6}\\\\0&-\\frac1{\\sqrt3}&\\frac2{\\sqrt6}\\\\-\\frac1{\\sqrt2}&\\frac1{\\sqrt3}&\\frac1{\\sqrt6}\\end{pmatrix}\n\n\\]\n\n",
+            "\n\n\\[\n\nQ^{\\mathrm T}Q=I,\\quad CQ=Q\\operatorname{diag}(6,-3,0),\\quad Q^{\\mathrm T}CQ=\\operatorname{diag}(6,-3,0)\n\n\\]\n\n",
             "于是x=Qy化为6y₁²−3y₂²，第三系数0，完整回答a及一个正交Q。Q不唯一；前两列可互换但标准形的两个系数也要同换，第三列仍须零特征方向。"
           ],
           "preparationAdditions": [],
           "checks": [
-            "普通可逆矩阵不能代替正交矩阵；Q列顺序须与标准形对应。"
+            "普通可逆矩阵不能代替正交矩阵；Q列顺序须与标准形对应。",
+            "以三角倍加记账核特征多项式：R₁减R₃值不变，提因子λ−6不除参数；根和3、积0核迹与行列式。"
           ],
           "pitfalls": [
             "普通可逆矩阵不能代替正交矩阵",
@@ -9741,16 +9743,16 @@
           "sourceGapIsolated": false,
           "routeSource": {
             "priority": "本轮明确补正 > 已有完整数学见证 > 历史候选路线；原始来源不改写",
-            "effectiveRoute": "既有完整数学见证",
+            "effectiveRoute": "K4c当前主干方法与本范围已改正文；原完整见证保留供追溯",
             "methodSourcePath": "资料/数据/方法与组合总表.json",
-            "methodSourceSHA256": "2588aa31779446416675540bd2d3f373942a102e2358bfad42b73ce5229b83a4",
+            "methodSourceSHA256": "bd53c786d49beb594216f000da55c3431349b7dff231a52547c0286fe304bb41",
             "methodRangeId": "M2-2017-Q23-WHOLE",
             "witnessSource": "unit-LA-ORTH-02.json",
             "witnessSHA256": "d255a789a15425833107b6b64f46f582a82ecbbe3795bdcd3927562e64b1ca85"
           },
-          "review": "历史完整路线复用并核本轮差异",
+          "review": "本分支已自算与联动核读，独立复核待主控组织；不授已验收或学习完成",
           "typeId": "F07",
-          "typeFramework": "交叉系数对半写实对称矩阵→由缺失第三平方项列零特征条件求a并核秩→在该参数下求全部特征向量并单位化→将零方向放第3列、其他列与系数同序→验Q转置Q与Q转置AQ，交a及Q两项",
+          "typeFramework": "写实对称矩阵→四看求特征值并核迹与行列式→逐个特征空间，重根空间可加正交方程→单位化、按题设顺序拼Q→核点积及AQ=QΛ",
           "knowledgePrerequisiteEventIds": [
             "D08-concept-02",
             "D09-concept-02"
@@ -9784,7 +9786,7 @@
             "day": 10,
             "order": 7
           },
-          "effectiveAnswerFramework": "交叉系数对半写实对称矩阵→由缺失第三平方项列零特征条件求a并核秩→在该参数下求全部特征向量并单位化→将零方向放第3列、其他列与系数同序→验Q转置Q与Q转置AQ，交a及Q两项",
+          "effectiveAnswerFramework": "先区分第6天只读矩阵与第10天完整原问→由标准形缺一平方项得detA=0并核秩求a→λE−A作R₁减R₃提λ−6→求三个特征方向并单位化→按标准形排Q→核QᵀQ及AQ=QΛ，交a、Q和标准形",
           "rangeSpecificFramework": true
         }
       ],
@@ -9917,7 +9919,7 @@
             "priority": "本轮明确补正 > 已有完整数学见证 > 历史候选路线；原始来源不改写",
             "effectiveRoute": "历史路线及本轮逐题补充",
             "methodSourcePath": "资料/数据/方法与组合总表.json",
-            "methodSourceSHA256": "2588aa31779446416675540bd2d3f373942a102e2358bfad42b73ce5229b83a4",
+            "methodSourceSHA256": "bd53c786d49beb594216f000da55c3431349b7dff231a52547c0286fe304bb41",
             "methodRangeId": "M2-2018-Q01-WHOLE",
             "witnessSource": null,
             "witnessSHA256": null
@@ -10094,7 +10096,7 @@
             "priority": "本轮明确补正 > 已有完整数学见证 > 历史候选路线；原始来源不改写",
             "effectiveRoute": "历史路线及本轮逐题补充",
             "methodSourcePath": "资料/数据/方法与组合总表.json",
-            "methodSourceSHA256": "2588aa31779446416675540bd2d3f373942a102e2358bfad42b73ce5229b83a4",
+            "methodSourceSHA256": "bd53c786d49beb594216f000da55c3431349b7dff231a52547c0286fe304bb41",
             "methodRangeId": "M2-2018-Q02-WHOLE",
             "witnessSource": null,
             "witnessSHA256": null
@@ -10289,7 +10291,7 @@
             "priority": "本轮明确补正 > 已有完整数学见证 > 历史候选路线；原始来源不改写",
             "effectiveRoute": "历史路线及本轮逐题补充",
             "methodSourcePath": "资料/数据/方法与组合总表.json",
-            "methodSourceSHA256": "2588aa31779446416675540bd2d3f373942a102e2358bfad42b73ce5229b83a4",
+            "methodSourceSHA256": "bd53c786d49beb594216f000da55c3431349b7dff231a52547c0286fe304bb41",
             "methodRangeId": "M2-2018-Q03-WHOLE",
             "witnessSource": null,
             "witnessSHA256": null
@@ -10460,7 +10462,7 @@
             "priority": "本轮明确补正 > 已有完整数学见证 > 历史候选路线；原始来源不改写",
             "effectiveRoute": "历史路线及本轮逐题补充",
             "methodSourcePath": "资料/数据/方法与组合总表.json",
-            "methodSourceSHA256": "2588aa31779446416675540bd2d3f373942a102e2358bfad42b73ce5229b83a4",
+            "methodSourceSHA256": "bd53c786d49beb594216f000da55c3431349b7dff231a52547c0286fe304bb41",
             "methodRangeId": "M2-2018-Q04-WHOLE",
             "witnessSource": null,
             "witnessSHA256": null
@@ -10693,7 +10695,7 @@
             "priority": "本轮明确补正 > 已有完整数学见证 > 历史候选路线；原始来源不改写",
             "effectiveRoute": "历史路线及本轮逐题补充",
             "methodSourcePath": "资料/数据/方法与组合总表.json",
-            "methodSourceSHA256": "2588aa31779446416675540bd2d3f373942a102e2358bfad42b73ce5229b83a4",
+            "methodSourceSHA256": "bd53c786d49beb594216f000da55c3431349b7dff231a52547c0286fe304bb41",
             "methodRangeId": "M2-2018-Q05-WHOLE",
             "witnessSource": "work/agents/remaining-math/improper-classification.json",
             "witnessSHA256": "4ca51c8e546273cefe87a016aea41de356c6a5f1233df782de116de09513d9bd"
@@ -10956,7 +10958,7 @@
             "priority": "本轮明确补正 > 已有完整数学见证 > 历史候选路线；原始来源不改写",
             "effectiveRoute": "既有完整数学见证",
             "methodSourcePath": "资料/数据/方法与组合总表.json",
-            "methodSourceSHA256": "2588aa31779446416675540bd2d3f373942a102e2358bfad42b73ce5229b83a4",
+            "methodSourceSHA256": "bd53c786d49beb594216f000da55c3431349b7dff231a52547c0286fe304bb41",
             "methodRangeId": "M2-2018-Q06-WHOLE",
             "witnessSource": "work/astra-87-root-reviewed-content.json",
             "witnessSHA256": "648341a119165f08942578ed25bcf68300654fb777e3613cb41468304f5579f8"
@@ -11172,24 +11174,19 @@
             }
           },
           "target": "选出与给定三阶上三角矩阵相似者。",
-          "why": "都只有特征值1；用(A−I)²是否为0区分本组候选。",
-          "firstAction": "令N=A−I，算N²并记N²≠0。",
+          "why": "所有候选都具有相同的唯一特征值，要再找相似必保留的量；减该特征值单位阵后的秩就是已在可对角化判别中使用的量，可以直接排除候选。",
+          "firstAction": "记原矩阵为J，分别对J和各选项减E，求秩并比较。",
           "conditions": [
-            "只对本组3阶且仅特征值1的矩阵使用该筛选；一般矩阵同特征值不够。"
+            "本题是单项选择，四个选项中恰有一个符合；秩不同可否定相似，秩相同不能一般证明相似。"
           ],
           "steps": [
-            "记原矩阵J。先看J−I的平方：它非零，而另外三个选项减I后的平方都为零，这个性质在相似下保留。这样先排三项，再给剩下项明确构造，避免把必要条件误当充分。",
-            "\\[\nJ-I=\\begin{pmatrix}0&1&0\\\\0&0&1\\\\0&0&0\\end{pmatrix},\\quad (J-I)^2=\\begin{pmatrix}0&0&1\\\\0&0&0\\\\0&0&0\\end{pmatrix}\\ne O\n\\]",
-            "B、C、D各自减I后只含同一行或同一列方向，直接乘两次均得0。因此不能与J相似；若它们相似，平方会是可逆共轭的同一个非零矩阵。",
-            "\\[\nT=P^{-1}JP\\Longrightarrow (T-I)^2=P^{-1}(J-I)^2P\n\\]",
-            "对A项T，求JP=PT。取p₁=e₁、p₃=e₃，再由目标第3列要求Jp₃=−p₁+p₂+p₃，得到p₂=e₁+e₂；第2列也核Jp₂=p₁+p₂。",
-            "\\[\nP=\\begin{pmatrix}1&1&0\\\\0&1&0\\\\0&0&1\\end{pmatrix},\\quad |P|=1,\\quad JP=PT=\\begin{pmatrix}1&2&0\\\\0&1&1\\\\0&0&1\\end{pmatrix}\n\\]",
-            "P可逆，故P⁻¹JP=T，即A项与J相似，选A。原题四项已全部判定。"
+            "五个矩阵都是上三角，对角元均为1。若 $T=P^{-1}JP$，则 $T-E=P^{-1}(J-E)P$，所以 $r(T-E)=r(J-E)$。",
+            "$J-E=\\begin{pmatrix}0&1&0\\\\0&0&1\\\\0&0&0\\end{pmatrix}$ 的秩为2。A、B、C、D四个选项减E后的秩依次为2、1、1、1，故B、C、D不相似。按单选唯一性，选A。",
+            "可选充分性验算：A项记为T，取 $P=\\begin{pmatrix}1&1&0\\\\0&1&0\\\\0&0&1\\end{pmatrix}$，有 $|P|=1$、$JP=PT$，确证A项相似；不把同秩本身当充分条件。原平方不变量法留作教师对比，不另立主干。"
           ],
           "preparationAdditions": [],
           "checks": [
-            "不能把特征值相同当充分条件",
-            "同秩一般也不足以保证相似"
+            "先核原矩阵与选项减的是同一个E；秩分别2、2、1、1、1。需要独立证明正面结论时用可逆P的JP=PT，不能仅写秩相同。"
           ],
           "pitfalls": [
             "不能把特征值相同当充分条件",
@@ -11201,16 +11198,16 @@
           "sourceGapIsolated": false,
           "routeSource": {
             "priority": "本轮明确补正 > 已有完整数学见证 > 历史候选路线；原始来源不改写",
-            "effectiveRoute": "既有完整数学见证",
+            "effectiveRoute": "K4c当前主干方法与本范围已改正文；原完整见证保留供追溯",
             "methodSourcePath": "资料/数据/方法与组合总表.json",
-            "methodSourceSHA256": "2588aa31779446416675540bd2d3f373942a102e2358bfad42b73ce5229b83a4",
+            "methodSourceSHA256": "bd53c786d49beb594216f000da55c3431349b7dff231a52547c0286fe304bb41",
             "methodRangeId": "M2-2018-Q07-WHOLE",
             "witnessSource": "unit-LA-SIM-TEST-01.json",
             "witnessSHA256": "191c7ec0540e7a3965803cae69a3014b00484b025cd62141539138b6cd27fbec"
           },
-          "review": "历史完整路线复用并核本轮差异",
+          "review": "本分支已自算与联动核读，独立复核待主控组织；不授已验收或学习完成",
           "typeId": "E02",
-          "typeFramework": "先用相似不变量排除不合者→重根还需核特征空间/幂秩→对保留者构造可逆共轭见证→分别交全部判断",
+          "typeFramework": "小题先比特征值及每个重根处的r(X−λE)等不变量，不同即排除→对角目标以实数域可对角化四步及同特征值判相似→单选排除后交唯一项；证明题另给充分依据，不能把不变量相同当一般充分条件",
           "knowledgePrerequisiteEventIds": [
             "D06-concept-02",
             "D07-concept-02"
@@ -11244,7 +11241,8 @@
             "day": 7,
             "order": 9
           },
-          "effectiveAnswerFramework": "先用相似不变量排除不合者→重根还需核特征空间/幂秩→对保留者构造可逆共轭见证→分别交全部判断"
+          "effectiveAnswerFramework": "五个上三角矩阵先读唯一特征值1→逐个减E并求秩→用相似保r(X−E)排除秩不符的三个选项→按单选唯一性交余项→需要充分性验算时另核可逆P的JP=PT",
+          "rangeSpecificFramework": true
         }
       ],
       "classroomReadiness": "教师资料与路线已定位；每次实际释放时按本日实施稿及真实反馈展开；完整教学成效待实学。",
@@ -11440,7 +11438,7 @@
             "priority": "本轮明确补正 > 已有完整数学见证 > 历史候选路线；原始来源不改写",
             "effectiveRoute": "既有完整数学见证",
             "methodSourcePath": "资料/数据/方法与组合总表.json",
-            "methodSourceSHA256": "2588aa31779446416675540bd2d3f373942a102e2358bfad42b73ce5229b83a4",
+            "methodSourceSHA256": "bd53c786d49beb594216f000da55c3431349b7dff231a52547c0286fe304bb41",
             "methodRangeId": "M2-2018-Q08-WHOLE",
             "witnessSource": "unit-LA-RANK-01.json",
             "witnessSHA256": "5121326c5f253598b5f3e308a66e7a00694bb01865666aed204e163a67d7b1fc"
@@ -11597,7 +11595,7 @@
             "priority": "本轮明确补正 > 已有完整数学见证 > 历史候选路线；原始来源不改写",
             "effectiveRoute": "R5当前明确修订，历史来源保留但不回灌旧路线",
             "methodSourcePath": "资料/数据/方法与组合总表.json",
-            "methodSourceSHA256": "2588aa31779446416675540bd2d3f373942a102e2358bfad42b73ce5229b83a4",
+            "methodSourceSHA256": "bd53c786d49beb594216f000da55c3431349b7dff231a52547c0286fe304bb41",
             "methodRangeId": "M2-2018-Q09-WHOLE",
             "witnessSource": "work/astra-87-root-reviewed-content.json",
             "witnessSHA256": "648341a119165f08942578ed25bcf68300654fb777e3613cb41468304f5579f8",
@@ -11787,7 +11785,7 @@
             "priority": "本轮明确补正 > 已有完整数学见证 > 历史候选路线；原始来源不改写",
             "effectiveRoute": "历史路线及本轮逐题补充",
             "methodSourcePath": "资料/数据/方法与组合总表.json",
-            "methodSourceSHA256": "2588aa31779446416675540bd2d3f373942a102e2358bfad42b73ce5229b83a4",
+            "methodSourceSHA256": "bd53c786d49beb594216f000da55c3431349b7dff231a52547c0286fe304bb41",
             "methodRangeId": "M2-2018-Q10-WHOLE",
             "witnessSource": null,
             "witnessSHA256": null
@@ -11999,7 +11997,7 @@
             "priority": "本轮明确补正 > 已有完整数学见证 > 历史候选路线；原始来源不改写",
             "effectiveRoute": "历史路线及本轮逐题补充",
             "methodSourcePath": "资料/数据/方法与组合总表.json",
-            "methodSourceSHA256": "2588aa31779446416675540bd2d3f373942a102e2358bfad42b73ce5229b83a4",
+            "methodSourceSHA256": "bd53c786d49beb594216f000da55c3431349b7dff231a52547c0286fe304bb41",
             "methodRangeId": "M2-2018-Q11-WHOLE",
             "witnessSource": "work/agents/remaining-math/improper-classification.json",
             "witnessSHA256": "4ca51c8e546273cefe87a016aea41de356c6a5f1233df782de116de09513d9bd"
@@ -12193,7 +12191,7 @@
             "priority": "本轮明确补正 > 已有完整数学见证 > 历史候选路线；原始来源不改写",
             "effectiveRoute": "既有完整数学见证",
             "methodSourcePath": "资料/数据/方法与组合总表.json",
-            "methodSourceSHA256": "2588aa31779446416675540bd2d3f373942a102e2358bfad42b73ce5229b83a4",
+            "methodSourceSHA256": "bd53c786d49beb594216f000da55c3431349b7dff231a52547c0286fe304bb41",
             "methodRangeId": "M2-2018-Q12-WHOLE",
             "witnessSource": "work/astra-87-root-reviewed-content.json",
             "witnessSHA256": "648341a119165f08942578ed25bcf68300654fb777e3613cb41468304f5579f8"
@@ -12379,7 +12377,7 @@
             "priority": "本轮明确补正 > 已有完整数学见证 > 历史候选路线；原始来源不改写",
             "effectiveRoute": "历史路线及本轮逐题补充",
             "methodSourcePath": "资料/数据/方法与组合总表.json",
-            "methodSourceSHA256": "2588aa31779446416675540bd2d3f373942a102e2358bfad42b73ce5229b83a4",
+            "methodSourceSHA256": "bd53c786d49beb594216f000da55c3431349b7dff231a52547c0286fe304bb41",
             "methodRangeId": "M2-2018-Q13-WHOLE",
             "witnessSource": null,
             "witnessSHA256": null
@@ -12560,27 +12558,19 @@
             }
           },
           "target": "由A对基向量的作用求实特征值。",
-          "why": "三个向量线性无关，可作为一组基，将每个作用系数按列写矩阵。",
-          "firstAction": "令\\(P=(\\alpha_1,\\alpha_2,\\alpha_3)\\)，按给定作用的系数逐列写\\(AP=PC\\)，其中\\(C=\\begin{pmatrix}2&0&0\\\\1&1&-1\\\\1&2&1\\end{pmatrix}\\)。",
+          "why": "三列独立使题给作用可用作基坐标；把同一次作用写成相似的坐标矩阵，便能直接用其特征多项式筛出全部实根，避免重新证明坐标方程唯一性。",
+          "firstAction": "令P=(α₁,α₂,α₃)，按三个像的系数逐列写AP=PC，再用P可逆把所求转到C。",
           "conditions": [
-            "P=(α1,α2,α3)可逆；相似矩阵特征值相同。"
+            "α₁、α₂、α₃线性无关，故P可逆；只求实特征值，不额外计算复根。"
           ],
           "steps": [
-            "题给三向量线性无关，把它们拼成P=(α₁,α₂,α₃)就是可逆矩阵，所以每个向量都能唯一写为它们的系数组合。先按三个给定作用读出系数矩阵，保留每一列的顺序。",
-            "\\[\nAP=P\\begin{pmatrix}2&0&0\\\\1&1&-1\\\\1&2&1\\end{pmatrix}\n\\]",
-            "要证明唯一实特征值，不能只找出一个方向就停。设λ为任一实特征值，β=t₁α₁+t₂α₂+t₃α₃≠0，写Aβ=λβ，因表示唯一，三个坐标系数分别相等。",
-            "\\[\n\\begin{cases}(2-\\lambda)t_1=0,\\\\t_1+(1-\\lambda)t_2-t_3=0,\\\\t_1+2t_2+(1-\\lambda)t_3=0.\\end{cases}\n\\]",
-            "若λ≠2，第1式给t₁=0，第2式给t₃=(1−λ)t₂，代第3式：",
-            "\\[\n[2+(1-\\lambda)^2]t_2=0\n\\]",
-            "λ为实数，方括号严格大于0，故t₂=0、t₃=0，与β非零矛盾。因此任何实特征值都只能是2。",
-            "再证明2确实存在。取β=α₁+α₃，因原组独立它非零；直接相加题给两条作用。",
-            "\\[\nA(\\alpha_1+\\alpha_3)=(2\\alpha_1+\\alpha_2+\\alpha_3)+(-\\alpha_2+\\alpha_3)=2(\\alpha_1+\\alpha_3)\n\\]",
-            "所以唯一实特征值是2。原题没有要求求非实根，本路线不需要先学复数特征值或完整特征多项式。"
+            "将给定作用按列写成 $AP=PC$，其中 $C=\\begin{pmatrix}2&0&0\\\\1&1&-1\\\\1&2&1\\end{pmatrix}$。P可逆，所以 $P^{-1}AP=C$，A、C特征多项式相同。",
+            "沿 $\\lambda E-C$ 第一行展开：\n\n\\[\n\n|\\lambda E-C|=(\\lambda-2)\\begin{vmatrix}\\lambda-1&1\\\\-2&\\lambda-1\\end{vmatrix}=(\\lambda-2)[(\\lambda-1)^2+2].\n\n\\]\n\n",
+            "对实数λ，方括号恒正，故唯一实根为2。再由题给作用相加，有 $A(\\alpha_1+\\alpha_3)=2(\\alpha_1+\\alpha_3)$；原组独立保证该向量非零，核实2确为特征值。填空写2。"
           ],
           "preparationAdditions": [],
           "checks": [
-            "系数不能按行排",
-            "只问实特征值，非全部复根"
+            "系数按列排，不横排；原作用相加核2的非零特征向量。只问实根，不能强求实根的和等于迹4；多项式λ²系数−4核对迹。"
           ],
           "pitfalls": [
             "系数不能按行排",
@@ -12592,19 +12582,20 @@
           "sourceGapIsolated": false,
           "routeSource": {
             "priority": "本轮明确补正 > 已有完整数学见证 > 历史候选路线；原始来源不改写",
-            "effectiveRoute": "既有完整数学见证",
+            "effectiveRoute": "K4c当前主干方法与本范围已改正文；原完整见证保留供追溯",
             "methodSourcePath": "资料/数据/方法与组合总表.json",
-            "methodSourceSHA256": "2588aa31779446416675540bd2d3f373942a102e2358bfad42b73ce5229b83a4",
+            "methodSourceSHA256": "bd53c786d49beb594216f000da55c3431349b7dff231a52547c0286fe304bb41",
             "methodRangeId": "M2-2018-Q14-WHOLE",
             "witnessSource": "unit-LA-EIG-REAL-01.json",
             "witnessSHA256": "36e5b4e828b16569cb08a18e2f58821476343d627ff7e9b7d28345fadbc98ab1"
           },
-          "review": "历史完整路线复用并核本轮差异",
+          "review": "本分支已自算与联动核读，独立复核待主控组织；不授已验收或学习完成",
           "typeId": "E04",
-          "typeFramework": "由基向量作用按列写坐标关系→用系数唯一性求所问实特征值→证明没有遗漏→不擅加原问未要的复根",
+          "typeFramework": "把基向量作用系数按列写AP=PC→核P可逆得A与C相似→求|λE−C|的实根→核实根确有非零特征向量并按所问作答",
           "knowledgePrerequisiteEventIds": [
             "D06-concept-02",
-            "D04-concept-02"
+            "D04-concept-02",
+            "D07-concept-02"
           ],
           "answerDeliveryEventId": "D07-question-07",
           "motherExample": {
@@ -12635,7 +12626,8 @@
             "day": 7,
             "order": 10
           },
-          "effectiveAnswerFramework": "由基向量作用按列写坐标关系→用系数唯一性求所问实特征值→证明没有遗漏→不擅加原问未要的复根"
+          "effectiveAnswerFramework": "令P=(α₁,α₂,α₃)并由无关证可逆→按题给作用逐列写AP=PC→沿λE−C首行展开保留二次括号→只判全部实根→用非零α₁+α₃乘回验根，不将实根之和当全部谱之和",
+          "rangeSpecificFramework": true
         }
       ],
       "classroomReadiness": "教师资料与路线已定位；每次实际释放时按本日实施稿及真实反馈展开；完整教学成效待实学。",
@@ -12781,7 +12773,7 @@
             "priority": "本轮明确补正 > 已有完整数学见证 > 历史候选路线；原始来源不改写",
             "effectiveRoute": "历史路线及本轮逐题补充",
             "methodSourcePath": "资料/数据/方法与组合总表.json",
-            "methodSourceSHA256": "2588aa31779446416675540bd2d3f373942a102e2358bfad42b73ce5229b83a4",
+            "methodSourceSHA256": "bd53c786d49beb594216f000da55c3431349b7dff231a52547c0286fe304bb41",
             "methodRangeId": "M2-2018-Q15-WHOLE",
             "witnessSource": null,
             "witnessSHA256": null
@@ -12981,7 +12973,7 @@
             "priority": "本轮明确补正 > 已有完整数学见证 > 历史候选路线；原始来源不改写",
             "effectiveRoute": "历史路线及本轮逐题补充",
             "methodSourcePath": "资料/数据/方法与组合总表.json",
-            "methodSourceSHA256": "2588aa31779446416675540bd2d3f373942a102e2358bfad42b73ce5229b83a4",
+            "methodSourceSHA256": "bd53c786d49beb594216f000da55c3431349b7dff231a52547c0286fe304bb41",
             "methodRangeId": "M2-2018-Q16-P01",
             "witnessSource": null,
             "witnessSHA256": null
@@ -13083,7 +13075,7 @@
             "priority": "本轮明确补正 > 已有完整数学见证 > 历史候选路线；原始来源不改写",
             "effectiveRoute": "历史路线及本轮逐题补充",
             "methodSourcePath": "资料/数据/方法与组合总表.json",
-            "methodSourceSHA256": "2588aa31779446416675540bd2d3f373942a102e2358bfad42b73ce5229b83a4",
+            "methodSourceSHA256": "bd53c786d49beb594216f000da55c3431349b7dff231a52547c0286fe304bb41",
             "methodRangeId": "M2-2018-Q16-P02",
             "witnessSource": null,
             "witnessSHA256": null
@@ -13326,7 +13318,7 @@
             "priority": "本轮明确补正 > 已有完整数学见证 > 历史候选路线；原始来源不改写",
             "effectiveRoute": "历史路线及本轮逐题补充",
             "methodSourcePath": "资料/数据/方法与组合总表.json",
-            "methodSourceSHA256": "2588aa31779446416675540bd2d3f373942a102e2358bfad42b73ce5229b83a4",
+            "methodSourceSHA256": "bd53c786d49beb594216f000da55c3431349b7dff231a52547c0286fe304bb41",
             "methodRangeId": "M2-2018-Q17-WHOLE",
             "witnessSource": "work/agents/remaining-math/route-closure.json",
             "witnessSHA256": "223e6cf2c4d2209f126b52739d2d924c51fa26b7c45b14fd059ed7a3916fb0c4"
@@ -13478,7 +13470,7 @@
             "priority": "本轮明确补正 > 已有完整数学见证 > 历史候选路线；原始来源不改写",
             "effectiveRoute": "历史路线及本轮逐题补充",
             "methodSourcePath": "资料/数据/方法与组合总表.json",
-            "methodSourceSHA256": "2588aa31779446416675540bd2d3f373942a102e2358bfad42b73ce5229b83a4",
+            "methodSourceSHA256": "bd53c786d49beb594216f000da55c3431349b7dff231a52547c0286fe304bb41",
             "methodRangeId": "M2-2018-Q18-WHOLE",
             "witnessSource": null,
             "witnessSHA256": null
@@ -13639,7 +13631,7 @@
             "priority": "本轮明确补正 > 已有完整数学见证 > 历史候选路线；原始来源不改写",
             "effectiveRoute": "历史路线及本轮逐题补充",
             "methodSourcePath": "资料/数据/方法与组合总表.json",
-            "methodSourceSHA256": "2588aa31779446416675540bd2d3f373942a102e2358bfad42b73ce5229b83a4",
+            "methodSourceSHA256": "bd53c786d49beb594216f000da55c3431349b7dff231a52547c0286fe304bb41",
             "methodRangeId": "M2-2018-Q19-WHOLE",
             "witnessSource": null,
             "witnessSHA256": null
@@ -13826,7 +13818,7 @@
             "priority": "本轮明确补正 > 已有完整数学见证 > 历史候选路线；原始来源不改写",
             "effectiveRoute": "历史路线及本轮逐题补充",
             "methodSourcePath": "资料/数据/方法与组合总表.json",
-            "methodSourceSHA256": "2588aa31779446416675540bd2d3f373942a102e2358bfad42b73ce5229b83a4",
+            "methodSourceSHA256": "bd53c786d49beb594216f000da55c3431349b7dff231a52547c0286fe304bb41",
             "methodRangeId": "M2-2018-Q20-WHOLE",
             "witnessSource": "qa/学习主册-面积物理微元主控核验.json",
             "witnessSHA256": "f14637d7b953397745b77f7f7f7ab25ed6e0e9e0b92a412fc2a9bbf9297fc33b"
@@ -14014,7 +14006,7 @@
             "priority": "本轮明确补正 > 已有完整数学见证 > 历史候选路线；原始来源不改写",
             "effectiveRoute": "历史路线及本轮逐题补充",
             "methodSourcePath": "资料/数据/方法与组合总表.json",
-            "methodSourceSHA256": "2588aa31779446416675540bd2d3f373942a102e2358bfad42b73ce5229b83a4",
+            "methodSourceSHA256": "bd53c786d49beb594216f000da55c3431349b7dff231a52547c0286fe304bb41",
             "methodRangeId": "M2-2018-Q21-WHOLE",
             "witnessSource": null,
             "witnessSHA256": null
@@ -14240,7 +14232,7 @@
             "priority": "本轮明确补正 > 已有完整数学见证 > 历史候选路线；原始来源不改写",
             "effectiveRoute": "既有完整数学见证",
             "methodSourcePath": "资料/数据/方法与组合总表.json",
-            "methodSourceSHA256": "2588aa31779446416675540bd2d3f373942a102e2358bfad42b73ce5229b83a4",
+            "methodSourceSHA256": "bd53c786d49beb594216f000da55c3431349b7dff231a52547c0286fe304bb41",
             "methodRangeId": "M2-2018-Q22-P01",
             "witnessSource": "unit-LA-QUAD-01.json",
             "witnessSHA256": "ddd78a30de0349a9234b57a7ae3b91bb840466fb4631489d37f370b3b6cf32d0"
@@ -14352,7 +14344,7 @@
             "priority": "本轮明确补正 > 已有完整数学见证 > 历史候选路线；原始来源不改写",
             "effectiveRoute": "既有完整数学见证",
             "methodSourcePath": "资料/数据/方法与组合总表.json",
-            "methodSourceSHA256": "2588aa31779446416675540bd2d3f373942a102e2358bfad42b73ce5229b83a4",
+            "methodSourceSHA256": "bd53c786d49beb594216f000da55c3431349b7dff231a52547c0286fe304bb41",
             "methodRangeId": "M2-2018-Q22-P02",
             "witnessSource": "unit-LA-QUAD-01.json",
             "witnessSHA256": "ddd78a30de0349a9234b57a7ae3b91bb840466fb4631489d37f370b3b6cf32d0"
@@ -14578,7 +14570,7 @@
             "priority": "本轮明确补正 > 已有完整数学见证 > 历史候选路线；原始来源不改写",
             "effectiveRoute": "既有完整数学见证",
             "methodSourcePath": "资料/数据/方法与组合总表.json",
-            "methodSourceSHA256": "2588aa31779446416675540bd2d3f373942a102e2358bfad42b73ce5229b83a4",
+            "methodSourceSHA256": "bd53c786d49beb594216f000da55c3431349b7dff231a52547c0286fe304bb41",
             "methodRangeId": "M2-2018-Q23-P01",
             "witnessSource": "unit-LA-SING-MEQ-01.json",
             "witnessSHA256": "60fcc56bcd678632e4799ff72bfc63126d02f6ccb91b5280f743f378b5c3a240"
@@ -14705,7 +14697,7 @@
             "priority": "本轮明确补正 > 已有完整数学见证 > 历史候选路线；原始来源不改写",
             "effectiveRoute": "既有完整数学见证",
             "methodSourcePath": "资料/数据/方法与组合总表.json",
-            "methodSourceSHA256": "2588aa31779446416675540bd2d3f373942a102e2358bfad42b73ce5229b83a4",
+            "methodSourceSHA256": "bd53c786d49beb594216f000da55c3431349b7dff231a52547c0286fe304bb41",
             "methodRangeId": "M2-2018-Q23-P02",
             "witnessSource": "unit-LA-SING-MEQ-01.json",
             "witnessSHA256": "60fcc56bcd678632e4799ff72bfc63126d02f6ccb91b5280f743f378b5c3a240"
@@ -14874,7 +14866,7 @@
             "priority": "本轮明确补正 > 已有完整数学见证 > 历史候选路线；原始来源不改写",
             "effectiveRoute": "历史路线及本轮逐题补充",
             "methodSourcePath": "资料/数据/方法与组合总表.json",
-            "methodSourceSHA256": "2588aa31779446416675540bd2d3f373942a102e2358bfad42b73ce5229b83a4",
+            "methodSourceSHA256": "bd53c786d49beb594216f000da55c3431349b7dff231a52547c0286fe304bb41",
             "methodRangeId": "M2-2019-Q01-WHOLE",
             "witnessSource": null,
             "witnessSHA256": null
@@ -15043,7 +15035,7 @@
             "priority": "本轮明确补正 > 已有完整数学见证 > 历史候选路线；原始来源不改写",
             "effectiveRoute": "既有完整数学见证",
             "methodSourcePath": "资料/数据/方法与组合总表.json",
-            "methodSourceSHA256": "2588aa31779446416675540bd2d3f373942a102e2358bfad42b73ce5229b83a4",
+            "methodSourceSHA256": "bd53c786d49beb594216f000da55c3431349b7dff231a52547c0286fe304bb41",
             "methodRangeId": "M2-2019-Q02-WHOLE",
             "witnessSource": "work/astra-87-root-reviewed-content.json",
             "witnessSHA256": "648341a119165f08942578ed25bcf68300654fb777e3613cb41468304f5579f8"
@@ -15512,7 +15504,7 @@
             "priority": "本轮明确补正 > 已有完整数学见证 > 历史候选路线；原始来源不改写",
             "effectiveRoute": "既有完整数学见证",
             "methodSourcePath": "资料/数据/方法与组合总表.json",
-            "methodSourceSHA256": "2588aa31779446416675540bd2d3f373942a102e2358bfad42b73ce5229b83a4",
+            "methodSourceSHA256": "bd53c786d49beb594216f000da55c3431349b7dff231a52547c0286fe304bb41",
             "methodRangeId": "M2-2019-Q04-WHOLE",
             "witnessSource": "work/astra-87-root-reviewed-content.json",
             "witnessSHA256": "648341a119165f08942578ed25bcf68300654fb777e3613cb41468304f5579f8"
@@ -15751,7 +15743,7 @@
             "priority": "本轮明确补正 > 已有完整数学见证 > 历史候选路线；原始来源不改写",
             "effectiveRoute": "既有完整数学见证",
             "methodSourcePath": "资料/数据/方法与组合总表.json",
-            "methodSourceSHA256": "2588aa31779446416675540bd2d3f373942a102e2358bfad42b73ce5229b83a4",
+            "methodSourceSHA256": "bd53c786d49beb594216f000da55c3431349b7dff231a52547c0286fe304bb41",
             "methodRangeId": "M2-2019-Q05-WHOLE",
             "witnessSource": "work/astra-87-root-reviewed-content.json",
             "witnessSHA256": "648341a119165f08942578ed25bcf68300654fb777e3613cb41468304f5579f8"
@@ -15918,7 +15910,7 @@
             "priority": "本轮明确补正 > 已有完整数学见证 > 历史候选路线；原始来源不改写",
             "effectiveRoute": "历史路线及本轮逐题补充",
             "methodSourcePath": "资料/数据/方法与组合总表.json",
-            "methodSourceSHA256": "2588aa31779446416675540bd2d3f373942a102e2358bfad42b73ce5229b83a4",
+            "methodSourceSHA256": "bd53c786d49beb594216f000da55c3431349b7dff231a52547c0286fe304bb41",
             "methodRangeId": "M2-2019-Q06-WHOLE",
             "witnessSource": null,
             "witnessSHA256": null
@@ -16144,7 +16136,7 @@
             "priority": "本轮明确补正 > 已有完整数学见证 > 历史候选路线；原始来源不改写",
             "effectiveRoute": "既有完整数学见证",
             "methodSourcePath": "资料/数据/方法与组合总表.json",
-            "methodSourceSHA256": "2588aa31779446416675540bd2d3f373942a102e2358bfad42b73ce5229b83a4",
+            "methodSourceSHA256": "bd53c786d49beb594216f000da55c3431349b7dff231a52547c0286fe304bb41",
             "methodRangeId": "M2-2019-Q07-WHOLE",
             "witnessSource": "unit-LA-ADJ-RANK-01.json",
             "witnessSHA256": "a6bd2c4b54dfc986e5fd32f90f73da9e9d9b17d3056b1bcff24892e445bb6908"
@@ -16348,7 +16340,7 @@
             "priority": "本轮明确补正 > 已有完整数学见证 > 历史候选路线；原始来源不改写",
             "effectiveRoute": "既有完整数学见证",
             "methodSourcePath": "资料/数据/方法与组合总表.json",
-            "methodSourceSHA256": "2588aa31779446416675540bd2d3f373942a102e2358bfad42b73ce5229b83a4",
+            "methodSourceSHA256": "bd53c786d49beb594216f000da55c3431349b7dff231a52547c0286fe304bb41",
             "methodRangeId": "M2-2019-Q08-WHOLE",
             "witnessSource": "unit-LA-QUAD-SPECTRAL-01.json",
             "witnessSHA256": "8070372bd41ac9a0cc1d74066b90f1ddf7bd5479d8d157bdbe78f38ad66b2429"
@@ -16505,7 +16497,7 @@
             "priority": "本轮明确补正 > 已有完整数学见证 > 历史候选路线；原始来源不改写",
             "effectiveRoute": "R5当前明确修订，历史来源保留但不回灌旧路线",
             "methodSourcePath": "资料/数据/方法与组合总表.json",
-            "methodSourceSHA256": "2588aa31779446416675540bd2d3f373942a102e2358bfad42b73ce5229b83a4",
+            "methodSourceSHA256": "bd53c786d49beb594216f000da55c3431349b7dff231a52547c0286fe304bb41",
             "methodRangeId": "M2-2019-Q09-WHOLE",
             "witnessSource": null,
             "witnessSHA256": null,
@@ -16703,7 +16695,7 @@
             "priority": "本轮明确补正 > 已有完整数学见证 > 历史候选路线；原始来源不改写",
             "effectiveRoute": "历史路线及本轮逐题补充",
             "methodSourcePath": "资料/数据/方法与组合总表.json",
-            "methodSourceSHA256": "2588aa31779446416675540bd2d3f373942a102e2358bfad42b73ce5229b83a4",
+            "methodSourceSHA256": "bd53c786d49beb594216f000da55c3431349b7dff231a52547c0286fe304bb41",
             "methodRangeId": "M2-2019-Q10-WHOLE",
             "witnessSource": null,
             "witnessSHA256": null
@@ -16855,7 +16847,7 @@
             "priority": "本轮明确补正 > 已有完整数学见证 > 历史候选路线；原始来源不改写",
             "effectiveRoute": "既有完整数学见证",
             "methodSourcePath": "资料/数据/方法与组合总表.json",
-            "methodSourceSHA256": "2588aa31779446416675540bd2d3f373942a102e2358bfad42b73ce5229b83a4",
+            "methodSourceSHA256": "bd53c786d49beb594216f000da55c3431349b7dff231a52547c0286fe304bb41",
             "methodRangeId": "M2-2019-Q11-WHOLE",
             "witnessSource": "work/astra-87-root-reviewed-content.json",
             "witnessSHA256": "648341a119165f08942578ed25bcf68300654fb777e3613cb41468304f5579f8"
@@ -17062,7 +17054,7 @@
             "priority": "本轮明确补正 > 已有完整数学见证 > 历史候选路线；原始来源不改写",
             "effectiveRoute": "历史路线及本轮逐题补充",
             "methodSourcePath": "资料/数据/方法与组合总表.json",
-            "methodSourceSHA256": "2588aa31779446416675540bd2d3f373942a102e2358bfad42b73ce5229b83a4",
+            "methodSourceSHA256": "bd53c786d49beb594216f000da55c3431349b7dff231a52547c0286fe304bb41",
             "methodRangeId": "M2-2019-Q12-WHOLE",
             "witnessSource": "qa/学习主册-降阶弧长旋转体主控核验.json",
             "witnessSHA256": "86bd1019a7b1a35da5caa85c26a064d96938984d078ae40b6720cff0cfdefee9"
@@ -17246,7 +17238,7 @@
             "priority": "本轮明确补正 > 已有完整数学见证 > 历史候选路线；原始来源不改写",
             "effectiveRoute": "历史路线及本轮逐题补充",
             "methodSourcePath": "资料/数据/方法与组合总表.json",
-            "methodSourceSHA256": "2588aa31779446416675540bd2d3f373942a102e2358bfad42b73ce5229b83a4",
+            "methodSourceSHA256": "bd53c786d49beb594216f000da55c3431349b7dff231a52547c0286fe304bb41",
             "methodRangeId": "M2-2019-Q13-WHOLE",
             "witnessSource": null,
             "witnessSHA256": null
@@ -17427,7 +17419,7 @@
             "priority": "本轮明确补正 > 已有完整数学见证 > 历史候选路线；原始来源不改写",
             "effectiveRoute": "历史路线及本轮逐题补充",
             "methodSourcePath": "资料/数据/方法与组合总表.json",
-            "methodSourceSHA256": "2588aa31779446416675540bd2d3f373942a102e2358bfad42b73ce5229b83a4",
+            "methodSourceSHA256": "bd53c786d49beb594216f000da55c3431349b7dff231a52547c0286fe304bb41",
             "methodRangeId": "M2-2019-Q14-WHOLE",
             "witnessSource": null,
             "witnessSHA256": null
@@ -17587,7 +17579,7 @@
             "priority": "本轮明确补正 > 已有完整数学见证 > 历史候选路线；原始来源不改写",
             "effectiveRoute": "历史路线及本轮逐题补充",
             "methodSourcePath": "资料/数据/方法与组合总表.json",
-            "methodSourceSHA256": "2588aa31779446416675540bd2d3f373942a102e2358bfad42b73ce5229b83a4",
+            "methodSourceSHA256": "bd53c786d49beb594216f000da55c3431349b7dff231a52547c0286fe304bb41",
             "methodRangeId": "M2-2019-Q15-WHOLE",
             "witnessSource": null,
             "witnessSHA256": null
@@ -17737,7 +17729,7 @@
             "priority": "本轮明确补正 > 已有完整数学见证 > 历史候选路线；原始来源不改写",
             "effectiveRoute": "历史路线及本轮逐题补充",
             "methodSourcePath": "资料/数据/方法与组合总表.json",
-            "methodSourceSHA256": "2588aa31779446416675540bd2d3f373942a102e2358bfad42b73ce5229b83a4",
+            "methodSourceSHA256": "bd53c786d49beb594216f000da55c3431349b7dff231a52547c0286fe304bb41",
             "methodRangeId": "M2-2019-Q16-WHOLE",
             "witnessSource": null,
             "witnessSHA256": null
@@ -17923,7 +17915,7 @@
             "priority": "本轮明确补正 > 已有完整数学见证 > 历史候选路线；原始来源不改写",
             "effectiveRoute": "历史路线及本轮逐题补充",
             "methodSourcePath": "资料/数据/方法与组合总表.json",
-            "methodSourceSHA256": "2588aa31779446416675540bd2d3f373942a102e2358bfad42b73ce5229b83a4",
+            "methodSourceSHA256": "bd53c786d49beb594216f000da55c3431349b7dff231a52547c0286fe304bb41",
             "methodRangeId": "M2-2019-Q17-P01",
             "witnessSource": null,
             "witnessSHA256": null
@@ -18021,7 +18013,7 @@
             "priority": "本轮明确补正 > 已有完整数学见证 > 历史候选路线；原始来源不改写",
             "effectiveRoute": "历史路线及本轮逐题补充",
             "methodSourcePath": "资料/数据/方法与组合总表.json",
-            "methodSourceSHA256": "2588aa31779446416675540bd2d3f373942a102e2358bfad42b73ce5229b83a4",
+            "methodSourceSHA256": "bd53c786d49beb594216f000da55c3431349b7dff231a52547c0286fe304bb41",
             "methodRangeId": "M2-2019-Q17-P02",
             "witnessSource": null,
             "witnessSHA256": null
@@ -18269,7 +18261,7 @@
             "priority": "本轮明确补正 > 已有完整数学见证 > 历史候选路线；原始来源不改写",
             "effectiveRoute": "本轮补正",
             "methodSourcePath": "资料/数据/方法与组合总表.json",
-            "methodSourceSHA256": "2588aa31779446416675540bd2d3f373942a102e2358bfad42b73ce5229b83a4",
+            "methodSourceSHA256": "bd53c786d49beb594216f000da55c3431349b7dff231a52547c0286fe304bb41",
             "methodRangeId": "M2-2019-Q18-WHOLE",
             "witnessSource": "work/astra-87-root-reviewed-content.json",
             "witnessSHA256": "648341a119165f08942578ed25bcf68300654fb777e3613cb41468304f5579f8"
@@ -18453,7 +18445,7 @@
             "priority": "本轮明确补正 > 已有完整数学见证 > 历史候选路线；原始来源不改写",
             "effectiveRoute": "历史路线及本轮逐题补充",
             "methodSourcePath": "资料/数据/方法与组合总表.json",
-            "methodSourceSHA256": "2588aa31779446416675540bd2d3f373942a102e2358bfad42b73ce5229b83a4",
+            "methodSourceSHA256": "bd53c786d49beb594216f000da55c3431349b7dff231a52547c0286fe304bb41",
             "methodRangeId": "M2-2019-Q19-WHOLE",
             "witnessSource": "qa/学习主册-面积物理微元主控核验.json",
             "witnessSHA256": "f14637d7b953397745b77f7f7f7ab25ed6e0e9e0b92a412fc2a9bbf9297fc33b"
@@ -18611,7 +18603,7 @@
             "priority": "本轮明确补正 > 已有完整数学见证 > 历史候选路线；原始来源不改写",
             "effectiveRoute": "既有完整数学见证",
             "methodSourcePath": "资料/数据/方法与组合总表.json",
-            "methodSourceSHA256": "2588aa31779446416675540bd2d3f373942a102e2358bfad42b73ce5229b83a4",
+            "methodSourceSHA256": "bd53c786d49beb594216f000da55c3431349b7dff231a52547c0286fe304bb41",
             "methodRangeId": "M2-2019-Q20-WHOLE",
             "witnessSource": "work/astra-87-root-reviewed-content.json",
             "witnessSHA256": "648341a119165f08942578ed25bcf68300654fb777e3613cb41468304f5579f8"
@@ -18769,7 +18761,7 @@
             "priority": "本轮明确补正 > 已有完整数学见证 > 历史候选路线；原始来源不改写",
             "effectiveRoute": "历史路线及本轮逐题补充",
             "methodSourcePath": "资料/数据/方法与组合总表.json",
-            "methodSourceSHA256": "2588aa31779446416675540bd2d3f373942a102e2358bfad42b73ce5229b83a4",
+            "methodSourceSHA256": "bd53c786d49beb594216f000da55c3431349b7dff231a52547c0286fe304bb41",
             "methodRangeId": "M2-2019-Q21-P01",
             "witnessSource": null,
             "witnessSHA256": null
@@ -18869,7 +18861,7 @@
             "priority": "本轮明确补正 > 已有完整数学见证 > 历史候选路线；原始来源不改写",
             "effectiveRoute": "历史路线及本轮逐题补充",
             "methodSourcePath": "资料/数据/方法与组合总表.json",
-            "methodSourceSHA256": "2588aa31779446416675540bd2d3f373942a102e2358bfad42b73ce5229b83a4",
+            "methodSourceSHA256": "bd53c786d49beb594216f000da55c3431349b7dff231a52547c0286fe304bb41",
             "methodRangeId": "M2-2019-Q21-P02",
             "witnessSource": null,
             "witnessSHA256": null
@@ -19048,7 +19040,7 @@
             "priority": "本轮明确补正 > 已有完整数学见证 > 历史候选路线；原始来源不改写",
             "effectiveRoute": "既有完整数学见证",
             "methodSourcePath": "资料/数据/方法与组合总表.json",
-            "methodSourceSHA256": "2588aa31779446416675540bd2d3f373942a102e2358bfad42b73ce5229b83a4",
+            "methodSourceSHA256": "bd53c786d49beb594216f000da55c3431349b7dff231a52547c0286fe304bb41",
             "methodRangeId": "M2-2019-Q22-WHOLE",
             "witnessSource": "unit-LA-SPAN-01.json",
             "witnessSHA256": "f96c75df2b6739584031c59bd6bc0cc7aacbd33849d9b2be19f071449f756a77"
@@ -19277,15 +19269,16 @@
           ],
           "steps": [
             "相似表示存在某个可逆矩阵P使P⁻¹AP=B。先用相似一定保留的两个标量：迹与行列式，限制x、y。迹是主对角线元素之和。",
-            "\\[\n\\operatorname{tr}A=x-4,\\quad\\operatorname{tr}B=y+1\\quad\\Longrightarrow\\quad y=x-5\n\\]",
+            "\n\n\\[\n\n\\operatorname{tr}A=x-4,\\quad\\operatorname{tr}B=y+1\\quad\\Longrightarrow\\quad y=x-5\n\n\\]\n\n",
             "A沿第3行展开，先得到−2乘左上二阶式；B上三角，行列式是三个对角元素乘积。",
-            "\\[\n|A|=(-2)\\begin{vmatrix}-2&-2\\\\2&x\\end{vmatrix}=4x-8,\\quad |B|=2(-1)y=-2y\n\\]",
-            "\\[\n4x-8=-2y,\\quad y=x-5\\quad\\Longrightarrow\\quad x=3,\\ y=-2\n\\]",
+            "\n\n\\[\n\n|A|=(-2)\\begin{vmatrix}-2&-2\\\\2&x\\end{vmatrix}=4x-8,\\quad |B|=2(-1)y=-2y\n\n\\]\n\n",
+            "\n\n\\[\n\n4x-8=-2y,\\quad y=x-5\\quad\\Longrightarrow\\quad x=3,\\ y=-2\n\n\\]\n\n",
+            "将候选x=3代回A，按分块三角展开得 $|\\lambda E-A|=(\\lambda+2)\\{(\\lambda+2)(\\lambda-3)+4\\}=(\\lambda+2)(\\lambda-2)(\\lambda+1)$，与y=−2时B的三个特征值2、−1、−2一致；根和−1与积4也分别核迹、行列式。",
             "这一步给候选参数；第Ⅱ问还要真正构造可逆P并回乘，才把相似关系一并证实。"
           ],
           "preparationAdditions": [],
           "checks": [
-            "P不唯一；本稿选取与参考P不同的列向量及相应耦合列，须按AP=PB整体核而非逐元素比答案。"
+            "参数代回完整特征多项式，不能只核迹、行列式两数；与B同谱后，第Ⅱ问另用可逆P的AP=PB确证相似。"
           ],
           "pitfalls": [
             "把A特征向量按任意顺序拼成P；漏掉Ap₂=p₁−p₂的耦合项。"
@@ -19296,14 +19289,14 @@
           "sourceGapIsolated": false,
           "routeSource": {
             "priority": "本轮明确补正 > 已有完整数学见证 > 历史候选路线；原始来源不改写",
-            "effectiveRoute": "既有完整数学见证",
+            "effectiveRoute": "K4c当前主干方法与本范围已改正文；原完整见证保留供追溯",
             "methodSourcePath": "资料/数据/方法与组合总表.json",
-            "methodSourceSHA256": "2588aa31779446416675540bd2d3f373942a102e2358bfad42b73ce5229b83a4",
+            "methodSourceSHA256": "bd53c786d49beb594216f000da55c3431349b7dff231a52547c0286fe304bb41",
             "methodRangeId": "M2-2019-Q23-P01",
             "witnessSource": "unit-LA-SIM-MEQ-01.json",
             "witnessSHA256": "8f2d94ababaa80cced97326045eb24c1fd7ba99a283d021ee8a83158b41d811d"
           },
-          "review": "历史完整路线复用并核本轮差异",
+          "review": "本分支已自算与联动核读，独立复核待主控组织；不授已验收或学习完成",
           "typeId": "E09",
           "typeFramework": "由相似必要不变量列参数条件→解候选→核附加条件/空间维数或下一问构造给充分性→不把同谱当充分",
           "knowledgePrerequisiteEventIds": [
@@ -19396,7 +19389,8 @@
           ],
           "preparationAdditions": [],
           "checks": [
-            "P不唯一；本稿选取与参考P不同的列向量及相应耦合列，须按AP=PB整体核而非逐元素比答案。"
+            "P不唯一；本稿选取与参考P不同的列向量及相应耦合列，须按AP=PB整体核而非逐元素比答案。",
+            "目标为三角阵，本题逐列解约束较省算；非三角目标逐列可能耦合，若两者都可对角化且同谱，可分别A=P₁ΛP₁⁻¹、B=P₂ΛP₂⁻¹，再取P=P₁P₂⁻¹，不把此作为非三角题必需另学的方法。"
           ],
           "pitfalls": [
             "把A特征向量按任意顺序拼成P；漏掉Ap₂=p₁−p₂的耦合项。"
@@ -19407,14 +19401,14 @@
           "sourceGapIsolated": false,
           "routeSource": {
             "priority": "本轮明确补正 > 已有完整数学见证 > 历史候选路线；原始来源不改写",
-            "effectiveRoute": "既有完整数学见证",
+            "effectiveRoute": "K4c当前主干方法与本范围已改正文；原完整见证保留供追溯",
             "methodSourcePath": "资料/数据/方法与组合总表.json",
-            "methodSourceSHA256": "2588aa31779446416675540bd2d3f373942a102e2358bfad42b73ce5229b83a4",
+            "methodSourceSHA256": "bd53c786d49beb594216f000da55c3431349b7dff231a52547c0286fe304bb41",
             "methodRangeId": "M2-2019-Q23-P02",
             "witnessSource": "unit-LA-SIM-MEQ-01.json",
             "witnessSHA256": "8f2d94ababaa80cced97326045eb24c1fd7ba99a283d021ee8a83158b41d811d"
           },
-          "review": "历史完整路线复用并核本轮差异",
+          "review": "本分支已自算与联动核读，独立复核待主控组织；不授已验收或学习完成",
           "typeId": "E10",
           "typeFramework": "把AP=PB按列展开→按目标结构逐列解约束→选择满足独立的列→同时验AP=PB和P可逆",
           "knowledgePrerequisiteEventIds": [
@@ -19648,7 +19642,7 @@
             "priority": "本轮明确补正 > 已有完整数学见证 > 历史候选路线；原始来源不改写",
             "effectiveRoute": "历史路线及本轮逐题补充",
             "methodSourcePath": "资料/数据/方法与组合总表.json",
-            "methodSourceSHA256": "2588aa31779446416675540bd2d3f373942a102e2358bfad42b73ce5229b83a4",
+            "methodSourceSHA256": "bd53c786d49beb594216f000da55c3431349b7dff231a52547c0286fe304bb41",
             "methodRangeId": "M2-2020-Q01-WHOLE",
             "witnessSource": null,
             "witnessSHA256": null
@@ -19835,7 +19829,7 @@
             "priority": "本轮明确补正 > 已有完整数学见证 > 历史候选路线；原始来源不改写",
             "effectiveRoute": "历史路线及本轮逐题补充",
             "methodSourcePath": "资料/数据/方法与组合总表.json",
-            "methodSourceSHA256": "2588aa31779446416675540bd2d3f373942a102e2358bfad42b73ce5229b83a4",
+            "methodSourceSHA256": "bd53c786d49beb594216f000da55c3431349b7dff231a52547c0286fe304bb41",
             "methodRangeId": "M2-2020-Q02-WHOLE",
             "witnessSource": null,
             "witnessSHA256": null
@@ -20069,7 +20063,7 @@
             "priority": "本轮明确补正 > 已有完整数学见证 > 历史候选路线；原始来源不改写",
             "effectiveRoute": "R5当前明确修订，历史来源保留但不回灌旧路线",
             "methodSourcePath": "资料/数据/方法与组合总表.json",
-            "methodSourceSHA256": "2588aa31779446416675540bd2d3f373942a102e2358bfad42b73ce5229b83a4",
+            "methodSourceSHA256": "bd53c786d49beb594216f000da55c3431349b7dff231a52547c0286fe304bb41",
             "methodRangeId": "M2-2020-Q03-WHOLE",
             "witnessSource": "work/agents/remaining-math/improper-classification.json",
             "witnessSHA256": "4ca51c8e546273cefe87a016aea41de356c6a5f1233df782de116de09513d9bd",
@@ -20318,7 +20312,7 @@
             "priority": "本轮明确补正 > 已有完整数学见证 > 历史候选路线；原始来源不改写",
             "effectiveRoute": "本轮补正",
             "methodSourcePath": "资料/数据/方法与组合总表.json",
-            "methodSourceSHA256": "2588aa31779446416675540bd2d3f373942a102e2358bfad42b73ce5229b83a4",
+            "methodSourceSHA256": "bd53c786d49beb594216f000da55c3431349b7dff231a52547c0286fe304bb41",
             "methodRangeId": "M2-2020-Q04-WHOLE",
             "witnessSource": "qa/求和极限与高阶导数-分类主控终裁.json",
             "witnessSHA256": "d83c0382dbacd95c0cad75104037a1eb7cf7f76171c61b13e904eb7d99c13bb2"
@@ -20511,7 +20505,7 @@
             "priority": "本轮明确补正 > 已有完整数学见证 > 历史候选路线；原始来源不改写",
             "effectiveRoute": "既有完整数学见证",
             "methodSourcePath": "资料/数据/方法与组合总表.json",
-            "methodSourceSHA256": "2588aa31779446416675540bd2d3f373942a102e2358bfad42b73ce5229b83a4",
+            "methodSourceSHA256": "bd53c786d49beb594216f000da55c3431349b7dff231a52547c0286fe304bb41",
             "methodRangeId": "M2-2020-Q05-WHOLE",
             "witnessSource": "work/final44-integrated-content.json",
             "witnessSHA256": "f95f74062c16216caf865915e7148c21ba1a4c422b80c33c21293156808cefc3"
@@ -20687,7 +20681,7 @@
             "priority": "本轮明确补正 > 已有完整数学见证 > 历史候选路线；原始来源不改写",
             "effectiveRoute": "历史路线及本轮逐题补充",
             "methodSourcePath": "资料/数据/方法与组合总表.json",
-            "methodSourceSHA256": "2588aa31779446416675540bd2d3f373942a102e2358bfad42b73ce5229b83a4",
+            "methodSourceSHA256": "bd53c786d49beb594216f000da55c3431349b7dff231a52547c0286fe304bb41",
             "methodRangeId": "M2-2020-Q06-WHOLE",
             "witnessSource": null,
             "witnessSHA256": null
@@ -20918,7 +20912,7 @@
             "priority": "本轮明确补正 > 已有完整数学见证 > 历史候选路线；原始来源不改写",
             "effectiveRoute": "本轮补正",
             "methodSourcePath": "资料/数据/方法与组合总表.json",
-            "methodSourceSHA256": "2588aa31779446416675540bd2d3f373942a102e2358bfad42b73ce5229b83a4",
+            "methodSourceSHA256": "bd53c786d49beb594216f000da55c3431349b7dff231a52547c0286fe304bb41",
             "methodRangeId": "M2-2020-Q07-WHOLE",
             "witnessSource": "unit-LA-ADJ-RANK-01.json",
             "witnessSHA256": "a6bd2c4b54dfc986e5fd32f90f73da9e9d9b17d3056b1bcff24892e445bb6908"
@@ -21160,7 +21154,7 @@
             "priority": "本轮明确补正 > 已有完整数学见证 > 历史候选路线；原始来源不改写",
             "effectiveRoute": "既有完整数学见证",
             "methodSourcePath": "资料/数据/方法与组合总表.json",
-            "methodSourceSHA256": "2588aa31779446416675540bd2d3f373942a102e2358bfad42b73ce5229b83a4",
+            "methodSourceSHA256": "bd53c786d49beb594216f000da55c3431349b7dff231a52547c0286fe304bb41",
             "methodRangeId": "M2-2020-Q08-WHOLE",
             "witnessSource": "unit-LA-EIG-ACT-01.json",
             "witnessSHA256": "a5f43e4123f705cc01f1b04fcb6954455d00d2b9c968cd4837e79c78b9f61c52"
@@ -21349,7 +21343,7 @@
             "priority": "本轮明确补正 > 已有完整数学见证 > 历史候选路线；原始来源不改写",
             "effectiveRoute": "历史路线及本轮逐题补充",
             "methodSourcePath": "资料/数据/方法与组合总表.json",
-            "methodSourceSHA256": "2588aa31779446416675540bd2d3f373942a102e2358bfad42b73ce5229b83a4",
+            "methodSourceSHA256": "bd53c786d49beb594216f000da55c3431349b7dff231a52547c0286fe304bb41",
             "methodRangeId": "M2-2020-Q09-WHOLE",
             "witnessSource": null,
             "witnessSHA256": null
@@ -21571,7 +21565,7 @@
             "priority": "本轮明确补正 > 已有完整数学见证 > 历史候选路线；原始来源不改写",
             "effectiveRoute": "既有完整数学见证",
             "methodSourcePath": "资料/数据/方法与组合总表.json",
-            "methodSourceSHA256": "2588aa31779446416675540bd2d3f373942a102e2358bfad42b73ce5229b83a4",
+            "methodSourceSHA256": "bd53c786d49beb594216f000da55c3431349b7dff231a52547c0286fe304bb41",
             "methodRangeId": "M2-2020-Q10-WHOLE",
             "witnessSource": "work/astra-87-root-reviewed-content.json",
             "witnessSHA256": "648341a119165f08942578ed25bcf68300654fb777e3613cb41468304f5579f8"
@@ -21787,7 +21781,7 @@
             "priority": "本轮明确补正 > 已有完整数学见证 > 历史候选路线；原始来源不改写",
             "effectiveRoute": "本轮补正",
             "methodSourcePath": "资料/数据/方法与组合总表.json",
-            "methodSourceSHA256": "2588aa31779446416675540bd2d3f373942a102e2358bfad42b73ce5229b83a4",
+            "methodSourceSHA256": "bd53c786d49beb594216f000da55c3431349b7dff231a52547c0286fe304bb41",
             "methodRangeId": "M2-2020-Q11-WHOLE",
             "witnessSource": "work/astra-87-root-reviewed-content.json",
             "witnessSHA256": "648341a119165f08942578ed25bcf68300654fb777e3613cb41468304f5579f8"
@@ -21976,7 +21970,7 @@
             "priority": "本轮明确补正 > 已有完整数学见证 > 历史候选路线；原始来源不改写",
             "effectiveRoute": "历史路线及本轮逐题补充",
             "methodSourcePath": "资料/数据/方法与组合总表.json",
-            "methodSourceSHA256": "2588aa31779446416675540bd2d3f373942a102e2358bfad42b73ce5229b83a4",
+            "methodSourceSHA256": "bd53c786d49beb594216f000da55c3431349b7dff231a52547c0286fe304bb41",
             "methodRangeId": "M2-2020-Q12-WHOLE",
             "witnessSource": "qa/学习主册-面积物理微元主控核验.json",
             "witnessSHA256": "f14637d7b953397745b77f7f7f7ab25ed6e0e9e0b92a412fc2a9bbf9297fc33b"
@@ -22188,7 +22182,7 @@
             "priority": "本轮明确补正 > 已有完整数学见证 > 历史候选路线；原始来源不改写",
             "effectiveRoute": "历史路线及本轮逐题补充",
             "methodSourcePath": "资料/数据/方法与组合总表.json",
-            "methodSourceSHA256": "2588aa31779446416675540bd2d3f373942a102e2358bfad42b73ce5229b83a4",
+            "methodSourceSHA256": "bd53c786d49beb594216f000da55c3431349b7dff231a52547c0286fe304bb41",
             "methodRangeId": "M2-2020-Q13-WHOLE",
             "witnessSource": "qa/学习主册-线性方程积分主控核验.json",
             "witnessSHA256": "9b740679f2d8e6d9a23d03986a99bc50120a1495a25b1a8bccd03352a8178734"
@@ -22375,7 +22369,7 @@
             "priority": "本轮明确补正 > 已有完整数学见证 > 历史候选路线；原始来源不改写",
             "effectiveRoute": "本轮补正",
             "methodSourcePath": "资料/数据/方法与组合总表.json",
-            "methodSourceSHA256": "2588aa31779446416675540bd2d3f373942a102e2358bfad42b73ce5229b83a4",
+            "methodSourceSHA256": "bd53c786d49beb594216f000da55c3431349b7dff231a52547c0286fe304bb41",
             "methodRangeId": "M2-2020-Q14-WHOLE",
             "witnessSource": null,
             "witnessSHA256": null
@@ -22540,7 +22534,7 @@
             "priority": "本轮明确补正 > 已有完整数学见证 > 历史候选路线；原始来源不改写",
             "effectiveRoute": "历史路线及本轮逐题补充",
             "methodSourcePath": "资料/数据/方法与组合总表.json",
-            "methodSourceSHA256": "2588aa31779446416675540bd2d3f373942a102e2358bfad42b73ce5229b83a4",
+            "methodSourceSHA256": "bd53c786d49beb594216f000da55c3431349b7dff231a52547c0286fe304bb41",
             "methodRangeId": "M2-2020-Q15-WHOLE",
             "witnessSource": null,
             "witnessSHA256": null
@@ -22696,7 +22690,7 @@
             "priority": "本轮明确补正 > 已有完整数学见证 > 历史候选路线；原始来源不改写",
             "effectiveRoute": "历史路线及本轮逐题补充",
             "methodSourcePath": "资料/数据/方法与组合总表.json",
-            "methodSourceSHA256": "2588aa31779446416675540bd2d3f373942a102e2358bfad42b73ce5229b83a4",
+            "methodSourceSHA256": "bd53c786d49beb594216f000da55c3431349b7dff231a52547c0286fe304bb41",
             "methodRangeId": "M2-2020-Q16-WHOLE",
             "witnessSource": null,
             "witnessSHA256": null
@@ -22922,7 +22916,7 @@
             "priority": "本轮明确补正 > 已有完整数学见证 > 历史候选路线；原始来源不改写",
             "effectiveRoute": "本轮补正",
             "methodSourcePath": "资料/数据/方法与组合总表.json",
-            "methodSourceSHA256": "2588aa31779446416675540bd2d3f373942a102e2358bfad42b73ce5229b83a4",
+            "methodSourceSHA256": "bd53c786d49beb594216f000da55c3431349b7dff231a52547c0286fe304bb41",
             "methodRangeId": "M2-2020-Q17-WHOLE",
             "witnessSource": "work/astra-87-root-reviewed-content.json",
             "witnessSHA256": "648341a119165f08942578ed25bcf68300654fb777e3613cb41468304f5579f8"
@@ -23113,7 +23107,7 @@
             "priority": "本轮明确补正 > 已有完整数学见证 > 历史候选路线；原始来源不改写",
             "effectiveRoute": "历史路线及本轮逐题补充",
             "methodSourcePath": "资料/数据/方法与组合总表.json",
-            "methodSourceSHA256": "2588aa31779446416675540bd2d3f373942a102e2358bfad42b73ce5229b83a4",
+            "methodSourceSHA256": "bd53c786d49beb594216f000da55c3431349b7dff231a52547c0286fe304bb41",
             "methodRangeId": "M2-2020-Q18-WHOLE",
             "witnessSource": "qa/学习主册-面积物理微元主控核验.json",
             "witnessSHA256": "f14637d7b953397745b77f7f7f7ab25ed6e0e9e0b92a412fc2a9bbf9297fc33b"
@@ -23359,7 +23353,7 @@
             "priority": "本轮明确补正 > 已有完整数学见证 > 历史候选路线；原始来源不改写",
             "effectiveRoute": "本轮补正",
             "methodSourcePath": "资料/数据/方法与组合总表.json",
-            "methodSourceSHA256": "2588aa31779446416675540bd2d3f373942a102e2358bfad42b73ce5229b83a4",
+            "methodSourceSHA256": "bd53c786d49beb594216f000da55c3431349b7dff231a52547c0286fe304bb41",
             "methodRangeId": "M2-2020-Q19-WHOLE",
             "witnessSource": "work/agents/remaining-math/route-closure.json",
             "witnessSHA256": "223e6cf2c4d2209f126b52739d2d924c51fa26b7c45b14fd059ed7a3916fb0c4"
@@ -23515,7 +23509,7 @@
             "priority": "本轮明确补正 > 已有完整数学见证 > 历史候选路线；原始来源不改写",
             "effectiveRoute": "历史路线及本轮逐题补充",
             "methodSourcePath": "资料/数据/方法与组合总表.json",
-            "methodSourceSHA256": "2588aa31779446416675540bd2d3f373942a102e2358bfad42b73ce5229b83a4",
+            "methodSourceSHA256": "bd53c786d49beb594216f000da55c3431349b7dff231a52547c0286fe304bb41",
             "methodRangeId": "M2-2020-Q20-P01",
             "witnessSource": null,
             "witnessSHA256": null
@@ -23619,7 +23613,7 @@
             "priority": "本轮明确补正 > 已有完整数学见证 > 历史候选路线；原始来源不改写",
             "effectiveRoute": "历史路线及本轮逐题补充",
             "methodSourcePath": "资料/数据/方法与组合总表.json",
-            "methodSourceSHA256": "2588aa31779446416675540bd2d3f373942a102e2358bfad42b73ce5229b83a4",
+            "methodSourceSHA256": "bd53c786d49beb594216f000da55c3431349b7dff231a52547c0286fe304bb41",
             "methodRangeId": "M2-2020-Q20-P02",
             "witnessSource": null,
             "witnessSHA256": null
@@ -24038,16 +24032,16 @@
           "sourceGapIsolated": false,
           "routeSource": {
             "priority": "本轮明确补正 > 已有完整数学见证 > 历史候选路线；原始来源不改写",
-            "effectiveRoute": "既有完整数学见证",
+            "effectiveRoute": "K4c当前主干方法与本范围已改正文；原完整见证保留供追溯",
             "methodSourcePath": "资料/数据/方法与组合总表.json",
-            "methodSourceSHA256": "2588aa31779446416675540bd2d3f373942a102e2358bfad42b73ce5229b83a4",
+            "methodSourceSHA256": "bd53c786d49beb594216f000da55c3431349b7dff231a52547c0286fe304bb41",
             "methodRangeId": "M2-2020-Q22-P01",
             "witnessSource": "unit-LA-CONG-01.json",
             "witnessSHA256": "47a59d6875dade96271aa712aa220898b5d69ed87005469c093569bff5eb0c92"
           },
-          "review": "历史完整路线复用并核本轮差异",
+          "review": "本分支已自算与联动核读，独立复核待主控组织；不授已验收或学习完成",
           "typeId": "F05",
-          "typeFramework": "先明确合同保惯性而非保数值特征值→求两边正负零指数→分参数匹配→核各支可实现",
+          "typeFramework": "合同保持正负惯性指数→先用秩或行列式缩参数→配方或已教快读法核惯性→由惯性定理证明充分性并交全部参数",
           "knowledgePrerequisiteEventIds": [
             "D09-concept-02"
           ],
@@ -24080,7 +24074,8 @@
             "day": 9,
             "order": 9
           },
-          "effectiveAnswerFramework": "先明确合同保惯性而非保数值特征值→求两边正负零指数→分参数匹配→核各支可实现"
+          "effectiveAnswerFramework": "先把目标g配成两正一零→由原矩阵行列式为零筛候选a→排除秩1分支→对剩余分支可逆配方核两正一零→由惯性定理证明充分性并交a，不提前用第10天秩一快读",
+          "rangeSpecificFramework": true
         },
         {
           "id": "M2-2020-Q22-P02",
@@ -24147,7 +24142,7 @@
             "priority": "本轮明确补正 > 已有完整数学见证 > 历史候选路线；原始来源不改写",
             "effectiveRoute": "既有完整数学见证",
             "methodSourcePath": "资料/数据/方法与组合总表.json",
-            "methodSourceSHA256": "2588aa31779446416675540bd2d3f373942a102e2358bfad42b73ce5229b83a4",
+            "methodSourceSHA256": "bd53c786d49beb594216f000da55c3431349b7dff231a52547c0286fe304bb41",
             "methodRangeId": "M2-2020-Q22-P02",
             "witnessSource": "unit-LA-CONG-01.json",
             "witnessSHA256": "47a59d6875dade96271aa712aa220898b5d69ed87005469c093569bff5eb0c92"
@@ -24364,7 +24359,7 @@
             "priority": "本轮明确补正 > 已有完整数学见证 > 历史候选路线；原始来源不改写",
             "effectiveRoute": "既有完整数学见证",
             "methodSourcePath": "资料/数据/方法与组合总表.json",
-            "methodSourceSHA256": "2588aa31779446416675540bd2d3f373942a102e2358bfad42b73ce5229b83a4",
+            "methodSourceSHA256": "bd53c786d49beb594216f000da55c3431349b7dff231a52547c0286fe304bb41",
             "methodRangeId": "M2-2020-Q23-P01",
             "witnessSource": "unit-LA-DIAG-01.json",
             "witnessSHA256": "38ad54e0c1ec64b265b9395026f7b0c7f30280cb99fa46e4134d219e4c353638"
@@ -24439,29 +24434,23 @@
             }
           },
           "target": "求P^-1AP并判断A是否可相似对角化",
-          "why": "已知一组基及各基向量在A下的像；只给α的关系不能先当矩阵恒等式。承接P可逆，以(α,Aα)为基，Aα坐标(0,1)，A²α=6α-Aα坐标(6,-1)",
-          "firstAction": "承接P可逆，以(α,Aα)为基，Aα坐标(0,1)，A²α=6α-Aα坐标(6,-1)",
+          "why": "前问已给一组基，只需把各基向量的像按同一组基表示；相似保留能否对角化，再核坐标矩阵的实特征根即可判断，不必为判断另造换基矩阵。",
+          "firstAction": "调用前问P可逆，将Aα及A²α按P的两列表示，按列写AP=PC。",
           "conditions": [
             "A为2阶；α非零且不是特征向量；二次关系只先给在α上"
           ],
           "steps": [
             "先求原题指定P下的矩阵。左乘A后，第1列Aα，第2列A²α。用原式A²α=6α−Aα，把两列都写回P的两列。",
-            "\\[\nAP=(A\\alpha,A^2\\alpha)=(A\\alpha,6\\alpha-A\\alpha)=P\\begin{pmatrix}0&6\\\\1&-1\\end{pmatrix}\n\\]",
-            "\\[\nP^{-1}AP=C=\\begin{pmatrix}0&6\\\\1&-1\\end{pmatrix}\n\\]",
-            "接着判断A能否相似于对角阵。因为A已与C相似，只需进一步把C对角化。其特征值方程是：",
-            "\\[\n|\\lambda I-C|=\\begin{vmatrix}\\lambda&-6\\\\-1&\\lambda+1\\end{vmatrix}=\\lambda^2+\\lambda-6=(\\lambda-2)(\\lambda+3)=0\n\\]",
-            "λ=2时解(C−2I)r=0得r₁=3r₂，可取(3,1)ᵀ；λ=−3时得r₁=−2r₂，可取(−2,1)ᵀ。两列拼R，行列式5不为0。",
-            "\\[\nR=\\begin{pmatrix}3&-2\\\\1&1\\end{pmatrix},\\quad |R|=5,\\quad CR=R\\operatorname{diag}(2,-3)\n\\]",
-            "因此取S=PR（此处另命名S，原题P保持不变），S可逆，且AS=Sdiag(2,−3)。A确实相似于对角阵。",
-            "\\[\nS=PR=(3\\alpha+A\\alpha,-2\\alpha+A\\alpha),\\quad S^{-1}AS=\\operatorname{diag}(2,-3)\n\\]",
-            "本问两个所求都回答：原P⁻¹AP是非对角C；A另可借S对角化。不能把原题固定P下的答案直接换成对角阵。"
+            "\n\n\\[\n\nAP=(A\\alpha,A^2\\alpha)=(A\\alpha,6\\alpha-A\\alpha)=P\\begin{pmatrix}0&6\\\\1&-1\\end{pmatrix}\n\n\\]\n\n",
+            "\n\n\\[\n\nP^{-1}AP=C=\\begin{pmatrix}0&6\\\\1&-1\\end{pmatrix}\n\n\\]\n\n",
+            "接着判断A能否相似于对角阵。因为A已与C相似，只需判C能否对角化，不要求另求换基。其特征值方程是：",
+            "\n\n\\[\n\n|\\lambda I-C|=\\begin{vmatrix}\\lambda&-6\\\\-1&\\lambda+1\\end{vmatrix}=\\lambda^2+\\lambda-6=(\\lambda-2)(\\lambda+3)=0\n\n\\]\n\n",
+            "特征方程有两个不同实根2和−3，所以二阶C可对角化；A与C相似，也可对角化。不必为了“判断”再求另一换基矩阵。原题给定P下的 $P^{-1}AP=C$ 不是对角阵，这与A能另选基对角化不矛盾。",
+            "可选验算（不列为本问必交）：\nλ=2时解(C−2I)r=0得r₁=3r₂，可取(3,1)ᵀ；λ=−3时得r₁=−2r₂，可取(−2,1)ᵀ。两列拼R，行列式5不为0。\n\n\\[\n\nR=\\begin{pmatrix}3&-2\\\\1&1\\end{pmatrix},\\quad |R|=5,\\quad CR=R\\operatorname{diag}(2,-3)\n\n\\]\n\n因此取S=PR（此处另命名S，原题P保持不变），S可逆，且AS=Sdiag(2,−3)。A确实相似于对角阵。\n\n\\[\n\nS=PR=(3\\alpha+A\\alpha,-2\\alpha+A\\alpha),\\quad S^{-1}AS=\\operatorname{diag}(2,-3)\n\n\\]\n\n"
           ],
           "preparationAdditions": [],
           "checks": [
-            "A为2阶",
-            "α非零且不是特征向量",
-            "二次关系只先给在α上",
-            "列为基向量像的坐标，不能横排成行"
+            "P是原题固定的基矩阵，不能把其下非对角的C换成另一个S下的对角矩阵；两个不同实根保证二阶可对角化。"
           ],
           "pitfalls": [
             "A为2阶",
@@ -24476,16 +24465,16 @@
           "sourceGapIsolated": false,
           "routeSource": {
             "priority": "本轮明确补正 > 已有完整数学见证 > 历史候选路线；原始来源不改写",
-            "effectiveRoute": "既有完整数学见证",
+            "effectiveRoute": "K4c当前主干方法与本范围已改正文；原完整见证保留供追溯",
             "methodSourcePath": "资料/数据/方法与组合总表.json",
-            "methodSourceSHA256": "2588aa31779446416675540bd2d3f373942a102e2358bfad42b73ce5229b83a4",
+            "methodSourceSHA256": "bd53c786d49beb594216f000da55c3431349b7dff231a52547c0286fe304bb41",
             "methodRangeId": "M2-2020-Q23-P02",
             "witnessSource": "unit-LA-DIAG-01.json",
             "witnessSHA256": "38ad54e0c1ec64b265b9395026f7b0c7f30280cb99fa46e4134d219e4c353638"
           },
-          "review": "历史完整路线复用并核本轮差异",
+          "review": "本分支已自算与联动核读，独立复核待主控组织；不授已验收或学习完成",
           "typeId": "E11",
-          "typeFramework": "调用已证的基矩阵可逆→将各列像唯一表示为基系数→写P逆AP→按完整空间维数判可对角化",
+          "typeFramework": "调用已证可逆的基矩阵→把各列像按基坐标写C→由AP=PC得P⁻¹AP=C→以互异实特征值或四步判可对角化，构造另一换基只作可选验算",
           "knowledgePrerequisiteEventIds": [
             "D06-concept-02",
             "D07-concept-02"
@@ -24519,7 +24508,8 @@
             "day": 23,
             "order": 5
           },
-          "effectiveAnswerFramework": "调用已证的基矩阵可逆→将各列像唯一表示为基系数→写P逆AP→按完整空间维数判可对角化"
+          "effectiveAnswerFramework": "调用前问P=(α,Aα)可逆→把Aα及A²α按P列表示，写AP=PC→交原题固定P下的C→求C两个不同实特征值以判A可对角化→核坐标列与迹、积，不把可选S替换原P",
+          "rangeSpecificFramework": true
         }
       ],
       "classroomReadiness": "教师资料与路线已定位；每次实际释放时按本日实施稿及真实反馈展开；完整教学成效待实学。",
@@ -24649,7 +24639,7 @@
             "priority": "本轮明确补正 > 已有完整数学见证 > 历史候选路线；原始来源不改写",
             "effectiveRoute": "历史路线及本轮逐题补充",
             "methodSourcePath": "资料/数据/方法与组合总表.json",
-            "methodSourceSHA256": "2588aa31779446416675540bd2d3f373942a102e2358bfad42b73ce5229b83a4",
+            "methodSourceSHA256": "bd53c786d49beb594216f000da55c3431349b7dff231a52547c0286fe304bb41",
             "methodRangeId": "M2-2021-Q01-WHOLE",
             "witnessSource": null,
             "witnessSHA256": null
@@ -24819,7 +24809,7 @@
             "priority": "本轮明确补正 > 已有完整数学见证 > 历史候选路线；原始来源不改写",
             "effectiveRoute": "历史路线及本轮逐题补充",
             "methodSourcePath": "资料/数据/方法与组合总表.json",
-            "methodSourceSHA256": "2588aa31779446416675540bd2d3f373942a102e2358bfad42b73ce5229b83a4",
+            "methodSourceSHA256": "bd53c786d49beb594216f000da55c3431349b7dff231a52547c0286fe304bb41",
             "methodRangeId": "M2-2021-Q02-WHOLE",
             "witnessSource": null,
             "witnessSHA256": null
@@ -24993,7 +24983,7 @@
             "priority": "本轮明确补正 > 已有完整数学见证 > 历史候选路线；原始来源不改写",
             "effectiveRoute": "既有完整数学见证",
             "methodSourcePath": "资料/数据/方法与组合总表.json",
-            "methodSourceSHA256": "2588aa31779446416675540bd2d3f373942a102e2358bfad42b73ce5229b83a4",
+            "methodSourceSHA256": "bd53c786d49beb594216f000da55c3431349b7dff231a52547c0286fe304bb41",
             "methodRangeId": "M2-2021-Q03-WHOLE",
             "witnessSource": "work/astra-87-root-reviewed-content.json",
             "witnessSHA256": "648341a119165f08942578ed25bcf68300654fb777e3613cb41468304f5579f8"
@@ -25168,7 +25158,7 @@
             "priority": "本轮明确补正 > 已有完整数学见证 > 历史候选路线；原始来源不改写",
             "effectiveRoute": "既有完整数学见证",
             "methodSourcePath": "资料/数据/方法与组合总表.json",
-            "methodSourceSHA256": "2588aa31779446416675540bd2d3f373942a102e2358bfad42b73ce5229b83a4",
+            "methodSourceSHA256": "bd53c786d49beb594216f000da55c3431349b7dff231a52547c0286fe304bb41",
             "methodRangeId": "M2-2021-Q04-WHOLE",
             "witnessSource": "work/astra-87-root-reviewed-content.json",
             "witnessSHA256": "648341a119165f08942578ed25bcf68300654fb777e3613cb41468304f5579f8"
@@ -25337,7 +25327,7 @@
             "priority": "本轮明确补正 > 已有完整数学见证 > 历史候选路线；原始来源不改写",
             "effectiveRoute": "历史路线及本轮逐题补充",
             "methodSourcePath": "资料/数据/方法与组合总表.json",
-            "methodSourceSHA256": "2588aa31779446416675540bd2d3f373942a102e2358bfad42b73ce5229b83a4",
+            "methodSourceSHA256": "bd53c786d49beb594216f000da55c3431349b7dff231a52547c0286fe304bb41",
             "methodRangeId": "M2-2021-Q05-WHOLE",
             "witnessSource": null,
             "witnessSHA256": null
@@ -25510,7 +25500,7 @@
             "priority": "本轮明确补正 > 已有完整数学见证 > 历史候选路线；原始来源不改写",
             "effectiveRoute": "既有完整数学见证",
             "methodSourcePath": "资料/数据/方法与组合总表.json",
-            "methodSourceSHA256": "2588aa31779446416675540bd2d3f373942a102e2358bfad42b73ce5229b83a4",
+            "methodSourceSHA256": "bd53c786d49beb594216f000da55c3431349b7dff231a52547c0286fe304bb41",
             "methodRangeId": "M2-2021-Q06-WHOLE",
             "witnessSource": "work/astra-87-root-reviewed-content.json",
             "witnessSHA256": "648341a119165f08942578ed25bcf68300654fb777e3613cb41468304f5579f8"
@@ -25680,7 +25670,7 @@
             "priority": "本轮明确补正 > 已有完整数学见证 > 历史候选路线；原始来源不改写",
             "effectiveRoute": "历史路线及本轮逐题补充",
             "methodSourcePath": "资料/数据/方法与组合总表.json",
-            "methodSourceSHA256": "2588aa31779446416675540bd2d3f373942a102e2358bfad42b73ce5229b83a4",
+            "methodSourceSHA256": "bd53c786d49beb594216f000da55c3431349b7dff231a52547c0286fe304bb41",
             "methodRangeId": "M2-2021-Q07-WHOLE",
             "witnessSource": null,
             "witnessSHA256": null
@@ -25849,14 +25839,14 @@
             "priority": "本轮明确补正 > 已有完整数学见证 > 历史候选路线；原始来源不改写",
             "effectiveRoute": "历史路线及本轮逐题补充",
             "methodSourcePath": "资料/数据/方法与组合总表.json",
-            "methodSourceSHA256": "2588aa31779446416675540bd2d3f373942a102e2358bfad42b73ce5229b83a4",
+            "methodSourceSHA256": "bd53c786d49beb594216f000da55c3431349b7dff231a52547c0286fe304bb41",
             "methodRangeId": "M2-2021-Q08-WHOLE",
             "witnessSource": "work/final44-integrated-content.json",
             "witnessSHA256": "f95f74062c16216caf865915e7148c21ba1a4c422b80c33c21293156808cefc3"
           },
           "review": "本轮逐范围核读路线与原题所求，必要推导/结果补充见上；不是学习验证或独立双人终审",
           "typeId": "F04",
-          "typeFramework": "逐次配平方并记录可逆变量替换→处理无平方项的交叉项→统计正负零项→交规范形/惯性",
+          "typeFramework": "先核平方括号的独立性或选可逆坐标→逐次配平方，零平方项时先造平方→统计正负零并按所求规范化→展开及可逆性核回",
           "knowledgePrerequisiteEventIds": [
             "D09-concept-02"
           ],
@@ -26017,7 +26007,7 @@
             "priority": "本轮明确补正 > 已有完整数学见证 > 历史候选路线；原始来源不改写",
             "effectiveRoute": "历史路线及本轮逐题补充",
             "methodSourcePath": "资料/数据/方法与组合总表.json",
-            "methodSourceSHA256": "2588aa31779446416675540bd2d3f373942a102e2358bfad42b73ce5229b83a4",
+            "methodSourceSHA256": "bd53c786d49beb594216f000da55c3431349b7dff231a52547c0286fe304bb41",
             "methodRangeId": "M2-2021-Q09-WHOLE",
             "witnessSource": "work/final44-integrated-content.json",
             "witnessSHA256": "f95f74062c16216caf865915e7148c21ba1a4c422b80c33c21293156808cefc3"
@@ -26188,7 +26178,7 @@
             "priority": "本轮明确补正 > 已有完整数学见证 > 历史候选路线；原始来源不改写",
             "effectiveRoute": "历史路线及本轮逐题补充",
             "methodSourcePath": "资料/数据/方法与组合总表.json",
-            "methodSourceSHA256": "2588aa31779446416675540bd2d3f373942a102e2358bfad42b73ce5229b83a4",
+            "methodSourceSHA256": "bd53c786d49beb594216f000da55c3431349b7dff231a52547c0286fe304bb41",
             "methodRangeId": "M2-2021-Q10-WHOLE",
             "witnessSource": "work/final44-integrated-content.json",
             "witnessSHA256": "f95f74062c16216caf865915e7148c21ba1a4c422b80c33c21293156808cefc3"
@@ -26338,7 +26328,7 @@
             "priority": "本轮明确补正 > 已有完整数学见证 > 历史候选路线；原始来源不改写",
             "effectiveRoute": "历史路线及本轮逐题补充",
             "methodSourcePath": "资料/数据/方法与组合总表.json",
-            "methodSourceSHA256": "2588aa31779446416675540bd2d3f373942a102e2358bfad42b73ce5229b83a4",
+            "methodSourceSHA256": "bd53c786d49beb594216f000da55c3431349b7dff231a52547c0286fe304bb41",
             "methodRangeId": "M2-2021-Q11-WHOLE",
             "witnessSource": null,
             "witnessSHA256": null
@@ -26491,7 +26481,7 @@
             "priority": "本轮明确补正 > 已有完整数学见证 > 历史候选路线；原始来源不改写",
             "effectiveRoute": "既有完整数学见证",
             "methodSourcePath": "资料/数据/方法与组合总表.json",
-            "methodSourceSHA256": "2588aa31779446416675540bd2d3f373942a102e2358bfad42b73ce5229b83a4",
+            "methodSourceSHA256": "bd53c786d49beb594216f000da55c3431349b7dff231a52547c0286fe304bb41",
             "methodRangeId": "M2-2021-Q12-WHOLE",
             "witnessSource": "work/astra-87-root-reviewed-content.json",
             "witnessSHA256": "648341a119165f08942578ed25bcf68300654fb777e3613cb41468304f5579f8"
@@ -26643,7 +26633,7 @@
             "priority": "本轮明确补正 > 已有完整数学见证 > 历史候选路线；原始来源不改写",
             "effectiveRoute": "既有完整数学见证",
             "methodSourcePath": "资料/数据/方法与组合总表.json",
-            "methodSourceSHA256": "2588aa31779446416675540bd2d3f373942a102e2358bfad42b73ce5229b83a4",
+            "methodSourceSHA256": "bd53c786d49beb594216f000da55c3431349b7dff231a52547c0286fe304bb41",
             "methodRangeId": "M2-2021-Q13-WHOLE",
             "witnessSource": "work/astra-87-root-reviewed-content.json",
             "witnessSHA256": "648341a119165f08942578ed25bcf68300654fb777e3613cb41468304f5579f8"
@@ -26797,7 +26787,7 @@
             "priority": "本轮明确补正 > 已有完整数学见证 > 历史候选路线；原始来源不改写",
             "effectiveRoute": "既有完整数学见证",
             "methodSourcePath": "资料/数据/方法与组合总表.json",
-            "methodSourceSHA256": "2588aa31779446416675540bd2d3f373942a102e2358bfad42b73ce5229b83a4",
+            "methodSourceSHA256": "bd53c786d49beb594216f000da55c3431349b7dff231a52547c0286fe304bb41",
             "methodRangeId": "M2-2021-Q14-WHOLE",
             "witnessSource": "work/astra-87-root-reviewed-content.json",
             "witnessSHA256": "648341a119165f08942578ed25bcf68300654fb777e3613cb41468304f5579f8"
@@ -26952,7 +26942,7 @@
             "priority": "本轮明确补正 > 已有完整数学见证 > 历史候选路线；原始来源不改写",
             "effectiveRoute": "既有完整数学见证",
             "methodSourcePath": "资料/数据/方法与组合总表.json",
-            "methodSourceSHA256": "2588aa31779446416675540bd2d3f373942a102e2358bfad42b73ce5229b83a4",
+            "methodSourceSHA256": "bd53c786d49beb594216f000da55c3431349b7dff231a52547c0286fe304bb41",
             "methodRangeId": "M2-2021-Q15-WHOLE",
             "witnessSource": "work/astra-87-root-reviewed-content.json",
             "witnessSHA256": "648341a119165f08942578ed25bcf68300654fb777e3613cb41468304f5579f8"
@@ -27100,7 +27090,7 @@
             "priority": "本轮明确补正 > 已有完整数学见证 > 历史候选路线；原始来源不改写",
             "effectiveRoute": "历史路线及本轮逐题补充",
             "methodSourcePath": "资料/数据/方法与组合总表.json",
-            "methodSourceSHA256": "2588aa31779446416675540bd2d3f373942a102e2358bfad42b73ce5229b83a4",
+            "methodSourceSHA256": "bd53c786d49beb594216f000da55c3431349b7dff231a52547c0286fe304bb41",
             "methodRangeId": "M2-2021-Q16-WHOLE",
             "witnessSource": "work/final44-integrated-content.json",
             "witnessSHA256": "f95f74062c16216caf865915e7148c21ba1a4c422b80c33c21293156808cefc3"
@@ -27258,7 +27248,7 @@
             "priority": "本轮明确补正 > 已有完整数学见证 > 历史候选路线；原始来源不改写",
             "effectiveRoute": "历史路线及本轮逐题补充",
             "methodSourcePath": "资料/数据/方法与组合总表.json",
-            "methodSourceSHA256": "2588aa31779446416675540bd2d3f373942a102e2358bfad42b73ce5229b83a4",
+            "methodSourceSHA256": "bd53c786d49beb594216f000da55c3431349b7dff231a52547c0286fe304bb41",
             "methodRangeId": "M2-2021-Q17-WHOLE",
             "witnessSource": null,
             "witnessSHA256": null
@@ -27410,7 +27400,7 @@
             "priority": "本轮明确补正 > 已有完整数学见证 > 历史候选路线；原始来源不改写",
             "effectiveRoute": "历史路线及本轮逐题补充",
             "methodSourcePath": "资料/数据/方法与组合总表.json",
-            "methodSourceSHA256": "2588aa31779446416675540bd2d3f373942a102e2358bfad42b73ce5229b83a4",
+            "methodSourceSHA256": "bd53c786d49beb594216f000da55c3431349b7dff231a52547c0286fe304bb41",
             "methodRangeId": "M2-2021-Q18-WHOLE",
             "witnessSource": null,
             "witnessSHA256": null
@@ -27572,7 +27562,7 @@
             "priority": "本轮明确补正 > 已有完整数学见证 > 历史候选路线；原始来源不改写",
             "effectiveRoute": "历史路线及本轮逐题补充",
             "methodSourcePath": "资料/数据/方法与组合总表.json",
-            "methodSourceSHA256": "2588aa31779446416675540bd2d3f373942a102e2358bfad42b73ce5229b83a4",
+            "methodSourceSHA256": "bd53c786d49beb594216f000da55c3431349b7dff231a52547c0286fe304bb41",
             "methodRangeId": "M2-2021-Q19-WHOLE",
             "witnessSource": null,
             "witnessSHA256": null
@@ -27721,7 +27711,7 @@
             "priority": "本轮明确补正 > 已有完整数学见证 > 历史候选路线；原始来源不改写",
             "effectiveRoute": "历史路线及本轮逐题补充",
             "methodSourcePath": "资料/数据/方法与组合总表.json",
-            "methodSourceSHA256": "2588aa31779446416675540bd2d3f373942a102e2358bfad42b73ce5229b83a4",
+            "methodSourceSHA256": "bd53c786d49beb594216f000da55c3431349b7dff231a52547c0286fe304bb41",
             "methodRangeId": "M2-2021-Q20-P01",
             "witnessSource": null,
             "witnessSHA256": null
@@ -27821,7 +27811,7 @@
             "priority": "本轮明确补正 > 已有完整数学见证 > 历史候选路线；原始来源不改写",
             "effectiveRoute": "历史路线及本轮逐题补充",
             "methodSourcePath": "资料/数据/方法与组合总表.json",
-            "methodSourceSHA256": "2588aa31779446416675540bd2d3f373942a102e2358bfad42b73ce5229b83a4",
+            "methodSourceSHA256": "bd53c786d49beb594216f000da55c3431349b7dff231a52547c0286fe304bb41",
             "methodRangeId": "M2-2021-Q20-P02",
             "witnessSource": null,
             "witnessSHA256": null
@@ -27977,7 +27967,7 @@
             "priority": "本轮明确补正 > 已有完整数学见证 > 历史候选路线；原始来源不改写",
             "effectiveRoute": "既有完整数学见证",
             "methodSourcePath": "资料/数据/方法与组合总表.json",
-            "methodSourceSHA256": "2588aa31779446416675540bd2d3f373942a102e2358bfad42b73ce5229b83a4",
+            "methodSourceSHA256": "bd53c786d49beb594216f000da55c3431349b7dff231a52547c0286fe304bb41",
             "methodRangeId": "M2-2021-Q21-WHOLE",
             "witnessSource": "work/astra-87-root-reviewed-content.json",
             "witnessSHA256": "648341a119165f08942578ed25bcf68300654fb777e3613cb41468304f5579f8"
@@ -28108,10 +28098,10 @@
             }
           },
           "target": "在A仅有两个不同特征值且可相似对角化的条件下，求a、b的全部可能取值，并为各情形给出使P⁻¹AP为对角矩阵的可逆P。",
-          "why": "由分块三角结构，$\\det(\\lambda I-A)=(\\lambda-b)((\\lambda-2)^2-1)=(\\lambda-1)(\\lambda-3)(\\lambda-b)$。已有不同根$1,3$，仅两个不同特征值要求$b=1$或$b=3$。",
-          "firstAction": "由分块三角结构，$\\det(\\lambda I-A)=(\\lambda-b)((\\lambda-2)^2-1)=(\\lambda-1)(\\lambda-3)(\\lambda-b)$。已有不同根$1,3$，仅两个不同特征值要求$b=1$或$b=3$。",
+          "why": "题目限制不同特征值个数，先由分块结构找全部根；允许的重根分支还须有足够独立特征方向，所以逐支比较特征空间维数与代数重数，再构造换基。",
+          "firstAction": "利用分块三角结构写λE−A的行列式，求候选特征值及其重数，随后逐重根查秩。",
           "conditions": [
-            "特征多项式=(λ−1)(λ−3)(λ−b)"
+            "A为三阶实矩阵，恰有两个不同特征值，并要求可相似对角化；全部合法参数分支须给可逆换基矩阵。"
           ],
           "steps": [
             "由分块三角结构，$\\det(\\lambda I-A)=(\\lambda-b)((\\lambda-2)^2-1)=(\\lambda-1)(\\lambda-3)(\\lambda-b)$。已有不同根$1,3$，仅两个不同特征值要求$b=1$或$b=3$。",
@@ -28121,7 +28111,8 @@
           ],
           "preparationAdditions": [],
           "checks": [
-            "不能仅凭b=1或3就结束；P列次序与Λ必须一致"
+            "不能仅凭b=1或3就结束；P列次序与Λ必须一致",
+            "依据句必须写出：每个二重根处 $3-r(\\lambda E-A)=2$，该空间才有足够独立列。逐支核 $|P|\\ne0$ 与 $AP=P\\Lambda$，不能仅凭特征根个数判断。"
           ],
           "pitfalls": [
             "不能仅凭b=1或3就结束；P列次序与Λ必须一致"
@@ -28132,14 +28123,14 @@
           "sourceGapIsolated": false,
           "routeSource": {
             "priority": "本轮明确补正 > 已有完整数学见证 > 历史候选路线；原始来源不改写",
-            "effectiveRoute": "历史路线及本轮逐题补充",
+            "effectiveRoute": "K4c当前主干方法与本范围已改正文；原完整见证保留供追溯",
             "methodSourcePath": "资料/数据/方法与组合总表.json",
-            "methodSourceSHA256": "2588aa31779446416675540bd2d3f373942a102e2358bfad42b73ce5229b83a4",
+            "methodSourceSHA256": "bd53c786d49beb594216f000da55c3431349b7dff231a52547c0286fe304bb41",
             "methodRangeId": "M2-2021-Q22-WHOLE",
             "witnessSource": "work/final44-integrated-content.json",
             "witnessSHA256": "f95f74062c16216caf865915e7148c21ba1a4c422b80c33c21293156808cefc3"
           },
-          "review": "本轮逐范围核读路线与原题所求，必要推导/结果补充见上；不是学习验证或独立双人终审",
+          "review": "本分支已自算与联动核读，独立复核待主控组织；不授已验收或学习完成",
           "typeId": "E08",
           "typeFramework": "分参数求特征根及空间维数→逐重根判对角化充要条件→各合法支构造P→核退化参数不漏",
           "knowledgePrerequisiteEventIds": [
@@ -28300,7 +28291,7 @@
             "priority": "本轮明确补正 > 已有完整数学见证 > 历史候选路线；原始来源不改写",
             "effectiveRoute": "历史路线及本轮逐题补充",
             "methodSourcePath": "资料/数据/方法与组合总表.json",
-            "methodSourceSHA256": "2588aa31779446416675540bd2d3f373942a102e2358bfad42b73ce5229b83a4",
+            "methodSourceSHA256": "bd53c786d49beb594216f000da55c3431349b7dff231a52547c0286fe304bb41",
             "methodRangeId": "M2-2022-Q01-WHOLE",
             "witnessSource": null,
             "witnessSHA256": null
@@ -28468,7 +28459,7 @@
             "priority": "本轮明确补正 > 已有完整数学见证 > 历史候选路线；原始来源不改写",
             "effectiveRoute": "既有完整数学见证",
             "methodSourcePath": "资料/数据/方法与组合总表.json",
-            "methodSourceSHA256": "2588aa31779446416675540bd2d3f373942a102e2358bfad42b73ce5229b83a4",
+            "methodSourceSHA256": "bd53c786d49beb594216f000da55c3431349b7dff231a52547c0286fe304bb41",
             "methodRangeId": "M2-2022-Q02-WHOLE",
             "witnessSource": "work/astra-87-root-reviewed-content.json",
             "witnessSHA256": "648341a119165f08942578ed25bcf68300654fb777e3613cb41468304f5579f8"
@@ -28643,7 +28634,7 @@
             "priority": "本轮明确补正 > 已有完整数学见证 > 历史候选路线；原始来源不改写",
             "effectiveRoute": "历史路线及本轮逐题补充",
             "methodSourcePath": "资料/数据/方法与组合总表.json",
-            "methodSourceSHA256": "2588aa31779446416675540bd2d3f373942a102e2358bfad42b73ce5229b83a4",
+            "methodSourceSHA256": "bd53c786d49beb594216f000da55c3431349b7dff231a52547c0286fe304bb41",
             "methodRangeId": "M2-2022-Q03-WHOLE",
             "witnessSource": null,
             "witnessSHA256": null
@@ -28807,7 +28798,7 @@
             "priority": "本轮明确补正 > 已有完整数学见证 > 历史候选路线；原始来源不改写",
             "effectiveRoute": "历史路线及本轮逐题补充",
             "methodSourcePath": "资料/数据/方法与组合总表.json",
-            "methodSourceSHA256": "2588aa31779446416675540bd2d3f373942a102e2358bfad42b73ce5229b83a4",
+            "methodSourceSHA256": "bd53c786d49beb594216f000da55c3431349b7dff231a52547c0286fe304bb41",
             "methodRangeId": "M2-2022-Q04-WHOLE",
             "witnessSource": null,
             "witnessSHA256": null
@@ -28982,7 +28973,7 @@
             "priority": "本轮明确补正 > 已有完整数学见证 > 历史候选路线；原始来源不改写",
             "effectiveRoute": "历史路线及本轮逐题补充",
             "methodSourcePath": "资料/数据/方法与组合总表.json",
-            "methodSourceSHA256": "2588aa31779446416675540bd2d3f373942a102e2358bfad42b73ce5229b83a4",
+            "methodSourceSHA256": "bd53c786d49beb594216f000da55c3431349b7dff231a52547c0286fe304bb41",
             "methodRangeId": "M2-2022-Q05-WHOLE",
             "witnessSource": null,
             "witnessSHA256": null
@@ -29157,7 +29148,7 @@
             "priority": "本轮明确补正 > 已有完整数学见证 > 历史候选路线；原始来源不改写",
             "effectiveRoute": "历史路线及本轮逐题补充",
             "methodSourcePath": "资料/数据/方法与组合总表.json",
-            "methodSourceSHA256": "2588aa31779446416675540bd2d3f373942a102e2358bfad42b73ce5229b83a4",
+            "methodSourceSHA256": "bd53c786d49beb594216f000da55c3431349b7dff231a52547c0286fe304bb41",
             "methodRangeId": "M2-2022-Q06-WHOLE",
             "witnessSource": null,
             "witnessSHA256": null
@@ -29332,7 +29323,7 @@
             "priority": "本轮明确补正 > 已有完整数学见证 > 历史候选路线；原始来源不改写",
             "effectiveRoute": "历史路线及本轮逐题补充",
             "methodSourcePath": "资料/数据/方法与组合总表.json",
-            "methodSourceSHA256": "2588aa31779446416675540bd2d3f373942a102e2358bfad42b73ce5229b83a4",
+            "methodSourceSHA256": "bd53c786d49beb594216f000da55c3431349b7dff231a52547c0286fe304bb41",
             "methodRangeId": "M2-2022-Q07-WHOLE",
             "witnessSource": null,
             "witnessSHA256": null
@@ -29505,7 +29496,7 @@
             "priority": "本轮明确补正 > 已有完整数学见证 > 历史候选路线；原始来源不改写",
             "effectiveRoute": "历史路线及本轮逐题补充",
             "methodSourcePath": "资料/数据/方法与组合总表.json",
-            "methodSourceSHA256": "2588aa31779446416675540bd2d3f373942a102e2358bfad42b73ce5229b83a4",
+            "methodSourceSHA256": "bd53c786d49beb594216f000da55c3431349b7dff231a52547c0286fe304bb41",
             "methodRangeId": "M2-2022-Q08-WHOLE",
             "witnessSource": "work/final44-integrated-content.json",
             "witnessSHA256": "f95f74062c16216caf865915e7148c21ba1a4c422b80c33c21293156808cefc3"
@@ -29679,7 +29670,7 @@
             "priority": "本轮明确补正 > 已有完整数学见证 > 历史候选路线；原始来源不改写",
             "effectiveRoute": "历史路线及本轮逐题补充",
             "methodSourcePath": "资料/数据/方法与组合总表.json",
-            "methodSourceSHA256": "2588aa31779446416675540bd2d3f373942a102e2358bfad42b73ce5229b83a4",
+            "methodSourceSHA256": "bd53c786d49beb594216f000da55c3431349b7dff231a52547c0286fe304bb41",
             "methodRangeId": "M2-2022-Q09-WHOLE",
             "witnessSource": "work/final44-integrated-content.json",
             "witnessSHA256": "f95f74062c16216caf865915e7148c21ba1a4c422b80c33c21293156808cefc3"
@@ -29853,7 +29844,7 @@
             "priority": "本轮明确补正 > 已有完整数学见证 > 历史候选路线；原始来源不改写",
             "effectiveRoute": "历史路线及本轮逐题补充",
             "methodSourcePath": "资料/数据/方法与组合总表.json",
-            "methodSourceSHA256": "2588aa31779446416675540bd2d3f373942a102e2358bfad42b73ce5229b83a4",
+            "methodSourceSHA256": "bd53c786d49beb594216f000da55c3431349b7dff231a52547c0286fe304bb41",
             "methodRangeId": "M2-2022-Q10-WHOLE",
             "witnessSource": "work/final44-integrated-content.json",
             "witnessSHA256": "f95f74062c16216caf865915e7148c21ba1a4c422b80c33c21293156808cefc3"
@@ -30002,7 +29993,7 @@
             "priority": "本轮明确补正 > 已有完整数学见证 > 历史候选路线；原始来源不改写",
             "effectiveRoute": "历史路线及本轮逐题补充",
             "methodSourcePath": "资料/数据/方法与组合总表.json",
-            "methodSourceSHA256": "2588aa31779446416675540bd2d3f373942a102e2358bfad42b73ce5229b83a4",
+            "methodSourceSHA256": "bd53c786d49beb594216f000da55c3431349b7dff231a52547c0286fe304bb41",
             "methodRangeId": "M2-2022-Q11-WHOLE",
             "witnessSource": null,
             "witnessSHA256": null
@@ -30154,7 +30145,7 @@
             "priority": "本轮明确补正 > 已有完整数学见证 > 历史候选路线；原始来源不改写",
             "effectiveRoute": "既有完整数学见证",
             "methodSourcePath": "资料/数据/方法与组合总表.json",
-            "methodSourceSHA256": "2588aa31779446416675540bd2d3f373942a102e2358bfad42b73ce5229b83a4",
+            "methodSourceSHA256": "bd53c786d49beb594216f000da55c3431349b7dff231a52547c0286fe304bb41",
             "methodRangeId": "M2-2022-Q12-WHOLE",
             "witnessSource": "work/astra-87-root-reviewed-content.json",
             "witnessSHA256": "648341a119165f08942578ed25bcf68300654fb777e3613cb41468304f5579f8"
@@ -30303,7 +30294,7 @@
             "priority": "本轮明确补正 > 已有完整数学见证 > 历史候选路线；原始来源不改写",
             "effectiveRoute": "历史路线及本轮逐题补充",
             "methodSourcePath": "资料/数据/方法与组合总表.json",
-            "methodSourceSHA256": "2588aa31779446416675540bd2d3f373942a102e2358bfad42b73ce5229b83a4",
+            "methodSourceSHA256": "bd53c786d49beb594216f000da55c3431349b7dff231a52547c0286fe304bb41",
             "methodRangeId": "M2-2022-Q13-WHOLE",
             "witnessSource": null,
             "witnessSHA256": null
@@ -30455,7 +30446,7 @@
             "priority": "本轮明确补正 > 已有完整数学见证 > 历史候选路线；原始来源不改写",
             "effectiveRoute": "既有完整数学见证",
             "methodSourcePath": "资料/数据/方法与组合总表.json",
-            "methodSourceSHA256": "2588aa31779446416675540bd2d3f373942a102e2358bfad42b73ce5229b83a4",
+            "methodSourceSHA256": "bd53c786d49beb594216f000da55c3431349b7dff231a52547c0286fe304bb41",
             "methodRangeId": "M2-2022-Q14-WHOLE",
             "witnessSource": "work/astra-87-root-reviewed-content.json",
             "witnessSHA256": "648341a119165f08942578ed25bcf68300654fb777e3613cb41468304f5579f8"
@@ -30603,7 +30594,7 @@
             "priority": "本轮明确补正 > 已有完整数学见证 > 历史候选路线；原始来源不改写",
             "effectiveRoute": "历史路线及本轮逐题补充",
             "methodSourcePath": "资料/数据/方法与组合总表.json",
-            "methodSourceSHA256": "2588aa31779446416675540bd2d3f373942a102e2358bfad42b73ce5229b83a4",
+            "methodSourceSHA256": "bd53c786d49beb594216f000da55c3431349b7dff231a52547c0286fe304bb41",
             "methodRangeId": "M2-2022-Q15-WHOLE",
             "witnessSource": null,
             "witnessSHA256": null
@@ -30751,7 +30742,7 @@
             "priority": "本轮明确补正 > 已有完整数学见证 > 历史候选路线；原始来源不改写",
             "effectiveRoute": "历史路线及本轮逐题补充",
             "methodSourcePath": "资料/数据/方法与组合总表.json",
-            "methodSourceSHA256": "2588aa31779446416675540bd2d3f373942a102e2358bfad42b73ce5229b83a4",
+            "methodSourceSHA256": "bd53c786d49beb594216f000da55c3431349b7dff231a52547c0286fe304bb41",
             "methodRangeId": "M2-2022-Q16-WHOLE",
             "witnessSource": "work/final44-integrated-content.json",
             "witnessSHA256": "f95f74062c16216caf865915e7148c21ba1a4c422b80c33c21293156808cefc3"
@@ -30912,7 +30903,7 @@
             "priority": "本轮明确补正 > 已有完整数学见证 > 历史候选路线；原始来源不改写",
             "effectiveRoute": "既有完整数学见证",
             "methodSourcePath": "资料/数据/方法与组合总表.json",
-            "methodSourceSHA256": "2588aa31779446416675540bd2d3f373942a102e2358bfad42b73ce5229b83a4",
+            "methodSourceSHA256": "bd53c786d49beb594216f000da55c3431349b7dff231a52547c0286fe304bb41",
             "methodRangeId": "M2-2022-Q17-WHOLE",
             "witnessSource": "work/astra-87-root-reviewed-content.json",
             "witnessSHA256": "648341a119165f08942578ed25bcf68300654fb777e3613cb41468304f5579f8"
@@ -31070,7 +31061,7 @@
             "priority": "本轮明确补正 > 已有完整数学见证 > 历史候选路线；原始来源不改写",
             "effectiveRoute": "历史路线及本轮逐题补充",
             "methodSourcePath": "资料/数据/方法与组合总表.json",
-            "methodSourceSHA256": "2588aa31779446416675540bd2d3f373942a102e2358bfad42b73ce5229b83a4",
+            "methodSourceSHA256": "bd53c786d49beb594216f000da55c3431349b7dff231a52547c0286fe304bb41",
             "methodRangeId": "M2-2022-Q18-WHOLE",
             "witnessSource": null,
             "witnessSHA256": null
@@ -31228,7 +31219,7 @@
             "priority": "本轮明确补正 > 已有完整数学见证 > 历史候选路线；原始来源不改写",
             "effectiveRoute": "历史路线及本轮逐题补充",
             "methodSourcePath": "资料/数据/方法与组合总表.json",
-            "methodSourceSHA256": "2588aa31779446416675540bd2d3f373942a102e2358bfad42b73ce5229b83a4",
+            "methodSourceSHA256": "bd53c786d49beb594216f000da55c3431349b7dff231a52547c0286fe304bb41",
             "methodRangeId": "M2-2022-Q19-WHOLE",
             "witnessSource": null,
             "witnessSHA256": null
@@ -31383,7 +31374,7 @@
             "priority": "本轮明确补正 > 已有完整数学见证 > 历史候选路线；原始来源不改写",
             "effectiveRoute": "历史路线及本轮逐题补充",
             "methodSourcePath": "资料/数据/方法与组合总表.json",
-            "methodSourceSHA256": "2588aa31779446416675540bd2d3f373942a102e2358bfad42b73ce5229b83a4",
+            "methodSourceSHA256": "bd53c786d49beb594216f000da55c3431349b7dff231a52547c0286fe304bb41",
             "methodRangeId": "M2-2022-Q20-P01",
             "witnessSource": null,
             "witnessSHA256": null
@@ -31483,7 +31474,7 @@
             "priority": "本轮明确补正 > 已有完整数学见证 > 历史候选路线；原始来源不改写",
             "effectiveRoute": "历史路线及本轮逐题补充",
             "methodSourcePath": "资料/数据/方法与组合总表.json",
-            "methodSourceSHA256": "2588aa31779446416675540bd2d3f373942a102e2358bfad42b73ce5229b83a4",
+            "methodSourceSHA256": "bd53c786d49beb594216f000da55c3431349b7dff231a52547c0286fe304bb41",
             "methodRangeId": "M2-2022-Q20-P02",
             "witnessSource": null,
             "witnessSHA256": null
@@ -31652,7 +31643,7 @@
             "priority": "本轮明确补正 > 已有完整数学见证 > 历史候选路线；原始来源不改写",
             "effectiveRoute": "历史路线及本轮逐题补充",
             "methodSourcePath": "资料/数据/方法与组合总表.json",
-            "methodSourceSHA256": "2588aa31779446416675540bd2d3f373942a102e2358bfad42b73ce5229b83a4",
+            "methodSourceSHA256": "bd53c786d49beb594216f000da55c3431349b7dff231a52547c0286fe304bb41",
             "methodRangeId": "M2-2022-Q21-WHOLE",
             "witnessSource": null,
             "witnessSHA256": null
@@ -31810,16 +31801,16 @@
           "sourceGapIsolated": false,
           "routeSource": {
             "priority": "本轮明确补正 > 已有完整数学见证 > 历史候选路线；原始来源不改写",
-            "effectiveRoute": "历史路线及本轮逐题补充",
+            "effectiveRoute": "K4c当前主干方法与本范围已改正文；原完整见证保留供追溯",
             "methodSourcePath": "资料/数据/方法与组合总表.json",
-            "methodSourceSHA256": "2588aa31779446416675540bd2d3f373942a102e2358bfad42b73ce5229b83a4",
+            "methodSourceSHA256": "bd53c786d49beb594216f000da55c3431349b7dff231a52547c0286fe304bb41",
             "methodRangeId": "M2-2022-Q22-P01",
             "witnessSource": "work/final44-integrated-content.json",
             "witnessSHA256": "f95f74062c16216caf865915e7148c21ba1a4c422b80c33c21293156808cefc3"
           },
-          "review": "本轮逐范围核读路线与原题所求，必要推导/结果补充见上；不是学习验证或独立双人终审",
+          "review": "本分支已自算与联动核读，独立复核待主控组织；不授已验收或学习完成",
           "typeId": "F07",
-          "typeFramework": "写实对称矩阵→求特征空间→重根内正交化后单位化→按目标顺序拼Q并验Q转置Q与Q转置AQ",
+          "typeFramework": "写实对称矩阵→四看求特征值并核迹与行列式→逐个特征空间，重根空间可加正交方程→单位化、按题设顺序拼Q→核点积及AQ=QΛ",
           "knowledgePrerequisiteEventIds": [
             "D08-concept-02",
             "D09-concept-02"
@@ -31853,7 +31844,8 @@
             "day": 27,
             "order": 2
           },
-          "effectiveAnswerFramework": "写实对称矩阵→求特征空间→重根内正交化后单位化→按目标顺序拼Q并验Q转置Q与Q转置AQ"
+          "effectiveAnswerFramework": "写实对称矩阵，沿含零元的第2行展开得实根2、4（二重）→重根空间取正交方向并单位化→按2、4、4组Q→核各列特征关系及QᵀQ→交x=Qy和对应标准形",
+          "rangeSpecificFramework": true
         },
         {
           "id": "M2-2022-Q22-P02",
@@ -31910,7 +31902,7 @@
             "priority": "本轮明确补正 > 已有完整数学见证 > 历史候选路线；原始来源不改写",
             "effectiveRoute": "历史路线及本轮逐题补充",
             "methodSourcePath": "资料/数据/方法与组合总表.json",
-            "methodSourceSHA256": "2588aa31779446416675540bd2d3f373942a102e2358bfad42b73ce5229b83a4",
+            "methodSourceSHA256": "bd53c786d49beb594216f000da55c3431349b7dff231a52547c0286fe304bb41",
             "methodRangeId": "M2-2022-Q22-P02",
             "witnessSource": "work/final44-integrated-content.json",
             "witnessSHA256": "f95f74062c16216caf865915e7148c21ba1a4c422b80c33c21293156808cefc3"
@@ -32055,7 +32047,7 @@
             "priority": "本轮明确补正 > 已有完整数学见证 > 历史候选路线；原始来源不改写",
             "effectiveRoute": "历史路线及本轮逐题补充",
             "methodSourcePath": "资料/数据/方法与组合总表.json",
-            "methodSourceSHA256": "2588aa31779446416675540bd2d3f373942a102e2358bfad42b73ce5229b83a4",
+            "methodSourceSHA256": "bd53c786d49beb594216f000da55c3431349b7dff231a52547c0286fe304bb41",
             "methodRangeId": "M2-2023-Q01-WHOLE",
             "witnessSource": null,
             "witnessSHA256": null
@@ -32196,7 +32188,7 @@
             "priority": "本轮明确补正 > 已有完整数学见证 > 历史候选路线；原始来源不改写",
             "effectiveRoute": "历史路线及本轮逐题补充",
             "methodSourcePath": "资料/数据/方法与组合总表.json",
-            "methodSourceSHA256": "2588aa31779446416675540bd2d3f373942a102e2358bfad42b73ce5229b83a4",
+            "methodSourceSHA256": "bd53c786d49beb594216f000da55c3431349b7dff231a52547c0286fe304bb41",
             "methodRangeId": "M2-2023-Q02-WHOLE",
             "witnessSource": null,
             "witnessSHA256": null
@@ -32344,7 +32336,7 @@
             "priority": "本轮明确补正 > 已有完整数学见证 > 历史候选路线；原始来源不改写",
             "effectiveRoute": "R5当前明确修订，历史来源保留但不回灌旧路线",
             "methodSourcePath": "资料/数据/方法与组合总表.json",
-            "methodSourceSHA256": "2588aa31779446416675540bd2d3f373942a102e2358bfad42b73ce5229b83a4",
+            "methodSourceSHA256": "bd53c786d49beb594216f000da55c3431349b7dff231a52547c0286fe304bb41",
             "methodRangeId": "M2-2023-Q03-WHOLE",
             "witnessSource": null,
             "witnessSHA256": null,
@@ -32515,7 +32507,7 @@
             "priority": "本轮明确补正 > 已有完整数学见证 > 历史候选路线；原始来源不改写",
             "effectiveRoute": "R5当前明确修订，历史来源保留但不回灌旧路线",
             "methodSourcePath": "资料/数据/方法与组合总表.json",
-            "methodSourceSHA256": "2588aa31779446416675540bd2d3f373942a102e2358bfad42b73ce5229b83a4",
+            "methodSourceSHA256": "bd53c786d49beb594216f000da55c3431349b7dff231a52547c0286fe304bb41",
             "methodRangeId": "M2-2023-Q04-WHOLE",
             "witnessSource": null,
             "witnessSHA256": null,
@@ -32674,7 +32666,7 @@
             "priority": "本轮明确补正 > 已有完整数学见证 > 历史候选路线；原始来源不改写",
             "effectiveRoute": "历史路线及本轮逐题补充",
             "methodSourcePath": "资料/数据/方法与组合总表.json",
-            "methodSourceSHA256": "2588aa31779446416675540bd2d3f373942a102e2358bfad42b73ce5229b83a4",
+            "methodSourceSHA256": "bd53c786d49beb594216f000da55c3431349b7dff231a52547c0286fe304bb41",
             "methodRangeId": "M2-2023-Q05-WHOLE",
             "witnessSource": null,
             "witnessSHA256": null
@@ -33054,7 +33046,7 @@
             "priority": "本轮明确补正 > 已有完整数学见证 > 历史候选路线；原始来源不改写",
             "effectiveRoute": "历史路线及本轮逐题补充",
             "methodSourcePath": "资料/数据/方法与组合总表.json",
-            "methodSourceSHA256": "2588aa31779446416675540bd2d3f373942a102e2358bfad42b73ce5229b83a4",
+            "methodSourceSHA256": "bd53c786d49beb594216f000da55c3431349b7dff231a52547c0286fe304bb41",
             "methodRangeId": "M2-2023-Q07-WHOLE",
             "witnessSource": null,
             "witnessSHA256": null
@@ -33269,7 +33261,7 @@
             "priority": "本轮明确补正 > 已有完整数学见证 > 历史候选路线；原始来源不改写",
             "effectiveRoute": "本轮补正",
             "methodSourcePath": "资料/数据/方法与组合总表.json",
-            "methodSourceSHA256": "2588aa31779446416675540bd2d3f373942a102e2358bfad42b73ce5229b83a4",
+            "methodSourceSHA256": "bd53c786d49beb594216f000da55c3431349b7dff231a52547c0286fe304bb41",
             "methodRangeId": "M2-2023-Q08-WHOLE",
             "witnessSource": "unit-LA-BLOCK-01.json",
             "witnessSHA256": "55d8bd106e2330488f3be26b1b8f507053997864497f7e9778050b77fb80c3ea"
@@ -33461,14 +33453,14 @@
           },
           "target": "确定所给三元二次型的规范形，并从四个备选式中选择。",
           "why": "三平方项中的线性式相关，先做可逆变换",
-          "firstAction": "令u=x1+x2，v=x1+x3，w=x3；由x3=w,x1=v−w,x2=u−v+w可逆。",
+          "firstAction": "先写三个平方括号的系数矩阵T并算行列式；若相关，选独立括号补一个原坐标再配方。",
           "conditions": [
             "所见三组线性式并不相互独立",
             "规范形与带任意系数的标准形不同",
             "零平方项可能省略，不能仅数原式平方项"
           ],
           "steps": [
-            "原题三个括号不是三个独立变量：第三个恰等于第一个减第二个。取u、v为前两个括号，补w=x₃，才能形成3个独立新变量。",
+            "先按三个平方括号写 $T=\\begin{pmatrix}1&1&0\\\\1&0&1\\\\0&1&-1\\end{pmatrix}$，有 $|T|=0$，第三行等于第一行减第二行。故三个括号不能直接作三个新变量；取u、v为前两个括号，补w=x₃。",
             "\\[\nx_3=w,\\quad x_1=v-w,\\quad x_2=u-v+w\n\\]",
             "已能唯一反解x，故替换可逆。其系数矩阵行列式为−1；允许按惯性定理计平方符号。",
             "\\[\nf=u^2+v^2-4(u-v)^2=-3u^2+8uv-3v^2=-3\\left(u-\\frac43v\\right)^2+\\frac73v^2\n\\]",
@@ -33479,7 +33471,8 @@
           ],
           "preparationAdditions": [],
           "checks": [
-            "秩2，正负惯性指数各1；零项省略不代表少变量。"
+            "秩2，正负惯性指数各1；零项省略不代表少变量。",
+            "先核括号系数行列式为0及第三括号=u−v；可逆新坐标的行列式为−1，再展开配方回原式。"
           ],
           "pitfalls": [
             "规范形系数应为±1；原三个线性式并不独立。"
@@ -33490,16 +33483,16 @@
           "sourceGapIsolated": false,
           "routeSource": {
             "priority": "本轮明确补正 > 已有完整数学见证 > 历史候选路线；原始来源不改写",
-            "effectiveRoute": "既有完整数学见证",
+            "effectiveRoute": "K4c当前主干方法与本范围已改正文；原完整见证保留供追溯",
             "methodSourcePath": "资料/数据/方法与组合总表.json",
-            "methodSourceSHA256": "2588aa31779446416675540bd2d3f373942a102e2358bfad42b73ce5229b83a4",
+            "methodSourceSHA256": "bd53c786d49beb594216f000da55c3431349b7dff231a52547c0286fe304bb41",
             "methodRangeId": "M2-2023-Q09-WHOLE",
             "witnessSource": "unit-LA-QUAD-SQUARE-02.json",
             "witnessSHA256": "cf3dde7a11070b5dde005c7fd65dd60e3d9913973c74297c2c18f7bf72d421db"
           },
-          "review": "历史完整路线复用并核本轮差异",
+          "review": "本分支已自算与联动核读，独立复核待主控组织；不授已验收或学习完成",
           "typeId": "F04",
-          "typeFramework": "逐次配平方并记录可逆变量替换→处理无平方项的交叉项→统计正负零项→交规范形/惯性",
+          "typeFramework": "先核平方括号的独立性或选可逆坐标→逐次配平方，零平方项时先造平方→统计正负零并按所求规范化→展开及可逆性核回",
           "knowledgePrerequisiteEventIds": [
             "D09-concept-02"
           ],
@@ -33532,7 +33525,8 @@
             "day": 9,
             "order": 7
           },
-          "effectiveAnswerFramework": "逐次配平方并记录可逆变量替换→处理无平方项的交叉项→统计正负零项→交规范形/惯性"
+          "effectiveAnswerFramework": "先算三个平方括号的系数行列式，判其相关→写第3括号等于前两之差→取前两括号并补x₃作可逆坐标→配平方并再缩放非零系数→保留零坐标交规范形及选项→展开核原式",
+          "rangeSpecificFramework": true
         }
       ],
       "classroomReadiness": "教师资料与路线已定位；每次实际释放时按本日实施稿及真实反馈展开；完整教学成效待实学。",
@@ -33648,7 +33642,7 @@
             "priority": "本轮明确补正 > 已有完整数学见证 > 历史候选路线；原始来源不改写",
             "effectiveRoute": "既有完整数学见证",
             "methodSourcePath": "资料/数据/方法与组合总表.json",
-            "methodSourceSHA256": "2588aa31779446416675540bd2d3f373942a102e2358bfad42b73ce5229b83a4",
+            "methodSourceSHA256": "bd53c786d49beb594216f000da55c3431349b7dff231a52547c0286fe304bb41",
             "methodRangeId": "M2-2023-Q10-WHOLE",
             "witnessSource": "unit-LA-VEC-01.json",
             "witnessSHA256": "07590ac96777af20e59f182f74239e03963dd821ec808ce4b20d7236001c6089"
@@ -33810,7 +33804,7 @@
             "priority": "本轮明确补正 > 已有完整数学见证 > 历史候选路线；原始来源不改写",
             "effectiveRoute": "历史路线及本轮逐题补充",
             "methodSourcePath": "资料/数据/方法与组合总表.json",
-            "methodSourceSHA256": "2588aa31779446416675540bd2d3f373942a102e2358bfad42b73ce5229b83a4",
+            "methodSourceSHA256": "bd53c786d49beb594216f000da55c3431349b7dff231a52547c0286fe304bb41",
             "methodRangeId": "M2-2023-Q11-WHOLE",
             "witnessSource": null,
             "witnessSHA256": null
@@ -34031,7 +34025,7 @@
             "priority": "本轮明确补正 > 已有完整数学见证 > 历史候选路线；原始来源不改写",
             "effectiveRoute": "历史路线及本轮逐题补充",
             "methodSourcePath": "资料/数据/方法与组合总表.json",
-            "methodSourceSHA256": "2588aa31779446416675540bd2d3f373942a102e2358bfad42b73ce5229b83a4",
+            "methodSourceSHA256": "bd53c786d49beb594216f000da55c3431349b7dff231a52547c0286fe304bb41",
             "methodRangeId": "M2-2023-Q12-WHOLE",
             "witnessSource": "qa/学习主册-降阶弧长旋转体主控核验.json",
             "witnessSHA256": "86bd1019a7b1a35da5caa85c26a064d96938984d078ae40b6720cff0cfdefee9"
@@ -34249,7 +34243,7 @@
             "priority": "本轮明确补正 > 已有完整数学见证 > 历史候选路线；原始来源不改写",
             "effectiveRoute": "既有完整数学见证",
             "methodSourcePath": "资料/数据/方法与组合总表.json",
-            "methodSourceSHA256": "2588aa31779446416675540bd2d3f373942a102e2358bfad42b73ce5229b83a4",
+            "methodSourceSHA256": "bd53c786d49beb594216f000da55c3431349b7dff231a52547c0286fe304bb41",
             "methodRangeId": "M2-2023-Q13-WHOLE",
             "witnessSource": "work/astra-87-root-reviewed-content.json",
             "witnessSHA256": "648341a119165f08942578ed25bcf68300654fb777e3613cb41468304f5579f8"
@@ -34434,7 +34428,7 @@
             "priority": "本轮明确补正 > 已有完整数学见证 > 历史候选路线；原始来源不改写",
             "effectiveRoute": "历史路线及本轮逐题补充",
             "methodSourcePath": "资料/数据/方法与组合总表.json",
-            "methodSourceSHA256": "2588aa31779446416675540bd2d3f373942a102e2358bfad42b73ce5229b83a4",
+            "methodSourceSHA256": "bd53c786d49beb594216f000da55c3431349b7dff231a52547c0286fe304bb41",
             "methodRangeId": "M2-2023-Q14-WHOLE",
             "witnessSource": null,
             "witnessSHA256": null
@@ -34590,7 +34584,7 @@
             "priority": "本轮明确补正 > 已有完整数学见证 > 历史候选路线；原始来源不改写",
             "effectiveRoute": "历史路线及本轮逐题补充",
             "methodSourcePath": "资料/数据/方法与组合总表.json",
-            "methodSourceSHA256": "2588aa31779446416675540bd2d3f373942a102e2358bfad42b73ce5229b83a4",
+            "methodSourceSHA256": "bd53c786d49beb594216f000da55c3431349b7dff231a52547c0286fe304bb41",
             "methodRangeId": "M2-2023-Q15-WHOLE",
             "witnessSource": null,
             "witnessSHA256": null
@@ -34775,7 +34769,7 @@
             "priority": "本轮明确补正 > 已有完整数学见证 > 历史候选路线；原始来源不改写",
             "effectiveRoute": "历史路线及本轮逐题补充",
             "methodSourcePath": "资料/数据/方法与组合总表.json",
-            "methodSourceSHA256": "2588aa31779446416675540bd2d3f373942a102e2358bfad42b73ce5229b83a4",
+            "methodSourceSHA256": "bd53c786d49beb594216f000da55c3431349b7dff231a52547c0286fe304bb41",
             "methodRangeId": "M2-2023-Q16-WHOLE",
             "witnessSource": null,
             "witnessSHA256": null
@@ -34938,7 +34932,7 @@
             "priority": "本轮明确补正 > 已有完整数学见证 > 历史候选路线；原始来源不改写",
             "effectiveRoute": "历史路线及本轮逐题补充",
             "methodSourcePath": "资料/数据/方法与组合总表.json",
-            "methodSourceSHA256": "2588aa31779446416675540bd2d3f373942a102e2358bfad42b73ce5229b83a4",
+            "methodSourceSHA256": "bd53c786d49beb594216f000da55c3431349b7dff231a52547c0286fe304bb41",
             "methodRangeId": "M2-2023-Q17-P01",
             "witnessSource": null,
             "witnessSHA256": null
@@ -35038,7 +35032,7 @@
             "priority": "本轮明确补正 > 已有完整数学见证 > 历史候选路线；原始来源不改写",
             "effectiveRoute": "历史路线及本轮逐题补充",
             "methodSourcePath": "资料/数据/方法与组合总表.json",
-            "methodSourceSHA256": "2588aa31779446416675540bd2d3f373942a102e2358bfad42b73ce5229b83a4",
+            "methodSourceSHA256": "bd53c786d49beb594216f000da55c3431349b7dff231a52547c0286fe304bb41",
             "methodRangeId": "M2-2023-Q17-P02",
             "witnessSource": null,
             "witnessSHA256": null
@@ -35282,7 +35276,7 @@
             "priority": "本轮明确补正 > 已有完整数学见证 > 历史候选路线；原始来源不改写",
             "effectiveRoute": "既有完整数学见证",
             "methodSourcePath": "资料/数据/方法与组合总表.json",
-            "methodSourceSHA256": "2588aa31779446416675540bd2d3f373942a102e2358bfad42b73ce5229b83a4",
+            "methodSourceSHA256": "bd53c786d49beb594216f000da55c3431349b7dff231a52547c0286fe304bb41",
             "methodRangeId": "M2-2023-Q18-WHOLE",
             "witnessSource": "work/astra-87-root-reviewed-content.json",
             "witnessSHA256": "648341a119165f08942578ed25bcf68300654fb777e3613cb41468304f5579f8"
@@ -35492,7 +35486,7 @@
             "priority": "本轮明确补正 > 已有完整数学见证 > 历史候选路线；原始来源不改写",
             "effectiveRoute": "历史路线及本轮逐题补充",
             "methodSourcePath": "资料/数据/方法与组合总表.json",
-            "methodSourceSHA256": "2588aa31779446416675540bd2d3f373942a102e2358bfad42b73ce5229b83a4",
+            "methodSourceSHA256": "bd53c786d49beb594216f000da55c3431349b7dff231a52547c0286fe304bb41",
             "methodRangeId": "M2-2023-Q19-P01",
             "witnessSource": "work/agents/remaining-math/improper-classification.json",
             "witnessSHA256": "4ca51c8e546273cefe87a016aea41de356c6a5f1233df782de116de09513d9bd"
@@ -35591,7 +35585,7 @@
             "priority": "本轮明确补正 > 已有完整数学见证 > 历史候选路线；原始来源不改写",
             "effectiveRoute": "历史路线及本轮逐题补充",
             "methodSourcePath": "资料/数据/方法与组合总表.json",
-            "methodSourceSHA256": "2588aa31779446416675540bd2d3f373942a102e2358bfad42b73ce5229b83a4",
+            "methodSourceSHA256": "bd53c786d49beb594216f000da55c3431349b7dff231a52547c0286fe304bb41",
             "methodRangeId": "M2-2023-Q19-P02",
             "witnessSource": "work/agents/remaining-math/improper-classification.json",
             "witnessSHA256": "4ca51c8e546273cefe87a016aea41de356c6a5f1233df782de116de09513d9bd"
@@ -35841,7 +35835,7 @@
             "priority": "本轮明确补正 > 已有完整数学见证 > 历史候选路线；原始来源不改写",
             "effectiveRoute": "历史路线及本轮逐题补充",
             "methodSourcePath": "资料/数据/方法与组合总表.json",
-            "methodSourceSHA256": "2588aa31779446416675540bd2d3f373942a102e2358bfad42b73ce5229b83a4",
+            "methodSourceSHA256": "bd53c786d49beb594216f000da55c3431349b7dff231a52547c0286fe304bb41",
             "methodRangeId": "M2-2023-Q20-WHOLE",
             "witnessSource": "work/agents/remaining-math/route-closure.json",
             "witnessSHA256": "223e6cf2c4d2209f126b52739d2d924c51fa26b7c45b14fd059ed7a3916fb0c4"
@@ -36431,7 +36425,7 @@
             "priority": "本轮明确补正 > 已有完整数学见证 > 历史候选路线；原始来源不改写",
             "effectiveRoute": "M1矩阵试课认可主线：逐行比较系数",
             "methodSourcePath": "资料/数据/方法与组合总表.json",
-            "methodSourceSHA256": "2588aa31779446416675540bd2d3f373942a102e2358bfad42b73ce5229b83a4",
+            "methodSourceSHA256": "bd53c786d49beb594216f000da55c3431349b7dff231a52547c0286fe304bb41",
             "methodRangeId": "M2-2023-Q22-P01",
             "witnessSource": "unit-LA-DIAG-01.json",
             "witnessSHA256": "38ad54e0c1ec64b265b9395026f7b0c7f30280cb99fa46e4134d219e4c353638",
@@ -36505,32 +36499,36 @@
             }
           },
           "target": "求可逆矩阵 $P$ 和对角矩阵 $\\Lambda$，使得 $P^{-1}AP=\\Lambda$。",
-          "why": "调用P01矩阵，三相异特征值确保可对角化",
-          "firstAction": "det(λI−A)=(λ+2)(λ+1)(λ−2)。",
+          "why": "需要同时交出可逆换基矩阵和对角阵，故先确定全部特征值，再按每个特征空间取列；展开时先找公因子可减少乘开后再分解的负担。",
+          "firstAction": "写出λE−A；沿含零元的行展开，括号先保留，再检查有没有公共因子。",
           "conditions": [
             "作用等式对所有x成立，不是只给某一个向量像",
             "要求P可逆而没有正交要求",
             "P各列特征向量顺序须与Λ对角顺序对应"
           ],
           "steps": [
-            "要同时给P和Λ，先找特征值，再为每个值解非零方向。写λI−A的行列式，沿第1行展开并完整保留负号。",
-            "\\[\n|\\lambda I-A|=\\begin{vmatrix}\\lambda-1&-1&-1\\\\-2&\\lambda+1&-1\\\\0&-1&\\lambda+1\\end{vmatrix}=(\\lambda-1)[(\\lambda+1)^2-1]-2(\\lambda+1)-2\n\\]",
-            "\\[\n=\\lambda^3+\\lambda^2-4\\lambda-4=(\\lambda+1)(\\lambda-2)(\\lambda+2)\n\\]",
+            "本事件先说明“四看”的选法：有一行列只剩对角元就直接展开；A各行和相同，把各列加到一列提因子，列和相同则反向作行；两行列相加减能出现共同一次因子就保留并提出；最后沿零多行列展开，括号不急乘开。本题承接第Ⅰ问A，沿λE−A含零元的第3行展开，应用最后一条并找公因子。",
+            "\n\n\\[\n\n|\\lambda E-A|=\\begin{vmatrix}\\lambda-1&-1&-1\\\\-2&\\lambda+1&-1\\\\0&-1&\\lambda+1\\end{vmatrix}\n\n\\]\n\n\\[\n\n=-(\\lambda+1)+(\\lambda+1)(\\lambda^2-3)\n\n\\]\n\n\\[\n\n=(\\lambda+1)(\\lambda-2)(\\lambda+2).\n\n\\]\n\n",
+            "根为−1、2、−2；和−1等于trA，积4等于|A|。三个实根互异，已有三条独立特征方向，接着逐个消元构造P。",
             "特征值为2、−1、−2。依这个顺序分别解(A−λI)v=0；允许每个向量取任意非零倍数，但P列与Λ对角顺序要同步。",
             "λ=2：第3行给v₂=3v₃，第1行给v₁=v₂+v₃=4v₃，第2行自动满足；取v₃=1。",
-            "\\[\nv^{(1)}=\\begin{pmatrix}4\\\\3\\\\1\\end{pmatrix}\n\\]",
+            "\n\n\\[\n\nv^{(1)}=\\begin{pmatrix}4\\\\3\\\\1\\end{pmatrix}\n\n\\]\n\n",
             "λ=−1：第3行给v₂=0，第2行给2v₁+v₃=0；取v₁=1，第1行同样满足。",
-            "\\[\nv^{(2)}=\\begin{pmatrix}1\\\\0\\\\-2\\end{pmatrix}\n\\]",
+            "\n\n\\[\n\nv^{(2)}=\\begin{pmatrix}1\\\\0\\\\-2\\end{pmatrix}\n\n\\]\n\n",
             "λ=−2：前两行相减给v₁=0，再由第3行v₂+v₃=0；取v₂=1。",
-            "\\[\nv^{(3)}=\\begin{pmatrix}0\\\\1\\\\-1\\end{pmatrix}\n\\]",
+            "\n\n\\[\n\nv^{(3)}=\\begin{pmatrix}0\\\\1\\\\-1\\end{pmatrix}\n\n\\]\n\n",
             "按列拼P、按同顺序写Λ。算detP=12确保完整独立；再核AP=PΛ所有元素。",
-            "\\[\nP=\\begin{pmatrix}4&1&0\\\\3&0&1\\\\1&-2&-1\\end{pmatrix},\\quad |P|=12\\ne0,\\quad\\Lambda=\\operatorname{diag}(2,-1,-2)\n\\]",
-            "\\[\nAP=P\\Lambda=\\begin{pmatrix}8&-1&0\\\\6&0&-2\\\\2&2&2\\end{pmatrix}\\quad\\Longrightarrow\\quad P^{-1}AP=\\Lambda\n\\]",
+            "\n\n\\[\n\nP=\\begin{pmatrix}4&1&0\\\\3&0&1\\\\1&-2&-1\\end{pmatrix},\\quad |P|=12\\ne0,\\quad\\Lambda=\\operatorname{diag}(2,-1,-2)\n\n\\]\n\n",
+            "\n\n\\[\n\nAP=P\\Lambda=\\begin{pmatrix}8&-1&0\\\\6&0&-2\\\\2&2&2\\end{pmatrix}\\quad\\Longrightarrow\\quad P^{-1}AP=\\Lambda\n\n\\]\n\n",
             "因此给出的P、Λ满足全部原问。它们与另一解的列顺序不同或某列反号都可以，前提是Λ相应顺序不变错。"
           ],
-          "preparationAdditions": [],
+          "preparationAdditions": [
+            "教师四看卡（只在实际讲解或提交后核答时取用，独立作答前不发送）：一看现成零多的行列或三角结构，直接展开；二看A的行和（列和）是否一致，对λE−A相应把列（行）加到一列（一行）提因子；三看两行或两列相减、相加是否出现共同的λ−c，先提因子；四看沿零多处展开而先保留括号找公因子，必要时再整理。整数根试代只适用于相应整数系数结构，不保证总有整数根。每次完成后核全部根的和与迹、积与行列式；求特征向量再乘回。",
+            "本事件先用λE−A讲清四看：零多行列、等行和/列和、相加减提一次因子、保括号展开；本题沿第3行展开应用最后一条。必须先教再让学生选，原分钟不变。"
+          ],
           "checks": [
-            "AP=PΛ及detP≠0已证明P^(-1)AP=Λ；无须真的算P逆。"
+            "特征值和−1＝trA，积4＝|A|；AP=PΛ和|P|≠0须一起核，Λ次序与P列对应，无须真的求P逆。",
+            "四看先说明再应用；A各行和相同时做列相加、列和相同时做行相加。试整数根不保证所有三阶多项式都适用。"
           ],
           "pitfalls": [
             "P列序与Λ对角序对应；无需正交矩阵，P不唯一。"
@@ -36541,16 +36539,16 @@
           "sourceGapIsolated": false,
           "routeSource": {
             "priority": "本轮明确补正 > 已有完整数学见证 > 历史候选路线；原始来源不改写",
-            "effectiveRoute": "既有完整数学见证",
+            "effectiveRoute": "K4c当前主干方法与本范围已改正文；原完整见证保留供追溯",
             "methodSourcePath": "资料/数据/方法与组合总表.json",
-            "methodSourceSHA256": "2588aa31779446416675540bd2d3f373942a102e2358bfad42b73ce5229b83a4",
+            "methodSourceSHA256": "bd53c786d49beb594216f000da55c3431349b7dff231a52547c0286fe304bb41",
             "methodRangeId": "M2-2023-Q22-P02",
             "witnessSource": "unit-LA-DIAG-01.json",
             "witnessSHA256": "38ad54e0c1ec64b265b9395026f7b0c7f30280cb99fa46e4134d219e4c353638"
           },
-          "review": "历史完整路线复用并核本轮差异",
+          "review": "本分支已自算与联动核读，独立复核待主控组织；不授已验收或学习完成",
           "typeId": "E07",
-          "typeFramework": "算特征值并解各特征空间→核独立列总数够维数→按列拼P与同序Λ→回验可逆和相似关系",
+          "typeFramework": "写|λE−A|按四看展开，括号不急乘开→和＝迹、积＝行列式两核→逐个消元求特征向量→按列拼P且Λ同序→核P可逆与AP=PΛ",
           "knowledgePrerequisiteEventIds": [
             "D06-concept-02",
             "D07-concept-02"
@@ -36584,7 +36582,8 @@
             "day": 7,
             "order": 6
           },
-          "effectiveAnswerFramework": "算特征值并解各特征空间→核独立列总数够维数→按列拼P与同序Λ→回验可逆和相似关系"
+          "effectiveAnswerFramework": "承接第Ⅰ问A→沿λE−A第3行展开，括号不乘开提λ+1→根的和与积核迹、行列式→按2、−1、−2逐个消元取非零特征向量→同序拼P与Λ→核|P|非零和AP=PΛ",
+          "rangeSpecificFramework": true
         }
       ],
       "classroomReadiness": "教师资料与路线已定位；每次实际释放时按本日实施稿及真实反馈展开；完整教学成效待实学。",
@@ -36723,7 +36722,7 @@
             "priority": "本轮明确补正 > 已有完整数学见证 > 历史候选路线；原始来源不改写",
             "effectiveRoute": "历史路线及本轮逐题补充",
             "methodSourcePath": "资料/数据/方法与组合总表.json",
-            "methodSourceSHA256": "2588aa31779446416675540bd2d3f373942a102e2358bfad42b73ce5229b83a4",
+            "methodSourceSHA256": "bd53c786d49beb594216f000da55c3431349b7dff231a52547c0286fe304bb41",
             "methodRangeId": "M2-2024-Q01-WHOLE",
             "witnessSource": null,
             "witnessSHA256": null
@@ -36868,7 +36867,7 @@
             "priority": "本轮明确补正 > 已有完整数学见证 > 历史候选路线；原始来源不改写",
             "effectiveRoute": "历史路线及本轮逐题补充",
             "methodSourcePath": "资料/数据/方法与组合总表.json",
-            "methodSourceSHA256": "2588aa31779446416675540bd2d3f373942a102e2358bfad42b73ce5229b83a4",
+            "methodSourceSHA256": "bd53c786d49beb594216f000da55c3431349b7dff231a52547c0286fe304bb41",
             "methodRangeId": "M2-2024-Q02-WHOLE",
             "witnessSource": null,
             "witnessSHA256": null
@@ -37072,7 +37071,7 @@
             "priority": "本轮明确补正 > 已有完整数学见证 > 历史候选路线；原始来源不改写",
             "effectiveRoute": "历史路线及本轮逐题补充",
             "methodSourcePath": "资料/数据/方法与组合总表.json",
-            "methodSourceSHA256": "2588aa31779446416675540bd2d3f373942a102e2358bfad42b73ce5229b83a4",
+            "methodSourceSHA256": "bd53c786d49beb594216f000da55c3431349b7dff231a52547c0286fe304bb41",
             "methodRangeId": "M2-2024-Q03-WHOLE",
             "witnessSource": "work/agents/remaining-math/improper-classification.json",
             "witnessSHA256": "4ca51c8e546273cefe87a016aea41de356c6a5f1233df782de116de09513d9bd"
@@ -37222,7 +37221,7 @@
             "priority": "本轮明确补正 > 已有完整数学见证 > 历史候选路线；原始来源不改写",
             "effectiveRoute": "历史路线及本轮逐题补充",
             "methodSourcePath": "资料/数据/方法与组合总表.json",
-            "methodSourceSHA256": "2588aa31779446416675540bd2d3f373942a102e2358bfad42b73ce5229b83a4",
+            "methodSourceSHA256": "bd53c786d49beb594216f000da55c3431349b7dff231a52547c0286fe304bb41",
             "methodRangeId": "M2-2024-Q04-WHOLE",
             "witnessSource": null,
             "witnessSHA256": null
@@ -37378,7 +37377,7 @@
             "priority": "本轮明确补正 > 已有完整数学见证 > 历史候选路线；原始来源不改写",
             "effectiveRoute": "既有完整数学见证",
             "methodSourcePath": "资料/数据/方法与组合总表.json",
-            "methodSourceSHA256": "2588aa31779446416675540bd2d3f373942a102e2358bfad42b73ce5229b83a4",
+            "methodSourceSHA256": "bd53c786d49beb594216f000da55c3431349b7dff231a52547c0286fe304bb41",
             "methodRangeId": "M2-2024-Q05-WHOLE",
             "witnessSource": "work/final44-integrated-content.json",
             "witnessSHA256": "f95f74062c16216caf865915e7148c21ba1a4c422b80c33c21293156808cefc3"
@@ -37614,7 +37613,7 @@
             "priority": "本轮明确补正 > 已有完整数学见证 > 历史候选路线；原始来源不改写",
             "effectiveRoute": "既有完整数学见证",
             "methodSourcePath": "资料/数据/方法与组合总表.json",
-            "methodSourceSHA256": "2588aa31779446416675540bd2d3f373942a102e2358bfad42b73ce5229b83a4",
+            "methodSourceSHA256": "bd53c786d49beb594216f000da55c3431349b7dff231a52547c0286fe304bb41",
             "methodRangeId": "M2-2024-Q06-WHOLE",
             "witnessSource": "work/astra-87-root-reviewed-content.json",
             "witnessSHA256": "648341a119165f08942578ed25bcf68300654fb777e3613cb41468304f5579f8"
@@ -37846,7 +37845,7 @@
             "priority": "本轮明确补正 > 已有完整数学见证 > 历史候选路线；原始来源不改写",
             "effectiveRoute": "历史路线及本轮逐题补充",
             "methodSourcePath": "资料/数据/方法与组合总表.json",
-            "methodSourceSHA256": "2588aa31779446416675540bd2d3f373942a102e2358bfad42b73ce5229b83a4",
+            "methodSourceSHA256": "bd53c786d49beb594216f000da55c3431349b7dff231a52547c0286fe304bb41",
             "methodRangeId": "M2-2024-Q07-WHOLE",
             "witnessSource": "qa/学习主册-积分估计判敛主控核验.json",
             "witnessSHA256": "2eea0775c994a01cba4d853a4d6b36253280b4371748bf18f6222bed8502b7e2"
@@ -38032,7 +38031,7 @@
             "priority": "本轮明确补正 > 已有完整数学见证 > 历史候选路线；原始来源不改写",
             "effectiveRoute": "历史路线及本轮逐题补充",
             "methodSourcePath": "资料/数据/方法与组合总表.json",
-            "methodSourceSHA256": "2588aa31779446416675540bd2d3f373942a102e2358bfad42b73ce5229b83a4",
+            "methodSourceSHA256": "bd53c786d49beb594216f000da55c3431349b7dff231a52547c0286fe304bb41",
             "methodRangeId": "M2-2024-Q08-WHOLE",
             "witnessSource": null,
             "witnessSHA256": null
@@ -38253,7 +38252,7 @@
             "priority": "本轮明确补正 > 已有完整数学见证 > 历史候选路线；原始来源不改写",
             "effectiveRoute": "既有完整数学见证",
             "methodSourcePath": "资料/数据/方法与组合总表.json",
-            "methodSourceSHA256": "2588aa31779446416675540bd2d3f373942a102e2358bfad42b73ce5229b83a4",
+            "methodSourceSHA256": "bd53c786d49beb594216f000da55c3431349b7dff231a52547c0286fe304bb41",
             "methodRangeId": "M2-2024-Q09-WHOLE",
             "witnessSource": "unit-LA-ADJ-RANK-01.json",
             "witnessSHA256": "a6bd2c4b54dfc986e5fd32f90f73da9e9d9b17d3056b1bcff24892e445bb6908"
@@ -38413,7 +38412,7 @@
             "priority": "本轮明确补正 > 已有完整数学见证 > 历史候选路线；原始来源不改写",
             "effectiveRoute": "既有完整数学见证",
             "methodSourcePath": "资料/数据/方法与组合总表.json",
-            "methodSourceSHA256": "2588aa31779446416675540bd2d3f373942a102e2358bfad42b73ce5229b83a4",
+            "methodSourceSHA256": "bd53c786d49beb594216f000da55c3431349b7dff231a52547c0286fe304bb41",
             "methodRangeId": "M2-2024-Q10-WHOLE",
             "witnessSource": "unit-LA-COMMUTE-01.json",
             "witnessSHA256": "63c95cb2f885d9c888d0ba1cfd488ac506a3fa8a2a1ba0834b50d2ce84872930"
@@ -38605,7 +38604,7 @@
             "priority": "本轮明确补正 > 已有完整数学见证 > 历史候选路线；原始来源不改写",
             "effectiveRoute": "既有完整数学见证",
             "methodSourcePath": "资料/数据/方法与组合总表.json",
-            "methodSourceSHA256": "2588aa31779446416675540bd2d3f373942a102e2358bfad42b73ce5229b83a4",
+            "methodSourceSHA256": "bd53c786d49beb594216f000da55c3431349b7dff231a52547c0286fe304bb41",
             "methodRangeId": "M2-2024-Q11-WHOLE",
             "witnessSource": "work/astra-87-root-reviewed-content.json",
             "witnessSHA256": "648341a119165f08942578ed25bcf68300654fb777e3613cb41468304f5579f8"
@@ -38852,7 +38851,7 @@
             "priority": "本轮明确补正 > 已有完整数学见证 > 历史候选路线；原始来源不改写",
             "effectiveRoute": "既有完整数学见证",
             "methodSourcePath": "资料/数据/方法与组合总表.json",
-            "methodSourceSHA256": "2588aa31779446416675540bd2d3f373942a102e2358bfad42b73ce5229b83a4",
+            "methodSourceSHA256": "bd53c786d49beb594216f000da55c3431349b7dff231a52547c0286fe304bb41",
             "methodRangeId": "M2-2024-Q12-WHOLE",
             "witnessSource": "work/astra-87-root-reviewed-content.json",
             "witnessSHA256": "648341a119165f08942578ed25bcf68300654fb777e3613cb41468304f5579f8"
@@ -39072,7 +39071,7 @@
             "priority": "本轮明确补正 > 已有完整数学见证 > 历史候选路线；原始来源不改写",
             "effectiveRoute": "历史路线及本轮逐题补充",
             "methodSourcePath": "资料/数据/方法与组合总表.json",
-            "methodSourceSHA256": "2588aa31779446416675540bd2d3f373942a102e2358bfad42b73ce5229b83a4",
+            "methodSourceSHA256": "bd53c786d49beb594216f000da55c3431349b7dff231a52547c0286fe304bb41",
             "methodRangeId": "M2-2024-Q13-WHOLE",
             "witnessSource": "qa/学习主册-降阶弧长旋转体主控核验.json",
             "witnessSHA256": "86bd1019a7b1a35da5caa85c26a064d96938984d078ae40b6720cff0cfdefee9"
@@ -39286,7 +39285,7 @@
             "priority": "本轮明确补正 > 已有完整数学见证 > 历史候选路线；原始来源不改写",
             "effectiveRoute": "既有完整数学见证",
             "methodSourcePath": "资料/数据/方法与组合总表.json",
-            "methodSourceSHA256": "2588aa31779446416675540bd2d3f373942a102e2358bfad42b73ce5229b83a4",
+            "methodSourceSHA256": "bd53c786d49beb594216f000da55c3431349b7dff231a52547c0286fe304bb41",
             "methodRangeId": "M2-2024-Q14-WHOLE",
             "witnessSource": "qa/求和极限与高阶导数-分类主控终裁.json",
             "witnessSHA256": "d83c0382dbacd95c0cad75104037a1eb7cf7f76171c61b13e904eb7d99c13bb2"
@@ -39440,7 +39439,7 @@
             "priority": "本轮明确补正 > 已有完整数学见证 > 历史候选路线；原始来源不改写",
             "effectiveRoute": "历史路线及本轮逐题补充",
             "methodSourcePath": "资料/数据/方法与组合总表.json",
-            "methodSourceSHA256": "2588aa31779446416675540bd2d3f373942a102e2358bfad42b73ce5229b83a4",
+            "methodSourceSHA256": "bd53c786d49beb594216f000da55c3431349b7dff231a52547c0286fe304bb41",
             "methodRangeId": "M2-2024-Q15-WHOLE",
             "witnessSource": null,
             "witnessSHA256": null
@@ -39599,7 +39598,7 @@
             "priority": "本轮明确补正 > 已有完整数学见证 > 历史候选路线；原始来源不改写",
             "effectiveRoute": "既有完整数学见证",
             "methodSourcePath": "资料/数据/方法与组合总表.json",
-            "methodSourceSHA256": "2588aa31779446416675540bd2d3f373942a102e2358bfad42b73ce5229b83a4",
+            "methodSourceSHA256": "bd53c786d49beb594216f000da55c3431349b7dff231a52547c0286fe304bb41",
             "methodRangeId": "M2-2024-Q16-WHOLE",
             "witnessSource": "unit-LA-VEC-02.json",
             "witnessSHA256": "1efc03476c4decaadb08fcb4972af1d30acb30cb0a18af1e0607922ca09e7e26"
@@ -39842,7 +39841,7 @@
             "priority": "本轮明确补正 > 已有完整数学见证 > 历史候选路线；原始来源不改写",
             "effectiveRoute": "历史路线及本轮逐题补充",
             "methodSourcePath": "资料/数据/方法与组合总表.json",
-            "methodSourceSHA256": "2588aa31779446416675540bd2d3f373942a102e2358bfad42b73ce5229b83a4",
+            "methodSourceSHA256": "bd53c786d49beb594216f000da55c3431349b7dff231a52547c0286fe304bb41",
             "methodRangeId": "M2-2024-Q17-WHOLE",
             "witnessSource": "work/agents/remaining-math/route-closure.json",
             "witnessSHA256": "223e6cf2c4d2209f126b52739d2d924c51fa26b7c45b14fd059ed7a3916fb0c4"
@@ -40034,7 +40033,7 @@
             "priority": "本轮明确补正 > 已有完整数学见证 > 历史候选路线；原始来源不改写",
             "effectiveRoute": "历史路线及本轮逐题补充",
             "methodSourcePath": "资料/数据/方法与组合总表.json",
-            "methodSourceSHA256": "2588aa31779446416675540bd2d3f373942a102e2358bfad42b73ce5229b83a4",
+            "methodSourceSHA256": "bd53c786d49beb594216f000da55c3431349b7dff231a52547c0286fe304bb41",
             "methodRangeId": "M2-2024-Q18-P01",
             "witnessSource": null,
             "witnessSHA256": null
@@ -40135,7 +40134,7 @@
             "priority": "本轮明确补正 > 已有完整数学见证 > 历史候选路线；原始来源不改写",
             "effectiveRoute": "历史路线及本轮逐题补充",
             "methodSourcePath": "资料/数据/方法与组合总表.json",
-            "methodSourceSHA256": "2588aa31779446416675540bd2d3f373942a102e2358bfad42b73ce5229b83a4",
+            "methodSourceSHA256": "bd53c786d49beb594216f000da55c3431349b7dff231a52547c0286fe304bb41",
             "methodRangeId": "M2-2024-Q18-P02",
             "witnessSource": null,
             "witnessSHA256": null
@@ -40358,7 +40357,7 @@
             "priority": "本轮明确补正 > 已有完整数学见证 > 历史候选路线；原始来源不改写",
             "effectiveRoute": "历史路线及本轮逐题补充",
             "methodSourcePath": "资料/数据/方法与组合总表.json",
-            "methodSourceSHA256": "2588aa31779446416675540bd2d3f373942a102e2358bfad42b73ce5229b83a4",
+            "methodSourceSHA256": "bd53c786d49beb594216f000da55c3431349b7dff231a52547c0286fe304bb41",
             "methodRangeId": "M2-2024-Q19-WHOLE",
             "witnessSource": "qa/学习主册-降阶弧长旋转体主控核验.json",
             "witnessSHA256": "86bd1019a7b1a35da5caa85c26a064d96938984d078ae40b6720cff0cfdefee9"
@@ -40511,7 +40510,7 @@
             "priority": "本轮明确补正 > 已有完整数学见证 > 历史候选路线；原始来源不改写",
             "effectiveRoute": "历史路线及本轮逐题补充",
             "methodSourcePath": "资料/数据/方法与组合总表.json",
-            "methodSourceSHA256": "2588aa31779446416675540bd2d3f373942a102e2358bfad42b73ce5229b83a4",
+            "methodSourceSHA256": "bd53c786d49beb594216f000da55c3431349b7dff231a52547c0286fe304bb41",
             "methodRangeId": "M2-2024-Q20-P01",
             "witnessSource": null,
             "witnessSHA256": null
@@ -40614,7 +40613,7 @@
             "priority": "本轮明确补正 > 已有完整数学见证 > 历史候选路线；原始来源不改写",
             "effectiveRoute": "历史路线及本轮逐题补充",
             "methodSourcePath": "资料/数据/方法与组合总表.json",
-            "methodSourceSHA256": "2588aa31779446416675540bd2d3f373942a102e2358bfad42b73ce5229b83a4",
+            "methodSourceSHA256": "bd53c786d49beb594216f000da55c3431349b7dff231a52547c0286fe304bb41",
             "methodRangeId": "M2-2024-Q20-P02",
             "witnessSource": null,
             "witnessSHA256": null
@@ -40778,7 +40777,7 @@
             "priority": "本轮明确补正 > 已有完整数学见证 > 历史候选路线；原始来源不改写",
             "effectiveRoute": "历史路线及本轮逐题补充",
             "methodSourcePath": "资料/数据/方法与组合总表.json",
-            "methodSourceSHA256": "2588aa31779446416675540bd2d3f373942a102e2358bfad42b73ce5229b83a4",
+            "methodSourceSHA256": "bd53c786d49beb594216f000da55c3431349b7dff231a52547c0286fe304bb41",
             "methodRangeId": "M2-2024-Q21-P01",
             "witnessSource": null,
             "witnessSHA256": null
@@ -40880,7 +40879,7 @@
             "priority": "本轮明确补正 > 已有完整数学见证 > 历史候选路线；原始来源不改写",
             "effectiveRoute": "历史路线及本轮逐题补充",
             "methodSourcePath": "资料/数据/方法与组合总表.json",
-            "methodSourceSHA256": "2588aa31779446416675540bd2d3f373942a102e2358bfad42b73ce5229b83a4",
+            "methodSourceSHA256": "bd53c786d49beb594216f000da55c3431349b7dff231a52547c0286fe304bb41",
             "methodRangeId": "M2-2024-Q21-P02",
             "witnessSource": null,
             "witnessSHA256": null
@@ -41104,7 +41103,7 @@
             "priority": "本轮明确补正 > 已有完整数学见证 > 历史候选路线；原始来源不改写",
             "effectiveRoute": "既有完整数学见证",
             "methodSourcePath": "资料/数据/方法与组合总表.json",
-            "methodSourceSHA256": "2588aa31779446416675540bd2d3f373942a102e2358bfad42b73ce5229b83a4",
+            "methodSourceSHA256": "bd53c786d49beb594216f000da55c3431349b7dff231a52547c0286fe304bb41",
             "methodRangeId": "M2-2024-Q22-P01",
             "witnessSource": "unit-LA-ORTH-01.json",
             "witnessSHA256": "f6da743ca031a39eb0bd8b970795507ad96c7bab7a0f63fcf210eda8998ef58b"
@@ -41187,22 +41186,24 @@
           ],
           "steps": [
             "使用第（1）问a=1、b=2，按行乘列算BA。它恰好可写成一个列向量乘自己的转置，二次型就是一个线性式的平方。",
-            "\\[\nBA=\\begin{pmatrix}1&1\\\\1&1\\\\2&2\\end{pmatrix}\\begin{pmatrix}0&1&1\\\\1&0&1\\end{pmatrix}=\\begin{pmatrix}1&1&2\\\\1&1&2\\\\2&2&4\\end{pmatrix}=vv^{\\mathrm T},\\quad v=\\begin{pmatrix}1\\\\1\\\\2\\end{pmatrix}\n\\]",
-            "\\[\nf=x^{\\mathrm T}vv^{\\mathrm T}x=(v^{\\mathrm T}x)^2=(x_1+x_2+2x_3)^2\n\\]",
-            "题目指定正交变换。先让第1个新坐标方向沿v，单位化得到q₁；再找两个与v垂直且彼此也垂直的方向。可直接选整数方向(1,−1,0)、(1,1,−1)，逐个核点积，而非省略正交检查。",
-            "\\[\nq_1=\\frac1{\\sqrt6}\\begin{pmatrix}1\\\\1\\\\2\\end{pmatrix},\\quad q_2=\\frac1{\\sqrt2}\\begin{pmatrix}1\\\\-1\\\\0\\end{pmatrix},\\quad q_3=\\frac1{\\sqrt3}\\begin{pmatrix}1\\\\1\\\\-1\\end{pmatrix}\n\\]",
-            "\\[\nv\\cdot(1,-1,0)=1-1=0,\\quad v\\cdot(1,1,-1)=1+1-2=0,\\quad(1,-1,0)\\cdot(1,1,-1)=1-1=0\n\\]",
+            "\n\n\\[\n\nBA=\\begin{pmatrix}1&1\\\\1&1\\\\2&2\\end{pmatrix}\\begin{pmatrix}0&1&1\\\\1&0&1\\end{pmatrix}=\\begin{pmatrix}1&1&2\\\\1&1&2\\\\2&2&4\\end{pmatrix}=vv^{\\mathrm T},\\quad v=\\begin{pmatrix}1\\\\1\\\\2\\end{pmatrix}\n\n\\]\n\n",
+            "\n\n\\[\n\nf=x^{\\mathrm T}vv^{\\mathrm T}x=(v^{\\mathrm T}x)^2=(x_1+x_2+2x_3)^2\n\n\\]\n\n",
+            "沿用秩一快读：$BA=vv^{\\mathsf T}$，$v=(1,1,2)^{\\mathsf T}$。有 $(BA)v=(v^{\\mathsf T}v)v=6v$，零空间为 $x_1+x_2+2x_3=0$，维数2；全部特征值6、0、0，和6核迹，积0核行列式。第一方向沿v，零空间第二方向可取w₂=(1,−1,0)ᵀ；求另一个零方向时把正交条件w₂ᵀw₃=0一同列入，得到x₁=x₂、x₃=−x₁，可取w₃=(1,1,−1)ᵀ。",
+            "\n\n\\[\n\nq_1=\\frac1{\\sqrt6}\\begin{pmatrix}1\\\\1\\\\2\\end{pmatrix},\\quad q_2=\\frac1{\\sqrt2}\\begin{pmatrix}1\\\\-1\\\\0\\end{pmatrix},\\quad q_3=\\frac1{\\sqrt3}\\begin{pmatrix}1\\\\1\\\\-1\\end{pmatrix}\n\n\\]\n\n",
+            "\n\n\\[\n\nv\\cdot(1,-1,0)=1-1=0,\\quad v\\cdot(1,1,-1)=1+1-2=0,\\quad(1,-1,0)\\cdot(1,1,-1)=1-1=0\n\n\\]\n\n",
             "三个原方向的长度分别为√6、√2、√3，除以各自长度后，每列长1。按列组成Q，得到QᵀQ=QQᵀ=I，所以正交且可逆。",
-            "\\[\nQ=(q_1,q_2,q_3)=\\begin{pmatrix}\\frac1{\\sqrt6}&\\frac1{\\sqrt2}&\\frac1{\\sqrt3}\\\\\\frac1{\\sqrt6}&-\\frac1{\\sqrt2}&\\frac1{\\sqrt3}\\\\\\frac2{\\sqrt6}&0&-\\frac1{\\sqrt3}\\end{pmatrix},\\quad Q^{\\mathrm T}Q=QQ^{\\mathrm T}=I\n\\]",
+            "\n\n\\[\n\nQ=(q_1,q_2,q_3)=\\begin{pmatrix}\\frac1{\\sqrt6}&\\frac1{\\sqrt2}&\\frac1{\\sqrt3}\\\\\\frac1{\\sqrt6}&-\\frac1{\\sqrt2}&\\frac1{\\sqrt3}\\\\\\frac2{\\sqrt6}&0&-\\frac1{\\sqrt3}\\end{pmatrix},\\quad Q^{\\mathrm T}Q=QQ^{\\mathrm T}=I\n\n\\]\n\n",
             "取x=Qy。直接算vᵀQ，除第1个坐标外全为0，因此无需先求特征方程。",
-            "\\[\nv^{\\mathrm T}Q=(\\sqrt6,0,0),\\quad f=(v^{\\mathrm T}Qy)^2=(\\sqrt6y_1)^2=6y_1^2\n\\]",
+            "\n\n\\[\n\nv^{\\mathrm T}Q=(\\sqrt6,0,0),\\quad f=(v^{\\mathrm T}Qy)^2=(\\sqrt6y_1)^2=6y_1^2\n\n\\]\n\n",
             "完整标准形为6y₁²+0y₂²+0y₃²。这里不能再把√6缩放进y₁来写“正交变换得到y₁²”，因为一般缩放不保长度，破坏正交要求。",
-            "\\[\nQ^{\\mathrm T}(BA)Q=\\operatorname{diag}(6,0,0)\n\\]",
-            "回查第（1）问：Ax=0的方向(−1,−1,1)与v垂直，所以f在这条线上为0。但整个vᵀx=0平面都使f为0，正好与严格包含条件一致。"
+            "\n\n\\[\n\nQ^{\\mathrm T}(BA)Q=\\operatorname{diag}(6,0,0)\n\n\\]\n\n",
+            "回查第（1）问：Ax=0的方向(−1,−1,1)与v垂直，所以f在这条线上为0。但整个vᵀx=0平面都使f为0，正好与严格包含条件一致。",
+            "反求对称矩阵也沿同一等式：由 $Q^{\\mathsf T}CQ=\\Lambda$ 且Q正交，左右乘回得 $C=Q\\Lambda Q^{\\mathsf T}$；只在核答后作共用复习，不增加一个新解题主法。"
           ],
           "preparationAdditions": [],
           "checks": [
-            "先从原二次式确定正确的对称矩阵，再求并交Q；核Q列已单位化且互相正交，变换后结果符合原问。"
+            "先从原二次式确定正确的对称矩阵，再求并交Q；核Q列已单位化且互相正交，变换后结果符合原问。",
+            "核零方向同时满足vᵀw=0及两零方向彼此正交；以Qdiag(6,0,0)Qᵀ乘回BA。"
           ],
           "pitfalls": [
             "漏给Q",
@@ -41215,16 +41216,16 @@
           "sourceGapIsolated": false,
           "routeSource": {
             "priority": "本轮明确补正 > 已有完整数学见证 > 历史候选路线；原始来源不改写",
-            "effectiveRoute": "既有完整数学见证",
+            "effectiveRoute": "K4c当前主干方法与本范围已改正文；原完整见证保留供追溯",
             "methodSourcePath": "资料/数据/方法与组合总表.json",
-            "methodSourceSHA256": "2588aa31779446416675540bd2d3f373942a102e2358bfad42b73ce5229b83a4",
+            "methodSourceSHA256": "bd53c786d49beb594216f000da55c3431349b7dff231a52547c0286fe304bb41",
             "methodRangeId": "M2-2024-Q22-P02",
             "witnessSource": "unit-LA-ORTH-01.json",
             "witnessSHA256": "f6da743ca031a39eb0bd8b970795507ad96c7bab7a0f63fcf210eda8998ef58b"
           },
-          "review": "历史完整路线复用并核本轮差异",
+          "review": "本分支已自算与联动核读，独立复核待主控组织；不授已验收或学习完成",
           "typeId": "F07",
-          "typeFramework": "代参数算BA=vvᵀ并写线性式平方→取沿v的单位方向及两个互相垂直的零方向→逐点积核Q正交→由vᵀQ直接得到标准形并核Qᵀ(BA)Q",
+          "typeFramework": "写实对称矩阵→四看求特征值并核迹与行列式→逐个特征空间，重根空间可加正交方程→单位化、按题设顺序拼Q→核点积及AQ=QΛ",
           "knowledgePrerequisiteEventIds": [
             "D08-concept-02",
             "D09-concept-02"
@@ -41258,7 +41259,7 @@
             "day": 15,
             "order": 3
           },
-          "effectiveAnswerFramework": "代参数算BA=vvᵀ并写线性式平方→取沿v的单位方向及两个互相垂直的零方向→逐点积核Q正交→由vᵀQ直接得到标准形并核Qᵀ(BA)Q",
+          "effectiveAnswerFramework": "承接前问a、b，算BA=vvᵀ→用v方向及其垂直平面读6、0、0→在零空间再加已取方向的正交方程→单位化并按6、0、0拼Q→核QᵀQ及QᵀBAQ→交x=Qy和标准形，不能缩放成规范形",
           "rangeSpecificFramework": true
         }
       ],
@@ -41396,7 +41397,7 @@
             "priority": "本轮明确补正 > 已有完整数学见证 > 历史候选路线；原始来源不改写",
             "effectiveRoute": "历史路线及本轮逐题补充",
             "methodSourcePath": "资料/数据/方法与组合总表.json",
-            "methodSourceSHA256": "2588aa31779446416675540bd2d3f373942a102e2358bfad42b73ce5229b83a4",
+            "methodSourceSHA256": "bd53c786d49beb594216f000da55c3431349b7dff231a52547c0286fe304bb41",
             "methodRangeId": "M2-2025-Q01-WHOLE",
             "witnessSource": null,
             "witnessSHA256": null
@@ -41540,7 +41541,7 @@
             "priority": "本轮明确补正 > 已有完整数学见证 > 历史候选路线；原始来源不改写",
             "effectiveRoute": "历史路线及本轮逐题补充",
             "methodSourcePath": "资料/数据/方法与组合总表.json",
-            "methodSourceSHA256": "2588aa31779446416675540bd2d3f373942a102e2358bfad42b73ce5229b83a4",
+            "methodSourceSHA256": "bd53c786d49beb594216f000da55c3431349b7dff231a52547c0286fe304bb41",
             "methodRangeId": "M2-2025-Q02-WHOLE",
             "witnessSource": null,
             "witnessSHA256": null
@@ -41745,7 +41746,7 @@
             "priority": "本轮明确补正 > 已有完整数学见证 > 历史候选路线；原始来源不改写",
             "effectiveRoute": "历史路线及本轮逐题补充",
             "methodSourcePath": "资料/数据/方法与组合总表.json",
-            "methodSourceSHA256": "2588aa31779446416675540bd2d3f373942a102e2358bfad42b73ce5229b83a4",
+            "methodSourceSHA256": "bd53c786d49beb594216f000da55c3431349b7dff231a52547c0286fe304bb41",
             "methodRangeId": "M2-2025-Q03-WHOLE",
             "witnessSource": "qa/学习主册-线性方程积分主控核验.json",
             "witnessSHA256": "9b740679f2d8e6d9a23d03986a99bc50120a1495a25b1a8bccd03352a8178734"
@@ -41888,7 +41889,7 @@
             "priority": "本轮明确补正 > 已有完整数学见证 > 历史候选路线；原始来源不改写",
             "effectiveRoute": "历史路线及本轮逐题补充",
             "methodSourcePath": "资料/数据/方法与组合总表.json",
-            "methodSourceSHA256": "2588aa31779446416675540bd2d3f373942a102e2358bfad42b73ce5229b83a4",
+            "methodSourceSHA256": "bd53c786d49beb594216f000da55c3431349b7dff231a52547c0286fe304bb41",
             "methodRangeId": "M2-2025-Q04-WHOLE",
             "witnessSource": null,
             "witnessSHA256": null
@@ -42123,7 +42124,7 @@
             "priority": "本轮明确补正 > 已有完整数学见证 > 历史候选路线；原始来源不改写",
             "effectiveRoute": "既有完整数学见证",
             "methodSourcePath": "资料/数据/方法与组合总表.json",
-            "methodSourceSHA256": "2588aa31779446416675540bd2d3f373942a102e2358bfad42b73ce5229b83a4",
+            "methodSourceSHA256": "bd53c786d49beb594216f000da55c3431349b7dff231a52547c0286fe304bb41",
             "methodRangeId": "M2-2025-Q05-WHOLE",
             "witnessSource": "work/astra-87-root-reviewed-content.json",
             "witnessSHA256": "648341a119165f08942578ed25bcf68300654fb777e3613cb41468304f5579f8"
@@ -42304,7 +42305,7 @@
             "priority": "本轮明确补正 > 已有完整数学见证 > 历史候选路线；原始来源不改写",
             "effectiveRoute": "历史路线及本轮逐题补充",
             "methodSourcePath": "资料/数据/方法与组合总表.json",
-            "methodSourceSHA256": "2588aa31779446416675540bd2d3f373942a102e2358bfad42b73ce5229b83a4",
+            "methodSourceSHA256": "bd53c786d49beb594216f000da55c3431349b7dff231a52547c0286fe304bb41",
             "methodRangeId": "M2-2025-Q06-WHOLE",
             "witnessSource": "qa/学习主册-面积物理微元主控核验.json",
             "witnessSHA256": "f14637d7b953397745b77f7f7f7ab25ed6e0e9e0b92a412fc2a9bbf9297fc33b"
@@ -42465,7 +42466,7 @@
             "priority": "本轮明确补正 > 已有完整数学见证 > 历史候选路线；原始来源不改写",
             "effectiveRoute": "R5当前明确修订，历史来源保留但不回灌旧路线",
             "methodSourcePath": "资料/数据/方法与组合总表.json",
-            "methodSourceSHA256": "2588aa31779446416675540bd2d3f373942a102e2358bfad42b73ce5229b83a4",
+            "methodSourceSHA256": "bd53c786d49beb594216f000da55c3431349b7dff231a52547c0286fe304bb41",
             "methodRangeId": "M2-2025-Q07-WHOLE",
             "witnessSource": null,
             "witnessSHA256": null,
@@ -42644,16 +42645,16 @@
           "sourceGapIsolated": false,
           "routeSource": {
             "priority": "本轮明确补正 > 已有完整数学见证 > 历史候选路线；原始来源不改写",
-            "effectiveRoute": "既有完整数学见证",
+            "effectiveRoute": "K4c当前主干方法与本范围已改正文；原完整见证保留供追溯",
             "methodSourcePath": "资料/数据/方法与组合总表.json",
-            "methodSourceSHA256": "2588aa31779446416675540bd2d3f373942a102e2358bfad42b73ce5229b83a4",
+            "methodSourceSHA256": "bd53c786d49beb594216f000da55c3431349b7dff231a52547c0286fe304bb41",
             "methodRangeId": "M2-2025-Q08-WHOLE",
             "witnessSource": "unit-LA-QUAD-SQUARE-02.json",
             "witnessSHA256": "cf3dde7a11070b5dde005c7fd65dd60e3d9913973c74297c2c18f7bf72d421db"
           },
-          "review": "本轮逐范围核读路线与原题所求，必要推导/结果补充见上；不是学习验证或独立双人终审",
+          "review": "本分支已自算与联动核读，独立复核待主控组织；不授已验收或学习完成",
           "typeId": "F01",
-          "typeFramework": "将二次型/谱条件化为全部特征值符号→分参数正负零支→按正负惯性指数筛选→核端点与充分性",
+          "typeFramework": "先写实对称矩阵→特征值能直接读时看符号，否则配方→按正负零个数列全部参数条件→核端点与条件充分性",
           "knowledgePrerequisiteEventIds": [
             "D09-concept-02",
             "D06-concept-02"
@@ -42687,7 +42688,8 @@
             "day": 9,
             "order": 14
           },
-          "effectiveAnswerFramework": "将二次型/谱条件化为全部特征值符号→分参数正负零支→按正负惯性指数筛选→核端点与充分性"
+          "effectiveAnswerFramework": "将实对称矩阵写为二次型→配出(x₁+2x₂)²+(a−4)x₂²+bx₃²并给可逆换元→唯一正平方已占一正方向，其余两系数严格负→交全部参数及原选项→核端点与展开",
+          "rangeSpecificFramework": true
         }
       ],
       "classroomReadiness": "教师资料与路线已定位；每次实际释放时按本日实施稿及真实反馈展开；完整教学成效待实学。",
@@ -42840,7 +42842,7 @@
             "priority": "本轮明确补正 > 已有完整数学见证 > 历史候选路线；原始来源不改写",
             "effectiveRoute": "历史路线及本轮逐题补充",
             "methodSourcePath": "资料/数据/方法与组合总表.json",
-            "methodSourceSHA256": "2588aa31779446416675540bd2d3f373942a102e2358bfad42b73ce5229b83a4",
+            "methodSourceSHA256": "bd53c786d49beb594216f000da55c3431349b7dff231a52547c0286fe304bb41",
             "methodRangeId": "M2-2025-Q09-WHOLE",
             "witnessSource": null,
             "witnessSHA256": null
@@ -43005,7 +43007,7 @@
             "priority": "本轮明确补正 > 已有完整数学见证 > 历史候选路线；原始来源不改写",
             "effectiveRoute": "既有完整数学见证",
             "methodSourcePath": "资料/数据/方法与组合总表.json",
-            "methodSourceSHA256": "2588aa31779446416675540bd2d3f373942a102e2358bfad42b73ce5229b83a4",
+            "methodSourceSHA256": "bd53c786d49beb594216f000da55c3431349b7dff231a52547c0286fe304bb41",
             "methodRangeId": "M2-2025-Q10-WHOLE",
             "witnessSource": "unit-LA-COMMON-KERNEL-01.json",
             "witnessSHA256": "1ccc9318f0fc056d0e16a68c5b3cb491c00b4ba0db37a657e4c3f1b58ab052ef"
@@ -43218,7 +43220,7 @@
             "priority": "本轮明确补正 > 已有完整数学见证 > 历史候选路线；原始来源不改写",
             "effectiveRoute": "历史路线及本轮逐题补充",
             "methodSourcePath": "资料/数据/方法与组合总表.json",
-            "methodSourceSHA256": "2588aa31779446416675540bd2d3f373942a102e2358bfad42b73ce5229b83a4",
+            "methodSourceSHA256": "bd53c786d49beb594216f000da55c3431349b7dff231a52547c0286fe304bb41",
             "methodRangeId": "M2-2025-Q11-WHOLE",
             "witnessSource": "work/agents/remaining-math/improper-classification.json",
             "witnessSHA256": "4ca51c8e546273cefe87a016aea41de356c6a5f1233df782de116de09513d9bd"
@@ -43371,7 +43373,7 @@
             "priority": "本轮明确补正 > 已有完整数学见证 > 历史候选路线；原始来源不改写",
             "effectiveRoute": "历史路线及本轮逐题补充",
             "methodSourcePath": "资料/数据/方法与组合总表.json",
-            "methodSourceSHA256": "2588aa31779446416675540bd2d3f373942a102e2358bfad42b73ce5229b83a4",
+            "methodSourceSHA256": "bd53c786d49beb594216f000da55c3431349b7dff231a52547c0286fe304bb41",
             "methodRangeId": "M2-2025-Q12-WHOLE",
             "witnessSource": null,
             "witnessSHA256": null
@@ -43590,7 +43592,7 @@
             "priority": "本轮明确补正 > 已有完整数学见证 > 历史候选路线；原始来源不改写",
             "effectiveRoute": "既有完整数学见证",
             "methodSourcePath": "资料/数据/方法与组合总表.json",
-            "methodSourceSHA256": "2588aa31779446416675540bd2d3f373942a102e2358bfad42b73ce5229b83a4",
+            "methodSourceSHA256": "bd53c786d49beb594216f000da55c3431349b7dff231a52547c0286fe304bb41",
             "methodRangeId": "M2-2025-Q13-WHOLE",
             "witnessSource": "qa/求和极限与高阶导数-分类主控终裁.json",
             "witnessSHA256": "d83c0382dbacd95c0cad75104037a1eb7cf7f76171c61b13e904eb7d99c13bb2"
@@ -43789,7 +43791,7 @@
             "priority": "本轮明确补正 > 已有完整数学见证 > 历史候选路线；原始来源不改写",
             "effectiveRoute": "历史路线及本轮逐题补充",
             "methodSourcePath": "资料/数据/方法与组合总表.json",
-            "methodSourceSHA256": "2588aa31779446416675540bd2d3f373942a102e2358bfad42b73ce5229b83a4",
+            "methodSourceSHA256": "bd53c786d49beb594216f000da55c3431349b7dff231a52547c0286fe304bb41",
             "methodRangeId": "M2-2025-Q14-WHOLE",
             "witnessSource": null,
             "witnessSHA256": null
@@ -43943,7 +43945,7 @@
             "priority": "本轮明确补正 > 已有完整数学见证 > 历史候选路线；原始来源不改写",
             "effectiveRoute": "本轮补正",
             "methodSourcePath": "资料/数据/方法与组合总表.json",
-            "methodSourceSHA256": "2588aa31779446416675540bd2d3f373942a102e2358bfad42b73ce5229b83a4",
+            "methodSourceSHA256": "bd53c786d49beb594216f000da55c3431349b7dff231a52547c0286fe304bb41",
             "methodRangeId": "M2-2025-Q15-WHOLE",
             "witnessSource": null,
             "witnessSHA256": null
@@ -44166,7 +44168,7 @@
             "priority": "本轮明确补正 > 已有完整数学见证 > 历史候选路线；原始来源不改写",
             "effectiveRoute": "既有完整数学见证",
             "methodSourcePath": "资料/数据/方法与组合总表.json",
-            "methodSourceSHA256": "2588aa31779446416675540bd2d3f373942a102e2358bfad42b73ce5229b83a4",
+            "methodSourceSHA256": "bd53c786d49beb594216f000da55c3431349b7dff231a52547c0286fe304bb41",
             "methodRangeId": "M2-2025-Q16-WHOLE",
             "witnessSource": "unit-LA-COLUMN-SOL-01.json",
             "witnessSHA256": "7aece4e0dd168fee3821a3cb20c1320316312d670c7a075098517da605763598"
@@ -44321,7 +44323,7 @@
             "priority": "本轮明确补正 > 已有完整数学见证 > 历史候选路线；原始来源不改写",
             "effectiveRoute": "历史路线及本轮逐题补充",
             "methodSourcePath": "资料/数据/方法与组合总表.json",
-            "methodSourceSHA256": "2588aa31779446416675540bd2d3f373942a102e2358bfad42b73ce5229b83a4",
+            "methodSourceSHA256": "bd53c786d49beb594216f000da55c3431349b7dff231a52547c0286fe304bb41",
             "methodRangeId": "M2-2025-Q17-WHOLE",
             "witnessSource": null,
             "witnessSHA256": null
@@ -44483,7 +44485,7 @@
             "priority": "本轮明确补正 > 已有完整数学见证 > 历史候选路线；原始来源不改写",
             "effectiveRoute": "历史路线及本轮逐题补充",
             "methodSourcePath": "资料/数据/方法与组合总表.json",
-            "methodSourceSHA256": "2588aa31779446416675540bd2d3f373942a102e2358bfad42b73ce5229b83a4",
+            "methodSourceSHA256": "bd53c786d49beb594216f000da55c3431349b7dff231a52547c0286fe304bb41",
             "methodRangeId": "M2-2025-Q18-WHOLE",
             "witnessSource": null,
             "witnessSHA256": null
@@ -44732,7 +44734,7 @@
             "priority": "本轮明确补正 > 已有完整数学见证 > 历史候选路线；原始来源不改写",
             "effectiveRoute": "历史路线及本轮逐题补充",
             "methodSourcePath": "资料/数据/方法与组合总表.json",
-            "methodSourceSHA256": "2588aa31779446416675540bd2d3f373942a102e2358bfad42b73ce5229b83a4",
+            "methodSourceSHA256": "bd53c786d49beb594216f000da55c3431349b7dff231a52547c0286fe304bb41",
             "methodRangeId": "M2-2025-Q19-WHOLE",
             "witnessSource": "work/agents/remaining-math/findings.json",
             "witnessSHA256": "d598bfcc8476ca6596a069c58be472453b29b2f84e95d91329430b9a64c73699"
@@ -44988,7 +44990,7 @@
             "priority": "本轮明确补正 > 已有完整数学见证 > 历史候选路线；原始来源不改写",
             "effectiveRoute": "既有完整数学见证",
             "methodSourcePath": "资料/数据/方法与组合总表.json",
-            "methodSourceSHA256": "2588aa31779446416675540bd2d3f373942a102e2358bfad42b73ce5229b83a4",
+            "methodSourceSHA256": "bd53c786d49beb594216f000da55c3431349b7dff231a52547c0286fe304bb41",
             "methodRangeId": "M2-2025-Q20-WHOLE",
             "witnessSource": "work/astra-87-root-reviewed-content.json",
             "witnessSHA256": "648341a119165f08942578ed25bcf68300654fb777e3613cb41468304f5579f8"
@@ -45150,7 +45152,7 @@
             "priority": "本轮明确补正 > 已有完整数学见证 > 历史候选路线；原始来源不改写",
             "effectiveRoute": "历史路线及本轮逐题补充",
             "methodSourcePath": "资料/数据/方法与组合总表.json",
-            "methodSourceSHA256": "2588aa31779446416675540bd2d3f373942a102e2358bfad42b73ce5229b83a4",
+            "methodSourceSHA256": "bd53c786d49beb594216f000da55c3431349b7dff231a52547c0286fe304bb41",
             "methodRangeId": "M2-2025-Q21-WHOLE",
             "witnessSource": null,
             "witnessSHA256": null
@@ -45324,17 +45326,16 @@
           ],
           "steps": [
             "合同意味着存在可逆P使PᵀAP=B，故detB=(detP)²detA。B最后一个对角元0，因此det A=0。此时先不把k假定非0。",
-            "\\[\n|A|=4(a-1)-(a+2)-2(1+2)=3(a-4)=0\\Longrightarrow a=4\n\\]",
+            "\n\n\\[\n\n|A|=4(a-1)-(a+2)-2(1+2)=3(a-4)=0\\Longrightarrow a=4\n\n\\]\n\n",
             "代a=4后配方，得到两个严格正平方，且两线性式独立。补x₃可唯一反解，所以正惯性2，负0，零1。",
-            "\\[\nx^{\\mathrm T}A_4x=4\\left(x_1+\\frac14x_2-\\frac12x_3\\right)^2+\\frac34(x_2+2x_3)^2\n\\]",
-            "B为diag(k,6,0)，与A₄合同须同样两正零负，故k>0。k=0只有一正，k<0一正一负，均排。为证明每个k>0都能实现，直接使用本问已得配方，不依赖尚未完成的Ⅱ。记\\(z_1=2[x_1+\\frac{x_2}{4}-\\frac{x_3}{2}]\\)、\\(z_2=\\frac{\\sqrt3}{2}(x_2+2x_3)\\)、\\(z_3=x_3\\)；此线性换元的系数矩阵为上三角，行列式√3≠0，且f=z₁²+z₂²。",
-            "\\[\nz_1=\\sqrt{k}\\,y_1,\\quad z_2=\\sqrt6\\,y_2,\\quad z_3=y_3\\quad\\Longrightarrow\\quad f=ky_1^2+6y_2^2+0y_3^2.\n\\]",
-            "后一个缩放在k>0时可逆，前一个配方换元也可逆；将两步反解合成x=Py便得到合格的一般可逆变换。因此对每个k>0都充分，第一问在进入第二问前已经独立完成。",
-            "\\[\na=4,\\quad k\\in(0,+\\infty)\n\\]"
+            "\n\n\\[\n\nx^{\\mathrm T}A_4x=4\\left(x_1+\\frac14x_2-\\frac12x_3\\right)^2+\\frac34(x_2+2x_3)^2\n\n\\]\n\n",
+            "B=diag(k,6,0)与A₄合同，须有相同正、负惯性指数。A₄由前述可逆配方换元得两正、零负、一个零，故k>0；k=0或k<0均不能匹配。",
+            "反过来，对任意k>0，A₄和B均为实对称矩阵，正、负惯性指数都是(2,0)。由惯性定理，实对称矩阵正负惯性指数分别相同当且仅当合同，因此每个k>0都充分，不需要借用第Ⅱ问的正交Q。",
+            "\n\n\\[\n\na=4,\\quad k\\in(0,+\\infty)\n\n\\]\n\n"
           ],
           "preparationAdditions": [],
           "checks": [
-            "合同条件核秩和正负惯性指数；行列式为0仅是必要信息，不能直接要求逐个特征值相等。"
+            "惯性定理的对象为实对称矩阵，配方换元须可逆；由合同得到零行列式只筛出候选a，不把零行列式当充分条件；k>0的充分性按相同惯性证明。"
           ],
           "pitfalls": [
             "一般合同就令特征值相等",
@@ -45346,16 +45347,16 @@
           "sourceGapIsolated": false,
           "routeSource": {
             "priority": "本轮明确补正 > 已有完整数学见证 > 历史候选路线；原始来源不改写",
-            "effectiveRoute": "既有完整数学见证",
+            "effectiveRoute": "K4c当前主干方法与本范围已改正文；原完整见证保留供追溯",
             "methodSourcePath": "资料/数据/方法与组合总表.json",
-            "methodSourceSHA256": "2588aa31779446416675540bd2d3f373942a102e2358bfad42b73ce5229b83a4",
+            "methodSourceSHA256": "bd53c786d49beb594216f000da55c3431349b7dff231a52547c0286fe304bb41",
             "methodRangeId": "M2-2025-Q22-P01",
             "witnessSource": "unit-LA-CONG-01.json",
             "witnessSHA256": "47a59d6875dade96271aa712aa220898b5d69ed87005469c093569bff5eb0c92"
           },
-          "review": "历史完整路线复用并核本轮差异",
+          "review": "本分支已自算与联动核读，独立复核待主控组织；不授已验收或学习完成",
           "typeId": "F05",
-          "typeFramework": "由合同可逆性和目标行列式为零求参数→实际配平方核正负零惯性→与目标对角式分参数匹配→用可逆配方换元及正缩放证明每个允许参数都可实现",
+          "typeFramework": "合同保持正负惯性指数→先用秩或行列式缩参数→配方或已教快读法核惯性→由惯性定理证明充分性并交全部参数",
           "knowledgePrerequisiteEventIds": [
             "D09-concept-02"
           ],
@@ -45388,7 +45389,8 @@
             "day": 9,
             "order": 11
           },
-          "effectiveAnswerFramework": "由合同可逆性和目标行列式为零求参数→实际配平方核正负零惯性→与目标对角式分参数匹配→用可逆配方换元及正缩放证明每个允许参数都可实现"
+          "effectiveAnswerFramework": "由目标含零对角元及合同得detA=0→求候选a并代回配成两个独立正平方→与diag(k,6,0)匹配惯性得k范围→由惯性定理证明每个允许k都充分→交a及全部k，正交条件留第Ⅱ问",
+          "rangeSpecificFramework": true
         },
         {
           "id": "M2-2025-Q22-P02",
@@ -45429,15 +45431,17 @@
           ],
           "steps": [
             "增加Q正交后，Qᵀ=Q⁻¹，变成相似关系，特征值和迹都保持。trA₄=9，trB=k+6，先得k=3。",
-            "\\[\n9=k+6\\Longrightarrow k=3\n\\]",
+            "\n\n\\[\n\n9=k+6\\Longrightarrow k=3\n\n\\]\n\n",
+            "代a=4后 $|\\lambda E-A_4|=\\lambda(\\lambda-3)(\\lambda-6)$。具体按R₁←R₁−R₃，首行变为(λ−6,0,−(λ−6))，提出λ−6，沿首行展开剩λ(λ−3)。根和9等于迹，积0等于行列式，与目标顺序3、6、0一致。",
             "求符合B顺序3、6、0的三个方向。解(A₄−3I)v=0给v₁=v₂=v₃；解(A₄−6I)v=0给v₂=0,v₃=−v₁；解A₄v=0给v₃=v₁,v₂=−2v₁。取整数方向并除以√3、√2、√6。",
-            "\\[\nQ_0=\\begin{pmatrix}\\frac1{\\sqrt3}&\\frac1{\\sqrt2}&\\frac1{\\sqrt6}\\\\\\frac1{\\sqrt3}&0&-\\frac2{\\sqrt6}\\\\\\frac1{\\sqrt3}&-\\frac1{\\sqrt2}&\\frac1{\\sqrt6}\\end{pmatrix}\n\\]",
-            "\\[\nQ_0^{\\mathrm T}Q_0=I,\\quad A_4Q_0=Q_0\\operatorname{diag}(3,6,0)\n\\]",
+            "\n\n\\[\n\nQ_0=\\begin{pmatrix}\\frac1{\\sqrt3}&\\frac1{\\sqrt2}&\\frac1{\\sqrt6}\\\\\\frac1{\\sqrt3}&0&-\\frac2{\\sqrt6}\\\\\\frac1{\\sqrt3}&-\\frac1{\\sqrt2}&\\frac1{\\sqrt6}\\end{pmatrix}\n\n\\]\n\n",
+            "\n\n\\[\n\nQ_0^{\\mathrm T}Q_0=I,\\quad A_4Q_0=Q_0\\operatorname{diag}(3,6,0)\n\n\\]\n\n",
             "所以k=3且可取Q=Q₀，精确满足原要求。第一问允许k为任意正数；第二问的正交条件把它缩为3，二者不能合并漏掉范围。"
           ],
           "preparationAdditions": [],
           "checks": [
-            "重新核本问新增条件对k的限制，不沿用前问全部正值范围；变换矩阵的列顺序与目标B对应并乘回。"
+            "重新核本问新增条件对k的限制，不沿用前问全部正值范围；变换矩阵的列顺序与目标B对应并乘回。",
+            "特征多项式由整行相减再提因子得出，不除λ−6；根和9、积0核迹与行列式。"
           ],
           "pitfalls": [
             "沿用第一问k任意正",
@@ -45449,16 +45453,16 @@
           "sourceGapIsolated": false,
           "routeSource": {
             "priority": "本轮明确补正 > 已有完整数学见证 > 历史候选路线；原始来源不改写",
-            "effectiveRoute": "既有完整数学见证",
+            "effectiveRoute": "K4c当前主干方法与本范围已改正文；原完整见证保留供追溯",
             "methodSourcePath": "资料/数据/方法与组合总表.json",
-            "methodSourceSHA256": "2588aa31779446416675540bd2d3f373942a102e2358bfad42b73ce5229b83a4",
+            "methodSourceSHA256": "bd53c786d49beb594216f000da55c3431349b7dff231a52547c0286fe304bb41",
             "methodRangeId": "M2-2025-Q22-P02",
             "witnessSource": "unit-LA-CONG-01.json",
             "witnessSHA256": "47a59d6875dade96271aa712aa220898b5d69ed87005469c093569bff5eb0c92"
           },
-          "review": "历史完整路线复用并核本轮差异",
+          "review": "本分支已自算与联动核读，独立复核待主控组织；不授已验收或学习完成",
           "typeId": "F07",
-          "typeFramework": "利用正交把合同写成相似并先比较迹定参数→按目标固定顺序求各特征空间→核方向正交并单位化→按顺序拼Q→验QᵀQ=I和AQ=QB",
+          "typeFramework": "写实对称矩阵→四看求特征值并核迹与行列式→逐个特征空间，重根空间可加正交方程→单位化、按题设顺序拼Q→核点积及AQ=QΛ",
           "knowledgePrerequisiteEventIds": [
             "D08-concept-02",
             "D09-concept-02"
@@ -45492,7 +45496,8 @@
             "day": 9,
             "order": 12
           },
-          "effectiveAnswerFramework": "利用正交把合同写成相似并先比较迹定参数→按目标固定顺序求各特征空间→核方向正交并单位化→按顺序拼Q→验QᵀQ=I和AQ=QB"
+          "effectiveAnswerFramework": "承接a=4→由Q正交把合同接成相似，先核迹求k→λE−A₄作R₁减R₃提λ−6并核根和积→按目标3、6、0求方向、单位化拼Q→核QᵀQ及A₄Q=QB→分别交k和Q",
+          "rangeSpecificFramework": true
         }
       ],
       "classroomReadiness": "教师资料与路线已定位；每次实际释放时按本日实施稿及真实反馈展开；完整教学成效待实学。",
@@ -45594,7 +45599,7 @@
             "priority": "本轮明确补正 > 已有完整数学见证 > 历史候选路线；原始来源不改写",
             "effectiveRoute": "历史路线及本轮逐题补充",
             "methodSourcePath": "资料/数据/方法与组合总表.json",
-            "methodSourceSHA256": "2588aa31779446416675540bd2d3f373942a102e2358bfad42b73ce5229b83a4",
+            "methodSourceSHA256": "bd53c786d49beb594216f000da55c3431349b7dff231a52547c0286fe304bb41",
             "methodRangeId": "M2-2026-Q01-WHOLE",
             "witnessSource": null,
             "witnessSHA256": null
@@ -45738,7 +45743,7 @@
             "priority": "本轮明确补正 > 已有完整数学见证 > 历史候选路线；原始来源不改写",
             "effectiveRoute": "既有完整数学见证",
             "methodSourcePath": "资料/数据/方法与组合总表.json",
-            "methodSourceSHA256": "2588aa31779446416675540bd2d3f373942a102e2358bfad42b73ce5229b83a4",
+            "methodSourceSHA256": "bd53c786d49beb594216f000da55c3431349b7dff231a52547c0286fe304bb41",
             "methodRangeId": "M2-2026-Q02-WHOLE",
             "witnessSource": "work/astra-87-root-reviewed-content.json",
             "witnessSHA256": "648341a119165f08942578ed25bcf68300654fb777e3613cb41468304f5579f8"
@@ -45878,7 +45883,7 @@
             "priority": "本轮明确补正 > 已有完整数学见证 > 历史候选路线；原始来源不改写",
             "effectiveRoute": "既有完整数学见证",
             "methodSourcePath": "资料/数据/方法与组合总表.json",
-            "methodSourceSHA256": "2588aa31779446416675540bd2d3f373942a102e2358bfad42b73ce5229b83a4",
+            "methodSourceSHA256": "bd53c786d49beb594216f000da55c3431349b7dff231a52547c0286fe304bb41",
             "methodRangeId": "M2-2026-Q03-WHOLE",
             "witnessSource": "work/astra-87-root-reviewed-content.json",
             "witnessSHA256": "648341a119165f08942578ed25bcf68300654fb777e3613cb41468304f5579f8"
@@ -46020,7 +46025,7 @@
             "priority": "本轮明确补正 > 已有完整数学见证 > 历史候选路线；原始来源不改写",
             "effectiveRoute": "历史路线及本轮逐题补充",
             "methodSourcePath": "资料/数据/方法与组合总表.json",
-            "methodSourceSHA256": "2588aa31779446416675540bd2d3f373942a102e2358bfad42b73ce5229b83a4",
+            "methodSourceSHA256": "bd53c786d49beb594216f000da55c3431349b7dff231a52547c0286fe304bb41",
             "methodRangeId": "M2-2026-Q04-WHOLE",
             "witnessSource": null,
             "witnessSHA256": null
@@ -46188,7 +46193,7 @@
             "priority": "本轮明确补正 > 已有完整数学见证 > 历史候选路线；原始来源不改写",
             "effectiveRoute": "历史路线及本轮逐题补充",
             "methodSourcePath": "资料/数据/方法与组合总表.json",
-            "methodSourceSHA256": "2588aa31779446416675540bd2d3f373942a102e2358bfad42b73ce5229b83a4",
+            "methodSourceSHA256": "bd53c786d49beb594216f000da55c3431349b7dff231a52547c0286fe304bb41",
             "methodRangeId": "M2-2026-Q05-WHOLE",
             "witnessSource": null,
             "witnessSHA256": null
@@ -46329,7 +46334,7 @@
             "priority": "本轮明确补正 > 已有完整数学见证 > 历史候选路线；原始来源不改写",
             "effectiveRoute": "历史路线及本轮逐题补充",
             "methodSourcePath": "资料/数据/方法与组合总表.json",
-            "methodSourceSHA256": "2588aa31779446416675540bd2d3f373942a102e2358bfad42b73ce5229b83a4",
+            "methodSourceSHA256": "bd53c786d49beb594216f000da55c3431349b7dff231a52547c0286fe304bb41",
             "methodRangeId": "M2-2026-Q06-WHOLE",
             "witnessSource": null,
             "witnessSHA256": null
@@ -46472,7 +46477,7 @@
             "priority": "本轮明确补正 > 已有完整数学见证 > 历史候选路线；原始来源不改写",
             "effectiveRoute": "既有完整数学见证",
             "methodSourcePath": "资料/数据/方法与组合总表.json",
-            "methodSourceSHA256": "2588aa31779446416675540bd2d3f373942a102e2358bfad42b73ce5229b83a4",
+            "methodSourceSHA256": "bd53c786d49beb594216f000da55c3431349b7dff231a52547c0286fe304bb41",
             "methodRangeId": "M2-2026-Q07-WHOLE",
             "witnessSource": "work/astra-87-root-reviewed-content.json",
             "witnessSHA256": "648341a119165f08942578ed25bcf68300654fb777e3613cb41468304f5579f8"
@@ -46612,7 +46617,7 @@
             "priority": "本轮明确补正 > 已有完整数学见证 > 历史候选路线；原始来源不改写",
             "effectiveRoute": "历史路线及本轮逐题补充",
             "methodSourcePath": "资料/数据/方法与组合总表.json",
-            "methodSourceSHA256": "2588aa31779446416675540bd2d3f373942a102e2358bfad42b73ce5229b83a4",
+            "methodSourceSHA256": "bd53c786d49beb594216f000da55c3431349b7dff231a52547c0286fe304bb41",
             "methodRangeId": "M2-2026-Q08-WHOLE",
             "witnessSource": "work/final44-integrated-content.json",
             "witnessSHA256": "f95f74062c16216caf865915e7148c21ba1a4c422b80c33c21293156808cefc3"
@@ -46751,7 +46756,7 @@
             "priority": "本轮明确补正 > 已有完整数学见证 > 历史候选路线；原始来源不改写",
             "effectiveRoute": "历史路线及本轮逐题补充",
             "methodSourcePath": "资料/数据/方法与组合总表.json",
-            "methodSourceSHA256": "2588aa31779446416675540bd2d3f373942a102e2358bfad42b73ce5229b83a4",
+            "methodSourceSHA256": "bd53c786d49beb594216f000da55c3431349b7dff231a52547c0286fe304bb41",
             "methodRangeId": "M2-2026-Q09-WHOLE",
             "witnessSource": "work/final44-integrated-content.json",
             "witnessSHA256": "f95f74062c16216caf865915e7148c21ba1a4c422b80c33c21293156808cefc3"
@@ -46892,7 +46897,7 @@
             "priority": "本轮明确补正 > 已有完整数学见证 > 历史候选路线；原始来源不改写",
             "effectiveRoute": "历史路线及本轮逐题补充",
             "methodSourcePath": "资料/数据/方法与组合总表.json",
-            "methodSourceSHA256": "2588aa31779446416675540bd2d3f373942a102e2358bfad42b73ce5229b83a4",
+            "methodSourceSHA256": "bd53c786d49beb594216f000da55c3431349b7dff231a52547c0286fe304bb41",
             "methodRangeId": "M2-2026-Q10-WHOLE",
             "witnessSource": "work/final44-integrated-content.json",
             "witnessSHA256": "f95f74062c16216caf865915e7148c21ba1a4c422b80c33c21293156808cefc3"
@@ -47036,7 +47041,7 @@
             "priority": "本轮明确补正 > 已有完整数学见证 > 历史候选路线；原始来源不改写",
             "effectiveRoute": "历史路线及本轮逐题补充",
             "methodSourcePath": "资料/数据/方法与组合总表.json",
-            "methodSourceSHA256": "2588aa31779446416675540bd2d3f373942a102e2358bfad42b73ce5229b83a4",
+            "methodSourceSHA256": "bd53c786d49beb594216f000da55c3431349b7dff231a52547c0286fe304bb41",
             "methodRangeId": "M2-2026-Q11-WHOLE",
             "witnessSource": null,
             "witnessSHA256": null
@@ -47177,7 +47182,7 @@
             "priority": "本轮明确补正 > 已有完整数学见证 > 历史候选路线；原始来源不改写",
             "effectiveRoute": "历史路线及本轮逐题补充",
             "methodSourcePath": "资料/数据/方法与组合总表.json",
-            "methodSourceSHA256": "2588aa31779446416675540bd2d3f373942a102e2358bfad42b73ce5229b83a4",
+            "methodSourceSHA256": "bd53c786d49beb594216f000da55c3431349b7dff231a52547c0286fe304bb41",
             "methodRangeId": "M2-2026-Q12-WHOLE",
             "witnessSource": null,
             "witnessSHA256": null
@@ -47318,7 +47323,7 @@
             "priority": "本轮明确补正 > 已有完整数学见证 > 历史候选路线；原始来源不改写",
             "effectiveRoute": "既有完整数学见证",
             "methodSourcePath": "资料/数据/方法与组合总表.json",
-            "methodSourceSHA256": "2588aa31779446416675540bd2d3f373942a102e2358bfad42b73ce5229b83a4",
+            "methodSourceSHA256": "bd53c786d49beb594216f000da55c3431349b7dff231a52547c0286fe304bb41",
             "methodRangeId": "M2-2026-Q13-WHOLE",
             "witnessSource": "work/astra-87-root-reviewed-content.json",
             "witnessSHA256": "648341a119165f08942578ed25bcf68300654fb777e3613cb41468304f5579f8"
@@ -47463,7 +47468,7 @@
             "priority": "本轮明确补正 > 已有完整数学见证 > 历史候选路线；原始来源不改写",
             "effectiveRoute": "既有完整数学见证",
             "methodSourcePath": "资料/数据/方法与组合总表.json",
-            "methodSourceSHA256": "2588aa31779446416675540bd2d3f373942a102e2358bfad42b73ce5229b83a4",
+            "methodSourceSHA256": "bd53c786d49beb594216f000da55c3431349b7dff231a52547c0286fe304bb41",
             "methodRangeId": "M2-2026-Q14-WHOLE",
             "witnessSource": "work/astra-87-root-reviewed-content.json",
             "witnessSHA256": "648341a119165f08942578ed25bcf68300654fb777e3613cb41468304f5579f8"
@@ -47606,7 +47611,7 @@
             "priority": "本轮明确补正 > 已有完整数学见证 > 历史候选路线；原始来源不改写",
             "effectiveRoute": "历史路线及本轮逐题补充",
             "methodSourcePath": "资料/数据/方法与组合总表.json",
-            "methodSourceSHA256": "2588aa31779446416675540bd2d3f373942a102e2358bfad42b73ce5229b83a4",
+            "methodSourceSHA256": "bd53c786d49beb594216f000da55c3431349b7dff231a52547c0286fe304bb41",
             "methodRangeId": "M2-2026-Q15-WHOLE",
             "witnessSource": null,
             "witnessSHA256": null
@@ -47749,7 +47754,7 @@
             "priority": "本轮明确补正 > 已有完整数学见证 > 历史候选路线；原始来源不改写",
             "effectiveRoute": "历史路线及本轮逐题补充",
             "methodSourcePath": "资料/数据/方法与组合总表.json",
-            "methodSourceSHA256": "2588aa31779446416675540bd2d3f373942a102e2358bfad42b73ce5229b83a4",
+            "methodSourceSHA256": "bd53c786d49beb594216f000da55c3431349b7dff231a52547c0286fe304bb41",
             "methodRangeId": "M2-2026-Q16-WHOLE",
             "witnessSource": "work/final44-integrated-content.json",
             "witnessSHA256": "f95f74062c16216caf865915e7148c21ba1a4c422b80c33c21293156808cefc3"
@@ -47896,7 +47901,7 @@
             "priority": "本轮明确补正 > 已有完整数学见证 > 历史候选路线；原始来源不改写",
             "effectiveRoute": "历史路线及本轮逐题补充",
             "methodSourcePath": "资料/数据/方法与组合总表.json",
-            "methodSourceSHA256": "2588aa31779446416675540bd2d3f373942a102e2358bfad42b73ce5229b83a4",
+            "methodSourceSHA256": "bd53c786d49beb594216f000da55c3431349b7dff231a52547c0286fe304bb41",
             "methodRangeId": "M2-2026-Q17-WHOLE",
             "witnessSource": null,
             "witnessSHA256": null
@@ -48041,7 +48046,7 @@
             "priority": "本轮明确补正 > 已有完整数学见证 > 历史候选路线；原始来源不改写",
             "effectiveRoute": "历史路线及本轮逐题补充",
             "methodSourcePath": "资料/数据/方法与组合总表.json",
-            "methodSourceSHA256": "2588aa31779446416675540bd2d3f373942a102e2358bfad42b73ce5229b83a4",
+            "methodSourceSHA256": "bd53c786d49beb594216f000da55c3431349b7dff231a52547c0286fe304bb41",
             "methodRangeId": "M2-2026-Q18-WHOLE",
             "witnessSource": null,
             "witnessSHA256": null
@@ -48207,7 +48212,7 @@
             "priority": "本轮明确补正 > 已有完整数学见证 > 历史候选路线；原始来源不改写",
             "effectiveRoute": "既有完整数学见证",
             "methodSourcePath": "资料/数据/方法与组合总表.json",
-            "methodSourceSHA256": "2588aa31779446416675540bd2d3f373942a102e2358bfad42b73ce5229b83a4",
+            "methodSourceSHA256": "bd53c786d49beb594216f000da55c3431349b7dff231a52547c0286fe304bb41",
             "methodRangeId": "M2-2026-Q19-WHOLE",
             "witnessSource": "work/astra-87-root-reviewed-content.json",
             "witnessSHA256": "648341a119165f08942578ed25bcf68300654fb777e3613cb41468304f5579f8"
@@ -48355,7 +48360,7 @@
             "priority": "本轮明确补正 > 已有完整数学见证 > 历史候选路线；原始来源不改写",
             "effectiveRoute": "历史路线及本轮逐题补充",
             "methodSourcePath": "资料/数据/方法与组合总表.json",
-            "methodSourceSHA256": "2588aa31779446416675540bd2d3f373942a102e2358bfad42b73ce5229b83a4",
+            "methodSourceSHA256": "bd53c786d49beb594216f000da55c3431349b7dff231a52547c0286fe304bb41",
             "methodRangeId": "M2-2026-Q20-WHOLE",
             "witnessSource": null,
             "witnessSHA256": null
@@ -48508,7 +48513,7 @@
             "priority": "本轮明确补正 > 已有完整数学见证 > 历史候选路线；原始来源不改写",
             "effectiveRoute": "历史路线及本轮逐题补充",
             "methodSourcePath": "资料/数据/方法与组合总表.json",
-            "methodSourceSHA256": "2588aa31779446416675540bd2d3f373942a102e2358bfad42b73ce5229b83a4",
+            "methodSourceSHA256": "bd53c786d49beb594216f000da55c3431349b7dff231a52547c0286fe304bb41",
             "methodRangeId": "M2-2026-Q21-WHOLE",
             "witnessSource": null,
             "witnessSHA256": null
@@ -48648,7 +48653,7 @@
             "priority": "本轮明确补正 > 已有完整数学见证 > 历史候选路线；原始来源不改写",
             "effectiveRoute": "历史路线及本轮逐题补充",
             "methodSourcePath": "资料/数据/方法与组合总表.json",
-            "methodSourceSHA256": "2588aa31779446416675540bd2d3f373942a102e2358bfad42b73ce5229b83a4",
+            "methodSourceSHA256": "bd53c786d49beb594216f000da55c3431349b7dff231a52547c0286fe304bb41",
             "methodRangeId": "M2-2026-Q22-P01",
             "witnessSource": "work/final44-integrated-content.json",
             "witnessSHA256": "f95f74062c16216caf865915e7148c21ba1a4c422b80c33c21293156808cefc3"
@@ -48751,7 +48756,7 @@
             "priority": "本轮明确补正 > 已有完整数学见证 > 历史候选路线；原始来源不改写",
             "effectiveRoute": "历史路线及本轮逐题补充",
             "methodSourcePath": "资料/数据/方法与组合总表.json",
-            "methodSourceSHA256": "2588aa31779446416675540bd2d3f373942a102e2358bfad42b73ce5229b83a4",
+            "methodSourceSHA256": "bd53c786d49beb594216f000da55c3431349b7dff231a52547c0286fe304bb41",
             "methodRangeId": "M2-2026-Q22-P02",
             "witnessSource": "work/final44-integrated-content.json",
             "witnessSHA256": "f95f74062c16216caf865915e7148c21ba1a4c422b80c33c21293156808cefc3"

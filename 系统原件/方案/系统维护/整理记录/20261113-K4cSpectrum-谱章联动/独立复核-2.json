@@ -1,0 +1,26 @@
+{
+  "passed": true,
+  "scope": "谱章联动维护脚本相对已审ChainDedup脚本的只读适配复核；不代表正文或实际运行验收",
+  "reviewer": {
+    "identity": "GPT独立复核代理 /root/errata_review",
+    "independentOfImplementation": true
+  },
+  "batch": "20261113-K4cSpectrum-谱章联动",
+  "checks": [
+    "新增维护备份按batch生成previousMaintenanceBeforeK4cSpectrum，facts及不变项核验仅豁免该新增键，旧K4b/Errata/ChainDedup及其他旧备份均绑定保护",
+    "实际核到当前state已有旧三备份、尚无新Spectrum备份键，旧批无未完项；不会覆盖旧三备份",
+    "followUpBatches移除谱章，只保留多元/微分方程/几何物理/整卷策略、极限性质正文与全系统终审，符合本包完成后的剩余范围",
+    "其余独审SHA、报告基线/执行树/命令/manifest/学习事实绑定、最终ready与异常回滚逻辑不变",
+    "三文件AST语法解析通过，未执行prepare/final"
+  ],
+  "issues": [],
+  "limits": [
+    "必须显式传本批真实主线或领取提交作为--base；不变项脚本默认旧6059不能省略--base",
+    "仅适用于当前唯一新增Spectrum批次，不可泛化成可任意覆盖维护备份"
+  ],
+  "reviewedFiles": {
+    "/tmp/math2-spectrum-tools/finish_math2_package.py": "7ce9009271c35b622de4795101b50981fb5778362b53b2381afb8b5f8f8f6463",
+    "/tmp/math2-spectrum-tools/math2_evidence.py": "5df6d0fd8e7cd23e7c4386aef634bf8c056d02eba2cd7478bee44d3ac2fe3e19",
+    "/tmp/math2-spectrum-tools/k4_invariants.py": "1ea53cfc99be3c0b5e65e3cbf7056a46d924f827f73f3fecc75b4cb55f975419"
+  }
+}

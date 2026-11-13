@@ -1,0 +1,177 @@
+{
+  "passed": true,
+  "scope": "K4c谱章联动全部当前差异的非施工方只读独立复核，含两项实修后增量闭环；不扩大为其他K4c或全系统终审",
+  "reviewer": {
+    "identity": "GPT独立复核代理 /root/errata_review",
+    "independentOfImplementation": true
+  },
+  "baseline": "61d54dac93680d1b2c5daebaa42b9f674d3231f8",
+  "reviewedHead": "0085d80ce5d3fc08b069c468bd9559593a7063ac",
+  "issues": [],
+  "resolvedIssues": [
+    "SPECTRUM-REF-01",
+    "SPECTRUM-HIST-02"
+  ],
+  "checks": [
+    {
+      "item": "本包完整范围及六主干",
+      "result": "完整核本包当前差异；原19个实改路由外，另核F04保护成员2021Q08组级框架同步，实际20个有效修订身份。六主干表已改成定稿执行、具体动作/前置/复习卡/25型边界，不将审查候选与待改计划混作现行主法。实域分裂、非零向量、所有向量、重数/维数、可逆性和半正定边界均核。"
+    },
+    {
+      "item": "新增数学与母例/范围框架",
+      "result": "亲读五概念新增数学和全部改动逐题及保护教师稿；重根维数判对角化、减E的秩排除、E04坐标矩阵只求实根、E11固定P下C与可选S、2016秩一惯性、2025合同全参数充分性、重根正交方程、可逆配方等均成立。独立精确代数重算20个矩阵/特征多项式/逆/正交/合同恒等式通过，不以作者自检断言代审。组级通法与每范围专用框架分离，没有把母例特殊条件倒灌成员。"
+    },
+    {
+      "item": "全深层消费者",
+      "result": "20个有效修订身份共211个字段与当前book对照一致；同型groups/ranges/N1ExecutionPlan、训练types/protectedOnlyPackets/publicSupports、S2等深层共422个适用字段无失配。另实际核S2-E02/E04/E11的minuteBreakdown、completeRequiredOutputs，F07的S2/T4动作、requiredOutputs、检查与23分钟一致，未隐藏旧构造路线。"
+    },
+    {
+      "item": "首教与跨章边界",
+      "result": "第3天D06-concept-02第11序先教非零定义、空间、和积；第6天二次型桥只读矩阵，不先求a/Q或要求后教正交；第7天先教四步判别并在首个三阶完整题中先说明四看，E04所需D07-concept-02第4序早于第10序原问。秩一快读第10天才启用。F09继续线乙-4主挂，二-1只支持规范形读秩，Gram实际第10天引用准确。"
+    },
+    {
+      "item": "首轮引用遗漏闭环",
+      "result": "SPECTRUM-REF-01修复：7个当前文件36处同源标题同步，93处本章概念section全部可在现行源定位（其中D07在三JSON中32处，四MD各1）；旧“为什么昨天找出的两列有用”在当前活跃材料清零。历史源未清洗。"
+    },
+    {
+      "item": "第二轮历史见证保真闭环",
+      "result": "SPECTRUM-HIST-02修复：2020Q23-P02两份completeWitness恢复明确基线完整原对象；递归核整张方法总表全部385份已有completeWitness逐对象等于基线。当前执行新口径由q、有效修订和MD独立覆盖，不篡改带原来源SHA的旧见证。"
+    },
+    {
+      "item": "派生及真实运行",
+      "result": "N1逐字核54个改源原式重绑、13个原式已消失实例退役；变体表不改，不以新源hash认证新公式。55个本包改源版本SHA匹配，269个book方法来源绑定统一当前总表字节。实际运行T1 prepare E04/E11读到专用新框架和当前MD，S2 view day25取到固定F07完整23分钟事件；未伪造预留或写学习事实。"
+    },
+    {
+      "item": "原件、预算与真实记录",
+      "result": "改动教师稿的题干/选项前缀逐一与基线相同；净题、原卷、保护窗口、事件底账、既有学习原答帮助计时及旧验收历史未改。454事件8982分钟各日≤300，预计省时只说明未记实际净节余。根进度/交接与简报待另一端复核登记准确，本包未带其他K4c数学施工。"
+    }
+  ],
+  "independentAlgebraReport": {
+    "path": "/tmp/spectrum-independent-algebra.json",
+    "sha256": "bf1b48b3142eb4bdae6bfd62864e992ca40300477560c4b2a95e8d05b77dc4a4",
+    "passed": true,
+    "checks": 20
+  },
+  "actualReadOnlyRuntime": [
+    {
+      "command": [
+        "python3",
+        "-B",
+        "phone_runtime.py",
+        "t1",
+        "prepare",
+        "--event",
+        "D07-question-07",
+        "--range",
+        "M2-2018-Q14-WHOLE"
+      ],
+      "passed": true,
+      "outputPath": "/tmp/spectrum-independent-runtime-E04-final.json",
+      "outputSha256": "bd727fc3a972e50f75f4d8a3f2534865e210e0f6e147a1b093b3fda89e1103bb",
+      "frameworkAfterSubmission": "令P=(α₁,α₂,α₃)并由无关证可逆→按题给作用逐列写AP=PC→沿λE−C首行展开保留二次括号→只判全部实根→用非零α₁+α₃乘回验根，不将实根之和当全部谱之和"
+    },
+    {
+      "command": [
+        "python3",
+        "-B",
+        "phone_runtime.py",
+        "t1",
+        "prepare",
+        "--event",
+        "D23-question-03",
+        "--range",
+        "M2-2020-Q23-P02"
+      ],
+      "passed": true,
+      "outputPath": "/tmp/spectrum-independent-runtime-E11-final.json",
+      "outputSha256": "3a3520e8535d7502ba5a1d2e8966e83fe5029154ba5ee030913aa02b973717bd",
+      "frameworkAfterSubmission": "调用前问P=(α,Aα)可逆→把Aα及A²α按P列表示，写AP=PC→交原题固定P下的C→求C两个不同实特征值以判A可对角化→核坐标列与迹、积，不把可选S替换原P"
+    },
+    {
+      "command": [
+        "python3",
+        "-B",
+        "phone_runtime.py",
+        "s2",
+        "view",
+        "--day",
+        "25"
+      ],
+      "passed": true,
+      "outputPath": "/tmp/spectrum-independent-runtime-F07-day25-final.json",
+      "outputSha256": "55fd79d50ac5787ac6ce5d40f9b24841fdbd84b816dcb5eb74796ed7686c6ce4",
+      "frameworkAfterSubmission": null
+    }
+  ],
+  "reviewedFiles": {
+    "交接状态.md": "e59d3ee28b744a07adeb6854b16339fffa1e09a55b0cbce80b9ebd7bb63159aa",
+    "开课简报基准.json": "001f12b5656da0357dde4d766404dc938d7ebf76ab49c674968ddef8c57be8e3",
+    "系统原件/方案/覆盖与容量/题型母题逐日分配.json": "d4a01de58cd992c632e689416e526beff76d1ab8937d972b1ad2056f0712e8b4",
+    "系统原件/方案/课堂执行/N1窄屏公式呈现.json": "4cfc17235bed0a64ae85cc9798ac3a58b33181f6cbe1d9f5e93d618a3f7b66c7",
+    "系统原件/资料/教学备课母本/M1概念实做/线代-D06-特征值与特征空间.md": "4c8cc9f5fe99fa8a00ff966ad5ee2fe1b44133d9504124c9d828ca45b4f8eb8b",
+    "系统原件/资料/教学备课母本/M1概念实做/线代-D07-相似对角化与幂.md": "46b28de2e6c8c5a002200ca92e1aed312a8d242dd25ece2e55cfbad87e3abdff",
+    "系统原件/资料/教学备课母本/M1概念实做/线代-D08-施密特与正交对角化.md": "bfb916ffdbc766819a1ee7f5ac4e89da5b4cdab2e7420ec5fc6902ee6083a14c",
+    "系统原件/资料/教学备课母本/M1概念实做/线代-D09-二次型与合同.md": "b2c60e21f16bffd0dba52fd2a4827160e4bc78f929f4d838681b8ee159ac2062",
+    "系统原件/资料/教学备课母本/M1概念实做/线代-D10-正定与条件边界.md": "46084033cccd3fc0b914a8fe043de9ae6764a37c574cfd9b1b17c135b6d64044",
+    "系统原件/资料/教学备课母本/M1概念实做/线代-入口映射.json": "8e249a17c0df06be22a06c277f1bbbd25498dc8501b3c0601c400570644f4c78",
+    "系统原件/资料/教学备课母本/N1训练与补救/S2训练任务.json": "c0f376a850a3e6134ae415c9dc34155fc82cceae7d0536881d395dcdab1168cf",
+    "系统原件/资料/教学备课母本/N1训练与补救/T3原题动作路线.json": "57ae73c09fd8844663e68afe98e9826dd933126558272afd3439d5214ad69e91",
+    "系统原件/资料/教学备课母本/N1训练与补救/T4完整保持/F07-教师任务包.json": "5bdedd4ddfbba1e1c81bdb9ca5019571901cf33a4ce6d4b1adefb6d2c99ee482",
+    "系统原件/资料/教学备课母本/N1训练与补救/保护后讲练/E08.md": "5438032fa4ba514c4596a1c2ddb2a23334fbba9e9c4af370e7e81d7991385ccc",
+    "系统原件/资料/教学备课母本/N1训练与补救/保护后讲练/E12.md": "a5e6b0cdda58aba55ce8e1e895f81ede2d68cd8239550e3a1fd5f8f92b708510",
+    "系统原件/资料/教学备课母本/N1训练与补救/保护后讲练/E16.md": "4b56aaf8d3841266e5f498d923a196d5822c583ef39d2a104e5201bc677bd450",
+    "系统原件/资料/教学备课母本/N1训练与补救/保护后讲练/F08.md": "3cede7d5bfa8fb249a79cf6c91c72239076a4c09f906bdfe5ed0de4ad278b501",
+    "系统原件/资料/教学备课母本/N1训练与补救/保护后讲练/F09.md": "8bab7ac4d99242eac9635dbcb06ec69add31b99ede1afae82198d434a986fffd",
+    "系统原件/资料/教学备课母本/N1训练与补救/保护后讲练/M19.md": "89dc8f12ba25ccb1f3e6e5e89946a3aa8322a68fde099ec083ef9b982a6e3c50",
+    "系统原件/资料/教学备课母本/N1训练与补救/复验核答/D11-retest-02.md": "183aef669f87e3d00c94b007d16284a446c555e9bfb2fbcb8c7f9b402cf7579d",
+    "系统原件/资料/教学备课母本/N1训练与补救/复验核答/D26-retest-03.md": "da65c9f5e911f441a9dc0e215780fd9e0d607639074a550acb032bda1066e341",
+    "系统原件/资料/教学备课母本/N1训练与补救/复验核答/D30-retest-01.md": "922365763650ed033cac554ccb4dc6cfa98de1a396757b6fff3d6fd5292b6336",
+    "系统原件/资料/教学备课母本/N1训练与补救/训练执行索引.json": "64c4c6b67314698d15611dbe7dcff8098145bc7fea89aa4d185cf65f96fee87a",
+    "系统原件/资料/教学备课母本/主干方法/特征值相似与二次型.md": "6e54bb1c76dfba5f8530464d0f9b5f2acf612ec3266342235c422f455cd569b8",
+    "系统原件/资料/教学备课母本/分阶段课堂/2018Q21-阶段映射.json": "80eeba713ba3ad86aee8a0e594f8f1224195dad427b6459e7d908db68f69b566",
+    "系统原件/资料/教学备课母本/同型训练索引.json": "1a24a084a7ff67be44300cd34af0247f5d41d854c97c8b8a6227a41962275fb5",
+    "系统原件/资料/教学备课母本/同型训练索引.md": "8ee082e81ebf237dd20037de7cff9e67403f967245ec13609e7b7bd53b83e1b9",
+    "系统原件/资料/教学备课母本/教师专用预留题/M2-2021-Q08.md": "ce13b831b384195a028a16f039d8a40764b42df5f6f951d03cb7c59d296fb134",
+    "系统原件/资料/教学备课母本/教师专用预留题/M2-2021-Q22.md": "2337959712195dd4ddb07cd73fe153bacf71c51a37f258cdb5de824249d9e299",
+    "系统原件/资料/教学备课母本/教师专用预留题/M2-2022-Q22.md": "d4a8ed4c2baa9103eeecc77256e1b0f3f3f48b5bad30a0cd68989b2dbbb9c906",
+    "系统原件/资料/教学备课母本/有效备课修订.json": "b657fe8d06b561daa5694d9c3b10160e05f08a816b18f652388d51942906a839",
+    "系统原件/资料/教学备课母本/概念与方法/方法覆盖对应.json": "3ec3977f63b77c386648cf1e222d67c4889540521e228586562308a199c32783",
+    "系统原件/资料/教学备课母本/概念与方法/方法选择与边界.md": "ca3191fc7e1e796c63e2b808def8184677bf42de7581a6bbd936873f5ba4964a",
+    "系统原件/资料/教学备课母本/逐日实施稿/第03天.md": "9d3e8813c1362e1d2b344a88e44d4ec325b96eba7e5d467c4b43ffb1148fec69",
+    "系统原件/资料/教学备课母本/逐日实施稿/第06天.md": "c3a8bbac73d1b06dd86ddfd14fce72130a563f2d81d1be3d034340f6a937c800",
+    "系统原件/资料/教学备课母本/逐日实施稿/第07天.md": "3dffc14fb7ce50d4d37a00bb0710d675fea1fbde56f02957ee3a902f214c680e",
+    "系统原件/资料/教学备课母本/逐日实施稿/第09天.md": "a3fa43edd30d6c87b6d014213b4bd67d89996d77dde6af848a3b8b6c79eb9428",
+    "系统原件/资料/教学备课母本/逐日实施稿/第10天.md": "1bd89294eeef6b872bbd2db2e2c247469e5528d3a54ff06989d0af411432a988",
+    "系统原件/资料/教学备课母本/逐日实施稿/第15天.md": "f9fa0ea24e96b6ffe483421a7192219c90f96d090b18e3f9ac88fe340ea86f0b",
+    "系统原件/资料/教学备课母本/逐日实施稿/第23天.md": "99d1658123769cbcd1075dd67d3fd217a181936b35aa92f3ef49ffc1a00ac994",
+    "系统原件/资料/教学备课母本/逐题备课/M2-2016-Q07.md": "ff2e0c1a1743f4ee35a7108981d3d4e3086c2d71afa3a4850f341c22f50ab02d",
+    "系统原件/资料/教学备课母本/逐题备课/M2-2016-Q08.md": "0dc34d5d9ca2f45a366a20c208c5e055ecb3a29dde4891874a826e8a0a7aad87",
+    "系统原件/资料/教学备课母本/逐题备课/M2-2016-Q23.md": "92d937f76c8c1918576505d4a02b7c68507b309bb121567ced6a82562185c036",
+    "系统原件/资料/教学备课母本/逐题备课/M2-2017-Q08.md": "027902cc3697131ffebfa9e2d40bb2bcf77194b83837919235358b25192548eb",
+    "系统原件/资料/教学备课母本/逐题备课/M2-2017-Q23.md": "db3b85bd12ed36ed1bcd01807aca77d7bd99d5bd32f965f168092f9cd9da5bf1",
+    "系统原件/资料/教学备课母本/逐题备课/M2-2018-Q07.md": "28e756a31a0bdbfcf85c06487a947990c07fb82fc980c2a386c946c4f4fd12d5",
+    "系统原件/资料/教学备课母本/逐题备课/M2-2018-Q14.md": "9e131670c1eb04bfa4f19909d19c05d8f6e1655e995116d56a1901951a8d6f12",
+    "系统原件/资料/教学备课母本/逐题备课/M2-2019-Q23.md": "88e3187f38710bfbd7150703d3acf4a0f35cff7e4f5313cc9ef49b683613735e",
+    "系统原件/资料/教学备课母本/逐题备课/M2-2020-Q22.md": "8074eff69b47960622fcbf108f9bc4657440fb9763c2efe5d985a2ba8f0672f3",
+    "系统原件/资料/教学备课母本/逐题备课/M2-2020-Q23.md": "79407605173972189ebbede7cecbdb0b13cf3c032bac9871fde80d413dd2b946",
+    "系统原件/资料/教学备课母本/逐题备课/M2-2023-Q09.md": "7400926884200c51685553c9aebe44768c87fc898431a59b41667c18251abf20",
+    "系统原件/资料/教学备课母本/逐题备课/M2-2023-Q22.md": "412aca8d367e6416a02aab8197e47f8fd1a6d08b27748ac37195e7165bad8029",
+    "系统原件/资料/教学备课母本/逐题备课/M2-2024-Q22.md": "472953a5af24c51bfdaa67cacb12950c4c2d671a9344c523dfc8b911180543be",
+    "系统原件/资料/教学备课母本/逐题备课/M2-2025-Q08.md": "c1e97bd21a97f609984fde512542a1f81613df6fb0c2f3bbf0b95485c04facdc",
+    "系统原件/资料/教学备课母本/逐题备课/M2-2025-Q22.md": "102f7d4301e3a99bc0afb6c891277a5aa1cecca9b26c6002b7435629c208506e",
+    "系统原件/资料/教学备课母本/逐题教师备课.json": "dbf99efecf095b403f889fdc2c40aca772de5311c917f97daf72be0d7061b24b",
+    "系统原件/资料/数据/方法与组合总表.json": "bd53c786d49beb594216f000da55c3431349b7dff231a52547c0286fe304bb41",
+    "进度/进度说明.md": "4c9490f463602b6e204c1e6c07ef1dc143542c5968d616381949b60716d37f23"
+  },
+  "derivedMetadataReviewed": {
+    "系统原件/方案/系统维护/当前版本清单.json": {
+      "sha256": "493f5099e5ceca9d229355a7e991657562e3375a97e5c4e720cd460ad4c917be",
+      "check": "55个本包改源准备哈希均匹配；prepare/final仍将改批次元数据，单列审时字节，不加入正文冻结映射"
+    }
+  },
+  "excludedToolOwnedAuthorityFile": "授课权.json为start/save工具拥有，不冻结为正文",
+  "limits": [
+    "全量2—30入口回归、维护prepare/final、ready与推送读回由主控实际执行；本报告不代替其运行结果。",
+    "数学检查覆盖本包实改及必要上下文；不声称所有K4c或极限性质正文已完成，也不授学生掌握或140分保证。"
+  ]
+}

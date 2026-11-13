@@ -12,7 +12,7 @@
   "sources": [
     {
       "path": "资料/教学备课母本/N1训练与补救/训练执行索引.json",
-      "sha256": "b3f99290e1262bbbc289e49db2212180977f543f812f9c6af5f1e156096433af"
+      "sha256": "64c4c6b67314698d15611dbe7dcff8098145bc7fea89aa4d185cf65f96fee87a"
     },
     {
       "path": "方案/系统维护/整理记录/20261108-S1-用户指定题面/训练组织/单题类型训练接续.json",
@@ -28710,6 +28710,7 @@
       "studentRequest": "独立阅读本次原题面，自己决定起笔和方法，交齐本原问全部所求及必要依据。提交前不显示方法、类型或核对点。",
       "completeRequiredOutputs": "找出四个相似性推论中错误的一项。",
       "teacherOnlyChecks": [
+        "A、B可逆，保证求逆与A+A^−1有意义；P不一定正交。",
         "转置后的变换矩阵顺序会改变",
         "相似不等于正交相似"
       ],
@@ -28841,7 +28842,8 @@
       "studentRequest": "独立阅读本次原题面，自己决定起笔和方法，交齐本原问全部所求及必要依据。提交前不显示方法、类型或核对点。",
       "completeRequiredOutputs": "分别判断A、B是否与C相似。",
       "teacherOnlyChecks": [
-        "特征多项式相同不能直接判相似。"
+        "A、B、C均为三阶实矩阵；C为对角目标。相同特征值列表只给必要信息，须另核实数域可对角化。",
+        "核A、B与C的特征值和都为5、积都为4，但这不保证相似；关键核重根处维数分别为2与1。可用给出的P逐列乘回验A。"
       ],
       "prerequisites": [
         "D06-concept-02",
@@ -28852,40 +28854,40 @@
       "earliestAnswerReleaseEventId": "D07-question-05",
       "earliestDelayedDay": 8,
       "plannedMinutes": 26,
-      "estimateSource": "按本原问现行参考推导逐段动作估计（读题2、每完整段3、提交核答3）；六个薄类已逐动作另估。只是计划估计，实际慢则上调且重核容量，不截断原问",
+      "estimateSource": "沿原完整任务预算保留全部分钟；动作说明按现行主法对齐，含完整核答反馈，未实测，不因删去可选构造预先释放容量。",
       "notObserved": true,
       "priority": 1,
       "minuteBreakdown": [
         {
-          "action": "独立读全原问",
+          "action": "读完整条件与所求",
           "minutes": 2
         },
         {
-          "action": "独立完成现行核答第1段全部动作",
+          "action": "读取三矩阵的实根与重数",
           "minutes": 3
         },
         {
-          "action": "独立完成现行核答第2段全部动作",
+          "action": "求A重根处的秩",
           "minutes": 3
         },
         {
-          "action": "独立完成现行核答第3段全部动作",
+          "action": "由齐次维数判A可对角化",
           "minutes": 3
         },
         {
-          "action": "独立完成现行核答第4段全部动作",
+          "action": "说明A与对角C相似的充分依据",
           "minutes": 3
         },
         {
-          "action": "独立完成现行核答第5段全部动作",
+          "action": "求B重根处的秩与维数",
           "minutes": 3
         },
         {
-          "action": "独立完成现行核答第6段全部动作",
+          "action": "判B不与C相似并核选项",
           "minutes": 3
         },
         {
-          "action": "独立完成现行核答第7段全部动作",
+          "action": "核根和积及维数依据",
           "minutes": 3
         },
         {
@@ -29081,64 +29083,65 @@
       "studentRequest": "独立阅读本次原题面，自己决定起笔和方法，交齐本原问全部所求及必要依据。提交前不显示方法、类型或核对点。",
       "completeRequiredOutputs": "由A对基向量的作用求实特征值。",
       "teacherOnlyChecks": [
-        "系数不能按行排",
-        "只问实特征值，非全部复根"
+        "α₁、α₂、α₃线性无关，故P可逆；只求实特征值，不额外计算复根。",
+        "系数按列排，不横排；原作用相加核2的非零特征向量。只问实根，不能强求实根的和等于迹4；多项式λ²系数−4核对迹。"
       ],
       "prerequisites": [
         "D06-concept-02",
-        "D04-concept-02"
+        "D04-concept-02",
+        "D07-concept-02"
       ],
       "withinParentPrerequisiteRangeIds": [],
       "taughtSourceEventId": "D07-question-07",
       "earliestAnswerReleaseEventId": "D07-question-07",
       "earliestDelayedDay": 8,
       "plannedMinutes": 35,
-      "estimateSource": "按本原问现行参考推导逐段动作估计（读题2、每完整段3、提交核答3）；六个薄类已逐动作另估。只是计划估计，实际慢则上调且重核容量，不截断原问",
+      "estimateSource": "沿原完整任务预算保留全部分钟；动作说明按现行主法对齐，含完整核答反馈，未实测，不因删去可选构造预先释放容量。",
       "notObserved": true,
       "priority": 1,
       "minuteBreakdown": [
         {
-          "action": "独立读全原问",
+          "action": "读完整条件与所求",
           "minutes": 2
         },
         {
-          "action": "独立完成现行核答第1段全部动作",
+          "action": "由三列无关说明P可逆",
           "minutes": 3
         },
         {
-          "action": "独立完成现行核答第2段全部动作",
+          "action": "把第一列像写成基坐标",
           "minutes": 3
         },
         {
-          "action": "独立完成现行核答第3段全部动作",
+          "action": "把其余两列像写成基坐标",
           "minutes": 3
         },
         {
-          "action": "独立完成现行核答第4段全部动作",
+          "action": "逐列核AP=PC",
           "minutes": 3
         },
         {
-          "action": "独立完成现行核答第5段全部动作",
+          "action": "由可逆P说明相似与同特征多项式",
           "minutes": 3
         },
         {
-          "action": "独立完成现行核答第6段全部动作",
+          "action": "写λE−C并沿首行展开",
           "minutes": 3
         },
         {
-          "action": "独立完成现行核答第7段全部动作",
+          "action": "保留二次括号并判全部实根",
           "minutes": 3
         },
         {
-          "action": "独立完成现行核答第8段全部动作",
+          "action": "核实根对应的非零向量",
           "minutes": 3
         },
         {
-          "action": "独立完成现行核答第9段全部动作",
+          "action": "核系数迹并区分只问实根",
           "minutes": 3
         },
         {
-          "action": "独立完成现行核答第10段全部动作",
+          "action": "整理填空结果与必要依据",
           "minutes": 3
         },
         {
@@ -29460,7 +29463,11 @@
       "studentRequest": "独立阅读本次原题面，自己决定起笔和方法，交齐本原问全部所求及必要依据。提交前不显示方法、类型或核对点。",
       "completeRequiredOutputs": "求可逆矩阵 $P$ 和对角矩阵 $\\Lambda$，使得 $P^{-1}AP=\\Lambda$。",
       "teacherOnlyChecks": [
-        "AP=PΛ及detP≠0已证明P^(-1)AP=Λ；无须真的算P逆。"
+        "作用等式对所有x成立，不是只给某一个向量像",
+        "要求P可逆而没有正交要求",
+        "P各列特征向量顺序须与Λ对角顺序对应",
+        "特征值和−1＝trA，积4＝|A|；AP=PΛ和|P|≠0须一起核，Λ次序与P列对应，无须真的求P逆。",
+        "四看先说明再应用；A各行和相同时做列相加、列和相同时做行相加。试整数根不保证所有三阶多项式都适用。"
       ],
       "prerequisites": [
         "D06-concept-02",
@@ -29570,7 +29577,9 @@
       "studentRequest": "独立阅读本次原题面，自己决定起笔和方法，交齐本原问全部所求及必要依据。提交前不显示方法、类型或核对点。",
       "completeRequiredOutputs": "在A仅有两个不同特征值且可相似对角化的条件下，求a、b的全部可能取值，并为各情形给出使P⁻¹AP为对角矩阵的可逆P。",
       "teacherOnlyChecks": [
-        "不能仅凭b=1或3就结束；P列次序与Λ必须一致"
+        "A为三阶实矩阵，恰有两个不同特征值，并要求可相似对角化；全部合法参数分支须给可逆换基矩阵。",
+        "不能仅凭b=1或3就结束；P列次序与Λ必须一致",
+        "依据句必须写出：每个二重根处 $3-r(\\lambda E-A)=2$，该空间才有足够独立列。逐支核 $|P|\\ne0$ 与 $AP=P\\Lambda$，不能仅凭特征根个数判断。"
       ],
       "prerequisites": [
         "D06-concept-02",
@@ -29719,7 +29728,10 @@
       "studentRequest": "独立阅读本次原题面，自己决定起笔和方法，交齐本原问全部所求及必要依据。提交前不显示方法、类型或核对点。",
       "completeRequiredOutputs": "由相似确定参数x、y",
       "teacherOnlyChecks": [
-        "P不唯一；本稿选取与参考P不同的列向量及相应耦合列，须按AP=PB整体核而非逐元素比答案。"
+        "A与B含不同参数",
+        "B不是对角矩阵",
+        "P要求可逆",
+        "参数代回完整特征多项式，不能只核迹、行列式两数；与B同谱后，第Ⅱ问另用可逆P的AP=PB确证相似。"
       ],
       "prerequisites": [
         "D06-concept-02",
@@ -29842,7 +29854,11 @@
       "studentRequest": "独立阅读本次原题面，自己决定起笔和方法，交齐本原问全部所求及必要依据。提交前不显示方法、类型或核对点。",
       "completeRequiredOutputs": "构造可逆P使P⁻¹AP=B",
       "teacherOnlyChecks": [
-        "P不唯一；本稿选取与参考P不同的列向量及相应耦合列，须按AP=PB整体核而非逐元素比答案。"
+        "A与B含不同参数",
+        "B不是对角矩阵",
+        "P要求可逆",
+        "P不唯一；本稿选取与参考P不同的列向量及相应耦合列，须按AP=PB整体核而非逐元素比答案。",
+        "目标为三角阵，本题逐列解约束较省算；非三角目标逐列可能耦合，若两者都可对角化且同谱，可分别A=P₁ΛP₁⁻¹、B=P₂ΛP₂⁻¹，再取P=P₁P₂⁻¹，不把此作为非三角题必需另学的方法。"
       ],
       "prerequisites": [
         "D06-concept-02",
@@ -29992,10 +30008,8 @@
       "studentRequest": "独立阅读本次原题面，自己决定起笔和方法，交齐本原问全部所求及必要依据。提交前不显示方法、类型或核对点。",
       "completeRequiredOutputs": "求P^-1AP并判断A是否可相似对角化",
       "teacherOnlyChecks": [
-        "A为2阶",
-        "α非零且不是特征向量",
-        "二次关系只先给在α上",
-        "列为基向量像的坐标，不能横排成行"
+        "A为2阶；α非零且不是特征向量；二次关系只先给在α上",
+        "P是原题固定的基矩阵，不能把其下非对角的C换成另一个S下的对角矩阵；两个不同实根保证二阶可对角化。"
       ],
       "prerequisites": [
         "D06-concept-02",
@@ -30006,52 +30020,52 @@
       "earliestAnswerReleaseEventId": "D23-question-03",
       "earliestDelayedDay": 24,
       "plannedMinutes": 35,
-      "estimateSource": "按本原问现行参考推导逐段动作估计（读题2、每完整段3、提交核答3）；六个薄类已逐动作另估。只是计划估计，实际慢则上调且重核容量，不截断原问",
+      "estimateSource": "沿原完整任务预算保留全部分钟；动作说明按现行主法对齐，含完整核答反馈，未实测，不因删去可选构造预先释放容量。",
       "notObserved": true,
       "priority": 1,
       "minuteBreakdown": [
         {
-          "action": "独立读全原问",
+          "action": "读完整条件与所求",
           "minutes": 2
         },
         {
-          "action": "独立完成现行核答第1段全部动作",
+          "action": "承接原题固定的基矩阵P及可逆性",
           "minutes": 3
         },
         {
-          "action": "独立完成现行核答第2段全部动作",
+          "action": "算AP第一列Aα",
           "minutes": 3
         },
         {
-          "action": "独立完成现行核答第3段全部动作",
+          "action": "用题给关系改写A²α",
           "minutes": 3
         },
         {
-          "action": "独立完成现行核答第4段全部动作",
+          "action": "按P两列写第一列坐标",
           "minutes": 3
         },
         {
-          "action": "独立完成现行核答第5段全部动作",
+          "action": "按P两列写第二列坐标",
           "minutes": 3
         },
         {
-          "action": "独立完成现行核答第6段全部动作",
+          "action": "合成AP=PC并交C",
           "minutes": 3
         },
         {
-          "action": "独立完成现行核答第7段全部动作",
+          "action": "左乘P逆核原题所求",
           "minutes": 3
         },
         {
-          "action": "独立完成现行核答第8段全部动作",
+          "action": "求C的二阶特征方程",
           "minutes": 3
         },
         {
-          "action": "独立完成现行核答第9段全部动作",
+          "action": "以两个不同实根判可对角化",
           "minutes": 3
         },
         {
-          "action": "独立完成现行核答第10段全部动作",
+          "action": "核迹、积与固定P身份",
           "minutes": 3
         },
         {
@@ -30359,8 +30373,10 @@
       "studentRequest": "独立阅读本次原题面，自己决定起笔和方法，交齐本原问全部所求及必要依据。提交前不显示方法、类型或核对点。",
       "completeRequiredOutputs": "求给定A的99次幂。",
       "teacherOnlyChecks": [
+        "A有特征值0、−1、−2，各不相同，故可对角化。",
         "99为奇数，(−2)^99带负号",
-        "不能逐元素求99次幂"
+        "不能逐元素求99次幂",
+        "由(P|E)求逆后两侧乘回；根0、−1、−2的和−3核迹、积0核行列式；幂式代n=1还原A。"
       ],
       "prerequisites": [
         "D07-concept-02"
@@ -30722,6 +30738,7 @@
       "studentRequest": "独立阅读本次原题面，自己决定起笔和方法，交齐本原问全部所求及必要依据。提交前不显示方法、类型或核对点。",
       "completeRequiredOutputs": "确定矩阵恰有一正两负特征值时a,b条件并选项。",
       "teacherOnlyChecks": [
+        "矩阵分为二阶对称块与标量b，恰有一正两负排除零特征值。",
         "按所需正负惯性指数核b的符号；原卷B、C文字重复作为题源事实保留，不擅改选项。"
       ],
       "prerequisites": [
@@ -31126,7 +31143,11 @@
       "studentRequest": "独立阅读本次原题面，自己决定起笔和方法，交齐本原问全部所求及必要依据。提交前不显示方法、类型或核对点。",
       "completeRequiredOutputs": "确定所给三元二次型的规范形，并从四个备选式中选择。",
       "teacherOnlyChecks": [
-        "秩2，正负惯性指数各1；零项省略不代表少变量。"
+        "所见三组线性式并不相互独立",
+        "规范形与带任意系数的标准形不同",
+        "零平方项可能省略，不能仅数原式平方项",
+        "秩2，正负惯性指数各1；零项省略不代表少变量。",
+        "先核括号系数行列式为0及第三括号=u−v；可逆新坐标的行列式为−1，再展开配方回原式。"
       ],
       "prerequisites": [
         "D09-concept-02"
@@ -31290,6 +31311,7 @@
       "studentRequest": "独立阅读本次原题面，自己决定起笔和方法，交齐本原问全部所求及必要依据。提交前不显示方法、类型或核对点。",
       "completeRequiredOutputs": "求使题给二次型合同的参数a",
       "teacherOnlyChecks": [
+        "要求可逆线性变换而非正交变换；目标二次型仍有交叉项；两个二次型必须合同",
         "要求可逆线性变换而非正交变换；目标二次型仍有交叉项；两个二次型必须合同；不能把合同误当相似而逐个特征值相等。"
       ],
       "prerequisites": [
@@ -31533,7 +31555,9 @@
       "studentRequest": "本次只完整完成题面中的第Ⅱ问（第2问），交齐该问所求及必要过程。阅读题面保留的共享条件与前问，自行决定起笔和方法。",
       "completeRequiredOutputs": "在存在正交Q满足QᵀAQ=B时求k及Q。",
       "teacherOnlyChecks": [
-        "重新核本问新增条件对k的限制，不沿用前问全部正值范围；变换矩阵的列顺序与目标B对应并乘回。"
+        "采用第一问已定a；Q正交，B对角次序固定为(k,6,0)。",
+        "重新核本问新增条件对k的限制，不沿用前问全部正值范围；变换矩阵的列顺序与目标B对应并乘回。",
+        "特征多项式由整行相减再提因子得出，不除λ−6；根和9、积0核迹与行列式。"
       ],
       "prerequisites": [
         "D08-concept-02",
@@ -31559,7 +31583,7 @@
           "minutes": 3
         },
         {
-          "action": "按3、6、0分别解三个特征方向",
+          "action": "R₁减R₃提特征因子并核根和积；按3、6、0解方向",
           "minutes": 9
         },
         {
@@ -31650,7 +31674,7 @@
         "按B顺序组成正交Q",
         "验证QᵀQ=I和AQ=QB"
       ],
-      "t4PackageSHA256": "b9252d566819a62a8728c8c66a9bd9f1235eb3e347cfbc1aa61c0023f6648b6c",
+      "t4PackageSHA256": "5bdedd4ddfbba1e1c81bdb9ca5019571901cf33a4ce6d4b1adefb6d2c99ee482",
       "t4PriorityOrder": 1,
       "RF7FixedEventId": "D25-retest-01"
     },

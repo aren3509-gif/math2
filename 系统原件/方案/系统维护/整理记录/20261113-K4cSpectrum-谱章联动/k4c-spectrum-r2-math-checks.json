@@ -1,0 +1,41 @@
+{
+  "passed": true,
+  "exactChecks": 27,
+  "checks": [
+    "D06 definition and eigenspaces",
+    "D07 AP=PΛ, inverse, n=0,1,2",
+    "D06 repeated-root direction dimension",
+    "2017Q08 ranks and optional similarity witness",
+    "2018Q07 five ranks and optional witness",
+    "2018Q14 polynomial, real root, trace/determinant",
+    "2023Q22 structured expansion and three eigenvectors",
+    "2019Q23 candidates polynomial and coupled AP=PB",
+    "2020Q23 original coordinate C and optional R",
+    "2016Q23 P inverse both products",
+    "2016Q23 general power n=1",
+    "2016Q23 general power n=2",
+    "2016Q23 general power n=99",
+    "day6 quadratic matrix and no solved parameter leakage",
+    "2017Q23 determinant, characteristic polynomial, Q",
+    "2025Q22 determinant and reversible completion of squares",
+    "2025Q22 row subtraction, roots, ordered Q",
+    "D08 inner product and symmetric orthogonal diagonalization",
+    "2024Q22 rank-one, constrained null directions, Q",
+    "2016Q08 full-one shift spectrum",
+    "2021Q22 parameter branch (1, 1)",
+    "2021Q22 parameter branch (-1, 3)",
+    "2023Q09 bracket dependence and complete square",
+    "2025Q08 completion of square",
+    "2022Q22 repeated-space standard form",
+    "D09 definition forms and reversible transforms",
+    "D10 strict boundaries and necessary-only counterexample"
+  ],
+  "boundaryReasoning": [
+    "实域对角化须特征多项式在实数域分裂且各特征空间维数等于重数",
+    "相似不变量只给必要性；单选唯一性与充分证明分开",
+    "实对称合同按正负惯性指数充分必要，正交合同才保数值特征值",
+    "秩一trace=0时n=1另写，避免0的0次幂",
+    "正定必要条件不充分；半正定用所有主子式",
+    "所有新增结构先解释后使用，不改变计划分钟"
+  ]
+}
