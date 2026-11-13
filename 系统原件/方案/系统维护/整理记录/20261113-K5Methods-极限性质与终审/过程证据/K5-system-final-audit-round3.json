@@ -1,0 +1,166 @@
+{
+  "reviewKind": "system_method_final_audit",
+  "scope": "方法体系准备终审，考纲现行派生表漏同步失败证据",
+  "passed": false,
+  "sourceRoot": "/workspace/math2-k4b-release",
+  "baselineCommit": "17ebba484091289540e525d4b6b9edb61391f707",
+  "issues": [
+    {
+      "id": "K5-SYS-09",
+      "kind": "current_syllabus_consumer_still_uses_old_first_teaching",
+      "scope": "298行逐条首教日/事件及firstTeachingScope对照；11行日期/事件、其中7行范围陈述落旧，其余287首教一致",
+      "evidence": {
+        "path": "系统原件/方案/覆盖与容量/考纲逐项覆盖与教学任务.md",
+        "sourceRawSHA256": "8f4c907b511f37d4ba6d6f5834099057da5bc9f35377c9381850cc01b05643c5",
+        "count": 11,
+        "items": [
+          {
+            "id": "S02-01",
+            "line": 17,
+            "old": "| S02-01 | p2/syllabus-1 | 区分有界与无界 | 第5天 `D05-question-06` | 结合本题解释有界/无界及端点行为；仅当前反常积分所需的局部词义与判断，不是全类找界训练。第11日结合2023Q04完整讲练，第12/13日按相关任务继续使用与巩固。；实际列入日5、11。完整当日任务及后续使用按日稿核，不将候选题关联当教学完成。 |",
+            "currentFirstTeachingDay": 6,
+            "currentFirstTeachingEvent": "D05-question-06",
+            "currentScope": "结合本题解释有界/无界及端点行为；仅当前反常积分所需的局部词义与判断，不是全类找界训练。第11日结合2023Q04完整讲练，第12/13日按相关任务继续使用与巩固。",
+            "currentPlannedDays": [
+              5,
+              6,
+              11
+            ]
+          },
+          {
+            "id": "S06-03",
+            "line": 37,
+            "old": "| S06-03 | p2/syllabus-5 | 核四则运算和分母非零极限 | 第11天 `D12-concept-01` | 核四则运算和分母非零极限；只在当前必要对象与条件下接通，完整适用范围按本条后续任务展开。；实际列入日11。完整当日任务及后续使用按日稿核，不将候选题关联当教学完成。 |",
+            "currentFirstTeachingDay": 1,
+            "currentFirstTeachingEvent": "D01-question-02",
+            "currentScope": "仅2017Q01这一对象：在a≠0、x>0下整块等价后约分，商化为常数再取限；不是一般极限四则运算法则完整已教。",
+            "currentPlannedDays": [
+              1,
+              11
+            ]
+          },
+          {
+            "id": "S06-04",
+            "line": 38,
+            "old": "| S06-04 | p2/syllabus-5 | 识别不能直接拆开的未定式 | 第11天 `D12-concept-01` | 识别不能直接拆开的未定式；只在当前必要对象与条件下接通，完整适用范围按本条后续任务展开。；实际列入日11。完整当日任务及后续使用按日稿核，不将候选题关联当教学完成。 |",
+            "currentFirstTeachingDay": 1,
+            "currentFirstTeachingEvent": "D01-question-02",
+            "currentScope": "仅2017Q01这一对象：识别分子分母都趋0而不能直接定商，借x/x例说明还需看比例；不表示所有未定式转化已教。",
+            "currentPlannedDays": [
+              1,
+              11
+            ]
+          },
+          {
+            "id": "S10-01",
+            "line": 53,
+            "old": "| S10-01 | p2/syllabus-9 | 用连续函数四则复合性质 | 第12天 `D13-concept-01` | 用连续函数四则复合性质；只在当前必要对象与条件下接通，完整适用范围按本条后续任务展开。；实际列入日12。完整当日任务及后续使用按日稿核，不将候选题关联当教学完成。 |",
+            "currentFirstTeachingDay": 1,
+            "currentFirstTeachingEvent": "D01-question-02",
+            "currentScope": "仅2017Q01这一对象：沿x→0⁺先由√x→0再到cos√x→1，并处理1−cos√x与ax的趋向；不是连续函数一般四则与复合封闭性质完整已教。",
+            "currentPlannedDays": [
+              1,
+              4,
+              12
+            ]
+          },
+          {
+            "id": "S10-02",
+            "line": 54,
+            "old": "| S10-02 | p2/syllabus-9 | 核初等函数在定义域内连续 | 第12天 `D13-concept-01` | 核初等函数在定义域内连续；只在当前必要对象与条件下接通，完整适用范围按本条后续任务展开。；实际列入日12。完整当日任务及后续使用按日稿核，不将候选题关联当教学完成。 |",
+            "currentFirstTeachingDay": 1,
+            "currentFirstTeachingEvent": "D01-question-02",
+            "currentScope": "仅2017Q01这一对象：核√x在右侧合法、余弦在内变量0处的趋近行为和常数段；不是初等函数全部定义区间连续性完整已教。",
+            "currentPlannedDays": [
+              1,
+              4,
+              12
+            ]
+          },
+          {
+            "id": "S14-01",
+            "line": 74,
+            "old": "| S14-01 | p3/syllabus-13 | 分段内部按式求导 | 第13天 `D13-concept-02` | 分段内部按式求导；只在当前必要对象与条件下接通，完整适用范围按本条后续任务展开。；实际列入日13。完整当日任务及后续使用按日稿核，不将候选题关联当教学完成。 |",
+            "currentFirstTeachingDay": 4,
+            "currentFirstTeachingEvent": "D03-question-07",
+            "currentScope": "第4天2016Q02完整原题内只接通必要子动作：分段内部用已学普通规则核原函数候选的导数；第13天D13-concept-02在其他表示求导课中归纳/深化，不将隐函数、参数、反函数整章提前首教。",
+            "currentPlannedDays": [
+              4,
+              13
+            ]
+          },
+          {
+            "id": "S14-02",
+            "line": 75,
+            "old": "| S14-02 | p3/syllabus-13 | 接点用差商核可导 | 第13天 `D13-concept-02` | 接点用差商核可导；只在当前必要对象与条件下接通，完整适用范围按本条后续任务展开。；实际列入日13。完整当日任务及后续使用按日稿核，不将候选题关联当教学完成。 |",
+            "currentFirstTeachingDay": 4,
+            "currentFirstTeachingEvent": "D03-question-07",
+            "currentScope": "第4天2016Q02完整原题内只接通必要子动作：接点先核实际点值，再按左右差商核可导；合法同公式替换须先说明点值相同；第13天D13-concept-02在其他表示求导课中归纳/深化，不将隐函数、参数、反函数整章提前首教。",
+            "currentPlannedDays": [
+              4,
+              13
+            ]
+          },
+          {
+            "id": "S24-02",
+            "line": 130,
+            "old": "| S24-02 | p4/syllabus-23 | 把无界被积式在坏点处分开 | 第5天 `D05-question-06` | 本题局部：识别两个端点、用内区间截断；第20日系统讲；实际列入日5、20。完整当日任务及后续使用按日稿核，不将候选题关联当教学完成。 |",
+            "currentFirstTeachingDay": 6,
+            "currentFirstTeachingEvent": "D05-question-06",
+            "currentScope": "本题局部：识别两个端点、用内区间截断；第20日系统讲",
+            "currentPlannedDays": [
+              5,
+              6,
+              20
+            ]
+          },
+          {
+            "id": "S24-03",
+            "line": 131,
+            "old": "| S24-03 | p4/syllabus-23 | 要求每个坏端分别收敛 | 第5天 `D05-question-06` | 本题局部：两端分别有有限极限；第20日系统讲；实际列入日5、20。完整当日任务及后续使用按日稿核，不将候选题关联当教学完成。 |",
+            "currentFirstTeachingDay": 6,
+            "currentFirstTeachingEvent": "D05-question-06",
+            "currentScope": "本题局部：两端分别有有限极限；第20日系统讲",
+            "currentPlannedDays": [
+              5,
+              6,
+              20
+            ]
+          },
+          {
+            "id": "S24-06",
+            "line": 134,
+            "old": "| S24-06 | p4/syllabus-23 | 完整计算反常积分并核方向 | 第5天 `D05-question-06` | 本题局部：先换元截断积分，再取极限求值；第20日系统讲；实际列入日5、20。完整当日任务及后续使用按日稿核，不将候选题关联当教学完成。 |",
+            "currentFirstTeachingDay": 6,
+            "currentFirstTeachingEvent": "D05-question-06",
+            "currentScope": "本题局部：先换元截断积分，再取极限求值；第20日系统讲",
+            "currentPlannedDays": [
+              5,
+              6,
+              20
+            ]
+          },
+          {
+            "id": "S30-03",
+            "line": 170,
+            "old": "| S30-03 | p5/syllabus-29 | 核二重积分中值定理条件 | 第5天 `D06-concept-01` | 核二重积分中值定理条件；只在当前必要对象与条件下接通，完整适用范围按本条后续任务展开。；实际列入日5。完整当日任务及后续使用按日稿核，不将候选题关联当教学完成。 |",
+            "currentFirstTeachingDay": 13,
+            "currentFirstTeachingEvent": "D09-question-04",
+            "currentScope": "核答后约2分钟说明连续性、连通正面积区域、平均高度与中值点存在；不保证唯一，也不共用三个不同函数的中值点。",
+            "currentPlannedDays": [
+              13
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "reviewedFiles": {
+    "系统原件/方案/覆盖与容量/考纲逐项覆盖与教学任务.md": "8f4c907b511f37d4ba6d6f5834099057da5bc9f35377c9381850cc01b05643c5"
+  },
+  "previousFailedReports": [
+    "/tmp/K5-system-final-audit-round1.json",
+    "/tmp/K5-system-final-audit-round2.json"
+  ],
+  "notLearningEvidence": true
+}

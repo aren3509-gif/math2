@@ -1,0 +1,188 @@
+{
+  "passed": true,
+  "scriptRawSHA256": "19ad05af847f1b6a0b6e2ac025cdc2aa5eb3345a0de2f7513d28fcb67741ba00",
+  "executionMode": "Complete frozen invariants script executed against separate temporary Git fixtures; no repository mutation",
+  "caseCount": 15,
+  "cases": [
+    {
+      "name": "all_four_exact_D17_15_to_D30_1",
+      "expectedPassed": true,
+      "observedPassed": true,
+      "exitCode": 0,
+      "acceptedCorrections": 4,
+      "errors": [],
+      "testPassed": true
+    },
+    {
+      "name": "one_capacity_left_at_old_15",
+      "expectedPassed": false,
+      "observedPassed": false,
+      "exitCode": 1,
+      "acceptedCorrections": 3,
+      "errors": [
+        "本批4个派生槽引用纠错未完整匹配"
+      ],
+      "testPassed": true
+    },
+    {
+      "name": "one_current_capacity_wrong_2",
+      "expectedPassed": false,
+      "observedPassed": false,
+      "exitCode": 1,
+      "acceptedCorrections": 3,
+      "errors": [
+        "派生槽引用不符合已审精确纠错：系统原件/方案/覆盖与容量/题型母题逐日分配.json/types/48/N1ExecutionPlan/ordinaryFailureReturn/slot/primary/0/capacityMinutes",
+        "本批4个派生槽引用纠错未完整匹配"
+      ],
+      "testPassed": true
+    },
+    {
+      "name": "one_current_event_wrong_D29",
+      "expectedPassed": false,
+      "observedPassed": false,
+      "exitCode": 1,
+      "acceptedCorrections": 3,
+      "errors": [
+        "派生槽引用不符合已审精确纠错：系统原件/方案/覆盖与容量/题型母题逐日分配.json/types/48/N1ExecutionPlan/ordinaryFailureReturn/slot/primary/0/capacityMinutes",
+        "本批4个派生槽引用纠错未完整匹配"
+      ],
+      "testPassed": true
+    },
+    {
+      "name": "one_old_event_wrong_D16",
+      "expectedPassed": false,
+      "observedPassed": false,
+      "exitCode": 1,
+      "acceptedCorrections": 3,
+      "errors": [
+        "派生槽引用不符合已审精确纠错：系统原件/方案/覆盖与容量/题型母题逐日分配.json/types/48/N1ExecutionPlan/ordinaryFailureReturn/slot/primary/0/capacityMinutes",
+        "本批4个派生槽引用纠错未完整匹配"
+      ],
+      "testPassed": true
+    },
+    {
+      "name": "one_old_capacity_wrong_14",
+      "expectedPassed": false,
+      "observedPassed": false,
+      "exitCode": 1,
+      "acceptedCorrections": 3,
+      "errors": [
+        "派生槽引用不符合已审精确纠错：系统原件/方案/覆盖与容量/题型母题逐日分配.json/types/48/N1ExecutionPlan/ordinaryFailureReturn/slot/primary/0/capacityMinutes",
+        "本批4个派生槽引用纠错未完整匹配"
+      ],
+      "testPassed": true
+    },
+    {
+      "name": "capacity_change_outside_whitelisted_pointer",
+      "expectedPassed": false,
+      "observedPassed": false,
+      "exitCode": 1,
+      "acceptedCorrections": 4,
+      "errors": [
+        "计划分钟改变：系统原件/方案/覆盖与容量/题型母题逐日分配.json/fixtureOther/capacityMinutes 15→1"
+      ],
+      "testPassed": true
+    },
+    {
+      "name": "capacity_change_outside_whitelisted_file",
+      "expectedPassed": false,
+      "observedPassed": false,
+      "exitCode": 1,
+      "acceptedCorrections": 4,
+      "errors": [
+        "计划分钟改变：系统原件/其他容量引用.json/capacityMinutes 15→1"
+      ],
+      "testPassed": true
+    },
+    {
+      "name": "real_D30_minutes_changed",
+      "expectedPassed": false,
+      "observedPassed": false,
+      "exitCode": 1,
+      "acceptedCorrections": 0,
+      "errors": [
+        "计划分钟改变：系统原件/方案/覆盖与容量/逐日执行事件.json/events/1/minutes 1→2",
+        "事件日序/分钟/原问范围改变",
+        "派生槽引用不符合已审精确纠错：系统原件/方案/覆盖与容量/题型母题逐日分配.json/types/48/N1ExecutionPlan/ordinaryFailureReturn/slot/primary/0/capacityMinutes",
+        "派生槽引用不符合已审精确纠错：系统原件/资料/教学备课母本/N1训练与补救/S2训练任务.json/tasks/48/failure/sourceBudget/primary/0/capacityMinutes",
+        "派生槽引用不符合已审精确纠错：系统原件/资料/教学备课母本/N1训练与补救/训练执行索引.json/types/48/ordinaryFailureReturn/slot/primary/0/capacityMinutes",
+        "派生槽引用不符合已审精确纠错：系统原件/资料/教学备课母本/同型训练索引.json/groups/48/N1ExecutionPlan/ordinaryFailureReturn/slot/primary/0/capacityMinutes",
+        "本批4个派生槽引用纠错未完整匹配"
+      ],
+      "testPassed": true
+    },
+    {
+      "name": "real_D30_day_changed",
+      "expectedPassed": false,
+      "observedPassed": false,
+      "exitCode": 1,
+      "acceptedCorrections": 0,
+      "errors": [
+        "事件日序/分钟/原问范围改变",
+        "派生槽引用不符合已审精确纠错：系统原件/方案/覆盖与容量/题型母题逐日分配.json/types/48/N1ExecutionPlan/ordinaryFailureReturn/slot/primary/0/capacityMinutes",
+        "派生槽引用不符合已审精确纠错：系统原件/资料/教学备课母本/N1训练与补救/S2训练任务.json/tasks/48/failure/sourceBudget/primary/0/capacityMinutes",
+        "派生槽引用不符合已审精确纠错：系统原件/资料/教学备课母本/N1训练与补救/训练执行索引.json/types/48/ordinaryFailureReturn/slot/primary/0/capacityMinutes",
+        "派生槽引用不符合已审精确纠错：系统原件/资料/教学备课母本/同型训练索引.json/groups/48/N1ExecutionPlan/ordinaryFailureReturn/slot/primary/0/capacityMinutes",
+        "本批4个派生槽引用纠错未完整匹配"
+      ],
+      "testPassed": true
+    },
+    {
+      "name": "real_D17_minutes_changed",
+      "expectedPassed": false,
+      "observedPassed": false,
+      "exitCode": 1,
+      "acceptedCorrections": 4,
+      "errors": [
+        "计划分钟改变：系统原件/方案/覆盖与容量/逐日执行事件.json/events/0/minutes 15→16",
+        "事件日序/分钟/原问范围改变"
+      ],
+      "testPassed": true
+    },
+    {
+      "name": "real_D30_order_changed",
+      "expectedPassed": false,
+      "observedPassed": false,
+      "exitCode": 1,
+      "acceptedCorrections": 4,
+      "errors": [
+        "事件日序/分钟/原问范围改变"
+      ],
+      "testPassed": true
+    },
+    {
+      "name": "learning_state_changed",
+      "expectedPassed": false,
+      "observedPassed": false,
+      "exitCode": 1,
+      "acceptedCorrections": 4,
+      "errors": [
+        "真实学习字段改变：currentTask"
+      ],
+      "testPassed": true
+    },
+    {
+      "name": "old_maintenance_backup_changed",
+      "expectedPassed": false,
+      "observedPassed": false,
+      "exitCode": 1,
+      "acceptedCorrections": 4,
+      "errors": [
+        "真实学习字段改变：previousMaintenanceBeforeK4cRest"
+      ],
+      "testPassed": true
+    },
+    {
+      "name": "historical_raw_bytes_changed",
+      "expectedPassed": false,
+      "observedPassed": false,
+      "exitCode": 1,
+      "acceptedCorrections": 4,
+      "errors": [
+        "既有历史/学习证据被修改：系统原件/方案/系统维护/整理记录/previous/receipt.md"
+      ],
+      "testPassed": true
+    }
+  ],
+  "requiredBaseArgumentRejected": true
+}

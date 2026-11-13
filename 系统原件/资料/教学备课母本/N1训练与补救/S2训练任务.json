@@ -12,7 +12,7 @@
   "sources": [
     {
       "path": "资料/教学备课母本/N1训练与补救/训练执行索引.json",
-      "sha256": "e0cd8337ebbd226c7b26f37c8379c8ff0ae4a2c708c3c171e253315719b9a507"
+      "sha256": "5cf179be0ffd2458db36e9c5805ab1544f5a9e85f208f94040c49d9036c4dbe6"
     },
     {
       "path": "方案/系统维护/整理记录/20261108-S1-用户指定题面/训练组织/单题类型训练接续.json",
@@ -20,7 +20,7 @@
     },
     {
       "path": "方案/覆盖与容量/逐日执行事件.json",
-      "sha256": "ea7ab100493d47247841138fdd31ea2e4bed78bbbaa8c9307ed8456bae8d8225"
+      "sha256": "a614beae24e5101cfed81432b3d4a36814a00a5d7c1d949d697727738df7e2f9"
     },
     {
       "path": "方案/系统维护/整理记录/20261108-S2-训练容量维护/容量候选/容量候选.json",
@@ -2736,7 +2736,7 @@
           "eventId": "D28-paper_teach-01",
           "day": 29,
           "earlierTask": "M2-2025-Q21-WHOLE",
-          "focus": "2025Q21已备导数单调与割线；2024Q21已备定理构造证明；D18概念已备二阶展开余项",
+          "focus": "2025Q21已备导数单调与割线；2024Q21已备三点两层罗尔误差界（不要求二阶导连续）；D18概念已备二阶展开余项",
           "boundary": "把凸性与任意区间积分均值组成充要证明，反向用二阶导连续取得负邻域，再对Taylor余项积分反证",
           "identity": "原完整题内共同动作，非整类迁移",
           "actualObserved": false
@@ -2745,7 +2745,7 @@
           "eventId": "D28-paper_teach-01",
           "day": 29,
           "earlierTask": "M2-2024-Q21-P01",
-          "focus": "2025Q21已备导数单调与割线；2024Q21已备定理构造证明；D18概念已备二阶展开余项",
+          "focus": "2025Q21已备导数单调与割线；2024Q21已备三点两层罗尔误差界（不要求二阶导连续）；D18概念已备二阶展开余项",
           "boundary": "把凸性与任意区间积分均值组成充要证明，反向用二阶导连续取得负邻域，再对Taylor余项积分反证",
           "identity": "原完整题内共同动作，非整类迁移",
           "actualObserved": false
@@ -2754,7 +2754,7 @@
           "eventId": "D28-paper_teach-01",
           "day": 29,
           "earlierTask": "M2-2024-Q21-P02",
-          "focus": "2025Q21已备导数单调与割线；2024Q21已备定理构造证明；D18概念已备二阶展开余项",
+          "focus": "2025Q21已备导数单调与割线；2024Q21已备三点两层罗尔误差界（不要求二阶导连续）；D18概念已备二阶展开余项",
           "boundary": "把凸性与任意区间积分均值组成充要证明，反向用二阶导连续取得负邻域，再对Taylor余项积分反证",
           "identity": "原完整题内共同动作，非整类迁移",
           "actualObserved": false
@@ -7466,7 +7466,8 @@
       "completeRequiredOutputs": "将三个无穷小按从低阶到高阶排序。",
       "teacherOnlyChecks": [
         "α1外乘的x不能漏",
-        "无穷小可为负，阶数比较用比值的非零有限性"
+        "无穷小可为负，阶数比较用比值的非零有限性",
+        "按原趋向核合法性，交回本问所求；每条极限等号保留lim。"
       ],
       "prerequisites": [
         "D12-concept-01"
@@ -7575,7 +7576,7 @@
       "defaultCapacityBound": "候选未预占；无合格单槽则未排，不把散余跨天拼成整题",
       "failure": {
         "teacherText": "资料/教学备课母本/逐题备课/M2-2016-Q01.md",
-        "section": "本原问的为什么先这样做、第一动作、有效步骤、核对",
+        "section": "参考推导与答卷依据（教师使用）",
         "returnTask": "将三个无穷小按从低阶到高阶排序。",
         "sourceBudget": {
           "primary": [
@@ -7620,7 +7621,8 @@
       "studentRequest": "独立阅读本次原题面，自己决定起笔和方法，交齐本原问全部所求及必要依据。提交前不显示方法、类型或核对点。",
       "completeRequiredOutputs": "确定同阶无穷小的指数k",
       "teacherOnlyChecks": [
-        "核对同阶只要求比值有限非零，不要求等于1。"
+        "核对同阶只要求比值有限非零，不要求等于1。",
+        "按原趋向核合法性，交回本问所求；每条极限等号保留lim。"
       ],
       "prerequisites": [
         "D12-concept-02"
@@ -7635,27 +7637,27 @@
       "priority": 1,
       "minuteBreakdown": [
         {
-          "action": "独立读全原问",
+          "action": "完整阅读原问与选项",
           "minutes": 2
         },
         {
-          "action": "独立完成现行核答第1段全部动作",
+          "action": "确认同一趋向和分母合法",
           "minutes": 3
         },
         {
-          "action": "独立完成现行核答第2段全部动作",
+          "action": "组合抵消项，保留足够阶与余项",
           "minutes": 3
         },
         {
-          "action": "独立完成现行核答第3段全部动作",
+          "action": "依定义比较候选幂的比值",
           "minutes": 3
         },
         {
-          "action": "独立完成现行核答第4段全部动作",
+          "action": "按原所求交齐结果与依据",
           "minutes": 3
         },
         {
-          "action": "完整提交与核答反馈",
+          "action": "提交后核答，核余项与同阶比值",
           "minutes": 3
         }
       ],
@@ -7689,7 +7691,7 @@
       "defaultCapacityBound": "候选未预占；无合格单槽则未排，不把散余跨天拼成整题",
       "failure": {
         "teacherText": "资料/教学备课母本/逐题备课/M2-2019-Q01.md",
-        "section": "本原问的为什么先这样做、第一动作、有效步骤、核对",
+        "section": "参考推导与答卷依据（教师使用）",
         "returnTask": "确定同阶无穷小的指数k",
         "sourceBudget": {
           "primary": [
@@ -7736,7 +7738,8 @@
       "teacherOnlyChecks": [
         "先证存在极限，不能只解固定点",
         "减半界覆盖尾部，不冒称从第一项成立",
-        "商的分子与高阶对象方向一致"
+        "商的分子与高阶对象方向一致",
+        "按原趋向核合法性，交回本问所求；每条极限等号保留lim。"
       ],
       "prerequisites": [
         "D12-concept-01",
@@ -7753,51 +7756,51 @@
       "priority": 1,
       "minuteBreakdown": [
         {
-          "action": "独立读全原问",
+          "action": "完整阅读原问、初值和两条递推",
           "minutes": 2
         },
         {
-          "action": "独立完成现行核答第1段全部动作",
+          "action": "核正弦不等式的区间与依据",
           "minutes": 3
         },
         {
-          "action": "独立完成现行核答第2段全部动作",
+          "action": "归纳第一列的正性和递减",
           "minutes": 3
         },
         {
-          "action": "独立完成现行核答第3段全部动作",
+          "action": "由单调有界确认存在，再排除非零固定点",
           "minutes": 3
         },
         {
-          "action": "独立完成现行核答第4段全部动作",
+          "action": "由第二列递推取得趋零的几何界",
           "minutes": 3
         },
         {
-          "action": "独立完成现行核答第5段全部动作",
+          "action": "明确比较对象并定义正比值",
           "minutes": 3
         },
         {
-          "action": "独立完成现行核答第6段全部动作",
+          "action": "按递推写比值的下一项倍率",
           "minutes": 3
         },
         {
-          "action": "独立完成现行核答第7段全部动作",
+          "action": "用已证趋零计算倍率极限",
           "minutes": 3
         },
         {
-          "action": "独立完成现行核答第8段全部动作",
+          "action": "在尾部建立固定小于1的上界",
           "minutes": 3
         },
         {
-          "action": "独立完成现行核答第9段全部动作",
+          "action": "几何夹逼证明指定比值趋零",
           "minutes": 3
         },
         {
-          "action": "独立完成现行核答第10段全部动作",
+          "action": "按比值方向判断高阶者",
           "minutes": 3
         },
         {
-          "action": "完整提交与核答反馈",
+          "action": "提交后核答并回查全部前提",
           "minutes": 3
         }
       ],
@@ -7826,7 +7829,7 @@
       "defaultCapacityBound": "候选未预占；无合格单槽则未排，不把散余跨天拼成整题",
       "failure": {
         "teacherText": "资料/教学备课母本/逐题备课/M2-2023-Q03.md",
-        "section": "本原问的为什么先这样做、第一动作、有效步骤、核对",
+        "section": "参考推导与答卷依据（教师使用）",
         "returnTask": "比较同初值为1/2的递推数列xₙ₊₁=sin xₙ与yₙ₊₁=yₙ²在n→∞时的无穷小阶关系。",
         "sourceBudget": {
           "primary": [
@@ -7871,7 +7874,8 @@
       "studentRequest": "独立阅读本次原题面，自己决定起笔和方法，交齐本原问全部所求及必要依据。提交前不显示方法、类型或核对点。",
       "completeRequiredOutputs": "从f=o(g)选出必然成立的小o关系。",
       "teacherOnlyChecks": [
-        "同时核两个量趋零及其比值关系；高阶结论只用于原比较对象，不未经推导改作平方后的关系。"
+        "同时核两个量趋零及其比值关系；高阶结论只用于原比较对象，不未经推导改作平方后的关系。",
+        "按原趋向核合法性，交回本问所求；每条极限等号保留lim。"
       ],
       "prerequisites": [
         "D12-concept-01"
@@ -7910,7 +7914,7 @@
       "defaultCapacityBound": "候选未预占；无合格单槽则未排，不把散余跨天拼成整题",
       "failure": {
         "teacherText": "资料/教学备课母本/教师专用预留题/M2-2025-Q04.md",
-        "section": "本原问的为什么先这样做、第一动作、有效步骤、核对",
+        "section": "参考推导与答卷依据（教师使用）",
         "returnTask": "从f=o(g)选出必然成立的小o关系。",
         "sourceBudget": {
           "primary": [
@@ -7958,7 +7962,8 @@
         "内层2进入二次及四次幂",
         "二阶项确实相消，四阶系数为三分之一",
         "小o不作0，不先假设原极限存在",
-        "最终指数还原"
+        "最终指数还原",
+        "按原趋向核合法性，交回本问所求；每条极限等号保留lim。"
       ],
       "prerequisites": [
         "D12-concept-01",
@@ -7974,31 +7979,31 @@
       "priority": 1,
       "minuteBreakdown": [
         {
-          "action": "独立读全原问",
+          "action": "完整阅读原问与趋向",
           "minutes": 2
         },
         {
-          "action": "独立完成现行核答第1段全部动作",
+          "action": "核底数局部正性，定义当前幂并取对数",
           "minutes": 3
         },
         {
-          "action": "独立完成现行核答第2段全部动作",
+          "action": "按抵消结构保留所需有限展开精度",
           "minutes": 3
         },
         {
-          "action": "独立完成现行核答第3段全部动作",
+          "action": "合并首项并核余项除目标幂趋零",
           "minutes": 3
         },
         {
-          "action": "独立完成现行核答第4段全部动作",
+          "action": "求对数表达式极限",
           "minutes": 3
         },
         {
-          "action": "独立完成现行核答第5段全部动作",
+          "action": "由指数连续性还原原所求",
           "minutes": 3
         },
         {
-          "action": "完整提交与核答反馈",
+          "action": "提交后核答并核内层系数",
           "minutes": 3
         }
       ],
@@ -8032,7 +8037,7 @@
       "defaultCapacityBound": "候选未预占；无合格单槽则未排，不把散余跨天拼成整题",
       "failure": {
         "teacherText": "资料/教学备课母本/逐题备课/M2-2016-Q15.md",
-        "section": "本原问的为什么先这样做、第一动作、有效步骤、核对",
+        "section": "参考推导与答卷依据（教师使用）",
         "returnTask": "求(cos2x+2x sinx)^(1/x⁴)的极限。",
         "sourceBudget": {
           "primary": [
@@ -8078,7 +8083,8 @@
       "completeRequiredOutputs": "由给定极限等于1确定a、b。",
       "teacherOnlyChecks": [
         "不能只使一次项为0就停止",
-        "极限1对应对数极限0，不能写成1"
+        "极限1对应对数极限0，不能写成1",
+        "按原趋向核合法性，交回本问所求；每条极限等号保留lim。"
       ],
       "prerequisites": [
         "D12-concept-02"
@@ -8093,23 +8099,23 @@
       "priority": 1,
       "minuteBreakdown": [
         {
-          "action": "独立读全原问",
+          "action": "完整阅读原问和目标幂极限",
           "minutes": 2
         },
         {
-          "action": "独立完成现行核答第1段全部动作",
+          "action": "核底数正性并转成对数条件",
           "minutes": 3
         },
         {
-          "action": "独立完成现行核答第2段全部动作",
+          "action": "消低阶后匹配剩余系数",
           "minutes": 3
         },
         {
-          "action": "独立完成现行核答第3段全部动作",
+          "action": "代回核正性和原幂极限",
           "minutes": 3
         },
         {
-          "action": "完整提交与核答反馈",
+          "action": "提交后核答并回查原所求",
           "minutes": 3
         }
       ],
@@ -8198,7 +8204,7 @@
       "defaultCapacityBound": "候选未预占；无合格单槽则未排，不把散余跨天拼成整题",
       "failure": {
         "teacherText": "资料/教学备课母本/逐题备课/M2-2018-Q01.md",
-        "section": "本原问的为什么先这样做、第一动作、有效步骤、核对",
+        "section": "参考推导与答卷依据（教师使用）",
         "returnTask": "由给定极限等于1确定a、b。",
         "sourceBudget": {
           "primary": [
@@ -8244,7 +8250,8 @@
       "completeRequiredOutputs": "在数列已收敛条件下，判断哪个复合极限为0能推出原极限为0。",
       "teacherOnlyChecks": [
         "按 \\(0<L\\le1\\)、\\(L>1\\)、\\(L<0\\)、\\(L=0\\) 核分支覆盖；由 \\(h(-L)>0\\) 推 \\(h(L)<0\\) 时保留负号。",
-        "把A的常值数列 \\(\\pi\\) 及B、C的常值数列 \\(-1\\) 分别代入对应复合式，同时写出原数列的非零极限。"
+        "把A的常值数列 \\(\\pi\\) 及B、C的常值数列 \\(-1\\) 分别代入对应复合式，同时写出原数列的非零极限。",
+        "按原趋向核合法性，交回本问所求；每条极限等号保留lim。"
       ],
       "prerequisites": [
         "D12-concept-01"
@@ -8259,31 +8266,31 @@
       "priority": 1,
       "minuteBreakdown": [
         {
-          "action": "独立读全原问",
+          "action": "完整阅读原问及已知收敛条件",
           "minutes": 2
         },
         {
-          "action": "独立完成现行核答第1段全部动作",
+          "action": "由已知收敛设有限极限并核外函数连续",
           "minutes": 3
         },
         {
-          "action": "独立完成现行核答第2段全部动作",
+          "action": "给否定项构造合条件的常列反例",
           "minutes": 3
         },
         {
-          "action": "独立完成现行核答第3段全部动作",
+          "action": "对必然项排除正的非零候选",
           "minutes": 3
         },
         {
-          "action": "独立完成现行核答第4段全部动作",
+          "action": "利用奇性核负值并检查零",
           "minutes": 3
         },
         {
-          "action": "独立完成现行核答第5段全部动作",
+          "action": "交回原命题及选项",
           "minutes": 3
         },
         {
-          "action": "完整提交与核答反馈",
+          "action": "提交后核答并核反例前提",
           "minutes": 3
         }
       ],
@@ -8317,7 +8324,7 @@
       "defaultCapacityBound": "候选未预占；无合格单槽则未排，不把散余跨天拼成整题",
       "failure": {
         "teacherText": "资料/教学备课母本/逐题备课/M2-2017-Q03.md",
-        "section": "本原问的为什么先这样做、第一动作、有效步骤、核对",
+        "section": "参考推导与答卷依据（教师使用）",
         "returnTask": "在数列已收敛条件下，判断哪个复合极限为0能推出原极限为0。",
         "sourceBudget": {
           "primary": [
@@ -8362,7 +8369,8 @@
       "studentRequest": "独立阅读本次原题面，自己决定起笔和方法，交齐本原问全部所求及必要依据。提交前不显示方法、类型或核对点。",
       "completeRequiredOutputs": "判复合数列收敛能推出哪些内层或原数列收敛",
       "teacherOnlyChecks": [
-        "arcsin只恢复cos x_n，不能再凭此唯一恢复x_n的正负。"
+        "arcsin只恢复cos x_n，不能再凭此唯一恢复x_n的正负。",
+        "按原趋向核合法性，交回本问所求；每条极限等号保留lim。"
       ],
       "prerequisites": [
         "D12-concept-01"
@@ -8401,7 +8409,7 @@
       "defaultCapacityBound": "候选未预占；无合格单槽则未排，不把散余跨天拼成整题",
       "failure": {
         "teacherText": "资料/教学备课母本/教师专用预留题/M2-2022-Q06.md",
-        "section": "本原问的为什么先这样做、第一动作、有效步骤、核对",
+        "section": "参考推导与答卷依据（教师使用）",
         "returnTask": "判复合数列收敛能推出哪些内层或原数列收敛",
         "sourceBudget": {
           "primary": [],
@@ -8457,7 +8465,8 @@
       "studentRequest": "独立阅读本次原题面，自己决定起笔和方法，交齐本原问全部所求及必要依据。提交前不显示方法、类型或核对点。",
       "completeRequiredOutputs": "在非零发散数列条件下选出必然发散的变换数列。",
       "teacherOnlyChecks": [
-        "发散同时考虑无界与振荡；分别核a减其倒数在正、负半轴及跨两半轴的原像，不预设它在全非零实轴单射。"
+        "发散同时考虑无界与振荡；分别核a减其倒数在正、负半轴及跨两半轴的原像，不预设它在全非零实轴单射。",
+        "按原趋向核合法性，交回本问所求；每条极限等号保留lim。"
       ],
       "prerequisites": [
         "D12-concept-01"
@@ -8472,31 +8481,31 @@
       "priority": 1,
       "minuteBreakdown": [
         {
-          "action": "独立读全原问",
+          "action": "完整阅读原问及非零、发散条件",
           "minutes": 2
         },
         {
-          "action": "独立完成现行核答第1段全部动作",
+          "action": "对候选变换按假设有限收敛建立逆向问题",
           "minutes": 3
         },
         {
-          "action": "独立完成现行核答第2段全部动作",
+          "action": "解正根并核连续逆在全部实值成立",
           "minutes": 3
         },
         {
-          "action": "独立完成现行核答第3段全部动作",
+          "action": "用逆否覆盖全部发散数列",
           "minutes": 3
         },
         {
-          "action": "独立完成现行核答第4段全部动作",
+          "action": "为其他变换构造合条件的振荡反例",
           "minutes": 3
         },
         {
-          "action": "独立完成现行核答第5段全部动作",
+          "action": "核每个反例的非零和变换值",
           "minutes": 3
         },
         {
-          "action": "完整提交与核答反馈",
+          "action": "提交后核答并核没有把发散窄化成无穷",
           "minutes": 3
         }
       ],
@@ -8530,7 +8539,7 @@
       "defaultCapacityBound": "候选未预占；无合格单槽则未排，不把散余跨天拼成整题",
       "failure": {
         "teacherText": "资料/教学备课母本/逐题备课/M2-2024-Q04.md",
-        "section": "本原问的为什么先这样做、第一动作、有效步骤、核对",
+        "section": "参考推导与答卷依据（教师使用）",
         "returnTask": "在非零发散数列条件下选出必然发散的变换数列。",
         "sourceBudget": {
           "primary": [
@@ -8595,23 +8604,23 @@
           "minutes": 2
         },
         {
-          "action": "独立完成现行核答第1段全部动作",
+          "action": "把原带权和逐项改写为样值乘宽度1/n，保留实际下标",
           "minutes": 3
         },
         {
-          "action": "独立完成现行核答第2段全部动作",
+          "action": "由近零极限补h(0)=0，并核h(1)=0可补末项",
           "minutes": 3
         },
         {
-          "action": "独立完成现行核答第3段全部动作",
+          "action": "核固定区间、连续性与分割，识别对应定积分",
           "minutes": 3
         },
         {
-          "action": "独立完成现行核答第4段全部动作",
+          "action": "先在正端点截断区间分部积分，保留端点项",
           "minutes": 3
         },
         {
-          "action": "独立完成现行核答第5段全部动作",
+          "action": "让截断端点趋零，交原和式极限并核符号与权重",
           "minutes": 3
         },
         {
@@ -8785,13 +8794,13 @@
                 "eventId": "D30-review_spare-01",
                 "minutes": 25,
                 "displacedEventId": "D26-question-01",
-                "condition": "仅在D30尚空且真实前置完成时；多个候选竞争同71分钟。"
+                "condition": "仅在真实前置完成且本候选所需25分钟返回已经取得真实足额容量、并与其他必要返回去重后启用；当前D30共享余量仅1分钟，不能据本候选登记预授25分钟。无足额容量保留未安排，不借保持或休息，不加第31天。"
               },
               {
                 "eventId": "D30-review_spare-01",
                 "minutes": 25,
                 "displacedEventId": "D26-question-02",
-                "condition": "仅在D30尚空且真实前置完成时；多个候选竞争同71分钟。"
+                "condition": "仅在真实前置完成且本候选所需25分钟返回已经取得真实足额容量、并与其他必要返回去重后启用；当前D30共享余量仅1分钟，不能据本候选登记预授25分钟。无足额容量保留未安排，不借保持或休息，不加第31天。"
               }
             ],
             "allocationLedgerFields": [
@@ -8961,39 +8970,39 @@
           "minutes": 2
         },
         {
-          "action": "独立完成现行核答第1段全部动作",
+          "action": "按原趋向限定x为正，明确所求是原整体乘积的极限",
           "minutes": 3
         },
         {
-          "action": "独立完成现行核答第2段全部动作",
+          "action": "识别同一反正切函数的端点差，写出已教导数",
           "minutes": 3
         },
         {
-          "action": "独立完成现行核答第3段全部动作",
+          "action": "核导数在积分区间连续，把端点差写成导数积分",
           "minutes": 3
         },
         {
-          "action": "独立完成现行核答第4段全部动作",
+          "action": "列出整个积分区间的x≤t≤x+1及正数条件",
           "minutes": 3
         },
         {
-          "action": "独立完成现行核答第5段全部动作",
+          "action": "由平方、加1与正数倒数推出覆盖整段的上下界",
           "minutes": 3
         },
         {
-          "action": "独立完成现行核答第6段全部动作",
+          "action": "在原区间保序积分，并计入长度1",
           "minutes": 3
         },
         {
-          "action": "独立完成现行核答第7段全部动作",
+          "action": "乘原式的正因子x²，保留整个双边比较",
           "minutes": 3
         },
         {
-          "action": "独立完成现行核答第8段全部动作",
+          "action": "分别计算上下两端的极限并核同趋一值",
           "minutes": 3
         },
         {
-          "action": "独立完成现行核答第9段全部动作",
+          "action": "用夹逼交原整体极限，回查倒数方向、区间长和原所求",
           "minutes": 3
         },
         {
@@ -9233,7 +9242,8 @@
       "studentRequest": "独立阅读本次原题面，自己决定起笔和方法，交齐本原问全部所求及必要依据。提交前不显示方法、类型或核对点。",
       "completeRequiredOutputs": "求x→0时$\\left[\\frac{1+\\int_0^xe^{t^2}\\,dt}{e^x-1}-\\frac{1}{\\sin x}\\right]$的极限。",
       "teacherOnlyChecks": [
-        "等价代换不能对相减项逐个粗略替换后得到0"
+        "等价代换不能对相减项逐个粗略替换后得到0",
+        "按原趋向核合法性，交回本问所求；每条极限等号保留lim。"
       ],
       "prerequisites": [
         "D12-concept-02",
@@ -9273,7 +9283,7 @@
       "defaultCapacityBound": "候选未预占；无合格单槽则未排，不把散余跨天拼成整题",
       "failure": {
         "teacherText": "资料/教学备课母本/教师专用预留题/M2-2021-Q17.md",
-        "section": "本原问的为什么先这样做、第一动作、有效步骤、核对",
+        "section": "参考推导与答卷依据（教师使用）",
         "returnTask": "求x→0时$\\left[\\frac{1+\\int_0^xe^{t^2}\\,dt}{e^x-1}-\\frac{1}{\\sin x}\\right]$的极限。",
         "sourceBudget": {
           "primary": [],
@@ -9325,13 +9335,13 @@
                 "eventId": "D30-review_spare-01",
                 "minutes": 25,
                 "displacedEventId": "D26-question-01",
-                "condition": "仅在D30尚空且真实前置完成时；多个候选竞争同71分钟。"
+                "condition": "仅在真实前置完成且本候选所需25分钟返回已经取得真实足额容量、并与其他必要返回去重后启用；当前D30共享余量仅1分钟，不能据本候选登记预授25分钟。无足额容量保留未安排，不借保持或休息，不加第31天。"
               },
               {
                 "eventId": "D30-review_spare-01",
                 "minutes": 25,
                 "displacedEventId": "D26-question-02",
-                "condition": "仅在D30尚空且真实前置完成时；多个候选竞争同71分钟。"
+                "condition": "仅在真实前置完成且本候选所需25分钟返回已经取得真实足额容量、并与其他必要返回去重后启用；当前D30共享余量仅1分钟，不能据本候选登记预授25分钟。无足额容量保留未安排，不借保持或休息，不加第31天。"
               }
             ],
             "allocationLedgerFields": [
@@ -9383,7 +9393,8 @@
       "completeRequiredOutputs": "证明递推数列收敛并求极限。",
       "teacherOnlyChecks": [
         "未证收敛不能直接设极限求解",
-        "将原式除L须先分L=0与L>0"
+        "将原式除L须先分L=0与L>0",
+        "按原趋向核合法性，交回本问所求；每条极限等号保留lim。"
       ],
       "prerequisites": [
         "D12-concept-01",
@@ -9399,27 +9410,27 @@
       "priority": 1,
       "minuteBreakdown": [
         {
-          "action": "独立读全原问",
+          "action": "完整阅读原问、初值和递推",
           "minutes": 2
         },
         {
-          "action": "独立完成现行核答第1段全部动作",
+          "action": "积分比较建立当前正输入的双边界",
           "minutes": 3
         },
         {
-          "action": "独立完成现行核答第2段全部动作",
+          "action": "取对数并归纳正性、递减及下界",
           "minutes": 3
         },
         {
-          "action": "独立完成现行核答第3段全部动作",
+          "action": "由单调有界确认收敛并在原式取极限",
           "minutes": 3
         },
         {
-          "action": "独立完成现行核答第4段全部动作",
+          "action": "分零和正候选，以严格不等式排除正根",
           "minutes": 3
         },
         {
-          "action": "完整提交与核答反馈",
+          "action": "提交后核答并核完整收敛证明",
           "minutes": 3
         }
       ],
@@ -9453,7 +9464,7 @@
       "defaultCapacityBound": "候选未预占；无合格单槽则未排，不把散余跨天拼成整题",
       "failure": {
         "teacherText": "资料/教学备课母本/逐题备课/M2-2018-Q21.md",
-        "section": "本原问的为什么先这样做、第一动作、有效步骤、核对",
+        "section": "参考推导与答卷依据（教师使用）",
         "returnTask": "证明递推数列收敛并求极限。",
         "sourceBudget": {
           "primary": [
@@ -9499,7 +9510,8 @@
       "completeRequiredOutputs": "确定使f在0连续的a、b关系。",
       "teacherOnlyChecks": [
         "本题只有交接位置0，已在求极限前定位。不能把首次判断a条件拖至最后；也不把解后核对省成无解释的“回查”。",
-        "不能把 \\(1-\\cos\\sqrt x\\) 误写成 \\(\\frac{x^2}{2}\\)。"
+        "不能把 \\(1-\\cos\\sqrt x\\) 误写成 \\(\\frac{x^2}{2}\\)。",
+        "按原趋向核合法性，交回本问所求；每条极限等号保留lim。"
       ],
       "prerequisites": [
         "D01-concept-01"
@@ -9548,7 +9560,7 @@
       "defaultCapacityBound": "候选未预占；无合格单槽则未排，不把散余跨天拼成整题",
       "failure": {
         "teacherText": "资料/教学备课母本/逐题备课/M2-2017-Q01.md",
-        "section": "本原问的为什么先这样做、第一动作、有效步骤、核对",
+        "section": "参考推导与答卷依据（教师使用）",
         "returnTask": "确定使f在0连续的a、b关系。",
         "sourceBudget": {
           "primary": [
@@ -9593,7 +9605,8 @@
       "studentRequest": "独立阅读本次原题面，自己决定起笔和方法，交齐本原问全部所求及必要依据。提交前不显示方法、类型或核对点。",
       "completeRequiredOutputs": "确定给定幂指函数的第一类间断点个数并选项。",
       "teacherOnlyChecks": [
-        "将0与其他候选异常点一并检查；单侧无穷极限按第二类间断处理。"
+        "将0与其他候选异常点一并检查；单侧无穷极限按第二类间断处理。",
+        "按原趋向核合法性，交回本问所求；每条极限等号保留lim。"
       ],
       "prerequisites": [
         "D13-concept-01"
@@ -9608,35 +9621,35 @@
       "priority": 1,
       "minuteBreakdown": [
         {
-          "action": "独立读全原问",
+          "action": "完整阅读原函数和所问间断类别",
           "minutes": 2
         },
         {
-          "action": "独立完成现行核答第1段全部动作",
+          "action": "从定义域和各因子找全候选点",
           "minutes": 3
         },
         {
-          "action": "独立完成现行核答第2段全部动作",
+          "action": "将合法正底幂写成指数形式",
           "minutes": 3
         },
         {
-          "action": "独立完成现行核答第3段全部动作",
+          "action": "分别核第一个候选点的左右极限",
           "minutes": 3
         },
         {
-          "action": "独立完成现行核答第4段全部动作",
+          "action": "分别核第二个候选点的左右极限",
           "minutes": 3
         },
         {
-          "action": "独立完成现行核答第5段全部动作",
+          "action": "分别核第三个候选点的左右极限",
           "minutes": 3
         },
         {
-          "action": "独立完成现行核答第6段全部动作",
+          "action": "按有限性分类后交原所求数量",
           "minutes": 3
         },
         {
-          "action": "完整提交与核答反馈",
+          "action": "提交后核答并回查没有漏点漏侧",
           "minutes": 3
         }
       ],
@@ -9670,7 +9683,7 @@
       "defaultCapacityBound": "候选未预占；无合格单槽则未排，不把散余跨天拼成整题",
       "failure": {
         "teacherText": "资料/教学备课母本/逐题备课/M2-2024-Q01.md",
-        "section": "本原问的为什么先这样做、第一动作、有效步骤、核对",
+        "section": "参考推导与答卷依据（教师使用）",
         "returnTask": "确定给定幂指函数的第一类间断点个数并选项。",
         "sourceBudget": {
           "primary": [
@@ -9807,13 +9820,13 @@
                 "eventId": "D30-review_spare-01",
                 "minutes": 25,
                 "displacedEventId": "D26-question-01",
-                "condition": "仅在D30尚空且真实前置完成时；多个候选竞争同71分钟。"
+                "condition": "仅在真实前置完成且本候选所需25分钟返回已经取得真实足额容量、并与其他必要返回去重后启用；当前D30共享余量仅1分钟，不能据本候选登记预授25分钟。无足额容量保留未安排，不借保持或休息，不加第31天。"
               },
               {
                 "eventId": "D30-review_spare-01",
                 "minutes": 25,
                 "displacedEventId": "D26-question-02",
-                "condition": "仅在D30尚空且真实前置完成时；多个候选竞争同71分钟。"
+                "condition": "仅在真实前置完成且本候选所需25分钟返回已经取得真实足额容量、并与其他必要返回去重后启用；当前D30共享余量仅1分钟，不能据本候选登记预授25分钟。无足额容量保留未安排，不借保持或休息，不加第31天。"
               }
             ],
             "allocationLedgerFields": [
@@ -10995,13 +11008,13 @@
                 "eventId": "D30-review_spare-01",
                 "minutes": 25,
                 "displacedEventId": "D26-question-01",
-                "condition": "仅在D30尚空且真实前置完成时；多个候选竞争同71分钟。"
+                "condition": "仅在真实前置完成且本候选所需25分钟返回已经取得真实足额容量、并与其他必要返回去重后启用；当前D30共享余量仅1分钟，不能据本候选登记预授25分钟。无足额容量保留未安排，不借保持或休息，不加第31天。"
               },
               {
                 "eventId": "D30-review_spare-01",
                 "minutes": 25,
                 "displacedEventId": "D26-question-02",
-                "condition": "仅在D30尚空且真实前置完成时；多个候选竞争同71分钟。"
+                "condition": "仅在真实前置完成且本候选所需25分钟返回已经取得真实足额容量、并与其他必要返回去重后启用；当前D30共享余量仅1分钟，不能据本候选登记预授25分钟。无足额容量保留未安排，不借保持或休息，不加第31天。"
               }
             ],
             "allocationLedgerFields": [
@@ -12274,13 +12287,13 @@
                 "eventId": "D30-review_spare-01",
                 "minutes": 25,
                 "displacedEventId": "D26-question-01",
-                "condition": "仅在D30尚空且真实前置完成时；多个候选竞争同71分钟。"
+                "condition": "仅在真实前置完成且本候选所需25分钟返回已经取得真实足额容量、并与其他必要返回去重后启用；当前D30共享余量仅1分钟，不能据本候选登记预授25分钟。无足额容量保留未安排，不借保持或休息，不加第31天。"
               },
               {
                 "eventId": "D30-review_spare-01",
                 "minutes": 25,
                 "displacedEventId": "D26-question-02",
-                "condition": "仅在D30尚空且真实前置完成时；多个候选竞争同71分钟。"
+                "condition": "仅在真实前置完成且本候选所需25分钟返回已经取得真实足额容量、并与其他必要返回去重后启用；当前D30共享余量仅1分钟，不能据本候选登记预授25分钟。无足额容量保留未安排，不借保持或休息，不加第31天。"
               }
             ],
             "allocationLedgerFields": [
@@ -13568,15 +13581,18 @@
       "studentRequest": "独立阅读本次原题面，自己决定起笔和方法，交齐本原问全部所求及必要依据。提交前不显示方法、类型或核对点。",
       "completeRequiredOutputs": "求曲线的斜渐近线方程。",
       "teacherOnlyChecks": [
-        "先核1+x²恒正，因此arctan(1+x²)在正负两端同为正；分别核两端极限的符号。"
+        "先核1+x²恒正，因此arctan(1+x²)在正负两端同为正；分别核两端极限的符号。",
+        "同一趋向核y−(kx+b)→0；正负远端分开，原域不存在的方向不补；竖线候选须有合法单侧无穷极限。"
       ],
       "prerequisites": [
-        "D17-concept-02"
+        "D17-concept-02",
+        "D12-concept-01",
+        "D12-concept-02"
       ],
       "withinParentPrerequisiteRangeIds": [],
       "taughtSourceEventId": "D17-question-03",
       "earliestAnswerReleaseEventId": "D17-question-03",
-      "earliestDelayedDay": 18,
+      "earliestDelayedDay": 31,
       "plannedMinutes": 14,
       "estimateSource": "按本原问现行参考推导逐段动作估计（读题2、每完整段3、提交核答3）；六个薄类已逐动作另估。只是计划估计，实际慢则上调且重核容量，不截断原问",
       "notObserved": true,
@@ -13587,15 +13603,15 @@
           "minutes": 2
         },
         {
-          "action": "独立完成现行核答第1段全部动作",
+          "action": "独立完成：作除法\\(\\frac{x^3}{1+x^2}\\)=x−\\(\\frac{x}{1+x^2}\\)。",
           "minutes": 3
         },
         {
-          "action": "独立完成现行核答第2段全部动作",
+          "action": "独立完成：计算y−x→\\(\\frac{\\pi}{2}\\)，且\\(\\frac yx\\)→1。",
           "minutes": 3
         },
         {
-          "action": "独立完成现行核答第3段全部动作",
+          "action": "独立完成：得两端同一条斜渐近线y=x+\\(\\frac{\\pi}{2}\\)，并核余项趋0。",
           "minutes": 3
         },
         {
@@ -13613,64 +13629,18 @@
         "高优先失败/前置/欠账处理后，同一天单个资源的真实剩余足够完整任务含反馈",
         "与同rangeId其他标签只执行一次，按实际范围和帮助共同记录，不重复占槽"
       ],
-      "candidates": [
-        {
-          "resourceId": "D18-repair-01",
-          "day": 18,
-          "capacityMinutes": 15
-        },
-        {
-          "resourceId": "D19-repair-01",
-          "day": 19,
-          "capacityMinutes": 15
-        },
-        {
-          "resourceId": "D20-repair-01",
-          "day": 20,
-          "capacityMinutes": 15
-        },
-        {
-          "resourceId": "D21-repair-01",
-          "day": 21,
-          "capacityMinutes": 15
-        },
-        {
-          "resourceId": "D22-repair-01",
-          "day": 22,
-          "capacityMinutes": 15
-        },
-        {
-          "resourceId": "D23-repair-01",
-          "day": 23,
-          "capacityMinutes": 15
-        },
-        {
-          "resourceId": "S2-D23-headroom",
-          "day": 23,
-          "capacityMinutes": 25
-        },
-        {
-          "resourceId": "D24-repair-01",
-          "day": 24,
-          "capacityMinutes": 60
-        },
-        {
-          "resourceId": "D30-review_spare-01",
-          "day": 30,
-          "capacityMinutes": 1
-        }
-      ],
+      "candidates": [],
       "defaultCapacityBound": "候选未预占；无合格单槽则未排，不把散余跨天拼成整题",
       "failure": {
         "teacherText": "资料/教学备课母本/逐题备课/M2-2016-Q09.md",
-        "section": "本原问的为什么先这样做、第一动作、有效步骤、核对",
+        "section": "## M2-2016-Q09-WHOLE",
         "returnTask": "求曲线的斜渐近线方程。",
         "sourceBudget": {
           "primary": [
             {
-              "eventId": "D17-repair-01",
-              "capacityMinutes": 15,
-              "use": "该日所有断点共享一次；本任务尚未预占"
+              "eventId": "D30-review_spare-01",
+              "capacityMinutes": 1,
+              "use": "当前实际同日唯一资源；完整补讲和返回足额才占；不足保未完，不回用过去日槽"
             }
           ],
           "reviewPair": null,
@@ -13693,7 +13663,7 @@
         "核答是否完整",
         "本次占槽及用后余额"
       ],
-      "noCandidateReason": null
+      "noCandidateReason": "原源任务实际第30天，跨日门槛为31；本30天计划内没有合法异日候选。此数值只标明不可启用，不新增第31天、事件或容量；同日1分钟不能冒充完整保持。"
     },
     {
       "taskId": "S2-A02",
@@ -13708,7 +13678,8 @@
       "studentRequest": "独立阅读本次原题面，自己决定起笔和方法，交齐本原问全部所求及必要依据。提交前不显示方法、类型或核对点。",
       "completeRequiredOutputs": "确定拐点坐标",
       "teacherOnlyChecks": [
-        "逐项：A不变号；C、D处二阶导不为0，B成立。。"
+        "逐项：A不变号；C、D处二阶导不为0，B成立。。",
+        "每个候选左右各代一点核二阶导符号；切点纵坐标代原函数，切线再代切点。"
       ],
       "prerequisites": [
         "D17-concept-01",
@@ -13728,43 +13699,43 @@
           "minutes": 2
         },
         {
-          "action": "独立完成现行核答第1段全部动作",
+          "action": "独立完成：保留原题的开区间",
           "minutes": 3
         },
         {
-          "action": "独立完成现行核答第2段全部动作",
+          "action": "独立完成：只讨论$-\\frac{\\pi}{2}<x<2\\pi$，右端$2\\pi$不在题目内。函数在该区间光滑，拐点要查二阶导变号。",
           "minutes": 3
         },
         {
-          "action": "独立完成现行核答第3段全部动作",
+          "action": "独立完成：逐步求导避免多出项",
           "minutes": 3
         },
         {
-          "action": "独立完成现行核答第4段全部动作",
+          "action": "独立完成：$(x \\sin x)'=\\sin x+x\\cos x$，$(2\\cos x)'=-2\\sin x$，合并$y'=x\\cos x-\\sin x$。再求导，$\\cos x$抵消，得$y''=-x\\sin x$。",
           "minutes": 3
         },
         {
-          "action": "独立完成现行核答第5段全部动作",
+          "action": "独立完成：找所有内部候选",
           "minutes": 3
         },
         {
-          "action": "独立完成现行核答第6段全部动作",
+          "action": "独立完成：$-x\\sin x=0$，在原开区间得到$0$和$\\pi$，不能只看到$\\sin x$的根就漏掉$x$这个因子。",
           "minutes": 3
         },
         {
-          "action": "独立完成现行核答第7段全部动作",
+          "action": "独立完成：按两个因子分别判号",
           "minutes": 3
         },
         {
-          "action": "独立完成现行核答第8段全部动作",
+          "action": "独立完成：$(-\\frac{\\pi}{2},0)$内$x$与$\\sin x$都负，乘积正，前面的负号给$y''<0$；$(0,\\pi )$内二者正，仍$y''<0$；$(\\pi ,2\\pi )$内$x$正$\\sin x$负，$y''>0$。",
           "minutes": 3
         },
         {
-          "action": "独立完成现行核答第9段全部动作",
+          "action": "独立完成：完成所有选项判断",
           "minutes": 3
         },
         {
-          "action": "独立完成现行核答第10段全部动作",
+          "action": "独立完成：$0$左右都负，没有变号，不是拐点。$\\pi$左右变号，$y(\\pi )=-2$，所以$B$。$\\frac{\\pi}{2}$与$\\frac{3\\pi}2$二阶导不为$0$，不能作为该光滑曲线拐点。",
           "minutes": 3
         },
         {
@@ -13797,7 +13768,7 @@
       "defaultCapacityBound": "候选未预占；无合格单槽则未排，不把散余跨天拼成整题",
       "failure": {
         "teacherText": "资料/教学备课母本/逐题备课/M2-2019-Q02.md",
-        "section": "本原问的为什么先这样做、第一动作、有效步骤、核对",
+        "section": "## M2-2019-Q02-WHOLE",
         "returnTask": "确定拐点坐标",
         "sourceBudget": {
           "primary": [
@@ -13842,7 +13813,8 @@
       "studentRequest": "独立阅读本次原题面，自己决定起笔和方法，交齐本原问全部所求及必要依据。提交前不显示方法、类型或核对点。",
       "completeRequiredOutputs": "计算星形线在t=\\(\\frac{\\pi}{4}\\)处曲率。",
       "teacherOnlyChecks": [
-        "曲率公式分子取绝对值；核所求是曲率还是曲率半径，半径按曲率的倒数另写。"
+        "曲率公式分子取绝对值；核所求是曲率还是曲率半径，半径按曲率的倒数另写。",
+        "κ=2/3可由参数交叉积9/4除速度立方27/8互核，原问不是半径。"
       ],
       "prerequisites": [
         "D17-concept-03",
@@ -13862,51 +13834,51 @@
           "minutes": 2
         },
         {
-          "action": "独立完成现行核答第1段全部动作",
+          "action": "独立完成：先算参数导数并检查分母",
           "minutes": 3
         },
         {
-          "action": "独立完成现行核答第2段全部动作",
+          "action": "独立完成：三次方求导要同时乘内部三角函数的导数。",
           "minutes": 3
         },
         {
-          "action": "独立完成现行核答第3段全部动作",
+          "action": "独立完成：\\[\nx_t=-3\\cos^2t\\sin t\\text{，}y_t=3\\sin^2t\\cos t\\text{；}\\quad x_t(\\frac\\pi4)=-\\frac{3\\sqrt2}{4}\\ne0\\text{。}\n\\]",
           "minutes": 3
         },
         {
-          "action": "独立完成现行核答第4段全部动作",
+          "action": "独立完成：求一阶斜率",
           "minutes": 3
         },
         {
-          "action": "独立完成现行核答第5段全部动作",
+          "action": "独立完成：目标附近$\\sin$和$\\cos$都非零，可约去共同因子。",
           "minutes": 3
         },
         {
-          "action": "独立完成现行核答第6段全部动作",
+          "action": "独立完成：\\[\ny_x=\\frac{3\\sin^2t\\cos t}{-3\\cos^2t\\sin t}=-\\tan t\\text{，}\\quad y_x(\\frac\\pi4)=-1\\text{。}\n\\]",
           "minutes": 3
         },
         {
-          "action": "独立完成现行核答第7段全部动作",
+          "action": "独立完成：再求一次x导数",
           "minutes": 3
         },
         {
-          "action": "独立完成现行核答第8段全部动作",
+          "action": "独立完成：对$-\\tan t$求导得到$-\\sec ^{2}t$，这仍是$t$导数；继续除$x_t$。",
           "minutes": 3
         },
         {
-          "action": "独立完成现行核答第9段全部动作",
+          "action": "独立完成：\\[\ny_{xx}=\\frac{-\\sec^2t}{-3\\cos^2t\\sin t}\\text{；}\\quad y_{xx}(\\frac\\pi4)=\\frac{4\\sqrt2}{3}\\text{。}\n\\]",
           "minutes": 3
         },
         {
-          "action": "独立完成现行核答第10段全部动作",
+          "action": "独立完成：代入曲率公式",
           "minutes": 3
         },
         {
-          "action": "独立完成现行核答第11段全部动作",
+          "action": "独立完成：二阶导取绝对值；分母是$(1+\\text{斜率}^{2})$的$\\frac32$次方。本题所求不是半径，所以到$\\kappa$就结束。",
           "minutes": 3
         },
         {
-          "action": "独立完成现行核答第12段全部动作",
+          "action": "独立完成：\\[\n\\kappa=\\frac{|\\frac{4\\sqrt2}{3}|}{(1+(-1)^2)^{\\frac32}}=\\frac23\\text{。}\n\\]",
           "minutes": 3
         },
         {
@@ -13939,7 +13911,7 @@
       "defaultCapacityBound": "候选未预占；无合格单槽则未排，不把散余跨天拼成整题",
       "failure": {
         "teacherText": "资料/教学备课母本/逐题备课/M2-2018-Q12.md",
-        "section": "本原问的为什么先这样做、第一动作、有效步骤、核对",
+        "section": "## M2-2018-Q12-WHOLE",
         "returnTask": "计算星形线在t=\\(\\frac{\\pi}{4}\\)处曲率。",
         "sourceBudget": {
           "primary": [
@@ -13984,7 +13956,8 @@
       "studentRequest": "独立阅读本次原题面，自己决定起笔和方法，交齐本原问全部所求及必要依据。提交前不显示方法、类型或核对点。",
       "completeRequiredOutputs": "求y²=x在原点的曲率圆方程。",
       "teacherOnlyChecks": [
-        "选在原点可用的参数或变量表达求曲率，不直接把y=√x当原点可导函数；交曲率圆方程并核圆心与半径。"
+        "选在原点可用的参数或变量表达求曲率，不直接把y=√x当原点可导函数；交曲率圆方程并核圆心与半径。",
+        "圆心到切点距离应等于半径，半径垂直切线；仅求半径时核κR=1，不漏取倒数。"
       ],
       "prerequisites": [
         "D17-concept-03"
@@ -14003,43 +13976,43 @@
           "minutes": 2
         },
         {
-          "action": "独立完成现行核答第1段全部动作",
+          "action": "独立完成：改用x关于y的函数",
           "minutes": 3
         },
         {
-          "action": "独立完成现行核答第2段全部动作",
+          "action": "独立完成：写$x=\\varphi (y)=y^{2}$。它同时描述原点上下两侧的整条局部曲线，$\\varphi '(0)=0$，$\\varphi ''(0)=2$。",
           "minutes": 3
         },
         {
-          "action": "独立完成现行核答第3段全部动作",
+          "action": "独立完成：计算曲率与半径",
           "minutes": 3
         },
         {
-          "action": "独立完成现行核答第4段全部动作",
+          "action": "独立完成：交换坐标不改变弯曲程度，所以$\\kappa =\\frac{|\\varphi''|}{[1+(\\varphi')^2]^{\\frac32}}=2$，$R=\\frac1\\kappa =\\frac{1}{2}$。注意题目还没有答完：它要的是圆方程。",
           "minutes": 3
         },
         {
-          "action": "独立完成现行核答第5段全部动作",
+          "action": "独立完成：先确定圆心所在直线",
           "minutes": 3
         },
         {
-          "action": "独立完成现行核答第6段全部动作",
+          "action": "独立完成：原点切线是竖直的$x=0$，因此法线水平，方程$y=0$。曲率圆圆心在这条法线上。",
           "minutes": 3
         },
         {
-          "action": "独立完成现行核答第7段全部动作",
+          "action": "独立完成：再确定圆心方向",
           "minutes": 3
         },
         {
-          "action": "独立完成现行核答第8段全部动作",
+          "action": "独立完成：曲线$x=y^{2}$向右弯曲，因此圆心在原点右侧，距离原点$R=\\frac{1}{2}$，即$C=(\\frac{1}{2},0)$。若只知道圆心在法线上，还会有左侧候选，所以方向必须说明。",
           "minutes": 3
         },
         {
-          "action": "独立完成现行核答第9段全部动作",
+          "action": "独立完成：写圆方程并检查",
           "minutes": 3
         },
         {
-          "action": "独立完成现行核答第10段全部动作",
+          "action": "独立完成：圆心$C$、半径$\\frac{1}{2}$给$(x-\\frac{1}{2})^{2}+y^{2}=\\frac{1}{4}$。代原点成立；原点处半径水平，所以圆的切线竖直，与原曲线一致。；填空写 $(x-\\frac12)^2+y^2=\\frac14$。",
           "minutes": 3
         },
         {
@@ -14072,7 +14045,7 @@
       "defaultCapacityBound": "候选未预占；无合格单槽则未排，不把散余跨天拼成整题",
       "failure": {
         "teacherText": "资料/教学备课母本/逐题备课/M2-2024-Q11.md",
-        "section": "本原问的为什么先这样做、第一动作、有效步骤、核对",
+        "section": "## M2-2024-Q11-WHOLE",
         "returnTask": "求y²=x在原点的曲率圆方程。",
         "sourceBudget": {
           "primary": [
@@ -14117,7 +14090,8 @@
       "studentRequest": "独立阅读本次原题面，自己决定起笔和方法，交齐本原问全部所求及必要依据。提交前不显示方法、类型或核对点。",
       "completeRequiredOutputs": "求分段函数导数和全部极值",
       "teacherOnlyChecks": [
-        "两边连续性和符号转折同时核；0虽然不可导仍有极大值。"
+        "两边连续性和符号转折同时核；0虽然不可导仍有极大值。",
+        "在0单核左右差商与两侧导号；驻点和不可导点全部回原函数求值。"
       ],
       "prerequisites": [
         "D13-concept-04"
@@ -14186,7 +14160,7 @@
       "defaultCapacityBound": "候选未预占；无合格单槽则未排，不把散余跨天拼成整题",
       "failure": {
         "teacherText": "资料/教学备课母本/逐题备课/M2-2019-Q15.md",
-        "section": "本原问的为什么先这样做、第一动作、有效步骤、核对",
+        "section": "## M2-2019-Q15-WHOLE",
         "returnTask": "求分段函数导数和全部极值",
         "sourceBudget": {
           "primary": [
@@ -14231,7 +14205,8 @@
       "studentRequest": "独立阅读本次原题面，自己决定起笔和方法，交齐本原问全部所求及必要依据。提交前不显示方法、类型或核对点。",
       "completeRequiredOutputs": "求使f(x)=(x²+a)eˣ没有极值点但有拐点的a的全部取值范围。",
       "teacherOnlyChecks": [
-        "边界a=1允许，a=2排除。。"
+        "边界a=1允许，a=2排除。。",
+        "边界参数a=1、a=2分别代回一二阶导，重根左右同号不作极值或拐点。"
       ],
       "prerequisites": [
         "D17-concept-01",
@@ -14251,19 +14226,19 @@
           "minutes": 2
         },
         {
-          "action": "独立完成现行核答第1段全部动作",
+          "action": "独立完成：f′=e^x[(x+1)²+a−1]。",
           "minutes": 3
         },
         {
-          "action": "独立完成现行核答第2段全部动作",
+          "action": "独立完成：a<1时有两个简单根且变号，有极值；a≥1时非负不变号，无极值，包括a=1重根x=−1。",
           "minutes": 3
         },
         {
-          "action": "独立完成现行核答第3段全部动作",
+          "action": "独立完成：f″=e^x[(x+2)²+a−2]，只有a<2时两简单根变号有拐点；a=2重根不变号。",
           "minutes": 3
         },
         {
-          "action": "独立完成现行核答第4段全部动作",
+          "action": "独立完成：两要求取交集a≥1且a<2，即a∈[1,2)，选C；左端能取，右端不能取。",
           "minutes": 3
         },
         {
@@ -14301,7 +14276,7 @@
       "defaultCapacityBound": "候选未预占；无合格单槽则未排，不把散余跨天拼成整题",
       "failure": {
         "teacherText": "资料/教学备课母本/逐题备课/M2-2023-Q07.md",
-        "section": "本原问的为什么先这样做、第一动作、有效步骤、核对",
+        "section": "## M2-2023-Q07-WHOLE",
         "returnTask": "求使f(x)=(x²+a)eˣ没有极值点但有拐点的a的全部取值范围。",
         "sourceBudget": {
           "primary": [
@@ -14346,7 +14321,8 @@
       "studentRequest": "独立阅读本次原题面，自己决定起笔和方法，交齐本原问全部所求及必要依据。提交前不显示方法、类型或核对点。",
       "completeRequiredOutputs": "判断原点对f、g各自的极值及拐点性质并选项。",
       "teacherOnlyChecks": [
-        "保持sin²x在原式规定的位置，先判断它与积分变量的关系；对导数为0的候选点再核相应变号条件。"
+        "保持sin²x在原式规定的位置，先判断它与积分变量的关系；对导数为0的候选点再核相应变号条件。",
+        "分别核f″(0)=1及g″(0)=0、g‴(0)=6；对g″本身取差商，不对小o求导。"
       ],
       "prerequisites": [
         "D17-concept-01",
@@ -14367,19 +14343,19 @@
           "minutes": 2
         },
         {
-          "action": "独立完成现行核答第1段全部动作",
+          "action": "独立完成：$H=\\int_0^x e^{t^2}\\,dt$及$f=\\int_0^x e^{t^2}\\sin t\\,dt$均光滑。$f(0)=f^{\\prime}(0)=0,f^{\\prime\\prime}(0)=1$，合法二阶展开$f=\\frac12x^2+o(x^2)$。除$x^2$的极限为$\\frac12>0$，故0为$f$极小点；$f^{\\prime\\prime}$连续且0处为1，邻域为正，所以原点不是$f$的拐点。",
           "minutes": 3
         },
         {
-          "action": "独立完成现行核答第2段全部动作",
+          "action": "独立完成：$H=x+o(x)$、$\\sin^2x=x^2+o(x^2)$，所以$g=H\\sin^2x=x^3+o(x^3)$。除$x^3$的极限为1，$g$在0左右异号，故0不是$g$极值点。此式只判函数值，不对其余项求导。",
           "minutes": 3
         },
         {
-          "action": "独立完成现行核答第3段全部动作",
+          "action": "独立完成：拐点另查$g^{\\prime\\prime}$。令$s=\\sin^2x$，$s(0)=s^{\\prime}(0)=0,s^{\\prime\\prime}(0)=2$。乘积求导在0筛项得$g^{\\prime\\prime}(0)=0$，\\[g^{\\prime\\prime\\prime}(0)=H^{\\prime\\prime\\prime}(0)s(0)+3H^{\\prime\\prime}(0)s^{\\prime}(0)+3H^{\\prime}(0)s^{\\prime\\prime}(0)+H(0)s^{\\prime\\prime\\prime}(0)=6.\\]这里每个导数存在由已核光滑性保证。",
           "minutes": 3
         },
         {
-          "action": "独立完成现行核答第4段全部动作",
+          "action": "独立完成：对$g^{\\prime\\prime}$自身按导数定义有$\\lim_{x\\to0}\\frac{g^{\\prime\\prime}(x)}x=6>0$，所以二阶导左负右正，$g$连续且弯向改变，原点是$g$的拐点。原四项仅B成立，填B。",
           "minutes": 3
         },
         {
@@ -14417,7 +14393,7 @@
       "defaultCapacityBound": "候选未预占；无合格单槽则未排，不把散余跨天拼成整题",
       "failure": {
         "teacherText": "资料/教学备课母本/逐题备课/M2-2025-Q02.md",
-        "section": "本原问的为什么先这样做、第一动作、有效步骤、核对",
+        "section": "## M2-2025-Q02-WHOLE",
         "returnTask": "判断原点对f、g各自的极值及拐点性质并选项。",
         "sourceBudget": {
           "primary": [
@@ -14462,7 +14438,8 @@
       "studentRequest": "独立阅读本次原题面，自己决定起笔和方法，交齐本原问全部所求及必要依据。提交前不显示方法、类型或核对点。",
       "completeRequiredOutputs": "结合原导函数图，判断f的极值点数和拐点数。",
       "teacherOnlyChecks": [
-        "分别在原图标出导数变号的两处和导数增减改变的三处；右侧接触横轴而不变号处不增加极值点。竖虚线处的凹凸改变须结合f连续，不能误叫原点。"
+        "分别在原图标出导数变号的两处和导数增减改变的三处；右侧接触横轴而不变号处不增加极值点。竖虚线处的凹凸改变须结合f连续，不能误叫原点。",
+        "在原图分别标f′实际变号处与f′增减转换处；接触不变号不多计极值，竖分界核f连续。"
       ],
       "prerequisites": [
         "D17-concept-01"
@@ -14516,7 +14493,7 @@
       "defaultCapacityBound": "候选未预占；无合格单槽则未排，不把散余跨天拼成整题",
       "failure": {
         "teacherText": "资料/教学备课母本/教师专用预留题/M2-2016-Q04.md",
-        "section": "本原问的为什么先这样做、第一动作、有效步骤、核对",
+        "section": "## M2-2016-Q04-WHOLE",
         "returnTask": "结合原导函数图，判断f的极值点数和拐点数。",
         "sourceBudget": {
           "primary": [
@@ -14561,16 +14538,19 @@
       "studentRequest": "独立阅读本次原题面，自己决定起笔和方法，交齐本原问全部所求及必要依据。提交前不显示方法、类型或核对点。",
       "completeRequiredOutputs": "求$f(x)=\\frac{x|x|}{1+x}$的全部凹凸区间和全部渐近线。",
       "teacherOnlyChecks": [
-        "不要把0当间断点或漏负无穷方向"
+        "不要把0当间断点或漏负无穷方向",
+        "在−1左右单侧核无穷符号；在0核连续与两侧弯向，正负远端各以差趋0核对应直线。"
       ],
       "prerequisites": [
         "D17-concept-01",
-        "D17-concept-02"
+        "D17-concept-02",
+        "D12-concept-01",
+        "D12-concept-02"
       ],
       "withinParentPrerequisiteRangeIds": [],
       "taughtSourceEventId": "D25-paper-01",
       "earliestAnswerReleaseEventId": "D26-paper_teach-01",
-      "earliestDelayedDay": 27,
+      "earliestDelayedDay": 26,
       "plannedMinutes": 12,
       "estimateSource": "现行保护后讲练包完整独做与反馈分钟；须完整教学实际已发生后才启用",
       "notObserved": true,
@@ -14601,7 +14581,7 @@
       "defaultCapacityBound": "候选未预占；无合格单槽则未排，不把散余跨天拼成整题",
       "failure": {
         "teacherText": "资料/教学备课母本/教师专用预留题/M2-2021-Q18.md",
-        "section": "本原问的为什么先这样做、第一动作、有效步骤、核对",
+        "section": "## M2-2021-Q18-WHOLE",
         "returnTask": "求$f(x)=\\frac{x|x|}{1+x}$的全部凹凸区间和全部渐近线。",
         "sourceBudget": {
           "primary": [],
@@ -14653,13 +14633,13 @@
                 "eventId": "D30-review_spare-01",
                 "minutes": 25,
                 "displacedEventId": "D26-question-01",
-                "condition": "仅在D30尚空且真实前置完成时；多个候选竞争同71分钟。"
+                "condition": "仅在真实前置完成且本候选所需25分钟返回已经取得真实足额容量、并与其他必要返回去重后启用；当前D30共享余量仅1分钟，不能据本候选登记预授25分钟。无足额容量保留未安排，不借保持或休息，不加第31天。"
               },
               {
                 "eventId": "D30-review_spare-01",
                 "minutes": 25,
                 "displacedEventId": "D26-question-02",
-                "condition": "仅在D30尚空且真实前置完成时；多个候选竞争同71分钟。"
+                "condition": "仅在真实前置完成且本候选所需25分钟返回已经取得真实足额容量、并与其他必要返回去重后启用；当前D30共享余量仅1分钟，不能据本候选登记预授25分钟。无足额容量保留未安排，不借保持或休息，不加第31天。"
               }
             ],
             "allocationLedgerFields": [
@@ -14710,7 +14690,8 @@
       "studentRequest": "独立阅读本次原题面，自己决定起笔和方法，交齐本原问全部所求及必要依据。提交前不显示方法、类型或核对点。",
       "completeRequiredOutputs": "在仅有x0处二阶导数条件下判四个局部性质命题",
       "teacherOnlyChecks": [
-        "反例逐一满足x0处有二阶导数；不能用不满足前提的函数。"
+        "反例逐一满足x0处有二阶导数；不能用不满足前提的函数。",
+        "每个反例逐项核原题前提；点上二阶可导不额外变成二阶导在邻域连续。"
       ],
       "prerequisites": [
         "D12-concept-02",
@@ -14719,7 +14700,7 @@
       "withinParentPrerequisiteRangeIds": [],
       "taughtSourceEventId": "D27-paper-01",
       "earliestAnswerReleaseEventId": "D28-paper_teach-01",
-      "earliestDelayedDay": 30,
+      "earliestDelayedDay": 28,
       "plannedMinutes": 10,
       "estimateSource": "现行保护后讲练包完整独做与反馈分钟；须完整教学实际已发生后才启用",
       "notObserved": true,
@@ -14750,7 +14731,7 @@
       "defaultCapacityBound": "候选未预占；无合格单槽则未排，不把散余跨天拼成整题",
       "failure": {
         "teacherText": "资料/教学备课母本/教师专用预留题/M2-2022-Q03.md",
-        "section": "本原问的为什么先这样做、第一动作、有效步骤、核对",
+        "section": "## M2-2022-Q03-WHOLE",
         "returnTask": "在仅有x0处二阶导数条件下判四个局部性质命题",
         "sourceBudget": {
           "primary": [],
@@ -14807,7 +14788,8 @@
       "completeRequiredOutputs": "证明题给对数不等式。",
       "teacherOnlyChecks": [
         "对x−1直接相除而未分正负会错号",
-        "k条件只在导数下界中使用"
+        "k条件只在导数下界中使用",
+        "辅助函数求导逐项核回；h′≥0只先给非递减，原不等式的等号与分母符号单查。"
       ],
       "prerequisites": [
         "D13-concept-04"
@@ -14815,7 +14797,7 @@
       "withinParentPrerequisiteRangeIds": [],
       "taughtSourceEventId": "D16-question-04",
       "earliestAnswerReleaseEventId": "D16-question-04",
-      "earliestDelayedDay": 18,
+      "earliestDelayedDay": 21,
       "plannedMinutes": 20,
       "estimateSource": "按本原问现行参考推导逐段动作估计（读题2、每完整段3、提交核答3）；六个薄类已逐动作另估。只是计划估计，实际慢则上调且重核容量，不截断原问",
       "notObserved": true,
@@ -14826,23 +14808,23 @@
           "minutes": 2
         },
         {
-          "action": "独立完成现行核答第1段全部动作",
+          "action": "独立完成：原式含ln x，先限定x>0。明确定义h(x)=x−(ln x)²+2k ln x−1，目标是证明(x−1)h(x)≥0，且h(1)=0。",
           "minutes": 3
         },
         {
-          "action": "独立完成现行核答第2段全部动作",
+          "action": "独立完成：求h′(x)=1−\\(\\frac{2\\ln x}x\\)+\\(\\frac{2k}x\\)=\\(\\frac{x-2\\ln x+2k}x\\)。令q(x)=x−2ln x，则q′(x)=1−\\(\\frac2x\\)。",
           "minutes": 3
         },
         {
-          "action": "独立完成现行核答第3段全部动作",
+          "action": "独立完成：q在(0,2)递减、在(2,+∞)递增，最小值q(2)=2−2ln2。由k≥ln2−1，得q(x)+2k≥2−2ln2+2(ln2−1)=0。",
           "minutes": 3
         },
         {
-          "action": "独立完成现行核答第4段全部动作",
+          "action": "独立完成：因为分母x>0，h′(x)≥0，h非递减。于是0<x<1时h(x)≤h(1)=0，而x>1时h(x)≥0；x=1时h=0。",
           "minutes": 3
         },
         {
-          "action": "独立完成现行核答第5段全部动作",
+          "action": "独立完成：三种情形下(x−1)h(x)均非负，得到题中不等式。参数处于下界时导数可以在x=2为0，非递减已足够，无需把≥强写成>。",
           "minutes": 3
         },
         {
@@ -14880,14 +14862,14 @@
       "defaultCapacityBound": "候选未预占；无合格单槽则未排，不把散余跨天拼成整题",
       "failure": {
         "teacherText": "资料/教学备课母本/逐题备课/M2-2018-Q18.md",
-        "section": "本原问的为什么先这样做、第一动作、有效步骤、核对",
+        "section": "## M2-2018-Q18-WHOLE",
         "returnTask": "证明题给对数不等式。",
         "sourceBudget": {
           "primary": [
             {
-              "eventId": "D17-repair-01",
+              "eventId": "D20-repair-01",
               "capacityMinutes": 15,
-              "use": "该日所有断点共享一次；本任务尚未预占"
+              "use": "当前实际同日唯一资源；完整补讲和返回足额才占；不足保未完，不回用过去日槽"
             }
           ],
           "reviewPair": null,
@@ -14925,7 +14907,8 @@
       "studentRequest": "独立阅读本次原题面，自己决定起笔和方法，交齐本原问全部所求及必要依据。提交前不显示方法、类型或核对点。",
       "completeRequiredOutputs": "证明f′严格递增与任意相邻割线斜率严格递增互为充要条件。",
       "teacherOnlyChecks": [
-        "严格不等式取极限后先保留非严格结论，再用独立理由证明所需严格性；不使用题设未给的二阶导数。"
+        "严格不等式取极限后先保留非严格结论，再用独立理由证明所需严格性；不使用题设未给的二阶导数。",
+        "充分性取极限后先写≤，再用平台段反证严格；不引用原题没有的f″或f′连续。"
       ],
       "prerequisites": [
         "D18-concept-01"
@@ -14944,19 +14927,19 @@
           "minutes": 2
         },
         {
-          "action": "独立完成现行核答第1段全部动作",
+          "action": "独立完成：必要性。任取$a<x_1<x_2<x_3<b$，可导性保证$f$在所取两闭区间连续、内部可导。分别用拉格朗日中值定理，得$p\\in(x_1,x_2)$、$q\\in(x_2,x_3)$，两段割线斜率分别为$f'(p)$、$f'(q)$。因为$p<q$且$f'$严格递增，前者严格小于后者，得到题设割线条件。",
           "minutes": 3
         },
         {
-          "action": "独立完成现行核答第2段全部动作",
+          "action": "独立完成：充分性先证明非递减。固定任意$a<u<v<b$，取足够小的$h>0$使$u-h,v+h$仍在$(a,b)$。对三点$(u-h,u,v)$、$(u,v,v+h)$分别用已知条件，连成\n\\[\n\\frac{f(u)-f(u-h)}h\n<\\frac{f(v)-f(u)}{v-u}\n<\\frac{f(v+h)-f(v)}h.\n\\]\n两侧分别是趋向$u$和$v$的合法导数差商，$h\\to0^+$得\n\\[\nf'(u)\\le\\frac{f(v)-f(u)}{v-u}\\le f'(v).\n\\]\n极限只能保留非严格号，由任意$u<v$可知$f'$非递减。",
           "minutes": 3
         },
         {
-          "action": "独立完成现行核答第3段全部动作",
+          "action": "独立完成：再排除等号。若某对$u<v$满足$f'(u)=f'(v)=c$，非递减性使每个$t\\in[u,v]$都满足$c\\le f'(t)\\le c$，所以该段导数恒为$c$。取$m=\\frac{u+v}{2}$，分别在$[u,m]$与$[m,v]$用拉格朗日，两段割线斜率都等于$c$，与原条件要求严格不等矛盾。因此对任意$u<v$实际都有$f'(u)<f'(v)$。",
           "minutes": 3
         },
         {
-          "action": "独立完成现行核答第4段全部动作",
+          "action": "独立完成：两个方向都已证明，充分必要条件成立。全程只用$f$可导和原三点条件，没有假设$f''$存在或$f'$连续；严格性由第3步另证，不从严格不等式取极限直接照抄。",
           "minutes": 3
         },
         {
@@ -14994,7 +14977,7 @@
       "defaultCapacityBound": "候选未预占；无合格单槽则未排，不把散余跨天拼成整题",
       "failure": {
         "teacherText": "资料/教学备课母本/逐题备课/M2-2025-Q21.md",
-        "section": "本原问的为什么先这样做、第一动作、有效步骤、核对",
+        "section": "## M2-2025-Q21-WHOLE",
         "returnTask": "证明f′严格递增与任意相邻割线斜率严格递增互为充要条件。",
         "sourceBudget": {
           "primary": [
@@ -15039,7 +15022,8 @@
       "studentRequest": "独立阅读本次原题面，自己决定起笔和方法，交齐本原问全部所求及必要依据。提交前不显示方法、类型或核对点。",
       "completeRequiredOutputs": "判断极限条件与相切且曲率相等的充分必要性",
       "teacherOnlyChecks": [
-        "反例满足二阶可导及二阶导在a连续；B/C/D均与已证方向不符。"
+        "反例满足二阶可导及二阶导在a连续；B/C/D均与已证方向不符。",
+        "曲率相等只给二阶导绝对值相等；反例须满足原连续性，同切点相等须保留。"
       ],
       "prerequisites": [
         "D17-concept-03",
@@ -15059,15 +15043,15 @@
           "minutes": 2
         },
         {
-          "action": "独立完成现行核答第1段全部动作",
+          "action": "独立完成：展开为A+Bh+\\(\\frac{Ch^2}{2}\\)+o(h²)，A=f(a)−g(a)，B=f′(a)−g′(a)，C=f″(a)−g″(a)。",
           "minutes": 3
         },
         {
-          "action": "独立完成现行核答第2段全部动作",
+          "action": "独立完成：商趋0先迫使A=0，再迫使B=0，最后C=0；因此两曲线同点同斜率，曲率κ=\\(\\frac{|f''|}{(1+(f')^2)^{\\frac32}}\\)相等。",
           "minutes": 3
         },
         {
-          "action": "独立完成现行核答第3段全部动作",
+          "action": "独立完成：必要性反例（理论说明）：f=(x−a)²，g=−(x−a)²；同点同切线，曲率均2，但商恒2。 因而原极限条件是充分非必要条件，选A。",
           "minutes": 3
         },
         {
@@ -15135,7 +15119,7 @@
       "defaultCapacityBound": "候选未预占；无合格单槽则未排，不把散余跨天拼成整题",
       "failure": {
         "teacherText": "资料/教学备课母本/逐题备课/M2-2019-Q06.md",
-        "section": "本原问的为什么先这样做、第一动作、有效步骤、核对",
+        "section": "## M2-2019-Q06-WHOLE",
         "returnTask": "判断极限条件与相切且曲率相等的充分必要性",
         "sourceBudget": {
           "primary": [
@@ -15180,7 +15164,8 @@
       "studentRequest": "独立阅读本次原题面，自己决定起笔和方法，交齐本原问全部所求及必要依据。提交前不显示方法、类型或核对点。",
       "completeRequiredOutputs": "求a>0且f(x)=ax−b ln x恰有两个零点时$\\frac{b}{a}$的全部取值范围。",
       "teacherOnlyChecks": [
-        "不能遗漏b≤0分支；不能把最小值≤0写成两个零点"
+        "不能遗漏b≤0分支；不能把最小值≤0写成两个零点",
+        "分离前单查x=1非根；图上标h(e)=e与两端极限，c=e只一根，不能把相切算两根。"
       ],
       "prerequisites": [
         "D13-concept-04"
@@ -15188,7 +15173,7 @@
       "withinParentPrerequisiteRangeIds": [],
       "taughtSourceEventId": "D25-paper-01",
       "earliestAnswerReleaseEventId": "D26-paper_teach-01",
-      "earliestDelayedDay": 27,
+      "earliestDelayedDay": 26,
       "plannedMinutes": 10,
       "estimateSource": "现行保护后讲练包完整独做与反馈分钟；须完整教学实际已发生后才启用",
       "notObserved": true,
@@ -15219,7 +15204,7 @@
       "defaultCapacityBound": "候选未预占；无合格单槽则未排，不把散余跨天拼成整题",
       "failure": {
         "teacherText": "资料/教学备课母本/教师专用预留题/M2-2021-Q04.md",
-        "section": "本原问的为什么先这样做、第一动作、有效步骤、核对",
+        "section": "## M2-2021-Q04-WHOLE",
         "returnTask": "求a>0且f(x)=ax−b ln x恰有两个零点时$\\frac{b}{a}$的全部取值范围。",
         "sourceBudget": {
           "primary": [],
@@ -15271,13 +15256,13 @@
                 "eventId": "D30-review_spare-01",
                 "minutes": 25,
                 "displacedEventId": "D26-question-01",
-                "condition": "仅在D30尚空且真实前置完成时；多个候选竞争同71分钟。"
+                "condition": "仅在真实前置完成且本候选所需25分钟返回已经取得真实足额容量、并与其他必要返回去重后启用；当前D30共享余量仅1分钟，不能据本候选登记预授25分钟。无足额容量保留未安排，不借保持或休息，不加第31天。"
               },
               {
                 "eventId": "D30-review_spare-01",
                 "minutes": 25,
                 "displacedEventId": "D26-question-02",
-                "condition": "仅在D30尚空且真实前置完成时；多个候选竞争同71分钟。"
+                "condition": "仅在真实前置完成且本候选所需25分钟返回已经取得真实足额容量、并与其他必要返回去重后启用；当前D30共享余量仅1分钟，不能据本候选登记预授25分钟。无足额容量保留未安排，不借保持或休息，不加第31天。"
               }
             ],
             "allocationLedgerFields": [
@@ -15328,11 +15313,13 @@
       "studentRequest": "独立阅读本次原题面，自己决定起笔和方法，交齐本原问全部所求及必要依据。提交前不显示方法、类型或核对点。",
       "completeRequiredOutputs": "证明f在(0,\\(\\frac{3\\pi}2\\))内恰有一个零点。",
       "teacherOnlyChecks": [
-        "f(0)=0是端点零点，不是所求内点；只证明至多一个不等于存在唯一。"
+        "f(0)=0是端点零点，不是所求内点；只证明至多一个不等于存在唯一。",
+        "先证内点存在再证唯一；f(0)=0不计所求开区间零点，正值点c应落在后半段。"
       ],
       "prerequisites": [
         "D13-concept-01",
-        "D13-concept-04"
+        "D13-concept-04",
+        "D18-concept-01"
       ],
       "withinParentPrerequisiteRangeIds": [],
       "taughtSourceEventId": "D23-question-04",
@@ -15348,15 +15335,15 @@
           "minutes": 2
         },
         {
-          "action": "独立完成现行核答第1段全部动作",
+          "action": "独立完成：记$L=\\frac{3\\pi}2$。在$(0,L)$上分母$2x-3\\pi<0$，故$f^{\\prime}=\\frac{\\cos x}{2x-3\\pi}$在$(0,\\frac\\pi2)$负、$(\\frac\\pi2,L)$正，$f$先严格减后严格增。由$f(0)=0$得$(0,\\frac\\pi2]$上$f<0$。",
           "minutes": 3
         },
         {
-          "action": "独立完成现行核答第2段全部动作",
+          "action": "独立完成：设$F(x)=\\int_0^x f(t)\\,dt$。$f$在$[0,L]$连续，故$F$闭区间连续、内部可导且$F^{\\prime}=f$。第一问给$F(L)-F(0)=\\frac12$，拉格朗日给$c\\in(0,L)$，\\[f(c)=\\frac{F(L)-F(0)}L=\\frac1{3\\pi}>0.\\]",
           "minutes": 3
         },
         {
-          "action": "独立完成现行核答第3段全部动作",
+          "action": "独立完成：前半段$f<0$，故$c\\in(\\frac\\pi2,L)$。$f$在$[\\frac\\pi2,c]$连续，两端严格异号，由介值定理得内点零点。后一段严格递增，至多一个零点；前半段无零点，合起来在$(0,L)$恰一个。$f(0)=0$不计所求开区间。",
           "minutes": 3
         },
         {
@@ -15389,7 +15376,7 @@
       "defaultCapacityBound": "候选未预占；无合格单槽则未排，不把散余跨天拼成整题",
       "failure": {
         "teacherText": "资料/教学备课母本/逐题备课/M2-2016-Q21.md",
-        "section": "本原问的为什么先这样做、第一动作、有效步骤、核对",
+        "section": "## M2-2016-Q21-P02",
         "returnTask": "证明f在(0,\\(\\frac{3\\pi}2\\))内恰有一个零点。",
         "sourceBudget": {
           "primary": [
@@ -15434,7 +15421,8 @@
       "studentRequest": "独立阅读本次原题面，自己决定起笔和方法，交齐本原问全部所求及必要依据。提交前不显示方法、类型或核对点。",
       "completeRequiredOutputs": "证明f在(0,1)至少有一个零点。",
       "teacherOnlyChecks": [
-        "f(0)=0本身不是所求开区间零点"
+        "f(0)=0本身不是所求开区间零点",
+        "异号两点在合法连续闭区间，所得零点严格在内部；端点0不作所求点。"
       ],
       "prerequisites": [
         "D13-concept-01",
@@ -15454,15 +15442,15 @@
           "minutes": 2
         },
         {
-          "action": "独立完成现行核答第1段全部动作",
+          "action": "独立完成：由连续性及有限商极限得f(0)=0。",
           "minutes": 3
         },
         {
-          "action": "独立完成现行核答第2段全部动作",
+          "action": "独立完成：取足够小a∈(0,1)，由\\(\\frac{f(a)}a\\)<0得f(a)<0，而f(1)>0。",
           "minutes": 3
         },
         {
-          "action": "独立完成现行核答第3段全部动作",
+          "action": "独立完成：零点定理给c∈(a,1)，f(c)=0；核c不是端点0。",
           "minutes": 3
         },
         {
@@ -15540,7 +15528,7 @@
       "defaultCapacityBound": "候选未预占；无合格单槽则未排，不把散余跨天拼成整题",
       "failure": {
         "teacherText": "资料/教学备课母本/逐题备课/M2-2017-Q19.md",
-        "section": "本原问的为什么先这样做、第一动作、有效步骤、核对",
+        "section": "## M2-2017-Q19-P01",
         "returnTask": "证明f在(0,1)至少有一个零点。",
         "sourceBudget": {
           "primary": [
@@ -15586,11 +15574,14 @@
       "completeRequiredOutputs": "证明ff″+(f′)²在(0,1)至少有两个不同零点。",
       "teacherOnlyChecks": [
         "两次罗尔须落在互不重叠区间才保证不同",
-        "不能只从f两个零点推出g′两个零点而省中间点"
+        "不能只从f两个零点推出g′两个零点而省中间点",
+        "辅助函数求导核回目标，代回全部等值点；要两个不同点时写出不相交开区间。"
       ],
       "prerequisites": [
         "D18-concept-01",
-        "D18-concept-02"
+        "D18-concept-02",
+        "D12-concept-02",
+        "D09-concept-01"
       ],
       "withinParentPrerequisiteRangeIds": [
         "M2-2017-Q19-P01"
@@ -15684,7 +15675,7 @@
       "defaultCapacityBound": "由RF7固定事件执行，旧可选select不另发不另占。",
       "failure": {
         "teacherText": "资料/教学备课母本/逐题备课/M2-2017-Q19.md",
-        "section": "本原问的为什么先这样做、第一动作、有效步骤、核对",
+        "section": "## M2-2017-Q19-P02",
         "returnTask": "证明ff″+(f′)²在(0,1)至少有两个不同零点。",
         "sourceBudget": {
           "primary": [
@@ -15723,7 +15714,7 @@
         "自主构造g=ff′并验证三个零点及定理条件",
         "得到落在(0,d)、(d,c)的两个不同点并还原目标"
       ],
-      "t4PackageSHA256": "505c632e63fd327671bc5248fe9b448531e917ea20739e6b5868ecde81d77d4e",
+      "t4PackageSHA256": "79c7c8aa691b2d51db4b12ab3f84c91fa3322783fad672fb4b5745aac0568a95",
       "t4PriorityOrder": 1,
       "RF7FixedEventId": "D28-retest-02"
     },
@@ -15741,11 +15732,14 @@
       "completeRequiredOutputs": "若 \\(f(0)=0\\)，则存在 \\(\\xi\\in(-a,a)\\)，使得 \\(f^{\\prime\\prime}(\\xi)=\\dfrac{f(a)+f(-a)}{a^2}\\)。",
       "teacherOnlyChecks": [
         "两次泰勒余项点一般不同，不能直接合为同一点。",
-        "最后用二阶导数的连续性及介值定理，且所得点确在题目开区间。"
+        "最后用二阶导数的连续性及介值定理，且所得点确在题目开区间。",
+        "严格界核分母正和分子严格负；泰勒合点只在题给二阶导连续时介值，所有点须在原开区间。"
       ],
       "prerequisites": [
         "D18-concept-01",
-        "D18-concept-02"
+        "D18-concept-02",
+        "D12-concept-02",
+        "D09-concept-01"
       ],
       "withinParentPrerequisiteRangeIds": [],
       "taughtSourceEventId": "D19-question-06",
@@ -15761,15 +15755,15 @@
           "minutes": 2
         },
         {
-          "action": "独立完成现行核答第1段全部动作",
+          "action": "独立完成：由题设 \\(a>0\\)、\\(f(0)=0\\) 及二阶泰勒公式，存在 \\(u\\in(0,a)\\)、\\(v\\in(-a,0)\\)，使 \\(f(a)=af^{\\prime}(0)+\\dfrac{a^2}{2}f^{\\prime\\prime}(u)\\)，\\(f(-a)=-af^{\\prime}(0)+\\dfrac{a^2}{2}f^{\\prime\\prime}(v)\\)。",
           "minutes": 3
         },
         {
-          "action": "独立完成现行核答第2段全部动作",
+          "action": "独立完成：两式相加，得 \\(\\dfrac{f(a)+f(-a)}{a^2}=\\dfrac{f^{\\prime\\prime}(u)+f^{\\prime\\prime}(v)}2\\)。右边介于两个二阶导数值之间。",
           "minutes": 3
         },
         {
-          "action": "独立完成现行核答第3段全部动作",
+          "action": "独立完成：\\(f^{\\prime\\prime}\\) 在 \\([v,u]\\) 连续，由介值定理存在 \\(\\xi\\in[v,u]\\subset(-a,a)\\) 取到该平均值，从而得到所证等式。两端值相等时取其中任一点即可。",
           "minutes": 3
         },
         {
@@ -15832,7 +15826,7 @@
       "defaultCapacityBound": "候选未预占；无合格单槽则未排，不把散余跨天拼成整题",
       "failure": {
         "teacherText": "资料/教学备课母本/逐题备课/M2-2023-Q21.md",
-        "section": "本原问的为什么先这样做、第一动作、有效步骤、核对",
+        "section": "## M2-2023-Q21-P01",
         "returnTask": "若 \\(f(0)=0\\)，则存在 \\(\\xi\\in(-a,a)\\)，使得 \\(f^{\\prime\\prime}(\\xi)=\\dfrac{f(a)+f(-a)}{a^2}\\)。",
         "sourceBudget": {
           "primary": [
@@ -15877,7 +15871,8 @@
       "studentRequest": "独立阅读本次原题面，自己决定起笔和方法，交齐本原问全部所求及必要依据。提交前不显示方法、类型或核对点。",
       "completeRequiredOutputs": "证明存在η∈(1,2)使f(2)=ln2·ηe^(η²)",
       "teacherOnlyChecks": [
-        "两点ξ与η均须在(1,2)；f的积分下限为1；第二问含系数ln2；第二问独立使用共同定义，不需第一问的ξ。"
+        "两点ξ与η均须在(1,2)；f的积分下限为1；第二问含系数ln2；第二问独立使用共同定义，不需第一问的ξ。",
+        "柯西先用交叉相乘式；再核ln2与1/η非零，η不与前问ξ强合。"
       ],
       "prerequisites": [
         "D18-concept-01"
@@ -15943,7 +15938,7 @@
       "defaultCapacityBound": "候选未预占；无合格单槽则未排，不把散余跨天拼成整题",
       "failure": {
         "teacherText": "资料/教学备课母本/逐题备课/M2-2020-Q20.md",
-        "section": "本原问的为什么先这样做、第一动作、有效步骤、核对",
+        "section": "## M2-2020-Q20-P02",
         "returnTask": "证明存在η∈(1,2)使f(2)=ln2·ηe^(η²)",
         "sourceBudget": {
           "primary": [
@@ -15988,10 +15983,14 @@
       "studentRequest": "独立阅读本次原题面，自己决定起笔和方法，交齐本原问全部所求及必要依据。提交前不显示方法、类型或核对点。",
       "completeRequiredOutputs": "证明f与端点连线的误差绝对值不超过\\(\\frac{x(1-x)}2\\)。",
       "teacherOnlyChecks": [
-        "先重算抛物线二阶导的符号；证明只用题设已有条件，不额外要求f″连续。"
+        "逐一代0、x、1核G三点为0；二次比较项对t求二阶导带系数2，x(x−1)不为0。",
+        "两层罗尔的连续、可导及内点区间齐全；合法一次函数满足原全部条件，另用x²/2只核放宽条件后的系数，不称原题取等。"
       ],
       "prerequisites": [
-        "D18-concept-02"
+        "D18-concept-02",
+        "D18-concept-01",
+        "D12-concept-02",
+        "D09-concept-01"
       ],
       "withinParentPrerequisiteRangeIds": [],
       "taughtSourceEventId": "D23-question-10",
@@ -16007,23 +16006,23 @@
           "minutes": 2
         },
         {
-          "action": "独立完成现行核答第1段全部动作",
+          "action": "独立完成：固定任意$x\\in(0,1)$，令$E(t)=f(t)-(1-t)f(0)-tf(1)$，则$E(0)=E(1)=0$且$E^{\\prime\\prime}(t)=f^{\\prime\\prime}(t)$。保留题给$f^{\\prime}(0)=f^{\\prime}(1)$与$|f^{\\prime\\prime}|\\le1$，不另假设二阶导连续。",
           "minutes": 3
         },
         {
-          "action": "独立完成现行核答第2段全部动作",
+          "action": "独立完成：为把第三个已定值也变成0，定义\\[G(t)=E(t)-\\frac{E(x)}{x(x-1)}t(t-1).\\]分母非零，且$G(0)=G(x)=G(1)=0$。此处$x$固定，求导自变量是$t$。",
           "minutes": 3
         },
         {
-          "action": "独立完成现行核答第3段全部动作",
+          "action": "独立完成：$G$在$[0,1]$连续、内部二阶可导。分别在$[0,x]$、$[x,1]$用罗尔，得$u\\in(0,x)$、$v\\in(x,1)$且$G^{\\prime}(u)=G^{\\prime}(v)=0$。$G^{\\prime}$在$[u,v]$连续、内部可导（由二阶可导），再用罗尔得$\\eta\\in(u,v)\\subset(0,1)$，$G^{\\prime\\prime}(\\eta)=0$。",
           "minutes": 3
         },
         {
-          "action": "独立完成现行核答第4段全部动作",
+          "action": "独立完成：由于$[t(t-1)]^{\\prime\\prime}=2$，有\\[0=f^{\\prime\\prime}(\\eta)-\\frac{2E(x)}{x(x-1)},\\qquad E(x)=\\frac12 f^{\\prime\\prime}(\\eta)x(x-1).\\]",
           "minutes": 3
         },
         {
-          "action": "独立完成现行核答第5段全部动作",
+          "action": "独立完成：由$|f^{\\prime\\prime}(\\eta)|\\le1$及$0<x<1$，\\[|f(x)-(1-x)f(0)-xf(1)|\\le\\frac{x(1-x)}2.\\]原条件均保留；此证明无需额外使用端点导数相等，也不需把不同余项点合并。",
           "minutes": 3
         },
         {
@@ -16056,7 +16055,7 @@
       "defaultCapacityBound": "候选未预占；无合格单槽则未排，不把散余跨天拼成整题",
       "failure": {
         "teacherText": "资料/教学备课母本/逐题备课/M2-2024-Q21.md",
-        "section": "本原问的为什么先这样做、第一动作、有效步骤、核对",
+        "section": "## M2-2024-Q21-P01",
         "returnTask": "证明f与端点连线的误差绝对值不超过\\(\\frac{x(1-x)}2\\)。",
         "sourceBudget": {
           "primary": [
@@ -16101,11 +16100,15 @@
       "studentRequest": "独立阅读本次原题面，自己决定起笔和方法，交齐本原问全部所求及必要依据。提交前不显示方法、类型或核对点。",
       "completeRequiredOutputs": "证明积分与端点梯形值之差的绝对值不超过\\(\\frac{1}{12}\\)。",
       "teacherOnlyChecks": [
-        "使用积分绝对值不等式并区分取等条件；完整计算积分端点线性项。"
+        "使用积分绝对值不等式并区分取等条件；完整计算积分端点线性项。",
+        "重算∫₀¹x(1−x)/2=1/12；|∫E|≤∫|E|不是一般等号；合法一次函数核全部原条件。"
       ],
       "prerequisites": [
         "D18-concept-02",
-        "D05-concept-01"
+        "D05-concept-01",
+        "D18-concept-01",
+        "D12-concept-02",
+        "D09-concept-01"
       ],
       "withinParentPrerequisiteRangeIds": [],
       "taughtSourceEventId": "D23-question-11",
@@ -16121,23 +16124,23 @@
           "minutes": 2
         },
         {
-          "action": "独立完成现行核答第1段全部动作",
+          "action": "独立完成：保留共同条件：f具有二阶导数，f′(0)=f′(1)，|f″(x)|≤1。令E(x)=f(x)-(1-x)f(0)-xf(1)；第一问已给出|E(x)|≤\\(\\frac{x(1-x)}2\\)，端点E(0)=E(1)=0。",
           "minutes": 3
         },
         {
-          "action": "独立完成现行核答第2段全部动作",
+          "action": "独立完成：因为f可导所以连续，E及|E|在[0,1]连续可积；先算∫₀¹[(1-x)f(0)+xf(1)]dx=\\(\\frac{f(0)+f(1)}2\\)。",
           "minutes": 3
         },
         {
-          "action": "独立完成现行核答第3段全部动作",
+          "action": "独立完成：所以|∫₀¹f(x)dx-\\(\\frac{f(0)+f(1)}2\\)|=|∫₀¹E(x)dx|≤∫₀¹|E(x)|dx≤(\\(\\frac{1}{2}\\))∫₀¹x(1-x)dx。",
           "minutes": 3
         },
         {
-          "action": "独立完成现行核答第4段全部动作",
+          "action": "独立完成：计算右端=(\\(\\frac{1}{2}\\))[\\(\\frac{x^2}{2}\\)-\\(\\frac{x^3}3\\)]₀¹=(\\(\\frac{1}{2}\\))(\\(\\frac{1}{2}\\)-\\(\\frac{1}{3}\\))=\\(\\frac{1}{12}\\)，得到原问全部结论。",
           "minutes": 3
         },
         {
-          "action": "独立完成现行核答第5段全部动作",
+          "action": "独立完成：回查：|∫E|≤∫|E|一般不是等号；第一问的界在整个积分区间适用；保留端点导数相等条件，但这条推导无需额外使用它，也不假设f″连续。",
           "minutes": 3
         },
         {
@@ -16170,7 +16173,7 @@
       "defaultCapacityBound": "候选未预占；无合格单槽则未排，不把散余跨天拼成整题",
       "failure": {
         "teacherText": "资料/教学备课母本/逐题备课/M2-2024-Q21.md",
-        "section": "本原问的为什么先这样做、第一动作、有效步骤、核对",
+        "section": "## M2-2024-Q21-P02",
         "returnTask": "证明积分与端点梯形值之差的绝对值不超过\\(\\frac{1}{12}\\)。",
         "sourceBudget": {
           "primary": [
@@ -16215,18 +16218,21 @@
       "studentRequest": "独立阅读本次原题面，自己决定起笔和方法，交齐本原问全部所求及必要依据。提交前不显示方法、类型或核对点。",
       "completeRequiredOutputs": "证明二阶导非负与所有区间中点积分平均不等式等价",
       "teacherOnlyChecks": [
-        "充分性和必要性都使用明确的二阶连续条件；必要性中的区间可按假设的负点选取，不能把待证非负当已知。"
+        "充分性和必要性都使用明确的二阶连续条件；必要性中的区间可按假设的负点选取，不能把待证非负当已知。",
+        "交换a、b平均不变；对称区间一次项积分为0；必要性严格负来自统一c<0。"
       ],
       "prerequisites": [
         "D17-concept-01",
         "D18-concept-01",
         "D05-concept-01",
-        "D18-concept-02"
+        "D18-concept-02",
+        "D12-concept-02",
+        "D09-concept-01"
       ],
       "withinParentPrerequisiteRangeIds": [],
       "taughtSourceEventId": "D27-paper-01",
       "earliestAnswerReleaseEventId": "D28-paper_teach-01",
-      "earliestDelayedDay": 30,
+      "earliestDelayedDay": 28,
       "plannedMinutes": 25,
       "estimateSource": "现行保护后讲练包完整独做与反馈分钟；须完整教学实际已发生后才启用",
       "notObserved": true,
@@ -16257,7 +16263,7 @@
       "defaultCapacityBound": "候选未预占；无合格单槽则未排，不把散余跨天拼成整题",
       "failure": {
         "teacherText": "资料/教学备课母本/教师专用预留题/M2-2022-Q21.md",
-        "section": "本原问的为什么先这样做、第一动作、有效步骤、核对",
+        "section": "## M2-2022-Q21-WHOLE",
         "returnTask": "证明二阶导非负与所有区间中点积分平均不等式等价",
         "sourceBudget": {
           "primary": [],
@@ -16316,11 +16322,14 @@
         "c取在内部才可用极值必要条件；不能由导数为零反推一定是极值。",
         "两端在同一点c展开，两个余项点u、v不同但均在内部。",
         "M只取两个已知内部点的较大值，不拿闭区间上可能在端点的最大点充当η。",
-        "平方和系数、端点差和不等式方向保持正确。"
+        "平方和系数、端点差和不等式方向保持正确。",
+        "平方和(a−c)²+(a+c)²=2(a²+c²)，两余项点在内部；不继承第一问f(0)=0。"
       ],
       "prerequisites": [
         "D18-concept-01",
-        "D18-concept-02"
+        "D18-concept-02",
+        "D12-concept-02",
+        "D09-concept-01"
       ],
       "withinParentPrerequisiteRangeIds": [],
       "taughtSourceEventId": "D28-question-01",
@@ -16336,15 +16345,15 @@
           "minutes": 2
         },
         {
-          "action": "独立完成现行核答第1段全部动作",
+          "action": "独立完成：取内部极值点 \\(c\\in(-a,a)\\)，由可导函数内点极值的必要条件有 \\(f^{\\prime}(c)=0\\)。在同一c处分别向两个端点二阶展开，存在 \\(u\\in(c,a)\\)、\\(v\\in(-a,c)\\)，使 \\(f(a)=f(c)+\\dfrac12f^{\\prime\\prime}(u)(a-c)^2\\)，\\(f(-a)=f(c)+\\dfrac12f^{\\prime\\prime}(v)(a+c)^2\\)。",
           "minutes": 3
         },
         {
-          "action": "独立完成现行核答第2段全部动作",
+          "action": "独立完成：令 \\(M=\\max\\{|f^{\\prime\\prime}(u)|,|f^{\\prime\\prime}(v)|\\}\\)。两式相减并取绝对值，得到 \\(|f(a)-f(-a)|\\le\\dfrac M2[(a-c)^2+(a+c)^2]=M(a^2+c^2)\\le2a^2M\\)。",
           "minutes": 3
         },
         {
-          "action": "独立完成现行核答第3段全部动作",
+          "action": "独立完成：\\(u,v\\) 都在 \\((-a,a)\\) 内，取其中使二阶导数绝对值等于M的那个点为 \\(\\eta\\)。因 \\(a>0\\)，除以 \\(2a^2\\) 即得 \\(|f^{\\prime\\prime}(\\eta)|\\ge\\dfrac{|f(a)-f(-a)|}{2a^2}\\)。",
           "minutes": 3
         },
         {
@@ -16372,10 +16381,17 @@
       "defaultCapacityBound": "候选未预占；无合格单槽则未排，不把散余跨天拼成整题",
       "failure": {
         "teacherText": "资料/教学备课母本/逐题备课/M2-2023-Q21.md",
-        "section": "本问的条件用途、第一笔、规范答卷",
+        "section": "## M2-2023-Q21-P02",
         "returnTask": "若 \\(f(x)\\) 在 \\((-a,a)\\) 内取得极值，则存在 \\(\\eta\\in(-a,a)\\)，使得 \\(|f^{\\prime\\prime}(\\eta)|\\ge\\dfrac{|f(a)-f(-a)|}{2a^2}\\)。",
         "sourceBudget": {
-          "primary": [],
+          "primary": [
+            {
+              "eventId": "D30-review_spare-01",
+              "day": 30,
+              "capacityMinutes": 1,
+              "condition": "先前已教/已交范围；D30实际未占共享余额足够补讲及完整返回；D29不能借未来槽即时宣布完成"
+            }
+          ],
           "reviewPair": {
             "paperYear": 2022,
             "submissionEventId": "D27-paper-01",
@@ -18059,13 +18075,13 @@
                 "eventId": "D30-review_spare-01",
                 "minutes": 25,
                 "displacedEventId": "D26-question-01",
-                "condition": "仅在D30尚空且真实前置完成时；多个候选竞争同71分钟。"
+                "condition": "仅在真实前置完成且本候选所需25分钟返回已经取得真实足额容量、并与其他必要返回去重后启用；当前D30共享余量仅1分钟，不能据本候选登记预授25分钟。无足额容量保留未安排，不借保持或休息，不加第31天。"
               },
               {
                 "eventId": "D30-review_spare-01",
                 "minutes": 25,
                 "displacedEventId": "D26-question-02",
-                "condition": "仅在D30尚空且真实前置完成时；多个候选竞争同71分钟。"
+                "condition": "仅在真实前置完成且本候选所需25分钟返回已经取得真实足额容量、并与其他必要返回去重后启用；当前D30共享余量仅1分钟，不能据本候选登记预授25分钟。无足额容量保留未安排，不借保持或休息，不加第31天。"
               }
             ],
             "allocationLedgerFields": [
@@ -20471,13 +20487,13 @@
                 "eventId": "D30-review_spare-01",
                 "minutes": 25,
                 "displacedEventId": "D26-question-01",
-                "condition": "仅在D30尚空且真实前置完成时；多个候选竞争同71分钟。"
+                "condition": "仅在真实前置完成且本候选所需25分钟返回已经取得真实足额容量、并与其他必要返回去重后启用；当前D30共享余量仅1分钟，不能据本候选登记预授25分钟。无足额容量保留未安排，不借保持或休息，不加第31天。"
               },
               {
                 "eventId": "D30-review_spare-01",
                 "minutes": 25,
                 "displacedEventId": "D26-question-02",
-                "condition": "仅在D30尚空且真实前置完成时；多个候选竞争同71分钟。"
+                "condition": "仅在真实前置完成且本候选所需25分钟返回已经取得真实足额容量、并与其他必要返回去重后启用；当前D30共享余量仅1分钟，不能据本候选登记预授25分钟。无足额容量保留未安排，不借保持或休息，不加第31天。"
               }
             ],
             "allocationLedgerFields": [
@@ -20926,13 +20942,13 @@
                 "eventId": "D30-review_spare-01",
                 "minutes": 25,
                 "displacedEventId": "D26-question-01",
-                "condition": "仅在D30尚空且真实前置完成时；多个候选竞争同71分钟。"
+                "condition": "仅在真实前置完成且本候选所需25分钟返回已经取得真实足额容量、并与其他必要返回去重后启用；当前D30共享余量仅1分钟，不能据本候选登记预授25分钟。无足额容量保留未安排，不借保持或休息，不加第31天。"
               },
               {
                 "eventId": "D30-review_spare-01",
                 "minutes": 25,
                 "displacedEventId": "D26-question-02",
-                "condition": "仅在D30尚空且真实前置完成时；多个候选竞争同71分钟。"
+                "condition": "仅在真实前置完成且本候选所需25分钟返回已经取得真实足额容量、并与其他必要返回去重后启用；当前D30共享余量仅1分钟，不能据本候选登记预授25分钟。无足额容量保留未安排，不借保持或休息，不加第31天。"
               }
             ],
             "allocationLedgerFields": [
@@ -22026,13 +22042,13 @@
                 "eventId": "D30-review_spare-01",
                 "minutes": 25,
                 "displacedEventId": "D26-question-01",
-                "condition": "仅在D30尚空且真实前置完成时；多个候选竞争同71分钟。"
+                "condition": "仅在真实前置完成且本候选所需25分钟返回已经取得真实足额容量、并与其他必要返回去重后启用；当前D30共享余量仅1分钟，不能据本候选登记预授25分钟。无足额容量保留未安排，不借保持或休息，不加第31天。"
               },
               {
                 "eventId": "D30-review_spare-01",
                 "minutes": 25,
                 "displacedEventId": "D26-question-02",
-                "condition": "仅在D30尚空且真实前置完成时；多个候选竞争同71分钟。"
+                "condition": "仅在真实前置完成且本候选所需25分钟返回已经取得真实足额容量、并与其他必要返回去重后启用；当前D30共享余量仅1分钟，不能据本候选登记预授25分钟。无足额容量保留未安排，不借保持或休息，不加第31天。"
               }
             ],
             "allocationLedgerFields": [
@@ -23995,7 +24011,8 @@
       "teacherOnlyChecks": [
         "求得横坐标后还须回代求极值",
         "分母不影响符号但要说明为正",
-        "首步方程须与原卷x³+y³−3x+3y−2=0逐项一致，不能抄成3y³、9y、−8。"
+        "首步方程须与原卷x³+y³−3x+3y−2=0逐项一致，不能抄成3y³、9y、−8。",
+        "代x=±1回原方程核y=0、1，分母1+y²恒正；位置和极值分别交。"
       ],
       "prerequisites": [
         "D13-concept-02",
@@ -24015,15 +24032,15 @@
           "minutes": 2
         },
         {
-          "action": "独立完成现行核答第1段全部动作",
+          "action": "独立完成：求y′=\\(\\frac{1-x^2}{1+y^2}\\)，驻点x=−1、1。",
           "minutes": 3
         },
         {
-          "action": "独立完成现行核答第2段全部动作",
+          "action": "独立完成：回代原式分别得y=0、1。",
           "minutes": 3
         },
         {
-          "action": "独立完成现行核答第3段全部动作",
+          "action": "独立完成：导数在(−∞,−1)、(−1,1)、(1,∞)符号为负、正、负，得极小值0和极大值1。",
           "minutes": 3
         },
         {
@@ -24051,7 +24068,7 @@
       "defaultCapacityBound": "候选未预占；无合格单槽则未排，不把散余跨天拼成整题",
       "failure": {
         "teacherText": "资料/教学备课母本/逐题备课/M2-2017-Q18.md",
-        "section": "本原问的为什么先这样做、第一动作、有效步骤、核对",
+        "section": "## M2-2017-Q18-WHOLE",
         "returnTask": "求由三次方程定义的y(x)的极值。",
         "sourceBudget": {
           "primary": [],
@@ -24103,13 +24120,13 @@
                 "eventId": "D30-review_spare-01",
                 "minutes": 25,
                 "displacedEventId": "D26-question-01",
-                "condition": "仅在D30尚空且真实前置完成时；多个候选竞争同71分钟。"
+                "condition": "仅在真实前置完成且本候选所需25分钟返回已经取得真实足额容量、并与其他必要返回去重后启用；当前D30共享余量仅1分钟，不能据本候选登记预授25分钟。无足额容量保留未安排，不借保持或休息，不加第31天。"
               },
               {
                 "eventId": "D30-review_spare-01",
                 "minutes": 25,
                 "displacedEventId": "D26-question-02",
-                "condition": "仅在D30尚空且真实前置完成时；多个候选竞争同71分钟。"
+                "condition": "仅在真实前置完成且本候选所需25分钟返回已经取得真实足额容量、并与其他必要返回去重后启用；当前D30共享余量仅1分钟，不能据本候选登记预授25分钟。无足额容量保留未安排，不借保持或休息，不加第31天。"
               }
             ],
             "allocationLedgerFields": [
@@ -25340,13 +25357,13 @@
                 "eventId": "D30-review_spare-01",
                 "minutes": 25,
                 "displacedEventId": "D26-question-01",
-                "condition": "仅在D30尚空且真实前置完成时；多个候选竞争同71分钟。"
+                "condition": "仅在真实前置完成且本候选所需25分钟返回已经取得真实足额容量、并与其他必要返回去重后启用；当前D30共享余量仅1分钟，不能据本候选登记预授25分钟。无足额容量保留未安排，不借保持或休息，不加第31天。"
               },
               {
                 "eventId": "D30-review_spare-01",
                 "minutes": 25,
                 "displacedEventId": "D26-question-02",
-                "condition": "仅在D30尚空且真实前置完成时；多个候选竞争同71分钟。"
+                "condition": "仅在真实前置完成且本候选所需25分钟返回已经取得真实足额容量、并与其他必要返回去重后启用；当前D30共享余量仅1分钟，不能据本候选登记预授25分钟。无足额容量保留未安排，不借保持或休息，不加第31天。"
               }
             ],
             "allocationLedgerFields": [
@@ -26131,13 +26148,13 @@
                 "eventId": "D30-review_spare-01",
                 "minutes": 25,
                 "displacedEventId": "D26-question-01",
-                "condition": "仅在D30尚空且真实前置完成时；多个候选竞争同71分钟。"
+                "condition": "仅在真实前置完成且本候选所需25分钟返回已经取得真实足额容量、并与其他必要返回去重后启用；当前D30共享余量仅1分钟，不能据本候选登记预授25分钟。无足额容量保留未安排，不借保持或休息，不加第31天。"
               },
               {
                 "eventId": "D30-review_spare-01",
                 "minutes": 25,
                 "displacedEventId": "D26-question-02",
-                "condition": "仅在D30尚空且真实前置完成时；多个候选竞争同71分钟。"
+                "condition": "仅在真实前置完成且本候选所需25分钟返回已经取得真实足额容量、并与其他必要返回去重后启用；当前D30共享余量仅1分钟，不能据本候选登记预授25分钟。无足额容量保留未安排，不借保持或休息，不加第31天。"
               }
             ],
             "allocationLedgerFields": [
@@ -28143,13 +28160,13 @@
                 "eventId": "D30-review_spare-01",
                 "minutes": 25,
                 "displacedEventId": "D26-question-01",
-                "condition": "仅在D30尚空且真实前置完成时；多个候选竞争同71分钟。"
+                "condition": "仅在真实前置完成且本候选所需25分钟返回已经取得真实足额容量、并与其他必要返回去重后启用；当前D30共享余量仅1分钟，不能据本候选登记预授25分钟。无足额容量保留未安排，不借保持或休息，不加第31天。"
               },
               {
                 "eventId": "D30-review_spare-01",
                 "minutes": 25,
                 "displacedEventId": "D26-question-02",
-                "condition": "仅在D30尚空且真实前置完成时；多个候选竞争同71分钟。"
+                "condition": "仅在真实前置完成且本候选所需25分钟返回已经取得真实足额容量、并与其他必要返回去重后启用；当前D30共享余量仅1分钟，不能据本候选登记预授25分钟。无足额容量保留未安排，不借保持或休息，不加第31天。"
               }
             ],
             "allocationLedgerFields": [
@@ -29713,13 +29730,13 @@
                 "eventId": "D30-review_spare-01",
                 "minutes": 25,
                 "displacedEventId": "D26-question-01",
-                "condition": "仅在D30尚空且真实前置完成时；多个候选竞争同71分钟。"
+                "condition": "仅在真实前置完成且本候选所需25分钟返回已经取得真实足额容量、并与其他必要返回去重后启用；当前D30共享余量仅1分钟，不能据本候选登记预授25分钟。无足额容量保留未安排，不借保持或休息，不加第31天。"
               },
               {
                 "eventId": "D30-review_spare-01",
                 "minutes": 25,
                 "displacedEventId": "D26-question-02",
-                "condition": "仅在D30尚空且真实前置完成时；多个候选竞争同71分钟。"
+                "condition": "仅在真实前置完成且本候选所需25分钟返回已经取得真实足额容量、并与其他必要返回去重后启用；当前D30共享余量仅1分钟，不能据本候选登记预授25分钟。无足额容量保留未安排，不借保持或休息，不加第31天。"
               }
             ],
             "allocationLedgerFields": [

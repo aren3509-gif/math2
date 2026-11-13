@@ -1,0 +1,66 @@
+{
+  "schemaVersion": 1,
+  "teacherOnly": true,
+  "notLearningFacts": true,
+  "taskId": "S2-A17",
+  "rangeId": "M2-2017-Q19-P02",
+  "parentId": "M2-2017-Q19",
+  "requiredOutputs": [
+    "合法给出f(0)=0与内点c来源",
+    "在(0,c)取得d使f′(d)=0",
+    "自主构造g=ff′并验证三个零点及定理条件",
+    "得到落在(0,d)、(d,c)的两个不同点并还原目标"
+  ],
+  "fullOriginalRange": true,
+  "cleanQuestion": "资料/课堂题面/按当课释放/M2-2017-Q19.md",
+  "teacherAnswer": "资料/教学备课母本/逐题备课/M2-2017-Q19.md",
+  "prerequisiteEventIds": [
+    "D18-concept-01",
+    "D18-concept-02"
+  ],
+  "withinParentPrerequisiteRangeIds": [
+    "M2-2017-Q19-P01"
+  ],
+  "sourceTaughtEventId": "D18-question-02",
+  "sourceBindings": [
+    {
+      "path": "资料/课堂题面/按当课释放/M2-2017-Q19.md",
+      "sha256": "20b0389927ad9016fe8b0f517b4451ff6e6782504a2eaace20f33485b34199f5"
+    },
+    {
+      "path": "资料/教学备课母本/逐题备课/M2-2017-Q19.md",
+      "sha256": "1c56c5fdb5c7608fdcee888fe56db055737db44a26fa95ef24f89d64db0471d3"
+    }
+  ],
+  "plannedMinutes": 14,
+  "minuteBreakdown": [
+    {
+      "action": "读完整条件、本问及合法前问承接",
+      "minutes": 2
+    },
+    {
+      "action": "从f的0与c零点得到有序内部d",
+      "minutes": 3
+    },
+    {
+      "action": "自主匹配g=ff′并核三个零点与正则条件",
+      "minutes": 3
+    },
+    {
+      "action": "在不重叠两区间用罗尔、还原并核不同",
+      "minutes": 3
+    },
+    {
+      "action": "提交与核答反馈",
+      "minutes": 3
+    }
+  ],
+  "estimateBasis": "按实际数学动作合并公式及其说明，完整保留原问全部条件、所求和核答；不是按编号段数机械乘3。读题2+每组实际数学动作3+反馈3；均未实测，真实完整估时或历史实耗更长时上调。",
+  "formerEstimateIssue": "逐组实际核对现行教师核答，不从类型名推断步骤。",
+  "failureReturn": {
+    "teacherText": "资料/教学备课母本/逐题备课/M2-2017-Q19.md",
+    "specificProduct": "证明ff″+(f′)²在(0,1)至少有两个不同零点。",
+    "instruction": "仅补原答最早缺口并返回所有未交输出；另核真实完整资源，不自动借休息或下一日。"
+  },
+  "gate": "本原问正式完整首教且全部所求正确重建和反馈；所有前置与同父前问真实完成；最近帮助后跨自然日；本次无帮助、全部原问正确才记完整保持。手写不清、漏问和受助分别保存，来源/数学由教师亲核。"
+}

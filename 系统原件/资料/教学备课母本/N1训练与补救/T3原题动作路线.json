@@ -1165,7 +1165,7 @@
         "day": 11,
         "source": "资料/教学备课母本/概念与方法/极限比值与等价替换入口.md",
         "concreteAction": "在当前趋向下求首个非零主项，再以比值判阶。",
-        "sha256": "e83d14749b4396040d1532f4cb077c5ef27b90d6983410500a61532010e93015"
+        "sha256": "4a84e0c6a0b3946f26ea5d43962b35b3723e319f594ca2569b9220a2e2d6fb93"
       },
       "fixedCompleteRetentionMissing": false,
       "representativeEventId": "D19-question-05",
@@ -1217,7 +1217,7 @@
             },
             {
               "path": "资料/教学备课母本/逐题备课/M2-2016-Q01.md",
-              "sha256": "d1c76cbb15e6537434cf56362cc082dcb39a2cd48af9f9e9a96fb2fa5103a852"
+              "sha256": "c234d09c0dceb2409e6ed13405074da21544bbd5a8c8ec347481d1a477a4df9e"
             }
           ],
           "plannedTeachingRoleDoesNotProveHelp": true
@@ -1270,7 +1270,7 @@
             },
             {
               "path": "资料/教学备课母本/N1训练与补救/复验核答/D17-retest-01.md",
-              "sha256": "3a7b79d870487d74a38a0ae9e205ddd0d8779b7623ff85e325fdd19eadcaec6e"
+              "sha256": "4a78c26c8062d22c81d2bc5ab1c60cb9843c870efac51db87b2b13e0ff289d10"
             }
           ],
           "plannedTeachingRoleDoesNotProveHelp": true
@@ -1323,7 +1323,7 @@
             },
             {
               "path": "资料/教学备课母本/逐题备课/M2-2020-Q01.md",
-              "sha256": "023c3c35957c0de8aa270ee9590bd2aae56f6dccbe23a2f0b6c6b527e3ea0391"
+              "sha256": "948974e47ba3ac3bfc16faafb3c3d279994ed59813d947aa78b65a37be02ac68"
             }
           ],
           "plannedTeachingRoleDoesNotProveHelp": true
@@ -1374,7 +1374,7 @@
             },
             {
               "path": "资料/教学备课母本/教师专用预留题/M2-2021-Q01.md",
-              "sha256": "6d62730ec8cfc347b6f90e5ebb5a883174022e7bfb0d0b66743a43eb2f9f9dd8"
+              "sha256": "be13c62d9141311b12360bc07a471d5e0028e8129614a7492d5f8781f56fd03e"
             }
           ],
           "plannedTeachingRoleDoesNotProveHelp": true
@@ -1427,7 +1427,7 @@
             },
             {
               "path": "资料/教学备课母本/N1训练与补救/复验核答/D26-retest-02.md",
-              "sha256": "8b4997c2e5a2868de6b310979a1e65b8df15d1a63448e4c4ba093a8c7b34787e"
+              "sha256": "66a7f60b3222157f1119807b559fb880c02c9f12e7c623c0a4bdc46203205fee"
             }
           ],
           "plannedTeachingRoleDoesNotProveHelp": true
@@ -1636,7 +1636,7 @@
         "day": 18,
         "source": "资料/教学备课母本/M1概念实做/微分应用-D18-中值与构造.md",
         "concreteAction": "从所求导数结构选具体辅助对象，逐条核端点与定理条件。",
-        "sha256": "16e38ec311be87f2ba818e47231ed852b1f02aa76234a7bc5caf89b7023be7e9"
+        "sha256": "ee058e5e334f58c42158f1fb7f80251f87232d836f89ee13545f8d540aa3ecb1"
       },
       "fixedCompleteRetentionMissing": false,
       "representativeEventId": "D22-question-10",
@@ -1664,21 +1664,22 @@
           "assistedAsWritten": true,
           "attemptInstruction": "沿现行完整正文教当前必要连接后给一个连贯接手；原稿已给方法照实保留受助，不能按完整输出齐就授自主选法。",
           "afterSubmissionChecks": [
-            "中间点及所用区间来源",
-            "乘积导数是否完整",
-            "定理条件逐次成立",
-            "两个零点由不相交区间保证不同"
+            "两次罗尔须落在互不重叠区间才保证不同",
+            "不能只从f两个零点推出g′两个零点而省中间点",
+            "辅助函数求导核回目标，代回全部等值点；要两个不同点时写出不相交开区间。"
           ],
           "remediation": {
             "text": "若只得一个零点，回本问P02核答分区间罗尔链；返回两个不同内点的完整证明。",
             "teacherText": "资料/教学备课母本/逐题备课/M2-2017-Q19.md",
-            "section": "本原问的为什么先这样做、第一动作、有效步骤、核对",
+            "section": "## M2-2017-Q19-P02",
             "returnProduct": "证明ff″+(f′)²在(0,1)至少有两个不同零点。",
             "budgetAuthority": "当前原问failureReturn；复验按自身N1FailureRouting。无足额真实位置保留未排，不占新固定分钟。"
           },
           "prerequisiteEventIds": [
             "D18-concept-01",
-            "D18-concept-02"
+            "D18-concept-02",
+            "D12-concept-02",
+            "D09-concept-01"
           ],
           "additionalEarlierEventIds": [],
           "independenceCertified": false,
@@ -1690,7 +1691,7 @@
             },
             {
               "path": "资料/教学备课母本/逐题备课/M2-2017-Q19.md",
-              "sha256": "1c56c5fdb5c7608fdcee888fe56db055737db44a26fa95ef24f89d64db0471d3"
+              "sha256": "cc570e4efd72b4c0c39b133133860ebc4b0310661381c9c611b0912376ae06d2"
             }
           ],
           "plannedTeachingRoleDoesNotProveHelp": true
@@ -1717,15 +1718,13 @@
           "assistedAsWritten": true,
           "attemptInstruction": "沿现行完整正文教当前必要连接后给一个连贯接手；原稿已给方法照实保留受助，不能按完整输出齐就授自主选法。",
           "afterSubmissionChecks": [
-            "f(1)=0由同上下限得出",
-            "辅助函数两端相等及定理条件",
-            "内点导数为零",
-            "回译原目标且ξ范围正确"
+            "两点ξ与η均须在(1,2)；f的积分下限为1；第二问含系数ln2；不是假设待证点存在，而是先展示同值端点。",
+            "辅助函数求导核回目标，代回全部等值点；要两个不同点时写出不相交开区间。"
           ],
           "remediation": {
             "text": "若把f(1)当e，回本问核答积分端点与H两端零值；返回完整P01存在性证明。",
             "teacherText": "资料/教学备课母本/逐题备课/M2-2020-Q20.md",
-            "section": "本原问的为什么先这样做、第一动作、有效步骤、核对",
+            "section": "## M2-2020-Q20-P01",
             "returnProduct": "证明存在ξ∈(1,2)使f(ξ)=(2-ξ)e^(ξ²)",
             "budgetAuthority": "当前原问failureReturn；复验按自身N1FailureRouting。无足额真实位置保留未排，不占新固定分钟。"
           },
@@ -1742,7 +1741,7 @@
             },
             {
               "path": "资料/教学备课母本/逐题备课/M2-2020-Q20.md",
-              "sha256": "df50d19b3db4b6ccb60ab4bac8895eb76942607c3e84daa5ea941b44b7bc44d8"
+              "sha256": "ec5f770dcc788e45193a87294ffb26af0aead1db544d364020f91631929b9a73"
             }
           ],
           "plannedTeachingRoleDoesNotProveHelp": true
@@ -1769,15 +1768,13 @@
           "assistedAsWritten": true,
           "attemptInstruction": "沿现行完整正文教当前必要连接后给一个连贯接手；原稿已给方法照实保留受助，不能按完整输出齐就授自主选法。",
           "afterSubmissionChecks": [
-            "两个函数连续可导",
-            "增量分母ln2和导数分母非零",
-            "完整增量比与导数比",
-            "回译ln2系数及独立η范围"
+            "两点ξ与η均须在(1,2)；f的积分下限为1；第二问含系数ln2；第二问独立使用共同定义，不需第一问的ξ。",
+            "柯西先用交叉相乘式；再核ln2与1/η非零，η不与前问ξ强合。"
           ],
           "remediation": {
             "text": "若漏ln2或倒置η，回本问P02核答两个完整比值；返回P02完整等式和存在点依据。",
             "teacherText": "资料/教学备课母本/逐题备课/M2-2020-Q20.md",
-            "section": "本原问的为什么先这样做、第一动作、有效步骤、核对",
+            "section": "## M2-2020-Q20-P02",
             "returnProduct": "证明存在η∈(1,2)使f(2)=ln2·ηe^(η²)",
             "budgetAuthority": "当前原问failureReturn；复验按自身N1FailureRouting。无足额真实位置保留未排，不占新固定分钟。"
           },
@@ -1794,7 +1791,7 @@
             },
             {
               "path": "资料/教学备课母本/逐题备课/M2-2020-Q20.md",
-              "sha256": "df50d19b3db4b6ccb60ab4bac8895eb76942607c3e84daa5ea941b44b7bc44d8"
+              "sha256": "ec5f770dcc788e45193a87294ffb26af0aead1db544d364020f91631929b9a73"
             }
           ],
           "plannedTeachingRoleDoesNotProveHelp": true
@@ -1821,15 +1818,13 @@
           "assistedAsWritten": true,
           "attemptInstruction": "沿现行完整正文教当前必要连接后给一个连贯接手；原稿已给方法照实保留受助，不能按完整输出齐就授自主选法。",
           "afterSubmissionChecks": [
-            "F有明确定义",
-            "连续性到F导数的依据",
-            "端点/中值关系按本问核全",
-            "原问内点零值证明完整"
+            "F(x)=∫₀ˣf(t)dt，因f连续有F′=f；F(1)−F(0)=1。；Lagrange给c∈(0,1)且f(c)=1=f(1)；在[c,1]用Rolle，所得ξ∈(c,1)仍在(0,1)。；本问不使用P02才定义的p、q，不要求f″连续。。",
+            "辅助函数求导核回目标，代回全部等值点；要两个不同点时写出不相交开区间。"
           ],
           "remediation": {
             "text": "若未定义F即使用，回本问核答第一笔和中值构造正文；返回F定义到一阶内点零值的完整证明。",
             "teacherText": "资料/教学备课母本/逐题备课/M2-2019-Q21.md",
-            "section": "本原问的为什么先这样做、第一动作、有效步骤、核对",
+            "section": "## M2-2019-Q21-P01",
             "returnProduct": "证明一阶导内点零值",
             "budgetAuthority": "当前原问failureReturn；复验按自身N1FailureRouting。无足额真实位置保留未排，不占新固定分钟。"
           },
@@ -1846,7 +1841,7 @@
             },
             {
               "path": "资料/教学备课母本/逐题备课/M2-2019-Q21.md",
-              "sha256": "f90e331c1645511f446184c669469d997db972e7e386e0d6468fca7879e6ddc3"
+              "sha256": "9f92aed991746b17d4fe1c2989b8567468ae51eacd0aa0ccae737c945f324356"
             }
           ],
           "plannedTeachingRoleDoesNotProveHelp": true

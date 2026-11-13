@@ -1,0 +1,459 @@
+{
+  "reviewKind": "system_method_final_audit",
+  "scope": "方法体系准备终审，最终增量首冻失败证据",
+  "passed": false,
+  "sourceRoot": "/workspace/math2-k4b-release",
+  "baselineCommit": "17ebba484091289540e525d4b6b9edb61391f707",
+  "issues": [
+    {
+      "id": "K5-SYS-08",
+      "kind": "escaped_pipe_split_corrupted_current_required_output",
+      "rows": [
+        {
+          "file": "系统原件/资料/教学备课母本/同型训练索引.md",
+          "line": 1110,
+          "rangeId": "M2-2021-Q18-WHOLE",
+          "old": "|M2-2021-Q18-WHOLE，D25 D25-paper-01，保护|求$f(x)=\\frac{x\\|x\\、D17-concept-01、D17-concept-02、D12-concept-01、D12-concept-02|}{1+x}$的全部凹凸区间和全部渐近线。|D17-concept-01、D17-concept-02|[净题](D:/ChatGPT/数二手册/带学系统/资料/课堂题面/待独立时释放/M2-2021-Q18.md)；[核答](D:/ChatGPT/数二手册/带学系统/资料/教学备课母本/教师专用预留题/M2-2021-Q18.md)|",
+          "suggestedNew": "|M2-2021-Q18-WHOLE，D25 D25-paper-01，保护|求$f(x)=\\frac{x\\|x\\|}{1+x}$的全部凹凸区间和全部渐近线。|D17-concept-01、D17-concept-02、D12-concept-01、D12-concept-02|[净题](D:/ChatGPT/数二手册/带学系统/资料/课堂题面/待独立时释放/M2-2021-Q18.md)；[核答](D:/ChatGPT/数二手册/带学系统/资料/教学备课母本/教师专用预留题/M2-2021-Q18.md)|",
+          "sourceRawSHA256": "930f480295aea79459013d07d72185162de80fa820576de664004e88af27ac74"
+        },
+        {
+          "file": "系统原件/方案/覆盖与容量/题型母题逐日分配.md",
+          "line": 1112,
+          "rangeId": "M2-2021-Q18-WHOLE",
+          "old": "|M2-2021-Q18-WHOLE，D25 D25-paper-01，保护|求$f(x)=\\frac{x\\|x\\、D17-concept-01、D17-concept-02、D12-concept-01、D12-concept-02|}{1+x}$的全部凹凸区间和全部渐近线。|D17-concept-01、D17-concept-02|[净题](D:/ChatGPT/数二手册/带学系统/资料/课堂题面/待独立时释放/M2-2021-Q18.md)；[核答](D:/ChatGPT/数二手册/带学系统/资料/教学备课母本/教师专用预留题/M2-2021-Q18.md)|",
+          "suggestedNew": "|M2-2021-Q18-WHOLE，D25 D25-paper-01，保护|求$f(x)=\\frac{x\\|x\\|}{1+x}$的全部凹凸区间和全部渐近线。|D17-concept-01、D17-concept-02、D12-concept-01、D12-concept-02|[净题](D:/ChatGPT/数二手册/带学系统/资料/课堂题面/待独立时释放/M2-2021-Q18.md)；[核答](D:/ChatGPT/数二手册/带学系统/资料/教学备课母本/教师专用预留题/M2-2021-Q18.md)|",
+          "sourceRawSHA256": "90687d545344d05433e09dd41b6ff0312b9110b77b366b6a197f934c39e8822e"
+        }
+      ],
+      "checkedScope": [
+        {
+          "file": "系统原件/资料/教学备课母本/同型训练索引.md",
+          "line": 961,
+          "rangeId": "M2-2025-Q12-WHOLE",
+          "splitColumns": 4,
+          "actualPrerequisitesCell": "D17-concept-02、D12-concept-01、D12-concept-02",
+          "required": [
+            "D17-concept-02",
+            "D12-concept-01",
+            "D12-concept-02"
+          ],
+          "passed": true
+        },
+        {
+          "file": "系统原件/资料/教学备课母本/同型训练索引.md",
+          "line": 1110,
+          "rangeId": "M2-2021-Q18-WHOLE",
+          "splitColumns": 5,
+          "actualPrerequisitesCell": "}{1+x}$的全部凹凸区间和全部渐近线。",
+          "required": [
+            "D17-concept-01",
+            "D17-concept-02",
+            "D12-concept-01",
+            "D12-concept-02"
+          ],
+          "passed": false
+        },
+        {
+          "file": "系统原件/资料/教学备课母本/同型训练索引.md",
+          "line": 1263,
+          "rangeId": "M2-2017-Q19-P02",
+          "splitColumns": 4,
+          "actualPrerequisitesCell": "D18-concept-01、D18-concept-02、D12-concept-02、D09-concept-01",
+          "required": [
+            "D18-concept-01",
+            "D18-concept-02",
+            "D12-concept-02",
+            "D09-concept-01"
+          ],
+          "passed": true
+        },
+        {
+          "file": "系统原件/资料/教学备课母本/同型训练索引.md",
+          "line": 1377,
+          "rangeId": "M2-2023-Q21-P02",
+          "splitColumns": 4,
+          "actualPrerequisitesCell": "D18-concept-01、D18-concept-02、D12-concept-02、D09-concept-01",
+          "required": [
+            "D18-concept-01",
+            "D18-concept-02",
+            "D12-concept-02",
+            "D09-concept-01"
+          ],
+          "passed": true
+        },
+        {
+          "file": "系统原件/资料/教学备课母本/同型训练索引.md",
+          "line": 962,
+          "rangeId": "M2-2017-Q09-WHOLE",
+          "splitColumns": 4,
+          "actualPrerequisitesCell": "D17-concept-02、D12-concept-01、D12-concept-02",
+          "required": [
+            "D17-concept-02",
+            "D12-concept-01",
+            "D12-concept-02"
+          ],
+          "passed": true
+        },
+        {
+          "file": "系统原件/资料/教学备课母本/同型训练索引.md",
+          "line": 1152,
+          "rangeId": "M2-2020-Q06-WHOLE",
+          "splitColumns": 4,
+          "actualPrerequisitesCell": "D13-concept-04、D18-concept-02、D09-concept-01、D18-concept-01、D12-concept-02",
+          "required": [
+            "D13-concept-04",
+            "D18-concept-02",
+            "D09-concept-01",
+            "D18-concept-01",
+            "D12-concept-02"
+          ],
+          "passed": true
+        },
+        {
+          "file": "系统原件/资料/教学备课母本/同型训练索引.md",
+          "line": 1284,
+          "rangeId": "M2-2019-Q21-P02",
+          "splitColumns": 4,
+          "actualPrerequisitesCell": "D18-concept-01、D18-concept-02、D12-concept-02、D09-concept-01",
+          "required": [
+            "D18-concept-01",
+            "D18-concept-02",
+            "D12-concept-02",
+            "D09-concept-01"
+          ],
+          "passed": true
+        },
+        {
+          "file": "系统原件/资料/教学备课母本/同型训练索引.md",
+          "line": 1321,
+          "rangeId": "M2-2024-Q21-P01",
+          "splitColumns": 4,
+          "actualPrerequisitesCell": "D18-concept-02、D18-concept-01、D12-concept-02、D09-concept-01",
+          "required": [
+            "D18-concept-02",
+            "D18-concept-01",
+            "D12-concept-02",
+            "D09-concept-01"
+          ],
+          "passed": true
+        },
+        {
+          "file": "系统原件/资料/教学备课母本/同型训练索引.md",
+          "line": 1283,
+          "rangeId": "M2-2023-Q21-P01",
+          "splitColumns": 4,
+          "actualPrerequisitesCell": "D18-concept-01、D18-concept-02、D12-concept-02、D09-concept-01",
+          "required": [
+            "D18-concept-01",
+            "D18-concept-02",
+            "D12-concept-02",
+            "D09-concept-01"
+          ],
+          "passed": true
+        },
+        {
+          "file": "系统原件/资料/教学备课母本/同型训练索引.md",
+          "line": 958,
+          "rangeId": "M2-2016-Q09-WHOLE",
+          "splitColumns": 4,
+          "actualPrerequisitesCell": "D17-concept-02、D12-concept-01、D12-concept-02",
+          "required": [
+            "D17-concept-02",
+            "D12-concept-01",
+            "D12-concept-02"
+          ],
+          "passed": true
+        },
+        {
+          "file": "系统原件/资料/教学备课母本/同型训练索引.md",
+          "line": 1357,
+          "rangeId": "M2-2022-Q21-WHOLE",
+          "splitColumns": 4,
+          "actualPrerequisitesCell": "D17-concept-01、D18-concept-01、D05-concept-01、D18-concept-02、D12-concept-02、D09-concept-01",
+          "required": [
+            "D17-concept-01",
+            "D18-concept-01",
+            "D05-concept-01",
+            "D18-concept-02",
+            "D12-concept-02",
+            "D09-concept-01"
+          ],
+          "passed": true
+        },
+        {
+          "file": "系统原件/资料/教学备课母本/同型训练索引.md",
+          "line": 1339,
+          "rangeId": "M2-2024-Q21-P02",
+          "splitColumns": 4,
+          "actualPrerequisitesCell": "D18-concept-02、D05-concept-01、D18-concept-01、D12-concept-02、D09-concept-01",
+          "required": [
+            "D18-concept-02",
+            "D05-concept-01",
+            "D18-concept-01",
+            "D12-concept-02",
+            "D09-concept-01"
+          ],
+          "passed": true
+        },
+        {
+          "file": "系统原件/资料/教学备课母本/同型训练索引.md",
+          "line": 960,
+          "rangeId": "M2-2023-Q01-WHOLE",
+          "splitColumns": 4,
+          "actualPrerequisitesCell": "D17-concept-02、D12-concept-01、D12-concept-02",
+          "required": [
+            "D17-concept-02",
+            "D12-concept-01",
+            "D12-concept-02"
+          ],
+          "passed": true
+        },
+        {
+          "file": "系统原件/资料/教学备课母本/同型训练索引.md",
+          "line": 1227,
+          "rangeId": "M2-2016-Q21-P02",
+          "splitColumns": 4,
+          "actualPrerequisitesCell": "D13-concept-01、D13-concept-04、D18-concept-01",
+          "required": [
+            "D13-concept-01",
+            "D13-concept-04",
+            "D18-concept-01"
+          ],
+          "passed": true
+        },
+        {
+          "file": "系统原件/资料/教学备课母本/同型训练索引.md",
+          "line": 959,
+          "rangeId": "M2-2020-Q15-WHOLE",
+          "splitColumns": 4,
+          "actualPrerequisitesCell": "D17-concept-02、D12-concept-01、D12-concept-02",
+          "required": [
+            "D17-concept-02",
+            "D12-concept-01",
+            "D12-concept-02"
+          ],
+          "passed": true
+        },
+        {
+          "file": "系统原件/方案/覆盖与容量/题型母题逐日分配.md",
+          "line": 963,
+          "rangeId": "M2-2025-Q12-WHOLE",
+          "splitColumns": 4,
+          "actualPrerequisitesCell": "D17-concept-02、D12-concept-01、D12-concept-02",
+          "required": [
+            "D17-concept-02",
+            "D12-concept-01",
+            "D12-concept-02"
+          ],
+          "passed": true
+        },
+        {
+          "file": "系统原件/方案/覆盖与容量/题型母题逐日分配.md",
+          "line": 1112,
+          "rangeId": "M2-2021-Q18-WHOLE",
+          "splitColumns": 5,
+          "actualPrerequisitesCell": "}{1+x}$的全部凹凸区间和全部渐近线。",
+          "required": [
+            "D17-concept-01",
+            "D17-concept-02",
+            "D12-concept-01",
+            "D12-concept-02"
+          ],
+          "passed": false
+        },
+        {
+          "file": "系统原件/方案/覆盖与容量/题型母题逐日分配.md",
+          "line": 1265,
+          "rangeId": "M2-2017-Q19-P02",
+          "splitColumns": 4,
+          "actualPrerequisitesCell": "D18-concept-01、D18-concept-02、D12-concept-02、D09-concept-01",
+          "required": [
+            "D18-concept-01",
+            "D18-concept-02",
+            "D12-concept-02",
+            "D09-concept-01"
+          ],
+          "passed": true
+        },
+        {
+          "file": "系统原件/方案/覆盖与容量/题型母题逐日分配.md",
+          "line": 1379,
+          "rangeId": "M2-2023-Q21-P02",
+          "splitColumns": 4,
+          "actualPrerequisitesCell": "D18-concept-01、D18-concept-02、D12-concept-02、D09-concept-01",
+          "required": [
+            "D18-concept-01",
+            "D18-concept-02",
+            "D12-concept-02",
+            "D09-concept-01"
+          ],
+          "passed": true
+        },
+        {
+          "file": "系统原件/方案/覆盖与容量/题型母题逐日分配.md",
+          "line": 964,
+          "rangeId": "M2-2017-Q09-WHOLE",
+          "splitColumns": 4,
+          "actualPrerequisitesCell": "D17-concept-02、D12-concept-01、D12-concept-02",
+          "required": [
+            "D17-concept-02",
+            "D12-concept-01",
+            "D12-concept-02"
+          ],
+          "passed": true
+        },
+        {
+          "file": "系统原件/方案/覆盖与容量/题型母题逐日分配.md",
+          "line": 1154,
+          "rangeId": "M2-2020-Q06-WHOLE",
+          "splitColumns": 4,
+          "actualPrerequisitesCell": "D13-concept-04、D18-concept-02、D09-concept-01、D18-concept-01、D12-concept-02",
+          "required": [
+            "D13-concept-04",
+            "D18-concept-02",
+            "D09-concept-01",
+            "D18-concept-01",
+            "D12-concept-02"
+          ],
+          "passed": true
+        },
+        {
+          "file": "系统原件/方案/覆盖与容量/题型母题逐日分配.md",
+          "line": 1286,
+          "rangeId": "M2-2019-Q21-P02",
+          "splitColumns": 4,
+          "actualPrerequisitesCell": "D18-concept-01、D18-concept-02、D12-concept-02、D09-concept-01",
+          "required": [
+            "D18-concept-01",
+            "D18-concept-02",
+            "D12-concept-02",
+            "D09-concept-01"
+          ],
+          "passed": true
+        },
+        {
+          "file": "系统原件/方案/覆盖与容量/题型母题逐日分配.md",
+          "line": 1323,
+          "rangeId": "M2-2024-Q21-P01",
+          "splitColumns": 4,
+          "actualPrerequisitesCell": "D18-concept-02、D18-concept-01、D12-concept-02、D09-concept-01",
+          "required": [
+            "D18-concept-02",
+            "D18-concept-01",
+            "D12-concept-02",
+            "D09-concept-01"
+          ],
+          "passed": true
+        },
+        {
+          "file": "系统原件/方案/覆盖与容量/题型母题逐日分配.md",
+          "line": 1285,
+          "rangeId": "M2-2023-Q21-P01",
+          "splitColumns": 4,
+          "actualPrerequisitesCell": "D18-concept-01、D18-concept-02、D12-concept-02、D09-concept-01",
+          "required": [
+            "D18-concept-01",
+            "D18-concept-02",
+            "D12-concept-02",
+            "D09-concept-01"
+          ],
+          "passed": true
+        },
+        {
+          "file": "系统原件/方案/覆盖与容量/题型母题逐日分配.md",
+          "line": 960,
+          "rangeId": "M2-2016-Q09-WHOLE",
+          "splitColumns": 4,
+          "actualPrerequisitesCell": "D17-concept-02、D12-concept-01、D12-concept-02",
+          "required": [
+            "D17-concept-02",
+            "D12-concept-01",
+            "D12-concept-02"
+          ],
+          "passed": true
+        },
+        {
+          "file": "系统原件/方案/覆盖与容量/题型母题逐日分配.md",
+          "line": 1359,
+          "rangeId": "M2-2022-Q21-WHOLE",
+          "splitColumns": 4,
+          "actualPrerequisitesCell": "D17-concept-01、D18-concept-01、D05-concept-01、D18-concept-02、D12-concept-02、D09-concept-01",
+          "required": [
+            "D17-concept-01",
+            "D18-concept-01",
+            "D05-concept-01",
+            "D18-concept-02",
+            "D12-concept-02",
+            "D09-concept-01"
+          ],
+          "passed": true
+        },
+        {
+          "file": "系统原件/方案/覆盖与容量/题型母题逐日分配.md",
+          "line": 1341,
+          "rangeId": "M2-2024-Q21-P02",
+          "splitColumns": 4,
+          "actualPrerequisitesCell": "D18-concept-02、D05-concept-01、D18-concept-01、D12-concept-02、D09-concept-01",
+          "required": [
+            "D18-concept-02",
+            "D05-concept-01",
+            "D18-concept-01",
+            "D12-concept-02",
+            "D09-concept-01"
+          ],
+          "passed": true
+        },
+        {
+          "file": "系统原件/方案/覆盖与容量/题型母题逐日分配.md",
+          "line": 962,
+          "rangeId": "M2-2023-Q01-WHOLE",
+          "splitColumns": 4,
+          "actualPrerequisitesCell": "D17-concept-02、D12-concept-01、D12-concept-02",
+          "required": [
+            "D17-concept-02",
+            "D12-concept-01",
+            "D12-concept-02"
+          ],
+          "passed": true
+        },
+        {
+          "file": "系统原件/方案/覆盖与容量/题型母题逐日分配.md",
+          "line": 1229,
+          "rangeId": "M2-2016-Q21-P02",
+          "splitColumns": 4,
+          "actualPrerequisitesCell": "D13-concept-01、D13-concept-04、D18-concept-01",
+          "required": [
+            "D13-concept-01",
+            "D13-concept-04",
+            "D18-concept-01"
+          ],
+          "passed": true
+        },
+        {
+          "file": "系统原件/方案/覆盖与容量/题型母题逐日分配.md",
+          "line": 961,
+          "rangeId": "M2-2020-Q15-WHOLE",
+          "splitColumns": 4,
+          "actualPrerequisitesCell": "D17-concept-02、D12-concept-01、D12-concept-02",
+          "required": [
+            "D17-concept-02",
+            "D12-concept-01",
+            "D12-concept-02"
+          ],
+          "passed": true
+        }
+      ],
+      "description": "r2为MD成员表追加前置时破坏A09绝对值与列位；15范围共30行仅此2行失败，需恢复公式并将前置放真正列。"
+    }
+  ],
+  "reviewedFiles": {
+    "系统原件/资料/教学备课母本/同型训练索引.md": "930f480295aea79459013d07d72185162de80fa820576de664004e88af27ac74",
+    "系统原件/方案/覆盖与容量/题型母题逐日分配.md": "90687d545344d05433e09dd41b6ff0312b9110b77b366b6a197f934c39e8822e"
+  },
+  "previousFailedReport": "/tmp/K5-system-final-audit-round1.json",
+  "notLearningEvidence": true,
+  "limits": [
+    "保留失败冻结SHA，后续修正另出最终报告；不认证学生效果、分数或已掌握"
+  ]
+}

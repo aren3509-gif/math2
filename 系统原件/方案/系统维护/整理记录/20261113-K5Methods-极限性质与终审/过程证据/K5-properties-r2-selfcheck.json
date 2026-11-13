@@ -1,0 +1,73 @@
+{
+  "passed": true,
+  "identity": "作者r2精确修正读回；非独审与接受",
+  "checks": {
+    "directFlatMembers": 72,
+    "sequenceMembers": 36,
+    "explicitMathFields": 1098,
+    "publicSupports": 44,
+    "motherMetadata": 84,
+    "S2Tasks": 24,
+    "eventCount": 454,
+    "totalMinutes": 8982,
+    "maxDayMinutes": 300,
+    "actualMinuteActionsPreserved": 132
+  },
+  "actualT1ExpressionTests": [
+    {
+      "eventId": "D23-question-04",
+      "actualT1DependencyExpressionIncludesRequired": true,
+      "required": [
+        "D18-concept-01"
+      ]
+    },
+    {
+      "eventId": "D17-question-08",
+      "actualT1DependencyExpressionIncludesRequired": true,
+      "required": [
+        "D12-concept-02"
+      ]
+    },
+    {
+      "eventId": "D18-question-07",
+      "actualT1DependencyExpressionIncludesRequired": true,
+      "required": [
+        "D18-concept-02",
+        "D09-concept-01"
+      ]
+    }
+  ],
+  "livePrepareLimitation": "直接prepare在当前Linux路径遇既存Windows反斜杠配置FileNotFoundError；且本轮尚未由root重绑，未声称现取回归通过。此处独立执行实际T1依赖表达式，完整入口由root统一重绑后回归。",
+  "errors": [],
+  "reviewedFiles": {
+    "系统原件/资料/教学备课母本/同型训练索引.json": "18d8646ba407a6ff87b8283bd5d44a1775a540479d0a2ed617349aec49be66f3",
+    "系统原件/方案/覆盖与容量/题型母题逐日分配.json": "5e884d2e567483f718389abadb07a7a2302cc4b145767f5ecbd31387a8032029",
+    "系统原件/资料/教学备课母本/有效备课修订.json": "773146e47605ca8f84019daade7f44d7b32f94b6818a080a7d377c69b0c5565f",
+    "系统原件/资料/教学备课母本/逐题教师备课.json": "10e7944c86fe536024f4b245407661fd1beb5201a04693da265df44264a46bd1",
+    "系统原件/资料/教学备课母本/N1训练与补救/T3原题动作路线.json": "e736c82adc1c8c47beda6fed13b33cc98eac1957940d4cf40358ae6547743bd7",
+    "系统原件/资料/教学备课母本/N1训练与补救/S2训练任务.json": "e7aaa4eaaaa0de82d43f564829a2014bc236f4a019e7a18706105d7b9de5e0fa",
+    "系统原件/资料/教学备课母本/N1训练与补救/训练执行索引.json": "ecd9b5e2a6d0d151cdb904d5766e6b2edba54d11e380b0320815c897e5972a9b",
+    "系统原件/资料/教学备课母本/N1训练与补救/T4完整保持/A17-教师任务包.json": "1a3b5771aa3cdd8e87771f1f3e5f51f5a3f4fa5f4821d47df8b2e9df547c3b04",
+    "系统原件/方案/覆盖与容量/容量计算.json": "e04ee95653ca4b703427f04ed46b04ac01cbcbaed9deed907e50d3f69bddc2d5",
+    "系统原件/方案/覆盖与容量/逐日执行事件.json": "a614beae24e5101cfed81432b3d4a36814a00a5d7c1d949d697727738df7e2f9",
+    "系统原件/资料/教学备课母本/同型训练索引.md": "930f480295aea79459013d07d72185162de80fa820576de664004e88af27ac74",
+    "系统原件/方案/覆盖与容量/题型母题逐日分配.md": "575fce6fced51e0c18caab64403904d338e985709a6be02730a7ca804fe832a9",
+    "系统原件/资料/教学备课母本/逐题备课/M2-2025-Q12.md": "8d2896e9667119d0b06d165c3f937f0f271f125cd7980acdefc35a697fe2113f",
+    "系统原件/资料/教学备课母本/教师专用预留题/M2-2021-Q18.md": "467c294d522e42b68ac72e3bb2b4b20245e7f2321284080fa651012aea9b1e10",
+    "系统原件/资料/教学备课母本/逐题备课/M2-2017-Q19.md": "cc570e4efd72b4c0c39b133133860ebc4b0310661381c9c611b0912376ae06d2",
+    "系统原件/资料/教学备课母本/逐题备课/M2-2023-Q21.md": "789d0d40b0490f97d6d64fefc09970bc84283bfa449e506401ec58e881e99ff2",
+    "系统原件/资料/教学备课母本/教师专用预留题/M2-2017-Q09.md": "7240fc23ea2a67bededbb14b094e6aa7d8300e68d79c9ba0a1a55c89cc39d4a0",
+    "系统原件/资料/教学备课母本/逐题备课/M2-2020-Q06.md": "7053a9d1abfd4db1a39d75e91006335b30f57b72f142c6582ff4005275b02b3f",
+    "系统原件/资料/教学备课母本/逐题备课/M2-2019-Q21.md": "9f92aed991746b17d4fe1c2989b8567468ae51eacd0aa0ccae737c945f324356",
+    "系统原件/资料/教学备课母本/逐题备课/M2-2024-Q21.md": "52a0609c1edddbaa8a6a4a86f288ccee27c0d9d93a2f2496534e1efaf098c62b",
+    "系统原件/资料/教学备课母本/逐题备课/M2-2016-Q09.md": "0d1bc819e87073b6e0918b977222601fc84b88ccc302db567750c511e4df8fdd",
+    "系统原件/资料/教学备课母本/教师专用预留题/M2-2022-Q21.md": "58013144ba8859e9cbc9ddbe36eeb9cb4120fe822419beee459cc270ff6a3781",
+    "系统原件/资料/教学备课母本/逐题备课/M2-2023-Q01.md": "f7f8106035a51cdae75fa19f2799ca66dfb4b884edacb6f3aa145699b9b1fda8",
+    "系统原件/资料/教学备课母本/逐题备课/M2-2016-Q21.md": "772da082627edfa988432695874b50bfe7bdbdc175962e9c7dcd5911c755ae2f",
+    "系统原件/资料/教学备课母本/逐题备课/M2-2020-Q15.md": "d1f7c7c1f939f28d0217e9750339abb57a069dc579d062072ae09220be9fc23d",
+    "系统原件/资料/教学备课母本/M1概念实做/图形-D17-凹凸渐近线与曲率.md": "b398d1e41565c1af29c8c4b3557d2a3e1ceb170912590ecf3e4e623c6207cb82",
+    "系统原件/资料/教学备课母本/M1概念实做/微分应用-D18-中值与构造.md": "ee058e5e334f58c42158f1fb7f80251f87232d836f89ee13545f8d540aa3ecb1"
+  },
+  "baselineEventProjection": "17ebba484091289540e525d4b6b9edb61391f707",
+  "firstFailedReportsPreserved": true
+}

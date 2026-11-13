@@ -1,0 +1,817 @@
+{
+  "passed": true,
+  "teacherOnly": true,
+  "chapter": "一元性质证明与最值",
+  "reviewer": "/root/properties_independent_review，未参与施工的只读复核方",
+  "authorReviewUsedAsProof": false,
+  "root": "/workspace/math2-k4b-release",
+  "baseline": "17ebba484091289540e525d4b6b9edb61391f707",
+  "reviewedAtUTC": "2026-11-13T11:20:39.026977+00:00",
+  "reviewedFiles": {
+    "phone_runtime.py": "7fc5901e89e258be94bf0328e01170ba34386d674c7005297d10c5af3077adee",
+    "系统原件/方案/覆盖与容量/容量计算.json": "e04ee95653ca4b703427f04ed46b04ac01cbcbaed9deed907e50d3f69bddc2d5",
+    "系统原件/方案/覆盖与容量/逐日执行事件.json": "a614beae24e5101cfed81432b3d4a36814a00a5d7c1d949d697727738df7e2f9",
+    "系统原件/方案/覆盖与容量/题型母题逐日分配.json": "4300245e669b67b3ef43be9da0647808909b670b48322877b96f7628db82ecca",
+    "系统原件/方案/覆盖与容量/题型母题逐日分配.md": "82af5257a966250a0dfb1eeeba347d4220f50d7077ed56d8e3942c1a4fe81e15",
+    "系统原件/方案/课堂执行/T1课堂任务.py": "016a28d8c14966696ef322a5f30455c4c2ec3ebd58b2e4756d476f5854f2bd34",
+    "系统原件/资料/教学备课母本/M1概念实做/一元-D13-连续间断与根.md": "263a02d78ccca60a8a70bdf83190c508cf55da718501c46a70550e0415bd6431",
+    "系统原件/资料/教学备课母本/M1概念实做/图形-D17-凹凸渐近线与曲率.md": "b398d1e41565c1af29c8c4b3557d2a3e1ceb170912590ecf3e4e623c6207cb82",
+    "系统原件/资料/教学备课母本/M1概念实做/导数-D13-单调极值最值.md": "c0c56b31a258255fcc7307f685eb774b1733fd7a142b20793c102f7bfb3e6988",
+    "系统原件/资料/教学备课母本/M1概念实做/微分应用-D09-一阶方程.md": "9cdfc5f668ae67d7b8fb43f920170f6cdcc3b5dbe58d4eab8362d170cade5457",
+    "系统原件/资料/教学备课母本/M1概念实做/微分应用-D18-中值与构造.md": "ee058e5e334f58c42158f1fb7f80251f87232d836f89ee13545f8d540aa3ecb1",
+    "系统原件/资料/教学备课母本/N1训练与补救/S2容量资源.json": "560f3cf2928a4e5d8d3fdc66b150d3b379079383d75a4d74de1b776cf01164d0",
+    "系统原件/资料/教学备课母本/N1训练与补救/S2训练任务.json": "6d405b642778ebf905420a5b28e6fb21368fe68170383b55e8eef54d50ef2d92",
+    "系统原件/资料/教学备课母本/N1训练与补救/S2训练执行.py": "d9514b5b4585a205564cf29621942bc4410ce84119f0e93496d14b829d434a58",
+    "系统原件/资料/教学备课母本/N1训练与补救/T3原题动作路线.json": "1cae292ab3a1f919852298b46bfa68e6d93b751e68cd668ae9ceca8c880f2400",
+    "系统原件/资料/教学备课母本/N1训练与补救/T4完整保持/A17-教师任务包.json": "79c7c8aa691b2d51db4b12ab3f84c91fa3322783fad672fb4b5745aac0568a95",
+    "系统原件/资料/教学备课母本/N1训练与补救/保护后讲练/A08.md": "2e4b95f0588ddca3e831fe268d9e2d039800749412a3f521384cfad154f0f1e6",
+    "系统原件/资料/教学备课母本/N1训练与补救/保护后讲练/A09.md": "2498033518b77d84f874140e5a94b8c3772b2eabcb77137a2aea7aa50d6a5419",
+    "系统原件/资料/教学备课母本/N1训练与补救/保护后讲练/A10.md": "dfe2ace500b37fdd66232604c3e97c4866480b5ce351fbd4c3d6a18057830b34",
+    "系统原件/资料/教学备课母本/N1训练与补救/保护后讲练/A14.md": "8d9ada3c9e367b39a99b4f917f9b507c146d980457fcd55d6e2a1f1225ccb5fd",
+    "系统原件/资料/教学备课母本/N1训练与补救/保护后讲练/A22.md": "ca23f9cc2f80afbb98a0f20c2ac1fe5441f79ecc76842467415d8a36a6d577c8",
+    "系统原件/资料/教学备课母本/N1训练与补救/复验核答/D17-retest-01.md": "4a78c26c8062d22c81d2bc5ab1c60cb9843c870efac51db87b2b13e0ff289d10",
+    "系统原件/资料/教学备课母本/N1训练与补救/复验核答/D17-retest-02.md": "c3d1e4f6bb4626f903a9e85eacbf451983363167ba67a107be6acb0e33c4776b",
+    "系统原件/资料/教学备课母本/N1训练与补救/复验核答/D18-retest-01.md": "88dbc87847be2b261753a41221baa8e60d5d418ad6134d210566e323b4a43d18",
+    "系统原件/资料/教学备课母本/N1训练与补救/复验核答/D19-retest-01.md": "6eae46b2e634e6484216c29c79b1e9615320e54323a2d39727ce9ecebe99dd27",
+    "系统原件/资料/教学备课母本/N1训练与补救/复验核答/D28-retest-02.md": "3539654c3cee8ac316c72a1829dbdfe131f1837db0245b47665205c253757109",
+    "系统原件/资料/教学备课母本/N1训练与补救/训练执行索引.json": "5cf179be0ffd2458db36e9c5805ab1544f5a9e85f208f94040c49d9036c4dbe6",
+    "系统原件/资料/教学备课母本/S1方法题面覆盖.json": "595c600d84d25c132f5aedb8baeb10b9a936980fdbd2e2ab29429fd72546d25c",
+    "系统原件/资料/教学备课母本/主干方法/一元性质证明与最值.md": "9248a7c65c0c450544b7322c7620a6159d765ea2435cbd885a013177a3c84056",
+    "系统原件/资料/教学备课母本/主干方法/题型挂靠.json": "26e1f48e3ced16a7c7450840f56da237cd7973ccaebcbcb3e17352ea787b94d5",
+    "系统原件/资料/教学备课母本/分阶段课堂/T3概念分段映射.json": "464aabd9853949eae61cda76064759f99734a57b4d0393f84ef7b1fb9396b689",
+    "系统原件/资料/教学备课母本/同型训练索引.json": "e04e38511da5b995a7d2d3af8de6a4b3e4bc6043928b46e5e51c828bc0e1551c",
+    "系统原件/资料/教学备课母本/同型训练索引.md": "f062f25c29fe03e28e46ad077582c009a94c12dc4efc699e3afd4188de8b7aa7",
+    "系统原件/资料/教学备课母本/教师专用预留题/M2-2016-Q04.md": "4b494711960a788f84fefe5f5bb434c63aad7f40bbb93ab7e5f680a56962dcc7",
+    "系统原件/资料/教学备课母本/教师专用预留题/M2-2017-Q09.md": "7240fc23ea2a67bededbb14b094e6aa7d8300e68d79c9ba0a1a55c89cc39d4a0",
+    "系统原件/资料/教学备课母本/教师专用预留题/M2-2021-Q04.md": "d97a5adf10271bfbc87ebce0725d9956fa2a2ea722d14c5d515b5eb229466997",
+    "系统原件/资料/教学备课母本/教师专用预留题/M2-2021-Q18.md": "467c294d522e42b68ac72e3bb2b4b20245e7f2321284080fa651012aea9b1e10",
+    "系统原件/资料/教学备课母本/教师专用预留题/M2-2022-Q03.md": "16765927e571d14ea31891c192f0a02093d76c417a5424817b56a71ea00a1fa9",
+    "系统原件/资料/教学备课母本/教师专用预留题/M2-2022-Q21.md": "58013144ba8859e9cbc9ddbe36eeb9cb4120fe822419beee459cc270ff6a3781",
+    "系统原件/资料/教学备课母本/教师专用预留题/M2-2026-Q05.md": "c8a4a59140092dccb5d2062a18dae6ac16d3417a0bd735fdab8b4e8304cceffb",
+    "系统原件/资料/教学备课母本/教师专用预留题/M2-2026-Q13.md": "0613bc4e26678bc55107f4e086434672c81b91ab3170d38d9ec1d148059c8bdd",
+    "系统原件/资料/教学备课母本/有效备课修订.json": "3730a14a4a568799cd137777ac4ddec965a9356ebc543213f3836ba071504bce",
+    "系统原件/资料/教学备课母本/概念与方法/方法覆盖对应.json": "b535a9443631e840f075138f303d9b4183c759d320a0d2e6677d0a8cf31f72e4",
+    "系统原件/资料/教学备课母本/概念与方法/方法选择与边界.md": "b5672a377d49ce0c0478f010890bc112af3499ce4bf0227e2714dc750c2d4dcc",
+    "系统原件/资料/教学备课母本/概念与方法/有限泰勒与抵消精度.md": "c388cbadde22beceb8252d2755cd15af867bcf7603866632d19dd660821cfb71",
+    "系统原件/资料/教学备课母本/概念与方法/考纲子项对应.json": "a542100f3bf529190a256e5336de2ec7a0955cdaf6d6452458284e0d3c4abb61",
+    "系统原件/资料/教学备课母本/概念与方法/考纲子项概念与操作.md": "511f6fbffe4e60b369d9d9dbfb752a365c6c6373e1ef4b63831e0dd9d007b085",
+    "系统原件/资料/教学备课母本/逐日实施稿/第13天.md": "933356c5a0bdb25d701b40eb6bec3f5b5ac7991af9e16fa7dc311eb19e5d63f8",
+    "系统原件/资料/教学备课母本/逐日实施稿/第17天.md": "4ca869f080ed2e10f62495229b1a0a06797596ff14e9a644aa63ddab3bbc6dca",
+    "系统原件/资料/教学备课母本/逐日实施稿/第18天.md": "f72d1317a2cce334a67a5c2a6bf4eed9751ae1ee1427a039c9ce0f8fc1f59da8",
+    "系统原件/资料/教学备课母本/逐日实施稿/第19天.md": "3c07b7b3a3559e31a59d522f2d05f7fd90a6a66445a856eb2a1a4b3e10ee97a8",
+    "系统原件/资料/教学备课母本/逐日实施稿/第23天.md": "63ab0771134c4c9dc0c3d4545d5ec285861251b5293e340d2b430d1084df0c3d",
+    "系统原件/资料/教学备课母本/逐题备课/M2-2016-Q05.md": "161d8a16551117c56254283f146707617c0cafc290dbabbfc2e4760a8b7bb2c1",
+    "系统原件/资料/教学备课母本/逐题备课/M2-2016-Q09.md": "0d1bc819e87073b6e0918b977222601fc84b88ccc302db567750c511e4df8fdd",
+    "系统原件/资料/教学备课母本/逐题备课/M2-2016-Q21.md": "772da082627edfa988432695874b50bfe7bdbdc175962e9c7dcd5911c755ae2f",
+    "系统原件/资料/教学备课母本/逐题备课/M2-2017-Q18.md": "4ceb33e3cdf2b08430475a0a55bea99a1d2a1bf9cad5d1d2cab2c0315ed4e3d3",
+    "系统原件/资料/教学备课母本/逐题备课/M2-2017-Q19.md": "cc570e4efd72b4c0c39b133133860ebc4b0310661381c9c611b0912376ae06d2",
+    "系统原件/资料/教学备课母本/逐题备课/M2-2018-Q10.md": "62db42b73caec97f14dfd973300c098ae244061e7c23b3aa0a7d2056862b748a",
+    "系统原件/资料/教学备课母本/逐题备课/M2-2018-Q12.md": "6c1651c22d2728c8b635db0cdc3dc3b90565fad253f85de13130bc88e3a0003d",
+    "系统原件/资料/教学备课母本/逐题备课/M2-2018-Q18.md": "3fa910efead9d284a2cc597c95323ad216789f7f4f17f827fd97146cc6070f8e",
+    "系统原件/资料/教学备课母本/逐题备课/M2-2019-Q02.md": "80d62d7f397f4613413b3c9708b337dbc28d77d96f07ddc525532f3c622d34c8",
+    "系统原件/资料/教学备课母本/逐题备课/M2-2019-Q06.md": "f2489698e7ceac6ce623cba710de5be484823695ee138ad874213b533b0db6b9",
+    "系统原件/资料/教学备课母本/逐题备课/M2-2019-Q15.md": "a2f51e03739784b57b2ba6554660deafe2fbca52678ff9b18b05439bb5ff8e75",
+    "系统原件/资料/教学备课母本/逐题备课/M2-2019-Q21.md": "9f92aed991746b17d4fe1c2989b8567468ae51eacd0aa0ccae737c945f324356",
+    "系统原件/资料/教学备课母本/逐题备课/M2-2020-Q06.md": "7053a9d1abfd4db1a39d75e91006335b30f57b72f142c6582ff4005275b02b3f",
+    "系统原件/资料/教学备课母本/逐题备课/M2-2020-Q15.md": "d1f7c7c1f939f28d0217e9750339abb57a069dc579d062072ae09220be9fc23d",
+    "系统原件/资料/教学备课母本/逐题备课/M2-2020-Q20.md": "ec5f770dcc788e45193a87294ffb26af0aead1db544d364020f91631929b9a73",
+    "系统原件/资料/教学备课母本/逐题备课/M2-2023-Q01.md": "f7f8106035a51cdae75fa19f2799ca66dfb4b884edacb6f3aa145699b9b1fda8",
+    "系统原件/资料/教学备课母本/逐题备课/M2-2023-Q07.md": "7f6622cf865a285431694434024f2d9c460b2a3bb083709c766d5fe5cc0c8532",
+    "系统原件/资料/教学备课母本/逐题备课/M2-2023-Q21.md": "789d0d40b0490f97d6d64fefc09970bc84283bfa449e506401ec58e881e99ff2",
+    "系统原件/资料/教学备课母本/逐题备课/M2-2024-Q11.md": "c488c4be7772e44a030fe0e9392f04ecc223c11896af5552e5bc0b441ada714c",
+    "系统原件/资料/教学备课母本/逐题备课/M2-2024-Q21.md": "52a0609c1edddbaa8a6a4a86f288ccee27c0d9d93a2f2496534e1efaf098c62b",
+    "系统原件/资料/教学备课母本/逐题备课/M2-2025-Q02.md": "1844e83888985950a9be32719c4546f72c51ebf92b7bbda1a5dce6122d67c545",
+    "系统原件/资料/教学备课母本/逐题备课/M2-2025-Q12.md": "8d2896e9667119d0b06d165c3f937f0f271f125cd7980acdefc35a697fe2113f",
+    "系统原件/资料/教学备课母本/逐题备课/M2-2025-Q21.md": "3aca875286697ce25bd26e2bb4960b119a6388dc9d9b9349d6a6d10aae61c121",
+    "系统原件/资料/教学备课母本/逐题教师备课.json": "71d95c823a8eb8adc7e9e17270a516073f12e52c680d568acd3727507d4c0cf5",
+    "系统原件/资料/教学备课母本/首课与前五天/2016Q02-分段原函数完整讲练.md": "ebe14aac3ccd880fb33d024ec2616bb5fa6204b8cf894759c6f3b7f6a601f033",
+    "系统原件/资料/数据/方法与组合总表.json": "97ff456adebf11cfa5c6e2814223f34102ca2b3acd816593be73f7222807094f",
+    "系统原件/资料/课堂题面/原题图/2016-Q04-figure.png": "144ef4888b6d862800041ea730be80d4bcd52cbe12a1b3a6603525648127c88b",
+    "系统原件/资料/课堂题面/待独立时释放/M2-2016-Q04.md": "1c20032a00994e1cfef7557de01f6a885844635b18ff3cca9065fa14e5e37511",
+    "系统原件/资料/课堂题面/待独立时释放/M2-2017-Q09.md": "8078dd39785af61a3e92effe94406ba4e35400a5d00efcdf1f1b36a3297810e9",
+    "系统原件/资料/课堂题面/待独立时释放/M2-2021-Q04.md": "f9fd8b59304420751e554f175af9c0d9a7dda80e1bb8794bd33e28d2658ec559",
+    "系统原件/资料/课堂题面/待独立时释放/M2-2021-Q18.md": "3380b3532e38d1d9b9480b39ab721377f17e86c602374aaead2f100bfec306ff",
+    "系统原件/资料/课堂题面/待独立时释放/M2-2022-Q03.md": "82a47124a767c02293bc3c1da64d16904619632bd9ac3e039e2d36904e73b371",
+    "系统原件/资料/课堂题面/待独立时释放/M2-2022-Q21.md": "0821c4076b5ff1b3462bec57760be349b3277e3953cf1a64667815e316d7450a",
+    "系统原件/资料/课堂题面/待独立时释放/M2-2026-Q05.md": "45e37bb0d6587b1bf24224b071468ede6bf339d41276c097419d5b452fe056f9",
+    "系统原件/资料/课堂题面/待独立时释放/M2-2026-Q13.md": "8b3dcd5c5ef95dadaf8b6932d429e2dff7bf2d3498517b97820b112be0d4b5e3",
+    "系统原件/资料/课堂题面/按当课释放/M2-2016-Q05.md": "45fbe252ea09a1840076050b584d094dc03c860a356c6bf8f3db42d9f5abd3f9",
+    "系统原件/资料/课堂题面/按当课释放/M2-2016-Q09.md": "c81ec85182e5f2a951731e6fbbf312bf265b98f5c755c1a0d592050c61ee0da8",
+    "系统原件/资料/课堂题面/按当课释放/M2-2016-Q21.md": "19a9cd47a3051e296c61839f2cbd27071395297556bc463550d32dc989a38984",
+    "系统原件/资料/课堂题面/按当课释放/M2-2017-Q18.md": "c5ec7e7d312c5cc0e3e2fe0bc02ca1e13320a9ee4b62870a2aaa97fdb3c4017c",
+    "系统原件/资料/课堂题面/按当课释放/M2-2017-Q19.md": "20b0389927ad9016fe8b0f517b4451ff6e6782504a2eaace20f33485b34199f5",
+    "系统原件/资料/课堂题面/按当课释放/M2-2018-Q10.md": "afebd17b93e78c0b5b1f79b120b0f84b6d021c0cc2f6bf7074632d10a60b1dde",
+    "系统原件/资料/课堂题面/按当课释放/M2-2018-Q12.md": "215637a244565ac67d5bae39f9b6b187dbac3ce762d1b18cf1b0b1b7ac5b099a",
+    "系统原件/资料/课堂题面/按当课释放/M2-2018-Q18.md": "3b8a6ebe3a4d47fd3e70492d9e6ac543b5684ec357053a4f7ac039172b565501",
+    "系统原件/资料/课堂题面/按当课释放/M2-2019-Q02.md": "e4da19c64da5060a768e95778e2ad55302c246d7943d6f3b461db4a75f5256f8",
+    "系统原件/资料/课堂题面/按当课释放/M2-2019-Q06.md": "b1f63b732f0e73e3d9be58937953672ef2aefb62f4c522eaa0adf8b8c24a4a0d",
+    "系统原件/资料/课堂题面/按当课释放/M2-2019-Q15.md": "5bad778313fc506209623f95b54b8797151a5c6d58e58634f3264031f6ad17f7",
+    "系统原件/资料/课堂题面/按当课释放/M2-2019-Q21.md": "82c0ea7cfab7d0eae32b9378409f3b6698ddebfc9c2ecaaeb28ca5e541a5229d",
+    "系统原件/资料/课堂题面/按当课释放/M2-2020-Q06.md": "9c57adec39fad66a2481216acbecdef4cd2ec25a6f356c3c3089479b99b0f1ac",
+    "系统原件/资料/课堂题面/按当课释放/M2-2020-Q15.md": "dde88da9322ac2431f7f0e6279c4e8bc87cb7483e6cbeff70245fc7b6340b4b1",
+    "系统原件/资料/课堂题面/按当课释放/M2-2020-Q20.md": "d4d0eee481f9bf80f718610733fb47a7519c6623d4ef4bd45f2495fe16e996f5",
+    "系统原件/资料/课堂题面/按当课释放/M2-2023-Q01.md": "02629917bfd36352060954368355cf725f4727ccddc2af52984bb1c878eaf915",
+    "系统原件/资料/课堂题面/按当课释放/M2-2023-Q07.md": "0edc53d82635ce2a6c067dba88fc7b7b4f256db42fc3c4826631468cc654da55",
+    "系统原件/资料/课堂题面/按当课释放/M2-2023-Q21.md": "b0e42f91347c5d47b8b6e7c33dbdd8cece2ca9ab272f7dc7e9c3abdd392099f0",
+    "系统原件/资料/课堂题面/按当课释放/M2-2024-Q11.md": "0a207fd5f6722fafa3873d12d977a85aa37aab6b5838bd43901400c0f5960840",
+    "系统原件/资料/课堂题面/按当课释放/M2-2024-Q21.md": "e1f523a36007350d9efa63a8a4425ea7c36f6f734d6cb331cd0c3767d7b516ea",
+    "系统原件/资料/课堂题面/按当课释放/M2-2025-Q02.md": "f94eb810eddbf94fb16649a52a8e0935d1cfbce79cf291a85b0dc8d02759fd14",
+    "系统原件/资料/课堂题面/按当课释放/M2-2025-Q12.md": "65a5f64f52eac488ff1f41884f811350d71d41eab3ba946389fe3ed78b08e14e",
+    "系统原件/资料/课堂题面/按当课释放/M2-2025-Q21.md": "ccf883984cf7347dd900ddad8f58b11762d11e9dfd218621779b9c227a1fed24",
+    "系统原件/资料/课堂题面/题面索引.json": "a1bd06d77becce04cf346205385e20fb55728ef4890e5ef39dda38bf2c7e890c",
+    "进度/方法体系工作/一元性质证明与最值.json": "586263d52fd32045d5974ffd6bba6a5c2250bca0234ca5b5d52ee117a56f1aaf",
+    "进度/方法体系工作/一元性质证明与最值.md": "83ee4d1141cfddb33be9eb72388977204c2d1039fa18723897fe922b40f7b0d2"
+  },
+  "readScope": {
+    "coverage": {
+      "mainTypes": 21,
+      "mainRanges": 33,
+      "supportTypes": [
+        "A03",
+        "A05",
+        "V05"
+      ],
+      "totalTypes": 24,
+      "totalRanges": 36,
+      "differentQuestionMarkdownFiles": 31
+    },
+    "rangeIds": [
+      "M2-2016-Q04-WHOLE",
+      "M2-2016-Q05-WHOLE",
+      "M2-2016-Q09-WHOLE",
+      "M2-2016-Q21-P02",
+      "M2-2017-Q09-WHOLE",
+      "M2-2017-Q18-WHOLE",
+      "M2-2017-Q19-P01",
+      "M2-2017-Q19-P02",
+      "M2-2018-Q10-WHOLE",
+      "M2-2018-Q12-WHOLE",
+      "M2-2018-Q18-WHOLE",
+      "M2-2019-Q02-WHOLE",
+      "M2-2019-Q06-WHOLE",
+      "M2-2019-Q15-WHOLE",
+      "M2-2019-Q21-P01",
+      "M2-2019-Q21-P02",
+      "M2-2020-Q06-WHOLE",
+      "M2-2020-Q15-WHOLE",
+      "M2-2020-Q20-P01",
+      "M2-2020-Q20-P02",
+      "M2-2021-Q04-WHOLE",
+      "M2-2021-Q18-WHOLE",
+      "M2-2022-Q03-WHOLE",
+      "M2-2022-Q21-WHOLE",
+      "M2-2023-Q01-WHOLE",
+      "M2-2023-Q07-WHOLE",
+      "M2-2023-Q21-P01",
+      "M2-2023-Q21-P02",
+      "M2-2024-Q11-WHOLE",
+      "M2-2024-Q21-P01",
+      "M2-2024-Q21-P02",
+      "M2-2025-Q02-WHOLE",
+      "M2-2025-Q12-WHOLE",
+      "M2-2025-Q21-WHOLE",
+      "M2-2026-Q05-WHOLE",
+      "M2-2026-Q13-WHOLE"
+    ],
+    "typeIds": [
+      "A01",
+      "A02",
+      "A03",
+      "A04",
+      "A05",
+      "A06",
+      "A07",
+      "A08",
+      "A09",
+      "A10",
+      "A11",
+      "A12",
+      "A13",
+      "A14",
+      "A15",
+      "A16",
+      "A17",
+      "A18",
+      "A19",
+      "A20",
+      "A21",
+      "A22",
+      "A23",
+      "V05"
+    ],
+    "completeMathematicalRead": [
+      "主干7法及用途/条件/验算/失败边界",
+      "D13连续及单调极值最值、D17三事件、D18两事件正文",
+      "36范围对应31份最终题稿的全部原条件、推导、规范答案、接手和失败返回",
+      "全部36有效修订及编译后的同范围数学字段"
+    ],
+    "actualConsumers": [
+      "同型与分配：本章全部groups/types/ranges、motherExample、allTrainingMembers、rangeFrameworks、N1ExecutionPlan全部嵌套",
+      "训练执行：36成员sequence、24份ordinaryFailureReturn，本章5个保护后包和publicSupports/preparedSteps",
+      "S2：本章24任务的真实minuteBreakdown.action、completeRequiredOutputs、prerequisites、failure及候选",
+      "T3-R08全部站、A17固定完整保持及D28核答；5天实施稿本章段；S14-01/02及D4 2016Q02必要子动作",
+      "源码独立核字段/定位后，严格使用phone_runtime.loader内存适配运行真实T1.prepare(event,range)的15个修订范围，未伪造真实学习上下文或绕门控"
+    ],
+    "partialSupportingRead": {
+      "系统原件/方案/覆盖与容量/容量计算.json": "A15等相关延期对象的前置投影及本章派生路由，不声称全库容量数学独审",
+      "系统原件/资料/教学备课母本/概念与方法/方法覆盖对应.json": "M-ASY/M-SHAPE/M-MONO/M-CONV/M-MVT/M-TBOUND相关条",
+      "系统原件/资料/教学备课母本/概念与方法/方法选择与边界.md": "本章对应主干条及前置边界",
+      "系统原件/资料/教学备课母本/概念与方法/考纲子项对应.json": "S14-01/02与本章相关首教/后续深化项",
+      "系统原件/资料/教学备课母本/概念与方法/考纲子项概念与操作.md": "本章操作与S14局部D4/归纳D13，不将整章提前",
+      "系统原件/资料/数据/方法与组合总表.json": "本章相关当前路线/优先级；历史完整见证及原问仅比对保真",
+      "系统原件/资料/教学备课母本/M1概念实做/微分应用-D09-一阶方程.md": "已教积分因子第3轮推导与回验",
+      "系统原件/资料/教学备课母本/概念与方法/有限泰勒与抵消精度.md": "局部有限展开的条件/余项及抵消精度支持"
+    },
+    "excluded": "不绑定状态、版本清单、维护回执；不以本次报告重新认证247份PDF、官方分步评分或学生真实学习效果。其他未改章节复用既有依据，只核本章消费者交叠。"
+  },
+  "mathematicalConclusion": "36范围结果与选法成立。小题合法特殊例排除、参数分离和局部首项有通法；大题逐次写足定理条件、点区间和严格性。原题、净题、保护、分钟及历史见证保持。",
+  "rangeReviews": {
+    "M2-2016-Q04-WHOLE": {
+      "mathematicallyValid": true,
+      "independentCheck": "已实际看原图：两处f′过零变号、三处f′增减转换；竖分界借f连续，接触不穿越不增极值。"
+    },
+    "M2-2016-Q05-WHOLE": {
+      "mathematicallyValid": true,
+      "independentCheck": "同切同分母且两二阶导负，曲率序反转为二阶导序；两个差的二阶首项负，中心等号保留；合法抛物线快法有通法。"
+    },
+    "M2-2016-Q09-WHOLE": {
+      "mathematicallyValid": true,
+      "independentCheck": "除法后y−x→π/2，正负两端同线；arctan参数两端均正。"
+    },
+    "M2-2016-Q21-P02": {
+      "mathematicallyValid": true,
+      "independentCheck": "f′前负后正先证至多一根；F=∫f加拉格朗日得内部正值1/(3π)，介值证存在，严格增证唯一，排除端点0。"
+    },
+    "M2-2017-Q09-WHOLE": {
+      "mathematicallyValid": true,
+      "independentCheck": "|x|≥2；两端x arcsin(2/x)→2，斜线x+2，负端乘积符号正确。"
+    },
+    "M2-2017-Q18-WHOLE": {
+      "mathematicallyValid": true,
+      "independentCheck": "原方程系数保持；Fy=3(y²+1)>0，y′=(1−x²)/(1+y²)，−+−，回代得极小0、极大1。"
+    },
+    "M2-2017-Q19-P01": {
+      "mathematicallyValid": true,
+      "independentCheck": "有限负商极限与连续性给f(0)=0，取内部负值点与f(1)>0介值；实际D15不提前用D18工具。"
+    },
+    "M2-2017-Q19-P02": {
+      "mathematicallyValid": true,
+      "independentCheck": "[0,c]罗尔给d；G=ff′有0,d,c三个零点，在不相交开区间分别罗尔，两个根不同且不需f″连续。"
+    },
+    "M2-2018-Q10-WHOLE": {
+      "mathematicallyValid": true,
+      "independentCheck": "x>0，y″=2−2/x²在1变号；点(1,1)、斜率4，切线4x−3。"
+    },
+    "M2-2018-Q12-WHOLE": {
+      "mathematicallyValid": true,
+      "independentCheck": "x_t=−3√2/4非零，y_x=−1、y_xx=4√2/3，κ=2/3；交叉积/速度立方互核。"
+    },
+    "M2-2018-Q18-WHOLE": {
+      "mathematicallyValid": true,
+      "independentCheck": "q=x−2 ln x在2处最小；k下界使h′≥0，按x−1正负还原非严格不等式。"
+    },
+    "M2-2019-Q02-WHOLE": {
+      "mathematicallyValid": true,
+      "independentCheck": "y″=−x sin x；0不变号、π变号，唯一拐点(π,−2)。"
+    },
+    "M2-2019-Q06-WHOLE": {
+      "mathematicallyValid": true,
+      "independentCheck": "局部二阶Peano逐级迫常数/一次/二次差系数为零，充分；±(x−a)²给相同曲率但商为2，非必要。"
+    },
+    "M2-2019-Q15-WHOLE": {
+      "mathematicallyValid": true,
+      "independentCheck": "0连续而右差商−∞不可导；四段导号−+−+，极小1−1/e、e^(−2/e)，极大1。"
+    },
+    "M2-2019-Q21-P01": {
+      "mathematicallyValid": true,
+      "independentCheck": "F=∫f，拉格朗日得c内部且f(c)=1=f(1)，[c,1]罗尔给导数零点。"
+    },
+    "M2-2019-Q21-P02": {
+      "mathematicallyValid": true,
+      "independentCheck": "φ=f+x²，两割线c+1/c>1+c；p<c<q再对φ′拉格朗日给φ″<0，严格得f″<−2，不需C²。"
+    },
+    "M2-2020-Q06-WHOLE": {
+      "mathematicallyValid": true,
+      "independentCheck": "e^(2x)排除三项；通法(e^(−x)f)′>0，正分母还原f(0)>e f(−1)，B。"
+    },
+    "M2-2020-Q15-WHOLE": {
+      "mathematicallyValid": true,
+      "independentCheck": "原域x>0；−x ln(1+1/x)=−1+1/(2x)+o(1/x)，斜线x/e+1/(2e)。"
+    },
+    "M2-2020-Q20-P01": {
+      "mathematicallyValid": true,
+      "independentCheck": "H=(2−x)f两端真为0，H′=(2−x)e^(x²)−f，罗尔还原。"
+    },
+    "M2-2020-Q20-P02": {
+      "mathematicallyValid": true,
+      "independentCheck": "g=ln x，增量ln2与导数1/η均非零；柯西给f(2)=ln2·ηe^(η²)，η不强合ξ。"
+    },
+    "M2-2021-Q04-WHOLE": {
+      "mathematicallyValid": true,
+      "independentCheck": "先排x=1再分离c=x/ln x；负支每负c一根，正支最小e，两根等价c>e，切点c=e只一根。"
+    },
+    "M2-2021-Q18-WHOLE": {
+      "mathematicallyValid": true,
+      "independentCheck": "绝对值在0分段、−1是坏点；负正段f″=∓2/(x+1)³；0连续可导但二阶不可导且凹凸改变；竖线−1，远端−x+1及x−1。"
+    },
+    "M2-2022-Q03-WHOLE": {
+      "mathematicallyValid": true,
+      "independentCheck": "点上f″存在使f′在该点连续，正一阶导保邻域正，B；x³/x⁴及x²+x⁵sin(1/x²)反例全部满足前提。"
+    },
+    "M2-2022-Q21-WHOLE": {
+      "mathematicallyValid": true,
+      "independentCheck": "C²中点展开积分一次项消失；必要方向负二阶导点给统一负邻域，平均≤f(m)+ch²/6<f(m)，双向及a>b均覆盖。"
+    },
+    "M2-2023-Q01-WHOLE": {
+      "mathematicallyValid": true,
+      "independentCheck": "原域(−∞,1−1/e)∪(1,∞)；两端x ln(1+1/[e(x−1)])→1/e，选B。"
+    },
+    "M2-2023-Q07-WHOLE": {
+      "mathematicallyValid": true,
+      "independentCheck": "f′的重根允许a=1，f″的重根排除a=2；交集[1,2)。"
+    },
+    "M2-2023-Q21-P01": {
+      "mathematicallyValid": true,
+      "independentCheck": "题给C²，0向±a展开相加消一阶项，两个余项值平均由连续介值在内部取得。"
+    },
+    "M2-2023-Q21-P02": {
+      "mathematicallyValid": true,
+      "independentCheck": "内部极值c给f′c=0，同点展开并取两个内部余项绝对值较大者M；端点差≤M(a²+c²)≤2a²M，不继承第一问f(0)=0。"
+    },
+    "M2-2024-Q11-WHOLE": {
+      "mathematicallyValid": true,
+      "independentCheck": "x=y²表示在原点合法，κ=2、R=1/2；法线水平且向右，圆心(1/2,0)。"
+    },
+    "M2-2024-Q21-P01": {
+      "mathematicallyValid": true,
+      "independentCheck": "固定x后对t求导；G在0,x,1零，两层罗尔合法且G′连续不需G″连续；E(x)=f″(η)x(x−1)/2，绝对值界正确。"
+    },
+    "M2-2024-Q21-P02": {
+      "mathematicallyValid": true,
+      "independentCheck": "端点线积分等于梯形值；E连续可积，|∫E|≤∫|E|≤1/12；不宣称x²/2满足端点导数等值取等。"
+    },
+    "M2-2025-Q02-WHOLE": {
+      "mathematicallyValid": true,
+      "independentCheck": "光滑性成立；f二阶首项正，g三阶首项给非极值；另算g″(0)=0、g‴(0)=6并对g″自身取差商，选B，不对小o求导。"
+    },
+    "M2-2025-Q12-WHOLE": {
+      "mathematicallyValid": true,
+      "independentCheck": "全实域实立方根连续；两端y=x−1+o(1)，立方差核回截距−1。"
+    },
+    "M2-2025-Q21-WHOLE": {
+      "mathematicallyValid": true,
+      "independentCheck": "必要方向两段拉格朗日；充分方向差商夹割线先得非递减，再排除导数常值段，未偷加f′连续或f″。"
+    },
+    "M2-2026-Q05-WHOLE": {
+      "mathematicallyValid": true,
+      "independentCheck": "只给有定义，A改点值、B四次多项式、D固定端点割线商的多项式反例合法；C用弦定义除负数反号，半开端点正确。"
+    },
+    "M2-2026-Q13-WHOLE": {
+      "mathematicallyValid": true,
+      "independentCheck": "配方选过(0,1)正支，y′=−√3、y″=2，κ=1/4，原问R=4。"
+    }
+  },
+  "recommendationsClosed": [
+    "Q12展开主线/立方差验算与实际接手、失败返回同路",
+    "Q02仅用光滑性求g″(0)、g‴(0)，对g″自身定号，不求导小o，实际动作同路",
+    "YX2复习卡用一般kx+b+o(1)，偶次根号提|x|及两方向/原域保留",
+    "YX4区分零点非零因子与不等式因子符号，μ/a可负",
+    "YX6局部Peano小题与题给C²的全区间余项明确分开，2019Q21-P02仍走割线/中值",
+    "复杂振荡反例仅教师边界，不要求小题现场构造；本卡防错不虚记真实错误",
+    "S14-01/02必要子动作D4 2016Q02用已教规则和真实点值差商，D13再归纳，不提前讲隐/参/反整章"
+  ],
+  "issueHistory": [
+    {
+      "id": "K5-PROPS-01",
+      "status": "closed",
+      "originalFailureReport": "/tmp/K5-properties-blocking-01.json",
+      "originalReviewedFiles": {
+        "系统原件/资料/教学备课母本/同型训练索引.json": "5aa644d99382ae4e9dc2a697a1b769362ffa1bd2343dea95f624752530b155cd",
+        "系统原件/方案/覆盖与容量/题型母题逐日分配.json": "d9c5069f82ec1f5aff8dfb4ec4ffe341cc021cb803ec0dd59db5d49f62436ce3"
+      },
+      "evidence": "两flat各12成员已恢复自身条件/起笔/理由/输出；按own rangeId/id优先独立递归核774数学字段，0差异；36范围requiredOutputs均对应本问。正确sequence与publicSupports没有被母例反向覆盖。"
+    },
+    {
+      "id": "K5-PROPS-02",
+      "status": "closed",
+      "originalFailureReport": "/tmp/K5-properties-blocking-02.json",
+      "originalReviewedFiles": {
+        "系统原件/资料/教学备课母本/N1训练与补救/训练执行索引.json": "602123fd21cb25f19c1d03a3662a0949264ed113cd5b76fd282e7a4f3b5ea895",
+        "系统原件/资料/教学备课母本/N1训练与补救/S2训练任务.json": "31481c00488d933cdc26f48108eae9f07b29662c69fdab468ed8ed04aba261de",
+        "系统原件/方案/覆盖与容量/逐日执行事件.json": "ea7ab100493d47247841138fdd31ea2e4bed78bbbaa8c9307ed8456bae8d8225"
+      },
+      "evidence": "A23序列与S2实际定位均为## M2-2023-Q21-P02；本章216处实际section全部能在真实目标文件定位。"
+    },
+    {
+      "id": "K5-PROPS-03",
+      "status": "closed",
+      "originalFailureReport": "/tmp/K5-properties-blocking-02.json",
+      "originalReviewedFiles": {
+        "系统原件/资料/教学备课母本/N1训练与补救/训练执行索引.json": "602123fd21cb25f19c1d03a3662a0949264ed113cd5b76fd282e7a4f3b5ea895",
+        "系统原件/资料/教学备课母本/N1训练与补救/S2训练任务.json": "31481c00488d933cdc26f48108eae9f07b29662c69fdab468ed8ed04aba261de",
+        "系统原件/方案/覆盖与容量/逐日执行事件.json": "ea7ab100493d47247841138fdd31ea2e4bed78bbbaa8c9307ed8456bae8d8225"
+      },
+      "evidence": "A01母例实际D30/释放D30，无本30天跨日候选，earliestDelayedDay31仅是不可启用边界并明示不增加第31天；A11源D20/释放D20/最早延迟21。四处源槽引用改为真实D30-review_spare-01、1分钟，与底账一致，足额才占，不把1分钟冒充完整保持。"
+    },
+    {
+      "id": "K5-PROPS-04",
+      "status": "closed",
+      "originalFailureReport": "/tmp/K5-properties-blocking-02.json",
+      "originalReviewedFiles": {
+        "系统原件/资料/教学备课母本/N1训练与补救/训练执行索引.json": "602123fd21cb25f19c1d03a3662a0949264ed113cd5b76fd282e7a4f3b5ea895",
+        "系统原件/资料/教学备课母本/N1训练与补救/S2训练任务.json": "31481c00488d933cdc26f48108eae9f07b29662c69fdab468ed8ed04aba261de",
+        "系统原件/方案/覆盖与容量/逐日执行事件.json": "ea7ab100493d47247841138fdd31ea2e4bed78bbbaa8c9307ed8456bae8d8225"
+      },
+      "evidence": "A15实际T1卡直接含D18-concept-01；D17渐近线与D18余项/构造的必要先修直接落盘，15张真实T1卡必要直接门控0缺失。"
+    },
+    {
+      "id": "K5-PROPS-05",
+      "status": "closed",
+      "originalFailureReport": "/tmp/K5-properties-blocking-03.json",
+      "originalReviewedFiles": {
+        "系统原件/资料/教学备课母本/同型训练索引.md": "930f480295aea79459013d07d72185162de80fa820576de664004e88af27ac74",
+        "系统原件/方案/覆盖与容量/题型母题逐日分配.md": "90687d545344d05433e09dd41b6ff0312b9110b77b366b6a197f934c39e8822e"
+      },
+      "evidence": "两MD的A09行已恢复完整x|x|/(1+x)且按未转义pipe解析恰4列；全部四项前置只在第三列。最终两源SHA及完整行见mdClosure。"
+    }
+  ],
+  "unresolvedBlockingIssues": [],
+  "runtimeChecks": {
+    "passed": true,
+    "actualCards": 15,
+    "method": "根phone_runtime.loader及原T1.prepare；未修改原件、未sync、未制造学习事实",
+    "cards": [
+      {
+        "rangeId": "M2-2016-Q09-WHOLE",
+        "eventId": "D17-question-03",
+        "day": 30,
+        "missingDirectRequired": [],
+        "actualFormalPrerequisiteEventIds": [
+          "D17-concept-02",
+          "D12-concept-01",
+          "D12-concept-02"
+        ],
+        "requiredOutputs": "求曲线的斜渐近线方程。",
+        "failureSection": "## M2-2016-Q09-WHOLE"
+      },
+      {
+        "rangeId": "M2-2020-Q15-WHOLE",
+        "eventId": "D17-question-08",
+        "day": 17,
+        "missingDirectRequired": [],
+        "actualFormalPrerequisiteEventIds": [
+          "D17-concept-02",
+          "D12-concept-01",
+          "D12-concept-02"
+        ],
+        "requiredOutputs": "求x>0时曲线y=\\(\\frac{x^{1+x}}{(1+x)^x}\\)的斜渐近线方程。",
+        "failureSection": "## M2-2020-Q15-WHOLE"
+      },
+      {
+        "rangeId": "M2-2023-Q01-WHOLE",
+        "eventId": "D17-question-09",
+        "day": 17,
+        "missingDirectRequired": [],
+        "actualFormalPrerequisiteEventIds": [
+          "D17-concept-02",
+          "D12-concept-01",
+          "D12-concept-02"
+        ],
+        "requiredOutputs": "求y=x ln(e+\\(\\frac1{x-1}\\))的斜渐近线方程，并在四个选项中选择。",
+        "failureSection": "## M2-2023-Q01-WHOLE"
+      },
+      {
+        "rangeId": "M2-2025-Q12-WHOLE",
+        "eventId": "D17-question-12",
+        "day": 17,
+        "missingDirectRequired": [],
+        "actualFormalPrerequisiteEventIds": [
+          "D17-concept-02",
+          "D12-concept-01",
+          "D12-concept-02"
+        ],
+        "requiredOutputs": "求实立方根曲线的全部渐近线。",
+        "failureSection": "## M2-2025-Q12-WHOLE"
+      },
+      {
+        "rangeId": "M2-2017-Q09-WHOLE",
+        "eventId": "D22-question-02",
+        "day": 22,
+        "missingDirectRequired": [],
+        "actualFormalPrerequisiteEventIds": [
+          "D17-concept-02",
+          "D12-concept-01",
+          "D12-concept-02"
+        ],
+        "requiredOutputs": "求$y=x(1+\\arcsin (\\frac{2}{x}))$的斜渐近线。",
+        "failureSection": "## M2-2017-Q09-WHOLE"
+      },
+      {
+        "rangeId": "M2-2021-Q18-WHOLE",
+        "eventId": "D25-paper-01",
+        "day": 25,
+        "missingDirectRequired": [],
+        "actualFormalPrerequisiteEventIds": [
+          "D17-concept-01",
+          "D17-concept-02",
+          "D12-concept-01",
+          "D12-concept-02",
+          "D05-concept-01",
+          "D13-concept-01",
+          "D13-concept-04",
+          "D13-concept-02",
+          "D02-concept-02",
+          "D15-concept-02",
+          "D14-concept-02",
+          "D15-concept-01",
+          "D06-concept-01",
+          "D19-concept-01",
+          "D20-concept-02",
+          "D04-concept-01",
+          "D07-concept-01",
+          "D10-concept-01",
+          "D09-concept-01",
+          "D21-concept-01",
+          "D11-concept-02",
+          "D04-concept-03",
+          "D05-concept-02",
+          "D03-concept-02",
+          "D02-concept-04",
+          "D02-concept-03",
+          "D06-concept-02",
+          "D07-concept-02",
+          "D09-concept-02"
+        ],
+        "requiredOutputs": "求$f(x)=\\frac{x|x|}{1+x}$的全部凹凸区间和全部渐近线。",
+        "failureSection": "## M2-2021-Q18-WHOLE"
+      },
+      {
+        "rangeId": "M2-2020-Q06-WHOLE",
+        "eventId": "D18-question-07",
+        "day": 18,
+        "missingDirectRequired": [],
+        "actualFormalPrerequisiteEventIds": [
+          "D13-concept-04",
+          "D18-concept-02",
+          "D09-concept-01",
+          "D18-concept-01",
+          "D12-concept-02"
+        ],
+        "requiredOutputs": "已知f在[−2,2]可导且f'>f>0，从题给四个函数值比与指数的比较中选择必然成立项。",
+        "failureSection": "## M2-2020-Q06-WHOLE"
+      },
+      {
+        "rangeId": "M2-2016-Q21-P02",
+        "eventId": "D23-question-04",
+        "day": 23,
+        "missingDirectRequired": [],
+        "actualFormalPrerequisiteEventIds": [
+          "D13-concept-01",
+          "D13-concept-04",
+          "D18-concept-01",
+          "D05-question-03"
+        ],
+        "requiredOutputs": "证明f在(0,\\(\\frac{3\\pi}2\\))内恰有一个零点。",
+        "failureSection": "## M2-2016-Q21-P02"
+      },
+      {
+        "rangeId": "M2-2017-Q19-P02",
+        "eventId": "D18-question-02",
+        "day": 18,
+        "missingDirectRequired": [],
+        "actualFormalPrerequisiteEventIds": [
+          "D18-concept-01",
+          "D18-concept-02",
+          "D12-concept-02",
+          "D09-concept-01",
+          "D18-question-01"
+        ],
+        "requiredOutputs": [
+          "合法给出f(0)=0与内点c来源",
+          "在(0,c)取得d使f′(d)=0",
+          "自主构造g=ff′并验证三个零点及定理条件",
+          "得到落在(0,d)、(d,c)的两个不同点并还原目标"
+        ],
+        "failureSection": "## M2-2017-Q19-P02"
+      },
+      {
+        "rangeId": "M2-2023-Q21-P01",
+        "eventId": "D19-question-06",
+        "day": 18,
+        "missingDirectRequired": [],
+        "actualFormalPrerequisiteEventIds": [
+          "D18-concept-01",
+          "D18-concept-02",
+          "D12-concept-02",
+          "D09-concept-01"
+        ],
+        "requiredOutputs": "若 \\(f(0)=0\\)，则存在 \\(\\xi\\in(-a,a)\\)，使得 \\(f^{\\prime\\prime}(\\xi)=\\dfrac{f(a)+f(-a)}{a^2}\\)。",
+        "failureSection": "## M2-2023-Q21-P01"
+      },
+      {
+        "rangeId": "M2-2019-Q21-P02",
+        "eventId": "D24-question-02",
+        "day": 24,
+        "missingDirectRequired": [],
+        "actualFormalPrerequisiteEventIds": [
+          "D18-concept-01",
+          "D18-concept-02",
+          "D12-concept-02",
+          "D09-concept-01",
+          "D24-question-01"
+        ],
+        "requiredOutputs": "证明二阶导严格小于−2的存在性",
+        "failureSection": "## M2-2019-Q21-P02"
+      },
+      {
+        "rangeId": "M2-2024-Q21-P01",
+        "eventId": "D23-question-10",
+        "day": 23,
+        "missingDirectRequired": [],
+        "actualFormalPrerequisiteEventIds": [
+          "D18-concept-02",
+          "D18-concept-01",
+          "D12-concept-02",
+          "D09-concept-01"
+        ],
+        "requiredOutputs": "证明f与端点连线的误差绝对值不超过\\(\\frac{x(1-x)}2\\)。",
+        "failureSection": "## M2-2024-Q21-P01"
+      },
+      {
+        "rangeId": "M2-2024-Q21-P02",
+        "eventId": "D23-question-11",
+        "day": 23,
+        "missingDirectRequired": [],
+        "actualFormalPrerequisiteEventIds": [
+          "D18-concept-02",
+          "D05-concept-01",
+          "D18-concept-01",
+          "D12-concept-02",
+          "D09-concept-01",
+          "D23-question-10"
+        ],
+        "requiredOutputs": "证明积分与端点梯形值之差的绝对值不超过\\(\\frac{1}{12}\\)。",
+        "failureSection": "## M2-2024-Q21-P02"
+      },
+      {
+        "rangeId": "M2-2022-Q21-WHOLE",
+        "eventId": "D27-paper-01",
+        "day": 27,
+        "missingDirectRequired": [],
+        "actualFormalPrerequisiteEventIds": [
+          "D17-concept-01",
+          "D18-concept-01",
+          "D05-concept-01",
+          "D18-concept-02",
+          "D12-concept-02",
+          "D09-concept-01",
+          "D12-concept-01",
+          "D02-concept-02",
+          "D13-concept-02",
+          "D14-concept-02",
+          "D13-concept-04",
+          "D04-concept-01",
+          "D20-concept-02",
+          "D06-concept-01",
+          "D07-concept-01",
+          "D10-concept-01",
+          "D11-concept-01",
+          "D21-concept-01",
+          "D16-concept-01",
+          "D04-concept-03",
+          "D04-concept-02",
+          "D03-concept-03",
+          "D06-concept-02",
+          "D07-concept-02",
+          "D08-concept-02",
+          "D09-concept-02"
+        ],
+        "requiredOutputs": "证明二阶导非负与所有区间中点积分平均不等式等价",
+        "failureSection": "## M2-2022-Q21-WHOLE"
+      },
+      {
+        "rangeId": "M2-2023-Q21-P02",
+        "eventId": "D28-question-01",
+        "day": 29,
+        "missingDirectRequired": [],
+        "actualFormalPrerequisiteEventIds": [
+          "D18-concept-01",
+          "D18-concept-02",
+          "D12-concept-02",
+          "D09-concept-01",
+          "D19-question-06"
+        ],
+        "requiredOutputs": "若 \\(f(x)\\) 在 \\((-a,a)\\) 内取得极值，则存在 \\(\\eta\\in(-a,a)\\)，使得 \\(|f^{\\prime\\prime}(\\eta)|\\ge\\dfrac{|f(a)-f(-a)|}{2a^2}\\)。",
+        "failureSection": "## M2-2023-Q21-P02"
+      }
+    ]
+  },
+  "nestedChecks": {
+    "comparedMathematicalFields": 774,
+    "mathematicalFieldMismatches": 0,
+    "actualSections": 216,
+    "missingSections": 0,
+    "requiredOutputsMismatches": 0
+  },
+  "integrityChecks": {
+    "stats": {
+      "cleanAndIndexAndOriginalImageByteComparisons": 33,
+      "explicitRevisionCompiledFieldComparisons": 252,
+      "系统原件/资料/教学备课母本/逐题教师备课.json historicalObjects": 274,
+      "系统原件/资料/数据/方法与组合总表.json historicalObjects": 385,
+      "events": 454,
+      "eventMinutes": 8982
+    },
+    "errors": []
+  },
+  "derivedCapacityReferenceExceptions": {
+    "count": 4,
+    "meaning": "原D17/15的过期派生引用纠正为实际D30/1；四位置同一真实资源，没有新增或延长事件",
+    "actualResourceEventId": "D30-review_spare-01",
+    "actualDay": 30,
+    "actualMinutes": 1,
+    "pointers": [
+      {
+        "file": "系统原件/方案/覆盖与容量/题型母题逐日分配.json",
+        "pointer": "/types/48/N1ExecutionPlan/ordinaryFailureReturn/slot/primary/0/capacityMinutes",
+        "before": {
+          "eventId": "D17-repair-01",
+          "capacityMinutes": 15,
+          "use": "该日所有断点共享一次；本任务尚未预占"
+        },
+        "after": {
+          "eventId": "D30-review_spare-01",
+          "capacityMinutes": 1,
+          "use": "当前实际同日唯一资源；完整补讲和返回足额才占；不足保未完，不回用过去日槽"
+        }
+      },
+      {
+        "file": "系统原件/资料/教学备课母本/N1训练与补救/S2训练任务.json",
+        "pointer": "/tasks/48/failure/sourceBudget/primary/0/capacityMinutes",
+        "before": {
+          "eventId": "D17-repair-01",
+          "capacityMinutes": 15,
+          "use": "该日所有断点共享一次；本任务尚未预占"
+        },
+        "after": {
+          "eventId": "D30-review_spare-01",
+          "capacityMinutes": 1,
+          "use": "当前实际同日唯一资源；完整补讲和返回足额才占；不足保未完，不回用过去日槽"
+        }
+      },
+      {
+        "file": "系统原件/资料/教学备课母本/N1训练与补救/训练执行索引.json",
+        "pointer": "/types/48/ordinaryFailureReturn/slot/primary/0/capacityMinutes",
+        "before": {
+          "eventId": "D17-repair-01",
+          "capacityMinutes": 15,
+          "use": "该日所有断点共享一次；本任务尚未预占"
+        },
+        "after": {
+          "eventId": "D30-review_spare-01",
+          "capacityMinutes": 1,
+          "use": "当前实际同日唯一资源；完整补讲和返回足额才占；不足保未完，不回用过去日槽"
+        }
+      },
+      {
+        "file": "系统原件/资料/教学备课母本/同型训练索引.json",
+        "pointer": "/groups/48/N1ExecutionPlan/ordinaryFailureReturn/slot/primary/0/capacityMinutes",
+        "before": {
+          "eventId": "D17-repair-01",
+          "capacityMinutes": 15,
+          "use": "该日所有断点共享一次；本任务尚未预占"
+        },
+        "after": {
+          "eventId": "D30-review_spare-01",
+          "capacityMinutes": 1,
+          "use": "当前实际同日唯一资源；完整补讲和返回足额才占；不足保未完，不回用过去日槽"
+        }
+      }
+    ]
+  },
+  "mdClosure": [
+    {
+      "path": "系统原件/资料/教学备课母本/同型训练索引.md",
+      "rawSHA": "f062f25c29fe03e28e46ad077582c009a94c12dc4efc699e3afd4188de8b7aa7",
+      "row": "|M2-2021-Q18-WHOLE，D25 D25-paper-01，保护|求$f(x)=\\frac{x\\|x\\|}{1+x}$的全部凹凸区间和全部渐近线。|D17-concept-01、D17-concept-02、D12-concept-01、D12-concept-02|[净题](D:/ChatGPT/数二手册/带学系统/资料/课堂题面/待独立时释放/M2-2021-Q18.md)；[核答](D:/ChatGPT/数二手册/带学系统/资料/教学备课母本/教师专用预留题/M2-2021-Q18.md)|",
+      "fourCells": true
+    },
+    {
+      "path": "系统原件/方案/覆盖与容量/题型母题逐日分配.md",
+      "rawSHA": "82af5257a966250a0dfb1eeeba347d4220f50d7077ed56d8e3942c1a4fe81e15",
+      "row": "|M2-2021-Q18-WHOLE，D25 D25-paper-01，保护|求$f(x)=\\frac{x\\|x\\|}{1+x}$的全部凹凸区间和全部渐近线。|D17-concept-01、D17-concept-02、D12-concept-01、D12-concept-02|[净题](D:/ChatGPT/数二手册/带学系统/资料/课堂题面/待独立时释放/M2-2021-Q18.md)；[核答](D:/ChatGPT/数二手册/带学系统/资料/教学备课母本/教师专用预留题/M2-2021-Q18.md)|",
+      "fourCells": true
+    }
+  ],
+  "originalFailureArtifactsPreserved": [
+    "/tmp/K5-properties-first-freeze-review.json",
+    "/tmp/K5-properties-blocking-01.json",
+    "/tmp/K5-properties-blocking-02.json",
+    "/tmp/K5-properties-blocking-03.json"
+  ],
+  "independentDerivations": "/tmp/K5-properties-choice-review.md（冻结前非施工方亲算，最终源码全部相关数学已再读确认）",
+  "limitations": [
+    "原生Linux直跑底层会因旧Windows反斜杠失败；本次真实入口复验严格走既有phone_runtime内存适配，未把该旧限制当本轮新错误。",
+    "准备及方法审查通过不等于已授课、已做或已掌握；完整2—30天全入口回归由主控另行收口。"
+  ]
+}

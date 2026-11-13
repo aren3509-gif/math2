@@ -1,0 +1,61 @@
+{
+  "kind": "仅派生引用纠错，实际事件/容量底账不改",
+  "items": [
+    {
+      "file": "系统原件/方案/覆盖与容量/题型母题逐日分配.json",
+      "pointer": "/types/48/N1ExecutionPlan/ordinaryFailureReturn/slot/primary/0/capacityMinutes",
+      "before": {
+        "eventId": "D17-repair-01",
+        "capacityMinutes": 15,
+        "use": "该日所有断点共享一次；本任务尚未预占"
+      },
+      "after": {
+        "eventId": "D30-review_spare-01",
+        "capacityMinutes": 1,
+        "use": "当前实际同日唯一资源；完整补讲和返回足额才占；不足保未完，不回用过去日槽"
+      }
+    },
+    {
+      "file": "系统原件/资料/教学备课母本/N1训练与补救/S2训练任务.json",
+      "pointer": "/tasks/48/failure/sourceBudget/primary/0/capacityMinutes",
+      "before": {
+        "eventId": "D17-repair-01",
+        "capacityMinutes": 15,
+        "use": "该日所有断点共享一次；本任务尚未预占"
+      },
+      "after": {
+        "eventId": "D30-review_spare-01",
+        "capacityMinutes": 1,
+        "use": "当前实际同日唯一资源；完整补讲和返回足额才占；不足保未完，不回用过去日槽"
+      }
+    },
+    {
+      "file": "系统原件/资料/教学备课母本/N1训练与补救/训练执行索引.json",
+      "pointer": "/types/48/ordinaryFailureReturn/slot/primary/0/capacityMinutes",
+      "before": {
+        "eventId": "D17-repair-01",
+        "capacityMinutes": 15,
+        "use": "该日所有断点共享一次；本任务尚未预占"
+      },
+      "after": {
+        "eventId": "D30-review_spare-01",
+        "capacityMinutes": 1,
+        "use": "当前实际同日唯一资源；完整补讲和返回足额才占；不足保未完，不回用过去日槽"
+      }
+    },
+    {
+      "file": "系统原件/资料/教学备课母本/同型训练索引.json",
+      "pointer": "/groups/48/N1ExecutionPlan/ordinaryFailureReturn/slot/primary/0/capacityMinutes",
+      "before": {
+        "eventId": "D17-repair-01",
+        "capacityMinutes": 15,
+        "use": "该日所有断点共享一次；本任务尚未预占"
+      },
+      "after": {
+        "eventId": "D30-review_spare-01",
+        "capacityMinutes": 1,
+        "use": "当前实际同日唯一资源；完整补讲和返回足额才占；不足保未完，不回用过去日槽"
+      }
+    }
+  ]
+}

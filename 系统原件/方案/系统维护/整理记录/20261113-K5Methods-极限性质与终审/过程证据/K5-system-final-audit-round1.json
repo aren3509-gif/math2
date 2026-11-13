@@ -1,0 +1,96 @@
+{
+  "reviewKind": "system_method_final_audit",
+  "scope": "方法体系准备终审，首轮实际发现记录；不是学习效果或分数验收",
+  "passed": false,
+  "sourceRoot": "/workspace/math2-k4b-release",
+  "baselineCommit": "17ebba484091289540e525d4b6b9edb61391f707",
+  "issues": [
+    {
+      "id": "K5-SYS-01",
+      "kind": "candidate_risk_mislabeled_as_personal_fact",
+      "statusAtFirstFreeze": "open",
+      "paths": [
+        "系统原件/资料/教学备课母本/主干方法/极限与连续.md",
+        "系统原件/资料/教学备课母本/主干方法/一元性质证明与最值.md",
+        "系统原件/资料/教学备课母本/主干方法/二重积分.md",
+        "系统原件/资料/教学备课母本/主干方法/几何积分与物理应用.md"
+      ],
+      "description": "四表14处本生易错混入未发生候选风险，须改本卡防错并保四条真实个人动作。",
+      "firstFrozenRawSHA256": {
+        "系统原件/资料/教学备课母本/主干方法/极限与连续.md": "96f2ea779551639a4594bc884dccf375c6f2bc9e03ef48c3bc89b7f7a865e9d6",
+        "系统原件/资料/教学备课母本/主干方法/一元性质证明与最值.md": "c7d2c2c588fac250ba07f11407e328d045fb7224e7e8071e3748be1d378baeb4",
+        "系统原件/资料/教学备课母本/主干方法/二重积分.md": "a61b542850530110421a2c7607b95afaa2cd4d533171326e4c3275b6798b5201",
+        "系统原件/资料/教学备课母本/主干方法/几何积分与物理应用.md": "f579ebcf431f368e3aec2a4062df11bf160a5473091f22cb1a99292b67d3df3c"
+      }
+    },
+    {
+      "id": "K5-SYS-02",
+      "kind": "missing_live_prerequisite",
+      "statusAtFirstFreeze": "open",
+      "paths": [
+        "系统原件/方案/覆盖与容量/逐日执行事件.json",
+        "系统原件/资料/教学备课母本/同型训练索引.json",
+        "系统原件/资料/教学备课母本/N1训练与补救/训练执行索引.json",
+        "系统原件/资料/教学备课母本/N1训练与补救/S2训练任务.json"
+      ],
+      "description": "A15/2016Q21-P02已换F加拉格朗日取内点，D23-question-04和索引只列D13两概念，缺D18-concept-01真实门控。",
+      "firstFrozenRawSHA256": {
+        "系统原件/方案/覆盖与容量/逐日执行事件.json": "ea7ab100493d47247841138fdd31ea2e4bed78bbbaa8c9307ed8456bae8d8225",
+        "系统原件/资料/教学备课母本/同型训练索引.json": "5aa644d99382ae4e9dc2a697a1b769362ffa1bd2343dea95f624752530b155cd",
+        "系统原件/资料/教学备课母本/N1训练与补救/训练执行索引.json": "602123fd21cb25f19c1d03a3662a0949264ed113cd5b76fd282e7a4f3b5ea895",
+        "系统原件/资料/教学备课母本/N1训练与补救/S2训练任务.json": "31481c00488d933cdc26f48108eae9f07b29662c69fdab468ed8ed04aba261de"
+      }
+    },
+    {
+      "id": "K5-SYS-03",
+      "kind": "missing_live_prerequisite",
+      "statusAtFirstFreeze": "open",
+      "paths": [
+        "系统原件/方案/覆盖与容量/逐日执行事件.json",
+        "系统原件/资料/教学备课母本/主干方法/一元性质证明与最值.md",
+        "系统原件/资料/教学备课母本/逐题备课/M2-2020-Q15.md"
+      ],
+      "description": "YX-2与2020Q15二阶ln展开需D12-concept-02，但D17-concept-02只依赖D12-concept-01，相关范围直接门控缺有限展开。",
+      "firstFrozenRawSHA256": {
+        "系统原件/方案/覆盖与容量/逐日执行事件.json": "ea7ab100493d47247841138fdd31ea2e4bed78bbbaa8c9307ed8456bae8d8225",
+        "系统原件/资料/教学备课母本/主干方法/一元性质证明与最值.md": "c7d2c2c588fac250ba07f11407e328d045fb7224e7e8071e3748be1d378baeb4",
+        "系统原件/资料/教学备课母本/逐题备课/M2-2020-Q15.md": "12013d9b173d4d3fdc0093de00ce9c5c0f5fe06557a87593cfe371f419e88c30"
+      }
+    },
+    {
+      "id": "K5-SYS-04",
+      "kind": "missing_live_prerequisite",
+      "statusAtFirstFreeze": "open",
+      "paths": [
+        "系统原件/方案/覆盖与容量/逐日执行事件.json",
+        "系统原件/资料/教学备课母本/M1概念实做/微分应用-D18-中值与构造.md",
+        "系统原件/资料/教学备课母本/逐题备课/M2-2020-Q06.md"
+      ],
+      "description": "D18-concept-02明确复用第9天积分因子却没有D09-concept-01门控；2020Q06的核答通法同时须守实际构造前提。",
+      "firstFrozenRawSHA256": {
+        "系统原件/方案/覆盖与容量/逐日执行事件.json": "ea7ab100493d47247841138fdd31ea2e4bed78bbbaa8c9307ed8456bae8d8225",
+        "系统原件/资料/教学备课母本/M1概念实做/微分应用-D18-中值与构造.md": "8eaa4e4b27a126d1c62b9b1d2f73f7137dc7fe7d640d74d163883a1fca365d92",
+        "系统原件/资料/教学备课母本/逐题备课/M2-2020-Q06.md": "a4bd16e96b1da4007414e8b7a8786f10b24fdc90802506893bbf2fdcb5738bb7"
+      }
+    }
+  ],
+  "reviewedFiles": {
+    "系统原件/资料/教学备课母本/主干方法/极限与连续.md": "96f2ea779551639a4594bc884dccf375c6f2bc9e03ef48c3bc89b7f7a865e9d6",
+    "系统原件/资料/教学备课母本/主干方法/一元性质证明与最值.md": "c7d2c2c588fac250ba07f11407e328d045fb7224e7e8071e3748be1d378baeb4",
+    "系统原件/资料/教学备课母本/主干方法/二重积分.md": "a61b542850530110421a2c7607b95afaa2cd4d533171326e4c3275b6798b5201",
+    "系统原件/资料/教学备课母本/主干方法/几何积分与物理应用.md": "f579ebcf431f368e3aec2a4062df11bf160a5473091f22cb1a99292b67d3df3c",
+    "系统原件/方案/覆盖与容量/逐日执行事件.json": "ea7ab100493d47247841138fdd31ea2e4bed78bbbaa8c9307ed8456bae8d8225",
+    "系统原件/资料/教学备课母本/同型训练索引.json": "5aa644d99382ae4e9dc2a697a1b769362ffa1bd2343dea95f624752530b155cd",
+    "系统原件/资料/教学备课母本/N1训练与补救/训练执行索引.json": "602123fd21cb25f19c1d03a3662a0949264ed113cd5b76fd282e7a4f3b5ea895",
+    "系统原件/资料/教学备课母本/N1训练与补救/S2训练任务.json": "31481c00488d933cdc26f48108eae9f07b29662c69fdab468ed8ed04aba261de",
+    "系统原件/资料/教学备课母本/逐题备课/M2-2020-Q15.md": "12013d9b173d4d3fdc0093de00ce9c5c0f5fe06557a87593cfe371f419e88c30",
+    "系统原件/资料/教学备课母本/M1概念实做/微分应用-D18-中值与构造.md": "8eaa4e4b27a126d1c62b9b1d2f73f7137dc7fe7d640d74d163883a1fca365d92",
+    "系统原件/资料/教学备课母本/逐题备课/M2-2020-Q06.md": "a4bd16e96b1da4007414e8b7a8786f10b24fdc90802506893bbf2fdcb5738bb7"
+  },
+  "notLearningEvidence": true,
+  "limits": [
+    "本报告保首次冻结SHA和真实阻断，不以后续修改覆盖首轮为通过",
+    "原Windows底层直接命令不兼容属于已查明跨平台封装边界，正确入口phone_runtime.py已实际成功取T1卡，不计本轮数学源码失败",
+    "最终结论待门控及标签增量冻结实复核后另写指定最终报告"
+  ]
+}

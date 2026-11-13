@@ -1,0 +1,6411 @@
+{
+  "version": "T1-方法对应1.3-具体首教小节再核",
+  "methods": [
+    {
+      "methodId": "M-EQ",
+      "name": "基本极限与首项比值",
+      "rangeIds": [
+        "M2-2016-Q01-WHOLE",
+        "M2-2020-Q01-WHOLE",
+        "M2-2021-Q01-WHOLE",
+        "M2-2022-Q01-WHOLE",
+        "M2-2025-Q04-WHOLE"
+      ],
+      "plannedDays": [
+        1,
+        11,
+        19,
+        24,
+        25,
+        27
+      ],
+      "preparationAddition": [],
+      "status": "计划中的教学/应用对应；学生实际学习与历史方法分类终裁分开，不据方法目录把所有替代解法强制全教。",
+      "previousPlannedDays": [
+        14,
+        18,
+        24,
+        25,
+        27
+      ],
+      "applicationEvents": [
+        {
+          "id": "D12-question-01",
+          "day": 11,
+          "rangeIds": [
+            "M2-2016-Q01-WHOLE"
+          ],
+          "identity": "standard_original",
+          "role": "teach",
+          "notObserved": true
+        },
+        {
+          "id": "D19-question-05",
+          "day": 19,
+          "rangeIds": [
+            "M2-2020-Q01-WHOLE"
+          ],
+          "identity": "standard_original",
+          "role": "supplement",
+          "notObserved": true
+        },
+        {
+          "id": "D24-question-04",
+          "day": 24,
+          "rangeIds": [
+            "M2-2025-Q04-WHOLE"
+          ],
+          "identity": "standard_original",
+          "role": "work",
+          "notObserved": true
+        }
+      ],
+      "teachingRequirement": "required-outcome-not-separate-full-lecture",
+      "teachingBoundary": "对应考纲能力或真题实际任务应有可操作主线；不把方法编号当额外独立章节，不强教该条所有替代解法/高级推广，按适用前提与原题要求验收。",
+      "notAllAlternativesMandatory": true,
+      "firstTeachingEvent": "D01-question-02",
+      "firstTeachingDay": 1,
+      "firstTeachingScope": "2017Q01中整块无穷小的比值、左右极限及连续参数；第11日D12-concept-01再展开一般比阶与替换边界。",
+      "independentPaperEvents": [
+        {
+          "eventId": "D25-paper-01",
+          "day": 25,
+          "rangeIds": [
+            "M2-2021-Q01-WHOLE"
+          ],
+          "protection": "原卷独立作答前不释放方法、题面或答案；交卷后按真实需要讲评，不计新增原题/用时"
+        },
+        {
+          "eventId": "D27-paper-01",
+          "day": 27,
+          "rangeIds": [
+            "M2-2022-Q01-WHOLE"
+          ],
+          "protection": "原卷独立作答前不释放方法、题面或答案；交卷后按真实需要讲评，不计新增原题/用时"
+        }
+      ],
+      "historicalAssociationBoundary": "rangeIds/关联日保留历史方法候选身份；不是当前每题必须使用该方法。当前主线以有效备课、逐范围前置和题型框架为准。",
+      "developmentEventIds": [
+        "D12-concept-01"
+      ]
+    },
+    {
+      "methodId": "M-TAY",
+      "name": "有限阶展开及系数比较",
+      "rangeIds": [
+        "M2-2016-Q05-WHOLE",
+        "M2-2016-Q15-WHOLE",
+        "M2-2018-Q01-WHOLE",
+        "M2-2019-Q01-WHOLE",
+        "M2-2019-Q06-WHOLE",
+        "M2-2020-Q04-WHOLE",
+        "M2-2020-Q15-WHOLE",
+        "M2-2021-Q02-WHOLE",
+        "M2-2021-Q05-WHOLE",
+        "M2-2021-Q17-WHOLE",
+        "M2-2023-Q11-WHOLE",
+        "M2-2025-Q18-WHOLE",
+        "M2-2026-Q01-WHOLE",
+        "M2-2026-Q12-WHOLE"
+      ],
+      "plannedDays": [
+        11,
+        12,
+        13,
+        17,
+        18,
+        22,
+        25,
+        29
+      ],
+      "preparationAddition": [],
+      "status": "计划中的教学/应用对应；学生实际学习与历史方法分类终裁分开，不据方法目录把所有替代解法强制全教。",
+      "previousPlannedDays": [
+        14,
+        15,
+        16,
+        17,
+        25,
+        29
+      ],
+      "applicationEvents": [
+        {
+          "id": "D18-question-04",
+          "day": 18,
+          "rangeIds": [
+            "M2-2016-Q05-WHOLE"
+          ],
+          "identity": "standard_original",
+          "role": "supplement",
+          "notObserved": true
+        },
+        {
+          "id": "D12-question-04",
+          "day": 12,
+          "rangeIds": [
+            "M2-2016-Q15-WHOLE"
+          ],
+          "identity": "standard_original",
+          "role": "supplement",
+          "notObserved": true
+        },
+        {
+          "id": "D13-question-13",
+          "day": 12,
+          "rangeIds": [
+            "M2-2018-Q01-WHOLE"
+          ],
+          "identity": "standard_original",
+          "role": "work",
+          "notObserved": true
+        },
+        {
+          "id": "D12-question-07",
+          "day": 12,
+          "rangeIds": [
+            "M2-2019-Q01-WHOLE"
+          ],
+          "identity": "standard_original",
+          "role": "supplement",
+          "notObserved": true
+        },
+        {
+          "id": "D17-question-07",
+          "day": 17,
+          "rangeIds": [
+            "M2-2019-Q06-WHOLE"
+          ],
+          "identity": "standard_original",
+          "role": "supplement",
+          "notObserved": true
+        },
+        {
+          "id": "D13-question-06",
+          "day": 13,
+          "rangeIds": [
+            "M2-2020-Q04-WHOLE"
+          ],
+          "identity": "standard_original",
+          "role": "supplement",
+          "notObserved": true
+        },
+        {
+          "id": "D17-question-08",
+          "day": 17,
+          "rangeIds": [
+            "M2-2020-Q15-WHOLE"
+          ],
+          "identity": "standard_original",
+          "role": "supplement",
+          "notObserved": true
+        },
+        {
+          "id": "D22-question-13",
+          "day": 22,
+          "rangeIds": [
+            "M2-2023-Q11-WHOLE"
+          ],
+          "identity": "standard_original",
+          "role": "supplement",
+          "notObserved": true
+        },
+        {
+          "id": "D18-question-03",
+          "day": 18,
+          "rangeIds": [
+            "M2-2025-Q18-WHOLE"
+          ],
+          "identity": "standard_original",
+          "role": "work",
+          "notObserved": true
+        }
+      ],
+      "teachingRequirement": "required-outcome-not-separate-full-lecture",
+      "teachingBoundary": "对应考纲能力或真题实际任务应有可操作主线；不把方法编号当额外独立章节，不强教该条所有替代解法/高级推广，按适用前提与原题要求验收。",
+      "notAllAlternativesMandatory": true,
+      "firstTeachingEvent": "D12-concept-02",
+      "firstTeachingDay": 12,
+      "firstTeachingScope": "有限展开、小o、阶乘及具体四阶；带符号余项的全区间证明到D18-concept-02。",
+      "stages": [
+        {
+          "eventId": "D12-concept-01",
+          "scope": "有限Taylor展开为什么替换函数，所需阶数/阶乘、小o余项及抵消精度；不在12宣称已完成18的带符号余项证明综合。"
+        },
+        {
+          "eventId": "D18-concept-01",
+          "scope": "Lagrange带符号余项、区间条件、两点余项不可合并的证明综合。"
+        }
+      ],
+      "independentPaperEvents": [
+        {
+          "eventId": "D25-paper-01",
+          "day": 25,
+          "rangeIds": [
+            "M2-2021-Q02-WHOLE",
+            "M2-2021-Q05-WHOLE",
+            "M2-2021-Q17-WHOLE"
+          ],
+          "protection": "原卷独立作答前不释放方法、题面或答案；交卷后按真实需要讲评，不计新增原题/用时"
+        },
+        {
+          "eventId": "D29-paper-01",
+          "day": 28,
+          "rangeIds": [
+            "M2-2026-Q01-WHOLE",
+            "M2-2026-Q12-WHOLE"
+          ],
+          "protection": "原卷独立作答前不释放方法、题面或答案；交卷后按真实需要讲评，不计新增原题/用时"
+        }
+      ],
+      "historicalAssociationBoundary": "rangeIds/关联日保留历史方法候选身份；不是当前每题必须使用该方法。当前主线以有效备课、逐范围前置和题型框架为准。"
+    },
+    {
+      "methodId": "M-POW",
+      "name": "变指数幂取对数还原",
+      "rangeIds": [
+        "M2-2016-Q15-WHOLE",
+        "M2-2018-Q01-WHOLE",
+        "M2-2019-Q09-WHOLE",
+        "M2-2022-Q11-WHOLE"
+      ],
+      "plannedDays": [
+        11,
+        12,
+        27
+      ],
+      "preparationAddition": [],
+      "status": "计划中的教学/应用对应；学生实际学习与历史方法分类终裁分开，不据方法目录把所有替代解法强制全教。",
+      "previousPlannedDays": [
+        14,
+        27
+      ],
+      "applicationEvents": [
+        {
+          "id": "D12-question-04",
+          "day": 12,
+          "rangeIds": [
+            "M2-2016-Q15-WHOLE"
+          ],
+          "identity": "standard_original",
+          "role": "supplement",
+          "notObserved": true
+        },
+        {
+          "id": "D13-question-13",
+          "day": 12,
+          "rangeIds": [
+            "M2-2018-Q01-WHOLE"
+          ],
+          "identity": "standard_original",
+          "role": "work",
+          "notObserved": true
+        },
+        {
+          "id": "D12-question-12",
+          "day": 12,
+          "rangeIds": [
+            "M2-2019-Q09-WHOLE"
+          ],
+          "identity": "standard_original",
+          "role": "supplement",
+          "notObserved": true
+        }
+      ],
+      "teachingRequirement": "required-outcome-not-separate-full-lecture",
+      "teachingBoundary": "对应考纲能力或真题实际任务应有可操作主线；不把方法编号当额外独立章节，不强教该条所有替代解法/高级推广，按适用前提与原题要求验收。",
+      "notAllAlternativesMandatory": true,
+      "firstTeachingEvent": "D12-concept-01",
+      "firstTeachingDay": 11,
+      "firstTeachingScope": "正底幂与指数重要极限的对数还原；底数、内变量和趋向随当前原题核定。",
+      "independentPaperEvents": [
+        {
+          "eventId": "D27-paper-01",
+          "day": 27,
+          "rangeIds": [
+            "M2-2022-Q11-WHOLE"
+          ],
+          "protection": "原卷独立作答前不释放方法、题面或答案；交卷后按真实需要讲评，不计新增原题/用时"
+        }
+      ],
+      "historicalAssociationBoundary": "rangeIds/关联日保留历史方法候选身份；不是当前每题必须使用该方法。当前主线以有效备课、逐范围前置和题型框架为准。"
+    },
+    {
+      "methodId": "M-ASY",
+      "name": "渐近线的极限判定",
+      "rangeIds": [
+        "M2-2016-Q09-WHOLE",
+        "M2-2017-Q09-WHOLE",
+        "M2-2020-Q15-WHOLE",
+        "M2-2021-Q18-WHOLE",
+        "M2-2023-Q01-WHOLE",
+        "M2-2025-Q12-WHOLE"
+      ],
+      "plannedDays": [
+        17,
+        22,
+        25
+      ],
+      "preparationAddition": [],
+      "status": "计划中的教学/应用对应；学生实际学习与历史方法分类终裁分开，不据方法目录把所有替代解法强制全教。",
+      "previousPlannedDays": [
+        16,
+        22,
+        25
+      ],
+      "applicationEvents": [
+        {
+          "id": "D17-question-03",
+          "day": 30,
+          "rangeIds": [
+            "M2-2016-Q09-WHOLE"
+          ],
+          "identity": "standard_original",
+          "role": "supplement",
+          "notObserved": true
+        },
+        {
+          "id": "D22-question-02",
+          "day": 22,
+          "rangeIds": [
+            "M2-2017-Q09-WHOLE"
+          ],
+          "identity": "standard_original",
+          "role": "work",
+          "notObserved": true
+        },
+        {
+          "id": "D17-question-08",
+          "day": 17,
+          "rangeIds": [
+            "M2-2020-Q15-WHOLE"
+          ],
+          "identity": "standard_original",
+          "role": "supplement",
+          "notObserved": true
+        },
+        {
+          "id": "D17-question-09",
+          "day": 17,
+          "rangeIds": [
+            "M2-2023-Q01-WHOLE"
+          ],
+          "identity": "standard_original",
+          "role": "supplement",
+          "notObserved": true
+        },
+        {
+          "id": "D17-question-12",
+          "day": 17,
+          "rangeIds": [
+            "M2-2025-Q12-WHOLE"
+          ],
+          "identity": "standard_original",
+          "role": "supplement",
+          "notObserved": true
+        }
+      ],
+      "teachingRequirement": "required-outcome-not-separate-full-lecture",
+      "teachingBoundary": "对应考纲能力或真题实际任务应有可操作主线；不把方法编号当额外独立章节，不强教该条所有替代解法/高级推广，按适用前提与原题要求验收。",
+      "notAllAlternativesMandatory": true,
+      "firstTeachingEvent": "D17-concept-02",
+      "firstTeachingDay": 17,
+      "firstTeachingScope": "分别识别水平、铅直与斜渐近线，并按每个趋向算差。",
+      "independentPaperEvents": [
+        {
+          "eventId": "D25-paper-01",
+          "day": 25,
+          "rangeIds": [
+            "M2-2021-Q18-WHOLE"
+          ],
+          "protection": "原卷独立作答前不释放方法、题面或答案；交卷后按真实需要讲评，不计新增原题/用时"
+        }
+      ],
+      "historicalAssociationBoundary": "rangeIds/关联日保留历史方法候选身份；不是当前每题必须使用该方法。当前主线以有效备课、逐范围前置和题型框架为准。"
+    },
+    {
+      "methodId": "M-CONT",
+      "name": "左右极限与连续条件",
+      "rangeIds": [
+        "M2-2016-Q02-WHOLE",
+        "M2-2017-Q01-WHOLE",
+        "M2-2018-Q03-WHOLE",
+        "M2-2020-Q02-WHOLE",
+        "M2-2023-Q02-WHOLE",
+        "M2-2023-Q05-WHOLE",
+        "M2-2024-Q01-WHOLE"
+      ],
+      "plannedDays": [
+        1,
+        4,
+        12,
+        13,
+        23,
+        24
+      ],
+      "preparationAddition": [],
+      "status": "计划中的教学/应用对应；学生实际学习与历史方法分类终裁分开，不据方法目录把所有替代解法强制全教。",
+      "previousPlannedDays": [
+        15,
+        21,
+        23,
+        24
+      ],
+      "applicationEvents": [
+        {
+          "id": "D03-question-07",
+          "day": 4,
+          "rangeIds": [
+            "M2-2016-Q02-WHOLE"
+          ],
+          "identity": "standard_original",
+          "role": "supplement",
+          "notObserved": true
+        },
+        {
+          "id": "D01-question-02",
+          "day": 1,
+          "rangeIds": [
+            "M2-2017-Q01-WHOLE"
+          ],
+          "identity": "standard_original",
+          "role": "teach",
+          "notObserved": true
+        },
+        {
+          "id": "D23-question-01",
+          "day": 23,
+          "rangeIds": [
+            "M2-2018-Q03-WHOLE"
+          ],
+          "identity": "standard_original",
+          "role": "work",
+          "notObserved": true
+        },
+        {
+          "id": "D23-question-02",
+          "day": 23,
+          "rangeIds": [
+            "M2-2020-Q02-WHOLE"
+          ],
+          "identity": "standard_original",
+          "role": "work",
+          "notObserved": true
+        },
+        {
+          "id": "D24-question-03",
+          "day": 24,
+          "rangeIds": [
+            "M2-2023-Q02-WHOLE"
+          ],
+          "identity": "standard_original",
+          "role": "work",
+          "notObserved": true
+        },
+        {
+          "id": "D13-question-08",
+          "day": 13,
+          "rangeIds": [
+            "M2-2023-Q05-WHOLE"
+          ],
+          "identity": "standard_original",
+          "role": "supplement",
+          "notObserved": true
+        },
+        {
+          "id": "D13-question-09",
+          "day": 12,
+          "rangeIds": [
+            "M2-2024-Q01-WHOLE"
+          ],
+          "identity": "standard_original",
+          "role": "supplement",
+          "notObserved": true
+        }
+      ],
+      "teachingRequirement": "required-outcome-not-separate-full-lecture",
+      "teachingBoundary": "对应考纲能力或真题实际任务应有可操作主线；不把方法编号当额外独立章节，不强教该条所有替代解法/高级推广，按适用前提与原题要求验收。",
+      "notAllAlternativesMandatory": true,
+      "firstTeachingEvent": "D01-question-02",
+      "firstTeachingDay": 1,
+      "firstTeachingScope": "2017Q01的拼接点值、左右极限与连续条件；一般间断分类由第12日D13-concept-01展开。",
+      "independentPaperEvents": [],
+      "dayOneScope": "首日仅本题连续参数最小工具，13日系统深化及同题复验",
+      "historicalAssociationBoundary": "rangeIds/关联日保留历史方法候选身份；不是当前每题必须使用该方法。当前主线以有效备课、逐范围前置和题型框架为准。",
+      "developmentEventIds": [
+        "D13-concept-01"
+      ]
+    },
+    {
+      "methodId": "M-SEQ",
+      "name": "单调有界与递推极限",
+      "rangeIds": [
+        "M2-2017-Q03-WHOLE",
+        "M2-2018-Q21-WHOLE",
+        "M2-2022-Q06-WHOLE",
+        "M2-2023-Q03-WHOLE",
+        "M2-2024-Q04-WHOLE"
+      ],
+      "plannedDays": [
+        11,
+        12,
+        14,
+        27
+      ],
+      "preparationAddition": [],
+      "status": "计划中的教学/应用对应；学生实际学习与历史方法分类终裁分开，不据方法目录把所有替代解法强制全教。",
+      "previousPlannedDays": [
+        14,
+        17,
+        27
+      ],
+      "applicationEvents": [
+        {
+          "id": "D12-question-05",
+          "day": 12,
+          "rangeIds": [
+            "M2-2017-Q03-WHOLE"
+          ],
+          "identity": "standard_original",
+          "role": "supplement",
+          "notObserved": true
+        },
+        {
+          "id": "D14-question-09",
+          "day": 14,
+          "rangeIds": [
+            "M2-2018-Q21-WHOLE"
+          ],
+          "identity": "standard_original",
+          "role": "supplement",
+          "notObserved": true
+        },
+        {
+          "id": "D12-question-09",
+          "day": 12,
+          "rangeIds": [
+            "M2-2023-Q03-WHOLE"
+          ],
+          "identity": "standard_original",
+          "role": "supplement",
+          "notObserved": true
+        },
+        {
+          "id": "D12-question-11",
+          "day": 11,
+          "rangeIds": [
+            "M2-2024-Q04-WHOLE"
+          ],
+          "identity": "standard_original",
+          "role": "supplement",
+          "notObserved": true
+        }
+      ],
+      "teachingRequirement": "required-outcome-not-separate-full-lecture",
+      "teachingBoundary": "对应考纲能力或真题实际任务应有可操作主线；不把方法编号当额外独立章节，不强教该条所有替代解法/高级推广，按适用前提与原题要求验收。",
+      "notAllAlternativesMandatory": true,
+      "firstTeachingEvent": "D12-concept-01",
+      "firstTeachingDay": 11,
+      "firstTeachingScope": "数列定义、夹逼、单调有界与合法取限；复杂递推的比较按原题另外证明。",
+      "independentPaperEvents": [
+        {
+          "eventId": "D27-paper-01",
+          "day": 27,
+          "rangeIds": [
+            "M2-2022-Q06-WHOLE"
+          ],
+          "protection": "原卷独立作答前不释放方法、题面或答案；交卷后按真实需要讲评，不计新增原题/用时"
+        }
+      ],
+      "historicalAssociationBoundary": "rangeIds/关联日保留历史方法候选身份；不是当前每题必须使用该方法。当前主线以有效备课、逐范围前置和题型框架为准。"
+    },
+    {
+      "methodId": "M-RIEM",
+      "name": "黎曼和转积分",
+      "rangeIds": [
+        "M2-2016-Q10-WHOLE",
+        "M2-2017-Q17-WHOLE",
+        "M2-2021-Q07-WHOLE",
+        "M2-2025-Q13-WHOLE",
+        "M2-2026-Q07-WHOLE"
+      ],
+      "plannedDays": [
+        5,
+        11,
+        19,
+        20,
+        22,
+        25,
+        29
+      ],
+      "preparationAddition": [],
+      "status": "计划中的教学/应用对应；学生实际学习与历史方法分类终裁分开，不据方法目录把所有替代解法强制全教。",
+      "previousPlannedDays": [
+        23,
+        24,
+        25,
+        29
+      ],
+      "applicationEvents": [
+        {
+          "id": "D20-question-03",
+          "day": 22,
+          "rangeIds": [
+            "M2-2016-Q10-WHOLE"
+          ],
+          "identity": "standard_original",
+          "role": "supplement",
+          "notObserved": true
+        },
+        {
+          "id": "D22-question-07",
+          "day": 5,
+          "rangeIds": [
+            "M2-2017-Q17-WHOLE"
+          ],
+          "identity": "standard_original",
+          "role": "supplement",
+          "notObserved": true
+        },
+        {
+          "id": "D19-question-09",
+          "day": 19,
+          "rangeIds": [
+            "M2-2025-Q13-WHOLE"
+          ],
+          "identity": "standard_original",
+          "role": "supplement",
+          "notObserved": true
+        }
+      ],
+      "teachingRequirement": "required-outcome-not-separate-full-lecture",
+      "teachingBoundary": "对应考纲能力或真题实际任务应有可操作主线；不把方法编号当额外独立章节，不强教该条所有替代解法/高级推广，按适用前提与原题要求验收。",
+      "notAllAlternativesMandatory": true,
+      "firstTeachingEvent": "D05-concept-01",
+      "firstTeachingDay": 5,
+      "firstTeachingScope": "分割、取样、宽度及定积分定义；后续和式逐项认出当前网格。",
+      "independentPaperEvents": [
+        {
+          "eventId": "D25-paper-01",
+          "day": 25,
+          "rangeIds": [
+            "M2-2021-Q07-WHOLE"
+          ],
+          "protection": "原卷独立作答前不释放方法、题面或答案；交卷后按真实需要讲评，不计新增原题/用时"
+        },
+        {
+          "eventId": "D29-paper-01",
+          "day": 28,
+          "rangeIds": [
+            "M2-2026-Q07-WHOLE"
+          ],
+          "protection": "原卷独立作答前不释放方法、题面或答案；交卷后按真实需要讲评，不计新增原题/用时"
+        }
+      ],
+      "historicalAssociationBoundary": "rangeIds/关联日保留历史方法候选身份；不是当前每题必须使用该方法。当前主线以有效备课、逐范围前置和题型框架为准。"
+    },
+    {
+      "methodId": "M-DDEF",
+      "name": "导数定义及局部线性化",
+      "rangeIds": [
+        "M2-2018-Q02-WHOLE",
+        "M2-2019-Q15-WHOLE",
+        "M2-2020-Q16-WHOLE",
+        "M2-2021-Q02-WHOLE",
+        "M2-2022-Q03-WHOLE",
+        "M2-2022-Q17-WHOLE",
+        "M2-2023-Q05-WHOLE",
+        "M2-2024-Q02-WHOLE",
+        "M2-2025-Q07-WHOLE",
+        "M2-2025-Q18-WHOLE",
+        "M2-2026-Q18-WHOLE"
+      ],
+      "plannedDays": [
+        1,
+        2,
+        12,
+        13,
+        14,
+        18,
+        19,
+        25,
+        27,
+        29
+      ],
+      "preparationAddition": [
+        "主干表YD-1；接点两问先核该侧普通公式可导且同点值，差商才可逐项替换；第18天前不拿导函数极限定理代替接点定义。"
+      ],
+      "status": "计划中的教学/应用对应；学生实际学习与历史方法分类终裁分开，不据方法目录把所有替代解法强制全教。",
+      "previousPlannedDays": [
+        15,
+        16,
+        17,
+        23,
+        25,
+        27,
+        29
+      ],
+      "applicationEvents": [
+        {
+          "id": "D13-question-04",
+          "day": 12,
+          "rangeIds": [
+            "M2-2018-Q02-WHOLE"
+          ],
+          "identity": "standard_original",
+          "role": "supplement",
+          "notObserved": true
+        },
+        {
+          "id": "D17-question-01",
+          "day": 14,
+          "rangeIds": [
+            "M2-2019-Q15-WHOLE"
+          ],
+          "identity": "standard_original",
+          "role": "teach",
+          "notObserved": true
+        },
+        {
+          "id": "D19-question-04",
+          "day": 19,
+          "rangeIds": [
+            "M2-2020-Q16-WHOLE"
+          ],
+          "identity": "standard_original",
+          "role": "teach",
+          "notObserved": true
+        },
+        {
+          "id": "D13-question-08",
+          "day": 13,
+          "rangeIds": [
+            "M2-2023-Q05-WHOLE"
+          ],
+          "identity": "standard_original",
+          "role": "supplement",
+          "notObserved": true
+        },
+        {
+          "id": "D13-question-10",
+          "day": 13,
+          "rangeIds": [
+            "M2-2024-Q02-WHOLE"
+          ],
+          "identity": "standard_original",
+          "role": "supplement",
+          "notObserved": true
+        },
+        {
+          "id": "D14-question-11",
+          "day": 14,
+          "rangeIds": [
+            "M2-2025-Q07-WHOLE"
+          ],
+          "identity": "standard_original",
+          "role": "supplement",
+          "notObserved": true
+        },
+        {
+          "id": "D18-question-03",
+          "day": 18,
+          "rangeIds": [
+            "M2-2025-Q18-WHOLE"
+          ],
+          "identity": "standard_original",
+          "role": "work",
+          "notObserved": true
+        }
+      ],
+      "teachingRequirement": "required-outcome-not-separate-full-lecture",
+      "teachingBoundary": "对应考纲能力或真题实际任务应有可操作主线；不把方法编号当额外独立章节，不强教该条所有替代解法/高级推广，按适用前提与原题要求验收。",
+      "notAllAlternativesMandatory": true,
+      "firstTeachingEvent": "D02-concept-02",
+      "firstTeachingDay": 2,
+      "firstTeachingScope": "差商极限、导数与微分线性主部；未给可导处先从定义核。",
+      "independentPaperEvents": [
+        {
+          "eventId": "D25-paper-01",
+          "day": 25,
+          "rangeIds": [
+            "M2-2021-Q02-WHOLE"
+          ],
+          "protection": "原卷独立作答前不释放方法、题面或答案；交卷后按真实需要讲评，不计新增原题/用时"
+        },
+        {
+          "eventId": "D27-paper-01",
+          "day": 27,
+          "rangeIds": [
+            "M2-2022-Q03-WHOLE",
+            "M2-2022-Q17-WHOLE"
+          ],
+          "protection": "原卷独立作答前不释放方法、题面或答案；交卷后按真实需要讲评，不计新增原题/用时"
+        },
+        {
+          "eventId": "D29-paper-01",
+          "day": 28,
+          "rangeIds": [
+            "M2-2026-Q18-WHOLE"
+          ],
+          "protection": "原卷独立作答前不释放方法、题面或答案；交卷后按真实需要讲评，不计新增原题/用时"
+        }
+      ],
+      "historicalAssociationBoundary": "rangeIds/关联日保留历史方法候选身份；不是当前每题必须使用该方法。当前主线以有效备课、逐范围前置和题型框架为准。"
+    },
+    {
+      "methodId": "M-DHIGH",
+      "name": "求导规则与高阶导数",
+      "rangeIds": [
+        "M2-2016-Q02-WHOLE",
+        "M2-2016-Q12-WHOLE",
+        "M2-2020-Q04-WHOLE",
+        "M2-2021-Q05-WHOLE",
+        "M2-2021-Q19-WHOLE",
+        "M2-2023-Q02-WHOLE",
+        "M2-2024-Q14-WHOLE",
+        "M2-2026-Q06-WHOLE"
+      ],
+      "plannedDays": [
+        2,
+        4,
+        11,
+        13,
+        19,
+        24,
+        25,
+        29
+      ],
+      "preparationAddition": [
+        "主干表YD-2/YD-4A/YD-4B；单链逐层核因子，四则先分项；中心点系数乘阶乘，小阶验算不替代一般通式证明。"
+      ],
+      "status": "计划中的教学/应用对应；学生实际学习与历史方法分类终裁分开，不据方法目录把所有替代解法强制全教。",
+      "previousPlannedDays": [
+        15,
+        18,
+        21,
+        24,
+        25,
+        29
+      ],
+      "applicationEvents": [
+        {
+          "id": "D03-question-07",
+          "day": 4,
+          "rangeIds": [
+            "M2-2016-Q02-WHOLE"
+          ],
+          "identity": "standard_original",
+          "role": "supplement",
+          "notObserved": true
+        },
+        {
+          "id": "D19-question-01",
+          "day": 19,
+          "rangeIds": [
+            "M2-2016-Q12-WHOLE"
+          ],
+          "identity": "standard_original",
+          "role": "teach",
+          "notObserved": true
+        },
+        {
+          "id": "D13-question-06",
+          "day": 13,
+          "rangeIds": [
+            "M2-2020-Q04-WHOLE"
+          ],
+          "identity": "standard_original",
+          "role": "supplement",
+          "notObserved": true
+        },
+        {
+          "id": "D24-question-03",
+          "day": 24,
+          "rangeIds": [
+            "M2-2023-Q02-WHOLE"
+          ],
+          "identity": "standard_original",
+          "role": "work",
+          "notObserved": true
+        },
+        {
+          "id": "D13-question-11",
+          "day": 13,
+          "rangeIds": [
+            "M2-2024-Q14-WHOLE"
+          ],
+          "identity": "standard_original",
+          "role": "supplement",
+          "notObserved": true
+        }
+      ],
+      "teachingRequirement": "required-outcome-not-separate-full-lecture",
+      "teachingBoundary": "对应考纲能力或真题实际任务应有可操作主线；不把方法编号当额外独立章节，不强教该条所有替代解法/高级推广，按适用前提与原题要求验收。",
+      "notAllAlternativesMandatory": true,
+      "firstTeachingEvent": "D02-concept-02",
+      "firstTeachingDay": 2,
+      "firstTeachingScope": "第2天一阶三行与链式；第12天有限泰勒系数；第13天D13-concept-03建莱布尼茨通法，D13-question-06提交后核答首教中心点系数读法。",
+      "stages": [
+        {
+          "eventId": "D12-concept-02",
+          "scope": "二阶/具体四阶、阶乘与有限展开系数，早于12原题。"
+        },
+        {
+          "eventId": "D13-concept-03",
+          "scope": "一般n阶Leibniz、C(n,k)、多项式零项筛选；2020Q04/2024Q14所需必教，不删成选学。"
+        }
+      ],
+      "independentPaperEvents": [
+        {
+          "eventId": "D25-paper-01",
+          "day": 25,
+          "rangeIds": [
+            "M2-2021-Q05-WHOLE",
+            "M2-2021-Q19-WHOLE"
+          ],
+          "protection": "原卷独立作答前不释放方法、题面或答案；交卷后按真实需要讲评，不计新增原题/用时"
+        },
+        {
+          "eventId": "D29-paper-01",
+          "day": 28,
+          "rangeIds": [
+            "M2-2026-Q06-WHOLE"
+          ],
+          "protection": "原卷独立作答前不释放方法、题面或答案；交卷后按真实需要讲评，不计新增原题/用时"
+        }
+      ],
+      "historicalAssociationBoundary": "rangeIds/关联日保留历史方法候选身份；不是当前每题必须使用该方法。当前主线以有效备课、逐范围前置和题型框架为准。",
+      "developmentEventIds": [
+        "D12-concept-02",
+        "D13-concept-03"
+      ]
+    },
+    {
+      "methodId": "M-PARAM",
+      "name": "参数曲线微分与局部几何",
+      "rangeIds": [
+        "M2-2017-Q10-WHOLE",
+        "M2-2018-Q12-WHOLE",
+        "M2-2019-Q10-WHOLE",
+        "M2-2020-Q09-WHOLE",
+        "M2-2021-Q12-WHOLE",
+        "M2-2024-Q11-WHOLE",
+        "M2-2025-Q14-WHOLE"
+      ],
+      "plannedDays": [
+        12,
+        13,
+        17,
+        19,
+        25
+      ],
+      "preparationAddition": [
+        "主干表YD-3；每次对x求导均为对t求导再除x_t，核非零并乘回检查；不另背参数二阶公式。"
+      ],
+      "status": "计划中的教学/应用对应；学生实际学习与历史方法分类终裁分开，不据方法目录把所有替代解法强制全教。",
+      "previousPlannedDays": [
+        15,
+        16,
+        25
+      ],
+      "applicationEvents": [
+        {
+          "id": "D13-question-03",
+          "day": 13,
+          "rangeIds": [
+            "M2-2017-Q10-WHOLE"
+          ],
+          "identity": "standard_original",
+          "role": "supplement",
+          "notObserved": true
+        },
+        {
+          "id": "D17-question-05",
+          "day": 17,
+          "rangeIds": [
+            "M2-2018-Q12-WHOLE"
+          ],
+          "identity": "standard_original",
+          "role": "supplement",
+          "notObserved": true
+        },
+        {
+          "id": "D13-question-05",
+          "day": 13,
+          "rangeIds": [
+            "M2-2019-Q10-WHOLE"
+          ],
+          "identity": "standard_original",
+          "role": "supplement",
+          "notObserved": true
+        },
+        {
+          "id": "D13-question-07",
+          "day": 13,
+          "rangeIds": [
+            "M2-2020-Q09-WHOLE"
+          ],
+          "identity": "standard_original",
+          "role": "supplement",
+          "notObserved": true
+        },
+        {
+          "id": "D17-question-10",
+          "day": 17,
+          "rangeIds": [
+            "M2-2024-Q11-WHOLE"
+          ],
+          "identity": "standard_original",
+          "role": "supplement",
+          "notObserved": true
+        },
+        {
+          "id": "D19-question-10",
+          "day": 19,
+          "rangeIds": [
+            "M2-2025-Q14-WHOLE"
+          ],
+          "identity": "standard_original",
+          "role": "supplement",
+          "notObserved": true
+        }
+      ],
+      "teachingRequirement": "required-outcome-not-separate-full-lecture",
+      "teachingBoundary": "对应考纲能力或真题实际任务应有可操作主线；不把方法编号当额外独立章节，不强教该条所有替代解法/高级推广，按适用前提与原题要求验收。",
+      "notAllAlternativesMandatory": true,
+      "firstTeachingEvent": "D13-concept-02",
+      "firstTeachingDay": 13,
+      "firstTeachingScope": "参数点与分支、以x为自变量的逐次求导；曲率在D17-concept-03接通。",
+      "independentPaperEvents": [
+        {
+          "eventId": "D25-paper-01",
+          "day": 25,
+          "rangeIds": [
+            "M2-2021-Q12-WHOLE"
+          ],
+          "protection": "原卷独立作答前不释放方法、题面或答案；交卷后按真实需要讲评，不计新增原题/用时"
+        }
+      ],
+      "historicalAssociationBoundary": "rangeIds/关联日保留历史方法候选身份；不是当前每题必须使用该方法。当前主线以有效备课、逐范围前置和题型框架为准。"
+    },
+    {
+      "methodId": "M-IMPL",
+      "name": "隐函数逐次微分",
+      "rangeIds": [
+        "M2-2016-Q17-WHOLE",
+        "M2-2017-Q18-WHOLE",
+        "M2-2018-Q13-WHOLE",
+        "M2-2021-Q13-WHOLE",
+        "M2-2022-Q12-WHOLE",
+        "M2-2023-Q13-WHOLE",
+        "M2-2023-Q14-WHOLE",
+        "M2-2025-Q01-WHOLE",
+        "M2-2026-Q03-WHOLE",
+        "M2-2026-Q13-WHOLE"
+      ],
+      "plannedDays": [
+        12,
+        13,
+        15,
+        16,
+        19,
+        25,
+        26,
+        27,
+        29
+      ],
+      "preparationAddition": [
+        "主干表YD-3；随自变量变化的量当里层，二阶回未解出的一阶关系再求导；偏导商式留多元作核验。",
+        "DW-4：多元固定另一变量两边求导；F光滑且F_z非零；二阶对未除开一次关系再求导，−F_x/F_z仅作独立核。"
+      ],
+      "status": "计划中的教学/应用对应；学生实际学习与历史方法分类终裁分开，不据方法目录把所有替代解法强制全教。",
+      "previousPlannedDays": [
+        12,
+        13,
+        15,
+        18,
+        22,
+        25,
+        27,
+        29
+      ],
+      "applicationEvents": [
+        {
+          "id": "D16-question-03",
+          "day": 16,
+          "rangeIds": [
+            "M2-2016-Q17-WHOLE"
+          ],
+          "identity": "standard_original",
+          "role": "supplement",
+          "notObserved": true
+        },
+        {
+          "id": "D26-question-01",
+          "day": 26,
+          "rangeIds": [
+            "M2-2017-Q18-WHOLE"
+          ],
+          "identity": "standard_original",
+          "role": "supplement",
+          "notObserved": true
+        },
+        {
+          "id": "D15-question-03",
+          "day": 30,
+          "rangeIds": [
+            "M2-2018-Q13-WHOLE"
+          ],
+          "identity": "standard_original",
+          "role": "supplement",
+          "notObserved": true
+        },
+        {
+          "id": "D15-question-02",
+          "day": 15,
+          "rangeIds": [
+            "M2-2023-Q13-WHOLE"
+          ],
+          "identity": "standard_original",
+          "role": "teach",
+          "notObserved": true
+        },
+        {
+          "id": "D13-question-02",
+          "day": 13,
+          "rangeIds": [
+            "M2-2023-Q14-WHOLE"
+          ],
+          "identity": "standard_original",
+          "role": "work",
+          "notObserved": true
+        },
+        {
+          "id": "D19-question-08",
+          "day": 19,
+          "rangeIds": [
+            "M2-2025-Q01-WHOLE"
+          ],
+          "identity": "standard_original",
+          "role": "supplement",
+          "notObserved": true
+        }
+      ],
+      "teachingRequirement": "required-outcome-not-separate-full-lecture",
+      "teachingBoundary": "对应考纲能力或真题实际任务应有可操作主线；不把方法编号当额外独立章节，不强教该条所有替代解法/高级推广，按适用前提与原题要求验收。",
+      "notAllAlternativesMandatory": true,
+      "firstTeachingEvent": "D13-concept-02",
+      "firstTeachingDay": 13,
+      "firstTeachingScope": "一元隐式求导的点与分母检查；多未知隐式系统到D15相应正文。",
+      "independentPaperEvents": [
+        {
+          "eventId": "D25-paper-01",
+          "day": 25,
+          "rangeIds": [
+            "M2-2021-Q13-WHOLE"
+          ],
+          "protection": "原卷独立作答前不释放方法、题面或答案；交卷后按真实需要讲评，不计新增原题/用时"
+        },
+        {
+          "eventId": "D27-paper-01",
+          "day": 27,
+          "rangeIds": [
+            "M2-2022-Q12-WHOLE"
+          ],
+          "protection": "原卷独立作答前不释放方法、题面或答案；交卷后按真实需要讲评，不计新增原题/用时"
+        },
+        {
+          "eventId": "D29-paper-01",
+          "day": 28,
+          "rangeIds": [
+            "M2-2026-Q03-WHOLE",
+            "M2-2026-Q13-WHOLE"
+          ],
+          "protection": "原卷独立作答前不释放方法、题面或答案；交卷后按真实需要讲评，不计新增原题/用时"
+        }
+      ],
+      "historicalAssociationBoundary": "rangeIds/关联日保留历史方法候选身份；不是当前每题必须使用该方法。当前主线以有效备课、逐范围前置和题型框架为准。",
+      "currentMultivariableMethodSource": "资料/教学备课母本/主干方法/多元微分.md"
+    },
+    {
+      "methodId": "M-CHAIN",
+      "name": "多元复合函数逐层求导",
+      "rangeIds": [
+        "M2-2016-Q06-WHOLE",
+        "M2-2017-Q16-WHOLE",
+        "M2-2019-Q11-WHOLE",
+        "M2-2019-Q20-WHOLE",
+        "M2-2020-Q11-WHOLE",
+        "M2-2021-Q06-WHOLE",
+        "M2-2022-Q04-WHOLE",
+        "M2-2022-Q20-P01",
+        "M2-2024-Q20-P01",
+        "M2-2026-Q14-WHOLE"
+      ],
+      "plannedDays": [
+        14,
+        15,
+        16,
+        25,
+        27,
+        29
+      ],
+      "preparationAddition": [
+        "DW-3：单链仍是里层→外层/里层导数分写→相乘三行；多路径分写后逐路径求和，二阶再乘积/链式，外层可微与混合偏导条件分别核。D14只用已学一元单链，不提前首教多元二阶。"
+      ],
+      "status": "计划中的教学/应用对应；学生实际学习与历史方法分类终裁分开，不据方法目录把所有替代解法强制全教。",
+      "previousPlannedDays": [
+        12,
+        18,
+        25,
+        27,
+        29
+      ],
+      "applicationEvents": [
+        {
+          "id": "D14-question-01",
+          "day": 14,
+          "rangeIds": [
+            "M2-2016-Q06-WHOLE"
+          ],
+          "identity": "standard_original",
+          "role": "teach",
+          "notObserved": true
+        },
+        {
+          "id": "D15-question-01",
+          "day": 15,
+          "rangeIds": [
+            "M2-2017-Q16-WHOLE"
+          ],
+          "identity": "standard_original",
+          "role": "work",
+          "notObserved": true
+        },
+        {
+          "id": "D15-question-04",
+          "day": 14,
+          "rangeIds": [
+            "M2-2019-Q11-WHOLE"
+          ],
+          "identity": "standard_original",
+          "role": "supplement",
+          "notObserved": true
+        },
+        {
+          "id": "D15-question-05",
+          "day": 16,
+          "rangeIds": [
+            "M2-2019-Q20-WHOLE"
+          ],
+          "identity": "standard_original",
+          "role": "supplement",
+          "notObserved": true
+        },
+        {
+          "id": "D14-question-02",
+          "day": 14,
+          "rangeIds": [
+            "M2-2020-Q11-WHOLE"
+          ],
+          "identity": "standard_original",
+          "role": "work",
+          "notObserved": true
+        },
+        {
+          "id": "D15-question-07",
+          "day": 15,
+          "rangeIds": [
+            "M2-2024-Q20-P01"
+          ],
+          "identity": "standard_original",
+          "role": "supplement",
+          "notObserved": true
+        }
+      ],
+      "teachingRequirement": "required-outcome-not-separate-full-lecture",
+      "teachingBoundary": "对应考纲能力或真题实际任务应有可操作主线；不把方法编号当额外独立章节，不强教该条所有替代解法/高级推广，按适用前提与原题要求验收。",
+      "notAllAlternativesMandatory": true,
+      "firstTeachingEvent": "D15-concept-01",
+      "firstTeachingDay": 15,
+      "firstTeachingScope": "第2天已教一元单链三行；第14天固定变量和含外乘因子的单链直接迁移；第15天D15-concept-01首教多路径与二阶，不把D14应用算成提前学过多元二阶。",
+      "independentPaperEvents": [
+        {
+          "eventId": "D25-paper-01",
+          "day": 25,
+          "rangeIds": [
+            "M2-2021-Q06-WHOLE"
+          ],
+          "protection": "原卷独立作答前不释放方法、题面或答案；交卷后按真实需要讲评，不计新增原题/用时"
+        },
+        {
+          "eventId": "D27-paper-01",
+          "day": 27,
+          "rangeIds": [
+            "M2-2022-Q04-WHOLE",
+            "M2-2022-Q20-P01"
+          ],
+          "protection": "原卷独立作答前不释放方法、题面或答案；交卷后按真实需要讲评，不计新增原题/用时"
+        },
+        {
+          "eventId": "D29-paper-01",
+          "day": 28,
+          "rangeIds": [
+            "M2-2026-Q14-WHOLE"
+          ],
+          "protection": "原卷独立作答前不释放方法、题面或答案；交卷后按真实需要讲评，不计新增原题/用时"
+        }
+      ],
+      "historicalAssociationBoundary": "rangeIds/关联日保留历史方法候选身份；不是当前每题必须使用该方法。当前主线以有效备课、逐范围前置和题型框架为准。",
+      "currentMultivariableMethodSource": "资料/教学备课母本/主干方法/多元微分.md"
+    },
+    {
+      "methodId": "M-MDEF",
+      "name": "多元连续偏导与可微定义",
+      "rangeIds": [
+        "M2-2020-Q05-WHOLE",
+        "M2-2024-Q05-WHOLE"
+      ],
+      "plannedDays": [
+        14,
+        15
+      ],
+      "preparationAddition": [
+        "DW-1/DW-2：实际分段点值、两轴差商、余项统一界；偏导连续另核。单选排除须在合法点或用满足整个题设的函数，借唯一正确项作答，不冒充一般证明。"
+      ],
+      "status": "计划中的教学/应用对应；学生实际学习与历史方法分类终裁分开，不据方法目录把所有替代解法强制全教。",
+      "previousPlannedDays": [
+        12
+      ],
+      "applicationEvents": [
+        {
+          "id": "D15-question-06",
+          "day": 15,
+          "rangeIds": [
+            "M2-2020-Q05-WHOLE"
+          ],
+          "identity": "standard_original",
+          "role": "supplement",
+          "notObserved": true
+        },
+        {
+          "id": "D14-question-10",
+          "day": 14,
+          "rangeIds": [
+            "M2-2024-Q05-WHOLE"
+          ],
+          "identity": "standard_original",
+          "role": "supplement",
+          "notObserved": true
+        }
+      ],
+      "teachingRequirement": "required-outcome-not-separate-full-lecture",
+      "teachingBoundary": "对应考纲能力或真题实际任务应有可操作主线；不把方法编号当额外独立章节，不强教该条所有替代解法/高级推广，按适用前提与原题要求验收。",
+      "notAllAlternativesMandatory": true,
+      "firstTeachingEvent": "D14-concept-01",
+      "firstTeachingDay": 14,
+      "firstTeachingScope": "先核多元极限、连续和路径；D14-concept-02再接轴差商、线性主部及可微定义。",
+      "independentPaperEvents": [],
+      "historicalAssociationBoundary": "rangeIds/关联日保留历史方法候选身份；不是当前每题必须使用该方法。当前主线以有效备课、逐范围前置和题型框架为准。",
+      "developmentEventIds": [
+        "D14-concept-02"
+      ],
+      "currentMultivariableMethodSource": "资料/教学备课母本/主干方法/多元微分.md"
+    },
+    {
+      "methodId": "M-MEXT",
+      "name": "驻点与二元极值判别",
+      "rangeIds": [
+        "M2-2016-Q17-WHOLE",
+        "M2-2020-Q17-WHOLE",
+        "M2-2022-Q20-P02",
+        "M2-2023-Q18-WHOLE",
+        "M2-2024-Q12-WHOLE",
+        "M2-2025-Q19-WHOLE",
+        "M2-2026-Q19-WHOLE"
+      ],
+      "plannedDays": [
+        16,
+        19,
+        27,
+        29
+      ],
+      "preparationAddition": [
+        "DW-6：全部驻点逐点列A、B、C、AC−B²；退化回增量，核值及局部/全局区别；隐函数先核F_z非零再作驻点简化。"
+      ],
+      "status": "计划中的教学/应用对应；学生实际学习与历史方法分类终裁分开，不据方法目录把所有替代解法强制全教。",
+      "previousPlannedDays": [
+        13,
+        27,
+        29
+      ],
+      "applicationEvents": [
+        {
+          "id": "D16-question-03",
+          "day": 16,
+          "rangeIds": [
+            "M2-2016-Q17-WHOLE"
+          ],
+          "identity": "standard_original",
+          "role": "supplement",
+          "notObserved": true
+        },
+        {
+          "id": "D16-question-01",
+          "day": 16,
+          "rangeIds": [
+            "M2-2020-Q17-WHOLE"
+          ],
+          "identity": "standard_original",
+          "role": "teach",
+          "notObserved": true
+        },
+        {
+          "id": "D16-question-06",
+          "day": 16,
+          "rangeIds": [
+            "M2-2023-Q18-WHOLE"
+          ],
+          "identity": "standard_original",
+          "role": "supplement",
+          "notObserved": true
+        },
+        {
+          "id": "D16-question-02",
+          "day": 19,
+          "rangeIds": [
+            "M2-2024-Q12-WHOLE"
+          ],
+          "identity": "standard_original",
+          "role": "work",
+          "notObserved": true
+        },
+        {
+          "id": "D16-question-07",
+          "day": 16,
+          "rangeIds": [
+            "M2-2025-Q19-WHOLE"
+          ],
+          "identity": "standard_original",
+          "role": "supplement",
+          "notObserved": true
+        }
+      ],
+      "teachingRequirement": "required-outcome-not-separate-full-lecture",
+      "teachingBoundary": "对应考纲能力或真题实际任务应有可操作主线；不把方法编号当额外独立章节，不强教该条所有替代解法/高级推广，按适用前提与原题要求验收。",
+      "notAllAlternativesMandatory": true,
+      "firstTeachingEvent": "D16-concept-01",
+      "firstTeachingDay": 16,
+      "firstTeachingScope": "内点驻点与Hessian充分判别、退化时回局部符号；全局另核域边界。",
+      "independentPaperEvents": [
+        {
+          "eventId": "D27-paper-01",
+          "day": 27,
+          "rangeIds": [
+            "M2-2022-Q20-P02"
+          ],
+          "protection": "原卷独立作答前不释放方法、题面或答案；交卷后按真实需要讲评，不计新增原题/用时"
+        },
+        {
+          "eventId": "D29-paper-01",
+          "day": 28,
+          "rangeIds": [
+            "M2-2026-Q19-WHOLE"
+          ],
+          "protection": "原卷独立作答前不释放方法、题面或答案；交卷后按真实需要讲评，不计新增原题/用时"
+        }
+      ],
+      "historicalAssociationBoundary": "rangeIds/关联日保留历史方法候选身份；不是当前每题必须使用该方法。当前主线以有效备课、逐范围前置和题型框架为准。",
+      "currentMultivariableMethodSource": "资料/教学备课母本/主干方法/多元微分.md"
+    },
+    {
+      "methodId": "M-POT",
+      "name": "由偏导或全微分恢复函数",
+      "rangeIds": [
+        "M2-2017-Q12-WHOLE",
+        "M2-2022-Q20-P02",
+        "M2-2024-Q20-P02",
+        "M2-2025-Q15-WHOLE",
+        "M2-2025-Q19-WHOLE"
+      ],
+      "plannedDays": [
+        9,
+        14,
+        15,
+        16,
+        27
+      ],
+      "preparationAddition": [
+        "DW-5：固定另一变量后的连通区间内积分并留任意单变量函数；另一偏导和初/边值匹配，两偏导全部求回，不跨分支合并常数。"
+      ],
+      "status": "计划中的教学/应用对应；学生实际学习与历史方法分类终裁分开，不据方法目录把所有替代解法强制全教。",
+      "previousPlannedDays": [
+        9,
+        12,
+        13,
+        18,
+        27
+      ],
+      "applicationEvents": [
+        {
+          "id": "D14-question-07",
+          "day": 14,
+          "rangeIds": [
+            "M2-2017-Q12-WHOLE"
+          ],
+          "identity": "standard_original",
+          "role": "supplement",
+          "notObserved": true
+        },
+        {
+          "id": "D15-question-08",
+          "day": 15,
+          "rangeIds": [
+            "M2-2024-Q20-P02"
+          ],
+          "identity": "standard_original",
+          "role": "supplement",
+          "notObserved": true
+        },
+        {
+          "id": "D09-question-02",
+          "day": 9,
+          "rangeIds": [
+            "M2-2025-Q15-WHOLE"
+          ],
+          "identity": "standard_original",
+          "role": "teach",
+          "notObserved": true
+        },
+        {
+          "id": "D16-question-07",
+          "day": 16,
+          "rangeIds": [
+            "M2-2025-Q19-WHOLE"
+          ],
+          "identity": "standard_original",
+          "role": "supplement",
+          "notObserved": true
+        }
+      ],
+      "teachingRequirement": "required-outcome-not-separate-full-lecture",
+      "teachingBoundary": "对应考纲能力或真题实际任务应有可操作主线；不把方法编号当额外独立章节，不强教该条所有替代解法/高级推广，按适用前提与原题要求验收。",
+      "notAllAlternativesMandatory": true,
+      "firstTeachingEvent": "D14-question-07",
+      "firstTeachingDay": 14,
+      "firstTeachingScope": "D14-question-07首教二元偏积分恢复；D09-question-02的一元积分另属一阶方程，不提前要求二元恢复函数。",
+      "independentPaperEvents": [
+        {
+          "eventId": "D27-paper-01",
+          "day": 27,
+          "rangeIds": [
+            "M2-2022-Q20-P02"
+          ],
+          "protection": "原卷独立作答前不释放方法、题面或答案；交卷后按真实需要讲评，不计新增原题/用时"
+        }
+      ],
+      "historicalAssociationBoundary": "rangeIds/关联日保留历史方法候选身份；不是当前每题必须使用该方法。当前主线以有效备课、逐范围前置和题型框架为准。",
+      "currentMultivariableMethodSource": "资料/教学备课母本/主干方法/多元微分.md"
+    },
+    {
+      "methodId": "M-INTD",
+      "name": "变限积分微分",
+      "rangeIds": [
+        "M2-2016-Q12-WHOLE",
+        "M2-2016-Q16-WHOLE",
+        "M2-2018-Q16-P01",
+        "M2-2020-Q01-WHOLE",
+        "M2-2020-Q16-WHOLE",
+        "M2-2021-Q01-WHOLE",
+        "M2-2021-Q14-WHOLE",
+        "M2-2022-Q04-WHOLE",
+        "M2-2023-Q12-WHOLE",
+        "M2-2025-Q01-WHOLE",
+        "M2-2025-Q14-WHOLE",
+        "M2-2026-Q06-WHOLE",
+        "M2-2026-Q18-WHOLE"
+      ],
+      "plannedDays": [
+        13,
+        19,
+        24,
+        25,
+        27,
+        29
+      ],
+      "preparationAddition": [
+        "主干表YD-2/YD-3；只连续被积函数先提参或换元到上下限，不能写未给的导数；零点回差商，满足条件的积分商只用一次洛必达，复用结果核导函数连续。"
+      ],
+      "status": "计划中的教学/应用对应；学生实际学习与历史方法分类终裁分开，不据方法目录把所有替代解法强制全教。",
+      "previousPlannedDays": [
+        15,
+        18,
+        23,
+        24,
+        25,
+        27,
+        29
+      ],
+      "applicationEvents": [
+        {
+          "id": "D19-question-01",
+          "day": 19,
+          "rangeIds": [
+            "M2-2016-Q12-WHOLE"
+          ],
+          "identity": "standard_original",
+          "role": "teach",
+          "notObserved": true
+        },
+        {
+          "id": "D14-question-04",
+          "day": 13,
+          "rangeIds": [
+            "M2-2016-Q16-WHOLE"
+          ],
+          "identity": "standard_original",
+          "role": "supplement",
+          "notObserved": true
+        },
+        {
+          "id": "D19-question-02",
+          "day": 19,
+          "rangeIds": [
+            "M2-2018-Q16-P01"
+          ],
+          "identity": "standard_original",
+          "role": "work",
+          "notObserved": true
+        },
+        {
+          "id": "D19-question-05",
+          "day": 19,
+          "rangeIds": [
+            "M2-2020-Q01-WHOLE"
+          ],
+          "identity": "standard_original",
+          "role": "supplement",
+          "notObserved": true
+        },
+        {
+          "id": "D19-question-04",
+          "day": 19,
+          "rangeIds": [
+            "M2-2020-Q16-WHOLE"
+          ],
+          "identity": "standard_original",
+          "role": "teach",
+          "notObserved": true
+        },
+        {
+          "id": "D24-question-06",
+          "day": 24,
+          "rangeIds": [
+            "M2-2023-Q12-WHOLE"
+          ],
+          "identity": "standard_original",
+          "role": "supplement",
+          "notObserved": true
+        },
+        {
+          "id": "D19-question-08",
+          "day": 19,
+          "rangeIds": [
+            "M2-2025-Q01-WHOLE"
+          ],
+          "identity": "standard_original",
+          "role": "supplement",
+          "notObserved": true
+        },
+        {
+          "id": "D19-question-10",
+          "day": 19,
+          "rangeIds": [
+            "M2-2025-Q14-WHOLE"
+          ],
+          "identity": "standard_original",
+          "role": "supplement",
+          "notObserved": true
+        }
+      ],
+      "teachingRequirement": "required-outcome-not-separate-full-lecture",
+      "teachingBoundary": "对应考纲能力或真题实际任务应有可操作主线；不把方法编号当额外独立章节，不强教该条所有替代解法/高级推广，按适用前提与原题要求验收。",
+      "notAllAlternativesMandatory": true,
+      "firstTeachingEvent": "D19-concept-01",
+      "firstTeachingDay": 19,
+      "firstTeachingScope": "连续被积函数的上限积分求导，再按本题限函数和参数核链式；D14分段多项式求导不冒充定理首教。",
+      "independentPaperEvents": [
+        {
+          "eventId": "D25-paper-01",
+          "day": 25,
+          "rangeIds": [
+            "M2-2021-Q01-WHOLE",
+            "M2-2021-Q14-WHOLE"
+          ],
+          "protection": "原卷独立作答前不释放方法、题面或答案；交卷后按真实需要讲评，不计新增原题/用时"
+        },
+        {
+          "eventId": "D27-paper-01",
+          "day": 27,
+          "rangeIds": [
+            "M2-2022-Q04-WHOLE"
+          ],
+          "protection": "原卷独立作答前不释放方法、题面或答案；交卷后按真实需要讲评，不计新增原题/用时"
+        },
+        {
+          "eventId": "D29-paper-01",
+          "day": 28,
+          "rangeIds": [
+            "M2-2026-Q06-WHOLE",
+            "M2-2026-Q18-WHOLE"
+          ],
+          "protection": "原卷独立作答前不释放方法、题面或答案；交卷后按真实需要讲评，不计新增原题/用时"
+        }
+      ],
+      "historicalAssociationBoundary": "rangeIds/关联日保留历史方法候选身份；不是当前每题必须使用该方法。当前主线以有效备课、逐范围前置和题型框架为准。"
+    },
+    {
+      "methodId": "M-SHAPE",
+      "name": "导数符号与曲线性态",
+      "rangeIds": [
+        "M2-2016-Q04-WHOLE",
+        "M2-2016-Q16-WHOLE",
+        "M2-2017-Q18-WHOLE",
+        "M2-2018-Q10-WHOLE",
+        "M2-2019-Q02-WHOLE",
+        "M2-2019-Q15-WHOLE",
+        "M2-2021-Q04-WHOLE",
+        "M2-2021-Q18-WHOLE",
+        "M2-2023-Q07-WHOLE",
+        "M2-2025-Q02-WHOLE",
+        "M2-2026-Q20-WHOLE"
+      ],
+      "plannedDays": [
+        12,
+        13,
+        14,
+        17,
+        18,
+        19,
+        22,
+        25,
+        26,
+        29
+      ],
+      "preparationAddition": [],
+      "status": "计划中的教学/应用对应；学生实际学习与历史方法分类终裁分开，不据方法目录把所有替代解法强制全教。",
+      "previousPlannedDays": [
+        16,
+        18,
+        22,
+        25,
+        29
+      ],
+      "applicationEvents": [
+        {
+          "id": "D22-question-01",
+          "day": 22,
+          "rangeIds": [
+            "M2-2016-Q04-WHOLE"
+          ],
+          "identity": "standard_original",
+          "role": "work",
+          "notObserved": true
+        },
+        {
+          "id": "D14-question-04",
+          "day": 13,
+          "rangeIds": [
+            "M2-2016-Q16-WHOLE"
+          ],
+          "identity": "standard_original",
+          "role": "supplement",
+          "notObserved": true
+        },
+        {
+          "id": "D26-question-01",
+          "day": 26,
+          "rangeIds": [
+            "M2-2017-Q18-WHOLE"
+          ],
+          "identity": "standard_original",
+          "role": "supplement",
+          "notObserved": true
+        },
+        {
+          "id": "D17-question-04",
+          "day": 18,
+          "rangeIds": [
+            "M2-2018-Q10-WHOLE"
+          ],
+          "identity": "standard_original",
+          "role": "supplement",
+          "notObserved": true
+        },
+        {
+          "id": "D17-question-06",
+          "day": 17,
+          "rangeIds": [
+            "M2-2019-Q02-WHOLE"
+          ],
+          "identity": "standard_original",
+          "role": "supplement",
+          "notObserved": true
+        },
+        {
+          "id": "D17-question-01",
+          "day": 14,
+          "rangeIds": [
+            "M2-2019-Q15-WHOLE"
+          ],
+          "identity": "standard_original",
+          "role": "teach",
+          "notObserved": true
+        },
+        {
+          "id": "D17-question-02",
+          "day": 18,
+          "rangeIds": [
+            "M2-2023-Q07-WHOLE"
+          ],
+          "identity": "standard_original",
+          "role": "work",
+          "notObserved": true
+        },
+        {
+          "id": "D20-question-12",
+          "day": 19,
+          "rangeIds": [
+            "M2-2025-Q02-WHOLE"
+          ],
+          "identity": "standard_original",
+          "role": "supplement",
+          "notObserved": true
+        }
+      ],
+      "teachingRequirement": "required-outcome-not-separate-full-lecture",
+      "teachingBoundary": "对应考纲能力或真题实际任务应有可操作主线；不把方法编号当额外独立章节，不强教该条所有替代解法/高级推广，按适用前提与原题要求验收。",
+      "notAllAlternativesMandatory": true,
+      "firstTeachingEvent": "D13-concept-04",
+      "firstTeachingDay": 13,
+      "firstTeachingScope": "一阶导符号、不可导点和域端点；二阶凹凸在D17-concept-01再展开。",
+      "independentPaperEvents": [
+        {
+          "eventId": "D25-paper-01",
+          "day": 25,
+          "rangeIds": [
+            "M2-2021-Q04-WHOLE",
+            "M2-2021-Q18-WHOLE"
+          ],
+          "protection": "原卷独立作答前不释放方法、题面或答案；交卷后按真实需要讲评，不计新增原题/用时"
+        },
+        {
+          "eventId": "D29-paper-01",
+          "day": 28,
+          "rangeIds": [
+            "M2-2026-Q20-WHOLE"
+          ],
+          "protection": "原卷独立作答前不释放方法、题面或答案；交卷后按真实需要讲评，不计新增原题/用时"
+        }
+      ],
+      "historicalAssociationBoundary": "rangeIds/关联日保留历史方法候选身份；不是当前每题必须使用该方法。当前主线以有效备课、逐范围前置和题型框架为准。"
+    },
+    {
+      "methodId": "M-MONO",
+      "name": "辅助函数单调性证明",
+      "rangeIds": [
+        "M2-2016-Q21-P02",
+        "M2-2017-Q05-WHOLE",
+        "M2-2018-Q18-WHOLE",
+        "M2-2020-Q06-WHOLE"
+      ],
+      "plannedDays": [
+        12,
+        13,
+        14,
+        17,
+        18,
+        23
+      ],
+      "preparationAddition": [],
+      "status": "计划中的教学/应用对应；学生实际学习与历史方法分类终裁分开，不据方法目录把所有替代解法强制全教。",
+      "previousPlannedDays": [
+        12,
+        17,
+        21,
+        22
+      ],
+      "applicationEvents": [
+        {
+          "id": "D23-question-04",
+          "day": 23,
+          "rangeIds": [
+            "M2-2016-Q21-P02"
+          ],
+          "identity": "standard_original",
+          "role": "supplement",
+          "notObserved": true
+        },
+        {
+          "id": "D14-question-06",
+          "day": 14,
+          "rangeIds": [
+            "M2-2017-Q05-WHOLE"
+          ],
+          "identity": "standard_original",
+          "role": "supplement",
+          "notObserved": true
+        },
+        {
+          "id": "D16-question-04",
+          "day": 20,
+          "rangeIds": [
+            "M2-2018-Q18-WHOLE"
+          ],
+          "identity": "standard_original",
+          "role": "supplement",
+          "notObserved": true
+        },
+        {
+          "id": "D18-question-07",
+          "day": 18,
+          "rangeIds": [
+            "M2-2020-Q06-WHOLE"
+          ],
+          "identity": "standard_original",
+          "role": "supplement",
+          "notObserved": true
+        }
+      ],
+      "teachingRequirement": "required-outcome-not-separate-full-lecture",
+      "teachingBoundary": "对应考纲能力或真题实际任务应有可操作主线；不把方法编号当额外独立章节，不强教该条所有替代解法/高级推广，按适用前提与原题要求验收。",
+      "notAllAlternativesMandatory": true,
+      "firstTeachingEvent": "D13-concept-04",
+      "firstTeachingDay": 13,
+      "firstTeachingScope": "从差、端点值和导数符号接通单调比较；后续专门不等式按原题构造。",
+      "independentPaperEvents": [],
+      "historicalAssociationBoundary": "rangeIds/关联日保留历史方法候选身份；不是当前每题必须使用该方法。当前主线以有效备课、逐范围前置和题型框架为准。"
+    },
+    {
+      "methodId": "M-CONV",
+      "name": "弦线切线与积分界",
+      "rangeIds": [
+        "M2-2017-Q02-WHOLE",
+        "M2-2018-Q04-WHOLE",
+        "M2-2022-Q21-WHOLE",
+        "M2-2024-Q21-P01",
+        "M2-2025-Q21-WHOLE",
+        "M2-2026-Q05-WHOLE"
+      ],
+      "plannedDays": [
+        17,
+        18,
+        20,
+        23,
+        27,
+        29
+      ],
+      "preparationAddition": [],
+      "status": "计划中的教学/应用对应；学生实际学习与历史方法分类终裁分开，不据方法目录把所有替代解法强制全教。",
+      "previousPlannedDays": [
+        17,
+        18,
+        24,
+        27,
+        29
+      ],
+      "applicationEvents": [
+        {
+          "id": "D20-question-04",
+          "day": 20,
+          "rangeIds": [
+            "M2-2017-Q02-WHOLE"
+          ],
+          "identity": "standard_original",
+          "role": "supplement",
+          "notObserved": true
+        },
+        {
+          "id": "D18-question-05",
+          "day": 18,
+          "rangeIds": [
+            "M2-2018-Q04-WHOLE"
+          ],
+          "identity": "standard_original",
+          "role": "supplement",
+          "notObserved": true
+        },
+        {
+          "id": "D23-question-10",
+          "day": 23,
+          "rangeIds": [
+            "M2-2024-Q21-P01"
+          ],
+          "identity": "standard_original",
+          "role": "supplement",
+          "notObserved": true
+        },
+        {
+          "id": "D18-question-08",
+          "day": 18,
+          "rangeIds": [
+            "M2-2025-Q21-WHOLE"
+          ],
+          "identity": "standard_original",
+          "role": "supplement",
+          "notObserved": true
+        }
+      ],
+      "teachingRequirement": "required-outcome-not-separate-full-lecture",
+      "teachingBoundary": "对应考纲能力或真题实际任务应有可操作主线；不把方法编号当额外独立章节，不强教该条所有替代解法/高级推广，按适用前提与原题要求验收。",
+      "notAllAlternativesMandatory": true,
+      "firstTeachingEvent": "D17-concept-01",
+      "firstTeachingDay": 17,
+      "firstTeachingScope": "按指定考纲的命名与实际弦线方向教凹凸；切线与割线不互换条件。",
+      "independentPaperEvents": [
+        {
+          "eventId": "D27-paper-01",
+          "day": 27,
+          "rangeIds": [
+            "M2-2022-Q21-WHOLE"
+          ],
+          "protection": "原卷独立作答前不释放方法、题面或答案；交卷后按真实需要讲评，不计新增原题/用时"
+        },
+        {
+          "eventId": "D29-paper-01",
+          "day": 28,
+          "rangeIds": [
+            "M2-2026-Q05-WHOLE"
+          ],
+          "protection": "原卷独立作答前不释放方法、题面或答案；交卷后按真实需要讲评，不计新增原题/用时"
+        }
+      ],
+      "historicalAssociationBoundary": "rangeIds/关联日保留历史方法候选身份；不是当前每题必须使用该方法。当前主线以有效备课、逐范围前置和题型框架为准。"
+    },
+    {
+      "methodId": "M-MVT",
+      "name": "中值定理构造与连接",
+      "rangeIds": [
+        "M2-2017-Q19-P02",
+        "M2-2018-Q09-WHOLE",
+        "M2-2019-Q21-P01",
+        "M2-2019-Q21-P02",
+        "M2-2020-Q20-P01",
+        "M2-2020-Q20-P02",
+        "M2-2023-Q21-P01",
+        "M2-2025-Q21-WHOLE"
+      ],
+      "plannedDays": [
+        12,
+        18,
+        22,
+        24
+      ],
+      "preparationAddition": [],
+      "status": "计划中的教学/应用对应；学生实际学习与历史方法分类终裁分开，不据方法目录把所有替代解法强制全教。",
+      "previousPlannedDays": [
+        14,
+        17,
+        21,
+        23,
+        24
+      ],
+      "applicationEvents": [
+        {
+          "id": "D18-question-02",
+          "day": 18,
+          "rangeIds": [
+            "M2-2017-Q19-P02"
+          ],
+          "identity": "standard_original",
+          "role": "teach",
+          "notObserved": true
+        },
+        {
+          "id": "D12-question-06",
+          "day": 12,
+          "rangeIds": [
+            "M2-2018-Q09-WHOLE"
+          ],
+          "identity": "standard_original",
+          "role": "supplement",
+          "notObserved": true
+        },
+        {
+          "id": "D24-question-01",
+          "day": 24,
+          "rangeIds": [
+            "M2-2019-Q21-P01"
+          ],
+          "identity": "standard_original",
+          "role": "teach",
+          "notObserved": true
+        },
+        {
+          "id": "D24-question-02",
+          "day": 24,
+          "rangeIds": [
+            "M2-2019-Q21-P02"
+          ],
+          "identity": "standard_original",
+          "role": "teach",
+          "notObserved": true
+        },
+        {
+          "id": "D22-question-10",
+          "day": 22,
+          "rangeIds": [
+            "M2-2020-Q20-P01"
+          ],
+          "identity": "standard_original",
+          "role": "supplement",
+          "notObserved": true
+        },
+        {
+          "id": "D22-question-11",
+          "day": 22,
+          "rangeIds": [
+            "M2-2020-Q20-P02"
+          ],
+          "identity": "standard_original",
+          "role": "supplement",
+          "notObserved": true
+        },
+        {
+          "id": "D19-question-06",
+          "day": 18,
+          "rangeIds": [
+            "M2-2023-Q21-P01"
+          ],
+          "identity": "standard_original",
+          "role": "supplement",
+          "notObserved": true
+        },
+        {
+          "id": "D18-question-08",
+          "day": 18,
+          "rangeIds": [
+            "M2-2025-Q21-WHOLE"
+          ],
+          "identity": "standard_original",
+          "role": "supplement",
+          "notObserved": true
+        }
+      ],
+      "teachingRequirement": "required-outcome-not-separate-full-lecture",
+      "teachingBoundary": "对应考纲能力或真题实际任务应有可操作主线；不把方法编号当额外独立章节，不强教该条所有替代解法/高级推广，按适用前提与原题要求验收。",
+      "notAllAlternativesMandatory": true,
+      "firstTeachingEvent": "D18-concept-01",
+      "firstTeachingDay": 18,
+      "firstTeachingScope": "分别核Rolle、Lagrange、Cauchy的输入条件，再使用各自结论。",
+      "independentPaperEvents": [],
+      "historicalAssociationBoundary": "rangeIds/关联日保留历史方法候选身份；不是当前每题必须使用该方法。当前主线以有效备课、逐范围前置和题型框架为准。"
+    },
+    {
+      "methodId": "M-TBOUND",
+      "name": "带符号余项的Taylor估计",
+      "rangeIds": [
+        "M2-2022-Q21-WHOLE",
+        "M2-2023-Q21-P01"
+      ],
+      "plannedDays": [
+        18,
+        27
+      ],
+      "preparationAddition": [],
+      "status": "计划中的教学/应用对应；学生实际学习与历史方法分类终裁分开，不据方法目录把所有替代解法强制全教。",
+      "previousPlannedDays": [
+        23,
+        27
+      ],
+      "applicationEvents": [
+        {
+          "id": "D19-question-06",
+          "day": 18,
+          "rangeIds": [
+            "M2-2023-Q21-P01"
+          ],
+          "identity": "standard_original",
+          "role": "supplement",
+          "notObserved": true
+        }
+      ],
+      "teachingRequirement": "required-outcome-not-separate-full-lecture",
+      "teachingBoundary": "对应考纲能力或真题实际任务应有可操作主线；不把方法编号当额外独立章节，不强教该条所有替代解法/高级推广，按适用前提与原题要求验收。",
+      "notAllAlternativesMandatory": true,
+      "firstTeachingEvent": "D18-concept-02",
+      "firstTeachingDay": 18,
+      "firstTeachingScope": "用带具体余项的展开连接高阶导数界，不把小o当定号余项。",
+      "independentPaperEvents": [
+        {
+          "eventId": "D27-paper-01",
+          "day": 27,
+          "rangeIds": [
+            "M2-2022-Q21-WHOLE"
+          ],
+          "protection": "原卷独立作答前不释放方法、题面或答案；交卷后按真实需要讲评，不计新增原题/用时"
+        }
+      ],
+      "historicalAssociationBoundary": "rangeIds/关联日保留历史方法候选身份；不是当前每题必须使用该方法。当前主线以有效备课、逐范围前置和题型框架为准。"
+    },
+    {
+      "methodId": "M-ISUB",
+      "name": "一元积分换元与区间重组",
+      "rangeIds": [
+        "M2-2017-Q15-WHOLE",
+        "M2-2018-Q15-WHOLE",
+        "M2-2020-Q03-WHOLE",
+        "M2-2021-Q11-WHOLE",
+        "M2-2023-Q15-WHOLE",
+        "M2-2024-Q18-P02"
+      ],
+      "plannedDays": [
+        4,
+        5,
+        13,
+        17,
+        20,
+        23,
+        25
+      ],
+      "preparationAddition": [],
+      "status": "计划中的教学/应用对应；学生实际学习与历史方法分类终裁分开，不据方法目录把所有替代解法强制全教。",
+      "previousPlannedDays": [
+        5,
+        18,
+        19,
+        24,
+        25
+      ],
+      "applicationEvents": [
+        {
+          "id": "D14-question-08",
+          "day": 13,
+          "rangeIds": [
+            "M2-2017-Q15-WHOLE"
+          ],
+          "identity": "standard_original",
+          "role": "supplement",
+          "notObserved": true
+        },
+        {
+          "id": "D20-question-05",
+          "day": 20,
+          "rangeIds": [
+            "M2-2018-Q15-WHOLE"
+          ],
+          "identity": "standard_original",
+          "role": "supplement",
+          "notObserved": true
+        },
+        {
+          "id": "D05-question-06",
+          "day": 6,
+          "rangeIds": [
+            "M2-2020-Q03-WHOLE"
+          ],
+          "identity": "standard_original",
+          "role": "supplement",
+          "notObserved": true
+        },
+        {
+          "id": "D23-question-08",
+          "day": 23,
+          "rangeIds": [
+            "M2-2023-Q15-WHOLE"
+          ],
+          "identity": "standard_original",
+          "role": "supplement",
+          "notObserved": true
+        },
+        {
+          "id": "D17-question-11",
+          "day": 17,
+          "rangeIds": [
+            "M2-2024-Q18-P02"
+          ],
+          "identity": "standard_original",
+          "role": "supplement",
+          "notObserved": true
+        }
+      ],
+      "teachingRequirement": "required-outcome-not-separate-full-lecture",
+      "teachingBoundary": "对应考纲能力或真题实际任务应有可操作主线；不把方法编号当额外独立章节，不强教该条所有替代解法/高级推广，按适用前提与原题要求验收。",
+      "notAllAlternativesMandatory": true,
+      "firstTeachingEvent": "D04-concept-01",
+      "firstTeachingDay": 4,
+      "firstTeachingScope": "一元链式的逆用、端点与微分成套改变；需要反解时再检查分支。",
+      "independentPaperEvents": [
+        {
+          "eventId": "D25-paper-01",
+          "day": 25,
+          "rangeIds": [
+            "M2-2021-Q11-WHOLE"
+          ],
+          "protection": "原卷独立作答前不释放方法、题面或答案；交卷后按真实需要讲评，不计新增原题/用时"
+        }
+      ],
+      "historicalAssociationBoundary": "rangeIds/关联日保留历史方法候选身份；不是当前每题必须使用该方法。当前主线以有效备课、逐范围前置和题型框架为准。"
+    },
+    {
+      "methodId": "M-IPART",
+      "name": "分部积分",
+      "rangeIds": [
+        "M2-2016-Q10-WHOLE",
+        "M2-2016-Q21-P01",
+        "M2-2017-Q11-WHOLE",
+        "M2-2017-Q17-WHOLE",
+        "M2-2018-Q15-WHOLE",
+        "M2-2019-Q13-WHOLE",
+        "M2-2019-Q19-WHOLE",
+        "M2-2025-Q13-WHOLE"
+      ],
+      "plannedDays": [
+        4,
+        5,
+        19,
+        20,
+        21,
+        22
+      ],
+      "preparationAddition": [],
+      "status": "计划中的教学/应用对应；学生实际学习与历史方法分类终裁分开，不据方法目录把所有替代解法强制全教。",
+      "previousPlannedDays": [
+        19,
+        20,
+        22,
+        23,
+        24
+      ],
+      "applicationEvents": [
+        {
+          "id": "D20-question-03",
+          "day": 22,
+          "rangeIds": [
+            "M2-2016-Q10-WHOLE"
+          ],
+          "identity": "standard_original",
+          "role": "supplement",
+          "notObserved": true
+        },
+        {
+          "id": "D05-question-03",
+          "day": 5,
+          "rangeIds": [
+            "M2-2016-Q21-P01"
+          ],
+          "identity": "standard_original",
+          "role": "supplement",
+          "notObserved": true
+        },
+        {
+          "id": "D22-question-06",
+          "day": 22,
+          "rangeIds": [
+            "M2-2017-Q11-WHOLE"
+          ],
+          "identity": "standard_original",
+          "role": "supplement",
+          "notObserved": true
+        },
+        {
+          "id": "D22-question-07",
+          "day": 5,
+          "rangeIds": [
+            "M2-2017-Q17-WHOLE"
+          ],
+          "identity": "standard_original",
+          "role": "supplement",
+          "notObserved": true
+        },
+        {
+          "id": "D20-question-05",
+          "day": 20,
+          "rangeIds": [
+            "M2-2018-Q15-WHOLE"
+          ],
+          "identity": "standard_original",
+          "role": "supplement",
+          "notObserved": true
+        },
+        {
+          "id": "D22-question-08",
+          "day": 22,
+          "rangeIds": [
+            "M2-2019-Q13-WHOLE"
+          ],
+          "identity": "standard_original",
+          "role": "supplement",
+          "notObserved": true
+        },
+        {
+          "id": "D21-question-05",
+          "day": 21,
+          "rangeIds": [
+            "M2-2019-Q19-WHOLE"
+          ],
+          "identity": "standard_original",
+          "role": "supplement",
+          "notObserved": true
+        },
+        {
+          "id": "D19-question-09",
+          "day": 19,
+          "rangeIds": [
+            "M2-2025-Q13-WHOLE"
+          ],
+          "identity": "standard_original",
+          "role": "supplement",
+          "notObserved": true
+        }
+      ],
+      "teachingRequirement": "required-outcome-not-separate-full-lecture",
+      "teachingBoundary": "对应考纲能力或真题实际任务应有可操作主线；不把方法编号当额外独立章节，不强教该条所有替代解法/高级推广，按适用前提与原题要求验收。",
+      "notAllAlternativesMandatory": true,
+      "firstTeachingEvent": "D04-concept-01",
+      "firstTeachingDay": 4,
+      "firstTeachingScope": "乘积求导倒用、选u与v、保留端点项及回验。",
+      "independentPaperEvents": [],
+      "historicalAssociationBoundary": "rangeIds/关联日保留历史方法候选身份；不是当前每题必须使用该方法。当前主线以有效备课、逐范围前置和题型框架为准。"
+    },
+    {
+      "methodId": "M-RAT",
+      "name": "有理函数部分分式积分",
+      "rangeIds": [
+        "M2-2018-Q11-WHOLE",
+        "M2-2019-Q16-WHOLE",
+        "M2-2022-Q13-WHOLE",
+        "M2-2025-Q17-WHOLE"
+      ],
+      "plannedDays": [
+        4,
+        5,
+        20,
+        27
+      ],
+      "preparationAddition": [],
+      "status": "计划中的教学/应用对应；学生实际学习与历史方法分类终裁分开，不据方法目录把所有替代解法强制全教。",
+      "previousPlannedDays": [
+        5,
+        19,
+        27
+      ],
+      "applicationEvents": [
+        {
+          "id": "D20-question-02",
+          "day": 27,
+          "rangeIds": [
+            "M2-2018-Q11-WHOLE"
+          ],
+          "identity": "standard_original",
+          "role": "work",
+          "notObserved": true
+        },
+        {
+          "id": "D20-question-07",
+          "day": 20,
+          "rangeIds": [
+            "M2-2019-Q16-WHOLE"
+          ],
+          "identity": "standard_original",
+          "role": "supplement",
+          "notObserved": true
+        },
+        {
+          "id": "D05-question-02",
+          "day": 5,
+          "rangeIds": [
+            "M2-2025-Q17-WHOLE"
+          ],
+          "identity": "standard_original",
+          "role": "teach",
+          "notObserved": true
+        }
+      ],
+      "teachingRequirement": "required-outcome-not-separate-full-lecture",
+      "teachingBoundary": "对应考纲能力或真题实际任务应有可操作主线；不把方法编号当额外独立章节，不强教该条所有替代解法/高级推广，按适用前提与原题要求验收。",
+      "notAllAlternativesMandatory": true,
+      "firstTeachingEvent": "D04-concept-01",
+      "firstTeachingDay": 4,
+      "firstTeachingScope": "先接基础拆分，D4题内必要桥与D5原题继续实算；复杂不可约二次因子在D19展开。",
+      "independentPaperEvents": [
+        {
+          "eventId": "D27-paper-01",
+          "day": 27,
+          "rangeIds": [
+            "M2-2022-Q13-WHOLE"
+          ],
+          "protection": "原卷独立作答前不释放方法、题面或答案；交卷后按真实需要讲评，不计新增原题/用时"
+        }
+      ],
+      "historicalAssociationBoundary": "rangeIds/关联日保留历史方法候选身份；不是当前每题必须使用该方法。当前主线以有效备课、逐范围前置和题型框架为准。"
+    },
+    {
+      "methodId": "M-IMP",
+      "name": "反常积分定义与直接计算",
+      "rangeIds": [
+        "M2-2016-Q03-WHOLE",
+        "M2-2017-Q11-WHOLE",
+        "M2-2018-Q11-WHOLE",
+        "M2-2019-Q03-WHOLE",
+        "M2-2020-Q03-WHOLE",
+        "M2-2020-Q13-WHOLE",
+        "M2-2021-Q11-WHOLE",
+        "M2-2023-Q06-WHOLE",
+        "M2-2023-Q19-P01",
+        "M2-2025-Q03-WHOLE",
+        "M2-2025-Q11-WHOLE"
+      ],
+      "plannedDays": [
+        5,
+        19,
+        20,
+        21,
+        22,
+        25
+      ],
+      "preparationAddition": [],
+      "status": "计划中的教学/应用对应；学生实际学习与历史方法分类终裁分开，不据方法目录把所有替代解法强制全教。",
+      "previousPlannedDays": [
+        5,
+        19,
+        20,
+        22,
+        25
+      ],
+      "applicationEvents": [
+        {
+          "id": "D20-question-01",
+          "day": 20,
+          "rangeIds": [
+            "M2-2016-Q03-WHOLE"
+          ],
+          "identity": "standard_original",
+          "role": "teach",
+          "notObserved": true
+        },
+        {
+          "id": "D22-question-06",
+          "day": 22,
+          "rangeIds": [
+            "M2-2017-Q11-WHOLE"
+          ],
+          "identity": "standard_original",
+          "role": "supplement",
+          "notObserved": true
+        },
+        {
+          "id": "D20-question-02",
+          "day": 27,
+          "rangeIds": [
+            "M2-2018-Q11-WHOLE"
+          ],
+          "identity": "standard_original",
+          "role": "work",
+          "notObserved": true
+        },
+        {
+          "id": "D20-question-06",
+          "day": 24,
+          "rangeIds": [
+            "M2-2019-Q03-WHOLE"
+          ],
+          "identity": "standard_original",
+          "role": "supplement",
+          "notObserved": true
+        },
+        {
+          "id": "D05-question-06",
+          "day": 6,
+          "rangeIds": [
+            "M2-2020-Q03-WHOLE"
+          ],
+          "identity": "standard_original",
+          "role": "supplement",
+          "notObserved": true
+        },
+        {
+          "id": "D20-question-08",
+          "day": 20,
+          "rangeIds": [
+            "M2-2020-Q13-WHOLE"
+          ],
+          "identity": "standard_original",
+          "role": "supplement",
+          "notObserved": true
+        },
+        {
+          "id": "D20-question-10",
+          "day": 20,
+          "rangeIds": [
+            "M2-2023-Q06-WHOLE"
+          ],
+          "identity": "standard_original",
+          "role": "supplement",
+          "notObserved": true
+        },
+        {
+          "id": "D21-question-03",
+          "day": 21,
+          "rangeIds": [
+            "M2-2023-Q19-P01"
+          ],
+          "identity": "standard_original",
+          "role": "teach",
+          "notObserved": true
+        },
+        {
+          "id": "D20-question-13",
+          "day": 20,
+          "rangeIds": [
+            "M2-2025-Q03-WHOLE"
+          ],
+          "identity": "standard_original",
+          "role": "supplement",
+          "notObserved": true
+        },
+        {
+          "id": "D21-question-08",
+          "day": 24,
+          "rangeIds": [
+            "M2-2025-Q11-WHOLE"
+          ],
+          "identity": "standard_original",
+          "role": "supplement",
+          "notObserved": true
+        }
+      ],
+      "teachingRequirement": "required-outcome-not-separate-full-lecture",
+      "teachingBoundary": "对应考纲能力或真题实际任务应有可操作主线；不把方法编号当额外独立章节，不强教该条所有替代解法/高级推广，按适用前提与原题要求验收。",
+      "notAllAlternativesMandatory": true,
+      "firstTeachingEvent": "D20-concept-02",
+      "firstTeachingDay": 20,
+      "firstTeachingScope": "D5在2020Q03先处理局部端点换元；本包系统展开所有坏端点、独立极限和比较。",
+      "independentPaperEvents": [
+        {
+          "eventId": "D25-paper-01",
+          "day": 25,
+          "rangeIds": [
+            "M2-2021-Q11-WHOLE"
+          ],
+          "protection": "原卷独立作答前不释放方法、题面或答案；交卷后按真实需要讲评，不计新增原题/用时"
+        }
+      ],
+      "historicalAssociationBoundary": "rangeIds/关联日保留历史方法候选身份；不是当前每题必须使用该方法。当前主线以有效备课、逐范围前置和题型框架为准。"
+    },
+    {
+      "methodId": "M-ICOMP",
+      "name": "积分比较与估计",
+      "rangeIds": [
+        "M2-2017-Q15-WHOLE",
+        "M2-2018-Q05-WHOLE",
+        "M2-2019-Q03-WHOLE",
+        "M2-2019-Q05-WHOLE",
+        "M2-2019-Q19-WHOLE",
+        "M2-2022-Q05-WHOLE",
+        "M2-2022-Q07-WHOLE",
+        "M2-2024-Q07-WHOLE",
+        "M2-2024-Q21-P02",
+        "M2-2026-Q11-WHOLE"
+      ],
+      "plannedDays": [
+        5,
+        13,
+        18,
+        20,
+        21,
+        23,
+        27,
+        29
+      ],
+      "preparationAddition": [],
+      "status": "计划中的教学/应用对应；学生实际学习与历史方法分类终裁分开，不据方法目录把所有替代解法强制全教。",
+      "previousPlannedDays": [
+        8,
+        18,
+        19,
+        20,
+        24,
+        27,
+        29
+      ],
+      "applicationEvents": [
+        {
+          "id": "D14-question-08",
+          "day": 13,
+          "rangeIds": [
+            "M2-2017-Q15-WHOLE"
+          ],
+          "identity": "standard_original",
+          "role": "supplement",
+          "notObserved": true
+        },
+        {
+          "id": "D18-question-06",
+          "day": 18,
+          "rangeIds": [
+            "M2-2018-Q05-WHOLE"
+          ],
+          "identity": "standard_original",
+          "role": "supplement",
+          "notObserved": true
+        },
+        {
+          "id": "D20-question-06",
+          "day": 24,
+          "rangeIds": [
+            "M2-2019-Q03-WHOLE"
+          ],
+          "identity": "standard_original",
+          "role": "supplement",
+          "notObserved": true
+        },
+        {
+          "id": "D09-question-04",
+          "day": 13,
+          "rangeIds": [
+            "M2-2019-Q05-WHOLE"
+          ],
+          "identity": "standard_original",
+          "role": "supplement",
+          "notObserved": true
+        },
+        {
+          "id": "D21-question-05",
+          "day": 21,
+          "rangeIds": [
+            "M2-2019-Q19-WHOLE"
+          ],
+          "identity": "standard_original",
+          "role": "supplement",
+          "notObserved": true
+        },
+        {
+          "id": "D20-question-11",
+          "day": 20,
+          "rangeIds": [
+            "M2-2024-Q07-WHOLE"
+          ],
+          "identity": "standard_original",
+          "role": "supplement",
+          "notObserved": true
+        },
+        {
+          "id": "D23-question-11",
+          "day": 23,
+          "rangeIds": [
+            "M2-2024-Q21-P02"
+          ],
+          "identity": "standard_original",
+          "role": "supplement",
+          "notObserved": true
+        }
+      ],
+      "teachingRequirement": "required-outcome-not-separate-full-lecture",
+      "teachingBoundary": "对应考纲能力或真题实际任务应有可操作主线；不把方法编号当额外独立章节，不强教该条所有替代解法/高级推广，按适用前提与原题要求验收。",
+      "notAllAlternativesMandatory": true,
+      "firstTeachingEvent": "D05-concept-01",
+      "firstTeachingDay": 5,
+      "firstTeachingScope": "有向定积分的点态保序与绝对值界；D20再接反常积分的收敛、发散两支比较。",
+      "independentPaperEvents": [
+        {
+          "eventId": "D27-paper-01",
+          "day": 27,
+          "rangeIds": [
+            "M2-2022-Q05-WHOLE",
+            "M2-2022-Q07-WHOLE"
+          ],
+          "protection": "原卷独立作答前不释放方法、题面或答案；交卷后按真实需要讲评，不计新增原题/用时"
+        },
+        {
+          "eventId": "D29-paper-01",
+          "day": 28,
+          "rangeIds": [
+            "M2-2026-Q11-WHOLE"
+          ],
+          "protection": "原卷独立作答前不释放方法、题面或答案；交卷后按真实需要讲评，不计新增原题/用时"
+        }
+      ],
+      "historicalAssociationBoundary": "rangeIds/关联日保留历史方法候选身份；不是当前每题必须使用该方法。当前主线以有效备课、逐范围前置和题型框架为准。"
+    },
+    {
+      "methodId": "M-ISYM",
+      "name": "积分区间变换与对称消项",
+      "rangeIds": [
+        "M2-2018-Q05-WHOLE",
+        "M2-2024-Q03-WHOLE",
+        "M2-2018-Q17-WHOLE"
+      ],
+      "plannedDays": [
+        5,
+        18,
+        19,
+        23
+      ],
+      "preparationAddition": [],
+      "status": "计划中的教学/应用对应；学生实际学习与历史方法分类终裁分开，不据方法目录把所有替代解法强制全教。",
+      "previousPlannedDays": [
+        18,
+        28
+      ],
+      "applicationEvents": [
+        {
+          "id": "D18-question-06",
+          "day": 18,
+          "rangeIds": [
+            "M2-2018-Q05-WHOLE"
+          ],
+          "identity": "standard_original",
+          "role": "supplement",
+          "notObserved": true
+        },
+        {
+          "id": "D19-question-07",
+          "day": 19,
+          "rangeIds": [
+            "M2-2024-Q03-WHOLE"
+          ],
+          "identity": "standard_original",
+          "role": "supplement",
+          "notObserved": true
+        },
+        {
+          "id": "D23-question-06",
+          "day": 23,
+          "rangeIds": [
+            "M2-2018-Q17-WHOLE"
+          ],
+          "identity": "standard_original",
+          "role": "supplement",
+          "notObserved": true
+        }
+      ],
+      "teachingRequirement": "required-outcome-not-separate-full-lecture",
+      "teachingBoundary": "对应考纲能力或真题实际任务应有可操作主线；不把方法编号当额外独立章节，不强教该条所有替代解法/高级推广，按适用前提与原题要求验收。",
+      "notAllAlternativesMandatory": true,
+      "firstTeachingEvent": "D05-concept-01",
+      "firstTeachingDay": 5,
+      "firstTeachingScope": "平移与反射的合法换元；第6日奇偶对称专题及原题再使用。",
+      "independentPaperEvents": [],
+      "historicalAssociationBoundary": "rangeIds/关联日保留历史方法候选身份；不是当前每题必须使用该方法。当前主线以有效备课、逐范围前置和题型框架为准。",
+      "currentTrunkRelation": "YJ-2：一元平移/反射为换元法的区间变换子类，不新增独立主法；二重对称仍按相应区域与雅可比核验。奇被积从0积分得偶、偶被积得奇；复合按负自变量逐层核，不能说偶外层套任意内层都偶。"
+    },
+    {
+      "methodId": "M-DFUB",
+      "name": "二重积分画域与换序",
+      "rangeIds": [
+        "M2-2016-Q18-WHOLE",
+        "M2-2017-Q13-WHOLE",
+        "M2-2018-Q06-WHOLE",
+        "M2-2018-Q17-WHOLE",
+        "M2-2020-Q10-WHOLE",
+        "M2-2021-Q14-WHOLE",
+        "M2-2022-Q02-WHOLE",
+        "M2-2024-Q06-WHOLE",
+        "M2-2025-Q05-WHOLE",
+        "M2-2026-Q07-WHOLE"
+      ],
+      "plannedDays": [
+        5,
+        6,
+        8,
+        23,
+        25,
+        27,
+        29
+      ],
+      "preparationAddition": [],
+      "status": "计划中的教学/应用对应；学生实际学习与历史方法分类终裁分开，不据方法目录把所有替代解法强制全教。",
+      "previousPlannedDays": [
+        6,
+        7,
+        8,
+        25,
+        27,
+        28,
+        29
+      ],
+      "applicationEvents": [
+        {
+          "id": "D06-question-01",
+          "day": 6,
+          "rangeIds": [
+            "M2-2016-Q18-WHOLE"
+          ],
+          "identity": "standard_original",
+          "role": "work",
+          "notObserved": true
+        },
+        {
+          "id": "D06-question-02",
+          "day": 6,
+          "rangeIds": [
+            "M2-2017-Q13-WHOLE"
+          ],
+          "identity": "standard_original",
+          "role": "work",
+          "notObserved": true
+        },
+        {
+          "id": "D08-question-01",
+          "day": 8,
+          "rangeIds": [
+            "M2-2018-Q06-WHOLE"
+          ],
+          "identity": "standard_original",
+          "role": "work",
+          "notObserved": true
+        },
+        {
+          "id": "D23-question-06",
+          "day": 23,
+          "rangeIds": [
+            "M2-2018-Q17-WHOLE"
+          ],
+          "identity": "standard_original",
+          "role": "supplement",
+          "notObserved": true
+        },
+        {
+          "id": "D06-question-04",
+          "day": 5,
+          "rangeIds": [
+            "M2-2020-Q10-WHOLE"
+          ],
+          "identity": "standard_original",
+          "role": "teach",
+          "notObserved": true
+        },
+        {
+          "id": "D08-question-02",
+          "day": 8,
+          "rangeIds": [
+            "M2-2024-Q06-WHOLE"
+          ],
+          "identity": "standard_original",
+          "role": "teach",
+          "notObserved": true
+        },
+        {
+          "id": "D06-question-06",
+          "day": 6,
+          "rangeIds": [
+            "M2-2025-Q05-WHOLE"
+          ],
+          "identity": "standard_original",
+          "role": "supplement",
+          "notObserved": true
+        }
+      ],
+      "teachingRequirement": "required-outcome-not-separate-full-lecture",
+      "teachingBoundary": "对应考纲能力或真题实际任务应有可操作主线；不把方法编号当额外独立章节，不强教该条所有替代解法/高级推广，按适用前提与原题要求验收。",
+      "notAllAlternativesMandatory": true,
+      "firstTeachingEvent": "D06-concept-01",
+      "firstTeachingDay": 5,
+      "firstTeachingScope": "第5日计划讲直角区域、五步定限和一线两段相加，分块完整计算由D08-concept-01继续展开；备课安排不冒称已实际讲。",
+      "independentPaperEvents": [
+        {
+          "eventId": "D25-paper-01",
+          "day": 25,
+          "rangeIds": [
+            "M2-2021-Q14-WHOLE"
+          ],
+          "protection": "原卷独立作答前不释放方法、题面或答案；交卷后按真实需要讲评，不计新增原题/用时"
+        },
+        {
+          "eventId": "D27-paper-01",
+          "day": 27,
+          "rangeIds": [
+            "M2-2022-Q02-WHOLE"
+          ],
+          "protection": "原卷独立作答前不释放方法、题面或答案；交卷后按真实需要讲评，不计新增原题/用时"
+        },
+        {
+          "eventId": "D29-paper-01",
+          "day": 28,
+          "rangeIds": [
+            "M2-2026-Q07-WHOLE"
+          ],
+          "protection": "原卷独立作答前不释放方法、题面或答案；交卷后按真实需要讲评，不计新增原题/用时"
+        }
+      ],
+      "historicalAssociationBoundary": "rangeIds/关联日保留历史方法候选身份；不是当前每题必须使用该方法。当前主线以有效备课、逐范围前置和题型框架为准。",
+      "trunkMethod": "DI-1"
+    },
+    {
+      "methodId": "M-DPOL",
+      "name": "二重积分极坐标换元",
+      "rangeIds": [
+        "M2-2017-Q20-WHOLE",
+        "M2-2019-Q18-WHOLE",
+        "M2-2021-Q21-WHOLE",
+        "M2-2022-Q19-WHOLE",
+        "M2-2023-Q20-WHOLE",
+        "M2-2024-Q17-WHOLE",
+        "M2-2025-Q20-WHOLE",
+        "M2-2026-Q17-WHOLE",
+        "M2-2016-Q18-WHOLE"
+      ],
+      "plannedDays": [
+        6,
+        7,
+        8,
+        23,
+        25,
+        27,
+        29
+      ],
+      "preparationAddition": [],
+      "status": "计划中的教学/应用对应；学生实际学习与历史方法分类终裁分开，不据方法目录把所有替代解法强制全教。",
+      "previousPlannedDays": [
+        7,
+        8,
+        21,
+        25,
+        27,
+        29
+      ],
+      "applicationEvents": [
+        {
+          "id": "D07-question-02",
+          "day": 7,
+          "rangeIds": [
+            "M2-2017-Q20-WHOLE"
+          ],
+          "identity": "standard_original",
+          "role": "teach",
+          "notObserved": true
+        },
+        {
+          "id": "D22-question-09",
+          "day": 23,
+          "rangeIds": [
+            "M2-2019-Q18-WHOLE"
+          ],
+          "identity": "standard_original",
+          "role": "supplement",
+          "notObserved": true
+        },
+        {
+          "id": "D07-question-09",
+          "day": 7,
+          "rangeIds": [
+            "M2-2023-Q20-WHOLE"
+          ],
+          "identity": "standard_original",
+          "role": "supplement",
+          "notObserved": true
+        },
+        {
+          "id": "D07-question-11",
+          "day": 6,
+          "rangeIds": [
+            "M2-2024-Q17-WHOLE"
+          ],
+          "identity": "standard_original",
+          "role": "supplement",
+          "notObserved": true
+        },
+        {
+          "id": "D08-question-06",
+          "day": 8,
+          "rangeIds": [
+            "M2-2025-Q20-WHOLE"
+          ],
+          "identity": "standard_original",
+          "role": "supplement",
+          "notObserved": true
+        },
+        {
+          "id": "D06-question-01",
+          "day": 6,
+          "rangeIds": [
+            "M2-2016-Q18-WHOLE"
+          ],
+          "identity": "standard_original",
+          "role": "work",
+          "notObserved": true
+        }
+      ],
+      "teachingRequirement": "required-outcome-not-separate-full-lecture",
+      "teachingBoundary": "对应考纲能力或真题实际任务应有可操作主线；不把方法编号当额外独立章节，不强教该条所有替代解法/高级推广，按适用前提与原题要求验收。",
+      "notAllAlternativesMandatory": true,
+      "firstTeachingEvent": "D07-concept-01",
+      "firstTeachingDay": 6,
+      "firstTeachingScope": "第6日实际接圆域、角区间及面积元r；各原问按当前区域分段。",
+      "independentPaperEvents": [
+        {
+          "eventId": "D25-paper-01",
+          "day": 25,
+          "rangeIds": [
+            "M2-2021-Q21-WHOLE"
+          ],
+          "protection": "原卷独立作答前不释放方法、题面或答案；交卷后按真实需要讲评，不计新增原题/用时"
+        },
+        {
+          "eventId": "D27-paper-01",
+          "day": 27,
+          "rangeIds": [
+            "M2-2022-Q19-WHOLE"
+          ],
+          "protection": "原卷独立作答前不释放方法、题面或答案；交卷后按真实需要讲评，不计新增原题/用时"
+        },
+        {
+          "eventId": "D29-paper-01",
+          "day": 28,
+          "rangeIds": [
+            "M2-2026-Q17-WHOLE"
+          ],
+          "protection": "原卷独立作答前不释放方法、题面或答案；交卷后按真实需要讲评，不计新增原题/用时"
+        }
+      ],
+      "historicalAssociationBoundary": "rangeIds/关联日保留历史方法候选身份；不是当前每题必须使用该方法。当前主线以有效备课、逐范围前置和题型框架为准。",
+      "trunkMethod": "DI-2",
+      "currentRouteBoundary": "M2-2016-Q18现行首用早于极坐标首教，使用直角坐标与内层一元比例换元；面积快版来自先积r。"
+    },
+    {
+      "methodId": "M-DGEN",
+      "name": "二重积分一般变量替换",
+      "rangeIds": [
+        "M2-2020-Q19-WHOLE",
+        "M2-2018-Q17-WHOLE",
+        "M2-2023-Q20-WHOLE",
+        "M2-2024-Q17-WHOLE"
+      ],
+      "plannedDays": [
+        6,
+        7,
+        20,
+        23
+      ],
+      "preparationAddition": [],
+      "status": "计划中的教学/应用对应；学生实际学习与历史方法分类终裁分开，不据方法目录把所有替代解法强制全教。",
+      "previousPlannedDays": [
+        8,
+        28
+      ],
+      "applicationEvents": [
+        {
+          "id": "D20-question-09",
+          "day": 20,
+          "rangeIds": [
+            "M2-2020-Q19-WHOLE"
+          ],
+          "identity": "standard_original",
+          "role": "supplement",
+          "notObserved": true
+        },
+        {
+          "id": "D23-question-06",
+          "day": 23,
+          "rangeIds": [
+            "M2-2018-Q17-WHOLE"
+          ],
+          "identity": "standard_original",
+          "role": "supplement",
+          "notObserved": true
+        },
+        {
+          "id": "D07-question-09",
+          "day": 7,
+          "rangeIds": [
+            "M2-2023-Q20-WHOLE"
+          ],
+          "identity": "standard_original",
+          "role": "supplement",
+          "notObserved": true
+        },
+        {
+          "id": "D07-question-11",
+          "day": 6,
+          "rangeIds": [
+            "M2-2024-Q17-WHOLE"
+          ],
+          "identity": "standard_original",
+          "role": "supplement",
+          "notObserved": true
+        }
+      ],
+      "teachingRequirement": "optional-generalization",
+      "teachingBoundary": "本地考纲原文只明确直角/极坐标；S30-08是教师扩展拆分，平移/内层一元代换应会用，但一般二维非线性雅可比换元及单射覆盖理论不应自动列强制新章。",
+      "notAllAlternativesMandatory": true,
+      "firstTeachingEvent": null,
+      "firstTeachingDay": null,
+      "firstTeachingScope": "可选一般化，未新增课时；平移与一元内层换元仍按现行原题教学。",
+      "independentPaperEvents": [],
+      "historicalAssociationBoundary": "rangeIds/关联日保留历史方法候选身份；不是当前每题必须使用该方法。当前主线以有效备课、逐范围前置和题型框架为准。",
+      "currentRouteBoundary": "只保留历史候选，不作当前二重积分主干。"
+    },
+    {
+      "methodId": "M-AREA",
+      "name": "平面面积的微元积分",
+      "rangeIds": [
+        "M2-2018-Q20-WHOLE",
+        "M2-2019-Q19-WHOLE",
+        "M2-2022-Q15-WHOLE",
+        "M2-2023-Q19-P01"
+      ],
+      "plannedDays": [
+        21,
+        24,
+        27
+      ],
+      "preparationAddition": [],
+      "status": "计划中的教学/应用对应；学生实际学习与历史方法分类终裁分开，不据方法目录把所有替代解法强制全教。",
+      "previousPlannedDays": [
+        20,
+        27,
+        30
+      ],
+      "applicationEvents": [
+        {
+          "id": "D23-question-07",
+          "day": 30,
+          "rangeIds": [
+            "M2-2018-Q20-WHOLE"
+          ],
+          "identity": "standard_original",
+          "role": "supplement",
+          "notObserved": true
+        },
+        {
+          "id": "D21-question-05",
+          "day": 21,
+          "rangeIds": [
+            "M2-2019-Q19-WHOLE"
+          ],
+          "identity": "standard_original",
+          "role": "supplement",
+          "notObserved": true
+        },
+        {
+          "id": "D21-question-03",
+          "day": 21,
+          "rangeIds": [
+            "M2-2023-Q19-P01"
+          ],
+          "identity": "standard_original",
+          "role": "teach",
+          "notObserved": true
+        }
+      ],
+      "teachingRequirement": "required-outcome-not-separate-full-lecture",
+      "teachingBoundary": "对应考纲能力或真题实际任务应有可操作主线；不把方法编号当额外独立章节，不强教该条所有替代解法/高级推广，按适用前提与原题要求验收。",
+      "notAllAlternativesMandatory": true,
+      "firstTeachingEvent": "D21-concept-01",
+      "firstTeachingDay": 21,
+      "firstTeachingScope": "截线长度与面积微元；第5日有向积分的正负知识作为前置。",
+      "independentPaperEvents": [
+        {
+          "eventId": "D27-paper-01",
+          "day": 27,
+          "rangeIds": [
+            "M2-2022-Q15-WHOLE"
+          ],
+          "protection": "原卷独立作答前不释放方法、题面或答案；交卷后按真实需要讲评，不计新增原题/用时"
+        }
+      ],
+      "historicalAssociationBoundary": "rangeIds/关联日保留历史方法候选身份；不是当前每题必须使用该方法。当前主线以有效备课、逐范围前置和题型框架为准。",
+      "trunkMethod": "GJ-1",
+      "trunkRole": "面积卡",
+      "examCheckRequired": "所求量的单位、常数特例、估界、合法另法或符号至少核一条，均为查错而不是充分证明"
+    },
+    {
+      "methodId": "M-VOL",
+      "name": "旋转体体积微元",
+      "rangeIds": [
+        "M2-2016-Q20-WHOLE",
+        "M2-2019-Q17-P02",
+        "M2-2020-Q18-WHOLE",
+        "M2-2023-Q19-P02",
+        "M2-2024-Q19-WHOLE",
+        "M2-2026-Q20-WHOLE"
+      ],
+      "plannedDays": [
+        21,
+        22,
+        24,
+        29
+      ],
+      "preparationAddition": [],
+      "status": "计划中的教学/应用对应；学生实际学习与历史方法分类终裁分开，不据方法目录把所有替代解法强制全教。",
+      "previousPlannedDays": [
+        20,
+        26,
+        29
+      ],
+      "applicationEvents": [
+        {
+          "id": "D24-question-05",
+          "day": 30,
+          "rangeIds": [
+            "M2-2016-Q20-WHOLE"
+          ],
+          "identity": "standard_original",
+          "role": "supplement",
+          "notObserved": true
+        },
+        {
+          "id": "D21-question-02",
+          "day": 22,
+          "rangeIds": [
+            "M2-2019-Q17-P02"
+          ],
+          "identity": "standard_original",
+          "role": "work",
+          "notObserved": true
+        },
+        {
+          "id": "D21-question-06",
+          "day": 21,
+          "rangeIds": [
+            "M2-2020-Q18-WHOLE"
+          ],
+          "identity": "standard_original",
+          "role": "supplement",
+          "notObserved": true
+        },
+        {
+          "id": "D21-question-04",
+          "day": 21,
+          "rangeIds": [
+            "M2-2023-Q19-P02"
+          ],
+          "identity": "standard_original",
+          "role": "teach",
+          "notObserved": true
+        },
+        {
+          "id": "D21-question-07",
+          "day": 21,
+          "rangeIds": [
+            "M2-2024-Q19-WHOLE"
+          ],
+          "identity": "standard_original",
+          "role": "supplement",
+          "notObserved": true
+        }
+      ],
+      "teachingRequirement": "required-outcome-not-separate-full-lecture",
+      "teachingBoundary": "对应考纲能力或真题实际任务应有可操作主线；不把方法编号当额外独立章节，不强教该条所有替代解法/高级推广，按适用前提与原题要求验收。",
+      "notAllAlternativesMandatory": true,
+      "firstTeachingEvent": "D21-concept-01",
+      "firstTeachingDay": 21,
+      "firstTeachingScope": "先画旋转轴、截片方向和到轴距离，再选垫片或壳层。",
+      "independentPaperEvents": [
+        {
+          "eventId": "D29-paper-01",
+          "day": 28,
+          "rangeIds": [
+            "M2-2026-Q20-WHOLE"
+          ],
+          "protection": "原卷独立作答前不释放方法、题面或答案；交卷后按真实需要讲评，不计新增原题/用时"
+        }
+      ],
+      "historicalAssociationBoundary": "rangeIds/关联日保留历史方法候选身份；不是当前每题必须使用该方法。当前主线以有效备课、逐范围前置和题型框架为准。",
+      "trunkMethod": "GJ-1",
+      "trunkRole": "体积卡",
+      "examCheckRequired": "所求量的单位、常数特例、估界、合法另法或符号至少核一条，均为查错而不是充分证明"
+    },
+    {
+      "methodId": "M-ARC",
+      "name": "弧长与旋转曲面面积",
+      "rangeIds": [
+        "M2-2016-Q20-WHOLE",
+        "M2-2019-Q12-WHOLE",
+        "M2-2021-Q19-WHOLE",
+        "M2-2022-Q18-WHOLE",
+        "M2-2023-Q12-WHOLE"
+      ],
+      "plannedDays": [
+        21,
+        24,
+        25,
+        27
+      ],
+      "preparationAddition": [],
+      "status": "计划中的教学/应用对应；学生实际学习与历史方法分类终裁分开，不据方法目录把所有替代解法强制全教。",
+      "previousPlannedDays": [
+        20,
+        24,
+        25,
+        26,
+        27
+      ],
+      "applicationEvents": [
+        {
+          "id": "D24-question-05",
+          "day": 30,
+          "rangeIds": [
+            "M2-2016-Q20-WHOLE"
+          ],
+          "identity": "standard_original",
+          "role": "supplement",
+          "notObserved": true
+        },
+        {
+          "id": "D21-question-01",
+          "day": 21,
+          "rangeIds": [
+            "M2-2019-Q12-WHOLE"
+          ],
+          "identity": "standard_original",
+          "role": "work",
+          "notObserved": true
+        },
+        {
+          "id": "D24-question-06",
+          "day": 24,
+          "rangeIds": [
+            "M2-2023-Q12-WHOLE"
+          ],
+          "identity": "standard_original",
+          "role": "supplement",
+          "notObserved": true
+        }
+      ],
+      "teachingRequirement": "required-outcome-not-separate-full-lecture",
+      "teachingBoundary": "对应考纲能力或真题实际任务应有可操作主线；不把方法编号当额外独立章节，不强教该条所有替代解法/高级推广，按适用前提与原题要求验收。",
+      "notAllAlternativesMandatory": true,
+      "firstTeachingEvent": "D21-concept-01",
+      "firstTeachingDay": 21,
+      "firstTeachingScope": "曲线微段长度与旋转曲面；原问要求端面时另加。",
+      "independentPaperEvents": [
+        {
+          "eventId": "D25-paper-01",
+          "day": 25,
+          "rangeIds": [
+            "M2-2021-Q19-WHOLE"
+          ],
+          "protection": "原卷独立作答前不释放方法、题面或答案；交卷后按真实需要讲评，不计新增原题/用时"
+        },
+        {
+          "eventId": "D27-paper-01",
+          "day": 27,
+          "rangeIds": [
+            "M2-2022-Q18-WHOLE"
+          ],
+          "protection": "原卷独立作答前不释放方法、题面或答案；交卷后按真实需要讲评，不计新增原题/用时"
+        }
+      ],
+      "historicalAssociationBoundary": "rangeIds/关联日保留历史方法候选身份；不是当前每题必须使用该方法。当前主线以有效备课、逐范围前置和题型框架为准。",
+      "trunkMethod": "GJ-1",
+      "trunkRole": "弧长侧面积卡",
+      "examCheckRequired": "所求量的单位、常数特例、估界、合法另法或符号至少核一条，均为查错而不是充分证明"
+    },
+    {
+      "methodId": "M-PHYS",
+      "name": "物理微元建模与积分",
+      "rangeIds": [
+        "M2-2017-Q06-WHOLE",
+        "M2-2020-Q12-WHOLE",
+        "M2-2025-Q06-WHOLE",
+        "M2-2026-Q04-WHOLE"
+      ],
+      "plannedDays": [
+        22,
+        23,
+        29
+      ],
+      "preparationAddition": [],
+      "status": "计划中的教学/应用对应；学生实际学习与历史方法分类终裁分开，不据方法目录把所有替代解法强制全教。",
+      "previousPlannedDays": [
+        21,
+        29
+      ],
+      "applicationEvents": [
+        {
+          "id": "D23-question-05",
+          "day": 23,
+          "rangeIds": [
+            "M2-2017-Q06-WHOLE"
+          ],
+          "identity": "standard_original",
+          "role": "supplement",
+          "notObserved": true
+        },
+        {
+          "id": "D22-question-03",
+          "day": 22,
+          "rangeIds": [
+            "M2-2020-Q12-WHOLE"
+          ],
+          "identity": "standard_original",
+          "role": "teach",
+          "notObserved": true
+        },
+        {
+          "id": "D22-question-04",
+          "day": 22,
+          "rangeIds": [
+            "M2-2025-Q06-WHOLE"
+          ],
+          "identity": "standard_original",
+          "role": "work",
+          "notObserved": true
+        }
+      ],
+      "teachingRequirement": "required-outcome-not-separate-full-lecture",
+      "teachingBoundary": "对应考纲能力或真题实际任务应有可操作主线；不把方法编号当额外独立章节，不强教该条所有替代解法/高级推广，按适用前提与原题要求验收。",
+      "notAllAlternativesMandatory": true,
+      "firstTeachingEvent": "D22-concept-01",
+      "firstTeachingDay": 22,
+      "firstTeachingScope": "现有功、压力、引力等正文按真实微元、方向与单位建模。",
+      "independentPaperEvents": [
+        {
+          "eventId": "D29-paper-01",
+          "day": 28,
+          "rangeIds": [
+            "M2-2026-Q04-WHOLE"
+          ],
+          "protection": "原卷独立作答前不释放方法、题面或答案；交卷后按真实需要讲评，不计新增原题/用时"
+        }
+      ],
+      "historicalAssociationBoundary": "rangeIds/关联日保留历史方法候选身份；不是当前每题必须使用该方法。当前主线以有效备课、逐范围前置和题型框架为准。",
+      "trunkMethod": "GJ-1",
+      "trunkRole": "物理卡",
+      "examCheckRequired": "所求量的单位、常数特例、估界、合法另法或符号至少核一条，均为查错而不是充分证明"
+    },
+    {
+      "methodId": "M-RATE",
+      "name": "相关变化率",
+      "rangeIds": [
+        "M2-2016-Q13-WHOLE",
+        "M2-2018-Q20-WHOLE",
+        "M2-2021-Q03-WHOLE"
+      ],
+      "plannedDays": [
+        2,
+        24,
+        25
+      ],
+      "preparationAddition": [],
+      "status": "计划中的教学/应用对应；学生实际学习与历史方法分类终裁分开，不据方法目录把所有替代解法强制全教。",
+      "previousPlannedDays": [
+        15,
+        25,
+        30
+      ],
+      "applicationEvents": [
+        {
+          "id": "D02-question-03",
+          "day": 2,
+          "rangeIds": [
+            "M2-2016-Q13-WHOLE"
+          ],
+          "identity": "standard_original",
+          "role": "supplement",
+          "notObserved": true
+        },
+        {
+          "id": "D23-question-07",
+          "day": 30,
+          "rangeIds": [
+            "M2-2018-Q20-WHOLE"
+          ],
+          "identity": "standard_original",
+          "role": "supplement",
+          "notObserved": true
+        }
+      ],
+      "teachingRequirement": "required-outcome-not-separate-full-lecture",
+      "teachingBoundary": "对应考纲能力或真题实际任务应有可操作主线；不把方法编号当额外独立章节，不强教该条所有替代解法/高级推广，按适用前提与原题要求验收。",
+      "notAllAlternativesMandatory": true,
+      "firstTeachingEvent": "D02-question-03",
+      "firstTeachingDay": 2,
+      "firstTeachingScope": "2016Q13写关系、认里层、对时间求导、最后代时刻，核符号与单位；多个量独立变化时不强行消元。",
+      "independentPaperEvents": [
+        {
+          "eventId": "D25-paper-01",
+          "day": 25,
+          "rangeIds": [
+            "M2-2021-Q03-WHOLE"
+          ],
+          "protection": "原卷独立作答前不释放方法、题面或答案；交卷后按真实需要讲评，不计新增原题/用时"
+        }
+      ],
+      "historicalAssociationBoundary": "rangeIds/关联日保留历史方法候选身份；不是当前每题必须使用该方法。当前主线以有效备课、逐范围前置和题型框架为准。"
+    },
+    {
+      "methodId": "M-AVG",
+      "name": "平均值的积分表达",
+      "rangeIds": [
+        "M2-2016-Q21-P01",
+        "M2-2018-Q16-P02",
+        "M2-2024-Q15-WHOLE",
+        "M2-2026-Q15-WHOLE"
+      ],
+      "plannedDays": [
+        5,
+        20,
+        22,
+        29
+      ],
+      "preparationAddition": [],
+      "status": "计划中的教学/应用对应；学生实际学习与历史方法分类终裁分开，不据方法目录把所有替代解法强制全教。",
+      "previousPlannedDays": [
+        18,
+        21,
+        22,
+        29
+      ],
+      "applicationEvents": [
+        {
+          "id": "D05-question-03",
+          "day": 5,
+          "rangeIds": [
+            "M2-2016-Q21-P01"
+          ],
+          "identity": "standard_original",
+          "role": "supplement",
+          "notObserved": true
+        },
+        {
+          "id": "D19-question-03",
+          "day": 20,
+          "rangeIds": [
+            "M2-2018-Q16-P02"
+          ],
+          "identity": "standard_original",
+          "role": "work",
+          "notObserved": true
+        },
+        {
+          "id": "D22-question-12",
+          "day": 22,
+          "rangeIds": [
+            "M2-2024-Q15-WHOLE"
+          ],
+          "identity": "standard_original",
+          "role": "supplement",
+          "notObserved": true
+        }
+      ],
+      "teachingRequirement": "required-outcome-not-separate-full-lecture",
+      "teachingBoundary": "对应考纲能力或真题实际任务应有可操作主线；不把方法编号当额外独立章节，不强教该条所有替代解法/高级推广，按适用前提与原题要求验收。",
+      "notAllAlternativesMandatory": true,
+      "firstTeachingEvent": "D05-concept-01",
+      "firstTeachingDay": 5,
+      "firstTeachingScope": "区间总贡献除总宽度，并区分平均值与取到该值的中值定理。",
+      "independentPaperEvents": [
+        {
+          "eventId": "D29-paper-01",
+          "day": 28,
+          "rangeIds": [
+            "M2-2026-Q15-WHOLE"
+          ],
+          "protection": "原卷独立作答前不释放方法、题面或答案；交卷后按真实需要讲评，不计新增原题/用时"
+        }
+      ],
+      "historicalAssociationBoundary": "rangeIds/关联日保留历史方法候选身份；不是当前每题必须使用该方法。当前主线以有效备课、逐范围前置和题型框架为准。",
+      "currentTrunkRelation": "YJ-5：平均值为定积分端点计算的子步骤：总积分除以区间长度，不新增独立主法。",
+      "geometryInterface": "位移平均属于GJ-1物理卡；保留通用积分平均值主线，不把平均速度改成平均速率"
+    },
+    {
+      "methodId": "M-ODE1",
+      "name": "一阶线性方程积分因子",
+      "rangeIds": [
+        "M2-2016-Q19-WHOLE",
+        "M2-2018-Q16-P01",
+        "M2-2019-Q17-P01",
+        "M2-2021-Q20-P01",
+        "M2-2022-Q18-WHOLE",
+        "M2-2026-Q21-WHOLE"
+      ],
+      "plannedDays": [
+        9,
+        10,
+        12,
+        19,
+        25,
+        27,
+        29
+      ],
+      "preparationAddition": [],
+      "status": "计划中的教学/应用对应；学生实际学习与历史方法分类终裁分开，不据方法目录把所有替代解法强制全教。",
+      "previousPlannedDays": [
+        11,
+        18,
+        20,
+        25,
+        27,
+        29
+      ],
+      "applicationEvents": [
+        {
+          "id": "D11-question-01",
+          "day": 10,
+          "rangeIds": [
+            "M2-2016-Q19-WHOLE"
+          ],
+          "identity": "standard_original",
+          "role": "teach",
+          "notObserved": true
+        },
+        {
+          "id": "D19-question-02",
+          "day": 19,
+          "rangeIds": [
+            "M2-2018-Q16-P01"
+          ],
+          "identity": "standard_original",
+          "role": "work",
+          "notObserved": true
+        },
+        {
+          "id": "D12-question-03",
+          "day": 12,
+          "rangeIds": [
+            "M2-2019-Q17-P01"
+          ],
+          "identity": "standard_original",
+          "role": "work",
+          "notObserved": true
+        }
+      ],
+      "teachingRequirement": "required-outcome-not-separate-full-lecture",
+      "teachingBoundary": "对应考纲能力或真题实际任务应有可操作主线；不把方法编号当额外独立章节，不强教该条所有替代解法/高级推广，按适用前提与原题要求验收。",
+      "notAllAlternativesMandatory": true,
+      "firstTeachingEvent": "D09-concept-01",
+      "firstTeachingDay": 9,
+      "firstTeachingScope": "先把首阶系数标准化，再由乘积求导引出非零积分因子。",
+      "independentPaperEvents": [
+        {
+          "eventId": "D25-paper-01",
+          "day": 25,
+          "rangeIds": [
+            "M2-2021-Q20-P01"
+          ],
+          "protection": "原卷独立作答前不释放方法、题面或答案；交卷后按真实需要讲评，不计新增原题/用时"
+        },
+        {
+          "eventId": "D27-paper-01",
+          "day": 27,
+          "rangeIds": [
+            "M2-2022-Q18-WHOLE"
+          ],
+          "protection": "原卷独立作答前不释放方法、题面或答案；交卷后按真实需要讲评，不计新增原题/用时"
+        },
+        {
+          "eventId": "D29-paper-01",
+          "day": 28,
+          "rangeIds": [
+            "M2-2026-Q21-WHOLE"
+          ],
+          "protection": "原卷独立作答前不释放方法、题面或答案；交卷后按真实需要讲评，不计新增原题/用时"
+        }
+      ],
+      "historicalAssociationBoundary": "rangeIds/关联日保留历史方法候选身份；不是当前每题必须使用该方法。当前主线以有效备课、逐范围前置和题型框架为准。",
+      "trunkMethodId": "WF-1",
+      "trunkMethodSource": "资料/教学备课母本/主干方法/微分方程.md",
+      "currentTeachingSteps": [
+        "先化y′系数1并定连续区间",
+        "取μ=e^(∫P)",
+        "核μ′=Pμ",
+        "(μy)′=μQ",
+        "积分带C",
+        "除μ/初值/代回"
+      ]
+    },
+    {
+      "methodId": "M-ODEC",
+      "name": "常系数线性方程特征根",
+      "rangeIds": [
+        "M2-2017-Q04-WHOLE",
+        "M2-2020-Q13-WHOLE",
+        "M2-2021-Q15-WHOLE",
+        "M2-2022-Q14-WHOLE",
+        "M2-2023-Q04-WHOLE",
+        "M2-2025-Q03-WHOLE"
+      ],
+      "plannedDays": [
+        10,
+        11,
+        20,
+        25,
+        27
+      ],
+      "preparationAddition": [],
+      "status": "计划中的教学/应用对应；学生实际学习与历史方法分类终裁分开，不据方法目录把所有替代解法强制全教。",
+      "previousPlannedDays": [
+        10,
+        19,
+        25,
+        27
+      ],
+      "applicationEvents": [
+        {
+          "id": "D10-question-02",
+          "day": 10,
+          "rangeIds": [
+            "M2-2017-Q04-WHOLE"
+          ],
+          "identity": "standard_original",
+          "role": "teach",
+          "notObserved": true
+        },
+        {
+          "id": "D20-question-08",
+          "day": 20,
+          "rangeIds": [
+            "M2-2020-Q13-WHOLE"
+          ],
+          "identity": "standard_original",
+          "role": "supplement",
+          "notObserved": true
+        },
+        {
+          "id": "D10-question-10",
+          "day": 11,
+          "rangeIds": [
+            "M2-2023-Q04-WHOLE"
+          ],
+          "identity": "standard_original",
+          "role": "supplement",
+          "notObserved": true
+        },
+        {
+          "id": "D20-question-13",
+          "day": 20,
+          "rangeIds": [
+            "M2-2025-Q03-WHOLE"
+          ],
+          "identity": "standard_original",
+          "role": "supplement",
+          "notObserved": true
+        }
+      ],
+      "teachingRequirement": "required-outcome-not-separate-full-lecture",
+      "teachingBoundary": "对应考纲能力或真题实际任务应有可操作主线；不把方法编号当额外独立章节，不强教该条所有替代解法/高级推广，按适用前提与原题要求验收。",
+      "notAllAlternativesMandatory": true,
+      "firstTeachingEvent": "D10-concept-01",
+      "firstTeachingDay": 10,
+      "firstTeachingScope": "二阶常系数的实根、重根、复根及相应可用特解；有界量词按完整解族核。",
+      "independentPaperEvents": [
+        {
+          "eventId": "D25-paper-01",
+          "day": 25,
+          "rangeIds": [
+            "M2-2021-Q15-WHOLE"
+          ],
+          "protection": "原卷独立作答前不释放方法、题面或答案；交卷后按真实需要讲评，不计新增原题/用时"
+        },
+        {
+          "eventId": "D27-paper-01",
+          "day": 27,
+          "rangeIds": [
+            "M2-2022-Q14-WHOLE"
+          ],
+          "protection": "原卷独立作答前不释放方法、题面或答案；交卷后按真实需要讲评，不计新增原题/用时"
+        }
+      ],
+      "historicalAssociationBoundary": "rangeIds/关联日保留历史方法候选身份；不是当前每题必须使用该方法。当前主线以有效备课、逐范围前置和题型框架为准。",
+      "trunkMethodId": "WF-4",
+      "trunkMethodSource": "资料/教学备课母本/主干方法/微分方程.md",
+      "currentTeachingSteps": [
+        "特征根及重数写齐次通解",
+        "各右端分别三问设完整特解",
+        "代回求系数",
+        "初值",
+        "验算"
+      ]
+    },
+    {
+      "methodId": "M-ODES",
+      "name": "线性方程解空间结构",
+      "rangeIds": [
+        "M2-2016-Q11-WHOLE",
+        "M2-2019-Q04-WHOLE",
+        "M2-2026-Q02-WHOLE"
+      ],
+      "plannedDays": [
+        9,
+        10,
+        29
+      ],
+      "preparationAddition": [],
+      "status": "计划中的教学/应用对应；学生实际学习与历史方法分类终裁分开，不据方法目录把所有替代解法强制全教。",
+      "previousPlannedDays": [
+        9,
+        10,
+        29
+      ],
+      "applicationEvents": [
+        {
+          "id": "D09-question-03",
+          "day": 9,
+          "rangeIds": [
+            "M2-2016-Q11-WHOLE"
+          ],
+          "identity": "standard_original",
+          "role": "supplement",
+          "notObserved": true
+        },
+        {
+          "id": "D10-question-06",
+          "day": 10,
+          "rangeIds": [
+            "M2-2019-Q04-WHOLE"
+          ],
+          "identity": "standard_original",
+          "role": "work",
+          "notObserved": true
+        }
+      ],
+      "teachingRequirement": "required-outcome-not-separate-full-lecture",
+      "teachingBoundary": "对应考纲能力或真题实际任务应有可操作主线；不把方法编号当额外独立章节，不强教该条所有替代解法/高级推广，按适用前提与原题要求验收。",
+      "notAllAlternativesMandatory": true,
+      "firstTeachingEvent": "D09-question-03",
+      "firstTeachingDay": 9,
+      "firstTeachingScope": "2016Q11实际用两个给定特解反建一阶线性方程；D10再展开二阶解族。",
+      "independentPaperEvents": [
+        {
+          "eventId": "D29-paper-01",
+          "day": 28,
+          "rangeIds": [
+            "M2-2026-Q02-WHOLE"
+          ],
+          "protection": "原卷独立作答前不释放方法、题面或答案；交卷后按真实需要讲评，不计新增原题/用时"
+        }
+      ],
+      "historicalAssociationBoundary": "rangeIds/关联日保留历史方法候选身份；不是当前每题必须使用该方法。当前主线以有效备课、逐范围前置和题型框架为准。",
+      "developmentEventIds": [
+        "D10-concept-01"
+      ],
+      "trunkMethodId": "WF-5",
+      "trunkMethodSource": "资料/教学备课母本/主干方法/微分方程.md",
+      "currentTeachingSteps": [
+        "同一线性算子同一右端",
+        "代入各线性组合",
+        "非齐次右端不恒零时匹配系数和1或0",
+        "解系数并逐组核回；反推参数时任意常数部分读根，特解代回"
+      ]
+    },
+    {
+      "methodId": "M-ODESUB",
+      "name": "一阶可分离与结构代换",
+      "rangeIds": [
+        "M2-2017-Q21-WHOLE",
+        "M2-2020-Q21-WHOLE",
+        "M2-2023-Q17-P01",
+        "M2-2024-Q13-WHOLE"
+      ],
+      "plannedDays": [
+        9,
+        10,
+        11,
+        26
+      ],
+      "preparationAddition": [],
+      "status": "计划中的教学/应用对应；学生实际学习与历史方法分类终裁分开，不据方法目录把所有替代解法强制全教。",
+      "previousPlannedDays": [
+        11,
+        22,
+        23
+      ],
+      "applicationEvents": [
+        {
+          "id": "D11-question-03",
+          "day": 11,
+          "rangeIds": [
+            "M2-2017-Q21-WHOLE"
+          ],
+          "identity": "standard_original",
+          "role": "supplement",
+          "notObserved": true
+        },
+        {
+          "id": "D26-question-02",
+          "day": 26,
+          "rangeIds": [
+            "M2-2020-Q21-WHOLE"
+          ],
+          "identity": "standard_original",
+          "role": "supplement",
+          "notObserved": true
+        },
+        {
+          "id": "D11-question-06",
+          "day": 11,
+          "rangeIds": [
+            "M2-2023-Q17-P01"
+          ],
+          "identity": "standard_original",
+          "role": "supplement",
+          "notObserved": true
+        },
+        {
+          "id": "D11-question-02",
+          "day": 10,
+          "rangeIds": [
+            "M2-2024-Q13-WHOLE"
+          ],
+          "identity": "standard_original",
+          "role": "work",
+          "notObserved": true
+        }
+      ],
+      "teachingRequirement": "required-outcome-not-separate-full-lecture",
+      "teachingBoundary": "对应考纲能力或真题实际任务应有可操作主线；不把方法编号当额外独立章节，不强教该条所有替代解法/高级推广，按适用前提与原题要求验收。",
+      "notAllAlternativesMandatory": true,
+      "firstTeachingEvent": "D09-concept-01",
+      "firstTeachingDay": 9,
+      "firstTeachingScope": "可分离、一阶齐次等结构代换，先保留所除函数为零的支。",
+      "independentPaperEvents": [],
+      "historicalAssociationBoundary": "rangeIds/关联日保留历史方法候选身份；不是当前每题必须使用该方法。当前主线以有效备课、逐范围前置和题型框架为准。",
+      "trunkMethodId": "WF-2",
+      "trunkMethodSource": "资料/教学备课母本/主干方法/微分方程.md",
+      "currentTeachingSteps": [
+        "按线性",
+        "分离",
+        "齐次",
+        "整体换元识别",
+        "写标准式或新旧导数关系",
+        "除式前核零支与区间",
+        "积分带常数",
+        "还原并用初值选支",
+        "原方程/初值/区间三核"
+      ]
+    },
+    {
+      "methodId": "M-ODER",
+      "name": "降阶后解低阶方程",
+      "rangeIds": [
+        "M2-2016-Q19-WHOLE",
+        "M2-2026-Q21-WHOLE"
+      ],
+      "plannedDays": [
+        10,
+        29
+      ],
+      "preparationAddition": [],
+      "status": "计划中的教学/应用对应；学生实际学习与历史方法分类终裁分开，不据方法目录把所有替代解法强制全教。",
+      "previousPlannedDays": [
+        11,
+        29
+      ],
+      "applicationEvents": [
+        {
+          "id": "D11-question-01",
+          "day": 10,
+          "rangeIds": [
+            "M2-2016-Q19-WHOLE"
+          ],
+          "identity": "standard_original",
+          "role": "teach",
+          "notObserved": true
+        }
+      ],
+      "teachingRequirement": "required-outcome-not-separate-full-lecture",
+      "teachingBoundary": "对应考纲能力或真题实际任务应有可操作主线；不把方法编号当额外独立章节，不强教该条所有替代解法/高级推广，按适用前提与原题要求验收。",
+      "notAllAlternativesMandatory": true,
+      "firstTeachingEvent": "D11-concept-01",
+      "firstTeachingDay": 10,
+      "firstTeachingScope": "第10日实际讲缺y、缺x和已知一解的降阶；按新未知的自变量分清链式。",
+      "independentPaperEvents": [
+        {
+          "eventId": "D29-paper-01",
+          "day": 28,
+          "rangeIds": [
+            "M2-2026-Q21-WHOLE"
+          ],
+          "protection": "原卷独立作答前不释放方法、题面或答案；交卷后按真实需要讲评，不计新增原题/用时"
+        }
+      ],
+      "historicalAssociationBoundary": "rangeIds/关联日保留历史方法候选身份；不是当前每题必须使用该方法。当前主线以有效备课、逐范围前置和题型框架为准。",
+      "currentTrunkRelation": "WF-3降阶与指定代换子类；保留旧编号，不新增独立主法。",
+      "trunkMethodId": "WF-3",
+      "trunkMethodSource": "资料/教学备课母本/主干方法/微分方程.md",
+      "currentTeachingSteps": [
+        "辨已知解或缺项",
+        "写新未知及导数关系",
+        "低阶按线性",
+        "分离",
+        "齐次",
+        "整体换元求解并查除去支",
+        "还原原函数",
+        "按实际初值或两点条件定常数",
+        "原方程与区间核回"
+      ]
+    },
+    {
+      "methodId": "M-ODEE",
+      "name": "Euler方程对数变量变换",
+      "rangeIds": [
+        "M2-2024-Q18-P01"
+      ],
+      "plannedDays": [
+        10,
+        11
+      ],
+      "preparationAddition": [],
+      "status": "计划中的教学/应用对应；学生实际学习与历史方法分类终裁分开，不据方法目录把所有替代解法强制全教。",
+      "previousPlannedDays": [
+        19
+      ],
+      "applicationEvents": [
+        {
+          "id": "D11-question-07",
+          "day": 11,
+          "rangeIds": [
+            "M2-2024-Q18-P01"
+          ],
+          "identity": "standard_original",
+          "role": "supplement",
+          "notObserved": true
+        }
+      ],
+      "teachingRequirement": "required-outcome-not-separate-full-lecture",
+      "teachingBoundary": "对应考纲能力或真题实际任务应有可操作主线；不把方法编号当额外独立章节，不强教该条所有替代解法/高级推广，按适用前提与原题要求验收。",
+      "notAllAlternativesMandatory": true,
+      "firstTeachingEvent": "D11-question-07",
+      "firstTeachingDay": 11,
+      "firstTeachingScope": "在2024Q18P01实际展示题目指定的Euler代换；第10日降阶包不是该代换的已教证据。",
+      "independentPaperEvents": [],
+      "historicalAssociationBoundary": "rangeIds/关联日保留历史方法候选身份；不是当前每题必须使用该方法。当前主线以有效备课、逐范围前置和题型框架为准。",
+      "currentTrunkRelation": "WF-3降阶与指定代换子类；保留旧编号，不新增独立主法。",
+      "trunkMethodId": "WF-3",
+      "trunkMethodSource": "资料/教学备课母本/主干方法/微分方程.md",
+      "currentTeachingSteps": [
+        "按指定代换先写里层与新函数",
+        "逐次换算一二阶导及全部初值",
+        "化常系数方程求解",
+        "还原原变量",
+        "原方程/初值三核，幂试探仅验算"
+      ]
+    },
+    {
+      "methodId": "M-MODEL",
+      "name": "几何条件建立微分方程",
+      "rangeIds": [
+        "M2-2017-Q21-WHOLE",
+        "M2-2020-Q21-WHOLE",
+        "M2-2023-Q17-P01"
+      ],
+      "plannedDays": [
+        10,
+        11,
+        26
+      ],
+      "preparationAddition": [],
+      "status": "计划中的教学/应用对应；学生实际学习与历史方法分类终裁分开，不据方法目录把所有替代解法强制全教。",
+      "previousPlannedDays": [
+        22,
+        23
+      ],
+      "applicationEvents": [
+        {
+          "id": "D11-question-03",
+          "day": 11,
+          "rangeIds": [
+            "M2-2017-Q21-WHOLE"
+          ],
+          "identity": "standard_original",
+          "role": "supplement",
+          "notObserved": true
+        },
+        {
+          "id": "D26-question-02",
+          "day": 26,
+          "rangeIds": [
+            "M2-2020-Q21-WHOLE"
+          ],
+          "identity": "standard_original",
+          "role": "supplement",
+          "notObserved": true
+        },
+        {
+          "id": "D11-question-06",
+          "day": 11,
+          "rangeIds": [
+            "M2-2023-Q17-P01"
+          ],
+          "identity": "standard_original",
+          "role": "supplement",
+          "notObserved": true
+        }
+      ],
+      "teachingRequirement": "required-outcome-not-separate-full-lecture",
+      "teachingBoundary": "对应考纲能力或真题实际任务应有可操作主线；不把方法编号当额外独立章节，不强教该条所有替代解法/高级推广，按适用前提与原题要求验收。",
+      "notAllAlternativesMandatory": true,
+      "firstTeachingEvent": "D11-concept-02",
+      "firstTeachingDay": 11,
+      "firstTeachingScope": "实际几何建模正文先讲切线、截距和非退化条件，再回相关完整原题。",
+      "independentPaperEvents": [],
+      "historicalAssociationBoundary": "rangeIds/关联日保留历史方法候选身份；不是当前每题必须使用该方法。当前主线以有效备课、逐范围前置和题型框架为准。",
+      "trunkMethodId": "WF-6",
+      "trunkMethodSource": "资料/教学备课母本/主干方法/微分方程.md",
+      "currentTeachingSteps": [
+        "写切线与统一法线方程并读带号截距",
+        "建立微分方程",
+        "按线性",
+        "分离",
+        "齐次",
+        "整体换元识别求解",
+        "初值",
+        "回验原几何条件和区间"
+      ]
+    },
+    {
+      "methodId": "M-ELIM",
+      "name": "初等变换解方程与判秩",
+      "rangeIds": [
+        "M2-2016-Q22-P01",
+        "M2-2016-Q22-P02",
+        "M2-2018-Q22-P01",
+        "M2-2019-Q22-WHOLE",
+        "M2-2021-Q10-WHOLE",
+        "M2-2022-Q09-WHOLE",
+        "M2-2023-Q10-WHOLE",
+        "M2-2024-Q16-WHOLE",
+        "M2-2024-Q22-P01",
+        "M2-2025-Q09-WHOLE"
+      ],
+      "plannedDays": [
+        2,
+        3,
+        4,
+        5,
+        8,
+        25,
+        27
+      ],
+      "preparationAddition": [],
+      "status": "计划中的教学/应用对应；学生实际学习与历史方法分类终裁分开，不据方法目录把所有替代解法强制全教。",
+      "previousPlannedDays": [
+        3,
+        5,
+        11,
+        21,
+        23,
+        25,
+        27
+      ],
+      "applicationEvents": [
+        {
+          "id": "D04-question-01",
+          "day": 3,
+          "rangeIds": [
+            "M2-2016-Q22-P01"
+          ],
+          "identity": "standard_original",
+          "role": "teach",
+          "notObserved": true
+        },
+        {
+          "id": "D05-question-01",
+          "day": 4,
+          "rangeIds": [
+            "M2-2016-Q22-P02"
+          ],
+          "identity": "standard_original",
+          "role": "work",
+          "notObserved": true
+        },
+        {
+          "id": "D05-question-04",
+          "day": 4,
+          "rangeIds": [
+            "M2-2018-Q22-P01"
+          ],
+          "identity": "standard_original",
+          "role": "supplement",
+          "notObserved": true
+        },
+        {
+          "id": "D04-question-05",
+          "day": 4,
+          "rangeIds": [
+            "M2-2019-Q22-WHOLE"
+          ],
+          "identity": "standard_original",
+          "role": "supplement",
+          "notObserved": true
+        },
+        {
+          "id": "D11-question-05",
+          "day": 8,
+          "rangeIds": [
+            "M2-2023-Q10-WHOLE"
+          ],
+          "identity": "standard_original",
+          "role": "supplement",
+          "notObserved": true
+        },
+        {
+          "id": "D05-question-07",
+          "day": 6,
+          "rangeIds": [
+            "M2-2024-Q16-WHOLE"
+          ],
+          "identity": "standard_original",
+          "role": "supplement",
+          "notObserved": true
+        },
+        {
+          "id": "D05-question-08",
+          "day": 5,
+          "rangeIds": [
+            "M2-2024-Q22-P01"
+          ],
+          "identity": "standard_original",
+          "role": "supplement",
+          "notObserved": true
+        },
+        {
+          "id": "D03-question-03",
+          "day": 4,
+          "rangeIds": [
+            "M2-2025-Q09-WHOLE"
+          ],
+          "identity": "standard_original",
+          "role": "work",
+          "notObserved": true
+        }
+      ],
+      "teachingRequirement": "required-outcome-not-separate-full-lecture",
+      "teachingBoundary": "对应考纲能力或真题实际任务应有可操作主线；不把方法编号当额外独立章节，不强教该条所有替代解法/高级推广，按适用前提与原题要求验收。",
+      "notAllAlternativesMandatory": true,
+      "firstTeachingEvent": "D03-concept-02",
+      "firstTeachingDay": 2,
+      "firstTeachingScope": "第2日消元和秩，后续用相同合法行操作解方程；输入类型不同，起笔对象分开。",
+      "independentPaperEvents": [
+        {
+          "eventId": "D25-paper-01",
+          "day": 25,
+          "rangeIds": [
+            "M2-2021-Q10-WHOLE"
+          ],
+          "protection": "原卷独立作答前不释放方法、题面或答案；交卷后按真实需要讲评，不计新增原题/用时"
+        },
+        {
+          "eventId": "D27-paper-01",
+          "day": 27,
+          "rangeIds": [
+            "M2-2022-Q09-WHOLE"
+          ],
+          "protection": "原卷独立作答前不释放方法、题面或答案；交卷后按真实需要讲评，不计新增原题/用时"
+        }
+      ],
+      "historicalAssociationBoundary": "rangeIds/关联日保留历史方法候选身份；不是当前每题必须使用该方法。当前主线以有效备课、逐范围前置和题型框架为准。",
+      "trunkMethods": [
+        {
+          "code": "线乙-1",
+          "name": "消元（初等行变换化阶梯形）",
+          "usedFor": [
+            "选择",
+            "填空",
+            "解答"
+          ],
+          "trunkRangeIds": [
+            "M2-2016-Q14-WHOLE",
+            "M2-2016-Q22-P01",
+            "M2-2016-Q22-P02",
+            "M2-2018-Q22-P01",
+            "M2-2018-Q23-P01",
+            "M2-2018-Q23-P02",
+            "M2-2019-Q22-WHOLE",
+            "M2-2023-Q10-WHOLE",
+            "M2-2024-Q16-WHOLE",
+            "M2-2024-Q22-P01",
+            "M2-2025-Q09-WHOLE",
+            "M2-2026-Q09-WHOLE",
+            "M2-2022-Q09-WHOLE"
+          ],
+          "table": "资料/教学备课母本/主干方法/线代乙-秩方程组向量组.md",
+          "date": "2026-11-12",
+          "boundary": "现行主法以主干方法表与逐题备课为准；rangeIds保留历史方法候选身份。保护范围只供教师统计，交卷前不释放方法。"
+        }
+      ]
+    },
+    {
+      "methodId": "M-SOL",
+      "name": "齐次核与非齐次解集结构",
+      "rangeIds": [
+        "M2-2017-Q22-P02",
+        "M2-2020-Q07-WHOLE",
+        "M2-2021-Q09-WHOLE",
+        "M2-2024-Q22-P01",
+        "M2-2025-Q16-WHOLE"
+      ],
+      "plannedDays": [
+        3,
+        4,
+        5,
+        8,
+        25
+      ],
+      "preparationAddition": [],
+      "status": "计划中的教学/应用对应；学生实际学习与历史方法分类终裁分开，不据方法目录把所有替代解法强制全教。",
+      "previousPlannedDays": [
+        4,
+        11,
+        21,
+        25
+      ],
+      "applicationEvents": [
+        {
+          "id": "D10-question-04",
+          "day": 8,
+          "rangeIds": [
+            "M2-2017-Q22-P02"
+          ],
+          "identity": "standard_original",
+          "role": "work",
+          "notObserved": true
+        },
+        {
+          "id": "D04-question-06",
+          "day": 4,
+          "rangeIds": [
+            "M2-2020-Q07-WHOLE"
+          ],
+          "identity": "standard_original",
+          "role": "supplement",
+          "notObserved": true
+        },
+        {
+          "id": "D05-question-08",
+          "day": 5,
+          "rangeIds": [
+            "M2-2024-Q22-P01"
+          ],
+          "identity": "standard_original",
+          "role": "supplement",
+          "notObserved": true
+        },
+        {
+          "id": "D04-question-02",
+          "day": 4,
+          "rangeIds": [
+            "M2-2025-Q16-WHOLE"
+          ],
+          "identity": "standard_original",
+          "role": "work",
+          "notObserved": true
+        }
+      ],
+      "teachingRequirement": "required-outcome-not-separate-full-lecture",
+      "teachingBoundary": "对应考纲能力或真题实际任务应有可操作主线；不把方法编号当额外独立章节，不强教该条所有替代解法/高级推广，按适用前提与原题要求验收。",
+      "notAllAlternativesMandatory": true,
+      "firstTeachingEvent": "D04-concept-03",
+      "firstTeachingDay": 3,
+      "firstTeachingScope": "第3日实际讲相容性、自由变量和通解；先有解再写仿射结构。",
+      "independentPaperEvents": [
+        {
+          "eventId": "D25-paper-01",
+          "day": 25,
+          "rangeIds": [
+            "M2-2021-Q09-WHOLE"
+          ],
+          "protection": "原卷独立作答前不释放方法、题面或答案；交卷后按真实需要讲评，不计新增原题/用时"
+        }
+      ],
+      "historicalAssociationBoundary": "rangeIds/关联日保留历史方法候选身份；不是当前每题必须使用该方法。当前主线以有效备课、逐范围前置和题型框架为准。",
+      "trunkMethods": [
+        {
+          "code": "线乙-2",
+          "name": "解的结构",
+          "usedFor": [
+            "选择",
+            "填空",
+            "解答"
+          ],
+          "trunkRangeIds": [
+            "M2-2025-Q16-WHOLE",
+            "M2-2017-Q22-P02",
+            "M2-2020-Q07-WHOLE",
+            "M2-2019-Q07-WHOLE",
+            "M2-2024-Q22-P01",
+            "M2-2016-Q22-P02",
+            "M2-2018-Q22-P01",
+            "M2-2018-Q23-P02",
+            "M2-2026-Q10-WHOLE"
+          ],
+          "table": "资料/教学备课母本/主干方法/线代乙-秩方程组向量组.md",
+          "date": "2026-11-12",
+          "boundary": "现行主法以主干方法表与逐题备课为准；rangeIds保留历史方法候选身份。保护范围只供教师统计，交卷前不释放方法。"
+        }
+      ]
+    },
+    {
+      "methodId": "M-RANK",
+      "name": "秩不等式与核像包含",
+      "rangeIds": [
+        "M2-2016-Q14-WHOLE",
+        "M2-2017-Q22-P01",
+        "M2-2018-Q08-WHOLE",
+        "M2-2019-Q07-WHOLE",
+        "M2-2020-Q07-WHOLE",
+        "M2-2021-Q09-WHOLE",
+        "M2-2024-Q09-WHOLE",
+        "M2-2025-Q10-WHOLE",
+        "M2-2026-Q10-WHOLE"
+      ],
+      "plannedDays": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        25,
+        29
+      ],
+      "preparationAddition": [],
+      "status": "计划中的教学/应用对应；学生实际学习与历史方法分类终裁分开，不据方法目录把所有替代解法强制全教。",
+      "previousPlannedDays": [
+        3,
+        5,
+        11,
+        25,
+        29
+      ],
+      "applicationEvents": [
+        {
+          "id": "D03-question-01",
+          "day": 3,
+          "rangeIds": [
+            "M2-2016-Q14-WHOLE"
+          ],
+          "identity": "standard_original",
+          "role": "teach",
+          "notObserved": true
+        },
+        {
+          "id": "D10-question-03",
+          "day": 7,
+          "rangeIds": [
+            "M2-2017-Q22-P01"
+          ],
+          "identity": "standard_original",
+          "role": "work",
+          "notObserved": true
+        },
+        {
+          "id": "D03-question-05",
+          "day": 3,
+          "rangeIds": [
+            "M2-2018-Q08-WHOLE"
+          ],
+          "identity": "standard_original",
+          "role": "supplement",
+          "notObserved": true
+        },
+        {
+          "id": "D05-question-05",
+          "day": 5,
+          "rangeIds": [
+            "M2-2019-Q07-WHOLE"
+          ],
+          "identity": "standard_original",
+          "role": "supplement",
+          "notObserved": true
+        },
+        {
+          "id": "D04-question-06",
+          "day": 4,
+          "rangeIds": [
+            "M2-2020-Q07-WHOLE"
+          ],
+          "identity": "standard_original",
+          "role": "supplement",
+          "notObserved": true
+        },
+        {
+          "id": "D09-question-07",
+          "day": 3,
+          "rangeIds": [
+            "M2-2024-Q09-WHOLE"
+          ],
+          "identity": "standard_original",
+          "role": "supplement",
+          "notObserved": true
+        },
+        {
+          "id": "D06-question-07",
+          "day": 6,
+          "rangeIds": [
+            "M2-2025-Q10-WHOLE"
+          ],
+          "identity": "standard_original",
+          "role": "supplement",
+          "notObserved": true
+        }
+      ],
+      "teachingRequirement": "required-outcome-not-separate-full-lecture",
+      "teachingBoundary": "对应考纲能力或真题实际任务应有可操作主线；不把方法编号当额外独立章节，不强教该条所有替代解法/高级推广，按适用前提与原题要求验收。",
+      "notAllAlternativesMandatory": true,
+      "firstTeachingEvent": "D03-concept-02",
+      "firstTeachingDay": 2,
+      "firstTeachingScope": "第2日先有消元与秩；核、像和伴随的进一步结论依第3日对应正文及当前题。；2026-11-12线代乙主干：AB=O⇒r(A)+r(B)≤n在第3天D09-question-07题内首教，引理“被表示的组秩不超过表示它的组”与三条推论在第5天D05-concept-02正式首教；伴随秩三种情况按线代甲在第4天2020Q07、第5天2019Q07题内推出。",
+      "independentPaperEvents": [
+        {
+          "eventId": "D25-paper-01",
+          "day": 25,
+          "rangeIds": [
+            "M2-2021-Q09-WHOLE"
+          ],
+          "protection": "原卷独立作答前不释放方法、题面或答案；交卷后按真实需要讲评，不计新增原题/用时"
+        },
+        {
+          "eventId": "D29-paper-01",
+          "day": 28,
+          "rangeIds": [
+            "M2-2026-Q10-WHOLE"
+          ],
+          "protection": "原卷独立作答前不释放方法、题面或答案；交卷后按真实需要讲评，不计新增原题/用时"
+        }
+      ],
+      "historicalAssociationBoundary": "rangeIds/关联日保留历史方法候选身份；不是当前每题必须使用该方法。当前主线以有效备课、逐范围前置和题型框架为准。",
+      "trunkMethods": [
+        {
+          "code": "线乙-4",
+          "name": "秩的结论与夹逼",
+          "usedFor": [
+            "选择",
+            "填空",
+            "解答"
+          ],
+          "trunkRangeIds": [
+            "M2-2017-Q22-P01",
+            "M2-2019-Q07-WHOLE",
+            "M2-2020-Q07-WHOLE",
+            "M2-2024-Q09-WHOLE",
+            "M2-2025-Q10-WHOLE",
+            "M2-2018-Q08-WHOLE",
+            "M2-2026-Q10-WHOLE",
+            "M2-2026-Q16-WHOLE"
+          ],
+          "table": "资料/教学备课母本/主干方法/线代乙-秩方程组向量组.md",
+          "date": "2026-11-12",
+          "boundary": "现行主法以主干方法表与逐题备课为准；rangeIds保留历史方法候选身份。保护范围只供教师统计，交卷前不释放方法。"
+        }
+      ]
+    },
+    {
+      "methodId": "M-SPAN",
+      "name": "向量组等价与列坐标",
+      "rangeIds": [
+        "M2-2018-Q23-P01",
+        "M2-2019-Q22-WHOLE",
+        "M2-2020-Q23-P01",
+        "M2-2022-Q10-WHOLE",
+        "M2-2023-Q10-WHOLE",
+        "M2-2026-Q22-P01"
+      ],
+      "plannedDays": [
+        2,
+        3,
+        4,
+        6,
+        8,
+        27,
+        29
+      ],
+      "preparationAddition": [],
+      "status": "计划中的教学/应用对应；学生实际学习与历史方法分类终裁分开，不据方法目录把所有替代解法强制全教。",
+      "previousPlannedDays": [
+        5,
+        11,
+        22,
+        24,
+        27,
+        29
+      ],
+      "applicationEvents": [
+        {
+          "id": "D03-question-08",
+          "day": 2,
+          "rangeIds": [
+            "M2-2018-Q23-P01"
+          ],
+          "identity": "standard_original",
+          "role": "supplement",
+          "notObserved": true
+        },
+        {
+          "id": "D04-question-05",
+          "day": 4,
+          "rangeIds": [
+            "M2-2019-Q22-WHOLE"
+          ],
+          "identity": "standard_original",
+          "role": "supplement",
+          "notObserved": true
+        },
+        {
+          "id": "D06-question-05",
+          "day": 6,
+          "rangeIds": [
+            "M2-2020-Q23-P01"
+          ],
+          "identity": "standard_original",
+          "role": "teach",
+          "notObserved": true
+        },
+        {
+          "id": "D11-question-05",
+          "day": 8,
+          "rangeIds": [
+            "M2-2023-Q10-WHOLE"
+          ],
+          "identity": "standard_original",
+          "role": "supplement",
+          "notObserved": true
+        }
+      ],
+      "teachingRequirement": "required-outcome-not-separate-full-lecture",
+      "teachingBoundary": "对应考纲能力或真题实际任务应有可操作主线；不把方法编号当额外独立章节，不强教该条所有替代解法/高级推广，按适用前提与原题要求验收。",
+      "notAllAlternativesMandatory": true,
+      "firstTeachingEvent": "D04-concept-02",
+      "firstTeachingDay": 3,
+      "firstTeachingScope": "第3日线性组合与相关，D5-concept-02再实际选极大无关组与坐标。",
+      "independentPaperEvents": [
+        {
+          "eventId": "D27-paper-01",
+          "day": 27,
+          "rangeIds": [
+            "M2-2022-Q10-WHOLE"
+          ],
+          "protection": "原卷独立作答前不释放方法、题面或答案；交卷后按真实需要讲评，不计新增原题/用时"
+        },
+        {
+          "eventId": "D29-paper-01",
+          "day": 28,
+          "rangeIds": [
+            "M2-2026-Q22-P01"
+          ],
+          "protection": "原卷独立作答前不释放方法、题面或答案；交卷后按真实需要讲评，不计新增原题/用时"
+        }
+      ],
+      "historicalAssociationBoundary": "rangeIds/关联日保留历史方法候选身份；不是当前每题必须使用该方法。当前主线以有效备课、逐范围前置和题型框架为准。",
+      "trunkMethods": [
+        {
+          "code": "线乙-3",
+          "name": "比秩判关系（等价、表示、可达、包含）",
+          "usedFor": [
+            "选择",
+            "填空",
+            "解答"
+          ],
+          "trunkRangeIds": [
+            "M2-2016-Q14-WHOLE",
+            "M2-2018-Q23-P01",
+            "M2-2018-Q23-P02",
+            "M2-2019-Q22-WHOLE",
+            "M2-2025-Q09-WHOLE",
+            "M2-2018-Q08-WHOLE",
+            "M2-2023-Q16-WHOLE",
+            "M2-2023-Q10-WHOLE",
+            "M2-2022-Q10-WHOLE",
+            "M2-2021-Q09-WHOLE",
+            "M2-2026-Q09-WHOLE",
+            "M2-2026-Q22-P01"
+          ],
+          "table": "资料/教学备课母本/主干方法/线代乙-秩方程组向量组.md",
+          "date": "2026-11-12",
+          "boundary": "现行主法以主干方法表与逐题备课为准；rangeIds保留历史方法候选身份。保护范围只供教师统计，交卷前不释放方法。"
+        },
+        {
+          "code": "线乙-5",
+          "name": "定义法",
+          "usedFor": [
+            "填空",
+            "解答"
+          ],
+          "trunkRangeIds": [
+            "M2-2020-Q23-P01",
+            "M2-2024-Q16-WHOLE",
+            "M2-2025-Q16-WHOLE",
+            "M2-2026-Q22-P01"
+          ],
+          "table": "资料/教学备课母本/主干方法/线代乙-秩方程组向量组.md",
+          "date": "2026-11-12",
+          "boundary": "现行主法以主干方法表与逐题备课为准；rangeIds保留历史方法候选身份。保护范围只供教师统计，交卷前不释放方法。"
+        }
+      ]
+    },
+    {
+      "methodId": "M-DET",
+      "name": "行列式恒等式与展开",
+      "rangeIds": [
+        "M2-2019-Q14-WHOLE",
+        "M2-2020-Q14-WHOLE",
+        "M2-2021-Q16-WHOLE",
+        "M2-2023-Q08-WHOLE",
+        "M2-2023-Q16-WHOLE",
+        "M2-2026-Q08-WHOLE"
+      ],
+      "plannedDays": [
+        1,
+        2,
+        3,
+        25,
+        29
+      ],
+      "preparationAddition": [],
+      "status": "计划中的教学/应用对应；学生实际学习与历史方法分类终裁分开，不据方法目录把所有替代解法强制全教。",
+      "previousPlannedDays": [
+        2,
+        5,
+        11,
+        25,
+        29
+      ],
+      "applicationEvents": [
+        {
+          "id": "D02-question-01",
+          "day": 2,
+          "rangeIds": [
+            "M2-2019-Q14-WHOLE"
+          ],
+          "identity": "standard_original",
+          "role": "work",
+          "notObserved": true
+        },
+        {
+          "id": "D02-question-02",
+          "day": 2,
+          "rangeIds": [
+            "M2-2020-Q14-WHOLE"
+          ],
+          "identity": "standard_original",
+          "role": "teach",
+          "notObserved": true
+        },
+        {
+          "id": "D03-question-06",
+          "day": 3,
+          "rangeIds": [
+            "M2-2023-Q08-WHOLE"
+          ],
+          "identity": "standard_original",
+          "role": "supplement",
+          "notObserved": true
+        },
+        {
+          "id": "D03-question-02",
+          "day": 4,
+          "rangeIds": [
+            "M2-2023-Q16-WHOLE"
+          ],
+          "identity": "standard_original",
+          "role": "work",
+          "notObserved": true
+        }
+      ],
+      "teachingRequirement": "required-outcome-not-separate-full-lecture",
+      "teachingBoundary": "对应考纲能力或真题实际任务应有可操作主线；不把方法编号当额外独立章节，不强教该条所有替代解法/高级推广，按适用前提与原题要求验收。",
+      "notAllAlternativesMandatory": true,
+      "firstTeachingEvent": "D02-concept-03",
+      "firstTeachingDay": 2,
+      "firstTeachingScope": "第2日行列式、代数余子式与行列变换；不可把普通余子式替代带符号展开。",
+      "independentPaperEvents": [
+        {
+          "eventId": "D25-paper-01",
+          "day": 25,
+          "rangeIds": [
+            "M2-2021-Q16-WHOLE"
+          ],
+          "protection": "原卷独立作答前不释放方法、题面或答案；交卷后按真实需要讲评，不计新增原题/用时"
+        },
+        {
+          "eventId": "D29-paper-01",
+          "day": 28,
+          "rangeIds": [
+            "M2-2026-Q08-WHOLE"
+          ],
+          "protection": "原卷独立作答前不释放方法、题面或答案；交卷后按真实需要讲评，不计新增原题/用时"
+        }
+      ],
+      "historicalAssociationBoundary": "rangeIds/关联日保留历史方法候选身份；不是当前每题必须使用该方法。当前主线以有效备课、逐范围前置和题型框架为准。"
+    },
+    {
+      "methodId": "M-MEQ",
+      "name": "矩阵等式求解与相容性",
+      "rangeIds": [
+        "M2-2018-Q23-P02",
+        "M2-2019-Q23-P02",
+        "M2-2022-Q16-WHOLE",
+        "M2-2023-Q08-WHOLE",
+        "M2-2024-Q08-WHOLE",
+        "M2-2026-Q08-WHOLE",
+        "M2-2026-Q09-WHOLE"
+      ],
+      "plannedDays": [
+        3,
+        4,
+        8,
+        27,
+        29
+      ],
+      "preparationAddition": [],
+      "status": "计划中的教学/应用对应；学生实际学习与历史方法分类终裁分开，不据方法目录把所有替代解法强制全教。",
+      "previousPlannedDays": [
+        3,
+        11,
+        24,
+        27,
+        29
+      ],
+      "applicationEvents": [
+        {
+          "id": "D04-question-04",
+          "day": 4,
+          "rangeIds": [
+            "M2-2018-Q23-P02"
+          ],
+          "identity": "standard_original",
+          "role": "supplement",
+          "notObserved": true
+        },
+        {
+          "id": "D08-question-05",
+          "day": 8,
+          "rangeIds": [
+            "M2-2019-Q23-P02"
+          ],
+          "identity": "standard_original",
+          "role": "supplement",
+          "notObserved": true
+        },
+        {
+          "id": "D03-question-06",
+          "day": 3,
+          "rangeIds": [
+            "M2-2023-Q08-WHOLE"
+          ],
+          "identity": "standard_original",
+          "role": "supplement",
+          "notObserved": true
+        },
+        {
+          "id": "D03-question-04",
+          "day": 3,
+          "rangeIds": [
+            "M2-2024-Q08-WHOLE"
+          ],
+          "identity": "standard_original",
+          "role": "supplement",
+          "notObserved": true
+        }
+      ],
+      "teachingRequirement": "required-outcome-not-separate-full-lecture",
+      "teachingBoundary": "对应考纲能力或真题实际任务应有可操作主线；不把方法编号当额外独立章节，不强教该条所有替代解法/高级推广，按适用前提与原题要求验收。",
+      "notAllAlternativesMandatory": true,
+      "firstTeachingEvent": "D03-concept-03",
+      "firstTeachingDay": 3,
+      "firstTeachingScope": "第3日逆、伴随、分块和乘法次序；不具逆时按实际左右位置解线性系统。",
+      "independentPaperEvents": [
+        {
+          "eventId": "D27-paper-01",
+          "day": 27,
+          "rangeIds": [
+            "M2-2022-Q16-WHOLE"
+          ],
+          "protection": "原卷独立作答前不释放方法、题面或答案；交卷后按真实需要讲评，不计新增原题/用时"
+        },
+        {
+          "eventId": "D29-paper-01",
+          "day": 28,
+          "rangeIds": [
+            "M2-2026-Q08-WHOLE",
+            "M2-2026-Q09-WHOLE"
+          ],
+          "protection": "原卷独立作答前不释放方法、题面或答案；交卷后按真实需要讲评，不计新增原题/用时"
+        }
+      ],
+      "historicalAssociationBoundary": "rangeIds/关联日保留历史方法候选身份；不是当前每题必须使用该方法。当前主线以有效备课、逐范围前置和题型框架为准。"
+    },
+    {
+      "methodId": "M-EIG",
+      "name": "特征值与多项式作用",
+      "rangeIds": [
+        "M2-2016-Q14-WHOLE",
+        "M2-2017-Q07-WHOLE",
+        "M2-2017-Q14-WHOLE",
+        "M2-2017-Q22-P01",
+        "M2-2018-Q14-WHOLE",
+        "M2-2019-Q08-WHOLE",
+        "M2-2024-Q10-WHOLE",
+        "M2-2026-Q10-WHOLE"
+      ],
+      "plannedDays": [
+        3,
+        5,
+        7,
+        9,
+        29
+      ],
+      "preparationAddition": [],
+      "status": "计划中的教学/应用对应；学生实际学习与历史方法分类终裁分开，不据方法目录把所有替代解法强制全教。",
+      "previousPlannedDays": [
+        3,
+        6,
+        7,
+        10,
+        11,
+        29
+      ],
+      "applicationEvents": [
+        {
+          "id": "D03-question-01",
+          "day": 3,
+          "rangeIds": [
+            "M2-2016-Q14-WHOLE"
+          ],
+          "identity": "standard_original",
+          "role": "teach",
+          "notObserved": true
+        },
+        {
+          "id": "D07-question-01",
+          "day": 7,
+          "rangeIds": [
+            "M2-2017-Q07-WHOLE"
+          ],
+          "identity": "standard_original",
+          "role": "work",
+          "notObserved": true
+        },
+        {
+          "id": "D06-question-03",
+          "day": 3,
+          "rangeIds": [
+            "M2-2017-Q14-WHOLE"
+          ],
+          "identity": "standard_original",
+          "role": "work",
+          "notObserved": true
+        },
+        {
+          "id": "D10-question-03",
+          "day": 7,
+          "rangeIds": [
+            "M2-2017-Q22-P01"
+          ],
+          "identity": "standard_original",
+          "role": "work",
+          "notObserved": true
+        },
+        {
+          "id": "D07-question-07",
+          "day": 7,
+          "rangeIds": [
+            "M2-2018-Q14-WHOLE"
+          ],
+          "identity": "standard_original",
+          "role": "supplement",
+          "notObserved": true
+        },
+        {
+          "id": "D10-question-08",
+          "day": 9,
+          "rangeIds": [
+            "M2-2019-Q08-WHOLE"
+          ],
+          "identity": "standard_original",
+          "role": "supplement",
+          "notObserved": true
+        },
+        {
+          "id": "D07-question-10",
+          "day": 7,
+          "rangeIds": [
+            "M2-2024-Q10-WHOLE"
+          ],
+          "identity": "standard_original",
+          "role": "supplement",
+          "notObserved": true
+        }
+      ],
+      "teachingRequirement": "required-outcome-not-separate-full-lecture",
+      "teachingBoundary": "对应考纲能力或真题实际任务应有可操作主线；不把方法编号当额外独立章节，不强教该条所有替代解法/高级推广，按适用前提与原题要求验收。",
+      "notAllAlternativesMandatory": true,
+      "firstTeachingEvent": "D06-concept-02",
+      "firstTeachingDay": 3,
+      "firstTeachingScope": "第3日实际从非零向量作用讲特征值与特征空间；多项式及重数按原题使用。",
+      "independentPaperEvents": [
+        {
+          "eventId": "D29-paper-01",
+          "day": 28,
+          "rangeIds": [
+            "M2-2026-Q10-WHOLE"
+          ],
+          "protection": "原卷独立作答前不释放方法、题面或答案；交卷后按真实需要讲评，不计新增原题/用时"
+        }
+      ],
+      "historicalAssociationBoundary": "rangeIds/关联日保留历史方法候选身份；不是当前每题必须使用该方法。当前主线以有效备课、逐范围前置和题型框架为准。",
+      "trunkMethodGuidance": {
+        "chapter": "特征值相似与二次型",
+        "method": "特-1",
+        "table": "资料/教学备课母本/主干方法/特征值相似与二次型.md",
+        "boundary": "以原任务全部条件和实际前置执行；计划日次/分钟与原范围保留，不默认全部替代解法均需首教。"
+      }
+    },
+    {
+      "methodId": "M-SIM",
+      "name": "相似不变量与基变换",
+      "rangeIds": [
+        "M2-2016-Q07-WHOLE",
+        "M2-2017-Q08-WHOLE",
+        "M2-2018-Q07-WHOLE",
+        "M2-2019-Q23-P01",
+        "M2-2022-Q08-WHOLE"
+      ],
+      "plannedDays": [
+        6,
+        7,
+        27
+      ],
+      "preparationAddition": [],
+      "status": "计划中的教学/应用对应；学生实际学习与历史方法分类终裁分开，不据方法目录把所有替代解法强制全教。",
+      "previousPlannedDays": [
+        7,
+        24,
+        27
+      ],
+      "applicationEvents": [
+        {
+          "id": "D07-question-04",
+          "day": 7,
+          "rangeIds": [
+            "M2-2016-Q07-WHOLE"
+          ],
+          "identity": "standard_original",
+          "role": "supplement",
+          "notObserved": true
+        },
+        {
+          "id": "D07-question-05",
+          "day": 7,
+          "rangeIds": [
+            "M2-2017-Q08-WHOLE"
+          ],
+          "identity": "standard_original",
+          "role": "supplement",
+          "notObserved": true
+        },
+        {
+          "id": "D07-question-06",
+          "day": 7,
+          "rangeIds": [
+            "M2-2018-Q07-WHOLE"
+          ],
+          "identity": "standard_original",
+          "role": "supplement",
+          "notObserved": true
+        },
+        {
+          "id": "D08-question-04",
+          "day": 7,
+          "rangeIds": [
+            "M2-2019-Q23-P01"
+          ],
+          "identity": "standard_original",
+          "role": "supplement",
+          "notObserved": true
+        }
+      ],
+      "teachingRequirement": "required-outcome-not-separate-full-lecture",
+      "teachingBoundary": "对应考纲能力或真题实际任务应有可操作主线；不把方法编号当额外独立章节，不强教该条所有替代解法/高级推广，按适用前提与原题要求验收。",
+      "notAllAlternativesMandatory": true,
+      "firstTeachingEvent": "D07-concept-02",
+      "firstTeachingDay": 7,
+      "firstTeachingScope": "换基、相似及必要不变量；保留实际验证P可逆的一步。",
+      "independentPaperEvents": [
+        {
+          "eventId": "D27-paper-01",
+          "day": 27,
+          "rangeIds": [
+            "M2-2022-Q08-WHOLE"
+          ],
+          "protection": "原卷独立作答前不释放方法、题面或答案；交卷后按真实需要讲评，不计新增原题/用时"
+        }
+      ],
+      "historicalAssociationBoundary": "rangeIds/关联日保留历史方法候选身份；不是当前每题必须使用该方法。当前主线以有效备课、逐范围前置和题型框架为准。",
+      "trunkMethodGuidance": {
+        "chapter": "特征值相似与二次型",
+        "method": "特-2",
+        "table": "资料/教学备课母本/主干方法/特征值相似与二次型.md",
+        "boundary": "以原任务全部条件和实际前置执行；计划日次/分钟与原范围保留，不默认全部替代解法均需首教。"
+      }
+    },
+    {
+      "methodId": "M-DIAG",
+      "name": "特征向量基与对角化",
+      "rangeIds": [
+        "M2-2017-Q08-WHOLE",
+        "M2-2020-Q08-WHOLE",
+        "M2-2020-Q23-P02",
+        "M2-2021-Q22-WHOLE",
+        "M2-2022-Q08-WHOLE",
+        "M2-2023-Q22-P02"
+      ],
+      "plannedDays": [
+        6,
+        7,
+        23,
+        25,
+        27
+      ],
+      "preparationAddition": [],
+      "status": "计划中的教学/应用对应；学生实际学习与历史方法分类终裁分开，不据方法目录把所有替代解法强制全教。",
+      "previousPlannedDays": [
+        7,
+        22,
+        25,
+        27
+      ],
+      "applicationEvents": [
+        {
+          "id": "D07-question-05",
+          "day": 7,
+          "rangeIds": [
+            "M2-2017-Q08-WHOLE"
+          ],
+          "identity": "standard_original",
+          "role": "supplement",
+          "notObserved": true
+        },
+        {
+          "id": "D07-question-08",
+          "day": 7,
+          "rangeIds": [
+            "M2-2020-Q08-WHOLE"
+          ],
+          "identity": "standard_original",
+          "role": "supplement",
+          "notObserved": true
+        },
+        {
+          "id": "D23-question-03",
+          "day": 23,
+          "rangeIds": [
+            "M2-2020-Q23-P02"
+          ],
+          "identity": "standard_original",
+          "role": "teach",
+          "notObserved": true
+        },
+        {
+          "id": "D07-question-03",
+          "day": 7,
+          "rangeIds": [
+            "M2-2023-Q22-P02"
+          ],
+          "identity": "standard_original",
+          "role": "work",
+          "notObserved": true
+        }
+      ],
+      "teachingRequirement": "required-outcome-not-separate-full-lecture",
+      "teachingBoundary": "对应考纲能力或真题实际任务应有可操作主线；不把方法编号当额外独立章节，不强教该条所有替代解法/高级推广，按适用前提与原题要求验收。",
+      "notAllAlternativesMandatory": true,
+      "firstTeachingEvent": "D07-concept-02",
+      "firstTeachingDay": 7,
+      "firstTeachingScope": "由独立特征向量按列构造P，核列次序和对角次序一致。",
+      "independentPaperEvents": [
+        {
+          "eventId": "D25-paper-01",
+          "day": 25,
+          "rangeIds": [
+            "M2-2021-Q22-WHOLE"
+          ],
+          "protection": "原卷独立作答前不释放方法、题面或答案；交卷后按真实需要讲评，不计新增原题/用时"
+        },
+        {
+          "eventId": "D27-paper-01",
+          "day": 27,
+          "rangeIds": [
+            "M2-2022-Q08-WHOLE"
+          ],
+          "protection": "原卷独立作答前不释放方法、题面或答案；交卷后按真实需要讲评，不计新增原题/用时"
+        }
+      ],
+      "historicalAssociationBoundary": "rangeIds/关联日保留历史方法候选身份；不是当前每题必须使用该方法。当前主线以有效备课、逐范围前置和题型框架为准。",
+      "trunkMethodGuidance": {
+        "chapter": "特征值相似与二次型",
+        "method": "特-2",
+        "table": "资料/教学备课母本/主干方法/特征值相似与二次型.md",
+        "boundary": "以原任务全部条件和实际前置执行；计划日次/分钟与原范围保留，不默认全部替代解法均需首教。"
+      }
+    },
+    {
+      "methodId": "M-ACT",
+      "name": "按基向量作用表示算子",
+      "rangeIds": [
+        "M2-2017-Q07-WHOLE",
+        "M2-2018-Q07-WHOLE",
+        "M2-2018-Q14-WHOLE",
+        "M2-2020-Q23-P02",
+        "M2-2023-Q22-P01",
+        "M2-2026-Q22-P01"
+      ],
+      "plannedDays": [
+        1,
+        7,
+        23,
+        29
+      ],
+      "preparationAddition": [],
+      "status": "计划中的教学/应用对应；学生实际学习与历史方法分类终裁分开，不据方法目录把所有替代解法强制全教。",
+      "previousPlannedDays": [
+        6,
+        7,
+        22,
+        29
+      ],
+      "applicationEvents": [
+        {
+          "id": "D07-question-01",
+          "day": 7,
+          "rangeIds": [
+            "M2-2017-Q07-WHOLE"
+          ],
+          "identity": "standard_original",
+          "role": "work",
+          "notObserved": true
+        },
+        {
+          "id": "D07-question-06",
+          "day": 7,
+          "rangeIds": [
+            "M2-2018-Q07-WHOLE"
+          ],
+          "identity": "standard_original",
+          "role": "supplement",
+          "notObserved": true
+        },
+        {
+          "id": "D07-question-07",
+          "day": 7,
+          "rangeIds": [
+            "M2-2018-Q14-WHOLE"
+          ],
+          "identity": "standard_original",
+          "role": "supplement",
+          "notObserved": true
+        },
+        {
+          "id": "D23-question-03",
+          "day": 23,
+          "rangeIds": [
+            "M2-2020-Q23-P02"
+          ],
+          "identity": "standard_original",
+          "role": "teach",
+          "notObserved": true
+        },
+        {
+          "id": "D01-question-01",
+          "day": 1,
+          "rangeIds": [
+            "M2-2023-Q22-P01"
+          ],
+          "identity": "standard_original",
+          "role": "teach",
+          "notObserved": true
+        }
+      ],
+      "teachingRequirement": "required-outcome-not-separate-full-lecture",
+      "teachingBoundary": "对应考纲能力或真题实际任务应有可操作主线；不把方法编号当额外独立章节，不强教该条所有替代解法/高级推广，按适用前提与原题要求验收。",
+      "notAllAlternativesMandatory": true,
+      "firstTeachingEvent": "D01-concept-03",
+      "firstTeachingDay": 1,
+      "firstTeachingScope": "从输入列、系数和输出理解矩阵作用；完整换基和不变子空间到当前实际题。",
+      "independentPaperEvents": [
+        {
+          "eventId": "D29-paper-01",
+          "day": 28,
+          "rangeIds": [
+            "M2-2026-Q22-P01"
+          ],
+          "protection": "原卷独立作答前不释放方法、题面或答案；交卷后按真实需要讲评，不计新增原题/用时"
+        }
+      ],
+      "historicalAssociationBoundary": "rangeIds/关联日保留历史方法候选身份；不是当前每题必须使用该方法。当前主线以有效备课、逐范围前置和题型框架为准。",
+      "trunkMethodGuidance": {
+        "chapter": "特征值相似与二次型",
+        "method": "特-1与特-2（基作用部分；原线甲-0底座不变）",
+        "table": "资料/教学备课母本/主干方法/特征值相似与二次型.md",
+        "boundary": "以原任务全部条件和实际前置执行；计划日次/分钟与原范围保留，不默认全部替代解法均需首教。"
+      }
+    },
+    {
+      "methodId": "M-MPOWER",
+      "name": "矩阵幂的降维或多项式递推",
+      "rangeIds": [
+        "M2-2016-Q23-P01",
+        "M2-2016-Q23-P02",
+        "M2-2026-Q22-P02"
+      ],
+      "plannedDays": [
+        6,
+        7,
+        8,
+        14,
+        29
+      ],
+      "preparationAddition": [],
+      "status": "计划中的教学/应用对应；学生实际学习与历史方法分类终裁分开，不据方法目录把所有替代解法强制全教。",
+      "previousPlannedDays": [
+        23,
+        29
+      ],
+      "applicationEvents": [
+        {
+          "id": "D08-question-03",
+          "day": 8,
+          "rangeIds": [
+            "M2-2016-Q23-P01"
+          ],
+          "identity": "standard_original",
+          "role": "supplement",
+          "notObserved": true
+        },
+        {
+          "id": "D14-question-05",
+          "day": 14,
+          "rangeIds": [
+            "M2-2016-Q23-P02"
+          ],
+          "identity": "standard_original",
+          "role": "supplement",
+          "notObserved": true
+        }
+      ],
+      "teachingRequirement": "required-output-optional-route",
+      "teachingBoundary": "矩阵高次幂有真题输出要求；对角化、低次多项式递推等路线择适合者，不能要求所有备选都独立掌握。",
+      "notAllAlternativesMandatory": true,
+      "firstTeachingEvent": "D07-concept-02",
+      "firstTeachingDay": 7,
+      "firstTeachingScope": "先由相似对角化处理幂；低秩降维关系仅在实际题需要时另核尺寸与归纳。",
+      "independentPaperEvents": [
+        {
+          "eventId": "D29-paper-01",
+          "day": 28,
+          "rangeIds": [
+            "M2-2026-Q22-P02"
+          ],
+          "protection": "原卷独立作答前不释放方法、题面或答案；交卷后按真实需要讲评，不计新增原题/用时"
+        }
+      ],
+      "historicalAssociationBoundary": "rangeIds/关联日保留历史方法候选身份；不是当前每题必须使用该方法。当前主线以有效备课、逐范围前置和题型框架为准。",
+      "trunkMethodGuidance": {
+        "chapter": "特征值相似与二次型",
+        "method": "特-3",
+        "table": "资料/教学备课母本/主干方法/特征值相似与二次型.md",
+        "boundary": "以原任务全部条件和实际前置执行；计划日次/分钟与原范围保留，不默认全部替代解法均需首教。"
+      }
+    },
+    {
+      "methodId": "M-QCON",
+      "name": "二次型配方与合同",
+      "rangeIds": [
+        "M2-2018-Q22-P02",
+        "M2-2020-Q22-P01",
+        "M2-2020-Q22-P02",
+        "M2-2021-Q08-WHOLE",
+        "M2-2023-Q09-WHOLE",
+        "M2-2025-Q08-WHOLE",
+        "M2-2025-Q22-P01"
+      ],
+      "plannedDays": [
+        9,
+        11,
+        25
+      ],
+      "preparationAddition": [],
+      "status": "计划中的教学/应用对应；学生实际学习与历史方法分类终裁分开，不据方法目录把所有替代解法强制全教。",
+      "previousPlannedDays": [
+        9,
+        10,
+        23,
+        25
+      ],
+      "applicationEvents": [
+        {
+          "id": "D11-question-04",
+          "day": 11,
+          "rangeIds": [
+            "M2-2018-Q22-P02"
+          ],
+          "identity": "standard_original",
+          "role": "supplement",
+          "notObserved": true
+        },
+        {
+          "id": "D09-question-05",
+          "day": 9,
+          "rangeIds": [
+            "M2-2020-Q22-P01"
+          ],
+          "identity": "standard_original",
+          "role": "supplement",
+          "notObserved": true
+        },
+        {
+          "id": "D09-question-06",
+          "day": 9,
+          "rangeIds": [
+            "M2-2020-Q22-P02"
+          ],
+          "identity": "standard_original",
+          "role": "supplement",
+          "notObserved": true
+        },
+        {
+          "id": "D09-question-01",
+          "day": 9,
+          "rangeIds": [
+            "M2-2023-Q09-WHOLE"
+          ],
+          "identity": "standard_original",
+          "role": "work",
+          "notObserved": true
+        },
+        {
+          "id": "D10-question-12",
+          "day": 9,
+          "rangeIds": [
+            "M2-2025-Q08-WHOLE"
+          ],
+          "identity": "standard_original",
+          "role": "supplement",
+          "notObserved": true
+        },
+        {
+          "id": "D09-question-08",
+          "day": 9,
+          "rangeIds": [
+            "M2-2025-Q22-P01"
+          ],
+          "identity": "standard_original",
+          "role": "supplement",
+          "notObserved": true
+        }
+      ],
+      "teachingRequirement": "required-outcome-not-separate-full-lecture",
+      "teachingBoundary": "对应考纲能力或真题实际任务应有可操作主线；不把方法编号当额外独立章节，不强教该条所有替代解法/高级推广，按适用前提与原题要求验收。",
+      "notAllAlternativesMandatory": true,
+      "firstTeachingEvent": "D09-concept-02",
+      "firstTeachingDay": 9,
+      "firstTeachingScope": "D6读矩阵桥之后，实际讲可逆配方、合同和惯性；不提前求保护专属参数。",
+      "independentPaperEvents": [
+        {
+          "eventId": "D25-paper-01",
+          "day": 25,
+          "rangeIds": [
+            "M2-2021-Q08-WHOLE"
+          ],
+          "protection": "原卷独立作答前不释放方法、题面或答案；交卷后按真实需要讲评，不计新增原题/用时"
+        }
+      ],
+      "historicalAssociationBoundary": "rangeIds/关联日保留历史方法候选身份；不是当前每题必须使用该方法。当前主线以有效备课、逐范围前置和题型框架为准。",
+      "trunkMethodGuidance": {
+        "chapter": "特征值相似与二次型",
+        "method": "二-1与二-2",
+        "table": "资料/教学备课母本/主干方法/特征值相似与二次型.md",
+        "boundary": "以原任务全部条件和实际前置执行；计划日次/分钟与原范围保留，不默认全部替代解法均需首教。"
+      }
+    },
+    {
+      "methodId": "M-QORTH",
+      "name": "实对称谱与正交二次型",
+      "rangeIds": [
+        "M2-2016-Q08-WHOLE",
+        "M2-2017-Q23-WHOLE",
+        "M2-2019-Q08-WHOLE",
+        "M2-2022-Q22-P01",
+        "M2-2022-Q22-P02",
+        "M2-2024-Q22-P02",
+        "M2-2025-Q22-P02"
+      ],
+      "plannedDays": [
+        8,
+        9,
+        10,
+        15,
+        27
+      ],
+      "preparationAddition": [],
+      "status": "计划中的教学/应用对应；学生实际学习与历史方法分类终裁分开，不据方法目录把所有替代解法强制全教。",
+      "previousPlannedDays": [
+        10,
+        21,
+        27
+      ],
+      "applicationEvents": [
+        {
+          "id": "D10-question-01",
+          "day": 10,
+          "rangeIds": [
+            "M2-2016-Q08-WHOLE"
+          ],
+          "identity": "standard_original",
+          "role": "work",
+          "notObserved": true
+        },
+        {
+          "id": "D10-question-05",
+          "day": 10,
+          "rangeIds": [
+            "M2-2017-Q23-WHOLE"
+          ],
+          "identity": "standard_original",
+          "role": "work",
+          "notObserved": true
+        },
+        {
+          "id": "D10-question-08",
+          "day": 9,
+          "rangeIds": [
+            "M2-2019-Q08-WHOLE"
+          ],
+          "identity": "standard_original",
+          "role": "supplement",
+          "notObserved": true
+        },
+        {
+          "id": "D15-question-09",
+          "day": 15,
+          "rangeIds": [
+            "M2-2024-Q22-P02"
+          ],
+          "identity": "standard_original",
+          "role": "supplement",
+          "notObserved": true
+        },
+        {
+          "id": "D09-question-09",
+          "day": 9,
+          "rangeIds": [
+            "M2-2025-Q22-P02"
+          ],
+          "identity": "standard_original",
+          "role": "supplement",
+          "notObserved": true
+        }
+      ],
+      "teachingRequirement": "required-outcome-not-separate-full-lecture",
+      "teachingBoundary": "对应考纲能力或真题实际任务应有可操作主线；不把方法编号当额外独立章节，不强教该条所有替代解法/高级推广，按适用前提与原题要求验收。",
+      "notAllAlternativesMandatory": true,
+      "firstTeachingEvent": "D08-concept-02",
+      "firstTeachingDay": 8,
+      "firstTeachingScope": "D8实际施密特、单位正交特征向量和正交对角化；二次型用途接D9/D10。",
+      "independentPaperEvents": [
+        {
+          "eventId": "D27-paper-01",
+          "day": 27,
+          "rangeIds": [
+            "M2-2022-Q22-P01",
+            "M2-2022-Q22-P02"
+          ],
+          "protection": "原卷独立作答前不释放方法、题面或答案；交卷后按真实需要讲评，不计新增原题/用时"
+        }
+      ],
+      "historicalAssociationBoundary": "rangeIds/关联日保留历史方法候选身份；不是当前每题必须使用该方法。当前主线以有效备课、逐范围前置和题型框架为准。",
+      "trunkMethodGuidance": {
+        "chapter": "特征值相似与二次型",
+        "method": "特-4（正交）与二-1（惯性）",
+        "table": "资料/教学备课母本/主干方法/特征值相似与二次型.md",
+        "boundary": "以原任务全部条件和实际前置执行；计划日次/分钟与原范围保留，不默认全部替代解法均需首教。"
+      }
+    },
+    {
+      "methodId": "M-GRAM",
+      "name": "平方范数与Gram秩",
+      "rangeIds": [
+        "M2-2026-Q16-WHOLE"
+      ],
+      "plannedDays": [
+        8,
+        29
+      ],
+      "preparationAddition": [],
+      "status": "计划中的教学/应用对应；学生实际学习与历史方法分类终裁分开，不据方法目录把所有替代解法强制全教。",
+      "previousPlannedDays": [
+        29
+      ],
+      "applicationEvents": [],
+      "teachingRequirement": "required-local-property-optional-framework",
+      "teachingBoundary": "AᵀA与平方和/核的联系可作为矩阵秩和正定局部性质解释；不强制再教一个一般Gram理论体系或专名。",
+      "notAllAlternativesMandatory": true,
+      "firstTeachingEvent": "D08-concept-02",
+      "firstTeachingDay": 8,
+      "firstTeachingScope": "D8仅先接实内积、长度和矩阵乘法；Gram秩等式在第10天D10-concept-02事件内首教证明，不把D8施密特包冒充该证明，也不提前释放保护题专属比例。；2026-11-12线代乙主干：按全局决定在第10天D10-concept-02（正定判据）事件内首教r(AᵀA)=r(A)（约5分钟，计划分钟不变，由第10天微分方程省下的时间承担）。",
+      "independentPaperEvents": [
+        {
+          "eventId": "D29-paper-01",
+          "day": 28,
+          "rangeIds": [
+            "M2-2026-Q16-WHOLE"
+          ],
+          "protection": "原卷独立作答前不释放方法、题面或答案；交卷后按真实需要讲评，不计新增原题/用时"
+        }
+      ],
+      "historicalAssociationBoundary": "rangeIds/关联日保留历史方法候选身份；不是当前每题必须使用该方法。当前主线以有效备课、逐范围前置和题型框架为准。",
+      "trunkMethods": [
+        {
+          "code": "线乙-4",
+          "name": "秩的结论与夹逼",
+          "usedFor": [
+            "选择",
+            "填空",
+            "解答"
+          ],
+          "trunkRangeIds": [
+            "M2-2017-Q22-P01",
+            "M2-2019-Q07-WHOLE",
+            "M2-2020-Q07-WHOLE",
+            "M2-2024-Q09-WHOLE",
+            "M2-2025-Q10-WHOLE",
+            "M2-2018-Q08-WHOLE",
+            "M2-2026-Q10-WHOLE",
+            "M2-2026-Q16-WHOLE"
+          ],
+          "table": "资料/教学备课母本/主干方法/线代乙-秩方程组向量组.md",
+          "date": "2026-11-12",
+          "boundary": "现行主法以主干方法表与逐题备课为准；rangeIds保留历史方法候选身份。保护范围只供教师统计，交卷前不释放方法。"
+        }
+      ]
+    },
+    {
+      "methodId": "M-OPT",
+      "name": "约束消元与全局最值",
+      "rangeIds": [
+        "M2-2018-Q19-WHOLE",
+        "M2-2021-Q20-P02",
+        "M2-2023-Q06-WHOLE",
+        "M2-2023-Q17-P02",
+        "M2-2024-Q19-WHOLE",
+        "M2-2016-Q17-WHOLE"
+      ],
+      "plannedDays": [
+        12,
+        13,
+        16,
+        20,
+        21,
+        23,
+        25
+      ],
+      "preparationAddition": [
+        "DW-7：剩一元且无分支时消元，否则正则约束用乘数法，交叉相乘并查奇点；2018Q19用乘数候选＋可行增量平方和证全局最小确实达到。"
+      ],
+      "status": "计划中的教学/应用对应；学生实际学习与历史方法分类终裁分开，不据方法目录把所有替代解法强制全教。",
+      "previousPlannedDays": [
+        13,
+        19,
+        20,
+        22,
+        25
+      ],
+      "applicationEvents": [
+        {
+          "id": "D16-question-05",
+          "day": 16,
+          "rangeIds": [
+            "M2-2018-Q19-WHOLE"
+          ],
+          "identity": "standard_original",
+          "role": "supplement",
+          "notObserved": true
+        },
+        {
+          "id": "D20-question-10",
+          "day": 20,
+          "rangeIds": [
+            "M2-2023-Q06-WHOLE"
+          ],
+          "identity": "standard_original",
+          "role": "supplement",
+          "notObserved": true
+        },
+        {
+          "id": "D23-question-09",
+          "day": 23,
+          "rangeIds": [
+            "M2-2023-Q17-P02"
+          ],
+          "identity": "standard_original",
+          "role": "supplement",
+          "notObserved": true
+        },
+        {
+          "id": "D21-question-07",
+          "day": 21,
+          "rangeIds": [
+            "M2-2024-Q19-WHOLE"
+          ],
+          "identity": "standard_original",
+          "role": "supplement",
+          "notObserved": true
+        },
+        {
+          "id": "D16-question-03",
+          "day": 16,
+          "rangeIds": [
+            "M2-2016-Q17-WHOLE"
+          ],
+          "identity": "standard_original",
+          "role": "supplement",
+          "notObserved": true
+        }
+      ],
+      "teachingRequirement": "required-outcome-not-separate-full-lecture",
+      "teachingBoundary": "对应考纲能力或真题实际任务应有可操作主线；不把方法编号当额外独立章节，不强教该条所有替代解法/高级推广，按适用前提与原题要求验收。",
+      "notAllAlternativesMandatory": true,
+      "firstTeachingEvent": "D13-concept-04",
+      "firstTeachingDay": 13,
+      "firstTeachingScope": "第13天一元可行域、候选与端点；第16天D16-concept-02首教多元约束、乘数条件与全局取得性，2018Q19在原问内接增量代回。",
+      "independentPaperEvents": [
+        {
+          "eventId": "D25-paper-01",
+          "day": 25,
+          "rangeIds": [
+            "M2-2021-Q20-P02"
+          ],
+          "protection": "原卷独立作答前不释放方法、题面或答案；交卷后按真实需要讲评，不计新增原题/用时"
+        }
+      ],
+      "historicalAssociationBoundary": "rangeIds/关联日保留历史方法候选身份；不是当前每题必须使用该方法。当前主线以有效备课、逐范围前置和题型框架为准。",
+      "currentMultivariableMethodSource": "资料/教学备课母本/主干方法/多元微分.md",
+      "developmentEventIds": [
+        "D16-concept-02"
+      ]
+    },
+    {
+      "methodId": "M-LOGIC",
+      "name": "按定义证明与反例排除",
+      "rangeIds": [
+        "M2-2022-Q03-WHOLE",
+        "M2-2024-Q10-WHOLE",
+        "M2-2026-Q05-WHOLE"
+      ],
+      "plannedDays": [
+        1,
+        7,
+        27,
+        29
+      ],
+      "preparationAddition": [],
+      "status": "计划中的教学/应用对应；学生实际学习与历史方法分类终裁分开，不据方法目录把所有替代解法强制全教。",
+      "previousPlannedDays": [
+        7,
+        27,
+        29
+      ],
+      "applicationEvents": [
+        {
+          "id": "D07-question-10",
+          "day": 7,
+          "rangeIds": [
+            "M2-2024-Q10-WHOLE"
+          ],
+          "identity": "standard_original",
+          "role": "supplement",
+          "notObserved": true
+        }
+      ],
+      "teachingRequirement": "required-outcome-not-separate-full-lecture",
+      "teachingBoundary": "对应考纲能力或真题实际任务应有可操作主线；不把方法编号当额外独立章节，不强教该条所有替代解法/高级推广，按适用前提与原题要求验收。",
+      "notAllAlternativesMandatory": true,
+      "firstTeachingEvent": "D01-concept-01",
+      "firstTeachingDay": 1,
+      "firstTeachingScope": "当前对象、允许域与条件；反例和必要充分随本题量词具体使用。",
+      "independentPaperEvents": [
+        {
+          "eventId": "D27-paper-01",
+          "day": 27,
+          "rangeIds": [
+            "M2-2022-Q03-WHOLE"
+          ],
+          "protection": "原卷独立作答前不释放方法、题面或答案；交卷后按真实需要讲评，不计新增原题/用时"
+        },
+        {
+          "eventId": "D29-paper-01",
+          "day": 28,
+          "rangeIds": [
+            "M2-2026-Q05-WHOLE"
+          ],
+          "protection": "原卷独立作答前不释放方法、题面或答案；交卷后按真实需要讲评，不计新增原题/用时"
+        }
+      ],
+      "historicalAssociationBoundary": "rangeIds/关联日保留历史方法候选身份；不是当前每题必须使用该方法。当前主线以有效备课、逐范围前置和题型框架为准。"
+    },
+    {
+      "methodId": "M-GEOM",
+      "name": "导数数据转局部几何",
+      "rangeIds": [
+        "M2-2016-Q05-WHOLE",
+        "M2-2019-Q06-WHOLE",
+        "M2-2026-Q13-WHOLE"
+      ],
+      "plannedDays": [
+        1,
+        2,
+        17,
+        18,
+        29
+      ],
+      "preparationAddition": [],
+      "status": "计划中的教学/应用对应；学生实际学习与历史方法分类终裁分开，不据方法目录把所有替代解法强制全教。",
+      "previousPlannedDays": [
+        16,
+        29
+      ],
+      "applicationEvents": [
+        {
+          "id": "D18-question-04",
+          "day": 18,
+          "rangeIds": [
+            "M2-2016-Q05-WHOLE"
+          ],
+          "identity": "standard_original",
+          "role": "supplement",
+          "notObserved": true
+        },
+        {
+          "id": "D17-question-07",
+          "day": 17,
+          "rangeIds": [
+            "M2-2019-Q06-WHOLE"
+          ],
+          "identity": "standard_original",
+          "role": "supplement",
+          "notObserved": true
+        }
+      ],
+      "teachingRequirement": "required-outcome-not-separate-full-lecture",
+      "teachingBoundary": "对应考纲能力或真题实际任务应有可操作主线；不把方法编号当额外独立章节，不强教该条所有替代解法/高级推广，按适用前提与原题要求验收。",
+      "notAllAlternativesMandatory": true,
+      "firstTeachingEvent": "D02-concept-02",
+      "firstTeachingDay": 2,
+      "firstTeachingScope": "D2切线和导数的几何含义；曲率及圆心由D17-concept-03实际接通。",
+      "independentPaperEvents": [
+        {
+          "eventId": "D29-paper-01",
+          "day": 28,
+          "rangeIds": [
+            "M2-2026-Q13-WHOLE"
+          ],
+          "protection": "原卷独立作答前不释放方法、题面或答案；交卷后按真实需要讲评，不计新增原题/用时"
+        }
+      ],
+      "historicalAssociationBoundary": "rangeIds/关联日保留历史方法候选身份；不是当前每题必须使用该方法。当前主线以有效备课、逐范围前置和题型框架为准。"
+    },
+    {
+      "methodId": "M-ZERO",
+      "name": "连续介值与零点存在",
+      "rangeIds": [
+        "M2-2016-Q21-P02",
+        "M2-2017-Q19-P01"
+      ],
+      "plannedDays": [
+        12,
+        15,
+        23
+      ],
+      "preparationAddition": [],
+      "status": "计划中的教学/应用对应；学生实际学习与历史方法分类终裁分开，不据方法目录把所有替代解法强制全教。",
+      "previousPlannedDays": [
+        17,
+        22
+      ],
+      "applicationEvents": [
+        {
+          "id": "D23-question-04",
+          "day": 23,
+          "rangeIds": [
+            "M2-2016-Q21-P02"
+          ],
+          "identity": "standard_original",
+          "role": "supplement",
+          "notObserved": true
+        },
+        {
+          "id": "D18-question-01",
+          "day": 15,
+          "rangeIds": [
+            "M2-2017-Q19-P01"
+          ],
+          "identity": "standard_original",
+          "role": "teach",
+          "notObserved": true
+        }
+      ],
+      "teachingRequirement": "required-outcome-not-separate-full-lecture",
+      "teachingBoundary": "对应考纲能力或真题实际任务应有可操作主线；不把方法编号当额外独立章节，不强教该条所有替代解法/高级推广，按适用前提与原题要求验收。",
+      "notAllAlternativesMandatory": true,
+      "firstTeachingEvent": "D13-concept-01",
+      "firstTeachingDay": 12,
+      "firstTeachingScope": "第12日连续介值与零点存在；非零目标先减目标值。",
+      "independentPaperEvents": [],
+      "historicalAssociationBoundary": "rangeIds/关联日保留历史方法候选身份；不是当前每题必须使用该方法。当前主线以有效备课、逐范围前置和题型框架为准。"
+    },
+    {
+      "methodId": "M-FUNC",
+      "name": "函数关系变换与联立消元",
+      "rangeIds": [
+        "M2-2020-Q18-WHOLE"
+      ],
+      "plannedDays": [
+        21
+      ],
+      "preparationAddition": [],
+      "status": "计划中的教学/应用对应；学生实际学习与历史方法分类终裁分开，不据方法目录把所有替代解法强制全教。",
+      "previousPlannedDays": [
+        20
+      ],
+      "applicationEvents": [
+        {
+          "id": "D21-question-06",
+          "day": 21,
+          "rangeIds": [
+            "M2-2020-Q18-WHOLE"
+          ],
+          "identity": "standard_original",
+          "role": "supplement",
+          "notObserved": true
+        }
+      ],
+      "teachingRequirement": "required-outcome-not-separate-full-lecture",
+      "teachingBoundary": "对应考纲能力或真题实际任务应有可操作主线；不把方法编号当额外独立章节，不强教该条所有替代解法/高级推广，按适用前提与原题要求验收。",
+      "notAllAlternativesMandatory": true,
+      "firstTeachingEvent": "D21-concept-02",
+      "firstTeachingDay": 21,
+      "firstTeachingScope": "D21函数关系与面积体积完整任务包实际示范合法变换和联立；不是几何微元包首教。",
+      "independentPaperEvents": [],
+      "historicalAssociationBoundary": "rangeIds/关联日保留历史方法候选身份；不是当前每题必须使用该方法。当前主线以有效备课、逐范围前置和题型框架为准。"
+    },
+    {
+      "methodId": "M-DISC",
+      "name": "全部间断点的单侧极限分类",
+      "rangeIds": [
+        "M2-2024-Q01-WHOLE"
+      ],
+      "plannedDays": [
+        12
+      ],
+      "preparationAddition": [
+        "M2-2024-Q01-WHOLE"
+      ],
+      "status": "计划中的教学/应用对应；学生实际学习与历史方法分类终裁分开，不据方法目录把所有替代解法强制全教。",
+      "previousPlannedDays": [
+        15
+      ],
+      "applicationEvents": [
+        {
+          "id": "D13-question-09",
+          "day": 12,
+          "rangeIds": [
+            "M2-2024-Q01-WHOLE"
+          ],
+          "identity": "standard_original",
+          "role": "supplement",
+          "notObserved": true
+        }
+      ],
+      "teachingRequirement": "required-outcome-not-separate-full-lecture",
+      "teachingBoundary": "对应考纲能力或真题实际任务应有可操作主线；不把方法编号当额外独立章节，不强教该条所有替代解法/高级推广，按适用前提与原题要求验收。",
+      "notAllAlternativesMandatory": true,
+      "firstTeachingEvent": "D13-concept-01",
+      "firstTeachingDay": 12,
+      "firstTeachingScope": "第12日实际教全部候选间断点和单侧分类；所需特殊极限调用已教工具。",
+      "independentPaperEvents": [],
+      "historicalAssociationBoundary": "rangeIds/关联日保留历史方法候选身份；不是当前每题必须使用该方法。当前主线以有效备课、逐范围前置和题型框架为准。"
+    },
+    {
+      "methodId": "M-ANTI-CHECK",
+      "name": "全域导数核验原函数",
+      "rangeIds": [
+        "M2-2016-Q02-WHOLE",
+        "M2-2023-Q02-WHOLE"
+      ],
+      "plannedDays": [
+        4,
+        12,
+        24
+      ],
+      "preparationAddition": [
+        "M2-2016-Q02-WHOLE",
+        "M2-2023-Q02-WHOLE"
+      ],
+      "status": "计划中的教学/应用对应；学生实际学习与历史方法分类终裁分开，不据方法目录把所有替代解法强制全教。",
+      "previousPlannedDays": [
+        21,
+        24
+      ],
+      "applicationEvents": [
+        {
+          "id": "D03-question-07",
+          "day": 4,
+          "rangeIds": [
+            "M2-2016-Q02-WHOLE"
+          ],
+          "identity": "standard_original",
+          "role": "supplement",
+          "notObserved": true
+        },
+        {
+          "id": "D24-question-03",
+          "day": 24,
+          "rangeIds": [
+            "M2-2023-Q02-WHOLE"
+          ],
+          "identity": "standard_original",
+          "role": "work",
+          "notObserved": true
+        }
+      ],
+      "teachingRequirement": "required-outcome-not-separate-full-lecture",
+      "teachingBoundary": "对应考纲能力或真题实际任务应有可操作主线；不把方法编号当额外独立章节，不强教该条所有替代解法/高级推广，按适用前提与原题要求验收。",
+      "notAllAlternativesMandatory": true,
+      "firstTeachingEvent": "D04-concept-01",
+      "firstTeachingDay": 4,
+      "firstTeachingScope": "D4原函数定义与2016Q02全域候选核验；接点先按差商，而非只看段内导数。",
+      "independentPaperEvents": [],
+      "historicalAssociationBoundary": "rangeIds/关联日保留历史方法候选身份；不是当前每题必须使用该方法。当前主线以有效备课、逐范围前置和题型框架为准。"
+    },
+    {
+      "methodId": "M-ABS-SPLIT",
+      "name": "绝对值积分的分段求积",
+      "rangeIds": [
+        "M2-2016-Q16-WHOLE"
+      ],
+      "plannedDays": [
+        5,
+        12,
+        13
+      ],
+      "preparationAddition": [
+        "M2-2016-Q16-WHOLE"
+      ],
+      "status": "计划中的教学/应用对应；学生实际学习与历史方法分类终裁分开，不据方法目录把所有替代解法强制全教。",
+      "previousPlannedDays": [
+        18
+      ],
+      "applicationEvents": [
+        {
+          "id": "D14-question-04",
+          "day": 13,
+          "rangeIds": [
+            "M2-2016-Q16-WHOLE"
+          ],
+          "identity": "standard_original",
+          "role": "supplement",
+          "notObserved": true
+        }
+      ],
+      "teachingRequirement": "required-outcome-not-separate-full-lecture",
+      "teachingBoundary": "对应考纲能力或真题实际任务应有可操作主线；不把方法编号当额外独立章节，不强教该条所有替代解法/高级推广，按适用前提与原题要求验收。",
+      "notAllAlternativesMandatory": true,
+      "firstTeachingEvent": "D05-concept-01",
+      "firstTeachingDay": 5,
+      "firstTeachingScope": "D5先有有向积分、符号与区间可加性；含参数零点移动的完整分支在第13日D14-question-04即2016Q16实际完成。",
+      "independentPaperEvents": [],
+      "historicalAssociationBoundary": "rangeIds/关联日保留历史方法候选身份；不是当前每题必须使用该方法。当前主线以有效备课、逐范围前置和题型框架为准。",
+      "developmentEventIds": [
+        "D14-question-04"
+      ],
+      "currentTrunkRelation": "YJ-5：绝对值分段为定积分端点计算的子步骤：按零点/参数分支拆，核符号后去绝对值，不新增主法。"
+    },
+    {
+      "methodId": "M-LH",
+      "name": "核条件后用洛必达求商极限",
+      "rangeIds": [
+        "M2-2019-Q09-WHOLE"
+      ],
+      "plannedDays": [
+        11,
+        12
+      ],
+      "preparationAddition": [
+        "M2-2019-Q09-WHOLE"
+      ],
+      "status": "计划中的教学/应用对应；学生实际学习与历史方法分类终裁分开，不据方法目录把所有替代解法强制全教。",
+      "previousPlannedDays": [
+        14
+      ],
+      "applicationEvents": [
+        {
+          "id": "D12-question-12",
+          "day": 12,
+          "rangeIds": [
+            "M2-2019-Q09-WHOLE"
+          ],
+          "identity": "standard_original",
+          "role": "supplement",
+          "notObserved": true
+        }
+      ],
+      "teachingRequirement": "syllabus-required-method-optional-per-question",
+      "teachingBoundary": "洛必达是本地考纲明确要求，不能因为2019Q09基本极限更短而删去其教学；该题具体主线不必强制使用洛必达。",
+      "notAllAlternativesMandatory": true,
+      "firstTeachingEvent": "D12-concept-03",
+      "firstTeachingDay": 12,
+      "firstTeachingScope": "第12日实际核商的未定型、去心可导、分母导数与比值极限；不把幂式对数还原吞并为此法。",
+      "independentPaperEvents": [],
+      "historicalAssociationBoundary": "rangeIds/关联日保留历史方法候选身份；不是当前每题必须使用该方法。当前主线以有效备课、逐范围前置和题型框架为准。"
+    },
+    {
+      "methodId": "M-SEQ-COMP",
+      "name": "已收敛复合数列的极限核验",
+      "rangeIds": [
+        "M2-2017-Q03-WHOLE"
+      ],
+      "plannedDays": [
+        11,
+        12
+      ],
+      "preparationAddition": [],
+      "status": "计划中的教学/应用对应；学生实际学习与历史方法分类终裁分开，不据方法目录把所有替代解法强制全教。",
+      "previousPlannedDays": [
+        14
+      ],
+      "applicationEvents": [
+        {
+          "id": "D12-question-05",
+          "day": 12,
+          "rangeIds": [
+            "M2-2017-Q03-WHOLE"
+          ],
+          "identity": "standard_original",
+          "role": "supplement",
+          "notObserved": true
+        }
+      ],
+      "teachingRequirement": "required-outcome-not-separate-full-lecture",
+      "teachingBoundary": "对应考纲能力或真题实际任务应有可操作主线；不把方法编号当额外独立章节，不强教该条所有替代解法/高级推广，按适用前提与原题要求验收。",
+      "notAllAlternativesMandatory": true,
+      "firstTeachingEvent": "D12-concept-01",
+      "firstTeachingDay": 11,
+      "firstTeachingScope": "先接已知有限收敛和连续复合的合法取限；每个原命题的允许根单独核。",
+      "independentPaperEvents": [],
+      "historicalAssociationBoundary": "rangeIds/关联日保留历史方法候选身份；不是当前每题必须使用该方法。当前主线以有效备课、逐范围前置和题型框架为准。"
+    },
+    {
+      "methodId": "M-SEQ-REC",
+      "name": "递推数列合法域与单调有界收敛",
+      "rangeIds": [
+        "M2-2018-Q21-WHOLE"
+      ],
+      "plannedDays": [
+        11,
+        14
+      ],
+      "preparationAddition": [],
+      "status": "计划中的教学/应用对应；学生实际学习与历史方法分类终裁分开，不据方法目录把所有替代解法强制全教。",
+      "previousPlannedDays": [
+        17
+      ],
+      "applicationEvents": [
+        {
+          "id": "D14-question-09",
+          "day": 14,
+          "rangeIds": [
+            "M2-2018-Q21-WHOLE"
+          ],
+          "identity": "standard_original",
+          "role": "supplement",
+          "notObserved": true
+        }
+      ],
+      "teachingRequirement": "required-outcome-not-separate-full-lecture",
+      "teachingBoundary": "对应考纲能力或真题实际任务应有可操作主线；不把方法编号当额外独立章节，不强教该条所有替代解法/高级推广，按适用前提与原题要求验收。",
+      "notAllAlternativesMandatory": true,
+      "firstTeachingEvent": "D12-concept-01",
+      "firstTeachingDay": 11,
+      "firstTeachingScope": "合法域、归纳、单调有界先教；每道递推所需比较证明仍留在其原问。",
+      "independentPaperEvents": [],
+      "historicalAssociationBoundary": "rangeIds/关联日保留历史方法候选身份；不是当前每题必须使用该方法。当前主线以有效备课、逐范围前置和题型框架为准。"
+    },
+    {
+      "methodId": "M-TRIG-TELESCOPE",
+      "name": "等距三角和的乘差消项",
+      "rangeIds": [
+        "M2-2016-Q10-WHOLE"
+      ],
+      "plannedDays": [
+        22
+      ],
+      "preparationAddition": [],
+      "status": "计划中的教学/应用对应；学生实际学习与历史方法分类终裁分开，不据方法目录把所有替代解法强制全教。",
+      "previousPlannedDays": [
+        23
+      ],
+      "applicationEvents": [
+        {
+          "id": "D20-question-03",
+          "day": 22,
+          "rangeIds": [
+            "M2-2016-Q10-WHOLE"
+          ],
+          "identity": "standard_original",
+          "role": "supplement",
+          "notObserved": true
+        }
+      ],
+      "teachingRequirement": "optional-alternative",
+      "teachingBoundary": "等距三角和乘差是这道题的一种备选；2016Q10亦可由连续函数的黎曼和求积分，不必为70标签另加独立技巧课。",
+      "notAllAlternativesMandatory": true,
+      "firstTeachingEvent": null,
+      "firstTeachingDay": null,
+      "firstTeachingScope": "三角和乘差是可选异解；实际主线可用当前黎曼和，不另加技巧课或课外训练。",
+      "independentPaperEvents": [],
+      "historicalAssociationBoundary": "rangeIds/关联日保留历史方法候选身份；不是当前每题必须使用该方法。当前主线以有效备课、逐范围前置和题型框架为准。"
+    },
+    {
+      "methodId": "M-STOLZ",
+      "name": "递增无界分母的离散差商极限",
+      "rangeIds": [
+        "M2-2025-Q13-WHOLE"
+      ],
+      "plannedDays": [
+        19
+      ],
+      "preparationAddition": [],
+      "status": "计划中的教学/应用对应；学生实际学习与历史方法分类终裁分开，不据方法目录把所有替代解法强制全教。",
+      "previousPlannedDays": [
+        23
+      ],
+      "applicationEvents": [
+        {
+          "id": "D19-question-09",
+          "day": 19,
+          "rangeIds": [
+            "M2-2025-Q13-WHOLE"
+          ],
+          "identity": "standard_original",
+          "role": "supplement",
+          "notObserved": true
+        }
+      ],
+      "teachingRequirement": "optional-extension",
+      "teachingBoundary": "本地考纲没有Stolz定理独立要求；2025Q13当前有效主线已核为连续延拓后用黎曼和求极限。离散差商保留为教师可选扩展，未强制启用，不占新增必教或训练分钟；历史候选关联不覆盖现行主线。",
+      "notAllAlternativesMandatory": true,
+      "firstTeachingEvent": null,
+      "firstTeachingDay": null,
+      "firstTeachingScope": "可选离散差商扩展；2025Q13现行有效主线已是连续延拓后的黎曼和，不再把旧离散路线说成当前必教。",
+      "independentPaperEvents": [],
+      "historicalAssociationBoundary": "rangeIds/关联日保留历史方法候选身份；不是当前每题必须使用该方法。当前主线以有效备课、逐范围前置和题型框架为准。"
+    }
+  ],
+  "limits": "保留70条历史操作目录；必修是考纲能力及实际原题输出。Stolz、三角乘差及通用二维Jacobian选学，洛必达仍是考纲必教；预留关联只供教师，不对用户预告。",
+  "notLearningFacts": true,
+  "plannedDaysMeaning": "基础首教及非预留教学关联日；不把预留整卷的独立作答事件记为提前讲授。独立整卷对应另列independentPaperEvents，原卷180分钟内完成，不新增教学时长。",
+  "N1ScheduleSync": {
+    "eventVersion": "1.9",
+    "notLearningFacts": true
+  },
+  "N2MethodContentReview": {
+    "bodySource": "资料/教学备课母本/概念与方法/方法选择与边界.md",
+    "bodySHA256": "75fb8e8f9c7a86ccf2239aa76360370eeac81b5b5226d1634205802502e30125",
+    "reviewEvidence": "方案/系统维护/整理记录/20261107-N2-全247独立复核/全系统非逐题复核/70方法逐项独立核查.json",
+    "sourceBoundary": "资料/数据/方法与组合总表.json为历史分类来源；其中旧条件和候选关联不得覆盖现行正文、首教事件及有效原题路线。",
+    "notNewLessons": true,
+    "notLearningFacts": true
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "phase": "冻结后查出的问题追溯，修后状态以最终独审为准",
+  "passedBeforeRepairs": false,
+  "issues": [
+    {
+      "id": "K5-R01",
+      "source": "system_method_audit",
+      "issue": "四张主干表14处通用候选风险误标本生易错",
+      "evidence": "K5-personal-label-fix.json",
+      "fix": "改本卡防错并明确只认真实档案；数学与个人固定动作保留"
+    },
+    {
+      "id": "K5-R02",
+      "source": "limits_independent_review",
+      "issue": "新8范围失败section声称具体标题但实际正文无该标题",
+      "evidence": "K5-limits-first-frozen-failed-review.json",
+      "fix": "原实际完整推导前加下级明确标题，原文及组织保留"
+    },
+    {
+      "id": "K5-R03",
+      "source": "properties_independent_review",
+      "issue": "两份flat ranges各12成员被母例条件/起笔/输出覆盖",
+      "evidence": "K5-properties-blocking-01.json",
+      "fix": "按记录本身rangeId逐题纠正；不以错误rmap覆盖原正确36条sequence"
+    },
+    {
+      "id": "K5-R04",
+      "source": "properties_independent_review",
+      "issue": "A01/A11母例释放日与真实任务不一致，A01跨日候选早于真实D30来源",
+      "evidence": "K5-properties-blocking-01.json",
+      "fix": "读实际event day/order；没有30天内跨日容量则如实未排，不暗加31天"
+    },
+    {
+      "id": "K5-R05",
+      "source": "system_method_audit",
+      "issue": "新证明/展开/积分因子路线声明了前置，但现行complete只查指定事件完成，不递归闭包",
+      "evidence": "K5-system-frozen-inputs.json",
+      "fix": "A15补Lagrange，渐近线补有限展开，构造补积分因子；实际消费者直接检查必需范围，不移动课序/分钟"
+    },
+    {
+      "id": "K5-R06",
+      "source": "limits_independent_review",
+      "issue": "L13九项动作虚指四步正文为1至9段；L10第五动作误把Stolz可选说明当必做",
+      "evidence": "首冻报告与修正增量报告",
+      "fix": "保每条分钟与全部原问，改成原题完整真实动作和验算"
+    }
+  ],
+  "notLearningEvidence": true
+}

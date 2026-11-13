@@ -9859,7 +9859,8 @@
       "completionGate": "能说明当下必要词义、条件和下一动作并接手；不要求一次复述整个包。未达到就停依赖任务，补救后回原位。",
       "order": 8,
       "budgetDependsOnEventIds": [
-        "D12-concept-01"
+        "D12-concept-01",
+        "D12-concept-02"
       ],
       "budgetCategory": "explicit_task",
       "budgetAtomicGroupId": "D17-concept-02",
@@ -9870,7 +9871,8 @@
       },
       "stageBasis": "既有日稿中已具名、具分钟、带接手的真实概念小包；仅细化截止，不减少分钟或跳过未通前置。",
       "knowledgePrerequisiteEventIds": [
-        "D12-concept-01"
+        "D12-concept-01",
+        "D12-concept-02"
       ],
       "visualPlanNames": [
         "图形-D17-x加倒数渐近线"
@@ -10088,12 +10090,16 @@
       "earliestDay": 17,
       "order": 13,
       "budgetDependsOnEventIds": [
-        "D17-concept-02"
+        "D17-concept-02",
+        "D12-concept-01",
+        "D12-concept-02"
       ],
       "budgetCategory": "explicit_task",
       "budgetAtomicGroupId": "D17-question-08",
       "knowledgePrerequisiteEventIds": [
-        "D17-concept-02"
+        "D17-concept-02",
+        "D12-concept-01",
+        "D12-concept-02"
       ],
       "typeIds": [
         "A01"
@@ -10119,12 +10125,16 @@
       "earliestDay": 17,
       "order": 14,
       "budgetDependsOnEventIds": [
-        "D17-concept-02"
+        "D17-concept-02",
+        "D12-concept-01",
+        "D12-concept-02"
       ],
       "budgetCategory": "explicit_task",
       "budgetAtomicGroupId": "D17-question-09",
       "knowledgePrerequisiteEventIds": [
-        "D17-concept-02"
+        "D17-concept-02",
+        "D12-concept-01",
+        "D12-concept-02"
       ],
       "typeIds": [
         "A01"
@@ -10215,12 +10225,16 @@
       "earliestDay": 17,
       "order": 17,
       "budgetDependsOnEventIds": [
-        "D17-concept-02"
+        "D17-concept-02",
+        "D12-concept-01",
+        "D12-concept-02"
       ],
       "budgetCategory": "explicit_task",
       "budgetAtomicGroupId": "D17-question-12",
       "knowledgePrerequisiteEventIds": [
-        "D17-concept-02"
+        "D17-concept-02",
+        "D12-concept-01",
+        "D12-concept-02"
       ],
       "typeIds": [
         "A01"
@@ -10510,7 +10524,8 @@
       "order": 6,
       "budgetDependsOnEventIds": [
         "D18-concept-01",
-        "D12-concept-02"
+        "D12-concept-02",
+        "D09-concept-01"
       ],
       "budgetCategory": "explicit_task",
       "budgetAtomicGroupId": "D18-concept-02",
@@ -10520,7 +10535,8 @@
       "stageBasis": "既有日稿中已具名、具分钟、带接手的真实概念小包；仅细化截止，不减少分钟或跳过未通前置。",
       "knowledgePrerequisiteEventIds": [
         "D18-concept-01",
-        "D12-concept-02"
+        "D12-concept-02",
+        "D09-concept-01"
       ],
       "visualPlanNames": []
     },
@@ -10543,12 +10559,17 @@
       "budgetDependsOnEventIds": [
         "D18-question-01",
         "D18-concept-01",
-        "D18-concept-02"
+        "D18-concept-02",
+        "D12-concept-02",
+        "D09-concept-01"
       ],
       "budgetCategory": "explicit_task",
       "budgetAtomicGroupId": "D18-question-02",
       "knowledgePrerequisiteEventIds": [
-        "D18-concept-01"
+        "D18-concept-01",
+        "D18-concept-02",
+        "D12-concept-02",
+        "D09-concept-01"
       ],
       "typeIds": [
         "A17"
@@ -10702,12 +10723,20 @@
       "earliestDay": 13,
       "order": 12,
       "budgetDependsOnEventIds": [
-        "D13-concept-04"
+        "D13-concept-04",
+        "D18-concept-02",
+        "D09-concept-01",
+        "D18-concept-01",
+        "D12-concept-02"
       ],
       "budgetCategory": "explicit_task",
       "budgetAtomicGroupId": "D18-question-07",
       "knowledgePrerequisiteEventIds": [
-        "D13-concept-04"
+        "D13-concept-04",
+        "D18-concept-02",
+        "D09-concept-01",
+        "D18-concept-01",
+        "D12-concept-02"
       ],
       "typeIds": [
         "A11"
@@ -10765,13 +10794,17 @@
       "order": 14,
       "budgetDependsOnEventIds": [
         "D18-concept-01",
-        "D18-concept-02"
+        "D18-concept-02",
+        "D12-concept-02",
+        "D09-concept-01"
       ],
       "budgetCategory": "explicit_task",
       "budgetAtomicGroupId": "D19-question-06",
       "knowledgePrerequisiteEventIds": [
         "D18-concept-01",
-        "D18-concept-02"
+        "D18-concept-02",
+        "D12-concept-02",
+        "D09-concept-01"
       ],
       "typeIds": [
         "A18"
@@ -12812,12 +12845,16 @@
       "earliestDay": 22,
       "order": 10,
       "budgetDependsOnEventIds": [
-        "D17-concept-02"
+        "D17-concept-02",
+        "D12-concept-01",
+        "D12-concept-02"
       ],
       "budgetCategory": "explicit_task",
       "budgetAtomicGroupId": "D22-question-02",
       "knowledgePrerequisiteEventIds": [
-        "D17-concept-02"
+        "D17-concept-02",
+        "D12-concept-01",
+        "D12-concept-02"
       ],
       "typeIds": [
         "A01"
@@ -13338,18 +13375,20 @@
       "totalRangeMinutes": 25,
       "coversOriginalRange": true,
       "coverageIdentity": "standard_original",
-      "earliestDay": 13,
+      "earliestDay": 18,
       "order": 8,
       "budgetDependsOnEventIds": [
         "D05-question-03",
         "D13-concept-01",
-        "D13-concept-04"
+        "D13-concept-04",
+        "D18-concept-01"
       ],
       "budgetCategory": "explicit_task",
       "budgetAtomicGroupId": "D23-question-04",
       "knowledgePrerequisiteEventIds": [
         "D13-concept-01",
-        "D13-concept-04"
+        "D13-concept-04",
+        "D18-concept-01"
       ],
       "typeIds": [
         "A15"
@@ -13506,12 +13545,18 @@
       "earliestDay": 18,
       "order": 13,
       "budgetDependsOnEventIds": [
-        "D18-concept-02"
+        "D18-concept-02",
+        "D18-concept-01",
+        "D12-concept-02",
+        "D09-concept-01"
       ],
       "budgetCategory": "explicit_task",
       "budgetAtomicGroupId": "D23-question-10",
       "knowledgePrerequisiteEventIds": [
-        "D18-concept-02"
+        "D18-concept-02",
+        "D18-concept-01",
+        "D12-concept-02",
+        "D09-concept-01"
       ],
       "typeIds": [
         "A20"
@@ -13539,13 +13584,19 @@
       "budgetDependsOnEventIds": [
         "D23-question-10",
         "D18-concept-02",
-        "D05-concept-01"
+        "D05-concept-01",
+        "D18-concept-01",
+        "D12-concept-02",
+        "D09-concept-01"
       ],
       "budgetCategory": "explicit_task",
       "budgetAtomicGroupId": "D23-question-11",
       "knowledgePrerequisiteEventIds": [
         "D18-concept-02",
-        "D05-concept-01"
+        "D05-concept-01",
+        "D18-concept-01",
+        "D12-concept-02",
+        "D09-concept-01"
       ],
       "typeIds": [
         "A21"
@@ -13905,13 +13956,17 @@
       "budgetDependsOnEventIds": [
         "D24-question-01",
         "D18-concept-01",
-        "D18-concept-02"
+        "D18-concept-02",
+        "D12-concept-02",
+        "D09-concept-01"
       ],
       "budgetCategory": "explicit_task",
       "budgetAtomicGroupId": "D24-question-02",
       "knowledgePrerequisiteEventIds": [
         "D18-concept-01",
-        "D18-concept-02"
+        "D18-concept-02",
+        "D12-concept-02",
+        "D09-concept-01"
       ],
       "typeIds": [
         "A18"
@@ -14808,7 +14863,8 @@
         "D07-concept-02",
         "D08-concept-02",
         "D09-concept-02",
-        "D18-concept-02"
+        "D18-concept-02",
+        "D09-concept-01"
       ],
       "budgetCategory": "explicit_task",
       "budgetAtomicGroupId": "D27-paper-01",
@@ -14837,7 +14893,8 @@
         "D07-concept-02",
         "D08-concept-02",
         "D09-concept-02",
-        "D18-concept-02"
+        "D18-concept-02",
+        "D09-concept-01"
       ],
       "typeIds": [
         "L04",
@@ -15441,13 +15498,17 @@
       "budgetDependsOnEventIds": [
         "D19-question-06",
         "D18-concept-01",
-        "D18-concept-02"
+        "D18-concept-02",
+        "D12-concept-02",
+        "D09-concept-01"
       ],
       "budgetCategory": "explicit_task",
       "budgetAtomicGroupId": "D28-question-01",
       "knowledgePrerequisiteEventIds": [
         "D18-concept-01",
-        "D18-concept-02"
+        "D18-concept-02",
+        "D12-concept-02",
+        "D09-concept-01"
       ],
       "typeIds": [
         "A23"
@@ -15651,12 +15712,16 @@
       "earliestDay": 17,
       "order": 6,
       "budgetDependsOnEventIds": [
-        "D17-concept-02"
+        "D17-concept-02",
+        "D12-concept-01",
+        "D12-concept-02"
       ],
       "budgetCategory": "explicit_task",
       "budgetAtomicGroupId": "D17-question-03",
       "knowledgePrerequisiteEventIds": [
-        "D17-concept-02"
+        "D17-concept-02",
+        "D12-concept-01",
+        "D12-concept-02"
       ],
       "typeIds": [
         "A01"
@@ -22522,7 +22587,8 @@
               "label": "证明f在(0,3π/2)内恰有一个零点。",
               "requiredPriorEventIds": [
                 "D13-concept-01",
-                "D13-concept-04"
+                "D13-concept-04",
+                "D18-concept-01"
               ]
             },
             {

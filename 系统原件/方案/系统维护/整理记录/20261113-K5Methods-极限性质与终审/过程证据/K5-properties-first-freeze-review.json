@@ -1,0 +1,134 @@
+{
+  "passed": false,
+  "chapter": "一元性质证明与最值",
+  "reviewer": "/root/properties_independent_review，未参与施工的只读复核方",
+  "root": "/workspace/math2-k4b-release",
+  "baseline": "17ebba484091289540e525d4b6b9edb61391f707",
+  "phase": "首次冻结审读后，等待已报阻断修复及增量冻结",
+  "reviewedFiles": {
+    "系统原件/方案/覆盖与容量/题型母题逐日分配.json": "d9c5069f82ec1f5aff8dfb4ec4ffe341cc021cb803ec0dd59db5d49f62436ce3",
+    "系统原件/资料/教学备课母本/N1训练与补救/S2容量资源.json": "d62d23a39388366072a69a3353ea630683d8a77719686b378d7a3f56f4c461ef",
+    "系统原件/资料/教学备课母本/N1训练与补救/S2训练任务.json": "31481c00488d933cdc26f48108eae9f07b29662c69fdab468ed8ed04aba261de",
+    "系统原件/资料/教学备课母本/N1训练与补救/T3原题动作路线.json": "a5acd8a0e571a5982836fd36732d5ebc7e2bc5a986d91d2845d2ecebf6730f0e",
+    "系统原件/资料/教学备课母本/N1训练与补救/训练执行索引.json": "602123fd21cb25f19c1d03a3662a0949264ed113cd5b76fd282e7a4f3b5ea895",
+    "系统原件/资料/教学备课母本/S1方法题面覆盖.json": "595c600d84d25c132f5aedb8baeb10b9a936980fdbd2e2ab29429fd72546d25c",
+    "系统原件/资料/教学备课母本/主干方法/题型挂靠.json": "26e1f48e3ced16a7c7450840f56da237cd7973ccaebcbcb3e17352ea787b94d5",
+    "系统原件/资料/教学备课母本/同型训练索引.json": "5aa644d99382ae4e9dc2a697a1b769362ffa1bd2343dea95f624752530b155cd",
+    "系统原件/资料/教学备课母本/有效备课修订.json": "67bd9992946e52f6e67f70f6f5aee4abd277055493c24231f1c692a992b23dfc",
+    "系统原件/资料/教学备课母本/概念与方法/方法覆盖对应.json": "b535a9443631e840f075138f303d9b4183c759d320a0d2e6677d0a8cf31f72e4",
+    "系统原件/资料/教学备课母本/概念与方法/考纲子项对应.json": "a542100f3bf529190a256e5336de2ec7a0955cdaf6d6452458284e0d3c4abb61",
+    "系统原件/资料/教学备课母本/逐题教师备课.json": "a11538bb57ab5abb6198f7ed7a4517b425f246499cb776b3dce8266b0ce0b7df",
+    "系统原件/资料/数据/方法与组合总表.json": "ccc53ef2bea25b7125ff775308127fc5aea957c8dc2655f770bb9cb6bcf060ba"
+  },
+  "readScope": {
+    "mathematicalRanges": [
+      "M2-2016-Q04-WHOLE",
+      "M2-2016-Q05-WHOLE",
+      "M2-2016-Q09-WHOLE",
+      "M2-2016-Q21-P02",
+      "M2-2017-Q09-WHOLE",
+      "M2-2017-Q18-WHOLE",
+      "M2-2017-Q19-P01",
+      "M2-2017-Q19-P02",
+      "M2-2018-Q10-WHOLE",
+      "M2-2018-Q12-WHOLE",
+      "M2-2018-Q18-WHOLE",
+      "M2-2019-Q02-WHOLE",
+      "M2-2019-Q06-WHOLE",
+      "M2-2019-Q15-WHOLE",
+      "M2-2019-Q21-P01",
+      "M2-2019-Q21-P02",
+      "M2-2020-Q06-WHOLE",
+      "M2-2020-Q15-WHOLE",
+      "M2-2020-Q20-P01",
+      "M2-2020-Q20-P02",
+      "M2-2021-Q04-WHOLE",
+      "M2-2021-Q18-WHOLE",
+      "M2-2022-Q03-WHOLE",
+      "M2-2022-Q21-WHOLE",
+      "M2-2023-Q01-WHOLE",
+      "M2-2023-Q07-WHOLE",
+      "M2-2023-Q21-P01",
+      "M2-2023-Q21-P02",
+      "M2-2024-Q11-WHOLE",
+      "M2-2024-Q21-P01",
+      "M2-2024-Q21-P02",
+      "M2-2025-Q02-WHOLE",
+      "M2-2025-Q12-WHOLE",
+      "M2-2025-Q21-WHOLE",
+      "M2-2026-Q05-WHOLE",
+      "M2-2026-Q13-WHOLE"
+    ],
+    "types": [
+      "A01",
+      "A02",
+      "A03",
+      "A04",
+      "A05",
+      "A06",
+      "A07",
+      "A08",
+      "A09",
+      "A10",
+      "A11",
+      "A12",
+      "A13",
+      "A14",
+      "A15",
+      "A16",
+      "A17",
+      "A18",
+      "A19",
+      "A20",
+      "A21",
+      "A22",
+      "A23",
+      "V05"
+    ],
+    "coverage": "21主挂型33范围，另A03/A05/V05边界支持，共24型36范围；31份不同题稿。未重审247题原PDF。",
+    "actualRead": "D13连续与单调极值、D17三事件、D18两事件完整正文；31份最终题稿全部数学和接手段；36个有效修订；实际训练36序列、24份ordinaryFailureReturn、24个S2真实minuteBreakdown及输出/失败；5个本章保护后包publicSupports/preparedSteps；T3-R08与A17固定保持；5天实施稿本章段；S14-01/02及第4天原题局部首教。JSON全部相关嵌套递归核，重复副本按实际字段逐项比对。",
+    "excluded": "状态、版本清单和后续会变化的维护回执均不绑定；旧他章不重新作全数学终审，历史completeWitness只核未变。"
+  },
+  "mathematicalConclusion": "36范围主推导与结果成立；A20只需二阶可导，YX6全局余项仅用于题给C²，局部小题有限佩亚诺与全区间界分开，严格性/内点/方向/常数已亲核。",
+  "issueHistory": [
+    {
+      "id": "K5-PROPS-01",
+      "status": "open",
+      "report": "/tmp/K5-properties-blocking-01.json",
+      "reviewedFiles": {
+        "系统原件/资料/教学备课母本/同型训练索引.json": "5aa644d99382ae4e9dc2a697a1b769362ffa1bd2343dea95f624752530b155cd",
+        "系统原件/方案/覆盖与容量/题型母题逐日分配.json": "d9c5069f82ec1f5aff8dfb4ec4ffe341cc021cb803ec0dd59db5d49f62436ce3"
+      },
+      "summary": "两份ranges各12成员被母例覆盖，已有数学条件及输出错误；等待逐成员修复。"
+    },
+    {
+      "id": "K5-PROPS-02-04",
+      "status": "open",
+      "report": "/tmp/K5-properties-blocking-02.json",
+      "reviewedFiles": {
+        "系统原件/资料/教学备课母本/N1训练与补救/训练执行索引.json": "602123fd21cb25f19c1d03a3662a0949264ed113cd5b76fd282e7a4f3b5ea895",
+        "系统原件/资料/教学备课母本/N1训练与补救/S2训练任务.json": "31481c00488d933cdc26f48108eae9f07b29662c69fdab468ed8ed04aba261de",
+        "系统原件/方案/覆盖与容量/逐日执行事件.json": "ea7ab100493d47247841138fdd31ea2e4bed78bbbaa8c9307ed8456bae8d8225"
+      },
+      "summary": "A23无效section，A01/A11派生时序，A15拉格朗日前置门控。"
+    }
+  ],
+  "integrityChecks": {
+    "stats": {
+      "cleanAndIndexAndOriginalImageByteComparisons": 33,
+      "explicitRevisionCompiledFieldComparisons": 252,
+      "系统原件/资料/教学备课母本/逐题教师备课.json historicalObjects": 274,
+      "系统原件/资料/数据/方法与组合总表.json historicalObjects": 385,
+      "events": 454,
+      "eventMinutes": 8982
+    },
+    "errors": []
+  },
+  "unresolvedBlockingIssues": [
+    "K5-PROPS-01",
+    "K5-PROPS-02",
+    "K5-PROPS-03",
+    "K5-PROPS-04"
+  ],
+  "limitations": "当前false不能视为最终放行；修后必须重新核真实源码及新SHA，不用作者自检替代。"
+}

@@ -1,0 +1,227 @@
+{
+  "reason": "实际分配索引三范围及一公开支持遗留旧主法，按同一范围既有已验当前源联动",
+  "patches": [
+    {
+      "file": "系统原件/方案/覆盖与容量/题型母题逐日分配.json",
+      "pointer": "/ranges/243/why",
+      "rangeId": "M2-2017-Q08-WHOLE",
+      "old": "C是对角矩阵；相同特征值只是必要条件，还要检查重根处特征向量是否够多。",
+      "new": "目标是对角阵，相似问题可转成能否找到足够独立的实特征方向；重根处的齐次方程维数能直接作出判断，无需先猜换基矩阵。"
+    },
+    {
+      "file": "系统原件/方案/覆盖与容量/题型母题逐日分配.json",
+      "pointer": "/ranges/243/firstAction",
+      "rangeId": "M2-2017-Q08-WHOLE",
+      "old": "先按C的列系数构造可逆P验证AP=PC；B能否相似则比较减2I后的秩。与本题当前有效步骤一致，不先引入特征空间维数。",
+      "new": "先读两上三角矩阵和目标对角阵的特征值及重数；对重根求r(2E−X)，比较特征空间维数与重数。"
+    },
+    {
+      "file": "系统原件/方案/覆盖与容量/题型母题逐日分配.json",
+      "pointer": "/ranges/243/conditions",
+      "rangeId": "M2-2017-Q08-WHOLE",
+      "old": [
+        "相同的特征值列表2、2、1只是必要条件；本题实际用可逆P的AP=PC证明A与C相似，用减2I后的秩不同否定B与C相似。条件核查沿这条当前路线，不额外改做整套特征空间维数计算。"
+      ],
+      "new": [
+        "A、B、C均为三阶实矩阵；C为对角目标。相同特征值列表只给必要信息，须另核实数域可对角化。"
+      ]
+    },
+    {
+      "file": "系统原件/方案/覆盖与容量/题型母题逐日分配.json",
+      "pointer": "/ranges/243/typeFramework",
+      "rangeId": "M2-2017-Q08-WHOLE",
+      "old": "先用相似不变量排除不合者→重根还需核特征空间/幂秩→对保留者构造可逆共轭见证→分别交全部判断",
+      "new": "小题先比特征值及每个重根处的r(X−λE)等不变量，不同即排除→对角目标以实数域可对角化四步及同特征值判相似→单选排除后交唯一项；证明题另给充分依据，不能把不变量相同当一般充分条件"
+    },
+    {
+      "file": "系统原件/方案/覆盖与容量/题型母题逐日分配.json",
+      "pointer": "/ranges/243/effectiveAnswerFramework",
+      "rangeId": "M2-2017-Q08-WHOLE",
+      "old": "先用相似不变量排除不合者→重根还需核特征空间/幂秩→对保留者构造可逆共轭见证→分别交全部判断",
+      "new": "读A、B、C的实特征值2（二重）与1→分别求r(2E−A)、r(2E−B)→以3−r比较重数2，判各自能否对角化→与对角目标C比较并选项→核A的两空间维数和为3、B的方向不足"
+    },
+    {
+      "file": "系统原件/方案/覆盖与容量/题型母题逐日分配.json",
+      "pointer": "/ranges/243/rangeSpecificFramework",
+      "rangeId": "M2-2017-Q08-WHOLE",
+      "old": null,
+      "new": true
+    },
+    {
+      "file": "系统原件/方案/覆盖与容量/题型母题逐日分配.json",
+      "pointer": "/ranges/244/why",
+      "rangeId": "M2-2018-Q07-WHOLE",
+      "old": "都只有特征值1；用(A−I)²是否为0区分本组候选。",
+      "new": "所有候选都具有相同的唯一特征值，要再找相似必保留的量；减该特征值单位阵后的秩就是已在可对角化判别中使用的量，可以直接排除候选。"
+    },
+    {
+      "file": "系统原件/方案/覆盖与容量/题型母题逐日分配.json",
+      "pointer": "/ranges/244/firstAction",
+      "rangeId": "M2-2018-Q07-WHOLE",
+      "old": "令N=A−I，算N²并记N²≠0。",
+      "new": "记原矩阵为J，分别对J和各选项减E，求秩并比较。"
+    },
+    {
+      "file": "系统原件/方案/覆盖与容量/题型母题逐日分配.json",
+      "pointer": "/ranges/244/conditions",
+      "rangeId": "M2-2018-Q07-WHOLE",
+      "old": [
+        "只对本组3阶且仅特征值1的矩阵使用该筛选；一般矩阵同特征值不够。"
+      ],
+      "new": [
+        "本题是单项选择，四个选项中恰有一个符合；秩不同可否定相似，秩相同不能一般证明相似。"
+      ]
+    },
+    {
+      "file": "系统原件/方案/覆盖与容量/题型母题逐日分配.json",
+      "pointer": "/ranges/244/typeFramework",
+      "rangeId": "M2-2018-Q07-WHOLE",
+      "old": "先用相似不变量排除不合者→重根还需核特征空间/幂秩→对保留者构造可逆共轭见证→分别交全部判断",
+      "new": "小题先比特征值及每个重根处的r(X−λE)等不变量，不同即排除→对角目标以实数域可对角化四步及同特征值判相似→单选排除后交唯一项；证明题另给充分依据，不能把不变量相同当一般充分条件"
+    },
+    {
+      "file": "系统原件/方案/覆盖与容量/题型母题逐日分配.json",
+      "pointer": "/ranges/244/effectiveAnswerFramework",
+      "rangeId": "M2-2018-Q07-WHOLE",
+      "old": "先用相似不变量排除不合者→重根还需核特征空间/幂秩→对保留者构造可逆共轭见证→分别交全部判断",
+      "new": "五个上三角矩阵先读唯一特征值1→逐个减E并求秩→用相似保r(X−E)排除秩不符的三个选项→按单选唯一性交余项→需要充分性验算时另核可逆P的JP=PT"
+    },
+    {
+      "file": "系统原件/方案/覆盖与容量/题型母题逐日分配.json",
+      "pointer": "/ranges/244/rangeSpecificFramework",
+      "rangeId": "M2-2018-Q07-WHOLE",
+      "old": null,
+      "new": true
+    },
+    {
+      "file": "系统原件/方案/覆盖与容量/题型母题逐日分配.json",
+      "pointer": "/ranges/270/firstAction",
+      "rangeId": "M2-2025-Q22-P02",
+      "old": "采用a=4求谱为3、6、0，按B固定次序得到k=3",
+      "new": "承接第一问a=4；由Q正交得Qᵀ=Q⁻¹，因此QᵀAQ=B同时是相似关系。先比较迹trA=9、trB=k+6，得到k=3，再按目标对角顺序求特征方向。"
+    },
+    {
+      "file": "系统原件/方案/覆盖与容量/题型母题逐日分配.json",
+      "pointer": "/ranges/270/typeFramework",
+      "rangeId": "M2-2025-Q22-P02",
+      "old": "写实对称矩阵→求特征空间→重根内正交化后单位化→按目标顺序拼Q并验Q转置Q与Q转置AQ",
+      "new": "写实对称矩阵→四看求特征值并核迹与行列式→逐个特征空间，重根空间可加正交方程→单位化、按题设顺序拼Q→核点积及AQ=QΛ"
+    },
+    {
+      "file": "系统原件/方案/覆盖与容量/题型母题逐日分配.json",
+      "pointer": "/ranges/270/effectiveAnswerFramework",
+      "rangeId": "M2-2025-Q22-P02",
+      "old": "写实对称矩阵→求特征空间→重根内正交化后单位化→按目标顺序拼Q并验Q转置Q与Q转置AQ",
+      "new": "承接a=4→由Q正交把合同接成相似，先核迹求k→λE−A₄作R₁减R₃提λ−6并核根和积→按目标3、6、0求方向、单位化拼Q→核QᵀQ及A₄Q=QB→分别交k和Q"
+    },
+    {
+      "file": "系统原件/方案/覆盖与容量/题型母题逐日分配.json",
+      "pointer": "/ranges/270/rangeSpecificFramework",
+      "rangeId": "M2-2025-Q22-P02",
+      "old": null,
+      "new": true
+    },
+    {
+      "file": "系统原件/方案/覆盖与容量/题型母题逐日分配.json",
+      "pointer": "/types/166/N1ExecutionPlan/sequence/0/firstAction",
+      "rangeId": "M2-2017-Q08-WHOLE",
+      "old": "先按C的列系数构造可逆P验证AP=PC；B能否相似则比较减2I后的秩。与本题当前有效步骤一致，不先引入特征空间维数。",
+      "new": "先读两上三角矩阵和目标对角阵的特征值及重数；对重根求r(2E−X)，比较特征空间维数与重数。"
+    },
+    {
+      "file": "系统原件/方案/覆盖与容量/题型母题逐日分配.json",
+      "pointer": "/types/166/N1ExecutionPlan/sequence/0/conditions",
+      "rangeId": "M2-2017-Q08-WHOLE",
+      "old": [
+        "相同的特征值列表2、2、1只是必要条件；本题实际用可逆P的AP=PC证明A与C相似，用减2I后的秩不同否定B与C相似。条件核查沿这条当前路线，不额外改做整套特征空间维数计算。"
+      ],
+      "new": [
+        "A、B、C均为三阶实矩阵；C为对角目标。相同特征值列表只给必要信息，须另核实数域可对角化。"
+      ]
+    },
+    {
+      "file": "系统原件/方案/覆盖与容量/题型母题逐日分配.json",
+      "pointer": "/types/166/N1ExecutionPlan/sequence/0/rangeSpecificFramework",
+      "rangeId": "M2-2017-Q08-WHOLE",
+      "old": "按目标对角元顺序构造独立列并核AP=PC→检查P可逆以证相似→对另一矩阵比较同一λ下减λI的秩等必要不变量→分别交全部判断；相同特征值列表不足以保证相似",
+      "new": "读A、B、C的实特征值2（二重）与1→分别求r(2E−A)、r(2E−B)→以3−r比较重数2，判各自能否对角化→与对角目标C比较并选项→核A的两空间维数和为3、B的方向不足"
+    },
+    {
+      "file": "系统原件/方案/覆盖与容量/题型母题逐日分配.json",
+      "pointer": "/types/166/N1ExecutionPlan/sequence/1/firstAction",
+      "rangeId": "M2-2018-Q07-WHOLE",
+      "old": "令N=A−I，算N²并记N²≠0。",
+      "new": "记原矩阵为J，分别对J和各选项减E，求秩并比较。"
+    },
+    {
+      "file": "系统原件/方案/覆盖与容量/题型母题逐日分配.json",
+      "pointer": "/types/166/N1ExecutionPlan/sequence/1/conditions",
+      "rangeId": "M2-2018-Q07-WHOLE",
+      "old": [
+        "只对本组3阶且仅特征值1的矩阵使用该筛选；一般矩阵同特征值不够。"
+      ],
+      "new": [
+        "本题是单项选择，四个选项中恰有一个符合；秩不同可否定相似，秩相同不能一般证明相似。"
+      ]
+    },
+    {
+      "file": "系统原件/方案/覆盖与容量/题型母题逐日分配.json",
+      "pointer": "/types/166/N1ExecutionPlan/sequence/1/rangeSpecificFramework",
+      "rangeId": "M2-2018-Q07-WHOLE",
+      "old": "先用相似不变量排除不合者→重根还需核特征空间/幂秩→对保留者构造可逆共轭见证→分别交全部判断",
+      "new": "五个上三角矩阵先读唯一特征值1→逐个减E并求秩→用相似保r(X−E)排除秩不符的三个选项→按单选唯一性交余项→需要充分性验算时另核可逆P的JP=PT"
+    },
+    {
+      "file": "系统原件/方案/覆盖与容量/题型母题逐日分配.json",
+      "pointer": "/types/187/N1ExecutionPlan/sequence/0/rangeSpecificFramework",
+      "rangeId": "M2-2025-Q22-P02",
+      "old": "利用正交把合同写成相似并先比较迹定参数→按目标固定顺序求各特征空间→核方向正交并单位化→按顺序拼Q→验QᵀQ=I和AQ=QB",
+      "new": "承接a=4→由Q正交把合同接成相似，先核迹求k→λE−A₄作R₁减R₃提λ−6并核根和积→按目标3、6、0求方向、单位化拼Q→核QᵀQ及A₄Q=QB→分别交k和Q"
+    },
+    {
+      "file": "系统原件/方案/覆盖与容量/题型母题逐日分配.json",
+      "pointer": "/types/172/N1ExecutionPlan/protectedPacket/publicSupports/0/actualFirstAction",
+      "rangeId": "M2-2023-Q22-P02",
+      "old": "det(λI−A)=(λ+2)(λ+1)(λ−2)。",
+      "new": "写出λE−A；沿含零元的行展开，括号先保留，再检查有没有公共因子。"
+    },
+    {
+      "file": "系统原件/方案/覆盖与容量/题型母题逐日分配.json",
+      "pointer": "/types/172/N1ExecutionPlan/protectedPacket/publicSupports/0/preparedSteps",
+      "rangeId": "M2-2023-Q22-P02",
+      "old": [
+        "要同时给P和Λ，先找特征值，再为每个值解非零方向。写λI−A的行列式，沿第1行展开并完整保留负号。",
+        "\\[\n|\\lambda I-A|=\\begin{vmatrix}\\lambda-1&-1&-1\\\\-2&\\lambda+1&-1\\\\0&-1&\\lambda+1\\end{vmatrix}=(\\lambda-1)[(\\lambda+1)^2-1]-2(\\lambda+1)-2\n\\]",
+        "\\[\n=\\lambda^3+\\lambda^2-4\\lambda-4=(\\lambda+1)(\\lambda-2)(\\lambda+2)\n\\]",
+        "特征值为2、−1、−2。依这个顺序分别解(A−λI)v=0；允许每个向量取任意非零倍数，但P列与Λ对角顺序要同步。",
+        "λ=2：第3行给v₂=3v₃，第1行给v₁=v₂+v₃=4v₃，第2行自动满足；取v₃=1。",
+        "\\[\nv^{(1)}=\\begin{pmatrix}4\\\\3\\\\1\\end{pmatrix}\n\\]",
+        "λ=−1：第3行给v₂=0，第2行给2v₁+v₃=0；取v₁=1，第1行同样满足。",
+        "\\[\nv^{(2)}=\\begin{pmatrix}1\\\\0\\\\-2\\end{pmatrix}\n\\]",
+        "λ=−2：前两行相减给v₁=0，再由第3行v₂+v₃=0；取v₂=1。",
+        "\\[\nv^{(3)}=\\begin{pmatrix}0\\\\1\\\\-1\\end{pmatrix}\n\\]",
+        "按列拼P、按同顺序写Λ。算detP=12确保完整独立；再核AP=PΛ所有元素。",
+        "\\[\nP=\\begin{pmatrix}4&1&0\\\\3&0&1\\\\1&-2&-1\\end{pmatrix},\\quad |P|=12\\ne0,\\quad\\Lambda=\\operatorname{diag}(2,-1,-2)\n\\]",
+        "\\[\nAP=P\\Lambda=\\begin{pmatrix}8&-1&0\\\\6&0&-2\\\\2&2&2\\end{pmatrix}\\quad\\Longrightarrow\\quad P^{-1}AP=\\Lambda\n\\]",
+        "因此给出的P、Λ满足全部原问。它们与另一解的列顺序不同或某列反号都可以，前提是Λ相应顺序不变错。"
+      ],
+      "new": [
+        "本事件先说明“四看”的选法：有一行列只剩对角元就直接展开；A各行和相同，把各列加到一列提因子，列和相同则反向作行；两行列相加减能出现共同一次因子就保留并提出；最后沿零多行列展开，括号不急乘开。本题承接第Ⅰ问A，沿λE−A含零元的第3行展开，应用最后一条并找公因子。",
+        "\n\n\\[\n\n|\\lambda E-A|=\\begin{vmatrix}\\lambda-1&-1&-1\\\\-2&\\lambda+1&-1\\\\0&-1&\\lambda+1\\end{vmatrix}\n\n\\]\n\n\\[\n\n=-(\\lambda+1)+(\\lambda+1)(\\lambda^2-3)\n\n\\]\n\n\\[\n\n=(\\lambda+1)(\\lambda-2)(\\lambda+2).\n\n\\]\n\n",
+        "根为−1、2、−2；和−1等于trA，积4等于|A|。三个实根互异，已有三条独立特征方向，接着逐个消元构造P。",
+        "特征值为2、−1、−2。依这个顺序分别解(A−λI)v=0；允许每个向量取任意非零倍数，但P列与Λ对角顺序要同步。",
+        "λ=2：第3行给v₂=3v₃，第1行给v₁=v₂+v₃=4v₃，第2行自动满足；取v₃=1。",
+        "\n\n\\[\n\nv^{(1)}=\\begin{pmatrix}4\\\\3\\\\1\\end{pmatrix}\n\n\\]\n\n",
+        "λ=−1：第3行给v₂=0，第2行给2v₁+v₃=0；取v₁=1，第1行同样满足。",
+        "\n\n\\[\n\nv^{(2)}=\\begin{pmatrix}1\\\\0\\\\-2\\end{pmatrix}\n\n\\]\n\n",
+        "λ=−2：前两行相减给v₁=0，再由第3行v₂+v₃=0；取v₂=1。",
+        "\n\n\\[\n\nv^{(3)}=\\begin{pmatrix}0\\\\1\\\\-1\\end{pmatrix}\n\n\\]\n\n",
+        "按列拼P、按同顺序写Λ。算detP=12确保完整独立；再核AP=PΛ所有元素。",
+        "\n\n\\[\n\nP=\\begin{pmatrix}4&1&0\\\\3&0&1\\\\1&-2&-1\\end{pmatrix},\\quad |P|=12\\ne0,\\quad\\Lambda=\\operatorname{diag}(2,-1,-2)\n\n\\]\n\n",
+        "\n\n\\[\n\nAP=P\\Lambda=\\begin{pmatrix}8&-1&0\\\\6&0&-2\\\\2&2&2\\end{pmatrix}\\quad\\Longrightarrow\\quad P^{-1}AP=\\Lambda\n\n\\]\n\n",
+        "因此给出的P、Λ满足全部原问。它们与另一解的列顺序不同或某列反号都可以，前提是Λ相应顺序不变错。"
+      ]
+    }
+  ],
+  "notLearningEvidence": true
+}

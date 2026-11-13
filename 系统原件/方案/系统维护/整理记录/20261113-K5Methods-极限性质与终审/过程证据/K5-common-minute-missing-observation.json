@@ -1,0 +1,123 @@
+{
+  "missing": [
+    {
+      "file": "系统原件/资料/教学备课母本/N1训练与补救/S2训练任务.json",
+      "pointer": "/tasks/48/candidates/0/capacityMinutes",
+      "old": 15
+    },
+    {
+      "file": "系统原件/资料/教学备课母本/N1训练与补救/S2训练任务.json",
+      "pointer": "/tasks/48/candidates/1/capacityMinutes",
+      "old": 15
+    },
+    {
+      "file": "系统原件/资料/教学备课母本/N1训练与补救/S2训练任务.json",
+      "pointer": "/tasks/48/candidates/2/capacityMinutes",
+      "old": 15
+    },
+    {
+      "file": "系统原件/资料/教学备课母本/N1训练与补救/S2训练任务.json",
+      "pointer": "/tasks/48/candidates/3/capacityMinutes",
+      "old": 15
+    },
+    {
+      "file": "系统原件/资料/教学备课母本/N1训练与补救/S2训练任务.json",
+      "pointer": "/tasks/48/candidates/4/capacityMinutes",
+      "old": 15
+    },
+    {
+      "file": "系统原件/资料/教学备课母本/N1训练与补救/S2训练任务.json",
+      "pointer": "/tasks/48/candidates/5/capacityMinutes",
+      "old": 15
+    },
+    {
+      "file": "系统原件/资料/教学备课母本/N1训练与补救/S2训练任务.json",
+      "pointer": "/tasks/48/candidates/6/capacityMinutes",
+      "old": 25
+    },
+    {
+      "file": "系统原件/资料/教学备课母本/N1训练与补救/S2训练任务.json",
+      "pointer": "/tasks/48/candidates/7/capacityMinutes",
+      "old": 60
+    },
+    {
+      "file": "系统原件/资料/教学备课母本/N1训练与补救/S2训练任务.json",
+      "pointer": "/tasks/48/candidates/8/capacityMinutes",
+      "old": 1
+    }
+  ],
+  "changed": [
+    {
+      "file": "系统原件/方案/覆盖与容量/题型母题逐日分配.json",
+      "pointer": "/types/48/N1ExecutionPlan/ordinaryFailureReturn/slot/primary/0/capacityMinutes",
+      "old": 15,
+      "new": 1
+    },
+    {
+      "file": "系统原件/资料/教学备课母本/N1训练与补救/S2训练任务.json",
+      "pointer": "/tasks/48/failure/sourceBudget/primary/0/capacityMinutes",
+      "old": 15,
+      "new": 1
+    },
+    {
+      "file": "系统原件/资料/教学备课母本/N1训练与补救/训练执行索引.json",
+      "pointer": "/types/48/ordinaryFailureReturn/slot/primary/0/capacityMinutes",
+      "old": 15,
+      "new": 1
+    },
+    {
+      "file": "系统原件/资料/教学备课母本/同型训练索引.json",
+      "pointer": "/groups/48/N1ExecutionPlan/ordinaryFailureReturn/slot/primary/0/capacityMinutes",
+      "old": 15,
+      "new": 1
+    }
+  ],
+  "oldCandidates": [
+    {
+      "resourceId": "D18-repair-01",
+      "day": 18,
+      "capacityMinutes": 15
+    },
+    {
+      "resourceId": "D19-repair-01",
+      "day": 19,
+      "capacityMinutes": 15
+    },
+    {
+      "resourceId": "D20-repair-01",
+      "day": 20,
+      "capacityMinutes": 15
+    },
+    {
+      "resourceId": "D21-repair-01",
+      "day": 21,
+      "capacityMinutes": 15
+    },
+    {
+      "resourceId": "D22-repair-01",
+      "day": 22,
+      "capacityMinutes": 15
+    },
+    {
+      "resourceId": "D23-repair-01",
+      "day": 23,
+      "capacityMinutes": 15
+    },
+    {
+      "resourceId": "S2-D23-headroom",
+      "day": 23,
+      "capacityMinutes": 25
+    },
+    {
+      "resourceId": "D24-repair-01",
+      "day": 24,
+      "capacityMinutes": 60
+    },
+    {
+      "resourceId": "D30-review_spare-01",
+      "day": 30,
+      "capacityMinutes": 1
+    }
+  ],
+  "currentCandidates": []
+}
