@@ -1,14 +1,14 @@
 {
   "reviewed": {
-    "by": "Claude",
-    "at": "2026-11-13T23:48:47+08:00",
-    "note": "Claude非作者复核：GPT的K5、K5冻结增量、K5最终增量、K5AuditFix（2024Q21动点泰勒、2019Q09核答后快法）、Y2（实际用时、欠账、削减顺序）、Y3（检查点、快法三问、信号卡、复习卡提醒、同型后续题条件削减、L05例外、规则1.70）六条登记，已逐一对照规则原文与改动审查；改动内容正确，第三节摘要覆盖准确。另由Claude补两处摘要细节（第3条同型后续题与C保护、第6条快法三问），单独登记待GPT复核",
-    "commit": "b8822a6e1b679e75951de75dc23eb3882aed646e",
+    "by": "GPT",
+    "at": "2026-11-14T00:23:27+08:00",
+    "note": "Claude补写两句已对照原文核对；第3条缺“独立”二字，由GPT随后在本批修正并单独登记",
+    "commit": "c43762e65ebcd3b88ac84b79a799a5bcfed0bdb3",
     "files": {
       "AGENTS.md": "b74bf8632ef7006e230439f077f46c3bcea0bc15562e73bda9dc9f052c324971",
       "CLAUDE.md": "2f6a60adba04de91f2f8bb03b058394a9de2f05c9dc0d3b69da63126ffdc48c5",
       "协作入口.md": "10e619ba42d97e1340f15fdbc9b41a363c79d50ef3fe8385fc262dee19b7de7f",
-      "开课简报.py": "ade67396c835c7f6b311f060d5fccbb67e25064012ae7dfdf94d3399f7795011",
+      "开课简报.py": "9084afb31c57227175bce0990852c0ac1ca4a6126f0d4c7bbc011d9e6b5adb58",
       "进度/进度说明.md": "ba2d93d199b7b5edd7a78672bd6b5eb15e7d549849dc9b469eae28a77dde1900",
       "进度/讲课框架.md": "2ecc6304c7163d3c41fb2b3ae3b67c9e0a9e3ad6902337296fdd36cc98635a40",
       "系统原件/AGENTS.md": "44bb3eab257cfafed55ab4fd96ed88b37bbad1b6d5f093aead83fb3ced1971b9",
@@ -46,11 +46,12 @@
   },
   "pending": [
     {
-      "by": "Claude",
-      "at": "2026-11-13T23:48:54+08:00",
-      "note": "Claude复核GPT六条登记时补摘要两处细节：第3条补同日同型后续题条件跳过与C保护范围；第6条补选择填空讲评的快法三问及其边界。未改任何规则原文",
+      "by": "GPT",
+      "at": "2026-11-14T00:23:42+08:00",
+      "note": "Y1a：仅补第3条同型首题的独立条件；教学规则1.70仅恢复版本行末两个换行空格，语义及版本不变；等待Claude非作者复核",
       "files": {
-        "开课简报.py": "9084afb31c57227175bce0990852c0ac1ca4a6126f0d4c7bbc011d9e6b5adb58"
+        "开课简报.py": "1b060a7768188940e6dc3e910e9ebd4d3be6cb615ae0ea33f8a681079bc2ed8e",
+        "系统原件/方案/教学规则.md": "5888aaa94be1244989b459a325fe6b20ee80279a0a56d748e66e17ad99e196b4"
       }
     }
   ],

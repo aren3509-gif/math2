@@ -80,7 +80,7 @@ def _plan(ctx):
                 parent = ctx['parents'].get(pid)
                 if (member['plannedDay'] < day and parent and parent['protected'] is False
                         and parent['path'].startswith('资料/课堂题面/按当课释放/')
-                        and not pid.startswith(('LL4-', 'LL6-'))):
+                        and pid.startswith('M2-')):
                     available.append(member)
             if not available:
                 continue
