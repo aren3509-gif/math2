@@ -1,0 +1,65 @@
+{
+  "batch": "20261114-D5Fix-课前泄题最小修正",
+  "base": "0e1d9bdce4414698aee76248c00f884cb73cb12e",
+  "previousAcceptedBatch": "20261114-Z-收尾定稿",
+  "scope": "按用户转达Claude第2—7天深审，仅替换第5天极大无关组稿指定一段，修正奇偶性稿第6序为第7序，同步实际SHA绑定；日稿、逐题备课、底账、规则与学习事实保持。",
+  "authorization": "用户逐字指定替换段落、可选笔误和独立小批次流程；本批不改规则，不登记摘要。",
+  "changedFiles": [
+    "系统原件/资料/教学备课母本/M1概念实做/线代-D05-极大无关组与表示.md",
+    "系统原件/资料/教学备课母本/概念与方法/奇偶性与对称积分接手.md",
+    "系统原件/方案/课堂执行/N1窄屏公式呈现.json",
+    "系统原件/方案/系统维护/当前版本清单.json",
+    "系统原件/学习记录/系统状态.json",
+    "交接状态.md"
+  ],
+  "sourceChanges": [
+    {
+      "path": "资料/教学备课母本/M1概念实做/线代-D05-极大无关组与表示.md",
+      "before": "回看第4天已排的D05-question-07（第6天、第16序，10分钟）的2024Q16给出“三个向量相关、任意两个无关”。该题在第4天已可由第3天的相关、表示与两两无关完成；本日再整理其概念意义：原组秩为2，任意两个构成一个极大无关组。随后仍须回完整四个分量和参数a、b确定条件，不能把“秩2”当成参数答案。",
+      "after": "第6天D05-question-07（第6天、第16序，10分钟）的2024Q16会用到本日的“相关、无关与极大无关组”。本日不提前讲该题的条件含义、秩或参数，留到该事件由学生先做，核答时再把本日概念接上。",
+      "beforeSHA256": "1c68ea45dd8496728ec7d0d7ae0cf6c0ac8465c01538569ca9ddc6e071d2366b",
+      "afterSHA256": "46ed8949468d7845ed4db4ff40c0828d464be031bf8eaa53bc6cff471665ab43"
+    },
+    {
+      "path": "资料/教学备课母本/概念与方法/奇偶性与对称积分接手.md",
+      "before": "本包在第6天第6序",
+      "after": "本包在第6天第7序",
+      "beforeSHA256": "38c8d75008931325520e90c7e83d47016904e74aea6a17b2702853f91fed33dc",
+      "afterSHA256": "b872fc0437fa03ae590868b89defc00b88b1a5876a63c4ba51bcde1518b97b09"
+    }
+  ],
+  "hashBindings": [
+    {
+      "file": "方案/课堂执行/N1窄屏公式呈现.json",
+      "source": "资料/教学备课母本/M1概念实做/线代-D05-极大无关组与表示.md",
+      "hashFields": 2,
+      "old": "1c68ea45dd8496728ec7d0d7ae0cf6c0ac8465c01538569ca9ddc6e071d2366b",
+      "new": "46ed8949468d7845ed4db4ff40c0828d464be031bf8eaa53bc6cff471665ab43"
+    },
+    {
+      "file": "方案/课堂执行/N1窄屏公式呈现.json",
+      "source": "资料/教学备课母本/概念与方法/奇偶性与对称积分接手.md",
+      "hashFields": 1,
+      "old": "38c8d75008931325520e90c7e83d47016904e74aea6a17b2702853f91fed33dc",
+      "new": "b872fc0437fa03ae590868b89defc00b88b1a5876a63c4ba51bcde1518b97b09"
+    }
+  ],
+  "referenceOnlyFiles": [
+    "资料/教学备课母本/同型训练索引.json",
+    "资料/教学备课母本/N1训练与补救/训练执行索引.json",
+    "资料/教学备课母本/M1概念实做/线代-入口映射.json",
+    "方案/覆盖与容量/题型母题逐日分配.json"
+  ],
+  "referenceOnlyNote": "逐项核对当前版本：上述四个文件仅含这两稿的路径引用，没有绑定这两稿的SHA字段；不新增字段或改路径，字节保持。实际SHA绑定位于N1窄屏公式呈现.json的3个sourceSHA256及当前版本清单。",
+  "notLearningEvidence": true,
+  "independentReviewPending": false,
+  "learningStopUnchanged": "D02-retest-02，最后F010；T025已补",
+  "sourceManifest": {
+    "资料/教学备课母本/M1概念实做/线代-D05-极大无关组与表示.md": "46ed8949468d7845ed4db4ff40c0828d464be031bf8eaa53bc6cff471665ab43",
+    "资料/教学备课母本/概念与方法/奇偶性与对称积分接手.md": "b872fc0437fa03ae590868b89defc00b88b1a5876a63c4ba51bcde1518b97b09",
+    "方案/课堂执行/N1窄屏公式呈现.json": "f0cc6a328a6778dd7c0868fc69d4fd698803e678139c8adeb1e92a16faf4650e"
+  },
+  "rulesUnchanged": true,
+  "summaryRegistrationNotRequired": true,
+  "independentReviewLocation": "定向验收结果.json的independentReview"
+}

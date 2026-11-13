@@ -1,0 +1,757 @@
+{
+  "batch": "20261114-D5Fix-课前泄题最小修正",
+  "passed": true,
+  "errors": [],
+  "scope": "按用户转达Claude第2—7天深审，仅替换第5天极大无关组稿指定一段，修正奇偶性稿第6序为第7序，同步实际SHA绑定；日稿、逐题备课、底账、规则与学习事实保持。",
+  "tests": {
+    "资料/教学备课母本/M1概念实做/线代-D05-极大无关组与表示.md精确字节替换": true,
+    "资料/教学备课母本/概念与方法/奇偶性与对称积分接手.md精确字节替换": true,
+    "窄屏文件只替换三处源哈希": true,
+    "路径引用文件原字节保持:资料/教学备课母本/同型训练索引.json": true,
+    "路径引用文件原字节保持:资料/教学备课母本/N1训练与补救/训练执行索引.json": true,
+    "路径引用文件原字节保持:资料/教学备课母本/M1概念实做/线代-入口映射.json": true,
+    "路径引用文件原字节保持:方案/覆盖与容量/题型母题逐日分配.json": true,
+    "底账统计454_8982_300_30": true,
+    "D05-question-07位置": true,
+    "D06-concept-03位置": true,
+    "已追踪变更仅六文件": true,
+    "只读守恒:原件清单.json": true,
+    "只读守恒:学习史只读基线.json": true,
+    "只读守恒:AGENTS.md": true,
+    "只读守恒:CLAUDE.md": true,
+    "只读守恒:协作入口.md": true,
+    "只读守恒:开课简报.py": true,
+    "只读守恒:开课简报基准.json": true,
+    "只读守恒:进度/进度说明.md": true,
+    "只读守恒:系统原件/方案/覆盖与容量/逐日执行事件.json": true,
+    "只读守恒:系统原件/方案/教学规则.md": true,
+    "只读守恒:系统原件/方案/30天带学规划.md": true,
+    "只读守恒:系统原件/方案/每日教学安排.md": true,
+    "只读守恒:系统原件/资料/教学备课母本/逐题备课/M2-2024-Q16.md": true,
+    "只读守恒:系统原件/资料/教学备课母本/逐日实施稿/第02天.md": true,
+    "只读守恒:系统原件/资料/教学备课母本/逐日实施稿/第03天.md": true,
+    "只读守恒:系统原件/资料/教学备课母本/逐日实施稿/第04天.md": true,
+    "只读守恒:系统原件/资料/教学备课母本/逐日实施稿/第05天.md": true,
+    "只读守恒:系统原件/资料/教学备课母本/逐日实施稿/第06天.md": true,
+    "只读守恒:系统原件/资料/教学备课母本/逐日实施稿/第07天.md": true,
+    "学习状态仅维护元数据": true,
+    "交接仅追加": true,
+    "未施工代理独立复核通过": true,
+    "当前叙述核验非ready通过": true,
+    "维护归档核验通过": true
+  },
+  "ledgerStatistics": [
+    454,
+    8982,
+    300,
+    30
+  ],
+  "protectedHashes": {
+    "原件清单.json": "b0ce2393a0b0286b43d8bc59018e8b3b00d60e0de1ab9e8a0e00b86d9d0d9da4",
+    "学习史只读基线.json": "30c206f2958c14b4ad052bc7c2e448261abe87a87b3d4253313508947512191e",
+    "AGENTS.md": "e50b74d7d5cae76abe49138f902e33e2864681135de65fb3d26188e8bad9861e",
+    "CLAUDE.md": "e382ae78a1bf260ed61997b028ba9d13b50ac8c0336ef1143c350a6e4f67552b",
+    "协作入口.md": "10e619ba42d97e1340f15fdbc9b41a363c79d50ef3fe8385fc262dee19b7de7f",
+    "开课简报.py": "cc8b6f8dbfee0ecd4f23b29751459cf4c0f45c43580a5bb749537ac05a679d4b",
+    "开课简报基准.json": "e5d62d5331370194e0b3e8d24ed79e16265f5dd064417a8793bb6c0d17bdbc20",
+    "进度/进度说明.md": "698ec93c179312b35b211805f82412f1fb875f4709a520a94bfbffdeae335e85",
+    "系统原件/方案/覆盖与容量/逐日执行事件.json": "a614beae24e5101cfed81432b3d4a36814a00a5d7c1d949d697727738df7e2f9",
+    "系统原件/方案/教学规则.md": "5888aaa94be1244989b459a325fe6b20ee80279a0a56d748e66e17ad99e196b4",
+    "系统原件/方案/30天带学规划.md": "5b33306e066fd06824d04a3fc8fcc1b81fd7e2a81975019121788e91fe775139",
+    "系统原件/方案/每日教学安排.md": "c4aabed5e6a2b8a31c19a1b380ca7f8c64063cf8fc49e79a7cd4a5ae60ea7f01",
+    "系统原件/资料/教学备课母本/逐题备课/M2-2024-Q16.md": "c0fd594c2bdb3147a4573661c1e53c9ad89a1ec1efbf34b6c8802a4ceb75b165",
+    "系统原件/资料/教学备课母本/逐日实施稿/第02天.md": "561813a7f95db00901db84b76b334c9b0a9e7939ffe5623a68f7fd4acaf9ed07",
+    "系统原件/资料/教学备课母本/逐日实施稿/第03天.md": "926ffdba605fee9c6f4d8fe970d4ed83e3450efa1fe0e8d9efa5cb5deb5e6a3e",
+    "系统原件/资料/教学备课母本/逐日实施稿/第04天.md": "bdc14003e19fc29de44c24618667160e7394b4f6431a5d6c29cce9b34cc48a75",
+    "系统原件/资料/教学备课母本/逐日实施稿/第05天.md": "b6c93ef0e36554f3e3ee2ceb7346d4cca9f9c11122e2892debf7e8ab260b28db",
+    "系统原件/资料/教学备课母本/逐日实施稿/第06天.md": "1c981fb89f2aadcb0ea3450b9ec9a6ec0cbe301fb09a18c52e088a1c1b4b4476",
+    "系统原件/资料/教学备课母本/逐日实施稿/第07天.md": "dde2d82b2943f45efebf05cb2fc77e225467cea765026b90f6ae515e877157f0"
+  },
+  "sourceManifest": {
+    "资料/教学备课母本/M1概念实做/线代-D05-极大无关组与表示.md": "46ed8949468d7845ed4db4ff40c0828d464be031bf8eaa53bc6cff471665ab43",
+    "资料/教学备课母本/概念与方法/奇偶性与对称积分接手.md": "b872fc0437fa03ae590868b89defc00b88b1a5876a63c4ba51bcde1518b97b09",
+    "方案/课堂执行/N1窄屏公式呈现.json": "f0cc6a328a6778dd7c0868fc69d4fd698803e678139c8adeb1e92a16faf4650e"
+  },
+  "hashBindings": [
+    {
+      "file": "方案/课堂执行/N1窄屏公式呈现.json",
+      "source": "资料/教学备课母本/M1概念实做/线代-D05-极大无关组与表示.md",
+      "hashFields": 2,
+      "old": "1c68ea45dd8496728ec7d0d7ae0cf6c0ac8465c01538569ca9ddc6e071d2366b",
+      "new": "46ed8949468d7845ed4db4ff40c0828d464be031bf8eaa53bc6cff471665ab43"
+    },
+    {
+      "file": "方案/课堂执行/N1窄屏公式呈现.json",
+      "source": "资料/教学备课母本/概念与方法/奇偶性与对称积分接手.md",
+      "hashFields": 1,
+      "old": "38c8d75008931325520e90c7e83d47016904e74aea6a17b2702853f91fed33dc",
+      "new": "b872fc0437fa03ae590868b89defc00b88b1a5876a63c4ba51bcde1518b97b09"
+    }
+  ],
+  "referenceOnlyFiles": [
+    "资料/教学备课母本/同型训练索引.json",
+    "资料/教学备课母本/N1训练与补救/训练执行索引.json",
+    "资料/教学备课母本/M1概念实做/线代-入口映射.json",
+    "方案/覆盖与容量/题型母题逐日分配.json"
+  ],
+  "normalCheck": {
+    "passed": true,
+    "errors": [],
+    "factBlocks": 30,
+    "currentEntryFiles": 54,
+    "dailyDrafts": 30,
+    "inlineEventReferences": 2070,
+    "figureReferences": 49,
+    "budgetNarratives": {
+      "passed": true,
+      "errors": [],
+      "facts": {
+        "total": 8982,
+        "shared": 72,
+        "task": 8910,
+        "maximum": 9000,
+        "extra": 18,
+        "paperRecovery": 30,
+        "uniform": [
+          {
+            "window": 180,
+            "maximum": 5760,
+            "deficit": 3150
+          },
+          {
+            "window": 240,
+            "maximum": 7380,
+            "deficit": 1530
+          },
+          {
+            "window": 300,
+            "maximum": 9000,
+            "deficit": 0
+          }
+        ],
+        "dayCount": 30,
+        "paperDays": [
+          25,
+          27,
+          28
+        ],
+        "routeTotals": [
+          5580,
+          5760,
+          5940,
+          6120,
+          7020,
+          7200,
+          7380,
+          7560,
+          8460,
+          8640,
+          8820,
+          9000
+        ],
+        "reviewDayCount": 3,
+        "firstDay": 300,
+        "conceptMinutes": {
+          "矩阵": 45,
+          "基本函数": 40,
+          "导数": 48
+        },
+        "errors": []
+      },
+      "checkedClaims": 52358,
+      "scope": "现行正文预算事实；不证明教学效果或学生掌握"
+    },
+    "routeCapacityProjections": {
+      "passed": true,
+      "errors": [],
+      "checkedClaims": 312
+    },
+    "readyCheck": false,
+    "inputDigest": "b836c86685730c1c9fec1f9e4a283bfc1063c42c4c316df3a9c734a9929b0578",
+    "scope": "当前叙述与入口同步，不证明学生掌握"
+  },
+  "independentReview": {
+    "batch": "20261114-D5Fix-课前泄题最小修正",
+    "base": "0e1d9bdce4414698aee76248c00f884cb73cb12e",
+    "reviewer": "GPT未参与施工独立代理",
+    "reviewedAt": "2026-11-13T20:06:51.138265+00:00",
+    "stage": "业务及元数据审查；最终运行回执待主控形成后补审",
+    "passed": true,
+    "checks": {
+      "exactRequestedSources": true,
+      "sourceLineEndingsPreserved": true,
+      "noStaleActiveSourceHashes": true,
+      "mappingOnlyThreeSourceHashes": true,
+      "currentManifestOnlyRequiredMetadataAndHashes": true,
+      "referenceOnlyFilesUnchanged": true,
+      "currentStateMaintenanceMetadataOnly": true,
+      "allLearningFactsUnchanged": true,
+      "ledgerStats454_8982_300_30": true,
+      "locationsCorrect": true,
+      "noUnexpectedTrackedChanges": true,
+      "allBeforeSnapshotsMatch": true,
+      "rulesUnchanged": true,
+      "day6AndQuestionDraftUnchanged": true
+    },
+    "findings": [],
+    "sourceFiles": [
+      {
+        "path": "系统原件/资料/教学备课母本/M1概念实做/线代-D05-极大无关组与表示.md",
+        "exactReplacement": true,
+        "allOtherBytesUnchanged": true,
+        "beforeSHA256": "1c68ea45dd8496728ec7d0d7ae0cf6c0ac8465c01538569ca9ddc6e071d2366b",
+        "afterSHA256": "46ed8949468d7845ed4db4ff40c0828d464be031bf8eaa53bc6cff471665ab43",
+        "lineEndingsPreserved": true
+      },
+      {
+        "path": "系统原件/资料/教学备课母本/概念与方法/奇偶性与对称积分接手.md",
+        "exactReplacement": true,
+        "allOtherBytesUnchanged": true,
+        "beforeSHA256": "38c8d75008931325520e90c7e83d47016904e74aea6a17b2702853f91fed33dc",
+        "afterSHA256": "b872fc0437fa03ae590868b89defc00b88b1a5876a63c4ba51bcde1518b97b09",
+        "lineEndingsPreserved": true
+      }
+    ],
+    "actualSourceHashReferences": [
+      {
+        "file": "系统原件/方案/课堂执行/N1窄屏公式呈现.json",
+        "pointer": "/instances/79/sourceSHA256",
+        "value": "46ed8949468d7845ed4db4ff40c0828d464be031bf8eaa53bc6cff471665ab43",
+        "stale": false
+      },
+      {
+        "file": "系统原件/方案/课堂执行/N1窄屏公式呈现.json",
+        "pointer": "/instances/80/sourceSHA256",
+        "value": "46ed8949468d7845ed4db4ff40c0828d464be031bf8eaa53bc6cff471665ab43",
+        "stale": false
+      },
+      {
+        "file": "系统原件/方案/课堂执行/N1窄屏公式呈现.json",
+        "pointer": "/instances/116/sourceSHA256",
+        "value": "b872fc0437fa03ae590868b89defc00b88b1a5876a63c4ba51bcde1518b97b09",
+        "stale": false
+      },
+      {
+        "file": "系统原件/方案/系统维护/当前版本清单.json",
+        "pointer": "/preparationFiles/资料/教学备课母本/M1概念实做/线代-D05-极大无关组与表示.md",
+        "value": "46ed8949468d7845ed4db4ff40c0828d464be031bf8eaa53bc6cff471665ab43",
+        "stale": false
+      },
+      {
+        "file": "系统原件/方案/系统维护/当前版本清单.json",
+        "pointer": "/preparationFiles/资料/教学备课母本/概念与方法/奇偶性与对称积分接手.md",
+        "value": "b872fc0437fa03ae590868b89defc00b88b1a5876a63c4ba51bcde1518b97b09",
+        "stale": false
+      }
+    ],
+    "sourcePathReferences": [
+      {
+        "file": "系统原件/资料/教学备课母本/有效备课修订.json",
+        "pointer": "/ranges/M2-2016-Q18-WHOLE/classroomDraft",
+        "value": "资料/教学备课母本/概念与方法/奇偶性与对称积分接手.md"
+      },
+      {
+        "file": "系统原件/资料/教学备课母本/逐题教师备课.json",
+        "pointer": "/parents/17/ranges/0/classroomDraft",
+        "value": "资料/教学备课母本/概念与方法/奇偶性与对称积分接手.md"
+      },
+      {
+        "file": "系统原件/资料/教学备课母本/同型训练索引.json",
+        "pointer": "/groups/141/N1ExecutionPlan/protectedPacket/conceptSources/1/path",
+        "value": "资料/教学备课母本/M1概念实做/线代-D05-极大无关组与表示.md"
+      },
+      {
+        "file": "系统原件/资料/教学备课母本/同型训练索引.json",
+        "pointer": "/groups/141/N1ExecutionPlan/protectedPacket/prerequisitePreparation/actualSourceEntries/1/path",
+        "value": "资料/教学备课母本/M1概念实做/线代-D05-极大无关组与表示.md"
+      },
+      {
+        "file": "系统原件/资料/教学备课母本/同型训练索引.json",
+        "pointer": "/groups/153/N1ExecutionPlan/protectedPacket/conceptSources/0/path",
+        "value": "资料/教学备课母本/M1概念实做/线代-D05-极大无关组与表示.md"
+      },
+      {
+        "file": "系统原件/资料/教学备课母本/同型训练索引.json",
+        "pointer": "/groups/153/N1ExecutionPlan/protectedPacket/prerequisitePreparation/actualSourceEntries/0/path",
+        "value": "资料/教学备课母本/M1概念实做/线代-D05-极大无关组与表示.md"
+      },
+      {
+        "file": "系统原件/资料/教学备课母本/同型训练索引.json",
+        "pointer": "/groups/180/N1ExecutionPlan/protectedPacket/conceptSources/0/path",
+        "value": "资料/教学备课母本/M1概念实做/线代-D05-极大无关组与表示.md"
+      },
+      {
+        "file": "系统原件/资料/教学备课母本/同型训练索引.json",
+        "pointer": "/groups/180/N1ExecutionPlan/protectedPacket/prerequisitePreparation/actualSourceEntries/0/path",
+        "value": "资料/教学备课母本/M1概念实做/线代-D05-极大无关组与表示.md"
+      },
+      {
+        "file": "系统原件/资料/教学备课母本/M1概念实做/线代-入口映射.json",
+        "pointer": "/entries/5/path",
+        "value": "资料/教学备课母本/M1概念实做/线代-D05-极大无关组与表示.md"
+      },
+      {
+        "file": "系统原件/资料/教学备课母本/N1训练与补救/训练执行索引.json",
+        "pointer": "/types/141/protectedPacket/conceptSources/1/path",
+        "value": "资料/教学备课母本/M1概念实做/线代-D05-极大无关组与表示.md"
+      },
+      {
+        "file": "系统原件/资料/教学备课母本/N1训练与补救/训练执行索引.json",
+        "pointer": "/types/141/protectedPacket/prerequisitePreparation/actualSourceEntries/1/path",
+        "value": "资料/教学备课母本/M1概念实做/线代-D05-极大无关组与表示.md"
+      },
+      {
+        "file": "系统原件/资料/教学备课母本/N1训练与补救/训练执行索引.json",
+        "pointer": "/types/153/protectedPacket/conceptSources/0/path",
+        "value": "资料/教学备课母本/M1概念实做/线代-D05-极大无关组与表示.md"
+      },
+      {
+        "file": "系统原件/资料/教学备课母本/N1训练与补救/训练执行索引.json",
+        "pointer": "/types/153/protectedPacket/prerequisitePreparation/actualSourceEntries/0/path",
+        "value": "资料/教学备课母本/M1概念实做/线代-D05-极大无关组与表示.md"
+      },
+      {
+        "file": "系统原件/资料/教学备课母本/N1训练与补救/训练执行索引.json",
+        "pointer": "/types/180/protectedPacket/conceptSources/0/path",
+        "value": "资料/教学备课母本/M1概念实做/线代-D05-极大无关组与表示.md"
+      },
+      {
+        "file": "系统原件/资料/教学备课母本/N1训练与补救/训练执行索引.json",
+        "pointer": "/types/180/protectedPacket/prerequisitePreparation/actualSourceEntries/0/path",
+        "value": "资料/教学备课母本/M1概念实做/线代-D05-极大无关组与表示.md"
+      },
+      {
+        "file": "系统原件/资料/教学备课母本/N1训练与补救/训练执行索引.json",
+        "pointer": "/protectedOnlyPackets/26/conceptSources/1/path",
+        "value": "资料/教学备课母本/M1概念实做/线代-D05-极大无关组与表示.md"
+      },
+      {
+        "file": "系统原件/资料/教学备课母本/N1训练与补救/训练执行索引.json",
+        "pointer": "/protectedOnlyPackets/26/prerequisitePreparation/actualSourceEntries/1/path",
+        "value": "资料/教学备课母本/M1概念实做/线代-D05-极大无关组与表示.md"
+      },
+      {
+        "file": "系统原件/资料/教学备课母本/N1训练与补救/训练执行索引.json",
+        "pointer": "/protectedOnlyPackets/29/conceptSources/0/path",
+        "value": "资料/教学备课母本/M1概念实做/线代-D05-极大无关组与表示.md"
+      },
+      {
+        "file": "系统原件/资料/教学备课母本/N1训练与补救/训练执行索引.json",
+        "pointer": "/protectedOnlyPackets/29/prerequisitePreparation/actualSourceEntries/0/path",
+        "value": "资料/教学备课母本/M1概念实做/线代-D05-极大无关组与表示.md"
+      },
+      {
+        "file": "系统原件/资料/教学备课母本/N1训练与补救/训练执行索引.json",
+        "pointer": "/protectedOnlyPackets/35/conceptSources/0/path",
+        "value": "资料/教学备课母本/M1概念实做/线代-D05-极大无关组与表示.md"
+      },
+      {
+        "file": "系统原件/资料/教学备课母本/N1训练与补救/训练执行索引.json",
+        "pointer": "/protectedOnlyPackets/35/prerequisitePreparation/actualSourceEntries/0/path",
+        "value": "资料/教学备课母本/M1概念实做/线代-D05-极大无关组与表示.md"
+      },
+      {
+        "file": "系统原件/方案/课堂执行/N1窄屏公式呈现.json",
+        "pointer": "/uniqueVariants/77/sourceInstances/0/path",
+        "value": "资料/教学备课母本/M1概念实做/线代-D05-极大无关组与表示.md"
+      },
+      {
+        "file": "系统原件/方案/课堂执行/N1窄屏公式呈现.json",
+        "pointer": "/uniqueVariants/78/sourceInstances/0/path",
+        "value": "资料/教学备课母本/M1概念实做/线代-D05-极大无关组与表示.md"
+      },
+      {
+        "file": "系统原件/方案/课堂执行/N1窄屏公式呈现.json",
+        "pointer": "/uniqueVariants/97/sourceInstances/0/path",
+        "value": "资料/教学备课母本/概念与方法/奇偶性与对称积分接手.md"
+      },
+      {
+        "file": "系统原件/方案/课堂执行/N1窄屏公式呈现.json",
+        "pointer": "/instances/79/sourcePath",
+        "value": "资料/教学备课母本/M1概念实做/线代-D05-极大无关组与表示.md"
+      },
+      {
+        "file": "系统原件/方案/课堂执行/N1窄屏公式呈现.json",
+        "pointer": "/instances/80/sourcePath",
+        "value": "资料/教学备课母本/M1概念实做/线代-D05-极大无关组与表示.md"
+      },
+      {
+        "file": "系统原件/方案/课堂执行/N1窄屏公式呈现.json",
+        "pointer": "/instances/116/sourcePath",
+        "value": "资料/教学备课母本/概念与方法/奇偶性与对称积分接手.md"
+      },
+      {
+        "file": "系统原件/方案/系统维护/当前版本清单.json",
+        "pointer": "/preparationFiles/资料/教学备课母本/M1概念实做/线代-D05-极大无关组与表示.md",
+        "value": "46ed8949468d7845ed4db4ff40c0828d464be031bf8eaa53bc6cff471665ab43"
+      },
+      {
+        "file": "系统原件/方案/系统维护/当前版本清单.json",
+        "pointer": "/preparationFiles/资料/教学备课母本/概念与方法/奇偶性与对称积分接手.md",
+        "value": "b872fc0437fa03ae590868b89defc00b88b1a5876a63c4ba51bcde1518b97b09"
+      },
+      {
+        "file": "系统原件/方案/覆盖与容量/题型母题逐日分配.json",
+        "pointer": "/types/141/N1ExecutionPlan/protectedPacket/conceptSources/1/path",
+        "value": "资料/教学备课母本/M1概念实做/线代-D05-极大无关组与表示.md"
+      },
+      {
+        "file": "系统原件/方案/覆盖与容量/题型母题逐日分配.json",
+        "pointer": "/types/141/N1ExecutionPlan/protectedPacket/prerequisitePreparation/actualSourceEntries/1/path",
+        "value": "资料/教学备课母本/M1概念实做/线代-D05-极大无关组与表示.md"
+      },
+      {
+        "file": "系统原件/方案/覆盖与容量/题型母题逐日分配.json",
+        "pointer": "/types/153/N1ExecutionPlan/protectedPacket/conceptSources/0/path",
+        "value": "资料/教学备课母本/M1概念实做/线代-D05-极大无关组与表示.md"
+      },
+      {
+        "file": "系统原件/方案/覆盖与容量/题型母题逐日分配.json",
+        "pointer": "/types/153/N1ExecutionPlan/protectedPacket/prerequisitePreparation/actualSourceEntries/0/path",
+        "value": "资料/教学备课母本/M1概念实做/线代-D05-极大无关组与表示.md"
+      },
+      {
+        "file": "系统原件/方案/覆盖与容量/题型母题逐日分配.json",
+        "pointer": "/types/180/N1ExecutionPlan/protectedPacket/conceptSources/0/path",
+        "value": "资料/教学备课母本/M1概念实做/线代-D05-极大无关组与表示.md"
+      },
+      {
+        "file": "系统原件/方案/覆盖与容量/题型母题逐日分配.json",
+        "pointer": "/types/180/N1ExecutionPlan/protectedPacket/prerequisitePreparation/actualSourceEntries/0/path",
+        "value": "资料/教学备课母本/M1概念实做/线代-D05-极大无关组与表示.md"
+      }
+    ],
+    "referenceOnlyAudit": [
+      {
+        "file": "系统原件/资料/教学备课母本/同型训练索引.json",
+        "bytesUnchanged": true,
+        "sourcePathReferences": 6,
+        "sourceHashReferences": 0
+      },
+      {
+        "file": "系统原件/资料/教学备课母本/N1训练与补救/训练执行索引.json",
+        "bytesUnchanged": true,
+        "sourcePathReferences": 12,
+        "sourceHashReferences": 0
+      },
+      {
+        "file": "系统原件/资料/教学备课母本/M1概念实做/线代-入口映射.json",
+        "bytesUnchanged": true,
+        "sourcePathReferences": 1,
+        "sourceHashReferences": 0
+      },
+      {
+        "file": "系统原件/方案/覆盖与容量/题型母题逐日分配.json",
+        "bytesUnchanged": true,
+        "sourcePathReferences": 6,
+        "sourceHashReferences": 0
+      }
+    ],
+    "mappingLeafDiffs": [
+      [
+        "/instances/79/sourceSHA256",
+        "1c68ea45dd8496728ec7d0d7ae0cf6c0ac8465c01538569ca9ddc6e071d2366b",
+        "46ed8949468d7845ed4db4ff40c0828d464be031bf8eaa53bc6cff471665ab43"
+      ],
+      [
+        "/instances/80/sourceSHA256",
+        "1c68ea45dd8496728ec7d0d7ae0cf6c0ac8465c01538569ca9ddc6e071d2366b",
+        "46ed8949468d7845ed4db4ff40c0828d464be031bf8eaa53bc6cff471665ab43"
+      ],
+      [
+        "/instances/116/sourceSHA256",
+        "38c8d75008931325520e90c7e83d47016904e74aea6a17b2702853f91fed33dc",
+        "b872fc0437fa03ae590868b89defc00b88b1a5876a63c4ba51bcde1518b97b09"
+      ]
+    ],
+    "manifestLeafDiffs": [
+      [
+        "/auditEvidenceBoundary",
+        "Z1—Z4收尾：37题选填清单、备用整卷22题答案表、中期小卷提示、独立冲刺方案和排布、结构冻结；同批落实用户转达的Y1a裁定和一字修正。主线底账与真实学习事实保持。",
+        "按用户转达Claude第2—7天深审，仅替换第5天极大无关组稿指定一段，修正奇偶性稿第6序为第7序，同步实际SHA绑定；日稿、逐题备课、底账、规则与学习事实保持。"
+      ],
+      [
+        "/currentBatch",
+        "20261114-Z-收尾定稿",
+        "20261114-D5Fix-课前泄题最小修正"
+      ],
+      [
+        "/preparationFiles/方案/课堂执行/N1窄屏公式呈现.json",
+        "15a22f24eeb38a97413a9f04dae972a5faf4ba753ea00da30c8e5894e2f4b820",
+        "f0cc6a328a6778dd7c0868fc69d4fd698803e678139c8adeb1e92a16faf4650e"
+      ],
+      [
+        "/preparationFiles/资料/教学备课母本/M1概念实做/线代-D05-极大无关组与表示.md",
+        "1c68ea45dd8496728ec7d0d7ae0cf6c0ac8465c01538569ca9ddc6e071d2366b",
+        "46ed8949468d7845ed4db4ff40c0828d464be031bf8eaa53bc6cff471665ab43"
+      ],
+      [
+        "/preparationFiles/资料/教学备课母本/概念与方法/奇偶性与对称积分接手.md",
+        "38c8d75008931325520e90c7e83d47016904e74aea6a17b2702853f91fed33dc",
+        "b872fc0437fa03ae590868b89defc00b88b1a5876a63c4ba51bcde1518b97b09"
+      ],
+      [
+        "/previousAcceptedBatch",
+        "20261114-Y1a-四套卷前两套",
+        "20261114-Z-收尾定稿"
+      ]
+    ],
+    "stateChangedPointers": [
+      "/activeMaintenance/acceptanceCondition",
+      "/activeMaintenance/batch",
+      "/activeMaintenance/executionEntry",
+      "/activeMaintenance/finalAcceptanceReceipt",
+      "/activeMaintenance/overallAccepted",
+      "/activeMaintenance/owners/independent",
+      "/activeMaintenance/owners/root",
+      "/activeMaintenance/remainingWork",
+      "/activeMaintenance/scope",
+      "/activeMaintenance/status",
+      "/activeMaintenance/verificationReceipt",
+      "/preparation/auditCompleteWithinScope",
+      "/preparation/currentAudit",
+      "/preparation/currentReview",
+      "/preparation/currentVerificationCounts/receipt",
+      "/preparation/finalAcceptanceReceipt",
+      "/preparation/finalDeliveryCondition",
+      "/preparation/status",
+      "/preparation/substantiveVerification",
+      "/preparation/summary"
+    ],
+    "ledgerStats": [
+      454,
+      8982,
+      300,
+      30
+    ],
+    "eventLocations": [
+      {
+        "id": "D06-concept-03",
+        "day": 6,
+        "order": 7,
+        "minutes": 10
+      },
+      {
+        "id": "D05-question-07",
+        "day": 6,
+        "order": 16,
+        "minutes": 10
+      }
+    ],
+    "beforeSnapshots": [
+      {
+        "path": "学习记录/系统状态.json",
+        "exactGitBaseline": true
+      },
+      {
+        "path": "资料/教学备课母本/M1概念实做/线代-D05-极大无关组与表示.md",
+        "exactGitBaseline": true
+      },
+      {
+        "path": "资料/教学备课母本/概念与方法/奇偶性与对称积分接手.md",
+        "exactGitBaseline": true
+      },
+      {
+        "path": "方案/课堂执行/N1窄屏公式呈现.json",
+        "exactGitBaseline": true
+      },
+      {
+        "path": "方案/系统维护/当前版本清单.json",
+        "exactGitBaseline": true
+      }
+    ],
+    "trackedChangedFiles": [
+      "交接状态.md",
+      "系统原件/学习记录/系统状态.json",
+      "系统原件/方案/系统维护/当前版本清单.json",
+      "系统原件/方案/课堂执行/N1窄屏公式呈现.json",
+      "系统原件/资料/教学备课母本/M1概念实做/线代-D05-极大无关组与表示.md",
+      "系统原件/资料/教学备课母本/概念与方法/奇偶性与对称积分接手.md"
+    ],
+    "notClaiming": "不是Claude复核，不授学习证据；未替主控运行最终通用验收，未改仓库、未领取或释放授课权。"
+  },
+  "archiveCheck": {
+    "passed": true,
+    "batch": "20261114-D5Fix-课前泄题最小修正",
+    "base": "0e1d9bdce4414698aee76248c00f884cb73cb12e",
+    "totalBytes": 1412664,
+    "singleBeforeBytes": 1407596,
+    "evidenceBytes": 5068,
+    "extraLargeSourceCopies": [],
+    "largeReports": [],
+    "historyPolicy": "只读旧包与基线，不重写历史；原字节守恒由同批不变项核验另核"
+  },
+  "notLearningEvidence": true,
+  "note": "本回执记本批实际差分和独审；通用命令的实际回执由执行后追加，最终验收绑定此文件SHA。",
+  "actualCommandChecks": [
+    {
+      "command": [
+        "python3",
+        "-B",
+        "系统原件/方案/系统维护/当前叙述核验.py",
+        "--ready"
+      ],
+      "passed": true,
+      "exitCode": 0,
+      "outputSHA256": "32ac3eecc95edca90a5bb2cdd0fc9a1c50c5e5f82dffdb92e152e45450839bbb",
+      "summary": {
+        "errors": [],
+        "factBlocks": 30,
+        "dailyDrafts": 30,
+        "inlineEventReferences": 2070,
+        "figureReferences": 49,
+        "readyCheck": true,
+        "inputDigest": "b836c86685730c1c9fec1f9e4a283bfc1063c42c4c316df3a9c734a9929b0578"
+      }
+    },
+    {
+      "command": [
+        "python3",
+        "-B",
+        "phone_runtime.py",
+        "ready"
+      ],
+      "passed": true,
+      "exitCode": 0,
+      "outputSHA256": "32ac3eecc95edca90a5bb2cdd0fc9a1c50c5e5f82dffdb92e152e45450839bbb",
+      "summary": {
+        "errors": [],
+        "factBlocks": 30,
+        "dailyDrafts": 30,
+        "inlineEventReferences": 2070,
+        "figureReferences": 49,
+        "readyCheck": true,
+        "inputDigest": "b836c86685730c1c9fec1f9e4a283bfc1063c42c4c316df3a9c734a9929b0578"
+      }
+    },
+    {
+      "command": [
+        "python3",
+        "-B",
+        "接收核验.py",
+        "--resume"
+      ],
+      "passed": true,
+      "exitCode": 0,
+      "outputSHA256": "141d72ef9c4f9285c16a11c9d27feb6051c2b516d8ae0e28d392857fed26eee8",
+      "summary": {
+        "errors": []
+      }
+    },
+    {
+      "command": [
+        "python3",
+        "-B",
+        "工具/仓库续接核验.py"
+      ],
+      "passed": true,
+      "exitCode": 0,
+      "outputSHA256": "e74e60559c5092219742cca633ef1885aa5bba022a654b4b48acb89814a6afce",
+      "summary": {
+        "manifestFiles": 1616,
+        "currentBatch": "20261114-D5Fix-课前泄题最小修正"
+      }
+    },
+    {
+      "command": [
+        "python3",
+        "-B",
+        "开课简报.py",
+        "--核入口"
+      ],
+      "passed": true,
+      "exitCode": 0,
+      "outputSHA256": "1180a55653b307b4f3a023e7fda334867788637306f04dfb4ce3d13579d72779",
+      "summary": {
+        "day": 2,
+        "problems": []
+      }
+    }
+  ],
+  "independentCloseReview": {
+    "batch": "20261114-D5Fix-课前泄题最小修正",
+    "reviewer": "GPT未参与施工代理收口补审",
+    "reviewedAt": "2026-11-13T20:09:13.175036+00:00",
+    "passed": true,
+    "checks": {
+      "threeReceiptsSameBatchPassed": true,
+      "verificationSha256Matches": true,
+      "acceptedInputDigestMatchesCurrent": true,
+      "allSourceManifestBytesMatch": true,
+      "reviewedSourcesUnchangedSinceIndependentReview": true,
+      "reviewedMappingUnchangedSinceIndependentReview": true,
+      "fiveActualCommandReceiptsPassedExitZero": true,
+      "actualReadyDigestsMatchFinal": true,
+      "embeddedInitialIndependentReviewPassed": true,
+      "stateAcceptedAndMirrorsSynchronized": true,
+      "learningStateOnlyMaintenanceMetadata": true,
+      "currentTaskStopPreserved": true,
+      "manifestCurrentBatchAndHashesCorrect": true,
+      "newFilesOnlyAuthorizedBatchArchive": true,
+      "archiveOnlyBeforeAndThreeReceiptsAndExplanation": true,
+      "noNewRepositoryCheckScripts": true,
+      "rulesAndSummaryByteUnchanged": true,
+      "noChangesToOldArchives": true,
+      "finalNotClaimingRestoreOrArchive": true,
+      "ledgerStatisticsPreserved": true
+    },
+    "findings": [],
+    "reviewedInputDigest": "b836c86685730c1c9fec1f9e4a283bfc1063c42c4c316df3a9c734a9929b0578",
+    "reviewedVerificationSHA256": "857c40fe0af0054241db3c1b5608695fe23613bc20cbf1801f0ad12afb4fb301",
+    "reviewedFinalReceiptSHA256": "7a9fc6f7feed8b17b04ba4234e17deb32e85c918fc169805553f652b8146923a",
+    "sourceManifest": {
+      "资料/教学备课母本/M1概念实做/线代-D05-极大无关组与表示.md": "46ed8949468d7845ed4db4ff40c0828d464be031bf8eaa53bc6cff471665ab43",
+      "资料/教学备课母本/概念与方法/奇偶性与对称积分接手.md": "b872fc0437fa03ae590868b89defc00b88b1a5876a63c4ba51bcde1518b97b09",
+      "方案/课堂执行/N1窄屏公式呈现.json": "f0cc6a328a6778dd7c0868fc69d4fd698803e678139c8adeb1e92a16faf4650e"
+    },
+    "stateChangedPointers": [
+      "/activeMaintenance/acceptanceCondition",
+      "/activeMaintenance/batch",
+      "/activeMaintenance/executionEntry",
+      "/activeMaintenance/finalAcceptanceReceipt",
+      "/activeMaintenance/owners/independent",
+      "/activeMaintenance/owners/root",
+      "/activeMaintenance/scope",
+      "/activeMaintenance/status",
+      "/activeMaintenance/verificationReceipt",
+      "/lastCompletedMaintenance/acceptanceCondition",
+      "/lastCompletedMaintenance/batch",
+      "/lastCompletedMaintenance/executionEntry",
+      "/lastCompletedMaintenance/finalAcceptanceReceipt",
+      "/lastCompletedMaintenance/owners/independent",
+      "/lastCompletedMaintenance/owners/root",
+      "/lastCompletedMaintenance/scope",
+      "/lastCompletedMaintenance/status",
+      "/lastCompletedMaintenance/verificationReceipt",
+      "/preparation/currentAudit",
+      "/preparation/currentReview",
+      "/preparation/currentVerificationCounts/receipt",
+      "/preparation/finalAcceptanceReceipt",
+      "/preparation/finalDeliveryCondition",
+      "/preparation/status",
+      "/preparation/substantiveVerification",
+      "/preparation/summary"
+    ],
+    "archiveFiles": [
+      "最终更新验收结果.json",
+      "本轮说明.json",
+      "定向验收结果.json",
+      "说明.md",
+      "修改前/学习记录/系统状态.json",
+      "修改前/资料/教学备课母本/M1概念实做/线代-D05-极大无关组与表示.md",
+      "修改前/资料/教学备课母本/概念与方法/奇偶性与对称积分接手.md",
+      "修改前/方案/课堂执行/N1窄屏公式呈现.json",
+      "修改前/方案/系统维护/当前版本清单.json"
+    ],
+    "boundary": "仅核真实现存五条命令回执及其绑定，不重跑五命令；未修改仓库或运行start/save。允许主控随后内嵌本补审并仅重绑final的verificationSha256，不改变业务源或inputDigest。"
+  },
+  "saveDryRunInitialFailure": {
+    "passed": false,
+    "cause": "核验导入时意外生成解释器缓存，仓库续接核验拒绝未登记额外文件",
+    "unexpectedExtra": [
+      "方案/系统维护/__pycache__/当前叙述核验.cpython-312.pyc"
+    ],
+    "resolution": "仅删除本次生成的缓存，业务文件未变；后续核验禁写字节码。",
+    "originalFailurePreserved": true
+  }
+}
