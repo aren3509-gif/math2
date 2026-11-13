@@ -1959,14 +1959,14 @@
           "conditions": [
             "采样点\\(\\frac{k}{n}\\)覆盖[0,1]，被积函数连续。"
           ],
-          "firstAction": "写Σ[(\\(\\frac{k}{n}\\))ln(1+\\(\\frac{k}{n}\\))]·(\\(\\frac1n\\))。",
+          "firstAction": "提出一个 $\\frac1n$，其余写成 $g(\\frac kn)$；再核区间、连续性与常函数的权重总长。",
           "checks": [
-            "ln(1+\\(\\frac{k}{n}\\))不能统一用\\(\\frac{k}{n}\\)替换。"
+            "先核权重总长为1，再核 $v'=x$ 与边界；$\\ln(1+\\frac kn)$ 的内变量并非一致趋0，不能逐项换成 $\\frac kn$。"
           ],
           "failureReturn": {
             "teacherText": "资料/教学备课母本/逐题备课/M2-2017-Q17.md",
             "section": "本原问的为什么先这样做、第一动作、有效步骤、核对",
-            "specificStart": "写Σ[(\\(\\frac{k}{n}\\))ln(1+\\(\\frac{k}{n}\\))]·(\\(\\frac1n\\))。",
+            "specificStart": "提出一个 $\\frac1n$，其余写成 $g(\\frac kn)$；再核区间、连续性与常函数的权重总长。",
             "returnTask": "求Σ(\\(\\frac{k}{n^2}\\))ln(1+\\(\\frac{k}{n}\\))的极限。",
             "budget": {
               "primary": [
@@ -1990,7 +1990,7 @@
           "firstAttempt": "完整原问；按真实接触和提示区分首次未见、已见或受助，不据日期预授独立",
           "requiredOutputs": "求Σ(\\(\\frac{k}{n^2}\\))ln(1+\\(\\frac{k}{n}\\))的极限。",
           "conditionChangeAgainstMother": "须对照本问完整条件与输出：求Σ(\\(\\frac{k}{n^2}\\))ln(1+\\(\\frac{k}{n}\\))的极限。；母例所求：求带权对数和除以n²后的数列极限。",
-          "rangeSpecificFramework": "提出分割宽度→把余项写成固定区间的连续函数样值→核分割/端点→写定积分并计算或按原问保留",
+          "rangeSpecificFramework": "提宽度→样值写成同一连续函数→核区间与常函数权重总长→写定积分→分部选可用原函数→求导/边界核对后交极限",
           "hasRangeSpecificFramework": true,
           "postSubmissionPreparation": null,
           "sameParentAsMother": false,
@@ -2049,7 +2049,7 @@
           "firstAttempt": "完整原问；按真实接触和提示区分首次未见、已见或受助，不据日期预授独立",
           "requiredOutputs": "计算给定加权三角和的极限。",
           "conditionChangeAgainstMother": "须对照本问完整条件与输出：计算给定加权三角和的极限。；母例所求：求带权对数和除以n²后的数列极限。",
-          "rangeSpecificFramework": "提出分割宽度→把余项写成固定区间的连续函数样值→核分割/端点→写定积分并计算或按原问保留",
+          "rangeSpecificFramework": "提宽度→样值写成同一连续函数→核区间与常函数权重总长→写定积分→分部选可用原函数→求导/边界核对后交极限",
           "hasRangeSpecificFramework": true,
           "postSubmissionPreparation": null,
           "sameParentAsMother": false,
@@ -2391,10 +2391,12 @@
             "answer": "资料/教学备课母本/逐题备课/M2-2017-Q17.md",
             "identity": "公开邻类的工具/条件支持，不是本类型直接异题",
             "completeTask": "求Σ(\\(\\frac{k}{n^2}\\))ln(1+\\(\\frac{k}{n}\\))的极限。",
-            "actualFirstAction": "写Σ[(\\(\\frac{k}{n}\\))ln(1+\\(\\frac{k}{n}\\))]·(\\(\\frac1n\\))。",
+            "actualFirstAction": "提出一个 $\\frac1n$，其余写成 $g(\\frac kn)$；再核区间、连续性与常函数的权重总长。",
             "preparedSteps": [
-              "把权重 \\(\\frac{k}{n^2}\\) 拆成样值位置 \\(\\frac{k}{n}\\) 与小区间宽 \\(\\frac1n\\)。于是\n\\[\nT_n=\\sum_{k=1}^n\\frac{k}{n}\\ln\\left(1+\\frac{k}{n}\\right)\\frac1n.\n\\]\n这是 \\([0,1]\\) 等分后取右端点的积分和。因为 \\(x\\ln(1+x)\\) 在该区间连续，故所求极限为 \\(I=\\int_0^1x\\ln(1+x)\\,dx\\)。",
-              "对数求导会变为有理式，因此分部取 \\(u=\\ln(1+x)\\)、\\(dv=x\\,dx\\)，从而 \\(du=\\frac{dx}{1+x}\\)、\\(v=\\frac{x^2}{2}\\)。得到\n\\[\nI=\\left[\\frac{x^2}{2}\\ln(1+x)\\right]_0^1\n-\\frac12\\int_0^1\\frac{x^2}{1+x}\\,dx.\n\\]\n利用 \\(\\frac{x^2}{1+x}=x-1+\\frac1{1+x}\\)，后一个积分等于 \\(\\frac12-1+\\ln2=\\ln2-\\frac12\\)，所以 \\(I=\\frac{\\ln2}{2}-\\frac12(\\ln2-\\frac12)=\\frac14\\)。"
+              "记 $g(x)=x\\ln(1+x)$，原和为 $\\sum_{k=1}^ng(\\frac kn)\\frac1n$；$g$ 在 $[0,1]$ 连续，故所求 $=\\int_0^1x\\ln(1+x)\\,dx$。把 $g$ 换成1时权重和为1，核对区间长；增减有限项的贡献至多是常数乘 $\\frac1n$，不影响极限。",
+              "同日2016年第21题第Ⅰ问已讲“分部的 $v$ 可选常数”时，取 $u=\\ln(1+x)$、$dv=x\\,dx$、$v=\\frac{x^2-1}2$，且 $du=\\frac{dx}{1+x}$。",
+              "两端边界项都为0，$I=-\\frac12\\int_0^1\\frac{x^2-1}{x+1}\\,dx=-\\frac12\\int_0^1(x-1)\\,dx=\\frac14$。$v'=x$，且 $x+1>0$，约分合法。",
+              "若2016年第21题第Ⅰ问尚未讲到，兜底取 $v=\\frac{x^2}2$：$I=\\frac{\\ln2}2-\\frac12\\int_0^1\\frac{x^2}{1+x}\\,dx$；用 $\\frac{x^2}{1+x}=x-1+\\frac1{1+x}$ 算得同一结果 $\\frac14$。不把未学的选择技巧硬作前置。"
             ],
             "sourceSHA256": "935deb804627de76d271e314dde9b70901ea9d9343e1a341d91c40502d247a5d"
           }
@@ -2705,16 +2707,16 @@
             "answer": "资料/教学备课母本/逐题备课/M2-2020-Q10.md",
             "identity": "公开邻类的工具/条件支持，不是本类型直接异题",
             "completeTask": "计算累次积分∫0到1 dy∫√y到1 √(x³+1) dx。",
-            "actualFirstAction": "将√y≤x≤1、0≤y≤1改写为0≤x≤1、0≤y≤x²",
+            "actualFirstAction": "先写旧域0≤y≤1、√y≤x≤1，列边界y=0、x=1、y=x²，求交点(0,0)、(1,0)、(1,1)。",
             "preparedSteps": [
-              "从原上下限写不等式",
-              "原式规定$0\\le y\\le 1$且$\\sqrt{y}\\le x\\le 1$，所以$x$非负。平方得到$y\\le x^{2}$；合起来等价$0\\le x\\le 1$、$0\\le y\\le x^{2}$，不能把负$x$分支加进去。",
-              "先积不出现的变量",
-              "换序得$\\int _{0}^{1}dx\\int _{0}^{x^2}\\sqrt{1+x^{3}}dy$。对$y$积分时根式是常数，乘上长度$x^{2}$，化成$\\int _{0}^{1}x^{2}\\sqrt{1+x^{3}}dx$。",
-              "做带上下限的换元",
-              "设$u=1+x^{3}$，$du=3x^{2}dx$，$x=0,1$对应$u=1,2$，故为$(\\frac{1}{3})\\int _{1}^{2}\\sqrt{u} du=(\\frac{2}{9})[u^{\\frac{3}{2}}]_{1}^{2}=\\frac{2(2\\sqrt2-1)}9$。",
-              "核对区域与符号",
-              "区域在抛物线$y=x^{2}$下方、$x$轴上方。被积函数和区域面积皆正，结果应正；交换积分次序保留同一区域，不能只交换$dx$、$dy$。"
+              "从原上下限写区域并画边界",
+              "旧域是$0\\le y\\le1,\\sqrt y\\le x\\le1$。边界交于$(0,0),(1,0),(1,1)$；由$x\\ge\\sqrt y\\ge0$得$y\\le x^2$。反过来，$0\\le x\\le1,0\\le y\\le x^2$推出$y\\le1$及$\\sqrt y\\le x$，所以两组不等式等价，没有负$x$分支。",
+              "选择内层能算的次序",
+              "里层$u=1+x^3$的微分是$du=3x^2dx$，原式没有$x^2$因子。改成先积$y$，固定$x$时从$y=0$进入、从$y=x^2$离开，根式对$y$是常数，故$I=\\int_0^1x^2\\sqrt{1+x^3}\\,dx$。这里乘的是切片长度，不是把被积函数改掉。",
+              "换元时同时换微分与上下限",
+              "令$u=1+x^3$，$du=3x^2dx$；$x=0,1$对应$u=1,2$。于是$I=\\frac13\\int_1^2\\sqrt u\\,du=\\frac29(2\\sqrt2-1)$。",
+              "用内外点、面积和符号验算",
+              "$(\\frac12,\\frac18)$满足新旧两组不等式，$(\\frac12,\\frac12)$两组都不满足。区域面积$S=\\int_0^1x^2dx=\\frac13$，且$1\\le\\sqrt{1+x^3}\\le\\sqrt2$，故$\\frac13\\le I\\le\\frac{\\sqrt2}3$；所得约$0.406$符合必要界。代点和估值只能查错，不能代替区域等价与计算。"
             ],
             "sourceSHA256": "15025be231a3c711f0f10eaa2c1552b4ebecd0241b7f96fc701b0e7330f4902a"
           },
@@ -2725,10 +2727,10 @@
             "answer": "资料/教学备课母本/逐题备课/M2-2024-Q17.md",
             "identity": "公开邻类的工具/条件支持，不是本类型直接异题",
             "completeTask": "计算第一象限给定双曲线与直线围成区域上的∬(1+x-y)。",
-            "actualFirstAction": "验证交换x、y保持两组边界，消去x-y项",
+            "actualFirstAction": "写第一象限、乘积界与比值界，逐条验证交换x、y保持区域，再查面积和被积项。",
             "preparedSteps": [
-              "交换x、y后xy不变；正比值\\(\\frac yx\\)变为其倒数\\(\\frac xy\\)，而区间\\([\\frac13,3]\\)取倒数仍是\\([\\frac13,3]\\)。所以区域及面积元不变，x−y变为−(x−y)，这部分积分等于自身的负数，只能为0；常数1保留，所求化为区域面积。",
-              "用极坐标写\\(\\frac{\\pi}{4}\\)两侧对称，θ∈[arctan(\\(\\frac{1}{3}\\)),arctan3]，r²介于\\(\\frac{\\frac13}{\\sin\\theta\\cos\\theta}\\)与\\(\\frac3{\\sin\\theta\\cos\\theta}\\)",
+              "交换$x,y$保持$xy$不变，正比值$\\frac yx$变倒数，而区间$[\\frac13,3]$在取倒数下不变；区域不变。交换坐标面积不变，整项$x-y$变号，故此项积分为0，常数1保留，原积分化为面积。这是区域、面积、整项变号三核，不能只凭图形。",
+              "边界是过原点射线与$xy=c$，极坐标把前者化为固定角域、后者化为径界，故选择原点极坐标。由第一象限和比值界得$\\theta\\in[\\arctan\\frac13,\\arctan3]$，且$r^2$介于$\\frac{1/3}{\\sin\\theta\\cos\\theta}$与$\\frac3{\\sin\\theta\\cos\\theta}$；分母在此角域为正。",
               "利用面积元 $dx\\,dy=r\\,dr\\,d\\theta$，先对半径积分得到上下界平方差的一半，再对上述完整角域积分；不能把面积积分与未积分的面积元写成相等。",
               "I=区域面积=(\\(\\frac{1}{2}\\))(3−\\(\\frac{1}{3}\\))∫[arctan(\\(\\frac{1}{3}\\)),arctan3]\\(\\frac{d\\theta}{\\sin\\theta\\cos\\theta}\\)。",
               "[ln tanθ]′=\\(\\frac1{\\sin\\theta\\cos\\theta}\\)，所以I=(\\(\\frac{4}{3}\\))ln(\\(\\frac3{\\frac13}\\))=(\\(\\frac{8}{3}\\))ln3。"
@@ -2971,16 +2973,16 @@
           ],
           "withinParentPrerequisiteRangeIds": [],
           "conditions": [
-            "x→0+，故x>0且根式有定义；0≤s≤1给0≤xs≤x，从而1≤e^(xs)≤e^x。使用这个对整个积分区间成立的夹逼，不先调用未教的积分与极限交换定理。"
+            "x→0+，故x>0；在整个积分区间0≤t≤x上，1≤e^t≤e^x且√(x−t)≥0，乘非负权后可积分保序；分母x^(3/2)>0，除后两端同趋2/3。不调用积分与极限交换定理。"
           ],
-          "firstAction": "令t=xs，写dt=x ds、0≤s≤1。",
+          "firstAction": "在 $0\\le t\\le x$、$x>0$ 上写 $1\\le e^t\\le e^x$，乘非负权 $\\sqrt{x-t}$ 后积分。",
           "checks": [
-            "√(x−t)对x求导易产生复杂边界，换元更直接；换元不可漏dt=x ds。"
+            "先核 $x>0$、权函数非负、分母为正；每条极限等式保留lim，不把夹逼不等式误写成恒等式。"
           ],
           "failureReturn": {
             "teacherText": "资料/教学备课母本/逐题备课/M2-2017-Q15.md",
             "section": "本原问的为什么先这样做、第一动作、有效步骤、核对",
-            "specificStart": "令t=xs，写dt=x ds、0≤s≤1。",
+            "specificStart": "在 $0\\le t\\le x$、$x>0$ 上写 $1\\le e^t\\le e^x$，乘非负权 $\\sqrt{x-t}$ 后积分。",
             "returnTask": "求含∫0^x√(x−t)e^t dt的极限。",
             "budget": {
               "primary": [
@@ -3004,13 +3006,13 @@
           "firstAttempt": "完整原问；按真实接触和提示区分首次未见、已见或受助，不据日期预授独立",
           "requiredOutputs": "求含∫0^x√(x−t)e^t dt的极限。",
           "conditionChangeAgainstMother": "母例本身，不另记异题",
-          "rangeSpecificFramework": "缩放积分区间为固定区间→保留根式及微分的尺度因子→用统一估计/夹逼处理参数→求剩余定积分",
+          "rangeSpecificFramework": "识别非负权→把另一因子夹于常数→积分保序→除正尺度→两端同极限夹逼（缩放仅作可选验算）",
           "hasRangeSpecificFramework": true,
           "postSubmissionPreparation": null,
           "sameParentAsMother": true,
           "notObserved": true,
           "preparationAdditions": [
-            "本题具体接手：换元的目的讲清后，由学生完整换根号、微分、端点，约去幂次，并从 \\(0\\le xs\\le x\\) 写出整个积分的上下界及极限。若漏一个 \\(x\\)，回 \\(dt=x\\,ds\\)；若把 \\(s=0\\) 当整段指数都为1，回任意 \\(s\\in[0,1]\\) 的共同上下界；若只知被积式逐点趋近，教师示范乘非负权重这一动作，然后让学生完成积分不等式，回原所求，不新教一致收敛理论。"
+            "本题具体接手：先解释权函数非负为何允许积分保序，再交学生在 $0\\le t\\le x$ 上建立上下界、计算共同权积分、除正分母并写夹逼极限。若直接把 $e^t$ 写成1，回共同不等式；若不等号方向不清，回权非负与正分母。缩放 $t=xs$ 仅作可选验算，使用时微分与根号各因子写齐。"
           ],
           "N2ReviewSource": "方案/系统维护/整理记录/20261107-N2-全247独立复核/全247任务与接收清单.json"
         }
@@ -3038,9 +3040,9 @@
       },
       "ordinaryFailureReturn": {
         "source": "资料/教学备课母本/逐题备课/M2-2017-Q15.md",
-        "firstAction": "令t=xs，写dt=x ds、0≤s≤1。",
+        "firstAction": "在 $0\\le t\\le x$、$x>0$ 上写 $1\\le e^t\\le e^x$，乘非负权 $\\sqrt{x-t}$ 后积分。",
         "conditions": [
-          "x→0+，故x>0且根式有定义；0≤s≤1给0≤xs≤x，从而1≤e^(xs)≤e^x。使用这个对整个积分区间成立的夹逼，不先调用未教的积分与极限交换定理。"
+          "x→0+，故x>0；在整个积分区间0≤t≤x上，1≤e^t≤e^x且√(x−t)≥0，乘非负权后可积分保序；分母x^(3/2)>0，除后两端同趋2/3。不调用积分与极限交换定理。"
         ],
         "returnTo": "原问M2-2017-Q15-WHOLE全部未交输出：求含∫0^x√(x−t)e^t dt的极限。",
         "slot": {
@@ -6094,7 +6096,8 @@
           ],
           "firstAction": "将函数拆为x²eˣ+x²",
           "checks": [
-            "高阶乘积求导逐项保留组合系数；独立x²项在五阶导中为0。"
+            "用莱布尼茨三项核组合系数，另加的$x^2$五阶为零；本类可用$(e^xp)'=e^x(p+p')$逐次推进多项式复算，勿套到任意乘积。",
+            "仅在下一题2020Q04核答首教系数读法后回看：令$t=x-1$，$e(1+2t+t^2)e^t$的$t^5$系数为$31e/120$，乘$5!$复核$31e$；不能在本题首做前提前教。"
           ],
           "failureReturn": {
             "teacherText": "资料/教学备课母本/逐题备课/M2-2024-Q14.md",
@@ -6123,7 +6126,7 @@
           "firstAttempt": "完整原问；按真实接触和提示区分首次未见、已见或受助，不据日期预授独立",
           "requiredOutputs": "求x²(eˣ+1)在1处的五阶导数。",
           "conditionChangeAgainstMother": "母例本身，不另记异题",
-          "rangeSpecificFramework": "写有限高阶乘积公式→利用多项式高阶为零筛项→计算剩余导数与组合系数→最后代点核小阶",
+          "rangeSpecificFramework": "按当前已教阶段选高阶路线：通法用逐阶通式和莱布尼茨筛项；中心点系数读法首教后，小题读有限展开系数乘阶乘→选项含n时用允许小阶排除或验算→所求一般点导函数仍走通法",
           "hasRangeSpecificFramework": true,
           "postSubmissionPreparation": null,
           "sameParentAsMother": true,
@@ -6148,9 +6151,10 @@
           "conditions": [
             "n≥3；对数为ln(1−x)；外乘x²"
           ],
-          "firstAction": "记h(x)=ln(1-x)，先求h的m阶导数，再用x²乘h的高阶乘积公式。",
+          "firstAction": "先用已教对数通式与莱布尼茨作答；核答中由有限泰勒系数读中心点高阶值。",
           "checks": [
-            "n=3直接求三阶导得-6，与通式相符；一般结论由归纳和高阶乘积公式证明，不把无穷级数加入数二前置。"
+            "n=3直接算三阶值−6并对四项；一般n用莱布尼茨唯一留下的一项核系数与阶乘。",
+            "中心点系数要乘n!；有限展开保留余项，不使用无穷级数；先求导或展开后才代点。"
           ],
           "failureReturn": {
             "teacherText": "资料/教学备课母本/逐题备课/M2-2020-Q04.md",
@@ -6179,7 +6183,7 @@
           "firstAttempt": "完整原问；按真实接触和提示区分首次未见、已见或受助，不据日期预授独立",
           "requiredOutputs": "对f(x)=x²ln(1−x)，求整数n≥3时f^(n)(0)并选出正确通式。",
           "conditionChangeAgainstMother": "须对照本问完整条件与输出：对f(x)=x²ln(1−x)，求整数n≥3时f^(n)(0)并选出正确通式。；母例所求：求x²(eˣ+1)在1处的五阶导数。",
-          "rangeSpecificFramework": "写有限高阶乘积公式→利用多项式高阶为零筛项→计算剩余导数与组合系数→最后代点核小阶",
+          "rangeSpecificFramework": "按当前已教阶段选高阶路线：通法用逐阶通式和莱布尼茨筛项；中心点系数读法首教后，小题读有限展开系数乘阶乘→选项含n时用允许小阶排除或验算→所求一般点导函数仍走通法",
           "hasRangeSpecificFramework": true,
           "postSubmissionPreparation": null,
           "sameParentAsMother": false,
@@ -14685,7 +14689,7 @@
           ],
           "firstAction": "写F′(x)=f(x)，另圈出连接点x=1。",
           "checks": [
-            "不能只检查x≠1的导数；积分常数两段不可随意独立。"
+            "接点差商减同一个实际点值；接点两问先核H在接点可导且H(1)=F_D(1)。"
           ],
           "failureReturn": {
             "teacherText": "资料/教学备课母本/逐题备课/M2-2016-Q02.md",
@@ -14714,7 +14718,7 @@
           "firstAttempt": "完整原问；按真实接触和提示区分首次未见、已见或受助，不据日期预授独立",
           "requiredOutputs": "选出f在整个实轴上的一个原函数。",
           "conditionChangeAgainstMother": "母例本身，不另记异题",
-          "rangeSpecificFramework": "各段先核导数等于被积函数f→用常数匹配接点连续→接点再用差商核导数→对照选项并交全域结论",
+          "rangeSpecificFramework": "各段先核导数等于题给函数f→接点先核实际点值与连续性→选择题排除到唯一即可选；讲练或解答题用左右差商（或接点两问）核导数→给全域结论",
           "hasRangeSpecificFramework": true,
           "postSubmissionPreparation": null,
           "sameParentAsMother": true,
@@ -14773,7 +14777,7 @@
           "firstAttempt": "完整原问；按真实接触和提示区分首次未见、已见或受助，不据日期预授独立",
           "requiredOutputs": "在四个分段候选函数中选出所给分段f在整个定义域上的一个原函数。",
           "conditionChangeAgainstMother": "须对照本问完整条件与输出：在四个分段候选函数中选出所给分段f在整个定义域上的一个原函数。；母例所求：选出f在整个实轴上的一个原函数。",
-          "rangeSpecificFramework": "各段先核候选原函数的导数等于被积函数f→用常数匹配接点连续→接点再用差商核导数→对照选项并交全域结论",
+          "rangeSpecificFramework": "各段先核导数等于题给函数f→接点先核实际点值与连续性→选择题排除到唯一即可选；讲练或解答题用左右差商（或接点两问）核导数→给全域结论",
           "hasRangeSpecificFramework": true,
           "postSubmissionPreparation": null,
           "sameParentAsMother": false,
@@ -14974,14 +14978,14 @@
             "(x−1)为二重因子",
             "不定积分须含常数"
           ],
-          "firstAction": "列\\(\\frac A{x-1}\\)+\\(\\frac B{(x-1)^2}\\)+\\(\\frac{Cx+D}{x^2+x+1}\\)。",
+          "firstAction": "在 $x\\ne1$ 的区间列 $\\frac A{x-1}+\\frac B{(x-1)^2}+\\frac{Cx+D}{x^2+x+1}$，乘回后先代 $x=1$。",
           "checks": [
-            "求导、通分后分子回到3x+6；x²+x+1恒正。"
+            "重因子各级列齐；代 $x=2$ 核系数，逐项求导并通分回原式；常数分区间保留。"
           ],
           "failureReturn": {
             "teacherText": "资料/教学备课母本/逐题备课/M2-2019-Q16.md",
             "section": "本原问的为什么先这样做、第一动作、有效步骤、核对",
-            "specificStart": "列\\(\\frac A{x-1}\\)+\\(\\frac B{(x-1)^2}\\)+\\(\\frac{Cx+D}{x^2+x+1}\\)。",
+            "specificStart": "在 $x\\ne1$ 的区间列 $\\frac A{x-1}+\\frac B{(x-1)^2}+\\frac{Cx+D}{x^2+x+1}$，乘回后先代 $x=1$。",
             "returnTask": "求有理函数不定积分",
             "budget": {
               "primary": [
@@ -15005,7 +15009,7 @@
           "firstAttempt": "完整原问；按真实接触和提示区分首次未见、已见或受助，不据日期预授独立",
           "requiredOutputs": "求有理函数不定积分",
           "conditionChangeAgainstMother": "母例本身，不另记异题",
-          "rangeSpecificFramework": "先做多项式除法/分母因式分解→列足全部部分分式项→解系数后逐项积分→合并对数分支并求导验回",
+          "rangeSpecificFramework": "核区间与因子→列足全部分式→乘回代根比首末项再代值核→逐项积分→求导回核并保常数与定义域",
           "hasRangeSpecificFramework": true,
           "postSubmissionPreparation": null,
           "sameParentAsMother": true,
@@ -15037,7 +15041,7 @@
       },
       "ordinaryFailureReturn": {
         "source": "资料/教学备课母本/逐题备课/M2-2019-Q16.md",
-        "firstAction": "列\\(\\frac A{x-1}\\)+\\(\\frac B{(x-1)^2}\\)+\\(\\frac{Cx+D}{x^2+x+1}\\)。",
+        "firstAction": "在 $x\\ne1$ 的区间列 $\\frac A{x-1}+\\frac B{(x-1)^2}+\\frac{Cx+D}{x^2+x+1}$，乘回后先代 $x=1$。",
         "conditions": [
           "x=1不在定义域",
           "(x−1)为二重因子",
@@ -15091,14 +15095,14 @@
           "conditions": [
             "x²-2x+2=(x-1)²+1，区间无奇点。"
           ],
-          "firstAction": "先核$0\\le x\\le1$上$x+1>0$、$x^2-2x+2=(x-1)^2+1>0$；再设$\\frac1{(x+1)(x^2-2x+2)}=\\frac A{x+1}+\\frac{Bx+C}{x^2-2x+2}$，比较系数求常数。",
+          "firstAction": "先核区间内分母非零；设 $\\frac A{x+1}+\\frac{Bx+C}{x^2-2x+2}$，乘回成恒等式，再代分母根求系数。",
           "checks": [
-            "二次因子对应分子设Bx+C；配出2x−2时核负二分之一的系数；对所得原函数求导还原原分式。"
+            "代 $x=1$ 核拆分，再逐项求导核原函数；二次因子分子须设一次式，定积分粗界为 $[\\frac14,1]$。"
           ],
           "failureReturn": {
             "teacherText": "资料/教学备课母本/逐题备课/M2-2025-Q17.md",
             "section": "本原问的为什么先这样做、第一动作、有效步骤、核对",
-            "specificStart": "先核$0\\le x\\le1$上$x+1>0$、$x^2-2x+2=(x-1)^2+1>0$；再设$\\frac1{(x+1)(x^2-2x+2)}=\\frac A{x+1}+\\frac{Bx+C}{x^2-2x+2}$，比较系数求常数。",
+            "specificStart": "先核区间内分母非零；设 $\\frac A{x+1}+\\frac{Bx+C}{x^2-2x+2}$，乘回成恒等式，再代分母根求系数。",
             "returnTask": "计算给定有理函数在[0,1]的定积分。",
             "budget": {
               "primary": [
@@ -15122,7 +15126,7 @@
           "firstAttempt": "完整原问；按真实接触和提示区分首次未见、已见或受助，不据日期预授独立",
           "requiredOutputs": "计算给定有理函数在[0,1]的定积分。",
           "conditionChangeAgainstMother": "母例本身，不另记异题",
-          "rangeSpecificFramework": "先核给定区间分母非零→按一次/不可约二次因子设部分分式→把二次分子配成分母导数与常数→写对数和反正切原函数→代上下限并求导回验",
+          "rangeSpecificFramework": "先核区间→按因子设项→乘回代根与比首末项→多代一值并通分核→逐项积分与求导核→按上下限计算并估值核",
           "hasRangeSpecificFramework": true,
           "postSubmissionPreparation": null,
           "sameParentAsMother": true,
@@ -15235,7 +15239,7 @@
       },
       "ordinaryFailureReturn": {
         "source": "资料/教学备课母本/逐题备课/M2-2025-Q17.md",
-        "firstAction": "先核$0\\le x\\le1$上$x+1>0$、$x^2-2x+2=(x-1)^2+1>0$；再设$\\frac1{(x+1)(x^2-2x+2)}=\\frac A{x+1}+\\frac{Bx+C}{x^2-2x+2}$，比较系数求常数。",
+        "firstAction": "先核区间内分母非零；设 $\\frac A{x+1}+\\frac{Bx+C}{x^2-2x+2}$，乘回成恒等式，再代分母根求系数。",
         "conditions": [
           "x²-2x+2=(x-1)²+1，区间无奇点。"
         ],
@@ -15289,16 +15293,14 @@
             "两个端点分别处理，不能对称抵消",
             "换元须同步转换微分系数和上下限"
           ],
-          "firstAction": "取固定的 $0<c<1$，分别在 $[\\varepsilon,c]$ 与 $[c,1-\\delta]$ 计算，其中 $0<\\varepsilon<c<1-\\delta<1$；两端各自有有限极限才可相加。",
+          "firstAction": "取 $0<\\varepsilon<1-\\delta<1$ 的内部截断区间，识别 $u=\\arcsin\\sqrt x$ 及其导数结构。",
           "checks": [
-            "两段是否各有有限极限",
-            "微分系数2和上下限是否同时改变",
-            "对所得原函数求导核回原式"
+            "微分系数2、换限成套、两端极限各自有限；求导核原被积式。"
           ],
           "failureReturn": {
             "teacherText": "资料/教学备课母本/逐题备课/M2-2020-Q03.md",
             "section": "本原问的为什么先这样做、第一动作、有效步骤、核对",
-            "specificStart": "取固定的 $0<c<1$，分别在 $[\\varepsilon,c]$ 与 $[c,1-\\delta]$ 计算，其中 $0<\\varepsilon<c<1-\\delta<1$；两端各自有有限极限才可相加。",
+            "specificStart": "取 $0<\\varepsilon<1-\\delta<1$ 的内部截断区间，识别 $u=\\arcsin\\sqrt x$ 及其导数结构。",
             "returnTask": "计算∫0到1 arcsin√x/√[x(1−x)] dx并选择正确值。",
             "budget": {
               "primary": [
@@ -15322,7 +15324,7 @@
           "firstAttempt": "完整原问；按真实接触和提示区分首次未见、已见或受助，不据日期预授独立",
           "requiredOutputs": "计算∫0到1 arcsin√x/√[x(1−x)] dx并选择正确值。",
           "conditionChangeAgainstMother": "母例本身，不另记异题",
-          "rangeSpecificFramework": "核积分区间及端点（异常时先分段截断）→识别整体内变量及匹配微分→同步换限计算→有异常端点时分别取极限→交所求并核系数与端点",
+          "rangeSpecificFramework": "检查坏端→内部截断识别整体微分→求原函数→两端独立单侧极限→都有限才端值相减并求导核",
           "hasRangeSpecificFramework": true,
           "postSubmissionPreparation": null,
           "sameParentAsMother": true,
@@ -15346,7 +15348,7 @@
           ],
           "withinParentPrerequisiteRangeIds": [],
           "conditions": [
-            "本问使用y=2x³，积分区间[1,2]使根号为实数。"
+            "本问使用y=2x³，被积函数在[1,2]连续有界，是普通定积分；x=2根号为0，不是坏端点。"
           ],
           "firstAction": "将前问输出代入得∫₁²2x³√(4-x²)dx",
           "checks": [
@@ -15379,7 +15381,7 @@
           "firstAttempt": "完整原问；按真实接触和提示区分首次未见、已见或受助，不据日期预授独立",
           "requiredOutputs": "计算同题初值解对应的∫₁²y(x)√(4-x²)dx。",
           "conditionChangeAgainstMother": "须对照本问完整条件与输出：计算同题初值解对应的∫₁²y(x)√(4-x²)dx。；母例所求：计算∫0到1 arcsin√x/√[x(1−x)] dx并选择正确值。",
-          "rangeSpecificFramework": "核积分区间及端点（异常时先分段截断）→识别整体内变量及匹配微分→同步换限计算→有异常端点时分别取极限→交所求并核系数与端点",
+          "rangeSpecificFramework": "接P01已定特解→核[1,2]上连续有界→u=4−x²整体换元→微分与上下限成套转换→计算并核正",
           "hasRangeSpecificFramework": true,
           "postSubmissionPreparation": null,
           "sameParentAsMother": false,
@@ -15413,7 +15415,7 @@
       },
       "ordinaryFailureReturn": {
         "source": "资料/教学备课母本/逐题备课/M2-2020-Q03.md",
-        "firstAction": "取固定的 $0<c<1$，分别在 $[\\varepsilon,c]$ 与 $[c,1-\\delta]$ 计算，其中 $0<\\varepsilon<c<1-\\delta<1$；两端各自有有限极限才可相加。",
+        "firstAction": "取 $0<\\varepsilon<1-\\delta<1$ 的内部截断区间，识别 $u=\\arcsin\\sqrt x$ 及其导数结构。",
         "conditions": [
           "内部0<x<1原式连续，两端原表达式无定义",
           "两个端点分别处理，不能对称抵消",
@@ -15707,7 +15709,7 @@
           ],
           "firstAction": "写平均值=(\\(\\frac1L\\))∫0^L f(x)dx，L=\\(\\frac{3\\pi}2\\)。",
           "checks": [
-            "先用原题导数关系建立可计算积分，再将积分值除以原区间长度得到平均值。"
+            "先用原题导数关系建立可计算积分，再将积分值除以原区间长度得到平均值。 另核端点连续给出的局部界，截去的短段积分确实趋0。"
           ],
           "failureReturn": {
             "teacherText": "资料/教学备课母本/逐题备课/M2-2016-Q21.md",
@@ -15951,14 +15953,14 @@
           "conditions": [
             "sin(t³)为奇函数，sin x为奇函数；两积分的下限都是0。"
           ],
-          "firstAction": "记F(s)=∫₀ˢsin(t³)dt，作t=-u得F(-s)=F(s)",
+          "firstAction": "记 $F(s)=\\int_0^s\\sin(t^3)\\,dt$，先判被积函数奇偶与定义域对称，再判断复合。",
           "checks": [
-            "对从0到变上限的积分作x→−x变换，连同上下限方向一起判奇偶；把原问要求的所有函数都判断完。"
+            "先核定义域关于0对称；奇被积从0积分得偶、偶被积得奇，复合逐层核负自变量。"
           ],
           "failureReturn": {
             "teacherText": "资料/教学备课母本/逐题备课/M2-2024-Q03.md",
             "section": "本原问的为什么先这样做、第一动作、有效步骤、核对",
-            "specificStart": "记F(s)=∫₀ˢsin(t³)dt，作t=-u得F(-s)=F(s)",
+            "specificStart": "记 $F(s)=\\int_0^s\\sin(t^3)\\,dt$，先判被积函数奇偶与定义域对称，再判断复合。",
             "returnTask": "判断f与g两个积分函数的奇偶性并选项。",
             "budget": {
               "primary": [
@@ -15982,7 +15984,7 @@
           "firstAttempt": "完整原问；按真实接触和提示区分首次未见、已见或受助，不据日期预授独立",
           "requiredOutputs": "判断f与g两个积分函数的奇偶性并选项。",
           "conditionChangeAgainstMother": "母例本身，不另记异题",
-          "rangeSpecificFramework": "先将负自变量代入积分函数→合法换元并记录上下限反转→用被积函数的奇偶性整理→比较定义给各个积分函数的奇偶性",
+          "rangeSpecificFramework": "核对称定义域→积分奇偶结论判外层→按内层负自变量核复合→再用积分奇偶结论→不确定时换元兜底",
           "hasRangeSpecificFramework": true,
           "postSubmissionPreparation": null,
           "sameParentAsMother": true,
@@ -16014,7 +16016,7 @@
       },
       "ordinaryFailureReturn": {
         "source": "资料/教学备课母本/逐题备课/M2-2024-Q03.md",
-        "firstAction": "记F(s)=∫₀ˢsin(t³)dt，作t=-u得F(-s)=F(s)",
+        "firstAction": "记 $F(s)=\\int_0^s\\sin(t^3)\\,dt$，先判被积函数奇偶与定义域对称，再判断复合。",
         "conditions": [
           "sin(t³)为奇函数，sin x为奇函数；两积分的下限都是0。"
         ],
@@ -16368,12 +16370,10 @@
           "conditions": [
             "f只假定连续；极限\\(\\frac{f(x)}x\\)=1；要求证明g'而非g在0连续"
           ],
-          "firstAction": "先由 $f(x)=x\\frac{f(x)}x\\to0$ 和题设连续性得到 $f(0)=0$，从而 $g(0)=0$；非零x再作 $u=xt$。",
+          "firstAction": "先由原式与连续性求零点实际值；非零参数换元，零点单列差商。",
           "checks": [
-            "f只假定连续",
-            "极限\\(\\frac{f(x)}x\\)=1",
-            "要求证明g'而非g在0连续",
-            "零点导数先用定义求，不能代入含x²分母的式子"
+            "核0/0、分子可导、分母导数在去心邻域非零和导数比极限存在；只用一次洛必达，不写f′。",
+            "零点先由差商求g′(0)，再证明非零g′趋向该值；负参数按有向积分换元，不能只证明g连续。"
           ],
           "failureReturn": {
             "teacherText": "资料/教学备课母本/逐题备课/M2-2020-Q16.md",
@@ -16402,13 +16402,13 @@
           "firstAttempt": "完整原问；按真实接触和提示区分首次未见、已见或受助，不据日期预授独立",
           "requiredOutputs": "对连续f且lim(x→0)\\(\\frac{f(x)}x\\)=1，g(x)=∫0到1 f(xt)dt，求包含x=0的完整g'(x)，并证明g'在0连续。",
           "conditionChangeAgainstMother": "母例本身，不另记异题",
-          "rangeSpecificFramework": "非零参数先换元成上限积分→用基本定理求导→零点以定义单独算→统一估计证明导数趋近点值",
+          "rangeSpecificFramework": "非零参数先换元成上限积分→用基本定理求导→零点先写实际差商→核条件后一次洛必达求积分商极限→复用该极限证明导数趋近零点导数",
           "hasRangeSpecificFramework": true,
           "postSubmissionPreparation": null,
           "sameParentAsMother": true,
           "notObserved": true,
           "preparationAdditions": [
-            "连续性先给f(0)=0。对任意ε，足够小|u|时|f(u)-u|≤ε|u|，对正负x均得|∫₀ˣf(u)du-x²/2|≤\\(\\frac{\\varepsilon x^2}2\\)；故g(x)=x/2+o(x)，且非零处导数=[x²+o(x²)-x²/2-o(x²)]/x²→\\(\\frac{1}{2}\\)。不对仅连续的f擅自求导。"
+            "零点先写差商；积分商核0/0、基本定理及分母导数条件后只用一次洛必达，再复用结果核导函数连续，不能引入未给的f′。"
           ],
           "N2ReviewSource": "方案/系统维护/整理记录/20261107-N2-全247独立复核/全247任务与接收清单.json"
         },
@@ -16471,13 +16471,13 @@
           "firstAttempt": "完整原问；按真实接触和提示区分首次未见、已见或受助，不据日期预授独立",
           "requiredOutputs": "在g仅连续时求f的全域导数并判断f′在0的连续性。",
           "conditionChangeAgainstMother": "须对照本问完整条件与输出：在g仅连续时求f的全域导数并判断f′在0的连续性。；母例所求：对连续f且lim(x→0)\\(\\frac{f(x)}x\\)=1，g(x)=∫0到1 f(xt)dt，求包含x=0的完整g'(x)，并证明g'在0连续。",
-          "rangeSpecificFramework": "非零参数先换元成上限积分→用基本定理求导→零点以定义单独算→统一估计证明导数趋近点值",
+          "rangeSpecificFramework": "非零参数先换元成上限积分→用基本定理求导→零点先写实际差商→核条件后一次洛必达求积分商极限→复用该极限证明导数趋近零点导数",
           "hasRangeSpecificFramework": true,
           "postSubmissionPreparation": null,
           "sameParentAsMother": false,
           "notObserved": true,
           "preparationAdditions": [
-            "在0直接用连续局部有界|g|≤M，|f(h)/h|≤M|h|→0，得f′(0)=0。非零处式子结合∫₀ˣ³g=g(0)x³+o(|x|³)，导数=2xg(0)+o(|x|)→0。换元在x<0时同时改变有向上下限，公式仍有效。"
+            "主法：令I(x)=∫₀ˣ³g(u)du，f(0)=0，零点实际差商为I(h)/h²。g连续保证I′(x)=3x²g(x³)，分子分母均趋0，分母导数2x在去心邻域非零，导数比(3/2)xg(x³)→0；逐侧用一次洛必达得I(x)/x²→0，故f′(0)=0。复用此极限于f′(x)=3xg(x³)−I(x)/x²，得f′在0连续。局部有界合法异解：|g|≤M时|f(h)/h|≤M|h|、|f′(x)|≤4M|x|，均趋0。负x保留有向积分，不假设g可导。"
           ],
           "N2ReviewSource": "方案/系统维护/整理记录/20261107-N2-全247独立复核/全247任务与接收清单.json"
         }
@@ -16802,16 +16802,16 @@
             "answer": "资料/教学备课母本/逐题备课/M2-2020-Q10.md",
             "identity": "公开邻类的工具/条件支持，不是本类型直接异题",
             "completeTask": "计算累次积分∫0到1 dy∫√y到1 √(x³+1) dx。",
-            "actualFirstAction": "将√y≤x≤1、0≤y≤1改写为0≤x≤1、0≤y≤x²",
+            "actualFirstAction": "先写旧域0≤y≤1、√y≤x≤1，列边界y=0、x=1、y=x²，求交点(0,0)、(1,0)、(1,1)。",
             "preparedSteps": [
-              "从原上下限写不等式",
-              "原式规定$0\\le y\\le 1$且$\\sqrt{y}\\le x\\le 1$，所以$x$非负。平方得到$y\\le x^{2}$；合起来等价$0\\le x\\le 1$、$0\\le y\\le x^{2}$，不能把负$x$分支加进去。",
-              "先积不出现的变量",
-              "换序得$\\int _{0}^{1}dx\\int _{0}^{x^2}\\sqrt{1+x^{3}}dy$。对$y$积分时根式是常数，乘上长度$x^{2}$，化成$\\int _{0}^{1}x^{2}\\sqrt{1+x^{3}}dx$。",
-              "做带上下限的换元",
-              "设$u=1+x^{3}$，$du=3x^{2}dx$，$x=0,1$对应$u=1,2$，故为$(\\frac{1}{3})\\int _{1}^{2}\\sqrt{u} du=(\\frac{2}{9})[u^{\\frac{3}{2}}]_{1}^{2}=\\frac{2(2\\sqrt2-1)}9$。",
-              "核对区域与符号",
-              "区域在抛物线$y=x^{2}$下方、$x$轴上方。被积函数和区域面积皆正，结果应正；交换积分次序保留同一区域，不能只交换$dx$、$dy$。"
+              "从原上下限写区域并画边界",
+              "旧域是$0\\le y\\le1,\\sqrt y\\le x\\le1$。边界交于$(0,0),(1,0),(1,1)$；由$x\\ge\\sqrt y\\ge0$得$y\\le x^2$。反过来，$0\\le x\\le1,0\\le y\\le x^2$推出$y\\le1$及$\\sqrt y\\le x$，所以两组不等式等价，没有负$x$分支。",
+              "选择内层能算的次序",
+              "里层$u=1+x^3$的微分是$du=3x^2dx$，原式没有$x^2$因子。改成先积$y$，固定$x$时从$y=0$进入、从$y=x^2$离开，根式对$y$是常数，故$I=\\int_0^1x^2\\sqrt{1+x^3}\\,dx$。这里乘的是切片长度，不是把被积函数改掉。",
+              "换元时同时换微分与上下限",
+              "令$u=1+x^3$，$du=3x^2dx$；$x=0,1$对应$u=1,2$。于是$I=\\frac13\\int_1^2\\sqrt u\\,du=\\frac29(2\\sqrt2-1)$。",
+              "用内外点、面积和符号验算",
+              "$(\\frac12,\\frac18)$满足新旧两组不等式，$(\\frac12,\\frac12)$两组都不满足。区域面积$S=\\int_0^1x^2dx=\\frac13$，且$1\\le\\sqrt{1+x^3}\\le\\sqrt2$，故$\\frac13\\le I\\le\\frac{\\sqrt2}3$；所得约$0.406$符合必要界。代点和估值只能查错，不能代替区域等价与计算。"
             ],
             "sourceSHA256": "15025be231a3c711f0f10eaa2c1552b4ebecd0241b7f96fc701b0e7330f4902a"
           },
@@ -16824,11 +16824,11 @@
             "completeTask": "对连续f且lim(x→0)\\(\\frac{f(x)}x\\)=1，g(x)=∫0到1 f(xt)dt，求包含x=0的完整g'(x)，并证明g'在0连续。",
             "actualFirstAction": "先由 $f(x)=x\\frac{f(x)}x\\to0$ 和题设连续性得到 $f(0)=0$，从而 $g(0)=0$；非零x再作 $u=xt$。",
             "preparedSteps": [
-              "连续性与\\(\\frac{f(x)}x\\)→1给f(0)=0，故g(0)=0。x≠0令u=xt（x<0也按有向积分），g(x)=(\\(\\frac1x\\))∫₀ˣf(u)du，FTC及商求导给g′(x)=\\(\\frac{xf(x)-\\int_0^x f(u)\\,du}{x^2}\\)。",
-              "写f(u)=u+r(u)，r(u)=o(u)。对任意ε>0，小邻域内|r(u)|≤ε|u|，于是|∫₀ˣr(u)du|≤\\(\\frac{\\varepsilon x^2}2\\)，对x正负均成立。",
-              "\\(\\frac{g(x)}x\\)=\\(\\frac{1}{2}\\)+(\\(\\frac1{x^2}\\))∫₀ˣr(u)du→\\(\\frac{1}{2}\\)。按导数定义得g′(0)=\\(\\frac{1}{2}\\)。",
-              "非零x时g′(x)=\\(\\frac{1}{2}\\)+\\(\\frac{r(x)}x\\)−(\\(\\frac1{x^2}\\))∫₀ˣr(u)du，与\\(\\frac{1}{2}\\)之差绝对值≤\\(\\frac{3\\varepsilon}2\\)，故g′(x)→\\(\\frac{1}{2}\\)=g′(0)，证明0处连续。",
-              "最终g′(x)为上述x≠0公式，x=0时为\\(\\frac{1}{2}\\)。只知f连续，绝不能直接把f(xt)按x求导而引入未给的f′。"
+              "由$f(x)=x\\frac{f(x)}x\\to0$与连续性得$f(0)=0$，故$g(0)=0$。非零$x$令$u=xt$，负$x$保留有向积分，得到$g(x)=\\frac{I(x)}x$，其中$I(x)=\\int_0^xf(u)du$。由连续性和商法则，$g′(x)=\\frac{xf(x)-I(x)}{x^2}$。",
+              "求$L=\\lim_{x\\to0}\\frac{I(x)}{x^2}$：分子、分母都趋0；连续性保证$I′(x)=f(x)$；分母导数$2x$在去心邻域非零；导数比$\\frac{f(x)}{2x}\\to\\frac12$存在。逐侧使用一次洛必达得$L=\\frac12$，两侧相同。",
+              "零点不能代含$x^2$分母的公式。按定义，$g′(0)=\\lim_{h\\to0}\\frac{g(h)-g(0)}h=\\lim_{h\\to0}\\frac{I(h)}{h^2}=\\frac12$。",
+              "非零$x$时，$g′(x)=\\frac{f(x)}x-\\frac{I(x)}{x^2}\\to1-\\frac12=\\frac12=g′(0)$，所以导函数在0连续；两处复用同一积分商极限，未对$f$求导。",
+              "完整答案：$x\\ne0$时$g′(x)=\\frac{xf(x)-I(x)}{x^2}$；$x=0$时$g′(0)=\\frac12$；且$g′$在0连续。不增加$f$可导假设。"
             ],
             "sourceSHA256": "caa47dfca77813b662ca6661fd5109fb234ea32e48758b3e24c8fa993b4390d6"
           }
@@ -16999,15 +16999,14 @@
           "conditions": [
             "f在[0,1]二阶可导；f″>0在全开区间成立；∫f=0。"
           ],
-          "firstAction": "写中点切线T(x)=f(\\(\\frac{1}{2}\\))+f′(\\(\\frac{1}{2}\\))(x−\\(\\frac{1}{2}\\))。",
+          "firstAction": "核 $f''$ 的符号能否用凸性积分界，并把区间平均值写成已知积分除区间长。",
           "checks": [
-            "f′符号不能控制中点低于平均值",
-            "严格号来自非零长度区间上的严格差"
+            "各反例先核积分条件和导数符号；严格中点界不是仅凭单调；最终选D。"
           ],
           "failureReturn": {
             "teacherText": "资料/教学备课母本/逐题备课/M2-2018-Q04.md",
             "section": "本原问的为什么先这样做、第一动作、有效步骤、核对",
-            "specificStart": "写中点切线T(x)=f(\\(\\frac{1}{2}\\))+f′(\\(\\frac{1}{2}\\))(x−\\(\\frac{1}{2}\\))。",
+            "specificStart": "核 $f''$ 的符号能否用凸性积分界，并把区间平均值写成已知积分除区间长。",
             "returnTask": "在四个导数符号条件中选择能推出f(\\(\\frac{1}{2}\\))<0者。",
             "budget": {
               "primary": [
@@ -17031,7 +17030,7 @@
           "firstAttempt": "完整原问；按真实接触和提示区分首次未见、已见或受助，不据日期预授独立",
           "requiredOutputs": "在四个导数符号条件中选择能推出f(\\(\\frac{1}{2}\\))<0者。",
           "conditionChangeAgainstMother": "母例本身，不另记异题",
-          "rangeSpecificFramework": "统一比较区间与对象→由符号/单调/凹凸给合法点态界→积分并核严格号来源→必要时给反例排除其余",
+          "rangeSpecificFramework": "小题核凸性→直接用已证中点/平均值界→特例排除非必然项→拿不准回切线或弦的积分证明",
           "hasRangeSpecificFramework": true,
           "postSubmissionPreparation": null,
           "sameParentAsMother": true,
@@ -17088,7 +17087,7 @@
           "firstAttempt": "完整原问；按真实接触和提示区分首次未见、已见或受助，不据日期预授独立",
           "requiredOutputs": "比较M、N、K。",
           "conditionChangeAgainstMother": "须对照本问完整条件与输出：比较M、N、K。；母例所求：在四个导数符号条件中选择能推出f(\\(\\frac{1}{2}\\))<0者。",
-          "rangeSpecificFramework": "统一比较区间与对象→由符号/单调/凹凸给合法点态界→积分并核严格号来源→必要时给反例排除其余",
+          "rangeSpecificFramework": "核对称消奇项→取M=π作基准→点态不等式比较K与N并说明正长度严格性→合并K>M>N",
           "hasRangeSpecificFramework": true,
           "postSubmissionPreparation": null,
           "sameParentAsMother": false,
@@ -17114,15 +17113,14 @@
           "conditions": [
             "f(−1)=f(1)=1、f(0)=−1，使两条分段弦的积分恰为0。"
           ],
-          "firstAction": "画三点(−1,1)、(0,−1)、(1,1)，写两段弦方程。",
+          "firstAction": "把区间按已知中间点分成两半，对每半用凸函数的弦上界积分结论。",
           "checks": [
-            "只用两端(−1,1)的总弦得不到负号",
-            "凸性不等于偶性"
+            "分别用半区间弦，不能只用大区间总弦；凸性不等于偶性，核特例的所有条件。"
           ],
           "failureReturn": {
             "teacherText": "资料/教学备课母本/逐题备课/M2-2017-Q02.md",
             "section": "本原问的为什么先这样做、第一动作、有效步骤、核对",
-            "specificStart": "画三点(−1,1)、(0,−1)、(1,1)，写两段弦方程。",
+            "specificStart": "把区间按已知中间点分成两半，对每半用凸函数的弦上界积分结论。",
             "returnTask": "在四个积分比较命题中找出必然成立者。",
             "budget": {
               "primary": [
@@ -17146,7 +17144,7 @@
           "firstAttempt": "完整原问；按真实接触和提示区分首次未见、已见或受助，不据日期预授独立",
           "requiredOutputs": "在四个积分比较命题中找出必然成立者。",
           "conditionChangeAgainstMother": "须对照本问完整条件与输出：在四个积分比较命题中找出必然成立者。；母例所求：在四个导数符号条件中选择能推出f(\\(\\frac{1}{2}\\))<0者。",
-          "rangeSpecificFramework": "统一比较区间与对象→由符号/单调/凹凸给合法点态界→积分并核严格号来源→必要时给反例排除其余",
+          "rangeSpecificFramework": "小题按区间分段→用已证弦上界的积分结论→相加比较→合法特例排除左右关系→通法点态界兜底",
           "hasRangeSpecificFramework": true,
           "postSubmissionPreparation": null,
           "sameParentAsMother": false,
@@ -17215,7 +17213,7 @@
           "firstAttempt": "完整原问；按真实接触和提示区分首次未见、已见或受助，不据日期预授独立",
           "requiredOutputs": "严格比较三个定积分的大小",
           "conditionChangeAgainstMother": "须对照本问完整条件与输出：严格比较三个定积分的大小；母例所求：在四个导数符号条件中选择能推出f(\\(\\frac{1}{2}\\))<0者。",
-          "rangeSpecificFramework": "统一比较区间与对象→由符号/单调/凹凸给合法点态界→积分并核严格号来源→必要时给反例排除其余",
+          "rangeSpecificFramework": "小题核凸性→直接用已证中点/平均值界→特例排除非必然项→拿不准回切线或弦的积分证明",
           "hasRangeSpecificFramework": true,
           "postSubmissionPreparation": null,
           "sameParentAsMother": false,
@@ -17252,7 +17250,7 @@
       },
       "ordinaryFailureReturn": {
         "source": "资料/教学备课母本/逐题备课/M2-2018-Q04.md",
-        "firstAction": "写中点切线T(x)=f(\\(\\frac{1}{2}\\))+f′(\\(\\frac{1}{2}\\))(x−\\(\\frac{1}{2}\\))。",
+        "firstAction": "核 $f''$ 的符号能否用凸性积分界，并把区间平均值写成已知积分除区间长。",
         "conditions": [
           "f在[0,1]二阶可导；f″>0在全开区间成立；∫f=0。"
         ],
@@ -17715,10 +17713,9 @@
             "四项积分均从0到正无穷，有限区间上连续。",
             "C项分母是用户题图中的 \\(1+x^2\\)。"
           ],
-          "firstAction": "把上限 \\(+\\infty\\) 改为 \\(R>0\\)，先算定积分，再令 \\(R\\to+\\infty\\)。",
+          "firstAction": "先核四项在有限区间连续、非负，再在无穷端逐项找可比较的幂函数。",
           "checks": [
-            "先检查瑕点及积分区间，再核极限是否有限；不能把积分趋于正无穷叫收敛。",
-            "C项保留平方，四个选项分别判断。"
+            "比较先核非负与方向；各项在0附近连续；D用截断对数再核，不能把积分无穷叫收敛。"
           ],
           "failureReturn": {
             "teacherText": "资料/教学备课母本/逐题备课/M2-2019-Q03.md",
@@ -17747,7 +17744,7 @@
           "firstAttempt": "完整原问；按真实接触和提示区分首次未见、已见或受助，不据日期预授独立",
           "requiredOutputs": "判断四个反常积分中发散的一项。",
           "conditionChangeAgainstMother": "母例本身，不另记异题",
-          "rangeSpecificFramework": "确认瑕点及无穷端点→分别截断，能求原函数则计算极限，不能直接求则按条件比较→有限极限判收敛，否则判发散→按题目要求选项。",
+          "rangeSpecificFramework": "定位各坏端→小题非负主导阶/上下界比较→发散候选截断确认→不确定回完整积分通法→各端条件齐全",
           "hasRangeSpecificFramework": true,
           "postSubmissionPreparation": null,
           "sameParentAsMother": true,
@@ -18462,18 +18459,19 @@
           ],
           "withinParentPrerequisiteRangeIds": [],
           "conditions": [
-            "区域为0≤y≤x²、0≤x≤1；根式内为x³+1"
+            "根号条件给y≥0，√y≤x给x≥0；只有在非负分支才能平方反解",
+            "换序须保留同一区域，不改变被积函数"
           ],
-          "firstAction": "将√y≤x≤1、0≤y≤1改写为0≤x≤1、0≤y≤x²",
+          "firstAction": "先写旧域0≤y≤1、√y≤x≤1，列边界y=0、x=1、y=x²，求交点(0,0)、(1,0)、(1,1)。",
           "checks": [
-            "区域为0≤y≤x²、0≤x≤1",
-            "根式内为x³+1",
-            "换序改变上下限，不改变被积函数或区域"
+            "内点(1/2,1/8)和外点(1/2,1/2)在新旧两种域描述中判断一致",
+            "结果在[1/3,√2/3]且为正；估值通过不等于已证明结果",
+            "填空快版只在被积函数不含内层变量时直接乘切片长度"
           ],
           "failureReturn": {
             "teacherText": "资料/教学备课母本/逐题备课/M2-2020-Q10.md",
             "section": "本原问的为什么先这样做、第一动作、有效步骤、核对",
-            "specificStart": "将√y≤x≤1、0≤y≤1改写为0≤x≤1、0≤y≤x²",
+            "specificStart": "先写旧域0≤y≤1、√y≤x≤1，列边界y=0、x=1、y=x²，求交点(0,0)、(1,0)、(1,1)。",
             "returnTask": "计算累次积分∫0到1 dy∫√y到1 √(x³+1) dx。",
             "budget": {
               "primary": [
@@ -18497,7 +18495,7 @@
           "firstAttempt": "完整原问；按真实接触和提示区分首次未见、已见或受助，不据日期预授独立",
           "requiredOutputs": "计算累次积分∫0到1 dy∫√y到1 √(x³+1) dx。",
           "conditionChangeAgainstMother": "母例本身，不另记异题",
-          "rangeSpecificFramework": "把旧上下限还原为同一区域→画边界与扫描线→按新方向分块写限→核覆盖后积分或匹配选项",
+          "rangeSpecificFramework": "写域→画域（边界、交点、内点）→选次序（先核内层可算）→穿线定限（进下出上，换界分块，两段相加）→代内外点核域，再积分或匹配选项；填空可乘切片长度并估值，选择只定限，必要时代点或代函数排除",
           "hasRangeSpecificFramework": true,
           "postSubmissionPreparation": null,
           "sameParentAsMother": true,
@@ -18554,7 +18552,7 @@
           "firstAttempt": "完整原问；按真实接触和提示区分首次未见、已见或受助，不据日期预授独立",
           "requiredOutputs": "计算给定\\(\\frac{\\tan x}{x}\\)的三角区域累次积分。",
           "conditionChangeAgainstMother": "须对照本问完整条件与输出：计算给定\\(\\frac{\\tan x}{x}\\)的三角区域累次积分。；母例所求：计算累次积分∫0到1 dy∫√y到1 √(x³+1) dx。",
-          "rangeSpecificFramework": "把旧上下限还原为同一区域→画边界与扫描线→按新方向分块写限→核覆盖后积分或匹配选项",
+          "rangeSpecificFramework": "写域→画域（边界、交点、内点）→选次序（先核内层可算）→穿线定限（进下出上，换界分块，两段相加）→代内外点核域，再积分或匹配选项；填空可乘切片长度并估值，选择只定限，必要时代点或代函数排除",
           "hasRangeSpecificFramework": true,
           "postSubmissionPreparation": null,
           "sameParentAsMother": false,
@@ -18580,14 +18578,16 @@
           "conditions": [
             "4-x²≤y≤4、-2≤x≤2；f只有连续性，没有偶性。"
           ],
-          "firstAction": "由区域得0≤y≤4",
+          "firstAction": "写原域−2≤x≤2、4−x²≤y≤4，列边界和交点，再取水平切片。",
           "checks": [
-            "按原不等式分别确定两侧区域；要将右半积分倍乘2，须同时核区域和被积函数在所用变换下的关系。"
+            "水平切片的左右两段要相加，不填满中间空白",
+            "代点或代函数只能排除；若未锁定唯一项，返回五步定限",
+            "区域对称不保证任意连续f两侧积分相等"
           ],
           "failureReturn": {
             "teacherText": "资料/教学备课母本/逐题备课/M2-2025-Q05.md",
             "section": "本原问的为什么先这样做、第一动作、有效步骤、核对",
-            "specificStart": "由区域得0≤y≤4",
+            "specificStart": "写原域−2≤x≤2、4−x²≤y≤4，列边界和交点，再取水平切片。",
             "returnTask": "求抛物线与水平线区域累次积分的正确换序式。",
             "budget": {
               "primary": [
@@ -18611,7 +18611,7 @@
           "firstAttempt": "完整原问；按真实接触和提示区分首次未见、已见或受助，不据日期预授独立",
           "requiredOutputs": "求抛物线与水平线区域累次积分的正确换序式。",
           "conditionChangeAgainstMother": "须对照本问完整条件与输出：求抛物线与水平线区域累次积分的正确换序式。；母例所求：计算累次积分∫0到1 dy∫√y到1 √(x³+1) dx。",
-          "rangeSpecificFramework": "把旧上下限还原为同一区域→画边界与扫描线→按新方向分块写限→核覆盖后积分或匹配选项",
+          "rangeSpecificFramework": "写域→画域（边界、交点、内点）→选次序（先核内层可算）→穿线定限（进下出上，换界分块，两段相加）→代内外点核域，再积分或匹配选项；填空可乘切片长度并估值，选择只定限，必要时代点或代函数排除",
           "hasRangeSpecificFramework": true,
           "postSubmissionPreparation": null,
           "sameParentAsMother": false,
@@ -18637,14 +18637,16 @@
           "conditions": [
             "\\(\\frac{\\pi}{6}\\)≤x≤\\(\\frac{\\pi}{2}\\)上sin x单调增加；sin x≤y≤1。"
           ],
-          "firstAction": "由区域最低点得\\(\\frac{1}{2}\\)≤y≤1",
+          "firstAction": "先写π/6≤x≤π/2、sin x≤y≤1，标边界及最低交点，再求y投影。",
           "checks": [
-            "从原区域重写截线不等式，核x与arcsin y的位置；由实际边界确定y下限，不默认0。"
+            "内点(π/3,0.9)应被正确换序域包含",
+            "sin在原x区间递增，反解为x≤arcsin y，不反向",
+            "反例只排除；边界等价仍由完整上下限说明"
           ],
           "failureReturn": {
             "teacherText": "资料/教学备课母本/逐题备课/M2-2024-Q06.md",
             "section": "本原问的为什么先这样做、第一动作、有效步骤、核对",
-            "specificStart": "由区域最低点得\\(\\frac{1}{2}\\)≤y≤1",
+            "specificStart": "先写π/6≤x≤π/2、sin x≤y≤1，标边界及最低交点，再求y投影。",
             "returnTask": "选出原累次积分交换积分次序后的等价表达式。",
             "budget": {
               "primary": [
@@ -18668,7 +18670,7 @@
           "firstAttempt": "完整原问；按真实接触和提示区分首次未见、已见或受助，不据日期预授独立",
           "requiredOutputs": "选出原累次积分交换积分次序后的等价表达式。",
           "conditionChangeAgainstMother": "须对照本问完整条件与输出：选出原累次积分交换积分次序后的等价表达式。；母例所求：计算累次积分∫0到1 dy∫√y到1 √(x³+1) dx。",
-          "rangeSpecificFramework": "把旧上下限还原为同一区域→画边界与扫描线→按新方向分块写限→核覆盖后积分或匹配选项",
+          "rangeSpecificFramework": "写域→画域（边界、交点、内点）→选次序（先核内层可算）→穿线定限（进下出上，换界分块，两段相加）→代内外点核域，再积分或匹配选项；填空可乘切片长度并估值，选择只定限，必要时代点或代函数排除",
           "hasRangeSpecificFramework": true,
           "postSubmissionPreparation": null,
           "sameParentAsMother": false,
@@ -18736,7 +18738,7 @@
           "firstAttempt": "完整原问；按真实接触和提示区分首次未见、已见或受助，不据日期预授独立",
           "requiredOutputs": "计算给定累次积分并对应选项",
           "conditionChangeAgainstMother": "须对照本问完整条件与输出：计算给定累次积分并对应选项；母例所求：计算累次积分∫0到1 dy∫√y到1 √(x³+1) dx。",
-          "rangeSpecificFramework": "把旧上下限还原为同一区域→画边界与扫描线→按新方向分块写限→核覆盖后积分或匹配选项",
+          "rangeSpecificFramework": "写域→画域（边界、交点、内点）→选次序（先核内层可算）→穿线定限（进下出上，换界分块，两段相加）→代内外点核域，再积分或匹配选项；填空可乘切片长度并估值，选择只定限，必要时代点或代函数排除",
           "hasRangeSpecificFramework": true,
           "postSubmissionPreparation": null,
           "sameParentAsMother": false,
@@ -18803,9 +18805,10 @@
       },
       "ordinaryFailureReturn": {
         "source": "资料/教学备课母本/逐题备课/M2-2020-Q10.md",
-        "firstAction": "将√y≤x≤1、0≤y≤1改写为0≤x≤1、0≤y≤x²",
+        "firstAction": "先写旧域0≤y≤1、√y≤x≤1，列边界y=0、x=1、y=x²，求交点(0,0)、(1,0)、(1,1)。",
         "conditions": [
-          "区域为0≤y≤x²、0≤x≤1；根式内为x³+1"
+          "根号条件给y≥0，√y≤x给x≥0；只有在非负分支才能平方反解",
+          "换序须保留同一区域，不改变被积函数"
         ],
         "returnTo": "原问M2-2020-Q10-WHOLE全部未交输出：计算累次积分∫0到1 dy∫√y到1 √(x³+1) dx。",
         "slot": {
@@ -18887,7 +18890,7 @@
           "firstAttempt": "完整原问；按真实接触和提示区分首次未见、已见或受助，不据日期预授独立",
           "requiredOutputs": "计算给定三角区域上的有理式二重积分。",
           "conditionChangeAgainstMother": "母例本身，不另记异题",
-          "rangeSpecificFramework": "先核区域在指定变换下不变→逐项检查被积式奇偶→只消去相应奇项→计算剩余并检查符号",
+          "rangeSpecificFramework": "画域→查对称三核（区域不变、面积不变、整项变号）→只消满足条件的整项→剩余按直角或极坐标主干定限计算并验算",
           "hasRangeSpecificFramework": true,
           "postSubmissionPreparation": null,
           "sameParentAsMother": true,
@@ -18914,14 +18917,14 @@
           "conditions": [
             "第一象限及乘积界\\(\\frac13\\le xy\\le3\\)，比值界\\(\\frac13\\le\\frac yx\\le3\\)。"
           ],
-          "firstAction": "验证交换x、y保持两组边界，消去x-y项",
+          "firstAction": "写第一象限、乘积界与比值界，逐条验证交换x、y保持区域，再查面积和被积项。",
           "checks": [
             "先核区域在所用对称变换下保持不变，再处理相反被积项；完整保留第一象限限制。"
           ],
           "failureReturn": {
             "teacherText": "资料/教学备课母本/逐题备课/M2-2024-Q17.md",
             "section": "本原问的为什么先这样做、第一动作、有效步骤、核对",
-            "specificStart": "验证交换x、y保持两组边界，消去x-y项",
+            "specificStart": "写第一象限、乘积界与比值界，逐条验证交换x、y保持区域，再查面积和被积项。",
             "returnTask": "计算第一象限给定双曲线与直线围成区域上的∬(1+x-y)。",
             "budget": {
               "primary": [
@@ -18945,7 +18948,7 @@
           "firstAttempt": "完整原问；按真实接触和提示区分首次未见、已见或受助，不据日期预授独立",
           "requiredOutputs": "计算第一象限给定双曲线与直线围成区域上的∬(1+x-y)。",
           "conditionChangeAgainstMother": "须对照本问完整条件与输出：计算第一象限给定双曲线与直线围成区域上的∬(1+x-y)。；母例所求：计算给定三角区域上的有理式二重积分。",
-          "rangeSpecificFramework": "先核区域在指定变换下不变→逐项检查被积式奇偶→只消去相应奇项→计算剩余并检查符号",
+          "rangeSpecificFramework": "画域→查对称三核（区域不变、面积不变、整项变号）→只消满足条件的整项→剩余按直角或极坐标主干定限计算并验算",
           "hasRangeSpecificFramework": true,
           "postSubmissionPreparation": null,
           "sameParentAsMother": false,
@@ -19002,7 +19005,7 @@
           "firstAttempt": "完整原问；按真实接触和提示区分首次未见、已见或受助，不据日期预授独立",
           "requiredOutputs": "计算两块累次积分之和。",
           "conditionChangeAgainstMother": "须对照本问完整条件与输出：计算两块累次积分之和。；母例所求：计算给定三角区域上的有理式二重积分。",
-          "rangeSpecificFramework": "先核区域在指定变换下不变→逐项检查被积式奇偶→只消去相应奇项→计算剩余并检查符号",
+          "rangeSpecificFramework": "画域→查对称三核（区域不变、面积不变、整项变号）→只消满足条件的整项→剩余按直角或极坐标主干定限计算并验算",
           "hasRangeSpecificFramework": true,
           "postSubmissionPreparation": null,
           "sameParentAsMother": false,
@@ -19091,7 +19094,9 @@
           ],
           "firstAction": "把x²+y²≤2y配成x²+(y−1)²≤1，确定圆心(0,1)与半径1，给下一步平移极坐标提供正确中心。",
           "checks": [
-            "不能把原点当圆心直接用r≤1。"
+            "反射核区域、面积和整项变号，常数项不能被消去",
+            "真实圆心为(0,1)，面积元仍乘r",
+            "平方项非负，结果不小于圆面积π；完整展开也是可接受异解"
           ],
           "failureReturn": {
             "teacherText": "资料/教学备课母本/逐题备课/M2-2017-Q20.md",
@@ -19120,7 +19125,7 @@
           "firstAttempt": "完整原问；按真实接触和提示区分首次未见、已见或受助，不据日期预授独立",
           "requiredOutputs": "计算圆盘x²+y²≤2y上(x+1)²的积分。",
           "conditionChangeAgainstMother": "母例本身，不另记异题",
-          "rangeSpecificFramework": "配方确定真实圆心与角域→选择原点/平移极坐标→同时改被积式和带r面积元→积分并核范围覆盖",
+          "rangeSpecificFramework": "写域画域→选极点与坐标→图和径界非负共同定角域→沿射线定进出径界→被积式、面积元r与上下限三件套同换→积分后核面积和符号",
           "hasRangeSpecificFramework": true,
           "postSubmissionPreparation": null,
           "sameParentAsMother": true,
@@ -19363,7 +19368,7 @@
           "firstAttempt": "完整原问；按真实接触和提示区分首次未见、已见或受助，不据日期预授独立",
           "requiredOutputs": "求给定半圆与直线区域上的二重积分",
           "conditionChangeAgainstMother": "须对照本问完整条件与输出：求给定半圆与直线区域上的二重积分；母例所求：计算圆盘x²+y²≤2y上(x+1)²的积分。",
-          "rangeSpecificFramework": "按实际边界确定极径与角域（圆界时才配方或平移）→必要时分块且核覆盖→同时变换被积式和带r面积元→计算原问所求并核不重不漏",
+          "rangeSpecificFramework": "写域画域→选极点与坐标→图和径界非负共同定角域→沿射线定进出径界→被积式、面积元r与上下限三件套同换→积分后核面积和符号",
           "hasRangeSpecificFramework": true,
           "postSubmissionPreparation": null,
           "sameParentAsMother": false,
@@ -19430,7 +19435,7 @@
           "firstAttempt": "完整原问；按真实接触和提示区分首次未见、已见或受助，不据日期预授独立",
           "requiredOutputs": "计算由绝对值直线与上半圆围成区域上的二重积分。",
           "conditionChangeAgainstMother": "须对照本问完整条件与输出：计算由绝对值直线与上半圆围成区域上的二重积分。；母例所求：计算圆盘x²+y²≤2y上(x+1)²的积分。",
-          "rangeSpecificFramework": "按实际边界确定极径与角域（圆界时才配方或平移）→必要时分块且核覆盖→同时变换被积式和带r面积元→计算原问所求并核不重不漏",
+          "rangeSpecificFramework": "写域画域→选极点与坐标→图和径界非负共同定角域→沿射线定进出径界→被积式、面积元r与上下限三件套同换→积分后核面积和符号",
           "hasRangeSpecificFramework": true,
           "postSubmissionPreparation": null,
           "sameParentAsMother": false,
@@ -19564,7 +19569,7 @@
           "firstAttempt": "完整原问；按真实接触和提示区分首次未见、已见或受助，不据日期预授独立",
           "requiredOutputs": "计算给定非圆区域上的二重积分",
           "conditionChangeAgainstMother": "母例本身，不另记异题",
-          "rangeSpecificFramework": "把直角边界改写成角度及径界→必要时按角度分块→核被积式和面积元→计算后核各块不重漏",
+          "rangeSpecificFramework": "写域画域→由径向边界选极坐标→图和径界非负共同定角域→沿射线解非圆径界→三件套同换→积分后核面积和符号",
           "hasRangeSpecificFramework": true,
           "postSubmissionPreparation": null,
           "sameParentAsMother": true,
@@ -19681,7 +19686,7 @@
           "firstAttempt": "完整原问；按真实接触和提示区分首次未见、已见或受助，不据日期预授独立",
           "requiredOutputs": "计算两圆盘交集上∬(x-y)²。",
           "conditionChangeAgainstMother": "母例本身，不另记异题",
-          "rangeSpecificFramework": "先辨两圆盘公共部分与象限→写两径向上界并求交换大小的分界角→按较小上界分块→核区域与被积式的对称性后合并积分→完整代限并核非负性",
+          "rangeSpecificFramework": "写域画域→选原点极坐标→核角域→各射线取交集较小径上界并在换界角分块→核对称后算半域或全域→面积与符号核",
           "hasRangeSpecificFramework": true,
           "postSubmissionPreparation": null,
           "sameParentAsMother": true,
@@ -19886,7 +19891,9 @@
           ],
           "firstAction": "令r=√(x²+y²)，由r≤|x|+|y|≤\\(\\frac{\\pi}{2}\\)。",
           "checks": [
-            "边界r=0或\\(\\frac{\\pi}{2}\\)允许等号，不妨碍正面积内严格积分不等式；其他选项次序错误。"
+            "中间值只猜次序，必须补整个区间的不等式",
+            "积分严格不等式须有连续正差及正面积依据",
+            "不得用积分中值定理给三个积分强行选同一个中值点"
           ],
           "failureReturn": {
             "teacherText": "资料/教学备课母本/逐题备课/M2-2019-Q05.md",
@@ -19915,7 +19922,7 @@
           "firstAttempt": "完整原问；按真实接触和提示区分首次未见、已见或受助，不据日期预授独立",
           "requiredOutputs": "比较三个二重积分的大小",
           "conditionChangeAgainstMother": "母例本身，不另记异题",
-          "rangeSpecificFramework": "把各积分统一到同一区域→比较被积函数的点态大小→用保号/严格区间推出积分序→核不能仅比区域面积",
+          "rangeSpecificFramework": "统一区域与径向变量范围→中间值只试猜次序→用区间恒成立的不等式确认不交叉→以正面积上的严格正差推积分序；拿不准回求导证明",
           "hasRangeSpecificFramework": true,
           "postSubmissionPreparation": null,
           "sameParentAsMother": true,
@@ -19978,7 +19985,7 @@
     },
     {
       "typeId": "J08",
-      "name": "区域比例换元的二重积分",
+      "name": "内层比例换元的二重积分",
       "family": "二重积分",
       "classification": "按完整任务与可复用主线分组；范围专用框架优先，不机械统一方法",
       "motherRangeId": "M2-2020-Q19-WHOLE",
@@ -20035,7 +20042,7 @@
           "firstAttempt": "完整原问；按真实接触和提示区分首次未见、已见或受助，不据日期预授独立",
           "requiredOutputs": "计算x=1、x=2、y=x及x轴围成的区域D上的二重积分∬D \\(\\frac{\\sqrt{x^2+y^2}}x\\) dxdy。",
           "conditionChangeAgainstMother": "母例本身，不另记异题",
-          "rangeSpecificFramework": "选比例代换使根式分离尺度→核新域及微分因子→利用已教根式原函数计算→回核变量范围",
+          "rangeSpecificFramework": "写域画域→按直角坐标穿线定限→内层变量按外层变量比例作一元换元→同时换微分和内层限→外层积分并回核换元因子",
           "hasRangeSpecificFramework": true,
           "postSubmissionPreparation": null,
           "sameParentAsMother": true,
@@ -24302,12 +24309,12 @@
             "preparedSteps": [
               "先找圆心",
               "$x^{2}+y^{2}\\le 2y$改写为$x^{2}+(y-1)^{2}\\le 1$。圆心$(0,1)$、半径$1$；不要误作以原点为圆心。",
-              "以真正圆心作极坐标",
-              "设$x=r \\cos \\theta$、$y=1+r \\sin \\theta$。$r$从$0$到$1$，$\\theta$从$0$到$2\\pi$，面积元$dxdy=r drd\\theta$。平移没有改变面积比例，径向因子$r$仍必须保留。",
-              "完整展开再逐项计算",
-              "$I=\\int _{0}^{2\\pi }\\int _{0}^{1}(r \\cos \\theta +1)^{2}r drd\\theta$。展开得到$r^{3}\\cos ^{2}\\theta +2r^{2}\\cos \\theta +r$。利用$\\int_0^{2\\pi}\\cos^2\\theta\\,d\\theta=\\pi$、$\\int_0^{2\\pi}\\cos\\theta\\,d\\theta=0$、$\\int_0^{2\\pi}1\\,d\\theta=2\\pi$，得$I=(\\frac14)\\pi +(\\frac23)\\cdot 0+(\\frac12)\\cdot 2\\pi =\\frac{5\\pi}{4}$。",
+              "查对称后只积剩余项",
+              "圆盘关于$y$轴对称，反射$(x,y)\\mapsto(-x,y)$保持区域和面积，$2x$整项变号，因此$\\iint_D2x=0$。先展开$(x+1)^2=x^2+2x+1$，常数项贡献面积$\\pi$，剩下只算$x^2$。设$x=r\\cos\\theta,y=1+r\\sin\\theta$，$0\\le r\\le1,0\\le\\theta\\le2\\pi$，面积元仍是$r\\,dr\\,d\\theta$。",
+              "计算剩余平方项并加回面积",
+              "$\\iint_Dx^2=\\int_0^{2\\pi}\\int_0^1r^3\\cos^2\\theta\\,dr\\,d\\theta=\\frac\\pi4$，故$I=\\frac\\pi4+\\pi=\\frac{5\\pi}4$。原完整展开$(r\\cos\\theta+1)^2r$逐项积分的路线也正确，仍接受。",
               "检查方法的必要性",
-              "常数项贡献圆面积$\\pi$，平方项贡献$\\frac{\\pi}{4}$，交叉项为$0$，结果大于$\\pi$合理。原点极坐标也可做，但$r$上限是$2\\sin \\theta$且$\\theta$只从$0$到$\\pi$，幂次计算更长；本题已有平移极坐标完整替代，不据旧“对称”标签宣布必须组合。"
+              "有圆或径向式时比较极坐标；不过原点的竖横线、抛物线通常先比直角。单个完整圆盘且平移不破坏被积式结构时可选圆心极坐标，不是所有含圆区域都必须平移。两圆盘交集等情形可继续用原点，依径界取交集。当前原点极坐标也可做，但径界$2\\sin\\theta$、角域$[0,\\pi]$引入较高幂，更长。核常数项面积$\\pi$、平方项非负、结果不小于$\\pi$，并检查面积元$r$没有漏。"
             ],
             "sourceSHA256": "902dec8490b340f5ada53c1d40d87298dd656ef50d9d9c97753b575e7a2e616d"
           },
@@ -29307,7 +29314,7 @@
               "所以P可逆⇔k₂≠k₃。答：满足AP=B的可逆矩阵为上式P，其中k₁、k₂、k₃为任意常数且k₂≠k₃。",
               "回乘核对：Aξ=0，Aη₁=b₁，Aη₂=b₂；再取一个具体例k₁=k₂=0、k₃=1，回乘全部9个位置。",
               "\\[\n\\begin{pmatrix}1&2&2\\\\1&3&0\\\\2&7&-2\\end{pmatrix}\\begin{pmatrix}3&4&-2\\\\-1&-1&1\\\\0&0&1\\end{pmatrix}=B\n\\]",
-              "此例|P|=1。第Ⅰ问的可达性按题设已保证，本问不另作论证（线代甲第3天补讲“可逆矩阵是初等矩阵的乘积”后可改为直接引用：右乘可逆P就是做若干次初等列变换，可借此确认a=2时A确可经初等列变换化为B）。"
+              "此例|P|=1。由第3天已接通的“可逆矩阵是初等矩阵的乘积”，右乘该可逆P就是做若干次初等列变换；AP=B与|P|≠0共同确认a=2时确可达。这不是把“同秩”当作可达的充分条件；第Ⅰ问在第2天仍按题设已给可达处理。"
             ],
             "sourceSHA256": "e0df2c7019286257dff9f1e858e7364627c855f1d4a2bea70328e0cd91f15447"
           }
@@ -29712,7 +29719,7 @@
           ],
           "firstAction": "4−r(A)=2。",
           "checks": [
-            "其余选项均非零，与A*=0矛盾。"
+            "核阶数n=4、基础解系维数2，所以原秩为2；伴随元素是3阶子式，原秩不足3使每个元素为零。"
           ],
           "failureReturn": {
             "teacherText": "资料/教学备课母本/逐题备课/M2-2019-Q07.md",
@@ -30792,14 +30799,14 @@
           "conditions": [
             "给定P可逆，左因子Pᵀ与右因子P²不同。"
           ],
-          "firstAction": "计算P^{-1}，由(Pᵀ)^{-1}=(P^{-1})ᵀ及(P²)^{-1}=(P^{-1})²写出A",
+          "firstAction": "先认清左因子Pᵀ、右因子P²；学习通法时在对应侧乘逆，考场已有选项时用待定对角阵正向乘回原式。",
           "checks": [
-            "按原式核实际是左乘还是右乘的变换，在对应侧乘逆矩阵并乘回；不改作相似或合同条件。"
+            "将候选A代回PᵀAP²，逐格核a+2c、c、2c及零位置；这就是小题主法的正向乘验算。"
           ],
           "failureReturn": {
             "teacherText": "资料/教学备课母本/逐题备课/M2-2024-Q08.md",
             "section": "本原问的为什么先这样做、第一动作、有效步骤、核对",
-            "specificStart": "计算P^{-1}，由(Pᵀ)^{-1}=(P^{-1})ᵀ及(P²)^{-1}=(P^{-1})²写出A",
+            "specificStart": "先认清左因子Pᵀ、右因子P²；学习通法时在对应侧乘逆，考场已有选项时用待定对角阵正向乘回原式。",
             "returnTask": "由PᵀAP²的给定值求A。",
             "budget": {
               "primary": [
@@ -30823,7 +30830,7 @@
           "firstAttempt": "完整原问；按真实接触和提示区分首次未见、已见或受助，不据日期预授独立",
           "requiredOutputs": "由PᵀAP²的给定值求A。",
           "conditionChangeAgainstMother": "母例本身，不另记异题",
-          "rangeSpecificFramework": "先核已知矩阵可逆及乘积尺寸→按左右位置分别乘相应逆→保持乘法次序→代回原矩阵等式",
+          "rangeSpecificFramework": "选择题先用选项或同结构待定矩阵正向代入原式→逐格比较并锁定唯一选项；拿不准回同侧乘逆通法→保持乘法次序→乘回原式",
           "hasRangeSpecificFramework": true,
           "postSubmissionPreparation": null,
           "sameParentAsMother": true,
@@ -30857,7 +30864,7 @@
       },
       "ordinaryFailureReturn": {
         "source": "资料/教学备课母本/逐题备课/M2-2024-Q08.md",
-        "firstAction": "计算P^{-1}，由(Pᵀ)^{-1}=(P^{-1})ᵀ及(P²)^{-1}=(P^{-1})²写出A",
+        "firstAction": "先认清左因子Pᵀ、右因子P²；学习通法时在对应侧乘逆，考场已有选项时用待定对角阵正向乘回原式。",
         "conditions": [
           "给定P可逆，左因子Pᵀ与右因子P²不同。"
         ],
@@ -31090,7 +31097,7 @@
           ],
           "firstAction": "由第一行(1,−1,0,0)，A₁₁−A₁₂=|A|。",
           "checks": [
-            "分别计算两个余子式也可核；列倍加不改行列式。"
+            "换另一列展开原行列式复核；或分别算两个代数余子式再作差。列倍加不改变值，普通余子式先补位置符号。"
           ],
           "failureReturn": {
             "teacherText": "资料/教学备课母本/逐题备课/M2-2019-Q14.md",
@@ -31226,7 +31233,7 @@
             "给定前三行系数行列式为4≠0",
             "所求是后三行组成的行列式，不是另求a、b的全部值"
           ],
-          "firstAction": "由四方程相容，增广矩阵的第四列是前三列按实际解x1,x2,x3的线性组合，所以4阶行列式$\\begin{vmatrix}a&0&1&1\\\\1&a&1&0\\\\1&2&a&0\\\\a&b&0&2\\end{vmatrix}=0$。",
+          "firstAction": "由四方程相容，增广矩阵的第四列是前三列按实际解x1,x2,x3的线性组合，所以4阶行列式$\\begin{vmatrix}a&0&1&1\\\\1&a&1&0\\\\1&2&a&0\\\\a&b&0&2\\end{vmatrix}=0$。等价地，记增广列为 $C_j$，作 $C_4\\leftarrow C_4-x_1C_1-x_2C_2-x_3C_3$，列倍加不改变值，第四列变零，所以该行列式为零。",
           "checks": [
             "让用户将四个原方程按列合写 \\(c_4=x_1c_1+x_2c_2+x_3c_3\\)，核同一组解系数用于全部四行，所以增广四阶行列式为0。",
             "沿第4列重新标出非零项的符号：\\((-1)^{1+4}=-1\\)、\\((-1)^{4+4}=1\\)。令 \\(D_{123}\\)、\\(D_{234}\\) 分别表示前三行、后三行的系数子式，复算 \\(0=-D_{234}+2D_{123}=-D_{234}+2\\cdot4\\)，得 \\(D_{234}=8\\)。"
@@ -31234,7 +31241,7 @@
           "failureReturn": {
             "teacherText": "资料/教学备课母本/逐题备课/M2-2023-Q16.md",
             "section": "本原问的为什么先这样做、第一动作、有效步骤、核对",
-            "specificStart": "由四方程相容，增广矩阵的第四列是前三列按实际解x1,x2,x3的线性组合，所以4阶行列式$\\begin{vmatrix}a&0&1&1\\\\1&a&1&0\\\\1&2&a&0\\\\a&b&0&2\\end{vmatrix}=0$。",
+            "specificStart": "由四方程相容，增广矩阵的第四列是前三列按实际解x1,x2,x3的线性组合，所以4阶行列式$\\begin{vmatrix}a&0&1&1\\\\1&a&1&0\\\\1&2&a&0\\\\a&b&0&2\\end{vmatrix}=0$。等价地，记增广列为 $C_j$，作 $C_4\\leftarrow C_4-x_1C_1-x_2C_2-x_3C_3$，列倍加不改变值，第四列变零，所以该行列式为零。",
             "returnTask": "由四方程三未知量系统相容及前三行系数行列式等于4，求题目指定的后三行系数行列式。",
             "budget": {
               "primary": [
@@ -31290,7 +31297,7 @@
       },
       "ordinaryFailureReturn": {
         "source": "资料/教学备课母本/逐题备课/M2-2023-Q16.md",
-        "firstAction": "由四方程相容，增广矩阵的第四列是前三列按实际解x1,x2,x3的线性组合，所以4阶行列式$\\begin{vmatrix}a&0&1&1\\\\1&a&1&0\\\\1&2&a&0\\\\a&b&0&2\\end{vmatrix}=0$。",
+        "firstAction": "由四方程相容，增广矩阵的第四列是前三列按实际解x1,x2,x3的线性组合，所以4阶行列式$\\begin{vmatrix}a&0&1&1\\\\1&a&1&0\\\\1&2&a&0\\\\a&b&0&2\\end{vmatrix}=0$。等价地，记增广列为 $C_j$，作 $C_4\\leftarrow C_4-x_1C_1-x_2C_2-x_3C_3$，列倍加不改变值，第四列变零，所以该行列式为零。",
         "conditions": [
           "共有四个方程而三个未知量，必须利用相容条件",
           "给定前三行系数行列式为4≠0",
@@ -31343,14 +31350,14 @@
           "conditions": [
             "每个排列项必须每行每列各取一个元素"
           ],
-          "firstAction": "各行都可写成“x乘常向量＋常向量”，把原矩阵记为 $xM+N$；为取 $x^3$，按行多线性选择三行取x项、一行取常数项。",
+          "firstAction": "作C₂←C₂−C₁、C₄←C₄−2C₁（倍加，行列式不变），把变量集中到对角，再沿第一行展开只追目标次数。",
           "checks": [
-            "不能把四个对角元之和当作一般det(xM+N)的x³系数"
+            "核两次列倍加均作用于整列，行列式不变；沿第一行第二个非零元的位置符号为正。变换后xE+K的对角常数和为−5，可核目标系数。"
           ],
           "failureReturn": {
             "teacherText": "资料/教学备课母本/教师专用预留题/M2-2021-Q16.md",
             "section": "本原问的为什么先这样做、第一动作、有效步骤、核对",
-            "specificStart": "各行都可写成“x乘常向量＋常向量”，把原矩阵记为 $xM+N$；为取 $x^3$，按行多线性选择三行取x项、一行取常数项。",
+            "specificStart": "作C₂←C₂−C₁、C₄←C₄−2C₁（倍加，行列式不变），把变量集中到对角，再沿第一行展开只追目标次数。",
             "returnTask": "求所给四阶行列式多项式f(x)中x³项的系数。",
             "budget": {
               "primary": [],
@@ -31438,7 +31445,7 @@
           "firstAttempt": "完整原问；按真实接触和提示区分首次未见、已见或受助，不据日期预授独立",
           "requiredOutputs": "求所给四阶行列式多项式f(x)中x³项的系数。",
           "conditionChangeAgainstMother": "母例本身，不另记异题",
-          "rangeSpecificFramework": "从行列式多重线性/主子式选目标幂次→只求该系数所需的项→核正负号与次数→不把矩阵元素分别展开乱相乘",
+          "rangeSpecificFramework": "先以合法行列倍加集中变量→沿零多的行列展开→只保留可能贡献目标次数的子式→核位置符号与目标次数",
           "hasRangeSpecificFramework": true,
           "postSubmissionPreparation": null,
           "sameParentAsMother": true,
@@ -31468,7 +31475,7 @@
       },
       "ordinaryFailureReturn": {
         "source": "资料/教学备课母本/教师专用预留题/M2-2021-Q16.md",
-        "firstAction": "各行都可写成“x乘常向量＋常向量”，把原矩阵记为 $xM+N$；为取 $x^3$，按行多线性选择三行取x项、一行取常数项。",
+        "firstAction": "作C₂←C₂−C₁、C₄←C₄−2C₁（倍加，行列式不变），把变量集中到对角，再沿第一行展开只追目标次数。",
         "conditions": [
           "每个排列项必须每行每列各取一个元素"
         ],
@@ -31923,7 +31930,7 @@
               "所以P可逆⇔k₂≠k₃。答：满足AP=B的可逆矩阵为上式P，其中k₁、k₂、k₃为任意常数且k₂≠k₃。",
               "回乘核对：Aξ=0，Aη₁=b₁，Aη₂=b₂；再取一个具体例k₁=k₂=0、k₃=1，回乘全部9个位置。",
               "\\[\n\\begin{pmatrix}1&2&2\\\\1&3&0\\\\2&7&-2\\end{pmatrix}\\begin{pmatrix}3&4&-2\\\\-1&-1&1\\\\0&0&1\\end{pmatrix}=B\n\\]",
-              "此例|P|=1。第Ⅰ问的可达性按题设已保证，本问不另作论证（线代甲第3天补讲“可逆矩阵是初等矩阵的乘积”后可改为直接引用：右乘可逆P就是做若干次初等列变换，可借此确认a=2时A确可经初等列变换化为B）。"
+              "此例|P|=1。由第3天已接通的“可逆矩阵是初等矩阵的乘积”，右乘该可逆P就是做若干次初等列变换；AP=B与|P|≠0共同确认a=2时确可达。这不是把“同秩”当作可达的充分条件；第Ⅰ问在第2天仍按题设已给可达处理。"
             ],
             "sourceSHA256": "e0df2c7019286257dff9f1e858e7364627c855f1d4a2bea70328e0cd91f15447"
           },
@@ -31934,11 +31941,12 @@
             "answer": "资料/教学备课母本/逐题备课/M2-2024-Q08.md",
             "identity": "公开邻类的工具/条件支持，不是本类型直接异题",
             "completeTask": "由PᵀAP²的给定值求A。",
-            "actualFirstAction": "计算P^{-1}，由(Pᵀ)^{-1}=(P^{-1})ᵀ及(P²)^{-1}=(P^{-1})²写出A",
+            "actualFirstAction": "先认清左因子Pᵀ、右因子P²；学习通法时在对应侧乘逆，考场已有选项时用待定对角阵正向乘回原式。",
             "preparedSteps": [
               "对任意输入列，P保持第1、2坐标，把第1坐标加到第3坐标。因此逆操作是从第3坐标减去第1坐标；做两次P就加两次，所以(P²)⁻¹要减两次。转置逆按(Pᵀ)⁻¹=(P⁻¹)ᵀ取得：\n\\[\nP^{-1}=\\begin{pmatrix}1&0&0\\\\0&1&0\\\\-1&0&1\\end{pmatrix},\\quad\n(P^2)^{-1}=\\begin{pmatrix}1&0&0\\\\0&1&0\\\\-2&0&1\\end{pmatrix},\\quad\n(P^{\\mathrm T})^{-1}=\\begin{pmatrix}1&0&-1\\\\0&1&0\\\\0&0&1\\end{pmatrix}.\n\\]",
               "由PᵀAP²=M，左右乘逆得A=(Pᵀ)⁻¹M(P²)⁻¹。右乘相当C₁←C₁−2C₃，M变成$\\begin{pmatrix}a&0&c\\\\0&b&0\\\\0&0&c\\end{pmatrix}$。",
-              "再左乘相当R₁←R₁−R₃，得到A=diag(a,b,c)，选C。回乘恢复原M的a+2c、2c、c各项。"
+              "再左乘相当R₁←R₁−R₃，得到A=diag(a,b,c)，选C。回乘恢复原M的a+2c、2c、c各项。",
+              "考场快法是把“乘回”提前做：选项均为对角阵，设 $D=\\operatorname{diag}(d_1,d_2,d_3)$。直接乘得 $P^{\\mathsf T}DP^2=\\begin{pmatrix}d_1+2d_3&0&d_3\\\\0&d_2&0\\\\2d_3&0&d_3\\end{pmatrix}$，逐格与题给矩阵对照，得 $d_1=a,d_2=b,d_3=c$，选C；不用对a、b、c作非零假设。"
             ],
             "sourceSHA256": "831bf6a21d5541189b1f5fdc41a50bf017b665c00d2b96877c408e049f959f61"
           }
@@ -32298,11 +32306,12 @@
             "answer": "资料/教学备课母本/逐题备课/M2-2024-Q08.md",
             "identity": "公开邻类的工具/条件支持，不是本类型直接异题",
             "completeTask": "由PᵀAP²的给定值求A。",
-            "actualFirstAction": "计算P^{-1}，由(Pᵀ)^{-1}=(P^{-1})ᵀ及(P²)^{-1}=(P^{-1})²写出A",
+            "actualFirstAction": "先认清左因子Pᵀ、右因子P²；学习通法时在对应侧乘逆，考场已有选项时用待定对角阵正向乘回原式。",
             "preparedSteps": [
               "对任意输入列，P保持第1、2坐标，把第1坐标加到第3坐标。因此逆操作是从第3坐标减去第1坐标；做两次P就加两次，所以(P²)⁻¹要减两次。转置逆按(Pᵀ)⁻¹=(P⁻¹)ᵀ取得：\n\\[\nP^{-1}=\\begin{pmatrix}1&0&0\\\\0&1&0\\\\-1&0&1\\end{pmatrix},\\quad\n(P^2)^{-1}=\\begin{pmatrix}1&0&0\\\\0&1&0\\\\-2&0&1\\end{pmatrix},\\quad\n(P^{\\mathrm T})^{-1}=\\begin{pmatrix}1&0&-1\\\\0&1&0\\\\0&0&1\\end{pmatrix}.\n\\]",
               "由PᵀAP²=M，左右乘逆得A=(Pᵀ)⁻¹M(P²)⁻¹。右乘相当C₁←C₁−2C₃，M变成$\\begin{pmatrix}a&0&c\\\\0&b&0\\\\0&0&c\\end{pmatrix}$。",
-              "再左乘相当R₁←R₁−R₃，得到A=diag(a,b,c)，选C。回乘恢复原M的a+2c、2c、c各项。"
+              "再左乘相当R₁←R₁−R₃，得到A=diag(a,b,c)，选C。回乘恢复原M的a+2c、2c、c各项。",
+              "考场快法是把“乘回”提前做：选项均为对角阵，设 $D=\\operatorname{diag}(d_1,d_2,d_3)$。直接乘得 $P^{\\mathsf T}DP^2=\\begin{pmatrix}d_1+2d_3&0&d_3\\\\0&d_2&0\\\\2d_3&0&d_3\\end{pmatrix}$，逐格与题给矩阵对照，得 $d_1=a,d_2=b,d_3=c$，选C；不用对a、b、c作非零假设。"
             ],
             "sourceSHA256": "831bf6a21d5541189b1f5fdc41a50bf017b665c00d2b96877c408e049f959f61"
           },
@@ -32316,7 +32325,7 @@
             "actualFirstAction": "记$T=\\begin{pmatrix}A&I\\\\0&B\\end{pmatrix}$；因A、B可逆，先按分块乘法求T的逆，再乘det T得伴随。",
             "preparedSteps": [
               "先解TT⁻¹=I：对角块分别为A⁻¹、B⁻¹，右上块由AX+B⁻¹=0得X=-A⁻¹B⁻¹；左下块为0。",
-              "上三角分块行列式det T=det A·det B，故$T^*=(\\det A\\det B)\\begin{pmatrix}A^{-1}&-A^{-1}B^{-1}\\\\0&B^{-1}\\end{pmatrix}$。",
+              "上三角分块行列式det T=det A·det B，故$T^*=(\\det A\\det B)\\begin{pmatrix}A^{-1}&-A^{-1}B^{-1}\\\\0&B^{-1}\\end{pmatrix}$。依据是 $T=\\operatorname{diag}(E,B)\\begin{pmatrix}A&E\\\\O&E\\end{pmatrix}$，两个因子各沿单位块展开，行列式分别为 $|B|$、$|A|$；这不是把任意分块的行列式直接相乘。",
               "利用A*=(det A)A⁻¹、B*=(det B)B⁻¹，化为$T^*=\\begin{pmatrix}(\\det B)A^*&-A^*B^*\\\\0&(\\det A)B^*\\end{pmatrix}$，匹配原卷D；解析字母B不继承。",
               "直接按块乘回：TT*及T*T的对角块均为det A·det B倍单位阵，右上块分别以AA*=det A I、B*B=det B I消成0。"
             ],
@@ -40835,7 +40844,7 @@
           },
           {
             "path": "资料/教学备课母本/逐题备课/M2-2016-Q13.md",
-            "sha256": "440593d80836e6daf82832d78b45e7e267687d20d147b0d5cff5a7d8e1fc1a57"
+            "sha256": "2f45779999c41223eb88cf879afd1d856b9ad197e005dc346cb4e8604a4f848d"
           }
         ],
         "legacyTaskId": "S2-D10",
@@ -41207,7 +41216,7 @@
           },
           {
             "path": "资料/教学备课母本/逐题备课/M2-2017-Q20.md",
-            "sha256": "bdf1034e5eed0c45489221721d0981d78d3743deba642866f5534faf90ceee6a"
+            "sha256": "4ed3b6af8636b44d0d355341c7cd91b1b1c5cbce41f73a3e54797265a1a08a06"
           }
         ],
         "minuteBreakdown": [
@@ -41637,10 +41646,12 @@
           "answer": "资料/教学备课母本/逐题备课/M2-2017-Q17.md",
           "identity": "公开邻类的工具/条件支持，不是本类型直接异题",
           "completeTask": "求Σ(\\(\\frac{k}{n^2}\\))ln(1+\\(\\frac{k}{n}\\))的极限。",
-          "actualFirstAction": "写Σ[(\\(\\frac{k}{n}\\))ln(1+\\(\\frac{k}{n}\\))]·(\\(\\frac1n\\))。",
+          "actualFirstAction": "提出一个 $\\frac1n$，其余写成 $g(\\frac kn)$；再核区间、连续性与常函数的权重总长。",
           "preparedSteps": [
-            "把权重 \\(\\frac{k}{n^2}\\) 拆成样值位置 \\(\\frac{k}{n}\\) 与小区间宽 \\(\\frac1n\\)。于是\n\\[\nT_n=\\sum_{k=1}^n\\frac{k}{n}\\ln\\left(1+\\frac{k}{n}\\right)\\frac1n.\n\\]\n这是 \\([0,1]\\) 等分后取右端点的积分和。因为 \\(x\\ln(1+x)\\) 在该区间连续，故所求极限为 \\(I=\\int_0^1x\\ln(1+x)\\,dx\\)。",
-            "对数求导会变为有理式，因此分部取 \\(u=\\ln(1+x)\\)、\\(dv=x\\,dx\\)，从而 \\(du=\\frac{dx}{1+x}\\)、\\(v=\\frac{x^2}{2}\\)。得到\n\\[\nI=\\left[\\frac{x^2}{2}\\ln(1+x)\\right]_0^1\n-\\frac12\\int_0^1\\frac{x^2}{1+x}\\,dx.\n\\]\n利用 \\(\\frac{x^2}{1+x}=x-1+\\frac1{1+x}\\)，后一个积分等于 \\(\\frac12-1+\\ln2=\\ln2-\\frac12\\)，所以 \\(I=\\frac{\\ln2}{2}-\\frac12(\\ln2-\\frac12)=\\frac14\\)。"
+            "记 $g(x)=x\\ln(1+x)$，原和为 $\\sum_{k=1}^ng(\\frac kn)\\frac1n$；$g$ 在 $[0,1]$ 连续，故所求 $=\\int_0^1x\\ln(1+x)\\,dx$。把 $g$ 换成1时权重和为1，核对区间长；增减有限项的贡献至多是常数乘 $\\frac1n$，不影响极限。",
+            "同日2016年第21题第Ⅰ问已讲“分部的 $v$ 可选常数”时，取 $u=\\ln(1+x)$、$dv=x\\,dx$、$v=\\frac{x^2-1}2$，且 $du=\\frac{dx}{1+x}$。",
+            "两端边界项都为0，$I=-\\frac12\\int_0^1\\frac{x^2-1}{x+1}\\,dx=-\\frac12\\int_0^1(x-1)\\,dx=\\frac14$。$v'=x$，且 $x+1>0$，约分合法。",
+            "若2016年第21题第Ⅰ问尚未讲到，兜底取 $v=\\frac{x^2}2$：$I=\\frac{\\ln2}2-\\frac12\\int_0^1\\frac{x^2}{1+x}\\,dx$；用 $\\frac{x^2}{1+x}=x-1+\\frac1{1+x}$ 算得同一结果 $\\frac14$。不把未学的选择技巧硬作前置。"
           ],
           "sourceSHA256": "935deb804627de76d271e314dde9b70901ea9d9343e1a341d91c40502d247a5d"
         }
@@ -41814,16 +41825,16 @@
           "answer": "资料/教学备课母本/逐题备课/M2-2020-Q10.md",
           "identity": "公开邻类的工具/条件支持，不是本类型直接异题",
           "completeTask": "计算累次积分∫0到1 dy∫√y到1 √(x³+1) dx。",
-          "actualFirstAction": "将√y≤x≤1、0≤y≤1改写为0≤x≤1、0≤y≤x²",
+          "actualFirstAction": "先写旧域0≤y≤1、√y≤x≤1，列边界y=0、x=1、y=x²，求交点(0,0)、(1,0)、(1,1)。",
           "preparedSteps": [
-            "从原上下限写不等式",
-            "原式规定$0\\le y\\le 1$且$\\sqrt{y}\\le x\\le 1$，所以$x$非负。平方得到$y\\le x^{2}$；合起来等价$0\\le x\\le 1$、$0\\le y\\le x^{2}$，不能把负$x$分支加进去。",
-            "先积不出现的变量",
-            "换序得$\\int _{0}^{1}dx\\int _{0}^{x^2}\\sqrt{1+x^{3}}dy$。对$y$积分时根式是常数，乘上长度$x^{2}$，化成$\\int _{0}^{1}x^{2}\\sqrt{1+x^{3}}dx$。",
-            "做带上下限的换元",
-            "设$u=1+x^{3}$，$du=3x^{2}dx$，$x=0,1$对应$u=1,2$，故为$(\\frac{1}{3})\\int _{1}^{2}\\sqrt{u} du=(\\frac{2}{9})[u^{\\frac{3}{2}}]_{1}^{2}=\\frac{2(2\\sqrt2-1)}9$。",
-            "核对区域与符号",
-            "区域在抛物线$y=x^{2}$下方、$x$轴上方。被积函数和区域面积皆正，结果应正；交换积分次序保留同一区域，不能只交换$dx$、$dy$。"
+            "从原上下限写区域并画边界",
+            "旧域是$0\\le y\\le1,\\sqrt y\\le x\\le1$。边界交于$(0,0),(1,0),(1,1)$；由$x\\ge\\sqrt y\\ge0$得$y\\le x^2$。反过来，$0\\le x\\le1,0\\le y\\le x^2$推出$y\\le1$及$\\sqrt y\\le x$，所以两组不等式等价，没有负$x$分支。",
+            "选择内层能算的次序",
+            "里层$u=1+x^3$的微分是$du=3x^2dx$，原式没有$x^2$因子。改成先积$y$，固定$x$时从$y=0$进入、从$y=x^2$离开，根式对$y$是常数，故$I=\\int_0^1x^2\\sqrt{1+x^3}\\,dx$。这里乘的是切片长度，不是把被积函数改掉。",
+            "换元时同时换微分与上下限",
+            "令$u=1+x^3$，$du=3x^2dx$；$x=0,1$对应$u=1,2$。于是$I=\\frac13\\int_1^2\\sqrt u\\,du=\\frac29(2\\sqrt2-1)$。",
+            "用内外点、面积和符号验算",
+            "$(\\frac12,\\frac18)$满足新旧两组不等式，$(\\frac12,\\frac12)$两组都不满足。区域面积$S=\\int_0^1x^2dx=\\frac13$，且$1\\le\\sqrt{1+x^3}\\le\\sqrt2$，故$\\frac13\\le I\\le\\frac{\\sqrt2}3$；所得约$0.406$符合必要界。代点和估值只能查错，不能代替区域等价与计算。"
           ],
           "sourceSHA256": "15025be231a3c711f0f10eaa2c1552b4ebecd0241b7f96fc701b0e7330f4902a"
         },
@@ -41834,10 +41845,10 @@
           "answer": "资料/教学备课母本/逐题备课/M2-2024-Q17.md",
           "identity": "公开邻类的工具/条件支持，不是本类型直接异题",
           "completeTask": "计算第一象限给定双曲线与直线围成区域上的∬(1+x-y)。",
-          "actualFirstAction": "验证交换x、y保持两组边界，消去x-y项",
+          "actualFirstAction": "写第一象限、乘积界与比值界，逐条验证交换x、y保持区域，再查面积和被积项。",
           "preparedSteps": [
-            "交换x、y后xy不变；正比值\\(\\frac yx\\)变为其倒数\\(\\frac xy\\)，而区间\\([\\frac13,3]\\)取倒数仍是\\([\\frac13,3]\\)。所以区域及面积元不变，x−y变为−(x−y)，这部分积分等于自身的负数，只能为0；常数1保留，所求化为区域面积。",
-            "用极坐标写\\(\\frac{\\pi}{4}\\)两侧对称，θ∈[arctan(\\(\\frac{1}{3}\\)),arctan3]，r²介于\\(\\frac{\\frac13}{\\sin\\theta\\cos\\theta}\\)与\\(\\frac3{\\sin\\theta\\cos\\theta}\\)",
+            "交换$x,y$保持$xy$不变，正比值$\\frac yx$变倒数，而区间$[\\frac13,3]$在取倒数下不变；区域不变。交换坐标面积不变，整项$x-y$变号，故此项积分为0，常数1保留，原积分化为面积。这是区域、面积、整项变号三核，不能只凭图形。",
+            "边界是过原点射线与$xy=c$，极坐标把前者化为固定角域、后者化为径界，故选择原点极坐标。由第一象限和比值界得$\\theta\\in[\\arctan\\frac13,\\arctan3]$，且$r^2$介于$\\frac{1/3}{\\sin\\theta\\cos\\theta}$与$\\frac3{\\sin\\theta\\cos\\theta}$；分母在此角域为正。",
             "利用面积元 $dx\\,dy=r\\,dr\\,d\\theta$，先对半径积分得到上下界平方差的一半，再对上述完整角域积分；不能把面积积分与未积分的面积元写成相等。",
             "I=区域面积=(\\(\\frac{1}{2}\\))(3−\\(\\frac{1}{3}\\))∫[arctan(\\(\\frac{1}{3}\\)),arctan3]\\(\\frac{d\\theta}{\\sin\\theta\\cos\\theta}\\)。",
             "[ln tanθ]′=\\(\\frac1{\\sin\\theta\\cos\\theta}\\)，所以I=(\\(\\frac{4}{3}\\))ln(\\(\\frac3{\\frac13}\\))=(\\(\\frac{8}{3}\\))ln3。"
@@ -44141,16 +44152,16 @@
           "answer": "资料/教学备课母本/逐题备课/M2-2020-Q10.md",
           "identity": "公开邻类的工具/条件支持，不是本类型直接异题",
           "completeTask": "计算累次积分∫0到1 dy∫√y到1 √(x³+1) dx。",
-          "actualFirstAction": "将√y≤x≤1、0≤y≤1改写为0≤x≤1、0≤y≤x²",
+          "actualFirstAction": "先写旧域0≤y≤1、√y≤x≤1，列边界y=0、x=1、y=x²，求交点(0,0)、(1,0)、(1,1)。",
           "preparedSteps": [
-            "从原上下限写不等式",
-            "原式规定$0\\le y\\le 1$且$\\sqrt{y}\\le x\\le 1$，所以$x$非负。平方得到$y\\le x^{2}$；合起来等价$0\\le x\\le 1$、$0\\le y\\le x^{2}$，不能把负$x$分支加进去。",
-            "先积不出现的变量",
-            "换序得$\\int _{0}^{1}dx\\int _{0}^{x^2}\\sqrt{1+x^{3}}dy$。对$y$积分时根式是常数，乘上长度$x^{2}$，化成$\\int _{0}^{1}x^{2}\\sqrt{1+x^{3}}dx$。",
-            "做带上下限的换元",
-            "设$u=1+x^{3}$，$du=3x^{2}dx$，$x=0,1$对应$u=1,2$，故为$(\\frac{1}{3})\\int _{1}^{2}\\sqrt{u} du=(\\frac{2}{9})[u^{\\frac{3}{2}}]_{1}^{2}=\\frac{2(2\\sqrt2-1)}9$。",
-            "核对区域与符号",
-            "区域在抛物线$y=x^{2}$下方、$x$轴上方。被积函数和区域面积皆正，结果应正；交换积分次序保留同一区域，不能只交换$dx$、$dy$。"
+            "从原上下限写区域并画边界",
+            "旧域是$0\\le y\\le1,\\sqrt y\\le x\\le1$。边界交于$(0,0),(1,0),(1,1)$；由$x\\ge\\sqrt y\\ge0$得$y\\le x^2$。反过来，$0\\le x\\le1,0\\le y\\le x^2$推出$y\\le1$及$\\sqrt y\\le x$，所以两组不等式等价，没有负$x$分支。",
+            "选择内层能算的次序",
+            "里层$u=1+x^3$的微分是$du=3x^2dx$，原式没有$x^2$因子。改成先积$y$，固定$x$时从$y=0$进入、从$y=x^2$离开，根式对$y$是常数，故$I=\\int_0^1x^2\\sqrt{1+x^3}\\,dx$。这里乘的是切片长度，不是把被积函数改掉。",
+            "换元时同时换微分与上下限",
+            "令$u=1+x^3$，$du=3x^2dx$；$x=0,1$对应$u=1,2$。于是$I=\\frac13\\int_1^2\\sqrt u\\,du=\\frac29(2\\sqrt2-1)$。",
+            "用内外点、面积和符号验算",
+            "$(\\frac12,\\frac18)$满足新旧两组不等式，$(\\frac12,\\frac12)$两组都不满足。区域面积$S=\\int_0^1x^2dx=\\frac13$，且$1\\le\\sqrt{1+x^3}\\le\\sqrt2$，故$\\frac13\\le I\\le\\frac{\\sqrt2}3$；所得约$0.406$符合必要界。代点和估值只能查错，不能代替区域等价与计算。"
           ],
           "sourceSHA256": "15025be231a3c711f0f10eaa2c1552b4ebecd0241b7f96fc701b0e7330f4902a"
         },
@@ -44163,11 +44174,11 @@
           "completeTask": "对连续f且lim(x→0)\\(\\frac{f(x)}x\\)=1，g(x)=∫0到1 f(xt)dt，求包含x=0的完整g'(x)，并证明g'在0连续。",
           "actualFirstAction": "先由 $f(x)=x\\frac{f(x)}x\\to0$ 和题设连续性得到 $f(0)=0$，从而 $g(0)=0$；非零x再作 $u=xt$。",
           "preparedSteps": [
-            "连续性与\\(\\frac{f(x)}x\\)→1给f(0)=0，故g(0)=0。x≠0令u=xt（x<0也按有向积分），g(x)=(\\(\\frac1x\\))∫₀ˣf(u)du，FTC及商求导给g′(x)=\\(\\frac{xf(x)-\\int_0^x f(u)\\,du}{x^2}\\)。",
-            "写f(u)=u+r(u)，r(u)=o(u)。对任意ε>0，小邻域内|r(u)|≤ε|u|，于是|∫₀ˣr(u)du|≤\\(\\frac{\\varepsilon x^2}2\\)，对x正负均成立。",
-            "\\(\\frac{g(x)}x\\)=\\(\\frac{1}{2}\\)+(\\(\\frac1{x^2}\\))∫₀ˣr(u)du→\\(\\frac{1}{2}\\)。按导数定义得g′(0)=\\(\\frac{1}{2}\\)。",
-            "非零x时g′(x)=\\(\\frac{1}{2}\\)+\\(\\frac{r(x)}x\\)−(\\(\\frac1{x^2}\\))∫₀ˣr(u)du，与\\(\\frac{1}{2}\\)之差绝对值≤\\(\\frac{3\\varepsilon}2\\)，故g′(x)→\\(\\frac{1}{2}\\)=g′(0)，证明0处连续。",
-            "最终g′(x)为上述x≠0公式，x=0时为\\(\\frac{1}{2}\\)。只知f连续，绝不能直接把f(xt)按x求导而引入未给的f′。"
+            "由$f(x)=x\\frac{f(x)}x\\to0$与连续性得$f(0)=0$，故$g(0)=0$。非零$x$令$u=xt$，负$x$保留有向积分，得到$g(x)=\\frac{I(x)}x$，其中$I(x)=\\int_0^xf(u)du$。由连续性和商法则，$g′(x)=\\frac{xf(x)-I(x)}{x^2}$。",
+            "求$L=\\lim_{x\\to0}\\frac{I(x)}{x^2}$：分子、分母都趋0；连续性保证$I′(x)=f(x)$；分母导数$2x$在去心邻域非零；导数比$\\frac{f(x)}{2x}\\to\\frac12$存在。逐侧使用一次洛必达得$L=\\frac12$，两侧相同。",
+            "零点不能代含$x^2$分母的公式。按定义，$g′(0)=\\lim_{h\\to0}\\frac{g(h)-g(0)}h=\\lim_{h\\to0}\\frac{I(h)}{h^2}=\\frac12$。",
+            "非零$x$时，$g′(x)=\\frac{f(x)}x-\\frac{I(x)}{x^2}\\to1-\\frac12=\\frac12=g′(0)$，所以导函数在0连续；两处复用同一积分商极限，未对$f$求导。",
+            "完整答案：$x\\ne0$时$g′(x)=\\frac{xf(x)-I(x)}{x^2}$；$x=0$时$g′(0)=\\frac12$；且$g′$在0连续。不增加$f$可导假设。"
           ],
           "sourceSHA256": "caa47dfca77813b662ca6661fd5109fb234ea32e48758b3e24c8fa993b4390d6"
         }
@@ -45159,12 +45170,12 @@
           "preparedSteps": [
             "先找圆心",
             "$x^{2}+y^{2}\\le 2y$改写为$x^{2}+(y-1)^{2}\\le 1$。圆心$(0,1)$、半径$1$；不要误作以原点为圆心。",
-            "以真正圆心作极坐标",
-            "设$x=r \\cos \\theta$、$y=1+r \\sin \\theta$。$r$从$0$到$1$，$\\theta$从$0$到$2\\pi$，面积元$dxdy=r drd\\theta$。平移没有改变面积比例，径向因子$r$仍必须保留。",
-            "完整展开再逐项计算",
-            "$I=\\int _{0}^{2\\pi }\\int _{0}^{1}(r \\cos \\theta +1)^{2}r drd\\theta$。展开得到$r^{3}\\cos ^{2}\\theta +2r^{2}\\cos \\theta +r$。利用$\\int_0^{2\\pi}\\cos^2\\theta\\,d\\theta=\\pi$、$\\int_0^{2\\pi}\\cos\\theta\\,d\\theta=0$、$\\int_0^{2\\pi}1\\,d\\theta=2\\pi$，得$I=(\\frac14)\\pi +(\\frac23)\\cdot 0+(\\frac12)\\cdot 2\\pi =\\frac{5\\pi}{4}$。",
+            "查对称后只积剩余项",
+            "圆盘关于$y$轴对称，反射$(x,y)\\mapsto(-x,y)$保持区域和面积，$2x$整项变号，因此$\\iint_D2x=0$。先展开$(x+1)^2=x^2+2x+1$，常数项贡献面积$\\pi$，剩下只算$x^2$。设$x=r\\cos\\theta,y=1+r\\sin\\theta$，$0\\le r\\le1,0\\le\\theta\\le2\\pi$，面积元仍是$r\\,dr\\,d\\theta$。",
+            "计算剩余平方项并加回面积",
+            "$\\iint_Dx^2=\\int_0^{2\\pi}\\int_0^1r^3\\cos^2\\theta\\,dr\\,d\\theta=\\frac\\pi4$，故$I=\\frac\\pi4+\\pi=\\frac{5\\pi}4$。原完整展开$(r\\cos\\theta+1)^2r$逐项积分的路线也正确，仍接受。",
             "检查方法的必要性",
-            "常数项贡献圆面积$\\pi$，平方项贡献$\\frac{\\pi}{4}$，交叉项为$0$，结果大于$\\pi$合理。原点极坐标也可做，但$r$上限是$2\\sin \\theta$且$\\theta$只从$0$到$\\pi$，幂次计算更长；本题已有平移极坐标完整替代，不据旧“对称”标签宣布必须组合。"
+            "有圆或径向式时比较极坐标；不过原点的竖横线、抛物线通常先比直角。单个完整圆盘且平移不破坏被积式结构时可选圆心极坐标，不是所有含圆区域都必须平移。两圆盘交集等情形可继续用原点，依径界取交集。当前原点极坐标也可做，但径界$2\\sin\\theta$、角域$[0,\\pi]$引入较高幂，更长。核常数项面积$\\pi$、平方项非负、结果不小于$\\pi$，并检查面积元$r$没有漏。"
           ],
           "sourceSHA256": "902dec8490b340f5ada53c1d40d87298dd656ef50d9d9c97753b575e7a2e616d"
         },
@@ -45872,7 +45883,7 @@
             "所以P可逆⇔k₂≠k₃。答：满足AP=B的可逆矩阵为上式P，其中k₁、k₂、k₃为任意常数且k₂≠k₃。",
             "回乘核对：Aξ=0，Aη₁=b₁，Aη₂=b₂；再取一个具体例k₁=k₂=0、k₃=1，回乘全部9个位置。",
             "\\[\n\\begin{pmatrix}1&2&2\\\\1&3&0\\\\2&7&-2\\end{pmatrix}\\begin{pmatrix}3&4&-2\\\\-1&-1&1\\\\0&0&1\\end{pmatrix}=B\n\\]",
-            "此例|P|=1。第Ⅰ问的可达性按题设已保证，本问不另作论证（线代甲第3天补讲“可逆矩阵是初等矩阵的乘积”后可改为直接引用：右乘可逆P就是做若干次初等列变换，可借此确认a=2时A确可经初等列变换化为B）。"
+            "此例|P|=1。由第3天已接通的“可逆矩阵是初等矩阵的乘积”，右乘该可逆P就是做若干次初等列变换；AP=B与|P|≠0共同确认a=2时确可达。这不是把“同秩”当作可达的充分条件；第Ⅰ问在第2天仍按题设已给可达处理。"
           ],
           "sourceSHA256": "e0df2c7019286257dff9f1e858e7364627c855f1d4a2bea70328e0cd91f15447"
         }
@@ -46578,7 +46589,7 @@
             "所以P可逆⇔k₂≠k₃。答：满足AP=B的可逆矩阵为上式P，其中k₁、k₂、k₃为任意常数且k₂≠k₃。",
             "回乘核对：Aξ=0，Aη₁=b₁，Aη₂=b₂；再取一个具体例k₁=k₂=0、k₃=1，回乘全部9个位置。",
             "\\[\n\\begin{pmatrix}1&2&2\\\\1&3&0\\\\2&7&-2\\end{pmatrix}\\begin{pmatrix}3&4&-2\\\\-1&-1&1\\\\0&0&1\\end{pmatrix}=B\n\\]",
-            "此例|P|=1。第Ⅰ问的可达性按题设已保证，本问不另作论证（线代甲第3天补讲“可逆矩阵是初等矩阵的乘积”后可改为直接引用：右乘可逆P就是做若干次初等列变换，可借此确认a=2时A确可经初等列变换化为B）。"
+            "此例|P|=1。由第3天已接通的“可逆矩阵是初等矩阵的乘积”，右乘该可逆P就是做若干次初等列变换；AP=B与|P|≠0共同确认a=2时确可达。这不是把“同秩”当作可达的充分条件；第Ⅰ问在第2天仍按题设已给可达处理。"
           ],
           "sourceSHA256": "e0df2c7019286257dff9f1e858e7364627c855f1d4a2bea70328e0cd91f15447"
         },
@@ -46589,11 +46600,12 @@
           "answer": "资料/教学备课母本/逐题备课/M2-2024-Q08.md",
           "identity": "公开邻类的工具/条件支持，不是本类型直接异题",
           "completeTask": "由PᵀAP²的给定值求A。",
-          "actualFirstAction": "计算P^{-1}，由(Pᵀ)^{-1}=(P^{-1})ᵀ及(P²)^{-1}=(P^{-1})²写出A",
+          "actualFirstAction": "先认清左因子Pᵀ、右因子P²；学习通法时在对应侧乘逆，考场已有选项时用待定对角阵正向乘回原式。",
           "preparedSteps": [
             "对任意输入列，P保持第1、2坐标，把第1坐标加到第3坐标。因此逆操作是从第3坐标减去第1坐标；做两次P就加两次，所以(P²)⁻¹要减两次。转置逆按(Pᵀ)⁻¹=(P⁻¹)ᵀ取得：\n\\[\nP^{-1}=\\begin{pmatrix}1&0&0\\\\0&1&0\\\\-1&0&1\\end{pmatrix},\\quad\n(P^2)^{-1}=\\begin{pmatrix}1&0&0\\\\0&1&0\\\\-2&0&1\\end{pmatrix},\\quad\n(P^{\\mathrm T})^{-1}=\\begin{pmatrix}1&0&-1\\\\0&1&0\\\\0&0&1\\end{pmatrix}.\n\\]",
             "由PᵀAP²=M，左右乘逆得A=(Pᵀ)⁻¹M(P²)⁻¹。右乘相当C₁←C₁−2C₃，M变成$\\begin{pmatrix}a&0&c\\\\0&b&0\\\\0&0&c\\end{pmatrix}$。",
-            "再左乘相当R₁←R₁−R₃，得到A=diag(a,b,c)，选C。回乘恢复原M的a+2c、2c、c各项。"
+            "再左乘相当R₁←R₁−R₃，得到A=diag(a,b,c)，选C。回乘恢复原M的a+2c、2c、c各项。",
+            "考场快法是把“乘回”提前做：选项均为对角阵，设 $D=\\operatorname{diag}(d_1,d_2,d_3)$。直接乘得 $P^{\\mathsf T}DP^2=\\begin{pmatrix}d_1+2d_3&0&d_3\\\\0&d_2&0\\\\2d_3&0&d_3\\end{pmatrix}$，逐格与题给矩阵对照，得 $d_1=a,d_2=b,d_3=c$，选C；不用对a、b、c作非零假设。"
           ],
           "sourceSHA256": "831bf6a21d5541189b1f5fdc41a50bf017b665c00d2b96877c408e049f959f61"
         }
@@ -46705,11 +46717,12 @@
           "answer": "资料/教学备课母本/逐题备课/M2-2024-Q08.md",
           "identity": "公开邻类的工具/条件支持，不是本类型直接异题",
           "completeTask": "由PᵀAP²的给定值求A。",
-          "actualFirstAction": "计算P^{-1}，由(Pᵀ)^{-1}=(P^{-1})ᵀ及(P²)^{-1}=(P^{-1})²写出A",
+          "actualFirstAction": "先认清左因子Pᵀ、右因子P²；学习通法时在对应侧乘逆，考场已有选项时用待定对角阵正向乘回原式。",
           "preparedSteps": [
             "对任意输入列，P保持第1、2坐标，把第1坐标加到第3坐标。因此逆操作是从第3坐标减去第1坐标；做两次P就加两次，所以(P²)⁻¹要减两次。转置逆按(Pᵀ)⁻¹=(P⁻¹)ᵀ取得：\n\\[\nP^{-1}=\\begin{pmatrix}1&0&0\\\\0&1&0\\\\-1&0&1\\end{pmatrix},\\quad\n(P^2)^{-1}=\\begin{pmatrix}1&0&0\\\\0&1&0\\\\-2&0&1\\end{pmatrix},\\quad\n(P^{\\mathrm T})^{-1}=\\begin{pmatrix}1&0&-1\\\\0&1&0\\\\0&0&1\\end{pmatrix}.\n\\]",
             "由PᵀAP²=M，左右乘逆得A=(Pᵀ)⁻¹M(P²)⁻¹。右乘相当C₁←C₁−2C₃，M变成$\\begin{pmatrix}a&0&c\\\\0&b&0\\\\0&0&c\\end{pmatrix}$。",
-            "再左乘相当R₁←R₁−R₃，得到A=diag(a,b,c)，选C。回乘恢复原M的a+2c、2c、c各项。"
+            "再左乘相当R₁←R₁−R₃，得到A=diag(a,b,c)，选C。回乘恢复原M的a+2c、2c、c各项。",
+            "考场快法是把“乘回”提前做：选项均为对角阵，设 $D=\\operatorname{diag}(d_1,d_2,d_3)$。直接乘得 $P^{\\mathsf T}DP^2=\\begin{pmatrix}d_1+2d_3&0&d_3\\\\0&d_2&0\\\\2d_3&0&d_3\\end{pmatrix}$，逐格与题给矩阵对照，得 $d_1=a,d_2=b,d_3=c$，选C；不用对a、b、c作非零假设。"
           ],
           "sourceSHA256": "831bf6a21d5541189b1f5fdc41a50bf017b665c00d2b96877c408e049f959f61"
         },
@@ -46723,7 +46736,7 @@
           "actualFirstAction": "记$T=\\begin{pmatrix}A&I\\\\0&B\\end{pmatrix}$；因A、B可逆，先按分块乘法求T的逆，再乘det T得伴随。",
           "preparedSteps": [
             "先解TT⁻¹=I：对角块分别为A⁻¹、B⁻¹，右上块由AX+B⁻¹=0得X=-A⁻¹B⁻¹；左下块为0。",
-            "上三角分块行列式det T=det A·det B，故$T^*=(\\det A\\det B)\\begin{pmatrix}A^{-1}&-A^{-1}B^{-1}\\\\0&B^{-1}\\end{pmatrix}$。",
+            "上三角分块行列式det T=det A·det B，故$T^*=(\\det A\\det B)\\begin{pmatrix}A^{-1}&-A^{-1}B^{-1}\\\\0&B^{-1}\\end{pmatrix}$。依据是 $T=\\operatorname{diag}(E,B)\\begin{pmatrix}A&E\\\\O&E\\end{pmatrix}$，两个因子各沿单位块展开，行列式分别为 $|B|$、$|A|$；这不是把任意分块的行列式直接相乘。",
             "利用A*=(det A)A⁻¹、B*=(det B)B⁻¹，化为$T^*=\\begin{pmatrix}(\\det B)A^*&-A^*B^*\\\\0&(\\det A)B^*\\end{pmatrix}$，匹配原卷D；解析字母B不继承。",
             "直接按块乘回：TT*及T*T的对角块均为det A·det B倍单位阵，右上块分别以AA*=det A I、B*B=det B I消成0。"
           ],
