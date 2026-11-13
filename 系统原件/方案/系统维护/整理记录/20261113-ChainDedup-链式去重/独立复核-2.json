@@ -1,0 +1,28 @@
+{
+  "passed": true,
+  "scope": "只读复核ChainDedup本批维护脚本相对已审Errata脚本的适配；不代表正文独审、维护实际运行或发布通过",
+  "reviewer": {
+    "identity": "GPT独立复核代理 /root/errata_review",
+    "independentOfImplementation": true
+  },
+  "baseline": "1f94fb5a5b3922c9bdaecc086a35ede1a71d6b22",
+  "batch": "20261113-ChainDedup-链式去重",
+  "checks": [
+    "finish脚本逻辑与上一批一致，仅用户授权说明变更；batch分段生成previousMaintenanceBeforeChainDedup，不覆盖旧K4b或K4bErrata备份",
+    "实际核到基线1f94fb5a及当前state均有previousMaintenanceBeforeK4b和previousMaintenanceBeforeK4bErrata，均无新ChainDedup键；当前旧批无未完项",
+    "facts只豁免本次新增ChainDedup备份，旧K4b及Errata两备份均纳入学习事实摘要绑定；所有其他旧备份亦保留绑定",
+    "k4_invariants全状态键并集比较也仅豁免本次ChainDedup与明列维护元数据，旧K4b/Errata受保护；原历史文件与学习目录非state字节检查不变",
+    "独审SHA、实际报告目录/命令/基线/全内容manifest/学习事实绑定、最终回执和异常回滚逻辑均保留",
+    "三脚本AST语法解析通过，未执行prepare/final"
+  ],
+  "issues": [],
+  "limits": [
+    "仅适用本次唯一新batch，须显式传--base 1f94fb5a5b3922c9bdaecc086a35ede1a71d6b22或同树领取提交；k4_invariants默认旧6059基线，不能省略--base",
+    "此为只读代码复核，实际维护和ready由主控执行，不把脚本复核当作验收通过"
+  ],
+  "reviewedFiles": {
+    "/tmp/math2-chain-tools/finish_math2_package.py": "6e5aee189424a286d2bef4660e7bc8203faf1fb1f898ade6d011fe3892954483",
+    "/tmp/math2-chain-tools/math2_evidence.py": "14751d58e861dc5de34d822aa317e89f238a07eeefe87da7df64d0b236fee9b1",
+    "/tmp/math2-chain-tools/k4_invariants.py": "a1d5d06ae3e4a5de950e03419db9330e5bf2503a79b856b4e58e374554beb074"
+  }
+}
