@@ -16160,7 +16160,7 @@
           "requiredOutputs": "由积分关系求f(x)。",
           "conditionChangeAgainstMother": "须对照本问完整条件与输出：由积分关系求f(x)。；母例所求：求任意n≥2的f^(n)(0)。",
           "rangeSpecificFramework": "先从积分关系取得连续/可导性→合法求导化为方程或递推→求函数/所需阶导并落实初值→代回原积分关系",
-          "hasRangeSpecificFramework": true,
+          "hasRangeSpecificFramework": false,
           "postSubmissionPreparation": null,
           "sameParentAsMother": false,
           "notObserved": true,
@@ -20157,8 +20157,8 @@
           "firstAttempt": "完整原问；按真实接触和提示区分首次未见、已见或受助，不据日期预授独立",
           "requiredOutputs": "写出同时具有两个给定特解的一阶非齐次线性方程。",
           "conditionChangeAgainstMother": "母例本身，不另记异题",
-          "rangeSpecificFramework": "设未知一阶线性方程→将两个给定特解分别代入→相减消右端求系数→回代另一式并验两解",
-          "hasRangeSpecificFramework": true,
+          "rangeSpecificFramework": "设同一一阶线性方程→两特解相减得差的齐次方程→核差非零求P→回任一原解求Q→两给定解代回",
+          "hasRangeSpecificFramework": false,
           "postSubmissionPreparation": null,
           "sameParentAsMother": true,
           "notObserved": true,
@@ -20272,8 +20272,8 @@
           "firstAttempt": "完整原问；按真实接触和提示区分首次未见、已见或受助，不据日期预授独立",
           "requiredOutputs": "选出给定微分方程的正确特解待定形式。",
           "conditionChangeAgainstMother": "母例本身，不另记异题",
-          "rangeSpecificFramework": "分齐次特征方程与右端形式→设足对应待定多项式及三角组合→按共振重数乘x→核题目只要设型还是求解",
-          "hasRangeSpecificFramework": true,
+          "rangeSpecificFramework": "写齐次特征根→每类右端分别读指数或复数（纯多项式读0）→按根重数补x→同次多项式及正余弦设全→核原问只要设型",
+          "hasRangeSpecificFramework": false,
           "postSubmissionPreparation": null,
           "sameParentAsMother": true,
           "notObserved": true,
@@ -20366,14 +20366,14 @@
             "两个任意常数对应e^(−x)和xe^(−x)",
             "e^x为一个特解"
           ],
-          "firstAction": "齐次通解(C₁+C₂x)e^(−x)对应重根−1。",
+          "firstAction": "先把任意常数部分与给定特解分开；由重复指数模式读根及重数，再把特解代回。",
           "checks": [
-            "齐次项代回为0，特解代回为4e^x；A/B齐次根不符，C右端系数错。"
+            "两个齐次模式代回为0，特解代回为4e^x；特解与任意常数方向分清，交齐a、b、c。"
           ],
           "failureReturn": {
             "teacherText": "资料/教学备课母本/逐题备课/M2-2019-Q04.md",
             "section": "本原问的为什么先这样做、第一动作、有效步骤、核对",
-            "specificStart": "齐次通解(C₁+C₂x)e^(−x)对应重根−1。",
+            "specificStart": "先把任意常数部分与给定特解分开；由重复指数模式读根及重数，再把特解代回。",
             "returnTask": "由通解结构确定a、b、c",
             "budget": {
               "primary": [
@@ -20397,8 +20397,8 @@
           "firstAttempt": "完整原问；按真实接触和提示区分首次未见、已见或受助，不据日期预授独立",
           "requiredOutputs": "由通解结构确定a、b、c",
           "conditionChangeAgainstMother": "母例本身，不另记异题",
-          "rangeSpecificFramework": "先把任意常数项与一个非齐次特解分开→用齐次解代回或由根及重数求左端系数→把特解代回求右端系数→核完整通解并交全部参数",
-          "hasRangeSpecificFramework": true,
+          "rangeSpecificFramework": "分出任意常数部分与特解→小题按根型反读特征式→特解代回求右端→两齐次模式代入兜底→交全部参数",
+          "hasRangeSpecificFramework": false,
           "postSubmissionPreparation": null,
           "sameParentAsMother": true,
           "notObserved": true,
@@ -20429,7 +20429,7 @@
       },
       "ordinaryFailureReturn": {
         "source": "资料/教学备课母本/逐题备课/M2-2019-Q04.md",
-        "firstAction": "齐次通解(C₁+C₂x)e^(−x)对应重根−1。",
+        "firstAction": "先把任意常数部分与给定特解分开；由重复指数模式读根及重数，再把特解代回。",
         "conditions": [
           "两个任意常数对应e^(−x)和xe^(−x)",
           "e^x为一个特解"
@@ -20576,8 +20576,8 @@
           "firstAttempt": "完整原问；按真实接触和提示区分首次未见、已见或受助，不据日期预授独立",
           "requiredOutputs": "求三阶常系数齐次微分方程y‴−y=0的完整实通解。",
           "conditionChangeAgainstMother": "母例本身，不另记异题",
-          "rangeSpecificFramework": "写特征多项式并因式分解→按实根重数/复根实形式写足基解→配足独立常数→核阶数与实值形式",
-          "hasRangeSpecificFramework": true,
+          "rangeSpecificFramework": "写特征多项式并因式分解→按实根重数/复根实形式写足基解→配足独立常数→核根、阶数及原方程",
+          "hasRangeSpecificFramework": false,
           "postSubmissionPreparation": null,
           "sameParentAsMother": true,
           "notObserved": true,
@@ -20643,8 +20643,8 @@
           "firstAttempt": "完整原问；按真实接触和提示区分首次未见、已见或受助，不据日期预授独立",
           "requiredOutputs": "写三阶常系数齐次方程完整实通解",
           "conditionChangeAgainstMother": "须对照本问完整条件与输出：写三阶常系数齐次方程完整实通解；母例所求：求三阶常系数齐次微分方程y‴−y=0的完整实通解。",
-          "rangeSpecificFramework": "写特征多项式并因式分解→按实根重数/复根实形式写足基解→配足独立常数→核阶数与实值形式",
-          "hasRangeSpecificFramework": true,
+          "rangeSpecificFramework": "写特征多项式并因式分解→按实根重数/复根实形式写足基解→配足独立常数→核根、阶数及原方程",
+          "hasRangeSpecificFramework": false,
           "postSubmissionPreparation": null,
           "sameParentAsMother": false,
           "notObserved": true,
@@ -20788,18 +20788,11 @@
             "answer": "资料/教学备课母本/逐题备课/M2-2019-Q04.md",
             "identity": "公开邻类的工具/条件支持，不是本类型直接异题",
             "completeTask": "由通解结构确定a、b、c",
-            "actualFirstAction": "齐次通解(C₁+C₂x)e^(−x)对应重根−1。",
+            "actualFirstAction": "先把任意常数部分与给定特解分开；由重复指数模式读根及重数，再把特解代回。",
             "preparedSteps": [
-              "先理解任意常数",
-              "$C_{1}$、$C_{2}$无论取什么都给原方程的解，因此改变其中一个常数前后，两解相减右端抵消，差满足齐次方程。于是$e^{-x}$、$xe^{-x}$都是齐次解。",
-              "把第一个解代入",
-              "$h=e^{-x}$，$h'=-e^{-x}$，$h''=e^{-x}$，代入得到$1-a+b=0$。",
-              "把第二个解代入",
-              "$h=xe^{-x}$，$h'=(1-x)e^{-x}$，$h''=(x-2)e^{-x}$。代入得到$x(1-a+b)+(a-2)=0$对所有$x$成立。已知$x$的系数$0$，常数项也须$0$，故$a=2$、$b=1$。",
-              "再用特解确定右端常数",
-              "取$C_{1}=C_{2}=0$得到$y=e^x$。代入左边等于$(1+2+1)e^x$，必须等于$ce^x$，故$c=4$，选$D$。",
-              "结构法只作缩写",
-              "$(C_{1}+C_{2}x)e^{-x}$表示重根$-1$，可以直接写$(r+1)^{2}$；但$e^x$是非齐次特解，不能算成第三个特征根。"
+              "任意常数部分 $(C_1+C_2x)e^{-x}$ 是齐次通解，按二重根模式读出根−1重复两次，故特征多项式 $(r+1)^2=r^2+2r+1$，$a=2,b=1$。",
+              "取常数为0得特解 $e^x$，代入左边为 $(1+2+1)e^x=4e^x$，故 $c=4$，选D。",
+              "依据及兜底：$e^{-x}$ 代入给 $1-a+b=0$；$xe^{-x}$ 代入给 $x(1-a+b)+(a-2)=0$，恒等比较得同样a、b。特解e^x不是第三个特征根。"
             ],
             "sourceSHA256": "77b74c73c46a1c86d4898a06d6e4b5720927dca5cb29a2aa6b1da4648619bc21"
           },
@@ -20980,15 +20973,14 @@
             "求的是经过 \\((1,1)\\) 的可导函数 \\(y(x)\\)，因此使用 \\(dy=y'\\,dx\\)，对 \\(xy\\) 和 \\(y^2\\) 求导时都要保留 \\(y\\) 随 \\(x\\) 变化的项。",
             "先在含 \\(x=1\\) 的开区间求解；得到二次关系后用 \\(y(1)=1\\) 选分支，并核该点附近根号内 \\(20-11x^2>0\\)。"
           ],
-          "firstAction": "在含初值的区间写 \\((2y-3x)+(2x-5y)y'=0\\)，按已学的积与链式法则核它等于 \\(\\left(2xy-\\dfrac32x^2-\\dfrac52y^2\\right)'\\)。",
+          "firstAction": "在含初值的正区间先核 $2x-5y\\ne0$，写 $y'=\\frac{3x-2y}{2x-5y}$；令 $y=xu$，单独写 $y'=u+xu'$。",
           "checks": [
-            "重新对 \\(2xy-\\dfrac32x^2-\\dfrac52y^2\\) 求导，逐项核 \\(2xy'\\) 和 \\(-5yy'\\) 都在，合并后恢复原方程。",
-            "将 \\(x=1\\) 代入正负两个根式，核只有正号给 \\(y=1\\)；根号内在该点等于9，在所取局部区间保持正；不把整个椭圆当同一个单值函数。"
+            "核y'=u+xu'及除式非零；分母导数匹配的−1/2不漏；初值只取正号，代回原方程、初值和可导区间。"
           ],
           "failureReturn": {
             "teacherText": "资料/教学备课母本/逐题备课/M2-2025-Q15.md",
             "section": "本原问的为什么先这样做、第一动作、有效步骤、核对",
-            "specificStart": "在含初值的区间写 \\((2y-3x)+(2x-5y)y'=0\\)，按已学的积与链式法则核它等于 \\(\\left(2xy-\\dfrac32x^2-\\dfrac52y^2\\right)'\\)。",
+            "specificStart": "在含初值的正区间先核 $2x-5y\\ne0$，写 $y'=\\frac{3x-2y}{2x-5y}$；令 $y=xu$，单独写 $y'=u+xu'$。",
             "returnTask": "求给定一阶方程满足y(1)=1的解。",
             "budget": {
               "primary": [
@@ -21012,7 +21004,7 @@
           "firstAttempt": "完整原问；按真实接触和提示区分首次未见、已见或受助，不据日期预授独立",
           "requiredOutputs": "求给定一阶方程满足y(1)=1的解。",
           "conditionChangeAgainstMother": "母例本身，不另记异题",
-          "rangeSpecificFramework": "把y看作x的函数，按积与链式法则合成一个导数→导数为零得区间常数→代初值确定二次关系→解出并选择经过初值的单值分支→核局部可导域并代回原方程",
+          "rangeSpecificFramework": "四问识别齐次→含初值区间核x与原除式→y=xu并写导数关系→查直线解/除零支→分离积分→还原初值选支→求导代回与区间核",
           "hasRangeSpecificFramework": true,
           "postSubmissionPreparation": null,
           "sameParentAsMother": true,
@@ -21068,7 +21060,7 @@
           "firstAttempt": "完整原问；按真实接触和提示区分首次未见、已见或受助，不据日期预授独立",
           "requiredOutputs": "求y′=\\(\\frac1{(x+y)^2}\\)满足y(1)=0的解。",
           "conditionChangeAgainstMother": "须对照本问完整条件与输出：求y′=\\(\\frac1{(x+y)^2}\\)满足y(1)=0的解。；母例所求：求给定一阶方程满足y(1)=1的解。",
-          "rangeSpecificFramework": "识别可分离/线性或结构代换→核合法除法与解域→积分并保留常数→用初值选解再代原方程",
+          "rangeSpecificFramework": "四问排前三类后设u=x+y→写u′=1+y′并核u≠0→查换后无实常值解→分离作假分式除法→积分还原→初值选正支→求导代回",
           "hasRangeSpecificFramework": true,
           "postSubmissionPreparation": null,
           "sameParentAsMother": false,
@@ -21126,7 +21118,7 @@
           "firstAttempt": "完整原问；按真实接触和提示区分首次未见、已见或受助，不据日期预授独立",
           "requiredOutputs": "求一阶线性初值问题特解",
           "conditionChangeAgainstMother": "须对照本问完整条件与输出：求一阶线性初值问题特解；母例所求：求给定一阶方程满足y(1)=1的解。",
-          "rangeSpecificFramework": "识别可分离/线性或结构代换→核合法除法与解域→积分并保留常数→用初值选解再代原方程",
+          "rangeSpecificFramework": "x>0化标准式P=−x→取μ=e^(−x²/2)并核μ′=Pμ→写(μy)′=μQ并积分带C→初值→原方程与区间核回",
           "hasRangeSpecificFramework": true,
           "postSubmissionPreparation": null,
           "sameParentAsMother": false,
@@ -21153,7 +21145,8 @@
           ],
           "firstAction": "写$y'-\\frac{6y}{x}=-\\frac{6}{x}$，乘积分因子x^(−6)。",
           "checks": [
-            "不能把x⁶在x=√3的值误算为9"
+            "不能把x⁶在x=√3的值误算为9",
+            "P连同负号写；核μ′=Pμ；y′=2x^5代回xy′−6y=−6及y(√3)=10。"
           ],
           "failureReturn": {
             "teacherText": "资料/教学备课母本/教师专用预留题/M2-2021-Q20.md",
@@ -21246,7 +21239,7 @@
           "firstAttempt": "完整原问；按真实接触和提示区分首次未见、已见或受助，不据日期预授独立",
           "requiredOutputs": "求满足xy′−6y=−6及y(√3)=10的y(x)。",
           "conditionChangeAgainstMother": "须对照本问完整条件与输出：求满足xy′−6y=−6及y(√3)=10的y(x)。；母例所求：求给定一阶方程满足y(1)=1的解。",
-          "rangeSpecificFramework": "识别可分离/线性或结构代换→核合法除法与解域→积分并保留常数→用初值选解再代原方程",
+          "rangeSpecificFramework": "x>0化线性标准式P=−6/x→取μ=x^(−6)并核μ′=Pμ→乘积导数积分带C→初值→原方程核回",
           "hasRangeSpecificFramework": true,
           "postSubmissionPreparation": null,
           "sameParentAsMother": false,
@@ -21302,7 +21295,7 @@
       },
       "ordinaryFailureReturn": {
         "source": "资料/教学备课母本/逐题备课/M2-2025-Q15.md",
-        "firstAction": "在含初值的区间写 \\((2y-3x)+(2x-5y)y'=0\\)，按已学的积与链式法则核它等于 \\(\\left(2xy-\\dfrac32x^2-\\dfrac52y^2\\right)'\\)。",
+        "firstAction": "在含初值的正区间先核 $2x-5y\\ne0$，写 $y'=\\frac{3x-2y}{2x-5y}$；令 $y=xu$，单独写 $y'=u+xu'$。",
         "conditions": [
           "求的是经过 \\((1,1)\\) 的可导函数 \\(y(x)\\)，因此使用 \\(dy=y'\\,dx\\)，对 \\(xy\\) 和 \\(y^2\\) 求导时都要保留 \\(y\\) 随 \\(x\\) 变化的项。",
           "先在含 \\(x=1\\) 的开区间求解；得到二次关系后用 \\(y(1)=1\\) 选分支，并核该点附近根号内 \\(20-11x^2>0\\)。"
@@ -21385,7 +21378,7 @@
           "firstAttempt": "完整原问；按真实接触和提示区分首次未见、已见或受助，不据日期预授独立",
           "requiredOutputs": "求曲线上点(x,y)满足的方程。",
           "conditionChangeAgainstMother": "母例本身，不另记异题",
-          "rangeSpecificFramework": "画切法线并从方程读截距→将几何等式译为微分方程→合法求解并用初值→回核原几何范围",
+          "rangeSpecificFramework": "写切线纵截距与法线横截距→在x>0核x+y≠0→四问选齐次y=xu并写导数→查无实直线解→分离积分→初值选支→求导恢复截距关系",
           "hasRangeSpecificFramework": true,
           "postSubmissionPreparation": null,
           "sameParentAsMother": true,
@@ -21446,7 +21439,7 @@
           "firstAttempt": "完整原问；按真实接触和提示区分首次未见、已见或受助，不据日期预授独立",
           "requiredOutputs": "求 $y(x)$；",
           "conditionChangeAgainstMother": "须对照本问完整条件与输出：求 $y(x)$；；母例所求：求曲线上点(x,y)满足的方程。",
-          "rangeSpecificFramework": "画切法线并从方程读截距→将几何等式译为微分方程→合法求解并用初值→回核原几何范围",
+          "rangeSpecificFramework": "切线令X=0得纵截距并建方程→x>e化一阶线性P=−1/x→μ=1/x核μ′=Pμ→乘积导数积分带C→初值→回验截距",
           "hasRangeSpecificFramework": true,
           "postSubmissionPreparation": null,
           "sameParentAsMother": false,
@@ -21633,8 +21626,8 @@
           "firstAttempt": "完整原问；按真实接触和提示区分首次未见、已见或受助，不据日期预授独立",
           "requiredOutputs": "由曲边面积与切线三角形面积的比例，求曲线方程。",
           "conditionChangeAgainstMother": "母例本身，不另记异题",
-          "rangeSpecificFramework": "标出动点与有效区间→写切线并求截距或长度→表达各面积及比例→用积分函数导数建立方程→求解并使用初值→回验几何条件与曲线范围。",
-          "hasRangeSpecificFramework": true,
+          "rangeSpecificFramework": "标动点与有效区间→写切线求长度→表达面积与比例→用积分函数导数建方程→在正区间用对数导数分离→初值或端点极限→回验面积比",
+          "hasRangeSpecificFramework": false,
           "postSubmissionPreparation": null,
           "sameParentAsMother": true,
           "notObserved": true,
@@ -21783,15 +21776,14 @@
           "conditions": [
             "原题未指定解区间；x=\\(\\frac{1}{2}\\)是最高阶系数零点。先在不跨奇点区间求解；全实轴二阶可导解需另证左右常数匹配，不额外假设二阶导连续。"
           ],
-          "firstAction": "写y=u e^x并列y′=e^x(u′+u)、y″=e^x(u″+2u′+u)。",
+          "firstAction": "写 $y_2=ue^x$ 及 $y_2'=e^x(u'+u)$、$y_2''=e^x(u''+2u'+u)$；先核所用区间不跨 $x=\\frac12$。",
           "checks": [
-            "求出u不等于已经写出y的通解",
-            "除2x−1时要注意奇点"
+            "核μ'=Pμ、K=0支；u两点值分别代回，y的两个基解逐个代回；区间不能跨最高阶系数零点。"
           ],
           "failureReturn": {
             "teacherText": "资料/教学备课母本/逐题备课/M2-2016-Q19.md",
             "section": "本原问的为什么先这样做、第一动作、有效步骤、核对",
-            "specificStart": "写y=u e^x并列y′=e^x(u′+u)、y″=e^x(u″+2u′+u)。",
+            "specificStart": "写 $y_2=ue^x$ 及 $y_2'=e^x(u'+u)$、$y_2''=e^x(u''+2u'+u)$；先核所用区间不跨 $x=\\frac12$。",
             "returnTask": "求满足两点条件的u(x)，并写原二阶方程通解。",
             "budget": {
               "primary": [
@@ -21815,7 +21807,7 @@
           "firstAttempt": "完整原问；按真实接触和提示区分首次未见、已见或受助，不据日期预授独立",
           "requiredOutputs": "求满足两点条件的u(x)，并写原二阶方程通解。",
           "conditionChangeAgainstMother": "母例本身，不另记异题",
-          "rangeSpecificFramework": "按已知解或缺少的变量作降阶→求低阶解并核除去分支→还原原函数和足够常数→用初值/奇点条件检验",
+          "rangeSpecificFramework": "给定非零解乘未知函数→单列两次导数并消u→令v=u′按一阶线性积分因子求解并保K=0→还原后联立两点函数值→写原方程通解并核独立性与不跨奇点区间",
           "hasRangeSpecificFramework": true,
           "postSubmissionPreparation": null,
           "sameParentAsMother": true,
@@ -21840,14 +21832,14 @@
           "conditions": [
             "p(3)=-9非零，零导数支不符初值；x>2确定对数分支。"
           ],
-          "firstAction": "令p=y′得x²p′-2xp-p²=0；在初值非零支令$q=\\frac{1}{p}$，化为$q'+\\frac{2q}{x}=-\\frac{1}{x^2}$",
+          "firstAction": "令p=y′得p′=2p/x+(p/x)²；x>2上设p=xu，先写p′=u+xu′。",
           "checks": [
-            "除以p前先讨论p=0分支并代回；用两个初值分别确定所需常数。"
+            "除u(1+u)前先查两支，导数初值与函数初值分别定常数；最终式代原二阶方程、两初值及x>2区间。"
           ],
           "failureReturn": {
             "teacherText": "资料/教学备课母本/教师专用预留题/M2-2026-Q21.md",
             "section": "本原问的为什么先这样做、第一动作、有效步骤、核对",
-            "specificStart": "令p=y′得x²p′-2xp-p²=0；在初值非零支令$q=\\frac{1}{p}$，化为$q'+\\frac{2q}{x}=-\\frac{1}{x^2}$",
+            "specificStart": "令p=y′得p′=2p/x+(p/x)²；x>2上设p=xu，先写p′=u+xu′。",
             "returnTask": "求x>2上满足两初值的非线性二阶方程解。",
             "budget": {
               "primary": [],
@@ -21882,7 +21874,7 @@
           "firstAttempt": "完整原问；按真实接触和提示区分首次未见、已见或受助，不据日期预授独立",
           "requiredOutputs": "求x>2上满足两初值的非线性二阶方程解。",
           "conditionChangeAgainstMother": "须对照本问完整条件与输出：求x>2上满足两初值的非线性二阶方程解。；母例所求：求满足两点条件的u(x)，并写原二阶方程通解。",
-          "rangeSpecificFramework": "按已知解或缺少的变量作降阶→求低阶解并核除去分支→还原原函数和足够常数→用初值/奇点条件检验",
+          "rangeSpecificFramework": "教师提交后：缺y令p=y′→齐次p=xu并写导数关系→查u=0/−1支→分离并用导数初值→积分还原y再用函数初值→原方程/初值/区间三核",
           "hasRangeSpecificFramework": true,
           "postSubmissionPreparation": null,
           "sameParentAsMother": false,
@@ -21925,7 +21917,7 @@
       },
       "ordinaryFailureReturn": {
         "source": "资料/教学备课母本/逐题备课/M2-2016-Q19.md",
-        "firstAction": "写y=u e^x并列y′=e^x(u′+u)、y″=e^x(u″+2u′+u)。",
+        "firstAction": "写 $y_2=ue^x$ 及 $y_2'=e^x(u'+u)$、$y_2''=e^x(u''+2u'+u)$；先核所用区间不跨 $x=\\frac12$。",
         "conditions": [
           "原题未指定解区间；x=\\(\\frac{1}{2}\\)是最高阶系数零点。先在不跨奇点区间求解；全实轴二阶可导解需另证左右常数匹配，不额外假设二阶导连续。"
         ],
@@ -21976,14 +21968,14 @@
           "conditions": [
             "x=eᵗ>0，y(1)=2、y′(1)=6在t=0处转化。"
           ],
-          "firstAction": "记Y(t)=y(eᵗ)，有xy′=Y′、x²y″=Y″-Y′，化为Y″-9Y=0",
+          "firstAction": "先写“里层是e^t”，记Y(t)=y(e^t)，由链式法则写Y'=xy'与Y''=xy'+x²y''，再换回原方程。",
           "checks": [
-            "换元时分别写x y′与x² y″的正确表达，再用全部初值确定常数，交所求特解。"
+            "初值同时换到t=0，Y'(0)=1·y'(1)；解还原后代原方程和两初值。额外可试y=x^r，得r(r−1)+r−9=r²−9=0核根，但题目指定代换的答卷不能省。"
           ],
           "failureReturn": {
             "teacherText": "资料/教学备课母本/逐题备课/M2-2024-Q18.md",
             "section": "本原问的为什么先这样做、第一动作、有效步骤、核对",
-            "specificStart": "记Y(t)=y(eᵗ)，有xy′=Y′、x²y″=Y″-Y′，化为Y″-9Y=0",
+            "specificStart": "先写“里层是e^t”，记Y(t)=y(e^t)，由链式法则写Y'=xy'与Y''=xy'+x²y''，再换回原方程。",
             "returnTask": "按指定x=eᵗ变换化为常系数方程并求初值解y(x)。",
             "budget": {
               "primary": [
@@ -22007,8 +21999,8 @@
           "firstAttempt": "完整原问；按真实接触和提示区分首次未见、已见或受助，不据日期预授独立",
           "requiredOutputs": "按指定x=eᵗ变换化为常系数方程并求初值解y(x)。",
           "conditionChangeAgainstMother": "母例本身，不另记异题",
-          "rangeSpecificFramework": "明确指定对数参数代换及x>0→逐次换算一二阶导并化为常系数方程→把全部初值转换到对应参数点并确定常数→换回原变量并回代原方程及初值",
-          "hasRangeSpecificFramework": true,
+          "rangeSpecificFramework": "按指定代换先写里层与新函数→逐次换算一二阶导及全部初值→化常系数方程求解→还原原变量→原方程/初值三核，幂试探仅验算",
+          "hasRangeSpecificFramework": false,
           "postSubmissionPreparation": null,
           "sameParentAsMother": true,
           "notObserved": true,
@@ -22039,7 +22031,7 @@
       },
       "ordinaryFailureReturn": {
         "source": "资料/教学备课母本/逐题备课/M2-2024-Q18.md",
-        "firstAction": "记Y(t)=y(eᵗ)，有xy′=Y′、x²y″=Y″-Y′，化为Y″-9Y=0",
+        "firstAction": "先写“里层是e^t”，记Y(t)=y(e^t)，由链式法则写Y'=xy'与Y''=xy'+x²y''，再换回原方程。",
         "conditions": [
           "x=eᵗ>0，y(1)=2、y′(1)=6在t=0处转化。"
         ],
@@ -22097,7 +22089,9 @@
           "checks": [
             "非零实部必须有一串合法输入上的增长证据",
             "零重根的线性项不能漏",
-            "给出实际固定界并排除b=0"
+            "给出实际固定界并排除b=0",
+            "仅实系数二阶齐次、每个固定解、全实轴有界时可用p=0且q>0；A取(a,b)=(−2,1)、B取(2,1)、D取(0,−1)均有无界指数解反例。",
+            "余弦非零实部的序列取向须随α正负改变，统一得到正指数2πn|α|/β；不能用“无界乘有界”代替证据。"
           ],
           "failureReturn": {
             "teacherText": "资料/教学备课母本/逐题备课/M2-2023-Q04.md",
@@ -22126,8 +22120,8 @@
           "firstAttempt": "完整原问；按真实接触和提示区分首次未见、已见或受助，不据日期预授独立",
           "requiredOutputs": "按题目的通解全实轴有界语义，从四组选项中确定常系数方程y″+ay′+by=0的a、b条件。",
           "conditionChangeAgainstMother": "母例本身，不另记异题",
-          "rangeSpecificFramework": "明确解的量词和输入范围→写特征根及通解→选具体解查两端增长和重根项→复根非零实部用余弦等于1的输入，零实部给固定界→译回参数并核边界与充分性",
-          "hasRangeSpecificFramework": true,
+          "rangeSpecificFramework": "明确每个固定解与全实轴→小题用实系数二阶齐次根型规则p=0且q>0→核零重根边界及反例→首教或兜底按三类根给两端增长和固定界证据",
+          "hasRangeSpecificFramework": false,
           "postSubmissionPreparation": null,
           "sameParentAsMother": true,
           "notObserved": true,
@@ -22224,14 +22218,14 @@
           "conditions": [
             "二阶齐次特征方程r²-2ar+a+2=0，不能只选某一个解。"
           ],
-          "firstAction": "先由方程写特征方程\\(r^2-2ar+a+2=0\\)；按实根、重根、共轭复根列出基本解，再逐个计算或比较其半轴截断积分。",
+          "firstAction": "写二阶特征式 $r^2+pr+q=0$，本题 $p=-2a,q=a+2$；先核“任一解、半轴积分收敛”的量词与区间。",
           "checks": [
-            "按题目‘所有解’的量词检查全部根型和任意常数组合，单独核纯振荡边界，不以存在一个合格解替代。"
+            "p、q带符号代入；两端点各给一个不合格解；每个解可积与存在可积解、全轴有界均不同。"
           ],
           "failureReturn": {
             "teacherText": "资料/教学备课母本/逐题备课/M2-2025-Q03.md",
             "section": "本原问的为什么先这样做、第一动作、有效步骤、核对",
-            "specificStart": "先由方程写特征方程\\(r^2-2ar+a+2=0\\)；按实根、重根、共轭复根列出基本解，再逐个计算或比较其半轴截断积分。",
+            "specificStart": "写二阶特征式 $r^2+pr+q=0$，本题 $p=-2a,q=a+2$；先核“任一解、半轴积分收敛”的量词与区间。",
             "returnTask": "求使方程每个解在[0,+∞)上的积分都收敛的a范围。",
             "budget": {
               "primary": [
@@ -22255,13 +22249,13 @@
           "firstAttempt": "完整原问；按真实接触和提示区分首次未见、已见或受助，不据日期预授独立",
           "requiredOutputs": "求使方程每个解在[0,+∞)上的积分都收敛的a范围。",
           "conditionChangeAgainstMother": "母例本身，不另记异题",
-          "rangeSpecificFramework": "写各独立解模式→检查每个模式在半轴上的反常积分→求全部模式都收敛的参数交集→单查虚轴与重根",
-          "hasRangeSpecificFramework": true,
+          "rangeSpecificFramework": "读每个解与正半轴反常积分→实系数二阶齐次根型规则p>0且q>0→参数取交集→端点各给坏模式→拿不准回逐模截断积分→交范围与选项",
+          "hasRangeSpecificFramework": false,
           "postSubmissionPreparation": null,
           "sameParentAsMother": true,
           "notObserved": true,
           "preparationAdditions": [
-            "本题具体接手：先连贯解释三类模式的积分行为，停在“实部须严格负”；学生接着用根和、根积分别处理实根与共轭根，给参数范围、端点反例和选项。若只保留某个衰减解，回“任一解”可把坏模式单独取出；若把纯振荡当可积，实际写\\(\\int_0^R\\cos(\\beta x)dx=\\frac{\\sin(\\beta R)}\\beta\\)看没有极限；若仅背负实部结论，回第2—3步与当前根型对应的积分，再完成参数判断。"
+            "本题具体接手：先把已学根型接到正半轴反常积分，简明说明负实部模式可积、非负实部有坏模式，写出实系数二阶齐次的p>0且q>0规则。学生接着代本题p、q、取参数交集、核两端点并选项；不重新逐类长算一遍。若量词混淆，回“任一解”可单取坏模式；若纯振荡边界不清，再写截断积分看无极限。规则依据或具体积分有真实断点时才回通法补讲，保留实际帮助与停点。"
           ],
           "N2ReviewSource": "方案/系统维护/整理记录/20261107-N2-全247独立复核/全247任务与接收清单.json"
         }
@@ -22289,7 +22283,7 @@
       },
       "ordinaryFailureReturn": {
         "source": "资料/教学备课母本/逐题备课/M2-2025-Q03.md",
-        "firstAction": "先由方程写特征方程\\(r^2-2ar+a+2=0\\)；按实根、重根、共轭复根列出基本解，再逐个计算或比较其半轴截断积分。",
+        "firstAction": "写二阶特征式 $r^2+pr+q=0$，本题 $p=-2a,q=a+2$；先核“任一解、半轴积分收敛”的量词与区间。",
         "conditions": [
           "二阶齐次特征方程r²-2ar+a+2=0，不能只选某一个解。"
         ],
@@ -22343,7 +22337,8 @@
           ],
           "firstAction": "特征方程(r+1)²=0，y=(C1+C2x)e^-x",
           "checks": [
-            "两个初值均在0；方程特征根重复；积分上限为+∞；重根须有x倍项，求出曲线不等于已算积分。"
+            "两个初值均在0；方程特征根重复；积分上限为+∞；重根须有x倍项，求出曲线不等于已算积分。",
+            "已求得y=xe^(−x)，y、y′在+∞都趋0；原方程在[0,R]积分，令R→∞得积分=y′(0)+2y(0)=1，与截断分部结果一致。"
           ],
           "failureReturn": {
             "teacherText": "资料/教学备课母本/逐题备课/M2-2020-Q13.md",
@@ -22372,8 +22367,8 @@
           "firstAttempt": "完整原问；按真实接触和提示区分首次未见、已见或受助，不据日期预授独立",
           "requiredOutputs": "对y''+2y'+y=0且y(0)=0、y'(0)=1的解，计算∫0到+∞ y(x)dx。",
           "conditionChangeAgainstMother": "母例本身，不另记异题",
-          "rangeSpecificFramework": "先求含初值的具体解→在有限上限积分→取无穷端极限→同时核微分方程与积分值",
-          "hasRangeSpecificFramework": true,
+          "rangeSpecificFramework": "特征根求含初值的具体解→有限上限积分→取无穷端极限→在已核y与y′趋0后由原方程积分验算",
+          "hasRangeSpecificFramework": false,
           "postSubmissionPreparation": null,
           "sameParentAsMother": true,
           "notObserved": true,
@@ -22499,8 +22494,8 @@
           "firstAttempt": "完整原问；按真实接触和提示区分首次未见、已见或受助，不据日期预授独立",
           "requiredOutputs": "求两组特解组合分别满足非齐次与齐次方程的λ、μ。",
           "conditionChangeAgainstMother": "母例本身，不另记异题",
-          "rangeSpecificFramework": "用线性算子分清齐次/非齐次→将候选线性组合代入→由右端系数匹配判条件→不把非齐次解任意相加",
-          "hasRangeSpecificFramework": true,
+          "rangeSpecificFramework": "同一线性算子同一右端→代入各线性组合→非齐次右端不恒零时匹配系数和1或0→解系数并逐组核回",
+          "hasRangeSpecificFramework": false,
           "postSubmissionPreparation": null,
           "sameParentAsMother": true,
           "notObserved": true,
@@ -22610,18 +22605,11 @@
             "answer": "资料/教学备课母本/逐题备课/M2-2019-Q04.md",
             "identity": "公开邻类的工具/条件支持，不是本类型直接异题",
             "completeTask": "由通解结构确定a、b、c",
-            "actualFirstAction": "齐次通解(C₁+C₂x)e^(−x)对应重根−1。",
+            "actualFirstAction": "先把任意常数部分与给定特解分开；由重复指数模式读根及重数，再把特解代回。",
             "preparedSteps": [
-              "先理解任意常数",
-              "$C_{1}$、$C_{2}$无论取什么都给原方程的解，因此改变其中一个常数前后，两解相减右端抵消，差满足齐次方程。于是$e^{-x}$、$xe^{-x}$都是齐次解。",
-              "把第一个解代入",
-              "$h=e^{-x}$，$h'=-e^{-x}$，$h''=e^{-x}$，代入得到$1-a+b=0$。",
-              "把第二个解代入",
-              "$h=xe^{-x}$，$h'=(1-x)e^{-x}$，$h''=(x-2)e^{-x}$。代入得到$x(1-a+b)+(a-2)=0$对所有$x$成立。已知$x$的系数$0$，常数项也须$0$，故$a=2$、$b=1$。",
-              "再用特解确定右端常数",
-              "取$C_{1}=C_{2}=0$得到$y=e^x$。代入左边等于$(1+2+1)e^x$，必须等于$ce^x$，故$c=4$，选$D$。",
-              "结构法只作缩写",
-              "$(C_{1}+C_{2}x)e^{-x}$表示重根$-1$，可以直接写$(r+1)^{2}$；但$e^x$是非齐次特解，不能算成第三个特征根。"
+              "任意常数部分 $(C_1+C_2x)e^{-x}$ 是齐次通解，按二重根模式读出根−1重复两次，故特征多项式 $(r+1)^2=r^2+2r+1$，$a=2,b=1$。",
+              "取常数为0得特解 $e^x$，代入左边为 $(1+2+1)e^x=4e^x$，故 $c=4$，选D。",
+              "依据及兜底：$e^{-x}$ 代入给 $1-a+b=0$；$xe^{-x}$ 代入给 $x(1-a+b)+(a-2)=0$，恒等比较得同样a、b。特解e^x不是第三个特征根。"
             ],
             "sourceSHA256": "77b74c73c46a1c86d4898a06d6e4b5720927dca5cb29a2aa6b1da4648619bc21"
           }
@@ -23274,7 +23262,7 @@
             "preparedSteps": [
               "换元后第二项为x∫0^x f(u)du−∫0^x u f(u)du。",
               "对原式求导得f(x)+∫0^x f(u)du=2ax，代x=0得f(0)=0；等式也说明f可导。",
-              "再次求导得f′+f=2a，乘积分因子e^x得(e^x f)′=2ae^x。",
+              "再次求导得f′+f=2a，乘积分因子e^x得(e^x f)′=2ae^x。 标准式中P=1，μ=e^x，核μ′=μ=Pμ；先在e^xf这一行积分带C，再除e^x。",
               "积分并用f(0)=0得f(x)=2a(1−e^−x)，代回原积分式核验。"
             ],
             "sourceSHA256": "0205b11ec45ebe655c945626b3771f3701ca285b04e4e5c0a149fa13463c90b5"
@@ -23477,7 +23465,8 @@
           ],
           "firstAction": "x>0，方程除2x得$y'-(\\frac{2}{x})y=\\frac{\\ln x-\\frac{1}{2}}{x}$，积分因子x⁻²。",
           "checks": [
-            "代回2xy′-4y=2ln x-1且$y(1)=\\frac{1}{4}$；弧长大于横向跨度e-1。"
+            "代回2xy′-4y=2ln x-1且$y(1)=\\frac{1}{4}$；弧长大于横向跨度e-1。",
+            "积分先在μy这一行写任意常数，再除非零μ；不能把常数项的x²因子丢掉。"
           ],
           "failureReturn": {
             "teacherText": "资料/教学备课母本/教师专用预留题/M2-2022-Q18.md",
@@ -23518,7 +23507,7 @@
           "requiredOutputs": "求由初值ODE确定的曲线在[1,e]上的弧长",
           "conditionChangeAgainstMother": "母例本身，不另记异题",
           "rangeSpecificFramework": "先解初值方程且保留区间→求曲线导数→列指定区间弧长积分→计算并代回核曲线条件",
-          "hasRangeSpecificFramework": true,
+          "hasRangeSpecificFramework": false,
           "postSubmissionPreparation": null,
           "sameParentAsMother": true,
           "notObserved": true,
@@ -23615,7 +23604,7 @@
             "completeTask": "求一阶线性初值问题特解",
             "actualFirstAction": "在x>0将原式认作y′+P(x)y=Q(x)，P(x)=−x；取积分因子μ=exp(∫−x dx)=\\(e^{-\\frac{x^2}{2}}\\)。",
             "preparedSteps": [
-              "x>0上P=−x，令μ=\\(e^{-\\frac{x^2}{2}}\\)>0，有μ′=−xμ，因此μ(y′−xy)=(μy)′。",
+              "在x>0上P=−x，取μ=e^(−x²/2)>0；核μ′=−xμ=Pμ，所以μ(y′−xy)=(μy)′，常数在积分这一步引入。",
               "原方程化为(y\\(e^{-\\frac{x^2}{2}}\\))′=\\(\\frac1{2\\sqrt x}\\)。积分得y\\(e^{-\\frac{x^2}{2}}\\)=√x+C。",
               "代初值y(1)=√e得左边1=1+C，故C=0，y(x)=√x \\(e^{\\frac{x^2}{2}}\\)，x>0。",
               "求导 \\(y'=\\dfrac{e^{\\frac{x^2}{2}}}{2\\sqrt x}+x\\sqrt x\\,e^{\\frac{x^2}{2}}\\)，减 \\(xy\\) 后只余原右边；初值也成立。"
@@ -44479,18 +44468,11 @@
           "answer": "资料/教学备课母本/逐题备课/M2-2019-Q04.md",
           "identity": "公开邻类的工具/条件支持，不是本类型直接异题",
           "completeTask": "由通解结构确定a、b、c",
-          "actualFirstAction": "齐次通解(C₁+C₂x)e^(−x)对应重根−1。",
+          "actualFirstAction": "先把任意常数部分与给定特解分开；由重复指数模式读根及重数，再把特解代回。",
           "preparedSteps": [
-            "先理解任意常数",
-            "$C_{1}$、$C_{2}$无论取什么都给原方程的解，因此改变其中一个常数前后，两解相减右端抵消，差满足齐次方程。于是$e^{-x}$、$xe^{-x}$都是齐次解。",
-            "把第一个解代入",
-            "$h=e^{-x}$，$h'=-e^{-x}$，$h''=e^{-x}$，代入得到$1-a+b=0$。",
-            "把第二个解代入",
-            "$h=xe^{-x}$，$h'=(1-x)e^{-x}$，$h''=(x-2)e^{-x}$。代入得到$x(1-a+b)+(a-2)=0$对所有$x$成立。已知$x$的系数$0$，常数项也须$0$，故$a=2$、$b=1$。",
-            "再用特解确定右端常数",
-            "取$C_{1}=C_{2}=0$得到$y=e^x$。代入左边等于$(1+2+1)e^x$，必须等于$ce^x$，故$c=4$，选$D$。",
-            "结构法只作缩写",
-            "$(C_{1}+C_{2}x)e^{-x}$表示重根$-1$，可以直接写$(r+1)^{2}$；但$e^x$是非齐次特解，不能算成第三个特征根。"
+            "任意常数部分 $(C_1+C_2x)e^{-x}$ 是齐次通解，按二重根模式读出根−1重复两次，故特征多项式 $(r+1)^2=r^2+2r+1$，$a=2,b=1$。",
+            "取常数为0得特解 $e^x$，代入左边为 $(1+2+1)e^x=4e^x$，故 $c=4$，选D。",
+            "依据及兜底：$e^{-x}$ 代入给 $1-a+b=0$；$xe^{-x}$ 代入给 $x(1-a+b)+(a-2)=0$，恒等比较得同样a、b。特解e^x不是第三个特征根。"
           ],
           "sourceSHA256": "77b74c73c46a1c86d4898a06d6e4b5720927dca5cb29a2aa6b1da4648619bc21"
         },
@@ -44689,18 +44671,11 @@
           "answer": "资料/教学备课母本/逐题备课/M2-2019-Q04.md",
           "identity": "公开邻类的工具/条件支持，不是本类型直接异题",
           "completeTask": "由通解结构确定a、b、c",
-          "actualFirstAction": "齐次通解(C₁+C₂x)e^(−x)对应重根−1。",
+          "actualFirstAction": "先把任意常数部分与给定特解分开；由重复指数模式读根及重数，再把特解代回。",
           "preparedSteps": [
-            "先理解任意常数",
-            "$C_{1}$、$C_{2}$无论取什么都给原方程的解，因此改变其中一个常数前后，两解相减右端抵消，差满足齐次方程。于是$e^{-x}$、$xe^{-x}$都是齐次解。",
-            "把第一个解代入",
-            "$h=e^{-x}$，$h'=-e^{-x}$，$h''=e^{-x}$，代入得到$1-a+b=0$。",
-            "把第二个解代入",
-            "$h=xe^{-x}$，$h'=(1-x)e^{-x}$，$h''=(x-2)e^{-x}$。代入得到$x(1-a+b)+(a-2)=0$对所有$x$成立。已知$x$的系数$0$，常数项也须$0$，故$a=2$、$b=1$。",
-            "再用特解确定右端常数",
-            "取$C_{1}=C_{2}=0$得到$y=e^x$。代入左边等于$(1+2+1)e^x$，必须等于$ce^x$，故$c=4$，选$D$。",
-            "结构法只作缩写",
-            "$(C_{1}+C_{2}x)e^{-x}$表示重根$-1$，可以直接写$(r+1)^{2}$；但$e^x$是非齐次特解，不能算成第三个特征根。"
+            "任意常数部分 $(C_1+C_2x)e^{-x}$ 是齐次通解，按二重根模式读出根−1重复两次，故特征多项式 $(r+1)^2=r^2+2r+1$，$a=2,b=1$。",
+            "取常数为0得特解 $e^x$，代入左边为 $(1+2+1)e^x=4e^x$，故 $c=4$，选D。",
+            "依据及兜底：$e^{-x}$ 代入给 $1-a+b=0$；$xe^{-x}$ 代入给 $x(1-a+b)+(a-2)=0$，恒等比较得同样a、b。特解e^x不是第三个特征根。"
           ],
           "sourceSHA256": "77b74c73c46a1c86d4898a06d6e4b5720927dca5cb29a2aa6b1da4648619bc21"
         }
@@ -44821,7 +44796,7 @@
           "preparedSteps": [
             "换元后第二项为x∫0^x f(u)du−∫0^x u f(u)du。",
             "对原式求导得f(x)+∫0^x f(u)du=2ax，代x=0得f(0)=0；等式也说明f可导。",
-            "再次求导得f′+f=2a，乘积分因子e^x得(e^x f)′=2ae^x。",
+            "再次求导得f′+f=2a，乘积分因子e^x得(e^x f)′=2ae^x。 标准式中P=1，μ=e^x，核μ′=μ=Pμ；先在e^xf这一行积分带C，再除e^x。",
             "积分并用f(0)=0得f(x)=2a(1−e^−x)，代回原积分式核验。"
           ],
           "sourceSHA256": "0205b11ec45ebe655c945626b3771f3701ca285b04e4e5c0a149fa13463c90b5"
@@ -45027,7 +45002,7 @@
           "completeTask": "求一阶线性初值问题特解",
           "actualFirstAction": "在x>0将原式认作y′+P(x)y=Q(x)，P(x)=−x；取积分因子μ=exp(∫−x dx)=\\(e^{-\\frac{x^2}{2}}\\)。",
           "preparedSteps": [
-            "x>0上P=−x，令μ=\\(e^{-\\frac{x^2}{2}}\\)>0，有μ′=−xμ，因此μ(y′−xy)=(μy)′。",
+            "在x>0上P=−x，取μ=e^(−x²/2)>0；核μ′=−xμ=Pμ，所以μ(y′−xy)=(μy)′，常数在积分这一步引入。",
             "原方程化为(y\\(e^{-\\frac{x^2}{2}}\\))′=\\(\\frac1{2\\sqrt x}\\)。积分得y\\(e^{-\\frac{x^2}{2}}\\)=√x+C。",
             "代初值y(1)=√e得左边1=1+C，故C=0，y(x)=√x \\(e^{\\frac{x^2}{2}}\\)，x>0。",
             "求导 \\(y'=\\dfrac{e^{\\frac{x^2}{2}}}{2\\sqrt x}+x\\sqrt x\\,e^{\\frac{x^2}{2}}\\)，减 \\(xy\\) 后只余原右边；初值也成立。"

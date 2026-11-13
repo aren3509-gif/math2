@@ -3767,7 +3767,17 @@
           "protection": "原卷独立作答前不释放方法、题面或答案；交卷后按真实需要讲评，不计新增原题/用时"
         }
       ],
-      "historicalAssociationBoundary": "rangeIds/关联日保留历史方法候选身份；不是当前每题必须使用该方法。当前主线以有效备课、逐范围前置和题型框架为准。"
+      "historicalAssociationBoundary": "rangeIds/关联日保留历史方法候选身份；不是当前每题必须使用该方法。当前主线以有效备课、逐范围前置和题型框架为准。",
+      "trunkMethodId": "WF-1",
+      "trunkMethodSource": "资料/教学备课母本/主干方法/微分方程.md",
+      "currentTeachingSteps": [
+        "先化y′系数1并定连续区间",
+        "取μ=e^(∫P)",
+        "核μ′=Pμ",
+        "(μy)′=μQ",
+        "积分带C",
+        "除μ/初值/代回"
+      ]
     },
     {
       "methodId": "M-ODEC",
@@ -3861,7 +3871,16 @@
           "protection": "原卷独立作答前不释放方法、题面或答案；交卷后按真实需要讲评，不计新增原题/用时"
         }
       ],
-      "historicalAssociationBoundary": "rangeIds/关联日保留历史方法候选身份；不是当前每题必须使用该方法。当前主线以有效备课、逐范围前置和题型框架为准。"
+      "historicalAssociationBoundary": "rangeIds/关联日保留历史方法候选身份；不是当前每题必须使用该方法。当前主线以有效备课、逐范围前置和题型框架为准。",
+      "trunkMethodId": "WF-4",
+      "trunkMethodSource": "资料/教学备课母本/主干方法/微分方程.md",
+      "currentTeachingSteps": [
+        "特征根及重数写齐次通解",
+        "各右端分别三问设完整特解",
+        "代回求系数",
+        "初值",
+        "验算"
+      ]
     },
     {
       "methodId": "M-ODES",
@@ -3924,6 +3943,14 @@
       "historicalAssociationBoundary": "rangeIds/关联日保留历史方法候选身份；不是当前每题必须使用该方法。当前主线以有效备课、逐范围前置和题型框架为准。",
       "developmentEventIds": [
         "D10-concept-01"
+      ],
+      "trunkMethodId": "WF-5",
+      "trunkMethodSource": "资料/教学备课母本/主干方法/微分方程.md",
+      "currentTeachingSteps": [
+        "同一线性算子同一右端",
+        "代入各线性组合",
+        "非齐次右端不恒零时匹配系数和1或0",
+        "解系数并逐组核回；反推参数时任意常数部分读根，特解代回"
       ]
     },
     {
@@ -3997,7 +4024,20 @@
       "firstTeachingDay": 9,
       "firstTeachingScope": "可分离、一阶齐次等结构代换，先保留所除函数为零的支。",
       "independentPaperEvents": [],
-      "historicalAssociationBoundary": "rangeIds/关联日保留历史方法候选身份；不是当前每题必须使用该方法。当前主线以有效备课、逐范围前置和题型框架为准。"
+      "historicalAssociationBoundary": "rangeIds/关联日保留历史方法候选身份；不是当前每题必须使用该方法。当前主线以有效备课、逐范围前置和题型框架为准。",
+      "trunkMethodId": "WF-2",
+      "trunkMethodSource": "资料/教学备课母本/主干方法/微分方程.md",
+      "currentTeachingSteps": [
+        "按线性",
+        "分离",
+        "齐次",
+        "整体换元识别",
+        "写标准式或新旧导数关系",
+        "除式前核零支与区间",
+        "积分带常数",
+        "还原并用初值选支",
+        "原方程/初值/区间三核"
+      ]
     },
     {
       "methodId": "M-ODER",
@@ -4044,7 +4084,21 @@
           "protection": "原卷独立作答前不释放方法、题面或答案；交卷后按真实需要讲评，不计新增原题/用时"
         }
       ],
-      "historicalAssociationBoundary": "rangeIds/关联日保留历史方法候选身份；不是当前每题必须使用该方法。当前主线以有效备课、逐范围前置和题型框架为准。"
+      "historicalAssociationBoundary": "rangeIds/关联日保留历史方法候选身份；不是当前每题必须使用该方法。当前主线以有效备课、逐范围前置和题型框架为准。",
+      "currentTrunkRelation": "WF-3降阶与指定代换子类；保留旧编号，不新增独立主法。",
+      "trunkMethodId": "WF-3",
+      "trunkMethodSource": "资料/教学备课母本/主干方法/微分方程.md",
+      "currentTeachingSteps": [
+        "辨已知解或缺项",
+        "写新未知及导数关系",
+        "低阶按线性",
+        "分离",
+        "齐次",
+        "整体换元求解并查除去支",
+        "还原原函数",
+        "按实际初值或两点条件定常数",
+        "原方程与区间核回"
+      ]
     },
     {
       "methodId": "M-ODEE",
@@ -4080,7 +4134,17 @@
       "firstTeachingDay": 11,
       "firstTeachingScope": "在2024Q18P01实际展示题目指定的Euler代换；第10日降阶包不是该代换的已教证据。",
       "independentPaperEvents": [],
-      "historicalAssociationBoundary": "rangeIds/关联日保留历史方法候选身份；不是当前每题必须使用该方法。当前主线以有效备课、逐范围前置和题型框架为准。"
+      "historicalAssociationBoundary": "rangeIds/关联日保留历史方法候选身份；不是当前每题必须使用该方法。当前主线以有效备课、逐范围前置和题型框架为准。",
+      "currentTrunkRelation": "WF-3降阶与指定代换子类；保留旧编号，不新增独立主法。",
+      "trunkMethodId": "WF-3",
+      "trunkMethodSource": "资料/教学备课母本/主干方法/微分方程.md",
+      "currentTeachingSteps": [
+        "按指定代换先写里层与新函数",
+        "逐次换算一二阶导及全部初值",
+        "化常系数方程求解",
+        "还原原变量",
+        "原方程/初值三核，幂试探仅验算"
+      ]
     },
     {
       "methodId": "M-MODEL",
@@ -4140,7 +4204,19 @@
       "firstTeachingDay": 11,
       "firstTeachingScope": "实际几何建模正文先讲切线、截距和非退化条件，再回相关完整原题。",
       "independentPaperEvents": [],
-      "historicalAssociationBoundary": "rangeIds/关联日保留历史方法候选身份；不是当前每题必须使用该方法。当前主线以有效备课、逐范围前置和题型框架为准。"
+      "historicalAssociationBoundary": "rangeIds/关联日保留历史方法候选身份；不是当前每题必须使用该方法。当前主线以有效备课、逐范围前置和题型框架为准。",
+      "trunkMethodId": "WF-6",
+      "trunkMethodSource": "资料/教学备课母本/主干方法/微分方程.md",
+      "currentTeachingSteps": [
+        "写切线与统一法线方程并读带号截距",
+        "建立微分方程",
+        "按线性",
+        "分离",
+        "齐次",
+        "整体换元识别求解",
+        "初值",
+        "回验原几何条件和区间"
+      ]
     },
     {
       "methodId": "M-ELIM",
