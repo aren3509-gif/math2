@@ -30,7 +30,7 @@ EXEC = '系统原件/方案/课堂执行/'
 RULE_FILES = [
     'AGENTS.md', 'CLAUDE.md', '协作入口.md', '开课简报.py', '进度/进度说明.md', '进度/讲课框架.md',
     '系统原件/AGENTS.md', '系统原件/方案/教学规则.md',
-    '系统原件/方案/30天带学规划.md', '系统原件/方案/每日教学安排.md',
+    '系统原件/方案/30天带学规划.md', '系统原件/方案/每日教学安排.md', '系统原件/方案/冲刺段方案.md',
 ] + [EXEC + f for f in (
     '正式教学新会话交接.md', '课堂发送前核对.md', '教学执行与接续检查.md', '已认可讲解与课堂组织基准.md',
     '课堂启动与提交约定.md', '复验调度与欠账处置.md', '实施与个人档案口径.md', '同类训练组织.md',
@@ -52,6 +52,7 @@ DURING_READ = [
     ('系统原件/方案/课堂执行/实施与个人档案口径.md', '第一次日结写档案之前'),
     ('系统原件/方案/课堂执行/个性化持续改进闭环.md', '第一次日结分析卡点之前'),
     ('系统原件/学习记录/系统状态.json', '课前读 currentTask；其余字段用到时读，日结前读完'),
+    ('系统原件/方案/冲刺段方案.md', '条件性中期小卷或第31天起冲刺段执行之前'),
 ]
 FULL_READ_RULE = (
     '**先判断本会话类型（用户2026-11-11要求：新会话要先读懂系统，按系统教）**：\n'
@@ -335,11 +336,41 @@ def conflicts(ct, cur, stop, log_text):
 def context():
     state = load('学习记录/系统状态.json')
     ct = state['currentTask']
+    cur = ct.get('currentEventId')
+    sprint = re.match(r'^(?:冲刺)?D(\d+)(?:-|$)', str(cur or ''))
+    if sprint and int(sprint[1]) >= 31:
+        return state, ct, cur, int(sprint[1])
     events = load('方案/覆盖与容量/逐日执行事件.json')['events']
     by_id = {e['id']: e for e in events}
-    cur = ct.get('currentEventId')
     day = by_id[cur]['day'] if cur in by_id else (ct.get('naturalDay') or 0) + 1
     return state, ct, cur, day
+
+
+def sprint_lines(day):
+    schedule = load('学习记录/冲刺段排布.json')
+    days = schedule.get('日序', [])
+    if days and day > max(d['日号'] for d in days):
+        return ['冲刺段已结束；12月19日晚发考前清单（冲刺段方案的考前清单节）。']
+    current = next((d for d in days if d['日号'] == day), None)
+    if current is None:
+        return [f'冲刺段排布里没有第{day}天，先和用户确认可用天数并改写排布文件。']
+    return [
+        f"- 冲刺段第{day}天｜日型{current['日型']}｜内容{current['内容']}",
+        f"- 执行：读 系统原件/方案/冲刺段方案.md 的日型{current['日型']}一节和对应流程；题目与答案见 模拟卷用题清单.md 或答案册。",
+        '- 主线欠账：读 系统原件/学习记录/每日实际用时.json 的累计欠账，按冲刺段方案的主线欠账位处理。',
+    ]
+
+
+def midterm_line(day):
+    which = 1 if day in (14, 15, 16) else 2 if day in (21, 22, 23) else None
+    if which is None:
+        return None
+    status = load('学习记录/中期小卷状态.json')
+    if status.get(f'小卷{which}') != '未做':
+        return None
+    section_name = '一' if which == 1 else '二'
+    return ('- 条件性中期小卷（30分，不在计划内）：主线做完剩≥30分钟才做，否则先问用户是否加时；'
+            f'题目与答案见 资料/教学备课母本/模拟卷教师备课/模拟卷用题清单.md 第{section_name}节，按页码从PDF截原题图发出。')
 
 
 def day_inputs(day):
@@ -383,7 +414,10 @@ def build():
     version = load('方案/系统维护/当前版本清单.json').get('currentBatch')
     lock_path = ROOT / '授课权.json'
     lock = json.loads(lock_path.read_text(encoding='utf-8')) if lock_path.is_file() else {}
-    view, source = s2(day)
+    if day >= 31:
+        view, source = {'events': []}, '冲刺段方案'
+    else:
+        view, source = s2(day)
     today = view['events']
 
     out.append('# 数学二开课简报（现场生成）')
@@ -435,24 +469,31 @@ def build():
     out.append(d1f or '**缺失：教学规则.md 里找不到“D1F”用户约定节，开讲前先查明原因并读教学规则原文。**')
     out.append('\n' + text(SYS / '方案/课堂执行/课堂发送前核对.md').strip())
 
-    draft, t3map, retests = day_inputs(day)
-    total = sum(e['minutes'] for e in today)
-    out.append(f'\n## 五、第{day}天日表（来源：{source}；各项合计{total}分，含开场、补救、收口、短休）')
-    if day in (4, 8, 14, 21, 28):
-        out.append('今天是检查点日：日结时按 复验调度与欠账处置.md 检查点一节做六项检查。')
-    out.append('命令在仓库根目录用 python3 -B 运行，文件路径相对 系统原件/；输出只给教师。')
-    for e in today:
-        done = '（已完成）' if e.get('alreadyActuallyCompleted') else ''
-        here = '  ← 恢复位置' if e['id'] == cur else ''
-        out.append(f"{e['order']}. {e['id']}｜{e['minutes']}分｜{e['label'][:34]}{done}{here}")
-        if e['kind'] == 'closing':
-            card_rel = f'资料/教学备课母本/信号识别卡/第{day:02d}天.md'
-            if (SYS / card_rel).is_file():
-                out.append(f'   - 信号识别：{card_rel}（收口前3分钟；只发题面，答完再发教师答案）')
-            out.append('   - 今晚复习卡（提醒）：日结取今天、3天前、7天前真实学过的公开题型复习卡，合计不超过5行；10 分钟以内，可不做。保护题和模拟卷相关题型不列。')
-        if not done:
-            for desc, cmd in entries(e, day, draft, t3map, retests):
-                out.append(f'   - {desc}' + (f'：{cmd}' if cmd else ''))
+    if day >= 31:
+        out.append('\n## 五、冲刺段安排')
+        out.extend(sprint_lines(day))
+    else:
+        draft, t3map, retests = day_inputs(day)
+        total = sum(e['minutes'] for e in today)
+        out.append(f'\n## 五、第{day}天日表（来源：{source}；各项合计{total}分，含开场、补救、收口、短休）')
+        if day in (4, 8, 14, 21, 28):
+            out.append('今天是检查点日：日结时按 复验调度与欠账处置.md 检查点一节做六项检查。')
+        out.append('命令在仓库根目录用 python3 -B 运行，文件路径相对 系统原件/；输出只给教师。')
+        for e in today:
+            done = '（已完成）' if e.get('alreadyActuallyCompleted') else ''
+            here = '  ← 恢复位置' if e['id'] == cur else ''
+            out.append(f"{e['order']}. {e['id']}｜{e['minutes']}分｜{e['label'][:34]}{done}{here}")
+            if e['kind'] == 'closing':
+                card_rel = f'资料/教学备课母本/信号识别卡/第{day:02d}天.md'
+                if (SYS / card_rel).is_file():
+                    out.append(f'   - 信号识别：{card_rel}（收口前3分钟；只发题面，答完再发教师答案）')
+                out.append('   - 今晚复习卡（提醒）：日结取今天、3天前、7天前真实学过的公开题型复习卡，合计不超过5行；10 分钟以内，可不做。保护题和模拟卷相关题型不列。')
+            if not done:
+                for desc, cmd in entries(e, day, draft, t3map, retests):
+                    out.append(f'   - {desc}' + (f'：{cmd}' if cmd else ''))
+        conditional = midterm_line(day)
+        if conditional:
+            out.append(conditional)
 
     out.append('\n## 六、学习状态')
     out.append(f"- 已完成：{ct.get('status', '')}")
@@ -481,6 +522,9 @@ def build():
 def check_entries():
     """实际运行当天每项入口命令、核对文件存在，报告结果；只读。"""
     state, ct, cur, day = context()
+    if day >= 31:
+        print(json.dumps({'passed': True, 'day': day, 'source': '冲刺段方案', 'note': '冲刺段，按冲刺段方案执行'}, ensure_ascii=False, indent=1))
+        sys.exit(0)
     view, source = s2(day)
     draft, t3map, retests = day_inputs(day)
     bad = []

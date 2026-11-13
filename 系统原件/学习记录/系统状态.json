@@ -164,7 +164,7 @@
     "directory": "方案",
     "fileExists": true,
     "path": "方案/30天带学规划.md",
-    "version": "3.15",
+    "version": "3.16",
     "approval": "用户授权升级审查，当前调整待评阅；正式已于2026-11-10开课"
   },
   "dailyRecords": {
@@ -251,7 +251,7 @@
   },
   "teachingImprovementRecord": "学习记录/教学问题与改进记录.md",
   "preparation": {
-    "summary": "方案/系统维护/整理记录/20261114-Y1a-四套卷前两套/本轮说明.json",
+    "summary": "方案/系统维护/整理记录/20261114-Z-收尾定稿/本轮说明.json",
     "teacherPlans": "资料/教学备课母本/逐日实施稿/入口.md",
     "syllabusChildren": 298,
     "questionParents": 247,
@@ -261,10 +261,10 @@
     "studentQuestionPack": "资料/课堂题面/题面索引.json",
     "classroomProtocol": "方案/课堂执行/课堂启动与提交约定.md",
     "substantiveReview": "方案/系统维护/整理记录/20261107-N2-全247独立复核/N2实改与审计报告.md",
-    "status": "Y1a录入与隔离验收通过；两套均仅录入完成，正式模拟待Claude逐题复核",
+    "status": "Z1—Z4内容独审通过；实际接受以同批回执为准；结构冻结",
     "checkedDate": "2026-11-08",
     "sourceComparison": "资料/用户指定题面/20261108/来源.json",
-    "substantiveVerification": "方案/系统维护/整理记录/20261114-Y1a-四套卷前两套/定向验收结果.json",
+    "substantiveVerification": "方案/系统维护/整理记录/20261114-Z-收尾定稿/定向验收结果.json",
     "directoryGuide": "说明.md",
     "directoryAudit": "方案/系统维护/整理记录/目录整理核验.json",
     "executionProtocol": "方案/课堂执行/教学执行与接续检查.md",
@@ -276,27 +276,16 @@
     "capacityEstimateMinutes": 8982,
     "maximumWindowMinutes": 9000,
     "capacityBoundary": "未实测；多数后段近5h，3/4h有具体原问欠账，不保证30自然日消化全量或140分",
-    "sourceDisputes": [
-      {
-        "teacherFile": "资料/教学备课母本/模拟卷教师备课/LL4-T1-Q03.md",
-        "errataFile": "资料/模拟卷原卷/勘误.md",
-        "status": "原题条件充分性争议；三次复核完成，待Claude独立复核，未批准模拟使用"
-      },
-      {
-        "teacherFile": "资料/教学备课母本/模拟卷教师备课/LL4-T2-Q16.md",
-        "errataFile": "资料/模拟卷原卷/勘误.md",
-        "status": "原题条件充分性争议；三次复核完成，待Claude独立复核，未批准模拟使用"
-      }
-    ],
+    "sourceDisputes": [],
     "independentContentReview": "方案/系统维护/整理记录/20261107-N2-全247独立复核/全系统非逐题复核/320来源逐条当前证据映射.json",
     "independentBudgetReview": "方案/系统维护/整理记录/20261107-N2-全247独立复核/独立集成与恢复复核/30日90分支与38包独立预算核验.json",
     "historicalSnapshot": "方案/系统维护/历史规划/20261105-已核同步历史镜像",
     "executionVersion": "RF7-fixed-complete-practice-20261110",
-    "currentReview": "Y1a：李林2027数学二四套卷第1、2套44题原题面、独立教师推导及答案册核对；仅教师准备，不教学、不改学习事实或主线计划。 本批仅验收录入与隔离保护；两套正式模拟均待Claude逐题复核，含两道原条件争议。",
-    "currentAudit": "方案/系统维护/整理记录/20261114-Y1a-四套卷前两套/本轮说明.json",
+    "currentReview": "Z1—Z4收尾：37题选填清单、备用整卷22题答案表、中期小卷提示、独立冲刺方案和排布、结构冻结；同批落实用户转达的Y1a裁定和一字修正。主线底账与真实学习事实保持。",
+    "currentAudit": "方案/系统维护/整理记录/20261114-Z-收尾定稿/本轮说明.json",
     "auditCompleteWithinScope": true,
     "currentVerificationCounts": {
-      "receipt": "方案/系统维护/整理记录/20261114-Y1a-四套卷前两套/定向验收结果.json",
+      "receipt": "方案/系统维护/整理记录/20261114-Z-收尾定稿/定向验收结果.json",
       "notLearningEvidence": true
     },
     "historicalVerificationCountsNote": "历轮计数及证据保留各自范围；当前维护通过取activeMaintenance所指本批实际验收与恢复，未改数学沿用匹配字节的既有实审。",
@@ -309,7 +298,7 @@
       "formulaLookupInstances": 262,
       "meaning": "结构/版本/恢复证据；数学教学质量另看本轮实际内容独审与主控复核，不用计数代内容"
     },
-    "finalDeliveryCondition": "44题原题、教师稿、答案册核对定位与存疑五项材料齐全；42题数学核对、两题原条件争议据用户授权隔离；原题逐字、隐私及当前系统通用验收通过。此接受不批准两套正式模拟。",
+    "finalDeliveryCondition": "Z1—Z4完整内容与实际执行验收通过，源争议按用户裁定或单列待Claude；主线与真实学习事实守恒。",
     "historicalVerificationCountsN2": {
       "notLearningEvidence": true,
       "questionParentsIndependentlyReviewed": 247,
@@ -368,7 +357,7 @@
     },
     "historicalTrainingReviewBeforeS2": "方案/系统维护/整理记录/20261108-S1-用户指定题面/训练接续独立复核.json",
     "currentMetadataSource": "activeMaintenance；本区镜像由当前叙述核验同步，不独立维护。",
-    "finalAcceptanceReceipt": "方案/系统维护/整理记录/20261114-Y1a-四套卷前两套/最终更新验收结果.json",
+    "finalAcceptanceReceipt": "方案/系统维护/整理记录/20261114-Z-收尾定稿/最终更新验收结果.json",
     "acceptanceMode": "direct_update_no_restore_user_requested",
     "restorationRequired": false
   },
@@ -662,20 +651,20 @@
     "recipientComplete": false
   },
   "activeMaintenance": {
-    "batch": "20261114-Y1a-四套卷前两套",
-    "status": "Y1a录入与隔离验收通过；两套均仅录入完成，正式模拟待Claude逐题复核",
-    "scope": "Y1a：李林2027数学二四套卷第1、2套44题原题面、独立教师推导及答案册核对；仅教师准备，不教学、不改学习事实或主线计划。 本批仅验收录入与隔离保护；两套正式模拟均待Claude逐题复核，含两道原条件争议。",
+    "batch": "20261114-Z-收尾定稿",
+    "status": "Z1—Z4内容独审通过；实际接受以同批回执为准；结构冻结",
+    "scope": "Z1—Z4收尾：37题选填清单、备用整卷22题答案表、中期小卷提示、独立冲刺方案和排布、结构冻结；同批落实用户转达的Y1a裁定和一字修正。主线底账与真实学习事实保持。",
     "overallAccepted": true,
     "formalStartAuthorized": false,
     "crossSystemDelivery": "已取消，不发送",
-    "executionEntry": "方案/系统维护/整理记录/20261114-Y1a-四套卷前两套/本轮说明.json",
-    "verificationReceipt": "方案/系统维护/整理记录/20261114-Y1a-四套卷前两套/定向验收结果.json",
-    "finalAcceptanceReceipt": "方案/系统维护/整理记录/20261114-Y1a-四套卷前两套/最终更新验收结果.json",
+    "executionEntry": "方案/系统维护/整理记录/20261114-Z-收尾定稿/本轮说明.json",
+    "verificationReceipt": "方案/系统维护/整理记录/20261114-Z-收尾定稿/定向验收结果.json",
+    "finalAcceptanceReceipt": "方案/系统维护/整理记录/20261114-Z-收尾定稿/最终更新验收结果.json",
     "acceptanceMode": "direct_update_no_restore_user_requested",
     "restorationRequired": false,
     "versions": {
       "rules": "1.70",
-      "plan": "3.15",
+      "plan": "3.16",
       "daily": "1.28",
       "unchangedBaselineEvents": "RF7-fixed-complete-practice-20261110",
       "adaptiveExecution": "S2-RF7"
@@ -683,27 +672,25 @@
     "remainingWork": [],
     "knownOpenPreparationDefects": [],
     "owners": {
-      "root": "GPT：Y1a录入、原题核源、维护收口",
-      "independent": "未参与施工的44题内容独审与冻结管理复核；答案正式采用等待Claude"
+      "root": "GPT：Z收尾维护",
+      "independent": "冻结后未参与施工者独立审查，摘要另待Claude"
     },
-    "acceptanceCondition": "44题原题、教师稿、答案册核对定位与存疑五项材料齐全；42题数学核对、两题原条件争议据用户授权隔离；原题逐字、隐私及当前系统通用验收通过。此接受不批准两套正式模拟。",
+    "acceptanceCondition": "Z1—Z4完整内容与实际执行验收通过，源争议按用户裁定或单列待Claude；主线与真实学习事实守恒。",
     "knownExecutionLimits": [
       "固定完整复练保障准备材料及默认足额位置，不是已掌握或任意失败都能在150小时内全部完成的保证",
       "D30共享仅1分钟；旧25/40分钟返回均无默认足额位置，须另获真实容量才允许置换",
       "24个不同完整原问范围不等于全部190细类均完成独立保持；个人实际速度和保持迁移待正式真实作答"
     ],
     "followUpBatches": [],
-    "mockPapersStatus": "第1、2套均仅录入完成，Claude复核完以前均不可用于正式模拟",
-    "sourceDisputes": [
+    "sourceDisputes": [],
+    "sourceAdjudications": [
       {
         "teacherFile": "资料/教学备课母本/模拟卷教师备课/LL4-T1-Q03.md",
-        "errataFile": "资料/模拟卷原卷/勘误.md",
-        "status": "原题条件充分性争议；三次复核完成，待Claude独立复核，未批准模拟使用"
+        "status": "用户转达Claude已裁定；教师材料与计分口径已同步，不作学生作答证据"
       },
       {
         "teacherFile": "资料/教学备课母本/模拟卷教师备课/LL4-T2-Q16.md",
-        "errataFile": "资料/模拟卷原卷/勘误.md",
-        "status": "原题条件充分性争议；三次复核完成，待Claude独立复核，未批准模拟使用"
+        "status": "用户转达Claude已裁定；教师材料与计分口径已同步，不作学生作答证据"
       }
     ]
   },
@@ -722,20 +709,20 @@
     "scope": "按当前D1顺序试教矩阵作用及2023Q22第Ⅰ问；不回到已撤独立有界包，不授正式进度。"
   },
   "lastCompletedMaintenance": {
-    "batch": "20261114-Y1a-四套卷前两套",
-    "status": "Y1a录入与隔离验收通过；两套均仅录入完成，正式模拟待Claude逐题复核",
-    "scope": "Y1a：李林2027数学二四套卷第1、2套44题原题面、独立教师推导及答案册核对；仅教师准备，不教学、不改学习事实或主线计划。 本批仅验收录入与隔离保护；两套正式模拟均待Claude逐题复核，含两道原条件争议。",
+    "batch": "20261114-Z-收尾定稿",
+    "status": "Z1—Z4内容独审通过；实际接受以同批回执为准；结构冻结",
+    "scope": "Z1—Z4收尾：37题选填清单、备用整卷22题答案表、中期小卷提示、独立冲刺方案和排布、结构冻结；同批落实用户转达的Y1a裁定和一字修正。主线底账与真实学习事实保持。",
     "overallAccepted": true,
     "formalStartAuthorized": false,
     "crossSystemDelivery": "已取消，不发送",
-    "executionEntry": "方案/系统维护/整理记录/20261114-Y1a-四套卷前两套/本轮说明.json",
-    "verificationReceipt": "方案/系统维护/整理记录/20261114-Y1a-四套卷前两套/定向验收结果.json",
-    "finalAcceptanceReceipt": "方案/系统维护/整理记录/20261114-Y1a-四套卷前两套/最终更新验收结果.json",
+    "executionEntry": "方案/系统维护/整理记录/20261114-Z-收尾定稿/本轮说明.json",
+    "verificationReceipt": "方案/系统维护/整理记录/20261114-Z-收尾定稿/定向验收结果.json",
+    "finalAcceptanceReceipt": "方案/系统维护/整理记录/20261114-Z-收尾定稿/最终更新验收结果.json",
     "acceptanceMode": "direct_update_no_restore_user_requested",
     "restorationRequired": false,
     "versions": {
       "rules": "1.70",
-      "plan": "3.15",
+      "plan": "3.16",
       "daily": "1.28",
       "unchangedBaselineEvents": "RF7-fixed-complete-practice-20261110",
       "adaptiveExecution": "S2-RF7"
@@ -743,27 +730,25 @@
     "remainingWork": [],
     "knownOpenPreparationDefects": [],
     "owners": {
-      "root": "GPT：Y1a录入、原题核源、维护收口",
-      "independent": "未参与施工的44题内容独审与冻结管理复核；答案正式采用等待Claude"
+      "root": "GPT：Z收尾维护",
+      "independent": "冻结后未参与施工者独立审查，摘要另待Claude"
     },
-    "acceptanceCondition": "44题原题、教师稿、答案册核对定位与存疑五项材料齐全；42题数学核对、两题原条件争议据用户授权隔离；原题逐字、隐私及当前系统通用验收通过。此接受不批准两套正式模拟。",
+    "acceptanceCondition": "Z1—Z4完整内容与实际执行验收通过，源争议按用户裁定或单列待Claude；主线与真实学习事实守恒。",
     "knownExecutionLimits": [
       "固定完整复练保障准备材料及默认足额位置，不是已掌握或任意失败都能在150小时内全部完成的保证",
       "D30共享仅1分钟；旧25/40分钟返回均无默认足额位置，须另获真实容量才允许置换",
       "24个不同完整原问范围不等于全部190细类均完成独立保持；个人实际速度和保持迁移待正式真实作答"
     ],
     "followUpBatches": [],
-    "mockPapersStatus": "第1、2套均仅录入完成，Claude复核完以前均不可用于正式模拟",
-    "sourceDisputes": [
+    "sourceDisputes": [],
+    "sourceAdjudications": [
       {
         "teacherFile": "资料/教学备课母本/模拟卷教师备课/LL4-T1-Q03.md",
-        "errataFile": "资料/模拟卷原卷/勘误.md",
-        "status": "原题条件充分性争议；三次复核完成，待Claude独立复核，未批准模拟使用"
+        "status": "用户转达Claude已裁定；教师材料与计分口径已同步，不作学生作答证据"
       },
       {
         "teacherFile": "资料/教学备课母本/模拟卷教师备课/LL4-T2-Q16.md",
-        "errataFile": "资料/模拟卷原卷/勘误.md",
-        "status": "原题条件充分性争议；三次复核完成，待Claude独立复核，未批准模拟使用"
+        "status": "用户转达Claude已裁定；教师材料与计分口径已同步，不作学生作答证据"
       }
     ]
   },
