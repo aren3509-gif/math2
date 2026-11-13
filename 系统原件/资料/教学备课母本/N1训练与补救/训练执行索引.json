@@ -32711,7 +32711,7 @@
           "requiredOutputs": "找出四个相似性推论中错误的一项。",
           "conditionChangeAgainstMother": "母例本身，不另记异题",
           "rangeSpecificFramework": "写同一个可逆共轭关系→对转置/逆/多项式逐项合法变换→不能将不同换基直接相加→否定项给反例",
-          "hasRangeSpecificFramework": true,
+          "hasRangeSpecificFramework": false,
           "postSubmissionPreparation": null,
           "sameParentAsMother": true,
           "notObserved": true,
@@ -32792,16 +32792,16 @@
           ],
           "withinParentPrerequisiteRangeIds": [],
           "conditions": [
-            "相同的特征值列表2、2、1只是必要条件；本题实际用可逆P的AP=PC证明A与C相似，用减2I后的秩不同否定B与C相似。条件核查沿这条当前路线，不额外改做整套特征空间维数计算。"
+            "A、B、C均为三阶实矩阵；C为对角目标。相同特征值列表只给必要信息，须另核实数域可对角化。"
           ],
-          "firstAction": "先按C的列系数构造可逆P验证AP=PC；B能否相似则比较减2I后的秩。与本题当前有效步骤一致，不先引入特征空间维数。",
+          "firstAction": "先读两上三角矩阵和目标对角阵的特征值及重数；对重根求r(2E−X)，比较特征空间维数与重数。",
           "checks": [
-            "特征多项式相同不能直接判相似。"
+            "核A、B与C的特征值和都为5、积都为4，但这不保证相似；关键核重根处维数分别为2与1。可用给出的P逐列乘回验A。"
           ],
           "failureReturn": {
             "teacherText": "资料/教学备课母本/逐题备课/M2-2017-Q08.md",
             "section": "本原问的为什么先这样做、第一动作、有效步骤、核对",
-            "specificStart": "先按C的列系数构造可逆P验证AP=PC；B能否相似则比较减2I后的秩。与本题当前有效步骤一致，不先引入特征空间维数。",
+            "specificStart": "先读两上三角矩阵和目标对角阵的特征值及重数；对重根求r(2E−X)，比较特征空间维数与重数。",
             "returnTask": "分别判断A、B是否与C相似。",
             "budget": {
               "primary": [
@@ -32825,7 +32825,7 @@
           "firstAttempt": "完整原问；按真实接触和提示区分首次未见、已见或受助，不据日期预授独立",
           "requiredOutputs": "分别判断A、B是否与C相似。",
           "conditionChangeAgainstMother": "母例本身，不另记异题",
-          "rangeSpecificFramework": "按目标对角元顺序构造独立列并核AP=PC→检查P可逆以证相似→对另一矩阵比较同一λ下减λI的秩等必要不变量→分别交全部判断；相同特征值列表不足以保证相似",
+          "rangeSpecificFramework": "读A、B、C的实特征值2（二重）与1→分别求r(2E−A)、r(2E−B)→以3−r比较重数2，判各自能否对角化→与对角目标C比较并选项→核A的两空间维数和为3、B的方向不足",
           "hasRangeSpecificFramework": true,
           "postSubmissionPreparation": null,
           "sameParentAsMother": true,
@@ -32849,17 +32849,16 @@
           ],
           "withinParentPrerequisiteRangeIds": [],
           "conditions": [
-            "只对本组3阶且仅特征值1的矩阵使用该筛选；一般矩阵同特征值不够。"
+            "本题是单项选择，四个选项中恰有一个符合；秩不同可否定相似，秩相同不能一般证明相似。"
           ],
-          "firstAction": "令N=A−I，算N²并记N²≠0。",
+          "firstAction": "记原矩阵为J，分别对J和各选项减E，求秩并比较。",
           "checks": [
-            "不能把特征值相同当充分条件",
-            "同秩一般也不足以保证相似"
+            "先核原矩阵与选项减的是同一个E；秩分别2、2、1、1、1。需要独立证明正面结论时用可逆P的JP=PT，不能仅写秩相同。"
           ],
           "failureReturn": {
             "teacherText": "资料/教学备课母本/逐题备课/M2-2018-Q07.md",
             "section": "本原问的为什么先这样做、第一动作、有效步骤、核对",
-            "specificStart": "令N=A−I，算N²并记N²≠0。",
+            "specificStart": "记原矩阵为J，分别对J和各选项减E，求秩并比较。",
             "returnTask": "选出与给定三阶上三角矩阵相似者。",
             "budget": {
               "primary": [
@@ -32883,7 +32882,7 @@
           "firstAttempt": "完整原问；按真实接触和提示区分首次未见、已见或受助，不据日期预授独立",
           "requiredOutputs": "选出与给定三阶上三角矩阵相似者。",
           "conditionChangeAgainstMother": "须对照本问完整条件与输出：选出与给定三阶上三角矩阵相似者。；母例所求：分别判断A、B是否与C相似。",
-          "rangeSpecificFramework": "先用相似不变量排除不合者→重根还需核特征空间/幂秩→对保留者构造可逆共轭见证→分别交全部判断",
+          "rangeSpecificFramework": "五个上三角矩阵先读唯一特征值1→逐个减E并求秩→用相似保r(X−E)排除秩不符的三个选项→按单选唯一性交余项→需要充分性验算时另核可逆P的JP=PT",
           "hasRangeSpecificFramework": true,
           "postSubmissionPreparation": null,
           "sameParentAsMother": false,
@@ -32917,9 +32916,9 @@
       },
       "ordinaryFailureReturn": {
         "source": "资料/教学备课母本/逐题备课/M2-2017-Q08.md",
-        "firstAction": "先按C的列系数构造可逆P验证AP=PC；B能否相似则比较减2I后的秩。与本题当前有效步骤一致，不先引入特征空间维数。",
+        "firstAction": "先读两上三角矩阵和目标对角阵的特征值及重数；对重根求r(2E−X)，比较特征空间维数与重数。",
         "conditions": [
-          "相同的特征值列表2、2、1只是必要条件；本题实际用可逆P的AP=PC证明A与C相似，用减2I后的秩不同否定B与C相似。条件核查沿这条当前路线，不额外改做整套特征空间维数计算。"
+          "A、B、C均为三阶实矩阵；C为对角目标。相同特征值列表只给必要信息，须另核实数域可对角化。"
         ],
         "returnTo": "原问M2-2017-Q08-WHOLE全部未交输出：分别判断A、B是否与C相似。",
         "slot": {
@@ -33087,21 +33086,21 @@
           "answerReleaseEventId": "D07-question-07",
           "prerequisites": [
             "D06-concept-02",
-            "D04-concept-02"
+            "D04-concept-02",
+            "D07-concept-02"
           ],
           "withinParentPrerequisiteRangeIds": [],
           "conditions": [
-            "P=(α1,α2,α3)可逆；相似矩阵特征值相同。"
+            "α₁、α₂、α₃线性无关，故P可逆；只求实特征值，不额外计算复根。"
           ],
-          "firstAction": "令\\(P=(\\alpha_1,\\alpha_2,\\alpha_3)\\)，按给定作用的系数逐列写\\(AP=PC\\)，其中\\(C=\\begin{pmatrix}2&0&0\\\\1&1&-1\\\\1&2&1\\end{pmatrix}\\)。",
+          "firstAction": "令P=(α₁,α₂,α₃)，按三个像的系数逐列写AP=PC，再用P可逆把所求转到C。",
           "checks": [
-            "系数不能按行排",
-            "只问实特征值，非全部复根"
+            "系数按列排，不横排；原作用相加核2的非零特征向量。只问实根，不能强求实根的和等于迹4；多项式λ²系数−4核对迹。"
           ],
           "failureReturn": {
             "teacherText": "资料/教学备课母本/逐题备课/M2-2018-Q14.md",
             "section": "本原问的为什么先这样做、第一动作、有效步骤、核对",
-            "specificStart": "令\\(P=(\\alpha_1,\\alpha_2,\\alpha_3)\\)，按给定作用的系数逐列写\\(AP=PC\\)，其中\\(C=\\begin{pmatrix}2&0&0\\\\1&1&-1\\\\1&2&1\\end{pmatrix}\\)。",
+            "specificStart": "令P=(α₁,α₂,α₃)，按三个像的系数逐列写AP=PC，再用P可逆把所求转到C。",
             "returnTask": "由A对基向量的作用求实特征值。",
             "budget": {
               "primary": [
@@ -33125,7 +33124,7 @@
           "firstAttempt": "完整原问；按真实接触和提示区分首次未见、已见或受助，不据日期预授独立",
           "requiredOutputs": "由A对基向量的作用求实特征值。",
           "conditionChangeAgainstMother": "母例本身，不另记异题",
-          "rangeSpecificFramework": "由基向量作用按列写坐标关系→用系数唯一性求所问实特征值→证明没有遗漏→不擅加原问未要的复根",
+          "rangeSpecificFramework": "令P=(α₁,α₂,α₃)并由无关证可逆→按题给作用逐列写AP=PC→沿λE−C首行展开保留二次括号→只判全部实根→用非零α₁+α₃乘回验根，不将实根之和当全部谱之和",
           "hasRangeSpecificFramework": true,
           "postSubmissionPreparation": null,
           "sameParentAsMother": true,
@@ -33157,9 +33156,9 @@
       },
       "ordinaryFailureReturn": {
         "source": "资料/教学备课母本/逐题备课/M2-2018-Q14.md",
-        "firstAction": "令\\(P=(\\alpha_1,\\alpha_2,\\alpha_3)\\)，按给定作用的系数逐列写\\(AP=PC\\)，其中\\(C=\\begin{pmatrix}2&0&0\\\\1&1&-1\\\\1&2&1\\end{pmatrix}\\)。",
+        "firstAction": "令P=(α₁,α₂,α₃)，按三个像的系数逐列写AP=PC，再用P可逆把所求转到C。",
         "conditions": [
-          "P=(α1,α2,α3)可逆；相似矩阵特征值相同。"
+          "α₁、α₂、α₃线性无关，故P可逆；只求实特征值，不额外计算复根。"
         ],
         "returnTo": "原问M2-2018-Q14-WHOLE全部未交输出：由A对基向量的作用求实特征值。",
         "slot": {
@@ -33454,14 +33453,15 @@
             "要求P可逆而没有正交要求",
             "P各列特征向量顺序须与Λ对角顺序对应"
           ],
-          "firstAction": "det(λI−A)=(λ+2)(λ+1)(λ−2)。",
+          "firstAction": "写出λE−A；沿含零元的行展开，括号先保留，再检查有没有公共因子。",
           "checks": [
-            "AP=PΛ及detP≠0已证明P^(-1)AP=Λ；无须真的算P逆。"
+            "特征值和−1＝trA，积4＝|A|；AP=PΛ和|P|≠0须一起核，Λ次序与P列对应，无须真的求P逆。",
+            "四看先说明再应用；A各行和相同时做列相加、列和相同时做行相加。试整数根不保证所有三阶多项式都适用。"
           ],
           "failureReturn": {
             "teacherText": "资料/教学备课母本/逐题备课/M2-2023-Q22.md",
             "section": "本原问的为什么先这样做、第一动作、有效步骤、核对",
-            "specificStart": "det(λI−A)=(λ+2)(λ+1)(λ−2)。",
+            "specificStart": "写出λE−A；沿含零元的行展开，括号先保留，再检查有没有公共因子。",
             "returnTask": "求可逆矩阵 $P$ 和对角矩阵 $\\Lambda$，使得 $P^{-1}AP=\\Lambda$。",
             "budget": {
               "primary": [
@@ -33485,12 +33485,15 @@
           "firstAttempt": "完整原问；按真实接触和提示区分首次未见、已见或受助，不据日期预授独立",
           "requiredOutputs": "求可逆矩阵 $P$ 和对角矩阵 $\\Lambda$，使得 $P^{-1}AP=\\Lambda$。",
           "conditionChangeAgainstMother": "母例本身，不另记异题",
-          "rangeSpecificFramework": "算特征值并解各特征空间→核独立列总数够维数→按列拼P与同序Λ→回验可逆和相似关系",
+          "rangeSpecificFramework": "承接第Ⅰ问A→沿λE−A第3行展开，括号不乘开提λ+1→根的和与积核迹、行列式→按2、−1、−2逐个消元取非零特征向量→同序拼P与Λ→核|P|非零和AP=PΛ",
           "hasRangeSpecificFramework": true,
           "postSubmissionPreparation": null,
           "sameParentAsMother": true,
           "notObserved": true,
-          "preparationAdditions": [],
+          "preparationAdditions": [
+            "教师四看卡（只在实际讲解或提交后核答时取用，独立作答前不发送）：一看现成零多的行列或三角结构，直接展开；二看A的行和（列和）是否一致，对λE−A相应把列（行）加到一列（一行）提因子；三看两行或两列相减、相加是否出现共同的λ−c，先提因子；四看沿零多处展开而先保留括号找公因子，必要时再整理。整数根试代只适用于相应整数系数结构，不保证总有整数根。每次完成后核全部根的和与迹、积与行列式；求特征向量再乘回。",
+            "本事件先用λE−A讲清四看：零多行列、等行和/列和、相加减提一次因子、保括号展开；本题沿第3行展开应用最后一条。必须先教再让学生选，原分钟不变。"
+          ],
           "N2ReviewSource": "方案/系统维护/整理记录/20261107-N2-全247独立复核/全247任务与接收清单.json"
         }
       ],
@@ -33536,7 +33539,7 @@
       },
       "ordinaryFailureReturn": {
         "source": "资料/教学备课母本/逐题备课/M2-2023-Q22.md",
-        "firstAction": "det(λI−A)=(λ+2)(λ+1)(λ−2)。",
+        "firstAction": "写出λE−A；沿含零元的行展开，括号先保留，再检查有没有公共因子。",
         "conditions": [
           "作用等式对所有x成立，不是只给某一个向量像",
           "要求P可逆而没有正交要求",
@@ -33588,16 +33591,17 @@
           ],
           "withinParentPrerequisiteRangeIds": [],
           "conditions": [
-            "特征多项式=(λ−1)(λ−3)(λ−b)"
+            "A为三阶实矩阵，恰有两个不同特征值，并要求可相似对角化；全部合法参数分支须给可逆换基矩阵。"
           ],
-          "firstAction": "由分块三角结构，$\\det(\\lambda I-A)=(\\lambda-b)((\\lambda-2)^2-1)=(\\lambda-1)(\\lambda-3)(\\lambda-b)$。已有不同根$1,3$，仅两个不同特征值要求$b=1$或$b=3$。",
+          "firstAction": "利用分块三角结构写λE−A的行列式，求候选特征值及其重数，随后逐重根查秩。",
           "checks": [
-            "不能仅凭b=1或3就结束；P列次序与Λ必须一致"
+            "不能仅凭b=1或3就结束；P列次序与Λ必须一致",
+            "依据句必须写出：每个二重根处 $3-r(\\lambda E-A)=2$，该空间才有足够独立列。逐支核 $|P|\\ne0$ 与 $AP=P\\Lambda$，不能仅凭特征根个数判断。"
           ],
           "failureReturn": {
             "teacherText": "资料/教学备课母本/教师专用预留题/M2-2021-Q22.md",
             "section": "本原问的为什么先这样做、第一动作、有效步骤、核对",
-            "specificStart": "由分块三角结构，$\\det(\\lambda I-A)=(\\lambda-b)((\\lambda-2)^2-1)=(\\lambda-1)(\\lambda-3)(\\lambda-b)$。已有不同根$1,3$，仅两个不同特征值要求$b=1$或$b=3$。",
+            "specificStart": "利用分块三角结构写λE−A的行列式，求候选特征值及其重数，随后逐重根查秩。",
             "returnTask": "在A仅有两个不同特征值且可相似对角化的条件下，求a、b的全部可能取值，并为各情形给出使P⁻¹AP为对角矩阵的可逆P。",
             "budget": {
               "primary": [],
@@ -33686,7 +33690,7 @@
           "requiredOutputs": "在A仅有两个不同特征值且可相似对角化的条件下，求a、b的全部可能取值，并为各情形给出使P⁻¹AP为对角矩阵的可逆P。",
           "conditionChangeAgainstMother": "母例本身，不另记异题",
           "rangeSpecificFramework": "分参数求特征根及空间维数→逐重根判对角化充要条件→各合法支构造P→核退化参数不漏",
-          "hasRangeSpecificFramework": true,
+          "hasRangeSpecificFramework": false,
           "postSubmissionPreparation": null,
           "sameParentAsMother": true,
           "notObserved": true,
@@ -33715,9 +33719,9 @@
       },
       "ordinaryFailureReturn": {
         "source": "资料/教学备课母本/教师专用预留题/M2-2021-Q22.md",
-        "firstAction": "由分块三角结构，$\\det(\\lambda I-A)=(\\lambda-b)((\\lambda-2)^2-1)=(\\lambda-1)(\\lambda-3)(\\lambda-b)$。已有不同根$1,3$，仅两个不同特征值要求$b=1$或$b=3$。",
+        "firstAction": "利用分块三角结构写λE−A的行列式，求候选特征值及其重数，随后逐重根查秩。",
         "conditions": [
-          "特征多项式=(λ−1)(λ−3)(λ−b)"
+          "A为三阶实矩阵，恰有两个不同特征值，并要求可相似对角化；全部合法参数分支须给可逆换基矩阵。"
         ],
         "returnTo": "原问M2-2021-Q22-WHOLE全部未交输出：在A仅有两个不同特征值且可相似对角化的条件下，求a、b的全部可能取值，并为各情形给出使P⁻¹AP为对角矩阵的可逆P。",
         "slot": {
@@ -33834,21 +33838,21 @@
             "answer": "资料/教学备课母本/逐题备课/M2-2023-Q22.md",
             "identity": "公开邻类的工具/条件支持，不是本类型直接异题",
             "completeTask": "求可逆矩阵 $P$ 和对角矩阵 $\\Lambda$，使得 $P^{-1}AP=\\Lambda$。",
-            "actualFirstAction": "det(λI−A)=(λ+2)(λ+1)(λ−2)。",
+            "actualFirstAction": "写出λE−A；沿含零元的行展开，括号先保留，再检查有没有公共因子。",
             "preparedSteps": [
-              "要同时给P和Λ，先找特征值，再为每个值解非零方向。写λI−A的行列式，沿第1行展开并完整保留负号。",
-              "\\[\n|\\lambda I-A|=\\begin{vmatrix}\\lambda-1&-1&-1\\\\-2&\\lambda+1&-1\\\\0&-1&\\lambda+1\\end{vmatrix}=(\\lambda-1)[(\\lambda+1)^2-1]-2(\\lambda+1)-2\n\\]",
-              "\\[\n=\\lambda^3+\\lambda^2-4\\lambda-4=(\\lambda+1)(\\lambda-2)(\\lambda+2)\n\\]",
+              "本事件先说明“四看”的选法：有一行列只剩对角元就直接展开；A各行和相同，把各列加到一列提因子，列和相同则反向作行；两行列相加减能出现共同一次因子就保留并提出；最后沿零多行列展开，括号不急乘开。本题承接第Ⅰ问A，沿λE−A含零元的第3行展开，应用最后一条并找公因子。",
+              "\n\n\\[\n\n|\\lambda E-A|=\\begin{vmatrix}\\lambda-1&-1&-1\\\\-2&\\lambda+1&-1\\\\0&-1&\\lambda+1\\end{vmatrix}\n\n\\]\n\n\\[\n\n=-(\\lambda+1)+(\\lambda+1)(\\lambda^2-3)\n\n\\]\n\n\\[\n\n=(\\lambda+1)(\\lambda-2)(\\lambda+2).\n\n\\]\n\n",
+              "根为−1、2、−2；和−1等于trA，积4等于|A|。三个实根互异，已有三条独立特征方向，接着逐个消元构造P。",
               "特征值为2、−1、−2。依这个顺序分别解(A−λI)v=0；允许每个向量取任意非零倍数，但P列与Λ对角顺序要同步。",
               "λ=2：第3行给v₂=3v₃，第1行给v₁=v₂+v₃=4v₃，第2行自动满足；取v₃=1。",
-              "\\[\nv^{(1)}=\\begin{pmatrix}4\\\\3\\\\1\\end{pmatrix}\n\\]",
+              "\n\n\\[\n\nv^{(1)}=\\begin{pmatrix}4\\\\3\\\\1\\end{pmatrix}\n\n\\]\n\n",
               "λ=−1：第3行给v₂=0，第2行给2v₁+v₃=0；取v₁=1，第1行同样满足。",
-              "\\[\nv^{(2)}=\\begin{pmatrix}1\\\\0\\\\-2\\end{pmatrix}\n\\]",
+              "\n\n\\[\n\nv^{(2)}=\\begin{pmatrix}1\\\\0\\\\-2\\end{pmatrix}\n\n\\]\n\n",
               "λ=−2：前两行相减给v₁=0，再由第3行v₂+v₃=0；取v₂=1。",
-              "\\[\nv^{(3)}=\\begin{pmatrix}0\\\\1\\\\-1\\end{pmatrix}\n\\]",
+              "\n\n\\[\n\nv^{(3)}=\\begin{pmatrix}0\\\\1\\\\-1\\end{pmatrix}\n\n\\]\n\n",
               "按列拼P、按同顺序写Λ。算detP=12确保完整独立；再核AP=PΛ所有元素。",
-              "\\[\nP=\\begin{pmatrix}4&1&0\\\\3&0&1\\\\1&-2&-1\\end{pmatrix},\\quad |P|=12\\ne0,\\quad\\Lambda=\\operatorname{diag}(2,-1,-2)\n\\]",
-              "\\[\nAP=P\\Lambda=\\begin{pmatrix}8&-1&0\\\\6&0&-2\\\\2&2&2\\end{pmatrix}\\quad\\Longrightarrow\\quad P^{-1}AP=\\Lambda\n\\]",
+              "\n\n\\[\n\nP=\\begin{pmatrix}4&1&0\\\\3&0&1\\\\1&-2&-1\\end{pmatrix},\\quad |P|=12\\ne0,\\quad\\Lambda=\\operatorname{diag}(2,-1,-2)\n\n\\]\n\n",
+              "\n\n\\[\n\nAP=P\\Lambda=\\begin{pmatrix}8&-1&0\\\\6&0&-2\\\\2&2&2\\end{pmatrix}\\quad\\Longrightarrow\\quad P^{-1}AP=\\Lambda\n\n\\]\n\n",
               "因此给出的P、Λ满足全部原问。它们与另一解的列顺序不同或某列反号都可以，前提是Λ相应顺序不变错。"
             ],
             "sourceSHA256": "d7975ff0681f8ff6955c0fb2f2e1aa7cc14a7bc72450b6e2283c2831151e832b"
@@ -34051,7 +34055,7 @@
           ],
           "firstAction": "由tr A=tr B，写x−4=1+y。",
           "checks": [
-            "P不唯一；本稿选取与参考P不同的列向量及相应耦合列，须按AP=PB整体核而非逐元素比答案。"
+            "参数代回完整特征多项式，不能只核迹、行列式两数；与B同谱后，第Ⅱ问另用可逆P的AP=PB确证相似。"
           ],
           "failureReturn": {
             "teacherText": "资料/教学备课母本/逐题备课/M2-2019-Q23.md",
@@ -34081,7 +34085,7 @@
           "requiredOutputs": "由相似确定参数x、y",
           "conditionChangeAgainstMother": "母例本身，不另记异题",
           "rangeSpecificFramework": "由相似必要不变量列参数条件→解候选→核附加条件/空间维数或下一问构造给充分性→不把同谱当充分",
-          "hasRangeSpecificFramework": true,
+          "hasRangeSpecificFramework": false,
           "postSubmissionPreparation": null,
           "sameParentAsMother": true,
           "notObserved": true,
@@ -34170,7 +34174,8 @@
           ],
           "firstAction": "设P=(p₁,p₂,p₃)，写AP=PB的逐列关系。",
           "checks": [
-            "P不唯一；本稿选取与参考P不同的列向量及相应耦合列，须按AP=PB整体核而非逐元素比答案。"
+            "P不唯一；本稿选取与参考P不同的列向量及相应耦合列，须按AP=PB整体核而非逐元素比答案。",
+            "目标为三角阵，本题逐列解约束较省算；非三角目标逐列可能耦合，若两者都可对角化且同谱，可分别A=P₁ΛP₁⁻¹、B=P₂ΛP₂⁻¹，再取P=P₁P₂⁻¹，不把此作为非三角题必需另学的方法。"
           ],
           "failureReturn": {
             "teacherText": "资料/教学备课母本/逐题备课/M2-2019-Q23.md",
@@ -34200,7 +34205,7 @@
           "requiredOutputs": "构造可逆P使P⁻¹AP=B",
           "conditionChangeAgainstMother": "母例本身，不另记异题",
           "rangeSpecificFramework": "把AP=PB按列展开→按目标结构逐列解约束→选择满足独立的列→同时验AP=PB和P可逆",
-          "hasRangeSpecificFramework": true,
+          "hasRangeSpecificFramework": false,
           "postSubmissionPreparation": null,
           "sameParentAsMother": true,
           "notObserved": true,
@@ -34285,17 +34290,14 @@
           "conditions": [
             "A为2阶；α非零且不是特征向量；二次关系只先给在α上"
           ],
-          "firstAction": "承接P可逆，以(α,Aα)为基，Aα坐标(0,1)，A²α=6α-Aα坐标(6,-1)",
+          "firstAction": "调用前问P可逆，将Aα及A²α按P的两列表示，按列写AP=PC。",
           "checks": [
-            "A为2阶",
-            "α非零且不是特征向量",
-            "二次关系只先给在α上",
-            "列为基向量像的坐标，不能横排成行"
+            "P是原题固定的基矩阵，不能把其下非对角的C换成另一个S下的对角矩阵；两个不同实根保证二阶可对角化。"
           ],
           "failureReturn": {
             "teacherText": "资料/教学备课母本/逐题备课/M2-2020-Q23.md",
             "section": "本原问的为什么先这样做、第一动作、有效步骤、核对",
-            "specificStart": "承接P可逆，以(α,Aα)为基，Aα坐标(0,1)，A²α=6α-Aα坐标(6,-1)",
+            "specificStart": "调用前问P可逆，将Aα及A²α按P的两列表示，按列写AP=PC。",
             "returnTask": "求P^-1AP并判断A是否可相似对角化",
             "budget": {
               "primary": [
@@ -34319,7 +34321,7 @@
           "firstAttempt": "完整原问；按真实接触和提示区分首次未见、已见或受助，不据日期预授独立",
           "requiredOutputs": "求P^-1AP并判断A是否可相似对角化",
           "conditionChangeAgainstMother": "母例本身，不另记异题",
-          "rangeSpecificFramework": "调用已证的基矩阵可逆→将各列像唯一表示为基系数→写P逆AP→按完整空间维数判可对角化",
+          "rangeSpecificFramework": "调用前问P=(α,Aα)可逆→把Aα及A²α按P列表示，写AP=PC→交原题固定P下的C→求C两个不同实特征值以判A可对角化→核坐标列与迹、积，不把可选S替换原P",
           "hasRangeSpecificFramework": true,
           "postSubmissionPreparation": null,
           "sameParentAsMother": true,
@@ -34351,7 +34353,7 @@
       },
       "ordinaryFailureReturn": {
         "source": "资料/教学备课母本/逐题备课/M2-2020-Q23.md",
-        "firstAction": "承接P可逆，以(α,Aα)为基，Aα坐标(0,1)，A²α=6α-Aα坐标(6,-1)",
+        "firstAction": "调用前问P可逆，将Aα及A²α按P的两列表示，按列写AP=PC。",
         "conditions": [
           "A为2阶；α非零且不是特征向量；二次关系只先给在α上"
         ],
@@ -34544,14 +34546,15 @@
             "actualFirstAction": "写B=P^−1AP并注明P可逆。",
             "preparedSteps": [
               "由相似定义，存在可逆P使B=P⁻¹AP。A项取转置时乘积次序会反过来，所以换基矩阵也要相应改变。",
-              "\\[\nB^{\\mathrm T}=P^{\\mathrm T}A^{\\mathrm T}(P^{\\mathrm T})^{-1}=Q^{-1}A^{\\mathrm T}Q,\\quad Q=(P^{\\mathrm T})^{-1}\n\\]",
+              "\n\n\\[\n\nB^{\\mathrm T}=P^{\\mathrm T}A^{\\mathrm T}(P^{\\mathrm T})^{-1}=Q^{-1}A^{\\mathrm T}Q,\\quad Q=(P^{\\mathrm T})^{-1}\n\n\\]\n\n",
               "因此A项必正确。B项因A、B可逆，乘积求逆保顺序反转，两边可写同一个P的相似式。D项同样能提出同一个P。",
-              "\\[\nB^{-1}=P^{-1}A^{-1}P\n\\]",
-              "\\[\nB+B^{-1}=P^{-1}(A+A^{-1})P\n\\]",
+              "\n\n\\[\n\nB^{-1}=P^{-1}A^{-1}P\n\n\\]\n\n",
+              "\n\n\\[\n\nB+B^{-1}=P^{-1}(A+A^{-1})P\n\n\\]\n\n",
               "故B、D也必正确。C不能因为A项正确就相加：A、B的相似与它们转置的相似通常使用不同换基矩阵。给一个满足原条件的反例直接否定C。",
-              "\\[\nA=\\begin{pmatrix}1&0\\\\0&2\\end{pmatrix},\\quad P=\\begin{pmatrix}1&1\\\\0&1\\end{pmatrix},\\quad P^{-1}=\\begin{pmatrix}1&-1\\\\0&1\\end{pmatrix},\\quad B=P^{-1}AP=\\begin{pmatrix}1&-1\\\\0&2\\end{pmatrix}\n\\]",
-              "\\[\n|A|=|B|=2\\ne0,\\quad |A+A^{\\mathrm T}|=\\begin{vmatrix}2&0\\\\0&4\\end{vmatrix}=8,\\quad |B+B^{\\mathrm T}|=\\begin{vmatrix}2&-1\\\\-1&4\\end{vmatrix}=7\n\\]",
-              "行列式不同，A+Aᵀ与B+Bᵀ不相似。错误结论为C。这里反例保持了可逆与原相似全部条件。"
+              "\n\n\\[\n\nA=\\begin{pmatrix}1&0\\\\0&2\\end{pmatrix},\\quad P=\\begin{pmatrix}1&1\\\\0&1\\end{pmatrix},\\quad P^{-1}=\\begin{pmatrix}1&-1\\\\0&1\\end{pmatrix},\\quad B=P^{-1}AP=\\begin{pmatrix}1&-1\\\\0&2\\end{pmatrix}\n\n\\]\n\n",
+              "\n\n\\[\n\n|A|=|B|=2\\ne0,\\quad |A+A^{\\mathrm T}|=\\begin{vmatrix}2&0\\\\0&4\\end{vmatrix}=8,\\quad |B+B^{\\mathrm T}|=\\begin{vmatrix}2&-1\\\\-1&4\\end{vmatrix}=7\n\n\\]\n\n",
+              "行列式不同，A+Aᵀ与B+Bᵀ不相似。错误结论为C。这里反例保持了可逆与原相似全部条件。",
+              "核答后的共用派生：若 $Av=\\lambda v$、$v\\ne0$ 且A可逆，则λ≠0。左乘A⁻¹得 $A^{-1}v=\\frac1{\\lambda}v$；由 $A^*=|A|A^{-1}$ 得 $A^*v=\\frac{|A|}{\\lambda}v$。两个结论均核原可逆条件，不对零特征值取倒数。"
             ],
             "sourceSHA256": "a56a0ec89d7bf9f5c851efe10e5f2d041b134a8c9996420e6dc9a9fe4037a676"
           },
@@ -34811,7 +34814,8 @@
           "firstAction": "写det(λI−A)=0，求A的特征值。",
           "checks": [
             "99为奇数，(−2)^99带负号",
-            "不能逐元素求99次幂"
+            "不能逐元素求99次幂",
+            "由(P|E)求逆后两侧乘回；根0、−1、−2的和−3核迹、积0核行列式；幂式代n=1还原A。"
           ],
           "failureReturn": {
             "teacherText": "资料/教学备课母本/逐题备课/M2-2016-Q23.md",
@@ -34840,7 +34844,7 @@
           "firstAttempt": "完整原问；按真实接触和提示区分首次未见、已见或受助，不据日期预授独立",
           "requiredOutputs": "求给定A的99次幂。",
           "conditionChangeAgainstMother": "母例本身，不另记异题",
-          "rangeSpecificFramework": "先选对角化/低阶关系的合法简化→推一般正整数幂→最后代高指数→用一二次幂乘回检查",
+          "rangeSpecificFramework": "沿零多行求特征值0、−1、−2并核迹、积→逐根消元按−1、−2、0排P→由(P|E)消元求逆并乘回→先写正整数n的幂式→代99并核通式n=1、2，零次幂另写",
           "hasRangeSpecificFramework": true,
           "postSubmissionPreparation": null,
           "sameParentAsMother": true,
@@ -35185,14 +35189,15 @@
             "actualFirstAction": "写det(λI−A)=0，求A的特征值。",
             "preparedSteps": [
               "矩阵幂不能对每个元素分别取99次方。先把A相似化为对角阵，连乘时中间P⁻¹P消去，才可只对对角元取幂。",
-              "\\[\n|\\lambda I-A|=\\lambda[(\\lambda)(\\lambda+3)+2]=\\lambda(\\lambda+1)(\\lambda+2)\n\\]",
+              "\n\n\\[\n\n|\\lambda I-A|=\\lambda[(\\lambda)(\\lambda+3)+2]=\\lambda(\\lambda+1)(\\lambda+2)\n\n\\]\n\n",
               "λ=−1时解(A+I)v=0得v₁=v₂,v₃=0，取(1,1,0)。λ=−2时得v₂=2v₁,v₃=0，取(1,2,0)。λ=0时得v₂=v₃且2v₁=3v₂，取(3,2,2)。",
-              "\\[\nP=\\begin{pmatrix}1&1&3\\\\1&2&2\\\\0&0&2\\end{pmatrix},\\quad |P|=2,\\quad P^{-1}=\\begin{pmatrix}2&-1&-2\\\\-1&1&\\frac{1}{2}\\\\0&0&\\frac{1}{2}\\end{pmatrix}\n\\]",
-              "\\[\nAP=P\\operatorname{diag}(-1,-2,0),\\quad A^n=P\\operatorname{diag}((-1)^n,(-2)^n,0)P^{-1}\\quad(n\\ge1)\n\\]",
+              "求P⁻¹沿已教主干：对 $(P\\mid E)$ 只作行变换把左边化到E，右边即逆。写出逆之后先核 $PP^{-1}=P^{-1}P=E$，再代入幂式。",
+              "\n\n\\[\n\nP=\\begin{pmatrix}1&1&3\\\\1&2&2\\\\0&0&2\\end{pmatrix},\\quad |P|=2,\\quad P^{-1}=\\begin{pmatrix}2&-1&-2\\\\-1&1&\\frac{1}{2}\\\\0&0&\\frac{1}{2}\\end{pmatrix}\n\n\\]\n\n",
+              "\n\n\\[\n\nAP=P\\operatorname{diag}(-1,-2,0),\\quad A^n=P\\operatorname{diag}((-1)^n,(-2)^n,0)P^{-1}\\quad(n\\ge1)\n\n\\]\n\n",
               "记s=(−1)ⁿ，t=(−2)ⁿ，先把PDⁿ按列乘，再右乘P⁻¹，得到完整通式，第三列也必须算。",
-              "\\[\nA^n=\\begin{pmatrix}2s-t&-s+t&-2s+\\frac t2\\\\2s-2t&-s+2t&-2s+t\\\\0&0&0\\end{pmatrix}\\quad(n\\ge1)\n\\]",
+              "\n\n\\[\n\nA^n=\\begin{pmatrix}2s-t&-s+t&-2s+\\frac t2\\\\2s-2t&-s+2t&-2s+t\\\\0&0&0\\end{pmatrix}\\quad(n\\ge1)\n\n\\]\n\n",
               "n=99为奇数，s=−1，t=−2⁹⁹，逐项代入。",
-              "\\[\nA^{99}=\\begin{pmatrix}2^{99}-2&1-2^{99}&2-2^{98}\\\\2^{100}-2&1-2^{100}&2-2^{99}\\\\0&0&0\\end{pmatrix}\n\\]",
+              "\n\n\\[\n\nA^{99}=\\begin{pmatrix}2^{99}-2&1-2^{99}&2-2^{98}\\\\2^{100}-2&1-2^{100}&2-2^{99}\\\\0&0&0\\end{pmatrix}\n\n\\]\n\n",
               "回验：n=1通式应还原A；n=2应还原直接相乘的A²。指数99只在最后代入，避免提前大数运算。"
             ],
             "sourceSHA256": "0fd0253f3324835ba3cd8dbfc81455b853f240369a3a062c56f8d98a892d81aa"
@@ -35398,7 +35403,7 @@
           "firstAttempt": "完整原问；按真实接触和提示区分首次未见、已见或受助，不据日期预授独立",
           "requiredOutputs": "确定矩阵恰有一正两负特征值时a,b条件并选项。",
           "conditionChangeAgainstMother": "母例本身，不另记异题",
-          "rangeSpecificFramework": "将二次型/谱条件化为全部特征值符号→分参数正负零支→按正负惯性指数筛选→核端点与充分性",
+          "rangeSpecificFramework": "将实对称矩阵写为二次型→配出(x₁+2x₂)²+(a−4)x₂²+bx₃²并给可逆换元→唯一正平方已占一正方向，其余两系数严格负→交全部参数及原选项→核端点与展开",
           "hasRangeSpecificFramework": true,
           "postSubmissionPreparation": null,
           "sameParentAsMother": true,
@@ -35428,7 +35433,7 @@
           ],
           "firstAction": "写M=(a−1)I+J，其中J的每个元素都是1。",
           "checks": [
-            "交叉项系数要除2；不能仅由行列式符号判断三个符号。"
+            "a=0时特征值2、−1、−1，一正两负；端点a=−2或1出现零值不满足。特殊值只作排错，完整范围仍由符号分类得到。"
           ],
           "failureReturn": {
             "teacherText": "资料/教学备课母本/逐题备课/M2-2016-Q08.md",
@@ -35457,7 +35462,7 @@
           "firstAttempt": "完整原问；按真实接触和提示区分首次未见、已见或受助，不据日期预授独立",
           "requiredOutputs": "求使正、负惯性指数分别为1、2的a范围。",
           "conditionChangeAgainstMother": "须对照本问完整条件与输出：求使正、负惯性指数分别为1、2的a范围。；母例所求：确定矩阵恰有一正两负特征值时a,b条件并选项。",
-          "rangeSpecificFramework": "将二次型/谱条件化为全部特征值符号→分参数正负零支→按正负惯性指数筛选→核端点与充分性",
+          "rangeSpecificFramework": "把对称矩阵写为(a−1)E+J→由J的全1方向和二维零空间读3、0、0→平移为a+2、a−1、a−1→按一正两负且无零解全部a范围→核两端点及a=0，不必构造Q",
           "hasRangeSpecificFramework": true,
           "postSubmissionPreparation": null,
           "sameParentAsMother": false,
@@ -35775,14 +35780,15 @@
             "规范形与带任意系数的标准形不同",
             "零平方项可能省略，不能仅数原式平方项"
           ],
-          "firstAction": "令u=x1+x2，v=x1+x3，w=x3；由x3=w,x1=v−w,x2=u−v+w可逆。",
+          "firstAction": "先写三个平方括号的系数矩阵T并算行列式；若相关，选独立括号补一个原坐标再配方。",
           "checks": [
-            "秩2，正负惯性指数各1；零项省略不代表少变量。"
+            "秩2，正负惯性指数各1；零项省略不代表少变量。",
+            "先核括号系数行列式为0及第三括号=u−v；可逆新坐标的行列式为−1，再展开配方回原式。"
           ],
           "failureReturn": {
             "teacherText": "资料/教学备课母本/逐题备课/M2-2023-Q09.md",
             "section": "本原问的为什么先这样做、第一动作、有效步骤、核对",
-            "specificStart": "令u=x1+x2，v=x1+x3，w=x3；由x3=w,x1=v−w,x2=u−v+w可逆。",
+            "specificStart": "先写三个平方括号的系数矩阵T并算行列式；若相关，选独立括号补一个原坐标再配方。",
             "returnTask": "确定所给三元二次型的规范形，并从四个备选式中选择。",
             "budget": {
               "primary": [
@@ -35806,7 +35812,7 @@
           "firstAttempt": "完整原问；按真实接触和提示区分首次未见、已见或受助，不据日期预授独立",
           "requiredOutputs": "确定所给三元二次型的规范形，并从四个备选式中选择。",
           "conditionChangeAgainstMother": "母例本身，不另记异题",
-          "rangeSpecificFramework": "逐次配平方并记录可逆变量替换→处理无平方项的交叉项→统计正负零项→交规范形/惯性",
+          "rangeSpecificFramework": "先算三个平方括号的系数行列式，判其相关→写第3括号等于前两之差→取前两括号并补x₃作可逆坐标→配平方并再缩放非零系数→保留零坐标交规范形及选项→展开核原式",
           "hasRangeSpecificFramework": true,
           "postSubmissionPreparation": null,
           "sameParentAsMother": true,
@@ -35978,7 +35984,7 @@
       },
       "ordinaryFailureReturn": {
         "source": "资料/教学备课母本/逐题备课/M2-2023-Q09.md",
-        "firstAction": "令u=x1+x2，v=x1+x3，w=x3；由x3=w,x1=v−w,x2=u−v+w可逆。",
+        "firstAction": "先写三个平方括号的系数矩阵T并算行列式；若相关，选独立括号补一个原坐标再配方。",
         "conditions": [
           "所见三组线性式并不相互独立",
           "规范形与带任意系数的标准形不同",
@@ -36062,7 +36068,7 @@
           "firstAttempt": "完整原问；按真实接触和提示区分首次未见、已见或受助，不据日期预授独立",
           "requiredOutputs": "求使题给二次型合同的参数a",
           "conditionChangeAgainstMother": "母例本身，不另记异题",
-          "rangeSpecificFramework": "先明确合同保惯性而非保数值特征值→求两边正负零指数→分参数匹配→核各支可实现",
+          "rangeSpecificFramework": "先把目标g配成两正一零→由原矩阵行列式为零筛候选a→排除秩1分支→对剩余分支可逆配方核两正一零→由惯性定理证明充分性并交a，不提前用第10天秩一快读",
           "hasRangeSpecificFramework": true,
           "postSubmissionPreparation": null,
           "sameParentAsMother": true,
@@ -36091,7 +36097,7 @@
           ],
           "firstAction": "由合同关系det B=(det P)²det A及P可逆，先用det B=0得到det A=0；求出a后用实际配平方核惯性。",
           "checks": [
-            "合同条件核秩和正负惯性指数；行列式为0仅是必要信息，不能直接要求逐个特征值相等。"
+            "惯性定理的对象为实对称矩阵，配方换元须可逆；由合同得到零行列式只筛出候选a，不把零行列式当充分条件；k>0的充分性按相同惯性证明。"
           ],
           "failureReturn": {
             "teacherText": "资料/教学备课母本/逐题备课/M2-2025-Q22.md",
@@ -36120,7 +36126,7 @@
           "firstAttempt": "完整原问；按真实接触和提示区分首次未见、已见或受助，不据日期预授独立",
           "requiredOutputs": "由A与diag(k,6,0)合同求a及k的全部范围。",
           "conditionChangeAgainstMother": "须对照本问完整条件与输出：由A与diag(k,6,0)合同求a及k的全部范围。；母例所求：求使题给二次型合同的参数a",
-          "rangeSpecificFramework": "由合同可逆性和目标行列式为零求参数→实际配平方核正负零惯性→与目标对角式分参数匹配→用可逆配方换元及正缩放证明每个允许参数都可实现",
+          "rangeSpecificFramework": "由目标含零对角元及合同得detA=0→求候选a并代回配成两个独立正平方→与diag(k,6,0)匹配惯性得k范围→由惯性定理证明每个允许k都充分→交a及全部k，正交条件留第Ⅱ问",
           "hasRangeSpecificFramework": true,
           "postSubmissionPreparation": null,
           "sameParentAsMother": false,
@@ -36322,7 +36328,8 @@
           ],
           "firstAction": "承接第一问a=4；由Q正交得Qᵀ=Q⁻¹，因此QᵀAQ=B同时是相似关系。先比较迹trA=9、trB=k+6，得到k=3，再按目标对角顺序求特征方向。",
           "checks": [
-            "重新核本问新增条件对k的限制，不沿用前问全部正值范围；变换矩阵的列顺序与目标B对应并乘回。"
+            "重新核本问新增条件对k的限制，不沿用前问全部正值范围；变换矩阵的列顺序与目标B对应并乘回。",
+            "特征多项式由整行相减再提因子得出，不除λ−6；根和9、积0核迹与行列式。"
           ],
           "failureReturn": {
             "teacherText": "资料/教学备课母本/逐题备课/M2-2025-Q22.md",
@@ -36351,7 +36358,7 @@
           "firstAttempt": "完整原问；按真实接触和提示区分首次未见、已见或受助，不据日期预授独立",
           "requiredOutputs": "在存在正交Q满足QᵀAQ=B时求k及Q。",
           "conditionChangeAgainstMother": "母例本身，不另记异题",
-          "rangeSpecificFramework": "利用正交把合同写成相似并先比较迹定参数→按目标固定顺序求各特征空间→核方向正交并单位化→按顺序拼Q→验QᵀQ=I和AQ=QB",
+          "rangeSpecificFramework": "承接a=4→由Q正交把合同接成相似，先核迹求k→λE−A₄作R₁减R₃提λ−6并核根和积→按目标3、6、0求方向、单位化拼Q→核QᵀQ及A₄Q=QB→分别交k和Q",
           "hasRangeSpecificFramework": true,
           "postSubmissionPreparation": null,
           "sameParentAsMother": true,
@@ -36377,14 +36384,15 @@
           "conditions": [
             "交叉项系数除2组成对称矩阵；正交变换必须用单位正交特征向量作列。"
           ],
-          "firstAction": "把交叉项系数除2写出对称矩阵M。",
+          "firstAction": "把交叉项系数除2写出对称矩阵C。",
           "checks": [
-            "普通可逆矩阵不能代替正交矩阵；Q列顺序须与标准形对应。"
+            "普通可逆矩阵不能代替正交矩阵；Q列顺序须与标准形对应。",
+            "以三角倍加记账核特征多项式：R₁减R₃值不变，提因子λ−6不除参数；根和3、积0核迹与行列式。"
           ],
           "failureReturn": {
             "teacherText": "资料/教学备课母本/逐题备课/M2-2017-Q23.md",
             "section": "本原问的为什么先这样做、第一动作、有效步骤、核对",
-            "specificStart": "把交叉项系数除2写出对称矩阵M。",
+            "specificStart": "把交叉项系数除2写出对称矩阵C。",
             "returnTask": "求a及使二次型成为指定标准形的正交矩阵Q。",
             "budget": {
               "primary": [
@@ -36408,7 +36416,7 @@
           "firstAttempt": "完整原问；按真实接触和提示区分首次未见、已见或受助，不据日期预授独立",
           "requiredOutputs": "求a及使二次型成为指定标准形的正交矩阵Q。",
           "conditionChangeAgainstMother": "须对照本问完整条件与输出：求a及使二次型成为指定标准形的正交矩阵Q。；母例所求：在存在正交Q满足QᵀAQ=B时求k及Q。",
-          "rangeSpecificFramework": "交叉系数对半写实对称矩阵→由缺失第三平方项列零特征条件求a并核秩→在该参数下求全部特征向量并单位化→将零方向放第3列、其他列与系数同序→验Q转置Q与Q转置AQ，交a及Q两项",
+          "rangeSpecificFramework": "先区分第6天只读矩阵与第10天完整原问→由标准形缺一平方项得detA=0并核秩求a→λE−A作R₁减R₃提λ−6→求三个特征方向并单位化→按标准形排Q→核QᵀQ及AQ=QΛ，交a、Q和标准形",
           "hasRangeSpecificFramework": true,
           "postSubmissionPreparation": null,
           "sameParentAsMother": false,
@@ -36436,7 +36444,8 @@
           ],
           "firstAction": "计算BA=(1,1,2)ᵀ(1,1,2)，确认对称、秩1",
           "checks": [
-            "先从原二次式确定正确的对称矩阵，再求并交Q；核Q列已单位化且互相正交，变换后结果符合原问。"
+            "先从原二次式确定正确的对称矩阵，再求并交Q；核Q列已单位化且互相正交，变换后结果符合原问。",
+            "核零方向同时满足vᵀw=0及两零方向彼此正交；以Qdiag(6,0,0)Qᵀ乘回BA。"
           ],
           "failureReturn": {
             "teacherText": "资料/教学备课母本/逐题备课/M2-2024-Q22.md",
@@ -36465,7 +36474,7 @@
           "firstAttempt": "完整原问；按真实接触和提示区分首次未见、已见或受助，不据日期预授独立",
           "requiredOutputs": "求正交变换x=Qy将同题二次型化为标准形。",
           "conditionChangeAgainstMother": "须对照本问完整条件与输出：求正交变换x=Qy将同题二次型化为标准形。；母例所求：在存在正交Q满足QᵀAQ=B时求k及Q。",
-          "rangeSpecificFramework": "代参数算BA=vvᵀ并写线性式平方→取沿v的单位方向及两个互相垂直的零方向→逐点积核Q正交→由vᵀQ直接得到标准形并核Qᵀ(BA)Q",
+          "rangeSpecificFramework": "承接前问a、b，算BA=vvᵀ→用v方向及其垂直平面读6、0、0→在零空间再加已取方向的正交方程→单位化并按6、0、0拼Q→核QᵀQ及QᵀBAQ→交x=Qy和标准形，不能缩放成规范形",
           "hasRangeSpecificFramework": true,
           "postSubmissionPreparation": null,
           "sameParentAsMother": false,
@@ -36533,7 +36542,7 @@
           "firstAttempt": "完整原问；按真实接触和提示区分首次未见、已见或受助，不据日期预授独立",
           "requiredOutputs": "求正交Q和对应二次型标准形",
           "conditionChangeAgainstMother": "须对照本问完整条件与输出：求正交Q和对应二次型标准形；母例所求：在存在正交Q满足QᵀAQ=B时求k及Q。",
-          "rangeSpecificFramework": "写实对称矩阵→求特征空间→重根内正交化后单位化→按目标顺序拼Q并验Q转置Q与Q转置AQ",
+          "rangeSpecificFramework": "写实对称矩阵，沿含零元的第2行展开得实根2、4（二重）→重根空间取正交方向并单位化→按2、4、4组Q→核各列特征关系及QᵀQ→交x=Qy和对应标准形",
           "hasRangeSpecificFramework": true,
           "postSubmissionPreparation": null,
           "sameParentAsMother": false,
@@ -36774,15 +36783,15 @@
             "answer": "资料/教学备课母本/逐题备课/M2-2017-Q23.md",
             "identity": "公开邻类的工具/条件支持，不是本类型直接异题",
             "completeTask": "求a及使二次型成为指定标准形的正交矩阵Q。",
-            "actualFirstAction": "把交叉项系数除2写出对称矩阵M。",
+            "actualFirstAction": "把交叉项系数除2写出对称矩阵C。",
             "preparedSteps": [
               "交叉项系数对半填成实对称C。正交标准形只有前两平方，第三系数为0，故C至少一个零特征值，detC=0。",
-              "\\[\n|C|=2(-a-1)-(a+4)-4(1-4)=6-3a=0\\Longrightarrow a=2\n\\]",
+              "\n\n\\[\n\n|C|=2(-a-1)-(a+4)-4(1-4)=6-3a=0\\Longrightarrow a=2\n\n\\]\n\n",
               "左上2阶子式为−3≠0，所以此时秩确为2，恰一个零方向。代a=2求全部特征值。",
-              "\\[\n|\\lambda I-C|=\\begin{vmatrix}\\lambda-2&-1&4\\\\-1&\\lambda+1&-1\\\\4&-1&\\lambda-2\\end{vmatrix}=\\lambda(\\lambda-6)(\\lambda+3)\n\\]",
+              "\n\n\\[\n\n|\\lambda I-C|=\\begin{vmatrix}\\lambda-2&-1&4\\\\-1&\\lambda+1&-1\\\\4&-1&\\lambda-2\\end{vmatrix}=\\lambda(\\lambda-6)(\\lambda+3)\n\n\\]\n\n写法按“四看”的相减提因子：在λE−C中作R₁←R₁−R₃，首行变为(λ−6,0,−(λ−6))，提出λ−6；沿该行展开后剩λ(λ+3)。根6、−3、0的和3等于trC，积0等于|C|。",
               "λ=6：解(C−6I)v=0，得到v₂=0、v₃=−v₁，取(1,0,−1)。λ=−3：得到v₃=v₁、v₂=−v₁，取(1,−1,1)。λ=0：得到v₃=v₁、v₂=2v₁，取(1,2,1)。三个方向两两点积0，长度分别√2、√3、√6。",
-              "\\[\nQ=\\begin{pmatrix}\\frac1{\\sqrt2}&\\frac1{\\sqrt3}&\\frac1{\\sqrt6}\\\\0&-\\frac1{\\sqrt3}&\\frac2{\\sqrt6}\\\\-\\frac1{\\sqrt2}&\\frac1{\\sqrt3}&\\frac1{\\sqrt6}\\end{pmatrix}\n\\]",
-              "\\[\nQ^{\\mathrm T}Q=I,\\quad CQ=Q\\operatorname{diag}(6,-3,0),\\quad Q^{\\mathrm T}CQ=\\operatorname{diag}(6,-3,0)\n\\]",
+              "\n\n\\[\n\nQ=\\begin{pmatrix}\\frac1{\\sqrt2}&\\frac1{\\sqrt3}&\\frac1{\\sqrt6}\\\\0&-\\frac1{\\sqrt3}&\\frac2{\\sqrt6}\\\\-\\frac1{\\sqrt2}&\\frac1{\\sqrt3}&\\frac1{\\sqrt6}\\end{pmatrix}\n\n\\]\n\n",
+              "\n\n\\[\n\nQ^{\\mathrm T}Q=I,\\quad CQ=Q\\operatorname{diag}(6,-3,0),\\quad Q^{\\mathrm T}CQ=\\operatorname{diag}(6,-3,0)\n\n\\]\n\n",
               "于是x=Qy化为6y₁²−3y₂²，第三系数0，完整回答a及一个正交Q。Q不唯一；前两列可互换但标准形的两个系数也要同换，第三列仍须零特征方向。"
             ],
             "sourceSHA256": "e9e6adb599fa52b151b1a7b258bd39612bd986cc5b7b1623efc440ea6729f1c4"
@@ -36797,10 +36806,11 @@
             "actualFirstAction": "承接第一问a=4；由Q正交得Qᵀ=Q⁻¹，因此QᵀAQ=B同时是相似关系。先比较迹trA=9、trB=k+6，得到k=3，再按目标对角顺序求特征方向。",
             "preparedSteps": [
               "增加Q正交后，Qᵀ=Q⁻¹，变成相似关系，特征值和迹都保持。trA₄=9，trB=k+6，先得k=3。",
-              "\\[\n9=k+6\\Longrightarrow k=3\n\\]",
+              "\n\n\\[\n\n9=k+6\\Longrightarrow k=3\n\n\\]\n\n",
+              "代a=4后 $|\\lambda E-A_4|=\\lambda(\\lambda-3)(\\lambda-6)$。具体按R₁←R₁−R₃，首行变为(λ−6,0,−(λ−6))，提出λ−6，沿首行展开剩λ(λ−3)。根和9等于迹，积0等于行列式，与目标顺序3、6、0一致。",
               "求符合B顺序3、6、0的三个方向。解(A₄−3I)v=0给v₁=v₂=v₃；解(A₄−6I)v=0给v₂=0,v₃=−v₁；解A₄v=0给v₃=v₁,v₂=−2v₁。取整数方向并除以√3、√2、√6。",
-              "\\[\nQ_0=\\begin{pmatrix}\\frac1{\\sqrt3}&\\frac1{\\sqrt2}&\\frac1{\\sqrt6}\\\\\\frac1{\\sqrt3}&0&-\\frac2{\\sqrt6}\\\\\\frac1{\\sqrt3}&-\\frac1{\\sqrt2}&\\frac1{\\sqrt6}\\end{pmatrix}\n\\]",
-              "\\[\nQ_0^{\\mathrm T}Q_0=I,\\quad A_4Q_0=Q_0\\operatorname{diag}(3,6,0)\n\\]",
+              "\n\n\\[\n\nQ_0=\\begin{pmatrix}\\frac1{\\sqrt3}&\\frac1{\\sqrt2}&\\frac1{\\sqrt6}\\\\\\frac1{\\sqrt3}&0&-\\frac2{\\sqrt6}\\\\\\frac1{\\sqrt3}&-\\frac1{\\sqrt2}&\\frac1{\\sqrt6}\\end{pmatrix}\n\n\\]\n\n",
+              "\n\n\\[\n\nQ_0^{\\mathrm T}Q_0=I,\\quad A_4Q_0=Q_0\\operatorname{diag}(3,6,0)\n\n\\]\n\n",
               "所以k=3且可取Q=Q₀，精确满足原要求。第一问允许k为任意正数；第二问的正交条件把它缩为3，二者不能合并漏掉范围。"
             ],
             "sourceSHA256": "81c1b8a3f994505a09e074b2bbf61e8a485356e20165914548bd9a9cddacd9c9"
@@ -37086,9 +37096,9 @@
             "answer": "资料/教学备课母本/逐题备课/M2-2023-Q09.md",
             "identity": "公开邻类的工具/条件支持，不是本类型直接异题",
             "completeTask": "确定所给三元二次型的规范形，并从四个备选式中选择。",
-            "actualFirstAction": "令u=x1+x2，v=x1+x3，w=x3；由x3=w,x1=v−w,x2=u−v+w可逆。",
+            "actualFirstAction": "先写三个平方括号的系数矩阵T并算行列式；若相关，选独立括号补一个原坐标再配方。",
             "preparedSteps": [
-              "原题三个括号不是三个独立变量：第三个恰等于第一个减第二个。取u、v为前两个括号，补w=x₃，才能形成3个独立新变量。",
+              "先按三个平方括号写 $T=\\begin{pmatrix}1&1&0\\\\1&0&1\\\\0&1&-1\\end{pmatrix}$，有 $|T|=0$，第三行等于第一行减第二行。故三个括号不能直接作三个新变量；取u、v为前两个括号，补w=x₃。",
               "\\[\nx_3=w,\\quad x_1=v-w,\\quad x_2=u-v+w\n\\]",
               "已能唯一反解x，故替换可逆。其系数矩阵行列式为−1；允许按惯性定理计平方符号。",
               "\\[\nf=u^2+v^2-4(u-v)^2=-3u^2+8uv-3v^2=-3\\left(u-\\frac43v\\right)^2+\\frac73v^2\n\\]",
@@ -46855,21 +46865,21 @@
           "answer": "资料/教学备课母本/逐题备课/M2-2023-Q22.md",
           "identity": "公开邻类的工具/条件支持，不是本类型直接异题",
           "completeTask": "求可逆矩阵 $P$ 和对角矩阵 $\\Lambda$，使得 $P^{-1}AP=\\Lambda$。",
-          "actualFirstAction": "det(λI−A)=(λ+2)(λ+1)(λ−2)。",
+          "actualFirstAction": "写出λE−A；沿含零元的行展开，括号先保留，再检查有没有公共因子。",
           "preparedSteps": [
-            "要同时给P和Λ，先找特征值，再为每个值解非零方向。写λI−A的行列式，沿第1行展开并完整保留负号。",
-            "\\[\n|\\lambda I-A|=\\begin{vmatrix}\\lambda-1&-1&-1\\\\-2&\\lambda+1&-1\\\\0&-1&\\lambda+1\\end{vmatrix}=(\\lambda-1)[(\\lambda+1)^2-1]-2(\\lambda+1)-2\n\\]",
-            "\\[\n=\\lambda^3+\\lambda^2-4\\lambda-4=(\\lambda+1)(\\lambda-2)(\\lambda+2)\n\\]",
+            "本事件先说明“四看”的选法：有一行列只剩对角元就直接展开；A各行和相同，把各列加到一列提因子，列和相同则反向作行；两行列相加减能出现共同一次因子就保留并提出；最后沿零多行列展开，括号不急乘开。本题承接第Ⅰ问A，沿λE−A含零元的第3行展开，应用最后一条并找公因子。",
+            "\n\n\\[\n\n|\\lambda E-A|=\\begin{vmatrix}\\lambda-1&-1&-1\\\\-2&\\lambda+1&-1\\\\0&-1&\\lambda+1\\end{vmatrix}\n\n\\]\n\n\\[\n\n=-(\\lambda+1)+(\\lambda+1)(\\lambda^2-3)\n\n\\]\n\n\\[\n\n=(\\lambda+1)(\\lambda-2)(\\lambda+2).\n\n\\]\n\n",
+            "根为−1、2、−2；和−1等于trA，积4等于|A|。三个实根互异，已有三条独立特征方向，接着逐个消元构造P。",
             "特征值为2、−1、−2。依这个顺序分别解(A−λI)v=0；允许每个向量取任意非零倍数，但P列与Λ对角顺序要同步。",
             "λ=2：第3行给v₂=3v₃，第1行给v₁=v₂+v₃=4v₃，第2行自动满足；取v₃=1。",
-            "\\[\nv^{(1)}=\\begin{pmatrix}4\\\\3\\\\1\\end{pmatrix}\n\\]",
+            "\n\n\\[\n\nv^{(1)}=\\begin{pmatrix}4\\\\3\\\\1\\end{pmatrix}\n\n\\]\n\n",
             "λ=−1：第3行给v₂=0，第2行给2v₁+v₃=0；取v₁=1，第1行同样满足。",
-            "\\[\nv^{(2)}=\\begin{pmatrix}1\\\\0\\\\-2\\end{pmatrix}\n\\]",
+            "\n\n\\[\n\nv^{(2)}=\\begin{pmatrix}1\\\\0\\\\-2\\end{pmatrix}\n\n\\]\n\n",
             "λ=−2：前两行相减给v₁=0，再由第3行v₂+v₃=0；取v₂=1。",
-            "\\[\nv^{(3)}=\\begin{pmatrix}0\\\\1\\\\-1\\end{pmatrix}\n\\]",
+            "\n\n\\[\n\nv^{(3)}=\\begin{pmatrix}0\\\\1\\\\-1\\end{pmatrix}\n\n\\]\n\n",
             "按列拼P、按同顺序写Λ。算detP=12确保完整独立；再核AP=PΛ所有元素。",
-            "\\[\nP=\\begin{pmatrix}4&1&0\\\\3&0&1\\\\1&-2&-1\\end{pmatrix},\\quad |P|=12\\ne0,\\quad\\Lambda=\\operatorname{diag}(2,-1,-2)\n\\]",
-            "\\[\nAP=P\\Lambda=\\begin{pmatrix}8&-1&0\\\\6&0&-2\\\\2&2&2\\end{pmatrix}\\quad\\Longrightarrow\\quad P^{-1}AP=\\Lambda\n\\]",
+            "\n\n\\[\n\nP=\\begin{pmatrix}4&1&0\\\\3&0&1\\\\1&-2&-1\\end{pmatrix},\\quad |P|=12\\ne0,\\quad\\Lambda=\\operatorname{diag}(2,-1,-2)\n\n\\]\n\n",
+            "\n\n\\[\n\nAP=P\\Lambda=\\begin{pmatrix}8&-1&0\\\\6&0&-2\\\\2&2&2\\end{pmatrix}\\quad\\Longrightarrow\\quad P^{-1}AP=\\Lambda\n\n\\]\n\n",
             "因此给出的P、Λ满足全部原问。它们与另一解的列顺序不同或某列反号都可以，前提是Λ相应顺序不变错。"
           ],
           "sourceSHA256": "d7975ff0681f8ff6955c0fb2f2e1aa7cc14a7bc72450b6e2283c2831151e832b"
@@ -47074,14 +47084,15 @@
           "actualFirstAction": "写B=P^−1AP并注明P可逆。",
           "preparedSteps": [
             "由相似定义，存在可逆P使B=P⁻¹AP。A项取转置时乘积次序会反过来，所以换基矩阵也要相应改变。",
-            "\\[\nB^{\\mathrm T}=P^{\\mathrm T}A^{\\mathrm T}(P^{\\mathrm T})^{-1}=Q^{-1}A^{\\mathrm T}Q,\\quad Q=(P^{\\mathrm T})^{-1}\n\\]",
+            "\n\n\\[\n\nB^{\\mathrm T}=P^{\\mathrm T}A^{\\mathrm T}(P^{\\mathrm T})^{-1}=Q^{-1}A^{\\mathrm T}Q,\\quad Q=(P^{\\mathrm T})^{-1}\n\n\\]\n\n",
             "因此A项必正确。B项因A、B可逆，乘积求逆保顺序反转，两边可写同一个P的相似式。D项同样能提出同一个P。",
-            "\\[\nB^{-1}=P^{-1}A^{-1}P\n\\]",
-            "\\[\nB+B^{-1}=P^{-1}(A+A^{-1})P\n\\]",
+            "\n\n\\[\n\nB^{-1}=P^{-1}A^{-1}P\n\n\\]\n\n",
+            "\n\n\\[\n\nB+B^{-1}=P^{-1}(A+A^{-1})P\n\n\\]\n\n",
             "故B、D也必正确。C不能因为A项正确就相加：A、B的相似与它们转置的相似通常使用不同换基矩阵。给一个满足原条件的反例直接否定C。",
-            "\\[\nA=\\begin{pmatrix}1&0\\\\0&2\\end{pmatrix},\\quad P=\\begin{pmatrix}1&1\\\\0&1\\end{pmatrix},\\quad P^{-1}=\\begin{pmatrix}1&-1\\\\0&1\\end{pmatrix},\\quad B=P^{-1}AP=\\begin{pmatrix}1&-1\\\\0&2\\end{pmatrix}\n\\]",
-            "\\[\n|A|=|B|=2\\ne0,\\quad |A+A^{\\mathrm T}|=\\begin{vmatrix}2&0\\\\0&4\\end{vmatrix}=8,\\quad |B+B^{\\mathrm T}|=\\begin{vmatrix}2&-1\\\\-1&4\\end{vmatrix}=7\n\\]",
-            "行列式不同，A+Aᵀ与B+Bᵀ不相似。错误结论为C。这里反例保持了可逆与原相似全部条件。"
+            "\n\n\\[\n\nA=\\begin{pmatrix}1&0\\\\0&2\\end{pmatrix},\\quad P=\\begin{pmatrix}1&1\\\\0&1\\end{pmatrix},\\quad P^{-1}=\\begin{pmatrix}1&-1\\\\0&1\\end{pmatrix},\\quad B=P^{-1}AP=\\begin{pmatrix}1&-1\\\\0&2\\end{pmatrix}\n\n\\]\n\n",
+            "\n\n\\[\n\n|A|=|B|=2\\ne0,\\quad |A+A^{\\mathrm T}|=\\begin{vmatrix}2&0\\\\0&4\\end{vmatrix}=8,\\quad |B+B^{\\mathrm T}|=\\begin{vmatrix}2&-1\\\\-1&4\\end{vmatrix}=7\n\n\\]\n\n",
+            "行列式不同，A+Aᵀ与B+Bᵀ不相似。错误结论为C。这里反例保持了可逆与原相似全部条件。",
+            "核答后的共用派生：若 $Av=\\lambda v$、$v\\ne0$ 且A可逆，则λ≠0。左乘A⁻¹得 $A^{-1}v=\\frac1{\\lambda}v$；由 $A^*=|A|A^{-1}$ 得 $A^*v=\\frac{|A|}{\\lambda}v$。两个结论均核原可逆条件，不对零特征值取倒数。"
           ],
           "sourceSHA256": "a56a0ec89d7bf9f5c851efe10e5f2d041b134a8c9996420e6dc9a9fe4037a676"
         },
@@ -47230,14 +47241,15 @@
           "actualFirstAction": "写det(λI−A)=0，求A的特征值。",
           "preparedSteps": [
             "矩阵幂不能对每个元素分别取99次方。先把A相似化为对角阵，连乘时中间P⁻¹P消去，才可只对对角元取幂。",
-            "\\[\n|\\lambda I-A|=\\lambda[(\\lambda)(\\lambda+3)+2]=\\lambda(\\lambda+1)(\\lambda+2)\n\\]",
+            "\n\n\\[\n\n|\\lambda I-A|=\\lambda[(\\lambda)(\\lambda+3)+2]=\\lambda(\\lambda+1)(\\lambda+2)\n\n\\]\n\n",
             "λ=−1时解(A+I)v=0得v₁=v₂,v₃=0，取(1,1,0)。λ=−2时得v₂=2v₁,v₃=0，取(1,2,0)。λ=0时得v₂=v₃且2v₁=3v₂，取(3,2,2)。",
-            "\\[\nP=\\begin{pmatrix}1&1&3\\\\1&2&2\\\\0&0&2\\end{pmatrix},\\quad |P|=2,\\quad P^{-1}=\\begin{pmatrix}2&-1&-2\\\\-1&1&\\frac{1}{2}\\\\0&0&\\frac{1}{2}\\end{pmatrix}\n\\]",
-            "\\[\nAP=P\\operatorname{diag}(-1,-2,0),\\quad A^n=P\\operatorname{diag}((-1)^n,(-2)^n,0)P^{-1}\\quad(n\\ge1)\n\\]",
+            "求P⁻¹沿已教主干：对 $(P\\mid E)$ 只作行变换把左边化到E，右边即逆。写出逆之后先核 $PP^{-1}=P^{-1}P=E$，再代入幂式。",
+            "\n\n\\[\n\nP=\\begin{pmatrix}1&1&3\\\\1&2&2\\\\0&0&2\\end{pmatrix},\\quad |P|=2,\\quad P^{-1}=\\begin{pmatrix}2&-1&-2\\\\-1&1&\\frac{1}{2}\\\\0&0&\\frac{1}{2}\\end{pmatrix}\n\n\\]\n\n",
+            "\n\n\\[\n\nAP=P\\operatorname{diag}(-1,-2,0),\\quad A^n=P\\operatorname{diag}((-1)^n,(-2)^n,0)P^{-1}\\quad(n\\ge1)\n\n\\]\n\n",
             "记s=(−1)ⁿ，t=(−2)ⁿ，先把PDⁿ按列乘，再右乘P⁻¹，得到完整通式，第三列也必须算。",
-            "\\[\nA^n=\\begin{pmatrix}2s-t&-s+t&-2s+\\frac t2\\\\2s-2t&-s+2t&-2s+t\\\\0&0&0\\end{pmatrix}\\quad(n\\ge1)\n\\]",
+            "\n\n\\[\n\nA^n=\\begin{pmatrix}2s-t&-s+t&-2s+\\frac t2\\\\2s-2t&-s+2t&-2s+t\\\\0&0&0\\end{pmatrix}\\quad(n\\ge1)\n\n\\]\n\n",
             "n=99为奇数，s=−1，t=−2⁹⁹，逐项代入。",
-            "\\[\nA^{99}=\\begin{pmatrix}2^{99}-2&1-2^{99}&2-2^{98}\\\\2^{100}-2&1-2^{100}&2-2^{99}\\\\0&0&0\\end{pmatrix}\n\\]",
+            "\n\n\\[\n\nA^{99}=\\begin{pmatrix}2^{99}-2&1-2^{99}&2-2^{98}\\\\2^{100}-2&1-2^{100}&2-2^{99}\\\\0&0&0\\end{pmatrix}\n\n\\]\n\n",
             "回验：n=1通式应还原A；n=2应还原直接相乘的A²。指数99只在最后代入，避免提前大数运算。"
           ],
           "sourceSHA256": "0fd0253f3324835ba3cd8dbfc81455b853f240369a3a062c56f8d98a892d81aa"
@@ -47417,15 +47429,15 @@
           "answer": "资料/教学备课母本/逐题备课/M2-2017-Q23.md",
           "identity": "公开邻类的工具/条件支持，不是本类型直接异题",
           "completeTask": "求a及使二次型成为指定标准形的正交矩阵Q。",
-          "actualFirstAction": "把交叉项系数除2写出对称矩阵M。",
+          "actualFirstAction": "把交叉项系数除2写出对称矩阵C。",
           "preparedSteps": [
             "交叉项系数对半填成实对称C。正交标准形只有前两平方，第三系数为0，故C至少一个零特征值，detC=0。",
-            "\\[\n|C|=2(-a-1)-(a+4)-4(1-4)=6-3a=0\\Longrightarrow a=2\n\\]",
+            "\n\n\\[\n\n|C|=2(-a-1)-(a+4)-4(1-4)=6-3a=0\\Longrightarrow a=2\n\n\\]\n\n",
             "左上2阶子式为−3≠0，所以此时秩确为2，恰一个零方向。代a=2求全部特征值。",
-            "\\[\n|\\lambda I-C|=\\begin{vmatrix}\\lambda-2&-1&4\\\\-1&\\lambda+1&-1\\\\4&-1&\\lambda-2\\end{vmatrix}=\\lambda(\\lambda-6)(\\lambda+3)\n\\]",
+            "\n\n\\[\n\n|\\lambda I-C|=\\begin{vmatrix}\\lambda-2&-1&4\\\\-1&\\lambda+1&-1\\\\4&-1&\\lambda-2\\end{vmatrix}=\\lambda(\\lambda-6)(\\lambda+3)\n\n\\]\n\n写法按“四看”的相减提因子：在λE−C中作R₁←R₁−R₃，首行变为(λ−6,0,−(λ−6))，提出λ−6；沿该行展开后剩λ(λ+3)。根6、−3、0的和3等于trC，积0等于|C|。",
             "λ=6：解(C−6I)v=0，得到v₂=0、v₃=−v₁，取(1,0,−1)。λ=−3：得到v₃=v₁、v₂=−v₁，取(1,−1,1)。λ=0：得到v₃=v₁、v₂=2v₁，取(1,2,1)。三个方向两两点积0，长度分别√2、√3、√6。",
-            "\\[\nQ=\\begin{pmatrix}\\frac1{\\sqrt2}&\\frac1{\\sqrt3}&\\frac1{\\sqrt6}\\\\0&-\\frac1{\\sqrt3}&\\frac2{\\sqrt6}\\\\-\\frac1{\\sqrt2}&\\frac1{\\sqrt3}&\\frac1{\\sqrt6}\\end{pmatrix}\n\\]",
-            "\\[\nQ^{\\mathrm T}Q=I,\\quad CQ=Q\\operatorname{diag}(6,-3,0),\\quad Q^{\\mathrm T}CQ=\\operatorname{diag}(6,-3,0)\n\\]",
+            "\n\n\\[\n\nQ=\\begin{pmatrix}\\frac1{\\sqrt2}&\\frac1{\\sqrt3}&\\frac1{\\sqrt6}\\\\0&-\\frac1{\\sqrt3}&\\frac2{\\sqrt6}\\\\-\\frac1{\\sqrt2}&\\frac1{\\sqrt3}&\\frac1{\\sqrt6}\\end{pmatrix}\n\n\\]\n\n",
+            "\n\n\\[\n\nQ^{\\mathrm T}Q=I,\\quad CQ=Q\\operatorname{diag}(6,-3,0),\\quad Q^{\\mathrm T}CQ=\\operatorname{diag}(6,-3,0)\n\n\\]\n\n",
             "于是x=Qy化为6y₁²−3y₂²，第三系数0，完整回答a及一个正交Q。Q不唯一；前两列可互换但标准形的两个系数也要同换，第三列仍须零特征方向。"
           ],
           "sourceSHA256": "e9e6adb599fa52b151b1a7b258bd39612bd986cc5b7b1623efc440ea6729f1c4"
@@ -47440,10 +47452,11 @@
           "actualFirstAction": "承接第一问a=4；由Q正交得Qᵀ=Q⁻¹，因此QᵀAQ=B同时是相似关系。先比较迹trA=9、trB=k+6，得到k=3，再按目标对角顺序求特征方向。",
           "preparedSteps": [
             "增加Q正交后，Qᵀ=Q⁻¹，变成相似关系，特征值和迹都保持。trA₄=9，trB=k+6，先得k=3。",
-            "\\[\n9=k+6\\Longrightarrow k=3\n\\]",
+            "\n\n\\[\n\n9=k+6\\Longrightarrow k=3\n\n\\]\n\n",
+            "代a=4后 $|\\lambda E-A_4|=\\lambda(\\lambda-3)(\\lambda-6)$。具体按R₁←R₁−R₃，首行变为(λ−6,0,−(λ−6))，提出λ−6，沿首行展开剩λ(λ−3)。根和9等于迹，积0等于行列式，与目标顺序3、6、0一致。",
             "求符合B顺序3、6、0的三个方向。解(A₄−3I)v=0给v₁=v₂=v₃；解(A₄−6I)v=0给v₂=0,v₃=−v₁；解A₄v=0给v₃=v₁,v₂=−2v₁。取整数方向并除以√3、√2、√6。",
-            "\\[\nQ_0=\\begin{pmatrix}\\frac1{\\sqrt3}&\\frac1{\\sqrt2}&\\frac1{\\sqrt6}\\\\\\frac1{\\sqrt3}&0&-\\frac2{\\sqrt6}\\\\\\frac1{\\sqrt3}&-\\frac1{\\sqrt2}&\\frac1{\\sqrt6}\\end{pmatrix}\n\\]",
-            "\\[\nQ_0^{\\mathrm T}Q_0=I,\\quad A_4Q_0=Q_0\\operatorname{diag}(3,6,0)\n\\]",
+            "\n\n\\[\n\nQ_0=\\begin{pmatrix}\\frac1{\\sqrt3}&\\frac1{\\sqrt2}&\\frac1{\\sqrt6}\\\\\\frac1{\\sqrt3}&0&-\\frac2{\\sqrt6}\\\\\\frac1{\\sqrt3}&-\\frac1{\\sqrt2}&\\frac1{\\sqrt6}\\end{pmatrix}\n\n\\]\n\n",
+            "\n\n\\[\n\nQ_0^{\\mathrm T}Q_0=I,\\quad A_4Q_0=Q_0\\operatorname{diag}(3,6,0)\n\n\\]\n\n",
             "所以k=3且可取Q=Q₀，精确满足原要求。第一问允许k为任意正数；第二问的正交条件把它缩为3，二者不能合并漏掉范围。"
           ],
           "sourceSHA256": "81c1b8a3f994505a09e074b2bbf61e8a485356e20165914548bd9a9cddacd9c9"
@@ -47592,9 +47605,9 @@
           "answer": "资料/教学备课母本/逐题备课/M2-2023-Q09.md",
           "identity": "公开邻类的工具/条件支持，不是本类型直接异题",
           "completeTask": "确定所给三元二次型的规范形，并从四个备选式中选择。",
-          "actualFirstAction": "令u=x1+x2，v=x1+x3，w=x3；由x3=w,x1=v−w,x2=u−v+w可逆。",
+          "actualFirstAction": "先写三个平方括号的系数矩阵T并算行列式；若相关，选独立括号补一个原坐标再配方。",
           "preparedSteps": [
-            "原题三个括号不是三个独立变量：第三个恰等于第一个减第二个。取u、v为前两个括号，补w=x₃，才能形成3个独立新变量。",
+            "先按三个平方括号写 $T=\\begin{pmatrix}1&1&0\\\\1&0&1\\\\0&1&-1\\end{pmatrix}$，有 $|T|=0$，第三行等于第一行减第二行。故三个括号不能直接作三个新变量；取u、v为前两个括号，补w=x₃。",
             "\\[\nx_3=w,\\quad x_1=v-w,\\quad x_2=u-v+w\n\\]",
             "已能唯一反解x，故替换可逆。其系数矩阵行列式为−1；允许按惯性定理计平方符号。",
             "\\[\nf=u^2+v^2-4(u-v)^2=-3u^2+8uv-3v^2=-3\\left(u-\\frac43v\\right)^2+\\frac73v^2\n\\]",
