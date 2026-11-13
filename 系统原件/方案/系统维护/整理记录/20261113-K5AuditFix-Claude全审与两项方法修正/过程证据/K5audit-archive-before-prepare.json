@@ -1,0 +1,16 @@
+{
+  "passed": true,
+  "batch": "20261113-K5AuditFix-Claude全审与两项方法修正",
+  "base": "7999a288dd2b9a64e06473e33d87a368bd0d31a9",
+  "totalBytes": 1940467,
+  "singleBeforeBytes": 0,
+  "evidenceBytes": 1940467,
+  "extraLargeSourceCopies": [],
+  "largeReports": [
+    {
+      "file": "过程证据/K5audit-first-frozen.diff",
+      "bytes": 914268
+    }
+  ],
+  "historyPolicy": "只读旧包与基线，不重写历史；原字节守恒由同批不变项核验另核"
+}

@@ -1,0 +1,75 @@
+{
+  "passed": true,
+  "reviewKind": "tool_implementation_review",
+  "baseline": "7999a288dd2b9a64e06473e33d87a368bd0d31a9",
+  "scope": "仅本批公共投影/行政/归档工具初冻实现独审；不代表尚未统一冻结的8项正文及2域数学内容已通过，也不是实际prepare/final或发布接受",
+  "reviewer": {
+    "identity": "GPT独立只读代理 /root/k5_release_review",
+    "independentOfImplementation": true
+  },
+  "checks": [
+    "同步工具只更分配types组级framework/frameworkSteps；用当前同型完整框架段投影，保12附加验算、3主干注释及6范围专用；190身份/组次序与成员唯一性、未知前置会先拒绝，所有输出先构造后写。",
+    "274真实成员投影只改实际day与前置列；用反斜线奇偶识别结构竖线，所求/公式/规范链接及成员JSON不变；dry不写。隔离190组夹具实际验证63组字段及字节边界。",
+    "facts只忽略本批previousMaintenanceBeforeK5AuditFix及既有维护元数据；旧K5和更早备份、原答与任务仍受绑定。",
+    "新invariants显式base，从7999严格拒绝已有minute值改变或缺失，无旧4纠错/9撤除例外；实际来源副本新旧两前缀与旧历史均按原字节保护。",
+    "finish限定K5AuditFix身份，实际passed布尔/非空rawSHA绑定、两本批kind和执行证据全部校验；不冒用全362终审，继承未知followUps且新备份键存在即拒绝覆盖。",
+    "修改前每路径仅存本批基线原字节，既有不同内容拒绝覆盖；prepare与final都调用归档核验，post-prepare夹带大源或坏preimage无法进入已接受状态。",
+    "归档新检查不受扩展名影响，raw/规范JSON/包装的大完整对象或大原文字符串会与当前/基线业务源比较；大型独立SHA报告和小脚本仍允许。旧历史只读，不宣称check本身验证了历史字节守恒。",
+    "runner范围扩为第1—30天，实际命令返回码/passed及执行前后manifest和facts封装保留；联动重算实际跳过真实来源副本，现行hash重绑可收敛；不运行旧N1构建器。",
+    "协作入口与归档约定将用户‘以后’要求落在新包，未要求删除老包或重写Git历史。"
+  ],
+  "resolvedIssues": [
+    {
+      "issue": "首版finish注释吞掉activeMaintenance赋值和状态写回。",
+      "resolution": "注释独立成行；完整prepare/final夹具实际核新状态、备份与followUps写回。"
+    },
+    {
+      "issue": "旧联动与guard只写资料/来源副本旧前缀，实际嵌套来源副本可能被重绑。",
+      "resolution": "联动/HIST、不变项hist、guard current skip均加入实际嵌套前缀；隔离旧source copy含path+sha时保持字节。"
+    },
+    {
+      "issue": "首轮归档探针中规范化业务源改名MD/TXT或包装对象可通过。",
+      "resolution": "按内容核所有大文件，递归完整大JSON子对象/原文字符串；同样实际探针均已拒绝。",
+      "retainedFailureEvidence": "/tmp/K5Audit-archive-initial-probes.json"
+    }
+  ],
+  "tests": {
+    "core": {
+      "path": "/tmp/K5Audit-core-tools-tests-round1.json",
+      "cases": 26,
+      "sha256": "e10226b6f764d939e4c9741a62d63a4c5a2ba439471f16c0e6153b0afca356dd"
+    },
+    "archive": {
+      "path": "/tmp/K5Audit-archive-tests-round2.json",
+      "cases": 16,
+      "sha256": "9fa3c602993ec53d2d999ca4f3c5a265466dec7e1c1d673050555b49268c642d"
+    },
+    "finish": {
+      "path": "/tmp/K5Audit-finish-tests-round2.json",
+      "cases": 18,
+      "sha256": "f590523e20ebc45cfc41ca0b341c975b930857f86d5a1384d4ce902e95fae0ce"
+    },
+    "total": 60,
+    "executionBoundary": "所有apply/prepare/final仅在临时隔离夹具运行；真实root树只运行无--apply的dry并核输入前后字节。fixture的nar和证据输入是显式测试桩，绝非本批实际验收证据。"
+  },
+  "issues": [],
+  "finalContentReviewPending": true,
+  "limits": [
+    "最终接受仍须统一release冻结后，完整公共清理/归档终审与sys两域数学/消费者终审各有实际绑定源的报告，并实际运行回归、严格不变项、prepare/final与ready。",
+    "本报告不称重审过Claude那轮362源数学，也不替代未变证据的按字节复用。",
+    "当前无--apply只读dry已收敛0组/0行且源前后原字节相同；它不被用作本代理实际施工证明或最终正文通过结论。"
+  ],
+  "priorAdministrativeEvidence": "/tmp/K5-admin-final-review.json，仅复用匹配字节的继承逻辑；本批范围/新key/新base/严格minute与归档增量已重新独审。",
+  "reviewedFiles": {
+    "/workspace/math2-main-check/系统原件/方案/系统维护/同步题型组框架.py": "c0c7b01814981b60274c92ef88cf3db26ad3c79d61229b1f9dc33ef309a035b5",
+    "/workspace/math2-main-check/系统原件/方案/系统维护/维护归档核验.py": "e93eaacd0455ae3406702e1ee7215c9d4c6b2cf72b6ed3148e1ce1d7a3b67eb0",
+    "/workspace/math2-main-check/系统原件/方案/系统维护/维护证据归档约定.md": "a744823afa3f88f41fdb6bb814d25335c027e1022488f4b5b43b66677b355039",
+    "/workspace/math2-main-check/协作入口.md": "10e619ba42d97e1340f15fdbc9b41a363c79d50ef3fe8385fc262dee19b7de7f",
+    "/tmp/math2-K5Audit-tools/finish_math2_package.py": "87667b290b67d653e7a69cbb038422a025a1550dece59c844dd86f42e1714c7c",
+    "/tmp/math2-K5Audit-tools/math2_evidence.py": "382550c5e678c2a1a5cdba84c15b7a1babd45c6317949c331d3717414ea671f7",
+    "/tmp/math2-K5Audit-tools/k4_invariants.py": "f77068204d55419e4e8a924e48648130bd361297a9b260d61ee18ae893a3dd1b",
+    "/tmp/math2-K5Audit-tools/run_evidence.py": "209697daa5d41eacc5ec09211614f2c4277f15fb5f4025798805d83d077a7f69",
+    "/tmp/math2-K5Audit-tools/全量入口回归.py": "0b7c7e5a4487d9378b86caa2de668064f2f9256ca651c9ec0c24a87f64f9de57",
+    "/tmp/math2-K5Audit-tools/联动重算.py": "d5d7778ebfaad7d1714eff88dad59d7a99222b379ebf82c403968781e8cb1d65"
+  }
+}

@@ -1,0 +1,188 @@
+{
+  "passed": true,
+  "caseCount": 16,
+  "scope": "isolated archive-policy implementation probes only",
+  "guardRawSHA256": "e93eaacd0455ae3406702e1ee7215c9d4c6b2cf72b6ed3148e1ce1d7a3b67eb0",
+  "cases": [
+    {
+      "case": "one_exact_baseline_preimage_allowed",
+      "expectedPassed": true,
+      "observedPassed": true,
+      "testPassed": true,
+      "duplicates": [],
+      "rejection": null
+    },
+    {
+      "case": "current_raw_source_copy_rejected",
+      "expectedPassed": false,
+      "observedPassed": false,
+      "testPassed": true,
+      "duplicates": [
+        {
+          "file": "record.json",
+          "bytes": 346931,
+          "duplicatesSource": [
+            "current:系统原件/资料/business.json"
+          ]
+        }
+      ],
+      "rejection": null
+    },
+    {
+      "case": "baseline_raw_source_copy_rejected",
+      "expectedPassed": false,
+      "observedPassed": false,
+      "testPassed": true,
+      "duplicates": [
+        {
+          "file": "record.json",
+          "bytes": 346908,
+          "duplicatesSource": [
+            "23e290091ebf0f9d729632b3f18c7345edc56344:系统原件/资料/business.json"
+          ]
+        }
+      ],
+      "rejection": null
+    },
+    {
+      "case": "normalized_json_rejected",
+      "expectedPassed": false,
+      "observedPassed": false,
+      "testPassed": true,
+      "duplicates": [
+        {
+          "file": "record.json",
+          "bytes": 320919,
+          "duplicatesSource": [
+            "current:系统原件/资料/business.json"
+          ]
+        }
+      ],
+      "rejection": null
+    },
+    {
+      "case": "normalized_json_renamed_md_rejected",
+      "expectedPassed": false,
+      "observedPassed": false,
+      "testPassed": true,
+      "duplicates": [
+        {
+          "file": "renamed.md",
+          "bytes": 320919,
+          "duplicatesSource": [
+            "current:系统原件/资料/business.json"
+          ]
+        }
+      ],
+      "rejection": null
+    },
+    {
+      "case": "normalized_json_renamed_txt_rejected",
+      "expectedPassed": false,
+      "observedPassed": false,
+      "testPassed": true,
+      "duplicates": [
+        {
+          "file": "renamed.txt",
+          "bytes": 320919,
+          "duplicatesSource": [
+            "current:系统原件/资料/business.json"
+          ]
+        }
+      ],
+      "rejection": null
+    },
+    {
+      "case": "complete_business_object_wrapped_in_report_rejected",
+      "expectedPassed": false,
+      "observedPassed": false,
+      "testPassed": true,
+      "duplicates": [
+        {
+          "file": "record.json",
+          "bytes": 324935,
+          "duplicatesSource": [
+            "current:系统原件/资料/business.json"
+          ]
+        }
+      ],
+      "rejection": null
+    },
+    {
+      "case": "complete_business_object_wrapped_as_array_rejected",
+      "expectedPassed": false,
+      "observedPassed": false,
+      "testPassed": true,
+      "duplicates": [
+        {
+          "file": "record.json",
+          "bytes": 324946,
+          "duplicatesSource": [
+            "current:系统原件/资料/business.json"
+          ]
+        }
+      ],
+      "rejection": null
+    },
+    {
+      "case": "full_raw_source_string_in_report_rejected",
+      "expectedPassed": false,
+      "observedPassed": false,
+      "testPassed": true,
+      "duplicates": [
+        {
+          "file": "record.json",
+          "bytes": 356957,
+          "duplicatesSource": [
+            "current:系统原件/资料/business.json"
+          ]
+        }
+      ],
+      "rejection": null
+    },
+    {
+      "case": "large_actual_hash_manifest_allowed",
+      "expectedPassed": true,
+      "observedPassed": true,
+      "testPassed": true,
+      "duplicates": [],
+      "rejection": null
+    },
+    {
+      "case": "small_verification_script_allowed",
+      "expectedPassed": true,
+      "observedPassed": true,
+      "testPassed": true,
+      "duplicates": [],
+      "rejection": null
+    },
+    {
+      "case": "preimage_must_match_raw_baseline_not_current",
+      "expectedPassed": false,
+      "observedPassed": false,
+      "testPassed": true,
+      "duplicates": [],
+      "rejection": "('修改前必须精确对应本批Git基线', '修改前/资料/business.json')"
+    },
+    {
+      "case": "preimage_reformatted_json_rejected",
+      "expectedPassed": false,
+      "observedPassed": false,
+      "testPassed": true,
+      "duplicates": [],
+      "rejection": "('修改前必须精确对应本批Git基线', '修改前/资料/business.json')"
+    },
+    {
+      "case": "second_preimage_under_fake_source_path_rejected",
+      "testPassed": true
+    },
+    {
+      "case": "baseline_copy_detected_even_if_current_source_missing_and_extension_binary",
+      "testPassed": true
+    },
+    {
+      "case": "empty_baseline_tree_has_no_split_error",
+      "testPassed": true
+    }
+  ]
+}

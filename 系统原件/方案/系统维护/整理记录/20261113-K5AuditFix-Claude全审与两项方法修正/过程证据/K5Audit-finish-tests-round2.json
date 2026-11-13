@@ -1,0 +1,156 @@
+{
+  "passed": true,
+  "scope": "Complete actual finish script run against synthetic temporary projects; nar/evidence inputs are explicitly fixture stubs, not actual user acceptance",
+  "caseCount": 18,
+  "tests": [
+    {
+      "case": "full_prepare_final_writes_real_new_state_and_preserves_followups_backup_and_source",
+      "expectedPreparePassed": true,
+      "observedPreparePassed": true,
+      "finalExercised": true,
+      "expectedFinalPassed": true,
+      "testPassed": true
+    },
+    {
+      "case": "missing_method_review_kind_rejected",
+      "expectedPreparePassed": false,
+      "observedPreparePassed": false,
+      "finalExercised": false,
+      "expectedFinalPassed": null,
+      "testPassed": true
+    },
+    {
+      "case": "missing_public_review_kind_rejected",
+      "expectedPreparePassed": false,
+      "observedPreparePassed": false,
+      "finalExercised": false,
+      "expectedFinalPassed": null,
+      "testPassed": true
+    },
+    {
+      "case": "nonpassed_review_rejected",
+      "expectedPreparePassed": false,
+      "observedPreparePassed": false,
+      "finalExercised": false,
+      "expectedFinalPassed": null,
+      "testPassed": true
+    },
+    {
+      "case": "numeric_truthy_passed_not_accepted",
+      "expectedPreparePassed": false,
+      "observedPreparePassed": false,
+      "finalExercised": false,
+      "expectedFinalPassed": null,
+      "testPassed": true
+    },
+    {
+      "case": "empty_reviewed_files_rejected",
+      "expectedPreparePassed": false,
+      "observedPreparePassed": false,
+      "finalExercised": false,
+      "expectedFinalPassed": null,
+      "testPassed": true
+    },
+    {
+      "case": "stale_reviewed_raw_SHA_rejected",
+      "expectedPreparePassed": false,
+      "observedPreparePassed": false,
+      "finalExercised": false,
+      "expectedFinalPassed": null,
+      "testPassed": true
+    },
+    {
+      "case": "wrong_execution_baseline_rejected",
+      "expectedPreparePassed": false,
+      "observedPreparePassed": false,
+      "finalExercised": false,
+      "expectedFinalPassed": null,
+      "testPassed": true
+    },
+    {
+      "case": "wrong_execution_workdir_rejected",
+      "expectedPreparePassed": false,
+      "observedPreparePassed": false,
+      "finalExercised": false,
+      "expectedFinalPassed": null,
+      "testPassed": true
+    },
+    {
+      "case": "stale_execution_source_manifest_rejected",
+      "expectedPreparePassed": false,
+      "observedPreparePassed": false,
+      "finalExercised": false,
+      "expectedFinalPassed": null,
+      "testPassed": true
+    },
+    {
+      "case": "learning_facts_changed_after_evidence_rejected",
+      "expectedPreparePassed": false,
+      "observedPreparePassed": false,
+      "finalExercised": false,
+      "expectedFinalPassed": null,
+      "testPassed": true
+    },
+    {
+      "case": "different_existing_preimage_rejected_not_overwritten",
+      "expectedPreparePassed": false,
+      "observedPreparePassed": false,
+      "finalExercised": false,
+      "expectedFinalPassed": null,
+      "testPassed": true
+    },
+    {
+      "case": "identical_existing_preimage_reused_once",
+      "expectedPreparePassed": true,
+      "observedPreparePassed": true,
+      "finalExercised": false,
+      "expectedFinalPassed": null,
+      "testPassed": true
+    },
+    {
+      "case": "existing_new_batch_backup_rejected_not_overwritten",
+      "expectedPreparePassed": false,
+      "observedPreparePassed": false,
+      "finalExercised": false,
+      "expectedFinalPassed": null,
+      "testPassed": true
+    },
+    {
+      "case": "wrong_batch_identity_rejected",
+      "expectedPreparePassed": false,
+      "observedPreparePassed": false,
+      "finalExercised": false,
+      "expectedFinalPassed": null,
+      "testPassed": true
+    },
+    {
+      "case": "prepare_invokes_archive_guard_and_rejects_extra_business_copy",
+      "expectedPreparePassed": false,
+      "observedPreparePassed": false,
+      "finalExercised": false,
+      "expectedFinalPassed": null,
+      "testPassed": true
+    },
+    {
+      "case": "final_invokes_archive_guard_again_for_post_prepare_copy",
+      "expectedPreparePassed": true,
+      "observedPreparePassed": true,
+      "finalExercised": true,
+      "expectedFinalPassed": false,
+      "testPassed": true
+    },
+    {
+      "case": "final_rejects_corrupt_preimage_without_marking_accepted",
+      "expectedPreparePassed": true,
+      "observedPreparePassed": true,
+      "finalExercised": true,
+      "expectedFinalPassed": false,
+      "testPassed": true
+    }
+  ],
+  "toolRawSHA256": {
+    "/tmp/math2-K5Audit-tools/finish_math2_package.py": "87667b290b67d653e7a69cbb038422a025a1550dece59c844dd86f42e1714c7c",
+    "/tmp/math2-K5Audit-tools/math2_evidence.py": "382550c5e678c2a1a5cdba84c15b7a1babd45c6317949c331d3717414ea671f7",
+    "/workspace/math2-main-check/系统原件/方案/系统维护/维护归档核验.py": "e93eaacd0455ae3406702e1ee7215c9d4c6b2cf72b6ed3148e1ce1d7a3b67eb0"
+  }
+}

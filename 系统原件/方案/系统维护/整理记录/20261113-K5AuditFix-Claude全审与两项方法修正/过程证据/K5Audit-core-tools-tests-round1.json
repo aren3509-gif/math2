@@ -1,0 +1,129 @@
+{
+  "passed": true,
+  "scope": "isolated implementation tests only; no frozen content or actual administrative acceptance",
+  "caseCount": 26,
+  "tests": [
+    {
+      "case": "projection_dry_run_preserves_all_inputs",
+      "passed": true
+    },
+    {
+      "case": "projection_apply_only_63_group_fields_preserves_12_tails_3_notes_6_range_blocks_questions_links_and_members",
+      "passed": true
+    },
+    {
+      "case": "stale_source_framework_fails_without_writes",
+      "passed": true
+    },
+    {
+      "case": "ambiguous_extra_framework_paragraph_fails_without_writes",
+      "passed": true
+    },
+    {
+      "case": "unescaped_math_pipes_fail_without_writes",
+      "passed": true
+    },
+    {
+      "case": "missing_member_fails_without_writes",
+      "passed": true
+    },
+    {
+      "case": "duplicate_member_fails_without_writes",
+      "passed": true
+    },
+    {
+      "case": "unknown_prerequisite_fails_without_writes",
+      "passed": true
+    },
+    {
+      "case": "duplicate_type_identity_fails_without_writes",
+      "passed": true
+    },
+    {
+      "case": "wrong_header_order_fails_without_writes",
+      "passed": true
+    },
+    {
+      "case": "facts_exempts_only_new_backup",
+      "passed": true
+    },
+    {
+      "case": "facts_detects_old_backups_task_and_answer_changes",
+      "passed": true
+    },
+    {
+      "case": "invariants_allow_prose_only",
+      "passed": true,
+      "observedPassed": true
+    },
+    {
+      "case": "invariants_reject_numeric_minute_change",
+      "passed": true,
+      "observedPassed": false
+    },
+    {
+      "case": "invariants_reject_missing_minute",
+      "passed": true,
+      "observedPassed": false
+    },
+    {
+      "case": "invariants_reject_minute_converted_to_text",
+      "passed": true,
+      "observedPassed": false
+    },
+    {
+      "case": "invariants_reject_old_K5_style_capacity_change",
+      "passed": true,
+      "observedPassed": false
+    },
+    {
+      "case": "invariants_reject_old_K5_style_capacity_removal",
+      "passed": true,
+      "observedPassed": false
+    },
+    {
+      "case": "invariants_reject_real_event_day",
+      "passed": true,
+      "observedPassed": false
+    },
+    {
+      "case": "invariants_reject_real_event_order",
+      "passed": true,
+      "observedPassed": false
+    },
+    {
+      "case": "invariants_reject_original_range_change",
+      "passed": true,
+      "observedPassed": false
+    },
+    {
+      "case": "invariants_reject_old_K5_backup_change",
+      "passed": true,
+      "observedPassed": false
+    },
+    {
+      "case": "invariants_allow_only_new_backup_addition",
+      "passed": true,
+      "observedPassed": true
+    },
+    {
+      "case": "invariants_reject_nested_historical_source_copy_hash_change",
+      "passed": true,
+      "observedPassed": false
+    },
+    {
+      "case": "invariants_requires_explicit_base",
+      "passed": true
+    },
+    {
+      "case": "rebinding_updates_current_hash_but_not_nested_source_copy",
+      "passed": true
+    }
+  ],
+  "reviewedToolRawSHA256": {
+    "/workspace/math2-main-check/系统原件/方案/系统维护/同步题型组框架.py": "c0c7b01814981b60274c92ef88cf3db26ad3c79d61229b1f9dc33ef309a035b5",
+    "/tmp/math2-K5Audit-tools/k4_invariants.py": "f77068204d55419e4e8a924e48648130bd361297a9b260d61ee18ae893a3dd1b",
+    "/tmp/math2-K5Audit-tools/math2_evidence.py": "382550c5e678c2a1a5cdba84c15b7a1babd45c6317949c331d3717414ea671f7",
+    "/tmp/math2-K5Audit-tools/联动重算.py": "d5d7778ebfaad7d1714eff88dad59d7a99222b379ebf82c403968781e8cb1d65"
+  }
+}

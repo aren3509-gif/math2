@@ -1,0 +1,49 @@
+{
+  "guardRawSHA256": "1fda05b1572b2396eeeb354b9a6696f54e70d2ec5e631157847084c55c3f03d8",
+  "isolatedProbe": true,
+  "cases": [
+    {
+      "case": "raw.json",
+      "observedPassed": false,
+      "duplicates": [
+        {
+          "file": "raw.json",
+          "bytes": 346908,
+          "duplicatesSource": [
+            "8442fd0d451ee779afdf845dcf5a3789bbb3d14b:系统原件/资料/business.json",
+            "current:系统原件/资料/business.json"
+          ]
+        }
+      ]
+    },
+    {
+      "case": "normalized.json",
+      "observedPassed": false,
+      "duplicates": [
+        {
+          "file": "normalized.json",
+          "bytes": 320900,
+          "duplicatesSource": [
+            "8442fd0d451ee779afdf845dcf5a3789bbb3d14b:系统原件/资料/business.json",
+            "current:系统原件/资料/business.json"
+          ]
+        }
+      ]
+    },
+    {
+      "case": "normalized.md",
+      "observedPassed": true,
+      "duplicates": []
+    },
+    {
+      "case": "normalized.txt",
+      "observedPassed": true,
+      "duplicates": []
+    },
+    {
+      "case": "wrapped.json",
+      "observedPassed": true,
+      "duplicates": []
+    }
+  ]
+}

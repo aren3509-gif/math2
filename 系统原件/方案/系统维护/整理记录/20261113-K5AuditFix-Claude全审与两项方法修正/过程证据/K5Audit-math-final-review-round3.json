@@ -1,0 +1,28 @@
+{
+  "reviewKind": "method_change_and_consumer_review",
+  "passed": false,
+  "stage": "unified_release_md_summary_day_review",
+  "scope": "本批两MD生产内容及对应当前JSON母例摘要；不是学习效果",
+  "reviewedFiles": {
+    "系统原件/资料/教学备课母本/同型训练索引.json": "da07d64155ab745263da7f81c45f9d0c3f77454a31f2894adf0fa7e111d1597b",
+    "系统原件/方案/覆盖与容量/题型母题逐日分配.json": "9de870bf0851145c559003e75d6a3fe6c5e631e0381f04d37a21a6aa70a8177d",
+    "系统原件/资料/教学备课母本/同型训练索引.md": "bafee82397baa6c696ab6b7d2d10b9076117f6837edff7ea5a3fc9b09694e8d0",
+    "系统原件/方案/覆盖与容量/题型母题逐日分配.md": "f8552e5824999af4bb9a24c5a402d787651d2f1fc1f8191f5664ed753cefdda4"
+  },
+  "findings": [
+    {
+      "id": "INC04",
+      "severity": "preparation_current_summary",
+      "problem": "两MD母例摘要同型8处分配9处发生日仍为旧日，与本批已修成员表及真实事件day矛盾；对应17个motherExample.day亦旧。所有releaseDay实核正确。",
+      "exactChanges": "/tmp/K5Audit-math-mother-heading-fixes.json",
+      "jsonChanges": 17,
+      "mdChanges": 17,
+      "eventMinutesChanged": false
+    }
+  ],
+  "previousFailuresPreserved": [
+    "/tmp/K5Claude-substantive-findings-round1.json",
+    "/tmp/K5Audit-math-final-review-round2.json"
+  ],
+  "note": "只报实际当前摘要/数据缺陷，不把原未知学习效果或已明示资源边界当缺陷。"
+}

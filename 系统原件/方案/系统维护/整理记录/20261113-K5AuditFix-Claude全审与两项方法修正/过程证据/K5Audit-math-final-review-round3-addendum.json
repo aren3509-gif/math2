@@ -1,0 +1,25 @@
+{
+  "reviewKind": "method_change_and_consumer_review",
+  "passed": false,
+  "stage": "same_unified_freeze_complete_md_summary_addendum",
+  "scope": "本批两MD生产摘要完整枚举；补充原round3，不覆写原失败",
+  "reviewedFiles": {
+    "系统原件/资料/教学备课母本/同型训练索引.json": "da07d64155ab745263da7f81c45f9d0c3f77454a31f2894adf0fa7e111d1597b",
+    "系统原件/方案/覆盖与容量/题型母题逐日分配.json": "9de870bf0851145c559003e75d6a3fe6c5e631e0381f04d37a21a6aa70a8177d",
+    "系统原件/资料/教学备课母本/同型训练索引.md": "bafee82397baa6c696ab6b7d2d10b9076117f6837edff7ea5a3fc9b09694e8d0",
+    "系统原件/方案/覆盖与容量/题型母题逐日分配.md": "f8552e5824999af4bb9a24c5a402d787651d2f1fc1f8191f5664ed753cefdda4"
+  },
+  "findings": [
+    {
+      "id": "INC04",
+      "additionalIssue": "母例真实前置摘要同型9处分配10处未取当前完整门控，成员表与A类当前JSON已正确；只修显示，不伪称运行漏门",
+      "completeFixSet": "/tmp/K5Audit-math-MD-summary-fixes.json",
+      "jsonDayFixes": 17,
+      "mdDayFixes": 17,
+      "mdPrerequisiteFixes": 19,
+      "resourceCountMismatches": 0
+    }
+  ],
+  "eventMinutesChanged": false,
+  "previousFailurePreserved": "/tmp/K5Audit-math-final-review-round3.json"
+}
