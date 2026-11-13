@@ -1,0 +1,89 @@
+{
+  "schemaVersion": 1,
+  "teacherOnly": true,
+  "notLearningFacts": true,
+  "taskId": "S2-D10",
+  "rangeId": "M2-2016-Q13-WHOLE",
+  "parentId": "M2-2016-Q13",
+  "requiredOutputs": [
+    "完整距离函数与求导合法性",
+    "位置导数",
+    "接时间导数并最后代点",
+    "2√2v0及符号依给定v0、不强加v0>0"
+  ],
+  "fullOriginalRange": true,
+  "cleanQuestion": "资料/课堂题面/按当课释放/M2-2016-Q13.md",
+  "teacherAnswer": "资料/教学备课母本/逐题备课/M2-2016-Q13.md",
+  "prerequisiteEventIds": [
+    "D02-concept-02"
+  ],
+  "withinParentPrerequisiteRangeIds": [],
+  "sourceTaughtEventId": "D02-question-03",
+  "sourceBindings": [
+    {
+      "path": "资料/课堂题面/按当课释放/M2-2016-Q13.md",
+      "sha256": "2b84cb837193c2e78da839c89b9fb3410c99ebcb3918d124ccfe2cbe6d78da9c"
+    },
+    {
+      "path": "资料/教学备课母本/逐题备课/M2-2016-Q13.md",
+      "sha256": "440593d80836e6daf82832d78b45e7e267687d20d147b0d5cff5a7d8e1fc1a57"
+    }
+  ],
+  "plannedMinutes": 17,
+  "minuteBreakdown": [
+    {
+      "action": "读全题，分清给dx/dt、求dl/dt",
+      "minutes": 2,
+      "sourceParts": [
+        "参考1—2"
+      ]
+    },
+    {
+      "action": "用曲线条件建立l(x)，核x=1附近可求导",
+      "minutes": 3,
+      "sourceParts": [
+        "参考3—4",
+        "R5索引1"
+      ]
+    },
+    {
+      "action": "保留变量求dl/dx，不能先代点",
+      "minutes": 3,
+      "sourceParts": [
+        "参考5—6",
+        "R5索引2"
+      ]
+    },
+    {
+      "action": "接上dx/dt=v0，写完整dl/dt",
+      "minutes": 3,
+      "sourceParts": [
+        "参考7—8",
+        "R5索引3"
+      ]
+    },
+    {
+      "action": "最后代x=1并核结果符号，交2√2v0",
+      "minutes": 3,
+      "sourceParts": [
+        "参考9—10",
+        "R5索引4"
+      ]
+    },
+    {
+      "action": "完整提交、教师逐式核对与必要反馈",
+      "minutes": 3,
+      "sourceParts": [
+        "规范核答及检查"
+      ]
+    }
+  ],
+  "estimateBasis": "按实际数学动作合并公式及其说明，完整保留原问全部条件、所求和核答；不是按编号段数机械乘3。读题2+每组实际数学动作3+反馈3；均未实测，真实完整估时或历史实耗更长时上调。",
+  "formerEstimateIssue": "旧32/47按编号、公式与重复推导索引重复计段；本包已按四组真实动作核全，不删原问要求。",
+  "failureReturn": {
+    "teacherText": "资料/教学备课母本/逐题备课/M2-2016-Q13.md",
+    "specificProduct": "求P在(1,1)时距离l对时间的变化率。",
+    "instruction": "仅补原答最早缺口并返回所有未交输出；另核真实完整资源，不自动借休息或下一日。"
+  },
+  "gate": "本原问正式完整首教且全部所求正确重建和反馈；所有前置与同父前问真实完成；最近帮助后跨自然日；本次无帮助、全部原问正确才记完整保持。手写不清、漏问和受助分别保存，来源/数学由教师亲核。"
+}

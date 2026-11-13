@@ -1,0 +1,26 @@
+{
+  "passed": true,
+  "scope": "仅复核此前行政脚本发现的闭环；不包含数学章节独审或实际维护发布验收",
+  "reviewer": {
+    "identity": "OpenAI Codex协作子代理 /root/k4b_derivatives",
+    "independentOfAdministrativeScriptImplementation": true
+  },
+  "checks": [
+    "CONFIG登记FACT块规范化，登记块之外正文纳入manifest；nar.check另核派生事实",
+    "执行目录、对应核验命令、sourceDigest、baseline与现行manifest均校验",
+    "学习目录非系统状态文件字节及路径集合绑定；系统状态非维护字段绑定，previousMaintenanceBeforeK4b为本包新增维护备份例外，当前两棵实际树此前均无该键",
+    "按显式base差异和未跟踪项登记变更，保留旧待办非空拒绝逻辑",
+    "final复核归档独审、汇总、回归及不变项SHA，并复核独审源SHA；FACT路径仅在normalized manifest一致时例外",
+    "final异常恢复state/version/回执/叙述源快照；ready失败不保留本次通过状态"
+  ],
+  "issues": [],
+  "limits": [
+    "只读代码复核，未执行prepare/final或故障注入，不声称实际发布已经通过",
+    "CONFIG叙述文件规范化会忽略原BOM差异；当前sync另行保存BOM/换行，未将此格式局限认定为本轮原发现的逻辑阻断",
+    "previousMaintenanceBeforeK4b为特定本包新增备份字段，不应不加调整复用于覆盖已有同名历史字段的后续批次"
+  ],
+  "reviewedFiles": {
+    "/tmp/finish_math2_package.py": "113dab134f470c0ef1c80a728bbb37c6608772d5f89ace7cd55f564ed631031f",
+    "/tmp/math2_evidence.py": "de80fa2adf59133df4af12ed581dd5431c0bb731771ee663cc26697d943bfc90"
+  }
+}

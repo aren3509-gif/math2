@@ -1,0 +1,1496 @@
+{
+  "version": "RF7-current-event-projection",
+  "notLearningFacts": true,
+  "notLearnerTiming": true,
+  "source": "方案\\覆盖与容量\\逐日执行事件.json",
+  "sourceSHA256": "05520af0cc8769f78b626678c70b7d3d971d5b6f0dee923bc2cea167b17effb0",
+  "status": "容量及来源保留；当前是否准备接受只读系统状态activeMaintenance及本批实际回执，不在资源文件另存已通过/待通过副本。",
+  "daily": [
+    {
+      "day": 1,
+      "baselineMinutes": 300,
+      "maximumWindowMinutes": 300,
+      "unbookedHeadroomMinutes": 0,
+      "events": [
+        "D01-opening-01",
+        "D01-concept-01",
+        "D01-question-02",
+        "D01-concept-03",
+        "D01-question-01",
+        "D01-exam_setup-01",
+        "D02-concept-01",
+        "D01-repair-01",
+        "D01-closing-01",
+        "D01-buffer-01"
+      ],
+      "repairMinutes": 15,
+      "reviewSpareMinutes": 0
+    },
+    {
+      "day": 2,
+      "baselineMinutes": 300,
+      "maximumWindowMinutes": 300,
+      "unbookedHeadroomMinutes": 0,
+      "events": [
+        "D02-opening-01",
+        "D02-retest-02",
+        "D02-retest-01",
+        "D02-concept-02",
+        "D02-question-03",
+        "D02-bridge-01",
+        "D02-concept-04",
+        "D02-concept-03",
+        "D02-question-02",
+        "D02-question-01",
+        "D03-concept-02",
+        "D03-question-08",
+        "D02-repair-01",
+        "D02-closing-01",
+        "D02-buffer-01"
+      ],
+      "repairMinutes": 15,
+      "reviewSpareMinutes": 0
+    },
+    {
+      "day": 3,
+      "baselineMinutes": 300,
+      "maximumWindowMinutes": 300,
+      "unbookedHeadroomMinutes": 0,
+      "events": [
+        "D03-opening-01",
+        "D03-retest-01",
+        "D03-concept-03",
+        "D03-question-01",
+        "D03-question-04",
+        "D03-question-05",
+        "D03-question-06",
+        "D04-concept-02",
+        "D04-concept-03",
+        "D04-question-01",
+        "D06-concept-02",
+        "D06-question-03",
+        "D09-question-07",
+        "D03-repair-01",
+        "D03-closing-01",
+        "D03-buffer-01"
+      ],
+      "repairMinutes": 15,
+      "reviewSpareMinutes": 0
+    },
+    {
+      "day": 4,
+      "baselineMinutes": 299,
+      "maximumWindowMinutes": 300,
+      "unbookedHeadroomMinutes": 1,
+      "events": [
+        "D04-opening-01",
+        "D04-retest-01",
+        "D03-concept-01",
+        "D03-question-07",
+        "D03-question-03",
+        "D04-question-02",
+        "D04-concept-01",
+        "D04-bridge-01",
+        "D04-question-04",
+        "D04-question-05",
+        "D04-question-06",
+        "D05-question-01",
+        "D05-question-04",
+        "D03-question-02",
+        "D04-repair-01",
+        "D04-closing-01",
+        "D04-buffer-01"
+      ],
+      "repairMinutes": 15,
+      "reviewSpareMinutes": 0
+    },
+    {
+      "day": 5,
+      "baselineMinutes": 300,
+      "maximumWindowMinutes": 300,
+      "unbookedHeadroomMinutes": 0,
+      "events": [
+        "D05-opening-01",
+        "D05-concept-01",
+        "D05-question-02",
+        "D05-concept-02",
+        "D05-question-03",
+        "D05-question-05",
+        "D05-question-08",
+        "D06-concept-01",
+        "D06-question-04",
+        "D22-question-07",
+        "D05-repair-01",
+        "D05-closing-01",
+        "D05-buffer-01"
+      ],
+      "repairMinutes": 15,
+      "reviewSpareMinutes": 0
+    },
+    {
+      "day": 6,
+      "baselineMinutes": 299,
+      "maximumWindowMinutes": 300,
+      "unbookedHeadroomMinutes": 1,
+      "events": [
+        "D06-opening-01",
+        "D06-retest-03",
+        "D06-retest-02",
+        "D06-retest-01",
+        "D06-retest_feedback-01",
+        "D06-retest-04",
+        "D06-concept-03",
+        "D06-question-01",
+        "D06-question-05",
+        "D06-question-02",
+        "D06-question-06",
+        "D06-question-07",
+        "D07-concept-01",
+        "D07-question-11",
+        "D08-bridge-01",
+        "D05-question-07",
+        "D05-question-06",
+        "D06-repair-01",
+        "D06-closing-01",
+        "D06-buffer-01"
+      ],
+      "repairMinutes": 15,
+      "reviewSpareMinutes": 0
+    },
+    {
+      "day": 7,
+      "baselineMinutes": 300,
+      "maximumWindowMinutes": 300,
+      "unbookedHeadroomMinutes": 0,
+      "events": [
+        "D07-opening-01",
+        "D07-retest-01",
+        "D07-question-02",
+        "D07-concept-02",
+        "D07-question-01",
+        "D07-question-03",
+        "D07-question-04",
+        "D07-question-05",
+        "D07-question-06",
+        "D07-question-07",
+        "D07-question-08",
+        "D07-question-09",
+        "D07-question-10",
+        "D08-question-04",
+        "D10-question-03",
+        "D07-repair-01",
+        "D07-closing-01",
+        "D07-buffer-01"
+      ],
+      "repairMinutes": 15,
+      "reviewSpareMinutes": 0
+    },
+    {
+      "day": 8,
+      "baselineMinutes": 298,
+      "maximumWindowMinutes": 300,
+      "unbookedHeadroomMinutes": 2,
+      "events": [
+        "D08-opening-01",
+        "D08-retest-02",
+        "D08-retest-01",
+        "D08-retest_feedback-01",
+        "D10-question-04",
+        "D08-concept-01",
+        "D08-question-02",
+        "D08-question-01",
+        "D08-concept-02",
+        "D08-question-03",
+        "D08-question-05",
+        "D08-question-06",
+        "D11-question-05",
+        "D08-repair-01",
+        "D08-closing-01",
+        "D08-buffer-01"
+      ],
+      "repairMinutes": 15,
+      "reviewSpareMinutes": 0
+    },
+    {
+      "day": 9,
+      "baselineMinutes": 297,
+      "maximumWindowMinutes": 300,
+      "unbookedHeadroomMinutes": 3,
+      "events": [
+        "D09-opening-01",
+        "D09-retest-01",
+        "D09-retest-02",
+        "D09-concept-01",
+        "D09-question-02",
+        "D09-concept-02",
+        "D09-question-01",
+        "D09-question-03",
+        "D09-question-05",
+        "D09-question-06",
+        "D09-question-08",
+        "D09-question-09",
+        "D10-question-08",
+        "D10-question-12",
+        "D09-repair-01",
+        "D09-closing-01",
+        "D09-buffer-01"
+      ],
+      "repairMinutes": 15,
+      "reviewSpareMinutes": 0
+    },
+    {
+      "day": 10,
+      "baselineMinutes": 299,
+      "maximumWindowMinutes": 300,
+      "unbookedHeadroomMinutes": 1,
+      "events": [
+        "D10-opening-01",
+        "D10-concept-01",
+        "D10-question-02",
+        "D10-question-06",
+        "D10-concept-02",
+        "D10-question-01",
+        "D10-question-05",
+        "D11-concept-01",
+        "D11-question-01",
+        "D11-question-02",
+        "D10-repair-01",
+        "D10-closing-01",
+        "D10-buffer-01"
+      ],
+      "repairMinutes": 15,
+      "reviewSpareMinutes": 0
+    },
+    {
+      "day": 11,
+      "baselineMinutes": 298,
+      "maximumWindowMinutes": 300,
+      "unbookedHeadroomMinutes": 2,
+      "events": [
+        "D11-opening-01",
+        "D11-retest-01",
+        "D11-retest-02",
+        "D11-retest_feedback-01",
+        "D10-question-10",
+        "D11-concept-02",
+        "D11-question-03",
+        "D11-question-04",
+        "D11-question-06",
+        "D11-question-07",
+        "D12-concept-01",
+        "D12-question-01",
+        "D12-question-11",
+        "D11-repair-01",
+        "D11-closing-01",
+        "D11-buffer-01"
+      ],
+      "repairMinutes": 15,
+      "reviewSpareMinutes": 0
+    },
+    {
+      "day": 12,
+      "baselineMinutes": 297,
+      "maximumWindowMinutes": 300,
+      "unbookedHeadroomMinutes": 3,
+      "events": [
+        "D12-opening-01",
+        "D12-retest-01",
+        "D12-question-06",
+        "D12-question-09",
+        "D12-concept-02",
+        "D12-question-04",
+        "D12-question-07",
+        "D12-concept-03",
+        "D12-question-12",
+        "D12-question-05",
+        "D12-question-03",
+        "D13-concept-01",
+        "D13-question-09",
+        "D13-question-04",
+        "D13-question-13",
+        "D12-repair-01",
+        "D12-closing-01",
+        "D12-buffer-01"
+      ],
+      "repairMinutes": 15,
+      "reviewSpareMinutes": 0
+    },
+    {
+      "day": 13,
+      "baselineMinutes": 300,
+      "maximumWindowMinutes": 300,
+      "unbookedHeadroomMinutes": 0,
+      "events": [
+        "D13-opening-01",
+        "D13-retest-01",
+        "D13-retest-03",
+        "D13-concept-02",
+        "D13-question-03",
+        "D13-question-10",
+        "D13-question-05",
+        "D13-question-07",
+        "D13-question-08",
+        "D13-concept-03",
+        "D13-question-11",
+        "D13-question-06",
+        "D13-concept-04",
+        "D13-question-02",
+        "D09-question-04",
+        "D14-question-04",
+        "D14-question-08",
+        "D13-repair-01",
+        "D13-closing-01",
+        "D13-buffer-01"
+      ],
+      "repairMinutes": 15,
+      "reviewSpareMinutes": 0
+    },
+    {
+      "day": 14,
+      "baselineMinutes": 300,
+      "maximumWindowMinutes": 300,
+      "unbookedHeadroomMinutes": 0,
+      "events": [
+        "D14-opening-01",
+        "D14-retest-01",
+        "D14-concept-01",
+        "D14-concept-02",
+        "D14-question-01",
+        "D14-question-02",
+        "D14-question-05",
+        "D14-question-06",
+        "D14-question-07",
+        "D14-question-09",
+        "D14-question-10",
+        "D14-question-11",
+        "D15-question-04",
+        "D17-question-01",
+        "D14-repair-01",
+        "D14-closing-01",
+        "D14-buffer-01"
+      ],
+      "repairMinutes": 15,
+      "reviewSpareMinutes": 0
+    },
+    {
+      "day": 15,
+      "baselineMinutes": 299,
+      "maximumWindowMinutes": 300,
+      "unbookedHeadroomMinutes": 1,
+      "events": [
+        "D15-opening-01",
+        "D15-retest-01",
+        "D15-question-09",
+        "D15-concept-01",
+        "D15-concept-02",
+        "D15-question-02",
+        "D15-question-01",
+        "D15-question-06",
+        "D15-question-07",
+        "D15-question-08",
+        "D18-question-01",
+        "D15-repair-01",
+        "D15-closing-01",
+        "D15-buffer-01"
+      ],
+      "repairMinutes": 15,
+      "reviewSpareMinutes": 0
+    },
+    {
+      "day": 16,
+      "baselineMinutes": 300,
+      "maximumWindowMinutes": 300,
+      "unbookedHeadroomMinutes": 0,
+      "events": [
+        "D16-opening-01",
+        "D16-retest-01",
+        "D15-question-05",
+        "D16-concept-01",
+        "D16-concept-02",
+        "D16-question-01",
+        "D16-question-03",
+        "D16-question-05",
+        "D16-question-06",
+        "D16-question-07",
+        "D16-repair-01",
+        "D16-closing-01",
+        "D16-buffer-01"
+      ],
+      "repairMinutes": 15,
+      "reviewSpareMinutes": 0
+    },
+    {
+      "day": 17,
+      "baselineMinutes": 299,
+      "maximumWindowMinutes": 300,
+      "unbookedHeadroomMinutes": 1,
+      "events": [
+        "D17-opening-01",
+        "D17-retest-01",
+        "D17-retest-02",
+        "D17-retest-03",
+        "D17-retest_feedback-01",
+        "D17-retest-04",
+        "D17-concept-01",
+        "D17-concept-02",
+        "D17-concept-03",
+        "D17-question-05",
+        "D17-question-06",
+        "D17-question-07",
+        "D17-question-08",
+        "D17-question-09",
+        "D17-question-10",
+        "D17-question-11",
+        "D17-question-12",
+        "D17-repair-01",
+        "D17-closing-01",
+        "D17-buffer-01"
+      ],
+      "repairMinutes": 15,
+      "reviewSpareMinutes": 0
+    },
+    {
+      "day": 18,
+      "baselineMinutes": 297,
+      "maximumWindowMinutes": 300,
+      "unbookedHeadroomMinutes": 3,
+      "events": [
+        "D18-opening-01",
+        "D18-retest-01",
+        "D17-question-02",
+        "D17-question-04",
+        "D18-concept-01",
+        "D18-concept-02",
+        "D18-question-02",
+        "D18-question-03",
+        "D18-question-04",
+        "D18-question-05",
+        "D18-question-06",
+        "D18-question-07",
+        "D18-question-08",
+        "D19-question-06",
+        "D18-repair-01",
+        "D18-closing-01",
+        "D18-buffer-01"
+      ],
+      "repairMinutes": 15,
+      "reviewSpareMinutes": 0
+    },
+    {
+      "day": 19,
+      "baselineMinutes": 300,
+      "maximumWindowMinutes": 300,
+      "unbookedHeadroomMinutes": 0,
+      "events": [
+        "D19-opening-01",
+        "D19-retest-01",
+        "D16-question-02",
+        "D19-concept-01",
+        "D19-concept-02",
+        "D19-question-01",
+        "D19-question-04",
+        "D19-question-02",
+        "D19-question-05",
+        "D19-question-07",
+        "D19-question-08",
+        "D19-question-09",
+        "D19-question-10",
+        "D20-concept-01",
+        "D20-question-12",
+        "D19-repair-01",
+        "D19-closing-01",
+        "D19-buffer-01"
+      ],
+      "repairMinutes": 15,
+      "reviewSpareMinutes": 0
+    },
+    {
+      "day": 20,
+      "baselineMinutes": 300,
+      "maximumWindowMinutes": 300,
+      "unbookedHeadroomMinutes": 0,
+      "events": [
+        "D20-opening-01",
+        "D20-retest-01",
+        "D20-retest-02",
+        "D19-question-03",
+        "D20-concept-02",
+        "D20-question-01",
+        "D20-question-04",
+        "D20-question-05",
+        "D20-question-07",
+        "D20-question-08",
+        "D20-question-09",
+        "D20-question-10",
+        "D20-question-11",
+        "D20-question-13",
+        "D16-question-04",
+        "D20-repair-01",
+        "D20-closing-01",
+        "D20-buffer-01"
+      ],
+      "repairMinutes": 15,
+      "reviewSpareMinutes": 0
+    },
+    {
+      "day": 21,
+      "baselineMinutes": 300,
+      "maximumWindowMinutes": 300,
+      "unbookedHeadroomMinutes": 0,
+      "events": [
+        "D21-opening-01",
+        "D21-retest-01",
+        "D21-concept-01",
+        "D21-concept-02",
+        "D21-question-03",
+        "D21-question-04",
+        "D21-question-01",
+        "D21-question-05",
+        "D21-question-06",
+        "D21-question-07",
+        "D21-repair-01",
+        "D21-closing-01",
+        "D21-buffer-01"
+      ],
+      "repairMinutes": 15,
+      "reviewSpareMinutes": 0
+    },
+    {
+      "day": 22,
+      "baselineMinutes": 300,
+      "maximumWindowMinutes": 300,
+      "unbookedHeadroomMinutes": 0,
+      "events": [
+        "D22-opening-01",
+        "D22-question-10",
+        "D22-question-11",
+        "D20-question-03",
+        "D21-question-02",
+        "D22-concept-01",
+        "D22-concept-02",
+        "D22-question-03",
+        "D22-question-01",
+        "D22-question-02",
+        "D22-question-04",
+        "D22-question-06",
+        "D22-question-08",
+        "D22-question-12",
+        "D22-question-13",
+        "D22-repair-01",
+        "D22-closing-01",
+        "D22-buffer-01"
+      ],
+      "repairMinutes": 15,
+      "reviewSpareMinutes": 0
+    },
+    {
+      "day": 23,
+      "baselineMinutes": 300,
+      "maximumWindowMinutes": 300,
+      "unbookedHeadroomMinutes": 0,
+      "events": [
+        "D23-opening-01",
+        "D23-retest-01",
+        "D22-question-09",
+        "D23-concept-01",
+        "D23-question-03",
+        "D23-question-01",
+        "D23-question-02",
+        "D23-question-04",
+        "D23-question-05",
+        "D23-question-06",
+        "D23-question-08",
+        "D23-question-09",
+        "D23-question-10",
+        "D23-question-11",
+        "D23-repair-01",
+        "D23-closing-01",
+        "D23-buffer-01"
+      ],
+      "repairMinutes": 15,
+      "reviewSpareMinutes": 0
+    },
+    {
+      "day": 24,
+      "baselineMinutes": 300,
+      "maximumWindowMinutes": 300,
+      "unbookedHeadroomMinutes": 0,
+      "events": [
+        "D24-opening-01",
+        "D24-retest-01",
+        "D24-retest-02",
+        "D24-retest_feedback-01",
+        "D24-retest-03",
+        "D24-question-01",
+        "D24-question-02",
+        "D24-question-03",
+        "D24-question-04",
+        "D24-question-06",
+        "D21-question-08",
+        "D20-question-06",
+        "D24-repair-01",
+        "D24-closing-01",
+        "D24-buffer-01"
+      ],
+      "repairMinutes": 60,
+      "reviewSpareMinutes": 0
+    },
+    {
+      "day": 25,
+      "baselineMinutes": 300,
+      "maximumWindowMinutes": 300,
+      "unbookedHeadroomMinutes": 0,
+      "events": [
+        "D25-opening-01",
+        "D25-paper-01",
+        "D25-paper_teach-01",
+        "D25-paper_handoff-01",
+        "D25-closing-01",
+        "D25-buffer-01",
+        "D25-buffer-02",
+        "D25-review_spare-02",
+        "D25-retest-01"
+      ],
+      "repairMinutes": 0,
+      "reviewSpareMinutes": 27
+    },
+    {
+      "day": 26,
+      "baselineMinutes": 300,
+      "maximumWindowMinutes": 300,
+      "unbookedHeadroomMinutes": 0,
+      "events": [
+        "D26-opening-01",
+        "D26-retest-02",
+        "D26-retest-01",
+        "D26-retest-03",
+        "D26-retest_feedback-01",
+        "D26-error_analysis-01",
+        "D26-paper_teach-01",
+        "D26-paper_rebuild-01",
+        "D26-question-01",
+        "D26-question-02",
+        "D26-retention_buffer-01",
+        "D26-review_spare-01",
+        "D26-closing-01",
+        "D26-buffer-01"
+      ],
+      "repairMinutes": 0,
+      "reviewSpareMinutes": 4
+    },
+    {
+      "day": 27,
+      "baselineMinutes": 300,
+      "maximumWindowMinutes": 300,
+      "unbookedHeadroomMinutes": 0,
+      "events": [
+        "D27-opening-01",
+        "D27-paper-01",
+        "D27-paper_teach-01",
+        "D27-paper_handoff-01",
+        "D27-closing-01",
+        "D27-buffer-01",
+        "D27-buffer-02",
+        "D20-question-02",
+        "D27-review_spare-02",
+        "D27-retest-01"
+      ],
+      "repairMinutes": 0,
+      "reviewSpareMinutes": 21
+    },
+    {
+      "day": 28,
+      "baselineMinutes": 300,
+      "maximumWindowMinutes": 300,
+      "unbookedHeadroomMinutes": 0,
+      "events": [
+        "D29-opening-01",
+        "D29-paper-01",
+        "D29-paper_teach-01",
+        "D29-paper_handoff-01",
+        "D29-closing-01",
+        "D29-buffer-01",
+        "D28-buffer-02",
+        "D28-review_spare-02",
+        "D28-retest-02",
+        "D28-retest-03"
+      ],
+      "repairMinutes": 0,
+      "reviewSpareMinutes": 19
+    },
+    {
+      "day": 29,
+      "baselineMinutes": 300,
+      "maximumWindowMinutes": 300,
+      "unbookedHeadroomMinutes": 0,
+      "events": [
+        "D28-opening-01",
+        "D28-error_analysis-01",
+        "D30-error_analysis-01",
+        "D28-paper_teach-01",
+        "D29-review_handoff-2022",
+        "D30-paper_teach-01",
+        "D29-review_handoff-2026",
+        "D28-question-01",
+        "D28-closing-01",
+        "D28-buffer-01"
+      ],
+      "repairMinutes": 0,
+      "reviewSpareMinutes": 0
+    },
+    {
+      "day": 30,
+      "baselineMinutes": 300,
+      "maximumWindowMinutes": 300,
+      "unbookedHeadroomMinutes": 0,
+      "events": [
+        "D30-opening-01",
+        "D28-retest-01",
+        "D30-retest-01",
+        "D28-paper_rebuild-01",
+        "D30-paper_rebuild-01",
+        "D17-question-03",
+        "D15-question-03",
+        "D24-question-05",
+        "D23-question-07",
+        "D30-review_spare-01",
+        "D30-closing-01",
+        "D30-buffer-01"
+      ],
+      "repairMinutes": 0,
+      "reviewSpareMinutes": 1
+    }
+  ],
+  "moves": [
+    {
+      "eventId": "D08-question-02",
+      "fromDay": 8,
+      "toDay": 6,
+      "beforeEventId": "D06-repair-01",
+      "minutes": 18
+    },
+    {
+      "eventId": "D11-question-05",
+      "fromDay": 8,
+      "toDay": 6,
+      "beforeEventId": "D06-repair-01",
+      "minutes": 8
+    },
+    {
+      "eventId": "D22-question-09",
+      "fromDay": 23,
+      "toDay": 8,
+      "beforeEventId": "D08-repair-01",
+      "minutes": 25
+    }
+  ],
+  "summary": {
+    "baselineMinutes": 8982,
+    "maximumMinutes": 9000,
+    "headroomMinutes": 18,
+    "repairMinutes": 405,
+    "reviewSpareMinutes": 72,
+    "newSavedMinutes": 0,
+    "lateDay23ContiguousHeadroom": 0,
+    "conditionalLateDay23ContiguousHeadroom": 25,
+    "t4DefaultAdditionalHeadroomUseMinutes": 0,
+    "t4DefaultScenarioMinutes": 8982,
+    "t4DefaultScenarioRemainingHeadroomMinutes": 18,
+    "RF7AddedFixedMinutes": 203,
+    "RF7TwelveFixedRetestsMinutes": 241
+  },
+  "resources": [
+    {
+      "resourceId": "D01-repair-01",
+      "day": 1,
+      "kind": "repair",
+      "maximumMinutes": 15,
+      "includedIn8739": true,
+      "activation": "已发生补救/其他占用先扣；仅真实未用部分可转无提示训练",
+      "includedIn8919": true
+    },
+    {
+      "resourceId": "S2-D01-headroom",
+      "day": 1,
+      "kind": "headroom",
+      "maximumMinutes": 0,
+      "includedIn8739": false,
+      "activation": "当天真实可用窗必须超过baselineMinutes；过去余量不能回填未来",
+      "includedIn8919": false
+    },
+    {
+      "resourceId": "D02-repair-01",
+      "day": 2,
+      "kind": "repair",
+      "maximumMinutes": 15,
+      "includedIn8739": true,
+      "activation": "已发生补救/其他占用先扣；仅真实未用部分可转无提示训练",
+      "includedIn8919": true
+    },
+    {
+      "resourceId": "S2-D02-headroom",
+      "day": 2,
+      "kind": "headroom",
+      "maximumMinutes": 0,
+      "includedIn8739": false,
+      "activation": "当天真实可用窗必须超过baselineMinutes；过去余量不能回填未来",
+      "includedIn8919": false
+    },
+    {
+      "resourceId": "D03-repair-01",
+      "day": 3,
+      "kind": "repair",
+      "maximumMinutes": 15,
+      "includedIn8739": true,
+      "activation": "已发生补救/其他占用先扣；仅真实未用部分可转无提示训练",
+      "includedIn8919": true
+    },
+    {
+      "resourceId": "S2-D03-headroom",
+      "day": 3,
+      "kind": "headroom",
+      "maximumMinutes": 0,
+      "includedIn8739": false,
+      "activation": "当天真实可用窗必须超过baselineMinutes；过去余量不能回填未来",
+      "includedIn8919": false
+    },
+    {
+      "resourceId": "D04-repair-01",
+      "day": 4,
+      "kind": "repair",
+      "maximumMinutes": 15,
+      "includedIn8739": true,
+      "activation": "已发生补救/其他占用先扣；仅真实未用部分可转无提示训练",
+      "includedIn8919": true
+    },
+    {
+      "resourceId": "S2-D04-headroom",
+      "day": 4,
+      "kind": "headroom",
+      "maximumMinutes": 1,
+      "includedIn8739": false,
+      "activation": "当天真实可用窗必须超过baselineMinutes；过去余量不能回填未来",
+      "includedIn8919": false
+    },
+    {
+      "resourceId": "D05-repair-01",
+      "day": 5,
+      "kind": "repair",
+      "maximumMinutes": 15,
+      "includedIn8739": true,
+      "activation": "已发生补救/其他占用先扣；仅真实未用部分可转无提示训练",
+      "includedIn8919": true
+    },
+    {
+      "resourceId": "S2-D05-headroom",
+      "day": 5,
+      "kind": "headroom",
+      "maximumMinutes": 0,
+      "includedIn8739": false,
+      "activation": "当天真实可用窗必须超过baselineMinutes；过去余量不能回填未来",
+      "includedIn8919": false
+    },
+    {
+      "resourceId": "D06-repair-01",
+      "day": 6,
+      "kind": "repair",
+      "maximumMinutes": 15,
+      "includedIn8739": true,
+      "activation": "已发生补救/其他占用先扣；仅真实未用部分可转无提示训练",
+      "includedIn8919": true
+    },
+    {
+      "resourceId": "S2-D06-headroom",
+      "day": 6,
+      "kind": "headroom",
+      "maximumMinutes": 1,
+      "includedIn8739": false,
+      "activation": "当天真实可用窗必须超过baselineMinutes；过去余量不能回填未来",
+      "includedIn8919": false
+    },
+    {
+      "resourceId": "D07-repair-01",
+      "day": 7,
+      "kind": "repair",
+      "maximumMinutes": 15,
+      "includedIn8739": true,
+      "activation": "已发生补救/其他占用先扣；仅真实未用部分可转无提示训练",
+      "includedIn8919": true
+    },
+    {
+      "resourceId": "D08-repair-01",
+      "day": 8,
+      "kind": "repair",
+      "maximumMinutes": 15,
+      "includedIn8739": true,
+      "activation": "已发生补救/其他占用先扣；仅真实未用部分可转无提示训练",
+      "includedIn8919": true
+    },
+    {
+      "resourceId": "S2-D08-headroom",
+      "day": 8,
+      "kind": "headroom",
+      "maximumMinutes": 2,
+      "includedIn8739": false,
+      "activation": "当天真实可用窗必须超过baselineMinutes；过去余量不能回填未来",
+      "includedIn8919": false
+    },
+    {
+      "resourceId": "D09-repair-01",
+      "day": 9,
+      "kind": "repair",
+      "maximumMinutes": 15,
+      "includedIn8739": true,
+      "activation": "已发生补救/其他占用先扣；仅真实未用部分可转无提示训练",
+      "includedIn8919": true
+    },
+    {
+      "resourceId": "S2-D09-headroom",
+      "day": 9,
+      "kind": "headroom",
+      "maximumMinutes": 3,
+      "includedIn8739": false,
+      "activation": "当天真实可用窗必须超过baselineMinutes；过去余量不能回填未来",
+      "includedIn8919": false
+    },
+    {
+      "resourceId": "D10-repair-01",
+      "day": 10,
+      "kind": "repair",
+      "maximumMinutes": 15,
+      "includedIn8739": true,
+      "activation": "已发生补救/其他占用先扣；仅真实未用部分可转无提示训练",
+      "includedIn8919": true
+    },
+    {
+      "resourceId": "S2-D10-headroom",
+      "day": 10,
+      "kind": "headroom",
+      "maximumMinutes": 1,
+      "includedIn8739": false,
+      "activation": "当天真实可用窗必须超过baselineMinutes；过去余量不能回填未来",
+      "includedIn8919": false
+    },
+    {
+      "resourceId": "D11-repair-01",
+      "day": 11,
+      "kind": "repair",
+      "maximumMinutes": 15,
+      "includedIn8739": true,
+      "activation": "已发生补救/其他占用先扣；仅真实未用部分可转无提示训练",
+      "includedIn8919": true
+    },
+    {
+      "resourceId": "S2-D11-headroom",
+      "day": 11,
+      "kind": "headroom",
+      "maximumMinutes": 2,
+      "includedIn8739": false,
+      "activation": "当天真实可用窗必须超过baselineMinutes；过去余量不能回填未来",
+      "includedIn8919": false
+    },
+    {
+      "resourceId": "D12-repair-01",
+      "day": 12,
+      "kind": "repair",
+      "maximumMinutes": 15,
+      "includedIn8739": true,
+      "activation": "已发生补救/其他占用先扣；仅真实未用部分可转无提示训练",
+      "includedIn8919": true
+    },
+    {
+      "resourceId": "S2-D12-headroom",
+      "day": 12,
+      "kind": "headroom",
+      "maximumMinutes": 3,
+      "includedIn8739": false,
+      "activation": "当天真实可用窗必须超过baselineMinutes；过去余量不能回填未来",
+      "includedIn8919": false
+    },
+    {
+      "resourceId": "D13-repair-01",
+      "day": 13,
+      "kind": "repair",
+      "maximumMinutes": 15,
+      "includedIn8739": true,
+      "activation": "已发生补救/其他占用先扣；仅真实未用部分可转无提示训练",
+      "includedIn8919": true
+    },
+    {
+      "resourceId": "D14-repair-01",
+      "day": 14,
+      "kind": "repair",
+      "maximumMinutes": 15,
+      "includedIn8739": true,
+      "activation": "已发生补救/其他占用先扣；仅真实未用部分可转无提示训练",
+      "includedIn8919": true
+    },
+    {
+      "resourceId": "D15-repair-01",
+      "day": 15,
+      "kind": "repair",
+      "maximumMinutes": 15,
+      "includedIn8739": true,
+      "activation": "已发生补救/其他占用先扣；仅真实未用部分可转无提示训练",
+      "includedIn8919": true
+    },
+    {
+      "resourceId": "S2-D15-headroom",
+      "day": 15,
+      "kind": "headroom",
+      "maximumMinutes": 1,
+      "includedIn8739": false,
+      "activation": "当天真实可用窗必须超过baselineMinutes；过去余量不能回填未来",
+      "includedIn8919": false
+    },
+    {
+      "resourceId": "D16-repair-01",
+      "day": 16,
+      "kind": "repair",
+      "maximumMinutes": 15,
+      "includedIn8739": true,
+      "activation": "已发生补救/其他占用先扣；仅真实未用部分可转无提示训练",
+      "includedIn8919": true
+    },
+    {
+      "resourceId": "S2-D16-headroom",
+      "day": 16,
+      "kind": "headroom",
+      "maximumMinutes": 0,
+      "includedIn8739": false,
+      "activation": "当天真实可用窗必须超过baselineMinutes；过去余量不能回填未来",
+      "includedIn8919": false
+    },
+    {
+      "resourceId": "D17-repair-01",
+      "day": 17,
+      "kind": "repair",
+      "maximumMinutes": 15,
+      "includedIn8739": true,
+      "activation": "已发生补救/其他占用先扣；仅真实未用部分可转无提示训练",
+      "includedIn8919": true
+    },
+    {
+      "resourceId": "S2-D17-headroom",
+      "day": 17,
+      "kind": "headroom",
+      "maximumMinutes": 1,
+      "includedIn8739": false,
+      "activation": "当天真实可用窗必须超过baselineMinutes；过去余量不能回填未来",
+      "includedIn8919": false
+    },
+    {
+      "resourceId": "D18-repair-01",
+      "day": 18,
+      "kind": "repair",
+      "maximumMinutes": 15,
+      "includedIn8739": true,
+      "activation": "已发生补救/其他占用先扣；仅真实未用部分可转无提示训练",
+      "includedIn8919": true
+    },
+    {
+      "resourceId": "S2-D18-headroom",
+      "day": 18,
+      "kind": "headroom",
+      "maximumMinutes": 3,
+      "includedIn8739": false,
+      "activation": "当天真实可用窗必须超过baselineMinutes；过去余量不能回填未来",
+      "includedIn8919": false
+    },
+    {
+      "resourceId": "D19-repair-01",
+      "day": 19,
+      "kind": "repair",
+      "maximumMinutes": 15,
+      "includedIn8739": true,
+      "activation": "已发生补救/其他占用先扣；仅真实未用部分可转无提示训练",
+      "includedIn8919": true
+    },
+    {
+      "resourceId": "D20-repair-01",
+      "day": 20,
+      "kind": "repair",
+      "maximumMinutes": 15,
+      "includedIn8739": true,
+      "activation": "已发生补救/其他占用先扣；仅真实未用部分可转无提示训练",
+      "includedIn8919": true
+    },
+    {
+      "resourceId": "D21-repair-01",
+      "day": 21,
+      "kind": "repair",
+      "maximumMinutes": 15,
+      "includedIn8739": true,
+      "activation": "已发生补救/其他占用先扣；仅真实未用部分可转无提示训练",
+      "includedIn8919": true
+    },
+    {
+      "resourceId": "D22-repair-01",
+      "day": 22,
+      "kind": "repair",
+      "maximumMinutes": 15,
+      "includedIn8739": true,
+      "activation": "已发生补救/其他占用先扣；仅真实未用部分可转无提示训练",
+      "includedIn8919": true
+    },
+    {
+      "resourceId": "D23-repair-01",
+      "day": 23,
+      "kind": "repair",
+      "maximumMinutes": 15,
+      "includedIn8739": true,
+      "activation": "已发生补救/其他占用先扣；仅真实未用部分可转无提示训练",
+      "includedIn8919": true
+    },
+    {
+      "resourceId": "S2-D23-headroom",
+      "day": 23,
+      "kind": "headroom",
+      "maximumMinutes": 0,
+      "includedIn8739": false,
+      "activation": "当天真实可用窗必须超过baselineMinutes；过去余量不能回填未来",
+      "includedIn8919": false
+    },
+    {
+      "resourceId": "D24-repair-01",
+      "day": 24,
+      "kind": "repair",
+      "maximumMinutes": 60,
+      "includedIn8739": true,
+      "activation": "已发生补救/其他占用先扣；仅真实未用部分可转无提示训练",
+      "includedIn8919": true
+    },
+    {
+      "resourceId": "S2-D24-headroom",
+      "day": 24,
+      "kind": "headroom",
+      "maximumMinutes": 0,
+      "includedIn8739": false,
+      "activation": "当天真实可用窗必须超过baselineMinutes；过去余量不能回填未来",
+      "includedIn8919": false
+    },
+    {
+      "resourceId": "D26-review_spare-01",
+      "day": 26,
+      "kind": "review_spare",
+      "maximumMinutes": 4,
+      "includedIn8739": true,
+      "activation": "已发生补救/其他占用先扣；仅真实未用部分可转无提示训练",
+      "includedIn8919": true
+    },
+    {
+      "resourceId": "D30-review_spare-01",
+      "day": 30,
+      "kind": "review_spare",
+      "maximumMinutes": 1,
+      "includedIn8739": true,
+      "activation": "已发生补救/其他占用先扣；仅真实未用部分可转无提示训练",
+      "includedIn8919": true
+    },
+    {
+      "resourceId": "D25-review_spare-02",
+      "day": 25,
+      "kind": "review_spare",
+      "maximumMinutes": 27,
+      "includedIn8919": true,
+      "activation": "先偿本卷真实未完/必要补救及已锁债；原主块真实完成、本卷已交、补救处理有据且无阻塞后才可选训练；超时先扣本池，10恢复不可挪",
+      "includedIn8739": false
+    },
+    {
+      "resourceId": "D27-review_spare-02",
+      "day": 27,
+      "kind": "review_spare",
+      "maximumMinutes": 21,
+      "includedIn8919": true,
+      "activation": "先偿本卷真实未完/必要补救及已锁债；原主块真实完成、本卷已交、补救处理有据且无阻塞后才可选训练；超时先扣本池，10恢复不可挪",
+      "includedIn8739": false
+    },
+    {
+      "resourceId": "D28-review_spare-02",
+      "day": 28,
+      "kind": "review_spare",
+      "maximumMinutes": 19,
+      "includedIn8919": true,
+      "activation": "先偿本卷真实未完/必要补救及已锁债；原主块真实完成、本卷已交、补救处理有据且无阻塞后才可选训练；超时先扣本池，10恢复不可挪",
+      "includedIn8739": false
+    }
+  ],
+  "runtimeContract": {
+    "uniqueResourceId": "原repair/review_spare事件ID；窗外S2-Dxx-headroom",
+    "claimFields": [
+      "taskId",
+      "rangeId",
+      "phase",
+      "resourceId",
+      "minutes",
+      "status",
+      "actualEvidence"
+    ],
+    "capacityRule": "reserved和committed都占资源；planned不占；同一原问+phase不可重复计费；claim必须整包落实解释和返回",
+    "headroomRule": "max(0,min(真实窗,每日容量上限)-baseline+真实原讲练净节余)；固定新50已含baseline，不能又当headroom。",
+    "priority": "补真实前置及已提交卷的断点→保持失败→同题撤提示→已具备身份的异题/混合",
+    "repairBorrow": "只有已检查全部当日断点且真实剩余足够一完整包时转训练；不能提前宣布15空余",
+    "overrun": "实际用时超过估计先停未开始项；必要解释/独做/保持/休息不缩减",
+    "shortWindow": "按当前完整原子前缀；D6固定基线287、窗外13，旧26前移不具默认容量。实际净节余另据单账核。",
+    "maximumDayRule": "MAX从容量计算.json的daily.maximumWindowMinutes逐日读取，纸卷日25/27/28上限300，原240连续主块不变。",
+    "recordBaselineRule": "record-baseline仅接受真实计时/自报、完整原范围及反馈结束；同日原任务实际净节余才进唯一headroom。前移/置换不重算；超时扣回并阻止新增可选训练。",
+    "optionalRepairGuard": "普通repair15在必要任务和反馈未全部结束前保留10，D24 repair60保留30；只有真实dayEndEvidenceRef且requiredTasksAndFeedbackComplete才能解锁可选加练。必要补救不受此限。",
+    "tailResource": "D30唯一review_spare26；25返回仅实际足额未占时可锁，40无默认足额位置，不能同时许25/40。",
+    "paperPool": "三纸卷固定完整复练23/17/31已经从原50分离，剩27/33/19真实单池；优先原主块超时、必要补救及已锁债，固定完整复练不能普通可选抢占。",
+    "recordPaperRule": "原240主块真实累计计时，三日池27/33/19先结算原日超时；固定复练的完整净剩另占真实补救资源，不重复付费。",
+    "T4RepairGuard": "D25/27/28单池保20/20/19；已实际必要补救抵保底一次，真实主块超时先扣池但不当补救。显式审阅解除前可选加练/其续做不得侵占。",
+    "T4D6": "M04固定D06-retest-04的17已含287日基线，窗外13；旧26前移只有真实另释足额方可启用。",
+    "T4PriorityHold": "RF7五固定事件已由事件基线付费；旧T4可选入口停用，不再额外留量/重复扣池。"
+  },
+  "displacementRoutes": [
+    {
+      "routeId": "D26-repair20-return25",
+      "displacedEventId": "D26-question-01",
+      "rangeId": "M2-2017-Q18-WHOLE",
+      "fromDay": 26,
+      "minutes": 25,
+      "returnResourceId": "D30-review_spare-01",
+      "returnMinutes": 25,
+      "replacementResourceId": "S2-borrow-D26-question-01",
+      "replacementMaximumMinutes": 25,
+      "repairExampleMinutes": 20,
+      "repairExampleRemainder": 5,
+      "conditions": "原问未开始；D30共享仅1，默认没有25分钟返回位置。先锁足额真实返回和前置，才可释放原位25。"
+    },
+    {
+      "routeId": "D28-repair40-return40",
+      "displacedEventId": "D28-question-01",
+      "rangeId": "M2-2023-Q21-P02",
+      "fromDay": 29,
+      "minutes": 40,
+      "returnResourceId": "D30-review_spare-01",
+      "returnMinutes": 40,
+      "replacementResourceId": "S2-borrow-D28-question-01",
+      "replacementMaximumMinutes": 40,
+      "conditions": "原问未开始且前问真实完成；当前D30共享1不够40，默认未获返回容量。必须先实际获得不少于40的单一完整返回资源再置换；不能预授25与40共65。",
+      "defaultReturnCapacityAvailable": false
+    }
+  ],
+  "baselineDaily": [
+    {
+      "day": 1,
+      "baselineMinutes": 300,
+      "maximumWindowMinutes": 300
+    },
+    {
+      "day": 2,
+      "baselineMinutes": 300,
+      "maximumWindowMinutes": 300
+    },
+    {
+      "day": 3,
+      "baselineMinutes": 300,
+      "maximumWindowMinutes": 300
+    },
+    {
+      "day": 4,
+      "baselineMinutes": 299,
+      "maximumWindowMinutes": 300
+    },
+    {
+      "day": 5,
+      "baselineMinutes": 300,
+      "maximumWindowMinutes": 300
+    },
+    {
+      "day": 6,
+      "baselineMinutes": 299,
+      "maximumWindowMinutes": 300
+    },
+    {
+      "day": 7,
+      "baselineMinutes": 300,
+      "maximumWindowMinutes": 300
+    },
+    {
+      "day": 8,
+      "baselineMinutes": 298,
+      "maximumWindowMinutes": 300
+    },
+    {
+      "day": 9,
+      "baselineMinutes": 297,
+      "maximumWindowMinutes": 300
+    },
+    {
+      "day": 10,
+      "baselineMinutes": 299,
+      "maximumWindowMinutes": 300
+    },
+    {
+      "day": 11,
+      "baselineMinutes": 298,
+      "maximumWindowMinutes": 300
+    },
+    {
+      "day": 12,
+      "baselineMinutes": 297,
+      "maximumWindowMinutes": 300
+    },
+    {
+      "day": 13,
+      "baselineMinutes": 300,
+      "maximumWindowMinutes": 300
+    },
+    {
+      "day": 14,
+      "baselineMinutes": 300,
+      "maximumWindowMinutes": 300
+    },
+    {
+      "day": 15,
+      "baselineMinutes": 299,
+      "maximumWindowMinutes": 300
+    },
+    {
+      "day": 16,
+      "baselineMinutes": 300,
+      "maximumWindowMinutes": 300
+    },
+    {
+      "day": 17,
+      "baselineMinutes": 299,
+      "maximumWindowMinutes": 300
+    },
+    {
+      "day": 18,
+      "baselineMinutes": 297,
+      "maximumWindowMinutes": 300
+    },
+    {
+      "day": 19,
+      "baselineMinutes": 300,
+      "maximumWindowMinutes": 300
+    },
+    {
+      "day": 20,
+      "baselineMinutes": 300,
+      "maximumWindowMinutes": 300
+    },
+    {
+      "day": 21,
+      "baselineMinutes": 300,
+      "maximumWindowMinutes": 300
+    },
+    {
+      "day": 22,
+      "baselineMinutes": 300,
+      "maximumWindowMinutes": 300
+    },
+    {
+      "day": 23,
+      "baselineMinutes": 300,
+      "maximumWindowMinutes": 300
+    },
+    {
+      "day": 24,
+      "baselineMinutes": 300,
+      "maximumWindowMinutes": 300
+    },
+    {
+      "day": 25,
+      "baselineMinutes": 300,
+      "maximumWindowMinutes": 300
+    },
+    {
+      "day": 26,
+      "baselineMinutes": 300,
+      "maximumWindowMinutes": 300
+    },
+    {
+      "day": 27,
+      "baselineMinutes": 300,
+      "maximumWindowMinutes": 300
+    },
+    {
+      "day": 28,
+      "baselineMinutes": 300,
+      "maximumWindowMinutes": 300
+    },
+    {
+      "day": 29,
+      "baselineMinutes": 300,
+      "maximumWindowMinutes": 300
+    },
+    {
+      "day": 30,
+      "baselineMinutes": 300,
+      "maximumWindowMinutes": 300
+    }
+  ],
+  "executionBranch": {
+    "branchId": "S2-D06-D08-D23-whole-forward",
+    "baseRouteUnchanged": true,
+    "initialState": "notActivated",
+    "completedOnlyMeaning": "必须完整原问、核答反馈实际完成；计划、已展示、已开始不算",
+    "requiredActualRecords": [
+      "eventId",
+      "actualDay",
+      "completedWholeRange",
+      "feedbackCompleted",
+      "evidenceRef",
+      "actualMinutes"
+    ],
+    "states": [
+      {
+        "state": "notActivated",
+        "condition": "默认；未有任何前移实做证据",
+        "action": "按现行454事件；D23无新增训练窗；D6名义余量1分钟"
+      },
+      {
+        "state": "D6Reserved",
+        "condition": "D6当前基线299分钟。仅在前置已通且另取得含反馈的完整26分钟真实余量时启用，名义1分钟不够",
+        "action": "先锁足额26，整项做2024Q06(18)+2023Q10(8)，保持必要补救、休息和固定复练；余额按实记"
+      },
+      {
+        "state": "D6ForwardCompleted",
+        "condition": "两个事件在D6完整实做+反馈完成且证据齐全",
+        "action": "D8原位两事件标已异日完成，保留原ID和证据不重复首教/扣26；释放26优先承接2019Q18(25)，不同时发给训练"
+      },
+      {
+        "state": "D8ForwardCompleted",
+        "condition": "2019Q18在D8完整实做+反馈完成且前述两事件完成证据齐全",
+        "action": "D23原位2019Q18用D8完成记录核销，不重复首教；才激活S2-D23-headroom最大25"
+      },
+      {
+        "state": "partialOrInterrupted",
+        "condition": "任一原问未完整完成、超时、或真实前置未通",
+        "action": "保留已做段的原ID/证据/净剩，不授整26/25释放；按真实净剩改排；不得把整分支数字照抄进可用槽"
+      }
+    ],
+    "resourceActivation": {
+      "S2-D23-headroom": "只有D6两整问和D8一整问均有完整实做反馈证据才25，否则0",
+      "S2-D06-headroom": "固定复练17已含基线287；默认窗外13，26前移须真实净节余另补至26。",
+      "S2-D08-headroom": "完整分支最大3；D6做完前不得借未来26；D6做完释放26优先为2019Q18锁25"
+    },
+    "noDoubleCharge": "eventId跨日唯一；完成过的原问保留帮助/曝光身份，原位核实际完成不再授首做或收费。需要重教另作真实补救，不抹完成事实。",
+    "fallback": "尚未开始前分支不成立则原路线；部分实施后仅按真实净剩接续，不重置为全部没做，也不虚报全部完成。",
+    "trainingConditionalDefaults": [
+      {
+        "typeId": "G06",
+        "day": 23,
+        "resourceId": "S2-D23-headroom",
+        "minutes": 22,
+        "condition": "首教D21完整完成，分支全完成，D23真实窗至少297且资源未占"
+      }
+    ],
+    "optionalTrainingActivation": "RF7五固定任务不再是可选候选；全部自编及旧条件前移仅在当前单账真实余额足额、必要事项已核后使用。",
+    "trainingSharedDefaults": [
+      {
+        "taskId": "S2-J06",
+        "day": 30,
+        "resourceId": "D30-review_spare-01",
+        "minutes": 18,
+        "condition": "必要补救优先，71真实余量及已教/间隔成立；与返回25/40共池，不预占"
+      }
+    ]
+  },
+  "executionVersion": "S2-RF7",
+  "T4PriorityPlan": "资料/教学备课母本/N1训练与补救/T4优先保持路线.json",
+  "EV5ActualUseBoundary": "历史提前/前移只在当前真实容量和RF7固定任务未被挤占时可用；五固定任务旧选题入口去重。"
+}

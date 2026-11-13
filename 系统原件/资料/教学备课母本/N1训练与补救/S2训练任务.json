@@ -12,7 +12,7 @@
   "sources": [
     {
       "path": "资料/教学备课母本/N1训练与补救/训练执行索引.json",
-      "sha256": "c5efd3e5937571f377405ba5a883b08b759f9b23ed6dc0497d726571dde93edd"
+      "sha256": "6100707b405f063ecb29de123e6e71fcb00c63929024d9c7a716c6ae671fba6c"
     },
     {
       "path": "方案/系统维护/整理记录/20261108-S1-用户指定题面/训练组织/单题类型训练接续.json",
@@ -20,7 +20,7 @@
     },
     {
       "path": "方案/覆盖与容量/逐日执行事件.json",
-      "sha256": "05520af0cc8769f78b626678c70b7d3d971d5b6f0dee923bc2cea167b17effb0"
+      "sha256": "ea7ab100493d47247841138fdd31ea2e4bed78bbbaa8c9307ed8456bae8d8225"
     },
     {
       "path": "方案/系统维护/整理记录/20261108-S2-训练容量维护/容量候选/容量候选.json",
@@ -3869,7 +3869,7 @@
     },
     {
       "typeId": "J08",
-      "name": "区域比例换元的二重积分",
+      "name": "内层比例换元的二重积分",
       "originalFullTasks": [
         {
           "rangeId": "M2-2020-Q19-WHOLE",
@@ -9071,7 +9071,7 @@
       "studentRequest": "独立阅读本次原题面，自己决定起笔和方法，交齐本原问全部所求及必要依据。提交前不显示方法、类型或核对点。",
       "completeRequiredOutputs": "求含∫0^x√(x−t)e^t dt的极限。",
       "teacherOnlyChecks": [
-        "√(x−t)对x求导易产生复杂边界，换元更直接；换元不可漏dt=x ds。"
+        "先核 $x>0$、权函数非负、分母为正；每条极限等式保留lim，不把夹逼不等式误写成恒等式。"
       ],
       "prerequisites": [
         "D04-concept-01",
@@ -11184,7 +11184,7 @@
         "接时间导数并最后代点",
         "2√2v0及符号依给定v0、不强加v0>0"
       ],
-      "t4PackageSHA256": "aadde25c8120bcbc78fc006446452a8ae946d86cb36851acea0480a68d22a8a2",
+      "t4PackageSHA256": "6882bcd5ecefc94780fadb3204a421d90f546b4e3cbce606a0f705220d3d439d",
       "t4PriorityOrder": 2,
       "RF7FixedEventId": "D28-retest-03"
     },
@@ -16635,7 +16635,7 @@
       "studentRequest": "独立阅读本次原题面，自己决定起笔和方法，交齐本原问全部所求及必要依据。提交前不显示方法、类型或核对点。",
       "completeRequiredOutputs": "求有理函数不定积分",
       "teacherOnlyChecks": [
-        "求导、通分后分子回到3x+6；x²+x+1恒正。"
+        "重因子各级列齐；代 $x=2$ 核系数，逐项求导并通分回原式；常数分区间保留。"
       ],
       "prerequisites": [
         "D20-concept-01"
@@ -16760,7 +16760,7 @@
       "studentRequest": "独立阅读本次原题面，自己决定起笔和方法，交齐本原问全部所求及必要依据。提交前不显示方法、类型或核对点。",
       "completeRequiredOutputs": "计算给定有理函数在[0,1]的定积分。",
       "teacherOnlyChecks": [
-        "二次因子对应分子设Bx+C；配出2x−2时核负二分之一的系数；对所得原函数求导还原原分式。"
+        "代 $x=1$ 核拆分，再逐项求导核原函数；二次因子分子须设一次式，定积分粗界为 $[\\frac14,1]$。"
       ],
       "prerequisites": [
         "D04-concept-01",
@@ -16945,7 +16945,7 @@
       "studentRequest": "独立阅读本次原题面，自己决定起笔和方法，交齐本原问全部所求及必要依据。提交前不显示方法、类型或核对点。",
       "completeRequiredOutputs": "计算∫0到1 arcsin√x/√[x(1−x)] dx并选择正确值。",
       "teacherOnlyChecks": [
-        "两段是否各有有限极限",
+        "微分系数2、换限成套、两端极限各自有限；求导核原被积式。",
         "微分系数2和上下限是否同时改变",
         "对所得原函数求导核回原式"
       ],
@@ -17410,7 +17410,7 @@
       "studentRequest": "独立阅读本次原题面，自己决定起笔和方法，交齐本原问全部所求及必要依据。提交前不显示方法、类型或核对点。",
       "completeRequiredOutputs": "判断f与g两个积分函数的奇偶性并选项。",
       "teacherOnlyChecks": [
-        "对从0到变上限的积分作x→−x变换，连同上下限方向一起判奇偶；把原问要求的所有函数都判断完。"
+        "先核定义域关于0对称；奇被积从0积分得偶、偶被积得奇，复合逐层核负自变量。"
       ],
       "prerequisites": [
         "D19-concept-01",
@@ -18092,7 +18092,7 @@
       "studentRequest": "独立阅读本次原题面，自己决定起笔和方法，交齐本原问全部所求及必要依据。提交前不显示方法、类型或核对点。",
       "completeRequiredOutputs": "在四个导数符号条件中选择能推出f(\\(\\frac{1}{2}\\))<0者。",
       "teacherOnlyChecks": [
-        "f′符号不能控制中点低于平均值",
+        "各反例先核积分条件和导数符号；严格中点界不是仅凭单调；最终选D。",
         "严格号来自非零长度区间上的严格差"
       ],
       "prerequisites": [
@@ -26400,7 +26400,7 @@
       "studentRequest": "独立阅读本次原题面，自己决定起笔和方法，交齐本原问全部所求及必要依据。提交前不显示方法、类型或核对点。",
       "completeRequiredOutputs": "求伴随矩阵秩",
       "teacherOnlyChecks": [
-        "其余选项均非零，与A*=0矛盾。"
+        "核阶数n=4、基础解系维数2，所以原秩为2；伴随元素是3阶子式，原秩不足3使每个元素为零。"
       ],
       "prerequisites": [
         "D03-concept-03",
@@ -27245,7 +27245,7 @@
       "studentRequest": "独立阅读本次原题面，自己决定起笔和方法，交齐本原问全部所求及必要依据。提交前不显示方法、类型或核对点。",
       "completeRequiredOutputs": "由PᵀAP²的给定值求A。",
       "teacherOnlyChecks": [
-        "按原式核实际是左乘还是右乘的变换，在对应侧乘逆矩阵并乘回；不改作相似或合同条件。"
+        "将候选A代回PᵀAP²，逐格核a+2c、c、2c及零位置；这就是小题主法的正向乘验算。"
       ],
       "prerequisites": [
         "D03-concept-03"
@@ -28010,7 +28010,7 @@
       "studentRequest": "独立阅读本次原题面，自己决定起笔和方法，交齐本原问全部所求及必要依据。提交前不显示方法、类型或核对点。",
       "completeRequiredOutputs": "求所给四阶行列式多项式f(x)中x³项的系数。",
       "teacherOnlyChecks": [
-        "不能把四个对角元之和当作一般det(xM+N)的x³系数"
+        "核两次列倍加均作用于整列，行列式不变；沿第一行第二个非零元的位置符号为正。变换后xE+K的对角常数和为−5，可核目标系数。"
       ],
       "prerequisites": [
         "D02-concept-03"
