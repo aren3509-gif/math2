@@ -1,0 +1,38 @@
+{
+  "batch": "20261113-Y2-计时与削减顺序",
+  "scope": "Y2：从第3天起据实计时、累计欠账、398项削减档与6项随复测反馈、简报容错；维护三处镜像，主线底账/S2执行/原件清单及真实学习事实保持。",
+  "userAuthorization": "用户详细指令Y2及本轮补充：6概念与3卷后分析C档，6反馈随复测；系统状态仅activeMaintenance/preparation/lastCompletedMaintenance三处；每包单独推送待Claude审。",
+  "base": "8f246cd44408bca4ddd4a4dd5012a749b06bfd28",
+  "previousAcceptedBatch": "20261113-K5AuditFix-Claude全审与两项方法修正",
+  "changedFiles": [
+    "AGENTS.md",
+    "CLAUDE.md",
+    "开课简报.py",
+    "开课简报基准.json",
+    "系统原件/学习记录/每日实际用时.json",
+    "系统原件/学习记录/系统状态.json",
+    "系统原件/方案/系统维护/当前版本清单.json",
+    "系统原件/方案/覆盖与容量/削减顺序.json",
+    "系统原件/方案/课堂执行/复验调度与欠账处置.md",
+    "进度/进度说明.md"
+  ],
+  "protectedBaselines": {
+    "系统原件/方案/覆盖与容量/逐日执行事件.json": "a614beae24e5101cfed81432b3d4a36814a00a5d7c1d949d697727738df7e2f9",
+    "系统原件/资料/教学备课母本/N1训练与补救/S2训练执行.py": "d9514b5b4585a205564cf29621942bc4410ce84119f0e93496d14b829d434a58",
+    "原件清单.json": "b0ce2393a0b0286b43d8bc59018e8b3b00d60e0de1ab9e8a0e00b86d9d0d9da4",
+    "学习史只读基线.json": "30c206f2958c14b4ad052bc7c2e448261abe87a87b3d4253313508947512191e"
+  },
+  "notLearningEvidence": true,
+  "createdAt": "2026-11-13T21:56:00.036910+08:00",
+  "actualTeacher": null,
+  "sourceManifest": {
+    "AGENTS.md": "c01e100859db73c0cf530d618731277ac858325e2df9a5a74a1c342572fa5cb7",
+    "CLAUDE.md": "9cb6ec3cb303ed01f66f6064005525c7fa9aab074586096dcc96cd29b048fafc",
+    "进度/进度说明.md": "3dd2d0b5aa964527335ca1fd593ae3fd458e11a86e7fcaf1d47998d4984585c5",
+    "开课简报.py": "302d493499b94be88fb0ec32a0f41f3ffcbd593173628a1fcc4be1cf7b877089",
+    "系统原件/方案/课堂执行/复验调度与欠账处置.md": "71d294645e55d13fa1cd6011d7902e5fd3ea82fe94b23cc4bee76bccf6c705da",
+    "系统原件/方案/覆盖与容量/削减顺序.json": "655ab94d0890af9944a7a895163be2e9713b7b9906e92f1624eeba707f4303c3",
+    "系统原件/学习记录/每日实际用时.json": "c81c819f6e32cc2b03c413a909882f1f462b9aca0cdbd6f111d47bf995e256a9"
+  },
+  "preparationOnly": true
+}
