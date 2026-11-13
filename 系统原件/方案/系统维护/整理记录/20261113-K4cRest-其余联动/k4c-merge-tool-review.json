@@ -1,0 +1,46 @@
+{
+  "passed": true,
+  "scope": "合并辅助工具对MERGE-ORDER-01修复的独立增量复核；工具结果仍须最终正文独审",
+  "reviewer": {
+    "identity": "GPT独立复核代理 /root/errata_review",
+    "independentOfImplementation": true
+  },
+  "issues": [],
+  "resolvedIssues": [
+    "MERGE-ORDER-01：双边合并列表内容时，身份顺序或成员集合不全一致即记录冲突；保留单侧变更和双侧一致结果的原顺序"
+  ],
+  "checks": [
+    "原反例已在隔离merge函数实测明确冲突",
+    "独立字段合并仍得a(x=1,y=2)，单侧重排仍保留theirs顺序，双边成员变化拒绝，整数身份错误路径安全转str",
+    "增加源ref与目标HEAD两侧明确共同祖先核验，失败在任何文件计算/写入前退出",
+    "完整工具在临时本地Git分支夹具上实测顺序冲突退出2，连同另一个本可合并文本文件均零写入",
+    "完整工具在非共同基线夹具上实际拒绝且零写入",
+    "逐题MD仅做已验确切模板句的三侧规范化；不执行数学替换",
+    "谱章增量：仅新增routeId/stationId/stageId/taskId四种唯一身份候选，原唯一性与次序保护逐字保留；四种身份均隔离实测独立字段能合、双边重排拒绝。"
+  ],
+  "executionCases": [
+    {
+      "name": "full-tool-order-conflict",
+      "returncode": 2,
+      "zeroFilesWritten": true,
+      "result": {
+        "passed": false,
+        "conflicts": [
+          "data.json[id] 身份顺序或成员集合同时变更，须人工合并"
+        ]
+      }
+    },
+    {
+      "name": "non-common-base-rejection",
+      "returncode": 1,
+      "zeroFilesWritten": true
+    }
+  ],
+  "reviewedFiles": {
+    "/tmp/merge_math2_delta.py": "febaa8b991f665e9396dbfecefe8a154b8d5c7517a7867451730517236ffdd40"
+  },
+  "limits": [
+    "只检验合并辅助代码及小型隔离反例，不代表实际章节合并结果或数学正确；每次调用后仍须独审整包成品",
+    "该工具保守拒绝部分本可人工解决的双边成员/次序变化，须人工核对后另行合并，不能跳过冲突强写"
+  ]
+}

@@ -1,0 +1,2288 @@
+{
+  "passed": true,
+  "issues": [],
+  "reviewer": "OpenAI GPT-6系列Codex非施工独审代理 /root/review_limits",
+  "scope": "仅最终元数据绑定及G04已审原文同源同步，不认证新数学、不替章节独审或最终维护接受。",
+  "absoluteSHA256": {
+    "/tmp/k4crest_close_bindings.py": "f62867adf9c1f267c2bae077775a276489d45720fc990ac93da46db78d5a290b",
+    "/tmp/k4crest-binding-closure.json": "4044ca1529538e45cd7fdcea087591eacc359a58735dca3b071cd9d2573f2bda"
+  },
+  "checks": [
+    "亲读脚本：publicSupport只有完整rangeId/cleanQuestion/answer/actualFirstAction/preparedSteps/sourceSHA256 schema才按answer原raw字节修sourceSHA；与builder第479行referenceAnswerSource定义一致。",
+    "实际逐条枚举三JSON所有320支持对象，每一sourceSHA256都与实际answer文件SHA256一致，逐对象来源清单见sourceVerifications。",
+    "实际只读提取walk函数内存测试：缺actualFirstAction/preparedSteps的复验parts对象完全不变；完整schema仅hash改变，preparedSteps原文保持。未运行写入脚本。",
+    "脚本walk只赋值哈希字段，其他字段只递归；历史/学习/核验记录等跳过，N1逐式映射显式排除，version由主控按规则另行派生，不拿版本生成当数学证明。",
+    "G04章级JSON /当前范围路由/4的steps/checks与当前已审逐题教师备课对应range完全相等，保留μ′=Pμ、Cx²、正开方及严格下界。",
+    "三份索引G04 sequence[0].hasRangeSpecificFramework均为true且rangeSpecificFramework非空，语义一致；只恢复已有范围专用框架标识。",
+    "global最终已审11源rawSHA全部不变；本次不重复审不变教学内容，不把320次hash修补声称320份数学重审。"
+  ],
+  "scriptReportedCounts": {
+    "passed": true,
+    "publicSupportBindings": 320,
+    "genericBindings": 2,
+    "changedFiles": [
+      "方案/覆盖与容量/题型母题逐日分配.json",
+      "资料/教学备课母本/N1训练与补救/S2训练任务.json",
+      "资料/教学备课母本/N1训练与补救/训练执行索引.json",
+      "资料/教学备课母本/同型训练索引.json"
+    ],
+    "boundary": "仅当前显式路径原字节绑定；publicSupports须匹配完整schema，不能把复验parts的sourceSHA误改成answer哈希；N1逐式映射和历史/学习文件不动。",
+    "rounds": 3
+  },
+  "sourceVerifications": [
+    {
+      "container": "系统原件/方案/覆盖与容量/题型母题逐日分配.json",
+      "pointer": "/types/3/N1ExecutionPlan/protectedPacket/publicSupports/0",
+      "rangeId": "M2-2016-Q01-WHOLE",
+      "answer": "资料/教学备课母本/逐题备课/M2-2016-Q01.md",
+      "actualRawSHA256": "d1c76cbb15e6537434cf56362cc082dcb39a2cd48af9f9e9a96fb2fa5103a852"
+    },
+    {
+      "container": "系统原件/方案/覆盖与容量/题型母题逐日分配.json",
+      "pointer": "/types/3/N1ExecutionPlan/protectedPacket/publicSupports/1",
+      "rangeId": "M2-2023-Q03-WHOLE",
+      "answer": "资料/教学备课母本/逐题备课/M2-2023-Q03.md",
+      "actualRawSHA256": "d3b31658ed2d227bf0469e2625fda18c960538a074d59090109e2d3a6ca1039a"
+    },
+    {
+      "container": "系统原件/方案/覆盖与容量/题型母题逐日分配.json",
+      "pointer": "/types/7/N1ExecutionPlan/protectedPacket/publicSupports/0",
+      "rangeId": "M2-2017-Q03-WHOLE",
+      "answer": "资料/教学备课母本/逐题备课/M2-2017-Q03.md",
+      "actualRawSHA256": "b96707d73300d9769968a2e6d00fa8aef9e77ee30be6ed5960be67c28be29ece"
+    },
+    {
+      "container": "系统原件/方案/覆盖与容量/题型母题逐日分配.json",
+      "pointer": "/types/7/N1ExecutionPlan/protectedPacket/publicSupports/1",
+      "rangeId": "M2-2024-Q04-WHOLE",
+      "answer": "资料/教学备课母本/逐题备课/M2-2024-Q04.md",
+      "actualRawSHA256": "857b38ba6e82c4271ff0bd016a4fa4e3271743a108ae784861ffab1d0f7d278a"
+    },
+    {
+      "container": "系统原件/方案/覆盖与容量/题型母题逐日分配.json",
+      "pointer": "/types/10/N1ExecutionPlan/protectedPacket/publicSupports/0",
+      "rangeId": "M2-2016-Q10-WHOLE",
+      "answer": "资料/教学备课母本/逐题备课/M2-2016-Q10.md",
+      "actualRawSHA256": "719e0b7a69c3921a4ee90ab973d9ad73b33791e8600f5d5f7ae9f3ee8dba6763"
+    },
+    {
+      "container": "系统原件/方案/覆盖与容量/题型母题逐日分配.json",
+      "pointer": "/types/10/N1ExecutionPlan/protectedPacket/publicSupports/1",
+      "rangeId": "M2-2017-Q17-WHOLE",
+      "answer": "资料/教学备课母本/逐题备课/M2-2017-Q17.md",
+      "actualRawSHA256": "537f1b15a65f2e27d186ba8992bf59f0ea366cb58c908e71d2fcfcc16c3c3050"
+    },
+    {
+      "container": "系统原件/方案/覆盖与容量/题型母题逐日分配.json",
+      "pointer": "/types/11/N1ExecutionPlan/protectedPacket/publicSupports/0",
+      "rangeId": "M2-2020-Q10-WHOLE",
+      "answer": "资料/教学备课母本/逐题备课/M2-2020-Q10.md",
+      "actualRawSHA256": "1d329b6424c2e5c094c8622c3c461ea40bd358aee668ea09473ee50c13ebdd5a"
+    },
+    {
+      "container": "系统原件/方案/覆盖与容量/题型母题逐日分配.json",
+      "pointer": "/types/11/N1ExecutionPlan/protectedPacket/publicSupports/1",
+      "rangeId": "M2-2024-Q17-WHOLE",
+      "answer": "资料/教学备课母本/逐题备课/M2-2024-Q17.md",
+      "actualRawSHA256": "f9da9222f8f31249de4dbbb76438e6f6652a2a2445fd9493dd0e813d1fc21952"
+    },
+    {
+      "container": "系统原件/方案/覆盖与容量/题型母题逐日分配.json",
+      "pointer": "/types/14/N1ExecutionPlan/protectedPacket/publicSupports/0",
+      "rangeId": "M2-2016-Q15-WHOLE",
+      "answer": "资料/教学备课母本/逐题备课/M2-2016-Q15.md",
+      "actualRawSHA256": "68d64a5654d9c37f0e10356c68120682ae747040ca7923b2dd122e5df63338d9"
+    },
+    {
+      "container": "系统原件/方案/覆盖与容量/题型母题逐日分配.json",
+      "pointer": "/types/14/N1ExecutionPlan/protectedPacket/publicSupports/1",
+      "rangeId": "M2-2019-Q01-WHOLE",
+      "answer": "资料/教学备课母本/逐题备课/M2-2019-Q01.md",
+      "actualRawSHA256": "a018a1265ea5e40941a41dc9a90af1ee47ca7ecceb875502666b42f4ed74142c"
+    },
+    {
+      "container": "系统原件/方案/覆盖与容量/题型母题逐日分配.json",
+      "pointer": "/types/18/N1ExecutionPlan/protectedPacket/publicSupports/0",
+      "rangeId": "M2-2017-Q01-WHOLE",
+      "answer": "资料/教学备课母本/逐题备课/M2-2017-Q01.md",
+      "actualRawSHA256": "898a9005dc7484337ef0d1dad0c2d05826f1290b7b3742be95e70a47133780a9"
+    },
+    {
+      "container": "系统原件/方案/覆盖与容量/题型母题逐日分配.json",
+      "pointer": "/types/18/N1ExecutionPlan/protectedPacket/publicSupports/1",
+      "rangeId": "M2-2023-Q05-WHOLE",
+      "answer": "资料/教学备课母本/逐题备课/M2-2023-Q05.md",
+      "actualRawSHA256": "8e82b69920475021b1adad9a5ca38627d1d20c6caa945fdca407b33d49890cf3"
+    },
+    {
+      "container": "系统原件/方案/覆盖与容量/题型母题逐日分配.json",
+      "pointer": "/types/25/N1ExecutionPlan/protectedPacket/publicSupports/0",
+      "rangeId": "M2-2023-Q14-WHOLE",
+      "answer": "资料/教学备课母本/逐题备课/M2-2023-Q14.md",
+      "actualRawSHA256": "f3ce517eaa2ec195aa3244afe982ddb75783413fd9adb173c9eeb7a3124fc1d2"
+    },
+    {
+      "container": "系统原件/方案/覆盖与容量/题型母题逐日分配.json",
+      "pointer": "/types/25/N1ExecutionPlan/protectedPacket/publicSupports/1",
+      "rangeId": "M2-2023-Q13-WHOLE",
+      "answer": "资料/教学备课母本/逐题备课/M2-2023-Q13.md",
+      "actualRawSHA256": "20f75b4594fbbb017fd2d871b097250bcc3a6576b9a3d16f1025c07cca9c0bbd"
+    },
+    {
+      "container": "系统原件/方案/覆盖与容量/题型母题逐日分配.json",
+      "pointer": "/types/26/N1ExecutionPlan/protectedPacket/publicSupports/0",
+      "rangeId": "M2-2023-Q14-WHOLE",
+      "answer": "资料/教学备课母本/逐题备课/M2-2023-Q14.md",
+      "actualRawSHA256": "f3ce517eaa2ec195aa3244afe982ddb75783413fd9adb173c9eeb7a3124fc1d2"
+    },
+    {
+      "container": "系统原件/方案/覆盖与容量/题型母题逐日分配.json",
+      "pointer": "/types/26/N1ExecutionPlan/protectedPacket/publicSupports/1",
+      "rangeId": "M2-2019-Q10-WHOLE",
+      "answer": "资料/教学备课母本/逐题备课/M2-2019-Q10.md",
+      "actualRawSHA256": "be1af68a9adbdda64c3c5f86979d70ba73bc55069341d63e27be3f960275e37b"
+    },
+    {
+      "container": "系统原件/方案/覆盖与容量/题型母题逐日分配.json",
+      "pointer": "/types/28/N1ExecutionPlan/protectedPacket/publicSupports/0",
+      "rangeId": "M2-2019-Q01-WHOLE",
+      "answer": "资料/教学备课母本/逐题备课/M2-2019-Q01.md",
+      "actualRawSHA256": "a018a1265ea5e40941a41dc9a90af1ee47ca7ecceb875502666b42f4ed74142c"
+    },
+    {
+      "container": "系统原件/方案/覆盖与容量/题型母题逐日分配.json",
+      "pointer": "/types/28/N1ExecutionPlan/protectedPacket/publicSupports/1",
+      "rangeId": "M2-2016-Q15-WHOLE",
+      "answer": "资料/教学备课母本/逐题备课/M2-2016-Q15.md",
+      "actualRawSHA256": "68d64a5654d9c37f0e10356c68120682ae747040ca7923b2dd122e5df63338d9"
+    },
+    {
+      "container": "系统原件/方案/覆盖与容量/题型母题逐日分配.json",
+      "pointer": "/types/34/N1ExecutionPlan/protectedPacket/publicSupports/0",
+      "rangeId": "M2-2018-Q13-WHOLE",
+      "answer": "资料/教学备课母本/逐题备课/M2-2018-Q13.md",
+      "actualRawSHA256": "b1149d39eebd7942f97ecc2c4498b033ac09b7f3813e39c14026f21689a99060"
+    },
+    {
+      "container": "系统原件/方案/覆盖与容量/题型母题逐日分配.json",
+      "pointer": "/types/34/N1ExecutionPlan/protectedPacket/publicSupports/1",
+      "rangeId": "M2-2023-Q13-WHOLE",
+      "answer": "资料/教学备课母本/逐题备课/M2-2023-Q13.md",
+      "actualRawSHA256": "20f75b4594fbbb017fd2d871b097250bcc3a6576b9a3d16f1025c07cca9c0bbd"
+    },
+    {
+      "container": "系统原件/方案/覆盖与容量/题型母题逐日分配.json",
+      "pointer": "/types/38/N1ExecutionPlan/protectedPacket/publicSupports/0",
+      "rangeId": "M2-2017-Q16-WHOLE",
+      "answer": "资料/教学备课母本/逐题备课/M2-2017-Q16.md",
+      "actualRawSHA256": "8d73510766dfd26e46df07590841890b497e9dd5bd36407bd32844f4e29bcefe"
+    },
+    {
+      "container": "系统原件/方案/覆盖与容量/题型母题逐日分配.json",
+      "pointer": "/types/38/N1ExecutionPlan/protectedPacket/publicSupports/1",
+      "rangeId": "M2-2020-Q11-WHOLE",
+      "answer": "资料/教学备课母本/逐题备课/M2-2020-Q11.md",
+      "actualRawSHA256": "8b7eab1e9361d1d976bf69174f8babf861ae7f91a1d756a699d7afba09a4ac2c"
+    },
+    {
+      "container": "系统原件/方案/覆盖与容量/题型母题逐日分配.json",
+      "pointer": "/types/47/N1ExecutionPlan/protectedPacket/publicSupports/0",
+      "rangeId": "M2-2020-Q11-WHOLE",
+      "answer": "资料/教学备课母本/逐题备课/M2-2020-Q11.md",
+      "actualRawSHA256": "8b7eab1e9361d1d976bf69174f8babf861ae7f91a1d756a699d7afba09a4ac2c"
+    },
+    {
+      "container": "系统原件/方案/覆盖与容量/题型母题逐日分配.json",
+      "pointer": "/types/47/N1ExecutionPlan/protectedPacket/publicSupports/1",
+      "rangeId": "M2-2017-Q16-WHOLE",
+      "answer": "资料/教学备课母本/逐题备课/M2-2017-Q16.md",
+      "actualRawSHA256": "8d73510766dfd26e46df07590841890b497e9dd5bd36407bd32844f4e29bcefe"
+    },
+    {
+      "container": "系统原件/方案/覆盖与容量/题型母题逐日分配.json",
+      "pointer": "/types/55/N1ExecutionPlan/protectedPacket/publicSupports/0",
+      "rangeId": "M2-2018-Q10-WHOLE",
+      "answer": "资料/教学备课母本/逐题备课/M2-2018-Q10.md",
+      "actualRawSHA256": "d0e678a9a0ffdef38c15bcd14fd892c838fbb34500145c5be8a8b7d15c7bf985"
+    },
+    {
+      "container": "系统原件/方案/覆盖与容量/题型母题逐日分配.json",
+      "pointer": "/types/55/N1ExecutionPlan/protectedPacket/publicSupports/1",
+      "rangeId": "M2-2023-Q07-WHOLE",
+      "answer": "资料/教学备课母本/逐题备课/M2-2023-Q07.md",
+      "actualRawSHA256": "6fed1db067e7a17389be9e94ee5547d4c0ee83102f02fe327a4701075e7ea8fb"
+    },
+    {
+      "container": "系统原件/方案/覆盖与容量/题型母题逐日分配.json",
+      "pointer": "/types/56/N1ExecutionPlan/protectedPacket/publicSupports/0",
+      "rangeId": "M2-2019-Q15-WHOLE",
+      "answer": "资料/教学备课母本/逐题备课/M2-2019-Q15.md",
+      "actualRawSHA256": "3f238d381d1e9dea0756018624effbdd5d7cd84e4b4f535bad86da5f4c53202b"
+    },
+    {
+      "container": "系统原件/方案/覆盖与容量/题型母题逐日分配.json",
+      "pointer": "/types/56/N1ExecutionPlan/protectedPacket/publicSupports/1",
+      "rangeId": "M2-2020-Q15-WHOLE",
+      "answer": "资料/教学备课母本/逐题备课/M2-2020-Q15.md",
+      "actualRawSHA256": "2329f8407b70458ac47dd8ba226c35b8b5c5989f168f1cfdae5ac1541463267b"
+    },
+    {
+      "container": "系统原件/方案/覆盖与容量/题型母题逐日分配.json",
+      "pointer": "/types/57/N1ExecutionPlan/protectedPacket/publicSupports/0",
+      "rangeId": "M2-2025-Q07-WHOLE",
+      "answer": "资料/教学备课母本/逐题备课/M2-2025-Q07.md",
+      "actualRawSHA256": "4122fa968f13f9152425e4b1d2ececf3b26b93516ec54f3e9f6277e589ceb049"
+    },
+    {
+      "container": "系统原件/方案/覆盖与容量/题型母题逐日分配.json",
+      "pointer": "/types/57/N1ExecutionPlan/protectedPacket/publicSupports/1",
+      "rangeId": "M2-2023-Q07-WHOLE",
+      "answer": "资料/教学备课母本/逐题备课/M2-2023-Q07.md",
+      "actualRawSHA256": "6fed1db067e7a17389be9e94ee5547d4c0ee83102f02fe327a4701075e7ea8fb"
+    },
+    {
+      "container": "系统原件/方案/覆盖与容量/题型母题逐日分配.json",
+      "pointer": "/types/61/N1ExecutionPlan/protectedPacket/publicSupports/0",
+      "rangeId": "M2-2016-Q21-P02",
+      "answer": "资料/教学备课母本/逐题备课/M2-2016-Q21.md",
+      "actualRawSHA256": "ae6e85bd8cdfd1709b6dc78379ba1c4793b1601709226ccbce0b73750f1f51ed"
+    },
+    {
+      "container": "系统原件/方案/覆盖与容量/题型母题逐日分配.json",
+      "pointer": "/types/61/N1ExecutionPlan/protectedPacket/publicSupports/1",
+      "rangeId": "M2-2019-Q15-WHOLE",
+      "answer": "资料/教学备课母本/逐题备课/M2-2019-Q15.md",
+      "actualRawSHA256": "3f238d381d1e9dea0756018624effbdd5d7cd84e4b4f535bad86da5f4c53202b"
+    },
+    {
+      "container": "系统原件/方案/覆盖与容量/题型母题逐日分配.json",
+      "pointer": "/types/69/N1ExecutionPlan/protectedPacket/publicSupports/0",
+      "rangeId": "M2-2025-Q21-WHOLE",
+      "answer": "资料/教学备课母本/逐题备课/M2-2025-Q21.md",
+      "actualRawSHA256": "ac6c17cba90c197c67e29b513b781d7480a1501c23f8951edad24093608aff5c"
+    },
+    {
+      "container": "系统原件/方案/覆盖与容量/题型母题逐日分配.json",
+      "pointer": "/types/69/N1ExecutionPlan/protectedPacket/publicSupports/1",
+      "rangeId": "M2-2024-Q21-P01",
+      "answer": "资料/教学备课母本/逐题备课/M2-2024-Q21.md",
+      "actualRawSHA256": "645cd2e821c36fcac117a969bdb341fb23e2509f7150d78fa62b158402fddfcb"
+    },
+    {
+      "container": "系统原件/方案/覆盖与容量/题型母题逐日分配.json",
+      "pointer": "/types/69/N1ExecutionPlan/protectedPacket/publicSupports/2",
+      "rangeId": "M2-2024-Q21-P02",
+      "answer": "资料/教学备课母本/逐题备课/M2-2024-Q21.md",
+      "actualRawSHA256": "645cd2e821c36fcac117a969bdb341fb23e2509f7150d78fa62b158402fddfcb"
+    },
+    {
+      "container": "系统原件/方案/覆盖与容量/题型母题逐日分配.json",
+      "pointer": "/types/83/N1ExecutionPlan/protectedPacket/publicSupports/0",
+      "rangeId": "M2-2020-Q10-WHOLE",
+      "answer": "资料/教学备课母本/逐题备课/M2-2020-Q10.md",
+      "actualRawSHA256": "1d329b6424c2e5c094c8622c3c461ea40bd358aee668ea09473ee50c13ebdd5a"
+    },
+    {
+      "container": "系统原件/方案/覆盖与容量/题型母题逐日分配.json",
+      "pointer": "/types/83/N1ExecutionPlan/protectedPacket/publicSupports/1",
+      "rangeId": "M2-2020-Q16-WHOLE",
+      "answer": "资料/教学备课母本/逐题备课/M2-2020-Q16.md",
+      "actualRawSHA256": "7856b37116e5a3f2cb3a93e663ac78426be518ffdfc74c0f8a99a7527896e180"
+    },
+    {
+      "container": "系统原件/方案/覆盖与容量/题型母题逐日分配.json",
+      "pointer": "/types/88/N1ExecutionPlan/protectedPacket/publicSupports/0",
+      "rangeId": "M2-2016-Q03-WHOLE",
+      "answer": "资料/教学备课母本/逐题备课/M2-2016-Q03.md",
+      "actualRawSHA256": "91c3a069b6785309c122ab881cf7662d3979dca363b8fafb0bf2ed1a4758441b"
+    },
+    {
+      "container": "系统原件/方案/覆盖与容量/题型母题逐日分配.json",
+      "pointer": "/types/88/N1ExecutionPlan/protectedPacket/publicSupports/1",
+      "rangeId": "M2-2025-Q11-WHOLE",
+      "answer": "资料/教学备课母本/逐题备课/M2-2025-Q11.md",
+      "actualRawSHA256": "716fcd5a62d6b97e1e00cdfb3b7314eb4ba199d20816c65a63401b64bd5cec34"
+    },
+    {
+      "container": "系统原件/方案/覆盖与容量/题型母题逐日分配.json",
+      "pointer": "/types/102/N1ExecutionPlan/protectedPacket/publicSupports/0",
+      "rangeId": "M2-2019-Q04-WHOLE",
+      "answer": "资料/教学备课母本/逐题备课/M2-2019-Q04.md",
+      "actualRawSHA256": "1e063672913a2299a102df6b3d13882d68f6ddc36f685bf843e006cc2b5bd46d"
+    },
+    {
+      "container": "系统原件/方案/覆盖与容量/题型母题逐日分配.json",
+      "pointer": "/types/102/N1ExecutionPlan/protectedPacket/publicSupports/1",
+      "rangeId": "M2-2017-Q04-WHOLE",
+      "answer": "资料/教学备课母本/逐题备课/M2-2017-Q04.md",
+      "actualRawSHA256": "20d4d95822d3d56025f973b4c1baedc66da4cf51fcd4fb8069491cdd8f2673ff"
+    },
+    {
+      "container": "系统原件/方案/覆盖与容量/题型母题逐日分配.json",
+      "pointer": "/types/111/N1ExecutionPlan/protectedPacket/publicSupports/0",
+      "rangeId": "M2-2016-Q11-WHOLE",
+      "answer": "资料/教学备课母本/逐题备课/M2-2016-Q11.md",
+      "actualRawSHA256": "407d635b77218c45b749693c0b4a9b08e88902b27d72636aea41246f7a65b02c"
+    },
+    {
+      "container": "系统原件/方案/覆盖与容量/题型母题逐日分配.json",
+      "pointer": "/types/111/N1ExecutionPlan/protectedPacket/publicSupports/1",
+      "rangeId": "M2-2019-Q04-WHOLE",
+      "answer": "资料/教学备课母本/逐题备课/M2-2019-Q04.md",
+      "actualRawSHA256": "1e063672913a2299a102df6b3d13882d68f6ddc36f685bf843e006cc2b5bd46d"
+    },
+    {
+      "container": "系统原件/方案/覆盖与容量/题型母题逐日分配.json",
+      "pointer": "/types/114/N1ExecutionPlan/protectedPacket/publicSupports/0",
+      "rangeId": "M2-2018-Q16-P01",
+      "answer": "资料/教学备课母本/逐题备课/M2-2018-Q16.md",
+      "actualRawSHA256": "66b3dd87aebced8765f2260741d91e51d735100b608d08e065856b63b0bca889"
+    },
+    {
+      "container": "系统原件/方案/覆盖与容量/题型母题逐日分配.json",
+      "pointer": "/types/114/N1ExecutionPlan/protectedPacket/publicSupports/1",
+      "rangeId": "M2-2019-Q12-WHOLE",
+      "answer": "资料/教学备课母本/逐题备课/M2-2019-Q12.md",
+      "actualRawSHA256": "c98c46b8c3c0256e718662c7ff288dde9ea88e8507357d411a0b3e23f9d1f033"
+    },
+    {
+      "container": "系统原件/方案/覆盖与容量/题型母题逐日分配.json",
+      "pointer": "/types/114/N1ExecutionPlan/protectedPacket/publicSupports/2",
+      "rangeId": "M2-2016-Q20-WHOLE",
+      "answer": "资料/教学备课母本/逐题备课/M2-2016-Q20.md",
+      "actualRawSHA256": "e9f5f6584bcca2c56d1f646f010686a97464ff04a3b76671492262a1561b15d6"
+    },
+    {
+      "container": "系统原件/方案/覆盖与容量/题型母题逐日分配.json",
+      "pointer": "/types/115/N1ExecutionPlan/protectedPacket/publicSupports/0",
+      "rangeId": "M2-2019-Q17-P01",
+      "answer": "资料/教学备课母本/逐题备课/M2-2019-Q17.md",
+      "actualRawSHA256": "450e520b4c95b1da51e28e4abf44fdb48a364fc9e5253db623d6f210bd91505b"
+    },
+    {
+      "container": "系统原件/方案/覆盖与容量/题型母题逐日分配.json",
+      "pointer": "/types/115/N1ExecutionPlan/protectedPacket/publicSupports/1",
+      "rangeId": "M2-2019-Q12-WHOLE",
+      "answer": "资料/教学备课母本/逐题备课/M2-2019-Q12.md",
+      "actualRawSHA256": "c98c46b8c3c0256e718662c7ff288dde9ea88e8507357d411a0b3e23f9d1f033"
+    },
+    {
+      "container": "系统原件/方案/覆盖与容量/题型母题逐日分配.json",
+      "pointer": "/types/119/N1ExecutionPlan/protectedPacket/publicSupports/0",
+      "rangeId": "M2-2017-Q20-WHOLE",
+      "answer": "资料/教学备课母本/逐题备课/M2-2017-Q20.md",
+      "actualRawSHA256": "6bf10b998bd3e3b38a07f1e38ebc58cb6da4bb4cad32f0587186fcdaa30e5abc"
+    },
+    {
+      "container": "系统原件/方案/覆盖与容量/题型母题逐日分配.json",
+      "pointer": "/types/119/N1ExecutionPlan/protectedPacket/publicSupports/1",
+      "rangeId": "M2-2023-Q20-WHOLE",
+      "answer": "资料/教学备课母本/逐题备课/M2-2023-Q20.md",
+      "actualRawSHA256": "e52ddf7c95ee2d729a61f14ea1dd5708921039dba1f0c853f6fecd23ef26cc5d"
+    },
+    {
+      "container": "系统原件/方案/覆盖与容量/题型母题逐日分配.json",
+      "pointer": "/types/121/N1ExecutionPlan/protectedPacket/publicSupports/0",
+      "rangeId": "M2-2023-Q07-WHOLE",
+      "answer": "资料/教学备课母本/逐题备课/M2-2023-Q07.md",
+      "actualRawSHA256": "6fed1db067e7a17389be9e94ee5547d4c0ee83102f02fe327a4701075e7ea8fb"
+    },
+    {
+      "container": "系统原件/方案/覆盖与容量/题型母题逐日分配.json",
+      "pointer": "/types/121/N1ExecutionPlan/protectedPacket/publicSupports/1",
+      "rangeId": "M2-2023-Q19-P01",
+      "answer": "资料/教学备课母本/逐题备课/M2-2023-Q19.md",
+      "actualRawSHA256": "c79596652d8ab7218e9c682061d403fbb063ff84a754d8ced470fe44d8651b5e"
+    },
+    {
+      "container": "系统原件/方案/覆盖与容量/题型母题逐日分配.json",
+      "pointer": "/types/121/N1ExecutionPlan/protectedPacket/publicSupports/2",
+      "rangeId": "M2-2023-Q19-P02",
+      "answer": "资料/教学备课母本/逐题备课/M2-2023-Q19.md",
+      "actualRawSHA256": "c79596652d8ab7218e9c682061d403fbb063ff84a754d8ced470fe44d8651b5e"
+    },
+    {
+      "container": "系统原件/方案/覆盖与容量/题型母题逐日分配.json",
+      "pointer": "/types/138/N1ExecutionPlan/protectedPacket/publicSupports/0",
+      "rangeId": "M2-2016-Q22-P01",
+      "answer": "资料/教学备课母本/逐题备课/M2-2016-Q22.md",
+      "actualRawSHA256": "9f331ac23dccac6ca6cc2a132b9685da11f0e697cf2812fefc5aceb5d5251216"
+    },
+    {
+      "container": "系统原件/方案/覆盖与容量/题型母题逐日分配.json",
+      "pointer": "/types/138/N1ExecutionPlan/protectedPacket/publicSupports/1",
+      "rangeId": "M2-2018-Q22-P01",
+      "answer": "资料/教学备课母本/逐题备课/M2-2018-Q22.md",
+      "actualRawSHA256": "93a2632559a15136ba2c1da8185c740df2b6048fec45f90e6ddfbaf479f9ea2d"
+    },
+    {
+      "container": "系统原件/方案/覆盖与容量/题型母题逐日分配.json",
+      "pointer": "/types/141/N1ExecutionPlan/protectedPacket/publicSupports/0",
+      "rangeId": "M2-2019-Q22-WHOLE",
+      "answer": "资料/教学备课母本/逐题备课/M2-2019-Q22.md",
+      "actualRawSHA256": "3550dc112030aace164759f3c291109e2858c41b6612c9dae3684c42898c81e2"
+    },
+    {
+      "container": "系统原件/方案/覆盖与容量/题型母题逐日分配.json",
+      "pointer": "/types/141/N1ExecutionPlan/protectedPacket/publicSupports/1",
+      "rangeId": "M2-2024-Q22-P01",
+      "answer": "资料/教学备课母本/逐题备课/M2-2024-Q22.md",
+      "actualRawSHA256": "472953a5af24c51bfdaa67cacb12950c4c2d671a9344c523dfc8b911180543be"
+    },
+    {
+      "container": "系统原件/方案/覆盖与容量/题型母题逐日分配.json",
+      "pointer": "/types/146/N1ExecutionPlan/protectedPacket/publicSupports/0",
+      "rangeId": "M2-2025-Q09-WHOLE",
+      "answer": "资料/教学备课母本/逐题备课/M2-2025-Q09.md",
+      "actualRawSHA256": "8e528a596624db4045ed5db988c5dd66cdd8377b462b89a7d9ebb24d03fc56e5"
+    },
+    {
+      "container": "系统原件/方案/覆盖与容量/题型母题逐日分配.json",
+      "pointer": "/types/146/N1ExecutionPlan/protectedPacket/publicSupports/1",
+      "rangeId": "M2-2018-Q23-P02",
+      "answer": "资料/教学备课母本/逐题备课/M2-2018-Q23.md",
+      "actualRawSHA256": "fa475050bec1997c5e3649a0ca2c94e0e98ebc0127f3f7013aa065273bf715ac"
+    },
+    {
+      "container": "系统原件/方案/覆盖与容量/题型母题逐日分配.json",
+      "pointer": "/types/151/N1ExecutionPlan/protectedPacket/publicSupports/0",
+      "rangeId": "M2-2025-Q10-WHOLE",
+      "answer": "资料/教学备课母本/逐题备课/M2-2025-Q10.md",
+      "actualRawSHA256": "8d055e82d9392b06b25f89061316201f917f7a185a2405f655a31d5c37384b48"
+    },
+    {
+      "container": "系统原件/方案/覆盖与容量/题型母题逐日分配.json",
+      "pointer": "/types/151/N1ExecutionPlan/protectedPacket/publicSupports/1",
+      "rangeId": "M2-2024-Q10-WHOLE",
+      "answer": "资料/教学备课母本/逐题备课/M2-2024-Q10.md",
+      "actualRawSHA256": "47409f3c058f5b08e5d2ad37277b11f9b3abb51c2193f2d0f47fbee202a82dc3"
+    },
+    {
+      "container": "系统原件/方案/覆盖与容量/题型母题逐日分配.json",
+      "pointer": "/types/153/N1ExecutionPlan/protectedPacket/publicSupports/0",
+      "rangeId": "M2-2024-Q16-WHOLE",
+      "answer": "资料/教学备课母本/逐题备课/M2-2024-Q16.md",
+      "actualRawSHA256": "c0fd594c2bdb3147a4573661c1e53c9ad89a1ec1efbf34b6c8802a4ceb75b165"
+    },
+    {
+      "container": "系统原件/方案/覆盖与容量/题型母题逐日分配.json",
+      "pointer": "/types/153/N1ExecutionPlan/protectedPacket/publicSupports/1",
+      "rangeId": "M2-2019-Q22-WHOLE",
+      "answer": "资料/教学备课母本/逐题备课/M2-2019-Q22.md",
+      "actualRawSHA256": "3550dc112030aace164759f3c291109e2858c41b6612c9dae3684c42898c81e2"
+    },
+    {
+      "container": "系统原件/方案/覆盖与容量/题型母题逐日分配.json",
+      "pointer": "/types/159/N1ExecutionPlan/protectedPacket/publicSupports/0",
+      "rangeId": "M2-2020-Q14-WHOLE",
+      "answer": "资料/教学备课母本/逐题备课/M2-2020-Q14.md",
+      "actualRawSHA256": "56406c1bfae26d6902f80477b1020e55b89d89e71770ec389a48af86a88013e2"
+    },
+    {
+      "container": "系统原件/方案/覆盖与容量/题型母题逐日分配.json",
+      "pointer": "/types/159/N1ExecutionPlan/protectedPacket/publicSupports/1",
+      "rangeId": "M2-2019-Q14-WHOLE",
+      "answer": "资料/教学备课母本/逐题备课/M2-2019-Q14.md",
+      "actualRawSHA256": "a837c0b733b28608184d69732a4d9ec476511a8e289a651f8d8d1939315281ca"
+    },
+    {
+      "container": "系统原件/方案/覆盖与容量/题型母题逐日分配.json",
+      "pointer": "/types/160/N1ExecutionPlan/protectedPacket/publicSupports/0",
+      "rangeId": "M2-2018-Q23-P02",
+      "answer": "资料/教学备课母本/逐题备课/M2-2018-Q23.md",
+      "actualRawSHA256": "fa475050bec1997c5e3649a0ca2c94e0e98ebc0127f3f7013aa065273bf715ac"
+    },
+    {
+      "container": "系统原件/方案/覆盖与容量/题型母题逐日分配.json",
+      "pointer": "/types/160/N1ExecutionPlan/protectedPacket/publicSupports/1",
+      "rangeId": "M2-2024-Q08-WHOLE",
+      "answer": "资料/教学备课母本/逐题备课/M2-2024-Q08.md",
+      "actualRawSHA256": "61533294e22f80987860d889444c3ecda9740b40ff08264ed12363a7a16cfa1a"
+    },
+    {
+      "container": "系统原件/方案/覆盖与容量/题型母题逐日分配.json",
+      "pointer": "/types/162/N1ExecutionPlan/protectedPacket/publicSupports/0",
+      "rangeId": "M2-2024-Q08-WHOLE",
+      "answer": "资料/教学备课母本/逐题备课/M2-2024-Q08.md",
+      "actualRawSHA256": "61533294e22f80987860d889444c3ecda9740b40ff08264ed12363a7a16cfa1a"
+    },
+    {
+      "container": "系统原件/方案/覆盖与容量/题型母题逐日分配.json",
+      "pointer": "/types/162/N1ExecutionPlan/protectedPacket/publicSupports/1",
+      "rangeId": "M2-2023-Q08-WHOLE",
+      "answer": "资料/教学备课母本/逐题备课/M2-2023-Q08.md",
+      "actualRawSHA256": "b88e5c3861b852a71a57c5f9e16ee97b1ec04970d1ec8e39dc3fef2b103399e1"
+    },
+    {
+      "container": "系统原件/方案/覆盖与容量/题型母题逐日分配.json",
+      "pointer": "/types/172/N1ExecutionPlan/protectedPacket/publicSupports/0",
+      "rangeId": "M2-2023-Q22-P02",
+      "answer": "资料/教学备课母本/逐题备课/M2-2023-Q22.md",
+      "actualRawSHA256": "412aca8d367e6416a02aab8197e47f8fd1a6d08b27748ac37195e7165bad8029"
+    },
+    {
+      "container": "系统原件/方案/覆盖与容量/题型母题逐日分配.json",
+      "pointer": "/types/172/N1ExecutionPlan/protectedPacket/publicSupports/1",
+      "rangeId": "M2-2024-Q10-WHOLE",
+      "answer": "资料/教学备课母本/逐题备课/M2-2024-Q10.md",
+      "actualRawSHA256": "47409f3c058f5b08e5d2ad37277b11f9b3abb51c2193f2d0f47fbee202a82dc3"
+    },
+    {
+      "container": "系统原件/方案/覆盖与容量/题型母题逐日分配.json",
+      "pointer": "/types/176/N1ExecutionPlan/protectedPacket/publicSupports/0",
+      "rangeId": "M2-2016-Q07-WHOLE",
+      "answer": "资料/教学备课母本/逐题备课/M2-2016-Q07.md",
+      "actualRawSHA256": "ff2e0c1a1743f4ee35a7108981d3d4e3086c2d71afa3a4850f341c22f50ab02d"
+    },
+    {
+      "container": "系统原件/方案/覆盖与容量/题型母题逐日分配.json",
+      "pointer": "/types/176/N1ExecutionPlan/protectedPacket/publicSupports/1",
+      "rangeId": "M2-2024-Q10-WHOLE",
+      "answer": "资料/教学备课母本/逐题备课/M2-2024-Q10.md",
+      "actualRawSHA256": "47409f3c058f5b08e5d2ad37277b11f9b3abb51c2193f2d0f47fbee202a82dc3"
+    },
+    {
+      "container": "系统原件/方案/覆盖与容量/题型母题逐日分配.json",
+      "pointer": "/types/180/N1ExecutionPlan/protectedPacket/publicSupports/0",
+      "rangeId": "M2-2016-Q23-P01",
+      "answer": "资料/教学备课母本/逐题备课/M2-2016-Q23.md",
+      "actualRawSHA256": "92d937f76c8c1918576505d4a02b7c68507b309bb121567ced6a82562185c036"
+    },
+    {
+      "container": "系统原件/方案/覆盖与容量/题型母题逐日分配.json",
+      "pointer": "/types/180/N1ExecutionPlan/protectedPacket/publicSupports/1",
+      "rangeId": "M2-2016-Q23-P02",
+      "answer": "资料/教学备课母本/逐题备课/M2-2016-Q23.md",
+      "actualRawSHA256": "92d937f76c8c1918576505d4a02b7c68507b309bb121567ced6a82562185c036"
+    },
+    {
+      "container": "系统原件/方案/覆盖与容量/题型母题逐日分配.json",
+      "pointer": "/types/180/N1ExecutionPlan/protectedPacket/publicSupports/2",
+      "rangeId": "M2-2019-Q22-WHOLE",
+      "answer": "资料/教学备课母本/逐题备课/M2-2019-Q22.md",
+      "actualRawSHA256": "3550dc112030aace164759f3c291109e2858c41b6612c9dae3684c42898c81e2"
+    },
+    {
+      "container": "系统原件/方案/覆盖与容量/题型母题逐日分配.json",
+      "pointer": "/types/188/N1ExecutionPlan/protectedPacket/publicSupports/0",
+      "rangeId": "M2-2017-Q23-WHOLE",
+      "answer": "资料/教学备课母本/逐题备课/M2-2017-Q23.md",
+      "actualRawSHA256": "db3b85bd12ed36ed1bcd01807aca77d7bd99d5bd32f965f168092f9cd9da5bf1"
+    },
+    {
+      "container": "系统原件/方案/覆盖与容量/题型母题逐日分配.json",
+      "pointer": "/types/188/N1ExecutionPlan/protectedPacket/publicSupports/1",
+      "rangeId": "M2-2025-Q22-P02",
+      "answer": "资料/教学备课母本/逐题备课/M2-2025-Q22.md",
+      "actualRawSHA256": "102f7d4301e3a99bc0afb6c891277a5aa1cecca9b26c6002b7435629c208506e"
+    },
+    {
+      "container": "系统原件/方案/覆盖与容量/题型母题逐日分配.json",
+      "pointer": "/types/189/N1ExecutionPlan/protectedPacket/publicSupports/0",
+      "rangeId": "M2-2016-Q22-P02",
+      "answer": "资料/教学备课母本/逐题备课/M2-2016-Q22.md",
+      "actualRawSHA256": "9f331ac23dccac6ca6cc2a132b9685da11f0e697cf2812fefc5aceb5d5251216"
+    },
+    {
+      "container": "系统原件/方案/覆盖与容量/题型母题逐日分配.json",
+      "pointer": "/types/189/N1ExecutionPlan/protectedPacket/publicSupports/1",
+      "rangeId": "M2-2023-Q09-WHOLE",
+      "answer": "资料/教学备课母本/逐题备课/M2-2023-Q09.md",
+      "actualRawSHA256": "7400926884200c51685553c9aebe44768c87fc898431a59b41667c18251abf20"
+    },
+    {
+      "container": "系统原件/资料/教学备课母本/N1训练与补救/训练执行索引.json",
+      "pointer": "/types/3/protectedPacket/publicSupports/0",
+      "rangeId": "M2-2016-Q01-WHOLE",
+      "answer": "资料/教学备课母本/逐题备课/M2-2016-Q01.md",
+      "actualRawSHA256": "d1c76cbb15e6537434cf56362cc082dcb39a2cd48af9f9e9a96fb2fa5103a852"
+    },
+    {
+      "container": "系统原件/资料/教学备课母本/N1训练与补救/训练执行索引.json",
+      "pointer": "/types/3/protectedPacket/publicSupports/1",
+      "rangeId": "M2-2023-Q03-WHOLE",
+      "answer": "资料/教学备课母本/逐题备课/M2-2023-Q03.md",
+      "actualRawSHA256": "d3b31658ed2d227bf0469e2625fda18c960538a074d59090109e2d3a6ca1039a"
+    },
+    {
+      "container": "系统原件/资料/教学备课母本/N1训练与补救/训练执行索引.json",
+      "pointer": "/types/7/protectedPacket/publicSupports/0",
+      "rangeId": "M2-2017-Q03-WHOLE",
+      "answer": "资料/教学备课母本/逐题备课/M2-2017-Q03.md",
+      "actualRawSHA256": "b96707d73300d9769968a2e6d00fa8aef9e77ee30be6ed5960be67c28be29ece"
+    },
+    {
+      "container": "系统原件/资料/教学备课母本/N1训练与补救/训练执行索引.json",
+      "pointer": "/types/7/protectedPacket/publicSupports/1",
+      "rangeId": "M2-2024-Q04-WHOLE",
+      "answer": "资料/教学备课母本/逐题备课/M2-2024-Q04.md",
+      "actualRawSHA256": "857b38ba6e82c4271ff0bd016a4fa4e3271743a108ae784861ffab1d0f7d278a"
+    },
+    {
+      "container": "系统原件/资料/教学备课母本/N1训练与补救/训练执行索引.json",
+      "pointer": "/types/10/protectedPacket/publicSupports/0",
+      "rangeId": "M2-2016-Q10-WHOLE",
+      "answer": "资料/教学备课母本/逐题备课/M2-2016-Q10.md",
+      "actualRawSHA256": "719e0b7a69c3921a4ee90ab973d9ad73b33791e8600f5d5f7ae9f3ee8dba6763"
+    },
+    {
+      "container": "系统原件/资料/教学备课母本/N1训练与补救/训练执行索引.json",
+      "pointer": "/types/10/protectedPacket/publicSupports/1",
+      "rangeId": "M2-2017-Q17-WHOLE",
+      "answer": "资料/教学备课母本/逐题备课/M2-2017-Q17.md",
+      "actualRawSHA256": "537f1b15a65f2e27d186ba8992bf59f0ea366cb58c908e71d2fcfcc16c3c3050"
+    },
+    {
+      "container": "系统原件/资料/教学备课母本/N1训练与补救/训练执行索引.json",
+      "pointer": "/types/11/protectedPacket/publicSupports/0",
+      "rangeId": "M2-2020-Q10-WHOLE",
+      "answer": "资料/教学备课母本/逐题备课/M2-2020-Q10.md",
+      "actualRawSHA256": "1d329b6424c2e5c094c8622c3c461ea40bd358aee668ea09473ee50c13ebdd5a"
+    },
+    {
+      "container": "系统原件/资料/教学备课母本/N1训练与补救/训练执行索引.json",
+      "pointer": "/types/11/protectedPacket/publicSupports/1",
+      "rangeId": "M2-2024-Q17-WHOLE",
+      "answer": "资料/教学备课母本/逐题备课/M2-2024-Q17.md",
+      "actualRawSHA256": "f9da9222f8f31249de4dbbb76438e6f6652a2a2445fd9493dd0e813d1fc21952"
+    },
+    {
+      "container": "系统原件/资料/教学备课母本/N1训练与补救/训练执行索引.json",
+      "pointer": "/types/14/protectedPacket/publicSupports/0",
+      "rangeId": "M2-2016-Q15-WHOLE",
+      "answer": "资料/教学备课母本/逐题备课/M2-2016-Q15.md",
+      "actualRawSHA256": "68d64a5654d9c37f0e10356c68120682ae747040ca7923b2dd122e5df63338d9"
+    },
+    {
+      "container": "系统原件/资料/教学备课母本/N1训练与补救/训练执行索引.json",
+      "pointer": "/types/14/protectedPacket/publicSupports/1",
+      "rangeId": "M2-2019-Q01-WHOLE",
+      "answer": "资料/教学备课母本/逐题备课/M2-2019-Q01.md",
+      "actualRawSHA256": "a018a1265ea5e40941a41dc9a90af1ee47ca7ecceb875502666b42f4ed74142c"
+    },
+    {
+      "container": "系统原件/资料/教学备课母本/N1训练与补救/训练执行索引.json",
+      "pointer": "/types/18/protectedPacket/publicSupports/0",
+      "rangeId": "M2-2017-Q01-WHOLE",
+      "answer": "资料/教学备课母本/逐题备课/M2-2017-Q01.md",
+      "actualRawSHA256": "898a9005dc7484337ef0d1dad0c2d05826f1290b7b3742be95e70a47133780a9"
+    },
+    {
+      "container": "系统原件/资料/教学备课母本/N1训练与补救/训练执行索引.json",
+      "pointer": "/types/18/protectedPacket/publicSupports/1",
+      "rangeId": "M2-2023-Q05-WHOLE",
+      "answer": "资料/教学备课母本/逐题备课/M2-2023-Q05.md",
+      "actualRawSHA256": "8e82b69920475021b1adad9a5ca38627d1d20c6caa945fdca407b33d49890cf3"
+    },
+    {
+      "container": "系统原件/资料/教学备课母本/N1训练与补救/训练执行索引.json",
+      "pointer": "/types/25/protectedPacket/publicSupports/0",
+      "rangeId": "M2-2023-Q14-WHOLE",
+      "answer": "资料/教学备课母本/逐题备课/M2-2023-Q14.md",
+      "actualRawSHA256": "f3ce517eaa2ec195aa3244afe982ddb75783413fd9adb173c9eeb7a3124fc1d2"
+    },
+    {
+      "container": "系统原件/资料/教学备课母本/N1训练与补救/训练执行索引.json",
+      "pointer": "/types/25/protectedPacket/publicSupports/1",
+      "rangeId": "M2-2023-Q13-WHOLE",
+      "answer": "资料/教学备课母本/逐题备课/M2-2023-Q13.md",
+      "actualRawSHA256": "20f75b4594fbbb017fd2d871b097250bcc3a6576b9a3d16f1025c07cca9c0bbd"
+    },
+    {
+      "container": "系统原件/资料/教学备课母本/N1训练与补救/训练执行索引.json",
+      "pointer": "/types/26/protectedPacket/publicSupports/0",
+      "rangeId": "M2-2023-Q14-WHOLE",
+      "answer": "资料/教学备课母本/逐题备课/M2-2023-Q14.md",
+      "actualRawSHA256": "f3ce517eaa2ec195aa3244afe982ddb75783413fd9adb173c9eeb7a3124fc1d2"
+    },
+    {
+      "container": "系统原件/资料/教学备课母本/N1训练与补救/训练执行索引.json",
+      "pointer": "/types/26/protectedPacket/publicSupports/1",
+      "rangeId": "M2-2019-Q10-WHOLE",
+      "answer": "资料/教学备课母本/逐题备课/M2-2019-Q10.md",
+      "actualRawSHA256": "be1af68a9adbdda64c3c5f86979d70ba73bc55069341d63e27be3f960275e37b"
+    },
+    {
+      "container": "系统原件/资料/教学备课母本/N1训练与补救/训练执行索引.json",
+      "pointer": "/types/28/protectedPacket/publicSupports/0",
+      "rangeId": "M2-2019-Q01-WHOLE",
+      "answer": "资料/教学备课母本/逐题备课/M2-2019-Q01.md",
+      "actualRawSHA256": "a018a1265ea5e40941a41dc9a90af1ee47ca7ecceb875502666b42f4ed74142c"
+    },
+    {
+      "container": "系统原件/资料/教学备课母本/N1训练与补救/训练执行索引.json",
+      "pointer": "/types/28/protectedPacket/publicSupports/1",
+      "rangeId": "M2-2016-Q15-WHOLE",
+      "answer": "资料/教学备课母本/逐题备课/M2-2016-Q15.md",
+      "actualRawSHA256": "68d64a5654d9c37f0e10356c68120682ae747040ca7923b2dd122e5df63338d9"
+    },
+    {
+      "container": "系统原件/资料/教学备课母本/N1训练与补救/训练执行索引.json",
+      "pointer": "/types/34/protectedPacket/publicSupports/0",
+      "rangeId": "M2-2018-Q13-WHOLE",
+      "answer": "资料/教学备课母本/逐题备课/M2-2018-Q13.md",
+      "actualRawSHA256": "b1149d39eebd7942f97ecc2c4498b033ac09b7f3813e39c14026f21689a99060"
+    },
+    {
+      "container": "系统原件/资料/教学备课母本/N1训练与补救/训练执行索引.json",
+      "pointer": "/types/34/protectedPacket/publicSupports/1",
+      "rangeId": "M2-2023-Q13-WHOLE",
+      "answer": "资料/教学备课母本/逐题备课/M2-2023-Q13.md",
+      "actualRawSHA256": "20f75b4594fbbb017fd2d871b097250bcc3a6576b9a3d16f1025c07cca9c0bbd"
+    },
+    {
+      "container": "系统原件/资料/教学备课母本/N1训练与补救/训练执行索引.json",
+      "pointer": "/types/38/protectedPacket/publicSupports/0",
+      "rangeId": "M2-2017-Q16-WHOLE",
+      "answer": "资料/教学备课母本/逐题备课/M2-2017-Q16.md",
+      "actualRawSHA256": "8d73510766dfd26e46df07590841890b497e9dd5bd36407bd32844f4e29bcefe"
+    },
+    {
+      "container": "系统原件/资料/教学备课母本/N1训练与补救/训练执行索引.json",
+      "pointer": "/types/38/protectedPacket/publicSupports/1",
+      "rangeId": "M2-2020-Q11-WHOLE",
+      "answer": "资料/教学备课母本/逐题备课/M2-2020-Q11.md",
+      "actualRawSHA256": "8b7eab1e9361d1d976bf69174f8babf861ae7f91a1d756a699d7afba09a4ac2c"
+    },
+    {
+      "container": "系统原件/资料/教学备课母本/N1训练与补救/训练执行索引.json",
+      "pointer": "/types/47/protectedPacket/publicSupports/0",
+      "rangeId": "M2-2020-Q11-WHOLE",
+      "answer": "资料/教学备课母本/逐题备课/M2-2020-Q11.md",
+      "actualRawSHA256": "8b7eab1e9361d1d976bf69174f8babf861ae7f91a1d756a699d7afba09a4ac2c"
+    },
+    {
+      "container": "系统原件/资料/教学备课母本/N1训练与补救/训练执行索引.json",
+      "pointer": "/types/47/protectedPacket/publicSupports/1",
+      "rangeId": "M2-2017-Q16-WHOLE",
+      "answer": "资料/教学备课母本/逐题备课/M2-2017-Q16.md",
+      "actualRawSHA256": "8d73510766dfd26e46df07590841890b497e9dd5bd36407bd32844f4e29bcefe"
+    },
+    {
+      "container": "系统原件/资料/教学备课母本/N1训练与补救/训练执行索引.json",
+      "pointer": "/types/55/protectedPacket/publicSupports/0",
+      "rangeId": "M2-2018-Q10-WHOLE",
+      "answer": "资料/教学备课母本/逐题备课/M2-2018-Q10.md",
+      "actualRawSHA256": "d0e678a9a0ffdef38c15bcd14fd892c838fbb34500145c5be8a8b7d15c7bf985"
+    },
+    {
+      "container": "系统原件/资料/教学备课母本/N1训练与补救/训练执行索引.json",
+      "pointer": "/types/55/protectedPacket/publicSupports/1",
+      "rangeId": "M2-2023-Q07-WHOLE",
+      "answer": "资料/教学备课母本/逐题备课/M2-2023-Q07.md",
+      "actualRawSHA256": "6fed1db067e7a17389be9e94ee5547d4c0ee83102f02fe327a4701075e7ea8fb"
+    },
+    {
+      "container": "系统原件/资料/教学备课母本/N1训练与补救/训练执行索引.json",
+      "pointer": "/types/56/protectedPacket/publicSupports/0",
+      "rangeId": "M2-2019-Q15-WHOLE",
+      "answer": "资料/教学备课母本/逐题备课/M2-2019-Q15.md",
+      "actualRawSHA256": "3f238d381d1e9dea0756018624effbdd5d7cd84e4b4f535bad86da5f4c53202b"
+    },
+    {
+      "container": "系统原件/资料/教学备课母本/N1训练与补救/训练执行索引.json",
+      "pointer": "/types/56/protectedPacket/publicSupports/1",
+      "rangeId": "M2-2020-Q15-WHOLE",
+      "answer": "资料/教学备课母本/逐题备课/M2-2020-Q15.md",
+      "actualRawSHA256": "2329f8407b70458ac47dd8ba226c35b8b5c5989f168f1cfdae5ac1541463267b"
+    },
+    {
+      "container": "系统原件/资料/教学备课母本/N1训练与补救/训练执行索引.json",
+      "pointer": "/types/57/protectedPacket/publicSupports/0",
+      "rangeId": "M2-2025-Q07-WHOLE",
+      "answer": "资料/教学备课母本/逐题备课/M2-2025-Q07.md",
+      "actualRawSHA256": "4122fa968f13f9152425e4b1d2ececf3b26b93516ec54f3e9f6277e589ceb049"
+    },
+    {
+      "container": "系统原件/资料/教学备课母本/N1训练与补救/训练执行索引.json",
+      "pointer": "/types/57/protectedPacket/publicSupports/1",
+      "rangeId": "M2-2023-Q07-WHOLE",
+      "answer": "资料/教学备课母本/逐题备课/M2-2023-Q07.md",
+      "actualRawSHA256": "6fed1db067e7a17389be9e94ee5547d4c0ee83102f02fe327a4701075e7ea8fb"
+    },
+    {
+      "container": "系统原件/资料/教学备课母本/N1训练与补救/训练执行索引.json",
+      "pointer": "/types/61/protectedPacket/publicSupports/0",
+      "rangeId": "M2-2016-Q21-P02",
+      "answer": "资料/教学备课母本/逐题备课/M2-2016-Q21.md",
+      "actualRawSHA256": "ae6e85bd8cdfd1709b6dc78379ba1c4793b1601709226ccbce0b73750f1f51ed"
+    },
+    {
+      "container": "系统原件/资料/教学备课母本/N1训练与补救/训练执行索引.json",
+      "pointer": "/types/61/protectedPacket/publicSupports/1",
+      "rangeId": "M2-2019-Q15-WHOLE",
+      "answer": "资料/教学备课母本/逐题备课/M2-2019-Q15.md",
+      "actualRawSHA256": "3f238d381d1e9dea0756018624effbdd5d7cd84e4b4f535bad86da5f4c53202b"
+    },
+    {
+      "container": "系统原件/资料/教学备课母本/N1训练与补救/训练执行索引.json",
+      "pointer": "/types/69/protectedPacket/publicSupports/0",
+      "rangeId": "M2-2025-Q21-WHOLE",
+      "answer": "资料/教学备课母本/逐题备课/M2-2025-Q21.md",
+      "actualRawSHA256": "ac6c17cba90c197c67e29b513b781d7480a1501c23f8951edad24093608aff5c"
+    },
+    {
+      "container": "系统原件/资料/教学备课母本/N1训练与补救/训练执行索引.json",
+      "pointer": "/types/69/protectedPacket/publicSupports/1",
+      "rangeId": "M2-2024-Q21-P01",
+      "answer": "资料/教学备课母本/逐题备课/M2-2024-Q21.md",
+      "actualRawSHA256": "645cd2e821c36fcac117a969bdb341fb23e2509f7150d78fa62b158402fddfcb"
+    },
+    {
+      "container": "系统原件/资料/教学备课母本/N1训练与补救/训练执行索引.json",
+      "pointer": "/types/69/protectedPacket/publicSupports/2",
+      "rangeId": "M2-2024-Q21-P02",
+      "answer": "资料/教学备课母本/逐题备课/M2-2024-Q21.md",
+      "actualRawSHA256": "645cd2e821c36fcac117a969bdb341fb23e2509f7150d78fa62b158402fddfcb"
+    },
+    {
+      "container": "系统原件/资料/教学备课母本/N1训练与补救/训练执行索引.json",
+      "pointer": "/types/83/protectedPacket/publicSupports/0",
+      "rangeId": "M2-2020-Q10-WHOLE",
+      "answer": "资料/教学备课母本/逐题备课/M2-2020-Q10.md",
+      "actualRawSHA256": "1d329b6424c2e5c094c8622c3c461ea40bd358aee668ea09473ee50c13ebdd5a"
+    },
+    {
+      "container": "系统原件/资料/教学备课母本/N1训练与补救/训练执行索引.json",
+      "pointer": "/types/83/protectedPacket/publicSupports/1",
+      "rangeId": "M2-2020-Q16-WHOLE",
+      "answer": "资料/教学备课母本/逐题备课/M2-2020-Q16.md",
+      "actualRawSHA256": "7856b37116e5a3f2cb3a93e663ac78426be518ffdfc74c0f8a99a7527896e180"
+    },
+    {
+      "container": "系统原件/资料/教学备课母本/N1训练与补救/训练执行索引.json",
+      "pointer": "/types/88/protectedPacket/publicSupports/0",
+      "rangeId": "M2-2016-Q03-WHOLE",
+      "answer": "资料/教学备课母本/逐题备课/M2-2016-Q03.md",
+      "actualRawSHA256": "91c3a069b6785309c122ab881cf7662d3979dca363b8fafb0bf2ed1a4758441b"
+    },
+    {
+      "container": "系统原件/资料/教学备课母本/N1训练与补救/训练执行索引.json",
+      "pointer": "/types/88/protectedPacket/publicSupports/1",
+      "rangeId": "M2-2025-Q11-WHOLE",
+      "answer": "资料/教学备课母本/逐题备课/M2-2025-Q11.md",
+      "actualRawSHA256": "716fcd5a62d6b97e1e00cdfb3b7314eb4ba199d20816c65a63401b64bd5cec34"
+    },
+    {
+      "container": "系统原件/资料/教学备课母本/N1训练与补救/训练执行索引.json",
+      "pointer": "/types/102/protectedPacket/publicSupports/0",
+      "rangeId": "M2-2019-Q04-WHOLE",
+      "answer": "资料/教学备课母本/逐题备课/M2-2019-Q04.md",
+      "actualRawSHA256": "1e063672913a2299a102df6b3d13882d68f6ddc36f685bf843e006cc2b5bd46d"
+    },
+    {
+      "container": "系统原件/资料/教学备课母本/N1训练与补救/训练执行索引.json",
+      "pointer": "/types/102/protectedPacket/publicSupports/1",
+      "rangeId": "M2-2017-Q04-WHOLE",
+      "answer": "资料/教学备课母本/逐题备课/M2-2017-Q04.md",
+      "actualRawSHA256": "20d4d95822d3d56025f973b4c1baedc66da4cf51fcd4fb8069491cdd8f2673ff"
+    },
+    {
+      "container": "系统原件/资料/教学备课母本/N1训练与补救/训练执行索引.json",
+      "pointer": "/types/111/protectedPacket/publicSupports/0",
+      "rangeId": "M2-2016-Q11-WHOLE",
+      "answer": "资料/教学备课母本/逐题备课/M2-2016-Q11.md",
+      "actualRawSHA256": "407d635b77218c45b749693c0b4a9b08e88902b27d72636aea41246f7a65b02c"
+    },
+    {
+      "container": "系统原件/资料/教学备课母本/N1训练与补救/训练执行索引.json",
+      "pointer": "/types/111/protectedPacket/publicSupports/1",
+      "rangeId": "M2-2019-Q04-WHOLE",
+      "answer": "资料/教学备课母本/逐题备课/M2-2019-Q04.md",
+      "actualRawSHA256": "1e063672913a2299a102df6b3d13882d68f6ddc36f685bf843e006cc2b5bd46d"
+    },
+    {
+      "container": "系统原件/资料/教学备课母本/N1训练与补救/训练执行索引.json",
+      "pointer": "/types/114/protectedPacket/publicSupports/0",
+      "rangeId": "M2-2018-Q16-P01",
+      "answer": "资料/教学备课母本/逐题备课/M2-2018-Q16.md",
+      "actualRawSHA256": "66b3dd87aebced8765f2260741d91e51d735100b608d08e065856b63b0bca889"
+    },
+    {
+      "container": "系统原件/资料/教学备课母本/N1训练与补救/训练执行索引.json",
+      "pointer": "/types/114/protectedPacket/publicSupports/1",
+      "rangeId": "M2-2019-Q12-WHOLE",
+      "answer": "资料/教学备课母本/逐题备课/M2-2019-Q12.md",
+      "actualRawSHA256": "c98c46b8c3c0256e718662c7ff288dde9ea88e8507357d411a0b3e23f9d1f033"
+    },
+    {
+      "container": "系统原件/资料/教学备课母本/N1训练与补救/训练执行索引.json",
+      "pointer": "/types/114/protectedPacket/publicSupports/2",
+      "rangeId": "M2-2016-Q20-WHOLE",
+      "answer": "资料/教学备课母本/逐题备课/M2-2016-Q20.md",
+      "actualRawSHA256": "e9f5f6584bcca2c56d1f646f010686a97464ff04a3b76671492262a1561b15d6"
+    },
+    {
+      "container": "系统原件/资料/教学备课母本/N1训练与补救/训练执行索引.json",
+      "pointer": "/types/115/protectedPacket/publicSupports/0",
+      "rangeId": "M2-2019-Q17-P01",
+      "answer": "资料/教学备课母本/逐题备课/M2-2019-Q17.md",
+      "actualRawSHA256": "450e520b4c95b1da51e28e4abf44fdb48a364fc9e5253db623d6f210bd91505b"
+    },
+    {
+      "container": "系统原件/资料/教学备课母本/N1训练与补救/训练执行索引.json",
+      "pointer": "/types/115/protectedPacket/publicSupports/1",
+      "rangeId": "M2-2019-Q12-WHOLE",
+      "answer": "资料/教学备课母本/逐题备课/M2-2019-Q12.md",
+      "actualRawSHA256": "c98c46b8c3c0256e718662c7ff288dde9ea88e8507357d411a0b3e23f9d1f033"
+    },
+    {
+      "container": "系统原件/资料/教学备课母本/N1训练与补救/训练执行索引.json",
+      "pointer": "/types/119/protectedPacket/publicSupports/0",
+      "rangeId": "M2-2017-Q20-WHOLE",
+      "answer": "资料/教学备课母本/逐题备课/M2-2017-Q20.md",
+      "actualRawSHA256": "6bf10b998bd3e3b38a07f1e38ebc58cb6da4bb4cad32f0587186fcdaa30e5abc"
+    },
+    {
+      "container": "系统原件/资料/教学备课母本/N1训练与补救/训练执行索引.json",
+      "pointer": "/types/119/protectedPacket/publicSupports/1",
+      "rangeId": "M2-2023-Q20-WHOLE",
+      "answer": "资料/教学备课母本/逐题备课/M2-2023-Q20.md",
+      "actualRawSHA256": "e52ddf7c95ee2d729a61f14ea1dd5708921039dba1f0c853f6fecd23ef26cc5d"
+    },
+    {
+      "container": "系统原件/资料/教学备课母本/N1训练与补救/训练执行索引.json",
+      "pointer": "/types/121/protectedPacket/publicSupports/0",
+      "rangeId": "M2-2023-Q07-WHOLE",
+      "answer": "资料/教学备课母本/逐题备课/M2-2023-Q07.md",
+      "actualRawSHA256": "6fed1db067e7a17389be9e94ee5547d4c0ee83102f02fe327a4701075e7ea8fb"
+    },
+    {
+      "container": "系统原件/资料/教学备课母本/N1训练与补救/训练执行索引.json",
+      "pointer": "/types/121/protectedPacket/publicSupports/1",
+      "rangeId": "M2-2023-Q19-P01",
+      "answer": "资料/教学备课母本/逐题备课/M2-2023-Q19.md",
+      "actualRawSHA256": "c79596652d8ab7218e9c682061d403fbb063ff84a754d8ced470fe44d8651b5e"
+    },
+    {
+      "container": "系统原件/资料/教学备课母本/N1训练与补救/训练执行索引.json",
+      "pointer": "/types/121/protectedPacket/publicSupports/2",
+      "rangeId": "M2-2023-Q19-P02",
+      "answer": "资料/教学备课母本/逐题备课/M2-2023-Q19.md",
+      "actualRawSHA256": "c79596652d8ab7218e9c682061d403fbb063ff84a754d8ced470fe44d8651b5e"
+    },
+    {
+      "container": "系统原件/资料/教学备课母本/N1训练与补救/训练执行索引.json",
+      "pointer": "/types/138/protectedPacket/publicSupports/0",
+      "rangeId": "M2-2016-Q22-P01",
+      "answer": "资料/教学备课母本/逐题备课/M2-2016-Q22.md",
+      "actualRawSHA256": "9f331ac23dccac6ca6cc2a132b9685da11f0e697cf2812fefc5aceb5d5251216"
+    },
+    {
+      "container": "系统原件/资料/教学备课母本/N1训练与补救/训练执行索引.json",
+      "pointer": "/types/138/protectedPacket/publicSupports/1",
+      "rangeId": "M2-2018-Q22-P01",
+      "answer": "资料/教学备课母本/逐题备课/M2-2018-Q22.md",
+      "actualRawSHA256": "93a2632559a15136ba2c1da8185c740df2b6048fec45f90e6ddfbaf479f9ea2d"
+    },
+    {
+      "container": "系统原件/资料/教学备课母本/N1训练与补救/训练执行索引.json",
+      "pointer": "/types/141/protectedPacket/publicSupports/0",
+      "rangeId": "M2-2019-Q22-WHOLE",
+      "answer": "资料/教学备课母本/逐题备课/M2-2019-Q22.md",
+      "actualRawSHA256": "3550dc112030aace164759f3c291109e2858c41b6612c9dae3684c42898c81e2"
+    },
+    {
+      "container": "系统原件/资料/教学备课母本/N1训练与补救/训练执行索引.json",
+      "pointer": "/types/141/protectedPacket/publicSupports/1",
+      "rangeId": "M2-2024-Q22-P01",
+      "answer": "资料/教学备课母本/逐题备课/M2-2024-Q22.md",
+      "actualRawSHA256": "472953a5af24c51bfdaa67cacb12950c4c2d671a9344c523dfc8b911180543be"
+    },
+    {
+      "container": "系统原件/资料/教学备课母本/N1训练与补救/训练执行索引.json",
+      "pointer": "/types/146/protectedPacket/publicSupports/0",
+      "rangeId": "M2-2025-Q09-WHOLE",
+      "answer": "资料/教学备课母本/逐题备课/M2-2025-Q09.md",
+      "actualRawSHA256": "8e528a596624db4045ed5db988c5dd66cdd8377b462b89a7d9ebb24d03fc56e5"
+    },
+    {
+      "container": "系统原件/资料/教学备课母本/N1训练与补救/训练执行索引.json",
+      "pointer": "/types/146/protectedPacket/publicSupports/1",
+      "rangeId": "M2-2018-Q23-P02",
+      "answer": "资料/教学备课母本/逐题备课/M2-2018-Q23.md",
+      "actualRawSHA256": "fa475050bec1997c5e3649a0ca2c94e0e98ebc0127f3f7013aa065273bf715ac"
+    },
+    {
+      "container": "系统原件/资料/教学备课母本/N1训练与补救/训练执行索引.json",
+      "pointer": "/types/151/protectedPacket/publicSupports/0",
+      "rangeId": "M2-2025-Q10-WHOLE",
+      "answer": "资料/教学备课母本/逐题备课/M2-2025-Q10.md",
+      "actualRawSHA256": "8d055e82d9392b06b25f89061316201f917f7a185a2405f655a31d5c37384b48"
+    },
+    {
+      "container": "系统原件/资料/教学备课母本/N1训练与补救/训练执行索引.json",
+      "pointer": "/types/151/protectedPacket/publicSupports/1",
+      "rangeId": "M2-2024-Q10-WHOLE",
+      "answer": "资料/教学备课母本/逐题备课/M2-2024-Q10.md",
+      "actualRawSHA256": "47409f3c058f5b08e5d2ad37277b11f9b3abb51c2193f2d0f47fbee202a82dc3"
+    },
+    {
+      "container": "系统原件/资料/教学备课母本/N1训练与补救/训练执行索引.json",
+      "pointer": "/types/153/protectedPacket/publicSupports/0",
+      "rangeId": "M2-2024-Q16-WHOLE",
+      "answer": "资料/教学备课母本/逐题备课/M2-2024-Q16.md",
+      "actualRawSHA256": "c0fd594c2bdb3147a4573661c1e53c9ad89a1ec1efbf34b6c8802a4ceb75b165"
+    },
+    {
+      "container": "系统原件/资料/教学备课母本/N1训练与补救/训练执行索引.json",
+      "pointer": "/types/153/protectedPacket/publicSupports/1",
+      "rangeId": "M2-2019-Q22-WHOLE",
+      "answer": "资料/教学备课母本/逐题备课/M2-2019-Q22.md",
+      "actualRawSHA256": "3550dc112030aace164759f3c291109e2858c41b6612c9dae3684c42898c81e2"
+    },
+    {
+      "container": "系统原件/资料/教学备课母本/N1训练与补救/训练执行索引.json",
+      "pointer": "/types/159/protectedPacket/publicSupports/0",
+      "rangeId": "M2-2020-Q14-WHOLE",
+      "answer": "资料/教学备课母本/逐题备课/M2-2020-Q14.md",
+      "actualRawSHA256": "56406c1bfae26d6902f80477b1020e55b89d89e71770ec389a48af86a88013e2"
+    },
+    {
+      "container": "系统原件/资料/教学备课母本/N1训练与补救/训练执行索引.json",
+      "pointer": "/types/159/protectedPacket/publicSupports/1",
+      "rangeId": "M2-2019-Q14-WHOLE",
+      "answer": "资料/教学备课母本/逐题备课/M2-2019-Q14.md",
+      "actualRawSHA256": "a837c0b733b28608184d69732a4d9ec476511a8e289a651f8d8d1939315281ca"
+    },
+    {
+      "container": "系统原件/资料/教学备课母本/N1训练与补救/训练执行索引.json",
+      "pointer": "/types/160/protectedPacket/publicSupports/0",
+      "rangeId": "M2-2018-Q23-P02",
+      "answer": "资料/教学备课母本/逐题备课/M2-2018-Q23.md",
+      "actualRawSHA256": "fa475050bec1997c5e3649a0ca2c94e0e98ebc0127f3f7013aa065273bf715ac"
+    },
+    {
+      "container": "系统原件/资料/教学备课母本/N1训练与补救/训练执行索引.json",
+      "pointer": "/types/160/protectedPacket/publicSupports/1",
+      "rangeId": "M2-2024-Q08-WHOLE",
+      "answer": "资料/教学备课母本/逐题备课/M2-2024-Q08.md",
+      "actualRawSHA256": "61533294e22f80987860d889444c3ecda9740b40ff08264ed12363a7a16cfa1a"
+    },
+    {
+      "container": "系统原件/资料/教学备课母本/N1训练与补救/训练执行索引.json",
+      "pointer": "/types/162/protectedPacket/publicSupports/0",
+      "rangeId": "M2-2024-Q08-WHOLE",
+      "answer": "资料/教学备课母本/逐题备课/M2-2024-Q08.md",
+      "actualRawSHA256": "61533294e22f80987860d889444c3ecda9740b40ff08264ed12363a7a16cfa1a"
+    },
+    {
+      "container": "系统原件/资料/教学备课母本/N1训练与补救/训练执行索引.json",
+      "pointer": "/types/162/protectedPacket/publicSupports/1",
+      "rangeId": "M2-2023-Q08-WHOLE",
+      "answer": "资料/教学备课母本/逐题备课/M2-2023-Q08.md",
+      "actualRawSHA256": "b88e5c3861b852a71a57c5f9e16ee97b1ec04970d1ec8e39dc3fef2b103399e1"
+    },
+    {
+      "container": "系统原件/资料/教学备课母本/N1训练与补救/训练执行索引.json",
+      "pointer": "/types/172/protectedPacket/publicSupports/0",
+      "rangeId": "M2-2023-Q22-P02",
+      "answer": "资料/教学备课母本/逐题备课/M2-2023-Q22.md",
+      "actualRawSHA256": "412aca8d367e6416a02aab8197e47f8fd1a6d08b27748ac37195e7165bad8029"
+    },
+    {
+      "container": "系统原件/资料/教学备课母本/N1训练与补救/训练执行索引.json",
+      "pointer": "/types/172/protectedPacket/publicSupports/1",
+      "rangeId": "M2-2024-Q10-WHOLE",
+      "answer": "资料/教学备课母本/逐题备课/M2-2024-Q10.md",
+      "actualRawSHA256": "47409f3c058f5b08e5d2ad37277b11f9b3abb51c2193f2d0f47fbee202a82dc3"
+    },
+    {
+      "container": "系统原件/资料/教学备课母本/N1训练与补救/训练执行索引.json",
+      "pointer": "/types/176/protectedPacket/publicSupports/0",
+      "rangeId": "M2-2016-Q07-WHOLE",
+      "answer": "资料/教学备课母本/逐题备课/M2-2016-Q07.md",
+      "actualRawSHA256": "ff2e0c1a1743f4ee35a7108981d3d4e3086c2d71afa3a4850f341c22f50ab02d"
+    },
+    {
+      "container": "系统原件/资料/教学备课母本/N1训练与补救/训练执行索引.json",
+      "pointer": "/types/176/protectedPacket/publicSupports/1",
+      "rangeId": "M2-2024-Q10-WHOLE",
+      "answer": "资料/教学备课母本/逐题备课/M2-2024-Q10.md",
+      "actualRawSHA256": "47409f3c058f5b08e5d2ad37277b11f9b3abb51c2193f2d0f47fbee202a82dc3"
+    },
+    {
+      "container": "系统原件/资料/教学备课母本/N1训练与补救/训练执行索引.json",
+      "pointer": "/types/180/protectedPacket/publicSupports/0",
+      "rangeId": "M2-2016-Q23-P01",
+      "answer": "资料/教学备课母本/逐题备课/M2-2016-Q23.md",
+      "actualRawSHA256": "92d937f76c8c1918576505d4a02b7c68507b309bb121567ced6a82562185c036"
+    },
+    {
+      "container": "系统原件/资料/教学备课母本/N1训练与补救/训练执行索引.json",
+      "pointer": "/types/180/protectedPacket/publicSupports/1",
+      "rangeId": "M2-2016-Q23-P02",
+      "answer": "资料/教学备课母本/逐题备课/M2-2016-Q23.md",
+      "actualRawSHA256": "92d937f76c8c1918576505d4a02b7c68507b309bb121567ced6a82562185c036"
+    },
+    {
+      "container": "系统原件/资料/教学备课母本/N1训练与补救/训练执行索引.json",
+      "pointer": "/types/180/protectedPacket/publicSupports/2",
+      "rangeId": "M2-2019-Q22-WHOLE",
+      "answer": "资料/教学备课母本/逐题备课/M2-2019-Q22.md",
+      "actualRawSHA256": "3550dc112030aace164759f3c291109e2858c41b6612c9dae3684c42898c81e2"
+    },
+    {
+      "container": "系统原件/资料/教学备课母本/N1训练与补救/训练执行索引.json",
+      "pointer": "/types/188/protectedPacket/publicSupports/0",
+      "rangeId": "M2-2017-Q23-WHOLE",
+      "answer": "资料/教学备课母本/逐题备课/M2-2017-Q23.md",
+      "actualRawSHA256": "db3b85bd12ed36ed1bcd01807aca77d7bd99d5bd32f965f168092f9cd9da5bf1"
+    },
+    {
+      "container": "系统原件/资料/教学备课母本/N1训练与补救/训练执行索引.json",
+      "pointer": "/types/188/protectedPacket/publicSupports/1",
+      "rangeId": "M2-2025-Q22-P02",
+      "answer": "资料/教学备课母本/逐题备课/M2-2025-Q22.md",
+      "actualRawSHA256": "102f7d4301e3a99bc0afb6c891277a5aa1cecca9b26c6002b7435629c208506e"
+    },
+    {
+      "container": "系统原件/资料/教学备课母本/N1训练与补救/训练执行索引.json",
+      "pointer": "/types/189/protectedPacket/publicSupports/0",
+      "rangeId": "M2-2016-Q22-P02",
+      "answer": "资料/教学备课母本/逐题备课/M2-2016-Q22.md",
+      "actualRawSHA256": "9f331ac23dccac6ca6cc2a132b9685da11f0e697cf2812fefc5aceb5d5251216"
+    },
+    {
+      "container": "系统原件/资料/教学备课母本/N1训练与补救/训练执行索引.json",
+      "pointer": "/types/189/protectedPacket/publicSupports/1",
+      "rangeId": "M2-2023-Q09-WHOLE",
+      "answer": "资料/教学备课母本/逐题备课/M2-2023-Q09.md",
+      "actualRawSHA256": "7400926884200c51685553c9aebe44768c87fc898431a59b41667c18251abf20"
+    },
+    {
+      "container": "系统原件/资料/教学备课母本/N1训练与补救/训练执行索引.json",
+      "pointer": "/protectedOnlyPackets/0/publicSupports/0",
+      "rangeId": "M2-2016-Q01-WHOLE",
+      "answer": "资料/教学备课母本/逐题备课/M2-2016-Q01.md",
+      "actualRawSHA256": "d1c76cbb15e6537434cf56362cc082dcb39a2cd48af9f9e9a96fb2fa5103a852"
+    },
+    {
+      "container": "系统原件/资料/教学备课母本/N1训练与补救/训练执行索引.json",
+      "pointer": "/protectedOnlyPackets/0/publicSupports/1",
+      "rangeId": "M2-2023-Q03-WHOLE",
+      "answer": "资料/教学备课母本/逐题备课/M2-2023-Q03.md",
+      "actualRawSHA256": "d3b31658ed2d227bf0469e2625fda18c960538a074d59090109e2d3a6ca1039a"
+    },
+    {
+      "container": "系统原件/资料/教学备课母本/N1训练与补救/训练执行索引.json",
+      "pointer": "/protectedOnlyPackets/1/publicSupports/0",
+      "rangeId": "M2-2017-Q03-WHOLE",
+      "answer": "资料/教学备课母本/逐题备课/M2-2017-Q03.md",
+      "actualRawSHA256": "b96707d73300d9769968a2e6d00fa8aef9e77ee30be6ed5960be67c28be29ece"
+    },
+    {
+      "container": "系统原件/资料/教学备课母本/N1训练与补救/训练执行索引.json",
+      "pointer": "/protectedOnlyPackets/1/publicSupports/1",
+      "rangeId": "M2-2024-Q04-WHOLE",
+      "answer": "资料/教学备课母本/逐题备课/M2-2024-Q04.md",
+      "actualRawSHA256": "857b38ba6e82c4271ff0bd016a4fa4e3271743a108ae784861ffab1d0f7d278a"
+    },
+    {
+      "container": "系统原件/资料/教学备课母本/N1训练与补救/训练执行索引.json",
+      "pointer": "/protectedOnlyPackets/2/publicSupports/0",
+      "rangeId": "M2-2016-Q10-WHOLE",
+      "answer": "资料/教学备课母本/逐题备课/M2-2016-Q10.md",
+      "actualRawSHA256": "719e0b7a69c3921a4ee90ab973d9ad73b33791e8600f5d5f7ae9f3ee8dba6763"
+    },
+    {
+      "container": "系统原件/资料/教学备课母本/N1训练与补救/训练执行索引.json",
+      "pointer": "/protectedOnlyPackets/2/publicSupports/1",
+      "rangeId": "M2-2017-Q17-WHOLE",
+      "answer": "资料/教学备课母本/逐题备课/M2-2017-Q17.md",
+      "actualRawSHA256": "537f1b15a65f2e27d186ba8992bf59f0ea366cb58c908e71d2fcfcc16c3c3050"
+    },
+    {
+      "container": "系统原件/资料/教学备课母本/N1训练与补救/训练执行索引.json",
+      "pointer": "/protectedOnlyPackets/3/publicSupports/0",
+      "rangeId": "M2-2020-Q10-WHOLE",
+      "answer": "资料/教学备课母本/逐题备课/M2-2020-Q10.md",
+      "actualRawSHA256": "1d329b6424c2e5c094c8622c3c461ea40bd358aee668ea09473ee50c13ebdd5a"
+    },
+    {
+      "container": "系统原件/资料/教学备课母本/N1训练与补救/训练执行索引.json",
+      "pointer": "/protectedOnlyPackets/3/publicSupports/1",
+      "rangeId": "M2-2024-Q17-WHOLE",
+      "answer": "资料/教学备课母本/逐题备课/M2-2024-Q17.md",
+      "actualRawSHA256": "f9da9222f8f31249de4dbbb76438e6f6652a2a2445fd9493dd0e813d1fc21952"
+    },
+    {
+      "container": "系统原件/资料/教学备课母本/N1训练与补救/训练执行索引.json",
+      "pointer": "/protectedOnlyPackets/4/publicSupports/0",
+      "rangeId": "M2-2016-Q15-WHOLE",
+      "answer": "资料/教学备课母本/逐题备课/M2-2016-Q15.md",
+      "actualRawSHA256": "68d64a5654d9c37f0e10356c68120682ae747040ca7923b2dd122e5df63338d9"
+    },
+    {
+      "container": "系统原件/资料/教学备课母本/N1训练与补救/训练执行索引.json",
+      "pointer": "/protectedOnlyPackets/4/publicSupports/1",
+      "rangeId": "M2-2019-Q01-WHOLE",
+      "answer": "资料/教学备课母本/逐题备课/M2-2019-Q01.md",
+      "actualRawSHA256": "a018a1265ea5e40941a41dc9a90af1ee47ca7ecceb875502666b42f4ed74142c"
+    },
+    {
+      "container": "系统原件/资料/教学备课母本/N1训练与补救/训练执行索引.json",
+      "pointer": "/protectedOnlyPackets/5/publicSupports/0",
+      "rangeId": "M2-2017-Q01-WHOLE",
+      "answer": "资料/教学备课母本/逐题备课/M2-2017-Q01.md",
+      "actualRawSHA256": "898a9005dc7484337ef0d1dad0c2d05826f1290b7b3742be95e70a47133780a9"
+    },
+    {
+      "container": "系统原件/资料/教学备课母本/N1训练与补救/训练执行索引.json",
+      "pointer": "/protectedOnlyPackets/5/publicSupports/1",
+      "rangeId": "M2-2023-Q05-WHOLE",
+      "answer": "资料/教学备课母本/逐题备课/M2-2023-Q05.md",
+      "actualRawSHA256": "8e82b69920475021b1adad9a5ca38627d1d20c6caa945fdca407b33d49890cf3"
+    },
+    {
+      "container": "系统原件/资料/教学备课母本/N1训练与补救/训练执行索引.json",
+      "pointer": "/protectedOnlyPackets/6/publicSupports/0",
+      "rangeId": "M2-2023-Q14-WHOLE",
+      "answer": "资料/教学备课母本/逐题备课/M2-2023-Q14.md",
+      "actualRawSHA256": "f3ce517eaa2ec195aa3244afe982ddb75783413fd9adb173c9eeb7a3124fc1d2"
+    },
+    {
+      "container": "系统原件/资料/教学备课母本/N1训练与补救/训练执行索引.json",
+      "pointer": "/protectedOnlyPackets/6/publicSupports/1",
+      "rangeId": "M2-2023-Q13-WHOLE",
+      "answer": "资料/教学备课母本/逐题备课/M2-2023-Q13.md",
+      "actualRawSHA256": "20f75b4594fbbb017fd2d871b097250bcc3a6576b9a3d16f1025c07cca9c0bbd"
+    },
+    {
+      "container": "系统原件/资料/教学备课母本/N1训练与补救/训练执行索引.json",
+      "pointer": "/protectedOnlyPackets/7/publicSupports/0",
+      "rangeId": "M2-2023-Q14-WHOLE",
+      "answer": "资料/教学备课母本/逐题备课/M2-2023-Q14.md",
+      "actualRawSHA256": "f3ce517eaa2ec195aa3244afe982ddb75783413fd9adb173c9eeb7a3124fc1d2"
+    },
+    {
+      "container": "系统原件/资料/教学备课母本/N1训练与补救/训练执行索引.json",
+      "pointer": "/protectedOnlyPackets/7/publicSupports/1",
+      "rangeId": "M2-2019-Q10-WHOLE",
+      "answer": "资料/教学备课母本/逐题备课/M2-2019-Q10.md",
+      "actualRawSHA256": "be1af68a9adbdda64c3c5f86979d70ba73bc55069341d63e27be3f960275e37b"
+    },
+    {
+      "container": "系统原件/资料/教学备课母本/N1训练与补救/训练执行索引.json",
+      "pointer": "/protectedOnlyPackets/8/publicSupports/0",
+      "rangeId": "M2-2019-Q01-WHOLE",
+      "answer": "资料/教学备课母本/逐题备课/M2-2019-Q01.md",
+      "actualRawSHA256": "a018a1265ea5e40941a41dc9a90af1ee47ca7ecceb875502666b42f4ed74142c"
+    },
+    {
+      "container": "系统原件/资料/教学备课母本/N1训练与补救/训练执行索引.json",
+      "pointer": "/protectedOnlyPackets/8/publicSupports/1",
+      "rangeId": "M2-2016-Q15-WHOLE",
+      "answer": "资料/教学备课母本/逐题备课/M2-2016-Q15.md",
+      "actualRawSHA256": "68d64a5654d9c37f0e10356c68120682ae747040ca7923b2dd122e5df63338d9"
+    },
+    {
+      "container": "系统原件/资料/教学备课母本/N1训练与补救/训练执行索引.json",
+      "pointer": "/protectedOnlyPackets/9/publicSupports/0",
+      "rangeId": "M2-2018-Q13-WHOLE",
+      "answer": "资料/教学备课母本/逐题备课/M2-2018-Q13.md",
+      "actualRawSHA256": "b1149d39eebd7942f97ecc2c4498b033ac09b7f3813e39c14026f21689a99060"
+    },
+    {
+      "container": "系统原件/资料/教学备课母本/N1训练与补救/训练执行索引.json",
+      "pointer": "/protectedOnlyPackets/9/publicSupports/1",
+      "rangeId": "M2-2023-Q13-WHOLE",
+      "answer": "资料/教学备课母本/逐题备课/M2-2023-Q13.md",
+      "actualRawSHA256": "20f75b4594fbbb017fd2d871b097250bcc3a6576b9a3d16f1025c07cca9c0bbd"
+    },
+    {
+      "container": "系统原件/资料/教学备课母本/N1训练与补救/训练执行索引.json",
+      "pointer": "/protectedOnlyPackets/10/publicSupports/0",
+      "rangeId": "M2-2017-Q16-WHOLE",
+      "answer": "资料/教学备课母本/逐题备课/M2-2017-Q16.md",
+      "actualRawSHA256": "8d73510766dfd26e46df07590841890b497e9dd5bd36407bd32844f4e29bcefe"
+    },
+    {
+      "container": "系统原件/资料/教学备课母本/N1训练与补救/训练执行索引.json",
+      "pointer": "/protectedOnlyPackets/10/publicSupports/1",
+      "rangeId": "M2-2020-Q11-WHOLE",
+      "answer": "资料/教学备课母本/逐题备课/M2-2020-Q11.md",
+      "actualRawSHA256": "8b7eab1e9361d1d976bf69174f8babf861ae7f91a1d756a699d7afba09a4ac2c"
+    },
+    {
+      "container": "系统原件/资料/教学备课母本/N1训练与补救/训练执行索引.json",
+      "pointer": "/protectedOnlyPackets/11/publicSupports/0",
+      "rangeId": "M2-2020-Q11-WHOLE",
+      "answer": "资料/教学备课母本/逐题备课/M2-2020-Q11.md",
+      "actualRawSHA256": "8b7eab1e9361d1d976bf69174f8babf861ae7f91a1d756a699d7afba09a4ac2c"
+    },
+    {
+      "container": "系统原件/资料/教学备课母本/N1训练与补救/训练执行索引.json",
+      "pointer": "/protectedOnlyPackets/11/publicSupports/1",
+      "rangeId": "M2-2017-Q16-WHOLE",
+      "answer": "资料/教学备课母本/逐题备课/M2-2017-Q16.md",
+      "actualRawSHA256": "8d73510766dfd26e46df07590841890b497e9dd5bd36407bd32844f4e29bcefe"
+    },
+    {
+      "container": "系统原件/资料/教学备课母本/N1训练与补救/训练执行索引.json",
+      "pointer": "/protectedOnlyPackets/12/publicSupports/0",
+      "rangeId": "M2-2018-Q10-WHOLE",
+      "answer": "资料/教学备课母本/逐题备课/M2-2018-Q10.md",
+      "actualRawSHA256": "d0e678a9a0ffdef38c15bcd14fd892c838fbb34500145c5be8a8b7d15c7bf985"
+    },
+    {
+      "container": "系统原件/资料/教学备课母本/N1训练与补救/训练执行索引.json",
+      "pointer": "/protectedOnlyPackets/12/publicSupports/1",
+      "rangeId": "M2-2023-Q07-WHOLE",
+      "answer": "资料/教学备课母本/逐题备课/M2-2023-Q07.md",
+      "actualRawSHA256": "6fed1db067e7a17389be9e94ee5547d4c0ee83102f02fe327a4701075e7ea8fb"
+    },
+    {
+      "container": "系统原件/资料/教学备课母本/N1训练与补救/训练执行索引.json",
+      "pointer": "/protectedOnlyPackets/13/publicSupports/0",
+      "rangeId": "M2-2019-Q15-WHOLE",
+      "answer": "资料/教学备课母本/逐题备课/M2-2019-Q15.md",
+      "actualRawSHA256": "3f238d381d1e9dea0756018624effbdd5d7cd84e4b4f535bad86da5f4c53202b"
+    },
+    {
+      "container": "系统原件/资料/教学备课母本/N1训练与补救/训练执行索引.json",
+      "pointer": "/protectedOnlyPackets/13/publicSupports/1",
+      "rangeId": "M2-2020-Q15-WHOLE",
+      "answer": "资料/教学备课母本/逐题备课/M2-2020-Q15.md",
+      "actualRawSHA256": "2329f8407b70458ac47dd8ba226c35b8b5c5989f168f1cfdae5ac1541463267b"
+    },
+    {
+      "container": "系统原件/资料/教学备课母本/N1训练与补救/训练执行索引.json",
+      "pointer": "/protectedOnlyPackets/14/publicSupports/0",
+      "rangeId": "M2-2025-Q07-WHOLE",
+      "answer": "资料/教学备课母本/逐题备课/M2-2025-Q07.md",
+      "actualRawSHA256": "4122fa968f13f9152425e4b1d2ececf3b26b93516ec54f3e9f6277e589ceb049"
+    },
+    {
+      "container": "系统原件/资料/教学备课母本/N1训练与补救/训练执行索引.json",
+      "pointer": "/protectedOnlyPackets/14/publicSupports/1",
+      "rangeId": "M2-2023-Q07-WHOLE",
+      "answer": "资料/教学备课母本/逐题备课/M2-2023-Q07.md",
+      "actualRawSHA256": "6fed1db067e7a17389be9e94ee5547d4c0ee83102f02fe327a4701075e7ea8fb"
+    },
+    {
+      "container": "系统原件/资料/教学备课母本/N1训练与补救/训练执行索引.json",
+      "pointer": "/protectedOnlyPackets/15/publicSupports/0",
+      "rangeId": "M2-2016-Q21-P02",
+      "answer": "资料/教学备课母本/逐题备课/M2-2016-Q21.md",
+      "actualRawSHA256": "ae6e85bd8cdfd1709b6dc78379ba1c4793b1601709226ccbce0b73750f1f51ed"
+    },
+    {
+      "container": "系统原件/资料/教学备课母本/N1训练与补救/训练执行索引.json",
+      "pointer": "/protectedOnlyPackets/15/publicSupports/1",
+      "rangeId": "M2-2019-Q15-WHOLE",
+      "answer": "资料/教学备课母本/逐题备课/M2-2019-Q15.md",
+      "actualRawSHA256": "3f238d381d1e9dea0756018624effbdd5d7cd84e4b4f535bad86da5f4c53202b"
+    },
+    {
+      "container": "系统原件/资料/教学备课母本/N1训练与补救/训练执行索引.json",
+      "pointer": "/protectedOnlyPackets/16/publicSupports/0",
+      "rangeId": "M2-2025-Q21-WHOLE",
+      "answer": "资料/教学备课母本/逐题备课/M2-2025-Q21.md",
+      "actualRawSHA256": "ac6c17cba90c197c67e29b513b781d7480a1501c23f8951edad24093608aff5c"
+    },
+    {
+      "container": "系统原件/资料/教学备课母本/N1训练与补救/训练执行索引.json",
+      "pointer": "/protectedOnlyPackets/16/publicSupports/1",
+      "rangeId": "M2-2024-Q21-P01",
+      "answer": "资料/教学备课母本/逐题备课/M2-2024-Q21.md",
+      "actualRawSHA256": "645cd2e821c36fcac117a969bdb341fb23e2509f7150d78fa62b158402fddfcb"
+    },
+    {
+      "container": "系统原件/资料/教学备课母本/N1训练与补救/训练执行索引.json",
+      "pointer": "/protectedOnlyPackets/16/publicSupports/2",
+      "rangeId": "M2-2024-Q21-P02",
+      "answer": "资料/教学备课母本/逐题备课/M2-2024-Q21.md",
+      "actualRawSHA256": "645cd2e821c36fcac117a969bdb341fb23e2509f7150d78fa62b158402fddfcb"
+    },
+    {
+      "container": "系统原件/资料/教学备课母本/N1训练与补救/训练执行索引.json",
+      "pointer": "/protectedOnlyPackets/17/publicSupports/0",
+      "rangeId": "M2-2020-Q10-WHOLE",
+      "answer": "资料/教学备课母本/逐题备课/M2-2020-Q10.md",
+      "actualRawSHA256": "1d329b6424c2e5c094c8622c3c461ea40bd358aee668ea09473ee50c13ebdd5a"
+    },
+    {
+      "container": "系统原件/资料/教学备课母本/N1训练与补救/训练执行索引.json",
+      "pointer": "/protectedOnlyPackets/17/publicSupports/1",
+      "rangeId": "M2-2020-Q16-WHOLE",
+      "answer": "资料/教学备课母本/逐题备课/M2-2020-Q16.md",
+      "actualRawSHA256": "7856b37116e5a3f2cb3a93e663ac78426be518ffdfc74c0f8a99a7527896e180"
+    },
+    {
+      "container": "系统原件/资料/教学备课母本/N1训练与补救/训练执行索引.json",
+      "pointer": "/protectedOnlyPackets/18/publicSupports/0",
+      "rangeId": "M2-2016-Q03-WHOLE",
+      "answer": "资料/教学备课母本/逐题备课/M2-2016-Q03.md",
+      "actualRawSHA256": "91c3a069b6785309c122ab881cf7662d3979dca363b8fafb0bf2ed1a4758441b"
+    },
+    {
+      "container": "系统原件/资料/教学备课母本/N1训练与补救/训练执行索引.json",
+      "pointer": "/protectedOnlyPackets/18/publicSupports/1",
+      "rangeId": "M2-2025-Q11-WHOLE",
+      "answer": "资料/教学备课母本/逐题备课/M2-2025-Q11.md",
+      "actualRawSHA256": "716fcd5a62d6b97e1e00cdfb3b7314eb4ba199d20816c65a63401b64bd5cec34"
+    },
+    {
+      "container": "系统原件/资料/教学备课母本/N1训练与补救/训练执行索引.json",
+      "pointer": "/protectedOnlyPackets/19/publicSupports/0",
+      "rangeId": "M2-2019-Q04-WHOLE",
+      "answer": "资料/教学备课母本/逐题备课/M2-2019-Q04.md",
+      "actualRawSHA256": "1e063672913a2299a102df6b3d13882d68f6ddc36f685bf843e006cc2b5bd46d"
+    },
+    {
+      "container": "系统原件/资料/教学备课母本/N1训练与补救/训练执行索引.json",
+      "pointer": "/protectedOnlyPackets/19/publicSupports/1",
+      "rangeId": "M2-2017-Q04-WHOLE",
+      "answer": "资料/教学备课母本/逐题备课/M2-2017-Q04.md",
+      "actualRawSHA256": "20d4d95822d3d56025f973b4c1baedc66da4cf51fcd4fb8069491cdd8f2673ff"
+    },
+    {
+      "container": "系统原件/资料/教学备课母本/N1训练与补救/训练执行索引.json",
+      "pointer": "/protectedOnlyPackets/20/publicSupports/0",
+      "rangeId": "M2-2016-Q11-WHOLE",
+      "answer": "资料/教学备课母本/逐题备课/M2-2016-Q11.md",
+      "actualRawSHA256": "407d635b77218c45b749693c0b4a9b08e88902b27d72636aea41246f7a65b02c"
+    },
+    {
+      "container": "系统原件/资料/教学备课母本/N1训练与补救/训练执行索引.json",
+      "pointer": "/protectedOnlyPackets/20/publicSupports/1",
+      "rangeId": "M2-2019-Q04-WHOLE",
+      "answer": "资料/教学备课母本/逐题备课/M2-2019-Q04.md",
+      "actualRawSHA256": "1e063672913a2299a102df6b3d13882d68f6ddc36f685bf843e006cc2b5bd46d"
+    },
+    {
+      "container": "系统原件/资料/教学备课母本/N1训练与补救/训练执行索引.json",
+      "pointer": "/protectedOnlyPackets/21/publicSupports/0",
+      "rangeId": "M2-2018-Q16-P01",
+      "answer": "资料/教学备课母本/逐题备课/M2-2018-Q16.md",
+      "actualRawSHA256": "66b3dd87aebced8765f2260741d91e51d735100b608d08e065856b63b0bca889"
+    },
+    {
+      "container": "系统原件/资料/教学备课母本/N1训练与补救/训练执行索引.json",
+      "pointer": "/protectedOnlyPackets/21/publicSupports/1",
+      "rangeId": "M2-2019-Q12-WHOLE",
+      "answer": "资料/教学备课母本/逐题备课/M2-2019-Q12.md",
+      "actualRawSHA256": "c98c46b8c3c0256e718662c7ff288dde9ea88e8507357d411a0b3e23f9d1f033"
+    },
+    {
+      "container": "系统原件/资料/教学备课母本/N1训练与补救/训练执行索引.json",
+      "pointer": "/protectedOnlyPackets/21/publicSupports/2",
+      "rangeId": "M2-2016-Q20-WHOLE",
+      "answer": "资料/教学备课母本/逐题备课/M2-2016-Q20.md",
+      "actualRawSHA256": "e9f5f6584bcca2c56d1f646f010686a97464ff04a3b76671492262a1561b15d6"
+    },
+    {
+      "container": "系统原件/资料/教学备课母本/N1训练与补救/训练执行索引.json",
+      "pointer": "/protectedOnlyPackets/22/publicSupports/0",
+      "rangeId": "M2-2019-Q17-P01",
+      "answer": "资料/教学备课母本/逐题备课/M2-2019-Q17.md",
+      "actualRawSHA256": "450e520b4c95b1da51e28e4abf44fdb48a364fc9e5253db623d6f210bd91505b"
+    },
+    {
+      "container": "系统原件/资料/教学备课母本/N1训练与补救/训练执行索引.json",
+      "pointer": "/protectedOnlyPackets/22/publicSupports/1",
+      "rangeId": "M2-2019-Q12-WHOLE",
+      "answer": "资料/教学备课母本/逐题备课/M2-2019-Q12.md",
+      "actualRawSHA256": "c98c46b8c3c0256e718662c7ff288dde9ea88e8507357d411a0b3e23f9d1f033"
+    },
+    {
+      "container": "系统原件/资料/教学备课母本/N1训练与补救/训练执行索引.json",
+      "pointer": "/protectedOnlyPackets/23/publicSupports/0",
+      "rangeId": "M2-2017-Q20-WHOLE",
+      "answer": "资料/教学备课母本/逐题备课/M2-2017-Q20.md",
+      "actualRawSHA256": "6bf10b998bd3e3b38a07f1e38ebc58cb6da4bb4cad32f0587186fcdaa30e5abc"
+    },
+    {
+      "container": "系统原件/资料/教学备课母本/N1训练与补救/训练执行索引.json",
+      "pointer": "/protectedOnlyPackets/23/publicSupports/1",
+      "rangeId": "M2-2023-Q20-WHOLE",
+      "answer": "资料/教学备课母本/逐题备课/M2-2023-Q20.md",
+      "actualRawSHA256": "e52ddf7c95ee2d729a61f14ea1dd5708921039dba1f0c853f6fecd23ef26cc5d"
+    },
+    {
+      "container": "系统原件/资料/教学备课母本/N1训练与补救/训练执行索引.json",
+      "pointer": "/protectedOnlyPackets/24/publicSupports/0",
+      "rangeId": "M2-2023-Q07-WHOLE",
+      "answer": "资料/教学备课母本/逐题备课/M2-2023-Q07.md",
+      "actualRawSHA256": "6fed1db067e7a17389be9e94ee5547d4c0ee83102f02fe327a4701075e7ea8fb"
+    },
+    {
+      "container": "系统原件/资料/教学备课母本/N1训练与补救/训练执行索引.json",
+      "pointer": "/protectedOnlyPackets/24/publicSupports/1",
+      "rangeId": "M2-2023-Q19-P01",
+      "answer": "资料/教学备课母本/逐题备课/M2-2023-Q19.md",
+      "actualRawSHA256": "c79596652d8ab7218e9c682061d403fbb063ff84a754d8ced470fe44d8651b5e"
+    },
+    {
+      "container": "系统原件/资料/教学备课母本/N1训练与补救/训练执行索引.json",
+      "pointer": "/protectedOnlyPackets/24/publicSupports/2",
+      "rangeId": "M2-2023-Q19-P02",
+      "answer": "资料/教学备课母本/逐题备课/M2-2023-Q19.md",
+      "actualRawSHA256": "c79596652d8ab7218e9c682061d403fbb063ff84a754d8ced470fe44d8651b5e"
+    },
+    {
+      "container": "系统原件/资料/教学备课母本/N1训练与补救/训练执行索引.json",
+      "pointer": "/protectedOnlyPackets/25/publicSupports/0",
+      "rangeId": "M2-2016-Q22-P01",
+      "answer": "资料/教学备课母本/逐题备课/M2-2016-Q22.md",
+      "actualRawSHA256": "9f331ac23dccac6ca6cc2a132b9685da11f0e697cf2812fefc5aceb5d5251216"
+    },
+    {
+      "container": "系统原件/资料/教学备课母本/N1训练与补救/训练执行索引.json",
+      "pointer": "/protectedOnlyPackets/25/publicSupports/1",
+      "rangeId": "M2-2018-Q22-P01",
+      "answer": "资料/教学备课母本/逐题备课/M2-2018-Q22.md",
+      "actualRawSHA256": "93a2632559a15136ba2c1da8185c740df2b6048fec45f90e6ddfbaf479f9ea2d"
+    },
+    {
+      "container": "系统原件/资料/教学备课母本/N1训练与补救/训练执行索引.json",
+      "pointer": "/protectedOnlyPackets/26/publicSupports/0",
+      "rangeId": "M2-2019-Q22-WHOLE",
+      "answer": "资料/教学备课母本/逐题备课/M2-2019-Q22.md",
+      "actualRawSHA256": "3550dc112030aace164759f3c291109e2858c41b6612c9dae3684c42898c81e2"
+    },
+    {
+      "container": "系统原件/资料/教学备课母本/N1训练与补救/训练执行索引.json",
+      "pointer": "/protectedOnlyPackets/26/publicSupports/1",
+      "rangeId": "M2-2024-Q22-P01",
+      "answer": "资料/教学备课母本/逐题备课/M2-2024-Q22.md",
+      "actualRawSHA256": "472953a5af24c51bfdaa67cacb12950c4c2d671a9344c523dfc8b911180543be"
+    },
+    {
+      "container": "系统原件/资料/教学备课母本/N1训练与补救/训练执行索引.json",
+      "pointer": "/protectedOnlyPackets/27/publicSupports/0",
+      "rangeId": "M2-2025-Q09-WHOLE",
+      "answer": "资料/教学备课母本/逐题备课/M2-2025-Q09.md",
+      "actualRawSHA256": "8e528a596624db4045ed5db988c5dd66cdd8377b462b89a7d9ebb24d03fc56e5"
+    },
+    {
+      "container": "系统原件/资料/教学备课母本/N1训练与补救/训练执行索引.json",
+      "pointer": "/protectedOnlyPackets/27/publicSupports/1",
+      "rangeId": "M2-2018-Q23-P02",
+      "answer": "资料/教学备课母本/逐题备课/M2-2018-Q23.md",
+      "actualRawSHA256": "fa475050bec1997c5e3649a0ca2c94e0e98ebc0127f3f7013aa065273bf715ac"
+    },
+    {
+      "container": "系统原件/资料/教学备课母本/N1训练与补救/训练执行索引.json",
+      "pointer": "/protectedOnlyPackets/28/publicSupports/0",
+      "rangeId": "M2-2025-Q10-WHOLE",
+      "answer": "资料/教学备课母本/逐题备课/M2-2025-Q10.md",
+      "actualRawSHA256": "8d055e82d9392b06b25f89061316201f917f7a185a2405f655a31d5c37384b48"
+    },
+    {
+      "container": "系统原件/资料/教学备课母本/N1训练与补救/训练执行索引.json",
+      "pointer": "/protectedOnlyPackets/28/publicSupports/1",
+      "rangeId": "M2-2024-Q10-WHOLE",
+      "answer": "资料/教学备课母本/逐题备课/M2-2024-Q10.md",
+      "actualRawSHA256": "47409f3c058f5b08e5d2ad37277b11f9b3abb51c2193f2d0f47fbee202a82dc3"
+    },
+    {
+      "container": "系统原件/资料/教学备课母本/N1训练与补救/训练执行索引.json",
+      "pointer": "/protectedOnlyPackets/29/publicSupports/0",
+      "rangeId": "M2-2024-Q16-WHOLE",
+      "answer": "资料/教学备课母本/逐题备课/M2-2024-Q16.md",
+      "actualRawSHA256": "c0fd594c2bdb3147a4573661c1e53c9ad89a1ec1efbf34b6c8802a4ceb75b165"
+    },
+    {
+      "container": "系统原件/资料/教学备课母本/N1训练与补救/训练执行索引.json",
+      "pointer": "/protectedOnlyPackets/29/publicSupports/1",
+      "rangeId": "M2-2019-Q22-WHOLE",
+      "answer": "资料/教学备课母本/逐题备课/M2-2019-Q22.md",
+      "actualRawSHA256": "3550dc112030aace164759f3c291109e2858c41b6612c9dae3684c42898c81e2"
+    },
+    {
+      "container": "系统原件/资料/教学备课母本/N1训练与补救/训练执行索引.json",
+      "pointer": "/protectedOnlyPackets/30/publicSupports/0",
+      "rangeId": "M2-2020-Q14-WHOLE",
+      "answer": "资料/教学备课母本/逐题备课/M2-2020-Q14.md",
+      "actualRawSHA256": "56406c1bfae26d6902f80477b1020e55b89d89e71770ec389a48af86a88013e2"
+    },
+    {
+      "container": "系统原件/资料/教学备课母本/N1训练与补救/训练执行索引.json",
+      "pointer": "/protectedOnlyPackets/30/publicSupports/1",
+      "rangeId": "M2-2019-Q14-WHOLE",
+      "answer": "资料/教学备课母本/逐题备课/M2-2019-Q14.md",
+      "actualRawSHA256": "a837c0b733b28608184d69732a4d9ec476511a8e289a651f8d8d1939315281ca"
+    },
+    {
+      "container": "系统原件/资料/教学备课母本/N1训练与补救/训练执行索引.json",
+      "pointer": "/protectedOnlyPackets/31/publicSupports/0",
+      "rangeId": "M2-2018-Q23-P02",
+      "answer": "资料/教学备课母本/逐题备课/M2-2018-Q23.md",
+      "actualRawSHA256": "fa475050bec1997c5e3649a0ca2c94e0e98ebc0127f3f7013aa065273bf715ac"
+    },
+    {
+      "container": "系统原件/资料/教学备课母本/N1训练与补救/训练执行索引.json",
+      "pointer": "/protectedOnlyPackets/31/publicSupports/1",
+      "rangeId": "M2-2024-Q08-WHOLE",
+      "answer": "资料/教学备课母本/逐题备课/M2-2024-Q08.md",
+      "actualRawSHA256": "61533294e22f80987860d889444c3ecda9740b40ff08264ed12363a7a16cfa1a"
+    },
+    {
+      "container": "系统原件/资料/教学备课母本/N1训练与补救/训练执行索引.json",
+      "pointer": "/protectedOnlyPackets/32/publicSupports/0",
+      "rangeId": "M2-2024-Q08-WHOLE",
+      "answer": "资料/教学备课母本/逐题备课/M2-2024-Q08.md",
+      "actualRawSHA256": "61533294e22f80987860d889444c3ecda9740b40ff08264ed12363a7a16cfa1a"
+    },
+    {
+      "container": "系统原件/资料/教学备课母本/N1训练与补救/训练执行索引.json",
+      "pointer": "/protectedOnlyPackets/32/publicSupports/1",
+      "rangeId": "M2-2023-Q08-WHOLE",
+      "answer": "资料/教学备课母本/逐题备课/M2-2023-Q08.md",
+      "actualRawSHA256": "b88e5c3861b852a71a57c5f9e16ee97b1ec04970d1ec8e39dc3fef2b103399e1"
+    },
+    {
+      "container": "系统原件/资料/教学备课母本/N1训练与补救/训练执行索引.json",
+      "pointer": "/protectedOnlyPackets/33/publicSupports/0",
+      "rangeId": "M2-2023-Q22-P02",
+      "answer": "资料/教学备课母本/逐题备课/M2-2023-Q22.md",
+      "actualRawSHA256": "412aca8d367e6416a02aab8197e47f8fd1a6d08b27748ac37195e7165bad8029"
+    },
+    {
+      "container": "系统原件/资料/教学备课母本/N1训练与补救/训练执行索引.json",
+      "pointer": "/protectedOnlyPackets/33/publicSupports/1",
+      "rangeId": "M2-2024-Q10-WHOLE",
+      "answer": "资料/教学备课母本/逐题备课/M2-2024-Q10.md",
+      "actualRawSHA256": "47409f3c058f5b08e5d2ad37277b11f9b3abb51c2193f2d0f47fbee202a82dc3"
+    },
+    {
+      "container": "系统原件/资料/教学备课母本/N1训练与补救/训练执行索引.json",
+      "pointer": "/protectedOnlyPackets/34/publicSupports/0",
+      "rangeId": "M2-2016-Q07-WHOLE",
+      "answer": "资料/教学备课母本/逐题备课/M2-2016-Q07.md",
+      "actualRawSHA256": "ff2e0c1a1743f4ee35a7108981d3d4e3086c2d71afa3a4850f341c22f50ab02d"
+    },
+    {
+      "container": "系统原件/资料/教学备课母本/N1训练与补救/训练执行索引.json",
+      "pointer": "/protectedOnlyPackets/34/publicSupports/1",
+      "rangeId": "M2-2024-Q10-WHOLE",
+      "answer": "资料/教学备课母本/逐题备课/M2-2024-Q10.md",
+      "actualRawSHA256": "47409f3c058f5b08e5d2ad37277b11f9b3abb51c2193f2d0f47fbee202a82dc3"
+    },
+    {
+      "container": "系统原件/资料/教学备课母本/N1训练与补救/训练执行索引.json",
+      "pointer": "/protectedOnlyPackets/35/publicSupports/0",
+      "rangeId": "M2-2016-Q23-P01",
+      "answer": "资料/教学备课母本/逐题备课/M2-2016-Q23.md",
+      "actualRawSHA256": "92d937f76c8c1918576505d4a02b7c68507b309bb121567ced6a82562185c036"
+    },
+    {
+      "container": "系统原件/资料/教学备课母本/N1训练与补救/训练执行索引.json",
+      "pointer": "/protectedOnlyPackets/35/publicSupports/1",
+      "rangeId": "M2-2016-Q23-P02",
+      "answer": "资料/教学备课母本/逐题备课/M2-2016-Q23.md",
+      "actualRawSHA256": "92d937f76c8c1918576505d4a02b7c68507b309bb121567ced6a82562185c036"
+    },
+    {
+      "container": "系统原件/资料/教学备课母本/N1训练与补救/训练执行索引.json",
+      "pointer": "/protectedOnlyPackets/35/publicSupports/2",
+      "rangeId": "M2-2019-Q22-WHOLE",
+      "answer": "资料/教学备课母本/逐题备课/M2-2019-Q22.md",
+      "actualRawSHA256": "3550dc112030aace164759f3c291109e2858c41b6612c9dae3684c42898c81e2"
+    },
+    {
+      "container": "系统原件/资料/教学备课母本/N1训练与补救/训练执行索引.json",
+      "pointer": "/protectedOnlyPackets/36/publicSupports/0",
+      "rangeId": "M2-2017-Q23-WHOLE",
+      "answer": "资料/教学备课母本/逐题备课/M2-2017-Q23.md",
+      "actualRawSHA256": "db3b85bd12ed36ed1bcd01807aca77d7bd99d5bd32f965f168092f9cd9da5bf1"
+    },
+    {
+      "container": "系统原件/资料/教学备课母本/N1训练与补救/训练执行索引.json",
+      "pointer": "/protectedOnlyPackets/36/publicSupports/1",
+      "rangeId": "M2-2025-Q22-P02",
+      "answer": "资料/教学备课母本/逐题备课/M2-2025-Q22.md",
+      "actualRawSHA256": "102f7d4301e3a99bc0afb6c891277a5aa1cecca9b26c6002b7435629c208506e"
+    },
+    {
+      "container": "系统原件/资料/教学备课母本/N1训练与补救/训练执行索引.json",
+      "pointer": "/protectedOnlyPackets/37/publicSupports/0",
+      "rangeId": "M2-2016-Q22-P02",
+      "answer": "资料/教学备课母本/逐题备课/M2-2016-Q22.md",
+      "actualRawSHA256": "9f331ac23dccac6ca6cc2a132b9685da11f0e697cf2812fefc5aceb5d5251216"
+    },
+    {
+      "container": "系统原件/资料/教学备课母本/N1训练与补救/训练执行索引.json",
+      "pointer": "/protectedOnlyPackets/37/publicSupports/1",
+      "rangeId": "M2-2023-Q09-WHOLE",
+      "answer": "资料/教学备课母本/逐题备课/M2-2023-Q09.md",
+      "actualRawSHA256": "7400926884200c51685553c9aebe44768c87fc898431a59b41667c18251abf20"
+    },
+    {
+      "container": "系统原件/资料/教学备课母本/同型训练索引.json",
+      "pointer": "/groups/3/N1ExecutionPlan/protectedPacket/publicSupports/0",
+      "rangeId": "M2-2016-Q01-WHOLE",
+      "answer": "资料/教学备课母本/逐题备课/M2-2016-Q01.md",
+      "actualRawSHA256": "d1c76cbb15e6537434cf56362cc082dcb39a2cd48af9f9e9a96fb2fa5103a852"
+    },
+    {
+      "container": "系统原件/资料/教学备课母本/同型训练索引.json",
+      "pointer": "/groups/3/N1ExecutionPlan/protectedPacket/publicSupports/1",
+      "rangeId": "M2-2023-Q03-WHOLE",
+      "answer": "资料/教学备课母本/逐题备课/M2-2023-Q03.md",
+      "actualRawSHA256": "d3b31658ed2d227bf0469e2625fda18c960538a074d59090109e2d3a6ca1039a"
+    },
+    {
+      "container": "系统原件/资料/教学备课母本/同型训练索引.json",
+      "pointer": "/groups/7/N1ExecutionPlan/protectedPacket/publicSupports/0",
+      "rangeId": "M2-2017-Q03-WHOLE",
+      "answer": "资料/教学备课母本/逐题备课/M2-2017-Q03.md",
+      "actualRawSHA256": "b96707d73300d9769968a2e6d00fa8aef9e77ee30be6ed5960be67c28be29ece"
+    },
+    {
+      "container": "系统原件/资料/教学备课母本/同型训练索引.json",
+      "pointer": "/groups/7/N1ExecutionPlan/protectedPacket/publicSupports/1",
+      "rangeId": "M2-2024-Q04-WHOLE",
+      "answer": "资料/教学备课母本/逐题备课/M2-2024-Q04.md",
+      "actualRawSHA256": "857b38ba6e82c4271ff0bd016a4fa4e3271743a108ae784861ffab1d0f7d278a"
+    },
+    {
+      "container": "系统原件/资料/教学备课母本/同型训练索引.json",
+      "pointer": "/groups/10/N1ExecutionPlan/protectedPacket/publicSupports/0",
+      "rangeId": "M2-2016-Q10-WHOLE",
+      "answer": "资料/教学备课母本/逐题备课/M2-2016-Q10.md",
+      "actualRawSHA256": "719e0b7a69c3921a4ee90ab973d9ad73b33791e8600f5d5f7ae9f3ee8dba6763"
+    },
+    {
+      "container": "系统原件/资料/教学备课母本/同型训练索引.json",
+      "pointer": "/groups/10/N1ExecutionPlan/protectedPacket/publicSupports/1",
+      "rangeId": "M2-2017-Q17-WHOLE",
+      "answer": "资料/教学备课母本/逐题备课/M2-2017-Q17.md",
+      "actualRawSHA256": "537f1b15a65f2e27d186ba8992bf59f0ea366cb58c908e71d2fcfcc16c3c3050"
+    },
+    {
+      "container": "系统原件/资料/教学备课母本/同型训练索引.json",
+      "pointer": "/groups/11/N1ExecutionPlan/protectedPacket/publicSupports/0",
+      "rangeId": "M2-2020-Q10-WHOLE",
+      "answer": "资料/教学备课母本/逐题备课/M2-2020-Q10.md",
+      "actualRawSHA256": "1d329b6424c2e5c094c8622c3c461ea40bd358aee668ea09473ee50c13ebdd5a"
+    },
+    {
+      "container": "系统原件/资料/教学备课母本/同型训练索引.json",
+      "pointer": "/groups/11/N1ExecutionPlan/protectedPacket/publicSupports/1",
+      "rangeId": "M2-2024-Q17-WHOLE",
+      "answer": "资料/教学备课母本/逐题备课/M2-2024-Q17.md",
+      "actualRawSHA256": "f9da9222f8f31249de4dbbb76438e6f6652a2a2445fd9493dd0e813d1fc21952"
+    },
+    {
+      "container": "系统原件/资料/教学备课母本/同型训练索引.json",
+      "pointer": "/groups/14/N1ExecutionPlan/protectedPacket/publicSupports/0",
+      "rangeId": "M2-2016-Q15-WHOLE",
+      "answer": "资料/教学备课母本/逐题备课/M2-2016-Q15.md",
+      "actualRawSHA256": "68d64a5654d9c37f0e10356c68120682ae747040ca7923b2dd122e5df63338d9"
+    },
+    {
+      "container": "系统原件/资料/教学备课母本/同型训练索引.json",
+      "pointer": "/groups/14/N1ExecutionPlan/protectedPacket/publicSupports/1",
+      "rangeId": "M2-2019-Q01-WHOLE",
+      "answer": "资料/教学备课母本/逐题备课/M2-2019-Q01.md",
+      "actualRawSHA256": "a018a1265ea5e40941a41dc9a90af1ee47ca7ecceb875502666b42f4ed74142c"
+    },
+    {
+      "container": "系统原件/资料/教学备课母本/同型训练索引.json",
+      "pointer": "/groups/18/N1ExecutionPlan/protectedPacket/publicSupports/0",
+      "rangeId": "M2-2017-Q01-WHOLE",
+      "answer": "资料/教学备课母本/逐题备课/M2-2017-Q01.md",
+      "actualRawSHA256": "898a9005dc7484337ef0d1dad0c2d05826f1290b7b3742be95e70a47133780a9"
+    },
+    {
+      "container": "系统原件/资料/教学备课母本/同型训练索引.json",
+      "pointer": "/groups/18/N1ExecutionPlan/protectedPacket/publicSupports/1",
+      "rangeId": "M2-2023-Q05-WHOLE",
+      "answer": "资料/教学备课母本/逐题备课/M2-2023-Q05.md",
+      "actualRawSHA256": "8e82b69920475021b1adad9a5ca38627d1d20c6caa945fdca407b33d49890cf3"
+    },
+    {
+      "container": "系统原件/资料/教学备课母本/同型训练索引.json",
+      "pointer": "/groups/25/N1ExecutionPlan/protectedPacket/publicSupports/0",
+      "rangeId": "M2-2023-Q14-WHOLE",
+      "answer": "资料/教学备课母本/逐题备课/M2-2023-Q14.md",
+      "actualRawSHA256": "f3ce517eaa2ec195aa3244afe982ddb75783413fd9adb173c9eeb7a3124fc1d2"
+    },
+    {
+      "container": "系统原件/资料/教学备课母本/同型训练索引.json",
+      "pointer": "/groups/25/N1ExecutionPlan/protectedPacket/publicSupports/1",
+      "rangeId": "M2-2023-Q13-WHOLE",
+      "answer": "资料/教学备课母本/逐题备课/M2-2023-Q13.md",
+      "actualRawSHA256": "20f75b4594fbbb017fd2d871b097250bcc3a6576b9a3d16f1025c07cca9c0bbd"
+    },
+    {
+      "container": "系统原件/资料/教学备课母本/同型训练索引.json",
+      "pointer": "/groups/26/N1ExecutionPlan/protectedPacket/publicSupports/0",
+      "rangeId": "M2-2023-Q14-WHOLE",
+      "answer": "资料/教学备课母本/逐题备课/M2-2023-Q14.md",
+      "actualRawSHA256": "f3ce517eaa2ec195aa3244afe982ddb75783413fd9adb173c9eeb7a3124fc1d2"
+    },
+    {
+      "container": "系统原件/资料/教学备课母本/同型训练索引.json",
+      "pointer": "/groups/26/N1ExecutionPlan/protectedPacket/publicSupports/1",
+      "rangeId": "M2-2019-Q10-WHOLE",
+      "answer": "资料/教学备课母本/逐题备课/M2-2019-Q10.md",
+      "actualRawSHA256": "be1af68a9adbdda64c3c5f86979d70ba73bc55069341d63e27be3f960275e37b"
+    },
+    {
+      "container": "系统原件/资料/教学备课母本/同型训练索引.json",
+      "pointer": "/groups/28/N1ExecutionPlan/protectedPacket/publicSupports/0",
+      "rangeId": "M2-2019-Q01-WHOLE",
+      "answer": "资料/教学备课母本/逐题备课/M2-2019-Q01.md",
+      "actualRawSHA256": "a018a1265ea5e40941a41dc9a90af1ee47ca7ecceb875502666b42f4ed74142c"
+    },
+    {
+      "container": "系统原件/资料/教学备课母本/同型训练索引.json",
+      "pointer": "/groups/28/N1ExecutionPlan/protectedPacket/publicSupports/1",
+      "rangeId": "M2-2016-Q15-WHOLE",
+      "answer": "资料/教学备课母本/逐题备课/M2-2016-Q15.md",
+      "actualRawSHA256": "68d64a5654d9c37f0e10356c68120682ae747040ca7923b2dd122e5df63338d9"
+    },
+    {
+      "container": "系统原件/资料/教学备课母本/同型训练索引.json",
+      "pointer": "/groups/34/N1ExecutionPlan/protectedPacket/publicSupports/0",
+      "rangeId": "M2-2018-Q13-WHOLE",
+      "answer": "资料/教学备课母本/逐题备课/M2-2018-Q13.md",
+      "actualRawSHA256": "b1149d39eebd7942f97ecc2c4498b033ac09b7f3813e39c14026f21689a99060"
+    },
+    {
+      "container": "系统原件/资料/教学备课母本/同型训练索引.json",
+      "pointer": "/groups/34/N1ExecutionPlan/protectedPacket/publicSupports/1",
+      "rangeId": "M2-2023-Q13-WHOLE",
+      "answer": "资料/教学备课母本/逐题备课/M2-2023-Q13.md",
+      "actualRawSHA256": "20f75b4594fbbb017fd2d871b097250bcc3a6576b9a3d16f1025c07cca9c0bbd"
+    },
+    {
+      "container": "系统原件/资料/教学备课母本/同型训练索引.json",
+      "pointer": "/groups/38/N1ExecutionPlan/protectedPacket/publicSupports/0",
+      "rangeId": "M2-2017-Q16-WHOLE",
+      "answer": "资料/教学备课母本/逐题备课/M2-2017-Q16.md",
+      "actualRawSHA256": "8d73510766dfd26e46df07590841890b497e9dd5bd36407bd32844f4e29bcefe"
+    },
+    {
+      "container": "系统原件/资料/教学备课母本/同型训练索引.json",
+      "pointer": "/groups/38/N1ExecutionPlan/protectedPacket/publicSupports/1",
+      "rangeId": "M2-2020-Q11-WHOLE",
+      "answer": "资料/教学备课母本/逐题备课/M2-2020-Q11.md",
+      "actualRawSHA256": "8b7eab1e9361d1d976bf69174f8babf861ae7f91a1d756a699d7afba09a4ac2c"
+    },
+    {
+      "container": "系统原件/资料/教学备课母本/同型训练索引.json",
+      "pointer": "/groups/47/N1ExecutionPlan/protectedPacket/publicSupports/0",
+      "rangeId": "M2-2020-Q11-WHOLE",
+      "answer": "资料/教学备课母本/逐题备课/M2-2020-Q11.md",
+      "actualRawSHA256": "8b7eab1e9361d1d976bf69174f8babf861ae7f91a1d756a699d7afba09a4ac2c"
+    },
+    {
+      "container": "系统原件/资料/教学备课母本/同型训练索引.json",
+      "pointer": "/groups/47/N1ExecutionPlan/protectedPacket/publicSupports/1",
+      "rangeId": "M2-2017-Q16-WHOLE",
+      "answer": "资料/教学备课母本/逐题备课/M2-2017-Q16.md",
+      "actualRawSHA256": "8d73510766dfd26e46df07590841890b497e9dd5bd36407bd32844f4e29bcefe"
+    },
+    {
+      "container": "系统原件/资料/教学备课母本/同型训练索引.json",
+      "pointer": "/groups/55/N1ExecutionPlan/protectedPacket/publicSupports/0",
+      "rangeId": "M2-2018-Q10-WHOLE",
+      "answer": "资料/教学备课母本/逐题备课/M2-2018-Q10.md",
+      "actualRawSHA256": "d0e678a9a0ffdef38c15bcd14fd892c838fbb34500145c5be8a8b7d15c7bf985"
+    },
+    {
+      "container": "系统原件/资料/教学备课母本/同型训练索引.json",
+      "pointer": "/groups/55/N1ExecutionPlan/protectedPacket/publicSupports/1",
+      "rangeId": "M2-2023-Q07-WHOLE",
+      "answer": "资料/教学备课母本/逐题备课/M2-2023-Q07.md",
+      "actualRawSHA256": "6fed1db067e7a17389be9e94ee5547d4c0ee83102f02fe327a4701075e7ea8fb"
+    },
+    {
+      "container": "系统原件/资料/教学备课母本/同型训练索引.json",
+      "pointer": "/groups/56/N1ExecutionPlan/protectedPacket/publicSupports/0",
+      "rangeId": "M2-2019-Q15-WHOLE",
+      "answer": "资料/教学备课母本/逐题备课/M2-2019-Q15.md",
+      "actualRawSHA256": "3f238d381d1e9dea0756018624effbdd5d7cd84e4b4f535bad86da5f4c53202b"
+    },
+    {
+      "container": "系统原件/资料/教学备课母本/同型训练索引.json",
+      "pointer": "/groups/56/N1ExecutionPlan/protectedPacket/publicSupports/1",
+      "rangeId": "M2-2020-Q15-WHOLE",
+      "answer": "资料/教学备课母本/逐题备课/M2-2020-Q15.md",
+      "actualRawSHA256": "2329f8407b70458ac47dd8ba226c35b8b5c5989f168f1cfdae5ac1541463267b"
+    },
+    {
+      "container": "系统原件/资料/教学备课母本/同型训练索引.json",
+      "pointer": "/groups/57/N1ExecutionPlan/protectedPacket/publicSupports/0",
+      "rangeId": "M2-2025-Q07-WHOLE",
+      "answer": "资料/教学备课母本/逐题备课/M2-2025-Q07.md",
+      "actualRawSHA256": "4122fa968f13f9152425e4b1d2ececf3b26b93516ec54f3e9f6277e589ceb049"
+    },
+    {
+      "container": "系统原件/资料/教学备课母本/同型训练索引.json",
+      "pointer": "/groups/57/N1ExecutionPlan/protectedPacket/publicSupports/1",
+      "rangeId": "M2-2023-Q07-WHOLE",
+      "answer": "资料/教学备课母本/逐题备课/M2-2023-Q07.md",
+      "actualRawSHA256": "6fed1db067e7a17389be9e94ee5547d4c0ee83102f02fe327a4701075e7ea8fb"
+    },
+    {
+      "container": "系统原件/资料/教学备课母本/同型训练索引.json",
+      "pointer": "/groups/61/N1ExecutionPlan/protectedPacket/publicSupports/0",
+      "rangeId": "M2-2016-Q21-P02",
+      "answer": "资料/教学备课母本/逐题备课/M2-2016-Q21.md",
+      "actualRawSHA256": "ae6e85bd8cdfd1709b6dc78379ba1c4793b1601709226ccbce0b73750f1f51ed"
+    },
+    {
+      "container": "系统原件/资料/教学备课母本/同型训练索引.json",
+      "pointer": "/groups/61/N1ExecutionPlan/protectedPacket/publicSupports/1",
+      "rangeId": "M2-2019-Q15-WHOLE",
+      "answer": "资料/教学备课母本/逐题备课/M2-2019-Q15.md",
+      "actualRawSHA256": "3f238d381d1e9dea0756018624effbdd5d7cd84e4b4f535bad86da5f4c53202b"
+    },
+    {
+      "container": "系统原件/资料/教学备课母本/同型训练索引.json",
+      "pointer": "/groups/69/N1ExecutionPlan/protectedPacket/publicSupports/0",
+      "rangeId": "M2-2025-Q21-WHOLE",
+      "answer": "资料/教学备课母本/逐题备课/M2-2025-Q21.md",
+      "actualRawSHA256": "ac6c17cba90c197c67e29b513b781d7480a1501c23f8951edad24093608aff5c"
+    },
+    {
+      "container": "系统原件/资料/教学备课母本/同型训练索引.json",
+      "pointer": "/groups/69/N1ExecutionPlan/protectedPacket/publicSupports/1",
+      "rangeId": "M2-2024-Q21-P01",
+      "answer": "资料/教学备课母本/逐题备课/M2-2024-Q21.md",
+      "actualRawSHA256": "645cd2e821c36fcac117a969bdb341fb23e2509f7150d78fa62b158402fddfcb"
+    },
+    {
+      "container": "系统原件/资料/教学备课母本/同型训练索引.json",
+      "pointer": "/groups/69/N1ExecutionPlan/protectedPacket/publicSupports/2",
+      "rangeId": "M2-2024-Q21-P02",
+      "answer": "资料/教学备课母本/逐题备课/M2-2024-Q21.md",
+      "actualRawSHA256": "645cd2e821c36fcac117a969bdb341fb23e2509f7150d78fa62b158402fddfcb"
+    },
+    {
+      "container": "系统原件/资料/教学备课母本/同型训练索引.json",
+      "pointer": "/groups/83/N1ExecutionPlan/protectedPacket/publicSupports/0",
+      "rangeId": "M2-2020-Q10-WHOLE",
+      "answer": "资料/教学备课母本/逐题备课/M2-2020-Q10.md",
+      "actualRawSHA256": "1d329b6424c2e5c094c8622c3c461ea40bd358aee668ea09473ee50c13ebdd5a"
+    },
+    {
+      "container": "系统原件/资料/教学备课母本/同型训练索引.json",
+      "pointer": "/groups/83/N1ExecutionPlan/protectedPacket/publicSupports/1",
+      "rangeId": "M2-2020-Q16-WHOLE",
+      "answer": "资料/教学备课母本/逐题备课/M2-2020-Q16.md",
+      "actualRawSHA256": "7856b37116e5a3f2cb3a93e663ac78426be518ffdfc74c0f8a99a7527896e180"
+    },
+    {
+      "container": "系统原件/资料/教学备课母本/同型训练索引.json",
+      "pointer": "/groups/88/N1ExecutionPlan/protectedPacket/publicSupports/0",
+      "rangeId": "M2-2016-Q03-WHOLE",
+      "answer": "资料/教学备课母本/逐题备课/M2-2016-Q03.md",
+      "actualRawSHA256": "91c3a069b6785309c122ab881cf7662d3979dca363b8fafb0bf2ed1a4758441b"
+    },
+    {
+      "container": "系统原件/资料/教学备课母本/同型训练索引.json",
+      "pointer": "/groups/88/N1ExecutionPlan/protectedPacket/publicSupports/1",
+      "rangeId": "M2-2025-Q11-WHOLE",
+      "answer": "资料/教学备课母本/逐题备课/M2-2025-Q11.md",
+      "actualRawSHA256": "716fcd5a62d6b97e1e00cdfb3b7314eb4ba199d20816c65a63401b64bd5cec34"
+    },
+    {
+      "container": "系统原件/资料/教学备课母本/同型训练索引.json",
+      "pointer": "/groups/102/N1ExecutionPlan/protectedPacket/publicSupports/0",
+      "rangeId": "M2-2019-Q04-WHOLE",
+      "answer": "资料/教学备课母本/逐题备课/M2-2019-Q04.md",
+      "actualRawSHA256": "1e063672913a2299a102df6b3d13882d68f6ddc36f685bf843e006cc2b5bd46d"
+    },
+    {
+      "container": "系统原件/资料/教学备课母本/同型训练索引.json",
+      "pointer": "/groups/102/N1ExecutionPlan/protectedPacket/publicSupports/1",
+      "rangeId": "M2-2017-Q04-WHOLE",
+      "answer": "资料/教学备课母本/逐题备课/M2-2017-Q04.md",
+      "actualRawSHA256": "20d4d95822d3d56025f973b4c1baedc66da4cf51fcd4fb8069491cdd8f2673ff"
+    },
+    {
+      "container": "系统原件/资料/教学备课母本/同型训练索引.json",
+      "pointer": "/groups/111/N1ExecutionPlan/protectedPacket/publicSupports/0",
+      "rangeId": "M2-2016-Q11-WHOLE",
+      "answer": "资料/教学备课母本/逐题备课/M2-2016-Q11.md",
+      "actualRawSHA256": "407d635b77218c45b749693c0b4a9b08e88902b27d72636aea41246f7a65b02c"
+    },
+    {
+      "container": "系统原件/资料/教学备课母本/同型训练索引.json",
+      "pointer": "/groups/111/N1ExecutionPlan/protectedPacket/publicSupports/1",
+      "rangeId": "M2-2019-Q04-WHOLE",
+      "answer": "资料/教学备课母本/逐题备课/M2-2019-Q04.md",
+      "actualRawSHA256": "1e063672913a2299a102df6b3d13882d68f6ddc36f685bf843e006cc2b5bd46d"
+    },
+    {
+      "container": "系统原件/资料/教学备课母本/同型训练索引.json",
+      "pointer": "/groups/114/N1ExecutionPlan/protectedPacket/publicSupports/0",
+      "rangeId": "M2-2018-Q16-P01",
+      "answer": "资料/教学备课母本/逐题备课/M2-2018-Q16.md",
+      "actualRawSHA256": "66b3dd87aebced8765f2260741d91e51d735100b608d08e065856b63b0bca889"
+    },
+    {
+      "container": "系统原件/资料/教学备课母本/同型训练索引.json",
+      "pointer": "/groups/114/N1ExecutionPlan/protectedPacket/publicSupports/1",
+      "rangeId": "M2-2019-Q12-WHOLE",
+      "answer": "资料/教学备课母本/逐题备课/M2-2019-Q12.md",
+      "actualRawSHA256": "c98c46b8c3c0256e718662c7ff288dde9ea88e8507357d411a0b3e23f9d1f033"
+    },
+    {
+      "container": "系统原件/资料/教学备课母本/同型训练索引.json",
+      "pointer": "/groups/114/N1ExecutionPlan/protectedPacket/publicSupports/2",
+      "rangeId": "M2-2016-Q20-WHOLE",
+      "answer": "资料/教学备课母本/逐题备课/M2-2016-Q20.md",
+      "actualRawSHA256": "e9f5f6584bcca2c56d1f646f010686a97464ff04a3b76671492262a1561b15d6"
+    },
+    {
+      "container": "系统原件/资料/教学备课母本/同型训练索引.json",
+      "pointer": "/groups/115/N1ExecutionPlan/protectedPacket/publicSupports/0",
+      "rangeId": "M2-2019-Q17-P01",
+      "answer": "资料/教学备课母本/逐题备课/M2-2019-Q17.md",
+      "actualRawSHA256": "450e520b4c95b1da51e28e4abf44fdb48a364fc9e5253db623d6f210bd91505b"
+    },
+    {
+      "container": "系统原件/资料/教学备课母本/同型训练索引.json",
+      "pointer": "/groups/115/N1ExecutionPlan/protectedPacket/publicSupports/1",
+      "rangeId": "M2-2019-Q12-WHOLE",
+      "answer": "资料/教学备课母本/逐题备课/M2-2019-Q12.md",
+      "actualRawSHA256": "c98c46b8c3c0256e718662c7ff288dde9ea88e8507357d411a0b3e23f9d1f033"
+    },
+    {
+      "container": "系统原件/资料/教学备课母本/同型训练索引.json",
+      "pointer": "/groups/119/N1ExecutionPlan/protectedPacket/publicSupports/0",
+      "rangeId": "M2-2017-Q20-WHOLE",
+      "answer": "资料/教学备课母本/逐题备课/M2-2017-Q20.md",
+      "actualRawSHA256": "6bf10b998bd3e3b38a07f1e38ebc58cb6da4bb4cad32f0587186fcdaa30e5abc"
+    },
+    {
+      "container": "系统原件/资料/教学备课母本/同型训练索引.json",
+      "pointer": "/groups/119/N1ExecutionPlan/protectedPacket/publicSupports/1",
+      "rangeId": "M2-2023-Q20-WHOLE",
+      "answer": "资料/教学备课母本/逐题备课/M2-2023-Q20.md",
+      "actualRawSHA256": "e52ddf7c95ee2d729a61f14ea1dd5708921039dba1f0c853f6fecd23ef26cc5d"
+    },
+    {
+      "container": "系统原件/资料/教学备课母本/同型训练索引.json",
+      "pointer": "/groups/121/N1ExecutionPlan/protectedPacket/publicSupports/0",
+      "rangeId": "M2-2023-Q07-WHOLE",
+      "answer": "资料/教学备课母本/逐题备课/M2-2023-Q07.md",
+      "actualRawSHA256": "6fed1db067e7a17389be9e94ee5547d4c0ee83102f02fe327a4701075e7ea8fb"
+    },
+    {
+      "container": "系统原件/资料/教学备课母本/同型训练索引.json",
+      "pointer": "/groups/121/N1ExecutionPlan/protectedPacket/publicSupports/1",
+      "rangeId": "M2-2023-Q19-P01",
+      "answer": "资料/教学备课母本/逐题备课/M2-2023-Q19.md",
+      "actualRawSHA256": "c79596652d8ab7218e9c682061d403fbb063ff84a754d8ced470fe44d8651b5e"
+    },
+    {
+      "container": "系统原件/资料/教学备课母本/同型训练索引.json",
+      "pointer": "/groups/121/N1ExecutionPlan/protectedPacket/publicSupports/2",
+      "rangeId": "M2-2023-Q19-P02",
+      "answer": "资料/教学备课母本/逐题备课/M2-2023-Q19.md",
+      "actualRawSHA256": "c79596652d8ab7218e9c682061d403fbb063ff84a754d8ced470fe44d8651b5e"
+    },
+    {
+      "container": "系统原件/资料/教学备课母本/同型训练索引.json",
+      "pointer": "/groups/138/N1ExecutionPlan/protectedPacket/publicSupports/0",
+      "rangeId": "M2-2016-Q22-P01",
+      "answer": "资料/教学备课母本/逐题备课/M2-2016-Q22.md",
+      "actualRawSHA256": "9f331ac23dccac6ca6cc2a132b9685da11f0e697cf2812fefc5aceb5d5251216"
+    },
+    {
+      "container": "系统原件/资料/教学备课母本/同型训练索引.json",
+      "pointer": "/groups/138/N1ExecutionPlan/protectedPacket/publicSupports/1",
+      "rangeId": "M2-2018-Q22-P01",
+      "answer": "资料/教学备课母本/逐题备课/M2-2018-Q22.md",
+      "actualRawSHA256": "93a2632559a15136ba2c1da8185c740df2b6048fec45f90e6ddfbaf479f9ea2d"
+    },
+    {
+      "container": "系统原件/资料/教学备课母本/同型训练索引.json",
+      "pointer": "/groups/141/N1ExecutionPlan/protectedPacket/publicSupports/0",
+      "rangeId": "M2-2019-Q22-WHOLE",
+      "answer": "资料/教学备课母本/逐题备课/M2-2019-Q22.md",
+      "actualRawSHA256": "3550dc112030aace164759f3c291109e2858c41b6612c9dae3684c42898c81e2"
+    },
+    {
+      "container": "系统原件/资料/教学备课母本/同型训练索引.json",
+      "pointer": "/groups/141/N1ExecutionPlan/protectedPacket/publicSupports/1",
+      "rangeId": "M2-2024-Q22-P01",
+      "answer": "资料/教学备课母本/逐题备课/M2-2024-Q22.md",
+      "actualRawSHA256": "472953a5af24c51bfdaa67cacb12950c4c2d671a9344c523dfc8b911180543be"
+    },
+    {
+      "container": "系统原件/资料/教学备课母本/同型训练索引.json",
+      "pointer": "/groups/146/N1ExecutionPlan/protectedPacket/publicSupports/0",
+      "rangeId": "M2-2025-Q09-WHOLE",
+      "answer": "资料/教学备课母本/逐题备课/M2-2025-Q09.md",
+      "actualRawSHA256": "8e528a596624db4045ed5db988c5dd66cdd8377b462b89a7d9ebb24d03fc56e5"
+    },
+    {
+      "container": "系统原件/资料/教学备课母本/同型训练索引.json",
+      "pointer": "/groups/146/N1ExecutionPlan/protectedPacket/publicSupports/1",
+      "rangeId": "M2-2018-Q23-P02",
+      "answer": "资料/教学备课母本/逐题备课/M2-2018-Q23.md",
+      "actualRawSHA256": "fa475050bec1997c5e3649a0ca2c94e0e98ebc0127f3f7013aa065273bf715ac"
+    },
+    {
+      "container": "系统原件/资料/教学备课母本/同型训练索引.json",
+      "pointer": "/groups/151/N1ExecutionPlan/protectedPacket/publicSupports/0",
+      "rangeId": "M2-2025-Q10-WHOLE",
+      "answer": "资料/教学备课母本/逐题备课/M2-2025-Q10.md",
+      "actualRawSHA256": "8d055e82d9392b06b25f89061316201f917f7a185a2405f655a31d5c37384b48"
+    },
+    {
+      "container": "系统原件/资料/教学备课母本/同型训练索引.json",
+      "pointer": "/groups/151/N1ExecutionPlan/protectedPacket/publicSupports/1",
+      "rangeId": "M2-2024-Q10-WHOLE",
+      "answer": "资料/教学备课母本/逐题备课/M2-2024-Q10.md",
+      "actualRawSHA256": "47409f3c058f5b08e5d2ad37277b11f9b3abb51c2193f2d0f47fbee202a82dc3"
+    },
+    {
+      "container": "系统原件/资料/教学备课母本/同型训练索引.json",
+      "pointer": "/groups/153/N1ExecutionPlan/protectedPacket/publicSupports/0",
+      "rangeId": "M2-2024-Q16-WHOLE",
+      "answer": "资料/教学备课母本/逐题备课/M2-2024-Q16.md",
+      "actualRawSHA256": "c0fd594c2bdb3147a4573661c1e53c9ad89a1ec1efbf34b6c8802a4ceb75b165"
+    },
+    {
+      "container": "系统原件/资料/教学备课母本/同型训练索引.json",
+      "pointer": "/groups/153/N1ExecutionPlan/protectedPacket/publicSupports/1",
+      "rangeId": "M2-2019-Q22-WHOLE",
+      "answer": "资料/教学备课母本/逐题备课/M2-2019-Q22.md",
+      "actualRawSHA256": "3550dc112030aace164759f3c291109e2858c41b6612c9dae3684c42898c81e2"
+    },
+    {
+      "container": "系统原件/资料/教学备课母本/同型训练索引.json",
+      "pointer": "/groups/159/N1ExecutionPlan/protectedPacket/publicSupports/0",
+      "rangeId": "M2-2020-Q14-WHOLE",
+      "answer": "资料/教学备课母本/逐题备课/M2-2020-Q14.md",
+      "actualRawSHA256": "56406c1bfae26d6902f80477b1020e55b89d89e71770ec389a48af86a88013e2"
+    },
+    {
+      "container": "系统原件/资料/教学备课母本/同型训练索引.json",
+      "pointer": "/groups/159/N1ExecutionPlan/protectedPacket/publicSupports/1",
+      "rangeId": "M2-2019-Q14-WHOLE",
+      "answer": "资料/教学备课母本/逐题备课/M2-2019-Q14.md",
+      "actualRawSHA256": "a837c0b733b28608184d69732a4d9ec476511a8e289a651f8d8d1939315281ca"
+    },
+    {
+      "container": "系统原件/资料/教学备课母本/同型训练索引.json",
+      "pointer": "/groups/160/N1ExecutionPlan/protectedPacket/publicSupports/0",
+      "rangeId": "M2-2018-Q23-P02",
+      "answer": "资料/教学备课母本/逐题备课/M2-2018-Q23.md",
+      "actualRawSHA256": "fa475050bec1997c5e3649a0ca2c94e0e98ebc0127f3f7013aa065273bf715ac"
+    },
+    {
+      "container": "系统原件/资料/教学备课母本/同型训练索引.json",
+      "pointer": "/groups/160/N1ExecutionPlan/protectedPacket/publicSupports/1",
+      "rangeId": "M2-2024-Q08-WHOLE",
+      "answer": "资料/教学备课母本/逐题备课/M2-2024-Q08.md",
+      "actualRawSHA256": "61533294e22f80987860d889444c3ecda9740b40ff08264ed12363a7a16cfa1a"
+    },
+    {
+      "container": "系统原件/资料/教学备课母本/同型训练索引.json",
+      "pointer": "/groups/162/N1ExecutionPlan/protectedPacket/publicSupports/0",
+      "rangeId": "M2-2024-Q08-WHOLE",
+      "answer": "资料/教学备课母本/逐题备课/M2-2024-Q08.md",
+      "actualRawSHA256": "61533294e22f80987860d889444c3ecda9740b40ff08264ed12363a7a16cfa1a"
+    },
+    {
+      "container": "系统原件/资料/教学备课母本/同型训练索引.json",
+      "pointer": "/groups/162/N1ExecutionPlan/protectedPacket/publicSupports/1",
+      "rangeId": "M2-2023-Q08-WHOLE",
+      "answer": "资料/教学备课母本/逐题备课/M2-2023-Q08.md",
+      "actualRawSHA256": "b88e5c3861b852a71a57c5f9e16ee97b1ec04970d1ec8e39dc3fef2b103399e1"
+    },
+    {
+      "container": "系统原件/资料/教学备课母本/同型训练索引.json",
+      "pointer": "/groups/172/N1ExecutionPlan/protectedPacket/publicSupports/0",
+      "rangeId": "M2-2023-Q22-P02",
+      "answer": "资料/教学备课母本/逐题备课/M2-2023-Q22.md",
+      "actualRawSHA256": "412aca8d367e6416a02aab8197e47f8fd1a6d08b27748ac37195e7165bad8029"
+    },
+    {
+      "container": "系统原件/资料/教学备课母本/同型训练索引.json",
+      "pointer": "/groups/172/N1ExecutionPlan/protectedPacket/publicSupports/1",
+      "rangeId": "M2-2024-Q10-WHOLE",
+      "answer": "资料/教学备课母本/逐题备课/M2-2024-Q10.md",
+      "actualRawSHA256": "47409f3c058f5b08e5d2ad37277b11f9b3abb51c2193f2d0f47fbee202a82dc3"
+    },
+    {
+      "container": "系统原件/资料/教学备课母本/同型训练索引.json",
+      "pointer": "/groups/176/N1ExecutionPlan/protectedPacket/publicSupports/0",
+      "rangeId": "M2-2016-Q07-WHOLE",
+      "answer": "资料/教学备课母本/逐题备课/M2-2016-Q07.md",
+      "actualRawSHA256": "ff2e0c1a1743f4ee35a7108981d3d4e3086c2d71afa3a4850f341c22f50ab02d"
+    },
+    {
+      "container": "系统原件/资料/教学备课母本/同型训练索引.json",
+      "pointer": "/groups/176/N1ExecutionPlan/protectedPacket/publicSupports/1",
+      "rangeId": "M2-2024-Q10-WHOLE",
+      "answer": "资料/教学备课母本/逐题备课/M2-2024-Q10.md",
+      "actualRawSHA256": "47409f3c058f5b08e5d2ad37277b11f9b3abb51c2193f2d0f47fbee202a82dc3"
+    },
+    {
+      "container": "系统原件/资料/教学备课母本/同型训练索引.json",
+      "pointer": "/groups/180/N1ExecutionPlan/protectedPacket/publicSupports/0",
+      "rangeId": "M2-2016-Q23-P01",
+      "answer": "资料/教学备课母本/逐题备课/M2-2016-Q23.md",
+      "actualRawSHA256": "92d937f76c8c1918576505d4a02b7c68507b309bb121567ced6a82562185c036"
+    },
+    {
+      "container": "系统原件/资料/教学备课母本/同型训练索引.json",
+      "pointer": "/groups/180/N1ExecutionPlan/protectedPacket/publicSupports/1",
+      "rangeId": "M2-2016-Q23-P02",
+      "answer": "资料/教学备课母本/逐题备课/M2-2016-Q23.md",
+      "actualRawSHA256": "92d937f76c8c1918576505d4a02b7c68507b309bb121567ced6a82562185c036"
+    },
+    {
+      "container": "系统原件/资料/教学备课母本/同型训练索引.json",
+      "pointer": "/groups/180/N1ExecutionPlan/protectedPacket/publicSupports/2",
+      "rangeId": "M2-2019-Q22-WHOLE",
+      "answer": "资料/教学备课母本/逐题备课/M2-2019-Q22.md",
+      "actualRawSHA256": "3550dc112030aace164759f3c291109e2858c41b6612c9dae3684c42898c81e2"
+    },
+    {
+      "container": "系统原件/资料/教学备课母本/同型训练索引.json",
+      "pointer": "/groups/188/N1ExecutionPlan/protectedPacket/publicSupports/0",
+      "rangeId": "M2-2017-Q23-WHOLE",
+      "answer": "资料/教学备课母本/逐题备课/M2-2017-Q23.md",
+      "actualRawSHA256": "db3b85bd12ed36ed1bcd01807aca77d7bd99d5bd32f965f168092f9cd9da5bf1"
+    },
+    {
+      "container": "系统原件/资料/教学备课母本/同型训练索引.json",
+      "pointer": "/groups/188/N1ExecutionPlan/protectedPacket/publicSupports/1",
+      "rangeId": "M2-2025-Q22-P02",
+      "answer": "资料/教学备课母本/逐题备课/M2-2025-Q22.md",
+      "actualRawSHA256": "102f7d4301e3a99bc0afb6c891277a5aa1cecca9b26c6002b7435629c208506e"
+    },
+    {
+      "container": "系统原件/资料/教学备课母本/同型训练索引.json",
+      "pointer": "/groups/189/N1ExecutionPlan/protectedPacket/publicSupports/0",
+      "rangeId": "M2-2016-Q22-P02",
+      "answer": "资料/教学备课母本/逐题备课/M2-2016-Q22.md",
+      "actualRawSHA256": "9f331ac23dccac6ca6cc2a132b9685da11f0e697cf2812fefc5aceb5d5251216"
+    },
+    {
+      "container": "系统原件/资料/教学备课母本/同型训练索引.json",
+      "pointer": "/groups/189/N1ExecutionPlan/protectedPacket/publicSupports/1",
+      "rangeId": "M2-2023-Q09-WHOLE",
+      "answer": "资料/教学备课母本/逐题备课/M2-2023-Q09.md",
+      "actualRawSHA256": "7400926884200c51685553c9aebe44768c87fc898431a59b41667c18251abf20"
+    }
+  ],
+  "reviewedFiles": {
+    "系统原件/方案/覆盖与容量/题型母题逐日分配.json": "066bb0f5aa927318f10f6c5d27170c744309f5fc2926f7970456396c618b52bb",
+    "系统原件/资料/教学备课母本/N1训练与补救/S2训练任务.json": "84020ef0ef075fbcd855cb08da72fbfc67beadff15663ba14c1c5cf4d42e13b5",
+    "系统原件/资料/教学备课母本/N1训练与补救/训练执行索引.json": "e0cd8337ebbd226c7b26f37c8379c8ff0ae4a2c708c3c171e253315719b9a507",
+    "系统原件/资料/教学备课母本/同型训练索引.json": "aecf9486108dff9b3dd1ecdbade59c6a958cb8da68e31fd9f192ff290a6185ce",
+    "系统原件/资料/教学备课母本/主干方法/几何积分与物理应用.json": "6078b3319a5c9d7fce7376dfdaff36f08dd1e4363511dd3aab434924fb1861e7",
+    "系统原件/资料/教学备课母本/逐题教师备课.json": "5db2a42ba8fa28c7df1e8232c8c45d75890fac3df281ad34e46dd5161a8fafe8",
+    "系统原件/资料/教学备课母本/N1训练与补救/n1_training_build.py": "3f717d3916d92a9b8854eb9b941fe495a596dd20cf372e295fd8bd3dc7496d9f"
+  },
+  "limits": [
+    "脚本报告另有2处通用依赖hash变更，本审核查pairs写入机制及当前支持源正确性；不声称有写入前完整快照证明所有4JSON每个旧hash差分。",
+    "原数学证据按原K4b/K4c独审和相同字节复用，本回执仅认证元数据指向当前answer，hash相等本身不认证答案正确。",
+    "未改源码、失败报告、派生版本、学习事实或授课权；仅写此/tmp回执。"
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "passed": true,
+  "issues": [],
+  "reviewer": {
+    "identity": "OpenAI GPT-6系列Codex非施工独审代理 /root/review_limits",
+    "scope": "增量工具身份候选、精确人工裁定入口及本次8项实际读回；不代替最终几何/ODE章节独审"
+  },
+  "absoluteSHA256": {
+    "/tmp/merge_math2_delta.py": "62f17f483587876e2613e39aeea8910f3a354223ef413e78169060e0601f4679",
+    "/tmp/k4crest-geometry-manual-resolutions.json": "8a97e15382f82ed2322a8ffcb135a62b70b7e472e2fa2b716b26e37fdb5a14a9"
+  },
+  "checks": [
+    "新增routeId/stationId/stageId/taskId仍必须三侧每条具备且各自唯一，才能用作身份；未取消原有顺序/集合冲突拒绝或共同祖先检查。",
+    "MATH2_MERGE_RESOLUTIONS只在显式环境给定时读JSON；merge入口只按完整p字符串匹配，不作前缀、子串、近似或类型猜测覆盖。MD人工全文只按完整相对文件名匹配。",
+    "全部changes先积累，任何未裁定冲突在写入循环前exit(2)，零文件写入。此处零写入针对检测到的合并冲突；不宣称磁盘故障时具备事务回滚。",
+    "本代理实际在/tmp隔离临时Git仓库对4种新增身份分别运行：同身份异字段合并、同字段冲突零写入（另一文件本可修改也不写）、近似路径不生效且零写入、精确JSON值与MD全文裁定生效。全部通过。",
+    "当前人工裁定恰8项，精确6份checks、一份登记对象、一份保护教师MD全文；在math2-main-check逐一依身份取值相等，MD按UTF8 raw字节完全一致。",
+    "裁定保留P=−2/x、μ=x⁻²>0、μ′=Pμ及y=Cx²−(lnx)/2；初值定C=1/4，弧长开方因x>0选正，L=(e²+1)/4，且严格大于e−1。GJ-1主挂与微分方程恢复前置并存。没有把解ODE的积分常数x²丢掉。",
+    "裁定含教师保护声明及原独立/核答日序；六checks和登记不进入学生正文。全部仅教师侧读取，未对学生发送原题号、方法或解答。",
+    "实际比较main-check事件底账与K4b基线1f94fb5a逐字节相同，454/8982分钟账源不变。"
+  ],
+  "resolutionReadbackCount": 8,
+  "targetRoot": "/workspace/math2-main-check",
+  "reviewedTargetFiles": {
+    "系统原件/方案/覆盖与容量/题型母题逐日分配.json": "f52065baf992254260070399b8bce2c46e7c18dcac4b48f71dabd7724411965d",
+    "系统原件/资料/教学备课母本/N1训练与补救/S2训练任务.json": "5366d52ace11e2db011f970774d4d0c858c867b00004074731a117a00393889d",
+    "系统原件/资料/教学备课母本/N1训练与补救/训练执行索引.json": "236defba40efdfe90c3f142ce5160b6f722b694ef5bc5c6e1cf8588808dc5249",
+    "系统原件/资料/教学备课母本/同型训练索引.json": "6d7ccb16d4e64e307dcf857bffb01d6bfb7b608e4d22000ce276a8fd0b6d93b8",
+    "系统原件/资料/教学备课母本/教师专用预留题/M2-2022-Q18.md": "446b24bedc0213002e2c977a1c583e78c64ac214b761dea7375872c3ce0cee35",
+    "系统原件/资料/教学备课母本/有效备课修订.json": "d4732878e5cbafc99db2f15c48deca069d547e09f3d0af8182d7547bcde05e9d",
+    "系统原件/资料/教学备课母本/逐题教师备课.json": "a0869d525ff9d4b33f072b1a704f9c92bb9ca4810af9d771d9363bc716b99d4a",
+    "系统原件/资料/数据/方法与组合总表.json": "a7020e79a24169aad3aecb674bd24ffd46e06f1b54e4a398b5ba726d8f84459e"
+  },
+  "boundaries": [
+    "旧报告未覆盖或删除。未改工具、裁定或仓库；仅写/tmp本轮测试与回执。",
+    "8项精确裁定属于本次显式人工合并范围，工具不会自行判断数学或授予教学/维护放行。",
+    "未重新运行整库回归，最终数学整合仍须ODE与几何非施工方审。"
+  ]
+}

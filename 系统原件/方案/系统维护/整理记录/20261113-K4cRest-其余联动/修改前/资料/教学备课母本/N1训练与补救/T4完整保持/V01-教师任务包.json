@@ -1,0 +1,67 @@
+{
+  "schemaVersion": 1,
+  "teacherOnly": true,
+  "notLearningFacts": true,
+  "taskId": "S2-V01",
+  "rangeId": "M2-2020-Q17-WHOLE",
+  "parentId": "M2-2020-Q17",
+  "requiredOutputs": [
+    "自主求全部驻点(0,0)与(1/6,1/12)",
+    "逐点二阶判别",
+    "极小值-1/216及对应点",
+    "无局部极大值；不得把局部极小当全局最小"
+  ],
+  "fullOriginalRange": true,
+  "cleanQuestion": "资料/课堂题面/按当课释放/M2-2020-Q17.md",
+  "teacherAnswer": "资料/教学备课母本/逐题备课/M2-2020-Q17.md",
+  "prerequisiteEventIds": [
+    "D16-concept-01"
+  ],
+  "withinParentPrerequisiteRangeIds": [],
+  "sourceTaughtEventId": "D16-question-01",
+  "sourceBindings": [
+    {
+      "path": "资料/课堂题面/按当课释放/M2-2020-Q17.md",
+      "sha256": "4f6af4ffed1e7db7804685d2d00a67b1c688077e1c29af250d6dfd0b599d8035"
+    },
+    {
+      "path": "资料/教学备课母本/逐题备课/M2-2020-Q17.md",
+      "sha256": "0c9dc188b154e8bf5e8b8eb8632a74a64470dcf35544cc292c02122c8e19d174"
+    }
+  ],
+  "plannedMinutes": 17,
+  "minuteBreakdown": [
+    {
+      "action": "读全原问",
+      "minutes": 2
+    },
+    {
+      "action": "求一阶偏导并完整解出两驻点",
+      "minutes": 3
+    },
+    {
+      "action": "求二阶偏导、逐点分类",
+      "minutes": 3
+    },
+    {
+      "action": "完整代回极小值并列无极大值",
+      "minutes": 3
+    },
+    {
+      "action": "核所有候选、局部结论与原所求一致",
+      "minutes": 3
+    },
+    {
+      "action": "提交与核答反馈",
+      "minutes": 3
+    }
+  ],
+  "estimateBasis": "按实际数学动作合并公式及其说明，完整保留原问全部条件、所求和核答；不是按编号段数机械乘3。读题2+每组实际数学动作3+反馈3；均未实测，真实完整估时或历史实耗更长时上调。",
+  "formerEstimateIssue": "逐组实际核对现行教师核答，不从类型名推断步骤。",
+  "failureReturn": {
+    "teacherText": "资料/教学备课母本/逐题备课/M2-2020-Q17.md",
+    "specificProduct": "求二元函数f(x,y)=x³+8y³−xy的极值。",
+    "instruction": "仅补原答最早缺口并返回所有未交输出；另核真实完整资源，不自动借休息或下一日。"
+  },
+  "gate": "本原问正式完整首教且全部所求正确重建和反馈；所有前置与同父前问真实完成；最近帮助后跨自然日；本次无帮助、全部原问正确才记完整保持。手写不清、漏问和受助分别保存，来源/数学由教师亲核。"
+}

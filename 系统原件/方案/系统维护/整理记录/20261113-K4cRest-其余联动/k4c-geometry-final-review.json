@@ -1,0 +1,604 @@
+{
+  "passed": true,
+  "reviewKind": "未参与几何施工的最终集成内容增量独审",
+  "reviewedAtUTC": "2026-11-13T09:36:26.140371+00:00",
+  "reviewedRoot": "/workspace/math2-k4b-release",
+  "reviewedBase": "1f94fb5a5b3922c9bdaecc086a35ede1a71d6b22",
+  "firstReviewCommit": "bfba22b0afbbc061c2cb9b407df89b8ebeceb1d1",
+  "reviewedHead": "bb5921016565b5e67564bd98d3028c2f92fd6368",
+  "reviewedCommit": "bb5921016565b5e67564bd98d3028c2f92fd6368",
+  "reviewedCommitMeaning": "HEAD只作领取与发布上下文锚点；本次审查对象为含未提交集成改动的冻结工作树原始字节，不声称这些内容已在HEAD内。",
+  "reviewedWorktreeClean": false,
+  "notPublicationAcceptance": true,
+  "issues": [],
+  "closedIssues": [
+    {
+      "id": "GEO-R1-001",
+      "status": "closed_by_actual_final_readback",
+      "title": "主干表多余$$已删除",
+      "path": "系统原件/资料/教学备课母本/主干方法/几何积分与物理应用.md",
+      "firstReviewRawSHA256": "7f0ef50b18c65ed6d62709bdc821cf4545268b6d8b3a061e0b1579da17f3842f",
+      "finalRawSHA256": "f579ebcf431f368e3aec2a4062df11bf160a5473091f22cb1a99292b67d3df3c",
+      "evidence": "第108行保留斜长不能当竖直深度；全篇26个双美元成对。"
+    },
+    {
+      "id": "GEO-R1-002",
+      "status": "closed_by_actual_final_readback",
+      "title": "三类普通失败返回共9处已按母例当前第一笔同步",
+      "occurrences": [
+        {
+          "path": "系统原件/方案/覆盖与容量/题型母题逐日分配.json",
+          "location": "/types/116/N1ExecutionPlan/ordinaryFailureReturn/firstAction",
+          "rangeId": "M2-2023-Q19-P02",
+          "current": "\\(V=\\pi\\displaystyle\\int_1^{+\\infty}\\frac1{x^2(1+x^2)}\\,dx\\)。",
+          "expected": "先取R>1，写有限圆盘体积$V_R=\\pi\\int_1^R\\frac{dx}{x^2(1+x^2)}$，再写$V=\\lim_{R\\to\\infty}V_R$。",
+          "actual": "先取R>1，写有限圆盘体积$V_R=\\pi\\int_1^R\\frac{dx}{x^2(1+x^2)}$，再写$V=\\lim_{R\\to\\infty}V_R$。",
+          "matchesCurrentBook": true,
+          "finalRawSHA256": "066bb0f5aa927318f10f6c5d27170c744309f5fc2926f7970456396c618b52bb"
+        },
+        {
+          "path": "系统原件/方案/覆盖与容量/题型母题逐日分配.json",
+          "location": "/types/122/N1ExecutionPlan/ordinaryFailureReturn/firstAction",
+          "rangeId": "M2-2019-Q19-WHOLE",
+          "current": "S_n=Σ_(k=0)^(n−1)(−1)^k∫_(kπ)^((k+1)π)e^(−x)sin x dx。",
+          "expected": "先写首段面积A₀=∫₀^πe^(−u)sin u du，再将第k段取x=u+kπ，核新限为0到π。",
+          "actual": "先写首段面积A₀=∫₀^πe^(−u)sin u du，再将第k段取x=u+kπ，核新限为0到π。",
+          "matchesCurrentBook": true,
+          "finalRawSHA256": "066bb0f5aa927318f10f6c5d27170c744309f5fc2926f7970456396c618b52bb"
+        },
+        {
+          "path": "系统原件/方案/覆盖与容量/题型母题逐日分配.json",
+          "location": "/types/125/N1ExecutionPlan/ordinaryFailureReturn/firstAction",
+          "rangeId": "M2-2020-Q12-WHOLE",
+          "current": "设距水面深度h，三角形高a、条带宽2(a-h)",
+          "expected": "标水面为h=0、向下为深度正方向；由三角形面积与相似性求真实竖直高和条带宽，不能把斜边当深度。",
+          "actual": "标水面为h=0、向下为深度正方向；由三角形面积与相似性求真实竖直高和条带宽，不能把斜边当深度。",
+          "matchesCurrentBook": true,
+          "finalRawSHA256": "066bb0f5aa927318f10f6c5d27170c744309f5fc2926f7970456396c618b52bb"
+        },
+        {
+          "path": "系统原件/资料/教学备课母本/N1训练与补救/训练执行索引.json",
+          "location": "/types/116/ordinaryFailureReturn/firstAction",
+          "rangeId": "M2-2023-Q19-P02",
+          "current": "\\(V=\\pi\\displaystyle\\int_1^{+\\infty}\\frac1{x^2(1+x^2)}\\,dx\\)。",
+          "expected": "先取R>1，写有限圆盘体积$V_R=\\pi\\int_1^R\\frac{dx}{x^2(1+x^2)}$，再写$V=\\lim_{R\\to\\infty}V_R$。",
+          "actual": "先取R>1，写有限圆盘体积$V_R=\\pi\\int_1^R\\frac{dx}{x^2(1+x^2)}$，再写$V=\\lim_{R\\to\\infty}V_R$。",
+          "matchesCurrentBook": true,
+          "finalRawSHA256": "e0cd8337ebbd226c7b26f37c8379c8ff0ae4a2c708c3c171e253315719b9a507"
+        },
+        {
+          "path": "系统原件/资料/教学备课母本/N1训练与补救/训练执行索引.json",
+          "location": "/types/122/ordinaryFailureReturn/firstAction",
+          "rangeId": "M2-2019-Q19-WHOLE",
+          "current": "S_n=Σ_(k=0)^(n−1)(−1)^k∫_(kπ)^((k+1)π)e^(−x)sin x dx。",
+          "expected": "先写首段面积A₀=∫₀^πe^(−u)sin u du，再将第k段取x=u+kπ，核新限为0到π。",
+          "actual": "先写首段面积A₀=∫₀^πe^(−u)sin u du，再将第k段取x=u+kπ，核新限为0到π。",
+          "matchesCurrentBook": true,
+          "finalRawSHA256": "e0cd8337ebbd226c7b26f37c8379c8ff0ae4a2c708c3c171e253315719b9a507"
+        },
+        {
+          "path": "系统原件/资料/教学备课母本/N1训练与补救/训练执行索引.json",
+          "location": "/types/125/ordinaryFailureReturn/firstAction",
+          "rangeId": "M2-2020-Q12-WHOLE",
+          "current": "设距水面深度h，三角形高a、条带宽2(a-h)",
+          "expected": "标水面为h=0、向下为深度正方向；由三角形面积与相似性求真实竖直高和条带宽，不能把斜边当深度。",
+          "actual": "标水面为h=0、向下为深度正方向；由三角形面积与相似性求真实竖直高和条带宽，不能把斜边当深度。",
+          "matchesCurrentBook": true,
+          "finalRawSHA256": "e0cd8337ebbd226c7b26f37c8379c8ff0ae4a2c708c3c171e253315719b9a507"
+        },
+        {
+          "path": "系统原件/资料/教学备课母本/同型训练索引.json",
+          "location": "/groups/116/N1ExecutionPlan/ordinaryFailureReturn/firstAction",
+          "rangeId": "M2-2023-Q19-P02",
+          "current": "\\(V=\\pi\\displaystyle\\int_1^{+\\infty}\\frac1{x^2(1+x^2)}\\,dx\\)。",
+          "expected": "先取R>1，写有限圆盘体积$V_R=\\pi\\int_1^R\\frac{dx}{x^2(1+x^2)}$，再写$V=\\lim_{R\\to\\infty}V_R$。",
+          "actual": "先取R>1，写有限圆盘体积$V_R=\\pi\\int_1^R\\frac{dx}{x^2(1+x^2)}$，再写$V=\\lim_{R\\to\\infty}V_R$。",
+          "matchesCurrentBook": true,
+          "finalRawSHA256": "aecf9486108dff9b3dd1ecdbade59c6a958cb8da68e31fd9f192ff290a6185ce"
+        },
+        {
+          "path": "系统原件/资料/教学备课母本/同型训练索引.json",
+          "location": "/groups/122/N1ExecutionPlan/ordinaryFailureReturn/firstAction",
+          "rangeId": "M2-2019-Q19-WHOLE",
+          "current": "S_n=Σ_(k=0)^(n−1)(−1)^k∫_(kπ)^((k+1)π)e^(−x)sin x dx。",
+          "expected": "先写首段面积A₀=∫₀^πe^(−u)sin u du，再将第k段取x=u+kπ，核新限为0到π。",
+          "actual": "先写首段面积A₀=∫₀^πe^(−u)sin u du，再将第k段取x=u+kπ，核新限为0到π。",
+          "matchesCurrentBook": true,
+          "finalRawSHA256": "aecf9486108dff9b3dd1ecdbade59c6a958cb8da68e31fd9f192ff290a6185ce"
+        },
+        {
+          "path": "系统原件/资料/教学备课母本/同型训练索引.json",
+          "location": "/groups/125/N1ExecutionPlan/ordinaryFailureReturn/firstAction",
+          "rangeId": "M2-2020-Q12-WHOLE",
+          "current": "设距水面深度h，三角形高a、条带宽2(a-h)",
+          "expected": "标水面为h=0、向下为深度正方向；由三角形面积与相似性求真实竖直高和条带宽，不能把斜边当深度。",
+          "actual": "标水面为h=0、向下为深度正方向；由三角形面积与相似性求真实竖直高和条带宽，不能把斜边当深度。",
+          "matchesCurrentBook": true,
+          "finalRawSHA256": "aecf9486108dff9b3dd1ecdbade59c6a958cb8da68e31fd9f192ff290a6185ce"
+        }
+      ],
+      "evidence": "G05有限截断、G11首段与平移、P02真实竖直高及条宽；非历史JSON无三条旧第一笔残留。"
+    },
+    {
+      "id": "GEO-FINAL-001",
+      "status": "closed_by_actual_final_readback",
+      "title": "G04章级当前范围路由补齐混合接口",
+      "path": "系统原件/资料/教学备课母本/主干方法/几何积分与物理应用.json",
+      "locations": [
+        "/当前范围路由/4/steps",
+        "/当前范围路由/4/checks"
+      ],
+      "observedRawSHA256": "9c2aaed1890e04243c99a28b99d4eb0a76b2ea0e0d9ae1cfb9027d319924381a",
+      "finalRawSHA256": "6078b3319a5c9d7fce7376dfdaff36f08dd1e4363511dd3aab434924fb1861e7",
+      "evidence": "两字段现与book相同，保留μ′=Pμ、先在μy引入常数、Cx²、平方根符号与弧长严格下界。"
+    },
+    {
+      "id": "GEO-FINAL-002",
+      "status": "closed_by_actual_final_readback",
+      "title": "G04三个范围专用身份标记已恢复true",
+      "occurrences": [
+        {
+          "path": "系统原件/方案/覆盖与容量/题型母题逐日分配.json",
+          "location": "/types/115/N1ExecutionPlan/sequence/0/hasRangeSpecificFramework",
+          "rangeId": "M2-2022-Q18-WHOLE",
+          "actual": false,
+          "expected": true,
+          "matches": false,
+          "status": "closed",
+          "finalValue": true,
+          "finalRawSHA256": "066bb0f5aa927318f10f6c5d27170c744309f5fc2926f7970456396c618b52bb"
+        },
+        {
+          "path": "系统原件/资料/教学备课母本/N1训练与补救/训练执行索引.json",
+          "location": "/types/115/sequence/0/hasRangeSpecificFramework",
+          "rangeId": "M2-2022-Q18-WHOLE",
+          "actual": false,
+          "expected": true,
+          "matches": false,
+          "status": "closed",
+          "finalValue": true,
+          "finalRawSHA256": "e0cd8337ebbd226c7b26f37c8379c8ff0ae4a2c708c3c171e253315719b9a507"
+        },
+        {
+          "path": "系统原件/资料/教学备课母本/同型训练索引.json",
+          "location": "/groups/115/N1ExecutionPlan/sequence/0/hasRangeSpecificFramework",
+          "rangeId": "M2-2022-Q18-WHOLE",
+          "actual": false,
+          "expected": true,
+          "matches": false,
+          "status": "closed",
+          "finalValue": true,
+          "finalRawSHA256": "aecf9486108dff9b3dd1ecdbade59c6a958cb8da68e31fd9f192ff290a6185ce"
+        }
+      ],
+      "evidence": "60个现行范围框架身份标记与非空rangeSpecificFramework一致，通用框架未取代本题框架。"
+    },
+    {
+      "id": "GEO-FINAL-003",
+      "status": "closed_by_actual_final_readback",
+      "title": "保护包公开支持40处来源raw SHA已重绑",
+      "initialOccurrenceCount": 40,
+      "sourceFiles": 8,
+      "evidenceFile": "/tmp/k4c-geometry-final-support-checks.json",
+      "evidence": "训练types及protectedOnlyPackets、同型groups.N1ExecutionPlan、逐日分配types.N1ExecutionPlan四投影实际逐值核回，无旧来源哈希。"
+    }
+  ],
+  "scope": {
+    "changedFiles": 51,
+    "types": 16,
+    "ranges": 20,
+    "publicRanges": 14,
+    "protectedRanges": 6,
+    "rangeIds": [
+      "M2-2016-Q20-WHOLE",
+      "M2-2017-Q06-WHOLE",
+      "M2-2019-Q12-WHOLE",
+      "M2-2019-Q17-P02",
+      "M2-2019-Q19-WHOLE",
+      "M2-2020-Q12-WHOLE",
+      "M2-2020-Q18-WHOLE",
+      "M2-2021-Q19-WHOLE",
+      "M2-2021-Q20-P02",
+      "M2-2022-Q15-WHOLE",
+      "M2-2022-Q18-WHOLE",
+      "M2-2023-Q12-WHOLE",
+      "M2-2023-Q17-P02",
+      "M2-2023-Q19-P01",
+      "M2-2023-Q19-P02",
+      "M2-2024-Q15-WHOLE",
+      "M2-2024-Q19-WHOLE",
+      "M2-2025-Q06-WHOLE",
+      "M2-2026-Q04-WHOLE",
+      "M2-2026-Q20-WHOLE"
+    ],
+    "rootRelativeRawSHA256": [
+      {
+        "path": "系统原件/方案/覆盖与容量/题型母题逐日分配.json",
+        "sha256": "066bb0f5aa927318f10f6c5d27170c744309f5fc2926f7970456396c618b52bb",
+        "firstReviewSHA256": "f3a55c210ab40d39186a034447042da6300c4c293e4921b1ff817f689ba8c74d"
+      },
+      {
+        "path": "系统原件/方案/覆盖与容量/题型母题逐日分配.md",
+        "sha256": "3e0cc15a50c1061ddaeda3ee5ae080dc0990f6b10a36b20aac237f59658950c5",
+        "firstReviewSHA256": "c4e38a4894da6d9d3216cc7cd510576fc083592e8ee8f6fc395e7422892d6913"
+      },
+      {
+        "path": "系统原件/方案/课堂执行/讲解执行卡与跨章节防错例.md",
+        "sha256": "9e351fc8aaf006b6c0a5c629bcae0b80a634bdfa54de9978927015b0921deda3",
+        "firstReviewSHA256": "9e351fc8aaf006b6c0a5c629bcae0b80a634bdfa54de9978927015b0921deda3"
+      },
+      {
+        "path": "系统原件/资料/图解/教学准备/K4c-抽水分层.png",
+        "sha256": "04a2f9c55506f92da5116b9992e46dbf49c88ff0fdb7fa55b3eab18167c1dc02",
+        "firstReviewSHA256": "04a2f9c55506f92da5116b9992e46dbf49c88ff0fdb7fa55b3eab18167c1dc02"
+      },
+      {
+        "path": "系统原件/资料/图解/教学准备/K4c-抽水分层.svg",
+        "sha256": "ec36ce1168a8f3c084ffed2e2f16f55f0f4873a19d32222ca610c13c1997086f",
+        "firstReviewSHA256": "ec36ce1168a8f3c084ffed2e2f16f55f0f4873a19d32222ca610c13c1997086f"
+      },
+      {
+        "path": "系统原件/资料/教学备课母本/M1概念实做/图形-D17-凹凸渐近线与曲率.md",
+        "sha256": "e64f2d847cc229993b6bd6bd3f884729c5cb625f7d89572b854f4caa543b99e3",
+        "firstReviewSHA256": "e64f2d847cc229993b6bd6bd3f884729c5cb625f7d89572b854f4caa543b99e3"
+      },
+      {
+        "path": "系统原件/资料/教学备课母本/M1概念实做/微分应用-D22-物理量与质心.md",
+        "sha256": "4acbdaf2f1bb7e084d2bd7e3874a629b4d187ceb87892ddb2d19c2e2d9e43b37",
+        "firstReviewSHA256": "4acbdaf2f1bb7e084d2bd7e3874a629b4d187ceb87892ddb2d19c2e2d9e43b37"
+      },
+      {
+        "path": "系统原件/资料/教学备课母本/M1概念实做/积分-D21-几何微元.md",
+        "sha256": "e537251244da51eddbae6b9af8d1ebb95a8b3d2bb925447dcea0e3ce1a50f22d",
+        "firstReviewSHA256": "e537251244da51eddbae6b9af8d1ebb95a8b3d2bb925447dcea0e3ce1a50f22d"
+      },
+      {
+        "path": "系统原件/资料/教学备课母本/N1训练与补救/S2训练任务.json",
+        "sha256": "84020ef0ef075fbcd855cb08da72fbfc67beadff15663ba14c1c5cf4d42e13b5",
+        "firstReviewSHA256": "6bf43f8f0cbef149889f9c31b9615970d2be67b7d7c35891b495d60a83fa7192"
+      },
+      {
+        "path": "系统原件/资料/教学备课母本/N1训练与补救/保护后讲练/G03.md",
+        "sha256": "6f734ec84d8c56a24d5dfe52a4af79347c68e5a7be8e57abe5706d97ca581ff8",
+        "firstReviewSHA256": "6f734ec84d8c56a24d5dfe52a4af79347c68e5a7be8e57abe5706d97ca581ff8"
+      },
+      {
+        "path": "系统原件/资料/教学备课母本/N1训练与补救/保护后讲练/G04.md",
+        "sha256": "1cc9c2331853c5307350560d96a43e2a38fd9095c4499e6ecc6250ba190ef7e7",
+        "firstReviewSHA256": "1cc9c2331853c5307350560d96a43e2a38fd9095c4499e6ecc6250ba190ef7e7"
+      },
+      {
+        "path": "系统原件/资料/教学备课母本/N1训练与补救/保护后讲练/G08.md",
+        "sha256": "5cc9e64e52ae72921ad2079fc5870c3217b716da9ae48da955316fb882b6f7c9",
+        "firstReviewSHA256": "5cc9e64e52ae72921ad2079fc5870c3217b716da9ae48da955316fb882b6f7c9"
+      },
+      {
+        "path": "系统原件/资料/教学备课母本/N1训练与补救/保护后讲练/G10.md",
+        "sha256": "998f21a23fa32f47ebbab5d54774d312cad1f9fe05a1bd3d06db73e6b179cd2b",
+        "firstReviewSHA256": "998f21a23fa32f47ebbab5d54774d312cad1f9fe05a1bd3d06db73e6b179cd2b"
+      },
+      {
+        "path": "系统原件/资料/教学备课母本/N1训练与补救/复验核答/D28-retest-01.md",
+        "sha256": "398b10342091808e51b30f13072e14bb168fb32800ff5e874edeefad495af813",
+        "firstReviewSHA256": "398b10342091808e51b30f13072e14bb168fb32800ff5e874edeefad495af813"
+      },
+      {
+        "path": "系统原件/资料/教学备课母本/N1训练与补救/训练执行索引.json",
+        "sha256": "e0cd8337ebbd226c7b26f37c8379c8ff0ae4a2c708c3c171e253315719b9a507",
+        "firstReviewSHA256": "0b4b38a48ee9184e9449d740c7f8197b4358268c1d2c3f60690667e0b73b8273"
+      },
+      {
+        "path": "系统原件/资料/教学备课母本/主干方法/几何积分与物理应用.json",
+        "sha256": "6078b3319a5c9d7fce7376dfdaff36f08dd1e4363511dd3aab434924fb1861e7",
+        "firstReviewSHA256": "9c2aaed1890e04243c99a28b99d4eb0a76b2ea0e0d9ae1cfb9027d319924381a"
+      },
+      {
+        "path": "系统原件/资料/教学备课母本/主干方法/几何积分与物理应用.md",
+        "sha256": "f579ebcf431f368e3aec2a4062df11bf160a5473091f22cb1a99292b67d3df3c",
+        "firstReviewSHA256": "7f0ef50b18c65ed6d62709bdc821cf4545268b6d8b3a061e0b1579da17f3842f"
+      },
+      {
+        "path": "系统原件/资料/教学备课母本/同型训练索引.json",
+        "sha256": "aecf9486108dff9b3dd1ecdbade59c6a958cb8da68e31fd9f192ff290a6185ce",
+        "firstReviewSHA256": "c801e4694477229c4730b5de6405c271baa1e1aaa55a2a28b1f2098584f0ba3d"
+      },
+      {
+        "path": "系统原件/资料/教学备课母本/同型训练索引.md",
+        "sha256": "b0d9765a282b20bb768edc6f4d6ab2f8fed23db07ebb0f0eb8409a2b650fb233",
+        "firstReviewSHA256": "27873e48df1c41216589b1d0e38b4b919ed45476387d7291cd4a1850ed28cf50"
+      },
+      {
+        "path": "系统原件/资料/教学备课母本/教师专用预留题/M2-2021-Q19.md",
+        "sha256": "2da88e137e03dee15c879743d516a30dabdfa8a94eaa8fb5ce6fdf2590b29f89",
+        "firstReviewSHA256": "2da88e137e03dee15c879743d516a30dabdfa8a94eaa8fb5ce6fdf2590b29f89"
+      },
+      {
+        "path": "系统原件/资料/教学备课母本/教师专用预留题/M2-2021-Q20.md",
+        "sha256": "ec7c30e3ed1cb6c460416a7cbf6819342c50850d33b603884b29bad4b5176a94",
+        "firstReviewSHA256": "ec7c30e3ed1cb6c460416a7cbf6819342c50850d33b603884b29bad4b5176a94"
+      },
+      {
+        "path": "系统原件/资料/教学备课母本/教师专用预留题/M2-2022-Q15.md",
+        "sha256": "0af54579a0ca1c1ef67e19089e6b91552250a1689b3139c18b56be877cb1d856",
+        "firstReviewSHA256": "0af54579a0ca1c1ef67e19089e6b91552250a1689b3139c18b56be877cb1d856"
+      },
+      {
+        "path": "系统原件/资料/教学备课母本/教师专用预留题/M2-2022-Q18.md",
+        "sha256": "918df8e3e5bdf207b02197fc47cf6772b6aca9d448815531c496212fd3889b8e",
+        "firstReviewSHA256": "4df5b978e683afc59a31d1027ffe3dfaca341e56ccb87838cf94e7890b841b27"
+      },
+      {
+        "path": "系统原件/资料/教学备课母本/教师专用预留题/M2-2026-Q04.md",
+        "sha256": "4e7d0f8dfd5f0308a9f7089ffafd0c900da9333e906ff5597d211cc0d536ae89",
+        "firstReviewSHA256": "4e7d0f8dfd5f0308a9f7089ffafd0c900da9333e906ff5597d211cc0d536ae89"
+      },
+      {
+        "path": "系统原件/资料/教学备课母本/教师专用预留题/M2-2026-Q20.md",
+        "sha256": "ebb8d380bdc40d40ae05a095c6f71e2823a1c461d4194ec2f0810b7c5adf777d",
+        "firstReviewSHA256": "ebb8d380bdc40d40ae05a095c6f71e2823a1c461d4194ec2f0810b7c5adf777d"
+      },
+      {
+        "path": "系统原件/资料/教学备课母本/有效备课修订.json",
+        "sha256": "8039b77502b5087537830b54ace451f10ff6eca8c6240406747cac567d84d796",
+        "firstReviewSHA256": "0597e4cc386549c1027059a72551e4ff03f8b80f45d6a7898856703f99e91f99"
+      },
+      {
+        "path": "系统原件/资料/教学备课母本/概念与方法/方法覆盖对应.json",
+        "sha256": "e8995a5d227fccb57590cf04e5fbd10c41de68765d44f924d5f73a43f6b3f90e",
+        "firstReviewSHA256": "bfdcc2a69e0f403e92f7f72cf538a27fc3f55575bb2860beb14641b849911e4e"
+      },
+      {
+        "path": "系统原件/资料/教学备课母本/概念与方法/方法选择与边界.md",
+        "sha256": "a852b242bdc0490e1a348a143b134c1fa8a12e0827a16c44ec48eccc42d83b47",
+        "firstReviewSHA256": "c2e2915802686018f4f78b9520c9b7aac73f875a516579bc2a0a77d1d7331dce"
+      },
+      {
+        "path": "系统原件/资料/教学备课母本/概念与方法/考纲子项概念与操作.md",
+        "sha256": "9902fd17388cd8d2c787b1abeeb0473cdc068f49f7905da932ef2790351febf6",
+        "firstReviewSHA256": "9902fd17388cd8d2c787b1abeeb0473cdc068f49f7905da932ef2790351febf6"
+      },
+      {
+        "path": "系统原件/资料/教学备课母本/逐日实施稿/第21天.md",
+        "sha256": "95b8ecf6a2d1269be78a73117783853d608afc3e76dd169cad6e05a4f8bf604a",
+        "firstReviewSHA256": "95b8ecf6a2d1269be78a73117783853d608afc3e76dd169cad6e05a4f8bf604a"
+      },
+      {
+        "path": "系统原件/资料/教学备课母本/逐日实施稿/第22天.md",
+        "sha256": "372fecb54df888e185a35685b452bc19d386939504120fc6147fb06f4a734549",
+        "firstReviewSHA256": "372fecb54df888e185a35685b452bc19d386939504120fc6147fb06f4a734549"
+      },
+      {
+        "path": "系统原件/资料/教学备课母本/逐题备课/M2-2016-Q20.md",
+        "sha256": "e9f5f6584bcca2c56d1f646f010686a97464ff04a3b76671492262a1561b15d6",
+        "firstReviewSHA256": "e9f5f6584bcca2c56d1f646f010686a97464ff04a3b76671492262a1561b15d6"
+      },
+      {
+        "path": "系统原件/资料/教学备课母本/逐题备课/M2-2017-Q06.md",
+        "sha256": "776141ba5c5b026f371ea73e914d1ac59d6bf13cb57833d6c1c4bae782e52be1",
+        "firstReviewSHA256": "776141ba5c5b026f371ea73e914d1ac59d6bf13cb57833d6c1c4bae782e52be1"
+      },
+      {
+        "path": "系统原件/资料/教学备课母本/逐题备课/M2-2019-Q12.md",
+        "sha256": "c98c46b8c3c0256e718662c7ff288dde9ea88e8507357d411a0b3e23f9d1f033",
+        "firstReviewSHA256": "c98c46b8c3c0256e718662c7ff288dde9ea88e8507357d411a0b3e23f9d1f033"
+      },
+      {
+        "path": "系统原件/资料/教学备课母本/逐题备课/M2-2019-Q17.md",
+        "sha256": "450e520b4c95b1da51e28e4abf44fdb48a364fc9e5253db623d6f210bd91505b",
+        "firstReviewSHA256": "6d8c2303e0dd22bc1ee96d262d99056b3499a3bf86789e758509dbd9e09b791b"
+      },
+      {
+        "path": "系统原件/资料/教学备课母本/逐题备课/M2-2019-Q19.md",
+        "sha256": "33e73331433d0310eec09d574411e367f6cbc5d733385ceaee5a8da83e440ada",
+        "firstReviewSHA256": "33e73331433d0310eec09d574411e367f6cbc5d733385ceaee5a8da83e440ada"
+      },
+      {
+        "path": "系统原件/资料/教学备课母本/逐题备课/M2-2020-Q12.md",
+        "sha256": "a58709d0ab77e6cd97564d8dcfa9340547acab142be45cd4e51d43e748914147",
+        "firstReviewSHA256": "a58709d0ab77e6cd97564d8dcfa9340547acab142be45cd4e51d43e748914147"
+      },
+      {
+        "path": "系统原件/资料/教学备课母本/逐题备课/M2-2020-Q18.md",
+        "sha256": "1317347a3877a752708c3b03bec05a448ff66e09887572c89693994cde10c22f",
+        "firstReviewSHA256": "1317347a3877a752708c3b03bec05a448ff66e09887572c89693994cde10c22f"
+      },
+      {
+        "path": "系统原件/资料/教学备课母本/逐题备课/M2-2023-Q12.md",
+        "sha256": "dcf52f26dac62917f58e95c39c2d00ccf08fe9da1d13769010188c46a3f25de5",
+        "firstReviewSHA256": "dcf52f26dac62917f58e95c39c2d00ccf08fe9da1d13769010188c46a3f25de5"
+      },
+      {
+        "path": "系统原件/资料/教学备课母本/逐题备课/M2-2023-Q17.md",
+        "sha256": "0819929ee2dc3a200aa6eff854d8b35d8a4b037626bd1a48029f99e154903797",
+        "firstReviewSHA256": "b7a42efc96673282eb1fc8d1e08f7a8c400b4b9bd6199e890bb36b13a88dd193"
+      },
+      {
+        "path": "系统原件/资料/教学备课母本/逐题备课/M2-2023-Q19.md",
+        "sha256": "c79596652d8ab7218e9c682061d403fbb063ff84a754d8ced470fe44d8651b5e",
+        "firstReviewSHA256": "c79596652d8ab7218e9c682061d403fbb063ff84a754d8ced470fe44d8651b5e"
+      },
+      {
+        "path": "系统原件/资料/教学备课母本/逐题备课/M2-2024-Q15.md",
+        "sha256": "215f1facb685386efbad570d3a8674222574a9fa485f713c7ef3dad69d38930f",
+        "firstReviewSHA256": "215f1facb685386efbad570d3a8674222574a9fa485f713c7ef3dad69d38930f"
+      },
+      {
+        "path": "系统原件/资料/教学备课母本/逐题备课/M2-2024-Q19.md",
+        "sha256": "8161ba913d50f394718d02e33fd66162245e1361b688662d5fa52ca22c8489f6",
+        "firstReviewSHA256": "8161ba913d50f394718d02e33fd66162245e1361b688662d5fa52ca22c8489f6"
+      },
+      {
+        "path": "系统原件/资料/教学备课母本/逐题备课/M2-2025-Q06.md",
+        "sha256": "4edc7bea4e33b05e3a0d5843a7c09b3ef029beae1ad31554e3a32a60c5599f67",
+        "firstReviewSHA256": "4edc7bea4e33b05e3a0d5843a7c09b3ef029beae1ad31554e3a32a60c5599f67"
+      },
+      {
+        "path": "系统原件/资料/教学备课母本/逐题教师备课.json",
+        "sha256": "5db2a42ba8fa28c7df1e8232c8c45d75890fac3df281ad34e46dd5161a8fafe8",
+        "firstReviewSHA256": "903067a507d0727e6620f05dba12c9f22ccd660ea8aabeecd1ce9df754bcc1ca"
+      },
+      {
+        "path": "系统原件/资料/数据/方法与组合总表.json",
+        "sha256": "e85266314da42e41f68c42b68dc142f70adf57345f085ea216ca0acc9a03d022",
+        "firstReviewSHA256": "3ee4259e60eb0fbacc4b2371f02d77b8aa03f7f1eed4b971040271edd402d0c6"
+      },
+      {
+        "path": "进度/方法体系工作/改写/几何积分物理-K4c-WIP交接.md",
+        "sha256": "17ffd95a3fa198bcd2725ae06f14954e257e041c46c053fd7bcf637e156c751c",
+        "firstReviewSHA256": "17ffd95a3fa198bcd2725ae06f14954e257e041c46c053fd7bcf637e156c751c"
+      },
+      {
+        "path": "进度/方法体系工作/改写/几何积分物理-K4c-WIP自检.json",
+        "sha256": "18e16f9b79d316f15183f70f7d2ad2b9569e3c319dcc03738d35a19c796ab461",
+        "firstReviewSHA256": "18e16f9b79d316f15183f70f7d2ad2b9569e3c319dcc03738d35a19c796ab461"
+      },
+      {
+        "path": "进度/方法体系工作/改写/几何积分物理-K4c-r2-保全与消费者自检.json",
+        "sha256": "d3a375fdb29394752d35c720051567bcc8951df9890492b471dd1e1d672b3f17",
+        "firstReviewSHA256": "d3a375fdb29394752d35c720051567bcc8951df9890492b471dd1e1d672b3f17"
+      },
+      {
+        "path": "进度/方法体系工作/改写/几何积分物理-K4c-r2-改写记录.md",
+        "sha256": "b253f3033114607d2fe082242c872347fb30b34c9fff1f468cbf93964cb01049",
+        "firstReviewSHA256": "b253f3033114607d2fe082242c872347fb30b34c9fff1f468cbf93964cb01049"
+      },
+      {
+        "path": "进度/方法体系工作/改写/几何积分物理-K4c-r2-自算.json",
+        "sha256": "da44b71ab51a2d7cc07d7a257dec711d24a91c399106a31f6581a84a4c28ff23",
+        "firstReviewSHA256": "da44b71ab51a2d7cc07d7a257dec711d24a91c399106a31f6581a84a4c28ff23"
+      }
+    ],
+    "additionalDependencyRawSHA256": [
+      {
+        "path": "系统原件/资料/教学备课母本/逐题备课/M2-2018-Q16.md",
+        "sha256": "66b3dd87aebced8765f2260741d91e51d735100b608d08e065856b63b0bca889"
+      },
+      {
+        "path": "系统原件/资料/教学备课母本/逐题备课/M2-2017-Q20.md",
+        "sha256": "6bf10b998bd3e3b38a07f1e38ebc58cb6da4bb4cad32f0587186fcdaa30e5abc"
+      },
+      {
+        "path": "系统原件/资料/教学备课母本/逐题备课/M2-2023-Q20.md",
+        "sha256": "e52ddf7c95ee2d729a61f14ea1dd5708921039dba1f0c853f6fecd23ef26cc5d"
+      },
+      {
+        "path": "系统原件/资料/教学备课母本/逐题备课/M2-2023-Q07.md",
+        "sha256": "6fed1db067e7a17389be9e94ee5547d4c0ee83102f02fe327a4701075e7ea8fb"
+      },
+      {
+        "path": "系统原件/方案/课堂执行/T1课堂任务.py",
+        "sha256": "016a28d8c14966696ef322a5f30455c4c2ec3ebd58b2e4756d476f5854f2bd34"
+      },
+      {
+        "path": "系统原件/资料/教学备课母本/N1训练与补救/n1_training_build.py",
+        "sha256": "3f717d3916d92a9b8854eb9b941fe495a596dd20cf372e295fd8bd3dc7496d9f"
+      }
+    ],
+    "stableReadbackFiles": 57,
+    "bindingSHA256": "359b990d43217da22447e1da98d854271d77339c66f0c373f2788e047a403441",
+    "bindingAlgorithm": "57项按path排序，将path+NUL+sha256+LF的UTF-8串依次拼接后取SHA256",
+    "excludedMutableMetadata": [
+      "系统原件/方案/系统维护/当前版本清单.json"
+    ],
+    "unmodifiedPrimaryRawFilesReused": 35,
+    "primaryRawFilesWithIntegrationChanges": 16
+  },
+  "independentEvidence": {
+    "firstReviewReportPreserved": "/tmp/k4c-geometry-independent-review.json",
+    "firstReviewStillPassedFalse": true,
+    "firstReviewExactMathChecksReused": 47,
+    "firstReviewMathFile": "/tmp/k4c-geometry-independent-math.json",
+    "incrementalExactMathChecks": 8,
+    "incrementalMathFile": "/tmp/k4c-geometry-final-math-increment.json",
+    "actualCurrentFieldComparisons": 1116,
+    "actualCurrentFieldMismatches": 0,
+    "frameworkIdentityFlagsChecked": 60,
+    "frameworkIdentityMismatches": 0,
+    "publicSupportActionFieldsChecked": 80,
+    "publicSupportRawSourceHashesChecked": 40,
+    "deepActionLeavesCompared": 601,
+    "deepActionLeavesUnchanged": 593,
+    "deepActionLeavesChanged": 8,
+    "deepActionReview": "16类minuteBreakdown.action、completeRequiredOutputs、原问与复验parts.requiredOutputs、section、preparedSteps及actualFirstAction均实际核读。601个深层动作叶中593个保留首轮内容，8个是公开ODE支持的μ′=Pμ/积分常数说明，80个支持动作字段另与其真正支持原问book逐字段相核。不是用作者750自检替代独审。",
+    "markdownChapterSectionsUnchanged": 41,
+    "consumerFile": "/tmp/k4c-geometry-final-consumer-checks.json",
+    "supportFile": "/tmp/k4c-geometry-final-support-checks.json",
+    "incrementalFile": "/tmp/k4c-geometry-final-incremental-checks.json",
+    "preservationFile": "/tmp/k4c-geometry-final-preservation-checks.json",
+    "sectionsFile": "/tmp/k4c-geometry-final-sections.json",
+    "formatBaselineException": {
+      "path": "系统原件/资料/教学备课母本/同型训练索引.md",
+      "line": 1449,
+      "reason": "该I05行的唯一裸LF与已发布819e3d59逐字节相等；作者bfba全CRLF是临时偏差，最终恢复基线。",
+      "matchesPublishedBaseline": true
+    },
+    "imageEvidenceReuse": "PNG/SVG均与首轮实际查看的raw字节完全相同；复用首轮PNG和SVG独立渲染实看结果，不以未查看新图授通过。"
+  },
+  "validatedConclusions": [
+    "全部20范围当前数学沿用已独立核验路线，19范围语义无变；G04仅增加积分因子和常数保全，8项精确增量核算通过。GJ-1仍为G04主挂，ODE接口、开方符号和弧长下界均保留。",
+    "2025Q06最高优先有效备课修订保留完整平面投影及0<x<1三组严格正差，不能单凭x=0判断定积分。T1当前仍使用override优先于旧正文与训练的有效框架，不以k4c标记替代真实why/steps。",
+    "五步四卡、真实轴/半径与范围、极坐标平方差及多径段、开方绝对值、重复覆盖和力学积分条件复用首轮亲核；对应正文和41个几何Markdown节块未被谱章及其他K4c合入回退。",
+    "本章原题originalRange20份对象、19份净题源字节、保护标记、事件日序与分钟保全；几何范围既有数值和布尔叶无变化，G04三个范围专用身份已恢复。",
+    "首轮两项及最终增量三项全部实际读回关闭；最终57份绑定源前后raw SHA一致。源代码未由审查方修改，未领授课权、未push。"
+  ],
+  "remainingWork": "无本章内容审查未完项。全系统入口回归、维护最终回执、行政元数据及发布由主控收口；本报告不代替全系统维护接受。",
+  "reviewedFiles": {
+    "系统原件/方案/覆盖与容量/题型母题逐日分配.json": "066bb0f5aa927318f10f6c5d27170c744309f5fc2926f7970456396c618b52bb",
+    "系统原件/方案/覆盖与容量/题型母题逐日分配.md": "3e0cc15a50c1061ddaeda3ee5ae080dc0990f6b10a36b20aac237f59658950c5",
+    "系统原件/方案/课堂执行/讲解执行卡与跨章节防错例.md": "9e351fc8aaf006b6c0a5c629bcae0b80a634bdfa54de9978927015b0921deda3",
+    "系统原件/资料/图解/教学准备/K4c-抽水分层.png": "04a2f9c55506f92da5116b9992e46dbf49c88ff0fdb7fa55b3eab18167c1dc02",
+    "系统原件/资料/图解/教学准备/K4c-抽水分层.svg": "ec36ce1168a8f3c084ffed2e2f16f55f0f4873a19d32222ca610c13c1997086f",
+    "系统原件/资料/教学备课母本/M1概念实做/图形-D17-凹凸渐近线与曲率.md": "e64f2d847cc229993b6bd6bd3f884729c5cb625f7d89572b854f4caa543b99e3",
+    "系统原件/资料/教学备课母本/M1概念实做/微分应用-D22-物理量与质心.md": "4acbdaf2f1bb7e084d2bd7e3874a629b4d187ceb87892ddb2d19c2e2d9e43b37",
+    "系统原件/资料/教学备课母本/M1概念实做/积分-D21-几何微元.md": "e537251244da51eddbae6b9af8d1ebb95a8b3d2bb925447dcea0e3ce1a50f22d",
+    "系统原件/资料/教学备课母本/N1训练与补救/S2训练任务.json": "84020ef0ef075fbcd855cb08da72fbfc67beadff15663ba14c1c5cf4d42e13b5",
+    "系统原件/资料/教学备课母本/N1训练与补救/保护后讲练/G03.md": "6f734ec84d8c56a24d5dfe52a4af79347c68e5a7be8e57abe5706d97ca581ff8",
+    "系统原件/资料/教学备课母本/N1训练与补救/保护后讲练/G04.md": "1cc9c2331853c5307350560d96a43e2a38fd9095c4499e6ecc6250ba190ef7e7",
+    "系统原件/资料/教学备课母本/N1训练与补救/保护后讲练/G08.md": "5cc9e64e52ae72921ad2079fc5870c3217b716da9ae48da955316fb882b6f7c9",
+    "系统原件/资料/教学备课母本/N1训练与补救/保护后讲练/G10.md": "998f21a23fa32f47ebbab5d54774d312cad1f9fe05a1bd3d06db73e6b179cd2b",
+    "系统原件/资料/教学备课母本/N1训练与补救/复验核答/D28-retest-01.md": "398b10342091808e51b30f13072e14bb168fb32800ff5e874edeefad495af813",
+    "系统原件/资料/教学备课母本/N1训练与补救/训练执行索引.json": "e0cd8337ebbd226c7b26f37c8379c8ff0ae4a2c708c3c171e253315719b9a507",
+    "系统原件/资料/教学备课母本/主干方法/几何积分与物理应用.json": "6078b3319a5c9d7fce7376dfdaff36f08dd1e4363511dd3aab434924fb1861e7",
+    "系统原件/资料/教学备课母本/主干方法/几何积分与物理应用.md": "f579ebcf431f368e3aec2a4062df11bf160a5473091f22cb1a99292b67d3df3c",
+    "系统原件/资料/教学备课母本/同型训练索引.json": "aecf9486108dff9b3dd1ecdbade59c6a958cb8da68e31fd9f192ff290a6185ce",
+    "系统原件/资料/教学备课母本/同型训练索引.md": "b0d9765a282b20bb768edc6f4d6ab2f8fed23db07ebb0f0eb8409a2b650fb233",
+    "系统原件/资料/教学备课母本/教师专用预留题/M2-2021-Q19.md": "2da88e137e03dee15c879743d516a30dabdfa8a94eaa8fb5ce6fdf2590b29f89",
+    "系统原件/资料/教学备课母本/教师专用预留题/M2-2021-Q20.md": "ec7c30e3ed1cb6c460416a7cbf6819342c50850d33b603884b29bad4b5176a94",
+    "系统原件/资料/教学备课母本/教师专用预留题/M2-2022-Q15.md": "0af54579a0ca1c1ef67e19089e6b91552250a1689b3139c18b56be877cb1d856",
+    "系统原件/资料/教学备课母本/教师专用预留题/M2-2022-Q18.md": "918df8e3e5bdf207b02197fc47cf6772b6aca9d448815531c496212fd3889b8e",
+    "系统原件/资料/教学备课母本/教师专用预留题/M2-2026-Q04.md": "4e7d0f8dfd5f0308a9f7089ffafd0c900da9333e906ff5597d211cc0d536ae89",
+    "系统原件/资料/教学备课母本/教师专用预留题/M2-2026-Q20.md": "ebb8d380bdc40d40ae05a095c6f71e2823a1c461d4194ec2f0810b7c5adf777d",
+    "系统原件/资料/教学备课母本/有效备课修订.json": "8039b77502b5087537830b54ace451f10ff6eca8c6240406747cac567d84d796",
+    "系统原件/资料/教学备课母本/概念与方法/方法覆盖对应.json": "e8995a5d227fccb57590cf04e5fbd10c41de68765d44f924d5f73a43f6b3f90e",
+    "系统原件/资料/教学备课母本/概念与方法/方法选择与边界.md": "a852b242bdc0490e1a348a143b134c1fa8a12e0827a16c44ec48eccc42d83b47",
+    "系统原件/资料/教学备课母本/概念与方法/考纲子项概念与操作.md": "9902fd17388cd8d2c787b1abeeb0473cdc068f49f7905da932ef2790351febf6",
+    "系统原件/资料/教学备课母本/逐日实施稿/第21天.md": "95b8ecf6a2d1269be78a73117783853d608afc3e76dd169cad6e05a4f8bf604a",
+    "系统原件/资料/教学备课母本/逐日实施稿/第22天.md": "372fecb54df888e185a35685b452bc19d386939504120fc6147fb06f4a734549",
+    "系统原件/资料/教学备课母本/逐题备课/M2-2016-Q20.md": "e9f5f6584bcca2c56d1f646f010686a97464ff04a3b76671492262a1561b15d6",
+    "系统原件/资料/教学备课母本/逐题备课/M2-2017-Q06.md": "776141ba5c5b026f371ea73e914d1ac59d6bf13cb57833d6c1c4bae782e52be1",
+    "系统原件/资料/教学备课母本/逐题备课/M2-2019-Q12.md": "c98c46b8c3c0256e718662c7ff288dde9ea88e8507357d411a0b3e23f9d1f033",
+    "系统原件/资料/教学备课母本/逐题备课/M2-2019-Q17.md": "450e520b4c95b1da51e28e4abf44fdb48a364fc9e5253db623d6f210bd91505b",
+    "系统原件/资料/教学备课母本/逐题备课/M2-2019-Q19.md": "33e73331433d0310eec09d574411e367f6cbc5d733385ceaee5a8da83e440ada",
+    "系统原件/资料/教学备课母本/逐题备课/M2-2020-Q12.md": "a58709d0ab77e6cd97564d8dcfa9340547acab142be45cd4e51d43e748914147",
+    "系统原件/资料/教学备课母本/逐题备课/M2-2020-Q18.md": "1317347a3877a752708c3b03bec05a448ff66e09887572c89693994cde10c22f",
+    "系统原件/资料/教学备课母本/逐题备课/M2-2023-Q12.md": "dcf52f26dac62917f58e95c39c2d00ccf08fe9da1d13769010188c46a3f25de5",
+    "系统原件/资料/教学备课母本/逐题备课/M2-2023-Q17.md": "0819929ee2dc3a200aa6eff854d8b35d8a4b037626bd1a48029f99e154903797",
+    "系统原件/资料/教学备课母本/逐题备课/M2-2023-Q19.md": "c79596652d8ab7218e9c682061d403fbb063ff84a754d8ced470fe44d8651b5e",
+    "系统原件/资料/教学备课母本/逐题备课/M2-2024-Q15.md": "215f1facb685386efbad570d3a8674222574a9fa485f713c7ef3dad69d38930f",
+    "系统原件/资料/教学备课母本/逐题备课/M2-2024-Q19.md": "8161ba913d50f394718d02e33fd66162245e1361b688662d5fa52ca22c8489f6",
+    "系统原件/资料/教学备课母本/逐题备课/M2-2025-Q06.md": "4edc7bea4e33b05e3a0d5843a7c09b3ef029beae1ad31554e3a32a60c5599f67",
+    "系统原件/资料/教学备课母本/逐题教师备课.json": "5db2a42ba8fa28c7df1e8232c8c45d75890fac3df281ad34e46dd5161a8fafe8",
+    "系统原件/资料/数据/方法与组合总表.json": "e85266314da42e41f68c42b68dc142f70adf57345f085ea216ca0acc9a03d022",
+    "进度/方法体系工作/改写/几何积分物理-K4c-WIP交接.md": "17ffd95a3fa198bcd2725ae06f14954e257e041c46c053fd7bcf637e156c751c",
+    "进度/方法体系工作/改写/几何积分物理-K4c-WIP自检.json": "18e16f9b79d316f15183f70f7d2ad2b9569e3c319dcc03738d35a19c796ab461",
+    "进度/方法体系工作/改写/几何积分物理-K4c-r2-保全与消费者自检.json": "d3a375fdb29394752d35c720051567bcc8951df9890492b471dd1e1d672b3f17",
+    "进度/方法体系工作/改写/几何积分物理-K4c-r2-改写记录.md": "b253f3033114607d2fe082242c872347fb30b34c9fff1f468cbf93964cb01049",
+    "进度/方法体系工作/改写/几何积分物理-K4c-r2-自算.json": "da44b71ab51a2d7cc07d7a257dec711d24a91c399106a31f6581a84a4c28ff23",
+    "系统原件/资料/教学备课母本/逐题备课/M2-2018-Q16.md": "66b3dd87aebced8765f2260741d91e51d735100b608d08e065856b63b0bca889",
+    "系统原件/资料/教学备课母本/逐题备课/M2-2017-Q20.md": "6bf10b998bd3e3b38a07f1e38ebc58cb6da4bb4cad32f0587186fcdaa30e5abc",
+    "系统原件/资料/教学备课母本/逐题备课/M2-2023-Q20.md": "e52ddf7c95ee2d729a61f14ea1dd5708921039dba1f0c853f6fecd23ef26cc5d",
+    "系统原件/资料/教学备课母本/逐题备课/M2-2023-Q07.md": "6fed1db067e7a17389be9e94ee5547d4c0ee83102f02fe327a4701075e7ea8fb",
+    "系统原件/方案/课堂执行/T1课堂任务.py": "016a28d8c14966696ef322a5f30455c4c2ec3ebd58b2e4756d476f5854f2bd34",
+    "系统原件/资料/教学备课母本/N1训练与补救/n1_training_build.py": "3f717d3916d92a9b8854eb9b941fe495a596dd20cf372e295fd8bd3dc7496d9f"
+  }
+}

@@ -1,0 +1,55 @@
+{
+  "passed": false,
+  "scope": "多元K4c作者分支初审后的集成树非白名单消费者增量核查",
+  "worktree": "/workspace/math2-main-check",
+  "initialReceiptPreserved": "/tmp/k4c-multi-independent-review.json未修改，仍准确对应4c179f3作者分支",
+  "issues": [
+    {
+      "id": "MULTI-DELTA-01",
+      "file": "系统原件/资料/教学备课母本/N1训练与补救/S2训练任务.json",
+      "pointer": "/tasks/40/minuteBreakdown/3/action",
+      "taskId": "S2-D21",
+      "rangeId": "M2-2017-Q05-WHOLE",
+      "issue": "仍要求独立完成现行核答第3段，但当前最高优先核答只有2段；实际S2执行代码将minuteBreakdown原样返回教师卡。",
+      "fix": "原3个动作槽及各3分钟不变，改为明确的合法全域反例与选项排除、单选结论、折线一般证明及回核，不再引用不存在段号。"
+    },
+    {
+      "id": "MULTI-DELTA-02",
+      "file": "系统原件/资料/教学备课母本/N1训练与补救/S2训练任务.json",
+      "pointer": "/tasks/129/minuteBreakdown/1..3/action",
+      "taskId": "S2-V02",
+      "rangeId": "M2-2016-Q17-WHOLE",
+      "issue": "动作仍只引用旧核答第1—3段。现核答已重排为6段，前3只到正则条件与驻点，隐式二阶简化、Hessian判别与极值在第4—6段；动作表和完整任务输出分叉。",
+      "fix": "保留现3个动作槽和分钟，将动作明确分为正则分支/隐导求全驻点并回原式、从一次关系再求二阶并列判别、极值及否定结论核全；不按新段数扩分钟。"
+    }
+  ],
+  "checks": [
+    "实际读取S2任务20型minuteBreakdown和完整输出，发现两项旧段号遗漏；S2训练执行.py:1034实际直接返回minuteBreakdown，非纯文档问题。",
+    "递归采集非历史活跃JSON中本章361个requiredOutputs/section/ordinaryFailureReturn等对象；20种ordinaryFailureReturn去重内容与当前本题来源一致。",
+    "概念section去重为现行D15-concept-01、D15-concept-02及偏导与全微分标题，未发现改名后旧标题。相关公开支持仍有2018Q13第30天第7序真实完成后才可用的门槛，未见迟到前置回流。",
+    "本章实际对象中未发现preparedText字段；preparedSteps仍按已核现行路线。没有以不存在的字段声称已跑。",
+    "复验parts.requiredOutputs某些仍存完整原问句，但已结合T3运行逻辑检查：originalQuestionRequiredOutputs是追溯，局部actualRequiredOutputs/currentTask/localScopeExactQuote另约束，不能据追溯句直接判要求重求完整题。给定驻点复验的localRepairFirstAction明确不重求，未加新问题。",
+    "T4 V01完整任务requiredOutputs及minuteBreakdown现行逐点判别内容合法，V03 S2乘数法和可行增量动作已更新，D12仅2016Q06合法选择题用测试点，没有回流到2019Q11/2022Q04/2022Q20P01。",
+    "集成树28个数学主源steps/firstAction/conditions/checks/typeFramework/why与初审投影完全一致，不重复审不变数学。"
+  ],
+  "reviewedFiles": {
+    "系统原件/资料/教学备课母本/N1训练与补救/S2训练任务.json": "0ec21855754bd50c49130bfd3e88e55cd8e7dbd6be031b2ed9bdff5f2f81c518",
+    "系统原件/资料/教学备课母本/N1训练与补救/训练执行索引.json": "15573d42294af11be6bf2235ebca1d217a93cff179e77716343d4e0bfecde968",
+    "系统原件/资料/教学备课母本/同型训练索引.json": "27f308b56d6176616cb11f2a0766d79cb54a983ea22126d40663673db5ecc2eb",
+    "系统原件/资料/教学备课母本/逐题教师备课.json": "a0869d525ff9d4b33f072b1a704f9c92bb9ca4810af9d771d9363bc716b99d4a",
+    "系统原件/资料/教学备课母本/N1训练与补救/T3原题动作路线.json": "f60825364ad1bdee607919514f50843a9971878f423703b70c8f8c7b06a5d55f",
+    "系统原件/资料/教学备课母本/N1训练与补救/T4完整保持/V01-教师任务包.json": "059988278bf832c55d5796b607ff5584ce9e4b3272f219b26b18d9d20957a363",
+    "系统原件/资料/教学备课母本/N1训练与补救/S2训练执行.py": "d9514b5b4585a205564cf29621942bc4410ce84119f0e93496d14b829d434a58",
+    "系统原件/资料/教学备课母本/逐题备课/M2-2017-Q05.md": "65b227d4b43f6907c02c94a10fb19374eb24de630f01a8dab60523906e17321f",
+    "系统原件/资料/教学备课母本/逐题备课/M2-2016-Q17.md": "d50ebba99061ffb84fee655545e5de68b4b0c6772b564e8514e30303b9744d0b",
+    "系统原件/方案/覆盖与容量/题型母题逐日分配.json": "953c8b729affdd5ed5e36213b33cfface3c99fa88ca9a3f900628eef9c048313",
+    "系统原件/方案/课堂执行/T3原题路线.py": "9dede9467d24a2b17371009323e566910b1ecbb3c6b892cbf8d850754e58e396",
+    "系统原件/方案/课堂执行/RF7完整复练.py": "854b0eebf97b76c23a23d17b585f68763565fd607bc774a27cd5c66d3698d7eb"
+  },
+  "finalSourceBinding": false,
+  "limitations": [
+    "这里是此刻实际读取的增量证据，不是最终发布树raw重绑。",
+    "待修两动作后再核；谱章全部合入及统一绑定后仍需主控通知最终重绑。"
+  ],
+  "worktreeModified": false
+}

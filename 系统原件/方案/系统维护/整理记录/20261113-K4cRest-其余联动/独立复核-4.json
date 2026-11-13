@@ -1,0 +1,51 @@
+{
+  "passed": true,
+  "issues": [],
+  "reviewer": {
+    "identity": "OpenAI GPT-6系列Codex协作代理 /root/review_limits",
+    "nonAuthor": true,
+    "statement": "未参与本包整卷策略施工；本回执基于准确提交完整7文件与独立只读核验，不以作者自检替代。"
+  },
+  "scope": "整卷global7最终raw字节绑定及3行政根文档/开课简报基准增量只读复核；不代替其余章节数学或最终维护放行。",
+  "evidenceReuse": {
+    "source": "/tmp/k4c-global-independent-review.json",
+    "reviewedCommit": "dbb800066722dcf0a782984f94a3ea8e14dafa86",
+    "unchangedGlobalFiles": 7,
+    "conclusion": "global7全部raw SHA与完整独审时一致，原全文审查结论复用，无需重审不变正文。"
+  },
+  "checks": [
+    "两append根文档完整保留已发布819e3d59原raw前缀，仅串接本批新增维护记录；与显式裁定全文逐字节一致。",
+    "三行政文件当前追加/开头范围准确：K4c谱章已发布，余三章与整卷本批接受须以activeMaintenance同批实际passed为准；未以WIP、作者自检或首轮报告充验收。",
+    "当前行政记录保留D02-retest-02、2017Q01已发未答、最后F010、T025已补；与只读系统状态currentTask一致，未推进授课或写新学习事实。旧开头不同停点为明确带日期历史，追加已纠正，不据旧历史重补T025。",
+    "454事件/8982计划分钟不改、各日不超300、不预授预计节余；极限与连续、性质证明与最值正文及全系统终审仍未完成，未冒称190型全系统验收。",
+    "开课简报基准reviewed块及已发布pending前缀原样；仅新增GPT pending说明，明确未冒称另一端复核。最新pending六项rawSHA与当前源实比一致。",
+    "本轮没有领取授课权、改文件或push；version未作为本回执冻结对象，state仅用于读真实停点不作不可变哈希绑定。"
+  ],
+  "reviewedFiles": {
+    "系统原件/方案/课堂执行/T2训练与可靠执行.md": "cbb7c8711d0ef96f1493651b54d3a7626bf28a969facbe8ddfed2893f49f8822",
+    "系统原件/资料/教学备课母本/主干方法/整卷通用选法与验算.md": "d19a5415619bd51f2969464e3c5adaaa2953c350b0ce4c947b310f0c99554ce3",
+    "系统原件/资料/教学备课母本/逐日实施稿/第25天.md": "bc08ce55dba4ec66e7be132e7657b1e7773d94c5feeed171217feeff52356be9",
+    "系统原件/资料/教学备课母本/逐日实施稿/第27天.md": "1eeada9270044c98b304b904d3fe5930d536da42c8e244b509ed786cb66342fd",
+    "系统原件/资料/教学备课母本/逐日实施稿/第28天.md": "385b0a4d4cf2b510a667c94f123f08cb862e68d46490a5d744f298462c32eb62",
+    "进度/方法体系工作/全局决定.md": "03c140e3b6e7eb68a5a4c0b15b268dac75fc5580a6aa48d30c7eb284420661a5",
+    "进度/方法体系工作/改写/整卷通用策略-K4c.md": "aee3bb8c40a64fa6c0965ee0f7b92f7737329bf4b9f1566c51dbcd396a30a940",
+    "交接状态.md": "c5e916711cf8d6976a5f409056515e9e9000639654b78c080025286639f1a6cf",
+    "进度/进度说明.md": "2d47389f01dfffa8ee7d42b12fcd08d05d3f0bc4575cfa0c862ac254b4bfc434",
+    "进度/方法体系工作/工作稿状态.md": "82afb34cc860f36b23ab088519743cae634ddb104f23fa073a7ef49b6fc48b5a",
+    "开课简报基准.json": "96237ff4c4054089e7994ff5d572c2df8497e9affcf26e9fffb0b4258b318501"
+  },
+  "manualResolution": {
+    "path": "/tmp/k4crest-main-note-resolutions.json",
+    "sha256": "61c7bc6539d26c1e0c11cbb321462514566dddae1cf5d40a5e2953878dffa835",
+    "readbackExact": true,
+    "publishedPrefixRetained": true
+  },
+  "regression": {
+    "runByReviewer": false,
+    "statement": "全量入口、不变项、绑定重算及nar由主控实际运行；本回执不冒称已运行。"
+  },
+  "limits": [
+    "接受仍取activeMaintenance同批最终回执；未推送即不声称main已发布。",
+    "其他章节数学整合以相应非施工方回执为准；旧review与helper初败报告均保留。"
+  ]
+}

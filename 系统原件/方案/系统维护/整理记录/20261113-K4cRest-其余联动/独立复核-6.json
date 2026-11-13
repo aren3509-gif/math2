@@ -1,0 +1,26 @@
+{
+  "passed": true,
+  "scope": "K4cRest维护脚本相对已审Spectrum脚本的极小适配只读复核；不代表四章成品或实际运行验收",
+  "reviewer": {
+    "identity": "GPT独立复核代理 /root/errata_review",
+    "independentOfImplementation": true
+  },
+  "batchIdentity": "K4cRest",
+  "checks": [
+    "唯一新增备份身份为previousMaintenanceBeforeK4cRest，facts和全状态不变项只排除该新增字段；旧K4b/Errata/ChainDedup及后续写入的Spectrum备份均受绑定保护",
+    "当前实际state没有K4cRest键，不覆盖既有备份；Spectrum尚未写入现树不构成本次已存在事实，后续Rest执行时facts会绑定其实际值",
+    "用户范围改为多元微分、微分方程、几何物理与整卷策略；这些成品全部通过后，followUp只剩极限性质正文和全系统终审，范围准确",
+    "其他报告源绑定、审后字节校验、最终回执、ready和异常回滚逻辑逐字继承已审Spectrum脚本",
+    "三脚本通过AST语法解析，未执行prepare/final"
+  ],
+  "issues": [],
+  "limits": [
+    "本结论只适用于以K4cRest作第二段身份的新batch；使用前显式传最新真实基线--base，且须取得覆盖四章成品的独审与实际回归/不变项报告",
+    "未核未来尚未产生的Spectrum发布状态，不把脚本适配通过当作该谱章已经发布或其备份已存在"
+  ],
+  "reviewedFiles": {
+    "/tmp/math2-k4crest-tools/finish_math2_package.py": "024e73dfbea010aa4e5ec34b6cfbc89c2261ad9bd11496c2f8e8d5acf77af3cb",
+    "/tmp/math2-k4crest-tools/math2_evidence.py": "4c60c6a6ef722498811af27c0e853c97376f4242449595af3a2fafebcbba29bc",
+    "/tmp/math2-k4crest-tools/k4_invariants.py": "90a12303841589dbbfd2c70256e927bff248a5aef0183338e4e46312bd0becb1"
+  }
+}

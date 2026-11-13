@@ -1,0 +1,364 @@
+{
+  "passed": true,
+  "contentPassed": true,
+  "allFourOriginalIssuesClosed": true,
+  "finalRawBindingComplete": false,
+  "reviewType": "非作者修后增量独审，未冻结树的内容结论",
+  "reviewer": {
+    "task": "/root/k4c_global_finish",
+    "nonAuthor": true,
+    "repositoryReadOnly": true
+  },
+  "repository": "/workspace/math2-main-check",
+  "worktreeHeadAtRead": "61d54dac93680d1b2c5daebaa42b9f674d3231f8",
+  "reviewedOriginalCommit": "373f51e34b82085fe5d4e8afcb44eb7c76b0635b",
+  "firstFailureReportPreserved": true,
+  "originalIssueClosures": [
+    {
+      "id": "ODE-C01",
+      "closed": true,
+      "evidence": "S2-O08与RF7同一七段动作逐项相同；3/6分钟动作改比值导数、非奇点区间并明示全轴另证教师备查非必交；RF7和parts输出同步，原30及2/4/5/4/3/6/6均不改"
+    },
+    {
+      "id": "ODE-C02",
+      "closed": true,
+      "evidence": "S2-O05五动作使用齐次代换、导数关系、合法分离、初值单支、原式核回；原20与4/4/5/3/4不改"
+    },
+    {
+      "id": "ODE-C03",
+      "closed": true,
+      "evidence": "O03十个3分钟逻辑动作覆盖任意常数/两差/二重根/a,b/特解/c/核验及选项，不引用旧第4—10段；O11覆盖量词半轴、根实部、p/q、交集、端点、核选项及兜底，不引用旧第5段。35/20及每个minute值保持"
+    },
+    {
+      "id": "ODE-F01",
+      "closed": true,
+      "evidence": "I05未改正文整行含原LF已与K4b基线原始字节逐字相同；不是改成全文件统一换行"
+    }
+  ],
+  "issues": [],
+  "additionalIssueClosures": [
+    {
+      "id": "ODE-F02",
+      "closed": true,
+      "evidence": "增量途中发现G04检查行CRLF变LF；主控修后本次已读回59CRLF/59LF，检查行明确以CRLF结束，数学正文保持"
+    }
+  ],
+  "mathEvidenceReused": {
+    "path": "/tmp/k4c-ode-independent-math.json",
+    "checks": 73,
+    "reason": "21问steps/why/firstAction/conditions逐项与首轮已审源一致；只改活跃动作文字及G04接口标签和验算表述，未改数学方程/初值/解"
+  },
+  "projectionDeltaCount": 75,
+  "projectionDeltaAssessment": "75处：四项实修的动作及输出；G04几何主挂、同一ODE曲线和弧长符号/严格下界检查；G04公开支持的几何核答；共用方法登记明确一元与二元首教分开。无其余ODE路线漂移。",
+  "projectionEvidence": "/tmp/k4c-ode-incremental-projection.json",
+  "deltaEvidence": "/tmp/k4c-ode-incremental-deltas.json",
+  "g04BoundaryVerified": "实际源保P=-2/x、μ=x^-2、μ′=Pμ，积分常数Cx²、初值和方程，先恢复曲线后GJ-1弧长；开方依x>0，非水平曲线长度严格大于e-1；原保护身份未改",
+  "provisionalRawSnapshotDigest": "2a4efb2e34ce58de69e835e8b4ad855948be3a323e618c2313779f10936f5569",
+  "provisionalReviewedFiles": [
+    {
+      "path": "系统原件/方案/覆盖与容量/题型母题逐日分配.json",
+      "sha256": "953c8b729affdd5ed5e36213b33cfface3c99fa88ca9a3f900628eef9c048313",
+      "bytes": 3525671,
+      "finalBinding": false
+    },
+    {
+      "path": "系统原件/方案/覆盖与容量/题型母题逐日分配.md",
+      "sha256": "3e0cc15a50c1061ddaeda3ee5ae080dc0990f6b10a36b20aac237f59658950c5",
+      "bytes": 291937,
+      "finalBinding": false
+    },
+    {
+      "path": "系统原件/资料/教学备课母本/M1概念实做/微分应用-D09-一阶方程.md",
+      "sha256": "9cdfc5f668ae67d7b8fb43f920170f6cdcc3b5dbe58d4eab8362d170cade5457",
+      "bytes": 9154,
+      "finalBinding": false
+    },
+    {
+      "path": "系统原件/资料/教学备课母本/M1概念实做/微分应用-D10-二阶常系数.md",
+      "sha256": "88eda5434cc0319cbf794c911e7af29c79eabbdf6001fbf6ceea4dea0e3b39ff",
+      "bytes": 13368,
+      "finalBinding": false
+    },
+    {
+      "path": "系统原件/资料/教学备课母本/M1概念实做/微分应用-D11-降阶与建模.md",
+      "sha256": "18eae441865c1d67d4e384b3978127be64c6aeba7ed9f706e0604b95ca209992",
+      "bytes": 11280,
+      "finalBinding": false
+    },
+    {
+      "path": "系统原件/资料/教学备课母本/N1训练与补救/S2训练任务.json",
+      "sha256": "0ec21855754bd50c49130bfd3e88e55cd8e7dbd6be031b2ed9bdff5f2f81c518",
+      "bytes": 1330408,
+      "finalBinding": false
+    },
+    {
+      "path": "系统原件/资料/教学备课母本/N1训练与补救/n1_training_build.py",
+      "sha256": "3f717d3916d92a9b8854eb9b941fe495a596dd20cf372e295fd8bd3dc7496d9f",
+      "bytes": 95998,
+      "finalBinding": false
+    },
+    {
+      "path": "系统原件/资料/教学备课母本/N1训练与补救/保护后讲练/O04.md",
+      "sha256": "c285b2ef4b61961d2ebad25606eec59ade4ce4348efb50b7c25d0e83d3be61e1",
+      "bytes": 7723,
+      "finalBinding": false
+    },
+    {
+      "path": "系统原件/资料/教学备课母本/N1训练与补救/保护后讲练/O13.md",
+      "sha256": "18f4319d7b11b8d45a3c0dbd1cf6162bca7d9e8e74c18387345cb8e3656af0a5",
+      "bytes": 6390,
+      "finalBinding": false
+    },
+    {
+      "path": "系统原件/资料/教学备课母本/N1训练与补救/复验核答/D11-retest-01.md",
+      "sha256": "a52a690e38c9134b69ca11a25dae9e8b1f91984d9227daeb6cad1dafc8b213ee",
+      "bytes": 4953,
+      "finalBinding": false
+    },
+    {
+      "path": "系统原件/资料/教学备课母本/N1训练与补救/复验核答/D12-retest-01.md",
+      "sha256": "807bcc2cbbf0f24c9df62c0361ed00dd5123b218ba3cf9aaaa8a80878f5c7323",
+      "bytes": 4261,
+      "finalBinding": false
+    },
+    {
+      "path": "系统原件/资料/教学备课母本/N1训练与补救/复验核答/D13-retest-03.md",
+      "sha256": "e5b5747bbae90a18f2c2208ca68858fee7b956b08f76fc943a850c4a51af8151",
+      "bytes": 5688,
+      "finalBinding": false
+    },
+    {
+      "path": "系统原件/资料/教学备课母本/N1训练与补救/复验核答/D17-retest-03.md",
+      "sha256": "7fa7b59bc779ab73c44dfc370a862bcc8f16997f18b127ea09a2be13fd76218f",
+      "bytes": 5351,
+      "finalBinding": false
+    },
+    {
+      "path": "系统原件/资料/教学备课母本/N1训练与补救/复验核答/D17-retest-04.md",
+      "sha256": "432f62fe16ac73a6e58159b516a84671dc3efe6dd180473f9dad23e83da16f21",
+      "bytes": 7456,
+      "finalBinding": false
+    },
+    {
+      "path": "系统原件/资料/教学备课母本/N1训练与补救/训练执行索引.json",
+      "sha256": "15573d42294af11be6bf2235ebca1d217a93cff179e77716343d4e0bfecde968",
+      "bytes": 2718738,
+      "finalBinding": false
+    },
+    {
+      "path": "系统原件/资料/教学备课母本/主干方法/微分方程.md",
+      "sha256": "57b9ac7710f72666d8531261df5b59e7850a3a03346cb753b265e44f0e6b66c1",
+      "bytes": 11556,
+      "finalBinding": false
+    },
+    {
+      "path": "系统原件/资料/教学备课母本/同型训练索引.json",
+      "sha256": "27f308b56d6176616cb11f2a0766d79cb54a983ea22126d40663673db5ecc2eb",
+      "bytes": 3642214,
+      "finalBinding": false
+    },
+    {
+      "path": "系统原件/资料/教学备课母本/同型训练索引.md",
+      "sha256": "e9ed49c342d69172eed9a2ec3720eda7a8b7c3fe343f5aea1580fd9007eaac35",
+      "bytes": 294280,
+      "finalBinding": false
+    },
+    {
+      "path": "系统原件/资料/教学备课母本/教师专用预留题/M2-2021-Q15.md",
+      "sha256": "3ee674a5c897af65b3f92548e74b3ab5063c20fb15457decc9415785decee764",
+      "bytes": 4596,
+      "finalBinding": false
+    },
+    {
+      "path": "系统原件/资料/教学备课母本/教师专用预留题/M2-2022-Q14.md",
+      "sha256": "ec22218e7d4dd3e4602a1c2557b98a424a3600e21abbe52e5be3b33053a6bf9f",
+      "bytes": 4388,
+      "finalBinding": false
+    },
+    {
+      "path": "系统原件/资料/教学备课母本/教师专用预留题/M2-2022-Q18.md",
+      "sha256": "918df8e3e5bdf207b02197fc47cf6772b6aca9d448815531c496212fd3889b8e",
+      "bytes": 5159,
+      "finalBinding": false
+    },
+    {
+      "path": "系统原件/资料/教学备课母本/教师专用预留题/M2-2026-Q02.md",
+      "sha256": "d74b85e257605a1e54a2fdd0022f1406dc161b4ad593bd7e2b4f566b1d78d234",
+      "bytes": 4590,
+      "finalBinding": false
+    },
+    {
+      "path": "系统原件/资料/教学备课母本/教师专用预留题/M2-2026-Q21.md",
+      "sha256": "056e267ff16fecc66ed23c9c6da8686d0f3abbe6b7b95da22aac52dad4cd6323",
+      "bytes": 4412,
+      "finalBinding": false
+    },
+    {
+      "path": "系统原件/资料/教学备课母本/有效备课修订.json",
+      "sha256": "d4732878e5cbafc99db2f15c48deca069d547e09f3d0af8182d7547bcde05e9d",
+      "bytes": 386341,
+      "finalBinding": false
+    },
+    {
+      "path": "系统原件/资料/教学备课母本/概念与方法/方法覆盖对应.json",
+      "sha256": "b13ae9522a80940d21378495420c47de038dc61717ad44fa3277d4ff11ca3d8a",
+      "bytes": 211916,
+      "finalBinding": false
+    },
+    {
+      "path": "系统原件/资料/教学备课母本/概念与方法/方法选择与边界.md",
+      "sha256": "61924bb0fdde7134e4722de9eb37be3f9a8747fd14c859b9b0e1d2d221c0eb29",
+      "bytes": 132727,
+      "finalBinding": false
+    },
+    {
+      "path": "系统原件/资料/教学备课母本/概念与方法/有界条件与微分方程真题应用.md",
+      "sha256": "082d7de716a762763e4d0352387bcf125abc0fcc3cba685cbd18e00c8e454c9f",
+      "bytes": 16298,
+      "finalBinding": false
+    },
+    {
+      "path": "系统原件/资料/教学备课母本/逐日实施稿/第09天.md",
+      "sha256": "2c1bee295963192ffacd51c3efc4eac606d4ac6384036cf10acedbe81a234fa8",
+      "bytes": 23506,
+      "finalBinding": false
+    },
+    {
+      "path": "系统原件/资料/教学备课母本/逐日实施稿/第10天.md",
+      "sha256": "e1e98449c4c3e46696d15dfb1bb94ae0497974730b21be3a3feba0e19bddba4e",
+      "bytes": 20719,
+      "finalBinding": false
+    },
+    {
+      "path": "系统原件/资料/教学备课母本/逐日实施稿/第11天.md",
+      "sha256": "ff2b41af18a43a6559b3f2fcd5db193420a87a61a9424179dd59e22e054e7d03",
+      "bytes": 20143,
+      "finalBinding": false
+    },
+    {
+      "path": "系统原件/资料/教学备课母本/逐日实施稿/第12天.md",
+      "sha256": "a66a5ed2afc7cc0e716feed0bfa7d3aec4d12edf1959411eab263732a8d03986",
+      "bytes": 21650,
+      "finalBinding": false
+    },
+    {
+      "path": "系统原件/资料/教学备课母本/逐日实施稿/第20天.md",
+      "sha256": "e7876135137e9b19bee9bb1b93c531f55025a7104e5fdea3f5c0b4eac4314ba5",
+      "bytes": 22979,
+      "finalBinding": false
+    },
+    {
+      "path": "系统原件/资料/教学备课母本/逐题备课/M2-2016-Q11.md",
+      "sha256": "407d635b77218c45b749693c0b4a9b08e88902b27d72636aea41246f7a65b02c",
+      "bytes": 4268,
+      "finalBinding": false
+    },
+    {
+      "path": "系统原件/资料/教学备课母本/逐题备课/M2-2016-Q19.md",
+      "sha256": "5517b503b863f1ffe8aeb2d61a8b0aa8c2c3ff6dc7ebd254bb7c2014d75de77f",
+      "bytes": 6022,
+      "finalBinding": false
+    },
+    {
+      "path": "系统原件/资料/教学备课母本/逐题备课/M2-2017-Q04.md",
+      "sha256": "20d4d95822d3d56025f973b4c1baedc66da4cf51fcd4fb8069491cdd8f2673ff",
+      "bytes": 4041,
+      "finalBinding": false
+    },
+    {
+      "path": "系统原件/资料/教学备课母本/逐题备课/M2-2017-Q21.md",
+      "sha256": "7fb7cb4e70e6bc42a224af0a7b3ba5dadd33211cee39c9de586f13c8f033e4a9",
+      "bytes": 5616,
+      "finalBinding": false
+    },
+    {
+      "path": "系统原件/资料/教学备课母本/逐题备课/M2-2018-Q16.md",
+      "sha256": "66b3dd87aebced8765f2260741d91e51d735100b608d08e065856b63b0bca889",
+      "bytes": 7016,
+      "finalBinding": false
+    },
+    {
+      "path": "系统原件/资料/教学备课母本/逐题备课/M2-2019-Q04.md",
+      "sha256": "1e063672913a2299a102df6b3d13882d68f6ddc36f685bf843e006cc2b5bd46d",
+      "bytes": 4235,
+      "finalBinding": false
+    },
+    {
+      "path": "系统原件/资料/教学备课母本/逐题备课/M2-2019-Q17.md",
+      "sha256": "450e520b4c95b1da51e28e4abf44fdb48a364fc9e5253db623d6f210bd91505b",
+      "bytes": 6829,
+      "finalBinding": false
+    },
+    {
+      "path": "系统原件/资料/教学备课母本/逐题备课/M2-2020-Q13.md",
+      "sha256": "89d121eab6568bc7b06f3586e1d6f26104bcd67fbd5b5aeb9b108f2ef25dcb16",
+      "bytes": 4901,
+      "finalBinding": false
+    },
+    {
+      "path": "系统原件/资料/教学备课母本/逐题备课/M2-2020-Q21.md",
+      "sha256": "8ba1daad03f6f0c992d807975740bb9c525e3f3819f6d2c2fa7fb4710f218c41",
+      "bytes": 5948,
+      "finalBinding": false
+    },
+    {
+      "path": "系统原件/资料/教学备课母本/逐题备课/M2-2023-Q04.md",
+      "sha256": "30118b163d4a91a4824fee11cfc325cca1a28181fd18694c9fb7dcd053b3cf81",
+      "bytes": 11682,
+      "finalBinding": false
+    },
+    {
+      "path": "系统原件/资料/教学备课母本/逐题备课/M2-2023-Q17.md",
+      "sha256": "0819929ee2dc3a200aa6eff854d8b35d8a4b037626bd1a48029f99e154903797",
+      "bytes": 7357,
+      "finalBinding": false
+    },
+    {
+      "path": "系统原件/资料/教学备课母本/逐题备课/M2-2024-Q13.md",
+      "sha256": "f19af4cbcbae754d25a717a754415513146cdecebbbbe16d349fc8fada3d60e0",
+      "bytes": 4803,
+      "finalBinding": false
+    },
+    {
+      "path": "系统原件/资料/教学备课母本/逐题备课/M2-2024-Q18.md",
+      "sha256": "d845f0c067dd584336f9fff007ad4a799dd66722d65c0787baac0340cfe1577b",
+      "bytes": 7297,
+      "finalBinding": false
+    },
+    {
+      "path": "系统原件/资料/教学备课母本/逐题备课/M2-2025-Q03.md",
+      "sha256": "a5fceb4aaeee5aae2cbc4c1214e53b9403746ad77b44e63e35bd9937492f5552",
+      "bytes": 6244,
+      "finalBinding": false
+    },
+    {
+      "path": "系统原件/资料/教学备课母本/逐题备课/M2-2025-Q15.md",
+      "sha256": "72fca43d7c06cb16a650063a61ff46966e911dc7c432beb81982ec556c1c16ce",
+      "bytes": 4707,
+      "finalBinding": false
+    },
+    {
+      "path": "系统原件/资料/教学备课母本/逐题教师备课.json",
+      "sha256": "a0869d525ff9d4b33f072b1a704f9c92bb9ca4810af9d771d9363bc716b99d4a",
+      "bytes": 2461151,
+      "finalBinding": false
+    },
+    {
+      "path": "系统原件/资料/数据/方法与组合总表.json",
+      "sha256": "a7020e79a24169aad3aecb674bd24ffd46e06f1b54e4a398b5ba726d8f84459e",
+      "bytes": 4869026,
+      "finalBinding": false
+    },
+    {
+      "path": "进度/方法体系工作/改写/微分方程-K4c-r2-改写记录.md",
+      "sha256": "63ffd3e78803adaf2a2d13fe863befa425014026685f2843607c1d1013199cac",
+      "bytes": 11214,
+      "finalBinding": false
+    }
+  ],
+  "pending": [
+    "ODE-F02若仍开放须实际修复",
+    "谱章合并及统一绑定完成后再次核ODE内容投影与全部最终raw源",
+    "当前结论不作为最终维护通过或已发布main"
+  ]
+}

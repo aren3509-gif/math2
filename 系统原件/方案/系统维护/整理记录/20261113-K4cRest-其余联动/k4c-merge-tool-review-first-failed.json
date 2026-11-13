@@ -1,0 +1,67 @@
+{
+  "passed": false,
+  "scope": "分支差异合并辅助代码只读独审，不替代最终数学独审",
+  "reviewer": {
+    "identity": "GPT独立复核代理 /root/errata_review",
+    "independentOfImplementation": true
+  },
+  "issues": [
+    {
+      "id": "MERGE-ORDER-01",
+      "severity": "blocking",
+      "finding": "两侧都改同一JSON列表时，以唯一身份映射合并内容但仅按ours键顺序输出，theirs顺序变更会静默丢失，不符合无歧义才写/歧义拒绝。",
+      "reproduction": {
+        "base": [
+          {
+            "id": "a",
+            "n": 0
+          },
+          {
+            "id": "b",
+            "n": 0
+          }
+        ],
+        "ours": [
+          {
+            "id": "a",
+            "n": 1
+          },
+          {
+            "id": "b",
+            "n": 0
+          }
+        ],
+        "theirs": [
+          {
+            "id": "b",
+            "n": 0
+          },
+          {
+            "id": "a",
+            "n": 0
+          }
+        ],
+        "actualResult": [
+          {
+            "id": "a",
+            "n": 1
+          },
+          {
+            "id": "b",
+            "n": 0
+          }
+        ],
+        "actualConflicts": []
+      },
+      "suggestion": "保守拒绝三侧身份次序变化的双边列表合并，或对顺序独立做三方合并且无法唯一时拒绝。"
+    }
+  ],
+  "observations": [
+    "代码在收集完整conflicts后才进入写入循环，已发现文本/JSON内容冲突不会提前写入；无问题时仍需最终正文独审",
+    "明确base/ref没有自动共同祖先验证，应由调用前显式核两侧共同基线，或在工具中加同源共同祖先校验",
+    "逐题MD的确切模板句规范化仅做指定字节删除，不做数学替换；本轮目标树须已完成同批模板清理"
+  ],
+  "reviewedFiles": {
+    "/tmp/merge_math2_delta.py": "4eaa5a4d2a0f6f6843b88026332f41b6120f8993646fcb86ff5fd8118c8125cd"
+  }
+}

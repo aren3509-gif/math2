@@ -284,6 +284,8 @@ def main():
         for k in ['why','firstAction','conditions','methodNames','effectiveAnswerFramework','rangeSpecificFramework']:
             if k in live:
                 r[k] = copy.deepcopy(live[k])
+        if r['typeId'] in {f'O{i:02d}' for i in range(1, 14)} and 'typeFramework' in live:
+            r['typeFramework'] = copy.deepcopy(live['typeFramework'])
         if live.get('target'):
             r['task']=live['target'];r['requiredOutputs']=live['target']
         r['plannedDay'] = events[r['eventId']]['day']
