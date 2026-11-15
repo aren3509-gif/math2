@@ -5,12 +5,12 @@
   "restorationPerformed": false,
   "archiveCreated": false,
   "acceptedInputDigest": "d3f98e21777012d0d518557097a420f333248f77370fb18f32db2aaf8117e53d",
-  "verificationSha256": "a0f0a5f435e75cf12f54523e1e713ad93729440b38e0779ec790695435f0d2f8",
+  "verificationSha256": "1c05b80e0147980bd2d4c4a69e706909ee6537ace35da34f72c767e170d27e4e",
   "independentReviewEmbedded": true,
-  "completedAt": "2026-11-16T05:59:37+08:00",
+  "completedAt": "2026-11-16T06:04:52+08:00",
   "substantiveChecksPassed": true,
   "actualCommandChecksPassed": true,
-  "summaryRegistrationCompleted": false,
+  "summaryRegistrationCompleted": true,
   "ledgerStatistics": [
     454,
     8982,
@@ -18,7 +18,7 @@
     30
   ],
   "notLearningEvidence": true,
-  "publishingBoundary": "先保存规则源但不释放；用户全部任务须摘要登记后再推送释放，不能据本回执冒称已释放。",
+  "publishingBoundary": "最终推送及授课权释放只认实际save --release输出与远端main读回，不预写成功",
   "sourceStageMetadataIndependentReview": {
     "reviewer": "GPT未参与施工的独立代理只读收口复核",
     "reviewedAtUTC": "2026-11-15T22:02:00.601253+00:00",
@@ -88,5 +88,98 @@
     "checks": 3,
     "release": false,
     "explicitFiles": 28
+  },
+  "summaryReviewMode": "用户确认代替另一端复核（依本轮指定GPT一并复核的原话登记）",
+  "normalSummaryReviewCommandPassed": false,
+  "summaryAdoptionPassed": true,
+  "reviewedCommit": "f65b5a09d7e7c400f749d436e0bf06b821be6396",
+  "summaryPendingCount": 0,
+  "finalMetadataIndependentReview": {
+    "reviewer": "GPT未参与施工的独立代理，只读最终补审",
+    "reviewedAtUTC": "2026-11-15T22:06:32.108823+00:00",
+    "passed": true,
+    "checks": [
+      {
+        "check": "正式摘要基准覆盖源提交38份规则当前字节，pending为空，rule_changes为空",
+        "passed": true,
+        "reviewedCommit": "f65b5a09d7e7c400f749d436e0bf06b821be6396",
+        "coveredPendingRegistrations": 4
+      },
+      {
+        "check": "普通GPT复核真实exit1由混合作者防自审拒绝，回执未冒记通过",
+        "passed": true,
+        "exitCode": 1,
+        "normalCommandPassed": false
+      },
+      {
+        "check": "既有用户确认采用真实exit0，用户原话与本轮原授权完全相同，身份和例外模式如实登记",
+        "passed": true,
+        "exitCode": 0,
+        "by": "用户确认（GPT登记）",
+        "mode": "用户确认代替另一端复核"
+      },
+      {
+        "check": "开课简报.py及其review防自审逻辑与本批接手基线逐字节相同",
+        "passed": true
+      },
+      {
+        "check": "三回执同批且正式登记均为true，全部source/newFigures实际SHA相符",
+        "passed": true
+      },
+      {
+        "check": "acceptedInputDigest与现行算法重算和final-ready一致",
+        "passed": true,
+        "actual": "d3f98e21777012d0d518557097a420f333248f77370fb18f32db2aaf8117e53d"
+      },
+      {
+        "check": "verificationSha256等于当前定向回执实际SHA",
+        "passed": true,
+        "actual": "1c05b80e0147980bd2d4c4a69e706909ee6537ace35da34f72c767e170d27e4e"
+      },
+      {
+        "check": "当前版本清单1109项正确，state_view幂等、active与lastCompleted镜像一致",
+        "passed": true
+      },
+      {
+        "check": "本批状态仍只3维护根字段变化，currentTask/原答/帮助/计时等其他事实不变；余14学习记录原字节不变",
+        "passed": true,
+        "changedStateKeys": [
+          "preparation",
+          "activeMaintenance",
+          "lastCompletedMaintenance"
+        ]
+      },
+      {
+        "check": "五稿和三新图仍为此前独审字节，未发生新数学变更",
+        "passed": true
+      },
+      {
+        "check": "最终7文件与源提交之后全部实际变更/新文件精确同集",
+        "passed": true,
+        "files": [
+          "交接状态.md",
+          "开课简报基准.json",
+          "系统原件/学习记录/系统状态.json",
+          "系统原件/方案/系统维护/整理记录/20261116-D2补充-ABCD/定向验收结果.json",
+          "系统原件/方案/系统维护/整理记录/20261116-D2补充-ABCD/最终更新验收结果.json",
+          "系统原件/方案/系统维护/整理记录/20261116-D2补充-ABCD/本轮说明.json",
+          "系统原件/方案/系统维护/整理记录/20261116-D2补充-ABCD/说明.md"
+        ]
+      },
+      {
+        "check": "final-ready实际passed且errors=[]",
+        "passed": true,
+        "independentlyRepeatedFullCommand": false
+      }
+    ],
+    "findings": []
+  },
+  "finalSaveDryRun": {
+    "passed": true,
+    "checks": 3,
+    "release": true,
+    "explicitUserFiles": 7,
+    "automaticLockFile": 1,
+    "notActualPushOrRelease": true
   }
 }
