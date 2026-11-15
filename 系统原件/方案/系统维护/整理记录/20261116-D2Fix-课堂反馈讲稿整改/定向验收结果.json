@@ -1,0 +1,4092 @@
+{
+  "batch": "20261116-D2Fix-课堂反馈讲稿整改",
+  "base": "facaf0eca9bf2923011bfd206a230bb35d006350",
+  "passed": true,
+  "reviewedAt": "2026-11-16T05:20:49+08:00",
+  "reviewer": "未参与施工的GPT独立代理审查，主控亲核并联测",
+  "independentReview": {
+    "sevenAndDeterminantDerivative": {
+      "batch": "20261116-D2Fix-课堂反馈讲稿整改",
+      "baseline": "facaf0eca9bf2923011bfd206a230bb35d006350",
+      "scope": "仅最终新11条分配范围：7题参考块（2016Q22仅Ⅰ）+A三稿新5/6+C两稿新4/8；不声称旧整包通过、不审撤回382文件。",
+      "reviewer": "GPT未参与本次施工的独立代理",
+      "reviewedAt": "2026-11-15T20:59:07.991777+00:00",
+      "passed": true,
+      "byInstruction": {
+        "2": {
+          "passed": true,
+          "reviewedScope": "仅本次7题内的Q14和Q22Ⅰ，四概念稿由主控另送审，不据此称整条2已完成",
+          "Q14RowSteps": 4,
+          "Q22Part1RowSteps": 5,
+          "details": "每次中文明确框数/待消数/倍数=待消÷框数，每次竖算后完整新矩阵；Q22右端同步、矛盾即停，无color。"
+        },
+        "3": {
+          "passed": true,
+          "sevenFiles": [
+            {
+              "path": "系统原件/资料/教学备课母本/逐题备课/M2-2016-Q14.md",
+              "sha256": "eb06200b9a0fb6158de8cf341cac407341ef45f889a2eef068f870c1a7c708ba",
+              "passed": true,
+              "checks": {
+                "referencePrefixBytePreserved": true,
+                "referenceSuffixBytePreserved": true,
+                "currentShaMatchesFrozenReport": true,
+                "noColorCommands": true,
+                "baselineAnswerQuoteFound": true,
+                "currentAnswerQuoteFound": true,
+                "answerEqualByIndependentMath": true,
+                "normativeChainAndFinalOnce": true,
+                "teacherStepsAndChecksSeparate": true
+              },
+              "beforeAnswer": "a=2",
+              "afterAnswer": "a=2",
+              "independentAnswer": "a=2"
+            },
+            {
+              "path": "系统原件/资料/教学备课母本/逐题备课/M2-2024-Q08.md",
+              "sha256": "b2bc55edf01ed82ecc851f6c759e5bf0215df3d6495e894a7ff4ebb91eac41bd",
+              "passed": true,
+              "checks": {
+                "referencePrefixBytePreserved": true,
+                "referenceSuffixBytePreserved": true,
+                "currentShaMatchesFrozenReport": true,
+                "noColorCommands": true,
+                "baselineAnswerQuoteFound": true,
+                "currentAnswerQuoteFound": true,
+                "answerEqualByIndependentMath": true,
+                "normativeChainAndFinalOnce": true,
+                "teacherStepsAndChecksSeparate": true
+              },
+              "beforeAnswer": "A=diag(a,b,c)，选C",
+              "afterAnswer": "A=diag(a,b,c)，选C",
+              "independentAnswer": "A=diag(a,b,c)，选C"
+            },
+            {
+              "path": "系统原件/资料/教学备课母本/逐题备课/M2-2018-Q08.md",
+              "sha256": "b5882896401467c44da97e7609f472bb01f7328d03e7f7965726a56e8912d8ba",
+              "passed": true,
+              "checks": {
+                "referencePrefixBytePreserved": true,
+                "referenceSuffixBytePreserved": true,
+                "currentShaMatchesFrozenReport": true,
+                "noColorCommands": true,
+                "baselineAnswerQuoteFound": true,
+                "currentAnswerQuoteFound": true,
+                "answerEqualByIndependentMath": true,
+                "normativeChainAndFinalOnce": true,
+                "teacherStepsAndChecksSeparate": true
+              },
+              "beforeAnswer": "r(A,AB)=r(A)，选A",
+              "afterAnswer": "r(A,AB)=r(A)，选A",
+              "independentAnswer": "r(A,AB)=r(A)，选A"
+            },
+            {
+              "path": "系统原件/资料/教学备课母本/逐题备课/M2-2023-Q08.md",
+              "sha256": "0ad606dcf3d8a54afcc6aac7e41a0d24f7c4546e40b0e34f3e97576e64360f66",
+              "passed": true,
+              "checks": {
+                "referencePrefixBytePreserved": true,
+                "referenceSuffixBytePreserved": true,
+                "currentShaMatchesFrozenReport": true,
+                "noColorCommands": true,
+                "baselineAnswerQuoteFound": true,
+                "currentAnswerQuoteFound": true,
+                "answerEqualByIndependentMath": true,
+                "normativeChainAndFinalOnce": true,
+                "teacherStepsAndChecksSeparate": true
+              },
+              "beforeAnswer": "T*=[[|B|A*,-A*B*],[O,|A|B*]]，原卷D",
+              "afterAnswer": "T*=[[|B|A*,-A*B*],[O,|A|B*]]，原卷D",
+              "independentAnswer": "T*=[[|B|A*,-A*B*],[O,|A|B*]]，原卷D"
+            },
+            {
+              "path": "系统原件/资料/教学备课母本/逐题备课/M2-2016-Q22.md",
+              "sha256": "f9c33f4ff414e65b895d63038e938ef9227d1c77ffceb29c8f66966aba48fe2f",
+              "passed": true,
+              "checks": {
+                "referencePrefixBytePreserved": true,
+                "referenceSuffixBytePreserved": true,
+                "currentShaMatchesFrozenReport": true,
+                "noColorCommands": true,
+                "baselineAnswerQuoteFound": true,
+                "currentAnswerQuoteFound": true,
+                "answerEqualByIndependentMath": true,
+                "normativeChainAndFinalOnce": true,
+                "teacherStepsAndChecksSeparate": true,
+                "part2WholeSuffixByteIdentical": true
+              },
+              "beforeAnswer": "第Ⅰ问a=0",
+              "afterAnswer": "第Ⅰ问a=0",
+              "independentAnswer": "第Ⅰ问a=0"
+            },
+            {
+              "path": "系统原件/资料/教学备课母本/逐题备课/M2-2017-Q14.md",
+              "sha256": "216444f692806ff73650f68321d3a07baede9e2d9749b04230ad5186b1e58a12",
+              "passed": true,
+              "checks": {
+                "referencePrefixBytePreserved": true,
+                "referenceSuffixBytePreserved": true,
+                "currentShaMatchesFrozenReport": true,
+                "noColorCommands": true,
+                "baselineAnswerQuoteFound": true,
+                "currentAnswerQuoteFound": true,
+                "answerEqualByIndependentMath": true,
+                "normativeChainAndFinalOnce": true,
+                "teacherStepsAndChecksSeparate": true
+              },
+              "beforeAnswer": "a=-1",
+              "afterAnswer": "a=-1",
+              "independentAnswer": "a=-1"
+            },
+            {
+              "path": "系统原件/资料/教学备课母本/逐题备课/M2-2024-Q09.md",
+              "sha256": "5219356dad1ef88dd9f5ff8ca55e2a36ef99080bd348fc058a88d8e41052de1f",
+              "passed": true,
+              "checks": {
+                "referencePrefixBytePreserved": true,
+                "referenceSuffixBytePreserved": true,
+                "currentShaMatchesFrozenReport": true,
+                "noColorCommands": true,
+                "baselineAnswerQuoteFound": true,
+                "currentAnswerQuoteFound": true,
+                "answerEqualByIndependentMath": true,
+                "normativeChainAndFinalOnce": true,
+                "teacherStepsAndChecksSeparate": true
+              },
+              "beforeAnswer": "r(A)为1或2，选D",
+              "afterAnswer": "r(A)为1或2，选D",
+              "independentAnswer": "r(A)为1或2，选D"
+            }
+          ],
+          "independentMath": "Q14 det=(a−2)(a+1)²，固定秩2，a=−1秩1/a=2秩2；2024Q08正向乘得题给右端无除参；2018Q08列包含恒真，3个二阶反例重算正确；2023Q08以不交换可逆A/B复核双侧分块及伴随；Q22 det=a(a−2)，0时系数/增广秩2/3、2时2/2；2017Q14 Av=(1,3+2a,2)，同λ=1得a=−1；2024Q09上下界与秩1/2实现例均满足全部条件。"
+        },
+        "4": {
+          "passed": true,
+          "paths": [
+            "系统原件/资料/教学备课母本/逐题备课/M2-2016-Q13.md"
+          ],
+          "twoOccurrencesLines": [
+            34,
+            67
+          ],
+          "math": "x>0使根号内>0，链式结果仍2√2 v0；无额外v0正号假设。"
+        },
+        "5": {
+          "passed": true,
+          "paths": [
+            "系统原件/资料/教学备课母本/M1概念实做/线代-D02-行列式与余子式.md"
+          ],
+          "mathAndOldPicturesUnchanged": false,
+          "noForbiddenWords": true,
+          "rowAndColumnOperationsCorrect": true,
+          "missing": null,
+          "closedFinding": "FINAL-A-5",
+          "resolution": "完整奇偶号原句、倍加总目标/找法均已补；本步先消首数，未声称本步后已只剩一个非零元；其余字节用内存逆置证明不变。"
+        },
+        "6": {
+          "passed": true,
+          "paths": [
+            "系统原件/资料/教学备课母本/逐题备课/M2-2019-Q14.md",
+            "系统原件/资料/教学备课母本/逐题备课/M2-2020-Q14.md"
+          ],
+          "2019Passed": true,
+          "2019Route": "三阶第2行加第1行得(0,1,0)，只算一个二阶得−4，规范结论一次。",
+          "2020SpecificTargetsAndComputationsPassed": true,
+          "missing": null,
+          "closedFinding": "FINAL-A-6",
+          "resolution": "2020四次操作前均有指定目标与找法原句，且与本步具体位置衔接；列操作后的可能非零说明保留a=0支，算式和图未改。"
+        },
+        "8": {
+          "passed": true,
+          "stageCompatibility": "五机器组8/8/12/8/12不变；第2组2A/2B各4分，各自示范、接手与核答，物理6小段合48。",
+          "sameQuestionRewriting": "用户明确指定微分同题受助重建，非独立证据；不新增或偷换接手。",
+          "newFigureUnchangedSincePreviousIndependentView": true
+        }
+      },
+      "findings": [],
+      "currentSourceManifest": [
+        {
+          "path": "系统原件/资料/教学备课母本/逐题备课/M2-2016-Q14.md",
+          "sha256": "eb06200b9a0fb6158de8cf341cac407341ef45f889a2eef068f870c1a7c708ba"
+        },
+        {
+          "path": "系统原件/资料/教学备课母本/逐题备课/M2-2024-Q08.md",
+          "sha256": "b2bc55edf01ed82ecc851f6c759e5bf0215df3d6495e894a7ff4ebb91eac41bd"
+        },
+        {
+          "path": "系统原件/资料/教学备课母本/逐题备课/M2-2018-Q08.md",
+          "sha256": "b5882896401467c44da97e7609f472bb01f7328d03e7f7965726a56e8912d8ba"
+        },
+        {
+          "path": "系统原件/资料/教学备课母本/逐题备课/M2-2023-Q08.md",
+          "sha256": "0ad606dcf3d8a54afcc6aac7e41a0d24f7c4546e40b0e34f3e97576e64360f66"
+        },
+        {
+          "path": "系统原件/资料/教学备课母本/逐题备课/M2-2016-Q22.md",
+          "sha256": "f9c33f4ff414e65b895d63038e938ef9227d1c77ffceb29c8f66966aba48fe2f"
+        },
+        {
+          "path": "系统原件/资料/教学备课母本/逐题备课/M2-2017-Q14.md",
+          "sha256": "216444f692806ff73650f68321d3a07baede9e2d9749b04230ad5186b1e58a12"
+        },
+        {
+          "path": "系统原件/资料/教学备课母本/逐题备课/M2-2024-Q09.md",
+          "sha256": "5219356dad1ef88dd9f5ff8ca55e2a36ef99080bd348fc058a88d8e41052de1f"
+        },
+        {
+          "path": "系统原件/资料/教学备课母本/概念与方法/差商导数微分与链式求导完整讲练.md",
+          "sha256": "c9391bbaae32cc55227a33b051a90da35fec50474e0bf85527477aa65de69702"
+        },
+        {
+          "path": "系统原件/资料/教学备课母本/逐题备课/M2-2016-Q13.md",
+          "sha256": "8167ee539d7252179ea0c8877a3715ab653013837eca9c6ba8001a4f5d2ebf45"
+        },
+        {
+          "path": "系统原件/资料/教学备课母本/M1概念实做/线代-D02-行列式与余子式.md",
+          "sha256": "2830d767cc3340450be9114fc11817d1dc09137bcc37bc58c77b19c4ce6377e9"
+        },
+        {
+          "path": "系统原件/资料/教学备课母本/逐题备课/M2-2019-Q14.md",
+          "sha256": "31d3b06dcbfd23943bf406da432f236f9b7fc876a9186fefdea106b46377406a"
+        },
+        {
+          "path": "系统原件/资料/教学备课母本/逐题备课/M2-2020-Q14.md",
+          "sha256": "c12374fc885dd331ed182fc99b2bfa04aa84e0de24b6d704bfb8bfaa081dc337"
+        }
+      ],
+      "old26FigureSHAReuse": {
+        "passed": true,
+        "count": 26,
+        "role": "复用先前逐图实看，仅重核本轮相同SHA，不重复视觉审查"
+      },
+      "pendingControllerIntegration": [
+        "有效备课/中央逐题JSON与本稿来源SHA同步仍由主控完成，未将未同步作为源稿失败。",
+        "导数第2组两次提交、2A核答不带出2B核答、2B续讲完成证据须按当前切片联动验证。"
+      ],
+      "notClaiming": "未审已撤回旧382文件；未改仓库、未start/save；其他新1/7/9/10/11不在本报告当前范围。",
+      "reviewHistory": [
+        {
+          "stage": "首轮最终新清单定向审查",
+          "reviewedAt": "2026-11-15T20:57:30.261989+00:00",
+          "passed": false,
+          "findings": [
+            {
+              "id": "FINAL-A-5",
+              "instruction": 5,
+              "path": "系统原件/资料/教学备课母本/M1概念实做/线代-D02-行列式与余子式.md",
+              "lines": [
+                44,
+                50,
+                139
+              ],
+              "blocking": true,
+              "problem": "指定原句“符号只看行号加列号：和为偶数取正，奇数取负”未见；倍加目标缺“造出只剩一个非零数的行”总目标句，现139行只写本步消第3行首数。",
+              "minimalChange": "补指定符号句、倍加总目标句，保持已正确数值运算与图。"
+            },
+            {
+              "id": "FINAL-A-6",
+              "instruction": 6,
+              "path": "系统原件/资料/教学备课母本/逐题备课/M2-2020-Q14.md",
+              "lines": [
+                32,
+                49,
+                62,
+                75
+              ],
+              "blocking": true,
+              "problem": "2020四次倍加前各有具体目标/找法，却未按最终新指令写出统一目标“造出只剩一个非零数的行”；需总目标+本步目标一并说明，不改矩阵和方法。",
+              "minimalChange": "每次倍加前补用户指定总目标与找法原句，再接当前具体操作，不改变任何算式或图。"
+            }
+          ],
+          "sourceManifest": [
+            {
+              "path": "系统原件/资料/教学备课母本/逐题备课/M2-2016-Q14.md",
+              "sha256": "eb06200b9a0fb6158de8cf341cac407341ef45f889a2eef068f870c1a7c708ba"
+            },
+            {
+              "path": "系统原件/资料/教学备课母本/逐题备课/M2-2024-Q08.md",
+              "sha256": "b2bc55edf01ed82ecc851f6c759e5bf0215df3d6495e894a7ff4ebb91eac41bd"
+            },
+            {
+              "path": "系统原件/资料/教学备课母本/逐题备课/M2-2018-Q08.md",
+              "sha256": "b5882896401467c44da97e7609f472bb01f7328d03e7f7965726a56e8912d8ba"
+            },
+            {
+              "path": "系统原件/资料/教学备课母本/逐题备课/M2-2023-Q08.md",
+              "sha256": "0ad606dcf3d8a54afcc6aac7e41a0d24f7c4546e40b0e34f3e97576e64360f66"
+            },
+            {
+              "path": "系统原件/资料/教学备课母本/逐题备课/M2-2016-Q22.md",
+              "sha256": "f9c33f4ff414e65b895d63038e938ef9227d1c77ffceb29c8f66966aba48fe2f"
+            },
+            {
+              "path": "系统原件/资料/教学备课母本/逐题备课/M2-2017-Q14.md",
+              "sha256": "216444f692806ff73650f68321d3a07baede9e2d9749b04230ad5186b1e58a12"
+            },
+            {
+              "path": "系统原件/资料/教学备课母本/逐题备课/M2-2024-Q09.md",
+              "sha256": "5219356dad1ef88dd9f5ff8ca55e2a36ef99080bd348fc058a88d8e41052de1f"
+            },
+            {
+              "path": "系统原件/资料/教学备课母本/概念与方法/差商导数微分与链式求导完整讲练.md",
+              "sha256": "c9391bbaae32cc55227a33b051a90da35fec50474e0bf85527477aa65de69702"
+            },
+            {
+              "path": "系统原件/资料/教学备课母本/逐题备课/M2-2016-Q13.md",
+              "sha256": "8167ee539d7252179ea0c8877a3715ab653013837eca9c6ba8001a4f5d2ebf45"
+            },
+            {
+              "path": "系统原件/资料/教学备课母本/M1概念实做/线代-D02-行列式与余子式.md",
+              "sha256": "2830d767cc3340450be9114fc11817d1dc09137bcc37bc58c77b19c4ce6377e9"
+            },
+            {
+              "path": "系统原件/资料/教学备课母本/逐题备课/M2-2019-Q14.md",
+              "sha256": "31d3b06dcbfd23943bf406da432f236f9b7fc876a9186fefdea106b46377406a"
+            },
+            {
+              "path": "系统原件/资料/教学备课母本/逐题备课/M2-2020-Q14.md",
+              "sha256": "c12374fc885dd331ed182fc99b2bfa04aa84e0de24b6d704bfb8bfaa081dc337"
+            }
+          ]
+        }
+      ],
+      "closedFindings": [
+        {
+          "id": "FINAL-A-5",
+          "instruction": 5,
+          "path": "系统原件/资料/教学备课母本/M1概念实做/线代-D02-行列式与余子式.md",
+          "lines": [
+            44,
+            50,
+            139
+          ],
+          "blocking": true,
+          "problem": "指定原句“符号只看行号加列号：和为偶数取正，奇数取负”未见；倍加目标缺“造出只剩一个非零数的行”总目标句，现139行只写本步消第3行首数。",
+          "minimalChange": "补指定符号句、倍加总目标句，保持已正确数值运算与图。",
+          "status": "已关闭",
+          "verifiedAt": "2026-11-15T20:59:07.991777+00:00",
+          "verification": "仅复核六处文字；在内存中逆置指定改句后，概念稿及2020Q14分别恢复先前已独审SHA，故其他字节完全未变。"
+        },
+        {
+          "id": "FINAL-A-6",
+          "instruction": 6,
+          "path": "系统原件/资料/教学备课母本/逐题备课/M2-2020-Q14.md",
+          "lines": [
+            32,
+            49,
+            62,
+            75
+          ],
+          "blocking": true,
+          "problem": "2020四次倍加前各有具体目标/找法，却未按最终新指令写出统一目标“造出只剩一个非零数的行”；需总目标+本步目标一并说明，不改矩阵和方法。",
+          "minimalChange": "每次倍加前补用户指定总目标与找法原句，再接当前具体操作，不改变任何算式或图。",
+          "status": "已关闭",
+          "verifiedAt": "2026-11-15T20:59:07.991777+00:00",
+          "verification": "仅复核六处文字；在内存中逆置指定改句后，概念稿及2020Q14分别恢复先前已独审SHA，故其他字节完全未变。"
+        }
+      ],
+      "minimalRereview": {
+        "passed": true,
+        "sixTextLocationsOnly": true,
+        "conceptReversedToReviewedSHA256": "24ec5b0d4da79c231c96a663adb8c7e8d657cc1f58b4e459062f4a3a9ed44d2e",
+        "Q2020ReversedToReviewedSHA256": "b2fd2ed7a00b3346b79cbaa5013e16b9c81b6d2456b3467ffcd779ac210398c8",
+        "remainingByteEqualityIndependentlyVerified": true,
+        "old26PNGHashesUnchanged": true,
+        "conceptOverallGoalVsCurrentStep": "本步先把第三行首数变0明确是总目标之前的一步，未把(0,−4,1)误说成只剩一个非零元；无需追加新操作或新图。"
+      }
+    },
+    "fourConceptsEliminationQ23I": {
+      "reviewer": "GPT独立复核代理（未参与正文施工；不冒称Claude独审）",
+      "batch": "20261116-D2Fix-课堂反馈讲稿整改",
+      "baseline": "facaf0eca9bf2923011bfd206a230bb35d006350",
+      "reviewedAtUTC": "2026-11-15T21:09:21.150475+00:00",
+      "scope": "仅最终新指令1、2、7、9对应六稿；第2条七题中的两题另见独立七题AC报告。未将撤回的首课稿、旧147篇范围或Q23Ⅱ重新纳入施工审查。",
+      "passed": true,
+      "sourceReviewPassed": true,
+      "pendingFinalIntegration": true,
+      "requirements": [
+        {
+          "instruction": 1,
+          "passed": true,
+          "evidence": [
+            "四概念稿共46个讲授节段首，逐段实读并核每段学什么、为什么、能做哪题；机器复查46段三句开头均通过。",
+            "逐段核新名词和实际正文，不以作者自列清单替代；最多一项新命名。特征稿第107行第二新名词问题已关闭，见关闭记录。",
+            "逆矩阵本包主线为增广行消元；方程组主线为消元。伴随和克拉默各在“另一法”段首说明关系和使用条件；二阶考场伴随与本包指定二阶练增广的目的已说明，不擅改主干表。",
+            "四稿未出现未标段的“也可以”“另一种”；原接手每问之前有同类步骤示范，具体原题由学生提交后核答。"
+          ],
+          "conceptSections": 46
+        },
+        {
+          "instruction": 2,
+          "passed": true,
+          "evidence": [
+            "对当前四概念稿逐次核行运算：增广矩阵整行含右端；每次操作后有完整新矩阵；中文说明方框数、待消数和相除倍数，并用竖算对应各分量。",
+            "非零倍乘、交换是非消零操作，明确说明目的和没有待消数，不虚构消零商；倍加系数允许为零。",
+            "组合与特征稿中未把列向量关系误计成行消元；数学排版、竖写列向量和整矩阵括号均核。",
+            "六稿无color、textcolor、cellcolor、rowcolor命令。2016Q14/Q22Ⅰ的第2条核验已在/tmp/d2-independent-final-seven-ac.json完成。"
+          ]
+        },
+        {
+          "instruction": 7,
+          "passed": true,
+          "evidence": [
+            "固定规则原句逐字存在；“整列全0”限定当前行及以下，选框前可交换，找到框才进下一行；全文工具行0次。",
+            "行交换、非零倍乘、另一行倍加各有数字示例；每个消元阶段完整矩阵、中文倍数与竖算对应。",
+            "台阶形定义包含零行在底、各非零行首非零元为主元、下行主元严格右移、下方为0；同时展示有零行与无零行两种形状，不错误要求对角或主元1。",
+            "参数轮先t=0，按全0活动列右移得秩2；再t=5在第2列交换后得秩3，最后才归纳t非零。不除以可能为0的t。"
+          ]
+        },
+        {
+          "instruction": 9,
+          "passed": true,
+          "evidence": [
+            "当前改动严格局限第Ⅰ问原参考推导块；原块前后和第Ⅱ问尾部与基线逐字节一致。",
+            "规范按列变换保秩依据→A三个单步完整矩阵得固定秩2→B两个单步矩阵末行2-a→同秩要求2-a=0→题设可达且必要候选唯一，a=2一次。",
+            "未把同秩误当成只做列变换的充分条件；未改第Ⅱ问全部可逆P及其参数限制。"
+          ],
+          "boundaries": {
+            "beforeOriginalReferenceBlockUnchanged": true,
+            "afterOriginalReferenceBlockUnchanged": true,
+            "partIIBytes": 5793,
+            "partIISHA256": "1061fc347d50108ce4f52619fbcf01e754db02bf167acd7121f022c0d3f66123",
+            "partIIExactBaselineBytes": true,
+            "normativeBytes": 687,
+            "normativeSHA256": "1161b358263dc7e802c69f57ba4d9f14a2ed078d17a14e42fd7fe4c7ea499933",
+            "normativeAnswerLiteralCount": 1
+          }
+        }
+      ],
+      "mathematicsAndTeaching": [
+        {
+          "source": "线代-D03-逆伴随与分块.md",
+          "passed": true,
+          "detail": "核A与N两例逆矩阵、每一步增广消元及乘回；E/I与初等矩阵标记区分；伴随恒等式含奇异情况；分块逆的尺寸、乘积次序、转置及上下三角块行列式条件正确。"
+        },
+        {
+          "source": "线代-D04-线性组合与相关.md",
+          "passed": true,
+          "detail": "核同系数列组合、非全零关系与全零唯一关系；两两不成比例不足整组无关；接手两个不同目标及代回；V系数方程、秩与列数判据、增删向量和零列推论条件正确。"
+        },
+        {
+          "source": "线代-D04-方程组与通解.md",
+          "passed": true,
+          "detail": "核含a,b原系统三分支、两秩判据、自由变量/特解/齐次/基础解系分段；全部解=特解+齐次解双向证明及n-r条件；多右端、双自由变量示范与原接手；克拉默仅非奇异方阵唯一解，例中x=-1,y=2。原第4天行最简形段未挪进本日固定预算。"
+        },
+        {
+          "source": "线代-D06-特征值与特征空间.md",
+          "passed": true,
+          "detail": "核上三角矩阵特征值2、3及对应非零列；特征空间含零而特征向量非零；迹/行列式统计全部根并计重复与非实根；幂、逆的条件和重复根例J与2I的空间维数差异正确。"
+        },
+        {
+          "source": "线代-D03-消元秩与等价.md",
+          "passed": true,
+          "detail": "核原增广三步、EA与AF左右对应、r(A,AB)、单侧与联合等价的区别；参数矩阵det=-t、秩随t=0/非零分支及t=5交换均正确。"
+        },
+        {
+          "source": "M2-2018-Q23.md第Ⅰ问",
+          "passed": true,
+          "detail": "独立核A固定秩2、B末行2-a。当前规范保留所需依据与候选唯一性，结论一次；原题和第Ⅱ问原字节守恒。"
+        }
+      ],
+      "sources": [
+        {
+          "path": "系统原件/资料/教学备课母本/M1概念实做/线代-D03-逆伴随与分块.md",
+          "sha256": "ae68dfa302ed5268ecf3c510064318b10cfc1cdb5af3afacfeb9f1b7dc656b15",
+          "bytes": 12063,
+          "baselineSHA256": "7bd654dc133b867379607b3a1cb04d70338d0d8cdc9108c51d08318594762558",
+          "hasUnsupportedColorCommand": false
+        },
+        {
+          "path": "系统原件/资料/教学备课母本/M1概念实做/线代-D04-线性组合与相关.md",
+          "sha256": "fd3f388e1bc5d1bd55490e64b7dc232c361e8e59dab36795c1ce147649549050",
+          "bytes": 7081,
+          "baselineSHA256": "6327a78cf6f8fd68a046e96dafd748c6b57b4eb69e4eb5834c3b4027d097c41d",
+          "hasUnsupportedColorCommand": false
+        },
+        {
+          "path": "系统原件/资料/教学备课母本/M1概念实做/线代-D04-方程组与通解.md",
+          "sha256": "ea27d9efd8791a076313209737c56e7950f444bf9e9f1eec9211e908dbb309da",
+          "bytes": 13149,
+          "baselineSHA256": "38b6c53562b235446ca707a8185aad734f94f1a143fe4d13b2881508c9eb279a",
+          "hasUnsupportedColorCommand": false
+        },
+        {
+          "path": "系统原件/资料/教学备课母本/M1概念实做/线代-D06-特征值与特征空间.md",
+          "sha256": "a7d5d4ac0b8acba217a5ce73ff281a6f8ddd353fa7afe7059196bf5afbce7ba7",
+          "bytes": 8172,
+          "baselineSHA256": "4c8cc9f5fe99fa8a00ff966ad5ee2fe1b44133d9504124c9d828ca45b4f8eb8b",
+          "hasUnsupportedColorCommand": false
+        },
+        {
+          "path": "系统原件/资料/教学备课母本/M1概念实做/线代-D03-消元秩与等价.md",
+          "sha256": "86d5fc00d4a7ad25d452bb57e8b826d9ef357e4e99c7d6a4351434189b473db6",
+          "bytes": 25470,
+          "baselineSHA256": "aaed703dcb9aac67f71557b4f49678db3c41508f6eaf6d44f56f0fc8766a4cab",
+          "hasUnsupportedColorCommand": false
+        },
+        {
+          "path": "系统原件/资料/教学备课母本/逐题备课/M2-2018-Q23.md",
+          "sha256": "f469c40f2201f0cbcac07f0dbabd70706977afcc6f407a79b8366142b1259832",
+          "bytes": 10856,
+          "baselineSHA256": "fa475050bec1997c5e3649a0ca2c94e0e98ebc0127f3f7013aa065273bf715ac",
+          "hasUnsupportedColorCommand": false
+        }
+      ],
+      "sectionChecks": [
+        {
+          "path": "系统原件/资料/教学备课母本/M1概念实做/线代-D03-逆伴随与分块.md",
+          "section": "从还原输入认识逆矩阵",
+          "openingParagraph": "这一段学找一个矩阵，把已经改变的输入还原。这样能把“撤销一次矩阵作用”变成可计算的乘法。学完能理解第3天2024Q08为什么须从指定一侧消去因子；从已经会算的矩阵乘法讲起。",
+          "openingThreePassed": true,
+          "newTerm": "逆矩阵",
+          "newTermManualReviewPassed": true
+        },
+        {
+          "path": "系统原件/资料/教学备课母本/M1概念实做/线代-D03-逆伴随与分块.md",
+          "section": "主法用增广行消元求逆",
+          "openingParagraph": "这一段学让单位矩阵记录还原A的整串行操作。这样一般方阵也有固定求逆路线，不必靠观察猜X。学完能按\\((A\\mid E)\\)完成下面原接手的求逆；承接整行含右端同步操作，本包主法固定为增广行消元。",
+          "openingThreePassed": true,
+          "newTerm": "无；复用前段或前课",
+          "newTermManualReviewPassed": true
+        },
+        {
+          "path": "系统原件/资料/教学备课母本/M1概念实做/线代-D03-逆伴随与分块.md",
+          "section": "用一次可恢复的矩阵记录操作",
+          "openingParagraph": "这一段学把整行操作写成左乘，说明它为什么可撤销。这样能连接后面原题中的“可经列变换化为”。学完能解释第4天2018Q23为什么要求乘在右边的P可逆；承接前课已经学过的初等矩阵。",
+          "openingThreePassed": true,
+          "newTerm": "无；复用前段或前课",
+          "newTermManualReviewPassed": true
+        },
+        {
+          "path": "系统原件/资料/教学备课母本/M1概念实做/线代-D03-逆伴随与分块.md",
+          "section": "核可逆条件后再用逆",
+          "openingParagraph": "这一段学在需要撤销矩阵作用前核清它是否可逆。这样不会对丢失输入信息的矩阵写出不存在的逆。学完能判断第3天矩阵方程题是否允许消去某个因子；承接秩、行列式和零输入方程。",
+          "openingThreePassed": true,
+          "newTerm": "无；复用前段或前课",
+          "newTermManualReviewPassed": true
+        },
+        {
+          "path": "系统原件/资料/教学备课母本/M1概念实做/线代-D03-逆伴随与分块.md",
+          "section": "另一法：用伴随恒等式求二阶逆并核对主法",
+          "openingParagraph": "这一段学用代数余子式组成的矩阵求同一个逆。这样能比较它与增广法的关系，分清何时适合速算。学完能用这条另一法核对下面二阶接手；按主干表二阶考场求逆取伴随公式，三阶及以上取增广法，本接手明确指定增广法练通用操作。",
+          "openingThreePassed": true,
+          "newTerm": "伴随矩阵",
+          "newTermManualReviewPassed": true
+        },
+        {
+          "path": "系统原件/资料/教学备课母本/M1概念实做/线代-D03-逆伴随与分块.md",
+          "section": "接手前先演示整行非零倍乘",
+          "openingParagraph": "这一段学把主元化为1时让整行每格同时乘同一非零数。这样求逆时竖线右边不会遗漏。学完能执行下面原接手的两个归一步骤；承接前课三类合法行操作。",
+          "openingThreePassed": true,
+          "newTerm": "无；复用前段或前课",
+          "newTermManualReviewPassed": true
+        },
+        {
+          "path": "系统原件/资料/教学备课母本/M1概念实做/线代-D03-逆伴随与分块.md",
+          "section": "接手仍按指定的增广法",
+          "openingParagraph": "这一段把已经演示的同步消元与倍乘交给你。这样能检查是否会完整求逆并乘回，而非只报一个行列式。学完能进入第3天需要逆的矩阵原题；下题保持原自编接手和预算。",
+          "openingThreePassed": true,
+          "newTerm": "无；复用前段或前课",
+          "newTermManualReviewPassed": true
+        },
+        {
+          "path": "系统原件/资料/教学备课母本/M1概念实做/线代-D03-逆伴随与分块.md",
+          "section": "提交后核整行消元和乘回",
+          "openingParagraph": "这一段核同一条增广消元的每一次整行更新。这样能找到漏改右端或倍乘位置错误。学完能修正刚才求逆接手的最早断点；只在完整提交后显示本段。",
+          "openingThreePassed": true,
+          "newTerm": "无；复用前段或前课",
+          "newTermManualReviewPassed": true
+        },
+        {
+          "path": "系统原件/资料/教学备课母本/M1概念实做/线代-D03-逆伴随与分块.md",
+          "section": "把还原条件按块写清",
+          "openingParagraph": "这一段学把大矩阵切成对应尺寸的小矩阵再相乘。这样能先解出逆矩阵的未知块，避免把块当普通数交换。学完能理解第3天2023Q08的上三角分块求逆；承接矩阵乘法和已经会的逆。",
+          "openingThreePassed": true,
+          "newTerm": "分块",
+          "newTermManualReviewPassed": true
+        },
+        {
+          "path": "系统原件/资料/教学备课母本/M1概念实做/线代-D03-逆伴随与分块.md",
+          "section": "核分块尺寸和转置位置",
+          "openingParagraph": "这一段学检查分块相加、转置时的对应位置。这样前一段的块乘法不会因为尺寸不配失效。学完能核对第3天2023Q08中各块的位置与大小；承接已经会的转置。",
+          "openingThreePassed": true,
+          "newTerm": "无；复用前段或前课",
+          "newTermManualReviewPassed": true
+        },
+        {
+          "path": "系统原件/资料/教学备课母本/M1概念实做/线代-D03-逆伴随与分块.md",
+          "section": "撤销乘积保持正确次序",
+          "openingParagraph": "这一段学撤销多个矩阵时先撤最后作用的一个。这样能在矩阵方程中从正确一侧消去因子。学完能按原题条件处理第3天2024Q08；承接两种次序乘回单位矩阵。",
+          "openingThreePassed": true,
+          "newTerm": "无；复用前段或前课",
+          "newTermManualReviewPassed": true
+        },
+        {
+          "path": "系统原件/资料/教学备课母本/M1概念实做/线代-D03-逆伴随与分块.md",
+          "section": "回到原题和段尾",
+          "openingParagraph": "这一段把还原方向和块尺寸接回原题事件。这样概念接手不会替代完整真题作答。学完能依次进入第3天2024Q08与2023Q08；原题题面、分钟和独立提交边界均保持。",
+          "openingThreePassed": true,
+          "newTerm": "无；复用前段或前课",
+          "newTermManualReviewPassed": true
+        },
+        {
+          "path": "系统原件/资料/教学备课母本/M1概念实做/线代-D04-线性组合与相关.md",
+          "section": "用同一组系数拼出目标列",
+          "openingParagraph": "这一段学把几列分别乘数再相加，写成目标列。这样能把“能否表示”变成每个分量同时成立的方程。学完能列出第4天2025Q16中用A的列拼右端的方程；承接矩阵按行乘列。",
+          "openingThreePassed": true,
+          "newTerm": "线性组合",
+          "newTermManualReviewPassed": true
+        },
+        {
+          "path": "系统原件/资料/教学备课母本/M1概念实做/线代-D04-线性组合与相关.md",
+          "section": "用不全为零的系数拼成零列",
+          "openingParagraph": "这一段学检查几列之间有没有可由其余列拼出的关系。这样能分清“多给一列”是否真的多给一种材料。学完能识别第4天2019Q22中需要删去的重复信息；承接刚才的线性组合。",
+          "openingThreePassed": true,
+          "newTerm": "线性相关",
+          "newTermManualReviewPassed": true
+        },
+        {
+          "path": "系统原件/资料/教学备课母本/M1概念实做/线代-D04-线性组合与相关.md",
+          "section": "检查只有全零系数能否拼成零列",
+          "openingParagraph": "这一段学排除不全为零的拼法。这样能证明保留下来的列没有重复信息。学完能判断第4天2019Q22所取列是否无关；承接上一段同一个零列等式。",
+          "openingThreePassed": true,
+          "newTerm": "线性无关",
+          "newTermManualReviewPassed": true
+        },
+        {
+          "path": "系统原件/资料/教学备课母本/M1概念实做/线代-D04-线性组合与相关.md",
+          "section": "接手前把两个分量同时列式",
+          "openingParagraph": "这一段学求表示式时同时满足所有分量，并把无关判断单独做完。这样不会每一行另换一组系数，也不会用“能表示一个目标”代替无关证明。学完能完成下面原接手题的表示式和无关判断；承接前三段各自的示范。",
+          "openingThreePassed": true,
+          "newTerm": "无；复用前段或前课",
+          "newTermManualReviewPassed": true
+        },
+        {
+          "path": "系统原件/资料/教学备课母本/M1概念实做/线代-D04-线性组合与相关.md",
+          "section": "提交后核对两个不同目标",
+          "openingParagraph": "这一段核对目标为δ的表示式和目标为零列的无关证明。这样能定位是整列系数用错，还是把两个任务混为一件事。学完能修正刚才接手的最早断点；只在完整提交后使用本段。",
+          "openingThreePassed": true,
+          "newTerm": "无；复用前段或前课",
+          "newTermManualReviewPassed": true
+        },
+        {
+          "path": "系统原件/资料/教学备课母本/M1概念实做/线代-D04-线性组合与相关.md",
+          "section": "把列组合写成矩阵方程",
+          "openingParagraph": "这一段学用一张矩阵记录同一组拼列系数。这样能用已经会的消元判断任意多列。学完能把第4天2025Q16的列关系写成方程组；承接矩阵乘法和零列判据。",
+          "openingThreePassed": true,
+          "newTerm": "无；复用前段或前课",
+          "newTermManualReviewPassed": true
+        },
+        {
+          "path": "系统原件/资料/教学备课母本/M1概念实做/线代-D04-线性组合与相关.md",
+          "section": "从同一判据检查整组与子组",
+          "openingParagraph": "这一段学在添列、删列时保留已经成立的判断。这样能在原题中先作结构判断，再决定需要计算哪些列。学完能为第4天2019Q22筛选候选列；仍只用不全为零的系数关系。",
+          "openingThreePassed": true,
+          "newTerm": "无；复用前段或前课",
+          "newTermManualReviewPassed": true
+        },
+        {
+          "path": "系统原件/资料/教学备课母本/M1概念实做/线代-D04-线性组合与相关.md",
+          "section": "回现排原题",
+          "openingParagraph": "这一段把刚才的列表示和零列判据接回已经排定的原题。这样能在原事件完整作答，不把概念接手当作原题完成。学完能辨认第4天2025Q16与2019Q22分别要交什么；新术语只在各原事件需要时说明。",
+          "openingThreePassed": true,
+          "newTerm": "无；复用前段或前课",
+          "newTermManualReviewPassed": true
+        },
+        {
+          "path": "系统原件/资料/教学备课母本/M1概念实做/线代-D04-方程组与通解.md",
+          "section": "主法把右端与系数一起消元",
+          "openingParagraph": "这一段学把系数和右端排在一张表里，用行消元求解。这样既能判断有没有解，也能在有解时找全。学完能着手第3天2016Q22第Ⅰ问的无解判断；承接前课整行同步运算，本包固定增广行消元为主法。",
+          "openingThreePassed": true,
+          "newTerm": "增广矩阵（承接前课）",
+          "newTermManualReviewPassed": true
+        },
+        {
+          "path": "系统原件/资料/教学备课母本/M1概念实做/线代-D04-方程组与通解.md",
+          "section": "先分零与非零再决定能否除",
+          "openingParagraph": "这一段学按第二行系数是否为零保留所有参数分支。这样不会用一次除法丢掉无解或多解情形。学完能检查第3天2016Q22第Ⅰ问的候选参数是否真的无解；承接刚才完整的新矩阵。",
+          "openingThreePassed": true,
+          "newTerm": "无；复用前段或前课",
+          "newTermManualReviewPassed": true
+        },
+        {
+          "path": "系统原件/资料/教学备课母本/M1概念实做/线代-D04-方程组与通解.md",
+          "section": "用两秩比较表示能否同时成立",
+          "openingParagraph": "这一段学把刚才的有解现象统一记下来。这样参数多、方程多时仍能用同一判据判断。学完能按两秩完成第3天2016Q22第Ⅰ问的无解核验；承接已经逐支读过的矩阵。",
+          "openingThreePassed": true,
+          "newTerm": "相容",
+          "newTermManualReviewPassed": true
+        },
+        {
+          "path": "系统原件/资料/教学备课母本/M1概念实做/线代-D04-方程组与通解.md",
+          "section": "先让没有主元的未知量任取",
+          "openingParagraph": "这一段学在有多解时先选哪些未知量任取。这样其余未知量可由原方程确定，不会随意改动全部未知量。学完能找出第4天2025Q16通解中的参数位置；承接消元主元与有解分支。",
+          "openingThreePassed": true,
+          "newTerm": "自由变量",
+          "newTermManualReviewPassed": true
+        },
+        {
+          "path": "系统原件/资料/教学备课母本/M1概念实做/线代-D04-方程组与通解.md",
+          "section": "从全部解中先取一个具体解",
+          "openingParagraph": "这一段学从刚才的参数式中读出一个固定解。这样能在后面把固定部分与可变部分分开写。学完能为第4天2025Q16保留一个合适的起点；承接同一个全部解式。",
+          "openingThreePassed": true,
+          "newTerm": "特解",
+          "newTermManualReviewPassed": true
+        },
+        {
+          "path": "系统原件/资料/教学备课母本/M1概念实做/线代-D04-方程组与通解.md",
+          "section": "把右端改成全零看可变部分",
+          "openingParagraph": "这一段学比较原方程与右端全零的方程。这样能说明参数部分为什么可以自由加到特解上。学完能识别第4天2025Q16通解里要补的方向；承接原方程x+y=1。",
+          "openingThreePassed": true,
+          "newTerm": "齐次方程",
+          "newTermManualReviewPassed": true
+        },
+        {
+          "path": "系统原件/资料/教学备课母本/M1概念实做/线代-D04-方程组与通解.md",
+          "section": "用无关向量表示全部齐次解",
+          "openingParagraph": "这一段学检查写出的方向既不重复也不遗漏。这样不会随便找一个齐次解就认为已经交齐。学完能为第4天2020Q07写全齐次通解；承接向量无关和刚才的齐次参数式。",
+          "openingThreePassed": true,
+          "newTerm": "基础解系",
+          "newTermManualReviewPassed": true
+        },
+        {
+          "path": "系统原件/资料/教学备课母本/M1概念实做/线代-D04-方程组与通解.md",
+          "section": "说明为什么全部解等于固定解加齐次解",
+          "openingParagraph": "这一段学给“特解加齐次通解”补上双向理由。这样既证明写出的都是解，也证明没有漏解。学完能规范说明第4天2025Q16要求的全部解；承接矩阵乘法的加法性质。",
+          "openingThreePassed": true,
+          "newTerm": "无；复用前段或前课",
+          "newTermManualReviewPassed": true
+        },
+        {
+          "path": "系统原件/资料/教学备课母本/M1概念实做/线代-D04-方程组与通解.md",
+          "section": "第4天原事件内再读行最简形",
+          "openingParagraph": "这一段学从已经整理完的矩阵直接读解。这样能在第4天2018Q23第Ⅱ问处理多个右端时少回代。学完能读出该原事件需要的特解和齐次方向；本节仍只在第4天D04-question-04开头首教，不提前计入本30分钟事件。",
+          "openingThreePassed": true,
+          "newTerm": "行最简形（仍留第4天）",
+          "newTermManualReviewPassed": true
+        },
+        {
+          "path": "系统原件/资料/教学备课母本/M1概念实做/线代-D04-方程组与通解.md",
+          "section": "第4天同一系数配多个右端",
+          "openingParagraph": "这一段学让多个右端跟随同一串行操作。这样解\\(AP=B\\)时不用把相同的系数消元重复三次。学完能进入第4天2018Q23第Ⅱ问的原任务；承接刚读过的双右端表，本节同样留在该原事件。",
+          "openingThreePassed": true,
+          "newTerm": "无；复用前段或前课",
+          "newTermManualReviewPassed": true
+        },
+        {
+          "path": "系统原件/资料/教学备课母本/M1概念实做/线代-D04-方程组与通解.md",
+          "section": "接手前先示范两个自由位置",
+          "openingParagraph": "这一段学用两个参数分别保留两个自由位置。这样能把下一道原接手的全部解写齐。学完能完成下面原小题的消元、通解和验算；承接已经演示的同步消元与基础解系判断。",
+          "openingThreePassed": true,
+          "newTerm": "无；复用前段或前课",
+          "newTermManualReviewPassed": true
+        },
+        {
+          "path": "系统原件/资料/教学备课母本/M1概念实做/线代-D04-方程组与通解.md",
+          "section": "接手完成原方程组的全部解",
+          "openingParagraph": "这一段把同一套消元与自由参数动作交给你。这样核的是能否完整写解，而非只报一个数。学完能为第4天2025Q16的全部解任务接通这一步；本题沿用原小题与原预算。",
+          "openingThreePassed": true,
+          "newTerm": "无；复用前段或前课",
+          "newTermManualReviewPassed": true
+        },
+        {
+          "path": "系统原件/资料/教学备课母本/M1概念实做/线代-D04-方程组与通解.md",
+          "section": "提交后按同一次消元核答",
+          "openingParagraph": "这一段核整行消元、自由位置和通解是否一致。这样能把最早断点返回原步骤修正。学完能完成刚才接手的核答闭环；本段仅在完整提交后使用。",
+          "openingThreePassed": true,
+          "newTerm": "无；复用前段或前课",
+          "newTermManualReviewPassed": true
+        },
+        {
+          "path": "系统原件/资料/教学备课母本/M1概念实做/线代-D04-方程组与通解.md",
+          "section": "另一法：克拉默只处理非奇异方阵唯一解",
+          "openingParagraph": "这一段学用替列行列式核对非奇异方阵的唯一解。这样能比较它与主法的关系和适用边界，不把两套求法混进同一条计算。学完能在方阵行列式非零时核对第3天2016Q22相关有解分支；行列式为零或要求通解时仍用消元。",
+          "openingThreePassed": true,
+          "newTerm": "克拉默法则",
+          "newTermManualReviewPassed": true
+        },
+        {
+          "path": "系统原件/资料/教学备课母本/M1概念实做/线代-D04-方程组与通解.md",
+          "section": "回到真实原题的位置",
+          "openingParagraph": "这一段核清概念讲练与真题任务的边界。这样不把自编题受助完成冒充原题独立完成。学完能按日稿进入下列完整原问；仍保留原题题面、原预算与释放范围。",
+          "openingThreePassed": true,
+          "newTerm": "无；复用前段或前课",
+          "newTermManualReviewPassed": true
+        },
+        {
+          "path": "系统原件/资料/教学备课母本/M1概念实做/线代-D06-特征值与特征空间.md",
+          "section": "找作用后仍是原输入数倍的数",
+          "openingParagraph": "这一段学从一次矩阵乘法认出一个共同倍数。这样能把“方向没有偏开”写成逐分量都成立的等式。学完能读懂第3天2017Q14要求各分量共享同一个数；承接矩阵乘列向量。",
+          "openingThreePassed": true,
+          "newTerm": "特征值",
+          "newTermManualReviewPassed": true
+        },
+        {
+          "path": "系统原件/资料/教学备课母本/M1概念实做/线代-D06-特征值与特征空间.md",
+          "section": "给非零输入列命名",
+          "openingParagraph": "这一段学分清刚才的数和与它配对的非零列。这样不会把输入的某个分量当成共同倍数。学完能按第3天2017Q14给定的整列计算Av；承接上一段的等式。",
+          "openingThreePassed": true,
+          "newTerm": "特征向量",
+          "newTermManualReviewPassed": true
+        },
+        {
+          "path": "系统原件/资料/教学备课母本/M1概念实做/线代-D06-特征值与特征空间.md",
+          "section": "主法把寻找输入变成齐次方程",
+          "openingParagraph": "这一段学先求允许的共同倍数，再逐个代回去。这样能用已学方程组找全对应输入。学完能求下面同一矩阵两个特征值的全部向量；承接有非零齐次解时系数方阵不可逆。",
+          "openingThreePassed": true,
+          "newTerm": "特征方程",
+          "newTermManualReviewPassed": true
+        },
+        {
+          "path": "系统原件/资料/教学备课母本/M1概念实做/线代-D06-特征值与特征空间.md",
+          "section": "代回第一个数写全输入",
+          "openingParagraph": "这一段学从候选值返回齐次方程并保留自由系数。这样不会只交一列便声称已经找全。学完能照同一流程接手λ=3的原小题；承接方程组通解。",
+          "openingThreePassed": true,
+          "newTerm": "无；复用前段或前课",
+          "newTermManualReviewPassed": true
+        },
+        {
+          "path": "系统原件/资料/教学备课母本/M1概念实做/线代-D06-特征值与特征空间.md",
+          "section": "把零解也收进解集",
+          "openingParagraph": "这一段学区分非零输入和包含零列的完整齐次解集。这样不会把零列错称为特征向量。学完能写明下一题所问的特征空间；承接上一段同一个自由参数。",
+          "openingThreePassed": true,
+          "newTerm": "特征空间",
+          "newTermManualReviewPassed": true
+        },
+        {
+          "path": "系统原件/资料/教学备课母本/M1概念实做/线代-D06-特征值与特征空间.md",
+          "section": "数清独立方向后接手原题",
+          "openingParagraph": "这一段学用需要多少个无关向量表示全部解来计数。这样能为后面的对角化检查是否凑齐方向。学完能交齐下面接手中的全部向量、乘回核对和空间维数；承接前面已经演示的三件事。",
+          "openingThreePassed": true,
+          "newTerm": "维数",
+          "newTermManualReviewPassed": true
+        },
+        {
+          "path": "系统原件/资料/教学备课母本/M1概念实做/线代-D06-特征值与特征空间.md",
+          "section": "提交后逐项核答",
+          "openingParagraph": "这一段核全部向量、非零条件和独立方向数。这样能定位是漏自由系数，还是混淆了向量与空间。学完能修正刚才原接手的最早断点；本段只在完整提交后使用。",
+          "openingThreePassed": true,
+          "newTerm": "无；复用前段或前课",
+          "newTermManualReviewPassed": true
+        },
+        {
+          "path": "系统原件/资料/教学备课母本/M1概念实做/线代-D06-特征值与特征空间.md",
+          "section": "用和与积核全部特征值",
+          "openingParagraph": "这一段学用矩阵的两个现成数核算求根结果。这样能发现漏根或符号误算。学完能核对第3天2017Q14及后续原题的全部特征值；承接已求出的2、3。",
+          "openingThreePassed": true,
+          "newTerm": "迹",
+          "newTermManualReviewPassed": true
+        },
+        {
+          "path": "系统原件/资料/教学备课母本/M1概念实做/线代-D06-特征值与特征空间.md",
+          "section": "用同一输入计算矩阵的幂",
+          "openingParagraph": "这一段学保持同一列输入，把A换成它的幂或多项式。这样能处理原题里对矩阵作运算后的对应数。学完能沿\\(Av=\\lambda v\\)推导后续原题的幂关系；承接数乘与矩阵乘法。",
+          "openingThreePassed": true,
+          "newTerm": "无；复用前段或前课",
+          "newTermManualReviewPassed": true
+        },
+        {
+          "path": "系统原件/资料/教学备课母本/M1概念实做/线代-D06-特征值与特征空间.md",
+          "section": "分开根重复次数与独立方向数",
+          "openingParagraph": "这一段学比较方程中同一根重复几次和空间中独立方向有几个。这样不会看到二重根就直接写空间维数2。学完能检查后续对角化原题是否凑齐一组基；承接刚才的空间维数。",
+          "openingThreePassed": true,
+          "newTerm": "代数重数",
+          "newTermManualReviewPassed": true
+        },
+        {
+          "path": "系统原件/资料/教学备课母本/M1概念实做/线代-D06-特征值与特征空间.md",
+          "section": "回现排原题",
+          "openingParagraph": "这一段把非零输入和共同倍数的条件接回已经排定的真题。这样能保留原题的参数、完整证明和提交边界。学完能辨认第3天2017Q14与第6天2020Q23第Ⅰ问各自要用什么；不提前释放原题答案。",
+          "openingThreePassed": true,
+          "newTerm": "无；复用前段或前课",
+          "newTermManualReviewPassed": true
+        }
+      ],
+      "figures": [
+        {
+          "path": "系统原件/资料/图解/教学准备/D2Fix-消元-20-增广求逆示范.png",
+          "sha256": "82e059b156959eedd2d09002d0da24df6d97df39721ac0fb8f1ee8904ebfd06c",
+          "matchesPriorActuallyViewedSHA256": true,
+          "visualEvidenceReusedFrom": "/tmp/d2-independent-b.json",
+          "passed": true
+        },
+        {
+          "path": "系统原件/资料/图解/教学准备/D2Fix-消元-21-求逆前先示范倍乘.png",
+          "sha256": "e2a2371f06dad1db1f1198055e374bdae69d68c5d87fa3876620dcbe1b5f3ab0",
+          "matchesPriorActuallyViewedSHA256": true,
+          "visualEvidenceReusedFrom": "/tmp/d2-independent-b.json",
+          "passed": true
+        },
+        {
+          "path": "系统原件/资料/图解/教学准备/D2Fix-消元-22-求逆第二行归一.png",
+          "sha256": "6ff81c2aab5cee01de9db5ca3406208dd001ee3b56d7eb9b4169edcb8ed96bc1",
+          "matchesPriorActuallyViewedSHA256": true,
+          "visualEvidenceReusedFrom": "/tmp/d2-independent-b.json",
+          "passed": true
+        },
+        {
+          "path": "系统原件/资料/图解/教学准备/D2Fix-消元-23-求逆消上方.png",
+          "sha256": "8c84b36076e208e95da7e9f1dfd6ba18cbddc08d8decccd8a7338c4e01dfa7b4",
+          "matchesPriorActuallyViewedSHA256": true,
+          "visualEvidenceReusedFrom": "/tmp/d2-independent-b.json",
+          "passed": true
+        },
+        {
+          "path": "系统原件/资料/图解/教学准备/D2Fix-消元-24-求逆第一行归一.png",
+          "sha256": "c275f25755a93ba2f533b499add54c503caf619cd2b68aa52e385f71dfcb7343",
+          "matchesPriorActuallyViewedSHA256": true,
+          "visualEvidenceReusedFrom": "/tmp/d2-independent-b.json",
+          "passed": true
+        },
+        {
+          "path": "系统原件/资料/图解/教学准备/D2Fix-消元-30-方程组整行相减.png",
+          "sha256": "390c18ab87ddaa5042e5e9ef3e63f2bb102374f8dc5b6b862314d2fb7fae86f5",
+          "matchesPriorActuallyViewedSHA256": true,
+          "visualEvidenceReusedFrom": "/tmp/d2-independent-b.json",
+          "passed": true
+        },
+        {
+          "path": "系统原件/资料/图解/教学准备/D2Fix-消元-31-通解接手核答.png",
+          "sha256": "6bb4f698ee3220cad19390621f635b1aa9c5d4937856c6a304dd05bcd2ec31d5",
+          "matchesPriorActuallyViewedSHA256": true,
+          "visualEvidenceReusedFrom": "/tmp/d2-independent-b.json",
+          "passed": true
+        },
+        {
+          "path": "系统原件/资料/图解/教学准备/D2Fix-消元-01-第一列第二行.png",
+          "sha256": "118a2af2f985cb75e18ee34e72c9ec38330cf2a40a4c37acc584e488771b5e41",
+          "matchesPriorActuallyViewedSHA256": true,
+          "visualEvidenceReusedFrom": "/tmp/d2-independent-b.json",
+          "passed": true
+        },
+        {
+          "path": "系统原件/资料/图解/教学准备/D2Fix-消元-02-第一列第三行.png",
+          "sha256": "d95c87632e44190a4d9c8bbda421f4a7cfa66236292a6de5825d991f4b7b9404",
+          "matchesPriorActuallyViewedSHA256": true,
+          "visualEvidenceReusedFrom": "/tmp/d2-independent-b.json",
+          "passed": true
+        },
+        {
+          "path": "系统原件/资料/图解/教学准备/D2Fix-消元-08-换行示范.png",
+          "sha256": "8c11f8e037306128f033af5dcbfbee9efa58e6134c341b268b00cf1fecf0f8f2",
+          "matchesPriorActuallyViewedSHA256": true,
+          "visualEvidenceReusedFrom": "/tmp/d2-independent-b.json",
+          "passed": true
+        },
+        {
+          "path": "系统原件/资料/图解/教学准备/D2Fix-消元-09-非零倍乘示范.png",
+          "sha256": "1483985b0d74e53b6c7f957b8de232c171e424f9ad449542606d2e1166cc21f8",
+          "matchesPriorActuallyViewedSHA256": true,
+          "visualEvidenceReusedFrom": "/tmp/d2-independent-b.json",
+          "passed": true
+        },
+        {
+          "path": "系统原件/资料/图解/教学准备/D2Fix-消元-04-相同方程相减示范.png",
+          "sha256": "207e8ae3a6806982ed711c4a5f98b6fe4411f2a7555f702827e8c60f0a580130",
+          "matchesPriorActuallyViewedSHA256": true,
+          "visualEvidenceReusedFrom": "/tmp/d2-independent-b.json",
+          "passed": true
+        },
+        {
+          "path": "系统原件/资料/图解/教学准备/D2Fix-消元-03-第三列归零.png",
+          "sha256": "4839fe646e0471631063560c53c61e653aaf5add49c30e7bedbbfbf9e021fb42",
+          "matchesPriorActuallyViewedSHA256": true,
+          "visualEvidenceReusedFrom": "/tmp/d2-independent-b.json",
+          "passed": true
+        },
+        {
+          "path": "系统原件/资料/图解/教学准备/D2Fix-消元-05-列倍加.png",
+          "sha256": "1ee3aa44039fed9a1333c55a7c71d0b3e068ba182c4256ac870d5b0c958e0403",
+          "matchesPriorActuallyViewedSHA256": true,
+          "visualEvidenceReusedFrom": "/tmp/d2-independent-b.json",
+          "passed": true
+        },
+        {
+          "path": "系统原件/资料/图解/教学准备/D2Fix-消元-06-交换两列.png",
+          "sha256": "e8f75638e77a587bf110b58888a24d53fb507775178f68f9cef41b47606ab920",
+          "matchesPriorActuallyViewedSHA256": true,
+          "visualEvidenceReusedFrom": "/tmp/d2-independent-b.json",
+          "passed": true
+        },
+        {
+          "path": "系统原件/资料/图解/教学准备/D2Fix-消元-07-列非零倍乘.png",
+          "sha256": "aaf02cd7785cc6c9548353dc86a49e1757499fac874582a6b8161da5f20c35c7",
+          "matchesPriorActuallyViewedSHA256": true,
+          "visualEvidenceReusedFrom": "/tmp/d2-independent-b.json",
+          "passed": true
+        },
+        {
+          "path": "系统原件/资料/图解/教学准备/D2Fix-消元-10-左乘记录行操作.png",
+          "sha256": "3c24fc5253f3652f22f43f710211d31a4feae2e9eb4f3f322d0e890537219a34",
+          "matchesPriorActuallyViewedSHA256": true,
+          "visualEvidenceReusedFrom": "/tmp/d2-independent-b.json",
+          "passed": true
+        },
+        {
+          "path": "系统原件/资料/图解/教学准备/D2Fix-消元-11-右乘记录列操作.png",
+          "sha256": "a1940f6cfd5a928fb0d619153e4b2763b8e9bc1a3aa1bdd7d6b25b9dca9a6ba7",
+          "matchesPriorActuallyViewedSHA256": true,
+          "visualEvidenceReusedFrom": "/tmp/d2-independent-b.json",
+          "passed": true
+        },
+        {
+          "path": "系统原件/资料/图解/教学准备/D2Fix-消元-12-标准形先造零.png",
+          "sha256": "eaa9a0bb07a3ae410a282d4ff57c3cd4255af78ada3299b0243c6e3b1c5ee783",
+          "matchesPriorActuallyViewedSHA256": true,
+          "visualEvidenceReusedFrom": "/tmp/d2-independent-b.json",
+          "passed": true
+        },
+        {
+          "path": "系统原件/资料/图解/教学准备/D2Fix-消元-13-标准形换列.png",
+          "sha256": "502893a186f363adf06f00336df2c4a6f2dc89ec5410bf71fcb6a34f719cbb43",
+          "matchesPriorActuallyViewedSHA256": true,
+          "visualEvidenceReusedFrom": "/tmp/d2-independent-b.json",
+          "passed": true
+        },
+        {
+          "path": "系统原件/资料/图解/教学准备/D2Fix-消元-14-t0-第二行.png",
+          "sha256": "b2c07737584b4ae7d1b01d85319ff3185f563c935d6c735cdef368f189d7f167",
+          "matchesPriorActuallyViewedSHA256": true,
+          "visualEvidenceReusedFrom": "/tmp/d2-independent-b.json",
+          "passed": true
+        },
+        {
+          "path": "系统原件/资料/图解/教学准备/D2Fix-消元-15-t0-第三行.png",
+          "sha256": "b4bb6c78904090c0c4a0172909a3dabf637902195a76dfe7a44af0a5b4826fd3",
+          "matchesPriorActuallyViewedSHA256": true,
+          "visualEvidenceReusedFrom": "/tmp/d2-independent-b.json",
+          "passed": true
+        },
+        {
+          "path": "系统原件/资料/图解/教学准备/D2Fix-消元-16-t0-第三列.png",
+          "sha256": "fd5080b6b5148c2553c8ade7585af03c20927a66a622abee8fa5cc507d49eb64",
+          "matchesPriorActuallyViewedSHA256": true,
+          "visualEvidenceReusedFrom": "/tmp/d2-independent-b.json",
+          "passed": true
+        },
+        {
+          "path": "系统原件/资料/图解/教学准备/D2Fix-消元-14-t5-第二行.png",
+          "sha256": "fe6ed2629ca8a3fd71c8753943dd17c339576033132b1327b8bf248499a32bc9",
+          "matchesPriorActuallyViewedSHA256": true,
+          "visualEvidenceReusedFrom": "/tmp/d2-independent-b.json",
+          "passed": true
+        },
+        {
+          "path": "系统原件/资料/图解/教学准备/D2Fix-消元-15-t5-第三行.png",
+          "sha256": "8062dbc3d214cfd711b0f8fb22d229f2a6dbe62c457eafd2c98b859eeff42b31",
+          "matchesPriorActuallyViewedSHA256": true,
+          "visualEvidenceReusedFrom": "/tmp/d2-independent-b.json",
+          "passed": true
+        },
+        {
+          "path": "系统原件/资料/图解/教学准备/D2Fix-消元-16-t5-先换行.png",
+          "sha256": "3f396c42256988004f6fbbbe75fb5e7597cfe319833d20986bb21fc22cb67833",
+          "matchesPriorActuallyViewedSHA256": true,
+          "visualEvidenceReusedFrom": "/tmp/d2-independent-b.json",
+          "passed": true
+        }
+      ],
+      "figureSummary": {
+        "currentKept": 26,
+        "allBytesMatchPriorActuallyViewedEvidence": true,
+        "changedFiguresNeedingNewVisualInspection": 0,
+        "withdrawnQ23Figures": [
+          "系统原件/资料/图解/教学准备/D2Fix-消元-40-2018Q23-A第二行.png",
+          "系统原件/资料/图解/教学准备/D2Fix-消元-41-2018Q23-A第三行.png",
+          "系统原件/资料/图解/教学准备/D2Fix-消元-42-2018Q23-A末行.png",
+          "系统原件/资料/图解/教学准备/D2Fix-消元-43-2018Q23-B第一列.png",
+          "系统原件/资料/图解/教学准备/D2Fix-消元-44-2018Q23-B第二列.png"
+        ],
+        "note": "复用旧独审39张中的当前26张已实看且字节相同证据；不冒称本轮重新看26张或当前仍有39张。"
+      },
+      "findingsHistory": [
+        {
+          "id": "B-FINAL-001",
+          "status": "已关闭",
+          "path": "系统原件/资料/教学备课母本/M1概念实做/线代-D06-特征值与特征空间.md",
+          "line": 107,
+          "finding": "“迹”段曾又使用新命名“特征多项式”，与一段一新名词不符。",
+          "resolution": "主控将该名词改为“前面行列式展开得到的多项式”；实际SHA已读回，数学与算式未变。"
+        },
+        {
+          "id": "B-FINAL-SCOPE-001",
+          "status": "已关闭",
+          "path": "系统原件/资料/教学备课母本/逐题备课/M2-2018-Q23.md",
+          "finding": "曾在新#9规范答卷以外保留新增教师五图和竖算。",
+          "resolution": "主控已撤回，现改动严格局限原第Ⅰ问参考推导块，五图40—44已删；上述边界逐字节核验通过。"
+        }
+      ],
+      "openSourceDefects": [],
+      "pendingLinkage": {
+        "authorReportStaleSourceHashes": [
+          {
+            "path": "系统原件/资料/教学备课母本/M1概念实做/线代-D06-特征值与特征空间.md",
+            "authorReportedSHA256": "7198f021c92bf500721fe644dcd122d5e0e21f298523f598c1116fc152a454be",
+            "actualSHA256": "a7d5d4ac0b8acba217a5ce73ff281a6f8ddd353fa7afe7059196bf5afbce7ba7"
+          },
+          {
+            "path": "系统原件/资料/教学备课母本/逐题备课/M2-2018-Q23.md",
+            "authorReportedSHA256": "241a104c419fe5f99f497ad560a922adde692d13bb263f29952f9ed539c6035d",
+            "actualSHA256": "f469c40f2201f0cbcac07f0dbabd70706977afcc6f407a79b8366142b1259832"
+          }
+        ],
+        "authorReportWithdrawnFigureEntries": [
+          "系统原件/资料/图解/教学准备/D2Fix-消元-40-2018Q23-A第二行.png",
+          "系统原件/资料/图解/教学准备/D2Fix-消元-41-2018Q23-A第三行.png",
+          "系统原件/资料/图解/教学准备/D2Fix-消元-42-2018Q23-A末行.png",
+          "系统原件/资料/图解/教学准备/D2Fix-消元-43-2018Q23-B第一列.png",
+          "系统原件/资料/图解/教学准备/D2Fix-消元-44-2018Q23-B第二列.png"
+        ],
+        "centralJSONAndMetadata": "主控最终同步并验收；本独审不因尚未同步而把已通过的正文判失败。",
+        "limits": "未在本报告重复通用五命令或审四根规则、用户指定课次规则；将由主控另送。"
+      },
+      "repositoryMutatedByReviewer": false
+    },
+    "integration": {
+      "batch": "20261116-D2Fix-课堂反馈讲稿整改",
+      "baseline": "facaf0eca9bf2923011bfd206a230bb35d006350",
+      "reviewer": "GPT未参与施工的独立复核代理",
+      "reviewedAtUTC": "2026-11-15T21:20:08.625465+00:00",
+      "passed": true,
+      "passedScope": "权威规则正文、实际T1/T3消费者、现行87项源及包哈希、当前版本清单和摘要登记字节、原题/净题/保护/预算/学习事实守恒；不包含尚待生成的三回执、最终ready与save。",
+      "checks": [
+        {
+          "id": "新11",
+          "passed": true,
+          "evidence": "用户五步全文逐字包含且仅在四根各一次；学生/讲课/系统三方好坏和证据、六处记录及阶段小结、好的讲法固化、改进指令七项、复发升级、下一次课前施工与推送释放、次日逐条验收和昨日改进统计、未落实照旧并告知均在；消息顺序与用户原文一致。"
+        },
+        {
+          "id": "新10",
+          "passed": true,
+          "evidence": "讲课框架快法三问节末有用户指定完整原句，保留主干方法及逐题例外与保护边界。"
+        },
+        {
+          "id": "四根优先级",
+          "passed": true,
+          "evidence": "四根新节明确覆盖旧日结分工；教学规则和其他非四处无新增五步正文。复验调度与欠账处置、个性化持续改进闭环已回基线。旧导出说明、带日期历史问题与原话保留。"
+        },
+        {
+          "id": "用户指定课次",
+          "passed": true,
+          "evidence": "现行根入口、规则/规划/每日及课堂执行口径均按指定第N课次真实未完位置接续，不由自然日差追赶/跳日/压缩；无日号时接最后真实停点。待办现行旧硬截止已修；带日期历史不改。30课次/总分钟不扩，真实保持间隔仍据实际日期；T2/T3间隔规则字节不变。"
+        },
+        {
+          "id": "代码与摘要",
+          "passed": true,
+          "evidence": "开课简报.py仅3处日号policy/恢复叙述修改，无五步正文；当前叙述核验.py仅4处相应叙述联动。已读实际摘要登记成功结果，当前pending按逐项最后登记覆盖均匹配实际字节；reviewed对象与基线原样相同，未冒用另一端复核。"
+        },
+        {
+          "id": "11题实际取材",
+          "passed": true,
+          "evidence": "11份规范整段均在当前已独审正文中、整段SHA与consumer-rows一致；中央逐题教师备课与有效备课修订各33目标字段完全一致。实际经phone_runtime适配调用T1.prepare全部通过，均取当前有效覆盖，维护中仍不允许正式发送。相关三个嵌套副本按自身rangeId核，无错误套到motherRangeId；保留的两处语义等价说明不构成旧推导冲突。"
+        },
+        {
+          "id": "导数分段映射",
+          "passed": true,
+          "evidence": "实际prepare五组均成功，机器阶段/预算8、8、12、8、12合48不变，物理6小段。2A学生负载不含2B或核答，2A规范不含2B，2B续讲不含其核答，2B规范从唯一源锚点单独取。续讲门要求2A反馈后2B再提交/反馈及完成引用，再进第三组；原历史五组、原答和帮助未改。"
+        },
+        {
+          "id": "当前绑定",
+          "passed": true,
+          "evidence": "与基线逐字段重建并核87个当前SHA变化，其中86源绑定及1个T4上游包绑定，均对应实际当前文件；当前版本清单1106项及52张PNG全部正确。旧作者阶段报告保留原貌，不用其旧SHA作为当前通过依据。"
+        },
+        {
+          "id": "状态与预算",
+          "passed": true,
+          "evidence": "底账逐字节与基线相同，454事件/8982分钟/单日最大300/30课次。393个题面、净题、保护、预算和学习记录候选文件，除已授权状态元数据外全与基线逐字节相同。currentTask仅删旧自然日追赶nextAction尾句；F031、sessionEvidence、teachingInteractionEvents、dailyRecords及其他状态事实守恒；planLocation仅版本更新，规则版本1.71/规划3.17/每日1.29一致。"
+        }
+      ],
+      "rootRuleManifest": [
+        {
+          "path": "AGENTS.md",
+          "sha256": "8a22665335c35feb02ce1269da262500f1418b5305338cd049393c067c5769a7",
+          "verbatimCopies": 1
+        },
+        {
+          "path": "CLAUDE.md",
+          "sha256": "856c94f3baa2bf36fb6d2ae132a2cf5078ff1bbc888df943f1779aeda57a2212",
+          "verbatimCopies": 1
+        },
+        {
+          "path": "进度/进度说明.md",
+          "sha256": "b85a0b8fd48219934c9691a7df7abc208cdf91b9512d51908d0a6dbb495546c9",
+          "verbatimCopies": 1
+        },
+        {
+          "path": "进度/讲课框架.md",
+          "sha256": "452b8177bd9bb7acc7a70a6c69aef68140be372ef8ecba41ddaa471ae1da3c06",
+          "verbatimCopies": 1
+        }
+      ],
+      "currentSourceManifest": [
+        {
+          "path": "系统原件/资料/教学备课母本/逐题备课/M2-2016-Q14.md",
+          "sha256": "eb06200b9a0fb6158de8cf341cac407341ef45f889a2eef068f870c1a7c708ba",
+          "priorIndependentReview": "/tmp/d2-independent-final-seven-ac.json"
+        },
+        {
+          "path": "系统原件/资料/教学备课母本/逐题备课/M2-2024-Q08.md",
+          "sha256": "b2bc55edf01ed82ecc851f6c759e5bf0215df3d6495e894a7ff4ebb91eac41bd",
+          "priorIndependentReview": "/tmp/d2-independent-final-seven-ac.json"
+        },
+        {
+          "path": "系统原件/资料/教学备课母本/逐题备课/M2-2018-Q08.md",
+          "sha256": "b5882896401467c44da97e7609f472bb01f7328d03e7f7965726a56e8912d8ba",
+          "priorIndependentReview": "/tmp/d2-independent-final-seven-ac.json"
+        },
+        {
+          "path": "系统原件/资料/教学备课母本/逐题备课/M2-2023-Q08.md",
+          "sha256": "0ad606dcf3d8a54afcc6aac7e41a0d24f7c4546e40b0e34f3e97576e64360f66",
+          "priorIndependentReview": "/tmp/d2-independent-final-seven-ac.json"
+        },
+        {
+          "path": "系统原件/资料/教学备课母本/逐题备课/M2-2016-Q22.md",
+          "sha256": "f9c33f4ff414e65b895d63038e938ef9227d1c77ffceb29c8f66966aba48fe2f",
+          "priorIndependentReview": "/tmp/d2-independent-final-seven-ac.json"
+        },
+        {
+          "path": "系统原件/资料/教学备课母本/逐题备课/M2-2017-Q14.md",
+          "sha256": "216444f692806ff73650f68321d3a07baede9e2d9749b04230ad5186b1e58a12",
+          "priorIndependentReview": "/tmp/d2-independent-final-seven-ac.json"
+        },
+        {
+          "path": "系统原件/资料/教学备课母本/逐题备课/M2-2024-Q09.md",
+          "sha256": "5219356dad1ef88dd9f5ff8ca55e2a36ef99080bd348fc058a88d8e41052de1f",
+          "priorIndependentReview": "/tmp/d2-independent-final-seven-ac.json"
+        },
+        {
+          "path": "系统原件/资料/教学备课母本/概念与方法/差商导数微分与链式求导完整讲练.md",
+          "sha256": "c9391bbaae32cc55227a33b051a90da35fec50474e0bf85527477aa65de69702",
+          "priorIndependentReview": "/tmp/d2-independent-final-seven-ac.json"
+        },
+        {
+          "path": "系统原件/资料/教学备课母本/逐题备课/M2-2016-Q13.md",
+          "sha256": "8167ee539d7252179ea0c8877a3715ab653013837eca9c6ba8001a4f5d2ebf45",
+          "priorIndependentReview": "/tmp/d2-independent-final-seven-ac.json"
+        },
+        {
+          "path": "系统原件/资料/教学备课母本/M1概念实做/线代-D02-行列式与余子式.md",
+          "sha256": "2830d767cc3340450be9114fc11817d1dc09137bcc37bc58c77b19c4ce6377e9",
+          "priorIndependentReview": "/tmp/d2-independent-final-seven-ac.json"
+        },
+        {
+          "path": "系统原件/资料/教学备课母本/逐题备课/M2-2019-Q14.md",
+          "sha256": "31d3b06dcbfd23943bf406da432f236f9b7fc876a9186fefdea106b46377406a",
+          "priorIndependentReview": "/tmp/d2-independent-final-seven-ac.json"
+        },
+        {
+          "path": "系统原件/资料/教学备课母本/逐题备课/M2-2020-Q14.md",
+          "sha256": "c12374fc885dd331ed182fc99b2bfa04aa84e0de24b6d704bfb8bfaa081dc337",
+          "priorIndependentReview": "/tmp/d2-independent-final-seven-ac.json"
+        },
+        {
+          "path": "系统原件/资料/教学备课母本/M1概念实做/线代-D03-逆伴随与分块.md",
+          "sha256": "ae68dfa302ed5268ecf3c510064318b10cfc1cdb5af3afacfeb9f1b7dc656b15",
+          "priorIndependentReview": "/tmp/d2-independent-final-b.json"
+        },
+        {
+          "path": "系统原件/资料/教学备课母本/M1概念实做/线代-D04-线性组合与相关.md",
+          "sha256": "fd3f388e1bc5d1bd55490e64b7dc232c361e8e59dab36795c1ce147649549050",
+          "priorIndependentReview": "/tmp/d2-independent-final-b.json"
+        },
+        {
+          "path": "系统原件/资料/教学备课母本/M1概念实做/线代-D04-方程组与通解.md",
+          "sha256": "ea27d9efd8791a076313209737c56e7950f444bf9e9f1eec9211e908dbb309da",
+          "priorIndependentReview": "/tmp/d2-independent-final-b.json"
+        },
+        {
+          "path": "系统原件/资料/教学备课母本/M1概念实做/线代-D06-特征值与特征空间.md",
+          "sha256": "a7d5d4ac0b8acba217a5ce73ff281a6f8ddd353fa7afe7059196bf5afbce7ba7",
+          "priorIndependentReview": "/tmp/d2-independent-final-b.json"
+        },
+        {
+          "path": "系统原件/资料/教学备课母本/M1概念实做/线代-D03-消元秩与等价.md",
+          "sha256": "86d5fc00d4a7ad25d452bb57e8b826d9ef357e4e99c7d6a4351434189b473db6",
+          "priorIndependentReview": "/tmp/d2-independent-final-b.json"
+        },
+        {
+          "path": "系统原件/资料/教学备课母本/逐题备课/M2-2018-Q23.md",
+          "sha256": "f469c40f2201f0cbcac07f0dbabd70706977afcc6f407a79b8366142b1259832",
+          "priorIndependentReview": "/tmp/d2-independent-final-b.json"
+        }
+      ],
+      "currentFigureManifest": [
+        {
+          "path": "系统原件/资料/图解/教学准备/D2Fix-行列式-二阶.png",
+          "sha256": "88c0ee59ad7813d75b827d06012d9174bc8b89c8559c358059c4c9dc7e67ab62",
+          "priorVisualReview": "/tmp/d2-independent-ac.json"
+        },
+        {
+          "path": "系统原件/资料/图解/教学准备/D2Fix-行列式-概念-C12.png",
+          "sha256": "d0fedfc6a0a657809da7c1d57986706169e10703931e5cda4b4d2065045b358a",
+          "priorVisualReview": "/tmp/d2-independent-ac.json"
+        },
+        {
+          "path": "系统原件/资料/图解/教学准备/D2Fix-行列式-概念-C11.png",
+          "sha256": "2a954aed306d955731d1b422acabf3761304e3f90b053d0d7ed51e5306894a69",
+          "priorVisualReview": "/tmp/d2-independent-ac.json"
+        },
+        {
+          "path": "系统原件/资料/图解/教学准备/D2Fix-行列式-概念-C22.png",
+          "sha256": "db144d1e6cc20c23dd4743ed7a3136898d77826976b1e2346a4876beacba4847",
+          "priorVisualReview": "/tmp/d2-independent-ac.json"
+        },
+        {
+          "path": "系统原件/资料/图解/教学准备/D2Fix-行列式-概念-C23.png",
+          "sha256": "43273bbdc518cc80cdaa1495ed15dae7fadaf37af5ca5a8628cb317533fc65b3",
+          "priorVisualReview": "/tmp/d2-independent-ac.json"
+        },
+        {
+          "path": "系统原件/资料/图解/教学准备/D2Fix-行列式-概念-C33.png",
+          "sha256": "aa5ef888c99b7e5056318c846f81b0b338ef8298b2ca85762dbb2c144e8d9ce5",
+          "priorVisualReview": "/tmp/d2-independent-ac.json"
+        },
+        {
+          "path": "系统原件/资料/图解/教学准备/D2Fix-行列式-概念-C13.png",
+          "sha256": "60244b5e6830a78accc1c95c02406d752fb9adf5f6bc947e56454a2751eb0734",
+          "priorVisualReview": "/tmp/d2-independent-ac.json"
+        },
+        {
+          "path": "系统原件/资料/图解/教学准备/D2Fix-行列式-概念-第一行.png",
+          "sha256": "6359f7c690778f8b6aae0e64931e4e192dd686898e644551de68a3247a214e6d",
+          "priorVisualReview": "/tmp/d2-independent-ac.json"
+        },
+        {
+          "path": "系统原件/资料/图解/教学准备/D2Fix-行列式-概念-第三列.png",
+          "sha256": "d1769d64eb39d4ade4693fe622b29540d72061281f98ed3c7d8b54961a288c3a",
+          "priorVisualReview": "/tmp/d2-independent-ac.json"
+        },
+        {
+          "path": "系统原件/资料/图解/教学准备/D2Fix-行列式-性质-倍加前.png",
+          "sha256": "d444ccedb90ee15efd93c7de87cf184424e9d26feeaeace5951109576ba73958",
+          "priorVisualReview": "/tmp/d2-independent-ac.json"
+        },
+        {
+          "path": "系统原件/资料/图解/教学准备/D2Fix-行列式-性质-倍加后.png",
+          "sha256": "21d891e4ac1ac5415bf76b69aface9195c4a5ca2107849042ecdd3b008947703",
+          "priorVisualReview": "/tmp/d2-independent-ac.json"
+        },
+        {
+          "path": "系统原件/资料/图解/教学准备/D2Fix-行列式-性质-交换后.png",
+          "sha256": "177fa601681354a85774c1c9f3b14c741e5ab7f57b72f6d6f8a0c63c068b08b4",
+          "priorVisualReview": "/tmp/d2-independent-ac.json"
+        },
+        {
+          "path": "系统原件/资料/图解/教学准备/D2Fix-行列式-性质-提因子前.png",
+          "sha256": "8473338411087adf82acb98b4253add6f7669723f5f4a2269c26e57f14743755",
+          "priorVisualReview": "/tmp/d2-independent-ac.json"
+        },
+        {
+          "path": "系统原件/资料/图解/教学准备/D2Fix-行列式-性质-提因子后.png",
+          "sha256": "99f801a048f00b768af7b769035946b629b0f128a8042fc7863bf6e287b67d0b",
+          "priorVisualReview": "/tmp/d2-independent-ac.json"
+        },
+        {
+          "path": "系统原件/资料/图解/教学准备/D2Fix-行列式-2019-原式.png",
+          "sha256": "df2bc9691a5e5a0e34128807db33d370bd4f0fa7388b1f7aaa9ec2ebe7bf72b3",
+          "priorVisualReview": "/tmp/d2-independent-ac.json"
+        },
+        {
+          "path": "系统原件/资料/图解/教学准备/D2Fix-行列式-2019-列倍加.png",
+          "sha256": "19b0c3f649da100d6f5369d1991df1dd69ae434848efc9f46791eebaabcd0fe5",
+          "priorVisualReview": "/tmp/d2-independent-ac.json"
+        },
+        {
+          "path": "系统原件/资料/图解/教学准备/D2Fix-行列式-2019-三阶造零前.png",
+          "sha256": "136f2d8d1664bf64bbe1bc76a8e6b6c458d2ebc3a5c7626ce4da3dc778b7b03e",
+          "priorVisualReview": "/tmp/d2-independent-ac.json"
+        },
+        {
+          "path": "系统原件/资料/图解/教学准备/D2Fix-行列式-2019-三阶展开.png",
+          "sha256": "1582a5ceb738e629f96a2f115ae9b55d84e0c00abd0d03a3f3848443cc39b97d",
+          "priorVisualReview": "/tmp/d2-independent-ac.json"
+        },
+        {
+          "path": "系统原件/资料/图解/教学准备/D2Fix-行列式-2020-原式.png",
+          "sha256": "3ee6a4b880156833a933788f765df485554c7af16f05e91c289892c12482e8ec",
+          "priorVisualReview": "/tmp/d2-independent-ac.json"
+        },
+        {
+          "path": "系统原件/资料/图解/教学准备/D2Fix-行列式-2020-第一步.png",
+          "sha256": "a367255ae89eba13e153be935936117f02641e5319a5d88e86a88f40ed8f1c76",
+          "priorVisualReview": "/tmp/d2-independent-ac.json"
+        },
+        {
+          "path": "系统原件/资料/图解/教学准备/D2Fix-行列式-2020-第二步.png",
+          "sha256": "2b7b4dccf35c146d106f20d3edd8e199ce8b8fdafb38780e976a4935106a10a8",
+          "priorVisualReview": "/tmp/d2-independent-ac.json"
+        },
+        {
+          "path": "系统原件/资料/图解/教学准备/D2Fix-行列式-2020-第三步.png",
+          "sha256": "7ca8ea76d617e27c7809d71f7e967858d992e43b18b10e6f8726c562554e1521",
+          "priorVisualReview": "/tmp/d2-independent-ac.json"
+        },
+        {
+          "path": "系统原件/资料/图解/教学准备/D2Fix-行列式-2020-第四步.png",
+          "sha256": "35c3fcee100c990627d80ba5c58a692585a86e108cd2c6bf32fb1641c8d4e619",
+          "priorVisualReview": "/tmp/d2-independent-ac.json"
+        },
+        {
+          "path": "系统原件/资料/图解/教学准备/D2Fix-行列式-2020-四阶展开.png",
+          "sha256": "f25d7228fbbe32295f56c7227778b4266ed605140996f728d6d207ae09ea72aa",
+          "priorVisualReview": "/tmp/d2-independent-ac.json"
+        },
+        {
+          "path": "系统原件/资料/图解/教学准备/D2Fix-行列式-2020-三阶展开.png",
+          "sha256": "11c893518697bf213445d985a76225a1b5f2a35eff064a1b5696af2710e2aae6",
+          "priorVisualReview": "/tmp/d2-independent-ac.json"
+        },
+        {
+          "path": "系统原件/资料/图解/教学准备/D2Fix-导数差商切法线.png",
+          "sha256": "0933a83f814db7591a353d95a2587516ee204ebb570e7c17545ebd622192f5f0",
+          "priorVisualReview": "/tmp/d2-independent-ac.json"
+        },
+        {
+          "path": "系统原件/资料/图解/教学准备/D2Fix-消元-20-增广求逆示范.png",
+          "sha256": "82e059b156959eedd2d09002d0da24df6d97df39721ac0fb8f1ee8904ebfd06c",
+          "priorVisualReview": "/tmp/d2-independent-final-b.json"
+        },
+        {
+          "path": "系统原件/资料/图解/教学准备/D2Fix-消元-21-求逆前先示范倍乘.png",
+          "sha256": "e2a2371f06dad1db1f1198055e374bdae69d68c5d87fa3876620dcbe1b5f3ab0",
+          "priorVisualReview": "/tmp/d2-independent-final-b.json"
+        },
+        {
+          "path": "系统原件/资料/图解/教学准备/D2Fix-消元-22-求逆第二行归一.png",
+          "sha256": "6ff81c2aab5cee01de9db5ca3406208dd001ee3b56d7eb9b4169edcb8ed96bc1",
+          "priorVisualReview": "/tmp/d2-independent-final-b.json"
+        },
+        {
+          "path": "系统原件/资料/图解/教学准备/D2Fix-消元-23-求逆消上方.png",
+          "sha256": "8c84b36076e208e95da7e9f1dfd6ba18cbddc08d8decccd8a7338c4e01dfa7b4",
+          "priorVisualReview": "/tmp/d2-independent-final-b.json"
+        },
+        {
+          "path": "系统原件/资料/图解/教学准备/D2Fix-消元-24-求逆第一行归一.png",
+          "sha256": "c275f25755a93ba2f533b499add54c503caf619cd2b68aa52e385f71dfcb7343",
+          "priorVisualReview": "/tmp/d2-independent-final-b.json"
+        },
+        {
+          "path": "系统原件/资料/图解/教学准备/D2Fix-消元-30-方程组整行相减.png",
+          "sha256": "390c18ab87ddaa5042e5e9ef3e63f2bb102374f8dc5b6b862314d2fb7fae86f5",
+          "priorVisualReview": "/tmp/d2-independent-final-b.json"
+        },
+        {
+          "path": "系统原件/资料/图解/教学准备/D2Fix-消元-31-通解接手核答.png",
+          "sha256": "6bb4f698ee3220cad19390621f635b1aa9c5d4937856c6a304dd05bcd2ec31d5",
+          "priorVisualReview": "/tmp/d2-independent-final-b.json"
+        },
+        {
+          "path": "系统原件/资料/图解/教学准备/D2Fix-消元-01-第一列第二行.png",
+          "sha256": "118a2af2f985cb75e18ee34e72c9ec38330cf2a40a4c37acc584e488771b5e41",
+          "priorVisualReview": "/tmp/d2-independent-final-b.json"
+        },
+        {
+          "path": "系统原件/资料/图解/教学准备/D2Fix-消元-02-第一列第三行.png",
+          "sha256": "d95c87632e44190a4d9c8bbda421f4a7cfa66236292a6de5825d991f4b7b9404",
+          "priorVisualReview": "/tmp/d2-independent-final-b.json"
+        },
+        {
+          "path": "系统原件/资料/图解/教学准备/D2Fix-消元-08-换行示范.png",
+          "sha256": "8c11f8e037306128f033af5dcbfbee9efa58e6134c341b268b00cf1fecf0f8f2",
+          "priorVisualReview": "/tmp/d2-independent-final-b.json"
+        },
+        {
+          "path": "系统原件/资料/图解/教学准备/D2Fix-消元-09-非零倍乘示范.png",
+          "sha256": "1483985b0d74e53b6c7f957b8de232c171e424f9ad449542606d2e1166cc21f8",
+          "priorVisualReview": "/tmp/d2-independent-final-b.json"
+        },
+        {
+          "path": "系统原件/资料/图解/教学准备/D2Fix-消元-04-相同方程相减示范.png",
+          "sha256": "207e8ae3a6806982ed711c4a5f98b6fe4411f2a7555f702827e8c60f0a580130",
+          "priorVisualReview": "/tmp/d2-independent-final-b.json"
+        },
+        {
+          "path": "系统原件/资料/图解/教学准备/D2Fix-消元-03-第三列归零.png",
+          "sha256": "4839fe646e0471631063560c53c61e653aaf5add49c30e7bedbbfbf9e021fb42",
+          "priorVisualReview": "/tmp/d2-independent-final-b.json"
+        },
+        {
+          "path": "系统原件/资料/图解/教学准备/D2Fix-消元-05-列倍加.png",
+          "sha256": "1ee3aa44039fed9a1333c55a7c71d0b3e068ba182c4256ac870d5b0c958e0403",
+          "priorVisualReview": "/tmp/d2-independent-final-b.json"
+        },
+        {
+          "path": "系统原件/资料/图解/教学准备/D2Fix-消元-06-交换两列.png",
+          "sha256": "e8f75638e77a587bf110b58888a24d53fb507775178f68f9cef41b47606ab920",
+          "priorVisualReview": "/tmp/d2-independent-final-b.json"
+        },
+        {
+          "path": "系统原件/资料/图解/教学准备/D2Fix-消元-07-列非零倍乘.png",
+          "sha256": "aaf02cd7785cc6c9548353dc86a49e1757499fac874582a6b8161da5f20c35c7",
+          "priorVisualReview": "/tmp/d2-independent-final-b.json"
+        },
+        {
+          "path": "系统原件/资料/图解/教学准备/D2Fix-消元-10-左乘记录行操作.png",
+          "sha256": "3c24fc5253f3652f22f43f710211d31a4feae2e9eb4f3f322d0e890537219a34",
+          "priorVisualReview": "/tmp/d2-independent-final-b.json"
+        },
+        {
+          "path": "系统原件/资料/图解/教学准备/D2Fix-消元-11-右乘记录列操作.png",
+          "sha256": "a1940f6cfd5a928fb0d619153e4b2763b8e9bc1a3aa1bdd7d6b25b9dca9a6ba7",
+          "priorVisualReview": "/tmp/d2-independent-final-b.json"
+        },
+        {
+          "path": "系统原件/资料/图解/教学准备/D2Fix-消元-12-标准形先造零.png",
+          "sha256": "eaa9a0bb07a3ae410a282d4ff57c3cd4255af78ada3299b0243c6e3b1c5ee783",
+          "priorVisualReview": "/tmp/d2-independent-final-b.json"
+        },
+        {
+          "path": "系统原件/资料/图解/教学准备/D2Fix-消元-13-标准形换列.png",
+          "sha256": "502893a186f363adf06f00336df2c4a6f2dc89ec5410bf71fcb6a34f719cbb43",
+          "priorVisualReview": "/tmp/d2-independent-final-b.json"
+        },
+        {
+          "path": "系统原件/资料/图解/教学准备/D2Fix-消元-14-t0-第二行.png",
+          "sha256": "b2c07737584b4ae7d1b01d85319ff3185f563c935d6c735cdef368f189d7f167",
+          "priorVisualReview": "/tmp/d2-independent-final-b.json"
+        },
+        {
+          "path": "系统原件/资料/图解/教学准备/D2Fix-消元-15-t0-第三行.png",
+          "sha256": "b4bb6c78904090c0c4a0172909a3dabf637902195a76dfe7a44af0a5b4826fd3",
+          "priorVisualReview": "/tmp/d2-independent-final-b.json"
+        },
+        {
+          "path": "系统原件/资料/图解/教学准备/D2Fix-消元-16-t0-第三列.png",
+          "sha256": "fd5080b6b5148c2553c8ade7585af03c20927a66a622abee8fa5cc507d49eb64",
+          "priorVisualReview": "/tmp/d2-independent-final-b.json"
+        },
+        {
+          "path": "系统原件/资料/图解/教学准备/D2Fix-消元-14-t5-第二行.png",
+          "sha256": "fe6ed2629ca8a3fd71c8753943dd17c339576033132b1327b8bf248499a32bc9",
+          "priorVisualReview": "/tmp/d2-independent-final-b.json"
+        },
+        {
+          "path": "系统原件/资料/图解/教学准备/D2Fix-消元-15-t5-第三行.png",
+          "sha256": "8062dbc3d214cfd711b0f8fb22d229f2a6dbe62c457eafd2c98b859eeff42b31",
+          "priorVisualReview": "/tmp/d2-independent-final-b.json"
+        },
+        {
+          "path": "系统原件/资料/图解/教学准备/D2Fix-消元-16-t5-先换行.png",
+          "sha256": "3f396c42256988004f6fbbbe75fb5e7597cfe319833d20986bb21fc22cb67833",
+          "priorVisualReview": "/tmp/d2-independent-final-b.json"
+        }
+      ],
+      "currentHashBindingChanges": [
+        {
+          "file": "系统原件/方案/覆盖与容量/题型母题逐日分配.json",
+          "pointer": "/types/138/N1ExecutionPlan/protectedPacket/publicSupports/0/sourceSHA256",
+          "actualSHA256": "f9c33f4ff414e65b895d63038e938ef9227d1c77ffceb29c8f66966aba48fe2f",
+          "matchingCurrentFile": [
+            "系统原件/资料/教学备课母本/逐题备课/M2-2016-Q22.md"
+          ]
+        },
+        {
+          "file": "系统原件/方案/覆盖与容量/题型母题逐日分配.json",
+          "pointer": "/types/146/N1ExecutionPlan/protectedPacket/publicSupports/1/sourceSHA256",
+          "actualSHA256": "f469c40f2201f0cbcac07f0dbabd70706977afcc6f407a79b8366142b1259832",
+          "matchingCurrentFile": [
+            "系统原件/资料/教学备课母本/逐题备课/M2-2018-Q23.md"
+          ]
+        },
+        {
+          "file": "系统原件/方案/覆盖与容量/题型母题逐日分配.json",
+          "pointer": "/types/159/N1ExecutionPlan/protectedPacket/publicSupports/0/sourceSHA256",
+          "actualSHA256": "c12374fc885dd331ed182fc99b2bfa04aa84e0de24b6d704bfb8bfaa081dc337",
+          "matchingCurrentFile": [
+            "系统原件/资料/教学备课母本/逐题备课/M2-2020-Q14.md"
+          ]
+        },
+        {
+          "file": "系统原件/方案/覆盖与容量/题型母题逐日分配.json",
+          "pointer": "/types/159/N1ExecutionPlan/protectedPacket/publicSupports/1/sourceSHA256",
+          "actualSHA256": "31d3b06dcbfd23943bf406da432f236f9b7fc876a9186fefdea106b46377406a",
+          "matchingCurrentFile": [
+            "系统原件/资料/教学备课母本/逐题备课/M2-2019-Q14.md"
+          ]
+        },
+        {
+          "file": "系统原件/方案/覆盖与容量/题型母题逐日分配.json",
+          "pointer": "/types/160/N1ExecutionPlan/protectedPacket/publicSupports/0/sourceSHA256",
+          "actualSHA256": "f469c40f2201f0cbcac07f0dbabd70706977afcc6f407a79b8366142b1259832",
+          "matchingCurrentFile": [
+            "系统原件/资料/教学备课母本/逐题备课/M2-2018-Q23.md"
+          ]
+        },
+        {
+          "file": "系统原件/方案/覆盖与容量/题型母题逐日分配.json",
+          "pointer": "/types/160/N1ExecutionPlan/protectedPacket/publicSupports/1/sourceSHA256",
+          "actualSHA256": "b2bc55edf01ed82ecc851f6c759e5bf0215df3d6495e894a7ff4ebb91eac41bd",
+          "matchingCurrentFile": [
+            "系统原件/资料/教学备课母本/逐题备课/M2-2024-Q08.md"
+          ]
+        },
+        {
+          "file": "系统原件/方案/覆盖与容量/题型母题逐日分配.json",
+          "pointer": "/types/162/N1ExecutionPlan/protectedPacket/publicSupports/0/sourceSHA256",
+          "actualSHA256": "b2bc55edf01ed82ecc851f6c759e5bf0215df3d6495e894a7ff4ebb91eac41bd",
+          "matchingCurrentFile": [
+            "系统原件/资料/教学备课母本/逐题备课/M2-2024-Q08.md"
+          ]
+        },
+        {
+          "file": "系统原件/方案/覆盖与容量/题型母题逐日分配.json",
+          "pointer": "/types/162/N1ExecutionPlan/protectedPacket/publicSupports/1/sourceSHA256",
+          "actualSHA256": "0ad606dcf3d8a54afcc6aac7e41a0d24f7c4546e40b0e34f3e97576e64360f66",
+          "matchingCurrentFile": [
+            "系统原件/资料/教学备课母本/逐题备课/M2-2023-Q08.md"
+          ]
+        },
+        {
+          "file": "系统原件/方案/覆盖与容量/题型母题逐日分配.json",
+          "pointer": "/types/189/N1ExecutionPlan/protectedPacket/publicSupports/0/sourceSHA256",
+          "actualSHA256": "f9c33f4ff414e65b895d63038e938ef9227d1c77ffceb29c8f66966aba48fe2f",
+          "matchingCurrentFile": [
+            "系统原件/资料/教学备课母本/逐题备课/M2-2016-Q22.md"
+          ]
+        },
+        {
+          "file": "系统原件/方案/课堂执行/N1窄屏公式呈现.json",
+          "pointer": "/instances/68/sourceSHA256",
+          "actualSHA256": "2830d767cc3340450be9114fc11817d1dc09137bcc37bc58c77b19c4ce6377e9",
+          "matchingCurrentFile": [
+            "系统原件/资料/教学备课母本/M1概念实做/线代-D02-行列式与余子式.md"
+          ]
+        },
+        {
+          "file": "系统原件/方案/课堂执行/N1窄屏公式呈现.json",
+          "pointer": "/instances/69/sourceSHA256",
+          "actualSHA256": "86d5fc00d4a7ad25d452bb57e8b826d9ef357e4e99c7d6a4351434189b473db6",
+          "matchingCurrentFile": [
+            "系统原件/资料/教学备课母本/M1概念实做/线代-D03-消元秩与等价.md"
+          ]
+        },
+        {
+          "file": "系统原件/方案/课堂执行/N1窄屏公式呈现.json",
+          "pointer": "/instances/70/sourceSHA256",
+          "actualSHA256": "86d5fc00d4a7ad25d452bb57e8b826d9ef357e4e99c7d6a4351434189b473db6",
+          "matchingCurrentFile": [
+            "系统原件/资料/教学备课母本/M1概念实做/线代-D03-消元秩与等价.md"
+          ]
+        },
+        {
+          "file": "系统原件/方案/课堂执行/N1窄屏公式呈现.json",
+          "pointer": "/instances/71/sourceSHA256",
+          "actualSHA256": "86d5fc00d4a7ad25d452bb57e8b826d9ef357e4e99c7d6a4351434189b473db6",
+          "matchingCurrentFile": [
+            "系统原件/资料/教学备课母本/M1概念实做/线代-D03-消元秩与等价.md"
+          ]
+        },
+        {
+          "file": "系统原件/方案/课堂执行/N1窄屏公式呈现.json",
+          "pointer": "/instances/72/sourceSHA256",
+          "actualSHA256": "ae68dfa302ed5268ecf3c510064318b10cfc1cdb5af3afacfeb9f1b7dc656b15",
+          "matchingCurrentFile": [
+            "系统原件/资料/教学备课母本/M1概念实做/线代-D03-逆伴随与分块.md"
+          ]
+        },
+        {
+          "file": "系统原件/方案/课堂执行/N1窄屏公式呈现.json",
+          "pointer": "/instances/73/sourceSHA256",
+          "actualSHA256": "ae68dfa302ed5268ecf3c510064318b10cfc1cdb5af3afacfeb9f1b7dc656b15",
+          "matchingCurrentFile": [
+            "系统原件/资料/教学备课母本/M1概念实做/线代-D03-逆伴随与分块.md"
+          ]
+        },
+        {
+          "file": "系统原件/方案/课堂执行/N1窄屏公式呈现.json",
+          "pointer": "/instances/74/sourceSHA256",
+          "actualSHA256": "ea27d9efd8791a076313209737c56e7950f444bf9e9f1eec9211e908dbb309da",
+          "matchingCurrentFile": [
+            "系统原件/资料/教学备课母本/M1概念实做/线代-D04-方程组与通解.md"
+          ]
+        },
+        {
+          "file": "系统原件/方案/课堂执行/N1窄屏公式呈现.json",
+          "pointer": "/instances/75/sourceSHA256",
+          "actualSHA256": "ea27d9efd8791a076313209737c56e7950f444bf9e9f1eec9211e908dbb309da",
+          "matchingCurrentFile": [
+            "系统原件/资料/教学备课母本/M1概念实做/线代-D04-方程组与通解.md"
+          ]
+        },
+        {
+          "file": "系统原件/方案/课堂执行/N1窄屏公式呈现.json",
+          "pointer": "/instances/76/sourceSHA256",
+          "actualSHA256": "ea27d9efd8791a076313209737c56e7950f444bf9e9f1eec9211e908dbb309da",
+          "matchingCurrentFile": [
+            "系统原件/资料/教学备课母本/M1概念实做/线代-D04-方程组与通解.md"
+          ]
+        },
+        {
+          "file": "系统原件/方案/课堂执行/N1窄屏公式呈现.json",
+          "pointer": "/instances/77/sourceSHA256",
+          "actualSHA256": "ea27d9efd8791a076313209737c56e7950f444bf9e9f1eec9211e908dbb309da",
+          "matchingCurrentFile": [
+            "系统原件/资料/教学备课母本/M1概念实做/线代-D04-方程组与通解.md"
+          ]
+        },
+        {
+          "file": "系统原件/方案/课堂执行/N1窄屏公式呈现.json",
+          "pointer": "/instances/78/sourceSHA256",
+          "actualSHA256": "ea27d9efd8791a076313209737c56e7950f444bf9e9f1eec9211e908dbb309da",
+          "matchingCurrentFile": [
+            "系统原件/资料/教学备课母本/M1概念实做/线代-D04-方程组与通解.md"
+          ]
+        },
+        {
+          "file": "系统原件/方案/课堂执行/N1窄屏公式呈现.json",
+          "pointer": "/instances/117/sourceSHA256",
+          "actualSHA256": "c9391bbaae32cc55227a33b051a90da35fec50474e0bf85527477aa65de69702",
+          "matchingCurrentFile": [
+            "系统原件/资料/教学备课母本/概念与方法/差商导数微分与链式求导完整讲练.md"
+          ]
+        },
+        {
+          "file": "系统原件/方案/课堂执行/N1窄屏公式呈现.json",
+          "pointer": "/instances/118/sourceSHA256",
+          "actualSHA256": "c9391bbaae32cc55227a33b051a90da35fec50474e0bf85527477aa65de69702",
+          "matchingCurrentFile": [
+            "系统原件/资料/教学备课母本/概念与方法/差商导数微分与链式求导完整讲练.md"
+          ]
+        },
+        {
+          "file": "系统原件/方案/课堂执行/N1窄屏公式呈现.json",
+          "pointer": "/instances/119/sourceSHA256",
+          "actualSHA256": "c9391bbaae32cc55227a33b051a90da35fec50474e0bf85527477aa65de69702",
+          "matchingCurrentFile": [
+            "系统原件/资料/教学备课母本/概念与方法/差商导数微分与链式求导完整讲练.md"
+          ]
+        },
+        {
+          "file": "系统原件/方案/课堂执行/N1窄屏公式呈现.json",
+          "pointer": "/instances/120/sourceSHA256",
+          "actualSHA256": "c9391bbaae32cc55227a33b051a90da35fec50474e0bf85527477aa65de69702",
+          "matchingCurrentFile": [
+            "系统原件/资料/教学备课母本/概念与方法/差商导数微分与链式求导完整讲练.md"
+          ]
+        },
+        {
+          "file": "系统原件/方案/课堂执行/N1窄屏公式呈现.json",
+          "pointer": "/instances/121/sourceSHA256",
+          "actualSHA256": "c9391bbaae32cc55227a33b051a90da35fec50474e0bf85527477aa65de69702",
+          "matchingCurrentFile": [
+            "系统原件/资料/教学备课母本/概念与方法/差商导数微分与链式求导完整讲练.md"
+          ]
+        },
+        {
+          "file": "系统原件/方案/课堂执行/N1窄屏公式呈现.json",
+          "pointer": "/instances/122/sourceSHA256",
+          "actualSHA256": "c9391bbaae32cc55227a33b051a90da35fec50474e0bf85527477aa65de69702",
+          "matchingCurrentFile": [
+            "系统原件/资料/教学备课母本/概念与方法/差商导数微分与链式求导完整讲练.md"
+          ]
+        },
+        {
+          "file": "系统原件/方案/课堂执行/N1窄屏公式呈现.json",
+          "pointer": "/instances/123/sourceSHA256",
+          "actualSHA256": "c9391bbaae32cc55227a33b051a90da35fec50474e0bf85527477aa65de69702",
+          "matchingCurrentFile": [
+            "系统原件/资料/教学备课母本/概念与方法/差商导数微分与链式求导完整讲练.md"
+          ]
+        },
+        {
+          "file": "系统原件/方案/课堂执行/N1窄屏公式呈现.json",
+          "pointer": "/instances/124/sourceSHA256",
+          "actualSHA256": "c9391bbaae32cc55227a33b051a90da35fec50474e0bf85527477aa65de69702",
+          "matchingCurrentFile": [
+            "系统原件/资料/教学备课母本/概念与方法/差商导数微分与链式求导完整讲练.md"
+          ]
+        },
+        {
+          "file": "系统原件/方案/课堂执行/N1窄屏公式呈现.json",
+          "pointer": "/instances/125/sourceSHA256",
+          "actualSHA256": "c9391bbaae32cc55227a33b051a90da35fec50474e0bf85527477aa65de69702",
+          "matchingCurrentFile": [
+            "系统原件/资料/教学备课母本/概念与方法/差商导数微分与链式求导完整讲练.md"
+          ]
+        },
+        {
+          "file": "系统原件/方案/课堂执行/N1窄屏公式呈现.json",
+          "pointer": "/instances/126/sourceSHA256",
+          "actualSHA256": "c9391bbaae32cc55227a33b051a90da35fec50474e0bf85527477aa65de69702",
+          "matchingCurrentFile": [
+            "系统原件/资料/教学备课母本/概念与方法/差商导数微分与链式求导完整讲练.md"
+          ]
+        },
+        {
+          "file": "系统原件/方案/课堂执行/N1窄屏公式呈现.json",
+          "pointer": "/instances/127/sourceSHA256",
+          "actualSHA256": "c9391bbaae32cc55227a33b051a90da35fec50474e0bf85527477aa65de69702",
+          "matchingCurrentFile": [
+            "系统原件/资料/教学备课母本/概念与方法/差商导数微分与链式求导完整讲练.md"
+          ]
+        },
+        {
+          "file": "系统原件/方案/课堂执行/N1窄屏公式呈现.json",
+          "pointer": "/instances/128/sourceSHA256",
+          "actualSHA256": "c9391bbaae32cc55227a33b051a90da35fec50474e0bf85527477aa65de69702",
+          "matchingCurrentFile": [
+            "系统原件/资料/教学备课母本/概念与方法/差商导数微分与链式求导完整讲练.md"
+          ]
+        },
+        {
+          "file": "系统原件/方案/课堂执行/N1窄屏公式呈现.json",
+          "pointer": "/instances/129/sourceSHA256",
+          "actualSHA256": "c9391bbaae32cc55227a33b051a90da35fec50474e0bf85527477aa65de69702",
+          "matchingCurrentFile": [
+            "系统原件/资料/教学备课母本/概念与方法/差商导数微分与链式求导完整讲练.md"
+          ]
+        },
+        {
+          "file": "系统原件/方案/课堂执行/N1窄屏公式呈现.json",
+          "pointer": "/instances/145/sourceSHA256",
+          "actualSHA256": "eb06200b9a0fb6158de8cf341cac407341ef45f889a2eef068f870c1a7c708ba",
+          "matchingCurrentFile": [
+            "系统原件/资料/教学备课母本/逐题备课/M2-2016-Q14.md"
+          ]
+        },
+        {
+          "file": "系统原件/方案/课堂执行/N1窄屏公式呈现.json",
+          "pointer": "/instances/146/sourceSHA256",
+          "actualSHA256": "eb06200b9a0fb6158de8cf341cac407341ef45f889a2eef068f870c1a7c708ba",
+          "matchingCurrentFile": [
+            "系统原件/资料/教学备课母本/逐题备课/M2-2016-Q14.md"
+          ]
+        },
+        {
+          "file": "系统原件/方案/课堂执行/N1窄屏公式呈现.json",
+          "pointer": "/instances/147/sourceSHA256",
+          "actualSHA256": "eb06200b9a0fb6158de8cf341cac407341ef45f889a2eef068f870c1a7c708ba",
+          "matchingCurrentFile": [
+            "系统原件/资料/教学备课母本/逐题备课/M2-2016-Q14.md"
+          ]
+        },
+        {
+          "file": "系统原件/方案/课堂执行/N1窄屏公式呈现.json",
+          "pointer": "/instances/160/sourceSHA256",
+          "actualSHA256": "216444f692806ff73650f68321d3a07baede9e2d9749b04230ad5186b1e58a12",
+          "matchingCurrentFile": [
+            "系统原件/资料/教学备课母本/逐题备课/M2-2017-Q14.md"
+          ]
+        },
+        {
+          "file": "系统原件/方案/课堂执行/N1窄屏公式呈现.json",
+          "pointer": "/instances/174/sourceSHA256",
+          "actualSHA256": "b5882896401467c44da97e7609f472bb01f7328d03e7f7965726a56e8912d8ba",
+          "matchingCurrentFile": [
+            "系统原件/资料/教学备课母本/逐题备课/M2-2018-Q08.md"
+          ]
+        },
+        {
+          "file": "系统原件/方案/课堂执行/N1窄屏公式呈现.json",
+          "pointer": "/instances/175/sourceSHA256",
+          "actualSHA256": "b5882896401467c44da97e7609f472bb01f7328d03e7f7965726a56e8912d8ba",
+          "matchingCurrentFile": [
+            "系统原件/资料/教学备课母本/逐题备课/M2-2018-Q08.md"
+          ]
+        },
+        {
+          "file": "系统原件/方案/课堂执行/N1窄屏公式呈现.json",
+          "pointer": "/instances/176/sourceSHA256",
+          "actualSHA256": "b5882896401467c44da97e7609f472bb01f7328d03e7f7965726a56e8912d8ba",
+          "matchingCurrentFile": [
+            "系统原件/资料/教学备课母本/逐题备课/M2-2018-Q08.md"
+          ]
+        },
+        {
+          "file": "系统原件/方案/课堂执行/N1窄屏公式呈现.json",
+          "pointer": "/instances/177/sourceSHA256",
+          "actualSHA256": "b5882896401467c44da97e7609f472bb01f7328d03e7f7965726a56e8912d8ba",
+          "matchingCurrentFile": [
+            "系统原件/资料/教学备课母本/逐题备课/M2-2018-Q08.md"
+          ]
+        },
+        {
+          "file": "系统原件/方案/课堂执行/N1窄屏公式呈现.json",
+          "pointer": "/instances/238/sourceSHA256",
+          "actualSHA256": "b2bc55edf01ed82ecc851f6c759e5bf0215df3d6495e894a7ff4ebb91eac41bd",
+          "matchingCurrentFile": [
+            "系统原件/资料/教学备课母本/逐题备课/M2-2024-Q08.md"
+          ]
+        },
+        {
+          "file": "系统原件/资料/教学备课母本/N1训练与补救/S2训练任务.json",
+          "pointer": "/tasks/29/t4PackageSHA256",
+          "actualSHA256": "990953b220992fcabd0727691791b5e86d4bd7604e80bd79b2d2119396bdc6ca",
+          "matchingCurrentFile": [
+            "系统原件/资料/教学备课母本/N1训练与补救/T4完整保持/D10-教师任务包.json"
+          ]
+        },
+        {
+          "file": "系统原件/资料/教学备课母本/N1训练与补救/S2训练任务.json",
+          "pointer": "/sources/0/sha256",
+          "actualSHA256": "540ac86b7a26dde423a2e399ab7f559b2d8b3fd461a86d77e60ab52360c1488b",
+          "matchingCurrentFile": [
+            "系统原件/资料/教学备课母本/N1训练与补救/训练执行索引.json"
+          ]
+        },
+        {
+          "file": "系统原件/资料/教学备课母本/N1训练与补救/T3原题动作路线.json",
+          "pointer": "/routes/1/earlierConcreteTeaching/sha256",
+          "actualSHA256": "2830d767cc3340450be9114fc11817d1dc09137bcc37bc58c77b19c4ce6377e9",
+          "matchingCurrentFile": [
+            "系统原件/资料/教学备课母本/M1概念实做/线代-D02-行列式与余子式.md"
+          ]
+        },
+        {
+          "file": "系统原件/资料/教学备课母本/N1训练与补救/T3原题动作路线.json",
+          "pointer": "/routes/1/stations/0/sourceBindings/1/sha256",
+          "actualSHA256": "c12374fc885dd331ed182fc99b2bfa04aa84e0de24b6d704bfb8bfaa081dc337",
+          "matchingCurrentFile": [
+            "系统原件/资料/教学备课母本/逐题备课/M2-2020-Q14.md"
+          ]
+        },
+        {
+          "file": "系统原件/资料/教学备课母本/N1训练与补救/T3原题动作路线.json",
+          "pointer": "/routes/1/stations/1/sourceBindings/1/sha256",
+          "actualSHA256": "31d3b06dcbfd23943bf406da432f236f9b7fc876a9186fefdea106b46377406a",
+          "matchingCurrentFile": [
+            "系统原件/资料/教学备课母本/逐题备课/M2-2019-Q14.md"
+          ]
+        },
+        {
+          "file": "系统原件/资料/教学备课母本/N1训练与补救/T3原题动作路线.json",
+          "pointer": "/routes/2/earlierConcreteTeaching/sha256",
+          "actualSHA256": "ea27d9efd8791a076313209737c56e7950f444bf9e9f1eec9211e908dbb309da",
+          "matchingCurrentFile": [
+            "系统原件/资料/教学备课母本/M1概念实做/线代-D04-方程组与通解.md"
+          ]
+        },
+        {
+          "file": "系统原件/资料/教学备课母本/N1训练与补救/T3原题动作路线.json",
+          "pointer": "/routes/6/earlierConcreteTeaching/sha256",
+          "actualSHA256": "c9391bbaae32cc55227a33b051a90da35fec50474e0bf85527477aa65de69702",
+          "matchingCurrentFile": [
+            "系统原件/资料/教学备课母本/概念与方法/差商导数微分与链式求导完整讲练.md"
+          ]
+        },
+        {
+          "file": "系统原件/资料/教学备课母本/N1训练与补救/T3原题动作路线.json",
+          "pointer": "/routes/6/stations/0/sourceBindings/1/sha256",
+          "actualSHA256": "8167ee539d7252179ea0c8877a3715ab653013837eca9c6ba8001a4f5d2ebf45",
+          "matchingCurrentFile": [
+            "系统原件/资料/教学备课母本/逐题备课/M2-2016-Q13.md"
+          ]
+        },
+        {
+          "file": "系统原件/资料/教学备课母本/N1训练与补救/T4完整保持/D10-教师任务包.json",
+          "pointer": "/sourceBindings/1/sha256",
+          "actualSHA256": "8167ee539d7252179ea0c8877a3715ab653013837eca9c6ba8001a4f5d2ebf45",
+          "matchingCurrentFile": [
+            "系统原件/资料/教学备课母本/逐题备课/M2-2016-Q13.md"
+          ]
+        },
+        {
+          "file": "系统原件/资料/教学备课母本/N1训练与补救/训练执行索引.json",
+          "pointer": "/retests/2/parts/0/sourceSHA256",
+          "actualSHA256": "c12374fc885dd331ed182fc99b2bfa04aa84e0de24b6d704bfb8bfaa081dc337",
+          "matchingCurrentFile": [
+            "系统原件/资料/教学备课母本/逐题备课/M2-2020-Q14.md"
+          ]
+        },
+        {
+          "file": "系统原件/资料/教学备课母本/N1训练与补救/训练执行索引.json",
+          "pointer": "/retests/3/parts/0/sourceSHA256",
+          "actualSHA256": "eb06200b9a0fb6158de8cf341cac407341ef45f889a2eef068f870c1a7c708ba",
+          "matchingCurrentFile": [
+            "系统原件/资料/教学备课母本/逐题备课/M2-2016-Q14.md"
+          ]
+        },
+        {
+          "file": "系统原件/资料/教学备课母本/N1训练与补救/训练执行索引.json",
+          "pointer": "/retests/4/parts/0/sourceSHA256",
+          "actualSHA256": "f9c33f4ff414e65b895d63038e938ef9227d1c77ffceb29c8f66966aba48fe2f",
+          "matchingCurrentFile": [
+            "系统原件/资料/教学备课母本/逐题备课/M2-2016-Q22.md"
+          ]
+        },
+        {
+          "file": "系统原件/资料/教学备课母本/N1训练与补救/训练执行索引.json",
+          "pointer": "/retests/8/parts/0/sourceSHA256",
+          "actualSHA256": "216444f692806ff73650f68321d3a07baede9e2d9749b04230ad5186b1e58a12",
+          "matchingCurrentFile": [
+            "系统原件/资料/教学备课母本/逐题备课/M2-2017-Q14.md"
+          ]
+        },
+        {
+          "file": "系统原件/资料/教学备课母本/N1训练与补救/训练执行索引.json",
+          "pointer": "/retests/10/parts/0/sourceSHA256",
+          "actualSHA256": "c12374fc885dd331ed182fc99b2bfa04aa84e0de24b6d704bfb8bfaa081dc337",
+          "matchingCurrentFile": [
+            "系统原件/资料/教学备课母本/逐题备课/M2-2020-Q14.md"
+          ]
+        },
+        {
+          "file": "系统原件/资料/教学备课母本/N1训练与补救/训练执行索引.json",
+          "pointer": "/retests/37/parts/0/sourceSHA256",
+          "actualSHA256": "8167ee539d7252179ea0c8877a3715ab653013837eca9c6ba8001a4f5d2ebf45",
+          "matchingCurrentFile": [
+            "系统原件/资料/教学备课母本/逐题备课/M2-2016-Q13.md"
+          ]
+        },
+        {
+          "file": "系统原件/资料/教学备课母本/N1训练与补救/训练执行索引.json",
+          "pointer": "/retests/37/RF7FullPractice/sourceBindings/3/sha256",
+          "actualSHA256": "8167ee539d7252179ea0c8877a3715ab653013837eca9c6ba8001a4f5d2ebf45",
+          "matchingCurrentFile": [
+            "系统原件/资料/教学备课母本/逐题备课/M2-2016-Q13.md"
+          ]
+        },
+        {
+          "file": "系统原件/资料/教学备课母本/N1训练与补救/训练执行索引.json",
+          "pointer": "/types/138/protectedPacket/publicSupports/0/sourceSHA256",
+          "actualSHA256": "f9c33f4ff414e65b895d63038e938ef9227d1c77ffceb29c8f66966aba48fe2f",
+          "matchingCurrentFile": [
+            "系统原件/资料/教学备课母本/逐题备课/M2-2016-Q22.md"
+          ]
+        },
+        {
+          "file": "系统原件/资料/教学备课母本/N1训练与补救/训练执行索引.json",
+          "pointer": "/types/146/protectedPacket/publicSupports/1/sourceSHA256",
+          "actualSHA256": "f469c40f2201f0cbcac07f0dbabd70706977afcc6f407a79b8366142b1259832",
+          "matchingCurrentFile": [
+            "系统原件/资料/教学备课母本/逐题备课/M2-2018-Q23.md"
+          ]
+        },
+        {
+          "file": "系统原件/资料/教学备课母本/N1训练与补救/训练执行索引.json",
+          "pointer": "/types/159/protectedPacket/publicSupports/0/sourceSHA256",
+          "actualSHA256": "c12374fc885dd331ed182fc99b2bfa04aa84e0de24b6d704bfb8bfaa081dc337",
+          "matchingCurrentFile": [
+            "系统原件/资料/教学备课母本/逐题备课/M2-2020-Q14.md"
+          ]
+        },
+        {
+          "file": "系统原件/资料/教学备课母本/N1训练与补救/训练执行索引.json",
+          "pointer": "/types/159/protectedPacket/publicSupports/1/sourceSHA256",
+          "actualSHA256": "31d3b06dcbfd23943bf406da432f236f9b7fc876a9186fefdea106b46377406a",
+          "matchingCurrentFile": [
+            "系统原件/资料/教学备课母本/逐题备课/M2-2019-Q14.md"
+          ]
+        },
+        {
+          "file": "系统原件/资料/教学备课母本/N1训练与补救/训练执行索引.json",
+          "pointer": "/types/160/protectedPacket/publicSupports/0/sourceSHA256",
+          "actualSHA256": "f469c40f2201f0cbcac07f0dbabd70706977afcc6f407a79b8366142b1259832",
+          "matchingCurrentFile": [
+            "系统原件/资料/教学备课母本/逐题备课/M2-2018-Q23.md"
+          ]
+        },
+        {
+          "file": "系统原件/资料/教学备课母本/N1训练与补救/训练执行索引.json",
+          "pointer": "/types/160/protectedPacket/publicSupports/1/sourceSHA256",
+          "actualSHA256": "b2bc55edf01ed82ecc851f6c759e5bf0215df3d6495e894a7ff4ebb91eac41bd",
+          "matchingCurrentFile": [
+            "系统原件/资料/教学备课母本/逐题备课/M2-2024-Q08.md"
+          ]
+        },
+        {
+          "file": "系统原件/资料/教学备课母本/N1训练与补救/训练执行索引.json",
+          "pointer": "/types/162/protectedPacket/publicSupports/0/sourceSHA256",
+          "actualSHA256": "b2bc55edf01ed82ecc851f6c759e5bf0215df3d6495e894a7ff4ebb91eac41bd",
+          "matchingCurrentFile": [
+            "系统原件/资料/教学备课母本/逐题备课/M2-2024-Q08.md"
+          ]
+        },
+        {
+          "file": "系统原件/资料/教学备课母本/N1训练与补救/训练执行索引.json",
+          "pointer": "/types/162/protectedPacket/publicSupports/1/sourceSHA256",
+          "actualSHA256": "0ad606dcf3d8a54afcc6aac7e41a0d24f7c4546e40b0e34f3e97576e64360f66",
+          "matchingCurrentFile": [
+            "系统原件/资料/教学备课母本/逐题备课/M2-2023-Q08.md"
+          ]
+        },
+        {
+          "file": "系统原件/资料/教学备课母本/N1训练与补救/训练执行索引.json",
+          "pointer": "/types/189/protectedPacket/publicSupports/0/sourceSHA256",
+          "actualSHA256": "f9c33f4ff414e65b895d63038e938ef9227d1c77ffceb29c8f66966aba48fe2f",
+          "matchingCurrentFile": [
+            "系统原件/资料/教学备课母本/逐题备课/M2-2016-Q22.md"
+          ]
+        },
+        {
+          "file": "系统原件/资料/教学备课母本/N1训练与补救/训练执行索引.json",
+          "pointer": "/protectedOnlyPackets/25/publicSupports/0/sourceSHA256",
+          "actualSHA256": "f9c33f4ff414e65b895d63038e938ef9227d1c77ffceb29c8f66966aba48fe2f",
+          "matchingCurrentFile": [
+            "系统原件/资料/教学备课母本/逐题备课/M2-2016-Q22.md"
+          ]
+        },
+        {
+          "file": "系统原件/资料/教学备课母本/N1训练与补救/训练执行索引.json",
+          "pointer": "/protectedOnlyPackets/27/publicSupports/1/sourceSHA256",
+          "actualSHA256": "f469c40f2201f0cbcac07f0dbabd70706977afcc6f407a79b8366142b1259832",
+          "matchingCurrentFile": [
+            "系统原件/资料/教学备课母本/逐题备课/M2-2018-Q23.md"
+          ]
+        },
+        {
+          "file": "系统原件/资料/教学备课母本/N1训练与补救/训练执行索引.json",
+          "pointer": "/protectedOnlyPackets/30/publicSupports/0/sourceSHA256",
+          "actualSHA256": "c12374fc885dd331ed182fc99b2bfa04aa84e0de24b6d704bfb8bfaa081dc337",
+          "matchingCurrentFile": [
+            "系统原件/资料/教学备课母本/逐题备课/M2-2020-Q14.md"
+          ]
+        },
+        {
+          "file": "系统原件/资料/教学备课母本/N1训练与补救/训练执行索引.json",
+          "pointer": "/protectedOnlyPackets/30/publicSupports/1/sourceSHA256",
+          "actualSHA256": "31d3b06dcbfd23943bf406da432f236f9b7fc876a9186fefdea106b46377406a",
+          "matchingCurrentFile": [
+            "系统原件/资料/教学备课母本/逐题备课/M2-2019-Q14.md"
+          ]
+        },
+        {
+          "file": "系统原件/资料/教学备课母本/N1训练与补救/训练执行索引.json",
+          "pointer": "/protectedOnlyPackets/31/publicSupports/0/sourceSHA256",
+          "actualSHA256": "f469c40f2201f0cbcac07f0dbabd70706977afcc6f407a79b8366142b1259832",
+          "matchingCurrentFile": [
+            "系统原件/资料/教学备课母本/逐题备课/M2-2018-Q23.md"
+          ]
+        },
+        {
+          "file": "系统原件/资料/教学备课母本/N1训练与补救/训练执行索引.json",
+          "pointer": "/protectedOnlyPackets/31/publicSupports/1/sourceSHA256",
+          "actualSHA256": "b2bc55edf01ed82ecc851f6c759e5bf0215df3d6495e894a7ff4ebb91eac41bd",
+          "matchingCurrentFile": [
+            "系统原件/资料/教学备课母本/逐题备课/M2-2024-Q08.md"
+          ]
+        },
+        {
+          "file": "系统原件/资料/教学备课母本/N1训练与补救/训练执行索引.json",
+          "pointer": "/protectedOnlyPackets/32/publicSupports/0/sourceSHA256",
+          "actualSHA256": "b2bc55edf01ed82ecc851f6c759e5bf0215df3d6495e894a7ff4ebb91eac41bd",
+          "matchingCurrentFile": [
+            "系统原件/资料/教学备课母本/逐题备课/M2-2024-Q08.md"
+          ]
+        },
+        {
+          "file": "系统原件/资料/教学备课母本/N1训练与补救/训练执行索引.json",
+          "pointer": "/protectedOnlyPackets/32/publicSupports/1/sourceSHA256",
+          "actualSHA256": "0ad606dcf3d8a54afcc6aac7e41a0d24f7c4546e40b0e34f3e97576e64360f66",
+          "matchingCurrentFile": [
+            "系统原件/资料/教学备课母本/逐题备课/M2-2023-Q08.md"
+          ]
+        },
+        {
+          "file": "系统原件/资料/教学备课母本/N1训练与补救/训练执行索引.json",
+          "pointer": "/protectedOnlyPackets/37/publicSupports/0/sourceSHA256",
+          "actualSHA256": "f9c33f4ff414e65b895d63038e938ef9227d1c77ffceb29c8f66966aba48fe2f",
+          "matchingCurrentFile": [
+            "系统原件/资料/教学备课母本/逐题备课/M2-2016-Q22.md"
+          ]
+        },
+        {
+          "file": "系统原件/资料/教学备课母本/分阶段课堂/2018Q21-阶段映射.json",
+          "pointer": "/sources/2/sha256",
+          "actualSHA256": "e7b40630e8a5c4d6bb31d68df315817dc5e9e703778975add05edb6e1fd77f8b",
+          "matchingCurrentFile": [
+            "系统原件/资料/教学备课母本/有效备课修订.json"
+          ]
+        },
+        {
+          "file": "系统原件/资料/教学备课母本/分阶段课堂/T3概念分段映射.json",
+          "pointer": "/events/0/sourceSHA256",
+          "actualSHA256": "c9391bbaae32cc55227a33b051a90da35fec50474e0bf85527477aa65de69702",
+          "matchingCurrentFile": [
+            "系统原件/资料/教学备课母本/概念与方法/差商导数微分与链式求导完整讲练.md"
+          ]
+        },
+        {
+          "file": "系统原件/资料/教学备课母本/同型训练索引.json",
+          "pointer": "/groups/138/N1ExecutionPlan/protectedPacket/publicSupports/0/sourceSHA256",
+          "actualSHA256": "f9c33f4ff414e65b895d63038e938ef9227d1c77ffceb29c8f66966aba48fe2f",
+          "matchingCurrentFile": [
+            "系统原件/资料/教学备课母本/逐题备课/M2-2016-Q22.md"
+          ]
+        },
+        {
+          "file": "系统原件/资料/教学备课母本/同型训练索引.json",
+          "pointer": "/groups/146/N1ExecutionPlan/protectedPacket/publicSupports/1/sourceSHA256",
+          "actualSHA256": "f469c40f2201f0cbcac07f0dbabd70706977afcc6f407a79b8366142b1259832",
+          "matchingCurrentFile": [
+            "系统原件/资料/教学备课母本/逐题备课/M2-2018-Q23.md"
+          ]
+        },
+        {
+          "file": "系统原件/资料/教学备课母本/同型训练索引.json",
+          "pointer": "/groups/159/N1ExecutionPlan/protectedPacket/publicSupports/0/sourceSHA256",
+          "actualSHA256": "c12374fc885dd331ed182fc99b2bfa04aa84e0de24b6d704bfb8bfaa081dc337",
+          "matchingCurrentFile": [
+            "系统原件/资料/教学备课母本/逐题备课/M2-2020-Q14.md"
+          ]
+        },
+        {
+          "file": "系统原件/资料/教学备课母本/同型训练索引.json",
+          "pointer": "/groups/159/N1ExecutionPlan/protectedPacket/publicSupports/1/sourceSHA256",
+          "actualSHA256": "31d3b06dcbfd23943bf406da432f236f9b7fc876a9186fefdea106b46377406a",
+          "matchingCurrentFile": [
+            "系统原件/资料/教学备课母本/逐题备课/M2-2019-Q14.md"
+          ]
+        },
+        {
+          "file": "系统原件/资料/教学备课母本/同型训练索引.json",
+          "pointer": "/groups/160/N1ExecutionPlan/protectedPacket/publicSupports/0/sourceSHA256",
+          "actualSHA256": "f469c40f2201f0cbcac07f0dbabd70706977afcc6f407a79b8366142b1259832",
+          "matchingCurrentFile": [
+            "系统原件/资料/教学备课母本/逐题备课/M2-2018-Q23.md"
+          ]
+        },
+        {
+          "file": "系统原件/资料/教学备课母本/同型训练索引.json",
+          "pointer": "/groups/160/N1ExecutionPlan/protectedPacket/publicSupports/1/sourceSHA256",
+          "actualSHA256": "b2bc55edf01ed82ecc851f6c759e5bf0215df3d6495e894a7ff4ebb91eac41bd",
+          "matchingCurrentFile": [
+            "系统原件/资料/教学备课母本/逐题备课/M2-2024-Q08.md"
+          ]
+        },
+        {
+          "file": "系统原件/资料/教学备课母本/同型训练索引.json",
+          "pointer": "/groups/162/N1ExecutionPlan/protectedPacket/publicSupports/0/sourceSHA256",
+          "actualSHA256": "b2bc55edf01ed82ecc851f6c759e5bf0215df3d6495e894a7ff4ebb91eac41bd",
+          "matchingCurrentFile": [
+            "系统原件/资料/教学备课母本/逐题备课/M2-2024-Q08.md"
+          ]
+        },
+        {
+          "file": "系统原件/资料/教学备课母本/同型训练索引.json",
+          "pointer": "/groups/162/N1ExecutionPlan/protectedPacket/publicSupports/1/sourceSHA256",
+          "actualSHA256": "0ad606dcf3d8a54afcc6aac7e41a0d24f7c4546e40b0e34f3e97576e64360f66",
+          "matchingCurrentFile": [
+            "系统原件/资料/教学备课母本/逐题备课/M2-2023-Q08.md"
+          ]
+        },
+        {
+          "file": "系统原件/资料/教学备课母本/同型训练索引.json",
+          "pointer": "/groups/189/N1ExecutionPlan/protectedPacket/publicSupports/0/sourceSHA256",
+          "actualSHA256": "f9c33f4ff414e65b895d63038e938ef9227d1c77ffceb29c8f66966aba48fe2f",
+          "matchingCurrentFile": [
+            "系统原件/资料/教学备课母本/逐题备课/M2-2016-Q22.md"
+          ]
+        }
+      ],
+      "preparationManifestEntriesVerified": 1106,
+      "actualConsumers": [
+        {
+          "rangeId": "M2-2016-Q14-WHOLE",
+          "eventId": "D03-question-01",
+          "currentEffectiveFieldsMatched": true,
+          "formalDeliveryAllowedDuringMaintenance": false,
+          "passed": true
+        },
+        {
+          "rangeId": "M2-2024-Q08-WHOLE",
+          "eventId": "D03-question-04",
+          "currentEffectiveFieldsMatched": true,
+          "formalDeliveryAllowedDuringMaintenance": false,
+          "passed": true
+        },
+        {
+          "rangeId": "M2-2018-Q08-WHOLE",
+          "eventId": "D03-question-05",
+          "currentEffectiveFieldsMatched": true,
+          "formalDeliveryAllowedDuringMaintenance": false,
+          "passed": true
+        },
+        {
+          "rangeId": "M2-2023-Q08-WHOLE",
+          "eventId": "D03-question-06",
+          "currentEffectiveFieldsMatched": true,
+          "formalDeliveryAllowedDuringMaintenance": false,
+          "passed": true
+        },
+        {
+          "rangeId": "M2-2016-Q22-P01",
+          "eventId": "D04-question-01",
+          "currentEffectiveFieldsMatched": true,
+          "formalDeliveryAllowedDuringMaintenance": false,
+          "passed": true
+        },
+        {
+          "rangeId": "M2-2017-Q14-WHOLE",
+          "eventId": "D06-question-03",
+          "currentEffectiveFieldsMatched": true,
+          "formalDeliveryAllowedDuringMaintenance": false,
+          "passed": true
+        },
+        {
+          "rangeId": "M2-2024-Q09-WHOLE",
+          "eventId": "D09-question-07",
+          "currentEffectiveFieldsMatched": true,
+          "formalDeliveryAllowedDuringMaintenance": false,
+          "passed": true
+        },
+        {
+          "rangeId": "M2-2016-Q13-WHOLE",
+          "eventId": "D02-question-03",
+          "passed": true,
+          "currentEffectiveFieldsMatched": true,
+          "formalDeliveryAllowedDuringMaintenance": false,
+          "previousError": "完整保持任务包已变，先复核源",
+          "errorClosed": "主控修正tasks/29的t4PackageSHA256后实际取用通过"
+        },
+        {
+          "rangeId": "M2-2019-Q14-WHOLE",
+          "eventId": "D02-question-01",
+          "currentEffectiveFieldsMatched": true,
+          "formalDeliveryAllowedDuringMaintenance": false,
+          "passed": true
+        },
+        {
+          "rangeId": "M2-2020-Q14-WHOLE",
+          "eventId": "D02-question-02",
+          "currentEffectiveFieldsMatched": true,
+          "formalDeliveryAllowedDuringMaintenance": false,
+          "passed": true
+        },
+        {
+          "rangeId": "M2-2018-Q23-P01",
+          "eventId": "D03-question-08",
+          "currentEffectiveFieldsMatched": true,
+          "formalDeliveryAllowedDuringMaintenance": false,
+          "passed": true
+        }
+      ],
+      "closedFindings": [
+        {
+          "id": "INT-001",
+          "path": "系统原件/方案/系统维护/待办.md",
+          "line": 5,
+          "initial": "当前接续仍写30自然日至2026-12-09，未限历史。",
+          "resolution": "主控仅改当前句为历史开课日期+指定第N天真实停点、不按自然日追进度；读回通过。",
+          "status": "已关闭"
+        },
+        {
+          "id": "INT-002",
+          "path": "系统原件/方案/30天带学规划.md",
+          "initial": "基线482行CRLF被整篇改LF，扩大无关字节差分。",
+          "resolution": "主控恢复482行CRLF，正文与此前相同；现清单和摘要SHA同步正确。",
+          "status": "已关闭"
+        },
+        {
+          "id": "INT-003",
+          "path": "系统原件/资料/教学备课母本/N1训练与补救/S2训练任务.json",
+          "line": 11248,
+          "pointer": "/tasks/29/t4PackageSHA256",
+          "initial": "T4包上游SHA仍6882bcd5…，实际Q13 T1.prepare报完整保持任务包已变。",
+          "resolution": "仅改为现包990953b220992fcabd0727691791b5e86d4bd7604e80bd79b2d2119396bdc6ca，Q13重取及其他10题实际取材均通过。",
+          "status": "已关闭"
+        }
+      ],
+      "openDefects": [],
+      "normalNarrativeCheck": "已读主控/tmp/d2-normal-check.json passed、errors=[]，未冒称本代理重跑通用全套。",
+      "pendingFinalChecks": [
+        "三份规定回执实际形成后核同批passed、sourceManifest、proofSHA/inputDigest及接受状态。",
+        "最终ready、显式变更清单、save预演/释放及远端读回由主控收口；本报告不提前宣称发布成功。"
+      ],
+      "notClaiming": "未重审不变数学，复用18稿/52图实际字节对应的既有独审；非Claude独审；未写任何仓库文件或学习事实。",
+      "repositoryMutatedByReviewer": false
+    }
+  },
+  "invariants": {
+    "batch": "20261116-D2Fix-课堂反馈讲稿整改",
+    "passed": true,
+    "checks": [
+      {
+        "item": "当前讲稿变更仅最终18篇",
+        "passed": true,
+        "details": {
+          "actual": [
+            "系统原件/资料/教学备课母本/M1概念实做/线代-D02-行列式与余子式.md",
+            "系统原件/资料/教学备课母本/M1概念实做/线代-D03-消元秩与等价.md",
+            "系统原件/资料/教学备课母本/M1概念实做/线代-D03-逆伴随与分块.md",
+            "系统原件/资料/教学备课母本/M1概念实做/线代-D04-方程组与通解.md",
+            "系统原件/资料/教学备课母本/M1概念实做/线代-D04-线性组合与相关.md",
+            "系统原件/资料/教学备课母本/M1概念实做/线代-D06-特征值与特征空间.md",
+            "系统原件/资料/教学备课母本/概念与方法/差商导数微分与链式求导完整讲练.md",
+            "系统原件/资料/教学备课母本/逐题备课/M2-2016-Q13.md",
+            "系统原件/资料/教学备课母本/逐题备课/M2-2016-Q14.md",
+            "系统原件/资料/教学备课母本/逐题备课/M2-2016-Q22.md",
+            "系统原件/资料/教学备课母本/逐题备课/M2-2017-Q14.md",
+            "系统原件/资料/教学备课母本/逐题备课/M2-2018-Q08.md",
+            "系统原件/资料/教学备课母本/逐题备课/M2-2018-Q23.md",
+            "系统原件/资料/教学备课母本/逐题备课/M2-2019-Q14.md",
+            "系统原件/资料/教学备课母本/逐题备课/M2-2020-Q14.md",
+            "系统原件/资料/教学备课母本/逐题备课/M2-2023-Q08.md",
+            "系统原件/资料/教学备课母本/逐题备课/M2-2024-Q08.md",
+            "系统原件/资料/教学备课母本/逐题备课/M2-2024-Q09.md"
+          ],
+          "extra": []
+        }
+      },
+      {
+        "item": "2016Q22第Ⅱ问原字节未改",
+        "passed": true,
+        "details": null
+      },
+      {
+        "item": "2018Q23第Ⅱ问原字节未改",
+        "passed": true,
+        "details": null
+      },
+      {
+        "item": "底账原字节和454/8982/300/30守恒",
+        "passed": true,
+        "details": [
+          454,
+          8982,
+          300,
+          30
+        ]
+      },
+      {
+        "item": "学习记录正文未改",
+        "passed": true,
+        "details": null
+      },
+      {
+        "item": "系统状态仅维护元数据及授权未来指令",
+        "passed": true,
+        "details": []
+      },
+      {
+        "item": "当前任务仅移除已裁定的自然日待答复",
+        "passed": true,
+        "details": null
+      },
+      {
+        "item": "恢复位置和最后证据未变",
+        "passed": true,
+        "details": null
+      },
+      {
+        "item": "题面选项及保护原件未动",
+        "passed": true,
+        "details": null
+      },
+      {
+        "item": "五步原文在指定四文件各一次",
+        "passed": true,
+        "details": null
+      },
+      {
+        "item": "教学规则无新增五步正文",
+        "passed": true,
+        "details": null
+      },
+      {
+        "item": "所有已改规则摘要绑定实际字节",
+        "passed": true,
+        "details": {
+          "pendingFiles": 16,
+          "independentAdoption": "待另一端，不由作者自行采用"
+        }
+      },
+      {
+        "item": "原CRLF文件保持CRLF",
+        "passed": true,
+        "details": []
+      },
+      {
+        "item": "差分未引入新的空白格式问题",
+        "passed": true,
+        "details": {
+          "rawDiffCheckExitCode": 2,
+          "rawOutput": "系统原件/方案/教学规则.md:5: trailing whitespace.\n+版本：1.71  \n",
+          "preservedBaselineMarkdownHardBreak": true
+        }
+      }
+    ],
+    "ledgerStatistics": [
+      454,
+      8982,
+      300,
+      30
+    ],
+    "notLearningEvidence": true
+  },
+  "runtime": {
+    "batch": "20261116-D2Fix-课堂反馈讲稿整改",
+    "passed": true,
+    "scope": "导数5机器阶段/6实际小段取材，2A反馈后再2B，未写学习事实",
+    "stages": [
+      {
+        "stage": 1,
+        "preparePassed": true,
+        "formalMayDeliver": false,
+        "noLearningWritten": true,
+        "sourceFingerprint": "0422e2cc8e1d9bb310c6a6c5b83ed61a6fc9ca2ed931dc6a63e3a9b3e2e4976c",
+        "studentPayloadSHA256": "ee32229fc025cec1971aa551a663059b13c5667e74169da6943d4a71271db249",
+        "images": [],
+        "stageCount": 5,
+        "budget": {
+          "sharedEventId": "D02-concept-02",
+          "originalEventMinutes": 48,
+          "stageEstimateMinutes": 8,
+          "stageEstimateMeaning": "只复用源稿估计；讲授、实做、反馈合计占原事件一次，未实测。",
+          "newSlotCreated": false,
+          "timeSavingClaimed": false
+        }
+      },
+      {
+        "stage": 2,
+        "preparePassed": true,
+        "formalMayDeliver": false,
+        "noLearningWritten": true,
+        "sourceFingerprint": "0422e2cc8e1d9bb310c6a6c5b83ed61a6fc9ca2ed931dc6a63e3a9b3e2e4976c",
+        "studentPayloadSHA256": "3c8b4dd2ecf2dbf4c706f61fcc7675b741c145364e9e425000430c9a12b57693",
+        "images": [
+          "/workspace/math2/系统原件/资料/图解/教学准备/D2Fix-导数差商切法线.png"
+        ],
+        "stageCount": 5,
+        "budget": {
+          "sharedEventId": "D02-concept-02",
+          "originalEventMinutes": 48,
+          "stageEstimateMinutes": 8,
+          "stageEstimateMeaning": "只复用源稿估计；讲授、实做、反馈合计占原事件一次，未实测。",
+          "newSlotCreated": false,
+          "timeSavingClaimed": false
+        },
+        "continuationRequired": true,
+        "secondHalfIndependentHandoff": true,
+        "firstHalfDoesNotContainSecondHandoff": true,
+        "secondHalfNoTeacherAnswer": true
+      },
+      {
+        "stage": 3,
+        "preparePassed": true,
+        "formalMayDeliver": false,
+        "noLearningWritten": true,
+        "sourceFingerprint": "0422e2cc8e1d9bb310c6a6c5b83ed61a6fc9ca2ed931dc6a63e3a9b3e2e4976c",
+        "studentPayloadSHA256": "764e4c2ab8e07a22fb5411d28bf02780608aba8b3d0ffd71a677be273bed8443",
+        "images": [],
+        "stageCount": 5,
+        "budget": {
+          "sharedEventId": "D02-concept-02",
+          "originalEventMinutes": 48,
+          "stageEstimateMinutes": 12,
+          "stageEstimateMeaning": "只复用源稿估计；讲授、实做、反馈合计占原事件一次，未实测。",
+          "newSlotCreated": false,
+          "timeSavingClaimed": false
+        }
+      },
+      {
+        "stage": 4,
+        "preparePassed": true,
+        "formalMayDeliver": false,
+        "noLearningWritten": true,
+        "sourceFingerprint": "0422e2cc8e1d9bb310c6a6c5b83ed61a6fc9ca2ed931dc6a63e3a9b3e2e4976c",
+        "studentPayloadSHA256": "a29fc0a512ab180e7ab04cf7ef5bbec4e04757baa9b36423abac0246c2c7ce08",
+        "images": [],
+        "stageCount": 5,
+        "budget": {
+          "sharedEventId": "D02-concept-02",
+          "originalEventMinutes": 48,
+          "stageEstimateMinutes": 8,
+          "stageEstimateMeaning": "只复用源稿估计；讲授、实做、反馈合计占原事件一次，未实测。",
+          "newSlotCreated": false,
+          "timeSavingClaimed": false
+        },
+        "hasExactAndApproximateDemoBeforeHandoff": true
+      },
+      {
+        "stage": 5,
+        "preparePassed": true,
+        "formalMayDeliver": false,
+        "noLearningWritten": true,
+        "sourceFingerprint": "0422e2cc8e1d9bb310c6a6c5b83ed61a6fc9ca2ed931dc6a63e3a9b3e2e4976c",
+        "studentPayloadSHA256": "1e043182f75451d2c1e50988796be0c0798430838ed6e9f68d23f215fc9d3ab0",
+        "images": [],
+        "stageCount": 5,
+        "budget": {
+          "sharedEventId": "D02-concept-02",
+          "originalEventMinutes": 48,
+          "stageEstimateMinutes": 12,
+          "stageEstimateMeaning": "只复用源稿估计；讲授、实做、反馈合计占原事件一次，未实测。",
+          "newSlotCreated": false,
+          "timeSavingClaimed": false
+        }
+      }
+    ]
+  },
+  "normalCheck": {
+    "passed": true,
+    "errors": [],
+    "factBlocks": 30,
+    "currentEntryFiles": 54,
+    "dailyDrafts": 30,
+    "inlineEventReferences": 2067,
+    "figureReferences": 49,
+    "budgetNarratives": {
+      "passed": true,
+      "errors": [],
+      "facts": {
+        "total": 8982,
+        "shared": 72,
+        "task": 8910,
+        "maximum": 9000,
+        "extra": 18,
+        "paperRecovery": 30,
+        "uniform": [
+          {
+            "window": 180,
+            "maximum": 5760,
+            "deficit": 3150
+          },
+          {
+            "window": 240,
+            "maximum": 7380,
+            "deficit": 1530
+          },
+          {
+            "window": 300,
+            "maximum": 9000,
+            "deficit": 0
+          }
+        ],
+        "dayCount": 30,
+        "paperDays": [
+          25,
+          27,
+          28
+        ],
+        "routeTotals": [
+          5580,
+          5760,
+          5940,
+          6120,
+          7020,
+          7200,
+          7380,
+          7560,
+          8460,
+          8640,
+          8820,
+          9000
+        ],
+        "reviewDayCount": 3,
+        "firstDay": 300,
+        "conceptMinutes": {
+          "矩阵": 45,
+          "基本函数": 40,
+          "导数": 48
+        },
+        "errors": []
+      },
+      "checkedClaims": 52361,
+      "scope": "现行正文预算事实；不证明教学效果或学生掌握"
+    },
+    "routeCapacityProjections": {
+      "passed": true,
+      "errors": [],
+      "checkedClaims": 312
+    },
+    "readyCheck": false,
+    "inputDigest": "5cf7131bf60fe265c49585129da18f0b0f20c2685e4ff89fb33d05bb3937e2bf",
+    "scope": "当前叙述与入口同步，不证明学生掌握"
+  },
+  "summaryRegistration": {
+    "command": [
+      "python3",
+      "-B",
+      "开课简报.py",
+      "--摘要已更新",
+      "--actor",
+      "GPT",
+      "用户最终第2天11条和指定课次规则；日结五步正文仅AGENTS/CLAUDE/进度说明/讲课框架，依用户要求简报不写此正文，仅登记覆盖改动，授课读四入口最新原文。",
+      "AGENTS.md",
+      "CLAUDE.md",
+      "开课简报.py",
+      "进度/进度说明.md",
+      "进度/讲课框架.md",
+      "系统原件/AGENTS.md",
+      "系统原件/方案/教学规则.md",
+      "系统原件/方案/30天带学规划.md",
+      "系统原件/方案/每日教学安排.md",
+      "系统原件/方案/课堂执行/正式教学新会话交接.md",
+      "系统原件/方案/课堂执行/教学执行与接续检查.md",
+      "系统原件/方案/课堂执行/已认可讲解与课堂组织基准.md",
+      "系统原件/方案/课堂执行/课堂启动与提交约定.md",
+      "系统原件/方案/课堂执行/实施与个人档案口径.md",
+      "系统原件/方案/课堂执行/同类训练组织.md",
+      "系统原件/方案/课堂执行/T1训练与课堂落实.md"
+    ],
+    "exitCode": 0,
+    "files": [
+      "AGENTS.md",
+      "CLAUDE.md",
+      "开课简报.py",
+      "进度/进度说明.md",
+      "进度/讲课框架.md",
+      "系统原件/AGENTS.md",
+      "系统原件/方案/教学规则.md",
+      "系统原件/方案/30天带学规划.md",
+      "系统原件/方案/每日教学安排.md",
+      "系统原件/方案/课堂执行/正式教学新会话交接.md",
+      "系统原件/方案/课堂执行/教学执行与接续检查.md",
+      "系统原件/方案/课堂执行/已认可讲解与课堂组织基准.md",
+      "系统原件/方案/课堂执行/课堂启动与提交约定.md",
+      "系统原件/方案/课堂执行/实施与个人档案口径.md",
+      "系统原件/方案/课堂执行/同类训练组织.md",
+      "系统原件/方案/课堂执行/T1训练与课堂落实.md"
+    ],
+    "stdout": "{\"passed\": true, \"pendingFiles\": [\"AGENTS.md\", \"CLAUDE.md\", \"开课简报.py\", \"进度/进度说明.md\", \"进度/讲课框架.md\", \"系统原件/AGENTS.md\", \"系统原件/方案/教学规则.md\", \"系统原件/方案/30天带学规划.md\", \"系统原件/方案/每日教学安排.md\", \"系统原件/方案/课堂执行/正式教学新会话交接.md\", \"系统原件/方案/课堂执行/教学执行与接续检查.md\", \"系统原件/方案/课堂执行/已认可讲解与课堂组织基准.md\", \"系统原件/方案/课堂执行/课堂启动与提交约定.md\", \"系统原件/方案/课堂执行/实施与个人档案口径.md\", \"系统原件/方案/课堂执行/同类训练组织.md\", \"系统原件/方案/课堂执行/T1训练与课堂落实.md\"], \"needsReviewBy\": \"另一端\"}\n"
+  },
+  "summaryLineEndingByteReregistration": {
+    "command": [
+      "python3",
+      "-B",
+      "开课简报.py",
+      "--摘要已更新",
+      "--actor",
+      "GPT",
+      "独立复核后将规划恢复原CRLF，正文与已登记摘要相同；只重新登记实际字节。",
+      "系统原件/方案/30天带学规划.md"
+    ],
+    "exitCode": 0,
+    "stdout": "{\"passed\": true, \"pendingFiles\": [\"系统原件/方案/30天带学规划.md\"], \"needsReviewBy\": \"另一端\"}\n",
+    "stderr": ""
+  },
+  "sourceHashes": {
+    "AGENTS.md": "8a22665335c35feb02ce1269da262500f1418b5305338cd049393c067c5769a7",
+    "CLAUDE.md": "856c94f3baa2bf36fb6d2ae132a2cf5078ff1bbc888df943f1779aeda57a2212",
+    "交接状态.md": "740bc39a9dac145891efc9b16b13592dc5480801f5227d084d276a7f05af4d2e",
+    "开课简报.py": "d818e134e06fa2cf8172aaed24f05ca76139d398325e39ebae624681a80328bd",
+    "开课简报基准.json": "d7dc4aed43dc913e25f4fb5dcc34938eeff872851ae9e56babf6c93a5ff3e75a",
+    "系统原件/AGENTS.md": "2e13e58af9db591e66aed67dd9dd976b1ea000fe292f3fe098bbc9fe107e7f34",
+    "系统原件/方案/30天带学规划.md": "9bd823d64dd4c165ab84905e99eb4477efe48d7e8dd97299bafeabce5e11348c",
+    "系统原件/方案/教学规则.md": "83f1b6586d342a8fc8d9c2af980ae3f8a5fcacf44757f022cd4bf20af68f383d",
+    "系统原件/方案/每日教学安排.md": "dcd99961f88852dfb0bd57ef275f5d8686531c10703627748e76517e4de83515",
+    "系统原件/方案/系统维护/当前叙述核验.py": "3defd7032ef033851c106a9e81b8668362dfb2adb988135c5f3f3c297fce78c6",
+    "系统原件/方案/系统维护/待办.md": "9ed263c6a19a7324446dd3854d3e22c9f3a5b53bb324f6d9cd6256bdf3195ad3",
+    "系统原件/方案/覆盖与容量/题型母题逐日分配.json": "7fba786e60dab332b1868d68c46049e26940718957edcf15b121ac3ef26d127d",
+    "系统原件/方案/课堂执行/DOT云端运行与维护约定.md": "a7fb4c325d2088f8e7fc3ccc156ce6a4cc89a6b261b611c795ffbba125f20ed6",
+    "系统原件/方案/课堂执行/N1窄屏公式呈现.json": "a4734da34e3ec75c879d5b7cb3cac5f9bd1556343914bd193f993fccb6db98d5",
+    "系统原件/方案/课堂执行/T1训练与课堂落实.md": "e7f09ac9b008d62c4c0f88ddf1e14c68f7be2d79f4b693fc0ea2d45e7350fe4a",
+    "系统原件/方案/课堂执行/同类训练组织.md": "76721aa4e35f28f5484a7d2a76862fb7441ad75cf1344eefc2099091cdc59090",
+    "系统原件/方案/课堂执行/实施与个人档案口径.md": "61b079e1b523388cd2fbb05b06fc9fb33936a122a9aae6e01d5940768016e0f6",
+    "系统原件/方案/课堂执行/已认可讲解与课堂组织基准.md": "ef86a8a75b47ac5bf27c0a4072e71fa7461e5855a477c8f73b6f9d6a330e98ea",
+    "系统原件/方案/课堂执行/教学执行与接续检查.md": "d53f62912e4dd7d902162f0d52d6504420fe98da211eb983e4d462bb9efb8bde",
+    "系统原件/方案/课堂执行/正式教学新会话交接.md": "641f6d0086edb6fc5740044daffac9d098395e5840396e569ceaebb035e4183b",
+    "系统原件/方案/课堂执行/课前证据复用与正式首日接续.json": "7246ddd7dc6a473ad4146bcd27559894c8ef1bbe852a2ab37b678cae2c55fc24",
+    "系统原件/方案/课堂执行/课前证据复用与正式首日接续.md": "5606d4b7dd2ba124a4d252790ba7906c6e4e0e7861fdc7d04ed63b3ca0d80566",
+    "系统原件/方案/课堂执行/课堂启动与提交约定.md": "f92f4cb0c42af09ad7c841f1c973b8611b9db763243de5b3f72e7c2c98157df2",
+    "系统原件/资料/教学备课母本/M1概念实做/线代-D02-行列式与余子式.md": "2830d767cc3340450be9114fc11817d1dc09137bcc37bc58c77b19c4ce6377e9",
+    "系统原件/资料/教学备课母本/M1概念实做/线代-D03-消元秩与等价.md": "86d5fc00d4a7ad25d452bb57e8b826d9ef357e4e99c7d6a4351434189b473db6",
+    "系统原件/资料/教学备课母本/M1概念实做/线代-D03-逆伴随与分块.md": "ae68dfa302ed5268ecf3c510064318b10cfc1cdb5af3afacfeb9f1b7dc656b15",
+    "系统原件/资料/教学备课母本/M1概念实做/线代-D04-方程组与通解.md": "ea27d9efd8791a076313209737c56e7950f444bf9e9f1eec9211e908dbb309da",
+    "系统原件/资料/教学备课母本/M1概念实做/线代-D04-线性组合与相关.md": "fd3f388e1bc5d1bd55490e64b7dc232c361e8e59dab36795c1ce147649549050",
+    "系统原件/资料/教学备课母本/M1概念实做/线代-D06-特征值与特征空间.md": "a7d5d4ac0b8acba217a5ce73ff281a6f8ddd353fa7afe7059196bf5afbce7ba7",
+    "系统原件/资料/教学备课母本/N1训练与补救/S2训练任务.json": "0e0b8996ca66e57ad7e7344670c88d4e0278cf0262eb51758c79c1a065f81133",
+    "系统原件/资料/教学备课母本/N1训练与补救/T3原题动作路线.json": "d01450d6da65e07c0f1adc516af85be5bb1560a7fb3340ca56c432d6e82f9945",
+    "系统原件/资料/教学备课母本/N1训练与补救/T4完整保持/D10-教师任务包.json": "990953b220992fcabd0727691791b5e86d4bd7604e80bd79b2d2119396bdc6ca",
+    "系统原件/资料/教学备课母本/N1训练与补救/训练执行索引.json": "540ac86b7a26dde423a2e399ab7f559b2d8b3fd461a86d77e60ab52360c1488b",
+    "系统原件/资料/教学备课母本/分阶段课堂/2018Q21-阶段映射.json": "47545612a6af8d61ccff15b51c530c3919f0d76914456042f3aebc61b538b755",
+    "系统原件/资料/教学备课母本/分阶段课堂/T3概念分段映射.json": "ba4f076ab14cdb5ae377f9db4568d5c12c6fb5e3d2e170f4656eed956eddc12e",
+    "系统原件/资料/教学备课母本/同型训练索引.json": "3501ebab5ef432054886ce2ee854dd96d645cbeef6c68b03b190b17976f189e1",
+    "系统原件/资料/教学备课母本/有效备课修订.json": "e7b40630e8a5c4d6bb31d68df315817dc5e9e703778975add05edb6e1fd77f8b",
+    "系统原件/资料/教学备课母本/概念与方法/差商导数微分与链式求导完整讲练.md": "c9391bbaae32cc55227a33b051a90da35fec50474e0bf85527477aa65de69702",
+    "系统原件/资料/教学备课母本/逐题备课/M2-2016-Q13.md": "8167ee539d7252179ea0c8877a3715ab653013837eca9c6ba8001a4f5d2ebf45",
+    "系统原件/资料/教学备课母本/逐题备课/M2-2016-Q14.md": "eb06200b9a0fb6158de8cf341cac407341ef45f889a2eef068f870c1a7c708ba",
+    "系统原件/资料/教学备课母本/逐题备课/M2-2016-Q22.md": "f9c33f4ff414e65b895d63038e938ef9227d1c77ffceb29c8f66966aba48fe2f",
+    "系统原件/资料/教学备课母本/逐题备课/M2-2017-Q14.md": "216444f692806ff73650f68321d3a07baede9e2d9749b04230ad5186b1e58a12",
+    "系统原件/资料/教学备课母本/逐题备课/M2-2018-Q08.md": "b5882896401467c44da97e7609f472bb01f7328d03e7f7965726a56e8912d8ba",
+    "系统原件/资料/教学备课母本/逐题备课/M2-2018-Q23.md": "f469c40f2201f0cbcac07f0dbabd70706977afcc6f407a79b8366142b1259832",
+    "系统原件/资料/教学备课母本/逐题备课/M2-2019-Q14.md": "31d3b06dcbfd23943bf406da432f236f9b7fc876a9186fefdea106b46377406a",
+    "系统原件/资料/教学备课母本/逐题备课/M2-2020-Q14.md": "c12374fc885dd331ed182fc99b2bfa04aa84e0de24b6d704bfb8bfaa081dc337",
+    "系统原件/资料/教学备课母本/逐题备课/M2-2023-Q08.md": "0ad606dcf3d8a54afcc6aac7e41a0d24f7c4546e40b0e34f3e97576e64360f66",
+    "系统原件/资料/教学备课母本/逐题备课/M2-2024-Q08.md": "b2bc55edf01ed82ecc851f6c759e5bf0215df3d6495e894a7ff4ebb91eac41bd",
+    "系统原件/资料/教学备课母本/逐题备课/M2-2024-Q09.md": "5219356dad1ef88dd9f5ff8ca55e2a36ef99080bd348fc058a88d8e41052de1f",
+    "系统原件/资料/教学备课母本/逐题教师备课.json": "76242df978bb7c890220fc4c45ba6188fa79525a8adb045115dd25e766bba1cb",
+    "进度/讲课框架.md": "452b8177bd9bb7acc7a70a6c69aef68140be372ef8ecba41ddaa471ae1da3c06",
+    "进度/进度说明.md": "b85a0b8fd48219934c9691a7df7abc208cdf91b9512d51908d0a6dbb495546c9",
+    "系统原件/资料/图解/教学准备/D2Fix-导数差商切法线.png": "0933a83f814db7591a353d95a2587516ee204ebb570e7c17545ebd622192f5f0",
+    "系统原件/资料/图解/教学准备/D2Fix-消元-01-第一列第二行.png": "118a2af2f985cb75e18ee34e72c9ec38330cf2a40a4c37acc584e488771b5e41",
+    "系统原件/资料/图解/教学准备/D2Fix-消元-02-第一列第三行.png": "d95c87632e44190a4d9c8bbda421f4a7cfa66236292a6de5825d991f4b7b9404",
+    "系统原件/资料/图解/教学准备/D2Fix-消元-03-第三列归零.png": "4839fe646e0471631063560c53c61e653aaf5add49c30e7bedbbfbf9e021fb42",
+    "系统原件/资料/图解/教学准备/D2Fix-消元-04-相同方程相减示范.png": "207e8ae3a6806982ed711c4a5f98b6fe4411f2a7555f702827e8c60f0a580130",
+    "系统原件/资料/图解/教学准备/D2Fix-消元-05-列倍加.png": "1ee3aa44039fed9a1333c55a7c71d0b3e068ba182c4256ac870d5b0c958e0403",
+    "系统原件/资料/图解/教学准备/D2Fix-消元-06-交换两列.png": "e8f75638e77a587bf110b58888a24d53fb507775178f68f9cef41b47606ab920",
+    "系统原件/资料/图解/教学准备/D2Fix-消元-07-列非零倍乘.png": "aaf02cd7785cc6c9548353dc86a49e1757499fac874582a6b8161da5f20c35c7",
+    "系统原件/资料/图解/教学准备/D2Fix-消元-08-换行示范.png": "8c11f8e037306128f033af5dcbfbee9efa58e6134c341b268b00cf1fecf0f8f2",
+    "系统原件/资料/图解/教学准备/D2Fix-消元-09-非零倍乘示范.png": "1483985b0d74e53b6c7f957b8de232c171e424f9ad449542606d2e1166cc21f8",
+    "系统原件/资料/图解/教学准备/D2Fix-消元-10-左乘记录行操作.png": "3c24fc5253f3652f22f43f710211d31a4feae2e9eb4f3f322d0e890537219a34",
+    "系统原件/资料/图解/教学准备/D2Fix-消元-11-右乘记录列操作.png": "a1940f6cfd5a928fb0d619153e4b2763b8e9bc1a3aa1bdd7d6b25b9dca9a6ba7",
+    "系统原件/资料/图解/教学准备/D2Fix-消元-12-标准形先造零.png": "eaa9a0bb07a3ae410a282d4ff57c3cd4255af78ada3299b0243c6e3b1c5ee783",
+    "系统原件/资料/图解/教学准备/D2Fix-消元-13-标准形换列.png": "502893a186f363adf06f00336df2c4a6f2dc89ec5410bf71fcb6a34f719cbb43",
+    "系统原件/资料/图解/教学准备/D2Fix-消元-14-t0-第二行.png": "b2c07737584b4ae7d1b01d85319ff3185f563c935d6c735cdef368f189d7f167",
+    "系统原件/资料/图解/教学准备/D2Fix-消元-14-t5-第二行.png": "fe6ed2629ca8a3fd71c8753943dd17c339576033132b1327b8bf248499a32bc9",
+    "系统原件/资料/图解/教学准备/D2Fix-消元-15-t0-第三行.png": "b4bb6c78904090c0c4a0172909a3dabf637902195a76dfe7a44af0a5b4826fd3",
+    "系统原件/资料/图解/教学准备/D2Fix-消元-15-t5-第三行.png": "8062dbc3d214cfd711b0f8fb22d229f2a6dbe62c457eafd2c98b859eeff42b31",
+    "系统原件/资料/图解/教学准备/D2Fix-消元-16-t0-第三列.png": "fd5080b6b5148c2553c8ade7585af03c20927a66a622abee8fa5cc507d49eb64",
+    "系统原件/资料/图解/教学准备/D2Fix-消元-16-t5-先换行.png": "3f396c42256988004f6fbbbe75fb5e7597cfe319833d20986bb21fc22cb67833",
+    "系统原件/资料/图解/教学准备/D2Fix-消元-20-增广求逆示范.png": "82e059b156959eedd2d09002d0da24df6d97df39721ac0fb8f1ee8904ebfd06c",
+    "系统原件/资料/图解/教学准备/D2Fix-消元-21-求逆前先示范倍乘.png": "e2a2371f06dad1db1f1198055e374bdae69d68c5d87fa3876620dcbe1b5f3ab0",
+    "系统原件/资料/图解/教学准备/D2Fix-消元-22-求逆第二行归一.png": "6ff81c2aab5cee01de9db5ca3406208dd001ee3b56d7eb9b4169edcb8ed96bc1",
+    "系统原件/资料/图解/教学准备/D2Fix-消元-23-求逆消上方.png": "8c84b36076e208e95da7e9f1dfd6ba18cbddc08d8decccd8a7338c4e01dfa7b4",
+    "系统原件/资料/图解/教学准备/D2Fix-消元-24-求逆第一行归一.png": "c275f25755a93ba2f533b499add54c503caf619cd2b68aa52e385f71dfcb7343",
+    "系统原件/资料/图解/教学准备/D2Fix-消元-30-方程组整行相减.png": "390c18ab87ddaa5042e5e9ef3e63f2bb102374f8dc5b6b862314d2fb7fae86f5",
+    "系统原件/资料/图解/教学准备/D2Fix-消元-31-通解接手核答.png": "6bb4f698ee3220cad19390621f635b1aa9c5d4937856c6a304dd05bcd2ec31d5",
+    "系统原件/资料/图解/教学准备/D2Fix-行列式-2019-三阶展开.png": "1582a5ceb738e629f96a2f115ae9b55d84e0c00abd0d03a3f3848443cc39b97d",
+    "系统原件/资料/图解/教学准备/D2Fix-行列式-2019-三阶造零前.png": "136f2d8d1664bf64bbe1bc76a8e6b6c458d2ebc3a5c7626ce4da3dc778b7b03e",
+    "系统原件/资料/图解/教学准备/D2Fix-行列式-2019-列倍加.png": "19b0c3f649da100d6f5369d1991df1dd69ae434848efc9f46791eebaabcd0fe5",
+    "系统原件/资料/图解/教学准备/D2Fix-行列式-2019-原式.png": "df2bc9691a5e5a0e34128807db33d370bd4f0fa7388b1f7aaa9ec2ebe7bf72b3",
+    "系统原件/资料/图解/教学准备/D2Fix-行列式-2020-三阶展开.png": "11c893518697bf213445d985a76225a1b5f2a35eff064a1b5696af2710e2aae6",
+    "系统原件/资料/图解/教学准备/D2Fix-行列式-2020-原式.png": "3ee6a4b880156833a933788f765df485554c7af16f05e91c289892c12482e8ec",
+    "系统原件/资料/图解/教学准备/D2Fix-行列式-2020-四阶展开.png": "f25d7228fbbe32295f56c7227778b4266ed605140996f728d6d207ae09ea72aa",
+    "系统原件/资料/图解/教学准备/D2Fix-行列式-2020-第一步.png": "a367255ae89eba13e153be935936117f02641e5319a5d88e86a88f40ed8f1c76",
+    "系统原件/资料/图解/教学准备/D2Fix-行列式-2020-第三步.png": "7ca8ea76d617e27c7809d71f7e967858d992e43b18b10e6f8726c562554e1521",
+    "系统原件/资料/图解/教学准备/D2Fix-行列式-2020-第二步.png": "2b7b4dccf35c146d106f20d3edd8e199ce8b8fdafb38780e976a4935106a10a8",
+    "系统原件/资料/图解/教学准备/D2Fix-行列式-2020-第四步.png": "35c3fcee100c990627d80ba5c58a692585a86e108cd2c6bf32fb1641c8d4e619",
+    "系统原件/资料/图解/教学准备/D2Fix-行列式-二阶.png": "88c0ee59ad7813d75b827d06012d9174bc8b89c8559c358059c4c9dc7e67ab62",
+    "系统原件/资料/图解/教学准备/D2Fix-行列式-性质-交换后.png": "177fa601681354a85774c1c9f3b14c741e5ab7f57b72f6d6f8a0c63c068b08b4",
+    "系统原件/资料/图解/教学准备/D2Fix-行列式-性质-倍加前.png": "d444ccedb90ee15efd93c7de87cf184424e9d26feeaeace5951109576ba73958",
+    "系统原件/资料/图解/教学准备/D2Fix-行列式-性质-倍加后.png": "21d891e4ac1ac5415bf76b69aface9195c4a5ca2107849042ecdd3b008947703",
+    "系统原件/资料/图解/教学准备/D2Fix-行列式-性质-提因子前.png": "8473338411087adf82acb98b4253add6f7669723f5f4a2269c26e57f14743755",
+    "系统原件/资料/图解/教学准备/D2Fix-行列式-性质-提因子后.png": "99f801a048f00b768af7b769035946b629b0f128a8042fc7863bf6e287b67d0b",
+    "系统原件/资料/图解/教学准备/D2Fix-行列式-概念-C11.png": "2a954aed306d955731d1b422acabf3761304e3f90b053d0d7ed51e5306894a69",
+    "系统原件/资料/图解/教学准备/D2Fix-行列式-概念-C12.png": "d0fedfc6a0a657809da7c1d57986706169e10703931e5cda4b4d2065045b358a",
+    "系统原件/资料/图解/教学准备/D2Fix-行列式-概念-C13.png": "60244b5e6830a78accc1c95c02406d752fb9adf5f6bc947e56454a2751eb0734",
+    "系统原件/资料/图解/教学准备/D2Fix-行列式-概念-C22.png": "db144d1e6cc20c23dd4743ed7a3136898d77826976b1e2346a4876beacba4847",
+    "系统原件/资料/图解/教学准备/D2Fix-行列式-概念-C23.png": "43273bbdc518cc80cdaa1495ed15dae7fadaf37af5ca5a8628cb317533fc65b3",
+    "系统原件/资料/图解/教学准备/D2Fix-行列式-概念-C33.png": "aa5ef888c99b7e5056318c846f81b0b338ef8298b2ca85762dbb2c144e8d9ce5",
+    "系统原件/资料/图解/教学准备/D2Fix-行列式-概念-第一行.png": "6359f7c690778f8b6aae0e64931e4e192dd686898e644551de68a3247a214e6d",
+    "系统原件/资料/图解/教学准备/D2Fix-行列式-概念-第三列.png": "d1769d64eb39d4ade4693fe622b29540d72061281f98ed3c7d8b54961a288c3a"
+  },
+  "sourceHashBoundary": "源HASH为当前实际字节，作者阶段报告只追溯，后来措辞/范围收紧由独审闭环证明；状态/清单是派生元数据另由通用核验核。",
+  "hashBindings": {
+    "initialRebinding": {
+      "iterations": 2,
+      "changes": [
+        {
+          "file": "系统原件/资料/教学备课母本/同型训练索引.json",
+          "fields": [
+            {
+              "pointer": "/groups/138/N1ExecutionPlan/protectedPacket/publicSupports/0/sourceSHA256",
+              "source": "系统原件/资料/教学备课母本/逐题备课/M2-2016-Q22.md",
+              "old": "9f331ac23dccac6ca6cc2a132b9685da11f0e697cf2812fefc5aceb5d5251216",
+              "new": "f9c33f4ff414e65b895d63038e938ef9227d1c77ffceb29c8f66966aba48fe2f"
+            },
+            {
+              "pointer": "/groups/146/N1ExecutionPlan/protectedPacket/publicSupports/1/sourceSHA256",
+              "source": "系统原件/资料/教学备课母本/逐题备课/M2-2018-Q23.md",
+              "old": "fa475050bec1997c5e3649a0ca2c94e0e98ebc0127f3f7013aa065273bf715ac",
+              "new": "f469c40f2201f0cbcac07f0dbabd70706977afcc6f407a79b8366142b1259832"
+            },
+            {
+              "pointer": "/groups/159/N1ExecutionPlan/protectedPacket/publicSupports/0/sourceSHA256",
+              "source": "系统原件/资料/教学备课母本/逐题备课/M2-2020-Q14.md",
+              "old": "b87cda20f3e81f18080868c26c4f29da19d3475acba6e57281c6f5e09224b356",
+              "new": "c12374fc885dd331ed182fc99b2bfa04aa84e0de24b6d704bfb8bfaa081dc337"
+            },
+            {
+              "pointer": "/groups/159/N1ExecutionPlan/protectedPacket/publicSupports/1/sourceSHA256",
+              "source": "系统原件/资料/教学备课母本/逐题备课/M2-2019-Q14.md",
+              "old": "a837c0b733b28608184d69732a4d9ec476511a8e289a651f8d8d1939315281ca",
+              "new": "31d3b06dcbfd23943bf406da432f236f9b7fc876a9186fefdea106b46377406a"
+            },
+            {
+              "pointer": "/groups/160/N1ExecutionPlan/protectedPacket/publicSupports/0/sourceSHA256",
+              "source": "系统原件/资料/教学备课母本/逐题备课/M2-2018-Q23.md",
+              "old": "fa475050bec1997c5e3649a0ca2c94e0e98ebc0127f3f7013aa065273bf715ac",
+              "new": "f469c40f2201f0cbcac07f0dbabd70706977afcc6f407a79b8366142b1259832"
+            },
+            {
+              "pointer": "/groups/160/N1ExecutionPlan/protectedPacket/publicSupports/1/sourceSHA256",
+              "source": "系统原件/资料/教学备课母本/逐题备课/M2-2024-Q08.md",
+              "old": "61533294e22f80987860d889444c3ecda9740b40ff08264ed12363a7a16cfa1a",
+              "new": "b2bc55edf01ed82ecc851f6c759e5bf0215df3d6495e894a7ff4ebb91eac41bd"
+            },
+            {
+              "pointer": "/groups/162/N1ExecutionPlan/protectedPacket/publicSupports/0/sourceSHA256",
+              "source": "系统原件/资料/教学备课母本/逐题备课/M2-2024-Q08.md",
+              "old": "61533294e22f80987860d889444c3ecda9740b40ff08264ed12363a7a16cfa1a",
+              "new": "b2bc55edf01ed82ecc851f6c759e5bf0215df3d6495e894a7ff4ebb91eac41bd"
+            },
+            {
+              "pointer": "/groups/162/N1ExecutionPlan/protectedPacket/publicSupports/1/sourceSHA256",
+              "source": "系统原件/资料/教学备课母本/逐题备课/M2-2023-Q08.md",
+              "old": "d297fb32773b2ba0d95cbc8f7e204512a73a74f616218309be3e8840b6d00c49",
+              "new": "0ad606dcf3d8a54afcc6aac7e41a0d24f7c4546e40b0e34f3e97576e64360f66"
+            },
+            {
+              "pointer": "/groups/189/N1ExecutionPlan/protectedPacket/publicSupports/0/sourceSHA256",
+              "source": "系统原件/资料/教学备课母本/逐题备课/M2-2016-Q22.md",
+              "old": "9f331ac23dccac6ca6cc2a132b9685da11f0e697cf2812fefc5aceb5d5251216",
+              "new": "f9c33f4ff414e65b895d63038e938ef9227d1c77ffceb29c8f66966aba48fe2f"
+            }
+          ]
+        },
+        {
+          "file": "系统原件/资料/教学备课母本/N1训练与补救/T3原题动作路线.json",
+          "fields": [
+            {
+              "pointer": "/routes/1/earlierConcreteTeaching/sha256",
+              "source": "系统原件/资料/教学备课母本/M1概念实做/线代-D02-行列式与余子式.md",
+              "old": "4c6dd042dfa8ff370bf296c381933f069a0fbf362a51a46dea27f32d5aa503f3",
+              "new": "2830d767cc3340450be9114fc11817d1dc09137bcc37bc58c77b19c4ce6377e9"
+            },
+            {
+              "pointer": "/routes/1/stations/0/sourceBindings/1/sha256",
+              "source": "系统原件/资料/教学备课母本/逐题备课/M2-2020-Q14.md",
+              "old": "b87cda20f3e81f18080868c26c4f29da19d3475acba6e57281c6f5e09224b356",
+              "new": "c12374fc885dd331ed182fc99b2bfa04aa84e0de24b6d704bfb8bfaa081dc337"
+            },
+            {
+              "pointer": "/routes/1/stations/1/sourceBindings/1/sha256",
+              "source": "系统原件/资料/教学备课母本/逐题备课/M2-2019-Q14.md",
+              "old": "a837c0b733b28608184d69732a4d9ec476511a8e289a651f8d8d1939315281ca",
+              "new": "31d3b06dcbfd23943bf406da432f236f9b7fc876a9186fefdea106b46377406a"
+            },
+            {
+              "pointer": "/routes/2/earlierConcreteTeaching/sha256",
+              "source": "系统原件/资料/教学备课母本/M1概念实做/线代-D04-方程组与通解.md",
+              "old": "38b6c53562b235446ca707a8185aad734f94f1a143fe4d13b2881508c9eb279a",
+              "new": "ea27d9efd8791a076313209737c56e7950f444bf9e9f1eec9211e908dbb309da"
+            },
+            {
+              "pointer": "/routes/6/earlierConcreteTeaching/sha256",
+              "source": "系统原件/资料/教学备课母本/概念与方法/差商导数微分与链式求导完整讲练.md",
+              "old": "7e262b634ac401309ca0ffc3511c41a0e503eb462425adf315c3c867faea4a48",
+              "new": "c9391bbaae32cc55227a33b051a90da35fec50474e0bf85527477aa65de69702"
+            },
+            {
+              "pointer": "/routes/6/stations/0/sourceBindings/1/sha256",
+              "source": "系统原件/资料/教学备课母本/逐题备课/M2-2016-Q13.md",
+              "old": "2f45779999c41223eb88cf879afd1d856b9ad197e005dc346cb4e8604a4f848d",
+              "new": "8167ee539d7252179ea0c8877a3715ab653013837eca9c6ba8001a4f5d2ebf45"
+            }
+          ]
+        },
+        {
+          "file": "系统原件/资料/教学备课母本/N1训练与补救/训练执行索引.json",
+          "fields": [
+            {
+              "pointer": "/types/138/protectedPacket/publicSupports/0/sourceSHA256",
+              "source": "系统原件/资料/教学备课母本/逐题备课/M2-2016-Q22.md",
+              "old": "9f331ac23dccac6ca6cc2a132b9685da11f0e697cf2812fefc5aceb5d5251216",
+              "new": "f9c33f4ff414e65b895d63038e938ef9227d1c77ffceb29c8f66966aba48fe2f"
+            },
+            {
+              "pointer": "/types/146/protectedPacket/publicSupports/1/sourceSHA256",
+              "source": "系统原件/资料/教学备课母本/逐题备课/M2-2018-Q23.md",
+              "old": "fa475050bec1997c5e3649a0ca2c94e0e98ebc0127f3f7013aa065273bf715ac",
+              "new": "f469c40f2201f0cbcac07f0dbabd70706977afcc6f407a79b8366142b1259832"
+            },
+            {
+              "pointer": "/types/159/protectedPacket/publicSupports/0/sourceSHA256",
+              "source": "系统原件/资料/教学备课母本/逐题备课/M2-2020-Q14.md",
+              "old": "b87cda20f3e81f18080868c26c4f29da19d3475acba6e57281c6f5e09224b356",
+              "new": "c12374fc885dd331ed182fc99b2bfa04aa84e0de24b6d704bfb8bfaa081dc337"
+            },
+            {
+              "pointer": "/types/159/protectedPacket/publicSupports/1/sourceSHA256",
+              "source": "系统原件/资料/教学备课母本/逐题备课/M2-2019-Q14.md",
+              "old": "a837c0b733b28608184d69732a4d9ec476511a8e289a651f8d8d1939315281ca",
+              "new": "31d3b06dcbfd23943bf406da432f236f9b7fc876a9186fefdea106b46377406a"
+            },
+            {
+              "pointer": "/types/160/protectedPacket/publicSupports/0/sourceSHA256",
+              "source": "系统原件/资料/教学备课母本/逐题备课/M2-2018-Q23.md",
+              "old": "fa475050bec1997c5e3649a0ca2c94e0e98ebc0127f3f7013aa065273bf715ac",
+              "new": "f469c40f2201f0cbcac07f0dbabd70706977afcc6f407a79b8366142b1259832"
+            },
+            {
+              "pointer": "/types/160/protectedPacket/publicSupports/1/sourceSHA256",
+              "source": "系统原件/资料/教学备课母本/逐题备课/M2-2024-Q08.md",
+              "old": "61533294e22f80987860d889444c3ecda9740b40ff08264ed12363a7a16cfa1a",
+              "new": "b2bc55edf01ed82ecc851f6c759e5bf0215df3d6495e894a7ff4ebb91eac41bd"
+            },
+            {
+              "pointer": "/types/162/protectedPacket/publicSupports/0/sourceSHA256",
+              "source": "系统原件/资料/教学备课母本/逐题备课/M2-2024-Q08.md",
+              "old": "61533294e22f80987860d889444c3ecda9740b40ff08264ed12363a7a16cfa1a",
+              "new": "b2bc55edf01ed82ecc851f6c759e5bf0215df3d6495e894a7ff4ebb91eac41bd"
+            },
+            {
+              "pointer": "/types/162/protectedPacket/publicSupports/1/sourceSHA256",
+              "source": "系统原件/资料/教学备课母本/逐题备课/M2-2023-Q08.md",
+              "old": "d297fb32773b2ba0d95cbc8f7e204512a73a74f616218309be3e8840b6d00c49",
+              "new": "0ad606dcf3d8a54afcc6aac7e41a0d24f7c4546e40b0e34f3e97576e64360f66"
+            },
+            {
+              "pointer": "/types/189/protectedPacket/publicSupports/0/sourceSHA256",
+              "source": "系统原件/资料/教学备课母本/逐题备课/M2-2016-Q22.md",
+              "old": "9f331ac23dccac6ca6cc2a132b9685da11f0e697cf2812fefc5aceb5d5251216",
+              "new": "f9c33f4ff414e65b895d63038e938ef9227d1c77ffceb29c8f66966aba48fe2f"
+            },
+            {
+              "pointer": "/retests/2/parts/0/sourceSHA256",
+              "source": "系统原件/资料/教学备课母本/逐题备课/M2-2020-Q14.md",
+              "old": "c96768bc8ca1891eca70b3511af38f54e41f0c6c0d10f13eb24dc0f28721b3f6",
+              "new": "c12374fc885dd331ed182fc99b2bfa04aa84e0de24b6d704bfb8bfaa081dc337"
+            },
+            {
+              "pointer": "/retests/3/parts/0/sourceSHA256",
+              "source": "系统原件/资料/教学备课母本/逐题备课/M2-2016-Q14.md",
+              "old": "5af510f80d9f94442fd75c3ec33f105db0e2d3e5218e6ded6eb79304f23e74ac",
+              "new": "eb06200b9a0fb6158de8cf341cac407341ef45f889a2eef068f870c1a7c708ba"
+            },
+            {
+              "pointer": "/retests/4/parts/0/sourceSHA256",
+              "source": "系统原件/资料/教学备课母本/逐题备课/M2-2016-Q22.md",
+              "old": "8fd003229b9328316da841b6718356ccd896b47a5e7f379b39c8e1151840de51",
+              "new": "f9c33f4ff414e65b895d63038e938ef9227d1c77ffceb29c8f66966aba48fe2f"
+            },
+            {
+              "pointer": "/retests/8/parts/0/sourceSHA256",
+              "source": "系统原件/资料/教学备课母本/逐题备课/M2-2017-Q14.md",
+              "old": "10c5681267f8721b9036ee02651ce29314d6de484497c53f5fb35322b3c20fbf",
+              "new": "216444f692806ff73650f68321d3a07baede9e2d9749b04230ad5186b1e58a12"
+            },
+            {
+              "pointer": "/retests/10/parts/0/sourceSHA256",
+              "source": "系统原件/资料/教学备课母本/逐题备课/M2-2020-Q14.md",
+              "old": "c96768bc8ca1891eca70b3511af38f54e41f0c6c0d10f13eb24dc0f28721b3f6",
+              "new": "c12374fc885dd331ed182fc99b2bfa04aa84e0de24b6d704bfb8bfaa081dc337"
+            },
+            {
+              "pointer": "/retests/37/parts/0/sourceSHA256",
+              "source": "系统原件/资料/教学备课母本/逐题备课/M2-2016-Q13.md",
+              "old": "2b84cb837193c2e78da839c89b9fb3410c99ebcb3918d124ccfe2cbe6d78da9c",
+              "new": "8167ee539d7252179ea0c8877a3715ab653013837eca9c6ba8001a4f5d2ebf45"
+            },
+            {
+              "pointer": "/retests/37/RF7FullPractice/sourceBindings/3/sha256",
+              "source": "系统原件/资料/教学备课母本/逐题备课/M2-2016-Q13.md",
+              "old": "2f45779999c41223eb88cf879afd1d856b9ad197e005dc346cb4e8604a4f848d",
+              "new": "8167ee539d7252179ea0c8877a3715ab653013837eca9c6ba8001a4f5d2ebf45"
+            },
+            {
+              "pointer": "/protectedOnlyPackets/25/publicSupports/0/sourceSHA256",
+              "source": "系统原件/资料/教学备课母本/逐题备课/M2-2016-Q22.md",
+              "old": "9f331ac23dccac6ca6cc2a132b9685da11f0e697cf2812fefc5aceb5d5251216",
+              "new": "f9c33f4ff414e65b895d63038e938ef9227d1c77ffceb29c8f66966aba48fe2f"
+            },
+            {
+              "pointer": "/protectedOnlyPackets/27/publicSupports/1/sourceSHA256",
+              "source": "系统原件/资料/教学备课母本/逐题备课/M2-2018-Q23.md",
+              "old": "fa475050bec1997c5e3649a0ca2c94e0e98ebc0127f3f7013aa065273bf715ac",
+              "new": "f469c40f2201f0cbcac07f0dbabd70706977afcc6f407a79b8366142b1259832"
+            },
+            {
+              "pointer": "/protectedOnlyPackets/30/publicSupports/0/sourceSHA256",
+              "source": "系统原件/资料/教学备课母本/逐题备课/M2-2020-Q14.md",
+              "old": "b87cda20f3e81f18080868c26c4f29da19d3475acba6e57281c6f5e09224b356",
+              "new": "c12374fc885dd331ed182fc99b2bfa04aa84e0de24b6d704bfb8bfaa081dc337"
+            },
+            {
+              "pointer": "/protectedOnlyPackets/30/publicSupports/1/sourceSHA256",
+              "source": "系统原件/资料/教学备课母本/逐题备课/M2-2019-Q14.md",
+              "old": "a837c0b733b28608184d69732a4d9ec476511a8e289a651f8d8d1939315281ca",
+              "new": "31d3b06dcbfd23943bf406da432f236f9b7fc876a9186fefdea106b46377406a"
+            },
+            {
+              "pointer": "/protectedOnlyPackets/31/publicSupports/0/sourceSHA256",
+              "source": "系统原件/资料/教学备课母本/逐题备课/M2-2018-Q23.md",
+              "old": "fa475050bec1997c5e3649a0ca2c94e0e98ebc0127f3f7013aa065273bf715ac",
+              "new": "f469c40f2201f0cbcac07f0dbabd70706977afcc6f407a79b8366142b1259832"
+            },
+            {
+              "pointer": "/protectedOnlyPackets/31/publicSupports/1/sourceSHA256",
+              "source": "系统原件/资料/教学备课母本/逐题备课/M2-2024-Q08.md",
+              "old": "61533294e22f80987860d889444c3ecda9740b40ff08264ed12363a7a16cfa1a",
+              "new": "b2bc55edf01ed82ecc851f6c759e5bf0215df3d6495e894a7ff4ebb91eac41bd"
+            },
+            {
+              "pointer": "/protectedOnlyPackets/32/publicSupports/0/sourceSHA256",
+              "source": "系统原件/资料/教学备课母本/逐题备课/M2-2024-Q08.md",
+              "old": "61533294e22f80987860d889444c3ecda9740b40ff08264ed12363a7a16cfa1a",
+              "new": "b2bc55edf01ed82ecc851f6c759e5bf0215df3d6495e894a7ff4ebb91eac41bd"
+            },
+            {
+              "pointer": "/protectedOnlyPackets/32/publicSupports/1/sourceSHA256",
+              "source": "系统原件/资料/教学备课母本/逐题备课/M2-2023-Q08.md",
+              "old": "d297fb32773b2ba0d95cbc8f7e204512a73a74f616218309be3e8840b6d00c49",
+              "new": "0ad606dcf3d8a54afcc6aac7e41a0d24f7c4546e40b0e34f3e97576e64360f66"
+            },
+            {
+              "pointer": "/protectedOnlyPackets/37/publicSupports/0/sourceSHA256",
+              "source": "系统原件/资料/教学备课母本/逐题备课/M2-2016-Q22.md",
+              "old": "9f331ac23dccac6ca6cc2a132b9685da11f0e697cf2812fefc5aceb5d5251216",
+              "new": "f9c33f4ff414e65b895d63038e938ef9227d1c77ffceb29c8f66966aba48fe2f"
+            }
+          ]
+        },
+        {
+          "file": "系统原件/资料/教学备课母本/N1训练与补救/S2训练任务.json",
+          "fields": [
+            {
+              "pointer": "/sources/0/sha256",
+              "source": "系统原件/资料/教学备课母本/N1训练与补救/训练执行索引.json",
+              "old": "c98c3687fac1506a34ece305c0d68d1e172b92bfad83a26254e58cf836fbe2e7",
+              "new": "540ac86b7a26dde423a2e399ab7f559b2d8b3fd461a86d77e60ab52360c1488b"
+            }
+          ]
+        },
+        {
+          "file": "系统原件/资料/教学备课母本/分阶段课堂/2018Q21-阶段映射.json",
+          "fields": [
+            {
+              "pointer": "/sources/2/sha256",
+              "source": "系统原件/资料/教学备课母本/有效备课修订.json",
+              "old": "58989668e861356635d556498add76e5fee2b457dbc05b19b3f1bb623ff9bb91",
+              "new": "e7b40630e8a5c4d6bb31d68df315817dc5e9e703778975add05edb6e1fd77f8b"
+            }
+          ]
+        },
+        {
+          "file": "系统原件/资料/教学备课母本/分阶段课堂/T3概念分段映射.json",
+          "fields": [
+            {
+              "pointer": "/events/0/sourceSHA256",
+              "source": "系统原件/资料/教学备课母本/概念与方法/差商导数微分与链式求导完整讲练.md",
+              "old": "4f028a54a1e5f1dabd5ded7894aff9c931c5ad4b2e2466577507aca4064910cf",
+              "new": "c9391bbaae32cc55227a33b051a90da35fec50474e0bf85527477aa65de69702"
+            }
+          ]
+        },
+        {
+          "file": "系统原件/资料/教学备课母本/N1训练与补救/T4完整保持/D10-教师任务包.json",
+          "fields": [
+            {
+              "pointer": "/sourceBindings/1/sha256",
+              "source": "系统原件/资料/教学备课母本/逐题备课/M2-2016-Q13.md",
+              "old": "2f45779999c41223eb88cf879afd1d856b9ad197e005dc346cb4e8604a4f848d",
+              "new": "8167ee539d7252179ea0c8877a3715ab653013837eca9c6ba8001a4f5d2ebf45"
+            }
+          ]
+        },
+        {
+          "file": "系统原件/方案/课堂执行/N1窄屏公式呈现.json",
+          "fields": [
+            {
+              "pointer": "/instances/68/sourceSHA256",
+              "source": "系统原件/资料/教学备课母本/M1概念实做/线代-D02-行列式与余子式.md",
+              "old": "4c6dd042dfa8ff370bf296c381933f069a0fbf362a51a46dea27f32d5aa503f3",
+              "new": "2830d767cc3340450be9114fc11817d1dc09137bcc37bc58c77b19c4ce6377e9"
+            },
+            {
+              "pointer": "/instances/69/sourceSHA256",
+              "source": "系统原件/资料/教学备课母本/M1概念实做/线代-D03-消元秩与等价.md",
+              "old": "aaed703dcb9aac67f71557b4f49678db3c41508f6eaf6d44f56f0fc8766a4cab",
+              "new": "86d5fc00d4a7ad25d452bb57e8b826d9ef357e4e99c7d6a4351434189b473db6"
+            },
+            {
+              "pointer": "/instances/70/sourceSHA256",
+              "source": "系统原件/资料/教学备课母本/M1概念实做/线代-D03-消元秩与等价.md",
+              "old": "aaed703dcb9aac67f71557b4f49678db3c41508f6eaf6d44f56f0fc8766a4cab",
+              "new": "86d5fc00d4a7ad25d452bb57e8b826d9ef357e4e99c7d6a4351434189b473db6"
+            },
+            {
+              "pointer": "/instances/71/sourceSHA256",
+              "source": "系统原件/资料/教学备课母本/M1概念实做/线代-D03-消元秩与等价.md",
+              "old": "aaed703dcb9aac67f71557b4f49678db3c41508f6eaf6d44f56f0fc8766a4cab",
+              "new": "86d5fc00d4a7ad25d452bb57e8b826d9ef357e4e99c7d6a4351434189b473db6"
+            },
+            {
+              "pointer": "/instances/72/sourceSHA256",
+              "source": "系统原件/资料/教学备课母本/M1概念实做/线代-D03-逆伴随与分块.md",
+              "old": "7bd654dc133b867379607b3a1cb04d70338d0d8cdc9108c51d08318594762558",
+              "new": "ae68dfa302ed5268ecf3c510064318b10cfc1cdb5af3afacfeb9f1b7dc656b15"
+            },
+            {
+              "pointer": "/instances/73/sourceSHA256",
+              "source": "系统原件/资料/教学备课母本/M1概念实做/线代-D03-逆伴随与分块.md",
+              "old": "7bd654dc133b867379607b3a1cb04d70338d0d8cdc9108c51d08318594762558",
+              "new": "ae68dfa302ed5268ecf3c510064318b10cfc1cdb5af3afacfeb9f1b7dc656b15"
+            },
+            {
+              "pointer": "/instances/74/sourceSHA256",
+              "source": "系统原件/资料/教学备课母本/M1概念实做/线代-D04-方程组与通解.md",
+              "old": "38b6c53562b235446ca707a8185aad734f94f1a143fe4d13b2881508c9eb279a",
+              "new": "ea27d9efd8791a076313209737c56e7950f444bf9e9f1eec9211e908dbb309da"
+            },
+            {
+              "pointer": "/instances/75/sourceSHA256",
+              "source": "系统原件/资料/教学备课母本/M1概念实做/线代-D04-方程组与通解.md",
+              "old": "38b6c53562b235446ca707a8185aad734f94f1a143fe4d13b2881508c9eb279a",
+              "new": "ea27d9efd8791a076313209737c56e7950f444bf9e9f1eec9211e908dbb309da"
+            },
+            {
+              "pointer": "/instances/76/sourceSHA256",
+              "source": "系统原件/资料/教学备课母本/M1概念实做/线代-D04-方程组与通解.md",
+              "old": "38b6c53562b235446ca707a8185aad734f94f1a143fe4d13b2881508c9eb279a",
+              "new": "ea27d9efd8791a076313209737c56e7950f444bf9e9f1eec9211e908dbb309da"
+            },
+            {
+              "pointer": "/instances/77/sourceSHA256",
+              "source": "系统原件/资料/教学备课母本/M1概念实做/线代-D04-方程组与通解.md",
+              "old": "38b6c53562b235446ca707a8185aad734f94f1a143fe4d13b2881508c9eb279a",
+              "new": "ea27d9efd8791a076313209737c56e7950f444bf9e9f1eec9211e908dbb309da"
+            },
+            {
+              "pointer": "/instances/78/sourceSHA256",
+              "source": "系统原件/资料/教学备课母本/M1概念实做/线代-D04-方程组与通解.md",
+              "old": "38b6c53562b235446ca707a8185aad734f94f1a143fe4d13b2881508c9eb279a",
+              "new": "ea27d9efd8791a076313209737c56e7950f444bf9e9f1eec9211e908dbb309da"
+            },
+            {
+              "pointer": "/instances/117/sourceSHA256",
+              "source": "系统原件/资料/教学备课母本/概念与方法/差商导数微分与链式求导完整讲练.md",
+              "old": "7e262b634ac401309ca0ffc3511c41a0e503eb462425adf315c3c867faea4a48",
+              "new": "c9391bbaae32cc55227a33b051a90da35fec50474e0bf85527477aa65de69702"
+            },
+            {
+              "pointer": "/instances/118/sourceSHA256",
+              "source": "系统原件/资料/教学备课母本/概念与方法/差商导数微分与链式求导完整讲练.md",
+              "old": "7e262b634ac401309ca0ffc3511c41a0e503eb462425adf315c3c867faea4a48",
+              "new": "c9391bbaae32cc55227a33b051a90da35fec50474e0bf85527477aa65de69702"
+            },
+            {
+              "pointer": "/instances/119/sourceSHA256",
+              "source": "系统原件/资料/教学备课母本/概念与方法/差商导数微分与链式求导完整讲练.md",
+              "old": "7e262b634ac401309ca0ffc3511c41a0e503eb462425adf315c3c867faea4a48",
+              "new": "c9391bbaae32cc55227a33b051a90da35fec50474e0bf85527477aa65de69702"
+            },
+            {
+              "pointer": "/instances/120/sourceSHA256",
+              "source": "系统原件/资料/教学备课母本/概念与方法/差商导数微分与链式求导完整讲练.md",
+              "old": "7e262b634ac401309ca0ffc3511c41a0e503eb462425adf315c3c867faea4a48",
+              "new": "c9391bbaae32cc55227a33b051a90da35fec50474e0bf85527477aa65de69702"
+            },
+            {
+              "pointer": "/instances/121/sourceSHA256",
+              "source": "系统原件/资料/教学备课母本/概念与方法/差商导数微分与链式求导完整讲练.md",
+              "old": "7e262b634ac401309ca0ffc3511c41a0e503eb462425adf315c3c867faea4a48",
+              "new": "c9391bbaae32cc55227a33b051a90da35fec50474e0bf85527477aa65de69702"
+            },
+            {
+              "pointer": "/instances/122/sourceSHA256",
+              "source": "系统原件/资料/教学备课母本/概念与方法/差商导数微分与链式求导完整讲练.md",
+              "old": "7e262b634ac401309ca0ffc3511c41a0e503eb462425adf315c3c867faea4a48",
+              "new": "c9391bbaae32cc55227a33b051a90da35fec50474e0bf85527477aa65de69702"
+            },
+            {
+              "pointer": "/instances/123/sourceSHA256",
+              "source": "系统原件/资料/教学备课母本/概念与方法/差商导数微分与链式求导完整讲练.md",
+              "old": "7e262b634ac401309ca0ffc3511c41a0e503eb462425adf315c3c867faea4a48",
+              "new": "c9391bbaae32cc55227a33b051a90da35fec50474e0bf85527477aa65de69702"
+            },
+            {
+              "pointer": "/instances/124/sourceSHA256",
+              "source": "系统原件/资料/教学备课母本/概念与方法/差商导数微分与链式求导完整讲练.md",
+              "old": "7e262b634ac401309ca0ffc3511c41a0e503eb462425adf315c3c867faea4a48",
+              "new": "c9391bbaae32cc55227a33b051a90da35fec50474e0bf85527477aa65de69702"
+            },
+            {
+              "pointer": "/instances/125/sourceSHA256",
+              "source": "系统原件/资料/教学备课母本/概念与方法/差商导数微分与链式求导完整讲练.md",
+              "old": "7e262b634ac401309ca0ffc3511c41a0e503eb462425adf315c3c867faea4a48",
+              "new": "c9391bbaae32cc55227a33b051a90da35fec50474e0bf85527477aa65de69702"
+            },
+            {
+              "pointer": "/instances/126/sourceSHA256",
+              "source": "系统原件/资料/教学备课母本/概念与方法/差商导数微分与链式求导完整讲练.md",
+              "old": "7e262b634ac401309ca0ffc3511c41a0e503eb462425adf315c3c867faea4a48",
+              "new": "c9391bbaae32cc55227a33b051a90da35fec50474e0bf85527477aa65de69702"
+            },
+            {
+              "pointer": "/instances/127/sourceSHA256",
+              "source": "系统原件/资料/教学备课母本/概念与方法/差商导数微分与链式求导完整讲练.md",
+              "old": "7e262b634ac401309ca0ffc3511c41a0e503eb462425adf315c3c867faea4a48",
+              "new": "c9391bbaae32cc55227a33b051a90da35fec50474e0bf85527477aa65de69702"
+            },
+            {
+              "pointer": "/instances/128/sourceSHA256",
+              "source": "系统原件/资料/教学备课母本/概念与方法/差商导数微分与链式求导完整讲练.md",
+              "old": "7e262b634ac401309ca0ffc3511c41a0e503eb462425adf315c3c867faea4a48",
+              "new": "c9391bbaae32cc55227a33b051a90da35fec50474e0bf85527477aa65de69702"
+            },
+            {
+              "pointer": "/instances/129/sourceSHA256",
+              "source": "系统原件/资料/教学备课母本/概念与方法/差商导数微分与链式求导完整讲练.md",
+              "old": "7e262b634ac401309ca0ffc3511c41a0e503eb462425adf315c3c867faea4a48",
+              "new": "c9391bbaae32cc55227a33b051a90da35fec50474e0bf85527477aa65de69702"
+            },
+            {
+              "pointer": "/instances/145/sourceSHA256",
+              "source": "系统原件/资料/教学备课母本/逐题备课/M2-2016-Q14.md",
+              "old": "44d74f2ea721b345dd07e417e6cd80e2b460576f3d22e53a861b08f60a4fce9f",
+              "new": "eb06200b9a0fb6158de8cf341cac407341ef45f889a2eef068f870c1a7c708ba"
+            },
+            {
+              "pointer": "/instances/146/sourceSHA256",
+              "source": "系统原件/资料/教学备课母本/逐题备课/M2-2016-Q14.md",
+              "old": "44d74f2ea721b345dd07e417e6cd80e2b460576f3d22e53a861b08f60a4fce9f",
+              "new": "eb06200b9a0fb6158de8cf341cac407341ef45f889a2eef068f870c1a7c708ba"
+            },
+            {
+              "pointer": "/instances/147/sourceSHA256",
+              "source": "系统原件/资料/教学备课母本/逐题备课/M2-2016-Q14.md",
+              "old": "44d74f2ea721b345dd07e417e6cd80e2b460576f3d22e53a861b08f60a4fce9f",
+              "new": "eb06200b9a0fb6158de8cf341cac407341ef45f889a2eef068f870c1a7c708ba"
+            },
+            {
+              "pointer": "/instances/160/sourceSHA256",
+              "source": "系统原件/资料/教学备课母本/逐题备课/M2-2017-Q14.md",
+              "old": "31a3e4eee1882ef7de229cdd2fa145640b5808e1945c3a924f2ee50c02e38966",
+              "new": "216444f692806ff73650f68321d3a07baede9e2d9749b04230ad5186b1e58a12"
+            },
+            {
+              "pointer": "/instances/174/sourceSHA256",
+              "source": "系统原件/资料/教学备课母本/逐题备课/M2-2018-Q08.md",
+              "old": "8d1d9ee353ba39898fa87d0f4d248e498c2a4c19656cd31578c313eab0ce7d67",
+              "new": "b5882896401467c44da97e7609f472bb01f7328d03e7f7965726a56e8912d8ba"
+            },
+            {
+              "pointer": "/instances/175/sourceSHA256",
+              "source": "系统原件/资料/教学备课母本/逐题备课/M2-2018-Q08.md",
+              "old": "8d1d9ee353ba39898fa87d0f4d248e498c2a4c19656cd31578c313eab0ce7d67",
+              "new": "b5882896401467c44da97e7609f472bb01f7328d03e7f7965726a56e8912d8ba"
+            },
+            {
+              "pointer": "/instances/176/sourceSHA256",
+              "source": "系统原件/资料/教学备课母本/逐题备课/M2-2018-Q08.md",
+              "old": "8d1d9ee353ba39898fa87d0f4d248e498c2a4c19656cd31578c313eab0ce7d67",
+              "new": "b5882896401467c44da97e7609f472bb01f7328d03e7f7965726a56e8912d8ba"
+            },
+            {
+              "pointer": "/instances/177/sourceSHA256",
+              "source": "系统原件/资料/教学备课母本/逐题备课/M2-2018-Q08.md",
+              "old": "8d1d9ee353ba39898fa87d0f4d248e498c2a4c19656cd31578c313eab0ce7d67",
+              "new": "b5882896401467c44da97e7609f472bb01f7328d03e7f7965726a56e8912d8ba"
+            },
+            {
+              "pointer": "/instances/238/sourceSHA256",
+              "source": "系统原件/资料/教学备课母本/逐题备课/M2-2024-Q08.md",
+              "old": "61533294e22f80987860d889444c3ecda9740b40ff08264ed12363a7a16cfa1a",
+              "new": "b2bc55edf01ed82ecc851f6c759e5bf0215df3d6495e894a7ff4ebb91eac41bd"
+            }
+          ]
+        },
+        {
+          "file": "系统原件/方案/覆盖与容量/题型母题逐日分配.json",
+          "fields": [
+            {
+              "pointer": "/types/138/N1ExecutionPlan/protectedPacket/publicSupports/0/sourceSHA256",
+              "source": "系统原件/资料/教学备课母本/逐题备课/M2-2016-Q22.md",
+              "old": "9f331ac23dccac6ca6cc2a132b9685da11f0e697cf2812fefc5aceb5d5251216",
+              "new": "f9c33f4ff414e65b895d63038e938ef9227d1c77ffceb29c8f66966aba48fe2f"
+            },
+            {
+              "pointer": "/types/146/N1ExecutionPlan/protectedPacket/publicSupports/1/sourceSHA256",
+              "source": "系统原件/资料/教学备课母本/逐题备课/M2-2018-Q23.md",
+              "old": "fa475050bec1997c5e3649a0ca2c94e0e98ebc0127f3f7013aa065273bf715ac",
+              "new": "f469c40f2201f0cbcac07f0dbabd70706977afcc6f407a79b8366142b1259832"
+            },
+            {
+              "pointer": "/types/159/N1ExecutionPlan/protectedPacket/publicSupports/0/sourceSHA256",
+              "source": "系统原件/资料/教学备课母本/逐题备课/M2-2020-Q14.md",
+              "old": "b87cda20f3e81f18080868c26c4f29da19d3475acba6e57281c6f5e09224b356",
+              "new": "c12374fc885dd331ed182fc99b2bfa04aa84e0de24b6d704bfb8bfaa081dc337"
+            },
+            {
+              "pointer": "/types/159/N1ExecutionPlan/protectedPacket/publicSupports/1/sourceSHA256",
+              "source": "系统原件/资料/教学备课母本/逐题备课/M2-2019-Q14.md",
+              "old": "a837c0b733b28608184d69732a4d9ec476511a8e289a651f8d8d1939315281ca",
+              "new": "31d3b06dcbfd23943bf406da432f236f9b7fc876a9186fefdea106b46377406a"
+            },
+            {
+              "pointer": "/types/160/N1ExecutionPlan/protectedPacket/publicSupports/0/sourceSHA256",
+              "source": "系统原件/资料/教学备课母本/逐题备课/M2-2018-Q23.md",
+              "old": "fa475050bec1997c5e3649a0ca2c94e0e98ebc0127f3f7013aa065273bf715ac",
+              "new": "f469c40f2201f0cbcac07f0dbabd70706977afcc6f407a79b8366142b1259832"
+            },
+            {
+              "pointer": "/types/160/N1ExecutionPlan/protectedPacket/publicSupports/1/sourceSHA256",
+              "source": "系统原件/资料/教学备课母本/逐题备课/M2-2024-Q08.md",
+              "old": "61533294e22f80987860d889444c3ecda9740b40ff08264ed12363a7a16cfa1a",
+              "new": "b2bc55edf01ed82ecc851f6c759e5bf0215df3d6495e894a7ff4ebb91eac41bd"
+            },
+            {
+              "pointer": "/types/162/N1ExecutionPlan/protectedPacket/publicSupports/0/sourceSHA256",
+              "source": "系统原件/资料/教学备课母本/逐题备课/M2-2024-Q08.md",
+              "old": "61533294e22f80987860d889444c3ecda9740b40ff08264ed12363a7a16cfa1a",
+              "new": "b2bc55edf01ed82ecc851f6c759e5bf0215df3d6495e894a7ff4ebb91eac41bd"
+            },
+            {
+              "pointer": "/types/162/N1ExecutionPlan/protectedPacket/publicSupports/1/sourceSHA256",
+              "source": "系统原件/资料/教学备课母本/逐题备课/M2-2023-Q08.md",
+              "old": "d297fb32773b2ba0d95cbc8f7e204512a73a74f616218309be3e8840b6d00c49",
+              "new": "0ad606dcf3d8a54afcc6aac7e41a0d24f7c4546e40b0e34f3e97576e64360f66"
+            },
+            {
+              "pointer": "/types/189/N1ExecutionPlan/protectedPacket/publicSupports/0/sourceSHA256",
+              "source": "系统原件/资料/教学备课母本/逐题备课/M2-2016-Q22.md",
+              "old": "9f331ac23dccac6ca6cc2a132b9685da11f0e697cf2812fefc5aceb5d5251216",
+              "new": "f9c33f4ff414e65b895d63038e938ef9227d1c77ffceb29c8f66966aba48fe2f"
+            }
+          ]
+        }
+      ],
+      "totalFields": 86
+    },
+    "finalT4DependencyCorrection": {
+      "file": "系统原件/资料/教学备课母本/N1训练与补救/S2训练任务.json",
+      "pointer": "/tasks/29/t4PackageSHA256",
+      "source": "资料/教学备课母本/N1训练与补救/T4完整保持/D10-教师任务包.json",
+      "old": "6882bcd5ecefc94780fadb3204a421d90f546b4e3cbce606a0f705220d3d439d",
+      "new": "990953b220992fcabd0727691791b5e86d4bd7604e80bd79b2d2119396bdc6ca"
+    },
+    "finalStableRebinding": {
+      "iterations": 1,
+      "changes": [],
+      "totalFields": 0
+    }
+  },
+  "beforeAfterSevenAnswers": [
+    {
+      "path": "系统原件/资料/教学备课母本/逐题备课/M2-2016-Q14.md",
+      "beforeAnswer": "a=2",
+      "afterAnswer": "a=2",
+      "equal": true
+    },
+    {
+      "path": "系统原件/资料/教学备课母本/逐题备课/M2-2024-Q08.md",
+      "beforeAnswer": "A=diag(a,b,c)，选C",
+      "afterAnswer": "A=diag(a,b,c)，选C",
+      "equal": true
+    },
+    {
+      "path": "系统原件/资料/教学备课母本/逐题备课/M2-2018-Q08.md",
+      "beforeAnswer": "r(A,AB)=r(A)，选A",
+      "afterAnswer": "r(A,AB)=r(A)，选A",
+      "equal": true
+    },
+    {
+      "path": "系统原件/资料/教学备课母本/逐题备课/M2-2023-Q08.md",
+      "beforeAnswer": "T*=[[|B|A*,-A*B*],[O,|A|B*]]，原卷D",
+      "afterAnswer": "T*=[[|B|A*,-A*B*],[O,|A|B*]]，原卷D",
+      "equal": true
+    },
+    {
+      "path": "系统原件/资料/教学备课母本/逐题备课/M2-2016-Q22.md",
+      "beforeAnswer": "第Ⅰ问a=0",
+      "afterAnswer": "第Ⅰ问a=0",
+      "equal": true
+    },
+    {
+      "path": "系统原件/资料/教学备课母本/逐题备课/M2-2017-Q14.md",
+      "beforeAnswer": "a=-1",
+      "afterAnswer": "a=-1",
+      "equal": true
+    },
+    {
+      "path": "系统原件/资料/教学备课母本/逐题备课/M2-2024-Q09.md",
+      "beforeAnswer": "r(A)为1或2，选D",
+      "afterAnswer": "r(A)为1或2，选D",
+      "equal": true
+    }
+  ],
+  "actualCommandChecks": [
+    {
+      "command": "python3 -B phone_runtime.py ready",
+      "exitCode": 0,
+      "result": {
+        "passed": true,
+        "errors": [],
+        "factBlocks": 30,
+        "currentEntryFiles": 54,
+        "dailyDrafts": 30,
+        "inlineEventReferences": 2067,
+        "figureReferences": 49,
+        "budgetNarratives": {
+          "passed": true,
+          "errors": [],
+          "facts": {
+            "total": 8982,
+            "shared": 72,
+            "task": 8910,
+            "maximum": 9000,
+            "extra": 18,
+            "paperRecovery": 30,
+            "uniform": [
+              {
+                "window": 180,
+                "maximum": 5760,
+                "deficit": 3150
+              },
+              {
+                "window": 240,
+                "maximum": 7380,
+                "deficit": 1530
+              },
+              {
+                "window": 300,
+                "maximum": 9000,
+                "deficit": 0
+              }
+            ],
+            "dayCount": 30,
+            "paperDays": [
+              25,
+              27,
+              28
+            ],
+            "routeTotals": [
+              5580,
+              5760,
+              5940,
+              6120,
+              7020,
+              7200,
+              7380,
+              7560,
+              8460,
+              8640,
+              8820,
+              9000
+            ],
+            "reviewDayCount": 3,
+            "firstDay": 300,
+            "conceptMinutes": {
+              "矩阵": 45,
+              "基本函数": 40,
+              "导数": 48
+            },
+            "errors": []
+          },
+          "checkedClaims": 52361,
+          "scope": "现行正文预算事实；不证明教学效果或学生掌握"
+        },
+        "routeCapacityProjections": {
+          "passed": true,
+          "errors": [],
+          "checkedClaims": 312
+        },
+        "readyCheck": true,
+        "inputDigest": "5cf7131bf60fe265c49585129da18f0b0f20c2685e4ff89fb33d05bb3937e2bf",
+        "scope": "当前叙述与入口同步，不证明学生掌握"
+      }
+    },
+    {
+      "command": "python3 -B 接收核验.py --resume",
+      "exitCode": 0,
+      "result": {
+        "passed": true,
+        "errors": [],
+        "counts": {
+          "sourceFiles": 1616,
+          "currentReady": true,
+          "inputDigest": "5cf7131bf60fe265c49585129da18f0b0f20c2685e4ff89fb33d05bb3937e2bf",
+          "originalRanges": 274,
+          "protectedRangesWithheld": 76,
+          "conceptStages": 17,
+          "RF7FullRetests": 12,
+          "s2Days": 30,
+          "s2CleanTasks": 190
+        },
+        "platform": "Linux-6.18.57-x86_64-with-glibc2.41",
+        "python": "3.12.14 (main, Aug 25 2026, 14:00:49) [Clang 22.1.3 ]",
+        "batch": "20261116-D2Fix-课堂反馈讲稿整改",
+        "formalStarted": true,
+        "formalDay": 1,
+        "sourceBytesPreserved": false,
+        "teachingOrMasteryCertified": false,
+        "crossSessionPersistenceVerified": false,
+        "independentReviewPerformed": false,
+        "checkedAt": "2026-11-15T21:21:38.741928+00:00"
+      }
+    },
+    {
+      "command": "python3 -I -B 工具/仓库续接核验.py",
+      "exitCode": 0,
+      "result": {
+        "passed": true,
+        "manifestFiles": 1616,
+        "currentBatch": "20261116-D2Fix-课堂反馈讲稿整改",
+        "missing": [],
+        "unexpectedChanged": [],
+        "unexpectedExtra": [],
+        "preparationMismatch": [],
+        "maintenanceChanged": [
+          "AGENTS.md",
+          "教学内容记录/函数与极限/分段函数连续与参数.md",
+          "教学内容记录/每日索引.md",
+          "方案/30天带学规划.md",
+          "方案/教学规则.md",
+          "方案/每日教学安排.md",
+          "方案/系统维护/当前叙述核验.py",
+          "方案/系统维护/当前版本清单.json",
+          "方案/系统维护/待办.md",
+          "方案/系统维护/系统问题与整改表.md",
+          "方案/覆盖与容量/全量真题覆盖规划.md",
+          "方案/覆盖与容量/容量计算.json",
+          "方案/覆盖与容量/考纲逐项覆盖与教学任务.md",
+          "方案/覆盖与容量/逐日执行事件.json",
+          "方案/覆盖与容量/逐日真题配置.json",
+          "方案/覆盖与容量/题型母题逐日分配.json",
+          "方案/覆盖与容量/题型母题逐日分配.md",
+          "方案/课堂执行/DOT云端运行与维护约定.md",
+          "方案/课堂执行/N1窄屏公式呈现.json",
+          "方案/课堂执行/RF7重点完整复练与课堂执行.md",
+          "方案/课堂执行/T1训练与课堂落实.md",
+          "方案/课堂执行/T2训练与可靠执行.md",
+          "方案/课堂执行/T3应试深化与课堂执行.md",
+          "方案/课堂执行/个性化持续改进闭环.md",
+          "方案/课堂执行/同类训练组织.md",
+          "方案/课堂执行/复验调度与欠账处置.md",
+          "方案/课堂执行/实施与个人档案口径.md",
+          "方案/课堂执行/已认可讲解与课堂组织基准.md",
+          "方案/课堂执行/教学执行与接续检查.md",
+          "方案/课堂执行/新会话开场指令.txt",
+          "方案/课堂执行/正式教学新会话交接.md",
+          "方案/课堂执行/讲解执行卡与跨章节防错例.md",
+          "方案/课堂执行/课堂发送前核对.md",
+          "方案/课堂执行/课堂启动与提交约定.md",
+          "说明.md",
+          "资料/同类训练可释放索引.json",
+          "资料/图解/原题配套/配套索引.json",
+          "资料/教学备课母本/M1概念实做/一元-D13-连续间断与根.md",
+          "资料/教学备课母本/M1概念实做/一元-D13-隐式参数反函数.md",
+          "资料/教学备课母本/M1概念实做/图形-D17-凹凸渐近线与曲率.md",
+          "资料/教学备课母本/M1概念实做/导数-D13-单调极值最值.md",
+          "资料/教学备课母本/M1概念实做/导数-D13-高阶乘积.md",
+          "资料/教学备课母本/M1概念实做/微分应用-D09-一阶方程.md",
+          "资料/教学备课母本/M1概念实做/微分应用-D10-二阶常系数.md",
+          "资料/教学备课母本/M1概念实做/微分应用-D11-降阶与建模.md",
+          "资料/教学备课母本/M1概念实做/微分应用-D15-复合与隐函数.md",
+          "资料/教学备课母本/M1概念实做/微分应用-D16-极值与约束.md",
+          "资料/教学备课母本/M1概念实做/微分应用-D18-中值与构造.md",
+          "资料/教学备课母本/M1概念实做/微分应用-D22-物理量与质心.md",
+          "资料/教学备课母本/M1概念实做/微分应用-入口映射.json",
+          "资料/教学备课母本/M1概念实做/积分-D04-不定积分换元分部.md",
+          "资料/教学备课母本/M1概念实做/积分-D05-定积分性质与端点.md",
+          "资料/教学备课母本/M1概念实做/积分-D06-直角区域二重积分.md",
+          "资料/教学备课母本/M1概念实做/积分-D19-变限积分与复合上下限.md",
+          "资料/教学备课母本/M1概念实做/积分-D20-反常积分与比较.md",
+          "资料/教学备课母本/M1概念实做/积分-D20-复杂原函数.md",
+          "资料/教学备课母本/M1概念实做/积分-D21-几何微元.md",
+          "资料/教学备课母本/M1概念实做/积分-入口映射.json",
+          "资料/教学备课母本/M1概念实做/线代-D02-行列式与余子式.md",
+          "资料/教学备课母本/M1概念实做/线代-D03-消元秩与等价-入口映射.json",
+          "资料/教学备课母本/M1概念实做/线代-D03-消元秩与等价.md",
+          "资料/教学备课母本/M1概念实做/线代-D03-逆伴随与分块.md",
+          "资料/教学备课母本/M1概念实做/线代-D04-方程组与通解.md",
+          "资料/教学备课母本/M1概念实做/线代-D04-线性组合与相关.md",
+          "资料/教学备课母本/M1概念实做/线代-D05-极大无关组与表示.md",
+          "资料/教学备课母本/M1概念实做/线代-D06-特征值与特征空间.md",
+          "资料/教学备课母本/M1概念实做/线代-D07-相似对角化与幂.md",
+          "资料/教学备课母本/M1概念实做/线代-D08-施密特与正交对角化.md",
+          "资料/教学备课母本/M1概念实做/线代-D09-二次型与合同.md",
+          "资料/教学备课母本/M1概念实做/线代-D10-正定与条件边界.md",
+          "资料/教学备课母本/M1概念实做/线代-入口映射.json",
+          "资料/教学备课母本/N1训练与补救/S2容量资源.json",
+          "资料/教学备课母本/N1训练与补救/S2训练任务.json",
+          "资料/教学备课母本/N1训练与补救/T2专项训练/D-教师核答.md",
+          "资料/教学备课母本/N1训练与补救/T3原题动作路线.json",
+          "资料/教学备课母本/N1训练与补救/T4完整保持/A17-教师任务包.json",
+          "资料/教学备课母本/N1训练与补救/T4完整保持/D10-教师任务包.json",
+          "资料/教学备课母本/N1训练与补救/T4完整保持/F07-教师任务包.json",
+          "资料/教学备课母本/N1训练与补救/T4完整保持/M04-教师任务包.json",
+          "资料/教学备课母本/N1训练与补救/T4完整保持/V01-教师任务包.json",
+          "资料/教学备课母本/N1训练与补救/n1_training_build.py",
+          "资料/教学备课母本/N1训练与补救/保护后讲练/A08.md",
+          "资料/教学备课母本/N1训练与补救/保护后讲练/A09.md",
+          "资料/教学备课母本/N1训练与补救/保护后讲练/A10.md",
+          "资料/教学备课母本/N1训练与补救/保护后讲练/A14.md",
+          "资料/教学备课母本/N1训练与补救/保护后讲练/A22.md",
+          "资料/教学备课母本/N1训练与补救/保护后讲练/C03.md",
+          "资料/教学备课母本/N1训练与补救/保护后讲练/D06.md",
+          "资料/教学备课母本/N1训练与补救/保护后讲练/D07.md",
+          "资料/教学备课母本/N1训练与补救/保护后讲练/D09.md",
+          "资料/教学备课母本/N1训练与补救/保护后讲练/D15.md",
+          "资料/教学备课母本/N1训练与补救/保护后讲练/D19.md",
+          "资料/教学备课母本/N1训练与补救/保护后讲练/D28.md",
+          "资料/教学备课母本/N1训练与补救/保护后讲练/E08.md",
+          "资料/教学备课母本/N1训练与补救/保护后讲练/E12.md",
+          "资料/教学备课母本/N1训练与补救/保护后讲练/E16.md",
+          "资料/教学备课母本/N1训练与补救/保护后讲练/F08.md",
+          "资料/教学备课母本/N1训练与补救/保护后讲练/F09.md",
+          "资料/教学备课母本/N1训练与补救/保护后讲练/G03.md",
+          "资料/教学备课母本/N1训练与补救/保护后讲练/G04.md",
+          "资料/教学备课母本/N1训练与补救/保护后讲练/G08.md",
+          "资料/教学备课母本/N1训练与补救/保护后讲练/G10.md",
+          "资料/教学备课母本/N1训练与补救/保护后讲练/I13.md",
+          "资料/教学备课母本/N1训练与补救/保护后讲练/I18.md",
+          "资料/教学备课母本/N1训练与补救/保护后讲练/L04.md",
+          "资料/教学备课母本/N1训练与补救/保护后讲练/L08.md",
+          "资料/教学备课母本/N1训练与补救/保护后讲练/L11.md",
+          "资料/教学备课母本/N1训练与补救/保护后讲练/L12.md",
+          "资料/教学备课母本/N1训练与补救/保护后讲练/L15.md",
+          "资料/教学备课母本/N1训练与补救/保护后讲练/M06.md",
+          "资料/教学备课母本/N1训练与补救/保护后讲练/M09.md",
+          "资料/教学备课母本/N1训练与补救/保护后讲练/M14.md",
+          "资料/教学备课母本/N1训练与补救/保护后讲练/M19.md",
+          "资料/教学备课母本/N1训练与补救/保护后讲练/M21.md",
+          "资料/教学备课母本/N1训练与补救/保护后讲练/M27.md",
+          "资料/教学备课母本/N1训练与补救/保护后讲练/M28.md",
+          "资料/教学备课母本/N1训练与补救/保护后讲练/M30.md",
+          "资料/教学备课母本/N1训练与补救/保护后讲练/O04.md",
+          "资料/教学备课母本/N1训练与补救/保护后讲练/O13.md",
+          "资料/教学备课母本/N1训练与补救/复验核答/D02-retest-02.md",
+          "资料/教学备课母本/N1训练与补救/复验核答/D06-retest-01.md",
+          "资料/教学备课母本/N1训练与补救/复验核答/D08-retest-02.md",
+          "资料/教学备课母本/N1训练与补救/复验核答/D09-retest-02.md",
+          "资料/教学备课母本/N1训练与补救/复验核答/D11-retest-01.md",
+          "资料/教学备课母本/N1训练与补救/复验核答/D11-retest-02.md",
+          "资料/教学备课母本/N1训练与补救/复验核答/D12-retest-01.md",
+          "资料/教学备课母本/N1训练与补救/复验核答/D13-retest-01.md",
+          "资料/教学备课母本/N1训练与补救/复验核答/D13-retest-03.md",
+          "资料/教学备课母本/N1训练与补救/复验核答/D14-retest-01.md",
+          "资料/教学备课母本/N1训练与补救/复验核答/D15-retest-01.md",
+          "资料/教学备课母本/N1训练与补救/复验核答/D17-retest-01.md",
+          "资料/教学备课母本/N1训练与补救/复验核答/D17-retest-02.md",
+          "资料/教学备课母本/N1训练与补救/复验核答/D17-retest-03.md",
+          "资料/教学备课母本/N1训练与补救/复验核答/D17-retest-04.md",
+          "资料/教学备课母本/N1训练与补救/复验核答/D18-retest-01.md",
+          "资料/教学备课母本/N1训练与补救/复验核答/D19-retest-01.md",
+          "资料/教学备课母本/N1训练与补救/复验核答/D24-retest-01.md",
+          "资料/教学备课母本/N1训练与补救/复验核答/D26-retest-01.md",
+          "资料/教学备课母本/N1训练与补救/复验核答/D26-retest-02.md",
+          "资料/教学备课母本/N1训练与补救/复验核答/D26-retest-03.md",
+          "资料/教学备课母本/N1训练与补救/复验核答/D28-retest-01.md",
+          "资料/教学备课母本/N1训练与补救/复验核答/D28-retest-02.md",
+          "资料/教学备课母本/N1训练与补救/复验核答/D30-retest-01.md",
+          "资料/教学备课母本/N1训练与补救/训练执行入口.md",
+          "资料/教学备课母本/N1训练与补救/训练执行索引.json",
+          "资料/教学备课母本/S1方法题面覆盖.json",
+          "资料/教学备课母本/使用说明.md",
+          "资料/教学备课母本/分阶段课堂/2018Q21-阶段映射.json",
+          "资料/教学备课母本/分阶段课堂/T3概念分段映射.json",
+          "资料/教学备课母本/同型训练索引.json",
+          "资料/教学备课母本/同型训练索引.md",
+          "资料/教学备课母本/教师专用预留题/M2-2016-Q04.md",
+          "资料/教学备课母本/教师专用预留题/M2-2017-Q09.md",
+          "资料/教学备课母本/教师专用预留题/M2-2018-Q03.md",
+          "资料/教学备课母本/教师专用预留题/M2-2020-Q02.md",
+          "资料/教学备课母本/教师专用预留题/M2-2021-Q01.md",
+          "资料/教学备课母本/教师专用预留题/M2-2021-Q02.md",
+          "资料/教学备课母本/教师专用预留题/M2-2021-Q04.md",
+          "资料/教学备课母本/教师专用预留题/M2-2021-Q06.md",
+          "资料/教学备课母本/教师专用预留题/M2-2021-Q07.md",
+          "资料/教学备课母本/教师专用预留题/M2-2021-Q08.md",
+          "资料/教学备课母本/教师专用预留题/M2-2021-Q09.md",
+          "资料/教学备课母本/教师专用预留题/M2-2021-Q10.md",
+          "资料/教学备课母本/教师专用预留题/M2-2021-Q11.md",
+          "资料/教学备课母本/教师专用预留题/M2-2021-Q12.md",
+          "资料/教学备课母本/教师专用预留题/M2-2021-Q13.md",
+          "资料/教学备课母本/教师专用预留题/M2-2021-Q14.md",
+          "资料/教学备课母本/教师专用预留题/M2-2021-Q15.md",
+          "资料/教学备课母本/教师专用预留题/M2-2021-Q16.md",
+          "资料/教学备课母本/教师专用预留题/M2-2021-Q17.md",
+          "资料/教学备课母本/教师专用预留题/M2-2021-Q18.md",
+          "资料/教学备课母本/教师专用预留题/M2-2021-Q19.md",
+          "资料/教学备课母本/教师专用预留题/M2-2021-Q20.md",
+          "资料/教学备课母本/教师专用预留题/M2-2021-Q22.md",
+          "资料/教学备课母本/教师专用预留题/M2-2022-Q01.md",
+          "资料/教学备课母本/教师专用预留题/M2-2022-Q02.md",
+          "资料/教学备课母本/教师专用预留题/M2-2022-Q03.md",
+          "资料/教学备课母本/教师专用预留题/M2-2022-Q04.md",
+          "资料/教学备课母本/教师专用预留题/M2-2022-Q05.md",
+          "资料/教学备课母本/教师专用预留题/M2-2022-Q06.md",
+          "资料/教学备课母本/教师专用预留题/M2-2022-Q07.md",
+          "资料/教学备课母本/教师专用预留题/M2-2022-Q08.md",
+          "资料/教学备课母本/教师专用预留题/M2-2022-Q09.md",
+          "资料/教学备课母本/教师专用预留题/M2-2022-Q10.md",
+          "资料/教学备课母本/教师专用预留题/M2-2022-Q11.md",
+          "资料/教学备课母本/教师专用预留题/M2-2022-Q12.md",
+          "资料/教学备课母本/教师专用预留题/M2-2022-Q13.md",
+          "资料/教学备课母本/教师专用预留题/M2-2022-Q14.md",
+          "资料/教学备课母本/教师专用预留题/M2-2022-Q15.md",
+          "资料/教学备课母本/教师专用预留题/M2-2022-Q16.md",
+          "资料/教学备课母本/教师专用预留题/M2-2022-Q17.md",
+          "资料/教学备课母本/教师专用预留题/M2-2022-Q18.md",
+          "资料/教学备课母本/教师专用预留题/M2-2022-Q19.md",
+          "资料/教学备课母本/教师专用预留题/M2-2022-Q20.md",
+          "资料/教学备课母本/教师专用预留题/M2-2022-Q21.md",
+          "资料/教学备课母本/教师专用预留题/M2-2022-Q22.md",
+          "资料/教学备课母本/教师专用预留题/M2-2023-Q02.md",
+          "资料/教学备课母本/教师专用预留题/M2-2025-Q04.md",
+          "资料/教学备课母本/教师专用预留题/M2-2026-Q01.md",
+          "资料/教学备课母本/教师专用预留题/M2-2026-Q02.md",
+          "资料/教学备课母本/教师专用预留题/M2-2026-Q03.md",
+          "资料/教学备课母本/教师专用预留题/M2-2026-Q04.md",
+          "资料/教学备课母本/教师专用预留题/M2-2026-Q05.md",
+          "资料/教学备课母本/教师专用预留题/M2-2026-Q06.md",
+          "资料/教学备课母本/教师专用预留题/M2-2026-Q09.md",
+          "资料/教学备课母本/教师专用预留题/M2-2026-Q10.md",
+          "资料/教学备课母本/教师专用预留题/M2-2026-Q11.md",
+          "资料/教学备课母本/教师专用预留题/M2-2026-Q12.md",
+          "资料/教学备课母本/教师专用预留题/M2-2026-Q13.md",
+          "资料/教学备课母本/教师专用预留题/M2-2026-Q14.md",
+          "资料/教学备课母本/教师专用预留题/M2-2026-Q15.md",
+          "资料/教学备课母本/教师专用预留题/M2-2026-Q17.md",
+          "资料/教学备课母本/教师专用预留题/M2-2026-Q18.md",
+          "资料/教学备课母本/教师专用预留题/M2-2026-Q19.md",
+          "资料/教学备课母本/教师专用预留题/M2-2026-Q20.md",
+          "资料/教学备课母本/教师专用预留题/M2-2026-Q21.md",
+          "资料/教学备课母本/教师专用预留题/M2-2026-Q22.md",
+          "资料/教学备课母本/有效备课修订.json",
+          "资料/教学备课母本/概念与方法/偏导与全微分的实际计算.md",
+          "资料/教学备课母本/概念与方法/基本初等函数与求导输入.md",
+          "资料/教学备课母本/概念与方法/奇偶性与对称积分接手.md",
+          "资料/教学备课母本/概念与方法/差商导数微分与链式求导完整讲练.md",
+          "资料/教学备课母本/概念与方法/方法覆盖对应.json",
+          "资料/教学备课母本/概念与方法/方法选择与边界.md",
+          "资料/教学备课母本/概念与方法/有界条件与微分方程真题应用.md",
+          "资料/教学备课母本/概念与方法/有限泰勒与抵消精度.md",
+          "资料/教学备课母本/概念与方法/极限比值与等价替换入口.md",
+          "资料/教学备课母本/概念与方法/洛必达合法使用与未定式转商.md",
+          "资料/教学备课母本/概念与方法/端点异常积分的换元实做.md",
+          "资料/教学备课母本/概念与方法/考纲子项对应.json",
+          "资料/教学备课母本/概念与方法/考纲子项概念与操作.md",
+          "资料/教学备课母本/逐日实施稿/入口.md",
+          "资料/教学备课母本/逐日实施稿/第01天.md",
+          "资料/教学备课母本/逐日实施稿/第02天.md",
+          "资料/教学备课母本/逐日实施稿/第03天.md",
+          "资料/教学备课母本/逐日实施稿/第04天.md",
+          "资料/教学备课母本/逐日实施稿/第05天.md",
+          "资料/教学备课母本/逐日实施稿/第06天.md",
+          "资料/教学备课母本/逐日实施稿/第07天.md",
+          "资料/教学备课母本/逐日实施稿/第08天.md",
+          "资料/教学备课母本/逐日实施稿/第09天.md",
+          "资料/教学备课母本/逐日实施稿/第10天.md",
+          "资料/教学备课母本/逐日实施稿/第11天.md",
+          "资料/教学备课母本/逐日实施稿/第12天.md",
+          "资料/教学备课母本/逐日实施稿/第13天.md",
+          "资料/教学备课母本/逐日实施稿/第14天.md",
+          "资料/教学备课母本/逐日实施稿/第15天.md",
+          "资料/教学备课母本/逐日实施稿/第16天.md",
+          "资料/教学备课母本/逐日实施稿/第17天.md",
+          "资料/教学备课母本/逐日实施稿/第18天.md",
+          "资料/教学备课母本/逐日实施稿/第19天.md",
+          "资料/教学备课母本/逐日实施稿/第20天.md",
+          "资料/教学备课母本/逐日实施稿/第21天.md",
+          "资料/教学备课母本/逐日实施稿/第22天.md",
+          "资料/教学备课母本/逐日实施稿/第23天.md",
+          "资料/教学备课母本/逐日实施稿/第24天.md",
+          "资料/教学备课母本/逐日实施稿/第25天.md",
+          "资料/教学备课母本/逐日实施稿/第26天.md",
+          "资料/教学备课母本/逐日实施稿/第27天.md",
+          "资料/教学备课母本/逐日实施稿/第28天.md",
+          "资料/教学备课母本/逐题备课/M2-2016-Q01.md",
+          "资料/教学备课母本/逐题备课/M2-2016-Q02.md",
+          "资料/教学备课母本/逐题备课/M2-2016-Q03.md",
+          "资料/教学备课母本/逐题备课/M2-2016-Q05.md",
+          "资料/教学备课母本/逐题备课/M2-2016-Q06.md",
+          "资料/教学备课母本/逐题备课/M2-2016-Q07.md",
+          "资料/教学备课母本/逐题备课/M2-2016-Q08.md",
+          "资料/教学备课母本/逐题备课/M2-2016-Q09.md",
+          "资料/教学备课母本/逐题备课/M2-2016-Q10.md",
+          "资料/教学备课母本/逐题备课/M2-2016-Q11.md",
+          "资料/教学备课母本/逐题备课/M2-2016-Q12.md",
+          "资料/教学备课母本/逐题备课/M2-2016-Q13.md",
+          "资料/教学备课母本/逐题备课/M2-2016-Q14.md",
+          "资料/教学备课母本/逐题备课/M2-2016-Q15.md",
+          "资料/教学备课母本/逐题备课/M2-2016-Q16.md",
+          "资料/教学备课母本/逐题备课/M2-2016-Q17.md",
+          "资料/教学备课母本/逐题备课/M2-2016-Q18.md",
+          "资料/教学备课母本/逐题备课/M2-2016-Q19.md",
+          "资料/教学备课母本/逐题备课/M2-2016-Q20.md",
+          "资料/教学备课母本/逐题备课/M2-2016-Q21.md",
+          "资料/教学备课母本/逐题备课/M2-2016-Q22.md",
+          "资料/教学备课母本/逐题备课/M2-2016-Q23.md",
+          "资料/教学备课母本/逐题备课/M2-2017-Q01.md",
+          "资料/教学备课母本/逐题备课/M2-2017-Q02.md",
+          "资料/教学备课母本/逐题备课/M2-2017-Q03.md",
+          "资料/教学备课母本/逐题备课/M2-2017-Q04.md",
+          "资料/教学备课母本/逐题备课/M2-2017-Q05.md",
+          "资料/教学备课母本/逐题备课/M2-2017-Q06.md",
+          "资料/教学备课母本/逐题备课/M2-2017-Q07.md",
+          "资料/教学备课母本/逐题备课/M2-2017-Q08.md",
+          "资料/教学备课母本/逐题备课/M2-2017-Q10.md",
+          "资料/教学备课母本/逐题备课/M2-2017-Q11.md",
+          "资料/教学备课母本/逐题备课/M2-2017-Q12.md",
+          "资料/教学备课母本/逐题备课/M2-2017-Q13.md",
+          "资料/教学备课母本/逐题备课/M2-2017-Q14.md",
+          "资料/教学备课母本/逐题备课/M2-2017-Q15.md",
+          "资料/教学备课母本/逐题备课/M2-2017-Q16.md",
+          "资料/教学备课母本/逐题备课/M2-2017-Q17.md",
+          "资料/教学备课母本/逐题备课/M2-2017-Q18.md",
+          "资料/教学备课母本/逐题备课/M2-2017-Q19.md",
+          "资料/教学备课母本/逐题备课/M2-2017-Q20.md",
+          "资料/教学备课母本/逐题备课/M2-2017-Q21.md",
+          "资料/教学备课母本/逐题备课/M2-2017-Q22.md",
+          "资料/教学备课母本/逐题备课/M2-2017-Q23.md",
+          "资料/教学备课母本/逐题备课/M2-2018-Q01.md",
+          "资料/教学备课母本/逐题备课/M2-2018-Q02.md",
+          "资料/教学备课母本/逐题备课/M2-2018-Q04.md",
+          "资料/教学备课母本/逐题备课/M2-2018-Q05.md",
+          "资料/教学备课母本/逐题备课/M2-2018-Q06.md",
+          "资料/教学备课母本/逐题备课/M2-2018-Q07.md",
+          "资料/教学备课母本/逐题备课/M2-2018-Q08.md",
+          "资料/教学备课母本/逐题备课/M2-2018-Q10.md",
+          "资料/教学备课母本/逐题备课/M2-2018-Q11.md",
+          "资料/教学备课母本/逐题备课/M2-2018-Q12.md",
+          "资料/教学备课母本/逐题备课/M2-2018-Q13.md",
+          "资料/教学备课母本/逐题备课/M2-2018-Q14.md",
+          "资料/教学备课母本/逐题备课/M2-2018-Q15.md",
+          "资料/教学备课母本/逐题备课/M2-2018-Q16.md",
+          "资料/教学备课母本/逐题备课/M2-2018-Q17.md",
+          "资料/教学备课母本/逐题备课/M2-2018-Q18.md",
+          "资料/教学备课母本/逐题备课/M2-2018-Q19.md",
+          "资料/教学备课母本/逐题备课/M2-2018-Q20.md",
+          "资料/教学备课母本/逐题备课/M2-2018-Q21.md",
+          "资料/教学备课母本/逐题备课/M2-2018-Q22.md",
+          "资料/教学备课母本/逐题备课/M2-2018-Q23.md",
+          "资料/教学备课母本/逐题备课/M2-2019-Q01.md",
+          "资料/教学备课母本/逐题备课/M2-2019-Q02.md",
+          "资料/教学备课母本/逐题备课/M2-2019-Q03.md",
+          "资料/教学备课母本/逐题备课/M2-2019-Q04.md",
+          "资料/教学备课母本/逐题备课/M2-2019-Q05.md",
+          "资料/教学备课母本/逐题备课/M2-2019-Q06.md",
+          "资料/教学备课母本/逐题备课/M2-2019-Q07.md",
+          "资料/教学备课母本/逐题备课/M2-2019-Q08.md",
+          "资料/教学备课母本/逐题备课/M2-2019-Q09.md",
+          "资料/教学备课母本/逐题备课/M2-2019-Q10.md",
+          "资料/教学备课母本/逐题备课/M2-2019-Q11.md",
+          "资料/教学备课母本/逐题备课/M2-2019-Q12.md",
+          "资料/教学备课母本/逐题备课/M2-2019-Q13.md",
+          "资料/教学备课母本/逐题备课/M2-2019-Q14.md",
+          "资料/教学备课母本/逐题备课/M2-2019-Q15.md",
+          "资料/教学备课母本/逐题备课/M2-2019-Q16.md",
+          "资料/教学备课母本/逐题备课/M2-2019-Q17.md",
+          "资料/教学备课母本/逐题备课/M2-2019-Q18.md",
+          "资料/教学备课母本/逐题备课/M2-2019-Q19.md",
+          "资料/教学备课母本/逐题备课/M2-2019-Q20.md",
+          "资料/教学备课母本/逐题备课/M2-2019-Q21.md",
+          "资料/教学备课母本/逐题备课/M2-2019-Q22.md",
+          "资料/教学备课母本/逐题备课/M2-2019-Q23.md",
+          "资料/教学备课母本/逐题备课/M2-2020-Q01.md",
+          "资料/教学备课母本/逐题备课/M2-2020-Q03.md",
+          "资料/教学备课母本/逐题备课/M2-2020-Q04.md",
+          "资料/教学备课母本/逐题备课/M2-2020-Q05.md",
+          "资料/教学备课母本/逐题备课/M2-2020-Q06.md",
+          "资料/教学备课母本/逐题备课/M2-2020-Q07.md",
+          "资料/教学备课母本/逐题备课/M2-2020-Q08.md",
+          "资料/教学备课母本/逐题备课/M2-2020-Q09.md",
+          "资料/教学备课母本/逐题备课/M2-2020-Q10.md",
+          "资料/教学备课母本/逐题备课/M2-2020-Q11.md",
+          "资料/教学备课母本/逐题备课/M2-2020-Q12.md",
+          "资料/教学备课母本/逐题备课/M2-2020-Q13.md",
+          "资料/教学备课母本/逐题备课/M2-2020-Q14.md",
+          "资料/教学备课母本/逐题备课/M2-2020-Q15.md",
+          "资料/教学备课母本/逐题备课/M2-2020-Q16.md",
+          "资料/教学备课母本/逐题备课/M2-2020-Q17.md",
+          "资料/教学备课母本/逐题备课/M2-2020-Q18.md",
+          "资料/教学备课母本/逐题备课/M2-2020-Q19.md",
+          "资料/教学备课母本/逐题备课/M2-2020-Q20.md",
+          "资料/教学备课母本/逐题备课/M2-2020-Q21.md",
+          "资料/教学备课母本/逐题备课/M2-2020-Q22.md",
+          "资料/教学备课母本/逐题备课/M2-2020-Q23.md",
+          "资料/教学备课母本/逐题备课/M2-2023-Q01.md",
+          "资料/教学备课母本/逐题备课/M2-2023-Q03.md",
+          "资料/教学备课母本/逐题备课/M2-2023-Q04.md",
+          "资料/教学备课母本/逐题备课/M2-2023-Q05.md",
+          "资料/教学备课母本/逐题备课/M2-2023-Q07.md",
+          "资料/教学备课母本/逐题备课/M2-2023-Q08.md",
+          "资料/教学备课母本/逐题备课/M2-2023-Q09.md",
+          "资料/教学备课母本/逐题备课/M2-2023-Q10.md",
+          "资料/教学备课母本/逐题备课/M2-2023-Q11.md",
+          "资料/教学备课母本/逐题备课/M2-2023-Q12.md",
+          "资料/教学备课母本/逐题备课/M2-2023-Q13.md",
+          "资料/教学备课母本/逐题备课/M2-2023-Q14.md",
+          "资料/教学备课母本/逐题备课/M2-2023-Q15.md",
+          "资料/教学备课母本/逐题备课/M2-2023-Q16.md",
+          "资料/教学备课母本/逐题备课/M2-2023-Q17.md",
+          "资料/教学备课母本/逐题备课/M2-2023-Q18.md",
+          "资料/教学备课母本/逐题备课/M2-2023-Q19.md",
+          "资料/教学备课母本/逐题备课/M2-2023-Q20.md",
+          "资料/教学备课母本/逐题备课/M2-2023-Q21.md",
+          "资料/教学备课母本/逐题备课/M2-2023-Q22.md",
+          "资料/教学备课母本/逐题备课/M2-2024-Q01.md",
+          "资料/教学备课母本/逐题备课/M2-2024-Q02.md",
+          "资料/教学备课母本/逐题备课/M2-2024-Q03.md",
+          "资料/教学备课母本/逐题备课/M2-2024-Q04.md",
+          "资料/教学备课母本/逐题备课/M2-2024-Q05.md",
+          "资料/教学备课母本/逐题备课/M2-2024-Q06.md",
+          "资料/教学备课母本/逐题备课/M2-2024-Q07.md",
+          "资料/教学备课母本/逐题备课/M2-2024-Q08.md",
+          "资料/教学备课母本/逐题备课/M2-2024-Q09.md",
+          "资料/教学备课母本/逐题备课/M2-2024-Q10.md",
+          "资料/教学备课母本/逐题备课/M2-2024-Q11.md",
+          "资料/教学备课母本/逐题备课/M2-2024-Q12.md",
+          "资料/教学备课母本/逐题备课/M2-2024-Q13.md",
+          "资料/教学备课母本/逐题备课/M2-2024-Q14.md",
+          "资料/教学备课母本/逐题备课/M2-2024-Q15.md",
+          "资料/教学备课母本/逐题备课/M2-2024-Q16.md",
+          "资料/教学备课母本/逐题备课/M2-2024-Q17.md",
+          "资料/教学备课母本/逐题备课/M2-2024-Q18.md",
+          "资料/教学备课母本/逐题备课/M2-2024-Q19.md",
+          "资料/教学备课母本/逐题备课/M2-2024-Q20.md",
+          "资料/教学备课母本/逐题备课/M2-2024-Q21.md",
+          "资料/教学备课母本/逐题备课/M2-2024-Q22.md",
+          "资料/教学备课母本/逐题备课/M2-2025-Q01.md",
+          "资料/教学备课母本/逐题备课/M2-2025-Q02.md",
+          "资料/教学备课母本/逐题备课/M2-2025-Q03.md",
+          "资料/教学备课母本/逐题备课/M2-2025-Q05.md",
+          "资料/教学备课母本/逐题备课/M2-2025-Q06.md",
+          "资料/教学备课母本/逐题备课/M2-2025-Q08.md",
+          "资料/教学备课母本/逐题备课/M2-2025-Q09.md",
+          "资料/教学备课母本/逐题备课/M2-2025-Q10.md",
+          "资料/教学备课母本/逐题备课/M2-2025-Q11.md",
+          "资料/教学备课母本/逐题备课/M2-2025-Q12.md",
+          "资料/教学备课母本/逐题备课/M2-2025-Q13.md",
+          "资料/教学备课母本/逐题备课/M2-2025-Q14.md",
+          "资料/教学备课母本/逐题备课/M2-2025-Q15.md",
+          "资料/教学备课母本/逐题备课/M2-2025-Q16.md",
+          "资料/教学备课母本/逐题备课/M2-2025-Q17.md",
+          "资料/教学备课母本/逐题备课/M2-2025-Q18.md",
+          "资料/教学备课母本/逐题备课/M2-2025-Q19.md",
+          "资料/教学备课母本/逐题备课/M2-2025-Q20.md",
+          "资料/教学备课母本/逐题备课/M2-2025-Q21.md",
+          "资料/教学备课母本/逐题备课/M2-2025-Q22.md",
+          "资料/教学备课母本/逐题教师备课.json",
+          "资料/教学备课母本/首课与前五天/2016Q02-分段原函数完整讲练.md",
+          "资料/教学备课母本/首课与前五天/2016Q13-距离变化率完整讲练.md",
+          "资料/教学备课母本/首课与前五天/2018Q23P01-列变换参数完整讲练.md",
+          "资料/教学备课母本/首课与前五天/前五天前置与容量复核.md",
+          "资料/教学备课母本/首课与前五天/前五天原题与解法.md",
+          "资料/教学备课母本/首课与前五天/首日教学实施稿.md",
+          "资料/数据/方法与组合总表.json"
+        ],
+        "learningChanged": [
+          "学习记录/三方卡点逐项闭环表.md",
+          "学习记录/个人学习档案.md",
+          "学习记录/学习事件记录.md",
+          "学习记录/教学问题与改进记录.md",
+          "学习记录/教师问题与整改表.md",
+          "学习记录/系统状态.json",
+          "学习记录/阶段学习小结.md",
+          "方案/课堂执行/课前证据复用与正式首日接续.json",
+          "方案/课堂执行/课前证据复用与正式首日接续.md"
+        ],
+        "learningExtra": [
+          "学习记录/中期小卷状态.json",
+          "学习记录/冲刺段排布.json",
+          "学习记录/每日实际用时.json",
+          "学习记录/进度看板.json"
+        ]
+      }
+    },
+    {
+      "command": "python3 -B 开课简报.py --核入口",
+      "exitCode": 0,
+      "result": {
+        "passed": true,
+        "day": 3,
+        "source": "S2实时入口",
+        "problems": []
+      }
+    },
+    {
+      "command": "维护归档核验.check(work,batch,base)",
+      "exitCode": 0,
+      "result": {
+        "passed": true,
+        "batch": "20261116-D2Fix-课堂反馈讲稿整改",
+        "base": "facaf0eca9bf2923011bfd206a230bb35d006350",
+        "totalBytes": 16801875,
+        "singleBeforeBytes": 16563230,
+        "evidenceBytes": 238645,
+        "extraLargeSourceCopies": [],
+        "largeReports": [],
+        "historyPolicy": "只读旧包与基线，不重写历史；原字节守恒由同批不变项核验另核"
+      }
+    }
+  ],
+  "notLearningEvidence": true,
+  "actualCommandChecksPassed": true
+}

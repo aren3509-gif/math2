@@ -1,0 +1,134 @@
+{
+  "batch": "20261116-D2Fix-课堂反馈讲稿整改",
+  "passed": true,
+  "acceptanceMode": "direct_update_no_restore_user_requested",
+  "restorationPerformed": false,
+  "archiveCreated": false,
+  "acceptedInputDigest": "5cf7131bf60fe265c49585129da18f0b0f20c2685e4ff89fb33d05bb3937e2bf",
+  "verificationSha256": "089115d2a12783107cfe647cee562dbef8fa21bbb50b4d36f47bf664258862b4",
+  "independentReviewEmbedded": true,
+  "independentReviewByOtherSide": "GPT未参与施工方独立复核通过",
+  "completedAt": "2026-11-16T05:23:04+08:00",
+  "substantiveChecksPassed": true,
+  "actualCommandChecksPassed": true,
+  "ledgerStatistics": [
+    454,
+    8982,
+    300,
+    30
+  ],
+  "notLearningEvidence": true,
+  "releaseAndRemoteReadback": "实际保存输出单独报告，不在提交前冒称推送或释放",
+  "finalMetadataIndependentReview": {
+    "reviewer": "GPT未参与施工的独立复核代理",
+    "reviewedAtUTC": "2026-11-15T21:23:48.869487+00:00",
+    "passed": true,
+    "passedScope": "三回执关联、当前源及清单、已接受输入摘要、定向回执SHA、接受状态镜像与5项实际命令结果；不重复不变数学。",
+    "checks": [
+      {
+        "check": "三回执同批且状态指向实际存在路径",
+        "passed": true
+      },
+      {
+        "check": "本轮说明54源及52新PNG当前SHA全部相符",
+        "passed": true,
+        "sources": 54,
+        "figures": 52
+      },
+      {
+        "check": "定向回执104项sourceHashes当前字节全部相符",
+        "passed": true,
+        "count": 104
+      },
+      {
+        "check": "当前版本清单1106项当前字节全部相符",
+        "passed": true,
+        "count": 1106
+      },
+      {
+        "check": "三份先前独审原样内嵌且各passed",
+        "passed": true
+      },
+      {
+        "check": "acceptedInputDigest等于现行算法重算及ready实际结果",
+        "passed": true,
+        "actual": "5cf7131bf60fe265c49585129da18f0b0f20c2685e4ff89fb33d05bb3937e2bf"
+      },
+      {
+        "check": "verificationSha256等于当前定向回执实际SHA",
+        "passed": true,
+        "actual": "089115d2a12783107cfe647cee562dbef8fa21bbb50b4d36f47bf664258862b4"
+      },
+      {
+        "check": "activeMaintenance=lastCompletedMaintenance且state_view幂等",
+        "passed": true,
+        "overallAccepted": true,
+        "preparationAuditComplete": true
+      },
+      {
+        "check": "归档根仅三回执和说明，修改前目录47文件",
+        "passed": true,
+        "rootFiles": [
+          "定向验收结果.json",
+          "最终更新验收结果.json",
+          "本轮说明.json",
+          "说明.md"
+        ],
+        "beforeFiles": 47
+      },
+      {
+        "check": "主控提供ready/仓库续接/归档/第3天入口实际结果passed",
+        "passed": true,
+        "independentlyReranTheseCommands": false,
+        "briefDay": 3
+      },
+      {
+        "check": "五项实际命令exit0且result.passed=true，最终实测标记true",
+        "passed": true,
+        "commands": [
+          {
+            "command": "python3 -B phone_runtime.py ready",
+            "exitCode": 0,
+            "passed": true
+          },
+          {
+            "command": "python3 -B 接收核验.py --resume",
+            "exitCode": 0,
+            "passed": true
+          },
+          {
+            "command": "python3 -I -B 工具/仓库续接核验.py",
+            "exitCode": 0,
+            "passed": true
+          },
+          {
+            "command": "python3 -B 开课简报.py --核入口",
+            "exitCode": 0,
+            "passed": true
+          },
+          {
+            "command": "维护归档核验.check(work,batch,base)",
+            "exitCode": 0,
+            "passed": true
+          }
+        ]
+      },
+      {
+        "check": "157个显式保存文件与当前全部改动/新文件精确一致且实际存在",
+        "passed": true,
+        "count": 157
+      }
+    ],
+    "findings": [],
+    "repositoryMutatedByReviewer": false,
+    "reviewedVerificationSha256": "089115d2a12783107cfe647cee562dbef8fa21bbb50b4d36f47bf664258862b4"
+  },
+  "saveDryRun": {
+    "passed": true,
+    "checks": 3,
+    "release": true,
+    "explicitUserFiles": 157,
+    "automaticLockFile": 1,
+    "notActualPushOrRelease": true
+  }
+}

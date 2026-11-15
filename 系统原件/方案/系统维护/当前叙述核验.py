@@ -46,11 +46,11 @@ def first_day_facts(root):
     c_range, e_range = f'{cids[0]}—{cids[-1]}', f'{trial_eids[0]}—{trial_eids[-1]}'
     day = state['dailyRecords']['enteredNaturalDay'] or 0
     dates = [state.get('formalTeachingStartDate'), state.get('formalTeachingEndDate')]
-    status = f"正式{'已开课' if started else '未开课'}，当前正式自然日{day}；起止日期{'为空' if not any(dates) else '、'.join(str(x or '空') for x in dates)}。"
+    status = f"正式{'已开课' if started else '未开课'}，当前待续第{task.get('contentDay', day)}天；课次由用户明确开课口令指定，不按自然日期追赶。原登记日期{'为空' if not any(dates) else '、'.join(str(x or '空') for x in dates)}仅作历史记录。"
     stop = f"历史试课停点：{trial_eids[-1]}；当前任务证据：{task['lastEvidence']}；试课暂停：{'是' if state.get('trialPaused') else '否'}；当前主题：{task['currentTopic']}。下一动作：{task['nextAction']}"
     evidence = f'{c_range}及{e_range}保留原答、帮助和接触史；试课不抵扣正式内容或分钟，不推定独立、保持或迁移。'
     minutes = sum(e['minutes'] for e in first)
-    budget = f'首日完整准备基准为{minutes}分钟，由当前逐日执行事件中day=1的全部事件求和；3/4/5小时截止按当前事件账本，不以短窗口截取合计代替全日基准，不预填试课节省。正式30自然日不延长，超时保留具体任务及真实返回占用。'
+    budget = f'首日完整准备基准为{minutes}分钟，由当前逐日执行事件中day=1的全部事件求和；3/4/5小时截止按当前事件账本，不以短窗口截取合计代替全日基准，不预填试课节省。保留原30个教学课次及总预算；日期不自动推进课次，超时保留具体任务及真实返回占用。'
     return {'minutes': minutes, 'eventIds': [e['id'] for e in first], 'sessionEvidenceIds': cids,
             'interactionEvidenceIds': trial_eids, 'lastEvidence': task['lastEvidence'],
             'lastTrialEvidence': trial_eids[-1],
@@ -65,7 +65,7 @@ def first_day_json_view(root, current):
     """兼容原正式执行字段；只同步当前事实，不删除旧动作与帮助身份。"""
     facts = first_day_facts(root)
     result = copy.deepcopy(current)
-    result['formalStartGate'] = '用户于2026-11-10明确正式开课并设日历；正式状态与停点读取学习记录/系统状态.json，准备接受不改变开课状态。'
+    result['formalStartGate'] = '用户于2026-11-10明确正式开课；日期保留历史身份，当前课次按用户明确口令与真实停点接续，不按自然日追赶，准备接受不改变学习事实。'
     result['basis'] = facts['evidence']
     result['baseline']['day'] = 1
     result['baseline']['minutes'] = facts['minutes']
@@ -214,7 +214,7 @@ def render(template, root, config, ctx=None):
                 rows.append('')
             return '\n'.join(rows).rstrip()
         if field == 'syllabus' and key == 'all':
-            rows = ['| 要求ID | 要求摘要 | 本版关联自然日 |', '|---|---|---|']
+            rows = ['| 要求ID | 要求摘要 | 本版关联课次 |', '|---|---|---|']
             for rid, title in config['syllabusTitles'].items():
                 days = sorted({day for x in items if x['requirementId'] == rid for day in x['plannedDays']})
                 assert days, rid
