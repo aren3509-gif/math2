@@ -1,0 +1,1260 @@
+{
+  "batch": "20261116-D2补充-ABCD",
+  "base": "7352dc6e45c089de92a8b339dceebb42af771352",
+  "passed": true,
+  "contentIndependentReview": {
+    "reviewer": "GPT未参与施工的独立复核代理",
+    "taskBase": "7352dc6e45c089de92a8b339dceebb42af771352",
+    "reviewedAtUTC": "2026-11-15T21:58:17.082421+00:00",
+    "passed": true,
+    "scope": "仅交接补充A—D的5篇当前稿变更及3新图；另短核V04证据句。复用旧稿及旧图既有审查，不重审未改内容。",
+    "byItem": [
+      {
+        "item": "A",
+        "passed": true,
+        "path": "系统原件/资料/教学备课母本/首课与前五天/2016Q13-距离变化率完整讲练.md",
+        "evidence": "只按用户指定替换2处求导条件，加入当x>0时u=x²+x⁶>0；为指定正x位置附近求导的充分条件。全文附近仅余第36行读图场景。两次替换外逐字节等于接手基线，原接手/规范/题目不动。"
+      },
+      {
+        "item": "B",
+        "passed": true,
+        "evidence": "按23个具体图路径逐一核图前句：消元19处、逆稿A示范/倍乘2处、方程组2处。交换写整行/列换位，非零倍乘写每格乘数，倍加写行/列与具体倍数，含增广右端同步操作；不把已存在零误说成新得到零。23张旧图与基线字节完全一致。逆稿N另3处图与注由C连带换为当前步骤。",
+        "count": 23,
+        "oldFigureBytesUnchanged": true
+      },
+      {
+        "item": "C",
+        "passed": true,
+        "evidence": "主法节首逐字有用户三步口令。主示范A明确框下已零、消上方、方框1无需再变。N先核det=6，第一步不操作；第二步以框3消上方1，倍数1/3；第三步整行依次除2、除3。每次操作有竖算、完整新矩阵和同步右端说明，不把归一冒充消零。受助接手题及等待边界保持，不额外加题。",
+        "independentExactArithmetic": {
+          "afterEliminateAbove": [
+            [
+              "2",
+              "0",
+              "1",
+              "-1/3"
+            ],
+            [
+              "0",
+              "3",
+              "0",
+              "1"
+            ]
+          ],
+          "afterRow1Divide2": [
+            [
+              "1",
+              "0",
+              "1/2",
+              "-1/6"
+            ],
+            [
+              "0",
+              "3",
+              "0",
+              "1"
+            ]
+          ],
+          "afterRow2Divide3": [
+            [
+              "1",
+              "0",
+              "1/2",
+              "-1/6"
+            ],
+            [
+              "0",
+              "1",
+              "0",
+              "1/3"
+            ]
+          ],
+          "leftAndRightProductIdentity": true
+        },
+        "visualInspection": "三张图均已逐张实看；原矩阵、目标红1、蓝框3、1/3倍、整行除2/3、全部数字/符号/分式、灰格零及竖线两边与正文对应正确。",
+        "outsideChangedSections": "主示范与N核答两节外，仅B指定倍乘图注1处改变，其余字节保持。"
+      },
+      {
+        "item": "D",
+        "passed": true,
+        "evidence": "仅第7段一段文字变化：本步目标准确为第3行第1个数变0，补既不相反也不相同时2÷1=2倍。原第3行减2倍第1行的结果(0,-4,1)与新目标一致；未再承诺本步只剩一个非零数，原公式和两图未变。"
+      },
+      {
+        "item": "V04",
+        "passed": true,
+        "evidence": "学生精确式仍漏原值4，教师用此句指出并给规范答卷；本条学生改对效果待真实接手验证。只改框架证据一句，正式记录和原答未改；首轮失败与关闭记录保留在摘要报告。"
+      }
+    ],
+    "currentSourceManifest": [
+      {
+        "path": "系统原件/资料/教学备课母本/首课与前五天/2016Q13-距离变化率完整讲练.md",
+        "sha256": "174eda3c2ca516d4258a5cf12465b05d0380bf7b2c0a9350053c036632a98603"
+      },
+      {
+        "path": "系统原件/资料/教学备课母本/M1概念实做/线代-D03-消元秩与等价.md",
+        "sha256": "033ba18451e3d74bee7ef2475823e6e2f5b98cd150c60497970cb7425fe847ee"
+      },
+      {
+        "path": "系统原件/资料/教学备课母本/M1概念实做/线代-D03-逆伴随与分块.md",
+        "sha256": "1c3b9a4fca182f866784fa8585aa35f6fed72c01d1b2e2045a1f847c3313177c"
+      },
+      {
+        "path": "系统原件/资料/教学备课母本/M1概念实做/线代-D04-方程组与通解.md",
+        "sha256": "8a89d9693ddaabe7ddf805bc447ca83a9b662e8a205fd2514ad8789fa6514389"
+      },
+      {
+        "path": "系统原件/资料/教学备课母本/M1概念实做/线代-D02-行列式与余子式.md",
+        "sha256": "6abf4ad8c4163d827b75bb41cc2696caef78e15fd9cddc5fe1bd2608c25aeaa1"
+      }
+    ],
+    "frameworkSHA256": "c07d4192e36e4a8be206c87ff5abef6da530a004cf9355fd0a7c82d9bc5d109e",
+    "newFigures": [
+      {
+        "path": "系统原件/资料/图解/教学准备/D2补充-C-01-先消上方.png",
+        "sha256": "ec4f9323d7fa4b6e5606308db02c259c10c5667aaaaf607dd96a228f89f5e763",
+        "actuallyViewed": true,
+        "passedVisual": true
+      },
+      {
+        "path": "系统原件/资料/图解/教学准备/D2补充-C-02-最后第一行除以2.png",
+        "sha256": "a26755a709571fa4d5e087ebe0d08609d99a62a15d32d44be181da736141b92a",
+        "actuallyViewed": true,
+        "passedVisual": true
+      },
+      {
+        "path": "系统原件/资料/图解/教学准备/D2补充-C-03-最后第二行除以3.png",
+        "sha256": "f318b9b917e47c9d01f9a0455122d08ad7bb6495fa78cec50ae18064cb19b7a1",
+        "actuallyViewed": true,
+        "passedVisual": true
+      }
+    ],
+    "protectedBoundaries": {
+      "AAndDAndBEliminationSystemsOnlyExactRequestedTextReplacements": true,
+      "old23FiguresExactBaseBytes": true,
+      "inverseOutsideTwoCSectionsOnlyOneBCaptionChanged": true,
+      "lineEndingsPreserved": true,
+      "sessionEvidenceAndTeachingInteractionEventsUnchanged": true,
+      "learningEventRecordExactBaseBytes": true,
+      "noAddedLearningOrTimingFacts": true
+    },
+    "authorReportBoundary": "/tmp/math2-supp-abd-changes.json现源SHA与当前5稿一致；C算验报告的sourceSHA256为施工阶段字节，与合并B图注后的现逆稿不同，当前权威以本报告实读SHA为准，不为匹配旧作者阶段报告改历史。",
+    "findings": [],
+    "pendingControllerIntegration": [
+      "重绑当前5稿及3新图的实际消费者、哈希/版本清单，并登记V04规则摘要实际字节。",
+      "混合作者摘要的正式确认与最终回执/通用验收由主控完成；本报告未声明已发布。"
+    ],
+    "notClaiming": "未重审旧18稿全体、未把教师备课认成学生学习、未修改仓库或学习记录。",
+    "repositoryMutatedByReviewer": false
+  },
+  "summaryContentIndependentReview": {
+    "reviewer": "GPT只读独立代理复核，未修改仓库或学习记录",
+    "taskBase": "7352dc6e45c089de92a8b339dceebb42af771352",
+    "reviewBaseline": "73a678ad9064203e6f8096bc0652dee3484021f5",
+    "reviewedAtUTC": "2026-11-15T21:58:17.082421+00:00",
+    "passed": true,
+    "scope": "D2Fix与Claude 2f6b11f两批业务摘要，合3次pending登记、16份规则差分及对应完整条；不重审旧18篇数学稿，A—D本轮五稿待主控冻结再审。",
+    "pendingRegistrations": [
+      {
+        "by": "GPT",
+        "at": "2026-11-16T05:09:11+08:00",
+        "note": "用户最终第2天11条和指定课次规则；日结五步正文仅AGENTS/CLAUDE/进度说明/讲课框架，依用户要求简报不写此正文，仅登记覆盖改动，授课读四入口最新原文。",
+        "files": [
+          "AGENTS.md",
+          "CLAUDE.md",
+          "开课简报.py",
+          "进度/进度说明.md",
+          "进度/讲课框架.md",
+          "系统原件/AGENTS.md",
+          "系统原件/方案/教学规则.md",
+          "系统原件/方案/30天带学规划.md",
+          "系统原件/方案/每日教学安排.md",
+          "系统原件/方案/课堂执行/正式教学新会话交接.md",
+          "系统原件/方案/课堂执行/教学执行与接续检查.md",
+          "系统原件/方案/课堂执行/已认可讲解与课堂组织基准.md",
+          "系统原件/方案/课堂执行/课堂启动与提交约定.md",
+          "系统原件/方案/课堂执行/实施与个人档案口径.md",
+          "系统原件/方案/课堂执行/同类训练组织.md",
+          "系统原件/方案/课堂执行/T1训练与课堂落实.md"
+        ]
+      },
+      {
+        "by": "GPT",
+        "at": "2026-11-16T05:17:11+08:00",
+        "note": "独立复核后将规划恢复原CRLF，正文与已登记摘要相同；只重新登记实际字节。",
+        "files": [
+          "系统原件/方案/30天带学规划.md"
+        ]
+      },
+      {
+        "by": "Claude",
+        "at": "2026-11-16T05:39:06+08:00",
+        "note": "复核D2Fix后：摘要第1条补回日号不一致先告诉用户；第10条补日结三方复盘五步要点；第八节补昨日改进报告行；进度说明与AGENTS恢复大改先问；讲课框架增已验证有效做法V01—V06并注明日结四步与五步关系",
+        "files": [
+          "AGENTS.md",
+          "开课简报.py",
+          "进度/进度说明.md",
+          "进度/讲课框架.md"
+        ]
+      }
+    ],
+    "fileManifest": [
+      {
+        "path": "AGENTS.md",
+        "sha256": "5098a44653d82b1b0ec6f8c463b19fc93292422ee9d93074187d4c4f28e18e40",
+        "reading": "只读改动：git diff 73a678ad9064 -- AGENTS.md，改动涉及的条目回原文读完整条",
+        "latestPendingCoversCurrentBytes": true,
+        "fullDiffAndAffectedClauseRead": true
+      },
+      {
+        "path": "CLAUDE.md",
+        "sha256": "856c94f3baa2bf36fb6d2ae132a2cf5078ff1bbc888df943f1779aeda57a2212",
+        "reading": "只读改动：git diff 73a678ad9064 -- CLAUDE.md，改动涉及的条目回原文读完整条",
+        "latestPendingCoversCurrentBytes": true,
+        "fullDiffAndAffectedClauseRead": true
+      },
+      {
+        "path": "开课简报.py",
+        "sha256": "99021f99477b1209c0f3ca0dbbdd1936629c6adb35cef8ca521e6803e880f2f7",
+        "reading": "只读改动：git diff 73a678ad9064 -- 开课简报.py，改动涉及的条目回原文读完整条",
+        "latestPendingCoversCurrentBytes": true,
+        "fullDiffAndAffectedClauseRead": true
+      },
+      {
+        "path": "进度/进度说明.md",
+        "sha256": "11f86a33117725f79a8244438954d3418f3365e16f5291619a5fbe5d29126a99",
+        "reading": "只读改动：git diff 73a678ad9064 -- 进度/进度说明.md，改动涉及的条目回原文读完整条",
+        "latestPendingCoversCurrentBytes": true,
+        "fullDiffAndAffectedClauseRead": true
+      },
+      {
+        "path": "进度/讲课框架.md",
+        "sha256": "c07d4192e36e4a8be206c87ff5abef6da530a004cf9355fd0a7c82d9bc5d109e",
+        "reading": "只读改动：git diff 73a678ad9064 -- 进度/讲课框架.md，改动涉及的条目回原文读完整条",
+        "latestPendingCoversCurrentBytes": true,
+        "fullDiffAndAffectedClauseRead": true,
+        "previousReviewSHA256": "cedadd67671f506aef8db3b7bd4d94e7c2bbacf74e747a163de4010dc1ebc6ef",
+        "afterV04OnlyOneReplacementVerified": true
+      },
+      {
+        "path": "系统原件/AGENTS.md",
+        "sha256": "2e13e58af9db591e66aed67dd9dd976b1ea000fe292f3fe098bbc9fe107e7f34",
+        "reading": "只读改动：git diff 73a678ad9064 -- 系统原件/AGENTS.md，改动涉及的条目回原文读完整条",
+        "latestPendingCoversCurrentBytes": true,
+        "fullDiffAndAffectedClauseRead": true
+      },
+      {
+        "path": "系统原件/方案/教学规则.md",
+        "sha256": "83f1b6586d342a8fc8d9c2af980ae3f8a5fcacf44757f022cd4bf20af68f383d",
+        "reading": "只读改动：git diff 73a678ad9064 -- 系统原件/方案/教学规则.md，改动涉及的条目回原文读完整条",
+        "latestPendingCoversCurrentBytes": true,
+        "fullDiffAndAffectedClauseRead": true
+      },
+      {
+        "path": "系统原件/方案/30天带学规划.md",
+        "sha256": "9bd823d64dd4c165ab84905e99eb4477efe48d7e8dd97299bafeabce5e11348c",
+        "reading": "只读改动：git diff 73a678ad9064 -- 系统原件/方案/30天带学规划.md，改动涉及的条目回原文读完整条",
+        "latestPendingCoversCurrentBytes": true,
+        "fullDiffAndAffectedClauseRead": true
+      },
+      {
+        "path": "系统原件/方案/每日教学安排.md",
+        "sha256": "dcd99961f88852dfb0bd57ef275f5d8686531c10703627748e76517e4de83515",
+        "reading": "只读改动：git diff 73a678ad9064 -- 系统原件/方案/每日教学安排.md，改动涉及的条目回原文读完整条",
+        "latestPendingCoversCurrentBytes": true,
+        "fullDiffAndAffectedClauseRead": true
+      },
+      {
+        "path": "系统原件/方案/课堂执行/正式教学新会话交接.md",
+        "sha256": "641f6d0086edb6fc5740044daffac9d098395e5840396e569ceaebb035e4183b",
+        "reading": "只读改动：git diff 73a678ad9064 -- 系统原件/方案/课堂执行/正式教学新会话交接.md，改动涉及的条目回原文读完整条",
+        "latestPendingCoversCurrentBytes": true,
+        "fullDiffAndAffectedClauseRead": true
+      },
+      {
+        "path": "系统原件/方案/课堂执行/教学执行与接续检查.md",
+        "sha256": "d53f62912e4dd7d902162f0d52d6504420fe98da211eb983e4d462bb9efb8bde",
+        "reading": "只读改动：git diff 73a678ad9064 -- 系统原件/方案/课堂执行/教学执行与接续检查.md，改动涉及的条目回原文读完整条",
+        "latestPendingCoversCurrentBytes": true,
+        "fullDiffAndAffectedClauseRead": true
+      },
+      {
+        "path": "系统原件/方案/课堂执行/已认可讲解与课堂组织基准.md",
+        "sha256": "ef86a8a75b47ac5bf27c0a4072e71fa7461e5855a477c8f73b6f9d6a330e98ea",
+        "reading": "只读改动：git diff 73a678ad9064 -- 系统原件/方案/课堂执行/已认可讲解与课堂组织基准.md，改动涉及的条目回原文读完整条",
+        "latestPendingCoversCurrentBytes": true,
+        "fullDiffAndAffectedClauseRead": true
+      },
+      {
+        "path": "系统原件/方案/课堂执行/课堂启动与提交约定.md",
+        "sha256": "f92f4cb0c42af09ad7c841f1c973b8611b9db763243de5b3f72e7c2c98157df2",
+        "reading": "只读改动：git diff 73a678ad9064 -- 系统原件/方案/课堂执行/课堂启动与提交约定.md，改动涉及的条目回原文读完整条",
+        "latestPendingCoversCurrentBytes": true,
+        "fullDiffAndAffectedClauseRead": true
+      },
+      {
+        "path": "系统原件/方案/课堂执行/实施与个人档案口径.md",
+        "sha256": "61b079e1b523388cd2fbb05b06fc9fb33936a122a9aae6e01d5940768016e0f6",
+        "reading": "只读改动：git diff 73a678ad9064 -- 系统原件/方案/课堂执行/实施与个人档案口径.md，改动涉及的条目回原文读完整条",
+        "latestPendingCoversCurrentBytes": true,
+        "fullDiffAndAffectedClauseRead": true
+      },
+      {
+        "path": "系统原件/方案/课堂执行/同类训练组织.md",
+        "sha256": "76721aa4e35f28f5484a7d2a76862fb7441ad75cf1344eefc2099091cdc59090",
+        "reading": "只读改动：git diff 73a678ad9064 -- 系统原件/方案/课堂执行/同类训练组织.md，改动涉及的条目回原文读完整条",
+        "latestPendingCoversCurrentBytes": true,
+        "fullDiffAndAffectedClauseRead": true
+      },
+      {
+        "path": "系统原件/方案/课堂执行/T1训练与课堂落实.md",
+        "sha256": "e7f09ac9b008d62c4c0f88ddf1e14c68f7be2d79f4b693fc0ea2d45e7350fe4a",
+        "reading": "只读改动：git diff 73a678ad9064 -- 系统原件/方案/课堂执行/T1训练与课堂落实.md，改动涉及的条目回原文读完整条",
+        "latestPendingCoversCurrentBytes": true,
+        "fullDiffAndAffectedClauseRead": true
+      }
+    ],
+    "checks": [
+      {
+        "id": "摘要1",
+        "passed": true,
+        "evidence": "开课简报.py:68完整条：开第N天按指定课次真实未完处，不按自然日追赶；指定N与待续日不同先一句话说明原待续日与未完项；授课权他端或学习事实冲突仍先核清。与R004/R057、根入口和进度说明一致，不重置旧学习事实。"
+      },
+      {
+        "id": "摘要10",
+        "passed": true,
+        "evidence": "开课简报.py:77已概括三方各写好坏/证据、有效讲法固化、七项改进指令、交接与完整日结消息、复发升级、推送释放及消息顺序；四根五步全文仍为权威原文。保留小改直接做/大改先问和每日实际用时。未把准备审计当学生学习。"
+      },
+      {
+        "id": "第八节",
+        "passed": true,
+        "evidence": "开课简报.py:519—521明确第二行昨日改进统计、先逐条读提交/文件核实，未落实照旧并告知。已知数学错误仍按根AGENTS最新日结规范前言正确教，不因旧材料错误继续教错。"
+      },
+      {
+        "id": "大改先问",
+        "passed": true,
+        "evidence": "根AGENTS.md:6、进度/进度说明.md:19恢复原约定；增删范围、整天挪动、预留整卷、30课次或总时长等改动须先说明并获用户同意。用户已明确授权的本次A—D最小修正不另造确认门。与D1F记录/系统更新时机条一致。"
+      },
+      {
+        "id": "16份课次联动",
+        "passed": true,
+        "evidence": "已逐份读73a678ad9064至当前差分并回读对应完整条；规则1.71/规划3.17/每日1.29统一课次口径，历史日期身份和真实保持间隔保留。T1末段不以课次替代实际日期保持。"
+      },
+      {
+        "id": "D1F及分段边界",
+        "passed": true,
+        "evidence": "完整读D1F：具体对象先行、一段一新物、同序规范、真题原文、所用条件、图在看图位置、受助证据、T3必教续讲。V01/02/03/05/06与此相容；V06的完整降阶目标可分步造零，具体1与2的找法缺口归本轮D定向修。"
+      },
+      {
+        "id": "V01—V06证据",
+        "passed": true,
+        "evidence": "V01对照学习事件记录290/292行；V02对照285行F017；V03对照306行F030；V05对照302—303行F025/F026，操作与求秩正确但末行意义有帮助；V06对照292行F024自主选更省路线；V04效果超出F016正式原记录，见发现。 原V04问题已按正式F016原文最小纠正，不再声称学生改对。"
+      },
+      {
+        "id": "复核工具身份",
+        "passed": true,
+        "evidence": "只读开课简报.py:219—249完整review函数：pending作者集合同时含GPT、Claude，普通--复核摘要 --actor GPT必被同作者门拒绝；未运行或改工具、未冒称Claude。既有--用户确认采用支持用户明确授权替代另一端复核，但主控须使用本轮真实用户原话，并满足dirty规则必须先提交及全部摘要登记覆盖。"
+      }
+    ],
+    "findings": [],
+    "limitations": [
+      "V04当前新SHA须主控在最终登记时覆盖；本代理未推进摘要基准或调用用户确认采用。",
+      "混合作者摘要须主控依用户本轮真实明确指令走既有用户确认采用例外，先提交、后基准复核；不冒充另一端。",
+      "本报告不代替本轮A—D通用验收与发布。"
+    ],
+    "repositoryMutatedByReviewer": false,
+    "reviewHistory": [
+      {
+        "reviewedAtUTC": "2026-11-15T21:53:56.123339+00:00",
+        "passed": false,
+        "findings": [
+          {
+            "id": "SUMMARY-V04-001",
+            "path": "进度/讲课框架.md",
+            "line": 425,
+            "blocking": true,
+            "problem": "V04证据写“第2天第4段F016：此句之后精确式改对”，但系统状态F016和正式学习事件记录均记“精确式仍漏4，教师给出规范”，未有学生再次提交改对证据。",
+            "evidence": [
+              "系统原件/学习记录/系统状态.json:1664 F016完整result",
+              "系统原件/学习记录/学习事件记录.md:284"
+            ],
+            "minimalCorrection": "只把V04效果表述改成“此句点明漏原值4；之后教师给出规范，改对效果待后续真实接手验证”，不改原答或历史。"
+          }
+        ]
+      }
+    ],
+    "closedFindings": [
+      {
+        "id": "SUMMARY-V04-001",
+        "path": "进度/讲课框架.md",
+        "line": 425,
+        "blocking": true,
+        "problem": "V04证据写“第2天第4段F016：此句之后精确式改对”，但系统状态F016和正式学习事件记录均记“精确式仍漏4，教师给出规范”，未有学生再次提交改对证据。",
+        "evidence": [
+          "系统原件/学习记录/系统状态.json:1664 F016完整result",
+          "系统原件/学习记录/学习事件记录.md:284"
+        ],
+        "minimalCorrection": "只把V04效果表述改成“此句点明漏原值4；之后教师给出规范，改对效果待后续真实接手验证”，不改原答或历史。",
+        "status": "已关闭",
+        "resolution": "学生精确式仍漏原值4，教师用此句指出并给规范答卷；本条学生改对效果待真实接手验证",
+        "verifiedAtUTC": "2026-11-15T21:58:17.082421+00:00"
+      }
+    ],
+    "passedScope": "16份规则差分及当前原文/摘要一致性，含V04最小证据纠正；正式摘要基准推进及新SHA登记由主控收口。"
+  },
+  "invariants": {
+    "batch": "20261116-D2补充-ABCD",
+    "passed": true,
+    "checks": [
+      {
+        "item": "仅改补充A—D指定5稿",
+        "passed": true,
+        "detail": [
+          "M1概念实做/线代-D02-行列式与余子式.md",
+          "M1概念实做/线代-D03-消元秩与等价.md",
+          "M1概念实做/线代-D03-逆伴随与分块.md",
+          "M1概念实做/线代-D04-方程组与通解.md",
+          "首课与前五天/2016Q13-距离变化率完整讲练.md"
+        ]
+      },
+      {
+        "item": "状态仅维护元数据、全部学习事实与当前任务逐值保持",
+        "passed": true,
+        "detail": [
+          "activeMaintenance",
+          "preparation"
+        ]
+      },
+      {
+        "item": "其他学习记录全部原字节保持",
+        "passed": true,
+        "detail": null
+      },
+      {
+        "item": "原题、净题、保护及既有图原字节保持",
+        "passed": true,
+        "detail": null
+      },
+      {
+        "item": "底账原字节及454/8982/300/30守恒",
+        "passed": true,
+        "detail": [
+          454,
+          8982,
+          300,
+          30
+        ]
+      },
+      {
+        "item": "当前真实停点与F031保持",
+        "passed": true,
+        "detail": null
+      },
+      {
+        "item": "A两处明确x>0，附近只剩图句",
+        "passed": true,
+        "detail": null
+      },
+      {
+        "item": "C口令精确且N先下后上最后归一",
+        "passed": true,
+        "detail": null
+      },
+      {
+        "item": "C精确代数双向乘回通过",
+        "passed": true,
+        "detail": null
+      },
+      {
+        "item": "B图前句23处按实际操作改写",
+        "passed": true,
+        "detail": null
+      },
+      {
+        "item": "D本步目标与倍数找法一致",
+        "passed": true,
+        "detail": null
+      },
+      {
+        "item": "框架只纠正V04证据越界",
+        "passed": true,
+        "detail": null
+      },
+      {
+        "item": "差分格式检查",
+        "passed": true,
+        "detail": ""
+      },
+      {
+        "item": "基线CRLF行尾保持",
+        "passed": true,
+        "detail": []
+      }
+    ],
+    "ledgerStatistics": [
+      454,
+      8982,
+      300,
+      30
+    ],
+    "notLearningEvidence": true
+  },
+  "sourceHashes": {
+    "交接状态.md": "5e262a520059e2c8334c1bffa42a3e19f593f352a3c60a5ae01e8275ef2e2c99",
+    "系统原件/方案/课堂执行/N1窄屏公式呈现.json": "88688ed09982057bf7fae7c2e3f64c28cb9eb87392b78bf367228358d2ca7299",
+    "系统原件/资料/教学备课母本/M1概念实做/线代-D02-行列式与余子式.md": "6abf4ad8c4163d827b75bb41cc2696caef78e15fd9cddc5fe1bd2608c25aeaa1",
+    "系统原件/资料/教学备课母本/M1概念实做/线代-D03-消元秩与等价.md": "033ba18451e3d74bee7ef2475823e6e2f5b98cd150c60497970cb7425fe847ee",
+    "系统原件/资料/教学备课母本/M1概念实做/线代-D03-逆伴随与分块.md": "1c3b9a4fca182f866784fa8585aa35f6fed72c01d1b2e2045a1f847c3313177c",
+    "系统原件/资料/教学备课母本/M1概念实做/线代-D04-方程组与通解.md": "8a89d9693ddaabe7ddf805bc447ca83a9b662e8a205fd2514ad8789fa6514389",
+    "系统原件/资料/教学备课母本/N1训练与补救/T3原题动作路线.json": "c0f88c7c9e2c484425a65767d91bd2a57cd62749faeda288415d0cc05e4b592f",
+    "系统原件/资料/教学备课母本/首课与前五天/2016Q13-距离变化率完整讲练.md": "174eda3c2ca516d4258a5cf12465b05d0380bf7b2c0a9350053c036632a98603",
+    "进度/讲课框架.md": "c07d4192e36e4a8be206c87ff5abef6da530a004cf9355fd0a7c82d9bc5d109e"
+  },
+  "newFigures": [
+    {
+      "path": "系统原件/资料/图解/教学准备/D2补充-C-01-先消上方.png",
+      "sha256": "ec4f9323d7fa4b6e5606308db02c259c10c5667aaaaf607dd96a228f89f5e763"
+    },
+    {
+      "path": "系统原件/资料/图解/教学准备/D2补充-C-02-最后第一行除以2.png",
+      "sha256": "a26755a709571fa4d5e087ebe0d08609d99a62a15d32d44be181da736141b92a"
+    },
+    {
+      "path": "系统原件/资料/图解/教学准备/D2补充-C-03-最后第二行除以3.png",
+      "sha256": "f318b9b917e47c9d01f9a0455122d08ad7bb6495fa78cec50ae18064cb19b7a1"
+    }
+  ],
+  "hashRebinding": {
+    "iterations": 2,
+    "changes": [
+      {
+        "file": "系统原件/资料/教学备课母本/N1训练与补救/T3原题动作路线.json",
+        "fields": [
+          {
+            "pointer": "/routes/1/earlierConcreteTeaching/sha256",
+            "source": "系统原件/资料/教学备课母本/M1概念实做/线代-D02-行列式与余子式.md",
+            "old": "2830d767cc3340450be9114fc11817d1dc09137bcc37bc58c77b19c4ce6377e9",
+            "new": "6abf4ad8c4163d827b75bb41cc2696caef78e15fd9cddc5fe1bd2608c25aeaa1"
+          },
+          {
+            "pointer": "/routes/2/earlierConcreteTeaching/sha256",
+            "source": "系统原件/资料/教学备课母本/M1概念实做/线代-D04-方程组与通解.md",
+            "old": "ea27d9efd8791a076313209737c56e7950f444bf9e9f1eec9211e908dbb309da",
+            "new": "8a89d9693ddaabe7ddf805bc447ca83a9b662e8a205fd2514ad8789fa6514389"
+          }
+        ]
+      },
+      {
+        "file": "系统原件/方案/课堂执行/N1窄屏公式呈现.json",
+        "fields": [
+          {
+            "pointer": "/instances/68/sourceSHA256",
+            "source": "系统原件/资料/教学备课母本/M1概念实做/线代-D02-行列式与余子式.md",
+            "old": "2830d767cc3340450be9114fc11817d1dc09137bcc37bc58c77b19c4ce6377e9",
+            "new": "6abf4ad8c4163d827b75bb41cc2696caef78e15fd9cddc5fe1bd2608c25aeaa1"
+          },
+          {
+            "pointer": "/instances/69/sourceSHA256",
+            "source": "系统原件/资料/教学备课母本/M1概念实做/线代-D03-消元秩与等价.md",
+            "old": "86d5fc00d4a7ad25d452bb57e8b826d9ef357e4e99c7d6a4351434189b473db6",
+            "new": "033ba18451e3d74bee7ef2475823e6e2f5b98cd150c60497970cb7425fe847ee"
+          },
+          {
+            "pointer": "/instances/70/sourceSHA256",
+            "source": "系统原件/资料/教学备课母本/M1概念实做/线代-D03-消元秩与等价.md",
+            "old": "86d5fc00d4a7ad25d452bb57e8b826d9ef357e4e99c7d6a4351434189b473db6",
+            "new": "033ba18451e3d74bee7ef2475823e6e2f5b98cd150c60497970cb7425fe847ee"
+          },
+          {
+            "pointer": "/instances/71/sourceSHA256",
+            "source": "系统原件/资料/教学备课母本/M1概念实做/线代-D03-消元秩与等价.md",
+            "old": "86d5fc00d4a7ad25d452bb57e8b826d9ef357e4e99c7d6a4351434189b473db6",
+            "new": "033ba18451e3d74bee7ef2475823e6e2f5b98cd150c60497970cb7425fe847ee"
+          },
+          {
+            "pointer": "/instances/72/sourceSHA256",
+            "source": "系统原件/资料/教学备课母本/M1概念实做/线代-D03-逆伴随与分块.md",
+            "old": "ae68dfa302ed5268ecf3c510064318b10cfc1cdb5af3afacfeb9f1b7dc656b15",
+            "new": "1c3b9a4fca182f866784fa8585aa35f6fed72c01d1b2e2045a1f847c3313177c"
+          },
+          {
+            "pointer": "/instances/73/sourceSHA256",
+            "source": "系统原件/资料/教学备课母本/M1概念实做/线代-D03-逆伴随与分块.md",
+            "old": "ae68dfa302ed5268ecf3c510064318b10cfc1cdb5af3afacfeb9f1b7dc656b15",
+            "new": "1c3b9a4fca182f866784fa8585aa35f6fed72c01d1b2e2045a1f847c3313177c"
+          },
+          {
+            "pointer": "/instances/74/sourceSHA256",
+            "source": "系统原件/资料/教学备课母本/M1概念实做/线代-D04-方程组与通解.md",
+            "old": "ea27d9efd8791a076313209737c56e7950f444bf9e9f1eec9211e908dbb309da",
+            "new": "8a89d9693ddaabe7ddf805bc447ca83a9b662e8a205fd2514ad8789fa6514389"
+          },
+          {
+            "pointer": "/instances/75/sourceSHA256",
+            "source": "系统原件/资料/教学备课母本/M1概念实做/线代-D04-方程组与通解.md",
+            "old": "ea27d9efd8791a076313209737c56e7950f444bf9e9f1eec9211e908dbb309da",
+            "new": "8a89d9693ddaabe7ddf805bc447ca83a9b662e8a205fd2514ad8789fa6514389"
+          },
+          {
+            "pointer": "/instances/76/sourceSHA256",
+            "source": "系统原件/资料/教学备课母本/M1概念实做/线代-D04-方程组与通解.md",
+            "old": "ea27d9efd8791a076313209737c56e7950f444bf9e9f1eec9211e908dbb309da",
+            "new": "8a89d9693ddaabe7ddf805bc447ca83a9b662e8a205fd2514ad8789fa6514389"
+          },
+          {
+            "pointer": "/instances/77/sourceSHA256",
+            "source": "系统原件/资料/教学备课母本/M1概念实做/线代-D04-方程组与通解.md",
+            "old": "ea27d9efd8791a076313209737c56e7950f444bf9e9f1eec9211e908dbb309da",
+            "new": "8a89d9693ddaabe7ddf805bc447ca83a9b662e8a205fd2514ad8789fa6514389"
+          },
+          {
+            "pointer": "/instances/78/sourceSHA256",
+            "source": "系统原件/资料/教学备课母本/M1概念实做/线代-D04-方程组与通解.md",
+            "old": "ea27d9efd8791a076313209737c56e7950f444bf9e9f1eec9211e908dbb309da",
+            "new": "8a89d9693ddaabe7ddf805bc447ca83a9b662e8a205fd2514ad8789fa6514389"
+          }
+        ]
+      }
+    ],
+    "totalFields": 13
+  },
+  "summaryUpdate": {
+    "command": [
+      "python3",
+      "-B",
+      "开课简报.py",
+      "--摘要已更新",
+      "--actor",
+      "GPT",
+      "对照原文复核发现V04效果证据越界；仅将框架证据更正为教师指出并给规范，学生精确式改对效果待真实接手验证；规则其余内容不变，摘要指向该现行原文，无须另加正文。",
+      "进度/讲课框架.md"
+    ],
+    "exitCode": 0,
+    "stdout": "{\"passed\": true, \"pendingFiles\": [\"进度/讲课框架.md\"], \"needsReviewBy\": \"另一端\"}\n",
+    "stderr": ""
+  },
+  "t1Q13ActualPreparation": {
+    "command": "python3 -B phone_runtime.py t1 prepare --event D02-question-03 --range M2-2016-Q13-WHOLE",
+    "exitCode": 0,
+    "passed": true,
+    "lesson": {
+      "path": "资料/教学备课母本/逐题备课/M2-2016-Q13.md",
+      "sha256": "8167ee539d7252179ea0c8877a3715ab653013837eca9c6ba8001a4f5d2ebf45",
+      "fullTextAt": "answerAfterSubmission.text（同一个已核文件，只显示一份）"
+    },
+    "fullLessonReferenced": true,
+    "mayDeliverFormalLesson": false,
+    "notLearningFacts": true
+  },
+  "actualCommandChecks": [
+    {
+      "command": "python3 -B phone_runtime.py ready",
+      "exitCode": 0,
+      "result": {
+        "passed": true,
+        "errors": [],
+        "factBlocks": 30,
+        "currentEntryFiles": 54,
+        "dailyDrafts": 30,
+        "inlineEventReferences": 2067,
+        "figureReferences": 49,
+        "budgetNarratives": {
+          "passed": true,
+          "errors": [],
+          "facts": {
+            "total": 8982,
+            "shared": 72,
+            "task": 8910,
+            "maximum": 9000,
+            "extra": 18,
+            "paperRecovery": 30,
+            "uniform": [
+              {
+                "window": 180,
+                "maximum": 5760,
+                "deficit": 3150
+              },
+              {
+                "window": 240,
+                "maximum": 7380,
+                "deficit": 1530
+              },
+              {
+                "window": 300,
+                "maximum": 9000,
+                "deficit": 0
+              }
+            ],
+            "dayCount": 30,
+            "paperDays": [
+              25,
+              27,
+              28
+            ],
+            "routeTotals": [
+              5580,
+              5760,
+              5940,
+              6120,
+              7020,
+              7200,
+              7380,
+              7560,
+              8460,
+              8640,
+              8820,
+              9000
+            ],
+            "reviewDayCount": 3,
+            "firstDay": 300,
+            "conceptMinutes": {
+              "矩阵": 45,
+              "基本函数": 40,
+              "导数": 48
+            },
+            "errors": []
+          },
+          "checkedClaims": 52361,
+          "scope": "现行正文预算事实；不证明教学效果或学生掌握"
+        },
+        "routeCapacityProjections": {
+          "passed": true,
+          "errors": [],
+          "checkedClaims": 312
+        },
+        "readyCheck": true,
+        "inputDigest": "d3f98e21777012d0d518557097a420f333248f77370fb18f32db2aaf8117e53d",
+        "scope": "当前叙述与入口同步，不证明学生掌握"
+      }
+    },
+    {
+      "command": "python3 -B 接收核验.py --resume",
+      "exitCode": 0,
+      "result": {
+        "passed": true,
+        "errors": [],
+        "counts": {
+          "sourceFiles": 1616,
+          "currentReady": true,
+          "inputDigest": "d3f98e21777012d0d518557097a420f333248f77370fb18f32db2aaf8117e53d",
+          "originalRanges": 274,
+          "protectedRangesWithheld": 76,
+          "conceptStages": 17,
+          "RF7FullRetests": 12,
+          "s2Days": 30,
+          "s2CleanTasks": 190
+        },
+        "platform": "Linux-6.18.57-x86_64-with-glibc2.41",
+        "python": "3.12.14 (main, Aug 25 2026, 14:00:49) [Clang 22.1.3 ]",
+        "batch": "20261116-D2补充-ABCD",
+        "formalStarted": true,
+        "formalDay": 1,
+        "sourceBytesPreserved": false,
+        "teachingOrMasteryCertified": false,
+        "crossSessionPersistenceVerified": false,
+        "independentReviewPerformed": false,
+        "checkedAt": "2026-11-15T22:00:30.021158+00:00"
+      }
+    },
+    {
+      "command": "python3 -I -B 工具/仓库续接核验.py",
+      "exitCode": 0,
+      "result": {
+        "passed": true,
+        "manifestFiles": 1616,
+        "currentBatch": "20261116-D2补充-ABCD",
+        "missing": [],
+        "unexpectedChanged": [],
+        "unexpectedExtra": [],
+        "preparationMismatch": [],
+        "maintenanceChanged": [
+          "AGENTS.md",
+          "教学内容记录/函数与极限/分段函数连续与参数.md",
+          "教学内容记录/每日索引.md",
+          "方案/30天带学规划.md",
+          "方案/教学规则.md",
+          "方案/每日教学安排.md",
+          "方案/系统维护/当前叙述核验.py",
+          "方案/系统维护/当前版本清单.json",
+          "方案/系统维护/待办.md",
+          "方案/系统维护/系统问题与整改表.md",
+          "方案/覆盖与容量/全量真题覆盖规划.md",
+          "方案/覆盖与容量/容量计算.json",
+          "方案/覆盖与容量/考纲逐项覆盖与教学任务.md",
+          "方案/覆盖与容量/逐日执行事件.json",
+          "方案/覆盖与容量/逐日真题配置.json",
+          "方案/覆盖与容量/题型母题逐日分配.json",
+          "方案/覆盖与容量/题型母题逐日分配.md",
+          "方案/课堂执行/DOT云端运行与维护约定.md",
+          "方案/课堂执行/N1窄屏公式呈现.json",
+          "方案/课堂执行/RF7重点完整复练与课堂执行.md",
+          "方案/课堂执行/T1训练与课堂落实.md",
+          "方案/课堂执行/T2训练与可靠执行.md",
+          "方案/课堂执行/T3应试深化与课堂执行.md",
+          "方案/课堂执行/个性化持续改进闭环.md",
+          "方案/课堂执行/同类训练组织.md",
+          "方案/课堂执行/复验调度与欠账处置.md",
+          "方案/课堂执行/实施与个人档案口径.md",
+          "方案/课堂执行/已认可讲解与课堂组织基准.md",
+          "方案/课堂执行/教学执行与接续检查.md",
+          "方案/课堂执行/新会话开场指令.txt",
+          "方案/课堂执行/正式教学新会话交接.md",
+          "方案/课堂执行/讲解执行卡与跨章节防错例.md",
+          "方案/课堂执行/课堂发送前核对.md",
+          "方案/课堂执行/课堂启动与提交约定.md",
+          "说明.md",
+          "资料/同类训练可释放索引.json",
+          "资料/图解/原题配套/配套索引.json",
+          "资料/教学备课母本/M1概念实做/一元-D13-连续间断与根.md",
+          "资料/教学备课母本/M1概念实做/一元-D13-隐式参数反函数.md",
+          "资料/教学备课母本/M1概念实做/图形-D17-凹凸渐近线与曲率.md",
+          "资料/教学备课母本/M1概念实做/导数-D13-单调极值最值.md",
+          "资料/教学备课母本/M1概念实做/导数-D13-高阶乘积.md",
+          "资料/教学备课母本/M1概念实做/微分应用-D09-一阶方程.md",
+          "资料/教学备课母本/M1概念实做/微分应用-D10-二阶常系数.md",
+          "资料/教学备课母本/M1概念实做/微分应用-D11-降阶与建模.md",
+          "资料/教学备课母本/M1概念实做/微分应用-D15-复合与隐函数.md",
+          "资料/教学备课母本/M1概念实做/微分应用-D16-极值与约束.md",
+          "资料/教学备课母本/M1概念实做/微分应用-D18-中值与构造.md",
+          "资料/教学备课母本/M1概念实做/微分应用-D22-物理量与质心.md",
+          "资料/教学备课母本/M1概念实做/微分应用-入口映射.json",
+          "资料/教学备课母本/M1概念实做/积分-D04-不定积分换元分部.md",
+          "资料/教学备课母本/M1概念实做/积分-D05-定积分性质与端点.md",
+          "资料/教学备课母本/M1概念实做/积分-D06-直角区域二重积分.md",
+          "资料/教学备课母本/M1概念实做/积分-D19-变限积分与复合上下限.md",
+          "资料/教学备课母本/M1概念实做/积分-D20-反常积分与比较.md",
+          "资料/教学备课母本/M1概念实做/积分-D20-复杂原函数.md",
+          "资料/教学备课母本/M1概念实做/积分-D21-几何微元.md",
+          "资料/教学备课母本/M1概念实做/积分-入口映射.json",
+          "资料/教学备课母本/M1概念实做/线代-D02-行列式与余子式.md",
+          "资料/教学备课母本/M1概念实做/线代-D03-消元秩与等价-入口映射.json",
+          "资料/教学备课母本/M1概念实做/线代-D03-消元秩与等价.md",
+          "资料/教学备课母本/M1概念实做/线代-D03-逆伴随与分块.md",
+          "资料/教学备课母本/M1概念实做/线代-D04-方程组与通解.md",
+          "资料/教学备课母本/M1概念实做/线代-D04-线性组合与相关.md",
+          "资料/教学备课母本/M1概念实做/线代-D05-极大无关组与表示.md",
+          "资料/教学备课母本/M1概念实做/线代-D06-特征值与特征空间.md",
+          "资料/教学备课母本/M1概念实做/线代-D07-相似对角化与幂.md",
+          "资料/教学备课母本/M1概念实做/线代-D08-施密特与正交对角化.md",
+          "资料/教学备课母本/M1概念实做/线代-D09-二次型与合同.md",
+          "资料/教学备课母本/M1概念实做/线代-D10-正定与条件边界.md",
+          "资料/教学备课母本/M1概念实做/线代-入口映射.json",
+          "资料/教学备课母本/N1训练与补救/S2容量资源.json",
+          "资料/教学备课母本/N1训练与补救/S2训练任务.json",
+          "资料/教学备课母本/N1训练与补救/T2专项训练/D-教师核答.md",
+          "资料/教学备课母本/N1训练与补救/T3原题动作路线.json",
+          "资料/教学备课母本/N1训练与补救/T4完整保持/A17-教师任务包.json",
+          "资料/教学备课母本/N1训练与补救/T4完整保持/D10-教师任务包.json",
+          "资料/教学备课母本/N1训练与补救/T4完整保持/F07-教师任务包.json",
+          "资料/教学备课母本/N1训练与补救/T4完整保持/M04-教师任务包.json",
+          "资料/教学备课母本/N1训练与补救/T4完整保持/V01-教师任务包.json",
+          "资料/教学备课母本/N1训练与补救/n1_training_build.py",
+          "资料/教学备课母本/N1训练与补救/保护后讲练/A08.md",
+          "资料/教学备课母本/N1训练与补救/保护后讲练/A09.md",
+          "资料/教学备课母本/N1训练与补救/保护后讲练/A10.md",
+          "资料/教学备课母本/N1训练与补救/保护后讲练/A14.md",
+          "资料/教学备课母本/N1训练与补救/保护后讲练/A22.md",
+          "资料/教学备课母本/N1训练与补救/保护后讲练/C03.md",
+          "资料/教学备课母本/N1训练与补救/保护后讲练/D06.md",
+          "资料/教学备课母本/N1训练与补救/保护后讲练/D07.md",
+          "资料/教学备课母本/N1训练与补救/保护后讲练/D09.md",
+          "资料/教学备课母本/N1训练与补救/保护后讲练/D15.md",
+          "资料/教学备课母本/N1训练与补救/保护后讲练/D19.md",
+          "资料/教学备课母本/N1训练与补救/保护后讲练/D28.md",
+          "资料/教学备课母本/N1训练与补救/保护后讲练/E08.md",
+          "资料/教学备课母本/N1训练与补救/保护后讲练/E12.md",
+          "资料/教学备课母本/N1训练与补救/保护后讲练/E16.md",
+          "资料/教学备课母本/N1训练与补救/保护后讲练/F08.md",
+          "资料/教学备课母本/N1训练与补救/保护后讲练/F09.md",
+          "资料/教学备课母本/N1训练与补救/保护后讲练/G03.md",
+          "资料/教学备课母本/N1训练与补救/保护后讲练/G04.md",
+          "资料/教学备课母本/N1训练与补救/保护后讲练/G08.md",
+          "资料/教学备课母本/N1训练与补救/保护后讲练/G10.md",
+          "资料/教学备课母本/N1训练与补救/保护后讲练/I13.md",
+          "资料/教学备课母本/N1训练与补救/保护后讲练/I18.md",
+          "资料/教学备课母本/N1训练与补救/保护后讲练/L04.md",
+          "资料/教学备课母本/N1训练与补救/保护后讲练/L08.md",
+          "资料/教学备课母本/N1训练与补救/保护后讲练/L11.md",
+          "资料/教学备课母本/N1训练与补救/保护后讲练/L12.md",
+          "资料/教学备课母本/N1训练与补救/保护后讲练/L15.md",
+          "资料/教学备课母本/N1训练与补救/保护后讲练/M06.md",
+          "资料/教学备课母本/N1训练与补救/保护后讲练/M09.md",
+          "资料/教学备课母本/N1训练与补救/保护后讲练/M14.md",
+          "资料/教学备课母本/N1训练与补救/保护后讲练/M19.md",
+          "资料/教学备课母本/N1训练与补救/保护后讲练/M21.md",
+          "资料/教学备课母本/N1训练与补救/保护后讲练/M27.md",
+          "资料/教学备课母本/N1训练与补救/保护后讲练/M28.md",
+          "资料/教学备课母本/N1训练与补救/保护后讲练/M30.md",
+          "资料/教学备课母本/N1训练与补救/保护后讲练/O04.md",
+          "资料/教学备课母本/N1训练与补救/保护后讲练/O13.md",
+          "资料/教学备课母本/N1训练与补救/复验核答/D02-retest-02.md",
+          "资料/教学备课母本/N1训练与补救/复验核答/D06-retest-01.md",
+          "资料/教学备课母本/N1训练与补救/复验核答/D08-retest-02.md",
+          "资料/教学备课母本/N1训练与补救/复验核答/D09-retest-02.md",
+          "资料/教学备课母本/N1训练与补救/复验核答/D11-retest-01.md",
+          "资料/教学备课母本/N1训练与补救/复验核答/D11-retest-02.md",
+          "资料/教学备课母本/N1训练与补救/复验核答/D12-retest-01.md",
+          "资料/教学备课母本/N1训练与补救/复验核答/D13-retest-01.md",
+          "资料/教学备课母本/N1训练与补救/复验核答/D13-retest-03.md",
+          "资料/教学备课母本/N1训练与补救/复验核答/D14-retest-01.md",
+          "资料/教学备课母本/N1训练与补救/复验核答/D15-retest-01.md",
+          "资料/教学备课母本/N1训练与补救/复验核答/D17-retest-01.md",
+          "资料/教学备课母本/N1训练与补救/复验核答/D17-retest-02.md",
+          "资料/教学备课母本/N1训练与补救/复验核答/D17-retest-03.md",
+          "资料/教学备课母本/N1训练与补救/复验核答/D17-retest-04.md",
+          "资料/教学备课母本/N1训练与补救/复验核答/D18-retest-01.md",
+          "资料/教学备课母本/N1训练与补救/复验核答/D19-retest-01.md",
+          "资料/教学备课母本/N1训练与补救/复验核答/D24-retest-01.md",
+          "资料/教学备课母本/N1训练与补救/复验核答/D26-retest-01.md",
+          "资料/教学备课母本/N1训练与补救/复验核答/D26-retest-02.md",
+          "资料/教学备课母本/N1训练与补救/复验核答/D26-retest-03.md",
+          "资料/教学备课母本/N1训练与补救/复验核答/D28-retest-01.md",
+          "资料/教学备课母本/N1训练与补救/复验核答/D28-retest-02.md",
+          "资料/教学备课母本/N1训练与补救/复验核答/D30-retest-01.md",
+          "资料/教学备课母本/N1训练与补救/训练执行入口.md",
+          "资料/教学备课母本/N1训练与补救/训练执行索引.json",
+          "资料/教学备课母本/S1方法题面覆盖.json",
+          "资料/教学备课母本/使用说明.md",
+          "资料/教学备课母本/分阶段课堂/2018Q21-阶段映射.json",
+          "资料/教学备课母本/分阶段课堂/T3概念分段映射.json",
+          "资料/教学备课母本/同型训练索引.json",
+          "资料/教学备课母本/同型训练索引.md",
+          "资料/教学备课母本/教师专用预留题/M2-2016-Q04.md",
+          "资料/教学备课母本/教师专用预留题/M2-2017-Q09.md",
+          "资料/教学备课母本/教师专用预留题/M2-2018-Q03.md",
+          "资料/教学备课母本/教师专用预留题/M2-2020-Q02.md",
+          "资料/教学备课母本/教师专用预留题/M2-2021-Q01.md",
+          "资料/教学备课母本/教师专用预留题/M2-2021-Q02.md",
+          "资料/教学备课母本/教师专用预留题/M2-2021-Q04.md",
+          "资料/教学备课母本/教师专用预留题/M2-2021-Q06.md",
+          "资料/教学备课母本/教师专用预留题/M2-2021-Q07.md",
+          "资料/教学备课母本/教师专用预留题/M2-2021-Q08.md",
+          "资料/教学备课母本/教师专用预留题/M2-2021-Q09.md",
+          "资料/教学备课母本/教师专用预留题/M2-2021-Q10.md",
+          "资料/教学备课母本/教师专用预留题/M2-2021-Q11.md",
+          "资料/教学备课母本/教师专用预留题/M2-2021-Q12.md",
+          "资料/教学备课母本/教师专用预留题/M2-2021-Q13.md",
+          "资料/教学备课母本/教师专用预留题/M2-2021-Q14.md",
+          "资料/教学备课母本/教师专用预留题/M2-2021-Q15.md",
+          "资料/教学备课母本/教师专用预留题/M2-2021-Q16.md",
+          "资料/教学备课母本/教师专用预留题/M2-2021-Q17.md",
+          "资料/教学备课母本/教师专用预留题/M2-2021-Q18.md",
+          "资料/教学备课母本/教师专用预留题/M2-2021-Q19.md",
+          "资料/教学备课母本/教师专用预留题/M2-2021-Q20.md",
+          "资料/教学备课母本/教师专用预留题/M2-2021-Q22.md",
+          "资料/教学备课母本/教师专用预留题/M2-2022-Q01.md",
+          "资料/教学备课母本/教师专用预留题/M2-2022-Q02.md",
+          "资料/教学备课母本/教师专用预留题/M2-2022-Q03.md",
+          "资料/教学备课母本/教师专用预留题/M2-2022-Q04.md",
+          "资料/教学备课母本/教师专用预留题/M2-2022-Q05.md",
+          "资料/教学备课母本/教师专用预留题/M2-2022-Q06.md",
+          "资料/教学备课母本/教师专用预留题/M2-2022-Q07.md",
+          "资料/教学备课母本/教师专用预留题/M2-2022-Q08.md",
+          "资料/教学备课母本/教师专用预留题/M2-2022-Q09.md",
+          "资料/教学备课母本/教师专用预留题/M2-2022-Q10.md",
+          "资料/教学备课母本/教师专用预留题/M2-2022-Q11.md",
+          "资料/教学备课母本/教师专用预留题/M2-2022-Q12.md",
+          "资料/教学备课母本/教师专用预留题/M2-2022-Q13.md",
+          "资料/教学备课母本/教师专用预留题/M2-2022-Q14.md",
+          "资料/教学备课母本/教师专用预留题/M2-2022-Q15.md",
+          "资料/教学备课母本/教师专用预留题/M2-2022-Q16.md",
+          "资料/教学备课母本/教师专用预留题/M2-2022-Q17.md",
+          "资料/教学备课母本/教师专用预留题/M2-2022-Q18.md",
+          "资料/教学备课母本/教师专用预留题/M2-2022-Q19.md",
+          "资料/教学备课母本/教师专用预留题/M2-2022-Q20.md",
+          "资料/教学备课母本/教师专用预留题/M2-2022-Q21.md",
+          "资料/教学备课母本/教师专用预留题/M2-2022-Q22.md",
+          "资料/教学备课母本/教师专用预留题/M2-2023-Q02.md",
+          "资料/教学备课母本/教师专用预留题/M2-2025-Q04.md",
+          "资料/教学备课母本/教师专用预留题/M2-2026-Q01.md",
+          "资料/教学备课母本/教师专用预留题/M2-2026-Q02.md",
+          "资料/教学备课母本/教师专用预留题/M2-2026-Q03.md",
+          "资料/教学备课母本/教师专用预留题/M2-2026-Q04.md",
+          "资料/教学备课母本/教师专用预留题/M2-2026-Q05.md",
+          "资料/教学备课母本/教师专用预留题/M2-2026-Q06.md",
+          "资料/教学备课母本/教师专用预留题/M2-2026-Q09.md",
+          "资料/教学备课母本/教师专用预留题/M2-2026-Q10.md",
+          "资料/教学备课母本/教师专用预留题/M2-2026-Q11.md",
+          "资料/教学备课母本/教师专用预留题/M2-2026-Q12.md",
+          "资料/教学备课母本/教师专用预留题/M2-2026-Q13.md",
+          "资料/教学备课母本/教师专用预留题/M2-2026-Q14.md",
+          "资料/教学备课母本/教师专用预留题/M2-2026-Q15.md",
+          "资料/教学备课母本/教师专用预留题/M2-2026-Q17.md",
+          "资料/教学备课母本/教师专用预留题/M2-2026-Q18.md",
+          "资料/教学备课母本/教师专用预留题/M2-2026-Q19.md",
+          "资料/教学备课母本/教师专用预留题/M2-2026-Q20.md",
+          "资料/教学备课母本/教师专用预留题/M2-2026-Q21.md",
+          "资料/教学备课母本/教师专用预留题/M2-2026-Q22.md",
+          "资料/教学备课母本/有效备课修订.json",
+          "资料/教学备课母本/概念与方法/偏导与全微分的实际计算.md",
+          "资料/教学备课母本/概念与方法/基本初等函数与求导输入.md",
+          "资料/教学备课母本/概念与方法/奇偶性与对称积分接手.md",
+          "资料/教学备课母本/概念与方法/差商导数微分与链式求导完整讲练.md",
+          "资料/教学备课母本/概念与方法/方法覆盖对应.json",
+          "资料/教学备课母本/概念与方法/方法选择与边界.md",
+          "资料/教学备课母本/概念与方法/有界条件与微分方程真题应用.md",
+          "资料/教学备课母本/概念与方法/有限泰勒与抵消精度.md",
+          "资料/教学备课母本/概念与方法/极限比值与等价替换入口.md",
+          "资料/教学备课母本/概念与方法/洛必达合法使用与未定式转商.md",
+          "资料/教学备课母本/概念与方法/端点异常积分的换元实做.md",
+          "资料/教学备课母本/概念与方法/考纲子项对应.json",
+          "资料/教学备课母本/概念与方法/考纲子项概念与操作.md",
+          "资料/教学备课母本/逐日实施稿/入口.md",
+          "资料/教学备课母本/逐日实施稿/第01天.md",
+          "资料/教学备课母本/逐日实施稿/第02天.md",
+          "资料/教学备课母本/逐日实施稿/第03天.md",
+          "资料/教学备课母本/逐日实施稿/第04天.md",
+          "资料/教学备课母本/逐日实施稿/第05天.md",
+          "资料/教学备课母本/逐日实施稿/第06天.md",
+          "资料/教学备课母本/逐日实施稿/第07天.md",
+          "资料/教学备课母本/逐日实施稿/第08天.md",
+          "资料/教学备课母本/逐日实施稿/第09天.md",
+          "资料/教学备课母本/逐日实施稿/第10天.md",
+          "资料/教学备课母本/逐日实施稿/第11天.md",
+          "资料/教学备课母本/逐日实施稿/第12天.md",
+          "资料/教学备课母本/逐日实施稿/第13天.md",
+          "资料/教学备课母本/逐日实施稿/第14天.md",
+          "资料/教学备课母本/逐日实施稿/第15天.md",
+          "资料/教学备课母本/逐日实施稿/第16天.md",
+          "资料/教学备课母本/逐日实施稿/第17天.md",
+          "资料/教学备课母本/逐日实施稿/第18天.md",
+          "资料/教学备课母本/逐日实施稿/第19天.md",
+          "资料/教学备课母本/逐日实施稿/第20天.md",
+          "资料/教学备课母本/逐日实施稿/第21天.md",
+          "资料/教学备课母本/逐日实施稿/第22天.md",
+          "资料/教学备课母本/逐日实施稿/第23天.md",
+          "资料/教学备课母本/逐日实施稿/第24天.md",
+          "资料/教学备课母本/逐日实施稿/第25天.md",
+          "资料/教学备课母本/逐日实施稿/第26天.md",
+          "资料/教学备课母本/逐日实施稿/第27天.md",
+          "资料/教学备课母本/逐日实施稿/第28天.md",
+          "资料/教学备课母本/逐题备课/M2-2016-Q01.md",
+          "资料/教学备课母本/逐题备课/M2-2016-Q02.md",
+          "资料/教学备课母本/逐题备课/M2-2016-Q03.md",
+          "资料/教学备课母本/逐题备课/M2-2016-Q05.md",
+          "资料/教学备课母本/逐题备课/M2-2016-Q06.md",
+          "资料/教学备课母本/逐题备课/M2-2016-Q07.md",
+          "资料/教学备课母本/逐题备课/M2-2016-Q08.md",
+          "资料/教学备课母本/逐题备课/M2-2016-Q09.md",
+          "资料/教学备课母本/逐题备课/M2-2016-Q10.md",
+          "资料/教学备课母本/逐题备课/M2-2016-Q11.md",
+          "资料/教学备课母本/逐题备课/M2-2016-Q12.md",
+          "资料/教学备课母本/逐题备课/M2-2016-Q13.md",
+          "资料/教学备课母本/逐题备课/M2-2016-Q14.md",
+          "资料/教学备课母本/逐题备课/M2-2016-Q15.md",
+          "资料/教学备课母本/逐题备课/M2-2016-Q16.md",
+          "资料/教学备课母本/逐题备课/M2-2016-Q17.md",
+          "资料/教学备课母本/逐题备课/M2-2016-Q18.md",
+          "资料/教学备课母本/逐题备课/M2-2016-Q19.md",
+          "资料/教学备课母本/逐题备课/M2-2016-Q20.md",
+          "资料/教学备课母本/逐题备课/M2-2016-Q21.md",
+          "资料/教学备课母本/逐题备课/M2-2016-Q22.md",
+          "资料/教学备课母本/逐题备课/M2-2016-Q23.md",
+          "资料/教学备课母本/逐题备课/M2-2017-Q01.md",
+          "资料/教学备课母本/逐题备课/M2-2017-Q02.md",
+          "资料/教学备课母本/逐题备课/M2-2017-Q03.md",
+          "资料/教学备课母本/逐题备课/M2-2017-Q04.md",
+          "资料/教学备课母本/逐题备课/M2-2017-Q05.md",
+          "资料/教学备课母本/逐题备课/M2-2017-Q06.md",
+          "资料/教学备课母本/逐题备课/M2-2017-Q07.md",
+          "资料/教学备课母本/逐题备课/M2-2017-Q08.md",
+          "资料/教学备课母本/逐题备课/M2-2017-Q10.md",
+          "资料/教学备课母本/逐题备课/M2-2017-Q11.md",
+          "资料/教学备课母本/逐题备课/M2-2017-Q12.md",
+          "资料/教学备课母本/逐题备课/M2-2017-Q13.md",
+          "资料/教学备课母本/逐题备课/M2-2017-Q14.md",
+          "资料/教学备课母本/逐题备课/M2-2017-Q15.md",
+          "资料/教学备课母本/逐题备课/M2-2017-Q16.md",
+          "资料/教学备课母本/逐题备课/M2-2017-Q17.md",
+          "资料/教学备课母本/逐题备课/M2-2017-Q18.md",
+          "资料/教学备课母本/逐题备课/M2-2017-Q19.md",
+          "资料/教学备课母本/逐题备课/M2-2017-Q20.md",
+          "资料/教学备课母本/逐题备课/M2-2017-Q21.md",
+          "资料/教学备课母本/逐题备课/M2-2017-Q22.md",
+          "资料/教学备课母本/逐题备课/M2-2017-Q23.md",
+          "资料/教学备课母本/逐题备课/M2-2018-Q01.md",
+          "资料/教学备课母本/逐题备课/M2-2018-Q02.md",
+          "资料/教学备课母本/逐题备课/M2-2018-Q04.md",
+          "资料/教学备课母本/逐题备课/M2-2018-Q05.md",
+          "资料/教学备课母本/逐题备课/M2-2018-Q06.md",
+          "资料/教学备课母本/逐题备课/M2-2018-Q07.md",
+          "资料/教学备课母本/逐题备课/M2-2018-Q08.md",
+          "资料/教学备课母本/逐题备课/M2-2018-Q10.md",
+          "资料/教学备课母本/逐题备课/M2-2018-Q11.md",
+          "资料/教学备课母本/逐题备课/M2-2018-Q12.md",
+          "资料/教学备课母本/逐题备课/M2-2018-Q13.md",
+          "资料/教学备课母本/逐题备课/M2-2018-Q14.md",
+          "资料/教学备课母本/逐题备课/M2-2018-Q15.md",
+          "资料/教学备课母本/逐题备课/M2-2018-Q16.md",
+          "资料/教学备课母本/逐题备课/M2-2018-Q17.md",
+          "资料/教学备课母本/逐题备课/M2-2018-Q18.md",
+          "资料/教学备课母本/逐题备课/M2-2018-Q19.md",
+          "资料/教学备课母本/逐题备课/M2-2018-Q20.md",
+          "资料/教学备课母本/逐题备课/M2-2018-Q21.md",
+          "资料/教学备课母本/逐题备课/M2-2018-Q22.md",
+          "资料/教学备课母本/逐题备课/M2-2018-Q23.md",
+          "资料/教学备课母本/逐题备课/M2-2019-Q01.md",
+          "资料/教学备课母本/逐题备课/M2-2019-Q02.md",
+          "资料/教学备课母本/逐题备课/M2-2019-Q03.md",
+          "资料/教学备课母本/逐题备课/M2-2019-Q04.md",
+          "资料/教学备课母本/逐题备课/M2-2019-Q05.md",
+          "资料/教学备课母本/逐题备课/M2-2019-Q06.md",
+          "资料/教学备课母本/逐题备课/M2-2019-Q07.md",
+          "资料/教学备课母本/逐题备课/M2-2019-Q08.md",
+          "资料/教学备课母本/逐题备课/M2-2019-Q09.md",
+          "资料/教学备课母本/逐题备课/M2-2019-Q10.md",
+          "资料/教学备课母本/逐题备课/M2-2019-Q11.md",
+          "资料/教学备课母本/逐题备课/M2-2019-Q12.md",
+          "资料/教学备课母本/逐题备课/M2-2019-Q13.md",
+          "资料/教学备课母本/逐题备课/M2-2019-Q14.md",
+          "资料/教学备课母本/逐题备课/M2-2019-Q15.md",
+          "资料/教学备课母本/逐题备课/M2-2019-Q16.md",
+          "资料/教学备课母本/逐题备课/M2-2019-Q17.md",
+          "资料/教学备课母本/逐题备课/M2-2019-Q18.md",
+          "资料/教学备课母本/逐题备课/M2-2019-Q19.md",
+          "资料/教学备课母本/逐题备课/M2-2019-Q20.md",
+          "资料/教学备课母本/逐题备课/M2-2019-Q21.md",
+          "资料/教学备课母本/逐题备课/M2-2019-Q22.md",
+          "资料/教学备课母本/逐题备课/M2-2019-Q23.md",
+          "资料/教学备课母本/逐题备课/M2-2020-Q01.md",
+          "资料/教学备课母本/逐题备课/M2-2020-Q03.md",
+          "资料/教学备课母本/逐题备课/M2-2020-Q04.md",
+          "资料/教学备课母本/逐题备课/M2-2020-Q05.md",
+          "资料/教学备课母本/逐题备课/M2-2020-Q06.md",
+          "资料/教学备课母本/逐题备课/M2-2020-Q07.md",
+          "资料/教学备课母本/逐题备课/M2-2020-Q08.md",
+          "资料/教学备课母本/逐题备课/M2-2020-Q09.md",
+          "资料/教学备课母本/逐题备课/M2-2020-Q10.md",
+          "资料/教学备课母本/逐题备课/M2-2020-Q11.md",
+          "资料/教学备课母本/逐题备课/M2-2020-Q12.md",
+          "资料/教学备课母本/逐题备课/M2-2020-Q13.md",
+          "资料/教学备课母本/逐题备课/M2-2020-Q14.md",
+          "资料/教学备课母本/逐题备课/M2-2020-Q15.md",
+          "资料/教学备课母本/逐题备课/M2-2020-Q16.md",
+          "资料/教学备课母本/逐题备课/M2-2020-Q17.md",
+          "资料/教学备课母本/逐题备课/M2-2020-Q18.md",
+          "资料/教学备课母本/逐题备课/M2-2020-Q19.md",
+          "资料/教学备课母本/逐题备课/M2-2020-Q20.md",
+          "资料/教学备课母本/逐题备课/M2-2020-Q21.md",
+          "资料/教学备课母本/逐题备课/M2-2020-Q22.md",
+          "资料/教学备课母本/逐题备课/M2-2020-Q23.md",
+          "资料/教学备课母本/逐题备课/M2-2023-Q01.md",
+          "资料/教学备课母本/逐题备课/M2-2023-Q03.md",
+          "资料/教学备课母本/逐题备课/M2-2023-Q04.md",
+          "资料/教学备课母本/逐题备课/M2-2023-Q05.md",
+          "资料/教学备课母本/逐题备课/M2-2023-Q07.md",
+          "资料/教学备课母本/逐题备课/M2-2023-Q08.md",
+          "资料/教学备课母本/逐题备课/M2-2023-Q09.md",
+          "资料/教学备课母本/逐题备课/M2-2023-Q10.md",
+          "资料/教学备课母本/逐题备课/M2-2023-Q11.md",
+          "资料/教学备课母本/逐题备课/M2-2023-Q12.md",
+          "资料/教学备课母本/逐题备课/M2-2023-Q13.md",
+          "资料/教学备课母本/逐题备课/M2-2023-Q14.md",
+          "资料/教学备课母本/逐题备课/M2-2023-Q15.md",
+          "资料/教学备课母本/逐题备课/M2-2023-Q16.md",
+          "资料/教学备课母本/逐题备课/M2-2023-Q17.md",
+          "资料/教学备课母本/逐题备课/M2-2023-Q18.md",
+          "资料/教学备课母本/逐题备课/M2-2023-Q19.md",
+          "资料/教学备课母本/逐题备课/M2-2023-Q20.md",
+          "资料/教学备课母本/逐题备课/M2-2023-Q21.md",
+          "资料/教学备课母本/逐题备课/M2-2023-Q22.md",
+          "资料/教学备课母本/逐题备课/M2-2024-Q01.md",
+          "资料/教学备课母本/逐题备课/M2-2024-Q02.md",
+          "资料/教学备课母本/逐题备课/M2-2024-Q03.md",
+          "资料/教学备课母本/逐题备课/M2-2024-Q04.md",
+          "资料/教学备课母本/逐题备课/M2-2024-Q05.md",
+          "资料/教学备课母本/逐题备课/M2-2024-Q06.md",
+          "资料/教学备课母本/逐题备课/M2-2024-Q07.md",
+          "资料/教学备课母本/逐题备课/M2-2024-Q08.md",
+          "资料/教学备课母本/逐题备课/M2-2024-Q09.md",
+          "资料/教学备课母本/逐题备课/M2-2024-Q10.md",
+          "资料/教学备课母本/逐题备课/M2-2024-Q11.md",
+          "资料/教学备课母本/逐题备课/M2-2024-Q12.md",
+          "资料/教学备课母本/逐题备课/M2-2024-Q13.md",
+          "资料/教学备课母本/逐题备课/M2-2024-Q14.md",
+          "资料/教学备课母本/逐题备课/M2-2024-Q15.md",
+          "资料/教学备课母本/逐题备课/M2-2024-Q16.md",
+          "资料/教学备课母本/逐题备课/M2-2024-Q17.md",
+          "资料/教学备课母本/逐题备课/M2-2024-Q18.md",
+          "资料/教学备课母本/逐题备课/M2-2024-Q19.md",
+          "资料/教学备课母本/逐题备课/M2-2024-Q20.md",
+          "资料/教学备课母本/逐题备课/M2-2024-Q21.md",
+          "资料/教学备课母本/逐题备课/M2-2024-Q22.md",
+          "资料/教学备课母本/逐题备课/M2-2025-Q01.md",
+          "资料/教学备课母本/逐题备课/M2-2025-Q02.md",
+          "资料/教学备课母本/逐题备课/M2-2025-Q03.md",
+          "资料/教学备课母本/逐题备课/M2-2025-Q05.md",
+          "资料/教学备课母本/逐题备课/M2-2025-Q06.md",
+          "资料/教学备课母本/逐题备课/M2-2025-Q08.md",
+          "资料/教学备课母本/逐题备课/M2-2025-Q09.md",
+          "资料/教学备课母本/逐题备课/M2-2025-Q10.md",
+          "资料/教学备课母本/逐题备课/M2-2025-Q11.md",
+          "资料/教学备课母本/逐题备课/M2-2025-Q12.md",
+          "资料/教学备课母本/逐题备课/M2-2025-Q13.md",
+          "资料/教学备课母本/逐题备课/M2-2025-Q14.md",
+          "资料/教学备课母本/逐题备课/M2-2025-Q15.md",
+          "资料/教学备课母本/逐题备课/M2-2025-Q16.md",
+          "资料/教学备课母本/逐题备课/M2-2025-Q17.md",
+          "资料/教学备课母本/逐题备课/M2-2025-Q18.md",
+          "资料/教学备课母本/逐题备课/M2-2025-Q19.md",
+          "资料/教学备课母本/逐题备课/M2-2025-Q20.md",
+          "资料/教学备课母本/逐题备课/M2-2025-Q21.md",
+          "资料/教学备课母本/逐题备课/M2-2025-Q22.md",
+          "资料/教学备课母本/逐题教师备课.json",
+          "资料/教学备课母本/首课与前五天/2016Q02-分段原函数完整讲练.md",
+          "资料/教学备课母本/首课与前五天/2016Q13-距离变化率完整讲练.md",
+          "资料/教学备课母本/首课与前五天/2018Q23P01-列变换参数完整讲练.md",
+          "资料/教学备课母本/首课与前五天/前五天前置与容量复核.md",
+          "资料/教学备课母本/首课与前五天/前五天原题与解法.md",
+          "资料/教学备课母本/首课与前五天/首日教学实施稿.md",
+          "资料/数据/方法与组合总表.json"
+        ],
+        "learningChanged": [
+          "学习记录/三方卡点逐项闭环表.md",
+          "学习记录/个人学习档案.md",
+          "学习记录/学习事件记录.md",
+          "学习记录/教学问题与改进记录.md",
+          "学习记录/教师问题与整改表.md",
+          "学习记录/系统状态.json",
+          "学习记录/阶段学习小结.md",
+          "方案/课堂执行/课前证据复用与正式首日接续.json",
+          "方案/课堂执行/课前证据复用与正式首日接续.md"
+        ],
+        "learningExtra": [
+          "学习记录/中期小卷状态.json",
+          "学习记录/冲刺段排布.json",
+          "学习记录/每日实际用时.json",
+          "学习记录/进度看板.json"
+        ]
+      }
+    },
+    {
+      "command": "python3 -B 开课简报.py --核入口",
+      "exitCode": 0,
+      "result": {
+        "passed": true,
+        "day": 3,
+        "source": "S2实时入口",
+        "problems": []
+      }
+    },
+    {
+      "command": "维护归档核验.check",
+      "exitCode": 0,
+      "result": {
+        "passed": true,
+        "batch": "20261116-D2补充-ABCD",
+        "base": "7352dc6e45c089de92a8b339dceebb42af771352",
+        "totalBytes": 1612183,
+        "singleBeforeBytes": 1571355,
+        "evidenceBytes": 40828,
+        "extraLargeSourceCopies": [],
+        "largeReports": [],
+        "historyPolicy": "只读旧包与基线，不重写历史；原字节守恒由同批不变项核验另核"
+      }
+    }
+  ],
+  "summaryRegistrationCompleted": false,
+  "notLearningEvidence": true,
+  "stageAuthorReportBoundary": "C作者阶段SHA先于B图注修订，采用内容独审的当前SHA；不冒称阶段报告核了后续修改。",
+  "actualCommandChecksPassed": true
+}
