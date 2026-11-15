@@ -261,7 +261,7 @@
     "studentQuestionPack": "资料/课堂题面/题面索引.json",
     "classroomProtocol": "方案/课堂执行/课堂启动与提交约定.md",
     "substantiveReview": "方案/系统维护/整理记录/20261107-N2-全247独立复核/N2实改与审计报告.md",
-    "status": "S50、S51登记及三表用法；实际接受以本批回执为准；结构冻结；独立复核待GPT",
+    "status": "S50、S51登记及三表用法；施工者复核通过（用户确认代替另一端）；实际接受以本批回执为准；结构冻结",
     "checkedDate": "2026-11-08",
     "sourceComparison": "资料/用户指定题面/20261108/来源.json",
     "substantiveVerification": "方案/系统维护/整理记录/20261116-S50S51-讲课暴露系统问题登记/定向验收结果.json",
@@ -652,7 +652,7 @@
   },
   "activeMaintenance": {
     "batch": "20261116-S50S51-讲课暴露系统问题登记",
-    "status": "S50、S51登记及三表用法；实际接受以本批回执为准；结构冻结；独立复核待GPT",
+    "status": "S50、S51登记及三表用法；施工者复核通过（用户确认代替另一端）；实际接受以本批回执为准；结构冻结",
     "scope": "按用户“走维护”，在系统问题与整改表增S50（讲稿并列两套说法）、S51（快法三问未限定确有快法）两行及“三表分工与使用时机”一节；讲稿、规则、底账454/8982/300/30与学习事实保持。",
     "overallAccepted": true,
     "formalStartAuthorized": false,
@@ -673,7 +673,7 @@
     "knownOpenPreparationDefects": [],
     "owners": {
       "root": "Claude：用户要求的问题表登记维护",
-      "independent": "施工者自核；未参与施工的另一端（GPT）独立复核待做"
+      "independent": "用户确认以施工者Claude复核代替另一端（用户原话“算了，你自己复核吧”），复核通过，见本批独立复核.json"
     },
     "acceptanceCondition": "只允许系统问题与整改表新增两行与一节及其哈希绑定，完整通过通用核验，底账与学习事实保持。",
     "knownExecutionLimits": [
@@ -710,7 +710,7 @@
   },
   "lastCompletedMaintenance": {
     "batch": "20261116-S50S51-讲课暴露系统问题登记",
-    "status": "S50、S51登记及三表用法；实际接受以本批回执为准；结构冻结；独立复核待GPT",
+    "status": "S50、S51登记及三表用法；施工者复核通过（用户确认代替另一端）；实际接受以本批回执为准；结构冻结",
     "scope": "按用户“走维护”，在系统问题与整改表增S50（讲稿并列两套说法）、S51（快法三问未限定确有快法）两行及“三表分工与使用时机”一节；讲稿、规则、底账454/8982/300/30与学习事实保持。",
     "overallAccepted": true,
     "formalStartAuthorized": false,
@@ -731,7 +731,7 @@
     "knownOpenPreparationDefects": [],
     "owners": {
       "root": "Claude：用户要求的问题表登记维护",
-      "independent": "施工者自核；未参与施工的另一端（GPT）独立复核待做"
+      "independent": "用户确认以施工者Claude复核代替另一端（用户原话“算了，你自己复核吧”），复核通过，见本批独立复核.json"
     },
     "acceptanceCondition": "只允许系统问题与整改表新增两行与一节及其哈希绑定，完整通过通用核验，底账与学习事实保持。",
     "knownExecutionLimits": [

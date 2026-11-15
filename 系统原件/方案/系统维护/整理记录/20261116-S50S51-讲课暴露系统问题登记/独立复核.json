@@ -1,0 +1,52 @@
+{
+  "batch": "20261116-S50S51-讲课暴露系统问题登记",
+  "reviewer": "Claude（施工者）",
+  "reviewMode": "用户确认以施工者复核代替另一端独立复核",
+  "userQuote": "算了，你自己复核吧",
+  "userQuoteAt": "2026-11-16T02:07+08:00",
+  "reviewedAt": "2026-11-16T02:09:15+08:00",
+  "passed": true,
+  "items": [
+    {
+      "item": "系统问题与整改表相对修改前仅新增16行、删除0行，原有行逐字节保留",
+      "result": true
+    },
+    {
+      "item": "新增内容仅S50、S51两行（S49之后）及文末“三表分工与使用时机”一节",
+      "result": true
+    },
+    {
+      "item": "S50、S51事实与教学问题与改进记录T027、T031一致，无夸大",
+      "result": true
+    },
+    {
+      "item": "三表用法与进度/讲课框架.md第18条一致",
+      "result": true
+    },
+    {
+      "item": "行尾保持CRLF；当前版本清单哈希等于实际SHA256（17175aca…）",
+      "result": true
+    },
+    {
+      "item": "当前版本清单只改currentBatch、该文件哈希、previousAcceptedBatch、auditEvidenceBoundary四处",
+      "result": true
+    },
+    {
+      "item": "系统状态仅activeMaintenance、lastCompletedMaintenance、preparation（ready同步镜像）变化；currentTask、formalEvidence、teachingInteractionEvents、sessionEvidence、dailyRecords与修改前相同",
+      "result": true
+    },
+    {
+      "item": "维护归档核验passed；协作同步check passed",
+      "result": true
+    },
+    {
+      "item": "讲课框架第2天整改1—18条与D1F及前文无冲突：节首已声明冲突时以本节为准，第8条收窄快法三问适用，第1条与段首三句、“新概念从最基本意思讲起”一致",
+      "result": true
+    },
+    {
+      "item": "教师问题与整改表J47—J55编号不重复，引用T026、T027、T029、T032、T033、F018均存在",
+      "result": true
+    }
+  ],
+  "limitation": "非另一端独立复核；按用户明确同意以施工者复核代替"
+}
