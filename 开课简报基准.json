@@ -1,16 +1,16 @@
 {
   "reviewed": {
     "by": "用户确认（Claude登记）",
-    "at": "2026-11-16T02:19:43+08:00",
-    "note": "讲课框架第19—22条与简报摘要，用户同意施工者自复核",
-    "commit": "723b9015f69544e0fd5ebf912584e8d68c36eeec",
+    "at": "2026-11-16T02:22:24+08:00",
+    "note": "讲课框架19—22条与三表速用卡、简报第6条，用户同意施工者自复核",
+    "commit": "682ebf8fc7adaa35899b91f633aa960a0f43d057",
     "files": {
       "AGENTS.md": "e50b74d7d5cae76abe49138f902e33e2864681135de65fb3d26188e8bad9861e",
       "CLAUDE.md": "e382ae78a1bf260ed61997b028ba9d13b50ac8c0336ef1143c350a6e4f67552b",
       "协作入口.md": "10e619ba42d97e1340f15fdbc9b41a363c79d50ef3fe8385fc262dee19b7de7f",
-      "开课简报.py": "d895bff1d866bb459a98e60b9c595f358ad5bb51636210b98e404db290a76abe",
+      "开课简报.py": "369867f83a0ce45056baa80950adb8debfbd7d82ceb2ab766a02817e75d06a07",
       "进度/进度说明.md": "182d1a4f9e65519edd10e0c2557081b5fe433d53289440f9553bdc4105939ee9",
-      "进度/讲课框架.md": "0358c4d6a6ef05f6e2229ab170dcab0cb151db1b653fca0e15a85f9f50e5b025",
+      "进度/讲课框架.md": "d4fa2863cf0302c5cfff265ed59dfc0888ce398152776205cbcd884e21643cf4",
       "系统原件/AGENTS.md": "05a6cff11274f66789def7d04bd8921c7b604d6abbe854a2213941082df14f37",
       "系统原件/方案/教学规则.md": "5888aaa94be1244989b459a325fe6b20ee80279a0a56d748e66e17ad99e196b4",
       "系统原件/方案/30天带学规划.md": "5b33306e066fd06824d04a3fc8fcc1b81fd7e2a81975019121788e91fe775139",
@@ -49,25 +49,15 @@
     "coveredPending": [
       {
         "by": "Claude",
-        "at": "2026-11-16T02:18:01+08:00",
-        "note": "讲课框架第19—22条及简报第6条同步",
+        "at": "2026-11-16T02:21:25+08:00",
+        "note": "三表速用卡写入讲课框架，简报第6条同步",
         "files": {
-          "进度/讲课框架.md": "0358c4d6a6ef05f6e2229ab170dcab0cb151db1b653fca0e15a85f9f50e5b025",
-          "开课简报.py": "d895bff1d866bb459a98e60b9c595f358ad5bb51636210b98e404db290a76abe"
+          "进度/讲课框架.md": "d4fa2863cf0302c5cfff265ed59dfc0888ce398152776205cbcd884e21643cf4",
+          "开课简报.py": "369867f83a0ce45056baa80950adb8debfbd7d82ceb2ab766a02817e75d06a07"
         }
       }
     ]
   },
-  "pending": [
-    {
-      "by": "Claude",
-      "at": "2026-11-16T02:21:25+08:00",
-      "note": "三表速用卡写入讲课框架，简报第6条同步",
-      "files": {
-        "进度/讲课框架.md": "d4fa2863cf0302c5cfff265ed59dfc0888ce398152776205cbcd884e21643cf4",
-        "开课简报.py": "369867f83a0ce45056baa80950adb8debfbd7d82ceb2ab766a02817e75d06a07"
-      }
-    }
-  ],
+  "pending": [],
   "note": "reviewed=经非作者复核、摘要已覆盖的规则版本；pending=作者已更新摘要、待另一端复核的改动。与 reviewed 不同的规则文件，新会话都须读改动部分。"
 }
