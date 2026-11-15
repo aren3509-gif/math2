@@ -388,12 +388,12 @@
   },
   "formalTeachingEndDate": "2026-12-09",
   "currentTask": {
-    "naturalDay": "2",
-    "contentDay": "2",
-    "parentId": "M2-2018-Q23",
-    "lastEvidence": "F024",
-    "lastResult": "2019Q14自主造零得−4正确；第2天上半完成10项（至D02-question-01）",
-    "nextAction": "按《进度/讲课框架.md》第2天整改硬规则讲D03-concept-02（先具体演示后起名、只一种说法、操作前说目的、提问具体）；随后D03-question-08；收口日结",
+    "naturalDay": "3",
+    "contentDay": "3",
+    "parentId": null,
+    "lastEvidence": "F031",
+    "lastResult": "2018Q23第Ⅰ问改后a=2；第2天日表全部完成",
+    "nextAction": "第3天：用户说“开始”后从D03-opening-01开讲；按讲课框架第2天整改1—25条与三表速用卡执行；自然日落后3天的顺延/压缩待用户答复",
     "pendingValidation": [
       "任意输入条件用途的自主说明",
       "撤提示同题重建",
@@ -402,7 +402,7 @@
       "限时"
     ],
     "timing": null,
-    "status": "正式第2天进行中：上半10项完成（F011—F024），2026-11-16 01:23按用户要求先做反思性记录，稍后继续",
+    "status": "正式第2天已收口；证据F011—F031",
     "trialAuthorization": {
       "date": "2026-11-06",
       "userQuote": "先按第一天的教学给我试一下课，我说正式开课才算第一天",
@@ -416,8 +416,8 @@
     "standardSequence": "当前第1天：函数基础→2017Q01完整讲练→矩阵作用→2023Q22第Ⅰ问；再接公共准备和基本函数，全日300分钟，4小时条件截止排入240分钟。按当前执行账本真实day/order；必要前置未通先补，试课不抵扣。",
     "actualTrialSequence": "函数基础部分→2017Q01完整试讲与受助过程→补复合接手E011正确→口头进入基本性质；有界性定义与例题未实际讲授；2026-11-07恢复有界性试课、展示08图、就教师表述断点补讲后取得E012上界理由正确作答；升级后按用户继续试课指令转入矩阵，图形与定义讲解经反馈重讲，取得E014第二行和E015完整矩阵正确作答（均有帮助）",
     "previousOriginalQuestionId": "M2-2023-Q22",
-    "currentEventId": "D03-concept-02",
-    "currentTopic": "第2天上半已完成至D02-question-01；下一项D03-concept-02消元、秩与等价（未开始），之后D03-question-08、D02-repair-01、D02-closing-01",
+    "currentEventId": "D03-opening-01",
+    "currentTopic": "第2天已收口（2026-11-16 04:0x）；第3天从D03-opening-01开始",
     "propertySequenceApproval": {
       "date": "2026-11-06",
       "order": [
@@ -1735,6 +1735,69 @@
       "task": "2019Q14 A₁₁−A₁₂",
       "result": "概念重讲后，自主用行倍加造零只算一个二阶，得−4正确",
       "support": "代数余子式定义重讲、完整重讲；造零路线自选",
+      "path": "学习记录/学习事件记录.md"
+    },
+    {
+      "id": "F025",
+      "day": 2,
+      "event": "D03-concept-02",
+      "task": "第1轮消元R3−R2",
+      "result": "全对，最后一行含义经讲解",
+      "support": "固定规则与逐步图多次重讲",
+      "path": "学习记录/学习事件记录.md"
+    },
+    {
+      "id": "F026",
+      "day": 2,
+      "event": "D03-concept-02",
+      "task": "自编B求秩",
+      "result": "消元三步全对，r(B)=2",
+      "support": "无（示范后接手）",
+      "path": "学习记录/学习事件记录.md"
+    },
+    {
+      "id": "F027",
+      "day": 2,
+      "event": "D03-concept-02",
+      "task": "V行消元验列操作不改秩",
+      "result": "r(V)=2全对",
+      "support": "无",
+      "path": "学习记录/学习事件记录.md"
+    },
+    {
+      "id": "F028",
+      "day": 2,
+      "event": "D03-concept-02",
+      "task": "算AF并与V比较",
+      "result": "初答抄错A且称一样；改后全对",
+      "support": "教师核实手写后指出",
+      "path": "学习记录/学习事件记录.md"
+    },
+    {
+      "id": "F029",
+      "day": 2,
+      "event": "D03-concept-02",
+      "task": "等价判断与只许列操作",
+      "result": "A~B、A≁I、M→N可达均全对",
+      "support": "图示完整重讲",
+      "path": "学习记录/学习事件记录.md"
+    },
+    {
+      "id": "F030",
+      "day": 2,
+      "event": "D03-concept-02",
+      "task": "含参A(t)秩分支",
+      "result": "t=0秩2、t≠0秩3、t=0等价，全对",
+      "support": "代t=0、t=5演示",
+      "path": "学习记录/学习事件记录.md"
+    },
+    {
+      "id": "F031",
+      "day": 2,
+      "event": "D03-question-08",
+      "task": "2018Q23第Ⅰ问r(B)求a",
+      "result": "初答抄错3为1、倍数用1得a=0；改后a=2全对；缺依据句",
+      "support": "指出两处断点",
       "path": "学习记录/学习事件记录.md"
     }
   ],
