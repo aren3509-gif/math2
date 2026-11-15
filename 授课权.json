@@ -1,7 +1,6 @@
 {
-  "holder": "Claude",
-  "since": "2026-11-16T02:08:44+08:00",
-  "sessionHash": "bacb1eaaa86da20cf7b4cd2500f63fcc0a32ebb6f5ae09a18b67e41e9f500895",
+  "holder": null,
+  "since": null,
   "history": [
     {
       "event": "claim",
@@ -417,6 +416,13 @@
       "at": "2026-11-16T02:08:44+08:00",
       "previousHolder": null,
       "reason": null
+    },
+    {
+      "event": "release",
+      "actor": "Claude",
+      "at": "2026-11-16T04:15:25+08:00"
     }
-  ]
+  ],
+  "releasedBy": "Claude",
+  "releasedAt": "2026-11-16T04:15:25+08:00"
 }
