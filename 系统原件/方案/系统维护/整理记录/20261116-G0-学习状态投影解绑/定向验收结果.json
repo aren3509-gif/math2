@@ -1,0 +1,51 @@
+{
+  "batch": "20261116-G0-学习状态投影解绑",
+  "passed": true,
+  "base": "aad3478922a6aa64b257efc77c800093892748fe",
+  "checks": {
+    "onlyTwoPreparationBindingsRemoved": true,
+    "other1107PreparationHashesPreserved": true,
+    "currentTaskMatchesUserHandoff": true,
+    "otherLearningFactsAndLedgerPreserved": true,
+    "normalizedHashStableAfterLegitimateLearningAdvance": true,
+    "forgedProjectionRejected": true,
+    "staticTextTamperChangesNormalizedDigest": true,
+    "beforeSnapshotsMatchBase": true
+  },
+  "independentReview": {
+    "reviewer": "/root/g0_review",
+    "passed": true,
+    "method": "只读差分及隔离临时副本正反验证",
+    "findings": []
+  },
+  "notLearningEvidence": true,
+  "actualChecks": {
+    "readySync": {
+      "passed": true,
+      "errors": []
+    },
+    "ready": {
+      "passed": true,
+      "errors": []
+    },
+    "repositoryResume": {
+      "passed": true,
+      "errors": []
+    },
+    "receiveResume": {
+      "passed": true,
+      "errors": []
+    }
+  },
+  "archiveCheck": {
+    "passed": true,
+    "batch": "20261116-G0-学习状态投影解绑",
+    "base": "aad3478922a6aa64b257efc77c800093892748fe",
+    "totalBytes": 284793,
+    "singleBeforeBytes": 282109,
+    "evidenceBytes": 2684,
+    "extraLargeSourceCopies": [],
+    "largeReports": [],
+    "historyPolicy": "只读旧包与基线，不重写历史；原字节守恒由同批不变项核验另核"
+  }
+}

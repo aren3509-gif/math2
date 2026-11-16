@@ -251,7 +251,7 @@
   },
   "teachingImprovementRecord": "学习记录/教学问题与改进记录.md",
   "preparation": {
-    "summary": "方案/系统维护/整理记录/20261116-D2补充-ABCD/本轮说明.json",
+    "summary": "方案/系统维护/整理记录/20261116-G0-学习状态投影解绑/本轮说明.json",
     "teacherPlans": "资料/教学备课母本/逐日实施稿/入口.md",
     "syllabusChildren": 298,
     "questionParents": 247,
@@ -261,10 +261,10 @@
     "studentQuestionPack": "资料/课堂题面/题面索引.json",
     "classroomProtocol": "方案/课堂执行/课堂启动与提交约定.md",
     "substantiveReview": "方案/系统维护/整理记录/20261107-N2-全247独立复核/N2实改与审计报告.md",
-    "status": "补充A—D实修、独审与两批摘要复核登记完成",
+    "status": "G0投影解绑实改及独审通过，真实停点已同步",
     "checkedDate": "2026-11-08",
     "sourceComparison": "资料/用户指定题面/20261108/来源.json",
-    "substantiveVerification": "方案/系统维护/整理记录/20261116-D2补充-ABCD/定向验收结果.json",
+    "substantiveVerification": "方案/系统维护/整理记录/20261116-G0-学习状态投影解绑/定向验收结果.json",
     "directoryGuide": "说明.md",
     "directoryAudit": "方案/系统维护/整理记录/目录整理核验.json",
     "executionProtocol": "方案/课堂执行/教学执行与接续检查.md",
@@ -281,11 +281,11 @@
     "independentBudgetReview": "方案/系统维护/整理记录/20261107-N2-全247独立复核/独立集成与恢复复核/30日90分支与38包独立预算核验.json",
     "historicalSnapshot": "方案/系统维护/历史规划/20261105-已核同步历史镜像",
     "executionVersion": "RF7-fixed-complete-practice-20261110",
-    "currentReview": "仅交接最后节补充A/B/C/D的5份讲稿及必要图示、实际源绑定、当前清单和维护元数据；另对照复核既有两批简报摘要。不授课，不改学习事实。",
-    "currentAudit": "方案/系统维护/整理记录/20261116-D2补充-ABCD/本轮说明.json",
+    "currentReview": "仅移除两份随currentTask变化的学习状态投影的整文件字节绑定，按现有规范化投影及真实来源核验；更新真实第3天停点及本批维护元数据。不改数学、预算、原答、帮助和计时。",
+    "currentAudit": "方案/系统维护/整理记录/20261116-G0-学习状态投影解绑/本轮说明.json",
     "auditCompleteWithinScope": true,
     "currentVerificationCounts": {
-      "receipt": "方案/系统维护/整理记录/20261116-D2补充-ABCD/定向验收结果.json",
+      "receipt": "方案/系统维护/整理记录/20261116-G0-学习状态投影解绑/定向验收结果.json",
       "notLearningEvidence": true
     },
     "historicalVerificationCountsNote": "历轮计数及证据保留各自范围；当前维护通过取activeMaintenance所指本批实际验收与恢复，未改数学沿用匹配字节的既有实审。",
@@ -357,7 +357,7 @@
     },
     "historicalTrainingReviewBeforeS2": "方案/系统维护/整理记录/20261108-S1-用户指定题面/训练接续独立复核.json",
     "currentMetadataSource": "activeMaintenance；本区镜像由当前叙述核验同步，不独立维护。",
-    "finalAcceptanceReceipt": "方案/系统维护/整理记录/20261116-D2补充-ABCD/最终更新验收结果.json",
+    "finalAcceptanceReceipt": "方案/系统维护/整理记录/20261116-G0-学习状态投影解绑/最终更新验收结果.json",
     "acceptanceMode": "direct_update_no_restore_user_requested",
     "restorationRequired": false
   },
@@ -391,9 +391,9 @@
     "naturalDay": "3",
     "contentDay": "3",
     "parentId": null,
-    "lastEvidence": "F031",
-    "lastResult": "2018Q23第Ⅰ问改后a=2；第2天日表全部完成",
-    "nextAction": "第3天：用户说“开始”后从D03-opening-01开讲；按讲课框架第2天整改1—25条与三表速用卡执行",
+    "lastEvidence": "F034",
+    "lastResult": "F034逆矩阵第1段AX四位置全对（受助）；F032复验未通过，F033看答卷后重写全对（受助）",
+    "nextAction": "D03-concept-03第2段从开头重发→接手N求逆＋乘回→其后各段；D03-retest-01需再一次无提示复验",
     "pendingValidation": [
       "任意输入条件用途的自主说明",
       "撤提示同题重建",
@@ -402,7 +402,7 @@
       "限时"
     ],
     "timing": null,
-    "status": "正式第2天已收口；证据F011—F031",
+    "status": "正式第3天进行中（Claude段09:28—11:16）；证据F032—F034",
     "trialAuthorization": {
       "date": "2026-11-06",
       "userQuote": "先按第一天的教学给我试一下课，我说正式开课才算第一天",
@@ -416,8 +416,8 @@
     "standardSequence": "当前第1天：函数基础→2017Q01完整讲练→矩阵作用→2023Q22第Ⅰ问；再接公共准备和基本函数，全日300分钟，4小时条件截止排入240分钟。按当前执行账本真实day/order；必要前置未通先补，试课不抵扣。",
     "actualTrialSequence": "函数基础部分→2017Q01完整试讲与受助过程→补复合接手E011正确→口头进入基本性质；有界性定义与例题未实际讲授；2026-11-07恢复有界性试课、展示08图、就教师表述断点补讲后取得E012上界理由正确作答；升级后按用户继续试课指令转入矩阵，图形与定义讲解经反馈重讲，取得E014第二行和E015完整矩阵正确作答（均有帮助）",
     "previousOriginalQuestionId": "M2-2023-Q22",
-    "currentEventId": "D03-opening-01",
-    "currentTopic": "第2天已收口（2026-11-16 04:0x）；第3天从D03-opening-01开始",
+    "currentEventId": "D03-concept-03",
+    "currentTopic": "第3天D03-concept-03逆、伴随与分块：第1段已完成，第2段起未学",
     "propertySequenceApproval": {
       "date": "2026-11-06",
       "order": [
@@ -651,15 +651,15 @@
     "recipientComplete": false
   },
   "activeMaintenance": {
-    "batch": "20261116-D2补充-ABCD",
-    "status": "补充A—D实修、独审与两批摘要复核登记完成",
-    "scope": "仅交接最后节补充A/B/C/D的5份讲稿及必要图示、实际源绑定、当前清单和维护元数据；另对照复核既有两批简报摘要。不授课，不改学习事实。",
+    "batch": "20261116-G0-学习状态投影解绑",
+    "status": "G0投影解绑实改及独审通过，真实停点已同步",
+    "scope": "仅移除两份随currentTask变化的学习状态投影的整文件字节绑定，按现有规范化投影及真实来源核验；更新真实第3天停点及本批维护元数据。不改数学、预算、原答、帮助和计时。",
     "overallAccepted": true,
     "formalStartAuthorized": false,
     "crossSystemDelivery": "已取消，不发送",
-    "executionEntry": "方案/系统维护/整理记录/20261116-D2补充-ABCD/本轮说明.json",
-    "verificationReceipt": "方案/系统维护/整理记录/20261116-D2补充-ABCD/定向验收结果.json",
-    "finalAcceptanceReceipt": "方案/系统维护/整理记录/20261116-D2补充-ABCD/最终更新验收结果.json",
+    "executionEntry": "方案/系统维护/整理记录/20261116-G0-学习状态投影解绑/本轮说明.json",
+    "verificationReceipt": "方案/系统维护/整理记录/20261116-G0-学习状态投影解绑/定向验收结果.json",
+    "finalAcceptanceReceipt": "方案/系统维护/整理记录/20261116-G0-学习状态投影解绑/最终更新验收结果.json",
     "acceptanceMode": "direct_update_no_restore_user_requested",
     "restorationRequired": false,
     "versions": {
@@ -672,8 +672,8 @@
     "remainingWork": [],
     "knownOpenPreparationDefects": [],
     "owners": {
-      "root": "GPT施工补充A—D",
-      "independent": "未参与本批施工的GPT独立代理实审通过，主控亲核采纳"
+      "root": "GPT",
+      "independent": "g0_review未参与施工，只读内容及临时副本正反验证通过"
     },
     "acceptanceCondition": "最新清单逐项实改并核实际消费者、数学、段首接手、图、源绑定；底账及全部学习事实守恒。",
     "knownExecutionLimits": [
@@ -709,15 +709,15 @@
     "scope": "按当前D1顺序试教矩阵作用及2023Q22第Ⅰ问；不回到已撤独立有界包，不授正式进度。"
   },
   "lastCompletedMaintenance": {
-    "batch": "20261116-D2补充-ABCD",
-    "status": "补充A—D实修、独审与两批摘要复核登记完成",
-    "scope": "仅交接最后节补充A/B/C/D的5份讲稿及必要图示、实际源绑定、当前清单和维护元数据；另对照复核既有两批简报摘要。不授课，不改学习事实。",
+    "batch": "20261116-G0-学习状态投影解绑",
+    "status": "G0投影解绑实改及独审通过，真实停点已同步",
+    "scope": "仅移除两份随currentTask变化的学习状态投影的整文件字节绑定，按现有规范化投影及真实来源核验；更新真实第3天停点及本批维护元数据。不改数学、预算、原答、帮助和计时。",
     "overallAccepted": true,
     "formalStartAuthorized": false,
     "crossSystemDelivery": "已取消，不发送",
-    "executionEntry": "方案/系统维护/整理记录/20261116-D2补充-ABCD/本轮说明.json",
-    "verificationReceipt": "方案/系统维护/整理记录/20261116-D2补充-ABCD/定向验收结果.json",
-    "finalAcceptanceReceipt": "方案/系统维护/整理记录/20261116-D2补充-ABCD/最终更新验收结果.json",
+    "executionEntry": "方案/系统维护/整理记录/20261116-G0-学习状态投影解绑/本轮说明.json",
+    "verificationReceipt": "方案/系统维护/整理记录/20261116-G0-学习状态投影解绑/定向验收结果.json",
+    "finalAcceptanceReceipt": "方案/系统维护/整理记录/20261116-G0-学习状态投影解绑/最终更新验收结果.json",
     "acceptanceMode": "direct_update_no_restore_user_requested",
     "restorationRequired": false,
     "versions": {
@@ -730,8 +730,8 @@
     "remainingWork": [],
     "knownOpenPreparationDefects": [],
     "owners": {
-      "root": "GPT施工补充A—D",
-      "independent": "未参与本批施工的GPT独立代理实审通过，主控亲核采纳"
+      "root": "GPT",
+      "independent": "g0_review未参与施工，只读内容及临时副本正反验证通过"
     },
     "acceptanceCondition": "最新清单逐项实改并核实际消费者、数学、段首接手、图、源绑定；底账及全部学习事实守恒。",
     "knownExecutionLimits": [
