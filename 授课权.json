@@ -1,7 +1,6 @@
 {
-  "holder": "GPT",
-  "since": "2026-11-17T03:25:58+08:00",
-  "sessionHash": "a8efe2ebbac77ebf7267fcf0cfc040de6e5bf98268031838c710966277b2fb1c",
+  "holder": null,
+  "since": null,
   "history": [
     {
       "event": "claim",
@@ -491,6 +490,13 @@
       "at": "2026-11-17T03:25:58+08:00",
       "previousHolder": "GPT",
       "reason": "用户明确要求本会话读取原会话全部对话并完成未完成日结；原会话学习对话已逐页取回保存，原会话当前空闲。仅补记真实记录、完成第3课次未完日结并保存释放，不推进教学。"
+    },
+    {
+      "event": "release",
+      "actor": "GPT",
+      "at": "2026-11-17T03:48:55+08:00"
     }
-  ]
+  ],
+  "releasedBy": "GPT",
+  "releasedAt": "2026-11-17T03:48:55+08:00"
 }

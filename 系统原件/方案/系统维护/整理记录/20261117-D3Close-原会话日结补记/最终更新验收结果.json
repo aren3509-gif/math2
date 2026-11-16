@@ -1,0 +1,160 @@
+{
+  "batch": "20261117-D3Close-原会话日结补记",
+  "passed": true,
+  "acceptanceMode": "direct_update_no_restore_user_requested",
+  "restorationPerformed": false,
+  "archiveCreated": false,
+  "acceptedInputDigest": "27479ce2dc73ba99c158dbc99a02e864ba0fb9d3f59320b9e0e9920319ab3a60",
+  "verificationSha256": "226ff71c8cbd01f4c17f7b2717adac0b787ab7285943549b169826794a8fea53",
+  "substantiveChecksPassed": true,
+  "actualCommandChecksPassed": true,
+  "notLearningEvidence": true,
+  "finalMetadataIndependentReview": {
+    "reviewer": "/root/dayclose_review，未施工，只读短核",
+    "reviewedAtUTC": "2026-11-16T19:44:19.925350+00:00",
+    "scope": "本批三回执、S表唯一哈希更新、active/preparation/lastCompleted镜像、acceptedInputDigest及verificationSha256、三项真实运行结果、partial看板与当前待验，未重复不变数学审查",
+    "passed": true,
+    "checks": [
+      {
+        "check": "清单唯一准备哈希改动",
+        "passed": true,
+        "detail": [
+          "方案/系统维护/系统问题与整改表.md"
+        ]
+      },
+      {
+        "check": "当前S表哈希",
+        "passed": true,
+        "detail": "当前实际字节"
+      },
+      {
+        "check": "清单批次",
+        "passed": true,
+        "detail": "20261117-D3Close-原会话日结补记"
+      },
+      {
+        "check": "三回执同批:executionEntry",
+        "passed": true,
+        "detail": "方案/系统维护/整理记录/20261117-D3Close-原会话日结补记/本轮说明.json"
+      },
+      {
+        "check": "三回执同批:verificationReceipt",
+        "passed": true,
+        "detail": "方案/系统维护/整理记录/20261117-D3Close-原会话日结补记/定向验收结果.json"
+      },
+      {
+        "check": "三回执同批:finalAcceptanceReceipt",
+        "passed": true,
+        "detail": "方案/系统维护/整理记录/20261117-D3Close-原会话日结补记/最终更新验收结果.json"
+      },
+      {
+        "check": "定向回执通过",
+        "passed": true,
+        "detail": "正文独审及实际命令通过"
+      },
+      {
+        "check": "最终回执模式",
+        "passed": true,
+        "detail": "只直接更新，不冒恢复包"
+      },
+      {
+        "check": "verificationSha256关联",
+        "passed": true,
+        "detail": "226ff71c8cbd01f4c17f7b2717adac0b787ab7285943549b169826794a8fea53"
+      },
+      {
+        "check": "acceptedInputDigest关联",
+        "passed": true,
+        "detail": "27479ce2dc73ba99c158dbc99a02e864ba0fb9d3f59320b9e0e9920319ab3a60"
+      },
+      {
+        "check": "active-preparation镜像",
+        "passed": true,
+        "detail": "用既有state_view只读比较"
+      },
+      {
+        "check": "lastCompleted镜像",
+        "passed": true,
+        "detail": "当前同批完整镜像"
+      },
+      {
+        "check": "实际核验文件:ready-sync",
+        "passed": true,
+        "detail": {
+          "path": "/tmp/math2-dayclose-ready-sync.json",
+          "sha256": "5a017e3ada5fcc3944c785a5049ef638cf59f4ed3502dd230ba2cba580d4abd2"
+        }
+      },
+      {
+        "check": "实际核验文件:repo",
+        "passed": true,
+        "detail": {
+          "path": "/tmp/math2-dayclose-repo.json",
+          "sha256": "8049c245aef7a7a25e64de4afe89583779414d0a40ddabec244fb445ee5c4ebe"
+        }
+      },
+      {
+        "check": "实际核验文件:resume",
+        "passed": true,
+        "detail": {
+          "path": "/tmp/math2-dayclose-resume.json",
+          "sha256": "14951f4b61ba23f1b398069f138067dab33239476fdf4bdb37afaef86d193773"
+        }
+      },
+      {
+        "check": "三项实际命令",
+        "passed": true,
+        "detail": "三项exit0/passed"
+      },
+      {
+        "check": "看板未授第3天完成",
+        "passed": true,
+        "detail": "进行中（暂停日结，未完）"
+      },
+      {
+        "check": "当前待验已定位",
+        "passed": true,
+        "detail": [
+          "累计行操作与逆矩阵的整体联系重讲并验证",
+          "B题两项作答及核答（当前已发未答）",
+          "2020Q14另一次无提示复验",
+          "受助接手之后的保持、异题迁移与限时仍待真实取证"
+        ]
+      },
+      {
+        "check": "计划/底账版本不变",
+        "passed": true,
+        "detail": "数学源绑定除S表外全部相同，底账逐字节相同"
+      },
+      {
+        "check": "维护归档当前字节",
+        "passed": true,
+        "detail": {
+          "passed": true,
+          "batch": "20261117-D3Close-原会话日结补记",
+          "base": "0117db1cae0330ac4db2dd2573b2b0b8a8bb3498",
+          "totalBytes": 351324,
+          "singleBeforeBytes": 339171,
+          "evidenceBytes": 12153,
+          "extraLargeSourceCopies": [],
+          "largeReports": [],
+          "historyPolicy": "只读旧包与基线，不重写历史；原字节守恒由同批不变项核验另核"
+        }
+      }
+    ],
+    "findings": [],
+    "reviewedVerificationSha256": "226ff71c8cbd01f4c17f7b2717adac0b787ab7285943549b169826794a8fea53",
+    "reviewedAcceptedInputDigest": "27479ce2dc73ba99c158dbc99a02e864ba0fb9d3f59320b9e0e9920319ab3a60",
+    "repositoryMutatedByReviewer": false,
+    "notLearningEvidence": true,
+    "note": "若将本短核报告追加进定向回执，必须重算最终verificationSha256；源输入未变则acceptedInputDigest应保持。推送、释放、远端读回尚由主控后续执行，本报告不冒称已完成。"
+  },
+  "saveDryRun": {
+    "passed": true,
+    "checks": 3,
+    "release": true,
+    "explicitUserFiles": 37,
+    "automaticLockFile": 1,
+    "notActualPushOrRelease": true
+  }
+}

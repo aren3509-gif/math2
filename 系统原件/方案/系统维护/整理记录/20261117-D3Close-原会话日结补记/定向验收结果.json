@@ -1,0 +1,233 @@
+{
+  "batch": "20261117-D3Close-原会话日结补记",
+  "base": "0117db1cae0330ac4db2dd2573b2b0b8a8bb3498",
+  "passed": true,
+  "substantiveStaticChecks": {
+    "passed": true,
+    "learningRecordPrefixesPreserved": [
+      "学习记录/学习事件记录.md",
+      "学习记录/个人学习档案.md",
+      "学习记录/阶段学习小结.md",
+      "学习记录/教学问题与改进记录.md",
+      "学习记录/教师问题与整改表.md",
+      "学习记录/三方卡点逐项闭环表.md"
+    ],
+    "formalEvidenceAdded": [
+      "F035",
+      "F036",
+      "F037",
+      "F038",
+      "F039",
+      "F040"
+    ],
+    "fiveAssistedMathHandoffsCorrect": true,
+    "oralUnitMatrixExpressionCorrect": true,
+    "BSubmitted": false,
+    "day3Completed": false,
+    "gptEffectiveMinutes": null,
+    "dayTotalMinutes": null,
+    "ledgerBytesUnchanged": true,
+    "boundFilesChanged": [
+      "方案/系统维护/系统问题与整改表.md"
+    ],
+    "systemIssuesRegistered": [
+      "S53",
+      "S54",
+      "S55",
+      "S56"
+    ]
+  },
+  "independentReview": {
+    "reviewer": "/root/dayclose_review，未参与正文或记录施工",
+    "reviewedAtUTC": "2026-11-16T19:40:22.977728+00:00",
+    "scope": "第3天GPT段补记正文、F035—F040与6张数学原图、用户原话及T/J映射、框架V09—V11、三方复盘、G8—G10、历史保全、三处P2修正。维护三回执/清单关联另待短核。",
+    "passed": true,
+    "checks": [
+      {
+        "check": "currentTopic段次准确",
+        "passed": true,
+        "detail": "第2段N求逆完成；第3段四组计算接手已核，本次合计五组；累计记录与逆的联系需重讲，B已发未答"
+      },
+      {
+        "check": "历史原文前缀保全:交接状态.md",
+        "passed": true,
+        "detail": "字节前缀对比HEAD"
+      },
+      {
+        "check": "历史原文前缀保全:进度/进度说明.md",
+        "passed": true,
+        "detail": "字节前缀对比HEAD"
+      },
+      {
+        "check": "历史原文前缀保全:进度/讲课框架.md",
+        "passed": true,
+        "detail": "字节前缀对比HEAD"
+      },
+      {
+        "check": "历史原文前缀保全:系统原件/学习记录/个人学习档案.md",
+        "passed": true,
+        "detail": "字节前缀对比HEAD"
+      },
+      {
+        "check": "历史原文前缀保全:系统原件/学习记录/学习事件记录.md",
+        "passed": true,
+        "detail": "字节前缀对比HEAD"
+      },
+      {
+        "check": "历史原文前缀保全:系统原件/学习记录/阶段学习小结.md",
+        "passed": true,
+        "detail": "字节前缀对比HEAD"
+      },
+      {
+        "check": "历史原文前缀保全:系统原件/学习记录/教师问题与整改表.md",
+        "passed": true,
+        "detail": "字节前缀对比HEAD"
+      },
+      {
+        "check": "历史原文前缀保全:系统原件/学习记录/教学问题与改进记录.md",
+        "passed": true,
+        "detail": "字节前缀对比HEAD"
+      },
+      {
+        "check": "历史原文前缀保全:系统原件/学习记录/三方卡点逐项闭环表.md",
+        "passed": true,
+        "detail": "字节前缀对比HEAD"
+      },
+      {
+        "check": "历史原文前缀保全:系统原件/方案/系统维护/系统问题与整改表.md",
+        "passed": true,
+        "detail": "字节前缀对比HEAD"
+      },
+      {
+        "check": "T073映射:系统原件/学习记录/教师问题与整改表.md",
+        "passed": true,
+        "detail": "| T073 | J35／J39复发 | 多次承诺日结但未形成可接续保存 | 你根据这个会话的对话记录做日结啊 | 本次保真补记完整原文和原图；未推送读回前不报告完成；学习时长未知留空，不把反复等待算学习 |"
+      },
+      {
+        "check": "减法规则不强制正倍数:系统原件/学习记录/教师问题与整改表.md",
+        "passed": true,
+        "detail": "只核本次新增内容"
+      },
+      {
+        "check": "T073映射:系统原件/学习记录/教学问题与改进记录.md",
+        "passed": true,
+        "detail": "| T073 | J35／J39复发 | 多次承诺日结但未形成可接续保存 | 你根据这个会话的对话记录做日结啊 | 本次保真补记完整原文和原图；未推送读回前不报告完成；学习时长未知留空，不把反复等待算学习 |"
+      },
+      {
+        "check": "减法规则不强制正倍数:系统原件/学习记录/教学问题与改进记录.md",
+        "passed": true,
+        "detail": "只核本次新增内容"
+      },
+      {
+        "check": "减法完整倍数行:进度/讲课框架.md",
+        "passed": true,
+        "detail": "实际符号保留，不新增倍数正号限制"
+      },
+      {
+        "check": "减法完整倍数行:交接状态.md",
+        "passed": true,
+        "detail": "实际符号保留，不新增倍数正号限制"
+      },
+      {
+        "check": "原正式证据保留",
+        "passed": true,
+        "detail": "F001—F034未改"
+      },
+      {
+        "check": "新增证据连续",
+        "passed": true,
+        "detail": "F035—F040"
+      },
+      {
+        "check": "试课证据未改",
+        "passed": true,
+        "detail": "C/E历史逐值相同"
+      },
+      {
+        "check": "不授整日完成",
+        "passed": true,
+        "detail": "第3课次未完"
+      },
+      {
+        "check": "用时边界",
+        "passed": true,
+        "detail": "108仅已知Claude估计；GPT/全天未知"
+      }
+    ],
+    "resolvedFindings": [
+      "currentTopic第2段N与第3段四组分清",
+      "T073改J35/J39，不再误套J42",
+      "减法保持实际符号，不强制正倍数",
+      "教师两记录文件CRLF历史字节前缀已精确恢复，新节已修文本保持"
+    ],
+    "findings": [],
+    "knownLimits": [
+      "20张教师临时配图缺件已明确，不冒称全部图片恢复",
+      "GPT有效分钟及全天合计未知，欠账本轮待核",
+      "G2/G4—G7及G8—G10尚未实施，日结已明确"
+    ],
+    "reviewedHandwrittenPhotos": [
+      "007.jpg",
+      "008.jpg",
+      "011.jpg",
+      "015.jpg",
+      "025.jpg",
+      "029.jpg"
+    ],
+    "notLearningEvidence": true,
+    "repositoryMutatedByReviewer": false
+  },
+  "actualCommandChecksPassed": true,
+  "notLearningEvidence": true,
+  "actualCommandChecks": [
+    {
+      "command": "python3 -B phone_runtime.py ready --sync",
+      "exitCode": 0,
+      "result": {
+        "passed": true,
+        "errors": []
+      }
+    },
+    {
+      "command": "python3 -I -B 工具/仓库续接核验.py",
+      "exitCode": 0,
+      "result": {
+        "passed": true
+      }
+    },
+    {
+      "command": "python3 -B 接收核验.py --resume --out /tmp/math2-dayclose-resume.json",
+      "exitCode": 0,
+      "result": {
+        "passed": true,
+        "errors": [],
+        "counts": {
+          "sourceFiles": 1616,
+          "currentReady": true,
+          "inputDigest": "27479ce2dc73ba99c158dbc99a02e864ba0fb9d3f59320b9e0e9920319ab3a60",
+          "originalRanges": 274,
+          "protectedRangesWithheld": 76,
+          "conceptStages": 17,
+          "RF7FullRetests": 12,
+          "s2Days": 30,
+          "s2CleanTasks": 190
+        },
+        "batch": "20261117-D3Close-原会话日结补记",
+        "checkedAt": "2026-11-16T19:42:09.869111+00:00",
+        "platform": "Linux-6.18.57-x86_64-with-glibc2.41",
+        "python": "3.12.14 (main, Aug 25 2026, 14:00:49) [Clang 22.1.3 ]"
+      }
+    }
+  ],
+  "archiveCheck": {
+    "passed": true,
+    "batch": "20261117-D3Close-原会话日结补记",
+    "base": "0117db1cae0330ac4db2dd2573b2b0b8a8bb3498",
+    "totalBytes": 347046,
+    "singleBeforeBytes": 339171,
+    "evidenceBytes": 7875,
+    "extraLargeSourceCopies": [],
+    "largeReports": [],
+    "historyPolicy": "只读旧包与基线，不重写历史；原字节守恒由同批不变项核验另核"
+  }
+}
