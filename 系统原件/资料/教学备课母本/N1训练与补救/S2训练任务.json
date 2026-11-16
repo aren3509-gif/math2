@@ -12,7 +12,7 @@
   "sources": [
     {
       "path": "资料/教学备课母本/N1训练与补救/训练执行索引.json",
-      "sha256": "540ac86b7a26dde423a2e399ab7f559b2d8b3fd461a86d77e60ab52360c1488b"
+      "sha256": "909caa886e3ed61bfabca1810cf14a1ec481e0d89ced4738fcec5bdaeece2abe"
     },
     {
       "path": "方案/系统维护/整理记录/20261108-S1-用户指定题面/训练组织/单题类型训练接续.json",
@@ -24225,7 +24225,7 @@
       "studentRequest": "独立阅读本次原题面，自己决定起笔和方法，交齐本原问全部所求及必要依据。提交前不显示方法、类型或核对点。",
       "completeRequiredOutputs": "求使两矩阵等价的a。",
       "teacherOnlyChecks": [
-        "等价不要求特征值相同；行列式同为0不是充分条件。"
+        "等价只核同型与同秩；行列式同为0不是充分条件。"
       ],
       "prerequisites": [
         "D03-concept-02"
@@ -26253,7 +26253,7 @@
       "studentRequest": "独立阅读本次原题面，自己决定起笔和方法，交齐本原问全部所求及必要依据。提交前不显示方法、类型或核对点。",
       "completeRequiredOutputs": "判断哪个分块矩阵秩等式恒成立。",
       "teacherOnlyChecks": [
-        "AB与BA的列空间不保证相同",
+        "AB与BA的次序不能互换，列倍加的消去过程须实际成立",
         "横拼接转置后变竖拼接"
       ],
       "prerequisites": [

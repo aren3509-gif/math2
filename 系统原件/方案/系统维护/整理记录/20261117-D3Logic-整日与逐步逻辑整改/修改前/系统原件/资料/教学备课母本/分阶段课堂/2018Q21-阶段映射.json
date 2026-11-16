@@ -1,0 +1,236 @@
+{
+  "schemaVersion": "T2-staged-lesson-v1",
+  "status": "已安装；课堂执行仍须本轮准备验收及用户正式开课",
+  "teacherOnly": true,
+  "notLearningFacts": true,
+  "rangeId": "M2-2018-Q21-WHOLE",
+  "parentId": "M2-2018-Q21",
+  "eventId": "D14-question-09",
+  "day": 14,
+  "order": 10,
+  "minutes": 25,
+  "minutePolicy": "两阶段共享原事件25分钟准备估计，包含讲授、实做、批改及交付；不保证人人够，不新增或压缩分钟；超时凭真实唯一容量账安排返回。",
+  "classroomDraft": "资料/教学备课母本/分阶段课堂/2018Q21-连贯讲授与核答.md",
+  "candidateDraft": "方案/系统维护/整理记录/20261109-T2-训练均衡与可靠执行/2018Q21-分阶段课堂正文候选.md",
+  "candidateDraftSHA256": "72ef9e6f14e50b9d3da242e093be11572089e771b9ce29afc2692d85f0c8f050",
+  "headingExtraction": "精确匹配 ## 加空格加heading；正文从该heading下一行起到下一条 ## heading之前。不得把整篇教师材料加入学生负载。",
+  "questionHeading": "完整原题",
+  "normativeAnswerHeading": "规范答卷",
+  "reviewHeading": "本题复盘",
+  "summaryHeading": "小节总结",
+  "frameworkHeading": "同类题框架",
+  "remediationHeading": "最早断点补救与返回",
+  "prerequisiteEvents": [
+    {
+      "eventId": "D12-concept-01",
+      "actualDay": 11,
+      "necessaryActions": [
+        "解释数列收敛",
+        "单调有界与极限范围",
+        "极限四则运算和连续函数取极限"
+      ]
+    },
+    {
+      "eventId": "D13-concept-04",
+      "actualDay": 13,
+      "necessaryActions": [
+        "指数函数严格递增及大小比较"
+      ]
+    }
+  ],
+  "localPrerequisites": [
+    "指数与自然对数互为逆运算，正数上保序",
+    "牛顿—莱布尼茨公式计算指数积分",
+    "正长度区间上的积分保序及严格性",
+    "从初值和单步传递构成数学归纳"
+  ],
+  "prerequisitePolicy": "先查真实正式证据；上列event是现行排程前置，本地必要动作不因事件名或日号自动通过。缺最早动作先按补救正文接通；不新增全科摸底，不从试课抵扣。",
+  "sourceAnchors": [
+    {
+      "path": "资料/教学备课母本/逐题备课/M2-2018-Q21.md",
+      "anchor": "M2-2018-Q21-WHOLE；参考推导与答卷依据",
+      "role": "当前积分夹逼路线与完整原题"
+    },
+    {
+      "path": "资料/教学备课母本/来源副本/work/agents/figures-typeset/fullbook-limits/U-SEQ-REC-complete-draft.json",
+      "jsonPointer": "/guidedExample",
+      "also": "/questionRecords/0",
+      "role": "完整候选解释；导数路线不覆盖现行积分修订"
+    },
+    {
+      "path": "资料/教学备课母本/有效备课修订.json",
+      "jsonPointer": "/ranges/M2-2018-Q21-WHOLE",
+      "role": "现行数学补正优先"
+    },
+    {
+      "path": "资料/教学备课母本/首课与前五天/2017Q01-完整认可讲解与答卷框架.md",
+      "anchor": "完整正文、规范参考答卷、同类题框架",
+      "role": "条件接操作与同序呈现基准"
+    },
+    {
+      "path": "方案/覆盖与容量/逐日执行事件.json",
+      "eventIds": [
+        "D14-question-09",
+        "D12-concept-01",
+        "D13-concept-04"
+      ],
+      "role": "实际日次、序号、分钟与前置"
+    }
+  ],
+  "sources": [
+    {
+      "path": "资料/教学备课母本/逐题备课/M2-2018-Q21.md",
+      "sha256": "03f2c73c877ae39c2c95d70ca44422054f55d6cac254b9f79d97ccc7799681e2"
+    },
+    {
+      "path": "资料/教学备课母本/来源副本/work/agents/figures-typeset/fullbook-limits/U-SEQ-REC-complete-draft.json",
+      "sha256": "5eb6c2cc2d5d1b7b15971c7e295907157eb25fcbbde51b5a94fce11c39beb5ab"
+    },
+    {
+      "path": "资料/教学备课母本/有效备课修订.json",
+      "sha256": "e7b40630e8a5c4d6bb31d68df315817dc5e9e703778975add05edb6e1fd77f8b"
+    },
+    {
+      "path": "资料/教学备课母本/首课与前五天/2017Q01-完整认可讲解与答卷框架.md",
+      "sha256": "36200e14ed98772945a95cf1705ed911603751e4d5c59da51f49573fb6dbdf2d"
+    },
+    {
+      "path": "方案/覆盖与容量/逐日执行事件.json",
+      "sha256": "a614beae24e5101cfed81432b3d4a36814a00a5d7c1d949d697727738df7e2f9"
+    }
+  ],
+  "stages": [
+    {
+      "id": "convergence",
+      "teachingHeading": "阶段一讲授：证明收敛",
+      "handoffHeading": "阶段一接手：完整收敛证明",
+      "goal": "从给定初值建立每步正性及递减，依据下界零证明收敛。",
+      "sourceAnchors": [
+        "有效备课修订.json#/ranges/M2-2018-Q21-WHOLE/steps/0",
+        "有效备课修订.json#/ranges/M2-2018-Q21-WHOLE/steps/1",
+        "U-SEQ-REC-complete-draft.json#/shortPrerequisites/0"
+      ],
+      "necessaryPrerequisites": [
+        "积分端点差与保序",
+        "指数与对数保序",
+        "归纳起点与单步传递",
+        "单调有界定理"
+      ],
+      "expectedOutputs": [
+        "在当前x_n>0下证明积分严格夹逼",
+        "除以正数x_n与合法取对数得到0<x_(n+1)<x_n",
+        "由x1>0归纳到所有项",
+        "写出递减、下界0及收敛L≥0"
+      ],
+      "studentProduct": "一段从初值到收敛的完整证明；不提前求极限值",
+      "helpBoundary": "首次教学按受助；独立路径不提前发此段；该段接手未核前不发阶段二与整问答案。",
+      "completionGate": "真实原答四项输出数学成立且能接手；只口头说听懂不算完成。",
+      "failureReturns": [
+        {
+          "symptom": "只算极限或未建立正性",
+          "returnHeading": "阶段一讲授：证明收敛",
+          "repairItem": 4,
+          "nextProduct": "起点—单步—全列—收敛的完整证明"
+        },
+        {
+          "symptom": "不懂积分端点差或严格比较",
+          "returnHeading": "最早断点补救与返回",
+          "repairItems": [
+            2,
+            3
+          ],
+          "nextProduct": "从端点差建立夹逼并接到收敛"
+        },
+        {
+          "symptom": "取对数依据不清",
+          "returnHeading": "最早断点补救与返回",
+          "repairItem": 5,
+          "nextProduct": "合法取对数后完成收敛段"
+        },
+        {
+          "symptom": "下界遗漏或写L>0",
+          "returnHeading": "最早断点补救与返回",
+          "repairItem": 6,
+          "nextProduct": "明确下界与L≥0的收敛结尾"
+        }
+      ]
+    },
+    {
+      "id": "limit",
+      "teachingHeading": "阶段二讲授：确定极限",
+      "handoffHeading": "阶段二接手：补全完整原问",
+      "goal": "在已经收敛的依据上回原式取极限，用积分比较排除正极限。",
+      "dependsOnStageId": "convergence",
+      "necessaryPrerequisites": [
+        "已核的收敛证明与L≥0",
+        "下一项与原列同限",
+        "连续指数函数及乘法极限法则",
+        "负指数积分与严格比较"
+      ],
+      "sourceAnchors": [
+        "有效备课修订.json#/ranges/M2-2018-Q21-WHOLE/steps/2",
+        "有效备课修订.json#/ranges/M2-2018-Q21-WHOLE/steps/3",
+        "U-SEQ-REC-complete-draft.json#/guidedExample/steps/4"
+      ],
+      "expectedOutputs": [
+        "完整保留正性、递减、有界与收敛证明",
+        "说明x_(n+1)同限并对原式取限得Le^L=e^L−1",
+        "在L>0分支用1−e^(−L)的积分严格小于L形成矛盾",
+        "用L≥0排除正值并写极限0"
+      ],
+      "studentProduct": "保留已核正确的收敛段，续写求极限段，两段组成当前完整原问答卷；不机械重抄正确前段",
+      "helpBoundary": "讲后续写保留两阶段帮助史；完整答卷不等于整问独立重做；保持、迁移另验；规范答卷仅真实尝试/提交后开放。",
+      "completionGate": "亲核全部原问与合法条件，不能只凭最终0授整问完成；受助、撤提示、保持、异题、限时分别取证。",
+      "failureReturns": [
+        {
+          "symptom": "收敛尚未成立",
+          "returnStageId": "convergence",
+          "returnHeading": "最早断点补救与返回",
+          "repairItem": 7,
+          "nextProduct": "先补实际缺失的收敛证明"
+        },
+        {
+          "symptom": "同限或对数商边界不清",
+          "returnHeading": "最早断点补救与返回",
+          "repairItem": 8,
+          "nextProduct": "有依据的原递推极限等式"
+        },
+        {
+          "symptom": "正根排除无理由",
+          "returnHeading": "最早断点补救与返回",
+          "repairItem": 9,
+          "nextProduct": "积分比较排除正极限后合并全问"
+        }
+      ]
+    }
+  ],
+  "releasePolicy": {
+    "firstTeaching": [
+      "完整原题",
+      "阶段一讲授：证明收敛",
+      "阶段一接手：完整收敛证明"
+    ],
+    "afterStage1ActualResponse": [
+      "阶段二讲授：确定极限",
+      "阶段二接手：补全完整原问"
+    ],
+    "afterWholeActualSubmission": [
+      "规范答卷",
+      "本题复盘",
+      "小节总结",
+      "同类题框架"
+    ],
+    "independentFirst": [
+      "完整原题"
+    ],
+    "teacherOnly": [
+      "最早断点补救与返回",
+      "sourceAnchors",
+      "sources"
+    ]
+  },
+  "reviewPolicy": "沿学生正确异解核全部所求；模糊处只澄清；不编官方细分步骤分；程序提取不能代替数学判断。",
+  "overrunReturn": "保存实际原答、帮助、已核阶段及具体未完成产物，查当前S2唯一账的足额返回槽；未取得真实位置不称已解决，不暗加第31天。",
+  "draftSHA256": "815962c565588a2f2179806c2109e4dfdb27357a3f06492c1317b08a8235b0d7",
+  "sourcesMeaning": "sources为候选形成时实际读取的原始字节，仅供追溯；现行原题/有效补正/日次由T1任务入口重新读取，不以旧指纹约束新底账。"
+}

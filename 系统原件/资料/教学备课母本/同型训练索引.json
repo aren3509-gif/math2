@@ -37843,7 +37843,7 @@
             ],
             "firstAction": "写r(A)=r(B)，先算固定矩阵的秩。",
             "checks": [
-              "等价不要求特征值相同；行列式同为0不是充分条件。"
+              "等价只核同型与同秩；行列式同为0不是充分条件。"
             ],
             "failureReturn": {
               "teacherText": "资料/教学备课母本/逐题备课/M2-2016-Q14.md",
@@ -39085,7 +39085,7 @@
               "preparedSteps": [
                 "若 $|A|\\ne0$，$Ax=\\beta$ 有唯一解，与题设矛盾。沿第1行展开：\n\\[\n|A|=-a-\\begin{vmatrix}1&a\\\\a+1&a+1\\end{vmatrix}\n+(1-a)\\begin{vmatrix}1&0\\\\a+1&1\\end{vmatrix}\n=a(a-2).\n\\]\n只需检查 $a=0,2$。$a=0$ 时，第1、3条方程左边相同而右端分别为0和 $-2$，方程组无解。$a=2$ 时，第3条方程是第1条加第2条的2倍，且前两条系数行无关，两秩均为2，方程组有解。因此符合题设无解条件的参数为 $a=0$。"
               ],
-              "sourceSHA256": "f9c33f4ff414e65b895d63038e938ef9227d1c77ffceb29c8f66966aba48fe2f"
+              "sourceSHA256": "796a3bb3b16c7261bf9e34a268b3c2ce2090214d1e302990fbf295defa5ccde1"
             },
             {
               "rangeId": "M2-2018-Q22-P01",
@@ -41470,7 +41470,7 @@
         "M2-2018-Q08-WHOLE"
       ],
       "family": "矩阵方程与向量空间",
-      "framework": "先解释拼接矩阵的列/行空间→用包含关系证明恒真等式→其他命题给同阶合条件反例→不混整体转置与分别转置",
+      "framework": "按矩阵乘法展开AB各列→保持左半A不动，逐列倍加把右半消成零→用初等列变换保秩及添零列不改秩证明恒真项→其余项按实际错误给同阶反例→分清整体转置与分别转置",
       "definition": "按完整任务与主线组织的训练类型；组内条件、输出和工具变化仍逐题核，不声称同组每题用完全同一套公式。",
       "boundary": "同一知识点或方法名不自动同型；先读每题完整条件和下列差异，不满足前置不释放。",
       "members": [
@@ -41546,15 +41546,15 @@
             "conditions": [
               "横向拼接(A,AB)的行数均为n；乘积次序不可交换。"
             ],
-            "firstAction": "写AB的第j列=A·B的第j列。",
+            "firstAction": "把A的列依次记为a₁,…,aₙ，按矩阵乘法写(AB)第j列各位置的和，确定从右列减去的倍数。",
             "checks": [
-              "AB与BA的列空间不保证相同",
+              "AB与BA的次序不能互换，列倍加的消去过程须实际成立",
               "横拼接转置后变竖拼接"
             ],
             "failureReturn": {
               "teacherText": "资料/教学备课母本/逐题备课/M2-2018-Q08.md",
               "section": "本原问的为什么先这样做、第一动作、有效步骤、核对",
-              "specificStart": "写AB的第j列=A·B的第j列。",
+              "specificStart": "把A的列依次记为a₁,…,aₙ，按矩阵乘法写(AB)第j列各位置的和，确定从右列减去的倍数。",
               "returnTask": "判断哪个分块矩阵秩等式恒成立。",
               "budget": {
                 "primary": [
@@ -41578,7 +41578,7 @@
             "firstAttempt": "完整原问；按真实接触和提示区分首次未见、已见或受助，不据日期预授独立",
             "requiredOutputs": "判断哪个分块矩阵秩等式恒成立。",
             "conditionChangeAgainstMother": "母例本身，不另记异题",
-            "rangeSpecificFramework": "先解释拼接矩阵的列/行空间→用包含关系证明恒真等式→其他命题给同阶合条件反例→不混整体转置与分别转置",
+            "rangeSpecificFramework": "按矩阵乘法展开AB各列→保持左半A不动，逐列倍加把右半消成零→用初等列变换保秩及添零列不改秩证明恒真项→其余项按实际错误给同阶反例→分清整体转置与分别转置",
             "hasRangeSpecificFramework": true,
             "postSubmissionPreparation": null,
             "sameParentAsMother": true,
@@ -41610,7 +41610,7 @@
         },
         "ordinaryFailureReturn": {
           "source": "资料/教学备课母本/逐题备课/M2-2018-Q08.md",
-          "firstAction": "写AB的第j列=A·B的第j列。",
+          "firstAction": "把A的列依次记为a₁,…,aₙ，按矩阵乘法写(AB)第j列各位置的和，确定从右列减去的倍数。",
           "conditions": [
             "横向拼接(A,AB)的行数均为n；乘积次序不可交换。"
           ],
@@ -41641,7 +41641,7 @@
         {
           "rangeId": "M2-2018-Q08-WHOLE",
           "task": "判断哪个分块矩阵秩等式恒成立。",
-          "framework": "先解释拼接矩阵的列/行空间→用包含关系证明恒真等式→其他命题给同阶合条件反例→不混整体转置与分别转置"
+          "framework": "按矩阵乘法展开AB各列→保持左半A不动，逐列倍加把右半消成零→用初等列变换保秩及添零列不改秩证明恒真项→其余项按实际错误给同阶反例→分清整体转置与分别转置"
         }
       ],
       "frameworkUse": "共用主线先识别任务；课堂交付本成员已核的rangeFrameworks，不把同组不同条件的步骤机械互换。"
@@ -43454,7 +43454,7 @@
             "sameParentAsMother": true,
             "notObserved": true,
             "preparationAdditions": [
-              "本题具体接手：三个逆因子说明后，让学生把它们放在原等式的正确左右侧，先完成右乘的整列变化，再完成左乘的整行变化并核选项。若逆乘错边，写出左乘需紧邻Pᵀ、右乘需紧邻P²才可消去；若把右乘当行操作，直接按乘积第1列算出原第1列−2倍第3列，再回M的更新。"
+              "本题具体接手：P逆及两侧已知因子的逆说明后，让学生把它们放在原等式的正确左右侧，先完成右乘的整列变化，再完成左乘的整行变化并核选项。若逆乘错边，写出左乘需紧邻Pᵀ、右乘需紧邻P²才可消去；若把右乘当行操作，直接按乘积第1列算出原第1列−2倍第3列，再回M的更新。"
             ],
             "N2ReviewSource": "方案/系统维护/整理记录/20261107-N2-全247独立复核/全247任务与接收清单.json"
           }
@@ -44874,7 +44874,7 @@
             {
               "eventId": "D03-concept-03",
               "path": "资料/教学备课母本/M1概念实做/线代-D03-逆伴随与分块.md",
-              "section": "从能否还原输入开始"
+              "section": "先数的倒数与双侧逆定义，再一次行操作、累计双侧依据、可逆判定与求法；分块规则先于分块逆"
             }
           ],
           "publicSupports": [
@@ -44918,7 +44918,7 @@
               "preparedSteps": [
                 "选项均为对角阵。设 $D=\\operatorname{diag}(d_1,d_2,d_3)$，直接按题设正向乘回：\n\\[\nP^{\\mathsf T}DP^2\n=\\begin{pmatrix}d_1+2d_3&0&d_3\\\\0&d_2&0\\\\2d_3&0&d_3\\end{pmatrix}.\n\\]\n与题给矩阵逐格比较，得 $d_3=c$、$d_2=b$、$d_1=a$。因此 $A=\\operatorname{diag}(a,b,c)$，选C。"
               ],
-              "sourceSHA256": "b2bc55edf01ed82ecc851f6c759e5bf0215df3d6495e894a7ff4ebb91eac41bd"
+              "sourceSHA256": "e83bf2738dd27f714077ce69a1561cc5d85fc61e303a215ba97e0d2c82d20e26"
             }
           ],
           "teacherExplanationMinutes": 12,
@@ -44964,7 +44964,7 @@
               {
                 "eventId": "D03-concept-03",
                 "path": "资料/教学备课母本/M1概念实做/线代-D03-逆伴随与分块.md",
-                "section": "从能否还原输入开始"
+                "section": "先数的倒数与双侧逆定义，再一次行操作、累计双侧依据、可逆判定与求法；分块规则先于分块逆"
               }
             ],
             "missingSourceEventIds": [],
@@ -45401,7 +45401,7 @@
             {
               "eventId": "D03-concept-03",
               "path": "资料/教学备课母本/M1概念实做/线代-D03-逆伴随与分块.md",
-              "section": "从能否还原输入开始"
+              "section": "先数的倒数与双侧逆定义，再一次行操作、累计双侧依据、可逆判定与求法；分块规则先于分块逆"
             }
           ],
           "publicSupports": [
@@ -45416,7 +45416,7 @@
               "preparedSteps": [
                 "选项均为对角阵。设 $D=\\operatorname{diag}(d_1,d_2,d_3)$，直接按题设正向乘回：\n\\[\nP^{\\mathsf T}DP^2\n=\\begin{pmatrix}d_1+2d_3&0&d_3\\\\0&d_2&0\\\\2d_3&0&d_3\\end{pmatrix}.\n\\]\n与题给矩阵逐格比较，得 $d_3=c$、$d_2=b$、$d_1=a$。因此 $A=\\operatorname{diag}(a,b,c)$，选C。"
               ],
-              "sourceSHA256": "b2bc55edf01ed82ecc851f6c759e5bf0215df3d6495e894a7ff4ebb91eac41bd"
+              "sourceSHA256": "e83bf2738dd27f714077ce69a1561cc5d85fc61e303a215ba97e0d2c82d20e26"
             },
             {
               "rangeId": "M2-2023-Q08-WHOLE",
@@ -45475,7 +45475,7 @@
               {
                 "eventId": "D03-concept-03",
                 "path": "资料/教学备课母本/M1概念实做/线代-D03-逆伴随与分块.md",
-                "section": "从能否还原输入开始"
+                "section": "先数的倒数与双侧逆定义，再一次行操作、累计双侧依据、可逆判定与求法；分块规则先于分块逆"
               }
             ],
             "missingSourceEventIds": [],
@@ -52204,7 +52204,7 @@
                 "由x1=1、x2+x3=−2，写全部解x=(1,−2,0)ᵀ+t(0,−1,1)ᵀ，t取任意实数。",
                 "代回AᵀAx=Aᵀβ验解；一个自由参数来自3−r(AᵀA)=3−2=1，直接由本次消元得到，不提前引用日8的Gram等秩或零空间结论。"
               ],
-              "sourceSHA256": "f9c33f4ff414e65b895d63038e938ef9227d1c77ffceb29c8f66966aba48fe2f"
+              "sourceSHA256": "796a3bb3b16c7261bf9e34a268b3c2ce2090214d1e302990fbf295defa5ccde1"
             },
             {
               "rangeId": "M2-2023-Q09-WHOLE",
@@ -61272,7 +61272,7 @@
       "methodNames": [
         "矩阵秩判定"
       ],
-      "firstAction": "写AB的第j列=A·B的第j列。",
+      "firstAction": "把A的列依次记为a₁,…,aₙ，按矩阵乘法写(AB)第j列各位置的和，确定从右列减去的倍数。",
       "conditions": [
         "横向拼接(A,AB)的行数均为n；乘积次序不可交换。"
       ],
@@ -61286,7 +61286,7 @@
       "sourceLimitation": null,
       "subTaskIdentity": "原小问或原整题范围，不由分类拆出新原问",
       "learningEvidence": "仅按学习记录逐事件核，归类不等于接触/完成/掌握",
-      "typeFramework": "先解释拼接矩阵的列/行空间→用包含关系证明恒真等式→其他命题给同阶合条件反例→不混整体转置与分别转置",
+      "typeFramework": "按矩阵乘法展开AB各列→保持左半A不动，逐列倍加把右半消成零→用初等列变换保秩及添零列不改秩证明恒真项→其余项按实际错误给同阶反例→分清整体转置与分别转置",
       "knowledgePrerequisiteEventIds": [
         "D03-concept-02"
       ],
@@ -61294,8 +61294,8 @@
       "answerDeliveryEventId": "D03-question-05",
       "referenceAnswerSource": "资料/教学备课母本/逐题备课/M2-2018-Q08.md",
       "deliveryBoundary": "实际尝试/独立提交后给规范参考答卷和当前类型框架；源页中的简写需按全横线分式与条件重排，不能整页提前发学生。",
-      "why": "AB每列均是A列的线性组合，加入这些列不增秩。",
-      "effectiveAnswerFramework": "先解释拼接矩阵的列/行空间→用包含关系证明恒真等式→其他命题给同阶合条件反例→不混整体转置与分别转置",
+      "why": "按普通矩阵乘法展开AB的每列，再用第2天的列倍加把右半块消成零；不调用尚未教的线性组合。",
+      "effectiveAnswerFramework": "按矩阵乘法展开AB各列→保持左半A不动，逐列倍加把右半消成零→用初等列变换保秩及添零列不改秩证明恒真项→其余项按实际错误给同阶反例→分清整体转置与分别转置",
       "cleanQuestionSource": "资料/课堂题面/按当课释放/M2-2018-Q08.md",
       "evidenceScope": "完整原问范围；有编号小问不等于整个父题，来源隔离范围不进入原题完成统计",
       "N1TaskExecutionIndex": "资料/教学备课母本/N1训练与补救/训练执行索引.json"

@@ -1,0 +1,134 @@
+{
+  "batch": "20261117-D3Logic-整日与逐步逻辑整改",
+  "passed": true,
+  "scope": "实做数学核算、原事实/预算保留、冻结后独审、当前结构检查",
+  "mathematics": {
+    "passed": true,
+    "checks": {
+      "累计/逆序撤销/双侧/N/B精确分数": "passed；B答案仅教师核验，不对学生释放",
+      "七题与非交换/不同尺寸分块符号核算": "passed",
+      "方程参数/通解/特征示范边界": "passed",
+      "原F/帮助/原答/用时/454事件/8982分钟/30课次/300上限保留": "passed",
+      "本日公式入口/其余映射非回归": {
+        "passed": true,
+        "currentUsable": 231,
+        "baselineUnchangedGuardedFailures": 40,
+        "todayRetiredOldInstances": 16,
+        "scope": "本日失效旧式已停用，用现行分行稿与9张已看技术图；其他40个HEAD已有的无关旧变体仍被保护阻止取用，本批不使用、不扩修，不报全库公式通过"
+      }
+    }
+  },
+  "independentReview": {
+    "passed": true,
+    "reviewer": "/root/d3_logic_review",
+    "nonAuthor": true,
+    "readOnly": true,
+    "scope": "四概念、七题、有效JSON、主干、日稿每日、框架42、currentTask/交接及拟发开场",
+    "actuallyViewedFigures": 10,
+    "findingResolution": "顺序与一般分解范围、旧段号、图文分工、旧逆因子指令、N跳过口径均读回修正；未见剩余阻断项",
+    "limitation": "材料准备不证明学生已理解；其余40旧映射、14净题及历史缺图未计作解决",
+    "S2LinkedDelta": {
+      "passed": true,
+      "changes": "两个本日teacherOnlyChecks和训练执行索引来源SHA三字段；余任务/分钟/容量/占用不变",
+      "format": "原CRLF已保留，不扩大实改"
+    }
+  },
+  "structuralCheck": {
+    "passed": true,
+    "errors": [],
+    "factBlocks": 30,
+    "currentEntryFiles": 54,
+    "dailyDrafts": 30,
+    "inlineEventReferences": 2066,
+    "figureReferences": 49,
+    "budgetNarratives": {
+      "passed": true,
+      "errors": [],
+      "facts": {
+        "total": 8982,
+        "shared": 72,
+        "task": 8910,
+        "maximum": 9000,
+        "extra": 18,
+        "paperRecovery": 30,
+        "uniform": [
+          {
+            "window": 180,
+            "maximum": 5760,
+            "deficit": 3150
+          },
+          {
+            "window": 240,
+            "maximum": 7380,
+            "deficit": 1530
+          },
+          {
+            "window": 300,
+            "maximum": 9000,
+            "deficit": 0
+          }
+        ],
+        "dayCount": 30,
+        "paperDays": [
+          25,
+          27,
+          28
+        ],
+        "routeTotals": [
+          5580,
+          5760,
+          5940,
+          6120,
+          7020,
+          7200,
+          7380,
+          7560,
+          8460,
+          8640,
+          8820,
+          9000
+        ],
+        "reviewDayCount": 3,
+        "firstDay": 300,
+        "conceptMinutes": {
+          "矩阵": 45,
+          "基本函数": 40,
+          "导数": 48
+        },
+        "errors": []
+      },
+      "checkedClaims": 52537,
+      "scope": "现行正文预算事实；不证明教学效果或学生掌握"
+    },
+    "routeCapacityProjections": {
+      "passed": true,
+      "errors": [],
+      "checkedClaims": 312
+    },
+    "readyCheck": false,
+    "inputDigest": "b35925ca7da2de895701ce4e88c572bb73cc11e90f24d60314b1661e71616730",
+    "scope": "当前叙述与入口同步，不证明学生掌握"
+  },
+  "timeSummaryTests": {
+    "passed": true,
+    "realDay3": "全天null显示未知，108仅估计小计，GPT未知，欠账待核",
+    "realLegacyDay2": "315/300旧字段兼容",
+    "explicitZero": "合计0优先于旧小计"
+  },
+  "integrationChecks": {
+    "passed": true,
+    "source": "协作同步.py save --dry-run 的实际三项检查",
+    "requiredCommands": [
+      "python3 -I -B 工具/仓库续接核验.py",
+      "python3 -B 接收核验.py --resume",
+      "python3 -B phone_runtime.py ready"
+    ],
+    "day3Entries": {
+      "passed": true,
+      "source": "S2实时入口",
+      "problems": []
+    },
+    "actualSaveChecks": "实际save还将重跑；推送读回以前不报告远端保存"
+  },
+  "notLearningEvidence": true
+}
