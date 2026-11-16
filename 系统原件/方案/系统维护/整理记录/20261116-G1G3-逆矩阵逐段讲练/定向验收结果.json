@@ -1,0 +1,52 @@
+{
+  "batch": "20261116-G1G3-逆矩阵逐段讲练",
+  "base": "b3bbbf0e94bc827706b83790c27537229359a974",
+  "passed": true,
+  "sourceSHA256": "52b1b1b5fc9cc7b1fa762d534259ccf7378507bc3068a543b81147f140ef4902",
+  "independentReview": {
+    "reviewer": "/root/g0_review",
+    "passed": true,
+    "reviewedImages": 4,
+    "findings": [],
+    "scope": "G1/G3正文数学、教学顺序、四图实看，两个措辞补改；G2和分块尾部原字节保持"
+  },
+  "mainMathChecks": {
+    "AAndNTwoSidedProducts": true,
+    "adjugateDemoTwoSidedProducts": true,
+    "threeNonEmptySteps": true,
+    "NImmediatelyAfterDemo": true,
+    "noStandaloneRowScalingSection": true,
+    "threeSectionsHaveHandoffAndPostSubmissionFeedback": true
+  },
+  "changedStateRoots": [
+    "preparation",
+    "activeMaintenance",
+    "lastCompletedMaintenance"
+  ],
+  "notLearningEvidence": true,
+  "actualChecks": {
+    "ready": {
+      "passed": true,
+      "errors": []
+    },
+    "repo": {
+      "passed": true,
+      "errors": []
+    },
+    "resume": {
+      "passed": true,
+      "errors": []
+    }
+  },
+  "archiveCheck": {
+    "passed": true,
+    "batch": "20261116-G1G3-逆矩阵逐段讲练",
+    "base": "b3bbbf0e94bc827706b83790c27537229359a974",
+    "totalBytes": 1419301,
+    "singleBeforeBytes": 1416726,
+    "evidenceBytes": 2575,
+    "extraLargeSourceCopies": [],
+    "largeReports": [],
+    "historyPolicy": "只读旧包与基线，不重写历史；原字节守恒由同批不变项核验另核"
+  }
+}
