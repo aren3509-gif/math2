@@ -27994,7 +27994,7 @@
             "preparedSteps": [
               "若 $|A|\\ne0$，$Ax=\\beta$ 有唯一解，与题设矛盾。沿第1行展开：\n\\[\n|A|=-a-\\begin{vmatrix}1&a\\\\a+1&a+1\\end{vmatrix}\n+(1-a)\\begin{vmatrix}1&0\\\\a+1&1\\end{vmatrix}\n=a(a-2).\n\\]\n只需检查 $a=0,2$。$a=0$ 时，第1、3条方程左边相同而右端分别为0和 $-2$，方程组无解。$a=2$ 时，第3条方程是第1条加第2条的2倍，且前两条系数行无关，两秩均为2，方程组有解。因此符合题设无解条件的参数为 $a=0$。"
             ],
-            "sourceSHA256": "796a3bb3b16c7261bf9e34a268b3c2ce2090214d1e302990fbf295defa5ccde1"
+            "sourceSHA256": "e7f49481d5e06805b33ecf6b70a2e35adbeb37f261c32bbe8568f5488237336a"
           },
           {
             "rangeId": "M2-2018-Q22-P01",
@@ -31131,14 +31131,14 @@
           "conditions": [
             "给定P可逆，左因子Pᵀ与右因子P²不同。"
           ],
-          "firstAction": "先认清左因子Pᵀ、右因子P²；学习通法时在对应侧乘逆，考场已有选项时用待定对角阵正向乘回原式。",
+          "firstAction": "先读给定候选的结构，用待定对角阵正向代入原式比较；只有需要通法或实际乘错侧时，再局部返回左右消去。",
           "checks": [
             "将候选A代回PᵀAP²，逐格核a+2c、c、2c及零位置；这就是小题主法的正向乘验算。"
           ],
           "failureReturn": {
             "teacherText": "资料/教学备课母本/逐题备课/M2-2024-Q08.md",
             "section": "本原问的为什么先这样做、第一动作、有效步骤、核对",
-            "specificStart": "先认清左因子Pᵀ、右因子P²；学习通法时在对应侧乘逆，考场已有选项时用待定对角阵正向乘回原式。",
+            "specificStart": "先读给定候选的结构，用待定对角阵正向代入原式比较；只有需要通法或实际乘错侧时，再局部返回左右消去。",
             "returnTask": "由PᵀAP²的给定值求A。",
             "budget": {
               "primary": [
@@ -31168,7 +31168,7 @@
           "sameParentAsMother": true,
           "notObserved": true,
           "preparationAdditions": [
-            "本题具体接手：P逆及两侧已知因子的逆说明后，让学生把它们放在原等式的正确左右侧，先完成右乘的整列变化，再完成左乘的整行变化并核选项。若逆乘错边，写出左乘需紧邻Pᵀ、右乘需紧邻P²才可消去；若把右乘当行操作，直接按乘积第1列算出原第1列−2倍第3列，再回M的更新。"
+            "本题具体接手：按原题候选正向代入并比较参数，交所求完整矩阵和选项；过程中的乘回就是验算，不再要求额外交出P逆和两个逆因子或再走通法。学生主动采用正确乘逆通法也接受；仅在实际错侧或错行列时，局部补对应乘法后回原任务。"
           ],
           "N2ReviewSource": "方案/系统维护/整理记录/20261107-N2-全247独立复核/全247任务与接收清单.json"
         }
@@ -31196,7 +31196,7 @@
       },
       "ordinaryFailureReturn": {
         "source": "资料/教学备课母本/逐题备课/M2-2024-Q08.md",
-        "firstAction": "先认清左因子Pᵀ、右因子P²；学习通法时在对应侧乘逆，考场已有选项时用待定对角阵正向乘回原式。",
+        "firstAction": "先读给定候选的结构，用待定对角阵正向代入原式比较；只有需要通法或实际乘错侧时，再局部返回左右消去。",
         "conditions": [
           "给定P可逆，左因子Pᵀ与右因子P²不同。"
         ],
@@ -32228,7 +32228,7 @@
           {
             "eventId": "D03-concept-03",
             "path": "资料/教学备课母本/M1概念实做/线代-D03-逆伴随与分块.md",
-            "section": "先数的倒数与双侧逆定义，再一次行操作、累计双侧依据、可逆判定与求法；分块规则先于分块逆"
+            "section": "逆的含义与用途、可逆判断、增广求逆与乘回；伴随、逆运算及初等左右乘用于考试；先分块规则后分块逆；不设累计/撤回详证或B记录前置"
           }
         ],
         "publicSupports": [
@@ -32268,11 +32268,11 @@
             "answer": "资料/教学备课母本/逐题备课/M2-2024-Q08.md",
             "identity": "公开邻类的工具/条件支持，不是本类型直接异题",
             "completeTask": "由PᵀAP²的给定值求A。",
-            "actualFirstAction": "先认清左因子Pᵀ、右因子P²；学习通法时在对应侧乘逆，考场已有选项时用待定对角阵正向乘回原式。",
+            "actualFirstAction": "先读给定候选的结构，用待定对角阵正向代入原式比较；只有需要通法或实际乘错侧时，再局部返回左右消去。",
             "preparedSteps": [
-              "选项均为对角阵。设 $D=\\operatorname{diag}(d_1,d_2,d_3)$，直接按题设正向乘回：\n\\[\nP^{\\mathsf T}DP^2\n=\\begin{pmatrix}d_1+2d_3&0&d_3\\\\0&d_2&0\\\\2d_3&0&d_3\\end{pmatrix}.\n\\]\n与题给矩阵逐格比较，得 $d_3=c$、$d_2=b$、$d_1=a$。因此 $A=\\operatorname{diag}(a,b,c)$，选C。"
+              "P为对角元全1的三角阵，行列式为1，故题给变换可逆、A唯一。选项均为对角阵。设 $D=\\operatorname{diag}(d_1,d_2,d_3)$，直接按题设正向乘回：\n\\[\nP^{\\mathsf T}DP^2\n=\\begin{pmatrix}d_1+2d_3&0&d_3\\\\0&d_2&0\\\\2d_3&0&d_3\\end{pmatrix}.\n\\]\n与题给矩阵逐格比较，得 $d_3=c$、$d_2=b$、$d_1=a$。因此 $A=\\operatorname{diag}(a,b,c)$，选C。"
             ],
-            "sourceSHA256": "e83bf2738dd27f714077ce69a1561cc5d85fc61e303a215ba97e0d2c82d20e26"
+            "sourceSHA256": "1d48466806f2f9692a3c83b901928af233a67fef384c9be8ccf0d4eb82fb00f6"
           }
         ],
         "teacherExplanationMinutes": 12,
@@ -32318,7 +32318,7 @@
             {
               "eventId": "D03-concept-03",
               "path": "资料/教学备课母本/M1概念实做/线代-D03-逆伴随与分块.md",
-              "section": "先数的倒数与双侧逆定义，再一次行操作、累计双侧依据、可逆判定与求法；分块规则先于分块逆"
+              "section": "逆的含义与用途、可逆判断、增广求逆与乘回；伴随、逆运算及初等左右乘用于考试；先分块规则后分块逆；不设累计/撤回详证或B记录前置"
             }
           ],
           "missingSourceEventIds": [],
@@ -32619,7 +32619,7 @@
           {
             "eventId": "D03-concept-03",
             "path": "资料/教学备课母本/M1概念实做/线代-D03-逆伴随与分块.md",
-            "section": "先数的倒数与双侧逆定义，再一次行操作、累计双侧依据、可逆判定与求法；分块规则先于分块逆"
+            "section": "逆的含义与用途、可逆判断、增广求逆与乘回；伴随、逆运算及初等左右乘用于考试；先分块规则后分块逆；不设累计/撤回详证或B记录前置"
           }
         ],
         "publicSupports": [
@@ -32630,11 +32630,11 @@
             "answer": "资料/教学备课母本/逐题备课/M2-2024-Q08.md",
             "identity": "公开邻类的工具/条件支持，不是本类型直接异题",
             "completeTask": "由PᵀAP²的给定值求A。",
-            "actualFirstAction": "先认清左因子Pᵀ、右因子P²；学习通法时在对应侧乘逆，考场已有选项时用待定对角阵正向乘回原式。",
+            "actualFirstAction": "先读给定候选的结构，用待定对角阵正向代入原式比较；只有需要通法或实际乘错侧时，再局部返回左右消去。",
             "preparedSteps": [
-              "选项均为对角阵。设 $D=\\operatorname{diag}(d_1,d_2,d_3)$，直接按题设正向乘回：\n\\[\nP^{\\mathsf T}DP^2\n=\\begin{pmatrix}d_1+2d_3&0&d_3\\\\0&d_2&0\\\\2d_3&0&d_3\\end{pmatrix}.\n\\]\n与题给矩阵逐格比较，得 $d_3=c$、$d_2=b$、$d_1=a$。因此 $A=\\operatorname{diag}(a,b,c)$，选C。"
+              "P为对角元全1的三角阵，行列式为1，故题给变换可逆、A唯一。选项均为对角阵。设 $D=\\operatorname{diag}(d_1,d_2,d_3)$，直接按题设正向乘回：\n\\[\nP^{\\mathsf T}DP^2\n=\\begin{pmatrix}d_1+2d_3&0&d_3\\\\0&d_2&0\\\\2d_3&0&d_3\\end{pmatrix}.\n\\]\n与题给矩阵逐格比较，得 $d_3=c$、$d_2=b$、$d_1=a$。因此 $A=\\operatorname{diag}(a,b,c)$，选C。"
             ],
-            "sourceSHA256": "e83bf2738dd27f714077ce69a1561cc5d85fc61e303a215ba97e0d2c82d20e26"
+            "sourceSHA256": "1d48466806f2f9692a3c83b901928af233a67fef384c9be8ccf0d4eb82fb00f6"
           },
           {
             "rangeId": "M2-2023-Q08-WHOLE",
@@ -32647,7 +32647,7 @@
             "preparedSteps": [
               "记 $T=\\begin{pmatrix}A&E\\\\O&B\\end{pmatrix}$。$A,B$ 可逆，按分块乘法求逆，右上块 $X$ 满足 $AX+B^{-1}=O$，故\n\\[\nT^{-1}=\\begin{pmatrix}A^{-1}&-A^{-1}B^{-1}\\\\O&B^{-1}\\end{pmatrix},\n\\qquad |T|=|A||B|.\n\\]\n由 $T^*=|T|T^{-1}$、$A^*=|A|A^{-1}$、$B^*=|B|B^{-1}$，得\n\\[\nT^*=\\begin{pmatrix}|B|A^*&-A^*B^*\\\\O&|A|B^*\\end{pmatrix}.\n\\]\n因此选原卷D。"
             ],
-            "sourceSHA256": "0ad606dcf3d8a54afcc6aac7e41a0d24f7c4546e40b0e34f3e97576e64360f66"
+            "sourceSHA256": "1020ffb6693ed5fa42d5c0e8a7ae21e7d7e36f96bc540604094dc89bdebdd5e3"
           }
         ],
         "teacherExplanationMinutes": 8,
@@ -32693,7 +32693,7 @@
             {
               "eventId": "D03-concept-03",
               "path": "资料/教学备课母本/M1概念实做/线代-D03-逆伴随与分块.md",
-              "section": "先数的倒数与双侧逆定义，再一次行操作、累计双侧依据、可逆判定与求法；分块规则先于分块逆"
+              "section": "逆的含义与用途、可逆判断、增广求逆与乘回；伴随、逆运算及初等左右乘用于考试；先分块规则后分块逆；不设累计/撤回详证或B记录前置"
             }
           ],
           "missingSourceEventIds": [],
@@ -37405,7 +37405,7 @@
               "由x1=1、x2+x3=−2，写全部解x=(1,−2,0)ᵀ+t(0,−1,1)ᵀ，t取任意实数。",
               "代回AᵀAx=Aᵀβ验解；一个自由参数来自3−r(AᵀA)=3−2=1，直接由本次消元得到，不提前引用日8的Gram等秩或零空间结论。"
             ],
-            "sourceSHA256": "796a3bb3b16c7261bf9e34a268b3c2ce2090214d1e302990fbf295defa5ccde1"
+            "sourceSHA256": "e7f49481d5e06805b33ecf6b70a2e35adbeb37f261c32bbe8568f5488237336a"
           },
           {
             "rangeId": "M2-2023-Q09-WHOLE",
@@ -37838,7 +37838,7 @@
           "entireParent": false,
           "canClaimIndependentMethodSelection": false,
           "cleanQuestion": "资料/课堂题面/按当课释放/M2-2016-Q14.md",
-          "sourceSHA256": "52aedaf119dec18e3ec746d5547b9c3d201104fcf6e30a13a7ef5de5f49c474d",
+          "sourceSHA256": "f6fa45cbe7ee1782d6264ef2e1914e8dcdbf82f56d83f3a5980a452c1d69cf5e",
           "answer": "资料/教学备课母本/逐题备课/M2-2016-Q14.md",
           "copiedOriginalTextSHA256": "a40091e45142f15f3736c4d45c4128a61b423ae9aa9f82004eaacecfa96b20e7",
           "requiredOutputs": "求使两矩阵等价的a。",
@@ -37934,7 +37934,7 @@
           "entireParent": false,
           "canClaimIndependentMethodSelection": false,
           "cleanQuestion": "资料/课堂题面/按当课释放/M2-2016-Q22.md",
-          "sourceSHA256": "796a3bb3b16c7261bf9e34a268b3c2ce2090214d1e302990fbf295defa5ccde1",
+          "sourceSHA256": "e7f49481d5e06805b33ecf6b70a2e35adbeb37f261c32bbe8568f5488237336a",
           "answer": "资料/教学备课母本/逐题备课/M2-2016-Q22.md",
           "copiedOriginalTextSHA256": "078f9d07b33ed09a9ae2cfb30a226ec0b198c0faf0e7aec3cd9e08658733b074",
           "requiredOutputs": "在Ax=β无解条件下求a。",
@@ -45812,7 +45812,7 @@
           "preparedSteps": [
             "若 $|A|\\ne0$，$Ax=\\beta$ 有唯一解，与题设矛盾。沿第1行展开：\n\\[\n|A|=-a-\\begin{vmatrix}1&a\\\\a+1&a+1\\end{vmatrix}\n+(1-a)\\begin{vmatrix}1&0\\\\a+1&1\\end{vmatrix}\n=a(a-2).\n\\]\n只需检查 $a=0,2$。$a=0$ 时，第1、3条方程左边相同而右端分别为0和 $-2$，方程组无解。$a=2$ 时，第3条方程是第1条加第2条的2倍，且前两条系数行无关，两秩均为2，方程组有解。因此符合题设无解条件的参数为 $a=0$。"
           ],
-          "sourceSHA256": "796a3bb3b16c7261bf9e34a268b3c2ce2090214d1e302990fbf295defa5ccde1"
+          "sourceSHA256": "e7f49481d5e06805b33ecf6b70a2e35adbeb37f261c32bbe8568f5488237336a"
         },
         {
           "rangeId": "M2-2018-Q22-P01",
@@ -46878,7 +46878,7 @@
         {
           "eventId": "D03-concept-03",
           "path": "资料/教学备课母本/M1概念实做/线代-D03-逆伴随与分块.md",
-          "section": "先数的倒数与双侧逆定义，再一次行操作、累计双侧依据、可逆判定与求法；分块规则先于分块逆"
+          "section": "逆的含义与用途、可逆判断、增广求逆与乘回；伴随、逆运算及初等左右乘用于考试；先分块规则后分块逆；不设累计/撤回详证或B记录前置"
         }
       ],
       "publicSupports": [
@@ -46918,11 +46918,11 @@
           "answer": "资料/教学备课母本/逐题备课/M2-2024-Q08.md",
           "identity": "公开邻类的工具/条件支持，不是本类型直接异题",
           "completeTask": "由PᵀAP²的给定值求A。",
-          "actualFirstAction": "先认清左因子Pᵀ、右因子P²；学习通法时在对应侧乘逆，考场已有选项时用待定对角阵正向乘回原式。",
+          "actualFirstAction": "先读给定候选的结构，用待定对角阵正向代入原式比较；只有需要通法或实际乘错侧时，再局部返回左右消去。",
           "preparedSteps": [
-            "选项均为对角阵。设 $D=\\operatorname{diag}(d_1,d_2,d_3)$，直接按题设正向乘回：\n\\[\nP^{\\mathsf T}DP^2\n=\\begin{pmatrix}d_1+2d_3&0&d_3\\\\0&d_2&0\\\\2d_3&0&d_3\\end{pmatrix}.\n\\]\n与题给矩阵逐格比较，得 $d_3=c$、$d_2=b$、$d_1=a$。因此 $A=\\operatorname{diag}(a,b,c)$，选C。"
+            "P为对角元全1的三角阵，行列式为1，故题给变换可逆、A唯一。选项均为对角阵。设 $D=\\operatorname{diag}(d_1,d_2,d_3)$，直接按题设正向乘回：\n\\[\nP^{\\mathsf T}DP^2\n=\\begin{pmatrix}d_1+2d_3&0&d_3\\\\0&d_2&0\\\\2d_3&0&d_3\\end{pmatrix}.\n\\]\n与题给矩阵逐格比较，得 $d_3=c$、$d_2=b$、$d_1=a$。因此 $A=\\operatorname{diag}(a,b,c)$，选C。"
           ],
-          "sourceSHA256": "e83bf2738dd27f714077ce69a1561cc5d85fc61e303a215ba97e0d2c82d20e26"
+          "sourceSHA256": "1d48466806f2f9692a3c83b901928af233a67fef384c9be8ccf0d4eb82fb00f6"
         }
       ],
       "teacherExplanationMinutes": 12,
@@ -46968,7 +46968,7 @@
           {
             "eventId": "D03-concept-03",
             "path": "资料/教学备课母本/M1概念实做/线代-D03-逆伴随与分块.md",
-            "section": "先数的倒数与双侧逆定义，再一次行操作、累计双侧依据、可逆判定与求法；分块规则先于分块逆"
+            "section": "逆的含义与用途、可逆判断、增广求逆与乘回；伴随、逆运算及初等左右乘用于考试；先分块规则后分块逆；不设累计/撤回详证或B记录前置"
           }
         ],
         "missingSourceEventIds": [],
@@ -47021,7 +47021,7 @@
         {
           "eventId": "D03-concept-03",
           "path": "资料/教学备课母本/M1概念实做/线代-D03-逆伴随与分块.md",
-          "section": "先数的倒数与双侧逆定义，再一次行操作、累计双侧依据、可逆判定与求法；分块规则先于分块逆"
+          "section": "逆的含义与用途、可逆判断、增广求逆与乘回；伴随、逆运算及初等左右乘用于考试；先分块规则后分块逆；不设累计/撤回详证或B记录前置"
         }
       ],
       "publicSupports": [
@@ -47032,11 +47032,11 @@
           "answer": "资料/教学备课母本/逐题备课/M2-2024-Q08.md",
           "identity": "公开邻类的工具/条件支持，不是本类型直接异题",
           "completeTask": "由PᵀAP²的给定值求A。",
-          "actualFirstAction": "先认清左因子Pᵀ、右因子P²；学习通法时在对应侧乘逆，考场已有选项时用待定对角阵正向乘回原式。",
+          "actualFirstAction": "先读给定候选的结构，用待定对角阵正向代入原式比较；只有需要通法或实际乘错侧时，再局部返回左右消去。",
           "preparedSteps": [
-            "选项均为对角阵。设 $D=\\operatorname{diag}(d_1,d_2,d_3)$，直接按题设正向乘回：\n\\[\nP^{\\mathsf T}DP^2\n=\\begin{pmatrix}d_1+2d_3&0&d_3\\\\0&d_2&0\\\\2d_3&0&d_3\\end{pmatrix}.\n\\]\n与题给矩阵逐格比较，得 $d_3=c$、$d_2=b$、$d_1=a$。因此 $A=\\operatorname{diag}(a,b,c)$，选C。"
+            "P为对角元全1的三角阵，行列式为1，故题给变换可逆、A唯一。选项均为对角阵。设 $D=\\operatorname{diag}(d_1,d_2,d_3)$，直接按题设正向乘回：\n\\[\nP^{\\mathsf T}DP^2\n=\\begin{pmatrix}d_1+2d_3&0&d_3\\\\0&d_2&0\\\\2d_3&0&d_3\\end{pmatrix}.\n\\]\n与题给矩阵逐格比较，得 $d_3=c$、$d_2=b$、$d_1=a$。因此 $A=\\operatorname{diag}(a,b,c)$，选C。"
           ],
-          "sourceSHA256": "e83bf2738dd27f714077ce69a1561cc5d85fc61e303a215ba97e0d2c82d20e26"
+          "sourceSHA256": "1d48466806f2f9692a3c83b901928af233a67fef384c9be8ccf0d4eb82fb00f6"
         },
         {
           "rangeId": "M2-2023-Q08-WHOLE",
@@ -47049,7 +47049,7 @@
           "preparedSteps": [
             "记 $T=\\begin{pmatrix}A&E\\\\O&B\\end{pmatrix}$。$A,B$ 可逆，按分块乘法求逆，右上块 $X$ 满足 $AX+B^{-1}=O$，故\n\\[\nT^{-1}=\\begin{pmatrix}A^{-1}&-A^{-1}B^{-1}\\\\O&B^{-1}\\end{pmatrix},\n\\qquad |T|=|A||B|.\n\\]\n由 $T^*=|T|T^{-1}$、$A^*=|A|A^{-1}$、$B^*=|B|B^{-1}$，得\n\\[\nT^*=\\begin{pmatrix}|B|A^*&-A^*B^*\\\\O&|A|B^*\\end{pmatrix}.\n\\]\n因此选原卷D。"
           ],
-          "sourceSHA256": "0ad606dcf3d8a54afcc6aac7e41a0d24f7c4546e40b0e34f3e97576e64360f66"
+          "sourceSHA256": "1020ffb6693ed5fa42d5c0e8a7ae21e7d7e36f96bc540604094dc89bdebdd5e3"
         }
       ],
       "teacherExplanationMinutes": 8,
@@ -47095,7 +47095,7 @@
           {
             "eventId": "D03-concept-03",
             "path": "资料/教学备课母本/M1概念实做/线代-D03-逆伴随与分块.md",
-            "section": "先数的倒数与双侧逆定义，再一次行操作、累计双侧依据、可逆判定与求法；分块规则先于分块逆"
+            "section": "逆的含义与用途、可逆判断、增广求逆与乘回；伴随、逆运算及初等左右乘用于考试；先分块规则后分块逆；不设累计/撤回详证或B记录前置"
           }
         ],
         "missingSourceEventIds": [],
@@ -47895,7 +47895,7 @@
             "由x1=1、x2+x3=−2，写全部解x=(1,−2,0)ᵀ+t(0,−1,1)ᵀ，t取任意实数。",
             "代回AᵀAx=Aᵀβ验解；一个自由参数来自3−r(AᵀA)=3−2=1，直接由本次消元得到，不提前引用日8的Gram等秩或零空间结论。"
           ],
-          "sourceSHA256": "796a3bb3b16c7261bf9e34a268b3c2ce2090214d1e302990fbf295defa5ccde1"
+          "sourceSHA256": "e7f49481d5e06805b33ecf6b70a2e35adbeb37f261c32bbe8568f5488237336a"
         },
         {
           "rangeId": "M2-2023-Q09-WHOLE",
