@@ -122,6 +122,19 @@ def remote_head():
     return git('rev-parse', 'refs/remotes/origin/main')
 
 
+def require_formal_checkout():
+    """禁止在命名维护分支领取授课权或保存教学记录；detached HEAD 仅认当前 main。"""
+    p = subprocess.run(['git', 'symbolic-ref', '--quiet', '--short', 'HEAD'],
+                       cwd=ROOT, capture_output=True, text=True)
+    named_main = p.returncode == 0 and p.stdout.strip() == 'main'
+    detached = p.returncode == 1 and not p.stdout.strip()
+    demand(named_main or detached,
+           '正式授课只能从 main 或指向最新 main 的 detached HEAD 检出运行；独立维护分支不得领取授课权或推送教学记录。')
+    if detached:
+        demand(git('rev-parse', 'HEAD') == remote_head(),
+               'detached HEAD 不是当前远端 main；停止授课权/学习记录写入。')
+
+
 def check():
     if (ROOT / '原件清单.json').is_file():
         commands = [
@@ -187,6 +200,7 @@ def main():
         print(json.dumps(dict(passed=True, checks=check()), ensure_ascii=False))
         return
     if args.action == 'start':
+        require_formal_checkout()
         clean()
         remote = remote_head()
         git('merge-base', '--is-ancestor', 'HEAD', remote)
@@ -226,6 +240,7 @@ def main():
         print_card(card)
         return
     # save
+    require_formal_checkout()
     demand(git('rev-parse', 'HEAD') == args.base, '本地提交与 --base 不同；保留修改并重新核对。')
     demand(remote_head() == args.base, '另一端已更新 main；保留本地修改，合并并核对真实学习事实后重新核验，禁止强推。')
     demand(not git('diff', '--cached', '--name-only'), '暂存区已有内容；先人工核对，禁止混入别的提交。')
