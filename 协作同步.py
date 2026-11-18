@@ -143,8 +143,11 @@ def audit_maintenance_branch():
     demand(branch.startswith('maintenance/'),
            '维护隔离核验只能在命名 maintenance/ 分支进行；不能在正式 main 上施工。')
     remote = remote_head()
-    git('merge-base', '--is-ancestor', remote, 'HEAD')
-    changed = sorted(filter(None, git('diff', '--name-only', '-z', remote, 'HEAD').split(chr(0))))
+    base = git('merge-base', remote, 'HEAD')
+    demand(bool(base), '无法确认维护分支和当前 main 的共同基线；拒绝维护审核。')
+    # 只比共同基线以来的维护分支差分，main 自己新存的学生记录不算维护修改。
+    changed = sorted(filter(None, git('diff', '--name-only', '-z', base, 'HEAD').split(chr(0))))
+    needs_rebase = base != remote
     demand(bool(changed), '维护分支与 main 没有差分；没有可核对的施工。')
     immutable = {'授课权.json', '原件清单.json', '开课简报基准.json', '交接状态.md'}
     state_path = '系统原件/学习记录/系统状态.json'
@@ -153,7 +156,7 @@ def audit_maintenance_branch():
                  or (name.startswith('系统原件/学习记录/') and name != state_path)]
     demand(not forbidden, '维护不得改授课权、真实学习记录、照片、交接或历史清单：' + str(forbidden))
     if state_path in changed:
-        old = subprocess.run(['git', 'show', f'{remote}:{state_path}'],
+        old = subprocess.run(['git', 'show', f'{base}:{state_path}'],
                              cwd=ROOT, capture_output=True, text=True)
         demand(old.returncode == 0, '无法取 main 的原始系统状态，拒绝维护核验。')
         original = json.loads(old.stdout)
@@ -186,8 +189,9 @@ def audit_maintenance_branch():
     demand(not mismatched, '本分支修改的准备文件 SHA256 与当前版本清单不符：' + str(mismatched))
     baseline = json.loads((ROOT / '开课简报基准.json').read_text(encoding='utf-8-sig'))
     return dict(passed=True, scope='只读维护隔离检查，不是当前正式授课验收',
-                branch=branch, baseMain=remote, changed=changed,
-                learningFactsUntouched=True, teachingLockUntouched=True,
+                branch=branch, maintenanceBase=base, latestMain=remote,
+                mainAdvanced=needs_rebase, recheckRequiredBeforeMerge=needs_rebase,
+                changed=changed, learningFactsUntouched=True, teachingLockUntouched=True,
                 currentPreparationHashesMatch=True,
                 pendingRuleReviewEntries=len(baseline.get('pending', [])),
                 independentReviewCompleted=False,
