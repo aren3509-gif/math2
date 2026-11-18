@@ -139,9 +139,26 @@ def require_formal_checkout():
 def audit_maintenance_branch():
     """只读核对维护隔离和当前准备字节；不是正式授课验收或维护验收回执。"""
     clean()
-    branch = git('symbolic-ref', '--quiet', '--short', 'HEAD')
-    demand(branch.startswith('maintenance/'),
-           '维护隔离核验只能在命名 maintenance/ 分支进行；不能在正式 main 上施工。')
+    identity = subprocess.run(['git', 'symbolic-ref', '--quiet', '--short', 'HEAD'],
+                              cwd=ROOT, capture_output=True, text=True)
+    if identity.returncode == 0:
+        branch = identity.stdout.strip()
+        demand(branch.startswith('maintenance/'),
+               '维护隔离核验只能在 maintenance/ 分支运行；main 不能作为维护工作区。')
+    else:
+        demand(identity.returncode == 1 and not identity.stdout.strip(),
+               '无法确认当前 Git 检出的分支身份；拒绝维护核验。')
+        # Codex 云端可为 detached HEAD：只有 HEAD 字节等于远端某个维护分支才允许只读检查。
+        head = git('rev-parse', 'HEAD')
+        remote_refs = git('ls-remote', 'origin', 'refs/heads/maintenance/*')
+        matches = []
+        for line in remote_refs.splitlines():
+            parts = line.split()
+            if len(parts) == 2 and parts[0] == head and parts[1].startswith('refs/heads/maintenance/'):
+                matches.append(parts[1][len('refs/heads/'):])
+        demand(len(matches) == 1,
+               'detached HEAD 未唯一匹配远端维护分支提交；不能冒称维护检出。')
+        branch = matches[0]
     remote = remote_head()
     base = git('merge-base', remote, 'HEAD')
     demand(bool(base), '无法确认维护分支和当前 main 的共同基线；拒绝维护审核。')
