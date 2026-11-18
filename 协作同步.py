@@ -146,9 +146,30 @@ def audit_maintenance_branch():
     changed = sorted(filter(None, git('diff', '--name-only', '-z', remote, 'HEAD').split(chr(0))))
     demand(bool(changed), '维护分支与 main 没有差分；没有可核对的施工。')
     immutable = {'授课权.json', '原件清单.json', '开课简报基准.json', '交接状态.md'}
+    state_path = '系统原件/学习记录/系统状态.json'
     forbidden = [name for name in changed
-                 if name in immutable or name.startswith(('系统原件/学习记录/', '作答照片/'))]
-    demand(not forbidden, '维护不得直接改授课权、学习事实、交接、照片或历史清单：' + str(forbidden))
+                 if name in immutable or name.startswith('作答照片/')
+                 or (name.startswith('系统原件/学习记录/') and name != state_path)]
+    demand(not forbidden, '维护不得改授课权、真实学习记录、照片、交接或历史清单：' + str(forbidden))
+    if state_path in changed:
+        old = subprocess.run(['git', 'show', f'{remote}:{state_path}'],
+                             cwd=ROOT, capture_output=True, text=True)
+        demand(old.returncode == 0, '无法取 main 的原始系统状态，拒绝维护核验。')
+        original = json.loads(old.stdout)
+        current = json.loads((ROOT / state_path).read_text(encoding='utf-8-sig'))
+        metadata = {'updatedDate', 'activeMaintenance', 'lastCompletedMaintenance',
+                    'rules', 'planLocation', 'preparation'}
+        unexpected = [key for key in original.keys() | current.keys()
+                      if key not in metadata and original.get(key) != current.get(key)]
+        demand(not unexpected, '维护不得更改学习事实字段：' + str(unexpected))
+        for key, allowed in (('rules', {'version', 'sha256', 'updatedDate'}),
+                             ('planLocation', {'version'})):
+            earlier, later = original.get(key), current.get(key)
+            demand(isinstance(earlier, dict) and isinstance(later, dict),
+                   '维护状态版本字段缺失或类型改变：' + key)
+            unexpected = [field for field in earlier.keys() | later.keys()
+                          if field not in allowed and earlier.get(field) != later.get(field)]
+            demand(not unexpected, '维护状态字段越过允许的版本元数据范围：' + key + ':' + str(unexpected))
     version = json.loads((ROOT / '系统原件/方案/系统维护/当前版本清单.json')
                          .read_text(encoding='utf-8-sig'))
     prepared = version['preparationFiles']
@@ -162,10 +183,13 @@ def audit_maintenance_branch():
             if not p.is_file() or hashlib.sha256(p.read_bytes()).hexdigest() != prepared[rel]:
                 mismatched.append(rel)
     demand(not mismatched, '本分支修改的准备文件 SHA256 与当前版本清单不符：' + str(mismatched))
+    baseline = json.loads((ROOT / '开课简报基准.json').read_text(encoding='utf-8-sig'))
     return dict(passed=True, scope='只读维护隔离检查，不是当前正式授课验收',
                 branch=branch, baseMain=remote, changed=changed,
                 learningFactsUntouched=True, teachingLockUntouched=True,
                 currentPreparationHashesMatch=True,
+                pendingRuleReviewEntries=len(baseline.get('pending', [])),
+                independentReviewCompleted=False,
                 formalTeachingReady=False, mergeAuthorized=False)
 
 
