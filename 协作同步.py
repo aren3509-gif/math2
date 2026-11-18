@@ -163,9 +163,15 @@ def render_card():
                        capture_output=True, text=True)
     demand(r.returncode == 0, f'开课简报生成失败，拒绝接手：{r.stderr[-300:]}')
     demand(r.stdout.strip(), '开课简报输出为空，拒绝接手。')
+    lines = r.stdout.splitlines()
     for heading in ('## 一、当前状态与恢复位置', '## 二、规则变化检查',
-                    '## 四、用户约定与发送前核对', '## 五、', '## 八、接手报告'):
-        demand(heading in r.stdout, '开课简报缺少必需章节，拒绝接手：' + heading)
+                    '## 三、必守规则摘要', '## 四、用户约定与发送前核对',
+                    '## 五、', '## 六、学习状态', '## 七、按需必读', '## 八、接手报告'):
+        demand(any(line.startswith(heading) for line in lines),
+               '开课简报缺少必需章节，拒绝接手：' + heading)
+    for line in lines:
+        demand(not line.startswith(('- **冲突：', '- **缺失：', '**缺失：教学规则.md')),
+               '开课简报存在真实学习停点/规则缺失或冲突，拒绝接手：' + line[:180])
     return r.stdout
 
 
