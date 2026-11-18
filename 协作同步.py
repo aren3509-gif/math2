@@ -135,6 +135,40 @@ def require_formal_checkout():
                'detached HEAD 不是当前远端 main；停止授课权/学习记录写入。')
 
 
+def audit_maintenance_branch():
+    """只读核对维护隔离和当前准备字节；不是正式授课验收或维护验收回执。"""
+    clean()
+    branch = git('symbolic-ref', '--quiet', '--short', 'HEAD')
+    demand(branch.startswith('maintenance/'),
+           '维护隔离核验只能在命名 maintenance/ 分支进行；不能在正式 main 上施工。')
+    remote = remote_head()
+    git('merge-base', '--is-ancestor', remote, 'HEAD')
+    changed = sorted(filter(None, git('diff', '--name-only', '-z', remote, 'HEAD').split(chr(0))))
+    demand(bool(changed), '维护分支与 main 没有差分；没有可核对的施工。')
+    immutable = {'授课权.json', '原件清单.json', '开课简报基准.json', '交接状态.md'}
+    forbidden = [name for name in changed
+                 if name in immutable or name.startswith(('系统原件/学习记录/', '作答照片/'))]
+    demand(not forbidden, '维护不得直接改授课权、学习事实、交接、照片或历史清单：' + str(forbidden))
+    version = json.loads((ROOT / '系统原件/方案/系统维护/当前版本清单.json')
+                         .read_text(encoding='utf-8-sig'))
+    prepared = version['preparationFiles']
+    mismatched = []
+    for name in changed:
+        if not name.startswith('系统原件/'):
+            continue
+        rel = name[len('系统原件/'):]
+        if rel in prepared:
+            p = ROOT / name
+            if not p.is_file() or hashlib.sha256(p.read_bytes()).hexdigest() != prepared[rel]:
+                mismatched.append(rel)
+    demand(not mismatched, '本分支修改的准备文件 SHA256 与当前版本清单不符：' + str(mismatched))
+    return dict(passed=True, scope='只读维护隔离检查，不是当前正式授课验收',
+                branch=branch, baseMain=remote, changed=changed,
+                learningFactsUntouched=True, teachingLockUntouched=True,
+                currentPreparationHashesMatch=True,
+                formalTeachingReady=False, mergeAuthorized=False)
+
+
 def check():
     if (ROOT / '原件清单.json').is_file():
         commands = [
@@ -190,6 +224,7 @@ def main():
     start.add_argument('--actor', required=True, choices=['GPT', 'Claude'], help='领取授课权')
     start.add_argument('--takeover', default='', help='上一会话未释放时，写明用户确认放弃或已补记的原因')
     sub.add_parser('check')
+    sub.add_parser('maintenance-audit', help='只读核对维护分支隔离与已改准备字节，不授课、不验收')
     sub.add_parser('card', help='只打印开课简报，不动授课权')
     save = sub.add_parser('save')
     save.add_argument('--base', required=True, help='start 或上一次 save 输出的 nextBase')
@@ -204,6 +239,9 @@ def main():
         return
     if args.action == 'check':
         print(json.dumps(dict(passed=True, checks=check()), ensure_ascii=False))
+        return
+    if args.action == 'maintenance-audit':
+        print(json.dumps(audit_maintenance_branch(), ensure_ascii=False, indent=2))
         return
     if args.action == 'start':
         require_formal_checkout()
