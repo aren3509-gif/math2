@@ -145,7 +145,7 @@ SESSION_FILE = git_dir() / 'math2-teaching-session'
 
 
 def print_card():
-    """开课简报：新会话据此按系统接续，不必整套通读；生成失败不影响授课权。"""
+    """打印开课简报：新授课会话仍须完整读课前必读原文；仅符合条件的固定旧会话可复用。生成失败须先诊断，不能直接开讲；不自动改变授课权。"""
     r = subprocess.run([sys.executable, '-B', str(Path(__file__).resolve().parent / '开课简报.py')],
                        capture_output=True, text=True)
     print('\n----- 开课简报（新会话必须完整读，首条回复按第八节报告）-----')
