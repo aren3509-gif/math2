@@ -156,8 +156,10 @@ def render_card():
     return r.stdout
 
 
-def print_card():
-    card = render_card()
+def print_card(card=None):
+    """只展示已核验简报，避免授课权提交后再次调用生成器。"""
+    if card is None:
+        card = render_card()
     print('\n----- 开课简报（新会话必须完整读，首条回复按第八节报告）-----')
     print(card)
 
@@ -190,7 +192,7 @@ def main():
         git('merge-base', '--is-ancestor', 'HEAD', remote)
         git('merge', '--ff-only', remote)
         count = check()
-        render_card()  # 所有核验成功且尚未领取授课权时，先验证简报可完整生成。
+        card = render_card()  # 授课权写入前核验简报，失败不写锁。
         clean()
         base = git('rev-parse', 'HEAD')
         lock = lock_at(base)
@@ -198,7 +200,7 @@ def main():
         if mine(lock, args.actor):
             print(json.dumps(dict(passed=True, base=base, nextBase=base, checks=count, lock=public(lock),
                                   heldByThisSession=bool(args.actor)), ensure_ascii=False))
-            print_card()
+            print_card(card)
             return
         if holder:
             demand(bool(args.takeover.strip()),
@@ -211,6 +213,7 @@ def main():
                    history=lock.get('history', []) + [event])
         try:
             write_lock(new)
+            card = render_card()  # 临时新锁状态核验；失败恢复锁，不创建提交。
             git('add', '--', LOCK)
             git('commit', '-m', f'授课权：{args.actor}接手\n\nTeaching-Client: {args.actor}')
         except Exception:
@@ -220,7 +223,7 @@ def main():
         commit = push_and_readback()
         print(json.dumps(dict(passed=True, base=commit, nextBase=commit, checks=count, lock=public(new),
                               heldByThisSession=True), ensure_ascii=False))
-        print_card()
+        print_card(card)
         return
     # save
     demand(git('rev-parse', 'HEAD') == args.base, '本地提交与 --base 不同；保留修改并重新核对。')
