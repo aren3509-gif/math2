@@ -217,12 +217,24 @@ def audit_maintenance_branch():
            '须先按正式维护流程取得同批归档授权：' + str(archived))
     demand(not unregistered, '修改了未登记当前准备哈希的系统文件；先按维护流程处理：' + str(unregistered))
     demand(not mismatched, '本分支修改的准备文件 SHA256 与当前版本清单不符：' + str(mismatched))
+    # 结论写成“所有准备文件哈希一致”前，必须验证全量清单，不能只核本次差分。
+    all_mismatched = []
+    for rel, expected_hash in prepared.items():
+        target = (ROOT / '系统原件' / rel).resolve()
+        system = (ROOT / '系统原件').resolve()
+        if not target.is_relative_to(system) or not target.is_file():
+            all_mismatched.append(rel)
+            continue
+        if hashlib.sha256(target.read_bytes()).hexdigest() != expected_hash:
+            all_mismatched.append(rel)
+    demand(not all_mismatched, '当前版本清单存在缺失、越界或哈希不符的准备文件：'
+           + str(all_mismatched[:20]) + ('（其余略）' if len(all_mismatched) > 20 else ''))
     baseline = json.loads((ROOT / '开课简报基准.json').read_text(encoding='utf-8-sig'))
     return dict(passed=True, scope='只读维护隔离检查，不是当前正式授课验收',
                 branch=branch, maintenanceBase=base, latestMain=remote,
                 mainAdvanced=needs_rebase, recheckRequiredBeforeMerge=needs_rebase,
                 changed=changed, learningFactsUntouched=True, teachingLockUntouched=True,
-                currentPreparationHashesMatch=True,
+                currentPreparationHashesMatch=True, preparationFilesChecked=len(prepared),
                 pendingRuleReviewEntries=len(baseline.get('pending', [])),
                 independentReviewCompleted=False,
                 formalTeachingReady=False, mergeAuthorized=False)
