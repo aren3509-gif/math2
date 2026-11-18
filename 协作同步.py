@@ -194,13 +194,16 @@ def audit_maintenance_branch():
     version = json.loads((ROOT / '系统原件/方案/系统维护/当前版本清单.json')
                          .read_text(encoding='utf-8-sig'))
     prepared = version['preparationFiles']
-    mismatched, unregistered = [], []
+    mismatched, unregistered, archived = [], [], []
     metadata_exceptions = {'学习记录/系统状态.json', '方案/系统维护/当前版本清单.json'}
     for name in changed:
         if not name.startswith('系统原件/'):
             continue
         rel = name[len('系统原件/'):]
-        if rel in metadata_exceptions or rel.startswith('方案/系统维护/整理记录/'):
+        if rel.startswith('方案/系统维护/整理记录/'):
+            archived.append(name)
+            continue
+        if rel in metadata_exceptions:
             continue
         if rel not in prepared:
             unregistered.append(rel)
@@ -208,6 +211,10 @@ def audit_maintenance_branch():
         p = ROOT / name
         if not p.is_file() or hashlib.sha256(p.read_bytes()).hexdigest() != prepared[rel]:
             mismatched.append(rel)
+    # 2026-11-14 结构冻结：本批不允许增写或改写任何归档文件。
+    # 新维护批次只有取得用户明确的结构冻结例外授权后，才能另议归档路径。
+    demand(not archived, '当前冻结维护分支不得改写旧归档或新增归档文件；'
+           '须先按正式维护流程取得同批归档授权：' + str(archived))
     demand(not unregistered, '修改了未登记当前准备哈希的系统文件；先按维护流程处理：' + str(unregistered))
     demand(not mismatched, '本分支修改的准备文件 SHA256 与当前版本清单不符：' + str(mismatched))
     baseline = json.loads((ROOT / '开课简报基准.json').read_text(encoding='utf-8-sig'))
