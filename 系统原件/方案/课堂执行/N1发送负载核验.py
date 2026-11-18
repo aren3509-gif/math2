@@ -393,4 +393,6 @@ if __name__ == '__main__':
         if hasattr(stream, 'reconfigure'):
             stream.reconfigure(encoding='utf-8', errors='backslashreplace')
     data = json.loads(Path(sys.argv[1]).read_text(encoding='utf-8-sig'))
-    print(json.dumps(inspect(data), ensure_ascii=False, indent=2))
+    result = inspect(data)
+    print(json.dumps(result, ensure_ascii=False, indent=2))
+    raise SystemExit(0 if result['pass'] else 1)
