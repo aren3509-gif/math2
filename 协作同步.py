@@ -144,12 +144,22 @@ def check():
 SESSION_FILE = git_dir() / 'math2-teaching-session'
 
 
-def print_card():
-    """开课简报：新会话据此按系统接续，不必整套通读；生成失败不影响授课权。"""
+def render_card():
+    """完整生成开课简报；失败时拒绝继续接手，不能只打印警告。"""
     r = subprocess.run([sys.executable, '-B', str(Path(__file__).resolve().parent / '开课简报.py')],
                        capture_output=True, text=True)
+    demand(r.returncode == 0, f'开课简报生成失败，拒绝接手：{r.stderr[-300:]}')
+    demand(r.stdout.strip(), '开课简报输出为空，拒绝接手。')
+    for heading in ('## 一、当前状态与恢复位置', '## 二、规则变化检查',
+                    '## 四、用户约定与发送前核对', '## 五、', '## 八、接手报告'):
+        demand(heading in r.stdout, '开课简报缺少必需章节，拒绝接手：' + heading)
+    return r.stdout
+
+
+def print_card():
+    card = render_card()
     print('\n----- 开课简报（新会话必须完整读，首条回复按第八节报告）-----')
-    print(r.stdout if r.returncode == 0 else f'开课简报生成失败，先诊断再教：{r.stderr[-300:]}')
+    print(card)
 
 
 def main():
@@ -180,6 +190,7 @@ def main():
         git('merge-base', '--is-ancestor', 'HEAD', remote)
         git('merge', '--ff-only', remote)
         count = check()
+        render_card()  # 所有核验成功且尚未领取授课权时，先验证简报可完整生成。
         clean()
         base = git('rev-parse', 'HEAD')
         lock = lock_at(base)
