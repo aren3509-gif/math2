@@ -13,6 +13,7 @@ import json
 import secrets
 import subprocess
 import sys
+import tempfile
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
@@ -193,6 +194,28 @@ def audit_maintenance_branch():
                 formalTeachingReady=False, mergeAuthorized=False)
 
 
+def check_n1_cli_contract():
+    """实际验证 N1 CLI 的拒绝/通过退出码；不写课堂状态。"""
+    script = ROOT / '系统原件/方案/课堂执行/N1发送负载核验.py'
+    cases = (
+        (dict(phase='independent', questionIds=[], text='答案为 1', attachments=[]), False),
+        (dict(phase='teaching', questionIds=[], text='普通教学说明', attachments=[]), True),
+    )
+    with tempfile.TemporaryDirectory(prefix='math2-n1-preflight-') as tmp:
+        p = Path(tmp) / 'payload.json'
+        for payload, expected in cases:
+            p.write_text(json.dumps(payload, ensure_ascii=False), encoding='utf-8')
+            r = subprocess.run([sys.executable, '-B', str(script), str(p)],
+                               cwd=ROOT, capture_output=True, text=True)
+            try:
+                result = json.loads(r.stdout)
+            except (ValueError, TypeError) as exc:
+                raise RuntimeError('N1发送核验没有输出有效 JSON；停止接手。') from exc
+            demand(result.get('pass') is expected and (r.returncode == 0) is expected,
+                   'N1发送核验的 pass/退出码不一致或放行了提示泄漏；停止接手。')
+    return len(cases)
+
+
 def check():
     if (ROOT / '原件清单.json').is_file():
         commands = [
@@ -209,7 +232,7 @@ def check():
     for args in commands:
         result = json.loads(run(sys.executable, *args))
         demand(result.get('passed') is True, f'核验未通过：{args[-1]}。先诊断，不推送。')
-    return len(commands)
+    return len(commands) + check_n1_cli_contract()
 
 
 SESSION_FILE = git_dir() / 'math2-teaching-session'
