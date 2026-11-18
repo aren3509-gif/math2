@@ -177,15 +177,21 @@ def audit_maintenance_branch():
     version = json.loads((ROOT / '系统原件/方案/系统维护/当前版本清单.json')
                          .read_text(encoding='utf-8-sig'))
     prepared = version['preparationFiles']
-    mismatched = []
+    mismatched, unregistered = [], []
+    metadata_exceptions = {'学习记录/系统状态.json', '方案/系统维护/当前版本清单.json'}
     for name in changed:
         if not name.startswith('系统原件/'):
             continue
         rel = name[len('系统原件/'):]
-        if rel in prepared:
-            p = ROOT / name
-            if not p.is_file() or hashlib.sha256(p.read_bytes()).hexdigest() != prepared[rel]:
-                mismatched.append(rel)
+        if rel in metadata_exceptions or rel.startswith('方案/系统维护/整理记录/'):
+            continue
+        if rel not in prepared:
+            unregistered.append(rel)
+            continue
+        p = ROOT / name
+        if not p.is_file() or hashlib.sha256(p.read_bytes()).hexdigest() != prepared[rel]:
+            mismatched.append(rel)
+    demand(not unregistered, '修改了未登记当前准备哈希的系统文件；先按维护流程处理：' + str(unregistered))
     demand(not mismatched, '本分支修改的准备文件 SHA256 与当前版本清单不符：' + str(mismatched))
     baseline = json.loads((ROOT / '开课简报基准.json').read_text(encoding='utf-8-sig'))
     return dict(passed=True, scope='只读维护隔离检查，不是当前正式授课验收',
