@@ -13,6 +13,7 @@ import json
 import secrets
 import subprocess
 import sys
+import tempfile
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
@@ -83,7 +84,8 @@ def write_lock(lock):
 def restore_lock(base):
     git('reset', '--quiet')
     for name in (LOCK,):
-        if subprocess.run(['git', 'cat-file', '-e', f'{base}:{name}'], cwd=ROOT).returncode == 0:
+        if subprocess.run(['git', 'cat-file', '-e', f'{base}:{name}'],
+                          cwd=ROOT, capture_output=True).returncode == 0:
             git('checkout', base, '--', name)
         else:
             (ROOT / name).unlink(missing_ok=True)
@@ -113,6 +115,12 @@ def demand(ok, message):
         raise RuntimeError(message)
 
 
+def same_json(left, right):
+    # JSON 的 true/1、null/缺字段不能因 Python 相等比较而被当成同一学习事实。
+    return type(left) is type(right) and json.dumps(left, sort_keys=True, ensure_ascii=False) == \
+        json.dumps(right, sort_keys=True, ensure_ascii=False)
+
+
 def clean():
     demand(not git('status', '--porcelain'), '工作区有未保存内容；先核对并保存，禁止覆盖或重置。')
 
@@ -120,6 +128,163 @@ def clean():
 def remote_head():
     git('fetch', '--quiet', 'origin', 'refs/heads/main:refs/remotes/origin/main')
     return git('rev-parse', 'refs/remotes/origin/main')
+
+
+def require_formal_checkout():
+    """禁止在命名维护分支领取授课权或保存教学记录；detached HEAD 仅认当前 main。"""
+    p = subprocess.run(['git', 'symbolic-ref', '--quiet', '--short', 'HEAD'],
+                       cwd=ROOT, capture_output=True, text=True)
+    named_main = p.returncode == 0 and p.stdout.strip() == 'main'
+    detached = p.returncode == 1 and not p.stdout.strip()
+    demand(named_main or detached,
+           '正式授课只能从 main 或指向最新 main 的 detached HEAD 检出运行；独立维护分支不得领取授课权或推送教学记录。')
+    if detached:
+        demand(git('rev-parse', 'HEAD') == remote_head(),
+               'detached HEAD 不是当前远端 main；停止授课权/学习记录写入。')
+
+
+def audit_maintenance_branch():
+    """只读核对维护隔离和当前准备字节；不是正式授课验收或维护验收回执。"""
+    clean()
+    identity = subprocess.run(['git', 'symbolic-ref', '--quiet', '--short', 'HEAD'],
+                              cwd=ROOT, capture_output=True, text=True)
+    if identity.returncode == 0:
+        branch = identity.stdout.strip()
+        demand(branch.startswith('maintenance/'),
+               '维护隔离核验只能在 maintenance/ 分支运行；main 不能作为维护工作区。')
+    else:
+        demand(identity.returncode == 1 and not identity.stdout.strip(),
+               '无法确认当前 Git 检出的分支身份；拒绝维护核验。')
+        # Codex 云端可为 detached HEAD：只有 HEAD 字节等于远端某个维护分支才允许只读检查。
+        head = git('rev-parse', 'HEAD')
+        remote_refs = git('ls-remote', 'origin', 'refs/heads/maintenance/*')
+        matches = []
+        for line in remote_refs.splitlines():
+            parts = line.split()
+            if len(parts) == 2 and parts[0] == head and parts[1].startswith('refs/heads/maintenance/'):
+                matches.append(parts[1][len('refs/heads/'):])
+        demand(len(matches) == 1,
+               'detached HEAD 未唯一匹配远端维护分支提交；不能冒称维护检出。')
+        branch = matches[0]
+    remote = remote_head()
+    base = git('merge-base', remote, 'HEAD')
+    demand(bool(base), '无法确认维护分支和当前 main 的共同基线；拒绝维护审核。')
+    # 只比共同基线以来的维护分支差分，main 自己新存的学生记录不算维护修改。
+    changed = sorted(filter(None, git('diff', '--no-renames', '--name-only', '-z', base, 'HEAD').split(chr(0))))
+    needs_rebase = base != remote
+    demand(bool(changed), '维护分支与 main 没有差分；没有可核对的施工。')
+    immutable = {'授课权.json', '原件清单.json', '学习史只读基线.json', '开课简报基准.json',
+                 '交接状态.md', '进度/进度说明.md'}
+    state_path = '系统原件/学习记录/系统状态.json'
+    forbidden = [name for name in changed
+                 if name in immutable or name.startswith('作答照片/')
+                 or (name.startswith('系统原件/学习记录/') and name != state_path)]
+    demand(not forbidden, '维护不得改授课权、真实学习记录、照片、交接或历史清单：' + str(forbidden))
+    if state_path in changed:
+        old = subprocess.run(['git', 'show', f'{base}:{state_path}'],
+                             cwd=ROOT, capture_output=True, text=True)
+        demand(old.returncode == 0, '无法取 main 的原始系统状态，拒绝维护核验。')
+        original = json.loads(old.stdout)
+        current = json.loads((ROOT / state_path).read_text(encoding='utf-8-sig'))
+        metadata = {'updatedDate', 'activeMaintenance', 'lastCompletedMaintenance',
+                    'rules', 'planLocation', 'preparation'}
+        unexpected = [key for key in original.keys() | current.keys()
+                      if key not in metadata and
+                      (key not in original or key not in current or not same_json(original[key], current[key]))]
+        demand(not unexpected, '维护不得更改学习事实字段：' + str(unexpected))
+        for key in ('activeMaintenance', 'lastCompletedMaintenance'):
+            earlier, later = original.get(key), current.get(key)
+            demand(isinstance(earlier, dict) and isinstance(later, dict),
+                   '维护状态对象缺失或类型改变：' + key)
+            demand(later.get('formalStartAuthorized') is False,
+                   '维护不得提升正式授课授权：' + key)
+        for key, allowed in (('rules', {'version', 'sha256', 'updatedDate'}),
+                             ('planLocation', {'version'})):
+            earlier, later = original.get(key), current.get(key)
+            demand(isinstance(earlier, dict) and isinstance(later, dict),
+                   '维护状态版本字段缺失或类型改变：' + key)
+            unexpected = [field for field in earlier.keys() | later.keys()
+                          if field not in allowed and
+                          (field not in earlier or field not in later
+                           or not same_json(earlier[field], later[field]))]
+            demand(not unexpected, '维护状态字段越过允许的版本元数据范围：' + key + ':' + str(unexpected))
+    version = json.loads((ROOT / '系统原件/方案/系统维护/当前版本清单.json')
+                         .read_text(encoding='utf-8-sig'))
+    prepared = version['preparationFiles']
+    demand(isinstance(prepared, dict) and prepared,
+           '当前版本清单的准备文件登记必须是非空对象。')
+    for rel, expected_hash in prepared.items():
+        demand(isinstance(rel, str) and bool(rel) and not Path(rel).is_absolute()
+               and '..' not in Path(rel).parts and '\\' not in rel
+               and isinstance(expected_hash, str) and len(expected_hash) == 64
+               and all(c in '0123456789abcdef' for c in expected_hash),
+               '当前版本清单的准备文件路径或 SHA256 格式无效。')
+    mismatched, unregistered, archived = [], [], []
+    metadata_exceptions = {'学习记录/系统状态.json', '方案/系统维护/当前版本清单.json'}
+    for name in changed:
+        if not name.startswith('系统原件/'):
+            continue
+        rel = name[len('系统原件/'):]
+        if rel.startswith('方案/系统维护/整理记录/'):
+            archived.append(name)
+            continue
+        if rel in metadata_exceptions:
+            continue
+        if rel not in prepared:
+            unregistered.append(rel)
+            continue
+        p = ROOT / name
+        if not p.is_file() or hashlib.sha256(p.read_bytes()).hexdigest() != prepared[rel]:
+            mismatched.append(rel)
+    # 2026-11-14 结构冻结：本批不允许增写或改写任何归档文件。
+    # 新维护批次只有取得用户明确的结构冻结例外授权后，才能另议归档路径。
+    demand(not archived, '当前冻结维护分支不得改写旧归档或新增归档文件；'
+           '须先按正式维护流程取得同批归档授权：' + str(archived))
+    demand(not unregistered, '修改了未登记当前准备哈希的系统文件；先按维护流程处理：' + str(unregistered))
+    demand(not mismatched, '本分支修改的准备文件 SHA256 与当前版本清单不符：' + str(mismatched))
+    # 结论写成“所有准备文件哈希一致”前，必须验证全量清单，不能只核本次差分。
+    all_mismatched = []
+    for rel, expected_hash in prepared.items():
+        target = (ROOT / '系统原件' / rel).resolve()
+        system = (ROOT / '系统原件').resolve()
+        if not target.is_relative_to(system) or not target.is_file():
+            all_mismatched.append(rel)
+            continue
+        if hashlib.sha256(target.read_bytes()).hexdigest() != expected_hash:
+            all_mismatched.append(rel)
+    demand(not all_mismatched, '当前版本清单存在缺失、越界或哈希不符的准备文件：'
+           + str(all_mismatched[:20]) + ('（其余略）' if len(all_mismatched) > 20 else ''))
+    baseline = json.loads((ROOT / '开课简报基准.json').read_text(encoding='utf-8-sig'))
+    return dict(passed=True, scope='只读维护隔离检查，不是当前正式授课验收',
+                branch=branch, maintenanceBase=base, latestMain=remote,
+                mainAdvanced=needs_rebase, recheckRequiredBeforeMerge=needs_rebase,
+                changed=changed, learningFactsUntouched=True, teachingLockUntouched=True,
+                currentPreparationHashesMatch=True, preparationFilesChecked=len(prepared),
+                pendingRuleReviewEntries=len(baseline.get('pending', [])),
+                independentReviewCompleted=False,
+                formalTeachingReady=False, mergeAuthorized=False)
+
+
+def check_n1_cli_contract():
+    """实际验证 N1 CLI 的拒绝/通过退出码；不写课堂状态。"""
+    script = ROOT / '系统原件/方案/课堂执行/N1发送负载核验.py'
+    cases = (
+        (dict(phase='independent', questionIds=[], text='答案为 1', attachments=[]), False),
+        (dict(phase='teaching', questionIds=[], text='普通教学说明', attachments=[]), True),
+    )
+    with tempfile.TemporaryDirectory(prefix='math2-n1-preflight-') as tmp:
+        p = Path(tmp) / 'payload.json'
+        for payload, expected in cases:
+            p.write_text(json.dumps(payload, ensure_ascii=False), encoding='utf-8')
+            r = subprocess.run([sys.executable, '-B', str(script), str(p)],
+                               cwd=ROOT, capture_output=True, text=True)
+            try:
+                result = json.loads(r.stdout)
+            except (ValueError, TypeError) as exc:
+                raise RuntimeError('N1发送核验没有输出有效 JSON；停止接手。') from exc
+            demand(result.get('pass') is expected and (r.returncode == 0) is expected,
+                   'N1发送核验的 pass/退出码不一致或放行了提示泄漏；停止接手。')
+    return len(cases)
 
 
 def check():
@@ -138,18 +303,38 @@ def check():
     for args in commands:
         result = json.loads(run(sys.executable, *args))
         demand(result.get('passed') is True, f'核验未通过：{args[-1]}。先诊断，不推送。')
-    return len(commands)
+    return len(commands) + check_n1_cli_contract()
 
 
 SESSION_FILE = git_dir() / 'math2-teaching-session'
 
 
-def print_card():
-    """开课简报：新会话据此按系统接续，不必整套通读；生成失败不影响授课权。"""
+def render_card():
+    """完整生成开课简报；失败时拒绝继续接手，不能只打印警告。"""
     r = subprocess.run([sys.executable, '-B', str(Path(__file__).resolve().parent / '开课简报.py')],
                        capture_output=True, text=True)
+    demand(r.returncode == 0, f'开课简报生成失败，拒绝接手：{r.stderr[-300:]}')
+    demand(r.stdout.strip(), '开课简报输出为空，拒绝接手。')
+    lines = r.stdout.splitlines()
+    for heading in ('## 一、当前状态与恢复位置', '## 二、规则变化检查',
+                    '## 三、必守规则摘要', '## 四、用户约定与发送前核对',
+                    '## 五、', '## 六、学习状态', '## 七、按需必读', '## 八、接手报告'):
+        demand(any(line.startswith(heading) for line in lines),
+               '开课简报缺少必需章节，拒绝接手：' + heading)
+    for line in lines:
+        demand(not line.startswith(('- **冲突：', '- **缺失：', '**缺失：教学规则.md')),
+               '开课简报存在真实学习停点/规则缺失或冲突，拒绝接手：' + line[:180])
+        demand(not (line.startswith('- ') and '：文件缺失：' in line),
+               '开课简报列出的规则文件缺失，拒绝接手：' + line[:180])
+    return r.stdout
+
+
+def print_card(card=None):
+    """只展示已核验简报，避免授课权提交后再次调用生成器。"""
+    if card is None:
+        card = render_card()
     print('\n----- 开课简报（新会话必须完整读，首条回复按第八节报告）-----')
-    print(r.stdout if r.returncode == 0 else f'开课简报生成失败，先诊断再教：{r.stderr[-300:]}')
+    print(card)
 
 
 def main():
@@ -159,6 +344,7 @@ def main():
     start.add_argument('--actor', required=True, choices=['GPT', 'Claude'], help='领取授课权')
     start.add_argument('--takeover', default='', help='上一会话未释放时，写明用户确认放弃或已补记的原因')
     sub.add_parser('check')
+    sub.add_parser('maintenance-audit', help='只读核对维护分支隔离与已改准备字节，不授课、不验收')
     sub.add_parser('card', help='只打印开课简报，不动授课权')
     save = sub.add_parser('save')
     save.add_argument('--base', required=True, help='start 或上一次 save 输出的 nextBase')
@@ -174,12 +360,17 @@ def main():
     if args.action == 'check':
         print(json.dumps(dict(passed=True, checks=check()), ensure_ascii=False))
         return
+    if args.action == 'maintenance-audit':
+        print(json.dumps(audit_maintenance_branch(), ensure_ascii=False, indent=2))
+        return
     if args.action == 'start':
+        require_formal_checkout()
         clean()
         remote = remote_head()
         git('merge-base', '--is-ancestor', 'HEAD', remote)
         git('merge', '--ff-only', remote)
         count = check()
+        card = render_card()  # 授课权写入前核验简报，失败不写锁。
         clean()
         base = git('rev-parse', 'HEAD')
         lock = lock_at(base)
@@ -187,7 +378,7 @@ def main():
         if mine(lock, args.actor):
             print(json.dumps(dict(passed=True, base=base, nextBase=base, checks=count, lock=public(lock),
                                   heldByThisSession=bool(args.actor)), ensure_ascii=False))
-            print_card()
+            print_card(card)
             return
         if holder:
             demand(bool(args.takeover.strip()),
@@ -200,6 +391,7 @@ def main():
                    history=lock.get('history', []) + [event])
         try:
             write_lock(new)
+            card = render_card()  # 临时新锁状态核验；失败恢复锁，不创建提交。
             git('add', '--', LOCK)
             git('commit', '-m', f'授课权：{args.actor}接手\n\nTeaching-Client: {args.actor}')
         except Exception:
@@ -209,9 +401,10 @@ def main():
         commit = push_and_readback()
         print(json.dumps(dict(passed=True, base=commit, nextBase=commit, checks=count, lock=public(new),
                               heldByThisSession=True), ensure_ascii=False))
-        print_card()
+        print_card(card)
         return
     # save
+    require_formal_checkout()
     demand(git('rev-parse', 'HEAD') == args.base, '本地提交与 --base 不同；保留修改并重新核对。')
     demand(remote_head() == args.base, '另一端已更新 main；保留本地修改，合并并核对真实学习事实后重新核验，禁止强推。')
     demand(not git('diff', '--cached', '--name-only'), '暂存区已有内容；先人工核对，禁止混入别的提交。')
@@ -268,6 +461,6 @@ def main():
 if __name__ == '__main__':
     try:
         main()
-    except (RuntimeError, ValueError, OSError) as exc:
+    except (RuntimeError, ValueError, TypeError, KeyError, OSError, AssertionError) as exc:
         print(json.dumps(dict(passed=False, error=str(exc)), ensure_ascii=False), file=sys.stderr)
         sys.exit(1)
