@@ -232,6 +232,30 @@ def _student_paper_path(payload, ids, phase, parents, errors):
 
 
 def inspect(payload):
+    # 先核负载容器，不能把缺字段、字符串题号或对象附件当作空白教学放行。
+    errors = []
+    if not isinstance(payload, dict):
+        errors.append('待发负载必须是 JSON 对象')
+    else:
+        if not isinstance(payload.get('phase'), str):
+            errors.append('phase 必须是字符串')
+        ids = payload.get('questionIds', [])
+        if not isinstance(ids, list) or any(not isinstance(q, str) or not q.strip() for q in ids):
+            errors.append('questionIds 必须是题号字符串列表，可为空列表')
+        elif len(ids) != len(set(ids)):
+            errors.append('questionIds 不得包含重复题号')
+        if not isinstance(payload.get('text'), str) or not payload['text'].strip():
+            errors.append('text 必须是非空正文字符串')
+        if 'request' in payload and (not isinstance(payload['request'], str) or not payload['request'].strip()):
+            errors.append('request 必须是非空作答要求字符串')
+        attachments = payload.get('attachments', [])
+        if not isinstance(attachments, list) or any(not isinstance(a, str) or not a.strip() for a in attachments):
+            errors.append('attachments 必须是非空路径字符串的列表，可为空列表')
+        if 'personallyReviewedTeachingImages' in payload and not isinstance(payload['personallyReviewedTeachingImages'], list):
+            errors.append('personallyReviewedTeachingImages 必须是亲核图片记录列表')
+    if errors:
+        return {'pass': False, 'errors': errors,
+                'limit': '负载结构未通过；未执行内容核验，不授发送权限。'}
     index = json.loads((ROOT / '资料/课堂题面/题面索引.json').read_text(encoding='utf-8-sig'))
     parents = {p['parentId']: p for p in index['parents']}
     phase = payload.get('phase')
@@ -261,7 +285,7 @@ def inspect(payload):
     if payload.get('rf7FullPractice') and not payload.get('retestEventId'):
         errors.append('完整复练缺当前复验事件身份')
     if not payload.get('retestEventId') and isinstance(payload.get('text'), str):
-        normalized_text = re.sub(r'\s+', '', unicodedata.normalize('NFKC', payload['text']))
+        normalized_text = re.sub(r'\s+', '', unicodedata.normalize('NFKC', payload['text'] + '\n' + payload.get('request', '')))
         for row in rf7_rows:
             clean = (ROOT / row['cleanDelivery']).read_text(encoding='utf-8-sig')
             normalized_clean = re.sub(r'\s+', '', unicodedata.normalize('NFKC', clean))
@@ -333,7 +357,7 @@ def inspect(payload):
     protected = {q for q in ids if q in parents and parents[q]['protected']}
     if phase != 'independent' and any(q not in paper_submitted_ids and not _submission_for(payload, q, ids) for q in protected):
         errors.append('保护题尚无实际提交凭据，不能转入讲解或核答')
-    text = payload.get('text', '')
+    text = payload.get('text', '') + ('\n' + payload['request'] if 'request' in payload else '')
     links = re.findall(r'\]\(([^)]+)\)', text)
     # 本地原卷路径即使写成普通文字，也不能绕开整卷释放身份。
     plain_pdf_paths = re.findall(r'(资料[/\\][^\n<>`"\[\]]*?\.pdf)', text, flags=re.I)
@@ -392,7 +416,13 @@ if __name__ == '__main__':
     for stream in (sys.stdout, sys.stderr):
         if hasattr(stream, 'reconfigure'):
             stream.reconfigure(encoding='utf-8', errors='backslashreplace')
-    data = json.loads(Path(sys.argv[1]).read_text(encoding='utf-8-sig'))
-    result = inspect(data)
+    try:
+        if len(sys.argv) != 2:
+            raise ValueError('用法：python N1发送负载核验.py 待发负载.json')
+        data = json.loads(Path(sys.argv[1]).read_text(encoding='utf-8-sig'))
+        result = inspect(data)
+    except (ValueError, TypeError, KeyError, OSError, AssertionError) as exc:
+        result = {'pass': False, 'errors': ['负载读取或核验失败：' + str(exc)],
+                  'limit': '核验异常，停止发送；不把无法检查视为通过。'}
     print(json.dumps(result, ensure_ascii=False, indent=2))
     raise SystemExit(0 if result['pass'] else 1)

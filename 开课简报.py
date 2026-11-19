@@ -320,9 +320,32 @@ def entries(e, day, draft, t3map, retests):
     return out
 
 
-def conflicts(ct, cur, stop, log_text):
+def handoff_resume_context(src):
+    """取最后一次显式恢复指令所在节及其后续更新，不因旧标题含“停点”而倒退。
+
+    只认正文明确写出的事件编号；不从“第三天开场”等自然语言猜新事件。
+    后续同节/后续节保留给教师核对，编号核验不代替阅读完整交接。
+    """
+    blocks = re.split(r'(?=^##\s+)', src, flags=re.M)
+    marker = re.compile(
+        r'(?:当前(?:准确|真实)?停点|真实停点|恢复位置|新教学从|停点[：:]|下一项)'
+        r'[^\n。；]*?(?<![A-Za-z0-9_])'
+        r'(冲刺D\d{2,}-[^\s-]+-[^\s`*，。；：、]+|D\d{2}-[a-z_]+-\d{2})(?![A-Za-z0-9_])')
+    selected, event = None, None
+    for index, block in enumerate(blocks):
+        for line in block.splitlines():
+            for match in marker.finditer(line):
+                selected, event = index, match[1]
+    if selected is None:
+        return section(src, '停点', 2), None
+    return ''.join(blocks[selected:]).strip(), event
+
+
+def conflicts(ct, cur, stop, log_text, handoff_event=None):
     msgs = []
-    if cur and stop and cur not in stop:
+    if cur and handoff_event and cur != handoff_event:
+        msgs.append(f'《交接状态.md》最后显式恢复事件是 {handoff_event}，与系统状态 {cur} 不一致。')
+    elif cur and stop and cur not in stop:
         msgs.append(f'《交接状态.md》停点节没有写 {cur}，与系统状态 currentEventId 不一致。')
     last = ct.get('lastEvidence') or ''
     ids = re.findall(r'\bF(\d{3})', log_text)
@@ -450,17 +473,18 @@ def build():
     out.append(f"- 已做片段（从这里续，不重置）：{json.dumps(partial, ensure_ascii=False) if partial else '无'}")
     out.append(f"- 续做任务：{json.dumps(resume, ensure_ascii=False) if resume else '无'}")
     handoff = text(ROOT / '交接状态.md')
-    stop = section(handoff, '停点', 2)
+    stop, handoff_event = handoff_resume_context(handoff)
     if not stop:
         out.append('- **缺失：《交接状态.md》没有“停点”节，无法核对恢复位置，开讲前先问用户。**')
     log_text = text(SYS / '学习记录/学习事件记录.md')
-    for msg in conflicts(ct, cur, stop, log_text):
+    for msg in conflicts(ct, cur, stop, log_text, handoff_event):
         out.append(f'- **冲突：{msg}开讲前先核对学习事件记录末尾和交接，拿不准问用户。**')
     out.append('- 冲突检查只比对事件编号和最后证据编号；同一事件内讲到第几段，以学习事件记录末尾和S2已做片段为准，开讲前亲自对一遍。')
-    for pat in ('正式记录', '停点'):
-        sec = section(handoff, pat, 2)
-        if sec:
-            out.append('\n' + sec)
+    formal_records = section(handoff, '正式记录', 2)
+    if formal_records:
+        out.append('\n' + formal_records)
+    if stop:
+        out.append('\n' + stop)
     log = text(SYS / '学习记录/学习事件记录.md').rstrip().splitlines()
     out.append('\n### 学习事件记录末尾（最近真实记录）\n' + '\n'.join(log[-12:]))
 

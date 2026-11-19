@@ -84,7 +84,8 @@ def write_lock(lock):
 def restore_lock(base):
     git('reset', '--quiet')
     for name in (LOCK,):
-        if subprocess.run(['git', 'cat-file', '-e', f'{base}:{name}'], cwd=ROOT).returncode == 0:
+        if subprocess.run(['git', 'cat-file', '-e', f'{base}:{name}'],
+                          cwd=ROOT, capture_output=True).returncode == 0:
             git('checkout', base, '--', name)
         else:
             (ROOT / name).unlink(missing_ok=True)
@@ -112,6 +113,12 @@ def git(*args):
 def demand(ok, message):
     if not ok:
         raise RuntimeError(message)
+
+
+def same_json(left, right):
+    # JSON 的 true/1、null/缺字段不能因 Python 相等比较而被当成同一学习事实。
+    return type(left) is type(right) and json.dumps(left, sort_keys=True, ensure_ascii=False) == \
+        json.dumps(right, sort_keys=True, ensure_ascii=False)
 
 
 def clean():
@@ -163,10 +170,11 @@ def audit_maintenance_branch():
     base = git('merge-base', remote, 'HEAD')
     demand(bool(base), '无法确认维护分支和当前 main 的共同基线；拒绝维护审核。')
     # 只比共同基线以来的维护分支差分，main 自己新存的学生记录不算维护修改。
-    changed = sorted(filter(None, git('diff', '--name-only', '-z', base, 'HEAD').split(chr(0))))
+    changed = sorted(filter(None, git('diff', '--no-renames', '--name-only', '-z', base, 'HEAD').split(chr(0))))
     needs_rebase = base != remote
     demand(bool(changed), '维护分支与 main 没有差分；没有可核对的施工。')
-    immutable = {'授课权.json', '原件清单.json', '开课简报基准.json', '交接状态.md'}
+    immutable = {'授课权.json', '原件清单.json', '学习史只读基线.json', '开课简报基准.json',
+                 '交接状态.md', '进度/进度说明.md'}
     state_path = '系统原件/学习记录/系统状态.json'
     forbidden = [name for name in changed
                  if name in immutable or name.startswith('作答照片/')
@@ -181,19 +189,36 @@ def audit_maintenance_branch():
         metadata = {'updatedDate', 'activeMaintenance', 'lastCompletedMaintenance',
                     'rules', 'planLocation', 'preparation'}
         unexpected = [key for key in original.keys() | current.keys()
-                      if key not in metadata and original.get(key) != current.get(key)]
+                      if key not in metadata and
+                      (key not in original or key not in current or not same_json(original[key], current[key]))]
         demand(not unexpected, '维护不得更改学习事实字段：' + str(unexpected))
+        for key in ('activeMaintenance', 'lastCompletedMaintenance'):
+            earlier, later = original.get(key), current.get(key)
+            demand(isinstance(earlier, dict) and isinstance(later, dict),
+                   '维护状态对象缺失或类型改变：' + key)
+            demand(later.get('formalStartAuthorized') is False,
+                   '维护不得提升正式授课授权：' + key)
         for key, allowed in (('rules', {'version', 'sha256', 'updatedDate'}),
                              ('planLocation', {'version'})):
             earlier, later = original.get(key), current.get(key)
             demand(isinstance(earlier, dict) and isinstance(later, dict),
                    '维护状态版本字段缺失或类型改变：' + key)
             unexpected = [field for field in earlier.keys() | later.keys()
-                          if field not in allowed and earlier.get(field) != later.get(field)]
+                          if field not in allowed and
+                          (field not in earlier or field not in later
+                           or not same_json(earlier[field], later[field]))]
             demand(not unexpected, '维护状态字段越过允许的版本元数据范围：' + key + ':' + str(unexpected))
     version = json.loads((ROOT / '系统原件/方案/系统维护/当前版本清单.json')
                          .read_text(encoding='utf-8-sig'))
     prepared = version['preparationFiles']
+    demand(isinstance(prepared, dict) and prepared,
+           '当前版本清单的准备文件登记必须是非空对象。')
+    for rel, expected_hash in prepared.items():
+        demand(isinstance(rel, str) and bool(rel) and not Path(rel).is_absolute()
+               and '..' not in Path(rel).parts and '\\' not in rel
+               and isinstance(expected_hash, str) and len(expected_hash) == 64
+               and all(c in '0123456789abcdef' for c in expected_hash),
+               '当前版本清单的准备文件路径或 SHA256 格式无效。')
     mismatched, unregistered, archived = [], [], []
     metadata_exceptions = {'学习记录/系统状态.json', '方案/系统维护/当前版本清单.json'}
     for name in changed:
@@ -299,6 +324,8 @@ def render_card():
     for line in lines:
         demand(not line.startswith(('- **冲突：', '- **缺失：', '**缺失：教学规则.md')),
                '开课简报存在真实学习停点/规则缺失或冲突，拒绝接手：' + line[:180])
+        demand(not (line.startswith('- ') and '：文件缺失：' in line),
+               '开课简报列出的规则文件缺失，拒绝接手：' + line[:180])
     return r.stdout
 
 
@@ -434,6 +461,6 @@ def main():
 if __name__ == '__main__':
     try:
         main()
-    except (RuntimeError, ValueError, OSError) as exc:
+    except (RuntimeError, ValueError, TypeError, KeyError, OSError, AssertionError) as exc:
         print(json.dumps(dict(passed=False, error=str(exc)), ensure_ascii=False), file=sys.stderr)
         sys.exit(1)
