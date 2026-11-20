@@ -165,6 +165,53 @@
         "进度/讲课框架.md": "a9e4b9d7605a53207e730fbdb34c5d95834716aa617a364bbd312e6d85b0e88a",
         "开课简报.py": "6ec8d40b1baec354d3567e50124f1089e11895e54156c4fdbc02f12e887ca5c0"
       }
+    },
+    {
+      "by": "Claude",
+      "at": "2026-11-20T15:45:11+08:00",
+      "note": "新增发送闸门：简报第9条改为过闸发送，课前必读加入发送闸门/说明.md，第八节加闸门报告行；采纳GPT分支的交接恢复位置识别修正",
+      "files": {
+        "AGENTS.md": "0457d033a242ccac79091dff47ae9ef357a20a2d31ec87f987e2ccfe6de13997",
+        "CLAUDE.md": "37d9a098060d8ffb5efc3011ec642d42372bf4949d4dbd01bc94a170d4563e77",
+        "协作入口.md": "fc47ecc3a07ef5b1bfe379b4a33a2e201036a9b5226a860ef63066002f305745",
+        "开课简报.py": "8bb94caef046a3be66bb96247e9aeb96cfc09a9bba55867dbb54331eab291ec8",
+        "进度/讲课框架.md": "967f8cafddaed067327c1a0288e58b3c9176daca7d0422bf808000c1d5e61ee1",
+        "发送闸门/说明.md": "559b69815c9afd53fc8ed6378faa03d0986579e1643bde251c23988b025e1e9b",
+        "发送闸门/规则.json": "5bf63c1ee5c60ca22eea863daa37febc8c195478bf8f2fbe66aad57b97531d22"
+      }
+    },
+    {
+      "by": "Claude",
+      "at": "2026-11-21T02:28:28+08:00",
+      "note": "发送闸门落地：第9条写明闸门、审查范围（含多出标准句的净题）、对账与重放；G1批次按最新统一的规则文件改动已对应摘要",
+      "files": {
+        "AGENTS.md": "cf875c4201e2203b5469c3b0c85b09b6505e47f5e8f8e2122a785c1f3728c2cd",
+        "CLAUDE.md": "8db6f804bed20a1150284de3155ed340dd04393b041ba7b6355035c70c7a7703",
+        "协作入口.md": "b8160cfbe8520a9351a86c4c100586b83639b2b0b47f3f35f99fcb8e5c802936",
+        "开课简报.py": "18f5c41faa9bdafa0c2a83e9cb7fe37ce3f6b73a80a9a240f30c4d1b5f23b101",
+        "进度/进度说明.md": "853b681e842053f638e18621ccc118d77cc2b69569f1215f1c7fc2aa71f09481",
+        "进度/讲课框架.md": "bd7ea71c596d15477018c312bedd84bea6276e886a5eeb680038d99ca7669e18",
+        "发送闸门/说明.md": "ae0dcaf1a98060d5b684ff7b675b55049a52bd4c2aa6ef75c1e16222d42a228d",
+        "发送闸门/规则.json": "5bc8eb6b7b99c40fe90d3b7beb9755bc12c2c17d84f1163c92359f22cf48038e",
+        "系统原件/AGENTS.md": "856cd923f46ccb356119ca9799d534d8151ac019dba4e5a23f96c6b9d5c2e56c",
+        "系统原件/方案/教学规则.md": "4b4138226ac6a6d4cf02fbb9d728a0cfddf4873d3af3dc00af61b5b1d9837f59",
+        "系统原件/方案/30天带学规划.md": "f1244046c66049b7d8c60b6b1797acc2827454798af33e40bdf535f7c1627d8c",
+        "系统原件/方案/每日教学安排.md": "0a782fcf1d3df03c99c72c94228eb8fcf4704d642bcc6c41803cbb5577f1cc03",
+        "系统原件/方案/课堂执行/课堂发送前核对.md": "02f914bbb65d9636b88357b254488ebf9b4db2fa772339f55b055a7c51f7736a",
+        "系统原件/方案/课堂执行/教学执行与接续检查.md": "d81c4fbe2ccd7e59efc20d1c3bc436ce3aaa4f8172c820325a90421793aee8f1",
+        "系统原件/方案/课堂执行/实施与个人档案口径.md": "06f14375b803a6d9d12a32dd97caa228fbdd40edb505f963fbc8b3209e4b41cb",
+        "系统原件/方案/课堂执行/逐日配图与展示.md": "e932f04e194f9b542db7b6429b32c84f8e7ebe728af6d0f6d1ccd5e9fc7b90cf",
+        "系统原件/资料/教学备课母本/主干方法/一元导数与微分.md": "61d03c9492cd1ff4387ba93babffc3266d0a107754601f4c14a2ade4142fb541",
+        "系统原件/资料/教学备课母本/主干方法/线代甲-行列式与矩阵.md": "210dfe6b214a260c5dcb63e472a2ca380e9d55b981930f841fc45c7ab3d65bd8"
+      }
+    },
+    {
+      "by": "Claude",
+      "at": "2026-11-21T02:32:44+08:00",
+      "note": "说明第七节补写放行前状态伪造的边界，摘要无需改",
+      "files": {
+        "发送闸门/说明.md": "d7a0ac0159944ab21ed2df0177fdc3bb1b7938d42896ada35d8c91c2eb2ef1aa"
+      }
     }
   ],
   "note": "reviewed=经非作者复核、摘要已覆盖的规则版本；pending=作者已更新摘要、待另一端复核的改动。与 reviewed 不同的规则文件，新会话都须读改动部分。"

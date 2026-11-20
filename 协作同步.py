@@ -122,6 +122,23 @@ def remote_head():
     return git('rev-parse', 'refs/remotes/origin/main')
 
 
+def bypass_commits():
+    """发送闸门建立以后，主线上没有 Teaching-Client 尾注的提交（直接 git 提交，没走 save 的对账）。"""
+    try:
+        first = git('log', '--diff-filter=A', '--format=%H', '--', '发送闸门.py').split()
+    except Exception:
+        return []
+    if not first:
+        return []
+    out = []
+    for line in git('log', '--format=%h%x09%(trailers:key=Teaching-Client,valueonly,separator=%x2C)%x09%s',
+                    f'{first[-1]}..HEAD').splitlines():
+        h, client, subj = (line.split('\t') + ['', ''])[:3]
+        if not client.strip():
+            out.append(f'{h} {subj[:30]}')
+    return out
+
+
 def check():
     if (ROOT / '原件清单.json').is_file():
         commands = [
@@ -129,6 +146,8 @@ def check():
             ('-B', '接收核验.py', '--resume'),
             ('-B', 'phone_runtime.py', 'ready'),
         ]
+        if (ROOT / '发送闸门.py').is_file():   # 闸门自检不过不开讲、不保存
+            commands.append(('-B', '发送闸门.py', '自检', '--json'))
     elif (ROOT / '831-base-manifest.json').is_file():
         # 构造期的模型政策验收冻结未开课运行账，不能用于日常学习后的保存。
         # 仓库核验本身会读取现行准入，并允许可信运行账及指定学习档案变化。
@@ -182,6 +201,10 @@ def main():
         count = check()
         clean()
         base = git('rev-parse', 'HEAD')
+        unsaved = bypass_commits()
+        if unsaved:   # 没走 save 的提交绕过了保存对账：开课前必须告诉用户
+            print('警告：以下提交没有经过 协作同步.py save（缺 Teaching-Client 尾注），绕过了保存对账，开课前要告诉用户并核对内容：'
+                  + '；'.join(unsaved), file=sys.stderr)
         lock = lock_at(base)
         holder = lock.get('holder')
         if mine(lock, args.actor):
@@ -235,6 +258,13 @@ def main():
             if (ROOT / name).is_file() else None for name in files})
     before = snapshot()
     count = check()
+    if (ROOT / '发送闸门.py').is_file():   # 日结类条目做成保存前硬条件；每次保存都对账（防绕开闸门）
+        mode = [] if args.release else ['--只对账']
+        out = run(sys.executable, '-B', '发送闸门.py', '日结检查', '--json', *mode, '--文件', *sorted(files))
+        day_end = json.loads(out.strip().splitlines()[-1])   # 只认最后一行 JSON（审计：前面混入打印会解析失败）
+        demand(day_end.get('passed') is True, ('日结检查' if args.release else '保存前对账') + '未通过，补齐后再保存：'
+               + '；'.join(day_end.get('problems', [])))
+        count += 1
     demand(snapshot() == before, '核验期间文件发生变化；停止保存，请重新核验。')
     planned = sorted(changed | ({LOCK} if args.release else set()))
     if args.dry_run:

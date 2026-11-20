@@ -6,7 +6,7 @@
 
 （1）先把 \(A\) 第一行减去第二行，得到
 \[
-A\xrightarrow{R_1\leftarrow R_1-R_2}
+A\xrightarrow{R_1-R_2\rightarrow R_1}
 \begin{pmatrix}1&0&-1\\0&1&2\end{pmatrix}=B_2.
 \]
 故 \(t=2\) 时确实行等价。还须证明没有别的取值。初等行变换保持行向量张成的空间；若 \(B_t\) 与 \(A\) 行等价，\(B_t\) 的第二行必须可以由 \(A\) 的两行线性表示，即存在实数 \(\alpha,\beta\)，使
@@ -18,7 +18,7 @@ A\xrightarrow{R_1\leftarrow R_1-R_2}
 （2）对增广矩阵同步施行相同行变换，右端也必须变：
 \[
 \left(\begin{array}{ccc|c}1&1&1&1\\0&1&2&0\end{array}\right)
-\xrightarrow{R_1\leftarrow R_1-R_2}
+\xrightarrow{R_1-R_2\rightarrow R_1}
 \left(\begin{array}{ccc|c}1&0&-1&1\\0&1&2&0\end{array}\right).
 \]
 对应方程 \(x_1-x_3=1,\ x_2+2x_3=0\)。第3个未知量是自由变量，令 \(x_3=s\in\mathbb R\)，则 \(x_1=1+s,x_2=-2s\)，全部解为
