@@ -381,6 +381,7 @@ def main():
             name: hashlib.sha256((ROOT / name).read_bytes()).hexdigest()
             if (ROOT / name).is_file() else None for name in files})
     prep_day = lock.get('preparationDay')
+    handoff_only = args.release and prep_day is None and not changed
     if prep_day is not None:
         demand(prep_day == preparation_target(), '正式课次已经变化，先重新核对备课任务。')
         preparation_scope(files, prep_day)
@@ -388,7 +389,8 @@ def main():
     count = check()
     if (ROOT / '发送闸门.py').is_file():   # 日结类条目做成保存前硬条件；每次保存都对账（防绕开闸门）
         if prep_day is None:
-            mode = [] if args.release else ['--只对账']
+            # 已保存的同课换会话只释放授课权。若有新变更，仍按完整日结处理。
+            mode = [] if args.release and not handoff_only else ['--只对账']
             action = ['日结检查', '--json', *mode]
         else:
             action = ['备课检查', '--天', str(prep_day), '--json']
@@ -396,7 +398,7 @@ def main():
                 action.append('--完成')
         out = run(sys.executable, '-B', '发送闸门.py', *action, '--文件', *sorted(files))
         day_end = json.loads(out.strip().splitlines()[-1])
-        title = '备课检查' if prep_day is not None else ('日结检查' if args.release else '保存前对账')
+        title = '备课检查' if prep_day is not None else ('日结检查' if not mode else '保存前对账')
         demand(day_end.get('passed') is True, title + '未通过，补齐后再保存：'
                + '；'.join(day_end.get('problems', [])))
         count += 1
