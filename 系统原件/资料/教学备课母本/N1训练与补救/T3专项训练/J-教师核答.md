@@ -7,7 +7,7 @@
 （1）若 \(t\ne0\)，依次作
 
 \[
-R_2\leftarrow\frac1tR_2,\qquad R_1\leftarrow R_1-R_2,
+\frac1tR_2\rightarrow R_2,\qquad R_1-R_2\rightarrow R_1,
 \]
 
 就得到 \(B\)。若 \(t=0\)，\(A_0\) 的秩为1，而 \(B\) 的秩为2；初等行变换不改变秩，所以不可能变成 \(B\)。故全部参数为 \(t\ne0\)。

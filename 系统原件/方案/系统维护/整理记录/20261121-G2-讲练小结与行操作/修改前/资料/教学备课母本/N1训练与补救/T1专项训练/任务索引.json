@@ -1,0 +1,669 @@
+{
+  "version": "T3-11个不同自编完整任务-多attempt分证",
+  "teacherOnly": true,
+  "notLearningFacts": true,
+  "addedFixedMinutes": 0,
+  "tasks": [
+    {
+      "taskId": "T1-A",
+      "identity": "独立自编公共能力完整任务，非真题",
+      "cleanQuestion": "资料/教学备课母本/N1训练与补救/T1专项训练/A-净题.md",
+      "teacherAnswer": "资料/教学备课母本/N1训练与补救/T1专项训练/A-教师核答.md",
+      "prerequisites": [
+        "D02-concept-02"
+      ],
+      "requiredOutputs": [
+        "定义域",
+        "导函数",
+        "在0处的切线方程",
+        "一般位置的微分"
+      ],
+      "plannedMinutes": 12,
+      "minuteBreakdown": {
+        "independent": 8,
+        "feedback": 4
+      },
+      "activation": "正式前置已完整发生；原必要任务与补救优先；从唯一headroom取得足够完整包，不占预留前移容量；同题再次做须最近帮助已过一自然日。"
+    },
+    {
+      "taskId": "T1-B",
+      "identity": "独立自编公共能力完整任务，非真题",
+      "cleanQuestion": "资料/教学备课母本/N1训练与补救/T1专项训练/B-净题.md",
+      "teacherAnswer": "资料/教学备课母本/N1训练与补救/T1专项训练/B-教师核答.md",
+      "prerequisites": [
+        "D04-concept-01"
+      ],
+      "requiredOutputs": [
+        "全部原函数",
+        "适用区间",
+        "求导回验"
+      ],
+      "plannedMinutes": 14,
+      "minuteBreakdown": {
+        "independent": 10,
+        "feedback": 4
+      },
+      "activation": "正式前置已完整发生；原必要任务与补救优先；从唯一headroom取得足够完整包，不占预留前移容量；同题再次做须最近帮助已过一自然日。"
+    },
+    {
+      "taskId": "T1-C",
+      "identity": "独立自编公共能力完整任务，非真题",
+      "cleanQuestion": "资料/教学备课母本/N1训练与补救/T1专项训练/C-净题.md",
+      "teacherAnswer": "资料/教学备课母本/N1训练与补救/T1专项训练/C-教师核答.md",
+      "prerequisites": [
+        "D04-concept-03"
+      ],
+      "requiredOutputs": [
+        "非齐次全部解",
+        "齐次基础解系及完整性理由",
+        "代回原方程组检查"
+      ],
+      "plannedMinutes": 16,
+      "minuteBreakdown": {
+        "independent": 11,
+        "feedback": 5
+      },
+      "activation": "正式前置已完整发生；原必要任务与补救优先；从唯一headroom取得足够完整包，不占预留前移容量；同题再次做须最近帮助已过一自然日。"
+    },
+    {
+      "taskId": "T2-D",
+      "identity": "独立自编公共能力完整任务，非真题",
+      "cleanQuestion": "资料/教学备课母本/N1训练与补救/T2专项训练/D-净题.md",
+      "teacherAnswer": "资料/教学备课母本/N1训练与补救/T2专项训练/D-教师核答.md",
+      "prerequisites": [
+        "D03-concept-02",
+        "D04-concept-03"
+      ],
+      "prerequisiteAnchors": [
+        {
+          "eventId": "D03-concept-02",
+          "actualDay": 2,
+          "order": 11,
+          "kind": "concept",
+          "label": "消元、秩与等价：解释、示范与本包完整短接手"
+        },
+        {
+          "eventId": "D04-concept-03",
+          "actualDay": 3,
+          "order": 9,
+          "kind": "concept",
+          "label": "方程相容、自由变量与通解：解释、示范与本包完整短接手"
+        }
+      ],
+      "requiredOutputs": [
+        "行等价全部参数及必要性",
+        "相应实际初等行变换",
+        "非齐次全部解",
+        "齐次基础解系及独立完备理由",
+        "代回检验"
+      ],
+      "plannedMinutes": 26,
+      "minuteBreakdown": {
+        "independent": 18,
+        "feedback": 8
+      },
+      "activation": "真实正式前置已完成、必要原题/补救无冲突，按S2唯一占用账取得含独做及反馈的足额整包；headroom或当日RF7唯一补救余池只能一次占用。纸卷日先核主块真实提交、完成、恢复及必要补救已处理。最近帮助后跨自然日再做须重新占槽；试课不抵扣。",
+      "feedbackHeadings": [
+        "同序规范解",
+        "本题复盘",
+        "小节总结",
+        "同类题框架与边界",
+        "最早断点补救及返回产物"
+      ],
+      "remediationSources": [
+        "资料/教学备课母本/M1概念实做/线代-D03-消元秩与等价.md",
+        "资料/教学备课母本/M1概念实做/线代-D04-方程组与通解.md"
+      ],
+      "wholeScope": "只指本自编任务全部所求，非某真题或某细类已完成",
+      "commonSkillMapping": {
+        "publicActions": [
+          "行空间及行变换必要性",
+          "增广矩阵同步消元",
+          "非齐次全部解和齐次基础解系"
+        ],
+        "status": "按实际共同动作选材",
+        "completeTransferToFineType": false,
+        "transferCertification": "仅本自编任务全部所求独立正确，可取本任务范围证据；对应细类或其他原题须另核完整条件和输出，不自动授整类迁移。"
+      },
+      "actualStudentEvidence": null,
+      "sourceHashes": {
+        "cleanQuestion": "4b914e088d4444f530a871b96b99ef3b6b88dd2a546fc75eb9b853ce7faac632",
+        "teacherAnswer": "629006c0faf14131d3b3524633ff83d9519446a0766713725564f26808dcdf26"
+      }
+    },
+    {
+      "taskId": "T2-E",
+      "identity": "独立自编公共能力完整任务，非真题",
+      "cleanQuestion": "资料/教学备课母本/N1训练与补救/T2专项训练/E-净题.md",
+      "teacherAnswer": "资料/教学备课母本/N1训练与补救/T2专项训练/E-教师核答.md",
+      "prerequisites": [
+        "D18-concept-01",
+        "D02-concept-02",
+        "D13-concept-01"
+      ],
+      "prerequisiteAnchors": [
+        {
+          "eventId": "D18-concept-01",
+          "actualDay": 18,
+          "order": 5,
+          "kind": "concept",
+          "label": "中值定理的输入与输出：解释、示范与本包完整短接手"
+        },
+        {
+          "eventId": "D02-concept-02",
+          "actualDay": 2,
+          "order": 4,
+          "kind": "concept",
+          "label": "差商、导数、微分与求导：解释、示范与本包完整短接手"
+        },
+        {
+          "eventId": "D13-concept-01",
+          "actualDay": 12,
+          "order": 12,
+          "kind": "concept",
+          "label": "连续、间断与根的存在：解释、示范与本包完整短接手"
+        }
+      ],
+      "requiredOutputs": [
+        "逐条满足中值定理条件的存在性证明",
+        "回译ξf′(ξ)=1及ξ范围",
+        "满足全部前提的具体函数反例",
+        "不能推广为处处成立的理由"
+      ],
+      "plannedMinutes": 24,
+      "minuteBreakdown": {
+        "independent": 17,
+        "feedback": 7
+      },
+      "activation": "真实正式前置已完成、必要原题/补救无冲突，按S2唯一占用账取得含独做及反馈的足额整包；headroom或当日RF7唯一补救余池只能一次占用。纸卷日先核主块真实提交、完成、恢复及必要补救已处理。最近帮助后跨自然日再做须重新占槽；试课不抵扣。",
+      "feedbackHeadings": [
+        "同序规范解",
+        "本题复盘",
+        "小节总结",
+        "同类题框架与边界",
+        "最早断点补救及返回产物"
+      ],
+      "remediationSources": [
+        "资料/教学备课母本/M1概念实做/微分应用-D18-中值与构造.md",
+        "资料/教学备课母本/M1概念实做/一元-D13-连续间断与根.md"
+      ],
+      "wholeScope": "只指本自编任务全部所求，非某真题或某细类已完成",
+      "commonSkillMapping": {
+        "publicActions": [
+          "带权导数存在性构造",
+          "中值定理条件",
+          "存在与处处及反例"
+        ],
+        "status": "按实际共同动作选材",
+        "completeTransferToFineType": false,
+        "transferCertification": "仅本自编任务全部所求独立正确，可取本任务范围证据；对应细类或其他原题须另核完整条件和输出，不自动授整类迁移。"
+      },
+      "actualStudentEvidence": null,
+      "sourceHashes": {
+        "cleanQuestion": "f492a6e06b308ec1d29aab28d2b4865629bebbc0a969e058a0818bf9a1f753bd",
+        "teacherAnswer": "ed1160e2219b3aebd463ea46dd4c48f5b04afcf0518251f41961c0fb3114a51e"
+      }
+    },
+    {
+      "taskId": "T2-F",
+      "identity": "独立自编公共能力完整任务，非真题",
+      "cleanQuestion": "资料/教学备课母本/N1训练与补救/T2专项训练/F-净题.md",
+      "teacherAnswer": "资料/教学备课母本/N1训练与补救/T2专项训练/F-教师核答.md",
+      "prerequisites": [
+        "D01-concept-01",
+        "D03-concept-02",
+        "D05-concept-01",
+        "D21-concept-01"
+      ],
+      "prerequisiteAnchors": [
+        {
+          "eventId": "D01-concept-01",
+          "actualDay": 1,
+          "order": 2,
+          "kind": "concept",
+          "label": "函数基础：输入输出、定义域与值域、复合运算顺序、点值与分段规则"
+        },
+        {
+          "eventId": "D03-concept-02",
+          "actualDay": 2,
+          "order": 11,
+          "kind": "concept",
+          "label": "消元、秩与等价：解释、示范与本包完整短接手"
+        },
+        {
+          "eventId": "D05-concept-01",
+          "actualDay": 5,
+          "order": 2,
+          "kind": "concept",
+          "label": "定积分及性质与端点计算：解释、示范与本包完整短接手"
+        },
+        {
+          "eventId": "D21-concept-01",
+          "actualDay": 21,
+          "order": 3,
+          "kind": "concept",
+          "label": "几何微元：解释、示范与本包完整短接手"
+        }
+      ],
+      "requiredOutputs": [
+        "全部函数表达式及适用区间",
+        "原关系、连续和非负条件核验",
+        "区域与旋转轴对应的截面积",
+        "完整旋转体体积积分及结果"
+      ],
+      "plannedMinutes": 26,
+      "minuteBreakdown": {
+        "independent": 18,
+        "feedback": 8
+      },
+      "activation": "真实正式前置已完成、必要原题/补救无冲突，按S2唯一占用账取得含独做及反馈的足额整包；headroom或当日RF7唯一补救余池只能一次占用。纸卷日先核主块真实提交、完成、恢复及必要补救已处理。最近帮助后跨自然日再做须重新占槽；试课不抵扣。",
+      "feedbackHeadings": [
+        "同序规范解",
+        "本题复盘",
+        "小节总结",
+        "同类题框架与边界",
+        "最早断点补救及返回产物"
+      ],
+      "remediationSources": [
+        "资料/教学备课母本/M1概念实做/函数-D01-输入范围复合与分段.md",
+        "资料/教学备课母本/M1概念实做/积分-D21-几何微元.md"
+      ],
+      "wholeScope": "只指本自编任务全部所求，非某真题或某细类已完成",
+      "commonSkillMapping": {
+        "publicActions": [
+          "输入变换的区间封闭",
+          "联立解函数关系",
+          "圆盘半径与旋转体积"
+        ],
+        "status": "按实际共同动作选材",
+        "completeTransferToFineType": false,
+        "transferCertification": "仅本自编任务全部所求独立正确，可取本任务范围证据；对应细类或其他原题须另核完整条件和输出，不自动授整类迁移。"
+      },
+      "actualStudentEvidence": null,
+      "teachingFigure": {
+        "path": "资料/图解/教学准备/T2-F-旋转区域.png",
+        "audience": "teacherAfterSubmission",
+        "activationGate": "主控实际绘制核看后讲授时显示解释；首次独立净题不泄露切片或方法。",
+        "preparedBy": "主控另备，写稿代理未以路径存在冒充显示验收"
+      },
+      "sourceHashes": {
+        "cleanQuestion": "0e87396821ac42a92b330ed0619f4ad8d11d55800ea57d83348250d03af6bff0",
+        "teacherAnswer": "eb619f81f2443164ae092a1dc99a60b1418cd6bf7df9fd31ed94d6de425d2a35"
+      },
+      "teachingImages": [
+        {
+          "path": "资料/图解/教学准备/T2-F-旋转区域.png",
+          "sha256": "9b40a17738b70008b66421b409b6fe005733d3b73fa249328d78aa5c447b3505",
+          "reviewEvidence": "T2主控实际查看：区域、轴向、界和当前核答变量对应；只在提交后讲授时显示解释",
+          "notStudentExposure": true
+        }
+      ]
+    },
+    {
+      "taskId": "T2-G",
+      "identity": "独立自编公共能力完整任务，非真题",
+      "cleanQuestion": "资料/教学备课母本/N1训练与补救/T2专项训练/G-净题.md",
+      "teacherAnswer": "资料/教学备课母本/N1训练与补救/T2专项训练/G-教师核答.md",
+      "prerequisites": [
+        "D16-concept-02",
+        "D16-question-05"
+      ],
+      "prerequisiteAnchors": [
+        {
+          "eventId": "D16-concept-02",
+          "actualDay": 16,
+          "order": 5,
+          "kind": "concept",
+          "label": "约束与全局最值：解释、示范与本包完整短接手"
+        },
+        {
+          "eventId": "D16-question-05",
+          "actualDay": 16,
+          "order": 8,
+          "kind": "question",
+          "label": "判断面积和最小值是否存在并求最小值。"
+        }
+      ],
+      "requiredOutputs": [
+        "真实正长度可行域及面积目标",
+        "最小值及两段长度",
+        "全域下界或先减后增证明",
+        "两段正长且和为12及最小值取得的核验"
+      ],
+      "plannedMinutes": 24,
+      "minuteBreakdown": {
+        "independent": 17,
+        "feedback": 7
+      },
+      "activation": "真实正式前置已完成、必要原题/补救无冲突，按S2唯一占用账取得含独做及反馈的足额整包；headroom或当日RF7唯一补救余池只能一次占用。纸卷日先核主块真实提交、完成、恢复及必要补救已处理。最近帮助后跨自然日再做须重新占槽；试课不抵扣。",
+      "feedbackHeadings": [
+        "同序规范解",
+        "本题复盘",
+        "小节总结",
+        "同类题框架与边界",
+        "最早断点补救及返回产物"
+      ],
+      "remediationSources": [
+        "资料/教学备课母本/M1概念实做/微分应用-D16-极值与约束.md",
+        "资料/教学备课母本/M1概念实做/导数-D13-单调极值最值.md"
+      ],
+      "wholeScope": "只指本自编任务全部所求，非某真题或某细类已完成",
+      "commonSkillMapping": {
+        "publicActions": [
+          "变量及正长度约束",
+          "几何目标函数",
+          "驻点、全局最小与可达"
+        ],
+        "status": "按实际共同动作选材",
+        "completeTransferToFineType": false,
+        "transferCertification": "仅本自编任务全部所求独立正确，可取本任务范围证据；对应细类或其他原题须另核完整条件和输出，不自动授整类迁移。"
+      },
+      "actualStudentEvidence": null,
+      "sourceHashes": {
+        "cleanQuestion": "352e903fdd2ffc3c3eedb4c6d815231ec03979041ef39cb19434a9b57ae198e2",
+        "teacherAnswer": "972efc0af8ca8198d17cc9cd7bed00d70e30fedd7ee80bb80b4c07cab0545f03"
+      }
+    },
+    {
+      "taskId": "T2-H",
+      "identity": "独立自编公共能力完整任务，非真题",
+      "cleanQuestion": "资料/教学备课母本/N1训练与补救/T2专项训练/H-净题.md",
+      "teacherAnswer": "资料/教学备课母本/N1训练与补救/T2专项训练/H-教师核答.md",
+      "prerequisites": [
+        "D22-concept-01",
+        "D05-concept-01"
+      ],
+      "prerequisiteAnchors": [
+        {
+          "eventId": "D22-concept-01",
+          "actualDay": 22,
+          "order": 6,
+          "kind": "concept",
+          "label": "功、压力与引力：解释、示范与本包完整短接手"
+        },
+        {
+          "eventId": "D05-concept-01",
+          "actualDay": 5,
+          "order": 2,
+          "kind": "concept",
+          "label": "定积分及性质与端点计算：解释、示范与本包完整短接手"
+        }
+      ],
+      "requiredOutputs": [
+        "一致的深度坐标和线性宽度",
+        "表压乘水平窄条面积的压力微元",
+        "一侧静水压力积分与完整结果",
+        "力的量纲核验"
+      ],
+      "plannedMinutes": 24,
+      "minuteBreakdown": {
+        "independent": 17,
+        "feedback": 7
+      },
+      "activation": "真实正式前置已完成、必要原题/补救无冲突，按S2唯一占用账取得含独做及反馈的足额整包；headroom或当日RF7唯一补救余池只能一次占用。纸卷日先核主块真实提交、完成、恢复及必要补救已处理。最近帮助后跨自然日再做须重新占槽；试课不抵扣。",
+      "feedbackHeadings": [
+        "同序规范解",
+        "本题复盘",
+        "小节总结",
+        "同类题框架与边界",
+        "最早断点补救及返回产物"
+      ],
+      "remediationSources": [
+        "资料/教学备课母本/M1概念实做/微分应用-D22-物理量与质心.md"
+      ],
+      "wholeScope": "只指本自编任务全部所求，非某真题或某细类已完成",
+      "commonSkillMapping": {
+        "publicActions": [
+          "深度及表压基准",
+          "截条宽度与面积元",
+          "一侧合力和量纲"
+        ],
+        "status": "按实际共同动作选材",
+        "completeTransferToFineType": false,
+        "transferCertification": "仅本自编任务全部所求独立正确，可取本任务范围证据；对应细类或其他原题须另核完整条件和输出，不自动授整类迁移。"
+      },
+      "actualStudentEvidence": null,
+      "teachingFigure": {
+        "path": "资料/图解/教学准备/T2-H-梯形板.png",
+        "audience": "teacherAfterSubmission",
+        "activationGate": "主控实际绘制核看后讲授时显示解释；首次独立净题不泄露切片或方法。",
+        "preparedBy": "主控另备，写稿代理未以路径存在冒充显示验收"
+      },
+      "sourceHashes": {
+        "cleanQuestion": "3547fa2a4c9b56d6a852b790cfa0d06e41fa6fccea76186c961e866b8b0231ae",
+        "teacherAnswer": "93183ba769f0e265a20628d9987d142f5906f5ed7287c4536ffcc8f1d24ee3ee"
+      },
+      "teachingImages": [
+        {
+          "path": "资料/图解/教学准备/T2-H-梯形板.png",
+          "sha256": "45576a6f0161310cf684879f0bf957bc1f3cb4399e65195a34cf77542c15198d",
+          "reviewEvidence": "T2主控实际查看：区域、轴向、界和当前核答变量对应；只在提交后讲授时显示解释",
+          "notStudentExposure": true
+        }
+      ]
+    },
+    {
+      "taskId": "T2-I",
+      "identity": "独立自编公共能力完整任务，非真题",
+      "cleanQuestion": "资料/教学备课母本/N1训练与补救/T2专项训练/I-净题.md",
+      "teacherAnswer": "资料/教学备课母本/N1训练与补救/T2专项训练/I-教师核答.md",
+      "prerequisites": [
+        "D06-concept-01",
+        "D08-concept-01",
+        "D05-concept-01"
+      ],
+      "prerequisiteAnchors": [
+        {
+          "eventId": "D06-concept-01",
+          "actualDay": 5,
+          "order": 8,
+          "kind": "concept",
+          "label": "二重积分直角区域：解释、示范与本包完整短接手"
+        },
+        {
+          "eventId": "D08-concept-01",
+          "actualDay": 8,
+          "order": 6,
+          "kind": "concept",
+          "label": "换序与必要平移：解释、示范与本包完整短接手"
+        },
+        {
+          "eventId": "D05-concept-01",
+          "actualDay": 5,
+          "order": 2,
+          "kind": "concept",
+          "label": "定积分及性质与端点计算：解释、示范与本包完整短接手"
+        }
+      ],
+      "requiredOutputs": [
+        "交点和区域边界依据",
+        "先y后x的完整累次积分",
+        "先x后y的完整累次积分",
+        "任选合法次序的完整求值"
+      ],
+      "plannedMinutes": 26,
+      "minuteBreakdown": {
+        "independent": 18,
+        "feedback": 8
+      },
+      "activation": "真实正式前置已完成、必要原题/补救无冲突，按S2唯一占用账取得含独做及反馈的足额整包；headroom或当日RF7唯一补救余池只能一次占用。纸卷日先核主块真实提交、完成、恢复及必要补救已处理。最近帮助后跨自然日再做须重新占槽；试课不抵扣。",
+      "feedbackHeadings": [
+        "同序规范解",
+        "本题复盘",
+        "小节总结",
+        "同类题框架与边界",
+        "最早断点补救及返回产物"
+      ],
+      "remediationSources": [
+        "资料/教学备课母本/M1概念实做/积分-D06-直角区域二重积分.md",
+        "资料/教学备课母本/M1概念实做/积分-D08-换序分段与必要平移.md"
+      ],
+      "wholeScope": "只指本自编任务全部所求，非某真题或某细类已完成",
+      "commonSkillMapping": {
+        "publicActions": [
+          "交点与区域",
+          "双向切片与根号分支",
+          "两种累次积分和计算"
+        ],
+        "status": "按实际共同动作选材",
+        "completeTransferToFineType": false,
+        "transferCertification": "仅本自编任务全部所求独立正确，可取本任务范围证据；对应细类或其他原题须另核完整条件和输出，不自动授整类迁移。"
+      },
+      "actualStudentEvidence": null,
+      "teachingFigure": {
+        "path": "资料/图解/教学准备/T2-I-积分区域.png",
+        "audience": "teacherAfterSubmission",
+        "activationGate": "主控实际绘制核看后讲授时显示解释；首次独立净题不泄露切片或方法。",
+        "preparedBy": "主控另备，写稿代理未以路径存在冒充显示验收"
+      },
+      "sourceHashes": {
+        "cleanQuestion": "19d0db0220f72833faa826c7d88e1654e438ab140e9955fa0e2877d720d42880",
+        "teacherAnswer": "94b01b32d40e686587705740aaeb1521d23809415379e68c5fa9a9c07e79b500"
+      },
+      "teachingImages": [
+        {
+          "path": "资料/图解/教学准备/T2-I-积分区域.png",
+          "sha256": "dfe2e258f7d25bf913619cdfb15705e73be64c2446ff44bcb85e366f8afb2ef6",
+          "reviewEvidence": "T2主控实际查看：区域、轴向、界和当前核答变量对应；只在提交后讲授时显示解释",
+          "notStudentExposure": true
+        }
+      ]
+    },
+    {
+      "taskId": "T3-J",
+      "canonicalQuestionId": "T3-J",
+      "identity": "独立自编公共动作迁移完整任务，非真题",
+      "cleanQuestion": "资料/教学备课母本/N1训练与补救/T3专项训练/J-净题.md",
+      "teacherAnswer": "资料/教学备课母本/N1训练与补救/T3专项训练/J-教师核答.md",
+      "prerequisites": [
+        "D03-concept-02",
+        "D04-concept-03"
+      ],
+      "prerequisiteAnchors": [
+        {
+          "id": "D03-concept-02",
+          "day": 2,
+          "order": 11,
+          "kind": "concept",
+          "label": "消元、秩与等价：解释、示范与本包完整短接手"
+        },
+        {
+          "id": "D04-concept-03",
+          "day": 3,
+          "order": 9,
+          "kind": "concept",
+          "label": "方程相容、自由变量与通解：解释、示范与本包完整短接手"
+        }
+      ],
+      "requiredOutputs": [
+        "行等价全部参数与零分支必要性",
+        "实际可逆行变换",
+        "全部参数下非齐次解或无解理由",
+        "全部参数下齐次基础解系",
+        "无关及完备理由",
+        "代回检验"
+      ],
+      "plannedMinutes": 26,
+      "minuteBreakdown": {
+        "independent": 18,
+        "feedback": 8
+      },
+      "transferFrom": "T2-D",
+      "activation": "先有源任务真实完整保持及最近帮助跨日证据；本题按transfer模式绑定源attempt。必要原题/补救优先，在S2唯一账取得足额包含独立和反馈的整包；不默认占第30天资源。",
+      "feedbackHeadings": [
+        "同序规范解",
+        "本题复盘",
+        "小节总结",
+        "同类题框架与边界",
+        "最早断点补救及返回产物"
+      ],
+      "remediationSources": [
+        "资料/教学备课母本/M1概念实做/线代-D03-消元秩与等价.md",
+        "资料/教学备课母本/M1概念实做/线代-D04-方程组与通解.md"
+      ],
+      "wholeScope": "仅本自编任务全部所求，不授原真题/完整细类迁移",
+      "commonSkillMapping": {
+        "publicActions": [
+          "参数零分支及合法约除",
+          "行空间/秩必要性及实际行变换",
+          "相容、自由变量及全解"
+        ],
+        "completeTransferToFineType": false,
+        "transferCertification": "按实际原答、帮助、全部输出和正确性分别取证，不从源题通过自动授予"
+      },
+      "actualStudentEvidence": null,
+      "sourceHashes": {
+        "cleanQuestion": "24fd09aac35a6db442610dfb6cced55b2c9e1a61aad14d0f0df119012ba400f8",
+        "teacherAnswer": "08656b8b5f4ecacd86e371ff6445658eef74575289cae8c2bd8c6a408802bed0"
+      }
+    },
+    {
+      "taskId": "T3-K",
+      "canonicalQuestionId": "T3-K",
+      "identity": "独立自编公共动作迁移完整任务，非真题",
+      "cleanQuestion": "资料/教学备课母本/N1训练与补救/T3专项训练/K-净题.md",
+      "teacherAnswer": "资料/教学备课母本/N1训练与补救/T3专项训练/K-教师核答.md",
+      "prerequisites": [
+        "D02-concept-02",
+        "D18-concept-01"
+      ],
+      "prerequisiteAnchors": [
+        {
+          "id": "D02-concept-02",
+          "day": 2,
+          "order": 4,
+          "kind": "concept",
+          "label": "差商、导数、微分与求导：解释、示范与本包完整短接手"
+        },
+        {
+          "id": "D18-concept-01",
+          "day": 18,
+          "order": 5,
+          "kind": "concept",
+          "label": "中值定理的输入与输出：解释、示范与本包完整短接手"
+        }
+      ],
+      "requiredOutputs": [
+        "从目标导数组合确定对象",
+        "定理全部条件及存在点范围",
+        "回译原等式",
+        "满足全部题设的具体反例",
+        "两个不同内点的实际依据"
+      ],
+      "plannedMinutes": 24,
+      "minuteBreakdown": {
+        "independent": 17,
+        "feedback": 7
+      },
+      "transferFrom": "T2-E",
+      "activation": "先有源任务真实完整保持及最近帮助跨日证据；本题按transfer模式绑定源attempt。必要原题/补救优先，在S2唯一账取得足额包含独立和反馈的整包；不默认占第30天资源。",
+      "feedbackHeadings": [
+        "同序规范解",
+        "本题复盘",
+        "小节总结",
+        "同类题框架与边界",
+        "最早断点补救及返回产物"
+      ],
+      "remediationSources": [
+        "资料/教学备课母本/概念与方法/差商导数微分与链式求导完整讲练.md",
+        "资料/教学备课母本/M1概念实做/微分应用-D18-中值与构造.md"
+      ],
+      "wholeScope": "仅本自编任务全部所求，不授原真题/完整细类迁移",
+      "commonSkillMapping": {
+        "publicActions": [
+          "由目标导数匹配对象",
+          "定理条件与开区间",
+          "存在和唯一性反例"
+        ],
+        "completeTransferToFineType": false,
+        "transferCertification": "按实际原答、帮助、全部输出和正确性分别取证，不从源题通过自动授予"
+      },
+      "actualStudentEvidence": null,
+      "sourceHashes": {
+        "cleanQuestion": "76018dbfc815c0974c95b3fd063e1850390f481bfd5e4ea4be439399c9643897",
+        "teacherAnswer": "89f2edb5c8faa15e84db8d543899b89266c818307a061075877b3e8fef6cadaf"
+      }
+    }
+  ],
+  "policy": "保留原9个不同完整任务，新增J/K两变式，共11个不同自编任务。保持是同一canonicalQuestionId的新attempt，不增不同题数。默认D25首做D/E、D27同题完整保持、D28 J/K迁移，均受真实必要补救和当日足额资源约束；不许与六题首做或额外保持重复承诺。"
+}
