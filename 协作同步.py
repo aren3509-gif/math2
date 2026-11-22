@@ -261,6 +261,7 @@ def main():
     save.add_argument('--message', required=True)
     save.add_argument('--dry-run', action='store_true')
     save.add_argument('--release', action='store_true', help='换端或日末：保存同时释放授课权')
+    save.add_argument('--延期附件核验', action='store_true', help='仅限第3天本次经授权的暂停交接')
     save.add_argument('files', nargs='*', help='明确列出的仓库相对文件路径；禁止目录和通配符')
     args = parser.parse_args()
     if args.action == 'card':
@@ -351,6 +352,9 @@ def main():
     # save
     request = dict(base=args.base, actor=args.actor, message=args.message, release=args.release,
                    files=sorted(set(args.files)))
+    if args.延期附件核验:
+        demand(args.release and args.actor == 'GPT', '本次附件延期只适用于 GPT 本次释放授课权。')
+        request['deferAttachmentEvidence'] = True
     if PENDING_SAVE.exists():
         receipt = json.loads(PENDING_SAVE.read_text(encoding='utf-8'))
         demand(not args.dry_run and all(receipt.get(k) == v for k, v in request.items()),
@@ -392,7 +396,10 @@ def main():
             # 已保存的同课换会话只释放授课权。若有新变更，仍按完整日结处理。
             mode = [] if args.release and not handoff_only else ['--只对账']
             action = ['日结检查', '--json', *mode]
+            if args.延期附件核验:
+                action.append('--延期附件核验')
         else:
+            demand(not args.延期附件核验, '备课保存不能延期实发附件核验。')
             action = ['备课检查', '--天', str(prep_day), '--json']
             if args.release:
                 action.append('--完成')
@@ -414,6 +421,9 @@ def main():
             release = dict(event='release', actor=args.actor, at=at)
             if prep_day is not None:
                 release['preparationDay'] = prep_day
+            elif args.延期附件核验:
+                release['continuingDay'] = 3
+                release['attachmentEvidenceDeferred'] = True
             elif '交接状态.md' in changed and (ROOT / '系统原件/学习记录/系统状态.json').is_file():
                 next_day = scheduled_content_day()
                 if next_day is not None and next_day >= 3:

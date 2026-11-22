@@ -8,7 +8,7 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from 实发核对 import import_export, save_problems
+from 实发核对 import ARCHIVED_LAYOUT_DIFFERENCE, import_export, message_problems, save_problems
 
 
 class DeliveryReadback(unittest.TestCase):
@@ -85,7 +85,7 @@ class DeliveryReadback(unittest.TestCase):
         self.assertIn('重叠导出对应不同平台消息ID', ' '.join(self.blockers()))
 
     def test_text_marker_order_and_count(self):
-        for kind, reason in [('错字', '文字与放行不符'), ('错号', '末行标记'), ('倒序', '末行标记'),
+        for kind, reason in [('错字', '文字与放行不符'), ('错号', '课堂末标'), ('倒序', '课堂末标'),
                              ('少发', '实有1条'), ('多发', '实有3条')]:
             with self.subTest(kind=kind):
                 data = copy.deepcopy(self.sample)
@@ -122,6 +122,34 @@ class DeliveryReadback(unittest.TestCase):
         files = list(self.evidence.rglob('*.json'))
         self.assertEqual(len(files), 4)
         self.assertTrue(all('测试文字' not in path.read_text(encoding='utf-8') for path in files))
+
+
+    def test_confirmed_historical_layout_is_archive_only(self):
+        day, seq, message_id, marker, _, observed, expected = ARCHIVED_LAYOUT_DIFFERENCE
+        wanted = [{'类型': '文字', '哈希': expected}, {'类型': '图', '哈希': 'f' * 64}]
+        message = {'消息ID': message_id, '末标': marker,
+                   '图文': [{'类型': '文字', '哈希': observed}, {'类型': '图', '哈希': None}]}
+        expected_release = lambda day, seq: wanted
+
+        strict, missing = message_problems(day, seq, message, expected_release)
+        self.assertIn('文字与放行不符', strict[0])
+        self.assertTrue(missing)
+        self.assertEqual(message_problems(day, seq, message, expected_release, archive_check=True), ([], missing))
+
+        for replacement_id in ('another-message', message_id):
+            candidate = copy.deepcopy(message)
+            candidate['消息ID'] = replacement_id
+            if replacement_id == message_id:
+                candidate['图文'][0]['哈希'] = 'e' * 64
+            issues, pending = message_problems(day, seq, candidate, expected_release, archive_check=True)
+            self.assertIn('文字与放行不符', issues[0])
+            self.assertEqual(pending, missing)
+
+        changed_image = copy.deepcopy(message)
+        changed_image['图文'][1]['哈希'] = 'e' * 64
+        issues, pending = message_problems(day, seq, changed_image, expected_release, archive_check=True)
+        self.assertIn('图与放行不符', issues[0])
+        self.assertFalse(pending)
 
 
 if __name__ == '__main__':

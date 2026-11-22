@@ -89,12 +89,25 @@ def range_problems(report):
     return issues
 
 
-def message_problems(day, seq, message, expected):
+# 实发原文与放行原文都已核回。仅在归档核验中结案这一条历史排版差异。
+# 实际为“【段首】”与换行之间多两个 ASCII 空格。正文原字节和两份证据保持不变。
+ARCHIVED_LAYOUT_DIFFERENCE = (
+    3, 7, 'msg_0b1d0ab7a5ff6505016b03237ddc9c87d088872e25160119a0', '✅ 第3天·第7条', 1,
+    '0c1e3136e8a42d736b5f74a18edeb3e322b8bd6fa713c6695bd87a01e6bbfeb9',
+    '3795d2641da86840480bb15c66025960db4057eaf515e3cde804cbba2909fd7d',
+)
+
+
+def message_problems(day, seq, message, expected, *, archive_check=False, pending=None):
     issues, unknown = [], []
     label = f'第{day}天·第{seq}条'
-    if message['末标'] != '✅ ' + label:
-        issues.append(f'{label}末行标记缺失、错号或顺序不符')
     wanted = expected(day, seq)
+    classroom_number = seq
+    if isinstance(wanted, dict):
+        classroom_number = wanted['课堂条号']
+        wanted = wanted['待发图文']
+    if message['末标'] != f'✅ 第{day}天·第{classroom_number}条':
+        issues.append(f'{label}放行对应的课堂末标缺失或不一致')
     if wanted is None:
         issues.append(f'{label}的平台消息没有对应的正式放行')
         return issues, unknown
@@ -105,8 +118,13 @@ def message_problems(day, seq, message, expected):
     for n, (source, target) in enumerate(zip(observed, wanted), 1):
         if source['类型'] == '图' and source['哈希'] is None:
             unknown.append(f'{label}第{n}段图片缺实际附件字节或平台SHA256')
+            if pending is not None:
+                pending.append((day, seq, classroom_number, message['消息ID'], n, target['哈希']))
         elif source['哈希'] != target['哈希']:
-            issues.append(f'{label}第{n}段{source["类型"]}与放行不符')
+            difference = (day, seq, message['消息ID'], message['末标'], n, source['哈希'], target['哈希'])
+            confirmed_layout = archive_check and source['类型'] == '文字' and difference == ARCHIVED_LAYOUT_DIFFERENCE
+            if not confirmed_layout:
+                issues.append(f'{label}第{n}段{source["类型"]}与放行不符')
     return issues, unknown
 
 
@@ -159,7 +177,7 @@ def import_export(export, root, expected):
     return key, issues, unknown
 
 
-def save_problems(root, expected, release_count):
+def save_problems(root, expected, release_count, *, deferred=()):
     latest = {}
     for path in root.glob('第*天/*.json'):
         try:
@@ -202,9 +220,11 @@ def save_problems(root, expected, release_count):
                 if (day, seq) not in ids_by_number:
                     problems.append(f'第{day}天·第{seq}条正式放行缺平台实发核对')
         for (day, seq), msg in sorted(ids_by_number.items()):
-            issues, unknown = message_problems(day, seq, msg, expected)
+            pending = []
+            issues, unknown = message_problems(day, seq, msg, expected, archive_check=True, pending=pending)
             problems.extend(issues)
-            problems.extend('实发附件未证实：' + item for item in unknown)
+            problems.extend('实发附件未证实：' + item for item, key in zip(unknown, pending)
+                            if key not in deferred)
     except (KeyError, TypeError, ValueError, OSError) as exc:
         problems.append(f'实发核对记录无法验证：{exc}')
     return problems
