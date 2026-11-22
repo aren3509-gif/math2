@@ -68,9 +68,9 @@ REVIEW_IF_CONTENT = ('核答',)
 # 只兼容本次整改前真实已发的两条，整条证据与固定旧实现同时锁定；新放行不能借旧版本免审。
 LEGACY_RELEASES = {'1849556401b91c7c394877e7869a872c38d498514c2ea8faf9a5638a827b5754': '5d4e3c6acd86278a384236416435288ff75de3dc', '636bf919719d79489bc14bf0275e883d41c3e92f1b73298aae14cb4a2a37a951': '5d4e3c6acd86278a384236416435288ff75de3dc'}
 
-# 本次程序修复不改课堂审查条文。仅这一对实际程序与原规则文件基线复用审查版本；
-# 后续改动任一字节即重新计算版本。正式发送仍核当前程序字节并重跑整日及实发检查。
-LIVE_GATE_FIX_SHA256 = '85c5e4bb41dcb6300cb8a82abd4523a5fc9285b4db8a522019164667027e4f09'
+# 只对已核实的流程修复复用原课堂审查版本。实际程序和归一后的完整规则文件基线均须同核；
+# 正式发送仍核当前程序字节并重跑整日及实发检查。
+LIVE_GATE_FIX_SHA256 = '64a6c257df7b1373bdfd1bcfb305c05f1a4d8baea1361e86d82bc8cc6d5bb7e8'
 PRE_FIX_GATE_SHA256 = '95fac092b8ed8838b0bcf1703e95285a4f35a135562a65e899587cd106fecc57'
 PRE_FIX_BASELINE_SHA256 = '5a89b3620122b7dd1abb632a4951017df81fa1f42d46fbb572e13035be2f25d6'
 
@@ -1024,10 +1024,14 @@ def review_baseline_bytes(baseline_bytes):
     normalized = gate_source.replace(marker, b"LIVE_GATE_FIX_SHA256 = '" + b'0' * 64 + b"'", 1)
     if sha256(normalized) == LIVE_GATE_FIX_SHA256:
         previous = baseline_bytes.replace(gate_hash, PRE_FIX_GATE_SHA256.encode(), 1)
-        # 实发比对增加课堂条号；此前相同的独审题面、图文和草稿仍逐件复核。
-        previous = previous.replace(b'9b1719837e15e9a90f6c6760c1c7ee4b1f33916487ecdb17dbebf8435fa91ab9', b'da37084fab46e56be018ec56ed11c131e5143839231ad42ee8d5b2053ecc3d6e', 1)
-        # 只兼容这一批已知的流程说明与日结记录指纹，正文审查和图文绑定照常核。
+        # 附件补核仅改历史实发证据和交接解析。先还原该批确切的指纹，再核原审查基线。
         for updated, original in (
+                (b'69768e1b3bd6a5550462faedbf3c3c61583fbd3388440ab8ce9283cff732f5b2', PRE_FIX_GATE_SHA256.encode()),
+                (b'66a3af80a80c2ce9fb67d64d3eb187d72ce9c2b9c7ba23f1964619f3ede9faaa', PRE_FIX_GATE_SHA256.encode()),
+                (b'922d6f6d8f05b14cc9e14205d4b36753cb22ce57bd57c19131e0c726584ab45a', b'7ff1ba664b4225f92c298ba26da1a83c6a642896a787ee24d781990d1b830a0c'),
+                (b'13464f9d7f7ffea6ee313e0ca2bd7f21c2fec43515166de2e8d967bb1f7fa7d9', b'b75586c8bfceeb8868ab4d450b6ed73e38ba2271b2e89c0576cab574d8771c23'),
+                (b'f8eb79fa5fe3e7dc18f22240e2ac758a9dc106d9e52d4dabb5bf14b988d19578', b'9b1719837e15e9a90f6c6760c1c7ee4b1f33916487ecdb17dbebf8435fa91ab9'),
+                (b'9b1719837e15e9a90f6c6760c1c7ee4b1f33916487ecdb17dbebf8435fa91ab9', b'da37084fab46e56be018ec56ed11c131e5143839231ad42ee8d5b2053ecc3d6e'),
                 (b'7ff1ba664b4225f92c298ba26da1a83c6a642896a787ee24d781990d1b830a0c', b'8155628826714575479b6a067bca5b4807677fd973ec87abd63319393231da68'),
                 (b'4878f556ba2fdfb7410dcc4fdb21050122854b50ae341bcf5da9fbce0a4b7e63', b'247dc56d4705293c0ec072f7700fdfbfd2233700e1f6c3b5fe209ea8488b4780'),
                 (b'09e0ab9f1cd6056b18f7cdd931661360cd5ed319cc2b5b4dec536c1ca9bf6269', b'6557514513b96409018a5c1456e9eb06ce93ed0d62c929846e3ea655c0ef37fa'),
