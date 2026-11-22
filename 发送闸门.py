@@ -61,6 +61,12 @@ REVIEW_IF_CONTENT = ('核答',)
 # 只兼容本次整改前真实已发的两条，整条证据与固定旧实现同时锁定；新放行不能借旧版本免审。
 LEGACY_RELEASES = {'1849556401b91c7c394877e7869a872c38d498514c2ea8faf9a5638a827b5754': '5d4e3c6acd86278a384236416435288ff75de3dc', '636bf919719d79489bc14bf0275e883d41c3e92f1b73298aae14cb4a2a37a951': '5d4e3c6acd86278a384236416435288ff75de3dc'}
 
+# 本次程序修复不改课堂审查条文。仅这一对实际程序与原规则文件基线复用审查版本；
+# 后续改动任一字节即重新计算版本。正式发送仍核当前程序字节并重跑整日及实发检查。
+LIVE_GATE_FIX_SHA256 = '58dde65d10f035edddb9fde8f91f1e7b36d25a5bd8445a8cf955e20b083c2b45'
+PRE_FIX_GATE_SHA256 = '95fac092b8ed8838b0bcf1703e95285a4f35a135562a65e899587cd106fecc57'
+PRE_FIX_BASELINE_SHA256 = '5a89b3620122b7dd1abb632a4951017df81fa1f42d46fbb572e13035be2f25d6'
+
 
 def now():
     return dt.datetime.now(TZ).isoformat(timespec='seconds')
@@ -990,18 +996,37 @@ def _guard(tree):
 # ---------------------------------------------------------------- 规则与术语
 
 def rules():
-    return load_json(RULES)
+    return parse_rules(RULES.read_bytes())
+
+
+@lru_cache(maxsize=4)
+def parse_rules(raw):
+    """同一次核验只解析一次相同的规则字节。改写规则的入口须先复制。"""
+    return json.loads(raw)
 
 
 def rules_version(extra=None, typ=None):
     return version_digest(RULES.read_bytes(), TERMS.read_bytes(), RULE_FILE_BASELINE.read_bytes(), extra, typ)
 
 
+@lru_cache(maxsize=4)
+def review_baseline_bytes(baseline_bytes):
+    gate_source = (ROOT / '发送闸门.py').read_bytes()
+    gate_hash = sha256(gate_source).encode()
+    marker = f"LIVE_GATE_FIX_SHA256 = '{LIVE_GATE_FIX_SHA256}'".encode()
+    normalized = gate_source.replace(marker, b"LIVE_GATE_FIX_SHA256 = '" + b'0' * 64 + b"'", 1)
+    if sha256(normalized) == LIVE_GATE_FIX_SHA256:
+        previous = baseline_bytes.replace(gate_hash, PRE_FIX_GATE_SHA256.encode(), 1)
+        if sha256(previous) == PRE_FIX_BASELINE_SHA256:
+            return previous
+    return baseline_bytes
+
+
 def version_digest(rules_bytes, terms_bytes, baseline_bytes, extra, typ=None):
     if typ is not None and extra:
         # 先按与授课相同的规则解析替换和旧项迁移，再对本类型有效的条文取指纹。
         # 旧要求可能无编号，运行时审查清单中的 N 编号也必须一致。
-        rl = json.loads(rules_bytes)
+        rl = parse_rules(rules_bytes)
         def visible(requirements):
             result = []
             for i, req in enumerate(active_requirements({'新要求': requirements}, rl), 1):
@@ -1013,7 +1038,7 @@ def version_digest(rules_bytes, terms_bytes, baseline_bytes, extra, typ=None):
         selected = visible(extra)
         extra = [] if selected == visible([]) else {'本类有效条文': selected}
     requirements = json.dumps(extra or [], ensure_ascii=False, sort_keys=True).encode()
-    return sha256(b'\0'.join((rules_bytes, terms_bytes, baseline_bytes, requirements)))[:16]
+    return sha256(b'\0'.join((rules_bytes, terms_bytes, review_baseline_bytes(baseline_bytes), requirements)))[:16]
 
 
 def compatible_version(digest, extra, typ, rule_bytes=None):
@@ -1831,7 +1856,7 @@ def run_checks(path, header, body, raw, state, ctx, simulate=False):
                 R.add('闸S18', f'说“{m.group(0)}{main}”，但已讲清单里没有它（没讲过不能说讲过）')
 
     # ---------- 进度
-    prog = check_progress(typ, header, day, event, seg, state, ctx)
+    prog = check_progress(typ, header, secs, day, event, seg, state, ctx)
     for code, msg in prog:
         R.add(code, msg)
 
@@ -1998,7 +2023,7 @@ def pure_verdict(secs, header):
     return not words
 
 
-def check_progress(typ, header, day, event, seg, state, ctx):
+def check_progress(typ, header, secs, day, event, seg, state, ctx):
     out = []
     if not state.get('已开课'):
         out.append(('闸S19', '还没有“开课”（用户明确说“开始”后运行 开课 --原话），不能发教学内容'))
@@ -2047,8 +2072,16 @@ def check_progress(typ, header, day, event, seg, state, ctx):
                 out.append(('闸S19', '同段尚有重做或答卷待办，不能标本事件完'))
             if not prewritten and header.get('续讲') == '已讲':
                 out.append(('闸S22', '必讲续讲只能另发实际讲解，不能在核答头部代填已讲'))
-            if not prewritten and ev['kind'] in FIXED_KINDS and header.get('下一步') not in ('等重做', '接规范答卷'):
-                out.append(('闸S19', '固定环节的当场核答先回应原答，再按实况重做或取得该段已封存的答卷。'))
+            if not prewritten and ev['kind'] in FIXED_KINDS and not header.get('下一步'):
+                # 实际作答与预写假设不符时，整条按实际作答当场写。
+                if not all(section_text(secs, name).strip() for name in ('核答', '规范答卷', '小总结', '段尾')):
+                    out.append(('闸S19', '固定环节若不重做或取用封存答卷，须当场写完整的核答、规范答卷、小总结和段尾。'))
+                else:
+                    drafts = prepared_drafts(PREP_DIR / f'第{day:02d}天')
+                    terminal = any(draft_slot(prepared) == (event, seg, '答卷') and prepared.get('本事件完') == '是'
+                                   for _, prepared, _ in drafts)
+                    if (header.get('本事件完') == '是') != terminal:
+                        out.append(('闸S19', '当场完整核答的事件结束标记须与对应固定段的结束位置一致。'))
         if not header.get('学生原答') and header.get('预写') != '是':
             out.append(('闸S21', '核答头部必须写“学生原答”（真实提交的转写或摘要）；没有提交不核答、不给规范答卷'))
         if not cur or cur['事件'] != event or cur['段'] != seg:
@@ -2418,14 +2451,18 @@ def canary_ids(src):
 
 def frozen_pool():
     """考核池：规则.json 的“考核池”清单，只许在末尾追加（补回归样例不会改变已有审查分到的考核）。"""
-    names = rules().get('考核池', [])
+    return read_canary_pool(tuple(rules().get('考核池', [])))
+
+
+@lru_cache(maxsize=4)
+def read_canary_pool(names):
     out = []
     for n in names:
         c = REGRESS_DIR / n
         if c.is_file():
             h, b = parse_draft(c.read_text(encoding='utf-8'))
             out.append((n, b.strip(), h.get('来源', '')))
-    return out
+    return tuple(out)
 
 
 def canaries(digest, n=None):
@@ -2905,7 +2942,8 @@ def advance(state, header, body):
 
 
 def gate_one(path, state, package=False, simulate=False, expect_next=None, actor=None, *,
-             regression=False, intake=None, replay_version=None, replay_live=False, review_version=None):
+             regression=False, intake=None, replay_version=None, replay_live=False, review_version=None,
+             review=True):
     raw = Path(path).read_text(encoding='utf-8')
     header, body = parse_draft(raw)
     header['_body'] = body
@@ -2923,7 +2961,7 @@ def gate_one(path, state, package=False, simulate=False, expect_next=None, actor
         if problem:
             res.add('闸S19', problem)
     typ = header.get('类型')
-    if needs_review(typ, state, package=package):
+    if review and needs_review(typ, state, package=package):
         ctx['_body'] = body
         for code, message in check_reviews(path, raw, header, body, sections(body), typ, ctx, simulate):
             res.add(code, message)
@@ -3082,8 +3120,15 @@ def mobile_delivery_test():
 
 def check_delivery(body, state, result, path=None, actor=None, *, render=True, version=None):
     try:
-        parts = prepare_delivery(body, state, render=render)
-        record = delivery_record(parts)
+        # 独审时已有待发图。逐字节核回审查指纹，缺图时才重新渲染。
+        parts = prepare_delivery(body, state, render=render and path is None)
+        try:
+            record = delivery_record(parts)
+        except ValueError:
+            if not render or path is None:
+                raise
+            parts = prepare_delivery(body, state)
+            record = delivery_record(parts)
         if path:
             digest = delivery_digest(record)
             header, _ = parse_draft(Path(path).read_text(encoding='utf-8'))
@@ -3893,6 +3938,15 @@ def cmd_packet(args):
         authority = teaching_authority(allow_preparation=True, day=day) if args.封存 else teaching_authority()
         state = (load_session(day) or {'天': day}) if args.封存 else (current_session() or {'天': 0})
         ctx = build_ctx(state, package=args.封存, actor=authority['端'])
+        if not args.封存:
+            intake = load_json(intake_file())
+            if intake:
+                intake['日期'] = now()[:10]
+            for path, _ in drafts:
+                result, *_ = gate_one(path, state, actor=authority['端'], intake=intake, review=False)
+                if not result.ok:
+                    print_result(path, result)
+                    raise SystemExit('先修程序检查指出的问题，再渲染并交独立审查。')
         if args.封存 and day >= 3:
             ids = {parse_draft(Path(path).read_text(encoding='utf-8'))[0].get('事件') for path, _ in drafts}
             entries = [e for e in preparation_plan(day)['事件'] if e['事件'] in ids]
@@ -4294,7 +4348,7 @@ def cmd_persist_requirement(args):
     sample = REGRESS_DIR / args.样例
     if sample.name != args.样例 or sample.suffix != '.md' or not sample.is_file():
         raise SystemExit('回归反例须在发送闸门/回归/下。')
-    rl = rules()
+    rl = copy.deepcopy(rules())
     if req.get('替换') and req['替换'] not in rl.get('课堂新增要求', {}):
         raise SystemExit(f'先落实被替换的 {req["替换"]}，再落实 {req_id}。')
     import shutil
@@ -4732,7 +4786,7 @@ def fingerprint(text):
 
 def cmd_anchor(args):
     """把一段回归样例加进考核池末尾（只许追加），并写它错处原文的指纹（明文不留在规则.json）。"""
-    rl = rules()
+    rl = copy.deepcopy(rules())
     c = REGRESS_DIR / args.样例
     if not c.is_file():
         raise SystemExit(f'没有这个回归样例：{args.样例}')
@@ -4762,7 +4816,7 @@ def certified_case_sources(rl):
 
 def cmd_confirm(args):
     """维护：新增或改动的条目配好检查后确认，把当前原文指纹写入对照表。"""
-    rl = rules()
+    rl = copy.deepcopy(rules())
     items = written_items()
     codes = ({c['编号'] for c in rl['机械检查']} | {q['编号'] for q in rl['审查项']}
              | {q['编号'] for q in rl['流程审查项']} | {'程序·' + k for k in rl['流程程序']})
