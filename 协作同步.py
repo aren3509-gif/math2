@@ -72,6 +72,16 @@ def scheduled_content_day():
     return int(raw)
 
 
+def continuing_reissue_day():
+    state = json.loads((ROOT / '系统原件/学习记录/系统状态.json').read_bytes())
+    task = state.get('currentTask') or {}
+    reissue = task.get('pendingClassroomReissue')
+    day = scheduled_content_day()
+    if isinstance(reissue, dict) and day is not None and reissue.get('day') == day:
+        return day
+    return None
+
+
 def preparation_target():
     day = scheduled_content_day()
     demand(day is not None, '当前学习状态没有排定下一课。')
@@ -426,7 +436,10 @@ def main():
                 release['attachmentEvidenceDeferred'] = True
             elif '交接状态.md' in changed and (ROOT / '系统原件/学习记录/系统状态.json').is_file():
                 next_day = scheduled_content_day()
-                if next_day is not None and next_day >= 3:
+                continuing_day = continuing_reissue_day()
+                if continuing_day is not None:
+                    release['continuingDay'] = continuing_day
+                elif next_day is not None and next_day >= 3:
                     release['nextPreparationDay'] = next_day
                     release['handoffSha256'] = hashlib.sha256((ROOT / '交接状态.md').read_bytes()).hexdigest()
             write_lock(dict(holder=None, since=None,

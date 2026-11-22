@@ -2527,7 +2527,8 @@ def preparation_handoff(day):
     # 这次暂停不产生下一课的备课依据。同一课仍核对暂停前的已封存依据。
     basis = DAY3_DEFERRED_BASE if (
         day == 3 and day_release and day_release.get('continuingDay') == day
-        and day_release.get('attachmentEvidenceDeferred') is True
+        and any(entry.get('continuingDay') == day and entry.get('attachmentEvidenceDeferred') is True
+                for entry in closed)
     ) else 'HEAD'
     saved = subprocess.run(['git', 'show', basis + ':' + relpath(handoff)], cwd=ROOT, capture_output=True)
     text = saved.stdout.decode('utf-8-sig') if saved.returncode == 0 else handoff.read_text(encoding='utf-8-sig')
@@ -5675,10 +5676,16 @@ def release_evidence(day, seq):
 
 
 def cmd_actual_delivery(args):
-    from 实发核对 import import_export
+    from 实发核对 import import_export, import_attachment_supplement
     teaching_authority()
     try:
-        key, issues, unknown = import_export(Path(args.导出), SESSION_DIR / '实发核对', release_evidence)
+        root = SESSION_DIR / '实发核对'
+        if args.补图原记录:
+            original = root / args.补图原记录
+            key = import_attachment_supplement(Path(args.导出), original, root, release_evidence)
+            print('实发补图证据摘要：' + key)
+            return
+        key, issues, unknown = import_export(Path(args.导出), root, release_evidence)
     except (ValueError, OSError, KeyError, TypeError) as exc:
         raise SystemExit(f'实发核对失败：{exc}') from exc
     print('实发证据摘要：' + key)
@@ -6354,6 +6361,7 @@ def main():
     sub.add_parser('日报')
     p = sub.add_parser('实发核对')
     p.add_argument('导出')
+    p.add_argument('--补图原记录', help='仅补原读回的缺图，指定相对于实发核对目录的原记录路径')
     p = sub.add_parser('自检')
     p.add_argument('--json', action='store_true')
     sub.add_parser('对照表')

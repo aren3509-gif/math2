@@ -1,4 +1,5 @@
 """按平台导出顺序核对实际课堂消息；库内仅留范围、来源标识与内容摘要。"""
+from copy import deepcopy
 import hashlib
 import json
 import os
@@ -128,12 +129,12 @@ def message_problems(day, seq, message, expected, *, archive_check=False, pendin
     return issues, unknown
 
 
-def comparison(report, expected):
+def comparison(report, expected, *, archive_check=False):
     day, first, last, _ = scope(report)
     issues = range_problems(report)
     unknown = []
     for seq, message in enumerate(report['消息'][:last-first+1], first):
-        errors, missing = message_problems(day, seq, message, expected)
+        errors, missing = message_problems(day, seq, message, expected, archive_check=archive_check)
         issues.extend(errors)
         unknown.extend(missing)
     return issues, unknown
@@ -147,6 +148,68 @@ def import_export(export, root, expected):
     report = {'天': day, '起号': first, '止号': last, '来源': source,
               '消息': [observed_message(msg, export.parent.resolve()) for msg in data['消息']]}
     issues, unknown = comparison(report, expected)
+    return record_report(report, root), issues, unknown
+
+
+def supplement_report(original, attachments, source, expected):
+    """只补原平台读回中的缺图；每条补证绑定放行流水、消息ID和图文位置。"""
+    _, first, last, _ = scope(original)
+    report = deepcopy(original)
+    report.pop('登记纳秒', None)
+    report['来源'] = source
+    for (seq, message_id, position), actual in attachments.items():
+        if not first <= seq <= last or position < 1:
+            raise ValueError('附件位置超出原读回范围')
+        message = report['消息'][seq - first]
+        if message['消息ID'] != message_id or position > len(message['图文']):
+            raise ValueError('补证与原平台消息或图文位置不符')
+        part = message['图文'][position - 1]
+        if (part != {'类型': '图', '哈希': None} or not isinstance(actual, str)
+                or not re.fullmatch('[0-9a-f]{64}', actual)):
+            raise ValueError('补证只接受原读回缺图的实际SHA256')
+        part['哈希'] = actual
+    issues, unknown = comparison(report, expected, archive_check=True)
+    if issues or unknown:
+        raise ValueError('；'.join(issues + unknown))
+    return report
+
+
+def read_report(path):
+    report = json.loads(path.read_bytes())
+    day, first, last, source = scope(report)
+    timestamp = report.pop('登记纳秒')
+    key = digest(json.dumps(report, ensure_ascii=False, sort_keys=True).encode())
+    group = digest(json.dumps([first, last, source], ensure_ascii=False).encode())[:20]
+    if (type(timestamp) is not int or path.stem != f'{group}-{timestamp:020d}-{key}'
+            or path.parent.name != f'第{day:02d}天'):
+        raise ValueError('证据摘要身份或路径不符')
+    return report, timestamp, key
+
+
+def import_attachment_supplement(export, original, root, expected):
+    original = original.resolve()
+    if not original.is_relative_to(root.resolve()):
+        raise ValueError('补图原记录必须来自实发核对档案')
+    report, _, key = read_report(original)
+    data = json.loads(export.read_text(encoding='utf-8-sig'))
+    source = data['来源']
+    if not isinstance(source, str) or not source.strip():
+        raise ValueError('需要本次附件来源')
+    attachments = {}
+    for row in data['附件']:
+        seq, message_id, position = (row[key] for key in ('放行流水', '平台消息ID', '图文位置'))
+        slot = (seq, message_id, position)
+        if type(seq) is not int or type(position) is not int or slot in attachments:
+            raise ValueError('补图位置格式错误或重复')
+        attachments[slot] = attachment_hash(row, export.parent.resolve())
+    if not attachments:
+        raise ValueError('补图清单为空')
+    supplement = supplement_report(report, attachments, f'{source}；原读回 {key}', expected)
+    return record_report(supplement, root)
+
+
+def record_report(report, root):
+    day, first, last, source = scope(report)
     evidence = json.dumps(report, ensure_ascii=False, sort_keys=True).encode()
     folder = root / f'第{day:02d}天'
     folder.mkdir(parents=True, exist_ok=True)
@@ -170,25 +233,19 @@ def import_export(export, root, expected):
     if not unchanged:
         stamp = time.time_ns()
         path = folder / f'{group}-{stamp:020d}-{key}.json'
-        report['登记纳秒'] = stamp
+        stamped = dict(report, 登记纳秒=stamp)
         with tempfile.NamedTemporaryFile(dir=folder, prefix='.写入-', delete=False) as tmp:
-            tmp.write((json.dumps(report, ensure_ascii=False, indent=1) + '\n').encode())
+            tmp.write((json.dumps(stamped, ensure_ascii=False, indent=1) + '\n').encode())
         os.replace(tmp.name, path)
-    return key, issues, unknown
+    return key
 
 
 def save_problems(root, expected, release_count, *, deferred=()):
     latest = {}
     for path in root.glob('第*天/*.json'):
         try:
-            report = json.loads(path.read_bytes())
+            report, timestamp, _ = read_report(path)
             day, first, last, source = scope(report)
-            timestamp = report.pop('登记纳秒')
-            key = digest(json.dumps(report, ensure_ascii=False, sort_keys=True).encode())
-            group = digest(json.dumps([first, last, source], ensure_ascii=False).encode())[:20]
-            if (type(timestamp) is not int or path.stem != f'{group}-{timestamp:020d}-{key}'
-                    or path.parent.name != f'第{day:02d}天'):
-                raise ValueError('证据摘要身份或路径不符')
             scope_id = (day, first, last, source)
             if scope_id not in latest or timestamp > latest[scope_id][0]:
                 latest[scope_id] = (timestamp, report)
