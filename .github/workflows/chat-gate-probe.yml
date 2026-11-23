@@ -1,4 +1,4 @@
-name: Math2 Current Main All 63 Original Gate QA
+name: Math2 Main Day3 Full Sequential Gate Audit
 on:
   push:
     branches: [chat-gate-probe-20261123]
@@ -7,41 +7,49 @@ permissions:
 jobs:
   audit:
     runs-on: ubuntu-latest
-    timeout-minutes: 25
+    timeout-minutes: 24
     steps:
       - uses: actions/checkout@v4
-        with:
-          fetch-depth: 0
-      - name: Checkout authoritative main and install native gate deps
+        with: {fetch-depth: 0}
+      - name: Use only actual main and the gate's full calculation dependencies
         shell: bash
         run: |
           set -euo pipefail
           git fetch origin main
-          git checkout --detach origin/main
+          git checkout -B main origin/main
+          python3 -m pip install -r 发送闸门/核算依赖.txt --quiet
           npm ci --prefix 发送闸门 --no-audit --no-fund
           npm exec --prefix 发送闸门 -- playwright install chromium
-      - name: Run the actual original gate preview separately for every prepared item
+      - name: Restore real session evidence for gate
+        uses: actions/cache/restore@v4
+        with:
+          path: |
+            .git/math2-teaching-session
+            .git/math2-intake.json
+          key: math2-chat-session-${{ github.run_id }}
+          restore-keys: math2-chat-session-
+      - name: Verify sequential all-day package and print only real issues
         shell: bash
         run: |
           set -euo pipefail
+          python3 -B 协作同步.py card --actor GPT > /tmp/math2-card-check.txt
+          python3 -B 发送闸门.py 封存 第03天 > /tmp/math2-fullseal.txt 2>&1 && code=0 || code=$?
+          echo "MATH2_SEAL_EXIT=$code"
           python3 - <<'PY'
-          import json,re,subprocess,sys,collections
-          import 发送闸门 as gate
-          items=gate.prepared_drafts(gate.PREP_DIR/'第03天')
-          expected={'闸S19','闸S24'}
-          failures=[]
-          all_codes=collections.Counter()
-          for i,(path,header,body) in enumerate(items,1):
-              try:
-                  p=subprocess.run([sys.executable,'-B','发送闸门.py','试',str(path)],stdout=subprocess.PIPE,stderr=subprocess.STDOUT,text=True,timeout=100)
-                  issues=[(c,t.strip()) for c,t in re.findall(r'\[(闸[^\]]+)\]([^\n]*)',p.stdout)]
-                  if p.returncode and not issues:
-                      issues=[('unknown',p.stdout[-400:])]
-              except Exception as e:
-                  issues=[('exception',str(e))]
-              for c,_ in issues:all_codes[c]+=1
-              material=[{'code':c,'reason':t} for c,t in issues if c not in expected]
-              if material:failures.append({'file':path.relative_to(gate.ROOT).as_posix(),'issues':material})
-              print('GATE_FILE='+json.dumps({'n':i,'file':path.name,'type':header.get('类型'),'errors':len(issues),'substantive':material},ensure_ascii=False),flush=True)
-          print('MATH2_ALL63_QA='+json.dumps({'count':len(items),'substantive_failed_files':len(failures),'codes':dict(all_codes),'failures':failures,'base':subprocess.check_output(['git','rev-parse','HEAD'],text=True).strip()},ensure_ascii=False),flush=True)
+          from collections import Counter
+          import re,json
+          s=open('/tmp/math2-fullseal.txt',encoding='utf-8').read()
+          codes=Counter(re.findall(r'\[(闸[^\]]+)\]',s))
+          details=[]
+          current=None
+          for line in s.splitlines():
+              if line.startswith('不通过：'):
+                  current={'file':line,'issues':[]}
+                  details.append(current)
+              elif current and re.search(r'\[(闸[^\]]+)\]',line):
+                  current['issues'].append(line.strip())
+          nonreview=[{'file':p['file'],'issues':[x for x in p['issues'] if '[闸S24]' not in x]} for p in details]
+          nonreview=[x for x in nonreview if x['issues']]
+          print('MATH2_SEQUENTIAL_SUMMARY='+json.dumps({'failed_files':len(details),'codes':codes,'substantive_files':len(nonreview),'substantive':nonreview,'tail':s[-650:]},ensure_ascii=False))
           PY
+          echo "MATH2_MAIN_HEAD=$(git rev-parse HEAD)"
