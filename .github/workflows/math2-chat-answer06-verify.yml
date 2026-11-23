@@ -1,0 +1,93 @@
+name: Math2 GPT Chat Item 06 Inverse Existence Real Independent Original Gate
+on:
+  push:
+    branches: [chat-gate-probe-20261123]
+    paths: ['.github/workflows/math2-chat-answer06-verify.yml']
+permissions:
+  contents: write
+jobs:
+  verify-and-save:
+    runs-on: ubuntu-latest
+    timeout-minutes: 26
+    steps:
+      - uses: actions/checkout@v4
+        with: {fetch-depth: 0}
+      - uses: actions/cache/restore@v4
+        with:
+          path: |
+            .git/math2-teaching-session
+            .git/math2-intake.json
+          key: math2-chat-session-${{ github.run_id }}
+          restore-keys: math2-chat-session-
+      - name: Strict current original-gate validation of actual GPT chat review bodies
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/math2-review-candidates
+          cp .github/reviews/chat-day3-item*-A.json /tmp/math2-review-candidates/
+          git fetch origin main
+          git checkout -B main origin/main
+          git config user.name "Math2 ChatGPT"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          python3 -m pip install -r 发送闸门/核算依赖.txt --quiet
+          npm ci --prefix 发送闸门 --no-audit --no-fund
+          npm exec --prefix 发送闸门 -- playwright install chromium
+          python3 - <<'PY'
+          import json,hashlib,re
+          from pathlib import Path
+          import 发送闸门 as g
+          st=g.load_session(3)
+          pkg=g.prepared_drafts(g.PREP_DIR/'第03天')
+          reports=[]
+          valid_paths=[]
+          for idx in (6,):
+              source=Path('/tmp/math2-review-candidates')/('chat-day3-item'+str(idx).zfill(2)+'-A.json')
+              assert source.is_file(),source
+              rv=json.loads(source.read_text(encoding='utf8'))
+              p,h,b=pkg[idx-1]
+              digest=hashlib.sha256(p.read_bytes()).hexdigest()
+              assert rv['草稿哈希']==digest,(idx,'原稿字节变动')
+              assert rv['审查端']=='GPT' and rv['写稿端']=='GPT'
+              rv['图文指纹']=g.delivery_digest(g.delivery_record(g.prepare_delivery(b,st,render=False)))
+              ctx=g.build_ctx(st,package=True,actor='GPT')
+              ctx['_body']=b; ctx['本稿回执版本']=rv['规则版本']
+              errors=g.validate_review(rv,digest,b,h,g.sections(b),h['类型'],ctx)
+              report={'index':idx,'file':p.name,'errors':errors,'Q_count':len(rv['逐项']),'point_count':len(rv['逐处']),'exams':len(rv['考核'])}
+              reports.append(report)
+              print('MATH2_CHAT_BATCH_REVIEW='+json.dumps(report,ensure_ascii=False),flush=True)
+              if errors:continue
+              dest=p.parent/(p.name+'.审查-GPT-GPT6chat-A.json')
+              assert not dest.exists(),('不能覆盖真实回执',dest)
+              dest.write_text(json.dumps(rv,ensure_ascii=False,indent=2)+'\n',encoding='utf8')
+              valid_paths.append(dest.relative_to(g.ROOT).as_posix())
+          Path('/tmp/math2-chat-batch-report.json').write_text(json.dumps(reports,ensure_ascii=False,indent=2)+'\n',encoding='utf8')
+          Path('/tmp/math2-chat-batch-paths.txt').write_text('\n'.join(valid_paths)+'\n',encoding='utf8')
+          print('MATH2_CHAT_BATCH_SUMMARY='+json.dumps({'valid':len(valid_paths),'unresolved':len(reports)-len(valid_paths)},ensure_ascii=False),flush=True)
+          PY
+          base=$(git rev-parse HEAD)
+          mapfile -t accepted < <(sed '/^$/d' /tmp/math2-chat-batch-paths.txt)
+          echo "MATH2_PENDING_GIT_STATUS_BEGIN"
+          git status --short
+          echo "MATH2_ACCEPTED_PATHS_BEGIN"
+          printf '%s\n' "${accepted[@]}"
+          echo "MATH2_UNTRACKED_FILES_BEGIN"
+          git ls-files --others --exclude-standard
+          if [ "${#accepted[@]}" -eq 0 ]; then echo '无合格回执，禁止伪造保存'; exit 2; fi
+          python3 -B 协作同步.py save --base "$base" --actor GPT --message "归档第3课次第6份逆矩阵有无判定经原闸门真实通过的独立甲审回执" --dry-run "${accepted[@]}"
+          python3 -B 协作同步.py save --base "$base" --actor GPT --message "归档第3课次第6份逆矩阵有无判定经原闸门真实通过的独立甲审回执" "${accepted[@]}"
+          echo "MATH2_CHAT_BATCH_SAVED=$(git rev-parse HEAD)"
+          echo "MATH2_CHAT_BATCH_REMOTE=$(git ls-remote origin refs/heads/main)"
+      - name: Preserve actual rejection reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: math2-chat-answer06-inverse-review-report
+          path: /tmp/math2-chat-batch-report.json
+          retention-days: 5
+      - uses: actions/cache/save@v4
+        if: always()
+        with:
+          path: |
+            .git/math2-teaching-session
+            .git/math2-intake.json
+          key: math2-chat-session-${{ github.run_id }}
