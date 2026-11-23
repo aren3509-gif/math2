@@ -1,0 +1,40 @@
+name: Math2 SDK read-only audit permission verification
+on:
+  push:
+    branches: [chat-gate-probe-20261123]
+    paths: ['.github/workflows/math2-sdk-read-probe.yml']
+permissions:
+  contents: read
+  copilot-requests: write
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 7
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify independent SDK can read real repo files without write rights
+        shell: bash
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          git fetch origin main
+          git checkout --detach origin/main
+          mkdir /tmp/math2-sdk-read
+          cd /tmp/math2-sdk-read
+          npm init -y >/dev/null
+          npm install @github/copilot-sdk @github/copilot --no-audit --no-fund
+          node --input-type=module <<'JS'
+          import { CopilotClient } from '@github/copilot-sdk';
+          const client=new CopilotClient();
+          try {
+            await client.start();
+            const session=await client.createSession({model:'auto',onPermissionRequest:(req)=>{
+              if(req.kind==='read'||(req.kind==='mcp'&&req.readOnly===true))return {kind:'approve-once'};
+              return {kind:'reject',feedback:'只读审核，不允许写或运行shell'};
+            }});
+            const response=await session.sendAndWait({prompt:'你是一位只读核验员，请通过文件读取工具实际读取当前仓库协作入口.md或发送闸门/说明.md的第一行并原样回复，同时报告你是否确实使用了读取工具。不要运行shell或写文件。'},120000);
+            console.log('READ_ONLY_SDK_RESPONSE='+(response?.data?.content||'').slice(0,650));
+            await session.disconnect();
+          } finally { await client.stop(); }
+          JS
