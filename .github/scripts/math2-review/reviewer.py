@@ -123,8 +123,19 @@ oldfiles = gate.review_files(path)
 if not oldfiles:
     oldfiles = gate.review_files(path.parent.parent / path.name)
 previous = gate.load_json(oldfiles[0], {}) if oldfiles else {}
-author_name = previous.get("写稿人") or "原第3天备课作者（原稿身份待核）"
-author_session = previous.get("写稿会话") or "原第3天备课会话（原稿身份待核）"
+# 审查必须绑定真实最后改稿来源：原稿未变则沿用已核作者；新版取git实际最近改稿提交。
+verified_previous = bool(previous.get("草稿哈希") == digest and previous.get("写稿会话") and previous.get("写稿人"))
+if verified_previous:
+    author_name = previous["写稿人"]
+    author_session = previous["写稿会话"]
+else:
+    modified_commit = subprocess.check_output(
+        ["git", "log", "-1", "--format=%H", "--", path.relative_to(ROOT).as_posix()],
+        cwd=ROOT, text=True).strip()
+    if not modified_commit:
+        raise SystemExit("未发修改稿没有可核的正式Git作者提交，不能捏造独审写稿会话")
+    author_name = "GPT数学二实际Git修订者（提交 " + modified_commit[:12] + "）"
+    author_session = "GPT-math2-git-" + modified_commit
 
 payload = {
     "学生将看到的正文": body,
