@@ -1,7 +1,6 @@
 {
-  "holder": "GPT",
-  "since": "2026-11-23T09:42:28+08:00",
-  "sessionHash": "15273a6af9364ed7d3c13afe2e3c3c627c0366b1b6f8ded226dde39a956efe18",
+  "holder": null,
+  "since": null,
   "history": [
     {
       "event": "claim",
@@ -623,6 +622,14 @@
       "at": "2026-11-23T09:42:28+08:00",
       "previousHolder": "Claude",
       "reason": "用户明确要求接管额度耗尽的旧会话，并提供最后课堂截图补记日结。接管只用于核对、暂停日结和释放，第17条待从头重讲。"
+    },
+    {
+      "event": "release",
+      "actor": "GPT",
+      "at": "2026-11-23T09:52:15+08:00",
+      "continuingDay": 3
     }
-  ]
+  ],
+  "releasedBy": "GPT",
+  "releasedAt": "2026-11-23T09:52:15+08:00"
 }
