@@ -1,0 +1,48 @@
+name: Math2 Read-Only GPT Chat Independent Review Packet
+on:
+  push:
+    branches: [chat-gate-probe-20261123]
+    paths: ['.github/workflows/math2-intake-review-packet.yml']
+permissions:
+  contents: read
+jobs:
+  packet:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with: {fetch-depth: 0}
+      - name: Verify exact original review questions and canary material
+        shell: bash
+        run: |
+          set -euo pipefail
+          git fetch origin main
+          git checkout --detach origin/main
+          python3 - <<'PY'
+          import json,hashlib
+          import 发送闸门 as g
+          day=3
+          state=g.load_session(day)
+          pkg=g.prepared_drafts(g.PREP_DIR/'第03天')
+          for index in (2,5,10):
+              p,h,b=pkg[index-1]
+              digest=hashlib.sha256(p.read_bytes()).hexdigest()
+              ctx=g.build_ctx(state,package=True,actor='GPT')
+              ctx['_body']=b
+              sec=g.sections(b)
+              items=g.review_items(h['类型'],sec,ctx)
+              pts=g.checkpoints(b,h,sec,ctx)
+              canaries=g.canaries(digest)
+              dat={
+                  'index':index,
+                  'sha256':digest,
+                  'file':p.relative_to(g.ROOT).as_posix(),
+                  'author_legacy':[{k:v for k,v in g.load_json(z,{}).items() if k in ('草稿哈希','写稿人','写稿会话')} for z in g.review_files(p)[:2]],
+                  'rules_version':g.rules_version(state.get('新要求'),h['类型']),
+                  'pool_size':len(g.frozen_pool()),
+                  'q':items,
+                  'points':pts if index==2 else pts[:3],
+                  'canaries':[{'id':x,'text':y[1]} for x,y in canaries],
+              }
+              print('CHAT_REVIEW_PACKET='+json.dumps(dat,ensure_ascii=False),flush=True)
+          PY
