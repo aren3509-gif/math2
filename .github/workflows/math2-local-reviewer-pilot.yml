@@ -1,0 +1,48 @@
+name: Math2 Local Open-Weight Reviewer Proof (No Copilot Quota)
+on:
+  push:
+    branches: [chat-gate-probe-20261123]
+    paths: ['.github/workflows/math2-local-reviewer-pilot.yml']
+permissions:
+  contents: read
+jobs:
+  proof:
+    runs-on: ubuntu-latest
+    timeout-minutes: 23
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Install local vision-language model runner
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl -fsSL https://ollama.com/install.sh -o /tmp/install-ollama.sh
+          sh /tmp/install-ollama.sh
+          nohup ollama serve >/tmp/math2-ollama.log 2>&1 &
+          for i in $(seq 1 40); do
+            if curl -sf http://127.0.0.1:11434/api/tags >/dev/null; then break; fi
+            sleep 2
+          done
+          ollama --version
+          ollama pull qwen3-vl:4b
+      - name: Two independent local model sessions pilot with untouched private repo
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import urllib.request,json,time,os
+          from pathlib import Path
+          p=Path('发送闸门/备课/第03天/60-D03-closing-01-1-净题.md')
+          text=p.read_text(encoding='utf8')
+          prompt='作为独立中国考研数学二审查者，只查看本稿是否把分段函数题目、四选项和学生净题要求原样保留，是否提前给答案。回答为合法JSON，键为通过（布尔）、依据（中文至少30字）。在引用实际原文前请逐字核对。\n'+text
+          for seed in (17,91):
+            start=time.monotonic()
+            payload=json.dumps({'model':'qwen3-vl:4b','messages':[{'role':'user','content':prompt}],'stream':False,'format':'json','options':{'temperature':0.15,'seed':seed,'num_ctx':8192,'num_predict':480},'think':False},ensure_ascii=False).encode('utf-8')
+            req=urllib.request.Request('http://127.0.0.1:11434/api/chat',data=payload,headers={'Content-Type':'application/json'})
+            with urllib.request.urlopen(req,timeout=540) as res: answer=json.load(res)
+            raw=answer.get('message',{}).get('content','')
+            print('LOCAL_REVIEW_PILOT='+json.dumps({'seed':seed,'seconds':int(time.monotonic()-start),'model':answer.get('model'),'tokens_in':answer.get('prompt_eval_count'),'tokens_out':answer.get('eval_count'),'response':raw[:900]},ensure_ascii=False),flush=True)
+            obj=json.loads(raw)
+            assert isinstance(obj.get('通过'),bool) and len(str(obj.get('依据')))>=20
+          PY
