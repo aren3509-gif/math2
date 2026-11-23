@@ -1,31 +1,49 @@
-name: Math2 Preview Current Lesson Revisions
+name: Math2 Main-Only Teaching Save Preflight
 on:
   push:
     branches: [chat-gate-probe-20261123]
 permissions:
   contents: read
 jobs:
-  preview:
+  main-only:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 18
     steps:
       - uses: actions/checkout@v4
         with: {fetch-depth: 0}
-      - name: Inspect original gate violations in corrected lesson
+      - name: Main baseline and original gate dependencies
         shell: bash
         run: |
           set -euo pipefail
-          git fetch origin maintenance/day3-content-compat-20261123 main
-          git checkout --detach origin/maintenance/day3-content-compat-20261123
-          echo "MATH2_PREVIEW_HEAD=$(git rev-parse HEAD)"
-          python3 - <<'PY'
-          import 发送闸门 as g,json
-          p=g.PREP_DIR/'第03天'
-          x=g.prepared_drafts(p)
-          e=g.validate_day_materials(g.preparation_plan(3),x)
-          print('MATH2_PACKAGE='+json.dumps({'count':len(x),'structureErrors':e},ensure_ascii=False))
-          PY
-          python3 -B 发送闸门.py 试 发送闸门/备课/第03天/修订/10-D03-concept-03-5-讲解.md > /tmp/math2-preview.txt 2>&1 && status=0 || status=$?
-          echo "MATH2_PREVIEW_STATUS=$status"
-          cat /tmp/math2-preview.txt
-          echo "MATH2_FINISH"
+          git fetch origin main maintenance/day3-content-compat-20261123
+          git checkout -B main origin/main
+          npm ci --prefix 发送闸门 --no-audit --no-fund
+          npm exec --prefix 发送闸门 -- playwright install chromium
+      - name: Restore same teaching session identity
+        uses: actions/cache/restore@v4
+        with:
+          path: |
+            .git/math2-teaching-session
+            .git/math2-intake.json
+          key: math2-chat-session-${{ github.run_id }}
+          restore-keys: math2-chat-session-
+      - name: Check corrected content against main using the actual original save dry-run
+        shell: bash
+        run: |
+          set -euo pipefail
+          base=$(git rev-parse HEAD)
+          echo "MAIN_BASE=$base"
+          git diff --name-only "$base" origin/maintenance/day3-content-compat-20261123 -- '发送闸门/备课/第03天/修订' > /tmp/math2-affected.txt
+          test "$(wc -l </tmp/math2-affected.txt)" -eq 35
+          git restore --source=origin/maintenance/day3-content-compat-20261123 --worktree --pathspec-from-file=/tmp/math2-affected.txt
+          mapfile -d '' files < <( { git diff --name-only -z; git ls-files --others --exclude-standard -z; } )
+          echo "MAIN_PREPARED_FILES=${#files[@]}"
+          printf 'MAIN_PENDING_FILE=%s\n' "${files[@]}"
+          echo "MAIN_DRYRUN_BEGIN"
+          set +e
+          python3 -B 协作同步.py save --base "$base" --actor GPT --message "按现行教学规则修正第3天固定讲解内容" --dry-run "${files[@]}"
+          code=$?
+          set -e
+          echo "MAIN_DRYRUN_EXIT=$code"
+          echo "MAIN_REMOTE=$(git ls-remote origin refs/heads/main)"
+          exit "$code"
