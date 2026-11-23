@@ -1,18 +1,18 @@
-name: Math2 Chat Teaching Continuity Check
+name: Math2 Chat Day3 Official Opening
 on:
   push:
     branches: [chat-gate-probe-20261123]
 permissions:
   contents: read
 jobs:
-  continuity:
+  open-day:
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
-      - name: Checkout main and install gate dependencies
+      - name: Checkout real main and install original gate dependencies
         shell: bash
         run: |
           set -euo pipefail
@@ -20,29 +20,31 @@ jobs:
           git checkout -B main origin/main
           npm ci --prefix 发送闸门 --no-audit --no-fund
           npm exec --prefix 发送闸门 -- playwright install chromium
-      - name: Restore protected session credential
+      - name: Restore this chat's real teaching credential and pending classroom state
         uses: actions/cache/restore@v4
         with:
           path: |
             .git/math2-teaching-session
             .git/math2-intake.json
+            发送闸门/会话/第03天.json
           key: math2-chat-session-${{ github.run_id }}
           restore-keys: math2-chat-session-
-      - name: Verify the same session and inspect original gate
+      - name: Verify teacher identity and execute official opening
         shell: bash
         run: |
           set -euo pipefail
-          python3 -B 协作同步.py card --actor GPT
-          echo "MATH2_GATE_STATE_BEGIN"
+          python3 -B 协作同步.py card --actor GPT > /tmp/math2-card-check.txt
+          echo "MATH2_START_BASE=$(git rev-parse HEAD)"
+          echo "MATH2_OPEN_BEGIN"
+          python3 -B 发送闸门.py 开课 --天 3 --原话 "开始第3天"
+          echo "MATH2_OPEN_END"
           python3 -B 发送闸门.py 状态
-          echo "MATH2_GATE_STATE_END"
-          echo "MATH2_DAY3_PREPARATION_BEGIN"
-          python3 -B 发送闸门.py 备课清单 --天 3
-          echo "MATH2_DAY3_PREPARATION_END"
-      - name: Save session credential for next chat turn
+      - name: Preserve complete pending classroom state
+        if: always()
         uses: actions/cache/save@v4
         with:
           path: |
             .git/math2-teaching-session
             .git/math2-intake.json
+            发送闸门/会话/第03天.json
           key: math2-chat-session-${{ github.run_id }}
