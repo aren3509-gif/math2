@@ -1,0 +1,57 @@
+name: Math2 Versioned Day3 63 Body Gate and Mobile 320-430 Regression
+on:
+  push:
+    branches: [chat-gate-probe-20261123]
+    paths: ['.github/workflows/math2-versioned-full-regression.yml']
+permissions:
+  contents: read
+jobs:
+  test-versioned:
+    runs-on: ubuntu-latest
+    timeout-minutes: 23
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Run all old-new and phone regressions with candidate isolated from main
+        shell: bash
+        run: |
+          set -euo pipefail
+          cp .github/scripts/math2-review/day3_versioned_regression.py /tmp/math2-version-test.py
+          cp .github/scripts/math2-review/day3_mobile_test.py /tmp/math2-mobile-test.py
+          git fetch origin maintenance/chat-day3-20261124-versioned-prep main
+          git checkout --detach origin/maintenance/chat-day3-20261124-versioned-prep
+          mkdir -p tests
+          cp /tmp/math2-version-test.py tests/test_day3_versioned.py
+          cp /tmp/math2-mobile-test.py tests/test_day3_mobile.py
+          python3 -m pip install -r 发送闸门/核算依赖.txt --quiet
+          npm ci --prefix 发送闸门 --no-audit --no-fund
+          npm exec --prefix 发送闸门 -- playwright install chromium
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends fonts-noto-cjk >/dev/null
+          echo "MATH2_BASE_VERSIONED=$(git rev-parse HEAD)"
+          python3 -B tests/test_day3_versioned.py
+          python3 -B tests/test_day3_mobile.py
+          python3 - <<'PY'
+          import json
+          import 发送闸门 as g
+          d=g.PREP_DIR/'第03天'
+          files=g.prepared_drafts(d)
+          assert len(files)==63
+          plan=g.preparation_plan(3)
+          state=g.preparation_simulation(plan,files,g.load_session(3).get('新要求',[]))
+          bad=[]
+          for i,(p,h,b) in enumerate(files):
+              if h.get('预写')=='是':state['阶段']='已交待核'
+              expect=g.material_next_labels(plan,files,i)
+              res,*_=g.gate_one(p,state,package=True,simulate=True,expect_next=expect,actor='GPT',review=False)
+              if res.errors:
+                  bad.append({'index':i+1,'name':p.name,'errors':res.errors[:7]})
+              alternatives=(i+1<len(files) and g.draft_slot(h)[2]=='首稿' and g.draft_slot(files[i+1][1])==g.draft_slot(h))
+              if not alternatives:
+                  g.advance(state,h,b)
+                  if g.separate_summary(state,h['类型']):state.pop('待发小结',None)
+          print('MATH2_DAY3_ORIGINAL_BODY_GATE='+json.dumps({'count':len(files),'rejected':len(bad),'details':bad[:25]},ensure_ascii=False),flush=True)
+          if bad:raise SystemExit(2)
+          PY
+          echo "MATH2_VERSIONED_FULL_REGRESSION_OK"
