@@ -72,12 +72,16 @@ jobs:
           git restore --source=origin/maintenance/day3-content-compat-20261123 --worktree -- '发送闸门/备课/第03天/修订/26-D03-question-06-1-讲解.md' '发送闸门/备课/第03天/修订/31-D04-concept-02-4-讲解.md' '发送闸门/备课/第03天/修订/53-D06-concept-02-8-讲解.md'
           mkdir -p tests
           git show "$GITHUB_SHA:.github/scripts/math2-review/day3_versioned_regression.py" > tests/test_day3_versioned.py
+          git show "$GITHUB_SHA:.github/scripts/math2-review/day3_mobile_test.py" > tests/test_day3_mobile.py
           python3 -m pip install -r 发送闸门/核算依赖.txt --quiet
           npm ci --prefix 发送闸门 --no-audit --no-fund
           npm exec --prefix 发送闸门 -- playwright install chromium
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends fonts-noto-cjk >/dev/null
           python3 -B 发送闸门.py 确认规则文件 --全部
           python3 -B 发送闸门.py 自检
           python3 -B tests/test_day3_versioned.py
+          python3 -B tests/test_day3_mobile.py
           python3 - <<'PY'
           import json
           import 发送闸门 as g
