@@ -47,7 +47,7 @@ jobs:
           packet=g.review_packet([str(path)],ctx)
           print('REAL_REVIEW_PACKET_CHARS',len(packet),flush=True)
           prompt=('你是与稿件作者不同的独立数学二审查者，可阅读仓库源文件核查内容和旧学习事实。不得修改任何教学材料。请根据正式审查包亲自逐项逐处审查本条净题及两段考核，作出真实的过或不过判断；两段考核要找出具体错处并引用正确的规则编号，不得凭空判过或漏项。只输出JSON：{"逐项":{...},"逐处":{...},"考核":{...},"发现的问题":[...]}。每条逐处依据须引用该处具体原文和复算/理由；判过时引用必须是学生正文的准确子串；流程依据要给准确文件行号和理由。不知道的判不过并说明。正式审查包：\n\n'+packet)
-          proc=subprocess.run(['copilot','-p',prompt,'-s','--model','auto','--no-ask-user','--allow-tool','read'],capture_output=True,text=True,timeout=550)
+          proc=subprocess.run(['copilot','-s','--model','auto','--no-ask-user','--allow-tool','read'],input=prompt,capture_output=True,text=True,timeout=550)
           print('AI_EXIT',proc.returncode,'stdout_chars',len(proc.stdout),flush=True)
           if proc.stderr: print('AI_STDERR',proc.stderr[-1500:],flush=True)
           if proc.returncode:
