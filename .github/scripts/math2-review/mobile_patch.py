@@ -43,7 +43,7 @@ def wide_choices(body):
   found.append(letter)
   # 手机渲染器随后把行内公式按原规则展开，每格都是合法完整公式。
   return letter+'. 按左上、右上、左下、右下四个分块依次读取：\n'+\
-   '\n'.join(name+'块：'+r'\('+val+r'\)' for name,val in zip(('左上','右上','左下','右下'),cells))
+   '\n\n'.join(name+'块：'+r'\('+val+r'\)' for name,val in zip(('左上','右上','左下','右下'),cells))
  # 非贪婪范围，避免跨选项: 按行匹配每道选项
  pattern=re.compile(r'(?m)^([ABCD])\.\s*\$(\\begin\{pmatrix\}([^\n]*?)\\end\{pmatrix\})\$\s*$')
  updated=pattern.sub(replace,body)
