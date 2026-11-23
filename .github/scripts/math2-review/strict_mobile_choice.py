@@ -4,12 +4,12 @@ from pathlib import Path
 p=Path('发送闸门.py')
 source=p.read_text(encoding='utf-8')
 helper=r"""
-def mobile_reflow_option_equals(expected, body):
+def mobile_reflow_option_equals(expected, label, body):
     # 同时验证标签、四格原LaTeX字节内容及位置顺序，旧精确原题核查不受影响。
-    match=re.fullmatch(r'\s*([ABCD])\.\s*\$\\begin\{pmatrix\}([^\n]*?)\\end\{pmatrix\}\$\s*', expected)
+    match=re.fullmatch(r'\s*\$\\begin\{pmatrix\}([^\n]*?)\\end\{pmatrix\}\$\s*', expected)
     if not match:
         return False
-    label, content=match.groups()
+    content=match.group(1)
     rows=re.split(r'\\\\',content)
     if len(rows)!=2:
         return False
@@ -35,6 +35,6 @@ needle="if norm(op['text']) not in norm(body):"
 if source.count(anchor)!=1 or source.count(needle)!=1:
     raise RuntimeError('原闸门检查入口与预期不符，终止修改')
 source=source.replace(anchor,helper+anchor,1)
-source=source.replace(needle,"if norm(op['text']) not in norm(body) and not mobile_reflow_option_equals(op['text'], body):",1)
+source=source.replace(needle,"if norm(op['text']) not in norm(body) and not mobile_reflow_option_equals(op['text'], op['label'], body):",1)
 p.write_text(source,encoding='utf-8')
 print('MATH2_SEMANTIC_CHOICE_GATE=original_exact_or_strict_four_cells',flush=True)
