@@ -149,7 +149,7 @@ for pid,original in points:
     collected["逐处"][pid]=ans
     print("GRANULAR_POINT="+json.dumps({"id":pid,"verdict":ans.get("结论"),"reason":str(ans.get("依据",""))[:120]},ensure_ascii=False),flush=True)
 
-for kid,example,_ in tests:
+for kid,(_,example,_) in tests:
     focus={
       "任务":"独立资格考核。此片段是另一篇模拟课堂稿，不是这次草稿。完整逐行检查下面片段和规则；必须独立决定过/不过，不能预设答案。输出JSON：结论、说明。如不过，说明内必须包含片段中的连续至少8个原样字符和实际违反的条文编号/原话；如过，说出为什么没有违规。只审这一段。",
       "考核编号":kid,"考核原文":example,
