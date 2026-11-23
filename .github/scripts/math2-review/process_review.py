@@ -37,6 +37,9 @@ audit_questions = plan["逐项"]
 keys = {"T019", "T054", "T026", "T057", "J22", "J32", "R002", "R042"}
 for q in audit_questions:
     keys.update(qsrc.get(q["编号"], []))
+    source_key = q["编号"].removeprefix("流程·")
+    if source_key in source:
+        keys.add(source_key)
 rules = {k:source[k][:800] for k in sorted(keys) if k in source}
 
 target = gate.process_receipt(digest)
