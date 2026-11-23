@@ -1,54 +1,47 @@
-name: Math2 Main Historical Release Integrity
+name: Math2 Current Main All 63 Original Gate QA
 on:
   push:
     branches: [chat-gate-probe-20261123]
 permissions:
   contents: read
 jobs:
-  integrity:
+  audit:
     runs-on: ubuntu-latest
-    timeout-minutes: 12
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
-      - name: Confirm main originals and separate the next unsent lesson
+      - name: Checkout authoritative main and install native gate deps
         shell: bash
         run: |
           set -euo pipefail
           git fetch origin main
           git checkout --detach origin/main
-          python3 - <<'PY'
-          import json,hashlib, pathlib
-          root=pathlib.Path('.')
-          session=json.loads((root/'发送闸门/会话/第03天.json').read_text())
-          entries=session.get('归档放行',[])+session.get('放行',[])
-          results=[]
-          failures=[]
-          for e in entries:
-            path=root/e['文件']
-            actual=hashlib.sha256(path.read_bytes()).hexdigest() if path.is_file() else ''
-            good=actual==e.get('哈希')
-            results.append((e.get('序号'),good))
-            if not good:failures.append((e.get('序号'),str(path)))
-          draft=root/'发送闸门/会话/草稿/第03天/20-原第17条完整重讲-待独审.md'
-          original=root/'发送闸门/备课/第03天/修订/10-D03-concept-03-5-讲解.md'
-          assert draft.is_file() and original.is_file()
-          text=draft.read_text()
-          assert '类型：重讲' in text and '重发原条：17' in text
-          assert not any(e.get('文件')==str(draft) for e in entries)
-          print('MAIN_HISTORICAL_AUDIT='+json.dumps({
-             'head':__import__('subprocess').check_output(['git','rev-parse','HEAD'],text=True).strip(),
-             'total_old_releases':len(entries),'intact_count':sum(g for _,g in results),
-             'released_10_sha_ok':dict(results).get(10),
-             'released_19_sha_ok':dict(results).get(19),
-             'new_draft_distinct_and_not_released':True,
-             'failures':failures
-          },ensure_ascii=False))
-          if failures:raise SystemExit(1)
-          PY
           npm ci --prefix 发送闸门 --no-audit --no-fund
           npm exec --prefix 发送闸门 -- playwright install chromium
-          echo "ORIGINAL_RECONCILIATION_BEGIN"
-          python3 -B 发送闸门.py 日结检查 --只对账 --json
-          echo "ORIGINAL_RECONCILIATION_END"
+      - name: Run the actual original gate preview separately for every prepared item
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import json,re,subprocess,sys,collections
+          import 发送闸门 as gate
+          items=gate.prepared_drafts(gate.PREP_DIR/'第03天')
+          expected={'闸S19','闸S24'}
+          failures=[]
+          all_codes=collections.Counter()
+          for i,(path,header,body) in enumerate(items,1):
+              try:
+                  p=subprocess.run([sys.executable,'-B','发送闸门.py','试',str(path)],stdout=subprocess.PIPE,stderr=subprocess.STDOUT,text=True,timeout=100)
+                  issues=[(c,t.strip()) for c,t in re.findall(r'\[(闸[^\]]+)\]([^\n]*)',p.stdout)]
+                  if p.returncode and not issues:
+                      issues=[('unknown',p.stdout[-400:])]
+              except Exception as e:
+                  issues=[('exception',str(e))]
+              for c,_ in issues:all_codes[c]+=1
+              material=[{'code':c,'reason':t} for c,t in issues if c not in expected]
+              if material:failures.append({'file':path.relative_to(gate.ROOT).as_posix(),'issues':material})
+              print('GATE_FILE='+json.dumps({'n':i,'file':path.name,'type':header.get('类型'),'errors':len(issues),'substantive':material},ensure_ascii=False),flush=True)
+          print('MATH2_ALL63_QA='+json.dumps({'count':len(items),'substantive_failed_files':len(failures),'codes':dict(all_codes),'failures':failures,'base':subprocess.check_output(['git','rev-parse','HEAD'],text=True).strip()},ensure_ascii=False),flush=True)
+          PY
