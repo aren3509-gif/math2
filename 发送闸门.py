@@ -4261,6 +4261,9 @@ def package_files(day_dir):
     originals = {p.name: p for p in day_dir.glob('[0-9][0-9]*.md')}
     for revision in (day_dir / '修订').glob('[0-9][0-9]*.md'):
         originals[revision.name] = revision
+    # 已发原稿绝不覆盖：现行再版以相同编号独立审核，历史放行仍读原路径。
+    for current in (day_dir / '再版').glob('[0-9][0-9]*.md'):
+        originals[current.name] = current
     return [originals[name] for name in sorted(originals, key=lambda n: (int(re.match(r'\d+', n)[0]), n))]
 
 
