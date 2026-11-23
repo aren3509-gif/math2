@@ -1,4 +1,4 @@
-name: Math2 Day3 Independent Reviewer Real Gate Qualification - 2B Pilot
+name: Math2 Day3 Independent Reviewer Reduced Context Real Gate Pilot
 on:
   push:
     branches: [chat-gate-probe-20261123]
@@ -24,9 +24,24 @@ jobs:
           mkdir -p /tmp/math2-review-sdk
           cp .github/scripts/math2-review/reviewer.py /tmp/math2-review-sdk/reviewer.py
           cp .github/scripts/math2-review/ollama-runner.mjs /tmp/math2-review-sdk/runner.mjs
-          sed -i 's/timeout=275/timeout=700/' /tmp/math2-review-sdk/reviewer.py
+          sed -i 's/timeout=275/timeout=650/' /tmp/math2-review-sdk/reviewer.py
+          python3 - <<'PY'
+          from pathlib import Path
+          p=Path('/tmp/math2-review-sdk/reviewer.py')
+          s=p.read_text(encoding='utf8')
+          old='rule_contents[key][:850]'
+          assert s.count(old)==1
+          s=s.replace(old,'rule_contents[key][:320]')
+          old='for i in sorted(chosen)[:min(115, len(chosen))]'
+          assert s.count(old)==1
+          s=s.replace(old,'for i in sorted(chosen)[:min(18, len(chosen))]')
+          old='lines[i][:300]'
+          assert s.count(old)==1
+          s=s.replace(old,'lines[i][:160]')
+          p.write_text(s,encoding='utf8')
+          PY
           sed -i '/for attempt in range(1, 4):/i problems = [["模型","还没有取得可用审核回执"]]' /tmp/math2-review-sdk/reviewer.py
-          sed -i 's/qwen3-vl:4b-instruct/qwen3-vl:2b-instruct/g;s/num_ctx:16384/num_ctx:24576/g;s/num_predict:2400/num_predict:2400/g' /tmp/math2-review-sdk/runner.mjs
+          sed -i 's/qwen3-vl:4b-instruct/qwen3-vl:2b-instruct/g;s/num_ctx:16384/num_ctx:16384/g;s/num_predict:2400/num_predict:2400/g' /tmp/math2-review-sdk/runner.mjs
           git fetch origin main
           git checkout --detach origin/main
           python3 -m pip install -r 发送闸门/核算依赖.txt --quiet
