@@ -20,16 +20,21 @@ jobs:
           git checkout -B main origin/main
           npm ci --prefix 发送闸门 --no-audit --no-fund
           npm exec --prefix 发送闸门 -- playwright install chromium
-      - name: Restore this chat's real teaching credential and pending classroom state
+      - name: Restore protected teaching credential using unchanged original cache path
         uses: actions/cache/restore@v4
         with:
           path: |
             .git/math2-teaching-session
             .git/math2-intake.json
-            发送闸门/会话/第03天.json
           key: math2-chat-session-${{ github.run_id }}
           restore-keys: math2-chat-session-
-      - name: Verify teacher identity and execute official opening
+      - name: Restore any pending classroom modifications
+        uses: actions/cache/restore@v4
+        with:
+          path: 发送闸门/会话/第03天.json
+          key: math2-chat-state-${{ github.run_id }}
+          restore-keys: math2-chat-state-
+      - name: Verify teaching credential and run official opening exactly
         shell: bash
         run: |
           set -euo pipefail
@@ -39,12 +44,17 @@ jobs:
           python3 -B 发送闸门.py 开课 --天 3 --原话 "开始第3天"
           echo "MATH2_OPEN_END"
           python3 -B 发送闸门.py 状态
-      - name: Preserve complete pending classroom state
+      - name: Preserve the original credential for another classroom turn
         if: always()
         uses: actions/cache/save@v4
         with:
           path: |
             .git/math2-teaching-session
             .git/math2-intake.json
-            发送闸门/会话/第03天.json
           key: math2-chat-session-${{ github.run_id }}
+      - name: Preserve genuine pending classroom state separately
+        if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: 发送闸门/会话/第03天.json
+          key: math2-chat-state-${{ github.run_id }}
