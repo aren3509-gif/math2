@@ -32,7 +32,7 @@ for branch in branches:
         raise SystemExit("Invalid review branch name " + branch)
     rev = "origin/" + branch
     merge_base = git("merge-base", "origin/main", rev).strip()
-    changed = git("diff", "--name-only", merge_base, rev).splitlines()
+    changed = git("-c", "core.quotePath=false", "diff", "--name-only", merge_base, rev).splitlines()
     files = [path for path in changed
              if path.startswith("发送闸门/备课/第03天/")
              and re.search(r"\.审查-GPT-.*\.json$", path)]
