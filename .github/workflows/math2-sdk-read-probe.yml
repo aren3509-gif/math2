@@ -24,7 +24,7 @@ jobs:
           cd /tmp/math2-sdk-read
           npm init -y >/dev/null
           npm install @github/copilot-sdk @github/copilot --no-audit --no-fund
-          node --input-type=module <<'JS'
+          cat > probe.mjs <<'JS'
           import { CopilotClient } from '@github/copilot-sdk';
           const client=new CopilotClient();
           try {
