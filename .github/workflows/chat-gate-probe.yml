@@ -37,7 +37,7 @@ jobs:
           import subprocess
           maint='origin/maintenance/day3-content-compat-20261123'
           root='发送闸门/备课/第03天/修订/'
-          diff=subprocess.check_output(['git','diff','--name-only','HEAD',maint,'--',root],text=True).splitlines()
+          diff=[x for x in subprocess.check_output(['git','diff','--name-only','-z','HEAD',maint,'--',root]).decode('utf-8').split('\0') if x]
           protected={root+'05-D03-concept-03-2-讲解.md',root+'10-D03-concept-03-5-讲解.md'}
           assert len(diff)==35,len(diff)
           for path in diff:
