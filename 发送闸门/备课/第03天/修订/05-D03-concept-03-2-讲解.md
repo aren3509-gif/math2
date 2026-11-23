@@ -31,10 +31,13 @@
 
 自编示范。分别判断这两个二阶方阵有没有逆。
 
-$$
-C=\begin{pmatrix}1&1\\0&1\end{pmatrix},
-\qquad D=\begin{pmatrix}1&0\\0&0\end{pmatrix}.
-$$
+$
+C=\begin{pmatrix}1&1\\0&1\end{pmatrix}
+$
+
+$
+D=\begin{pmatrix}1&0\\0&0\end{pmatrix}.
+$
 
 【思路】
 
