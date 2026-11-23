@@ -15,7 +15,7 @@ jobs:
       fail-fast: false
       matrix:
         side: [A, B]
-        index: [60]
+        index: [5, 10, 26, 31, 53, 60]
     steps:
       - uses: actions/checkout@v4
         with:
@@ -29,6 +29,13 @@ jobs:
           cp .github/scripts/math2-review/reviewer.py /tmp/math2-review-sdk/reviewer.py
           git fetch origin main
           git checkout --detach origin/main
+          git fetch origin maintenance/day3-content-compat-20261123
+          git show "$GITHUB_SHA:.github/scripts/math2-review/build_current.py" > /tmp/build_current.py
+          PYTHONPATH="$PWD" python3 -B /tmp/build_current.py
+          git show "$GITHUB_SHA:.github/scripts/math2-review/mobile_patch.py" > /tmp/mobile_patch.py
+          PYTHONPATH="$PWD" python3 -B /tmp/mobile_patch.py
+          git show "$GITHUB_SHA:.github/scripts/math2-review/strict_mobile_choice.py" > /tmp/strict_choice.py
+          python3 -B /tmp/strict_choice.py
           sudo apt-get update -qq
           sudo apt-get install -y --no-install-recommends fonts-noto-cjk >/tmp/math2-font-install.log
           fc-match "Noto Sans CJK SC"
