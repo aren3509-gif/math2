@@ -1,0 +1,24 @@
+name: Math2 Chat Gate Probe
+on:
+  push:
+    branches: [chat-gate-probe-20261123]
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Read-only verify main and original gate
+        shell: bash
+        run: |
+          set -euo pipefail
+          git fetch origin main
+          git checkout --detach origin/main
+          echo "MATH2_MAIN_HEAD=$(git rev-parse HEAD)"
+          python3 --version
+          node --version
+          python3 -B 发送闸门.py 日报 对账
