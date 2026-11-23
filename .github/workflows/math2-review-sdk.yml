@@ -64,6 +64,8 @@ jobs:
            '当前对应条文摘录':rule_excerpt,
            '手机实际排版文本':[{'种类':k,'内容':v} for k,v in delivery if k=='文字'],
            '备课交接与学生实际停点原文':handoff,
+          '适用范围提示':'这是第3天整日63份课前成品中的第60件（收口阶段），不是现在即刻发出的第17条。交接停在第17条并不意味着后续课前成品错误或已发；要按整日预写阶段与真实日表审查。未适用的第17条整改应判不适用并结合实际原文说明。',
+          '仓库文件依据':{'当前稿路径':str(p.relative_to(g.ROOT)),'当前稿前8行':[f'{i+1}: {line}' for i,line in enumerate(raw.splitlines()[:8])],'日表对应事件':[e for e in g.preparation_plan(3)['事件'] if e['事件']==header['事件']],'交接原文行号':[(i+1,line[:250]) for i,line in enumerate((g.ROOT/'交接状态.md').read_text(encoding='utf-8-sig').splitlines()) if '2026-11-23' in line or 'D03-17-01' in line or '下一次仍在 D03' in line][-10:]},
            '真实流程依据提示':'按本稿实际场景和文件内容审查，流程依据位置必须是已存在库内文本:行号；示例：交接状态.md:1、发送闸门/说明.md:1、进度/讲课框架.md:1。仅引用实际支持结论的行号。',
            'JSON结构':{'逐项':{'Q01':{'结论':'过/不过/不适用','引用':'仅判过且需引用时，填学生正文连续准确原文','说明':'具体原因','依据位置':'流程类必须包含有效路径:行号'}},
            '逐处':{'所以-1':{'结论':'过/不过','依据':'含本处实际字词、数字与推导条件'}},
@@ -74,7 +76,7 @@ jobs:
            '逐项判过中需引用者，引用必须是正文原文中至少8个规范化字符，不能各项引同一句。'
            '逐处判过时给该处实际的公式/数字/术语、不同的独立复算依据，不能填泛泛而谈。'
            '“所以”解释因为/由什么条件；“步骤/算式”有实际数或等式；“接手”说明哪一步示范。'
-           '流程类必须按当前备课交接实际文字判定，如果缺少其他规则原文，请标记不过而非猜。'
+           '流程类必须按当前备课交接和附带的仓库日表、文件头、真实路径和行号判定，不能误把未来预写课件当作已发进度。不适用时给原文依据。'
            '两段资格考核必须独立判断是否合规；坏例引用连续至少8字的实际错处和准确适用规则编号，好例判过。'
            '手机呈现以本次实际排版文本为准，题目不可提前泄露答案。'
            '只输出完整合法JSON对象，键严格为逐项、逐处、考核、发现的问题；每个编号的值必须是JSON对象含结论/引用/说明或依据，不能是裸字符串。'
@@ -95,7 +97,7 @@ jobs:
           try {
             await client.start();
             const session=await client.createSession({model:'auto'});
-            const response=await session.sendAndWait({prompt});
+            const response=await session.sendAndWait({prompt}, 180000);
             const raw=response?.data?.content||'';
             fs.writeFileSync('/tmp/math2-review-sdk/raw.json',raw);
             console.log('SDK_AUDIT_RESPONSE='+JSON.stringify({side,characters:raw.length,sessionId:session.sessionId||'not-exposed'}));
