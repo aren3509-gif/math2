@@ -9,7 +9,7 @@ const seed=side==="B"?193:17;
 const url="http://127.0.0.1:11434/api/chat";
 const req={model:"qwen3-vl:4b-instruct",
  messages:[{role:"user",content:prompt,images}],
- stream:false,think:false,format:"json",
+ stream:true,think:false,format:"json",
  options:{temperature:0.12,seed,num_ctx:16384,num_predict:2400}};
 try{
   const response=await fetch(url,{
@@ -19,8 +19,20 @@ try{
     signal:AbortSignal.timeout(1000*840)
   });
   if(!response.ok)throw Error("ollama HTTP "+response.status+" "+(await response.text()).slice(0,400));
-  const data=await response.json();
-  const raw=data?.message?.content||"";
+  let raw=""; let data={}; let pending="";
+  for await (const chunk of response.body) {
+    pending+=Buffer.from(chunk).toString("utf8");
+    for (;;) {
+      const cut=pending.indexOf("\n");
+      if(cut<0)break;
+      const part=pending.slice(0,cut).trim();pending=pending.slice(cut+1);
+      if(!part)continue;
+      let frame;try{frame=JSON.parse(part)}catch(err){throw Error("ollama bad NDJSON "+part.slice(0,130))}
+      if(frame.error)throw Error(String(frame.error).slice(0,400));
+      raw+=frame?.message?.content||"";
+      if(frame.done)data=frame;
+    }
+  }
   if(!raw.trim())throw Error("empty local model JSON output");
   fs.writeFileSync("/tmp/math2-review-sdk/raw.txt",raw);
   const session="LOCAL-QWEN3VL4B-"+side+"-"+randomUUID();
