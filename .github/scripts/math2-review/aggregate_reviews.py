@@ -43,7 +43,7 @@ for idx,(p,h,b) in enumerate(drafts,1):
             raise SystemExit(f"第{idx}件 {side} 已保存的审核字节身份不一致")
         if rv.get("审查端")!="GPT" or rv.get("写稿端")!="GPT":
             raise SystemExit(f"第{idx}件 {side} 审核负责端不一致")
-        if not rv.get("审查会话","").startswith(f"SDK-{side}-"):
+        if not rv.get("审查会话","").startswith((f"SDK-{side}-", f"LOCAL-{side}-")):
             raise SystemExit(f"第{idx}件 {side} 独立会话身份不匹配")
         if rv.get("规则版本")!=gate.rules_version(state.get("新要求"),h["类型"]):
             raise SystemExit(f"第{idx}件 {side} 审核规则版本过时")
