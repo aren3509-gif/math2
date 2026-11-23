@@ -137,5 +137,5 @@ jobs:
              print('MATH2_PHONE_PROGRESS='+json.dumps({'index':index,'success':succeeded,'failed':len(failures)},ensure_ascii=False),flush=True)
           print('MATH2_PHONE_CHECK='+json.dumps({'count':len(all_),'success':succeeded,'failures':failures},ensure_ascii=False),flush=True)
           if failures:raise SystemExit(2)
-                    PY
+          PY
           echo MATH2_PHONE_ALL_PASS
