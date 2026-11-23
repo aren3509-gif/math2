@@ -1,0 +1,41 @@
+name: Math2 Day3 Original Item 17 Reissue - Original Body Gate Read-only Preaudit
+on:
+  push:
+    branches: [chat-gate-probe-20261123]
+    paths: ['.github/workflows/math2-day3-17-reissue-preaudit.yml']
+permissions:
+  contents: read
+jobs:
+  preaudit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Validate existing reissue without modifying main or fabricating audit
+        run: |
+          set -euo pipefail
+          git fetch origin main
+          git checkout --detach origin/main
+          python3 -m pip install -r 发送闸门/核算依赖.txt -q
+          python3 - <<'PY'
+          import hashlib,json
+          from pathlib import Path
+          import 发送闸门 as g
+          p=Path('发送闸门/会话/草稿/第03天/20-原第17条完整重讲-待独审.md')
+          h,b=g.parse_draft(p.read_text(encoding='utf8'))
+          state=g.load_session(3)
+          print('MATH2_REISSUE_META='+json.dumps({
+            'file':str(p),'sha256':hashlib.sha256(p.read_bytes()).hexdigest(),
+            'type':h.get('类型'),'reissue':h.get('重发原条'),'day':h.get('天'),
+            'event':h.get('事件'),'segment':h.get('段'),
+            'state':{k:state.get(k) for k in ('天','已开课','阶段','位置','待发小结')},
+            'current_rules_version':g.rules_version(state.get('新要求'),h['类型']),
+            'rule_items':len(g.review_items(h['类型'],g.sections(b),g.build_ctx(state,package=False,actor='GPT'))),
+          },ensure_ascii=False),flush=True)
+          res,*other=g.gate_one(p,state,package=False,simulate=True,actor='GPT',review=False)
+          print('MATH2_REISSUE_ORIGINAL_BODY_GATE='+json.dumps({'ok':res.ok,'errors':res.errors,'notes':res.notes},ensure_ascii=False),flush=True)
+          print('MATH2_REISSUE_REVIEW_POINTS='+json.dumps(g.checkpoints(b,h,g.sections(b),g.build_ctx(state,package=False,actor='GPT')),ensure_ascii=False),flush=True)
+          if not res.ok:raise SystemExit(2)
+          PY
