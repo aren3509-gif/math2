@@ -7,7 +7,7 @@ const list=fs.existsSync("/tmp/math2-review-sdk/attachments.json")?
 const images=list.filter(p=>fs.existsSync(p)).slice(0,6).map(p=>fs.readFileSync(p).toString("base64"));
 const seed=side==="B"?193:17;
 const url="http://127.0.0.1:11434/api/chat";
-const req={model:"qwen3-vl:4b",
+const req={model:"qwen3-vl:4b-instruct",
  messages:[{role:"user",content:prompt,images}],
  stream:false,think:false,format:"json",
  options:{temperature:0.12,seed,num_ctx:16384,num_predict:2400}};
