@@ -1,0 +1,66 @@
+name: Math2 True Local Independent Reviewer Gate Pilot
+on:
+  push:
+    branches: [chat-gate-probe-20261123]
+    paths: ['.github/workflows/math2-local-gate-pilot.yml']
+permissions:
+  contents: read
+jobs:
+  local-review:
+    runs-on: ubuntu-latest
+    timeout-minutes: 42
+    strategy:
+      fail-fast: false
+      matrix:
+        side: [A]
+        index: [60]
+    steps:
+      - uses: actions/checkout@v4
+        with: {fetch-depth: 0}
+      - name: Prepare private repo gate and local review scripts
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/math2-review-sdk
+          cp .github/scripts/math2-review/reviewer.py /tmp/math2-review-sdk/reviewer.py
+          cp .github/scripts/math2-review/ollama-runner.mjs /tmp/math2-review-sdk/runner.mjs
+          sed -i 's/timeout=275/timeout=900/' /tmp/math2-review-sdk/reviewer.py
+          git fetch origin main
+          git checkout --detach origin/main
+          python3 -m pip install -r 发送闸门/核算依赖.txt --quiet
+          npm ci --prefix 发送闸门 --no-audit --no-fund
+          npm exec --prefix 发送闸门 -- playwright install chromium
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends fonts-noto-cjk >/dev/null
+      - name: Install public local open-weight model (no external private data)
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl -fsSL https://ollama.com/install.sh -o /tmp/install-ollama.sh
+          sh /tmp/install-ollama.sh
+          nohup ollama serve >/tmp/math2-ollama.log 2>&1 &
+          for i in $(seq 1 40); do
+            curl -sf http://127.0.0.1:11434/api/tags >/dev/null && break
+            sleep 2
+          done
+          ollama pull qwen3-vl:4b-instruct
+      - name: Independent math, text and mobile figure audit by current original gate
+        shell: bash
+        env:
+          MATH2_REVIEW_SIDE: ${{ matrix.side }}
+          MATH2_REVIEW_INDEX: ${{ matrix.index }}
+          MATH2_REVIEW_ENGINE: 'Local Ollama Qwen3-VL 4B Instruct'
+        run: |
+          set -euo pipefail
+          export PYTHONPATH="$GITHUB_WORKSPACE"
+          python3 -u /tmp/math2-review-sdk/reviewer.py
+      - name: Preserve real model output and original gate qualification
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: math2-local-audit-${{ matrix.side }}-${{ matrix.index }}
+          path: |
+            /tmp/math2-review-sdk/receipt.json
+            /tmp/math2-review-sdk/candidate.json
+            /tmp/math2-review-sdk/issues.json
+          retention-days: 3
