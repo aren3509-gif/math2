@@ -30,6 +30,11 @@ jobs:
           cp .github/scripts/math2-review/reviewer.py /tmp/math2-review-sdk/reviewer.py
           git fetch origin main
           git checkout --detach origin/main
+          git fetch origin maintenance/day3-content-compat-20261123
+          git show "$GITHUB_SHA:.github/scripts/math2-review/build_current.py" > /tmp/math2-build-current.py
+          PYTHONPATH="$PWD" python3 -B /tmp/math2-build-current.py
+          git show "$GITHUB_SHA:.github/scripts/math2-review/mobile_patch.py" > /tmp/math2-mobile-patch.py
+          PYTHONPATH="$PWD" python3 -B /tmp/math2-mobile-patch.py
           sudo apt-get update -qq
           sudo apt-get install -y --no-install-recommends fonts-noto-cjk >/dev/null
           python3 -m pip install -r 发送闸门/核算依赖.txt --quiet
@@ -88,6 +93,11 @@ jobs:
           cp .github/scripts/math2-review/aggregate_reviews.py /tmp/aggregate_reviews.py
           git fetch origin main
           git checkout -B main origin/main
+          git fetch origin maintenance/day3-content-compat-20261123
+          git show "$GITHUB_SHA:.github/scripts/math2-review/build_current.py" > /tmp/math2-build-current.py
+          PYTHONPATH="$PWD" python3 -B /tmp/math2-build-current.py
+          git show "$GITHUB_SHA:.github/scripts/math2-review/mobile_patch.py" > /tmp/math2-mobile-patch.py
+          PYTHONPATH="$PWD" python3 -B /tmp/math2-mobile-patch.py
           git config user.name 'Math2 ChatGPT'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           python3 -m pip install -r 发送闸门/核算依赖.txt --quiet
