@@ -1,0 +1,39 @@
+name: Math2 Review SDK Authentication Test
+on:
+  push:
+    branches: [chat-gate-probe-20261123]
+permissions:
+  contents: read
+  copilot-requests: write
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - name: Use Copilot SDK rather than CLI
+        shell: bash
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/math2-sdk-test
+          cd /tmp/math2-sdk-test
+          npm init -y >/dev/null
+          npm install @github/copilot-sdk @github/copilot --no-audit --no-fund
+          node --input-type=module <<'JS'
+          import { CopilotClient } from '@github/copilot-sdk';
+          const client = new CopilotClient();
+          try {
+            await client.start();
+            const session = await client.createSession({model: 'auto'});
+            const response = await session.sendAndWait({prompt: '数学二审查连接测试：只回答数字 6'});
+            console.log('MATH2_SDK_REPLY=' + (response?.data?.content || '').slice(0,120));
+            await session.disconnect();
+          } catch (e) {
+            console.log('MATH2_SDK_ERROR=' + String(e).slice(0,1200));
+            process.exitCode = 1;
+          } finally {
+            await client.stop();
+          }
+          JS
