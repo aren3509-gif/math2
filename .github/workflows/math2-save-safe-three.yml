@@ -30,6 +30,9 @@ jobs:
           git checkout -B main origin/main
           git config user.name 'Math2 ChatGPT'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          python3 -m pip install -r 发送闸门/核算依赖.txt --quiet
+          npm ci --prefix 发送闸门 --no-audit --no-fund
+          npm exec --prefix 发送闸门 -- playwright install chromium
           python3 -B 协作同步.py card --actor GPT > /tmp/teacher-card.log
           base=$(git rev-parse HEAD)
           paths=(
