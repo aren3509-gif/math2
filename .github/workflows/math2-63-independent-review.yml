@@ -35,6 +35,8 @@ jobs:
           PYTHONPATH="$PWD" python3 -B /tmp/math2-build-current.py
           git show "$GITHUB_SHA:.github/scripts/math2-review/mobile_patch.py" > /tmp/math2-mobile-patch.py
           PYTHONPATH="$PWD" python3 -B /tmp/math2-mobile-patch.py
+          git show "$GITHUB_SHA:.github/scripts/math2-review/strict_mobile_choice.py" > /tmp/math2-strict-choice.py
+          python3 -B /tmp/math2-strict-choice.py
           sudo apt-get update -qq
           sudo apt-get install -y --no-install-recommends fonts-noto-cjk >/dev/null
           python3 -m pip install -r 发送闸门/核算依赖.txt --quiet
@@ -98,6 +100,8 @@ jobs:
           PYTHONPATH="$PWD" python3 -B /tmp/math2-build-current.py
           git show "$GITHUB_SHA:.github/scripts/math2-review/mobile_patch.py" > /tmp/math2-mobile-patch.py
           PYTHONPATH="$PWD" python3 -B /tmp/math2-mobile-patch.py
+          git show "$GITHUB_SHA:.github/scripts/math2-review/strict_mobile_choice.py" > /tmp/math2-strict-choice.py
+          python3 -B /tmp/math2-strict-choice.py
           git config user.name 'Math2 ChatGPT'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           python3 -m pip install -r 发送闸门/核算依赖.txt --quiet
