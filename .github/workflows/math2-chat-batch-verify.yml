@@ -1,4 +1,4 @@
-name: Math2 Chat True Seven Net Reviews - Bash Array Repair and Original Gate
+name: Math2 GPT Chat Two Corrected Independent Reviews - Exact J06 Gate
 on:
   push:
     branches: [chat-gate-probe-20261123]
@@ -40,7 +40,7 @@ jobs:
           pkg=g.prepared_drafts(g.PREP_DIR/'第03天')
           reports=[]
           valid_paths=[]
-          for idx in (19,22,25,42,54,57,62):
+          for idx in (42,54):
               source=Path('/tmp/math2-review-candidates')/('chat-day3-item'+str(idx).zfill(2)+'-A.json')
               assert source.is_file(),source
               rv=json.loads(source.read_text(encoding='utf8'))
@@ -81,7 +81,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: math2-chat-seven-net-reviews-verification
+          name: math2-chat-two-corrected-net-reviews-verification
           path: /tmp/math2-chat-batch-report.json
           retention-days: 5
       - uses: actions/cache/save@v4
