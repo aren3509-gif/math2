@@ -2,6 +2,8 @@ name: Math2 historical-safe current lessons proof
 on:
   push:
     branches: [chat-gate-probe-20261123]
+    paths:
+      - '.github/workflows/math2-migrate-main.yml'
 permissions:
   contents: write
   copilot-requests: write
