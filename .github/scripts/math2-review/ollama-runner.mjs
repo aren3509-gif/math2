@@ -35,7 +35,7 @@ try{
   }
   if(!raw.trim())throw Error("empty local model JSON output");
   fs.writeFileSync("/tmp/math2-review-sdk/raw.txt",raw);
-  const session="LOCAL-QWEN3VL4B-"+side+"-"+randomUUID();
+  const session="LOCAL-QWEN3VL2B-"+side+"-"+randomUUID();
   fs.writeFileSync("/tmp/math2-review-sdk/session.txt",session);
   console.log("MATH2_LOCAL_AUDIT_RESPONSE="+JSON.stringify({
     side,session,images:images.length,
