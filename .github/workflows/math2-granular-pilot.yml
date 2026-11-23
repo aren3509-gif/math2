@@ -1,0 +1,64 @@
+name: Math2 True Per-Item Independent Review with Original Gate Pilot
+on:
+  push:
+    branches: [chat-gate-probe-20261123]
+    paths: ['.github/workflows/math2-granular-pilot.yml']
+permissions:
+  contents: read
+jobs:
+  review:
+    runs-on: ubuntu-latest
+    timeout-minutes: 44
+    strategy:
+      fail-fast: false
+      matrix:
+        side: [A]
+        item: [2]
+    steps:
+      - uses: actions/checkout@v4
+        with: {fetch-depth: 0}
+      - name: Restore actual main and prepare unchanged original gate
+        shell: bash
+        run: |
+          set -euo pipefail
+          cp .github/scripts/math2-review/granular_reviewer.py /tmp/math2-granular-reviewer.py
+          git fetch origin main
+          git checkout --detach origin/main
+          python3 -m pip install -r 发送闸门/核算依赖.txt --quiet
+          npm ci --prefix 发送闸门 --no-audit --no-fund
+          npm exec --prefix 发送闸门 -- playwright install chromium
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends fonts-noto-cjk >/dev/null
+          echo "MATH2_PROTECTED_ORIGINAL_GATE=$(git rev-parse HEAD)"
+      - name: Install external open-weight local reviewer, no Copilot usage
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl -fsSL https://ollama.com/install.sh -o /tmp/install-ollama.sh
+          sh /tmp/install-ollama.sh
+          nohup ollama serve >/tmp/math2-ollama.log 2>&1 &
+          for i in $(seq 1 35); do
+            if curl -sf http://127.0.0.1:11434/api/tags >/dev/null; then break; fi
+            sleep 2
+          done
+          ollama pull qwen3-vl:4b-instruct
+      - name: Genuine independent review of each original Q checkpoint and canary
+        shell: bash
+        env:
+          MATH2_REVIEW_SIDE: \${{ matrix.side }}
+          MATH2_REVIEW_INDEX: \${{ matrix.item }}
+          MATH2_REVIEW_MODEL: qwen3-vl:4b-instruct
+        run: |
+          set -euo pipefail
+          export PYTHONPATH="$GITHUB_WORKSPACE"
+          python3 -u /tmp/math2-granular-reviewer.py
+      - name: Preserve only actually returned reviewed data and original gate errors
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: math2-granular-pilot-\${{ matrix.side }}-\${{ matrix.item }}
+          path: |
+            /tmp/math2-granular/receipt.json
+            /tmp/math2-granular/candidate.json
+            /tmp/math2-granular/issues.json
+          retention-days: 7
