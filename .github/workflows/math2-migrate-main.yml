@@ -10,7 +10,7 @@ permissions:
 jobs:
   verify:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 27
     steps:
       - uses: actions/checkout@v4
         with:
@@ -69,11 +69,14 @@ jobs:
               assert Path(p).read_bytes()==subprocess.check_output(['git','show','HEAD:'+p])
           print('MATH2_OLD_RELEASES_UNTOUCHED=true')
           PY
+          mkdir -p tests
+          git show "$GITHUB_SHA:.github/scripts/math2-review/day3_versioned_regression.py" > tests/test_day3_versioned.py
           python3 -m pip install -r 发送闸门/核算依赖.txt --quiet
           npm ci --prefix 发送闸门 --no-audit --no-fund
           npm exec --prefix 发送闸门 -- playwright install chromium
           python3 -B 发送闸门.py 确认规则文件 --全部
           python3 -B 发送闸门.py 自检
+          python3 -B tests/test_day3_versioned.py
           python3 - <<'PY'
           import json
           import 发送闸门 as g
@@ -110,18 +113,20 @@ jobs:
           - 实际检查：迁移前历史19条放行逐字节核对19/19，旧 `日结检查 --只对账 --json` 输出 `passed:true,problems:[]`；本次真实新检出中已断言修订旧05/10原字节与HEAD完全一致。`发送闸门.py 自检` 的697规则/对照、120/120回归样例通过；重新构造现行63件，结构检查0项，按全日顺序跑原正文闸门（只跳过尚未发生的独立审核）0件拦截。
           - 审查与交接边界：上述程序自检不等于两份独立课堂审查，不等于63件已经封存，不等于真实学生学习。**本次独立维护流程审查**只核代码、课件迁移范围和防篡改，若审查发现问题必须先改；此后仍应由两个独立会话分别审核63件再由原 `封存` 程序重新封存。迁移只有在 `协作同步.py save --dry-run` 和正式 `save` 严格通过并远端读回一致时才算真正写入 `main`。
           - 主讲端与待续：授课权由真实 `GPT` 会话持有，不释放、不重开、不修改 `授课权.json`。第3天第5段原第17条仍待有效单条重讲独审、原号核放与学生实际作答，未填学习时间、学生正确率或不存在的历史内容。`831` 仓库不改。
-          - 防复发：以后不直接覆盖已发稿；新版由单独目录选入真实备课包，同时对历史 `entry['文件']` 原路径与指纹继续逐条对账；用户客户端图文仍要原手机呈现器与真实读回检查。若某个双审、公式呈现或课堂消息闸门失败，不更新课程进度。
+          - 防复发：以后不直接覆盖已发稿；新版由单独目录选入真实备课包，同时对历史 `entry['文件']` 原路径与指纹继续逐条对账；用户客户端图文仍要原手机呈现器与真实读回检查。若某个双审、公式呈现或课堂消息闸门失败，不更新课程进度。 此外新增 `tests/test_day3_versioned.py`，由本次GitHub检出亲自运行并随 `main` 保存：断言63件当前选择、历史19条原稿SHA与新旧05/10路径隔离，供今后回归重放。
           MAINTAINED_LOG
           git status --short
-          mkdir -p /tmp/math2-review-sdk
+          mkdir -p /tmp/math2-review-sdk /tmp/math2-flow-v2
           git show "$GITHUB_SHA:.github/scripts/math2-review/runner.mjs" > /tmp/math2-review-sdk/runner.mjs
-          git show "$GITHUB_SHA:.github/scripts/math2-review/process_review.py" > /tmp/math2-review-sdk/process_review.py
+          git show "$GITHUB_SHA:.github/scripts/math2-review/process_runner_v2.mjs" > /tmp/math2-flow-v2/process_runner_v2.mjs
+          git show "$GITHUB_SHA:.github/scripts/math2-review/process_review_v2.py" > /tmp/math2-flow-v2/process_review_v2.py
           cd /tmp/math2-review-sdk
           npm init -y >/dev/null
           npm install @github/copilot-sdk @github/copilot --no-audit --no-fund
+          ln -s /tmp/math2-review-sdk/node_modules /tmp/math2-flow-v2/node_modules
           cd "$GITHUB_WORKSPACE"
           export PYTHONPATH="$GITHUB_WORKSPACE"
-          python3 -u /tmp/math2-review-sdk/process_review.py
+          python3 -u /tmp/math2-flow-v2/process_review_v2.py
           base=$(git rev-parse HEAD)
           mapfile -d '' files < <( { git diff --name-only -z; git ls-files --others --exclude-standard -z; } )
           echo "MAIN_MIGRATION_FILES=${#files[@]}"
