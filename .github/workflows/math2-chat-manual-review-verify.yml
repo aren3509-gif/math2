@@ -47,6 +47,11 @@ jobs:
           ctx=g.build_ctx(st,package=True,actor='GPT')
           ctx['_body']=b
           ctx['本稿回执版本']=rv['规则版本']
+          # This prints only the original-gate rejection reason categories, not hidden test anchors.
+          for kid,(case_name,excerpt,src) in g.canaries(rv['草稿哈希']):
+              said=rv['考核'][kid]['说明']
+              present=bool(set(g.anchor_windows(case_name,excerpt)).intersection(g.anchor_windows(case_name,said)))
+              print('MATH2_CANARY_DIAGNOSTIC='+json.dumps({'id':kid,'case':case_name,'valid_rule_ids':sorted(g.canary_accept(case_name,src))[:18],'quoted_actual_fault':present},ensure_ascii=False),flush=True)
           errors=g.validate_review(rv,rv['草稿哈希'],b,h,g.sections(b),h['类型'],ctx)
           print('MATH2_CHAT_REVIEW_VERIFICATION='+json.dumps({'errors':errors,'items':len(rv['逐项']),'points':len(rv['逐处']),'qualifications':len(rv['考核'])},ensure_ascii=False),flush=True)
           Path('/tmp/math2-chat-review-check.json').write_text(json.dumps({'errors':errors},ensure_ascii=False,indent=2),encoding='utf8')
