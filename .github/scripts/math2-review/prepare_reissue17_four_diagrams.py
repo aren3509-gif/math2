@@ -86,10 +86,14 @@ src=original.decode("utf8")
 old_thought=("二阶方阵划掉所选位置的整行和整列，只剩一个数。"
             "先求每个位置的代数余子式，按原位置排好；再定义转置并据此造伴随。"
             "最后把 B 与伴随按两种顺序相乘，判断什么时候能除以行列式。")
-new_thought=("要让 B 的两种乘法顺序都能对应到单位矩阵，需要找到一张位置合适的候选矩阵。"
-             "第2天学过代数余子式以及按行列展开；它们把原矩阵的位置与乘积中的每一个格子联系起来。"
-             "在矩阵相乘的“左行配右列”规则下，按原位置排列的余子式还必须交换行列位置，才能对准要相乘的列。"
-             "但有一张候选矩阵还不等于已经有逆：需要核两侧乘积，且只有行列式非零才允许除以它。")
+new_thought=("要找 B 的逆，需要有一张候选矩阵。\\n"
+             "它与 B 的两种乘法顺序，都应得到单位矩阵。\\n\\n"
+             "第2天学过代数余子式和行列式展开。\\n"
+             "它们能把原矩阵的位置与乘积联系起来。\\n\\n"
+             "乘法依照“左行配右列”进行。\\n"
+             "原位置的余子式需要互换行号、列号，才对准要乘的列。\\n\\n"
+             "候选矩阵还要经过两个乘积的核对。\\n"
+             "只有行列式不为零，才允许除以它求逆。")
 assert src.count(old_thought)==1,"original thought section different"
 src=src.replace(old_thought,new_thought,1)
 
@@ -122,7 +126,7 @@ alts={
 for name,line in bullets.items():
     assert src.count(line)==1,name+" bullet mismatch"
     image=f"![{alts[name]}]({images[name]})"
-    src=src.replace(line,line+"\n\n"+image,1)
+    src=src.replace(line,line+"\n\n看图：红框选原位置，绿框留余子式数。\n\n"+image,1)
 target.write_text(src,encoding="utf8")
 assert len([x for x in src.splitlines() if x.startswith("![")])>=4
 assert src.count("重发原条：17")==1
