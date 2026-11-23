@@ -29,8 +29,11 @@
 
 自编对照。比较下面两个方阵的根，以及对应特征空间的维数。
 \[
-J=\begin{pmatrix}2&1\\0&2\end{pmatrix},
-\qquad K=\begin{pmatrix}2&0\\0&2\end{pmatrix}.
+J=\begin{pmatrix}2&1\\0&2\end{pmatrix}
+\]
+
+\[
+K=\begin{pmatrix}2&0\\0&2\end{pmatrix}.
 \]
 
 【思路】
@@ -44,7 +47,11 @@ J=\begin{pmatrix}2&1\\0&2\end{pmatrix},
 
 两个矩阵左下都是零，同样从两个对角位置各得到一个 $\lambda-2$。
 \[
-|\lambda E-J|=|\lambda E-K|=(\lambda-2)^2.
+|\lambda E-J|=(\lambda-2)^2
+\]
+
+\[
+|\lambda E-K|=(\lambda-2)^2.
 \]
 
 右边等于零时，根 $2$ 对应的因子出现两次。这个次数叫代数重数，本例两者都是 $2$。
@@ -63,8 +70,11 @@ J=\begin{pmatrix}2&1\\0&2\end{pmatrix},
 \]
 两个分量彼此独立地任取。用下面两列可以分别改变第一格和第二格，空间维数是 $2$。
 \[
-\begin{pmatrix}1\\0\end{pmatrix},
-\qquad \begin{pmatrix}0\\1\end{pmatrix}.
+\begin{pmatrix}1\\0\end{pmatrix}
+\]
+
+\[
+\begin{pmatrix}0\\1\end{pmatrix}.
 \]
 
 读完请回“继续”。
