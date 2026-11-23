@@ -248,13 +248,15 @@ for attempt in range(1, 4):
         verdict = {}
     else:
         session_id = (OUT / "session.txt").read_text(encoding="utf-8").strip()
+        engine = os.environ.get("MATH2_REVIEW_ENGINE", "GitHub Copilot SDK")
+        prefix = "LOCAL" if engine.startswith("Local") else "SDK"
         verdict.update({
             "审查版本": 2,
             "规则版本": gate.rules_version(state.get("新要求"), header["类型"]),
             "写稿端": "GPT", "审查端": "GPT",
             "写稿会话": author_session, "写稿人": author_name,
-            "审查会话": f"SDK-{SIDE}-{RUN_ID}-{attempt}-{session_id}",
-            "审查者": f"Copilot SDK GPT端独立会话 {SIDE}（原稿非本人撰写）",
+            "审查会话": f"{prefix}-{SIDE}-{RUN_ID}-{attempt}-{session_id}",
+            "审查者": f"{engine} 独立审查会话 {SIDE}（原稿非本人撰写）",
             "草稿哈希": digest,
             "考核池长度": len(gate.frozen_pool()),
             "图文指纹": gate.delivery_digest(gate.delivery_record(mobile))
