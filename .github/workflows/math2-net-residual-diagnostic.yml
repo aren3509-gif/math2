@@ -1,0 +1,45 @@
+name: Math2 Chat Two Remaining Net Reviews Verify Original Gate Anchors
+on:
+  push:
+    branches: [chat-gate-probe-20261123]
+    paths: ['.github/workflows/math2-net-residual-diagnostic.yml']
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+        with: {fetch-depth: 0}
+      - name: Show real reason for two rejected chat review candidates
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/math2-left
+          cp .github/reviews/chat-day3-item42-A.json .github/reviews/chat-day3-item54-A.json /tmp/math2-left/
+          git fetch origin main
+          git checkout --detach origin/main
+          python3 - <<'PY'
+          import json,hashlib,re
+          from pathlib import Path
+          import 发送闸门 as g
+          st=g.load_session(3)
+          for i in (42,54):
+            path,h,b=g.prepared_drafts(g.PREP_DIR/'第03天')[i-1]
+            rv=json.loads((Path('/tmp/math2-left')/('chat-day3-item'+str(i)+'-A.json')).read_text(encoding='utf8'))
+            dig=hashlib.sha256(path.read_bytes()).hexdigest()
+            ctx=g.build_ctx(st,package=True,actor='GPT')
+            ctx['_body']=b;ctx['本稿回执版本']=rv['规则版本']
+            probs=g.validate_review(rv,dig,b,h,g.sections(b),h['类型'],ctx)
+            print('TWO_REVIEW_ERRORS='+json.dumps({'item':i,'errors':probs,'sha_matches':rv['草稿哈希']==dig},ensure_ascii=False),flush=True)
+            if i==42:
+              kid,(name,ex,src)=g.canaries(dig)[0]
+              print('TWO_REVIEW_CANARY='+json.dumps({'name':name,'source':src,'allowed':sorted(g.canary_accept(name,src)),
+                'quote_windows_in_sample':g.anchor_windows(name,ex)[:5],
+                'quote_windows_in_review':g.anchor_windows(name,rv['考核']['K1']['说明'])[:5],
+                'review_explanation':rv['考核']['K1']['说明']},ensure_ascii=False),flush=True)
+            if i==54:
+              w=rv['逐处']['术语-特征向量']['依据']
+              print('TWO_REVIEW_TERM='+json.dumps({'reason':w,'match':bool(re.search(r'第\s*\d+\s*天',w)),'evidence':g.evidence_problem('术语-特征向量',w,b)},ensure_ascii=False),flush=True)
+          PY
