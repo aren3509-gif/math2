@@ -1,5 +1,6 @@
 import { CopilotClient } from '@github/copilot-sdk';
 import fs from 'node:fs';
+import {spawnSync} from 'node:child_process';
 
 const dir='/tmp/math2-flow-v2';
 const prompts=JSON.parse(fs.readFileSync(dir+'/prompts.json','utf8'));
@@ -24,12 +25,30 @@ try {
   fs.writeFileSync(dir+'/read-actual-files.txt',scanText);
   console.log('FLOW_V2_REAL_READING='+JSON.stringify({chars:scanText.length,summary:scanText.slice(0,800)}));
   for(const job of prompts){
-    console.log('FLOW_V2_REQUEST='+JSON.stringify({phase:job.phase,chars:job.prompt.length}));
-    const response=await session.sendAndWait({prompt:job.prompt},240000);
-    const text=response?.data?.content||'';
-    fs.writeFileSync(dir+'/'+job.phase+'.json.raw',text);
-    console.log('FLOW_V2_REPLY='+JSON.stringify({phase:job.phase,chars:text.length}));
-    if(!text){throw new Error('Independent audit reply empty for '+job.phase)}
+    let completed=false;
+    let request=job.prompt;
+    for(let round=1;round<=3;round++){
+      console.log('FLOW_V2_REQUEST='+JSON.stringify({phase:job.phase,round,chars:request.length}));
+      const response=await session.sendAndWait({prompt:request},240000);
+      const reply=response?.data?.content||'';
+      const target=dir+'/'+job.phase+'.json.raw';
+      fs.writeFileSync(target,reply);
+      console.log('FLOW_V2_REPLY='+JSON.stringify({phase:job.phase,round,chars:reply.length}));
+      if(!reply){throw new Error('Independent audit reply empty for '+job.phase);}
+      const audit=spawnSync('python3',['-B',dir+'/process_phase_gate.py',job.phase,target],{cwd:process.cwd(),encoding:'utf8',timeout:30000});
+      let judgement;
+      try{judgement=JSON.parse(audit.stdout.trim());}
+      catch(e){throw new Error('Original gate validator produced invalid result for '+job.phase+': '+(audit.stderr||audit.stdout).slice(-500));}
+      console.log('FLOW_V2_EACH_GATE='+JSON.stringify({phase:job.phase,round,pass:judgement.ok,issues:(judgement.issues||[]).slice(0,6)}));
+      if(judgement.ok){completed=true;break;}
+      if(round===3){break;}
+      request='你上一轮在真实库内流程审查包 '+job.phase+' 的独立判断，经原发送闸门核验发现以下未达审查标准处：'+JSON.stringify(judgement.issues||[])+
+        '\\n请在同一独立审查会话中重新实读相关原文，逐项核对每条证据，再重新完成这一批的全部编号；不要只回补丁。' +
+        '真实发现问题不能为了通过而改成过；不明确就据实说明。资格考核必须在说明里实际引用本考核原文连续8字错处和正确的系统条文编号，不能拼凑。' +
+        '流程依据位置严格为一个实际存在库内文件的相对路径:正整数行号，不写多个、不写不存在的路径。' +
+        '如果需要，使用已允许的view读取对应仓库源文件，不许运行shell或写文件。请只回JSON。';
+    }
+    if(!completed){throw new Error('Original independent gate rejected '+job.phase+' after truthful re-review rounds');}
   }
   await session.disconnect();
 } catch(e){
