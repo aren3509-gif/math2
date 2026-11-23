@@ -11,6 +11,8 @@ jobs:
       contents: read
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - name: Original gate independent single-item B receipt verification
         shell: bash
         run: |
@@ -30,14 +32,17 @@ jobs:
           rv=json.loads(receipt.read_text(encoding="utf-8"))
           digest=hashlib.sha256(raw.encode("utf-8")).hexdigest()
           h,b=gate.parse_draft(raw)
-          state={"天":3,"已开课":True,"恢复事件":"D03-retest-01","位置":None,
-                 "阶段":None,"本次已讲":[],"已复习":[],"新要求":[],
-                 "放行":[],"收口建议次数":0,"事件已完成":{}}
+          state=gate.load_session(3)
+          if not state:
+            raise RuntimeError("第03天真实会话状态缺失")
           ctx=gate.build_ctx(state,dict(h,_body=b),package=True,actor="GPT")
           ctx["_body"]=b
+          ctx["本稿回执版本"]=gate.receipt_version(source,state["新要求"],"净题","GPT")
           print("SOURCE_SHA256="+digest)
           print("RULES_EXPECTED="+rv["规则版本"])
           print("RULES_CURRENT="+gate.rules_version(state["新要求"],"净题"))
+          print("RULES_RECEIPT="+gate.receipt_version(source,state["新要求"],"净题","GPT"))
+          print("PREPARATION_HANDOFF="+repr(gate.preparation_handoff(3)))
           print("REVIEW_QUESTION_IDS="+json.dumps([x["编号"] for x in gate.review_items("净题",gate.sections(b),ctx)],ensure_ascii=False))
           print("REVIEW_CHECKPOINT_IDS="+json.dumps([x[0] for x in gate.checkpoints(b,h,gate.sections(b),ctx)],ensure_ascii=False))
           print("REVIEW_CANARIES="+json.dumps([(kid,name) for kid,(name,_,_) in gate.canaries(digest)],ensure_ascii=False))
