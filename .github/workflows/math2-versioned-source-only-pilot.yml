@@ -1,4 +1,4 @@
-name: Math2 Day3 Old-Release Preserving Versioned Lessons (Isolated Source Pilot)
+name: Math2 Day3 Versioned Current Drafts With Official Rule SHA Confirmation
 on:
   push:
     branches: [chat-gate-probe-20261123]
@@ -57,6 +57,7 @@ jobs:
           python3 -m pip install -r 发送闸门/核算依赖.txt --quiet
           npm ci --prefix 发送闸门 --no-audit --no-fund
           npm exec --prefix 发送闸门 -- playwright install chromium
+          python3 -B 发送闸门.py 确认规则文件 --全部
           python3 -B 发送闸门.py 自检
           python3 - <<'PY'
           import hashlib,json,subprocess
@@ -95,7 +96,7 @@ jobs:
           echo 'MATH2_ISOLATED_ROUTING_DIFF_BEGIN'
           git diff -- '发送闸门.py'
           echo 'MATH2_ISOLATED_ROUTING_DIFF_END'
-          git add -- '发送闸门.py' '发送闸门/备课/第03天/再版/05-D03-concept-03-2-讲解.md' '发送闸门/备课/第03天/再版/10-D03-concept-03-5-讲解.md'
+          git add -- '发送闸门.py' '发送闸门/备课/第03天/再版/05-D03-concept-03-2-讲解.md' '发送闸门/备课/第03天/再版/10-D03-concept-03-5-讲解.md' '发送闸门/规则文件指纹.json'
           git diff --cached --check
           git commit -m '候选：第3天现行05/10新版与已发19条旧稿隔离，待独审和原闸门正式验收'
           git push origin HEAD:refs/heads/maintenance/chat-day3-20261124-versioned-prep
