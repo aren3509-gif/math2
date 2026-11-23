@@ -1,7 +1,7 @@
 {
   "holder": "GPT",
-  "since": "2026-11-23T10:05:43+08:00",
-  "sessionHash": "fab86e8f13eb3391a2814adf36b0ffb37d12ec4b7862466e6541ba913e8a1968",
+  "since": "2026-11-23T18:13:40+08:00",
+  "sessionHash": "028c191e9a17d324108b59ac3afae1ca301fee8c57d45e32e247a2698c14a220",
   "history": [
     {
       "event": "claim",
@@ -636,6 +636,13 @@
       "at": "2026-11-23T10:05:43+08:00",
       "previousHolder": null,
       "reason": null
+    },
+    {
+      "event": "takeover",
+      "actor": "GPT",
+      "at": "2026-11-23T18:13:40+08:00",
+      "previousHolder": "GPT",
+      "reason": "用户已明确授权：旧账号额度耗尽，本会话以最后已推送的真实记录接管。对未入库的旧课堂内容不作已完成推定。"
     }
   ]
 }
