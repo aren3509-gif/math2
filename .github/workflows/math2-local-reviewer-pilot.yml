@@ -25,7 +25,7 @@ jobs:
             sleep 2
           done
           ollama --version
-          ollama pull qwen3-vl:4b
+          ollama pull qwen3-vl:4b-instruct
       - name: Two independent local model sessions pilot with untouched private repo
         shell: bash
         run: |
@@ -38,7 +38,7 @@ jobs:
           prompt='作为独立中国考研数学二审查者，只查看本稿是否把分段函数题目、四选项和学生净题要求原样保留，是否提前给答案。回答为合法JSON，键为通过（布尔）、依据（中文至少30字）。在引用实际原文前请逐字核对。\n'+text
           for seed in (17,91):
             start=time.monotonic()
-            payload=json.dumps({'model':'qwen3-vl:4b','messages':[{'role':'user','content':prompt}],'stream':False,'format':'json','options':{'temperature':0.15,'seed':seed,'num_ctx':8192,'num_predict':480},'think':False},ensure_ascii=False).encode('utf-8')
+            payload=json.dumps({'model':'qwen3-vl:4b-instruct','messages':[{'role':'user','content':prompt}],'stream':False,'format':'json','options':{'temperature':0.15,'seed':seed,'num_ctx':8192,'num_predict':480},'think':False},ensure_ascii=False).encode('utf-8')
             req=urllib.request.Request('http://127.0.0.1:11434/api/chat',data=payload,headers={'Content-Type':'application/json'})
             with urllib.request.urlopen(req,timeout=540) as res: answer=json.load(res)
             raw=answer.get('message',{}).get('content','')
