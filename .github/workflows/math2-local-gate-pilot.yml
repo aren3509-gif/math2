@@ -25,7 +25,8 @@ jobs:
           cp .github/scripts/math2-review/reviewer.py /tmp/math2-review-sdk/reviewer.py
           cp .github/scripts/math2-review/ollama-runner.mjs /tmp/math2-review-sdk/runner.mjs
           sed -i 's/timeout=275/timeout=700/' /tmp/math2-review-sdk/reviewer.py
-          sed -i 's/qwen3-vl:4b-instruct/qwen3-vl:2b-instruct/g;s/num_ctx:16384/num_ctx:12288/g;s/num_predict:2400/num_predict:2400/g' /tmp/math2-review-sdk/runner.mjs
+          sed -i '/for attempt in range(1, 4):/i problems = [["模型","还没有取得可用审核回执"]]' /tmp/math2-review-sdk/reviewer.py
+          sed -i 's/qwen3-vl:4b-instruct/qwen3-vl:2b-instruct/g;s/num_ctx:16384/num_ctx:24576/g;s/num_predict:2400/num_predict:2400/g' /tmp/math2-review-sdk/runner.mjs
           git fetch origin main
           git checkout --detach origin/main
           python3 -m pip install -r 发送闸门/核算依赖.txt --quiet
