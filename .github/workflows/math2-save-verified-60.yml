@@ -70,7 +70,7 @@ jobs:
               dest=p.parent/(p.name+'.审查-GPT-SDK-'+side+'.json')
               assert not dest.exists(),('不可覆盖旧回执',dest)
               dest.write_text(json.dumps(rv,ensure_ascii=False,indent=2)+'\n',encoding='utf8')
-              filenames.append(dest.as_posix())
+              filenames.append(dest.relative_to(g.ROOT).as_posix())
           assert len(set(auditor_sessions))==2 and len(set(writer_sessions))==1
           Path('/tmp/math2-review-60-paths.txt').write_text('\n'.join(filenames)+'\n',encoding='utf8')
           print('MATH2_PROVEN_REVIEWS_COUNT=2',flush=True)
