@@ -36,7 +36,7 @@ jobs:
           r=subprocess.run(['copilot','-s','--model','auto','--no-ask-user'],input=prompt,capture_output=True,text=True,timeout=360)
           print('EXAM_EXIT',r.returncode,'RAW',r.stdout[-4000:],'ERR',r.stderr[-700:],flush=True)
           if r.returncode:raise SystemExit(r.returncode)
-          data=json.loads(re.sub(r'\s*```$','',re.sub(r'^```(?:json)?\s*','',r.stdout.strip())))
+          raw=r.stdout.strip(); raw=raw.removeprefix('```json').removeprefix('```').removesuffix('```').strip(); data=json.loads(raw)
           rv={'审查者':'Copilot 独立会话','写稿人':'GPT主讲'}
           rv['考核池长度']=len(g.frozen_pool())
           rv['考核']=data
