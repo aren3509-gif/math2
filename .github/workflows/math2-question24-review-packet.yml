@@ -1,0 +1,46 @@
+name: Math2 Original Gate Item 24 Column Rank Review Packet
+on:
+  push:
+    branches: [chat-gate-probe-20261123]
+    paths: ['.github/workflows/math2-question24-review-packet.yml']
+permissions:
+  contents: read
+jobs:
+  packet:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+        with: {fetch-depth: 0}
+      - name: Extract exact active original-gate questions and qualification cases
+        run: |
+          set -euo pipefail
+          git fetch origin main
+          git checkout --detach origin/main
+          python3 - <<'PY'
+          import hashlib,json
+          import 发送闸门 as g
+          st=g.load_session(3)
+          drafts=g.prepared_drafts(g.PREP_DIR/'第03天')
+          for i in (24,):
+            p,h,b=drafts[i-1]
+            digest=hashlib.sha256(p.read_bytes()).hexdigest()
+            ctx=g.build_ctx(st,package=True,actor='GPT')
+            ctx['_body']=b
+            items=g.review_items(h['类型'],g.sections(b),ctx)
+            checkpoints=g.checkpoints(b,h,g.sections(b),ctx)
+            olds=[]
+            for rp in g.review_files(p)[:2]:
+              rv=g.load_json(rp,{})
+              if rv.get('草稿哈希')==digest:olds.append({
+                'writer':rv.get('写稿人'),'writer_session':rv.get('写稿会话'),
+                'prior_flow':{k:v for k,v in rv.get('逐项',{}).items() if k.startswith('流程') or k.startswith('备课')}
+              })
+            print('MATH2_CLOSING_REVIEW_PACKET='+json.dumps({
+              'index':i,'file':p.relative_to(g.ROOT).as_posix(),'digest':digest,
+              'rules_version':g.rules_version(st.get('新要求'),h['类型']),
+              'pool':len(g.frozen_pool()),'header':h,'body':b,'items':items,'points':checkpoints,
+              'canaries':[{'id':id,'text':v[1]} for id,v in g.canaries(digest)],
+              'authors':olds
+            },ensure_ascii=False),flush=True)
+          PY
