@@ -1,55 +1,45 @@
-name: Math2 Main Day3 Full Sequential Gate Audit
+name: Math2 Independent AI Reviewer Connectivity
 on:
   push:
     branches: [chat-gate-probe-20261123]
 permissions:
   contents: read
+  copilot-requests: write
 jobs:
-  audit:
+  reviewer:
     runs-on: ubuntu-latest
-    timeout-minutes: 24
+    timeout-minutes: 12
     steps:
       - uses: actions/checkout@v4
         with: {fetch-depth: 0}
-      - name: Use only actual main and the gate's full calculation dependencies
+      - name: Checkout main and install independent review CLI
         shell: bash
         run: |
           set -euo pipefail
           git fetch origin main
-          git checkout -B main origin/main
-          python3 -m pip install -r 发送闸门/核算依赖.txt --quiet
-          npm ci --prefix 发送闸门 --no-audit --no-fund
-          npm exec --prefix 发送闸门 -- playwright install chromium
-      - name: Restore real session evidence for gate
-        uses: actions/cache/restore@v4
-        with:
-          path: |
-            .git/math2-teaching-session
-            .git/math2-intake.json
-          key: math2-chat-session-${{ github.run_id }}
-          restore-keys: math2-chat-session-
-      - name: Verify sequential all-day package and print only real issues
+          git checkout --detach origin/main
+          npm install -g @github/copilot --no-audit --no-fund
+          copilot --version
+      - name: One genuinely independent substantive review of the current lesson draft
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
         shell: bash
         run: |
           set -euo pipefail
-          python3 -B 协作同步.py card --actor GPT > /tmp/math2-card-check.txt
-          python3 -B 发送闸门.py 封存 第03天 > /tmp/math2-fullseal.txt 2>&1 && code=0 || code=$?
-          echo "MATH2_SEAL_EXIT=$code"
           python3 - <<'PY'
-          from collections import Counter
-          import re,json
-          s=open('/tmp/math2-fullseal.txt',encoding='utf-8').read()
-          codes=Counter(re.findall(r'\[(闸[^\]]+)\]',s))
-          details=[]
-          current=None
-          for line in s.splitlines():
-              if line.startswith('不通过：'):
-                  current={'file':line,'issues':[]}
-                  details.append(current)
-              elif current and re.search(r'\[(闸[^\]]+)\]',line):
-                  current['issues'].append(line.strip())
-          nonreview=[{'file':p['file'],'issues':[x for x in p['issues'] if '[闸S24]' not in x]} for p in details]
-          nonreview=[x for x in nonreview if x['issues']]
-          print('MATH2_SEQUENTIAL_SUMMARY='+json.dumps({'failed_files':len(details),'codes':codes,'substantive_files':len(nonreview),'substantive':nonreview,'tail':s[-650:]},ensure_ascii=False))
+          from pathlib import Path
+          import subprocess
+          p=Path('发送闸门/会话/草稿/第03天/20-原第17条完整重讲-待独审.md')
+          text=p.read_text(encoding='utf-8')
+          prompt=('你是独立数学二教研审查员，不是稿件作者。仅作真实内容核查，不生成仓库审查回执，也不改文件。'
+                  '严审下面这条重讲稿的数学推导是否正确、四个余子式的位置/正负、转置的坐标和乘积、图与讲法、学生独立题答案是否提前泄露。'
+                  '如有错误逐点列位置与更正；否则说明内容层面的审查结论。中文简答。\n\n'+text)
+          cmd=['copilot','-p',prompt,'-s','--model','gpt-4.1','--no-ask-user']
+          proc=subprocess.run(cmd,capture_output=True,text=True,timeout=420)
+          print('INDEPENDENT_REVIEW_STATUS=',proc.returncode)
+          print('INDEPENDENT_REVIEW_RESULT_BEGIN')
+          print(proc.stdout[-10000:])
+          print('INDEPENDENT_REVIEW_RESULT_END')
+          if proc.stderr: print('INDEPENDENT_REVIEW_STDERR=',proc.stderr[-2500:])
+          if proc.returncode: raise SystemExit(proc.returncode)
           PY
-          echo "MATH2_MAIN_HEAD=$(git rev-parse HEAD)"
