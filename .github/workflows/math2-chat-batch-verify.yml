@@ -40,7 +40,7 @@ jobs:
           pkg=g.prepared_drafts(g.PREP_DIR/'第03天')
           reports=[]
           valid_paths=[]
-          for idx in (42,54):
+          for idx in (16,):
               source=Path('/tmp/math2-review-candidates')/('chat-day3-item'+str(idx).zfill(2)+'-A.json')
               assert source.is_file(),source
               rv=json.loads(source.read_text(encoding='utf8'))
