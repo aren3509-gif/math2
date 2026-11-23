@@ -51,7 +51,7 @@ jobs:
           '请勿因程序要求而虚构合格结论。以下是实际数据：\n'+json.dumps(task,ensure_ascii=False,separators=(',',':')))
           print('REVIEW_FAST_PROMPT',len(instruction),'QUESTIONS',len(qs),'PTS',len(pts),flush=True)
           start=time.time()
-          cmd=['copilot','--model','auto','--reasoning-effort','low','--disable-builtin-mcps','-s','--no-ask-user','-p',instruction]
+          cmd=['copilot','--model','auto','--disable-builtin-mcps','-s','--no-ask-user','-p',instruction]
           proc=subprocess.run(cmd,capture_output=True,text=True,timeout=250)
           print('REVIEW_FAST_EXIT',proc.returncode,'SECONDS',int(time.time()-start),'OUTPUT',len(proc.stdout),flush=True)
           if proc.returncode:
