@@ -69,6 +69,7 @@ jobs:
               assert Path(p).read_bytes()==subprocess.check_output(['git','show','HEAD:'+p])
           print('MATH2_OLD_RELEASES_UNTOUCHED=true')
           PY
+          git restore --source=origin/maintenance/day3-content-compat-20261123 --worktree -- '发送闸门/备课/第03天/修订/26-D03-question-06-1-讲解.md' '发送闸门/备课/第03天/修订/31-D04-concept-02-4-讲解.md' '发送闸门/备课/第03天/修订/53-D06-concept-02-8-讲解.md'
           mkdir -p tests
           git show "$GITHUB_SHA:.github/scripts/math2-review/day3_versioned_regression.py" > tests/test_day3_versioned.py
           python3 -m pip install -r 发送闸门/核算依赖.txt --quiet
