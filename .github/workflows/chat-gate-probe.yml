@@ -1,4 +1,4 @@
-name: Math2 fast qualified independent reviewer pilot
+name: Math2 real dual independent review pilot
 on:
   push:
     branches: [chat-gate-probe-20261123]
@@ -6,74 +6,98 @@ permissions:
   contents: read
   copilot-requests: write
 jobs:
-  audit-pilot:
+  reviewer:
     runs-on: ubuntu-latest
-    timeout-minutes: 9
+    timeout-minutes: 14
+    strategy:
+      fail-fast: false
+      matrix:
+        session: [reviewer-A, reviewer-B]
     steps:
       - uses: actions/checkout@v4
-        with: {fetch-depth: 0}
-      - name: Independent full review against main with low-latency model
-        env:
-          GITHUB_TOKEN: ${{ github.token }}
+        with:
+          fetch-depth: 0
+      - name: Verify current main, install reviewer
         shell: bash
         run: |
           set -euo pipefail
           git fetch origin main
           git checkout --detach origin/main
           npm install -g @github/copilot --no-audit --no-fund
+      - name: Blind independent review and original gate validation
+        shell: bash
+        env:
+          GITHUB_TOKEN: \${{ github.token }}
+          REVIEW_SESSION: \${{ matrix.session }}
+        run: |
+          set -euo pipefail
           python3 - <<'PY'
-          import json, re, hashlib, pathlib, subprocess, os, sys, time
+          import json, hashlib, pathlib, subprocess, re, os, sys
           import 发送闸门 as g
           p=g.PREP_DIR/'第03天'/'60-D03-closing-01-1-净题.md'
-          raw=p.read_text(encoding='utf-8'); h,b=g.parse_draft(raw)
+          h,b=g.parse_draft(p.read_text(encoding='utf-8'))
           state=g.load_session(3)
-          ctx=g.build_ctx(state,package=True,actor='GPT');ctx['_body']=b
-          qs=g.review_items(h['类型'],g.sections(b),ctx)
+          ctx=g.build_ctx(state,package=True,actor='GPT')
+          ctx['_body']=b
+          raw=p.read_text(encoding='utf-8'); digest=hashlib.sha256(raw.encode()).hexdigest()
+          q=g.review_items(h['类型'],g.sections(b),ctx)
           pts=g.checkpoints(b,h,g.sections(b),ctx)
-          digest=hashlib.sha256(raw.encode()).hexdigest()
-          can=[{'id':f'K{i+1}','text':x[1]} for i,x in enumerate(g.canaries(digest))]
-          src=g.q_sources(g.rules()); written=g.written_items()
-          rulekeys={k for q in qs for k in src.get(q['编号'],[]) if k in written}
-          for k in ('T019','T054','R030','R036','J22','J32'):
-           if k in written:rulekeys.add(k)
-          rules={k:re.sub(r'\s+',' ',written[k])[:350] for k in sorted(rulekeys)}
-          items=[{'id':q['编号'],'question':q['问题'],'quote':bool(q.get('需引用')),'process':bool(q.get('流程依据')),'canNA':bool(q.get('可不适用'))} for q in qs]
-          checkpoints=[{'id':n,'text':x} for n,x in pts]
-          ref=[{'file':'交接状态.md','line':'1'},{'file':'发送闸门/说明.md','line':'1'},{'file':'进度/讲课框架.md','line':'1'}]
-          task={'student_body':b,'teacher_head':h,'items':items,'checkpoints':checkpoints,'qualification':can,'written_rules':rules,'process_example_locations':ref}
-          instruction=('你是与稿件作者不同的独立数学二审查会话，负责真实逐项、逐处和资格考核。不要调用外部工具。所有资料已附；若资料不足要诚实判不过。'
-          '先逐项判断正文是否数学准确、完整、保护原题且适合手机；每个item不得漏。'
-          '再逐处核算，依据引用本处具体数字或连续原文并写额外复算、前置或条件。'
-          '对标记quote的项，判过必须引正文里长度足够且不同的准确原句；其余判过也要有具体说明。'
-          '流程依据项必须含依据位置，库内文件:整数行号，且解释对本稿适用程度。'
-          '对资格考核K1 K2逐段独立判断；错误要给连续至少8字的错误原话和对应的规则编号；好样例判过。'
-          '仅输出合法JSON对象，不要代码框：{"逐项":{"Q01":{"结论":"过","引用":"完整原文"}},"逐处":{"所以-1":{"结论":"过","依据":"具体复算"}},"考核":{"K1":{"结论":"不过","说明":"原话与准确条文编号"}},"发现的问题":[]};各键都必须包含，且所有项应逐一覆盖。'
-          '请勿因程序要求而虚构合格结论。以下是实际数据：\n'+json.dumps(task,ensure_ascii=False,separators=(',',':')))
-          print('REVIEW_FAST_PROMPT',len(instruction),'QUESTIONS',len(qs),'PTS',len(pts),flush=True)
-          start=time.time()
-          cmd=['copilot','--model','auto','--disable-builtin-mcps','-s','--no-ask-user','-p',instruction]
-          proc=subprocess.run(cmd,capture_output=True,text=True,timeout=250)
-          print('REVIEW_FAST_EXIT',proc.returncode,'SECONDS',int(time.time()-start),'OUTPUT',len(proc.stdout),flush=True)
-          if proc.returncode:
-           print('STDERR',proc.stderr[-1400:],'OUTPUT_TAIL',proc.stdout[-1200:],flush=True);sys.exit(1)
-          output=proc.stdout.strip();output=re.sub('^'+chr(96)*3+r'(?:json)?\s*','',output);output=re.sub(r'\s*'+chr(96)*3+'$','',output)
-          try:rv=json.loads(output)
-          except Exception as e:print('REVIEW_FAST_JSON_ERROR',e,'BODY',output[:1500],flush=True);raise
-          old=g.load_json(g.review_files(p)[0],{})
-          rv.update({'审查版本':2,'规则版本':g.rules_version(state.get('新要求'),h['类型']),
-          '写稿端':'GPT','审查端':'GPT',
-          '写稿会话':old.get('写稿会话'),'写稿人':old.get('写稿人'),
-          '审查会话':'CopilotFastIndependentA-'+os.environ['GITHUB_RUN_ID'],
-          '审查者':'GitHub Copilot 独立会话A（GPT端，只读）',
-          '草稿哈希':digest,'考核池长度':len(g.frozen_pool()),
-          '图文指纹':g.delivery_digest(g.delivery_record(g.prepare_delivery(b,state)))})
+          tests=[{'id':'K'+str(i+1),'text':x[1]} for i,x in enumerate(g.canaries(digest))]
+          allrules=g.written_items()
+          sources=g.q_sources(ctx['rules'])
+          ruleids={src for question in q for src in sources.get(question['编号'],[]) if src in allrules}
+          for k in ('T054','T019','R030','J22','J32'):
+              if k in allrules:ruleids.add(k)
+          prompt={
+              'role':'你是GPT端另一会话的独立审查者，不是作者，必须亲自审查，不能编造通过。核查净题、原题保护、公式可读性和所有规则，逐项逐处给具体理由，允许判不过。',
+              'format':{'逐项':{'Q01':{'结论':'过或不过或不适用','引用':'与原文完全一致的实词（仅判过需要）','说明':'具体原因','依据位置':'只限流程项且库内真实路径:行号'}},'逐处':{'所以-1':{'结论':'过或不过','依据':'本处原文并解释对应条件及复算'}},'考核':{'K1':{'结论':'过或不过','说明':'如不过，准确引用错误文本连续8字和至少一个匹配规则编号'}},'发现的问题':[]},
+              'rule_instruction':'所有逐项与逐处编号必须完整；考核里如好例判过，坏例不过时说明要用真实的违规条款与原句，不能机械猜测。公式按原文含义核查，正文没有回答过程也不能误报独立题泄露。审查者必须区分已有教师示范与学生独立答。不要使用Markdown或代码围栏，只输出一个JSON对象。',
+              'draft':{'header':h,'body':b},
+              'review_questions':q,'checkpoints':pts,'canary_texts':tests,
+              'rule_excerpts':{k:allrules[k] for k in sorted(ruleids)},
+              'process_evidence_examples':['发送闸门/说明.md:1','交接状态.md:1','进度/讲课框架.md:1']
+          }
+          msg=json.dumps(prompt,ensure_ascii=False)
+          print('REAL_REVIEW_INPUT',len(msg),'Q',len(q),'POINTS',len(pts),'TESTS',len(tests),flush=True)
+          p2=subprocess.run(['copilot','-p',msg,'-s','--model','auto','--no-ask-user','--disable-builtin-mcps'],capture_output=True,text=True,timeout=570)
+          print('REAL_REVIEW_RETURN',p2.returncode,'OUTPUT_LEN',len(p2.stdout),flush=True)
+          if p2.returncode:
+              print('REAL_REVIEW_TOOL_ERR',p2.stderr[-1300:],flush=True)
+              sys.exit(p2.returncode)
+          txt=p2.stdout.strip()
+          txt=re.sub('^'+chr(96)*3+r'(?:json)?\s*','',txt)
+          txt=re.sub(r'\s*'+chr(96)*3+'$','',txt)
+          try:
+              rv=json.loads(txt)
+          except Exception as e:
+              print('REAL_REVIEW_BAD_JSON',str(e),txt[:1800],flush=True)
+              sys.exit(3)
+          previous=g.load_json(g.review_files(p)[0],{})
+          rv.update({
+              '审查版本':2,
+              '规则版本':g.rules_version(state.get('新要求'),h['类型']),
+              '写稿端':'GPT','审查端':'GPT','草稿哈希':digest,
+              '写稿人':previous.get('写稿人') or 'GPT-original-day3',
+              '写稿会话':previous.get('写稿会话') or 'GPT-original-day3',
+              '审查会话':os.environ['REVIEW_SESSION']+'-'+os.environ['GITHUB_RUN_ID'],
+              '审查者':'GitHub Copilot GPT端独立会话 '+os.environ['REVIEW_SESSION'],
+              '考核池长度':len(g.frozen_pool()),
+              '图文指纹':g.delivery_digest(g.delivery_record(g.prepare_delivery(b,state)))
+          })
           ctx['本稿回执版本']=rv['规则版本']
-          errs=g.validate_review(rv,digest,b,h,g.sections(b),h['类型'],ctx)
-          print('REVIEW_FAST_OUTPUT_ITEMS',len(rv.get('逐项',{})),len(rv.get('逐处',{})),len(rv.get('考核',{})),flush=True)
-          print('REVIEW_FAST_GATE_ERRORS',len(errs),flush=True)
-          for e in errs[:24]:print('GATE_REJECT',e,flush=True)
-          print('REVIEW_FAST_AI_FLAGS',rv.get('发现的问题'),flush=True)
-          if errs:sys.exit(2)
-          print('REVIEW_FAST_FULL_PASS',p,flush=True)
-          
+          errors=g.validate_review(rv,digest,b,h,g.sections(b),h['类型'],ctx)
+          print('REAL_REVIEW_VERDICTS',len(rv.get('逐项',{})),len(rv.get('逐处',{})),len(rv.get('考核',{})),flush=True)
+          print('REAL_REVIEW_ERRORS',len(errors),flush=True)
+          for x in errors[:25]: print('REVIEW_ERROR',x,flush=True)
+          print('REAL_REVIEW_FINDINGS',rv.get('发现的问题'),flush=True)
+          if errors:sys.exit(4)
+          target=pathlib.Path('/tmp')/(os.environ['REVIEW_SESSION']+'.json')
+          target.write_text(json.dumps(rv,ensure_ascii=False,indent=2),encoding='utf-8')
+          print('REAL_REVIEW_VALID',target,flush=True)
           PY
+      - uses: actions/upload-artifact@v4
+        if: success()
+        with:
+          name: math2-true-review-\${{ matrix.session }}
+          path: /tmp/reviewer-*.json
+          retention-days: 2
