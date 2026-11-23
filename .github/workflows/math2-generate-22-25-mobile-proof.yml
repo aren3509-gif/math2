@@ -1,0 +1,78 @@
+name: Math2 Day3 Net Question 22 25 Original Phone Renderer Evidence
+on:
+  push:
+    branches: [chat-gate-probe-20261123]
+    paths: ['.github/workflows/math2-generate-22-25-mobile-proof.yml']
+permissions:
+  contents: write
+jobs:
+  screenshots:
+    runs-on: ubuntu-latest
+    timeout-minutes: 14
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: true
+      - name: Render exact candidate mathematical formulas on 320-430px phone preview
+        run: |
+          set -euo pipefail
+          git fetch origin main maintenance/math2-day3-mobile-proof-22-25-20261124
+          git checkout -B maintenance/math2-day3-mobile-proof-22-25-20261124 origin/maintenance/math2-day3-mobile-proof-22-25-20261124
+          git config user.name 'Math2 ChatGPT'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends fonts-noto-cjk >/dev/null
+          python3 -m pip install -r 发送闸门/核算依赖.txt -q
+          npm ci --prefix 发送闸门 --no-audit --no-fund
+          npm exec --prefix 发送闸门 -- playwright install chromium
+          python3 - <<'PY'
+          import hashlib,json,subprocess
+          from pathlib import Path
+          import 发送闸门 as g
+          d=g.PREP_DIR/'第03天'
+          drafts=g.prepared_drafts(d)
+          assert len(drafts)==63
+          st=g.load_session(3)
+          output=Path('审查证据/第03天/手机呈现/净题22和25')
+          output.mkdir(parents=True,exist_ok=True)
+          manifest=[]
+          for idx in (22,25):
+              p,h,b=drafts[idx-1]
+              rendered=[]
+              images=[x for x in g.delivery_plan(b) if x[0]=='图']
+              for kind,body_part in images:
+                  assert g.delivery_asset(body_part).is_file()
+              for k,(kind,content) in enumerate(g.delivery_plan(b),1):
+                  if kind=='图':continue
+                  formulas=[]
+                  def reserve(m):
+                      display,tex,_=g.math_spans(m.group())[0]
+                      formulas.append({'display':display,'tex':tex})
+                      return 'MATHSLOT'+str(len(formulas)-1)+'END'
+                  text=g.MATH_RE.sub(reserve,content)
+                  dst=output/f'第{idx:02d}份-390像素-正文{k}.png'
+                  rendered.append({'text':text,'formulas':formulas,'path':str(dst)})
+              assert rendered,idx
+              proc=subprocess.run(['node',str(g.GATE/'手机呈现.cjs')],
+                 cwd=g.ROOT, input=json.dumps({'segments':rendered},ensure_ascii=False),
+                 capture_output=True,text=True,timeout=120)
+              assert proc.returncode==0,proc.stderr[-1200:]
+              assert all(Path(x['path']).is_file() and Path(x['path']).read_bytes()[:8]==b'\x89PNG\r\n\x1a\n' for x in rendered)
+              screenshot_files=[{'file':x['path'],'sha256':hashlib.sha256(Path(x['path']).read_bytes()).hexdigest(),'bytes':Path(x['path']).stat().st_size} for x in rendered]
+              manifest.append({'piece':idx,'draft':p.relative_to(g.ROOT).as_posix(),
+               'draft_sha256':hashlib.sha256(p.read_bytes()).hexdigest(),'rule_version':g.rules_version(st.get('新要求'),h['类型']),
+               'render_tool':'原发送闸门/手机呈现.cjs，KaTeX+Playwright',
+               'checked_viewports':[320,360,390,430],'screenshot_at':390,
+               'note':'本证据为原渲染器的本地窄屏预览，不冒充用户实际手机App已发送的屏幕截图',
+               'screenshots':screenshot_files})
+              print('MATH2_ORIGINAL_MOBILE_PROOF='+json.dumps(manifest[-1],ensure_ascii=False),flush=True)
+          (output/'manifest.json').write_text(json.dumps(manifest,ensure_ascii=False,indent=2)+'\n',encoding='utf8')
+          PY
+          git diff --check
+          git add -- 审查证据/第03天/手机呈现/净题22和25
+          git diff --cached --check
+          git commit -m '隔离证据：原手机渲染器逐件校验22与25净题公式并保留390像素截图'
+          git push origin HEAD:refs/heads/maintenance/math2-day3-mobile-proof-22-25-20261124
+          echo "MATH2_MOBILE_PROOF_COMMIT=$(git rev-parse HEAD)"
+          echo "MATH2_MOBILE_PROOF_REMOTE=$(git ls-remote origin refs/heads/maintenance/math2-day3-mobile-proof-22-25-20261124)"
