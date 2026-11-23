@@ -49,7 +49,7 @@ jobs:
           cases=g.canaries(hashlib.sha256(raw.encode()).hexdigest())
           source_map=g.q_sources(ctx['rules'])
           rule_ids={k for q in questions for k in source_map.get(q['编号'],[])}
-          for name,txt,src in cases:
+          for kid,(name,txt,src) in cases:
               if src=='好样例':continue
               rule_ids.update(re.findall(r'T\d{3}|J\d{2}|R\d{3}|框架\d+|核对\d+',src))
           written=g.written_items()
@@ -60,7 +60,7 @@ jobs:
            '教师稿头（不给学生）':header,
            '逐项':[{'编号':q['编号'],'问题':q['问题'],'需引用':bool(q.get('需引用')),'可不适用':bool(q.get('可不适用')),'需流程依据':bool(q.get('流程依据'))} for q in questions],
            '逐处':[{'编号':k,'待核原文':t} for k,t in checkpoints],
-           '资格考核':[{'编号':f'K{i+1}','待核原文':x[1]} for i,x in enumerate(cases)],
+           '资格考核':[{'编号':kid,'待核原文':record[1]} for kid,record in cases],
            '当前对应条文摘录':rule_excerpt,
            '手机实际排版文本':[{'种类':k,'内容':v} for k,v in delivery if k=='文字'],
            '备课交接与学生实际停点原文':handoff,
