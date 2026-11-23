@@ -1,0 +1,56 @@
+name: Math2 Independent B Reviewer - Per-Question 2B Real Gate Smoke
+on:
+  push:
+    branches: [chat-gate-probe-20261123]
+    paths: ['.github/workflows/math2-granular-2b-smoke.yml']
+permissions:
+  contents: read
+jobs:
+  genuine-b-review:
+    runs-on: ubuntu-latest
+    timeout-minutes: 32
+    steps:
+      - uses: actions/checkout@v4
+        with: {fetch-depth: 0}
+      - name: Read unchanged original gate and fixed source
+        run: |
+          set -euo pipefail
+          cp .github/scripts/math2-review/granular_reviewer.py /tmp/math2-granular-reviewer.py
+          git fetch origin main
+          git checkout --detach origin/main
+          python3 -m pip install -r 发送闸门/核算依赖.txt -q
+          npm ci --prefix 发送闸门 --no-audit --no-fund
+          npm exec --prefix 发送闸门 -- playwright install chromium
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends fonts-noto-cjk >/dev/null
+          echo ORIGINAL_GATE_HEAD="$(git rev-parse HEAD)"
+      - name: Run independent local open-weight model
+        run: |
+          set -euo pipefail
+          curl -fsSL https://ollama.com/install.sh -o /tmp/install-ollama.sh
+          sh /tmp/install-ollama.sh
+          nohup ollama serve >/tmp/math2-ollama.log 2>&1 &
+          for i in $(seq 1 40); do
+            curl -sf http://127.0.0.1:11434/api/tags >/dev/null && break
+            sleep 2
+          done
+          ollama pull qwen3-vl:2b-instruct
+      - name: Genuine independent second-reviewer, every applicable Q and canary
+        env:
+          MATH2_REVIEW_SIDE: B
+          MATH2_REVIEW_INDEX: '2'
+          MATH2_REVIEW_MODEL: qwen3-vl:2b-instruct
+        run: |
+          set -euo pipefail
+          export PYTHONPATH="$GITHUB_WORKSPACE"
+          python3 -u /tmp/math2-granular-reviewer.py
+      - name: Archive actual verdicts and rejection reasons
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: math2-independent-B-2B-item02-verdict
+          path: |
+            /tmp/math2-granular/receipt.json
+            /tmp/math2-granular/candidate.json
+            /tmp/math2-granular/issues.json
+          retention-days: 7
