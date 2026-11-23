@@ -53,30 +53,50 @@ context={
     "未完成边界":"没有声称63件新版本双审完成，没有报开课，日结与学生进度未修改，授课权仍在原GPT持权会话",
     "当前用户指令":"数学二需正常聊天模式按照真实规则过闸；本批最终必须用原协作同步.py save dry-run及正式save经远端读回，未经审核不能提前推送。",
 }
-# 提供逐字节从当前真实工作区读取、带行号和哈希的独立审查材料；不预设“通过”结论。
+# 如实从本次工作区读取校验材料和行号；每一项均配真实文件而非口头宣称。
 source_paths=[
-  '发送闸门.py','发送闸门/规则文件指纹.json','发送闸门/说明.md',
+  '发送闸门.py','发送闸门/说明.md',
   '系统原件/方案/教学规则.md','进度/讲课框架.md',
   '系统原件/学习记录/教师问题与整改表.md',
   '系统原件/学习记录/教学问题与改进记录.md',
-  '系统原件/方案/课堂执行/课堂发送前核对.md',
+  '系统原件/方案/系统维护/系统问题与整改表.md',
+  '系统原件/学习记录/系统状态.json',
   '交接状态.md','授课权.json',
   '进度/第3天规则迁移真实维护记录.md',
-  'tests/test_day3_versioned.py']
+  'tests/test_day3_versioned.py',
+  'tests/test_day3_mobile.py',
+  '发送闸门/备课/第03天/再版/05-D03-concept-03-2-讲解.md',
+  '发送闸门/备课/第03天/再版/10-D03-concept-03-5-讲解.md'
+]
+anchors={
+  '发送闸门.py':('def package_files','def process_save_problems','def verify_prepared_drafts','def replay_problems','def check_delivery'),
+  '系统原件/学习记录/教师问题与整改表.md':('J37','J51','第3天第17条'),
+  '系统原件/学习记录/教学问题与改进记录.md':('T074','T075','第3天第17条'),
+  '系统原件/方案/系统维护/系统问题与整改表.md':('S27','S40','S55','第3天手机端'),
+  '进度/第3天规则迁移真实维护记录.md':('本批次归属','三表','同类传播','尚欠','实测','正式'),
+  '系统原件/学习记录/系统状态.json':('activeMaintenance','currentTask'),
+  '交接状态.md':('第3天第17条','D03-17-01','暂停日结'),
+}
 evidence={}
 for rel in source_paths:
-    path=g.ROOT/rel
-    if not path.is_file():continue
-    try:lines=path.read_text(encoding='utf-8-sig').splitlines()
-    except (UnicodeError,OSError):continue
-    related=('第3天','第17条','讲解','流程','审查','维护','实物','保存','归档','回归','错误','历史','发前','原件','备课')
-    positions=set(range(min(len(lines),25)))
-    positions.update(i for i,line in enumerate(lines) if any(k in line for k in related))
-    selected=[f'{i+1}: {lines[i][:320]}' for i in sorted(positions)[:65]]
-    evidence[rel]={'sha256':hashlib.sha256(path.read_bytes()).hexdigest(),
-                   'total_lines':len(lines),'numbered_lines':selected}
-context['来自真实工作区逐文件读取的有效证据']=evidence
-context['独立审查须实际打开并读取的文件']=source_paths
+    p=g.ROOT/rel
+    if not p.is_file():continue
+    try:lines=p.read_text(encoding='utf-8-sig').splitlines()
+    except (OSError,UnicodeError):continue
+    needles=anchors.get(rel,('第3天','审查','保存','回归','原始','当前'))
+    indices=[i for i,line in enumerate(lines) if any(k in line for k in needles)]
+    selected=set(range(min(4,len(lines))))
+    selected.update(indices[:6])
+    selected.update(indices[-9:])
+    source_bytes=p.read_bytes()
+    evidence[rel]={
+      'sha256':hashlib.sha256(source_bytes).hexdigest(),
+      'numbered_lines':[f'{i+1}: {lines[i][:240]}' for i in sorted(selected)[:20]],
+      'total_lines':len(lines)
+    }
+context['已从真实工作区读取的行号证据']=evidence
+context['独立审核必核原件路径']=source_paths
+context['本批办理顺序和未发生事项']='现在先独立核验维护差分；只有核验通过后才执行save、63件分别双审、封存和开课。将未来待完成事项如实标待办，不能说已经通过；对不属于本次准备保存阶段的日结或释放义务，须查实适用条件后独立判定不适用，而非为通过假称完成。'
 rules={}
 for q in qs:
     key=q["编号"].removeprefix("流程·")
