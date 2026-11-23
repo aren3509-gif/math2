@@ -52,10 +52,14 @@ def wide_choices(body):
  return updated.replace('【思路】',lead+'【思路】',1)
 
 def fix05(body):
- old=(r'$$'+'\n'+r'C=\begin{pmatrix}1&1\\0&1\end{pmatrix},'+'\n'+r'\qquad D=\begin{pmatrix}1&0\\0&0\end{pmatrix}.'+'\n'+r'$$')
- new=(r'$$'+'\n'+r'C=\begin{pmatrix}1&1\\0&1\end{pmatrix}'+'\n'+r'$$'+'\n\n'+r'$$'+'\n'+r'D=\begin{pmatrix}1&0\\0&0\end{pmatrix}'+'\n'+r'$$')
- if old not in body:raise RuntimeError('05矩阵对照原式与核对内容不一致')
- return body.replace(old,new,1)
+ # 该份现行修订稿已将 C、D 拆成两段，但仍使用单美元作为大矩阵，
+ # 换成独立展示公式以避免手机inline公式超宽；保留所有4格。
+ one = "$\n"+r"C=\begin{pmatrix}1&1\\0&1\end{pmatrix}"+"\n$"
+ two = "$\n"+r"D=\begin{pmatrix}1&0\\0&0\end{pmatrix}."+"\n$"
+ if one not in body or two not in body:
+  raise RuntimeError('05 的 C/D 数学示范矩阵与现行修订稿不一致')
+ return body.replace(one,"$$\n"+r"C=\begin{pmatrix}1&1\\0&1\end{pmatrix}"+"\n$$",1).replace(
+  two,"$$\n"+r"D=\begin{pmatrix}1&0\\0&0\end{pmatrix}."+"\n$$",1)
 
 def fix26(body):
  return split_joint_blocks(wide_choices(body))
