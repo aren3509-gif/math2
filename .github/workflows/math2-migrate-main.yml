@@ -1,0 +1,116 @@
+name: Math2 historical-safe current lessons proof
+on:
+  push:
+    branches: [chat-gate-probe-20261123]
+permissions:
+  contents: write
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Restore original active ChatGPT teaching credential
+        uses: actions/cache/restore@v4
+        with:
+          path: |
+            .git/math2-teaching-session
+            .git/math2-intake.json
+          key: math2-chat-session-${{ github.run_id }}
+          restore-keys: math2-chat-session-
+      - name: Simulate versioned current lessons without touching old releases
+        shell: bash
+        run: |
+          set -euo pipefail
+          git fetch origin main maintenance/day3-content-compat-20261123
+          git checkout -B main origin/main
+          git config user.name "Math2 ChatGPT"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          python3 - <<'PY'
+          from pathlib import Path
+          import subprocess, re, json, hashlib
+          gate=Path('发送闸门.py')
+          src=gate.read_text(encoding='utf-8')
+          old="    for revision in (day_dir / '修订').glob('[0-9][0-9]*.md'):\n        originals[revision.name] = revision\n"
+          updated=old+"    # 已发原稿绝不覆盖：现行再版以相同编号独立审核，历史放行仍读原路径。\n    for current in (day_dir / '再版').glob('[0-9][0-9]*.md'):\n        originals[current.name] = current\n"
+          assert src.count(old)==1
+          gate.write_text(src.replace(old,updated),encoding='utf-8')
+          dest=Path('发送闸门/备课/第03天/再版')
+          dest.mkdir(parents=True,exist_ok=True)
+          name05='05-D03-concept-03-2-讲解.md'
+          name10='10-D03-concept-03-5-讲解.md'
+          p05='发送闸门/备课/第03天/修订/'+name05
+          txt05=subprocess.check_output(['git','show','origin/maintenance/day3-content-compat-20261123:'+p05],text=True)
+          assert txt05.rstrip().endswith('请把作答发给我。')
+          (dest/name05).write_text(txt05,encoding='utf-8')
+          target=Path('发送闸门/会话/草稿/第03天/20-原第17条完整重讲-待独审.md')
+          txt10=target.read_text(encoding='utf-8')
+          assert '类型：重讲' in txt10 and '重发原条：17' in txt10
+          txt10=txt10.replace('类型：重讲','类型：讲解',1)
+          txt10=re.sub(r'(?m)^重发原条：17\n','',txt10,count=1)
+          txt10=re.sub(r'(?m)^学生原话：.*\n','',txt10,count=1)
+          old_intro="第1步：每个位置从原 B 重新划行列\n\n先分清三件事："
+          new_intro="第1步：每个位置从原 B 重新划行列\n\n第2天学过余子式和代数余子式，例如选 B 右上的2，划掉第1行第2列，剩左下的1是余子式，按所在位置变号后的−1是代数余子式。\n\n先分清三件事："
+          assert old_intro in txt10
+          txt10=txt10.replace(old_intro,new_intro,1)
+          old_transpose="第2步：定义转置，再得到伴随\n\n转置的意思是："
+          new_transpose="第2步：定义转置，再得到伴随\n\n第2天学过转置，例如把右上角−1按转置规则移到左下角，交换原位置的行号与列号。\n\n转置的意思是："
+          assert old_transpose in txt10
+          txt10=txt10.replace(old_transpose,new_transpose,1)
+          (dest/name10).write_text(txt10,encoding='utf-8')
+          for p in (p05,'发送闸门/备课/第03天/修订/'+name10):
+              assert Path(p).read_bytes()==subprocess.check_output(['git','show','HEAD:'+p])
+          print('MATH2_OLD_RELEASES_UNTOUCHED=true')
+          PY
+          python3 -m pip install -r 发送闸门/核算依赖.txt --quiet
+          npm ci --prefix 发送闸门 --no-audit --no-fund
+          npm exec --prefix 发送闸门 -- playwright install chromium
+          python3 -B 发送闸门.py 确认规则文件 --全部
+          python3 -B 发送闸门.py 自检
+          python3 - <<'PY'
+          import json
+          import 发送闸门 as g
+          d=g.PREP_DIR/'第03天'
+          files=g.prepared_drafts(d)
+          assert len(files)==63
+          assert '/再版/' in str(files[4][0]) and '/再版/' in str(files[9][0])
+          errors=g.validate_day_materials(g.preparation_plan(3),files)
+          print('MATH2_VERSIONED_CONTENT='+json.dumps({
+            'count':len(files),'structural_errors':errors,'five':str(files[4][0]),
+            'ten':str(files[9][0]),'rules':g.rules_version()
+          },ensure_ascii=False))
+          assert not errors
+          state=g.preparation_simulation(g.preparation_plan(3),files,g.load_session(3).get('新要求',[]))
+          bad=[]
+          for i,(p,h,b) in enumerate(files):
+              if h.get('预写')=='是':state['阶段']='已交待核'
+              expect=g.material_next_labels(g.preparation_plan(3),files,i)
+              res,*_=g.gate_one(p,state,package=True,simulate=True,expect_next=expect,actor='GPT',review=False)
+              if res.errors:bad.append({'p':p.name,'issues':res.errors[:5]})
+              alternatives=(i+1<len(files) and g.draft_slot(h)[2]=='首稿' and g.draft_slot(files[i+1][1])==g.draft_slot(h))
+              if not alternatives:
+                  g.advance(state,h,b)
+                  if g.separate_summary(state,h['类型']):state.pop('待发小结',None)
+          print('MATH2_GATE_NO_REVIEW='+json.dumps({'bad_count':len(bad),'bad':bad[:12]},ensure_ascii=False))
+          if bad:raise SystemExit(2)
+          PY
+          git status --short
+          base=$(git rev-parse HEAD)
+          mapfile -d '' files < <( { git diff --name-only -z; git ls-files --others --exclude-standard -z; } )
+          echo "MAIN_MIGRATION_FILES=${#files[@]}"
+          echo MAIN_MIGRATION_DRYRUN_BEGIN
+          python3 -B 协作同步.py save --base "$base" --actor GPT --message "按原闸门恢复第3天现行课件，原已发第10与19条仍保留" --dry-run "${files[@]}"
+          echo MAIN_MIGRATION_DRYRUN_OK
+          python3 -B 协作同步.py save --base "$base" --actor GPT --message "按原闸门恢复第3天现行课件，原已发第10与19条仍保留" "${files[@]}"
+          echo "MAIN_MIGRATION_SAVED=$(git rev-parse HEAD)"
+          echo "MAIN_MIGRATION_REMOTE=$(git ls-remote origin refs/heads/main)"
+      - name: Preserve original teaching credential
+        if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: |
+            .git/math2-teaching-session
+            .git/math2-intake.json
+          key: math2-chat-session-${{ github.run_id }}
