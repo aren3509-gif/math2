@@ -12,7 +12,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        side: [A]
+        side: [A, B]
         item: [2]
     steps:
       - uses: actions/checkout@v4
@@ -45,8 +45,8 @@ jobs:
       - name: Genuine independent review of each original Q checkpoint and canary
         shell: bash
         env:
-          MATH2_REVIEW_SIDE: \${{ matrix.side }}
-          MATH2_REVIEW_INDEX: \${{ matrix.item }}
+          MATH2_REVIEW_SIDE: ${{ matrix.side }}
+          MATH2_REVIEW_INDEX: ${{ matrix.item }}
           MATH2_REVIEW_MODEL: qwen3-vl:4b-instruct
         run: |
           set -euo pipefail
@@ -56,7 +56,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: math2-granular-pilot-\${{ matrix.side }}-\${{ matrix.item }}
+          name: math2-granular-pilot-${{ matrix.side }}-${{ matrix.item }}
           path: |
             /tmp/math2-granular/receipt.json
             /tmp/math2-granular/candidate.json
