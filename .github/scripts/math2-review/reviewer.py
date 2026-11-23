@@ -86,6 +86,39 @@ planned = {"课前固定顺序号": INDEX, "整日共": len(drafts),
            "真正正在上的位置": state.get("位置"),
            "备注": "课前备课的第60件不是第60条已发教学消息；其提交和学习完成状态不能推定"}
 mobile = gate.prepare_delivery(body, state, render=False)
+# 使用仓库自己的KaTeX + Playwright手机呈现器，在320/360/390/430px分别检查后留390px实图。
+segments = []
+attachments = []
+for partnum,(kind,content) in enumerate(gate.delivery_plan(body),1):
+    if kind == "图":
+        original_asset = gate.delivery_asset(content)
+        if original_asset.suffix.lower() in (".png",".jpg",".jpeg",".webp",".gif"):
+            attachments.append(str(original_asset.resolve()))
+        else:
+            raise ValueError("独审无法实看原题附件格式：" + str(original_asset))
+        continue
+    formulas = []
+    def reserve_math(match):
+        display, expression, _ = gate.math_spans(match.group())[0]
+        formulas.append({"display": display, "tex": expression})
+        return "MATHSLOT" + str(len(formulas)-1) + "END"
+    text_for_image = gate.MATH_RE.sub(reserve_math, content)
+    preview_path = OUT / ("phone-render-%02d.png" % partnum)
+    segments.append({"text": text_for_image, "formulas": formulas, "path": str(preview_path)})
+    attachments.append(str(preview_path))
+if segments:
+    rendering = subprocess.run(
+        ["node", str(gate.GATE/"手机呈现.cjs")],
+        input=json.dumps({"segments": segments}, ensure_ascii=False),
+        text=True, capture_output=True, cwd=ROOT, timeout=130
+    )
+    if rendering.returncode:
+        print("SDK_MOBILE_RENDER_ERROR=" + rendering.stderr[-1900:],flush=True)
+        raise SystemExit(6)
+if not attachments or any(not Path(p).is_file() for p in attachments):
+    raise SystemExit("未生成可供独审实看的实际窄屏图文")
+(OUT/"attachments.json").write_text(json.dumps(attachments,ensure_ascii=False),encoding="utf-8")
+print("SDK_MOBILE_RENDER_OK=" + json.dumps({"attachments":len(attachments),"viewports":[320,360,390,430]},ensure_ascii=False),flush=True)
 oldfiles = gate.review_files(path)
 if not oldfiles:
     oldfiles = gate.review_files(path.parent.parent / path.name)
@@ -109,6 +142,7 @@ payload = {
     ],
     "审查证据资料（带真实路径行号）": evidence,
     "备课日表阶段事实": planned,
+    "手机窄屏真实渲染证据": {"渲染器":"发送闸门/手机呈现.cjs","已测试像素宽度":[320,360,390,430],"附上视觉截图数量":len(attachments),"说明":"本地浏览器公式实图，不能代表未读回的ChatGPT手机UI；审查者须实看附件"},
     "实际手机待发文本": [
         {"类型": kind, "内容": content}
         for kind, content in mobile if kind == "文字"
@@ -126,6 +160,7 @@ payload = {
 instruction = (
     "你是GPT数学二负责端的独立审查会话，不是稿件作者，现进行真正课前双审中的一次。"
     "逐项、逐处、资格考核均须仔细核查本文件和证据；不许为通过闸门编造数学结论或学习记录。"
+    "本次已附经仓库自己的浏览器渲染器320至430像素宽度校验过的390像素截图及原始题图；必须实际观察附件中的公式和文字，不能仅凭源码推测手机可读性，也不应将窄屏浏览器预览冒称ChatGPT手机端实发。"
     "逐项中需引用的，判过时须引用学生正文连续足够长且不同的真实原话；"
     "若没有该情况且规则允许不适用，应说明为什么；其他情况按实际判断。"
     "逐处需要引用该处独有的公式/数字/原词和独立复算、条件、来源；不能照抄同一依据。"
