@@ -1,0 +1,69 @@
+name: Math2 Day3 17 Full Reissue Four Cofactor Diagrams - Isolated Review Candidate
+on:
+  push:
+    branches: [chat-gate-probe-20261123]
+    paths: ['.github/workflows/math2-day3-reissue17-four-cell-fix-pilot.yml']
+permissions:
+  contents: write
+jobs:
+  build-candidate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 17
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: true
+      - name: Build mathematically exact diagrams and audited redraft in separate branch
+        shell: bash
+        run: |
+          set -euo pipefail
+          cp .github/scripts/math2-review/prepare_reissue17_four_diagrams.py /tmp/math2-fix-reissue17.py
+          git fetch origin main maintenance/math2-day3-reissue17-four-grid-20261124
+          git checkout -B maintenance/math2-day3-reissue17-four-grid-20261124 origin/maintenance/math2-day3-reissue17-four-grid-20261124
+          git config user.name 'Math2 ChatGPT'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends fonts-noto-cjk >/dev/null
+          python3 -m pip install pillow -q
+          python3 -B /tmp/math2-fix-reissue17.py
+          python3 -m pip install -r 发送闸门/核算依赖.txt -q
+          npm ci --prefix 发送闸门 --no-audit --no-fund
+          npm exec --prefix 发送闸门 -- playwright install chromium
+          python3 -B 发送闸门.py 自检
+          python3 - <<'PY'
+          import json,hashlib
+          from pathlib import Path
+          import 发送闸门 as g
+          p=Path('发送闸门/会话/草稿/第03天/20-原第17条完整重讲-待独审.md')
+          h,b=g.parse_draft(p.read_text(encoding='utf8'))
+          assert h['类型']=='重讲' and h['重发原条']=='17'
+          st=g.load_session(3)
+          res,*rest=g.gate_one(p,st,package=False,simulate=True,actor='GPT',review=False)
+          print('MATH2_REISSUE_REDRAFT_BODY_GATE='+json.dumps({'passed':res.ok,'errors':res.errors},ensure_ascii=False),flush=True)
+          if not res.ok:raise SystemExit(2)
+          images=[g.delivery_asset(x) for kind,x in g.delivery_plan(b) if kind=='图']
+          assert len(images)==4,len(images)
+          assert all(x.is_file() and x.read_bytes()[:8]==b'\x89PNG\r\n\x1a\n' for x in images)
+          for x in images:
+              assert x.stat().st_size>10000,x
+          delivery=g.prepare_delivery(b,st,render=False)
+          print('MATH2_REISSUE_REDRAFT_MOBILE='+json.dumps({
+            'images':len(images),'file':p.as_posix(),'sha256':hashlib.sha256(p.read_bytes()).hexdigest(),
+            'image_sha256':[hashlib.sha256(x.read_bytes()).hexdigest() for x in images],
+            'delivery_digest':g.delivery_digest(g.delivery_record(delivery)),
+            'rule_version':g.rules_version(st.get('新要求'),h['类型']),
+          },ensure_ascii=False),flush=True)
+          PY
+          git diff --check
+          git status --short
+          git add -- '发送闸门/会话/草稿/第03天/20-原第17条完整重讲-待独审.md' \
+            '发送闸门/备课/第03天/配图/第3天-伴随余子式-左上-逐格划行列.png' \
+            '发送闸门/备课/第03天/配图/第3天-伴随余子式-左下-逐格划行列.png' \
+            '发送闸门/备课/第03天/配图/第3天-伴随余子式-右下-逐格划行列.png'
+          git diff --cached --check
+          [ "$(git diff --cached --name-only | wc -l)" -eq 4 ]
+          git commit -m '候选修复：原第17条逐格补三张余子式图及因果思路，待独立重审'
+          git push origin HEAD:refs/heads/maintenance/math2-day3-reissue17-four-grid-20261124
+          echo "MATH2_NEW_REISSUE17_CANDIDATE_SHA=$(git rev-parse HEAD)"
+          echo "MATH2_REISSUE17_REMOTE=$(git ls-remote origin refs/heads/maintenance/math2-day3-reissue17-four-grid-20261124)"
