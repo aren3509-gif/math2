@@ -5,7 +5,9 @@ const client=new CopilotClient();
 try {
   await client.start();
   const session=await client.createSession({model:'auto'});
-  const reply=await session.sendAndWait({prompt},220000);
+  const paths=fs.existsSync('/tmp/math2-review-sdk/attachments.json')?JSON.parse(fs.readFileSync('/tmp/math2-review-sdk/attachments.json','utf8')):[];
+  const attachments=paths.map(path=>({type:'file',path,displayName:path.split('/').pop()}));
+  const reply=await session.sendAndWait({prompt,attachments},220000);
   const data=reply?.data?.content||'';
   fs.writeFileSync('/tmp/math2-review-sdk/raw.txt',data);
   fs.writeFileSync('/tmp/math2-review-sdk/session.txt',session.sessionId||'unavailable');
