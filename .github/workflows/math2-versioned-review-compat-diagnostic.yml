@@ -1,0 +1,49 @@
+name: Math2 Versioned Router Review Compatibility Diagnostic - No Writes
+on:
+  push:
+    branches: [chat-gate-probe-20261123]
+    paths: ['.github/workflows/math2-versioned-review-compat-diagnostic.yml']
+permissions:
+  contents: read
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Compare old-versus-candidate original gate review bindings
+        run: |
+          set -euo pipefail
+          git fetch origin main maintenance/chat-day3-20261124-versioned-prep
+          for ref in main maintenance/chat-day3-20261124-versioned-prep; do
+            git checkout --detach "origin/$ref"
+            echo "MATH2_REVIEW_COMPAT_REF=$ref $(git rev-parse HEAD)"
+            python3 - <<'PY'
+          import json
+          import 发送闸门 as g
+          state=g.load_session(3)
+          d=g.PREP_DIR/'第03天'
+          out={}
+          for typ in ('净题','讲解','核答'):
+              out[typ]=g.rules_version(state.get('新要求'),typ)
+          path=d/'16-D03-question-01-1-净题.md'
+          h,b=g.parse_draft(path.read_text(encoding='utf8'))
+          ctx=g.build_ctx(state,package=True,actor='GPT');ctx['_body']=b
+          actual=g.review_files(path,actor='GPT')
+          accepted=[]
+          for f in actual:
+              rec=g.load_json(f,{})
+              cc=dict(ctx,本稿回执版本=rec.get('规则版本'))
+              errors=g.validate_review(rec,g.sha256(path.read_bytes()),b,h,g.sections(b),h['类型'],cc)
+              if not errors:accepted.append(f.name)
+          print("MATH2_REVIEW_COMPAT="+json.dumps({
+           "version":out,"base_version":g.rules_version(),
+           "main_receipt_versions":[g.load_json(f,{}).get('规则版本') for f in actual],
+           "valid_with_recorded_version":accepted,
+           "genuine_bindable":g.receipt_version(path,state.get('新要求'),h['类型'],'GPT'),
+           "requires_version":g.rules_version(state.get('新要求'),h['类型'])
+          },ensure_ascii=False),flush=True)
+          PY
+          done
