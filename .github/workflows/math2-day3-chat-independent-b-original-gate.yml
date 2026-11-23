@@ -1,0 +1,41 @@
+name: ChatGPT independent B review: day3 items 16 and 19, original gate read-only
+on:
+  push:
+    branches:
+      - review/chatgpt-independent-b-day3-16-19-20261124
+permissions:
+  contents: read
+jobs:
+  gate-readonly:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Original gate review packet
+        shell: bash
+        run: |
+          python3 -u -B 发送闸门.py 审查包 \
+            发送闸门/备课/第03天/16-D03-question-01-1-净题.md \
+            发送闸门/备课/第03天/19-D03-question-04-1-净题.md --封存
+      - name: Actual original gate, read-only review validation
+        if: always()
+        shell: bash
+        run: |
+          python3 -u -B - <<'PY'
+          import importlib.util
+          from pathlib import Path
+          spec=importlib.util.spec_from_file_location('gate_original','发送闸门.py')
+          gate=importlib.util.module_from_spec(spec)
+          spec.loader.exec_module(gate)
+          state=gate.load_session(3) or {'天':3}
+          paths=[
+              '发送闸门/备课/第03天/16-D03-question-01-1-净题.md',
+              '发送闸门/备课/第03天/19-D03-question-04-1-净题.md',
+          ]
+          for p in paths:
+              result,header,body,raw,ctx=gate.gate_one(Path(p),state,package=True,simulate=True,actor='GPT')
+              print('ORIGINAL_GATE_RESULT',p,'PASS' if result.ok else 'FAIL',flush=True)
+              for x in result.problems:
+                  print('ORIGINAL_GATE_PROBLEM',repr(x),flush=True)
+          PY
