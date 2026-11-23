@@ -29,15 +29,35 @@
 
 2023年数学二第8题：
 
-设 $A,B$ 为 $n$ 阶可逆矩阵，$E$ 为 $n$ 阶单位矩阵，$M^*$ 为矩阵 $M$ 的伴随矩阵，则 $\begin{pmatrix}A&E\\O&B\end{pmatrix}^*=$（ ）。
+设 $A,B$ 为 $n$ 阶可逆矩阵，$E$ 为 $n$ 阶单位矩阵，$M^*$ 为矩阵 $M$ 的伴随矩阵，则下面这个伴随矩阵等于哪一项（ ）：
 
-A. $\begin{pmatrix}|A|B^*&-B^*A^*\\O&|B|A^*\end{pmatrix}$
+\[
+\begin{pmatrix}A&E\\O&B\end{pmatrix}^*
+\]
 
-B. $\begin{pmatrix}|A|B^*&-A^*B^*\\O&|B|A^*\end{pmatrix}$
+A.
 
-C. $\begin{pmatrix}|B|A^*&-B^*A^*\\O&|A|B^*\end{pmatrix}$
+\[
+\begin{pmatrix}|A|B^*&-B^*A^*\\O&|B|A^*\end{pmatrix}
+\]
 
-D. $\begin{pmatrix}|B|A^*&-A^*B^*\\O&|A|B^*\end{pmatrix}$
+B.
+
+\[
+\begin{pmatrix}|A|B^*&-A^*B^*\\O&|B|A^*\end{pmatrix}
+\]
+
+C.
+
+\[
+\begin{pmatrix}|B|A^*&-B^*A^*\\O&|A|B^*\end{pmatrix}
+\]
+
+D.
+
+\[
+\begin{pmatrix}|B|A^*&-A^*B^*\\O&|A|B^*\end{pmatrix}
+\]
 
 【思路】
 
@@ -63,8 +83,11 @@ D. $\begin{pmatrix}|B|A^*&-A^*B^*\\O&|A|B^*\end{pmatrix}$
 
 当块本身是矩阵时，先后次序可能改变结果。例如取
 \[
-G=\begin{pmatrix}1&1\\0&1\end{pmatrix},
-\qquad H=\begin{pmatrix}1&0\\1&1\end{pmatrix}.
+G=\begin{pmatrix}1&1\\0&1\end{pmatrix}
+\]
+
+\[
+H=\begin{pmatrix}1&0\\1&1\end{pmatrix}.
 \]
 
 乘积 $GH$ 的左上格为 $1\times1+1\times1=2$，而 $HG$ 的左上格为 $1\times1+0\times0=1$。因此写右上块时，要按原方程决定因子在哪一侧。
