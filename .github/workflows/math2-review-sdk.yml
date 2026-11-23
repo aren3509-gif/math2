@@ -27,6 +27,8 @@ jobs:
           cp .github/scripts/math2-review/reviewer.py /tmp/math2-review-sdk/reviewer.py
           git fetch origin main
           git checkout --detach origin/main
+          npm ci --prefix 发送闸门 --no-audit --no-fund
+          npm exec --prefix 发送闸门 -- playwright install chromium
           cd /tmp/math2-review-sdk
           npm init -y >/dev/null
           npm install @github/copilot-sdk @github/copilot --no-audit --no-fund
