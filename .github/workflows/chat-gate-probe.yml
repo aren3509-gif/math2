@@ -34,7 +34,7 @@ jobs:
           prompt=('你是独立数学二教研审查员，不是稿件作者。仅作真实内容核查，不生成仓库审查回执，也不改文件。'
                   '严审下面这条重讲稿的数学推导是否正确、四个余子式的位置/正负、转置的坐标和乘积、图与讲法、学生独立题答案是否提前泄露。'
                   '如有错误逐点列位置与更正；否则说明内容层面的审查结论。中文简答。\n\n'+text)
-          cmd=['copilot','-p',prompt,'-s','--model','gpt-4.1','--no-ask-user']
+          cmd=['copilot','-p',prompt,'-s','--model','auto','--no-ask-user']
           proc=subprocess.run(cmd,capture_output=True,text=True,timeout=420)
           print('INDEPENDENT_REVIEW_STATUS=',proc.returncode)
           print('INDEPENDENT_REVIEW_RESULT_BEGIN')
