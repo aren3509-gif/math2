@@ -6,7 +6,15 @@ const prompts=JSON.parse(fs.readFileSync(dir+'/prompts.json','utf8'));
 const client=new CopilotClient();
 try {
   await client.start();
-  const session=await client.createSession({model:'auto'});
+  const session=await client.createSession({
+    model:'auto',
+    onPermissionRequest: (request) => {
+      if (request.kind === 'read' || (request.kind === 'mcp' && request.readOnly === true)) {
+        return {kind:'approve-once'};
+      }
+      return {kind:'reject',feedback:'本次是独立只读教学维护审查，禁止修改文件、运行Shell命令或未经授权访问外部资源。'};
+    },
+  });
   const sessionId=session.sessionId||'unavailable';
   fs.writeFileSync(dir+'/session.txt',sessionId);
   console.log('FLOW_V2_SESSION='+sessionId);
