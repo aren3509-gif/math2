@@ -76,6 +76,21 @@ jobs:
           npm exec --prefix 发送闸门 -- playwright install chromium
           git show "$GITHUB_SHA:.github/scripts/math2-review/mobile_patch.py" > /tmp/math2-mobile-patch.py
           PYTHONPATH="$PWD" python3 -B /tmp/math2-mobile-patch.py
+          git show "$GITHUB_SHA:.github/scripts/math2-review/strict_mobile_choice.py" > /tmp/math2-strict-choice.py
+          python3 -B /tmp/math2-strict-choice.py
+          python3 - <<'PY'
+          import 发送闸门 as g
+          from pathlib import Path
+          p=g.PREP_DIR/'第03天'/'修订'/'26-D03-question-06-1-讲解.md'
+          b=g.parse_draft(p.read_text(encoding='utf-8'))[1]
+          opts=g.problem_index()['M2-2023-Q08']['options']
+          assert len(opts)==4
+          for op in opts:
+              assert g.mobile_reflow_option_equals(op['text'],b),op['label']
+              bad=b.replace('左上块：', '右上块：',1)
+              assert not g.mobile_reflow_option_equals(op['text'],bad) if op['label']=='A' else True
+          print('MATH2_STRICT_CHOICES_ALL_FOUR_PASS')
+          PY
           python3 -B 发送闸门.py 确认规则文件 --全部
           python3 -B 发送闸门.py 自检
           python3 -B tests/test_day3_versioned.py
