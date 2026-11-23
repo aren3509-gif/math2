@@ -2,6 +2,8 @@ name: Math2 True Independent Reviewer Gate Audit
 on:
   push:
     branches: [chat-gate-probe-20261123]
+    paths:
+      - '.github/workflows/math2-review-sdk.yml'
 permissions:
   contents: read
   copilot-requests: write
