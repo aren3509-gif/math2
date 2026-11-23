@@ -140,6 +140,8 @@ for attempt in range(1,4):
         try:
             errs=[message for _,message in gate.review_identity_problems(rv,digest)]
             errs+=gate.process_answer_problems(audit_questions,rv.get("逐项",{}))
+            if rv.get("发现的问题"):
+                errs.append("独立审查明确发现尚未修复的真实问题，必须先改实物，不能封存维护流程")
         except Exception as exc:
             errs=[f"回执字段未按规则填写：{exc}"]
     (OUT/"flow-candidate.json").write_text(json.dumps(rv,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
