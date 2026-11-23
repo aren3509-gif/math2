@@ -4,7 +4,9 @@ import json
 from pathlib import Path
 import subprocess
 import tempfile
+import sys
 
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 import 发送闸门 as gate
 
 files = gate.prepared_drafts(gate.PREP_DIR / "第03天")
