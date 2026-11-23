@@ -23,8 +23,14 @@
 
 自编示范。取
 \[
-\alpha=\begin{pmatrix}1\\0\end{pmatrix},\quad
-\gamma=\begin{pmatrix}1\\1\end{pmatrix},\quad
+\alpha=\begin{pmatrix}1\\0\end{pmatrix}
+\]
+
+\[
+\gamma=\begin{pmatrix}1\\1\end{pmatrix}
+\]
+
+\[
 \zeta=\begin{pmatrix}4\\1\end{pmatrix}.
 \]
 回到第1段的 \(\alpha\)，上格是 \(1\)，下格是 \(0\)。列中每个位置的数叫一个分量。现在用这个名字读刚写的目标列：从上往下，\(\zeta\) 的第1分量是 \(4\)，第2分量是 \(1\)。
@@ -45,14 +51,30 @@ s+t=4,\qquad t=1.
 
 第2步：用上一段的办法另验零列
 
-以已经示范过的 \(\alpha=\begin{pmatrix}1\\0\end{pmatrix}\) 和 \(\beta=\begin{pmatrix}0\\1\end{pmatrix}\) 为例。让整列和为零，分别得到 \(u=0\) 和 \(v=0\)，所以两列线性无关。判断另一组列时，同样看拼成零所允许的全部系数。
+以已经示范过的两列为例：
+
+\[
+\alpha=\begin{pmatrix}1\\0\end{pmatrix}
+\]
+
+\[
+\beta=\begin{pmatrix}0\\1\end{pmatrix}
+\]
+
+让整列和为零，分别得到 \(u=0\) 和 \(v=0\)，所以两列线性无关。判断另一组列时，同样看拼成零所允许的全部系数。
 
 【接手】
 
 自编接手。仍给
 \[
-\alpha=\begin{pmatrix}1\\0\end{pmatrix},\quad
-\gamma=\begin{pmatrix}1\\1\end{pmatrix},\quad
+\alpha=\begin{pmatrix}1\\0\end{pmatrix}
+\]
+
+\[
+\gamma=\begin{pmatrix}1\\1\end{pmatrix}
+\]
+
+\[
 \delta=\begin{pmatrix}2\\-1\end{pmatrix}.
 \]
 
