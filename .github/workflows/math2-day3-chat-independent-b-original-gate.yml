@@ -1,4 +1,4 @@
-name: "ChatGPT independent B day3 items 16 and 19 original gate"
+name: "ChatGPT independent B day3 16-19 original gate read-only"
 on:
   push:
     branches:
@@ -6,36 +6,37 @@ on:
 permissions:
   contents: read
 jobs:
-  gate-readonly:
+  read-only-gate:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
-      - name: Original gate review packet
-        shell: bash
-        run: |
-          python3 -u -B 发送闸门.py 审查包 \
-            发送闸门/备课/第03天/16-D03-question-01-1-净题.md \
-            发送闸门/备课/第03天/19-D03-question-04-1-净题.md --封存
-      - name: Actual original gate, read-only review validation
-        if: always()
+      - name: Generate original review packet and run original validation without claiming classroom
         shell: bash
         run: |
           python3 -u -B - <<'PY'
           import importlib.util
           from pathlib import Path
-          spec=importlib.util.spec_from_file_location('gate_original','发送闸门.py')
+          spec=importlib.util.spec_from_file_location('math2_original_gate','发送闸门.py')
           gate=importlib.util.module_from_spec(spec)
           spec.loader.exec_module(gate)
           state=gate.load_session(3) or {'天':3}
           paths=[
-              '发送闸门/备课/第03天/16-D03-question-01-1-净题.md',
-              '发送闸门/备课/第03天/19-D03-question-04-1-净题.md',
+              Path('发送闸门/备课/第03天/16-D03-question-01-1-净题.md'),
+              Path('发送闸门/备课/第03天/19-D03-question-04-1-净题.md'),
           ]
+          ctx=gate.build_ctx(state,package=True,actor='GPT')
+          print('ORIGINAL_GATE_REVIEW_PACKET_START',flush=True)
+          print(gate.review_packet(paths,ctx),flush=True)
+          print('ORIGINAL_GATE_REVIEW_PACKET_END',flush=True)
           for p in paths:
-              result,header,body,raw,ctx=gate.gate_one(Path(p),state,package=True,simulate=True,actor='GPT')
-              print('ORIGINAL_GATE_RESULT',p,'PASS' if result.ok else 'FAIL',flush=True)
-              for x in result.problems:
-                  print('ORIGINAL_GATE_PROBLEM',repr(x),flush=True)
+              raw=p.read_text(encoding='utf-8')
+              header,body=gate.parse_draft(raw)
+              c=gate.build_ctx(state,dict(header,_body=body),package=True,actor='GPT')
+              c['_body']=body
+              errors=gate.check_reviews(p,raw,header,body,gate.sections(body),header['类型'],c,True)
+              print('ORIGINAL_GATE_REVIEW_CHECK',str(p),'PASS' if not errors else 'FAIL',flush=True)
+              for e in errors:
+                  print('ORIGINAL_GATE_REVIEW_ERROR',str(p),repr(e),flush=True)
           PY
