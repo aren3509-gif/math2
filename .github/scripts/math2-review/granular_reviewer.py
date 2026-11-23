@@ -33,7 +33,7 @@ print("GRANULAR_CONTEXT="+json.dumps({"side":SIDE,"index":INDEX,"file":str(path.
 def collect_evidence(rel,terms,limit=8):
     path=ROOT/rel
     if not path.is_file(): return []
-    lines=path.read_text(encoding="utf8-sig").splitlines()
+    lines=path.read_text(encoding="utf-8-sig").splitlines()
     hits=[(i+1,line) for i,line in enumerate(lines) if any(k in line for k in terms)]
     chosen=hits[-limit:] if hits else []
     return [f"{rel}:{n} {v[:220]}" for n,v in chosen]
