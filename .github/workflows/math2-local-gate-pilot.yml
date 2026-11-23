@@ -1,4 +1,4 @@
-name: Math2 Day3 Original Gate Diagnostic (Existing Session Cache)
+name: Math2 Day3 Independent Reviewer Real Gate Qualification - 2B Pilot
 on:
   push:
     branches: [chat-gate-probe-20261123]
@@ -6,37 +6,62 @@ on:
 permissions:
   contents: read
 jobs:
-  diagnose:
+  local-review:
     runs-on: ubuntu-latest
-    timeout-minutes: 16
+    timeout-minutes: 18
+    strategy:
+      fail-fast: false
+      matrix:
+        side: [A, B]
+        index: [2]
     steps:
       - uses: actions/checkout@v4
-        with:
-          fetch-depth: 0
-      - name: Restore actual existing teaching-session credential (do not replace)
-        uses: actions/cache/restore@v4
-        with:
-          path: |
-            .git/math2-teaching-session
-            .git/math2-intake.json
-          key: math2-chat-session-${{ github.run_id }}
-          restore-keys: math2-chat-session-
-      - name: Checkout latest real main and run original gate
+        with: {fetch-depth: 0}
+      - name: Install original gate and current source
         shell: bash
         run: |
           set -euo pipefail
+          mkdir -p /tmp/math2-review-sdk
+          cp .github/scripts/math2-review/reviewer.py /tmp/math2-review-sdk/reviewer.py
+          cp .github/scripts/math2-review/ollama-runner.mjs /tmp/math2-review-sdk/runner.mjs
+          sed -i 's/timeout=275/timeout=700/' /tmp/math2-review-sdk/reviewer.py
+          sed -i 's/qwen3-vl:4b-instruct/qwen3-vl:2b-instruct/g;s/num_ctx:16384/num_ctx:12288/g;s/num_predict:2400/num_predict:2400/g' /tmp/math2-review-sdk/runner.mjs
           git fetch origin main
           git checkout --detach origin/main
           python3 -m pip install -r 发送闸门/核算依赖.txt --quiet
           npm ci --prefix 发送闸门 --no-audit --no-fund
           npm exec --prefix 发送闸门 -- playwright install chromium
-          echo "MATH2_MAIN_BASE=$(git rev-parse HEAD)"
-          echo "MATH2_ORIGINAL_SELFTEST_BEGIN"
-          python3 -B 发送闸门.py 自检
-          echo "MATH2_ORIGINAL_PREP_LIST_BEGIN"
-          python3 -B 发送闸门.py 备课清单 --天 3
-          echo "MATH2_ORIGINAL_SEAL_BEGIN"
-          python3 -B 发送闸门.py 封存 第03天
-          echo "MATH2_ORIGINAL_OPEN_BEGIN"
-          python3 -B 发送闸门.py 开课 --天 3 --原话 "你自己想办法开课"
-          echo "MATH2_DAY3_OPEN_REAL_GATE_SUCCESS"
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends fonts-noto-cjk >/dev/null
+      - name: Install smaller local independent vision-language model
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl -fsSL https://ollama.com/install.sh -o /tmp/install-ollama.sh
+          sh /tmp/install-ollama.sh
+          nohup ollama serve >/tmp/math2-ollama.log 2>&1 &
+          for i in $(seq 1 40); do
+            if curl -sf http://127.0.0.1:11434/api/tags >/dev/null; then break; fi
+            sleep 2
+          done
+          ollama pull qwen3-vl:2b-instruct
+      - name: Independent complete item audit and two qualification cases
+        shell: bash
+        env:
+          MATH2_REVIEW_SIDE: ${{ matrix.side }}
+          MATH2_REVIEW_INDEX: ${{ matrix.index }}
+          MATH2_REVIEW_ENGINE: 'Local Ollama Qwen3-VL 2B Instruct'
+        run: |
+          set -euo pipefail
+          export PYTHONPATH="$GITHUB_WORKSPACE"
+          python3 -u /tmp/math2-review-sdk/reviewer.py
+      - name: Save authentic model verdict and gate errors
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: math2-real-local-2b-${{ matrix.side }}-${{ matrix.index }}
+          path: |
+            /tmp/math2-review-sdk/receipt.json
+            /tmp/math2-review-sdk/candidate.json
+            /tmp/math2-review-sdk/issues.json
+          retention-days: 5
