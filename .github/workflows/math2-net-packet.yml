@@ -1,0 +1,41 @@
+name: Math2 Chat Actual Independent Review - Net Questions Packet
+on:
+  push:
+    branches: [chat-gate-probe-20261123]
+    paths: ['.github/workflows/math2-net-packet.yml']
+permissions:
+  contents: read
+jobs:
+  packet:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with: {fetch-depth: 0}
+      - name: Read current eight fixed net-question source drafts and real review test cases
+        run: |
+          set -euo pipefail
+          git fetch origin main
+          git checkout --detach origin/main
+          python3 - <<'PY'
+          import json,hashlib
+          import 发送闸门 as g
+          st=g.load_session(3); all_=g.prepared_drafts(g.PREP_DIR/'第03天')
+          for index in (16,19,22,25,42,54,57,62):
+              p,h,b=all_[index-1]; raw=p.read_bytes();digest=hashlib.sha256(raw).hexdigest()
+              ctx=g.build_ctx(st,package=True,actor='GPT');ctx['_body']=b
+              q=g.review_items(h['类型'],g.sections(b),ctx)
+              pts=g.checkpoints(b,h,g.sections(b),ctx)
+              legacy=[]
+              for f in g.review_files(p)[:2]:
+                  d=g.load_json(f,{})
+                  if d.get('草稿哈希')==digest:
+                      legacy.append({'author':d.get('写稿人'),'session':d.get('写稿会话'),'flow_basis':{k:v for k,v in (d.get('逐项') or {}).items() if k.startswith(('流程','备课'))}})
+              print('CHAT_NET_PACKET='+json.dumps({
+                  'index':index,'file':p.relative_to(g.ROOT).as_posix(),'sha256':digest,
+                  'header':h,'body':b,'rules_version':g.rules_version(st.get('新要求'),h['类型']),
+                  'pool_size':len(g.frozen_pool()),
+                  'q':q,'points':pts,'canaries':[{'id':kid,'text':case[1]} for kid,case in g.canaries(digest)],
+                  'legacy_navigation_only':legacy
+              },ensure_ascii=False),flush=True)
+          PY
