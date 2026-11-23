@@ -35,6 +35,9 @@ jobs:
               header,body=gate.parse_draft(raw)
               c=gate.build_ctx(state,dict(header,_body=body),package=True,actor='GPT')
               c['_body']=body
+              parts=gate.prepare_delivery(body,state,render=False)
+              print('ACTUAL_MOBILE_TEXT',str(p),repr(parts),flush=True)
+              print('ACTUAL_DELIVERY_FINGERPRINT',str(p),gate.delivery_digest(gate.delivery_record(parts)),flush=True)
               errors=gate.check_reviews(p,raw,header,body,gate.sections(body),header['类型'],c,True)
               print('ORIGINAL_GATE_REVIEW_CHECK',str(p),'PASS' if not errors else 'FAIL',flush=True)
               for e in errors:
