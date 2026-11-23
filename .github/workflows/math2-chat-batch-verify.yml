@@ -1,4 +1,4 @@
-name: Math2 GPT Chat Seven Net Questions - SHA Bound Original Gate Recheck
+name: Math2 Chat True Seven Net Reviews - Bash Array Repair and Original Gate
 on:
   push:
     branches: [chat-gate-probe-20261123]
@@ -66,9 +66,15 @@ jobs:
           PY
           base=$(git rev-parse HEAD)
           mapfile -t accepted < <(sed '/^$/d' /tmp/math2-chat-batch-paths.txt)
-          if [ "\${#accepted[@]}" -eq 0 ]; then echo '无合格回执，禁止伪造保存'; exit 2; fi
-          python3 -B 协作同步.py save --base "$base" --actor GPT --message "归档第3课次当前聊天独立甲审中真实过原闸门的净题回执" --dry-run "\${accepted[@]}"
-          python3 -B 协作同步.py save --base "$base" --actor GPT --message "归档第3课次当前聊天独立甲审中真实过原闸门的净题回执" "\${accepted[@]}"
+          echo "MATH2_PENDING_GIT_STATUS_BEGIN"
+          git status --short
+          echo "MATH2_ACCEPTED_PATHS_BEGIN"
+          printf '%s\n' "${accepted[@]}"
+          echo "MATH2_UNTRACKED_FILES_BEGIN"
+          git ls-files --others --exclude-standard
+          if [ "${#accepted[@]}" -eq 0 ]; then echo '无合格回执，禁止伪造保存'; exit 2; fi
+          python3 -B 协作同步.py save --base "$base" --actor GPT --message "归档第3课次当前聊天独立甲审中真实过原闸门的净题回执" --dry-run "${accepted[@]}"
+          python3 -B 协作同步.py save --base "$base" --actor GPT --message "归档第3课次当前聊天独立甲审中真实过原闸门的净题回执" "${accepted[@]}"
           echo "MATH2_CHAT_BATCH_SAVED=$(git rev-parse HEAD)"
           echo "MATH2_CHAT_BATCH_REMOTE=$(git ls-remote origin refs/heads/main)"
       - name: Preserve actual rejection reports
