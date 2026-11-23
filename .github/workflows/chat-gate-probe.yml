@@ -7,17 +7,18 @@ permissions:
 jobs:
   check:
     runs-on: ubuntu-latest
-    timeout-minutes: 12
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
-      - name: Read-only original gate checks
+      - name: Read-only original gate with required phone dependencies
         shell: bash
         run: |
           set -euo pipefail
           git fetch origin main
           git checkout --detach origin/main
           echo "MATH2_MAIN_HEAD=$(git rev-parse HEAD)"
-          python3 -B 发送闸门.py 日报
+          npm ci --prefix 发送闸门 --no-audit --no-fund
+          npm exec --prefix 发送闸门 -- playwright install chromium
           python3 -B 发送闸门.py 自检
