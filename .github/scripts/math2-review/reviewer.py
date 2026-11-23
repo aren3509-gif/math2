@@ -64,6 +64,17 @@ evidence = {
         numbered_excerpt("发送闸门/说明.md", limit=15,
                          keywords=("课前备课", "两份不同审查", "审查者必须", "小总结")),
 }
+# 源头而非生成缓存：S2日表从正式逐日执行事件账编译。此源JSON为单行。
+daily_source = ROOT / "系统原件/方案/覆盖与容量/逐日执行事件.json"
+if daily_source.is_file():
+    ledger = json.loads(daily_source.read_text(encoding="utf-8-sig"))
+    matching_event = next((entry for entry in ledger.get("events", [])
+                           if entry.get("id") == header.get("事件")), None)
+    evidence["现行日表真正源文件及对应事件"] = {
+        "依据位置": "系统原件/方案/覆盖与容量/逐日执行事件.json:1",
+        "抽取源文件后的当前事件": matching_event,
+        "编译入口": "系统原件/资料/教学备课母本/N1训练与补救/S2训练执行.py:39",
+    }
 if header["事件"] == "D03-closing-01":
     evidence["真实第3天收口母卡及原题范围"] = numbered_excerpt(
         "系统原件/资料/教学备课母本/信号识别卡/第03天.md",limit=27)
