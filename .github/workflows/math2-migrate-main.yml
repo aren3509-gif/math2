@@ -84,6 +84,7 @@ jobs:
           python3 -B 发送闸门.py 确认规则文件 --全部
           python3 -B 发送闸门.py 自检
           python3 -B tests/test_day3_versioned.py
+          python3 -m py_compile tests/test_day3_mobile.py
           python3 -B tests/test_day3_mobile.py
           python3 - <<'PY'
           import json
