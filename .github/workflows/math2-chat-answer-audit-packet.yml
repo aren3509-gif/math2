@@ -1,0 +1,33 @@
+name: Math2 Chat Two Prewritten Closing Answers - Independent Audit Read Packet
+on:
+  push:
+    branches: [chat-gate-probe-20261123]
+    paths: ['.github/workflows/math2-chat-answer-audit-packet.yml']
+permissions:
+  contents: read
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with: {fetch-depth: 0}
+      - name: Print actual original gate questions and tests for prewritten closing answers
+        shell: bash
+        run: |
+          set -euo pipefail
+          git fetch origin main
+          git checkout --detach origin/main
+          python3 - <<'PY'
+          import json,hashlib
+          import 发送闸门 as g
+          st=g.load_session(3)
+          rows=g.prepared_drafts(g.PREP_DIR/'第03天')
+          for i in [61,63]:
+            p,h,b=rows[i-1]
+            d=hashlib.sha256(p.read_bytes()).hexdigest()
+            ctx=g.build_ctx(st,package=True,actor='GPT');ctx['_body']=b
+            qs=g.review_items(h['类型'],g.sections(b),ctx)
+            pts=g.checkpoints(b,h,g.sections(b),ctx)
+            print('CHAT_PREWRITTEN_PACK='+json.dumps({'index':i,'path':p.relative_to(g.ROOT).as_posix(),'sha':d,'header':h,'body':b,'rules_version':g.rules_version(st.get('新要求'),h['类型']),'q':qs,'points':pts,'canaries':[{'id':id_,'text':c[1]} for id_,c in g.canaries(d)],'authors':[{k:v for k,v in g.load_json(f,{}).items() if k in ['写稿人','写稿会话','草稿哈希','逐项']} for f in g.review_files(p)[:1]]},ensure_ascii=False),flush=True)
+          PY
