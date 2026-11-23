@@ -1,4 +1,4 @@
-name: Math2 Save Independent ChatGPT B Reviews for Day3 16 and 19 Under Original Gate
+name: Math2 Save Two True Independent ChatGPT B Reviews After Bash Array Fix
 on:
   push:
     branches: [chat-gate-probe-20261123]
@@ -77,13 +77,13 @@ jobs:
           print('MATH2_CHAT_B_READY_COUNT='+str(len(staged)),flush=True)
           PY
           mapfile -t files < <(sed '/^$/d' /tmp/math2-verified-independent-b-paths.txt)
-          if [ "\${#files[@]}" -eq 0 ]; then
+          if [ "${#files[@]}" -eq 0 ]; then
               echo 'MATH2_CHAT_B_NO_NEW_REVIEW_FILES'
               exit 0
           fi
           base=$(git rev-parse HEAD)
-          python3 -B 协作同步.py save --base "$base" --actor GPT --message "第3天第16与19件由独立ChatGPT乙审核准，原闸门两份真审交叉验证保存" --dry-run "\${files[@]}"
-          python3 -B 协作同步.py save --base "$base" --actor GPT --message "第3天第16与19件由独立ChatGPT乙审核准，原闸门两份真审交叉验证保存" "\${files[@]}"
+          python3 -B 协作同步.py save --base "$base" --actor GPT --message "第3天第16与19件由独立ChatGPT乙审核准，原闸门两份真审交叉验证保存" --dry-run "${files[@]}"
+          python3 -B 协作同步.py save --base "$base" --actor GPT --message "第3天第16与19件由独立ChatGPT乙审核准，原闸门两份真审交叉验证保存" "${files[@]}"
           echo "MATH2_CHAT_TRUE_B_MAIN=$(git rev-parse HEAD)"
           echo "MATH2_CHAT_TRUE_B_REMOTE=$(git ls-remote origin refs/heads/main)"
       - uses: actions/cache/save@v4
