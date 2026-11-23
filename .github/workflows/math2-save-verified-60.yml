@@ -1,0 +1,90 @@
+name: Math2 Save Only Two Proven Independent Reviews for Day3 Item 60
+on:
+  push:
+    branches: [chat-gate-probe-20261123]
+    paths: ['.github/workflows/math2-save-verified-60.yml']
+permissions:
+  contents: write
+  actions: read
+jobs:
+  save-two-real:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/cache/restore@v4
+        with:
+          path: |
+            .git/math2-teaching-session
+            .git/math2-intake.json
+          key: math2-chat-session-${{ github.run_id }}
+          restore-keys: math2-chat-session-
+      - uses: actions/download-artifact@v4
+        with:
+          run-id: 45201577375
+          pattern: math2-audit-*-60
+          path: /tmp/math2-proof-60
+          merge-multiple: false
+          github-token: ${{ github.token }}
+      - name: Validate two real independent reviews using untouched current original gate
+        shell: bash
+        run: |
+          set -euo pipefail
+          git fetch origin main
+          git checkout -B main origin/main
+          git config user.name "Math2 ChatGPT"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          python3 -m pip install -r 发送闸门/核算依赖.txt --quiet
+          npm ci --prefix 发送闸门 --no-audit --no-fund
+          npm exec --prefix 发送闸门 -- playwright install chromium
+          python3 -B 协作同步.py card --actor GPT >/tmp/math2-intake-readback.log
+          python3 - <<'PY'
+          import hashlib,json
+          from pathlib import Path
+          import 发送闸门 as g
+          p,h,b=g.prepared_drafts(g.PREP_DIR/'第03天')[59]
+          assert p.name=='60-D03-closing-01-1-净题.md',p
+          digest=hashlib.sha256(p.read_bytes()).hexdigest()
+          state=g.load_session(3)
+          auditor_sessions=[]
+          writer_sessions=[]
+          filenames=[]
+          for side in ('A','B'):
+              source=Path('/tmp/math2-proof-60')/('math2-audit-'+side+'-60')/'receipt.json'
+              assert source.is_file(),('缺少原资格考核通过回执',source)
+              rv=json.loads(source.read_text(encoding='utf8'))
+              assert rv['草稿哈希']==digest,(side,'字节不一致')
+              assert rv['审查端']=='GPT' and rv['写稿端']=='GPT'
+              assert rv['审查会话'].startswith('SDK-'+side+'-')
+              assert rv['规则版本']==g.rules_version(state.get('新要求'),h['类型'])
+              ctx=g.build_ctx(state,package=True,actor='GPT')
+              ctx['_body']=b
+              ctx['本稿回执版本']=rv['规则版本']
+              errors=g.validate_review(rv,digest,b,h,g.sections(b),h['类型'],ctx)
+              print('MATH2_REVIEW_60_'+side+'='+json.dumps({'auditor':rv['审查会话'],'errors':errors},ensure_ascii=False),flush=True)
+              assert not errors,errors
+              auditor_sessions.append(rv['审查会话'])
+              writer_sessions.append(rv['写稿会话'])
+              dest=p.parent/(p.name+'.审查-GPT-SDK-'+side+'.json')
+              assert not dest.exists(),('不可覆盖旧回执',dest)
+              dest.write_text(json.dumps(rv,ensure_ascii=False,indent=2)+'\n',encoding='utf8')
+              filenames.append(dest.as_posix())
+          assert len(set(auditor_sessions))==2 and len(set(writer_sessions))==1
+          Path('/tmp/math2-review-60-paths.txt').write_text('\n'.join(filenames)+'\n',encoding='utf8')
+          print('MATH2_PROVEN_REVIEWS_COUNT=2',flush=True)
+          PY
+          base=$(git rev-parse HEAD)
+          mapfile -t changed < /tmp/math2-review-60-paths.txt
+          python3 -B 协作同步.py save --base "$base" --actor GPT --message "归档第3天第60件两份真实独立审查回执（原闸门逐份通过；不宣称全日封存）" --dry-run "${changed[@]}"
+          python3 -B 协作同步.py save --base "$base" --actor GPT --message "归档第3天第60件两份真实独立审查回执（原闸门逐份通过；不宣称全日封存）" "${changed[@]}"
+          echo "MATH2_REAL_REVIEWS_SAVED=$(git rev-parse HEAD)"
+          echo "MATH2_REAL_REVIEWS_READBACK=$(git ls-remote origin refs/heads/main)"
+      - uses: actions/cache/save@v4
+        if: always()
+        with:
+          path: |
+            .git/math2-teaching-session
+            .git/math2-intake.json
+          key: math2-chat-session-${{ github.run_id }}
