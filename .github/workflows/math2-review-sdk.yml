@@ -71,19 +71,18 @@ jobs:
            '逐处':{'所以-1':{'结论':'过/不过','依据':'含本处实际字词、数字与推导条件'}},
            '考核':{'K1':{'结论':'过/不过','说明':'判断为不过时，必须引用该片段连续8字错处和当前现行规则的真实编号'}},
            '发现的问题':[]}}
-          mother=(g.SYS/'资料/教学备课母本/信号识别卡/第03天.md')
+          mother=g.SYS/'资料/教学备课母本/信号识别卡/第03天.md'
           mother_lines=mother.read_text(encoding='utf-8-sig').splitlines()
-          task['第3天正式信号识别母卡和真实行号']=[f'{i+1}: {line}' for i,line in enumerate(mother_lines[:29])]
-          task['全日预写固定顺序']=[{'序号':i+1,'事件':h['事件'],'段':h['段'],'类型':h['类型']} for i,(_,h,_) in enumerate(g.prepared_drafts(g.PREP_DIR/'第03天')) if h['事件']=='D03-closing-01']
-          task['备课真实依据']='本稿确为待将来收口使用的预备材料；审查是否与正式原卷、日表、母卡吻合。不把尚未发出等同于错误。流程核验需要源文件行号。'
-          task['资格考核边界']='两段资格考核是假想错误示例，不是本条真实稿件，发现的问题仅列本条实际缺陷，不能把考核错误记作待修正文。'
+          task['正式收口母卡逐行原文']=[str(i+1)+': '+line for i,line in enumerate(mother_lines[:29])]
+          task['同课预写范围']=[{'文件':p0.name,'类型':h0['类型'],'事件':h0['事件'],'段':h0['段']} for p0,h0,b0 in g.prepared_drafts(g.PREP_DIR/'第03天') if h0['事件']=='D03-closing-01']
+          task['资格考核界限']='两段资格考核是另行提供的审查能力测试，不属于本条真实课件；发现的问题只登记本条实际内容缺陷，不能登记资格考核错误。'
           intro=('你是严格独立的中国考研数学二教学审查员，不是稿件作者。现在单独审查一份第3天备课成品。'
            '按当前规则逐项逐处判断，所有逐项逐处不得缺失。不知道就判不过，不能为放行虚构事实。'
            '逐项判过中需引用者，引用必须是正文原文中至少8个规范化字符，不能各项引同一句。'
            '逐处判过时给该处实际的公式/数字/术语、不同的独立复算依据，不能填泛泛而谈。'
            '“所以”解释因为/由什么条件；“步骤/算式”有实际数或等式；“接手”说明哪一步示范。'
            '流程类必须按当前备课交接和附带的仓库日表、文件头、真实路径和行号判定，不能误把未来预写课件当作已发进度。不适用时给原文依据。'
-           '两段资格考核是另一份模拟稿，逐字看每句话：必须引其真实错句连续至少8字和准确适用条文编号，不能猜测没有出现的错误；好例判过。考核例自身的问题绝不能列入本次真实课件的发现问题。'
+           '两段资格考核逐字核对其自身的错误，不得从另一示例或通用逆矩阵定义推测错误。坏例的说明要引用该段连续至少8字的真正错误原文，并引用准确适用规则编号，好例必须判过；资格考核问题不计入本稿的发现问题。'
            '手机呈现以本次实际排版文本为准，题目不可提前泄露答案。'
            '只输出完整合法JSON对象，键严格为逐项、逐处、考核、发现的问题；每个编号的值必须是JSON对象含结论/引用/说明或依据，不能是裸字符串。'
            '不必复制任务中的JSON结构示例占位符。')
@@ -96,7 +95,6 @@ jobs:
           cd /tmp/math2-review-sdk
           cat > review.mjs <<'JS'
           import { CopilotClient } from '@github/copilot-sdk';
-          import { spawnSync } from 'node:child_process';
           import fs from 'node:fs';
           const side=process.env.REVIEW_SIDE;
           const prompt=fs.readFileSync('/tmp/math2-review-sdk/prompt.json','utf8');
@@ -104,50 +102,28 @@ jobs:
           try {
             await client.start();
             const session=await client.createSession({model:'auto'});
-            let question=prompt;
-            let valid=false;
-            for(let round=1;round<=3;round++){
-              const response=await session.sendAndWait({prompt:question},180000);
-              const raw=response?.data?.content||'';
-              fs.writeFileSync('/tmp/math2-review-sdk/raw.json',raw);
-              console.log('SDK_AUDIT_RESPONSE='+JSON.stringify({side,round,characters:raw.length,sessionId:session.sessionId||'not-exposed'}));
-              const check=spawnSync('python3',['/tmp/math2-review-sdk/validate.py'],{cwd:process.env.GITHUB_WORKSPACE,encoding:'utf8',timeout:65000});
-              console.log(check.stdout||'');
-              console.error(check.stderr||'');
-              if(check.status===0){ valid=true; break; }
-              let details=check.stdout||'';
-              let feedback;
-              try{feedback=JSON.parse(fs.readFileSync('/tmp/math2-review-sdk/issues.json','utf8'));}catch{feedback={issues:[{code:'PARSE',detail:details.slice(-1800)}]};}
-              question='这是原仓库对你刚才独立审查JSON的真实验收反馈。请认真重新逐字检查资格考核的具体错误原句、当前学生稿件事实与源文件依据。若判断此前确实错误，请依据实际事实修正所有问题；如源资料不足必须判不过，不能谎报通过。仅输出完整JSON，继续遵循最初逐项逐处规则，不能漏项。注意模拟资格考核的问题不要写进真实课件的发现的问题。\n反馈：'+JSON.stringify(feedback).slice(0,4800)+'\n原审查任务：'+prompt;
-              console.log('SDK_REVIEW_RETRY='+JSON.stringify({side,round,remainingErrors:feedback.issues?.length||-1}));
-            }
+            const response=await session.sendAndWait({prompt}, 220000);
+            const raw=response?.data?.content||'';
+            fs.writeFileSync('/tmp/math2-review-sdk/raw.json',raw);
+            console.log('SDK_AUDIT_RESPONSE='+JSON.stringify({side,characters:raw.length,sessionId:session.sessionId||'not-exposed'}));
             await session.disconnect();
-            if(!valid){console.error('SDK_REVIEW_FAILED_ALL_ROUNDS='+side);process.exitCode=2;}
           } catch(e) {
-            console.error('SDK_AUDIT_ERROR='+String(e).slice(0,950));
+            console.error('SDK_AUDIT_ERROR='+String(e).slice(0,800));
             process.exitCode=1;
           } finally {
             await client.stop();
           }
+          
           JS
-          cat > /tmp/math2-review-sdk/validate.py <<'PY'
+          node review.mjs
+          cd -
+          python3 - <<'PY'
           import pathlib,json,os,re,hashlib
           import 发送闸门 as g
           p=g.PREP_DIR/'第03天'/'60-D03-closing-01-1-净题.md'
           body0=(pathlib.Path('/tmp/math2-review-sdk/raw.json')).read_text()
           body0=re.sub(r'^```(?:json)?\s*','',body0.strip())
-          body0=re.sub(r'\s*```
-          cd -
-      - name: Preserve actual independent audit output for diagnosis
-        if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: math2-sdk-pilot-${{ matrix.side }}
-          path: |
-            /tmp/math2-review-sdk/candidate.json
-            /tmp/math2-review-sdk/issues.json
-          retention-days: 3
-,'',body0).strip()
+          body0=re.sub(r'\s*```$','',body0).strip()
           data=json.loads(body0)
           h,b=g.parse_draft(p.read_text(encoding='utf-8'))
           state=g.load_session(3)
@@ -172,9 +148,7 @@ jobs:
           if issues:raise SystemExit(2)
           print('SDK_REVIEW_ACCEPTED_'+os.environ['REVIEW_SIDE'])
           
-                    PY
-          node review.mjs
-          cd -
+          PY
       - name: Preserve actual independent audit output for diagnosis
         if: always()
         uses: actions/upload-artifact@v4
