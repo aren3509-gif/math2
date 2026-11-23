@@ -87,9 +87,9 @@ jobs:
           opts=g.problem_index()['M2-2023-Q08']['options']
           assert len(opts)==4
           for op in opts:
-              assert g.mobile_reflow_option_equals(op['text'],b),op['label']
+              assert g.mobile_reflow_option_equals(op['text'],op['label'],b),op['label']
               bad=b.replace('左上块：', '右上块：',1)
-              assert not g.mobile_reflow_option_equals(op['text'],bad) if op['label']=='A' else True
+              assert not g.mobile_reflow_option_equals(op['text'],op['label'],bad) if op['label']=='A' else True
           print('MATH2_STRICT_CHOICES_ALL_FOUR_PASS')
           PY
           python3 -B 发送闸门.py 确认规则文件 --全部
