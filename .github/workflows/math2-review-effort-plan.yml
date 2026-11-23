@@ -1,0 +1,32 @@
+name: Math2 Day3 Current Original Gate Review Workload Audit
+on:
+  push:
+    branches: [chat-gate-probe-20261123]
+    paths: ['.github/workflows/math2-review-effort-plan.yml']
+permissions:
+  contents: read
+jobs:
+  inspect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with: {fetch-depth: 0}
+      - name: List per-draft real Q and checkpoint counts without modifying files
+        run: |
+          set -euo pipefail
+          git fetch origin main
+          git checkout --detach origin/main
+          python3 - <<'PY'
+          import hashlib,json
+          import 发送闸门 as g
+          state=g.load_session(3)
+          for index,(p,h,b) in enumerate(g.prepared_drafts(g.PREP_DIR/'第03天'),1):
+            ctx=g.build_ctx(state,package=True,actor='GPT')
+            ctx['_body']=b
+            items=g.review_items(h['类型'],g.sections(b),ctx)
+            pts=g.checkpoints(b,h,g.sections(b),ctx)
+            digest=hashlib.sha256(p.read_bytes()).hexdigest()
+            existing=g.review_files(p)
+            print('REVIEW_WORKLOAD='+json.dumps({'index':index,'name':p.name,'type':h['类型'],'rules_version':g.rules_version(state.get('新要求'),h['类型']),'q':len(items),'points':len(pts),'existing':len(existing),'sha':digest[:12]},ensure_ascii=False),flush=True)
+          PY
