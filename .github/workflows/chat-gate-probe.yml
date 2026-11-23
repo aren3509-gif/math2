@@ -1,4 +1,4 @@
-name: Math2 Independent AI Reviewer Connectivity
+name: Math2 Independent Reviewer Real Gate Pilot
 on:
   push:
     branches: [chat-gate-probe-20261123]
@@ -6,40 +6,85 @@ permissions:
   contents: read
   copilot-requests: write
 jobs:
-  reviewer:
+  independent-pilot:
     runs-on: ubuntu-latest
-    timeout-minutes: 12
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
-        with: {fetch-depth: 0}
-      - name: Checkout main and install independent review CLI
+        with:
+          fetch-depth: 0
+      - name: Prepare verified main and Python review packet
         shell: bash
         run: |
           set -euo pipefail
           git fetch origin main
-          git checkout --detach origin/main
+          git checkout -B main origin/main
+          python3 -m pip install -r 发送闸门/核算依赖.txt --quiet
+          npm ci --prefix 发送闸门 --no-audit --no-fund
+          npm exec --prefix 发送闸门 -- playwright install chromium
           npm install -g @github/copilot --no-audit --no-fund
-          copilot --version
-      - name: One genuinely independent substantive review of the current lesson draft
+      - name: Restore original teacher session for real review packet
+        uses: actions/cache/restore@v4
+        with:
+          path: |
+            .git/math2-teaching-session
+            .git/math2-intake.json
+          key: math2-chat-session-${{ github.run_id }}
+          restore-keys: math2-chat-session-
+      - name: Independently review one original lesson draft and validate complete JSON
         env:
           GITHUB_TOKEN: ${{ github.token }}
         shell: bash
         run: |
-          set -euo pipefail
           python3 - <<'PY'
-          from pathlib import Path
-          import subprocess
-          p=Path('发送闸门/会话/草稿/第03天/20-原第17条完整重讲-待独审.md')
-          text=p.read_text(encoding='utf-8')
-          prompt=('你是独立数学二教研审查员，不是稿件作者。仅作真实内容核查，不生成仓库审查回执，也不改文件。'
-                  '严审下面这条重讲稿的数学推导是否正确、四个余子式的位置/正负、转置的坐标和乘积、图与讲法、学生独立题答案是否提前泄露。'
-                  '如有错误逐点列位置与更正；否则说明内容层面的审查结论。中文简答。\n\n'+text)
-          cmd=['copilot','-p',prompt,'-s','--model','auto','--no-ask-user']
-          proc=subprocess.run(cmd,capture_output=True,text=True,timeout=420)
-          print('INDEPENDENT_REVIEW_STATUS=',proc.returncode)
-          print('INDEPENDENT_REVIEW_RESULT_BEGIN')
-          print(proc.stdout[-10000:])
-          print('INDEPENDENT_REVIEW_RESULT_END')
-          if proc.stderr: print('INDEPENDENT_REVIEW_STDERR=',proc.stderr[-2500:])
-          if proc.returncode: raise SystemExit(proc.returncode)
+          import json, subprocess, os, hashlib, re, pathlib
+          import 发送闸门 as g
+          path=pathlib.Path('发送闸门/备课/第03天/02-D03-retest-01-1-净题.md')
+          h,b=g.parse_draft(path.read_text(encoding='utf-8'))
+          state=g.load_session(3)
+          ctx=g.build_ctx(state,package=True,actor='GPT')
+          ctx['_body']=b
+          packet=g.review_packet([str(path)],ctx)
+          print('REAL_REVIEW_PACKET_CHARS',len(packet),flush=True)
+          prompt=('你是独立的数学二审查者，与写稿者不同。请根据正式审查包亲自逐项逐处审查本条净题及两段考核，作出真实的过或不过判断；两段考核要找出具体错处并引用正确的规则编号，不得凭空判过或漏项。只输出JSON：{"逐项":{...},"逐处":{...},"考核":{...},"发现的问题":[...]}。每条逐处依据须引用该处具体原文和复算/理由；判过时引用必须是学生正文的准确子串；流程依据要给准确文件行号和理由。不知道的判不过并说明。正式审查包：\n\n'+packet)
+          proc=subprocess.run(['copilot','-p',prompt,'-s','--model','auto','--no-ask-user'],capture_output=True,text=True,timeout=550)
+          print('AI_EXIT',proc.returncode,'stdout_chars',len(proc.stdout),flush=True)
+          if proc.stderr: print('AI_STDERR',proc.stderr[-1500:],flush=True)
+          if proc.returncode:
+              print('AI_RAW_TAIL',proc.stdout[-1400:],flush=True)
+              raise SystemExit(proc.returncode)
+          out=proc.stdout.strip()
+          out=re.sub('^'+chr(96)*3+r'(?:json)?\s*','',out)
+          out=re.sub(r'\s*'+chr(96)*3+'$','',out)
+          try: rv=json.loads(out)
+          except Exception as e:
+              print('JSON_PARSE_ERROR',str(e),flush=True)
+              print('AI_RAW_START',out[:1500],flush=True)
+              print('AI_RAW_END',out[-1500:],flush=True)
+              raise
+          v=g.rules_version(state.get('新要求'),h['类型'])
+          raw=path.read_text(encoding='utf-8')
+          old_review=g.load_json(g.review_files(path)[0],{})
+          if not old_review: raise SystemExit('old review missing')
+          rv.update({
+           '审查版本':2,'规则版本':v,'写稿端':'GPT','审查端':'GPT',
+           '写稿会话':old_review.get('写稿会话','GPT-original-day3'),
+           '审查会话':'Copilot-CLI-independent-review-'+os.environ['GITHUB_RUN_ID'],
+           '写稿人':old_review.get('写稿人','GPT-original-day3'),
+           '审查者':'GitHub Copilot CLI 独立会话（GPT端，auto模型，GitHub Actions）',
+           '草稿哈希':hashlib.sha256(raw.encode()).hexdigest(),
+           '考核池长度':len(g.frozen_pool())
+          })
+          rv['图文指纹']=g.delivery_digest(g.delivery_record(g.prepare_delivery(b,state)))
+          ctx['本稿回执版本']=v
+          problems=g.validate_review(rv,rv['草稿哈希'],b,h,g.sections(b),h['类型'],ctx)
+          print('AI_REVIEW_QUESTION_COUNT',len(rv.get('逐项',{})),'POINTS',len(rv.get('逐处',{})),'CANARIES',len(rv.get('考核',{})),flush=True)
+          print('GATE_REVIEW_VALIDATION_ERRORS',len(problems),flush=True)
+          for item in problems[:35]:print('GATE_ISSUE',item,flush=True)
+          print('AI_REVIEW_REPORTED_ISSUES',rv.get('发现的问题'),flush=True)
+          if len(problems)==0:
+              target=path.with_name(path.name+'.审查-GPT-Copilot-pilot.json')
+              target.write_text(json.dumps(rv,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
+              print('REAL_REVIEW_PASS_FILE',target,flush=True)
+          
           PY
