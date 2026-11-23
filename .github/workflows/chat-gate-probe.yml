@@ -1,105 +1,51 @@
-name: Math2 Day3 Real Content Migration
+name: Math2 Day3 Maintenance Validation
 on:
   push:
     branches: [chat-gate-probe-20261123]
 permissions:
-  contents: write
+  contents: read
 jobs:
-  migrate:
+  validate:
     runs-on: ubuntu-latest
-    timeout-minutes: 16
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
         with: {fetch-depth: 0}
-      - name: Rewrite only actual content conflicts on isolated maintenance branch
+      - name: Run original gate checks against maintenance content
         shell: bash
         run: |
           set -euo pipefail
-          git fetch origin main maintenance/day3-content-compat-20261123
-          git checkout -B maintenance/day3-content-compat-20261123 origin/maintenance/day3-content-compat-20261123
-          git config user.name "Math2 ChatGPT"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git fetch origin maintenance/day3-content-compat-20261123 main
+          git checkout --detach origin/maintenance/day3-content-compat-20261123
+          npm ci --prefix 发送闸门 --no-audit --no-fund
+          npm exec --prefix 发送闸门 -- playwright install chromium
+          echo "MATH2_CHECK_HEAD=$(git rev-parse HEAD)"
           python3 - <<'PY'
-          from pathlib import Path
-          import hashlib,json,re
-          import 发送闸门 as gate
-          root=gate.PREP_DIR/'第03天'
-          drafts=gate.prepared_drafts(root)
-          moved=[]
-          changed=[]
-          for path,meta,body in drafts:
-              if meta['类型']!='讲解':
-                  continue
-              original=path.read_text(encoding='utf-8')
-              match=re.fullmatch(r'(---\n.*?\n---\n)(.*)',original,flags=re.S)
-              if not match:
-                  raise RuntimeError(f'无法解析头部: {path}')
-              front,content=match.groups()
-              old=content
-              summary=''
-              tail=''
-              cut=re.search(r'(?m)^【小总结】\s*$',content)
-              if cut:
-                  summary=content[cut.end():].split('【段尾】')[0].strip()
-                  content=content[:cut.start()].rstrip()+'\n'
-              cut=re.search(r'(?m)^【段尾】\s*$',content)
-              if cut:
-                  tail=content[cut.end():].strip()
-                  content=content[:cut.start()].rstrip()+'\n'
-              if re.search(r'(?m)^【段尾】\s*$',content) or re.search(r'(?m)^【小总结】\s*$',content):
-                  raise RuntimeError(f'段尾或小结切分失败: {path}')
-              has_question=gate.has_section(gate.sections(content),'接手')
-              required='请把作答发给我。' if has_question else '读完请回“继续”。'
-              if not content.rstrip().endswith(required):
-                  content=re.sub(r'(?m)^接手题可以先想，下一条小结后再提交。\s*\n?','',content)
-                  content=re.sub(r'(?m)^(?:读完请回|请回)[“"]?继续[”"]?。\s*\n?','',content)
-                  content=content.rstrip()+'\n\n'+required+'\n'
-              if content != old:
-                  target=root/'修订'/path.name
-                  target.write_text(front+content,encoding='utf-8')
-                  changed.append(target.relative_to(root).as_posix())
-                  if summary or tail:
-                      moved.append((path.name,hashlib.sha256(original.encode()).hexdigest(),summary,tail))
-          notes=root/'修订'/'分段小结和段尾迁移待独审.md'
-          lines=[
-              '# 第3天独发小总结和段尾（教师待审素材，不是已放行消息）',
-              '',
-              '以下仅保存旧固定稿中移出的【小总结】及【段尾】。按照现行要求，在用户交答、单独核答并回复“继续”之后，逐段改成当场答疑稿，交独立审查并经发送闸门核放后才能发。不能把本页整体发送或当作学生已完成。',
-              '',
-          ]
-          for name,sourcehash,summary,tail in moved:
-              lines+=['## '+name,'','原稿 SHA256：'+sourcehash,'']
-              if summary: lines+=['**原小总结（待审）**','',summary,'']
-              if tail: lines+=['**原段尾（待审）**','',tail,'']
-          notes.write_text('\n'.join(lines).rstrip()+'\n',encoding='utf-8')
-          after=gate.prepared_drafts(root)
-          assert len(drafts)==len(after)==63
-          errors=gate.validate_day_materials(gate.preparation_plan(3),after)
-          assert not errors,errors
-          breaches=[]
-          for path,meta,body in after:
-              if meta['类型'] not in ('讲解','重讲'):continue
-              sections=gate.sections(body)
-              prompt='请把作答发给我。' if gate.has_section(sections,'接手') else '读完请回“继续”。'
-              if not (gate.has_section(sections,'段首') and meta.get('下一段')
-                      and not gate.has_section(sections,'段尾')
-                      and not gate.has_section(sections,'小总结')
-                      and body.rstrip().endswith(prompt)):
-                  breaches.append(path.name)
-          assert not breaches,breaches
-          print('MATH2_CONTENT_MIGRATION='+json.dumps({
-            'changed_teaching_files':len(changed),
-            'moved_summary_or_tails':len(moved),
-            'changed_names':changed,
-            'package_count':len(after),
-            'plan_errors':len(errors),
-            'structural_conflicts':len(breaches),
-            'current_rules':gate.rules_version(),
-          },ensure_ascii=False))
+          import 发送闸门 as g, json
+          d=g.PREP_DIR/'第03天'
+          plan=g.preparation_plan(3)
+          files=g.prepared_drafts(d)
+          violations=g.validate_day_materials(plan,files)
+          problems=[]
+          for p,h,b in files:
+              if h['类型']!='讲解':continue
+              sections=g.sections(b)
+              prompt='请把作答发给我。' if g.has_section(sections,'接手') else '读完请回“继续”。'
+              if g.has_section(sections,'小总结') or g.has_section(sections,'段尾') or not b.rstrip().endswith(prompt):
+                  problems.append(p.name)
+          print('MATH2_STRUCTURE='+json.dumps({'drafts':len(files),'planProblems':violations,'lessonProblems':problems,'version':g.rules_version()},ensure_ascii=False))
+          if violations or problems:raise SystemExit(1)
           PY
-          git diff --stat
-          git add -- 发送闸门/备课/第03天/修订
-          git commit -m "按现行分段教学规则修正第3天备课正文并保留原小结段尾\n\nTeaching-Client: GPT"
-          git push origin HEAD:refs/heads/maintenance/day3-content-compat-20261123
-          echo "MATH2_MIGRATION_COMMIT=$(git rev-parse HEAD)"
-          echo "MATH2_MAIN_UNCHANGED=$(git ls-remote origin refs/heads/main)"
+          echo "MATH2_SELFTEST_BEGIN"
+          python3 -B 发送闸门.py 自检 | tail -4
+          echo "MATH2_SELFTEST_END"
+          echo "MATH2_PREVIEW_BEGIN"
+          python3 -B 发送闸门.py 试 发送闸门/备课/第03天/修订/10-D03-concept-03-5-讲解.md > /tmp/math2-preview.log 2>&1 && preview=0 || preview=$?
+          echo "MATH2_PREVIEW_EXIT=$preview"
+          tail -45 /tmp/math2-preview.log
+          echo "MATH2_PREVIEW_END"
+          echo "MATH2_PACKET_BEGIN"
+          python3 -B 发送闸门.py 审查包 发送闸门/备课/第03天/修订/10-D03-concept-03-5-讲解.md --封存 > /tmp/math2-packet.log 2>&1 && pkt=0 || pkt=$?
+          echo "MATH2_PACKET_EXIT=$pkt"
+          tail -20 /tmp/math2-packet.log
+          echo "MATH2_PACKET_END"
