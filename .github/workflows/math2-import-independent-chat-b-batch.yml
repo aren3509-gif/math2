@@ -1,0 +1,77 @@
+name: Math2 Chat Mode Import Independent B Reviews With Untouched Original Gate
+on:
+  push:
+    branches: [chat-gate-probe-20261123]
+    paths: ['.github/workflows/math2-import-independent-chat-b-batch.yml']
+permissions:
+  contents: write
+jobs:
+  original-gate-verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 23
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: true
+      - name: Restore actual teaching-session credential
+        uses: actions/cache/restore@v4
+        with:
+          path: |
+            .git/math2-teaching-session
+            .git/math2-intake.json
+          key: math2-chat-session-${{ github.run_id }}
+          restore-keys: math2-chat-session-
+      - name: Identify only existing independent ChatGPT reviewer branches
+        shell: bash
+        run: |
+          set -euo pipefail
+          cp .github/scripts/math2-review/import_independent_chat_reviews.py /tmp/math2-import-independent.py
+          candidates=(
+            'review/chatgpt-independent-b-day3-22-25-20261124'
+            'review/chatgpt-independent-b-day3-42-54-20261124'
+            'review/chatgpt-independent-b-day3-57-62-20261124'
+          )
+          git fetch origin main
+          : >/tmp/math2-independent-review-branches.txt
+          for branch in "${candidates[@]}"; do
+            if git ls-remote --exit-code origin "refs/heads/$branch" >/dev/null; then
+              git fetch origin "$branch"
+              printf '%s\n' "$branch" >> /tmp/math2-independent-review-branches.txt
+            else
+              echo "MATH2_B_BRANCH_NOT_CREATED=$branch"
+            fi
+          done
+          git checkout -B main origin/main
+          git config user.name 'Math2 ChatGPT'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          python3 -m pip install -r 发送闸门/核算依赖.txt -q
+          npm ci --prefix 发送闸门 --no-audit --no-fund
+          npm exec --prefix 发送闸门 -- playwright install chromium
+          if [ ! -s /tmp/math2-independent-review-branches.txt ]; then
+              echo 'MATH2_NO_REVIEW_BRANCHES_YET'; exit 0
+          fi
+          export PYTHONPATH="$GITHUB_WORKSPACE"
+          MATH2_INDEPENDENT_REVIEW_BRANCHES="$(cat /tmp/math2-independent-review-branches.txt)" python3 -u /tmp/math2-import-independent.py
+          mapfile -t files < <(sed '/^$/d' /tmp/math2-independent-reviews-staged.txt)
+          echo "MATH2_INDEPENDENT_B_STAGED_COUNT=${#files[@]}"
+          if [ "${#files[@]}" -eq 0 ]; then echo 'MATH2_NO_VALID_NEW_RECEIPTS'; exit 0; fi
+          base=$(git rev-parse HEAD)
+          python3 -B 协作同步.py save --base "$base" --actor GPT --message '归档第3课次经原闸门逐条验证的不同ChatGPT独立乙审真实回执' --dry-run "${files[@]}"
+          python3 -B 协作同步.py save --base "$base" --actor GPT --message '归档第3课次经原闸门逐条验证的不同ChatGPT独立乙审真实回执' "${files[@]}"
+          echo "MATH2_INDEPENDENT_B_SAVED=$(git rev-parse HEAD)"
+          echo "MATH2_INDEPENDENT_B_REMOTE=$(git ls-remote origin refs/heads/main)"
+      - name: Preserve all unaccepted/rejected real reviews for diagnosis
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: math2-independent-chat-gate-verification
+          path: /tmp/math2-independent-reviews-imported.json
+          retention-days: 7
+      - uses: actions/cache/save@v4
+        if: always()
+        with:
+          path: |
+            .git/math2-teaching-session
+            .git/math2-intake.json
+          key: math2-chat-session-${{ github.run_id }}
