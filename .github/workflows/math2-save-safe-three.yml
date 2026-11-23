@@ -1,0 +1,56 @@
+name: Math2 Safely Save Three Reviewed-Structure Draft Updates to Main
+on:
+  push:
+    branches: [chat-gate-probe-20261123]
+    paths: ['.github/workflows/math2-save-safe-three.yml']
+permissions:
+  contents: write
+jobs:
+  save-only-unreleased-drafts:
+    runs-on: ubuntu-latest
+    timeout-minutes: 14
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: true
+      - name: Restore same original GPT teaching session
+        uses: actions/cache/restore@v4
+        with:
+          path: |
+            .git/math2-teaching-session
+            .git/math2-intake.json
+          key: math2-chat-session-${{ github.run_id }}
+          restore-keys: math2-chat-session-
+      - name: Original sync-only safe main draft save
+        shell: bash
+        run: |
+          set -euo pipefail
+          git fetch origin main maintenance/day3-content-compat-20261123
+          git checkout -B main origin/main
+          git config user.name 'Math2 ChatGPT'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          python3 -B 协作同步.py card --actor GPT > /tmp/teacher-card.log
+          base=$(git rev-parse HEAD)
+          paths=(
+            '发送闸门/备课/第03天/修订/26-D03-question-06-1-讲解.md'
+            '发送闸门/备课/第03天/修订/31-D04-concept-02-4-讲解.md'
+            '发送闸门/备课/第03天/修订/53-D06-concept-02-8-讲解.md'
+          )
+          git restore --source=origin/maintenance/day3-content-compat-20261123 --worktree -- "${paths[@]}"
+          git diff --check
+          git diff --stat
+          echo "MATH2_SAFE3_BASE=$base"
+          python3 -B 协作同步.py save --base "$base" --actor GPT --message "修正第3天尚未放行三件讲解的手机公式宽度，保持题目及历史原稿" --dry-run "${paths[@]}"
+          echo "MATH2_SAFE3_DRYRUN_OK"
+          python3 -B 协作同步.py save --base "$base" --actor GPT --message "修正第3天尚未放行三件讲解的手机公式宽度，保持题目及历史原稿" "${paths[@]}"
+          echo "MATH2_SAFE3_SAVED=$(git rev-parse HEAD)"
+          echo "MATH2_SAFE3_REMOTE_READBACK=$(git ls-remote origin refs/heads/main)"
+      - name: Preserve original teaching credential
+        if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: |
+            .git/math2-teaching-session
+            .git/math2-intake.json
+          key: math2-chat-session-${{ github.run_id }}
