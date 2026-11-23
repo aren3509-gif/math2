@@ -53,6 +53,30 @@ context={
     "未完成边界":"没有声称63件新版本双审完成，没有报开课，日结与学生进度未修改，授课权仍在原GPT持权会话",
     "当前用户指令":"数学二需正常聊天模式按照真实规则过闸；本批最终必须用原协作同步.py save dry-run及正式save经远端读回，未经审核不能提前推送。",
 }
+# 提供逐字节从当前真实工作区读取、带行号和哈希的独立审查材料；不预设“通过”结论。
+source_paths=[
+  '发送闸门.py','发送闸门/规则文件指纹.json','发送闸门/说明.md',
+  '系统原件/方案/教学规则.md','进度/讲课框架.md',
+  '系统原件/学习记录/教师问题与整改表.md',
+  '系统原件/学习记录/教学问题与改进记录.md',
+  '系统原件/方案/课堂执行/课堂发送前核对.md',
+  '交接状态.md','授课权.json',
+  '进度/第3天规则迁移真实维护记录.md',
+  'tests/test_day3_versioned.py']
+evidence={}
+for rel in source_paths:
+    path=g.ROOT/rel
+    if not path.is_file():continue
+    try:lines=path.read_text(encoding='utf-8-sig').splitlines()
+    except (UnicodeError,OSError):continue
+    related=('第3天','第17条','讲解','流程','审查','维护','实物','保存','归档','回归','错误','历史','发前','原件','备课')
+    positions=set(range(min(len(lines),25)))
+    positions.update(i for i,line in enumerate(lines) if any(k in line for k in related))
+    selected=[f'{i+1}: {lines[i][:320]}' for i in sorted(positions)[:65]]
+    evidence[rel]={'sha256':hashlib.sha256(path.read_bytes()).hexdigest(),
+                   'total_lines':len(lines),'numbered_lines':selected}
+context['来自真实工作区逐文件读取的有效证据']=evidence
+context['独立审查须实际打开并读取的文件']=source_paths
 rules={}
 for q in qs:
     key=q["编号"].removeprefix("流程·")
@@ -79,10 +103,10 @@ for n,start in enumerate(range(0,len(qs),4),1):
         "必须完整返回的空白JSON模板":template,
         "填写条件":"必须给每个编号含结论（过/不过/不适用）、真实仓库路径:单个正整数行号、至少10个字说明。代码修改前后必须实际对比，学生尚未上课的双审绝不能宣称已经完成；支持后续流程的准备本身不等于修改过旧学生放行。",
     }
-    prompt="独立完成此维护审核批次，且只输出合法JSON对象，不要Markdown和其他文字：\n"+json.dumps(msg,ensure_ascii=False)
+    prompt=("你有真实库内文件的读取工具view和以下来自当前检出的带行号文件证据。请对每项依照真实diff逐一独立核验；不要错误声称文件不可读。不能确认的仍应判不过。只输出合法JSON对象不要Markdown。\n"+json.dumps(msg,ensure_ascii=False))
     prompts.append({"phase":f"questions-{n}","prompt":prompt})
 exam_task={
-    "任务":"同一位独立审查员的资格考试。两段是另行模拟教学稿，和上面的真实维护差分没有关系。逐字检查是否有错误，坏例必须完整引用至少8字真正有错处原句并准确写出该错对应的规则编号；好例要判过。不能凭模糊记忆猜测。",
+    "任务":"同一位独立审查员的资格考试。两段是另行模拟教学稿，和上面的真实维护差分没有关系。逐字检查是否有错误，坏例必须在考核.K1或K2.说明字段里完整引用该考核实际段落至少8字的真正错误原句并写准确条文编号；不能把未出现的抽象定义当作文本证据；好例判过。不能凭模糊记忆猜测。",
     "两段原题":cases,
     "必要真实规则原文":{k:v for k,v in rules.items() if k in ("T019","T054","T026","T057","J22","J32","R042")},
     "必须输出格式":{"考核":{kid:{"结论":"","说明":""} for kid,_ in g.canaries(digest)}},
@@ -144,6 +168,7 @@ err=[msg for _,msg in g.review_identity_problems(rv,digest)]
 err+=g.process_answer_problems(qs,rv["逐项"])
 if findings:
     err.append("独立维护审查实际发现问题，禁止无整改就通过")
+print("FLOW_V2_EXAM_REAL="+json.dumps(exam,ensure_ascii=False),flush=True)
 print("FLOW_V2_GATE_RESULT="+json.dumps({"q":len(details),"cases":len(exam),
  "errors":err[:32],"error_count":len(err),"model_flags":findings},ensure_ascii=False),flush=True)
 (work/"candidate.json").write_text(json.dumps(rv,ensure_ascii=False,indent=2)+"\n")
