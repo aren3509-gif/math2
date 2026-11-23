@@ -71,6 +71,23 @@ def fix53(body):
   raise RuntimeError('53号特征多连等式不存在或已更新，停止以免错改')
  return text.replace(old,new,1)
 
+# 教师侧核答必须覆盖接手①和②，不能只有伴随而漏掉逆。
+p10=day/'再版/10-D03-concept-03-5-讲解.md'
+source=p10.read_text(encoding='utf-8')
+old_answer=r'接手答案：\begin{pmatrix}3&-1\\-4&2\end{pmatrix}'
+new_answer=('接手答案：①行列式2，代数余子式矩阵[[3,-4],[-1,2]]；'
+            '②伴随[[3,-1],[-4,2]]，逆[[3/2,-1/2],[-2,1]]')
+if source.count(old_answer)!=1:
+ raise RuntimeError('教师答案来源变化，未作实核不能改写')
+source=source.replace(old_answer,new_answer,1)
+assert source.count('核算：伴随([[2,1],[4,3]]) == [[3,-1],[-4,2]]')==1
+source=source.replace('核算：伴随([[2,1],[4,3]]) == [[3,-1],[-4,2]]',
+ '核算：行列式([[2,1],[4,3]]) == 2\n'
+ '核算：伴随([[2,1],[4,3]]) == [[3,-1],[-4,2]]\n'
+ '核算：逆([[2,1],[4,3]]) == [[F(3,2),F(-1,2)],[-2,1]]',1)
+p10.write_text(source,encoding='utf-8')
+changed.append('再版/10-D03-concept-03-5-讲解.md（仅教师侧答案与核算）')
+
 patch('再版/05-D03-concept-03-2-讲解.md',fix05)
 patch('修订/26-D03-question-06-1-讲解.md',fix26)
 patch('修订/31-D04-concept-02-4-讲解.md',split_joint_blocks)
