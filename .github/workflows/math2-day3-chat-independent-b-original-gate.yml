@@ -42,4 +42,8 @@ jobs:
               print('ORIGINAL_GATE_REVIEW_CHECK',str(p),'PASS' if not errors else 'FAIL',flush=True)
               for e in errors:
                   print('ORIGINAL_GATE_REVIEW_ERROR',str(p),repr(e),flush=True)
+              result,_,_,_,_=gate.gate_one(p,state,package=True,simulate=True,actor='GPT')
+              print('ORIGINAL_GATE_FULL_SIMULATION',str(p),'PASS' if result.ok else 'FAIL',flush=True)
+              for e in result.errors:
+                  print('ORIGINAL_GATE_FULL_ISSUE',str(p),repr(e),flush=True)
           PY
