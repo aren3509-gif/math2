@@ -73,6 +73,8 @@ jobs:
           python3 -m pip install -r 发送闸门/核算依赖.txt --quiet
           npm ci --prefix 发送闸门 --no-audit --no-fund
           npm exec --prefix 发送闸门 -- playwright install chromium
+          git show "$GITHUB_SHA:.github/scripts/math2-review/mobile_patch.py" > /tmp/math2-mobile-patch.py
+          PYTHONPATH="$PWD" python3 -B /tmp/math2-mobile-patch.py
           python3 -B 发送闸门.py 确认规则文件 --全部
           python3 -B 发送闸门.py 自检
           python3 -B tests/test_day3_versioned.py
