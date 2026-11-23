@@ -1,4 +1,4 @@
-name: Math2 Day3 Seal Diagnosis and Original Reseal
+name: Math2 Day3 Content Migration Diagnosis
 on:
   push:
     branches: [chat-gate-probe-20261123]
@@ -7,80 +7,42 @@ permissions:
 jobs:
   diagnose:
     runs-on: ubuntu-latest
-    timeout-minutes: 25
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
         with: {fetch-depth: 0}
-      - name: Prepare the exact current main
+      - name: Diagnose content, rule changes, and independent review versions
         shell: bash
         run: |
           set -euo pipefail
           git fetch origin main
-          git checkout -B main origin/main
-          npm ci --prefix 发送闸门 --no-audit --no-fund
-          npm exec --prefix 发送闸门 -- playwright install chromium
-      - name: Restore authentic teaching credential
-        uses: actions/cache/restore@v4
-        with:
-          path: |
-            .git/math2-teaching-session
-            .git/math2-intake.json
-          key: math2-chat-session-${{ github.run_id }}
-          restore-keys: math2-chat-session-
-      - name: Diagnose the precise preflight mismatch and try the original reseal command
-        shell: bash
-        run: |
-          set -euo pipefail
+          git checkout --detach origin/main
           python3 - <<'PY'
           import 发送闸门 as g
-          import json
-          from pathlib import Path
-          d = g.PREP_DIR/'第03天'
-          actor='GPT'
-          plan=g.preparation_plan(3)
+          import json,collections
+          d=g.PREP_DIR/'第03天'
           state=g.load_session(3)
-          seal=g.active_seal(d,actor)
           drafts=g.prepared_drafts(d)
-          newhandoff=g.preparation_handoff(3)[0]
-          print('PREP_DIAG='+json.dumps({
-             'seal_exists':bool(seal),
-             'day_match':seal.get('天')==plan['天'],
-             'passing':seal.get('全部通过'),
-             'old_handoff':seal.get('备课交接'),
-             'new_handoff':newhandoff,
-             'handoff_match':seal.get('备课交接')==newhandoff,
-             'materials_match':seal.get('备课清单')==g.preparation_fingerprint(plan),
-             'package_version':seal.get('规则版本'),
-             'current_version':g.rules_version(),
-             'version_match':g.current_package_base(seal,state.get('新要求')),
-             'item_count':len(seal.get('成品',[])),
-             'draft_count':len(drafts),
-             'names_match':[p.relative_to(d).as_posix() for p,_,_ in drafts]==[it.get('文件') for it in seal.get('成品',[])],
-             'issue_count':len(g.validate_day_materials(plan,drafts)),
-          },ensure_ascii=False))
+          counts=collections.Counter()
+          print('MATH2_DIAGNOSTIC_BEGIN')
+          for p,h,b in drafts:
+            secs=g.sections(b)
+            typ=h['类型']
+            parts={'段首':g.has_section(secs,'段首'),'小总结':g.has_section(secs,'小总结'),'段尾':g.has_section(secs,'段尾'),'接手':g.has_section(secs,'接手')}
+            issues=[]
+            if typ in ('讲解','重讲'):
+              if not parts['段首']:issues.append('缺段首')
+              if parts['小总结']:issues.append('正文提前含小结')
+              if parts['段尾']:issues.append('正文提前含段尾')
+              tail=b.rstrip()
+              need='请把作答发给我。' if parts['接手'] else '读完请回“继续”。'
+              if not tail.endswith(need):issues.append('结尾需'+need)
+            for k in issues:counts[k]+=1
+            reviewset=collections.Counter(g.load_json(v,{}).get('规则版本') for v in g.review_files(p))
+            print(json.dumps({'file':p.relative_to(d).as_posix(),'type':typ,'sections':parts,'issues':issues,'review_versions':dict(reviewset)},ensure_ascii=False))
+          print('MATH2_SUMMARY='+json.dumps({'count':len(drafts),'issues':dict(counts),'current_rules':g.rules_version(),'old_seal':g.load_json(d/'封存.json').get('规则版本')},ensure_ascii=False))
+          print('MATH2_DIAGNOSTIC_END')
           PY
-          echo 'MATH2_RESEAL_BEGIN'
-          python3 -B 发送闸门.py 封存 第03天 > /tmp/math2-reseal.log 2>&1 && status=0 || status=$?
-          grep -E '未通过|封存核验|须|缺|拦|错误|通过' /tmp/math2-reseal.log | tail -65 || true
-          echo "MATH2_RESEAL_EXIT=$status"
-          if [ "$status" -eq 0 ]; then
-            echo 'MATH2_OPEN_BEGIN'
-            python3 -B 发送闸门.py 开课 --天 3 --原话 "开始第3天"
-            echo 'MATH2_OPEN_END'
-          fi
-      - name: Preserve existing original session credential
-        if: always()
-        uses: actions/cache/save@v4
-        with:
-          path: |
-            .git/math2-teaching-session
-            .git/math2-intake.json
-          key: math2-chat-session-${{ github.run_id }}
-      - name: Preserve only verified classroom and seal changes
-        if: always()
-        uses: actions/cache/save@v4
-        with:
-          path: |
-            发送闸门/会话/第03天.json
-            发送闸门/备课/第03天/封存.json
-          key: math2-chat-state-${{ github.run_id }}
+          echo 'MATH2_SOURCE_CHANGES_BEGIN'
+          git diff --stat 1df0e77d965ff48066a81e58732faed067dbaf3c HEAD -- '发送闸门.py' '发送闸门/规则.json' '发送闸门/说明.md' '系统原件/学习记录/教学问题与改进记录.md'
+          echo 'MATH2_SOURCE_CHANGES_END'
