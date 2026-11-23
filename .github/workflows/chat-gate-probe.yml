@@ -1,51 +1,31 @@
-name: Math2 Day3 Maintenance Validation
+name: Math2 Preview Current Lesson Revisions
 on:
   push:
     branches: [chat-gate-probe-20261123]
 permissions:
   contents: read
 jobs:
-  validate:
+  preview:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
         with: {fetch-depth: 0}
-      - name: Run original gate checks against maintenance content
+      - name: Inspect original gate violations in corrected lesson
         shell: bash
         run: |
           set -euo pipefail
           git fetch origin maintenance/day3-content-compat-20261123 main
           git checkout --detach origin/maintenance/day3-content-compat-20261123
-          npm ci --prefix 发送闸门 --no-audit --no-fund
-          npm exec --prefix 发送闸门 -- playwright install chromium
-          echo "MATH2_CHECK_HEAD=$(git rev-parse HEAD)"
+          echo "MATH2_PREVIEW_HEAD=$(git rev-parse HEAD)"
           python3 - <<'PY'
-          import 发送闸门 as g, json
-          d=g.PREP_DIR/'第03天'
-          plan=g.preparation_plan(3)
-          files=g.prepared_drafts(d)
-          violations=g.validate_day_materials(plan,files)
-          problems=[]
-          for p,h,b in files:
-              if h['类型']!='讲解':continue
-              sections=g.sections(b)
-              prompt='请把作答发给我。' if g.has_section(sections,'接手') else '读完请回“继续”。'
-              if g.has_section(sections,'小总结') or g.has_section(sections,'段尾') or not b.rstrip().endswith(prompt):
-                  problems.append(p.name)
-          print('MATH2_STRUCTURE='+json.dumps({'drafts':len(files),'planProblems':violations,'lessonProblems':problems,'version':g.rules_version()},ensure_ascii=False))
-          if violations or problems:raise SystemExit(1)
+          import 发送闸门 as g,json
+          p=g.PREP_DIR/'第03天'
+          x=g.prepared_drafts(p)
+          e=g.validate_day_materials(g.preparation_plan(3),x)
+          print('MATH2_PACKAGE='+json.dumps({'count':len(x),'structureErrors':e},ensure_ascii=False))
           PY
-          echo "MATH2_SELFTEST_BEGIN"
-          python3 -B 发送闸门.py 自检 | tail -4
-          echo "MATH2_SELFTEST_END"
-          echo "MATH2_PREVIEW_BEGIN"
-          python3 -B 发送闸门.py 试 发送闸门/备课/第03天/修订/10-D03-concept-03-5-讲解.md > /tmp/math2-preview.log 2>&1 && preview=0 || preview=$?
-          echo "MATH2_PREVIEW_EXIT=$preview"
-          tail -45 /tmp/math2-preview.log
-          echo "MATH2_PREVIEW_END"
-          echo "MATH2_PACKET_BEGIN"
-          python3 -B 发送闸门.py 审查包 发送闸门/备课/第03天/修订/10-D03-concept-03-5-讲解.md --封存 > /tmp/math2-packet.log 2>&1 && pkt=0 || pkt=$?
-          echo "MATH2_PACKET_EXIT=$pkt"
-          tail -20 /tmp/math2-packet.log
-          echo "MATH2_PACKET_END"
+          python3 -B 发送闸门.py 试 发送闸门/备课/第03天/修订/10-D03-concept-03-5-讲解.md > /tmp/math2-preview.txt 2>&1 && status=0 || status=$?
+          echo "MATH2_PREVIEW_STATUS=$status"
+          cat /tmp/math2-preview.txt
+          echo "MATH2_FINISH"
