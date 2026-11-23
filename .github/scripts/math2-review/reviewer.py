@@ -123,21 +123,44 @@ oldfiles = gate.review_files(path)
 if not oldfiles:
     oldfiles = gate.review_files(path.parent.parent / path.name)
 previous = gate.load_json(oldfiles[0], {}) if oldfiles else {}
-# 审查必须绑定真实最后改稿来源：原稿未变则沿用已核作者；新版取git实际最近改稿提交。
+# 有效独审必须绑定真实改稿来源。本轮尚未正式保存的草稿来自可读的既有Git提交
+# 和本聊天已提交的构建脚本；绝不伪称待审草稿已经进入main。
 verified_previous = bool(previous.get("草稿哈希") == digest and previous.get("写稿会话") and previous.get("写稿人"))
 if verified_previous:
     author_name = previous["写稿人"]
     author_session = previous["写稿会话"]
+    author_evidence = {"原文已核旧审查": True, "草稿哈希": digest}
 else:
-    modified_commit = subprocess.check_output(
-        ["git", "log", "-1", "--format=%H", "--", path.relative_to(ROOT).as_posix()],
-        cwd=ROOT, text=True).strip()
-    if not modified_commit:
-        raise SystemExit("未发修改稿没有可核的正式Git作者提交，不能捏造独审写稿会话")
-    author_name = "GPT数学二实际Git修订者（提交 " + modified_commit[:12] + "）"
-    author_session = "GPT-math2-git-" + modified_commit
+    relative = path.relative_to(ROOT).as_posix()
+    source_ref = "HEAD"
+    source_path = relative
+    if "/再版/05-" in relative:
+        source_ref = "origin/maintenance/day3-content-compat-20261123"
+        source_path = relative.replace("/再版/", "/修订/")
+    elif "/再版/10-" in relative:
+        source_path = "发送闸门/会话/草稿/第03天/20-原第17条完整重讲-待独审.md"
+    stage_commit = os.environ.get("GITHUB_SHA", "")
+    source_commit = subprocess.check_output(
+        ["git", "log", "-1", "--format=%H", source_ref, "--", source_path],
+        cwd=ROOT, text=True
+    ).strip()
+    if not source_commit or not re.fullmatch(r"[0-9a-f]{40}", stage_commit):
+        raise SystemExit("未发稿缺实际Git源文或本聊天构建脚本提交，不能生成虚假作者身份")
+    subprocess.run(["git", "cat-file", "-e", stage_commit+"^{commit}"],
+                   cwd=ROOT, check=True, stdout=subprocess.DEVNULL)
+    author_name = "GPT普通聊天（源文与可追溯改稿脚本共同形成的待审候选稿）"
+    author_session = "GPT-chat-day3-source-"+source_commit+"-stage-"+stage_commit
+    author_evidence = {
+        "候选稿未入main": True,
+        "源Git引用": source_ref,
+        "源文件": source_path,
+        "源文件真实最后提交": source_commit,
+        "本次GitHub候审脚本提交": stage_commit,
+        "正在审查的实物SHA256": digest,
+    }
 
 payload = {
+    "本版实际生成来源": author_evidence,
     "学生将看到的正文": body,
     "仅教师看的元数据": header,
     "适用规则正文摘录": rules,
