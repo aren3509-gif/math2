@@ -1,0 +1,71 @@
+#!/usr/bin/env python3
+"""修订第3天真实手机超宽式：不改已发旧稿、不丢题目选项。仅作用当前未发稿或独立再版。"""
+from pathlib import Path
+import re
+import 发送闸门 as gate
+root=gate.ROOT
+day=root/'发送闸门/备课/第03天'
+changed=[]
+
+def patch(rel,fn):
+ p=day/rel
+ raw=p.read_text(encoding='utf-8')
+ head,sep,body=raw.partition('\n---\n')
+ assert sep and head.startswith('---\n'),p
+ fixed=fn(body)
+ if fixed==body: raise RuntimeError('预期手机宽度修订没有找到目标：'+str(p))
+ p.write_text(head+sep+fixed,encoding='utf-8')
+ changed.append(rel)
+
+def split_joint_blocks(body):
+ # KaTeX同排多个完整矩阵，拆成多个完整竖排公式以适应320px。
+ def replace_block(m):
+  entire=m.group(0)
+  core=m.group(1)
+  if not re.search(r',\s*\\(?:qquad|quad)\b',core):
+   return entire
+  pieces=re.split(r',\s*\\(?:qquad|quad)\s*',core)
+  if len(pieces)<2:return entire
+  return '\n\n'.join(r'\['+'\n'+piece.strip().rstrip(',.。')+'\n'+r'\]' for piece in pieces)
+ return re.sub(r'\\\[\s*(.*?)\s*\\\]',replace_block,body,flags=re.S)
+
+def wide_choices(body):
+ # 原题A-D均为2x2分块选项，按四块原位置竖排。每格原LaTeX字节不改。
+ pattern=re.compile(r'(?m)^([ABCD])\.\s*\$(\\begin\{pmatrix\}(.*?)\\end\{pmatrix\})\$\s*$',re.S)
+ found=[]
+ def replace(m):
+  letter=m.group(1)
+  inside=m.group(3)
+  rows=re.split(r'\\\\',inside)
+  if len(rows)!=2:raise RuntimeError('选项'+letter+'矩阵不是二行')
+  cells=[r.strip() for row in rows for r in row.split('&')]
+  if len(cells)!=4:raise RuntimeError('选项'+letter+'分块不是四格：'+str(cells))
+  found.append(letter)
+  # 手机渲染器随后把行内公式按原规则展开，每格都是合法完整公式。
+  return letter+'. 按左上、右上、左下、右下四个分块依次读取：\n'+\
+   '\n'.join(name+'块：'+r'\('+val+r'\)' for name,val in zip(('左上','右上','左下','右下'),cells))
+ # 非贪婪范围，避免跨选项: 按行匹配每道选项
+ pattern=re.compile(r'(?m)^([ABCD])\.\s*\$(\\begin\{pmatrix\}([^\n]*?)\\end\{pmatrix\})\$\s*$')
+ updated=pattern.sub(replace,body)
+ if sorted(found)!=['A','B','C','D']:raise RuntimeError('分块题四选项未完整匹配：'+str(found))
+ lead='原题选项各是二行二列的分块矩阵。为适合手机窄屏，下面保留每个选项原有四块的准确值和位置，按左上、右上、左下、右下逐块竖排；原题选项含义不变。\n\n'
+ return updated.replace('【思路】',lead+'【思路】',1)
+
+def fix05(body):
+ old=(r'$$'+'\n'+r'C=\begin{pmatrix}1&1\\0&1\end{pmatrix},'+'\n'+r'\qquad D=\begin{pmatrix}1&0\\0&0\end{pmatrix}.'+'\n'+r'$$')
+ new=(r'$$'+'\n'+r'C=\begin{pmatrix}1&1\\0&1\end{pmatrix}'+'\n'+r'$$'+'\n\n'+r'$$'+'\n'+r'D=\begin{pmatrix}1&0\\0&0\end{pmatrix}'+'\n'+r'$$')
+ if old not in body:raise RuntimeError('05矩阵对照原式与核对内容不一致')
+ return body.replace(old,new,1)
+
+def fix26(body):
+ return split_joint_blocks(wide_choices(body))
+
+patch('再版/05-D03-concept-03-2-讲解.md',fix05)
+patch('修订/26-D03-question-06-1-讲解.md',fix26)
+patch('修订/31-D04-concept-02-4-讲解.md',split_joint_blocks)
+patch('修订/53-D06-concept-02-8-讲解.md',split_joint_blocks)
+drafts=gate.prepared_drafts(day)
+if len(drafts)!=63:raise RuntimeError('修订后备课数量变化')
+issues=gate.validate_day_materials(gate.preparation_plan(3),drafts)
+if issues:raise RuntimeError('修订后日表结构不合规：'+str(issues))
+print('MATH2_MOBILE_PATCH='+str(changed),flush=True)
