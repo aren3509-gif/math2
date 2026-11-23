@@ -46,7 +46,7 @@ jobs:
           assert old_intro in txt10
           txt10=txt10.replace(old_intro,new_intro,1)
           old_transpose="第2步：定义转置，再得到伴随\n\n转置的意思是："
-          new_transpose="第2步：定义转置，再得到伴随\n\n第2天学过转置，例如在代数余子式矩阵里，把右上角−1按转置规则移到左下角，交换原位置的行号与列号。\n\n转置的意思是："
+          new_transpose="第2步：定义转置，再得到伴随\n\n第2天学过转置，例如把右上角−1按转置规则移到左下角，交换原位置的行号与列号。\n\n转置的意思是："
           assert old_transpose in txt10
           txt10=txt10.replace(old_transpose,new_transpose,1)
           (dest/name10).write_text(txt10,encoding='utf-8')
