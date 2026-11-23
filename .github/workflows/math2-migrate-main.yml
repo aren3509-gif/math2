@@ -4,6 +4,7 @@ on:
     branches: [chat-gate-probe-20261123]
 permissions:
   contents: write
+  copilot-requests: write
 jobs:
   verify:
     runs-on: ubuntu-latest
@@ -22,6 +23,8 @@ jobs:
           restore-keys: math2-chat-session-
       - name: Simulate versioned current lessons without touching old releases
         shell: bash
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
           git fetch origin main maintenance/day3-content-compat-20261123
@@ -97,6 +100,15 @@ jobs:
           if bad:raise SystemExit(2)
           PY
           git status --short
+          mkdir -p /tmp/math2-review-sdk
+          git show "$GITHUB_SHA:.github/scripts/math2-review/runner.mjs" > /tmp/math2-review-sdk/runner.mjs
+          git show "$GITHUB_SHA:.github/scripts/math2-review/process_review.py" > /tmp/math2-review-sdk/process_review.py
+          cd /tmp/math2-review-sdk
+          npm init -y >/dev/null
+          npm install @github/copilot-sdk @github/copilot --no-audit --no-fund
+          cd "$GITHUB_WORKSPACE"
+          export PYTHONPATH="$GITHUB_WORKSPACE"
+          python3 -u /tmp/math2-review-sdk/process_review.py
           base=$(git rev-parse HEAD)
           mapfile -d '' files < <( { git diff --name-only -z; git ls-files --others --exclude-standard -z; } )
           echo "MAIN_MIGRATION_FILES=${#files[@]}"
