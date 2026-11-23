@@ -1,0 +1,79 @@
+name: Math2 Current GPT Chat Actual Independent Item 02 Review - Original Gate
+on:
+  push:
+    branches: [chat-gate-probe-20261123]
+    paths: ['.github/workflows/math2-chat-manual-review-verify.yml']
+permissions:
+  contents: write
+jobs:
+  verify-chat-review:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with: {fetch-depth: 0}
+      - name: Restore existing GPT teaching credential
+        uses: actions/cache/restore@v4
+        with:
+          path: |
+            .git/math2-teaching-session
+            .git/math2-intake.json
+          key: math2-chat-session-\${{ github.run_id }}
+          restore-keys: math2-chat-session-
+      - name: Bind chat's independently written factual judgments and run original gate
+        shell: bash
+        run: |
+          set -euo pipefail
+          cp .github/reviews/chat-day3-item02-A.json /tmp/math2-chat-item02-A.json
+          git fetch origin main
+          git checkout -B main origin/main
+          git config user.name "Math2 ChatGPT"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          python3 -m pip install -r 发送闸门/核算依赖.txt --quiet
+          npm ci --prefix 发送闸门 --no-audit --no-fund
+          npm exec --prefix 发送闸门 -- playwright install chromium
+          python3 - <<'PY'
+          import json,hashlib
+          from pathlib import Path
+          import 发送闸门 as g
+          rv=json.loads(Path('/tmp/math2-chat-item02-A.json').read_text(encoding='utf8'))
+          p,h,b=g.prepared_drafts(g.PREP_DIR/'第03天')[1]
+          assert p.name=='02-D03-retest-01-1-净题.md'
+          assert rv['草稿哈希']==hashlib.sha256(p.read_bytes()).hexdigest()
+          assert rv['审查者'].startswith('GPT-6 聊天独立会话甲审')
+          st=g.load_session(3)
+          visual=g.prepare_delivery(b,st,render=False)
+          rv['图文指纹']=g.delivery_digest(g.delivery_record(visual))
+          ctx=g.build_ctx(st,package=True,actor='GPT')
+          ctx['_body']=b
+          ctx['本稿回执版本']=rv['规则版本']
+          errors=g.validate_review(rv,rv['草稿哈希'],b,h,g.sections(b),h['类型'],ctx)
+          print('MATH2_CHAT_REVIEW_VERIFICATION='+json.dumps({'errors':errors,'items':len(rv['逐项']),'points':len(rv['逐处']),'qualifications':len(rv['考核'])},ensure_ascii=False),flush=True)
+          Path('/tmp/math2-chat-review-check.json').write_text(json.dumps({'errors':errors},ensure_ascii=False,indent=2),encoding='utf8')
+          if errors:raise SystemExit(2)
+          dest=p.parent/(p.name+'.审查-GPT-GPT6chat-A.json')
+          assert not dest.exists(),'do not overwrite'
+          dest.write_text(json.dumps(rv,ensure_ascii=False,indent=2)+'\n',encoding='utf8')
+          print('MATH2_CHAT_REVIEW_DEST='+dest.relative_to(g.ROOT).as_posix(),flush=True)
+          PY
+          base=$(git rev-parse HEAD)
+          review_path='发送闸门/备课/第03天/02-D03-retest-01-1-净题.md.审查-GPT-GPT6chat-A.json'
+          python3 -B 协作同步.py save --base "$base" --actor GPT --message "保存第3天第2件经原闸门验收的聊天独立甲审真实回执（未完成双审）" --dry-run "$review_path"
+          python3 -B 协作同步.py save --base "$base" --actor GPT --message "保存第3天第2件经原闸门验收的聊天独立甲审真实回执（未完成双审）" "$review_path"
+          echo "MATH2_CHAT_REVIEW_SAVED=$(git rev-parse HEAD)"
+          echo "MATH2_CHAT_REVIEW_REMOTE=$(git ls-remote origin refs/heads/main)"
+      - name: Retain failed check reasons for inspection
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: math2-gpt-chat-review-item02-audit
+          path: /tmp/math2-chat-review-check.json
+          retention-days: 4
+      - name: Retain actual existing teaching credential
+        if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: |
+            .git/math2-teaching-session
+            .git/math2-intake.json
+          key: math2-chat-session-\${{ github.run_id }}
