@@ -41,6 +41,14 @@ jobs:
           txt10=txt10.replace('类型：重讲','类型：讲解',1)
           txt10=re.sub(r'(?m)^重发原条：17\n','',txt10,count=1)
           txt10=re.sub(r'(?m)^学生原话：.*\n','',txt10,count=1)
+          old_intro="第1步：每个位置从原 B 重新划行列\n\n先分清三件事："
+          new_intro="第1步：每个位置从原 B 重新划行列\n\n第2天学过余子式和代数余子式，例如选 B 右上的2，划掉第1行第2列，剩左下的1是余子式，按所在位置变号后的−1是代数余子式。\n\n先分清三件事："
+          assert old_intro in txt10
+          txt10=txt10.replace(old_intro,new_intro,1)
+          old_transpose="第2步：定义转置，再得到伴随\n\n转置的意思是："
+          new_transpose="第2步：定义转置，再得到伴随\n\n第2天学过转置，例如在代数余子式矩阵里，把右上角−1按转置规则移到左下角，交换原位置的行号与列号。\n\n转置的意思是："
+          assert old_transpose in txt10
+          txt10=txt10.replace(old_transpose,new_transpose,1)
           (dest/name10).write_text(txt10,encoding='utf-8')
           for p in (p05,'发送闸门/备课/第03天/修订/'+name10):
               assert Path(p).read_bytes()==subprocess.check_output(['git','show','HEAD:'+p])
