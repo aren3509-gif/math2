@@ -62,10 +62,19 @@ def fix05(body):
 def fix26(body):
  return split_joint_blocks(wide_choices(body))
 
+def fix53(body):
+ text=split_joint_blocks(body)
+ old=r'\['+'\n'+r'|\lambda E-J|=|\lambda E-K|=(\lambda-2)^2.'+'\n'+r'\]'
+ new=(r'\['+'\n'+r'|\lambda E-J|=(\lambda-2)^2'+'\n'+r'\]'
+      +'\n\n'+r'\['+'\n'+r'|\lambda E-K|=(\lambda-2)^2'+'\n'+r'\]')
+ if old not in text:
+  raise RuntimeError('53号特征多连等式不存在或已更新，停止以免错改')
+ return text.replace(old,new,1)
+
 patch('再版/05-D03-concept-03-2-讲解.md',fix05)
 patch('修订/26-D03-question-06-1-讲解.md',fix26)
 patch('修订/31-D04-concept-02-4-讲解.md',split_joint_blocks)
-patch('修订/53-D06-concept-02-8-讲解.md',split_joint_blocks)
+patch('修订/53-D06-concept-02-8-讲解.md',fix53)
 drafts=gate.prepared_drafts(day)
 if len(drafts)!=63:raise RuntimeError('修订后备课数量变化')
 issues=gate.validate_day_materials(gate.preparation_plan(3),drafts)
