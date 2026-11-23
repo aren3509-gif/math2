@@ -1,0 +1,54 @@
+name: Math2 Day3 Real Review Inventory Against Current Gate
+on:
+  push:
+    branches: [chat-gate-probe-20261123]
+    paths: ['.github/workflows/math2-review-inventory.yml']
+permissions:
+  contents: read
+jobs:
+  inventory:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with: {fetch-depth: 0}
+      - name: Audit only, current main source
+        run: |
+          set -euo pipefail
+          git fetch origin main
+          git checkout --detach origin/main
+          python3 -m pip install -r 发送闸门/核算依赖.txt -q
+          python3 - <<'PY'
+          import hashlib,json,collections
+          import 发送闸门 as g
+          src=g.PREP_DIR/'第03天'; st=g.load_session(3)
+          drafts=g.prepared_drafts(src)
+          print('INVENTORY_BASE='+g.subprocess.check_output(['git','rev-parse','HEAD'],text=True).strip(),flush=True)
+          print('INVENTORY_DRAFTS='+str(len(drafts)),flush=True)
+          valid_total=0; existing_total=0; missing=[]; detail=[]
+          for i,(p,h,b) in enumerate(drafts,1):
+              digest=hashlib.sha256(p.read_bytes()).hexdigest()
+              items=g.review_files(p)
+              count=0; reasons=collections.Counter()
+              for rp in items:
+                  existing_total+=1
+                  try:
+                      rv=g.load_json(rp,{})
+                      ctx=g.build_ctx(st,package=True,actor='GPT')
+                      ctx['_body']=b
+                      ctx['本稿回执版本']=rv.get('规则版本')
+                      failures=g.validate_review(rv,digest,b,h,g.sections(b),h['类型'],ctx)
+                      if not failures:
+                          count+=1; valid_total+=1
+                      else:
+                          for er in failures[:5]:
+                              reasons[str(er[0])+' '+str(er[1])[:60]]+=1
+                  except Exception as e:
+                      reasons['exception '+repr(e)[:90]]+=1
+              if count<2:
+                  missing.append(i)
+              detail.append({'item':i,'draft':p.relative_to(g.ROOT).as_posix(),'review_files':len(items),'valid':count,'reasons':reasons.most_common(4)})
+              if i<=12 or i in (26,31,53,60,63):
+                  print('INVENTORY_SAMPLE='+json.dumps(detail[-1],ensure_ascii=False),flush=True)
+          print('INVENTORY_SUMMARY='+json.dumps({'drafts':len(drafts),'valid_receipts':valid_total,'total_review_files':existing_total,'missing_material_count':len(missing),'missing_items':missing},ensure_ascii=False),flush=True)
+          PY
