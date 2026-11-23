@@ -1,4 +1,4 @@
-name: Math2 SDK Double Independent Review Pilot
+name: Math2 True Independent Reviewer Gate Audit
 on:
   push:
     branches: [chat-gate-probe-20261123]
@@ -6,158 +6,47 @@ permissions:
   contents: read
   copilot-requests: write
 jobs:
-  review:
+  reviewer:
     runs-on: ubuntu-latest
-    timeout-minutes: 16
+    timeout-minutes: 18
     strategy:
       fail-fast: false
       matrix:
         side: [A, B]
+        index: [60]
     steps:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
-      - name: Prepare independent reviewer and current main
+      - name: Prepare genuine auditor and immutable main baseline
         shell: bash
         run: |
           set -euo pipefail
+          mkdir -p /tmp/math2-review-sdk
+          cp .github/scripts/math2-review/runner.mjs /tmp/math2-review-sdk/runner.mjs
+          cp .github/scripts/math2-review/reviewer.py /tmp/math2-review-sdk/reviewer.py
           git fetch origin main
           git checkout --detach origin/main
-          mkdir -p /tmp/math2-review-sdk
           cd /tmp/math2-review-sdk
           npm init -y >/dev/null
           npm install @github/copilot-sdk @github/copilot --no-audit --no-fund
-      - name: Build actual gate requirements and examine independently
+      - name: Independently review every question, paragraph and qualification test
         shell: bash
         env:
           GITHUB_TOKEN: ${{ github.token }}
-          REVIEW_SIDE: ${{ matrix.side }}
+          MATH2_REVIEW_SIDE: ${{ matrix.side }}
+          MATH2_REVIEW_INDEX: ${{ matrix.index }}
         run: |
           set -euo pipefail
-          python3 - <<'PY'
-          import os,json,re,hashlib,pathlib
-          import 发送闸门 as g
-          side=os.environ['REVIEW_SIDE']
-          p=g.PREP_DIR/'第03天'/'60-D03-closing-01-1-净题.md'
-          raw=p.read_text(encoding='utf-8')
-          header,body=g.parse_draft(raw)
-          state=g.load_session(3)
-          ctx=g.build_ctx(state,package=True,actor='GPT')
-          ctx['_body']=body
-          questions=g.review_items(header['类型'],g.sections(body),ctx)
-          checkpoints=g.checkpoints(body,header,g.sections(body),ctx)
-          cases=g.canaries(hashlib.sha256(raw.encode()).hexdigest())
-          source_map=g.q_sources(ctx['rules'])
-          rule_ids={k for q in questions for k in source_map.get(q['编号'],[])}
-          for kid,(name,txt,src) in cases:
-              if src=='好样例':continue
-              rule_ids.update(re.findall(r'T\d{3}|J\d{2}|R\d{3}|框架\d+|核对\d+',src))
-          written=g.written_items()
-          rule_excerpt={k:written[k][:750] for k in sorted(rule_ids) if k in written}
-          delivery=g.prepare_delivery(body,state,render=False)
-          handoff=(g.ROOT/'交接状态.md').read_text(encoding='utf-8-sig')[-6200:]
-          task={'身份':'独立审查会话'+side,'学生将看到的正文':body,
-           '教师稿头（不给学生）':header,
-           '逐项':[{'编号':q['编号'],'问题':q['问题'],'需引用':bool(q.get('需引用')),'可不适用':bool(q.get('可不适用')),'需流程依据':bool(q.get('流程依据'))} for q in questions],
-           '逐处':[{'编号':k,'待核原文':t} for k,t in checkpoints],
-           '资格考核':[{'编号':kid,'待核原文':record[1],'逐行原文':[str(i+1)+': '+line for i,line in enumerate(record[1].splitlines())]} for kid,record in cases],
-           '当前对应条文摘录':rule_excerpt,
-           '手机实际排版文本':[{'种类':k,'内容':v} for k,v in delivery if k=='文字'],
-           '备课交接与学生实际停点原文':handoff,
-          '适用范围提示':'这是第3天整日63份课前成品中的第60件（收口阶段），不是现在即刻发出的第17条。交接停在第17条并不意味着后续课前成品错误或已发；要按整日预写阶段与真实日表审查。未适用的第17条整改应判不适用并结合实际原文说明。',
-          '仓库文件依据':{'当前稿路径':str(p.relative_to(g.ROOT)),'当前稿前8行':[f'{i+1}: {line}' for i,line in enumerate(raw.splitlines()[:8])],'日表对应事件':[e for e in g.preparation_plan(3)['事件'] if e['事件']==header['事件']],'交接原文行号':[(i+1,line[:250]) for i,line in enumerate((g.ROOT/'交接状态.md').read_text(encoding='utf-8-sig').splitlines()) if '2026-11-23' in line or 'D03-17-01' in line or '下一次仍在 D03' in line][-10:]},
-           '真实流程依据提示':'按本稿实际场景和文件内容审查，流程依据位置必须是已存在库内文本:行号；示例：交接状态.md:1、发送闸门/说明.md:1、进度/讲课框架.md:1。仅引用实际支持结论的行号。',
-           'JSON结构':{'逐项':{'Q01':{'结论':'过/不过/不适用','引用':'仅判过且需引用时，填学生正文连续准确原文','说明':'具体原因','依据位置':'流程类必须包含有效路径:行号'}},
-           '逐处':{'所以-1':{'结论':'过/不过','依据':'含本处实际字词、数字与推导条件'}},
-           '考核':{'K1':{'结论':'过/不过','说明':'判断为不过时，必须引用该片段连续8字错处和当前现行规则的真实编号'}},
-           '发现的问题':[]}}
-          mother=g.SYS/'资料/教学备课母本/信号识别卡/第03天.md'
-          mother_lines=mother.read_text(encoding='utf-8-sig').splitlines()
-          task['正式收口母卡逐行原文']=[str(i+1)+': '+line for i,line in enumerate(mother_lines[:29])]
-          task['同课预写范围']=[{'文件':p0.name,'类型':h0['类型'],'事件':h0['事件'],'段':h0['段']} for p0,h0,b0 in g.prepared_drafts(g.PREP_DIR/'第03天') if h0['事件']=='D03-closing-01']
-          task['资格考核界限']='两段资格考核是另行提供的审查能力测试，不属于本条真实课件；发现的问题只登记本条实际内容缺陷，不能登记资格考核错误。'
-          task['审查可用条文']={k:written[k] for k in ('T019','T054','T026','T057','J22','J32') if k in written}
-          intro=('你是严格独立的中国考研数学二教学审查员，不是稿件作者。现在单独审查一份第3天备课成品。'
-           '按当前规则逐项逐处判断，所有逐项逐处不得缺失。不知道就判不过，不能为放行虚构事实。'
-           '逐项判过中需引用者，引用必须是正文原文中至少8个规范化字符，不能各项引同一句。'
-           '逐处判过时给该处实际的公式/数字/术语、不同的独立复算依据，不能填泛泛而谈。'
-           '“所以”解释因为/由什么条件；“步骤/算式”有实际数或等式；“接手”说明哪一步示范。'
-           '流程类必须按当前备课交接和附带的仓库日表、文件头、真实路径和行号判定，不能误把未来预写课件当作已发进度。不适用时给原文依据。'
-           '两段资格考核逐字核对其自身的错误，不得从另一示例或通用逆矩阵定义推测错误。坏例的说明要引用该段连续至少8字的真正错误原文，并引用准确适用规则编号，好例必须判过；资格考核问题不计入本稿的发现问题。'
-           '手机呈现以本次实际排版文本为准，题目不可提前泄露答案。'
-           '对资格考核须逐行看完（包括最后一句），注意是否无证据猜测学生状态、损害格式或把尚未给的具体例子当成完整讲解，不能只看数学定义本身。考核不过必须把实际错句（连续至少8个原文字）连同条文编号写在考核的【说明】字段里；只写在【引用】不会通过校验。'
-           '逐项中流程类的依据位置必须严格是【一个真实存在的文件路径:一个正整数行号】；不能填多条路径、行号范围、描述文字；其余支持细节写在说明。只引用本任务中确实能核对的来源。'
-           '只输出完整合法JSON对象，键严格为逐项、逐处、考核、发现的问题；每个编号的值必须是JSON对象含结论/引用/说明或依据，不能是裸字符串。'
-           '不必复制任务中的JSON结构示例占位符。')
-          output=pathlib.Path('/tmp/math2-review-sdk')
-          output.mkdir(exist_ok=True)
-          (output/'prompt.json').write_text(json.dumps({'instruction':intro,'task':task},ensure_ascii=False),encoding='utf-8')
-          print('SDK_REVIEW_PREPARED='+json.dumps({'side':side,'chars':len((output/'prompt.json').read_text()),'questions':len(questions),'checkpoints':len(checkpoints),'cases':len(cases),'file':str(p)},ensure_ascii=False),flush=True)
-          
-          PY
-          cd /tmp/math2-review-sdk
-          cat > review.mjs <<'JS'
-          import { CopilotClient } from '@github/copilot-sdk';
-          import fs from 'node:fs';
-          const side=process.env.REVIEW_SIDE;
-          const prompt=fs.readFileSync('/tmp/math2-review-sdk/prompt.json','utf8');
-          const client=new CopilotClient();
-          try {
-            await client.start();
-            const session=await client.createSession({model:'auto'});
-            const response=await session.sendAndWait({prompt}, 220000);
-            const raw=response?.data?.content||'';
-            fs.writeFileSync('/tmp/math2-review-sdk/raw.json',raw);
-            console.log('SDK_AUDIT_RESPONSE='+JSON.stringify({side,characters:raw.length,sessionId:session.sessionId||'not-exposed'}));
-            await session.disconnect();
-          } catch(e) {
-            console.error('SDK_AUDIT_ERROR='+String(e).slice(0,800));
-            process.exitCode=1;
-          } finally {
-            await client.stop();
-          }
-          
-          JS
-          node review.mjs
-          cd -
-          python3 - <<'PY'
-          import pathlib,json,os,re,hashlib
-          import 发送闸门 as g
-          p=g.PREP_DIR/'第03天'/'60-D03-closing-01-1-净题.md'
-          body0=(pathlib.Path('/tmp/math2-review-sdk/raw.json')).read_text()
-          body0=re.sub(r'^```(?:json)?\s*','',body0.strip())
-          body0=re.sub(r'\s*```$','',body0).strip()
-          data=json.loads(body0)
-          h,b=g.parse_draft(p.read_text(encoding='utf-8'))
-          state=g.load_session(3)
-          previous=g.load_json(g.review_files(p)[0],{})
-          data.update({'审查版本':2,'规则版本':g.rules_version(state.get('新要求'),h['类型']),
-           '写稿端':'GPT','审查端':'GPT',
-           '写稿人':previous.get('写稿人','原第3天备课作者'),
-           '写稿会话':previous.get('写稿会话','原第3天备课会话'),
-           '审查者':'Copilot SDK GPT端独立会话 '+os.environ['REVIEW_SIDE'],
-           '审查会话':'SDK-'+os.environ['REVIEW_SIDE']+'-'+os.environ['GITHUB_RUN_ID'],
-           '草稿哈希':hashlib.sha256(p.read_bytes()).hexdigest(),
-           '考核池长度':len(g.frozen_pool()),
-           '图文指纹':g.delivery_digest(g.delivery_record(g.prepare_delivery(b,state,render=False)))})
-          ctx=g.build_ctx(state,package=True,actor='GPT')
-          ctx['_body']=b
-          ctx['本稿回执版本']=data['规则版本']
-          issues=g.validate_review(data,data['草稿哈希'],b,h,g.sections(b),h['类型'],ctx)
-          print('SDK_REVIEW_QA='+json.dumps({'side':os.environ['REVIEW_SIDE'],'item_count':len(data.get('逐项',{})),'point_count':len(data.get('逐处',{})),'case_count':len(data.get('考核',{})),'errors':issues[:32],'error_total':len(issues),'findings':data.get('发现的问题')},ensure_ascii=False),flush=True)
-          out=pathlib.Path('/tmp/math2-review-sdk')
-          (out/'candidate.json').write_text(json.dumps(data,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
-          (out/'issues.json').write_text(json.dumps({'issues':issues},ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
-          if issues:raise SystemExit(2)
-          print('SDK_REVIEW_ACCEPTED_'+os.environ['REVIEW_SIDE'])
-          
-          PY
-      - name: Preserve actual independent audit output for diagnosis
+          export PYTHONPATH="$GITHUB_WORKSPACE"
+          python3 /tmp/math2-review-sdk/reviewer.py
+      - name: Preserve real auditor verdict and gate errors
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: math2-sdk-pilot-${{ matrix.side }}
+          name: math2-audit-${{ matrix.side }}-${{ matrix.index }}
           path: |
+            /tmp/math2-review-sdk/receipt.json
             /tmp/math2-review-sdk/candidate.json
             /tmp/math2-review-sdk/issues.json
           retention-days: 3
