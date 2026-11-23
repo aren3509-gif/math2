@@ -29,6 +29,8 @@ jobs:
           const client=new CopilotClient();
           try {
             await client.start();
+            const listed=await client.listModels();
+            console.log('MATH2_AVAILABLE_INDEPENDENT_MODELS='+JSON.stringify(listed.map(x=>({id:x.id,name:x.name||x.displayName||x.label,billing:x.billing?.multiplier||null})).slice(0,50))));
             const session=await client.createSession({model:'auto',onPermissionRequest:(req)=>{
               if(req.kind==='read'||(req.kind==='mcp'&&req.readOnly===true))return {kind:'approve-once'};
               return {kind:'reject',feedback:'只读审核，不允许写或运行shell'};
