@@ -1,0 +1,103 @@
+name: Math2 Day3 Old-Release Preserving Versioned Lessons (Isolated Source Pilot)
+on:
+  push:
+    branches: [chat-gate-probe-20261123]
+    paths: ['.github/workflows/math2-versioned-source-only-pilot.yml']
+permissions:
+  contents: write
+jobs:
+  prepare-versioned-only:
+    runs-on: ubuntu-latest
+    timeout-minutes: 17
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Checkout actual main and isolate current draft routing
+        shell: bash
+        run: |
+          set -euo pipefail
+          cp .github/scripts/math2-review/build_current.py /tmp/math2-build-current.py
+          git fetch origin main maintenance/day3-content-compat-20261123
+          git checkout -b maintenance/chat-day3-20261124-versioned-prep origin/main
+          git config user.name 'Math2 ChatGPT'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          PYTHONPATH="$PWD" python3 -B /tmp/math2-build-current.py
+          python3 - <<'PY'
+          from pathlib import Path
+          import subprocess
+          base=Path('发送闸门/备课/第03天/再版')
+          f5=base/'05-D03-concept-03-2-讲解.md'
+          f10=base/'10-D03-concept-03-5-讲解.md'
+          body=f5.read_text(encoding='utf8')
+          old='$$\n1=|AA^{-1}|=|A||A^{-1}|.\n$$'
+          new='$$\n1=|AA^{-1}|\n$$\n\n$$\n|AA^{-1}|=|A||A^{-1}|.\n$$'
+          assert body.count(old)==1, '05 expected long equation not found'
+          f5.write_text(body.replace(old,new),encoding='utf8')
+          body=f10.read_text(encoding='utf8')
+          old=r'接手答案：\begin{pmatrix}3&-1\\-4&2\end{pmatrix}'
+          new='接手答案：①行列式2，代数余子式矩阵[[3,-4],[-1,2]]；②伴随[[3,-1],[-4,2]]，逆[[3/2,-1/2],[-2,1]]'
+          assert body.count(old)==1,'10 teacher answer mismatch'
+          body=body.replace(old,new,1)
+          needle='核算：伴随([[2,1],[4,3]]) == [[3,-1],[-4,2]]'
+          updated=('核算：行列式([[2,1],[4,3]]) == 2\n'
+                   +needle+
+                   '\n核算：逆([[2,1],[4,3]]) == [[F(3,2),F(-1,2)],[-2,1]]')
+          assert body.count(needle)==1
+          body=body.replace(needle,updated,1)
+          f10.write_text(body,encoding='utf8')
+          assert f5.read_text(encoding='utf8').rstrip().endswith('请把作答发给我。')
+          assert f10.read_text(encoding='utf8').rstrip().endswith('请把作答发给我。')
+          print('VERSIONED_NEW_CONTENT_PREPARED=true',flush=True)
+          PY
+      - name: Run original mathematics and historical byte guards
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -m pip install -r 发送闸门/核算依赖.txt --quiet
+          npm ci --prefix 发送闸门 --no-audit --no-fund
+          npm exec --prefix 发送闸门 -- playwright install chromium
+          python3 -B 发送闸门.py 自检
+          python3 - <<'PY'
+          import hashlib,json,subprocess
+          from pathlib import Path
+          import 发送闸门 as g
+          day=g.PREP_DIR/'第03天'
+          files=g.prepared_drafts(day)
+          assert len(files)==63,len(files)
+          assert '/再版/' in str(files[4][0]) and '/再版/' in str(files[9][0])
+          released=g.load_session(3)
+          actual_releases=released.get('归档放行',[])+released.get('放行',[])
+          mismatched=[]
+          for item in actual_releases:
+              p=g.ROOT/item['文件']
+              if not p.is_file() or hashlib.sha256(p.read_bytes()).hexdigest()!=item['哈希']:
+                  mismatched.append(item.get('序号'))
+          assert len(actual_releases)==19, len(actual_releases)
+          assert not mismatched,mismatched
+          issues=g.validate_day_materials(g.preparation_plan(3),files)
+          print('MATH2_VERSIONED_GUARDS='+json.dumps({
+           'files':len(files),'releases':len(actual_releases),
+           'mismatched_old_releases':mismatched,
+           'current_05':str(files[4][0]),
+           'current_10':str(files[9][0]),
+           'structural_errors':issues,
+           'main_head':subprocess.check_output(['git','rev-parse','HEAD'],text=True).strip()
+          },ensure_ascii=False),flush=True)
+          assert not issues
+          for n in ('05-D03-concept-03-2-讲解.md','10-D03-concept-03-5-讲解.md'):
+              original=(day/'修订'/n)
+              baseline=subprocess.check_output(['git','show','HEAD:'+original.relative_to(g.ROOT).as_posix()])
+              assert original.read_bytes()==baseline,'changed historical source '+n
+          PY
+          git diff --check
+          git status --short
+          echo 'MATH2_ISOLATED_ROUTING_DIFF_BEGIN'
+          git diff -- '发送闸门.py'
+          echo 'MATH2_ISOLATED_ROUTING_DIFF_END'
+          git add -- '发送闸门.py' '发送闸门/备课/第03天/再版/05-D03-concept-03-2-讲解.md' '发送闸门/备课/第03天/再版/10-D03-concept-03-5-讲解.md'
+          git diff --cached --check
+          git commit -m '候选：第3天现行05/10新版与已发19条旧稿隔离，待独审和原闸门正式验收'
+          git push origin HEAD:refs/heads/maintenance/chat-day3-20261124-versioned-prep
+          echo "MATH2_ISOLATED_VERSIONED_COMMIT=$(git rev-parse HEAD)"
+          echo "MATH2_ISOLATED_REMOTE=$(git ls-remote origin refs/heads/maintenance/chat-day3-20261124-versioned-prep)"
