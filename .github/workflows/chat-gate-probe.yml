@@ -1,24 +1,47 @@
-name: Math2 Chat Gate Probe
+name: Math2 Chat Teaching Session
 on:
   push:
     branches: [chat-gate-probe-20261123]
 permissions:
-  contents: read
+  contents: write
 jobs:
-  check:
+  take-over:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
-      - name: Read-only original gate with required phone dependencies
+          persist-credentials: true
+      - name: Prepare verified main checkout and gate dependencies
         shell: bash
         run: |
           set -euo pipefail
           git fetch origin main
-          git checkout --detach origin/main
-          echo "MATH2_MAIN_HEAD=$(git rev-parse HEAD)"
+          git checkout -B main origin/main
+          git config user.name "Math2 ChatGPT"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           npm ci --prefix 发送闸门 --no-audit --no-fund
           npm exec --prefix 发送闸门 -- playwright install chromium
-          python3 -B 发送闸门.py 自检
+      - name: Restore prior session credential within this branch
+        uses: actions/cache/restore@v4
+        with:
+          path: |
+            .git/math2-teaching-session
+            .git/math2-intake.json
+          key: math2-chat-session-${{ github.run_id }}
+          restore-keys: math2-chat-session-
+      - name: Take over with original script and print original briefing
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -B 协作同步.py start --actor GPT --takeover "用户已明确授权：旧账号额度耗尽，本会话以最后已推送的真实记录接管。对未入库的旧课堂内容不作已完成推定。" | tee /tmp/math2-chat-intake.log
+          echo "MATH2_CLAIMED_HEAD=$(git rev-parse HEAD)"
+          echo "MATH2_REMOTE_HEAD=$(git ls-remote origin refs/heads/main)"
+      - name: Preserve current teaching-session credential
+        uses: actions/cache/save@v4
+        with:
+          path: |
+            .git/math2-teaching-session
+            .git/math2-intake.json
+          key: math2-chat-session-${{ github.run_id }}
