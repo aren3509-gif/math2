@@ -135,6 +135,7 @@ jobs:
           git show "$GITHUB_SHA:.github/scripts/math2-review/runner.mjs" > /tmp/math2-review-sdk/runner.mjs
           git show "$GITHUB_SHA:.github/scripts/math2-review/process_runner_v2.mjs" > /tmp/math2-flow-v2/process_runner_v2.mjs
           git show "$GITHUB_SHA:.github/scripts/math2-review/process_review_v2.py" > /tmp/math2-flow-v2/process_review_v2.py
+          git show "$GITHUB_SHA:.github/scripts/math2-review/process_phase_gate.py" > /tmp/math2-flow-v2/process_phase_gate.py
           cd /tmp/math2-review-sdk
           npm init -y >/dev/null
           npm install @github/copilot-sdk @github/copilot --no-audit --no-fund
