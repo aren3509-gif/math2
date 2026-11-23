@@ -38,3 +38,5 @@ jobs:
             await session.disconnect();
           } finally { await client.stop(); }
           JS
+          cd "$GITHUB_WORKSPACE"
+          node /tmp/math2-sdk-read/probe.mjs
