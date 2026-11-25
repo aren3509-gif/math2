@@ -2132,6 +2132,20 @@ def pending_mobile_reissue(state):
     return None
 
 
+def saved_course_continuation(state):
+    """仅同课次已保存的正式课堂可以采用逐件复核。"""
+    if not state or not state.get('已开课') or state.get('天', 0) < 3:
+        return False
+    saved_task = (head_json('系统原件/学习记录/系统状态.json') or {}).get('currentTask', {})
+    if str(saved_task.get('contentDay')) != str(state['天']):
+        return False
+    prior = saved_session(state)
+    # 重开会把原有放行归档，不能借那一轮的放行豁免重新开课。
+    releases = state.get('放行', [])
+    return any(entry.get('类型') in TEACHING_TYPES for entry in prior.get('放行', [])
+               if entry in releases)
+
+
 def registered_reissue_scope(state):
     """限定在正式放行过、系统明确登记为原号重发的同一段。"""
     if not state or not state.get('已开课'):
@@ -3440,6 +3454,27 @@ def registered_reissue_regression():
     return ''
 
 
+def saved_course_regression():
+    from unittest.mock import patch
+    release = {'类型': '讲解', '序号': 1}
+    day = {'天': 3, '已开课': True}
+    active = dict(day, 放行=[release])
+    with patch.dict(globals(), {
+            'head_json': lambda _: {'currentTask': {'contentDay': '3'}},
+            'saved_session': lambda _: {'放行': [release]}}):
+        if (not saved_course_continuation(active)
+                or saved_course_continuation(dict(day, 放行=[], 归档放行=[release]))
+                or saved_course_continuation(dict(active, 天=4))
+                or saved_course_continuation(dict(active, 已开课=False))):
+            return '逐件封存未区分同课已存放行、首开、重开和异课'
+    plan = {'事件': [{'事件': 'a'}, {'事件': 'b', '模式': '固定', '种类': 'concept'}]}
+    drafts = [(Path(str(i)), {'事件': eid, '段': '1', '类型': '讲解', '段名': name}, '')
+              for i, (eid, name) in enumerate((('a', '甲'), ('过期', '丙'), ('b', '乙')))]
+    if material_next_labels(plan, drafts, 0) != ('乙',):
+        return '失效的其他事件固定稿妨碍现行下一稿校验'
+    return ''
+
+
 def mobile_delivery_test():
     # 第3天真题的四阶矩阵曾在手机上显示 TeX 命令。从题面到待发文件走一遍实际路径。
     source = next((PREP_DIR / '第03天').glob('02-D03-retest-01-1-净题.md'), None)
@@ -3826,14 +3861,14 @@ def preparation_simulation(plan, drafts, requirements):
 
 def material_next_labels(plan, drafts, i):
     _, h, _ = drafts[i]
+    events = {entry['事件']: entry for entry in plan['事件']}
     nxt = next((j for _, j, _ in drafts[i + 1:]
-                if draft_slot(j)[2] == '首稿' and draft_slot(j)[:2] != draft_slot(h)[:2] and j.get('段名')), None)
+                if draft_slot(j)[2] == '首稿' and draft_slot(j)[:2] != draft_slot(h)[:2] and j.get('段名') and j.get('事件') in events), None)
     if not nxt:
         return ()
     labels = [nxt['段名']]
     if h['事件'] == nxt['事件']:
         return tuple(labels)
-    events = {entry['事件']: entry for entry in plan['事件']}
     upcoming = events[nxt['事件']]
     pending = list(events)
     between = [events[e] for e in pending[pending.index(h['事件']) + 1:pending.index(nxt['事件'])]]
@@ -4181,10 +4216,12 @@ def cmd_open(args):
     requirements = (state or {}).get('新要求', [])
     preflight = day >= 3
     scope = registered_reissue_scope(state) if preflight and state and state.get('天') == day and not args.重开 else None
-    if scope:
+    continuing = bool(preflight and state and state.get('天') == day and not args.重开
+                      and saved_course_continuation(state))
+    if scope or continuing:
         problems = session_integrity(state)
         if problems:
-            raise SystemExit('原号续课历史对账未通过：' + '；'.join(problems))
+            raise SystemExit('续课历史对账未通过：' + '；'.join(problems))
     elif preflight:
         require_day_preparation(day, requirements, authority['端'], bool(state and not args.重开))
     archived = (state.get('归档放行', []) + state.get('放行', [])) if state else []
@@ -4215,7 +4252,9 @@ def cmd_open(args):
     for side, n in pend.items():   # 审计二第8条：对照一端确认，另一端要复核；开课时提示，不挡课
         print(f'提示：对照表有 {n} 条由{other[side]}确认、待{side}复核（发送闸门/对照表.md）；{side}端空闲时复核后用  确认对照  改确认人。')
     if scope:
-        print(f'已开放原第{scope["原条"]}条限定续课。固定稿仍须通过现行整日封存校验才可取用。')
+        print(f'已开放原第{scope["原条"]}条限定续课。')
+    if continuing:
+        print('同课次续课：固定稿按真实停点逐件复核与封存。可用“取 --只验”预演当前稿。')
         return
     pkg = actor_seal_path(PREP_DIR / f'第{day:02d}天', authority['端'])
     if pkg.exists():
@@ -4269,10 +4308,13 @@ def cmd_check(args, register=True):
         pre = snapshot(state)
         h, b = parse_draft(Path(p).read_text(encoding='utf-8'))
         if preflight:
-            if registered_reissue_draft(state, h):
+            scope = registered_reissue_scope(state)
+            if scope and saved_course_continuation(state) and not registered_reissue_draft(state, h):
+                raise SystemExit('原号重发段须先登记用户本次开课口令，并按当前段阶段发稿。')
+            if registered_reissue_draft(state, h) or saved_course_continuation(state):
                 problems = session_integrity(state)
                 if problems:
-                    raise SystemExit('原号续课历史对账未通过：' + '；'.join(problems))
+                    raise SystemExit('续课历史对账未通过：' + '；'.join(problems))
             else:
                 require_day_preparation(state['天'], state.get('新要求', []), authority['端'], True)
                 preflight = False
@@ -4515,6 +4557,23 @@ def cmd_seal(args):
         raise SystemExit(1)
 
 
+def continuation_fixed_material(state, user_choice=''):
+    day = state['天']
+    directory = PREP_DIR / f'第{day:02d}天'
+    drafts = prepared_drafts(directory)
+    plan = preparation_plan(day)
+    target, selected, _ = next_prepared_material(plan, drafts, state, user_choice=user_choice)
+    eid = selected['事件']
+    entry = next(e for e in plan['事件'] if e['事件'] == eid)
+    # 复用现行结构规则，校验目标事件；其他事件的固定稿不参与本次封存。
+    same_event = [draft for draft in drafts if draft[1].get('事件') == eid]
+    issues = validate_day_materials(dict(plan, 事件=[entry]), same_event)
+    if issues:
+        raise SystemExit('当前事件固定结构未通过：' + '；'.join(issues))
+    index = next(i for i, draft in enumerate(drafts) if draft[0] == target)
+    return directory, target, material_next_labels(plan, drafts, index)
+
+
 def cmd_take(args):
     authority = teaching_authority()
     require_intake()
@@ -4523,7 +4582,13 @@ def cmd_take(args):
     if not state or not state.get('已开课'):
         raise SystemExit('还没开课')
     day = state['天']
-    if day >= 3:
+    continuing = saved_course_continuation(state)
+    if continuing:
+        problems = session_integrity(state)
+        if problems:
+            raise SystemExit('续课历史对账未通过：' + '；'.join(problems))
+        d, target, next_labels = continuation_fixed_material(state, args.按用户选择 or '')
+    elif day >= 3:
         d, seal, drafts = require_day_preparation(day, state.get('新要求', []), authority['端'], True)
         target, _, _ = next_prepared_material(preparation_plan(day), drafts, state,
                                               user_choice=getattr(args, '按用户选择', ''))
@@ -4531,49 +4596,57 @@ def cmd_take(args):
         d = PREP_DIR / f'第{day:02d}天'
         seal = active_seal(d, authority['端'])
         target = None
-    if not seal:
-        raise SystemExit('当天没有本端封存成品，请由本端独立审查、封存，或当场写草稿过闸')
-    if not seal.get('全部通过') or not all(it.get('通过') for it in seal.get('成品', [])):
-        raise SystemExit('当天备课包未全部通过，需完成审查并重新封存')
-    if not current_package_base(seal, state.get('新要求')):
-        raise SystemExit('封存后规则已变化，须按当前规则重审、重新封存')
-    candidates = {p.relative_to(d).as_posix(): p for p in package_files(d)}
-    if list(candidates) != [it['文件'] for it in seal['成品']]:
-        raise SystemExit('当天备课的文件或修订顺序已变化，须重新封存')
-    # 修订稿沿用原文件名。已发原稿保留可重放，本次续课从下一条起。
-    sent = {Path(e['文件']).name for e in state.get('放行', []) if e.get('来源') == '封存'}
-    if day < 3:
-        target = next((p for p in candidates.values() if p.name not in sent), None)
+    if not continuing:
+        if not seal:
+            raise SystemExit('当天没有本端封存成品，请由本端独立审查、封存，或当场写草稿过闸')
+        if not seal.get('全部通过') or not all(it.get('通过') for it in seal.get('成品', [])):
+            raise SystemExit('当天备课包未全部通过，需完成审查并重新封存')
+        if not current_package_base(seal, state.get('新要求')):
+            raise SystemExit('封存后规则已变化，须按当前规则重审、重新封存')
+        candidates = {p.relative_to(d).as_posix(): p for p in package_files(d)}
+        if list(candidates) != [it['文件'] for it in seal['成品']]:
+            raise SystemExit('当天备课的文件或修订顺序已变化，须重新封存')
+        # 修订稿沿用原文件名。已发原稿保留可重放，本次续课从下一条起。
+        sent = {Path(e['文件']).name for e in state.get('放行', []) if e.get('来源') == '封存'}
+        if day < 3:
+            target = next((p for p in candidates.values() if p.name not in sent), None)
     if target is None:
         raise SystemExit('封存成品已全部发完')
     if args.文件:
         requested = Path(args.文件)
         if requested != Path(target.name) and (d / requested).resolve() != target.resolve():
             raise SystemExit(f'本次只能按封存顺序取 {target.name}')
-    item = next(x for x in seal['成品'] if d / x['文件'] == target)
-    raw = target.read_text(encoding='utf-8')
-    typ = parse_draft(raw)[0].get('类型')
-    version = item.get('规则版本', seal['规则版本'])
-    if (item.get('类型') != typ or not compatible_version(version, state.get('新要求'), typ)
-            or receipt_version(target, state.get('新要求'), typ, authority['端']) != version):
-        raise SystemExit('这条成品适用的规则已变化，须按本类型当前规则重审、重新封存')
-    if sha256(raw.encode('utf-8')) != item['哈希']:
-        raise SystemExit(f'{target.name} 封存后被改过，要重新过闸、重审、重封存')
-    if needs_review(item.get('类型'), state, package=True):
-        if seal.get('审查负责端') != authority['端']:
-            raise SystemExit(f'这条成品缺当前 {authority["端"]} 负责端的独立审查，请本端重审、重封存后取用。')
-        if binding_problems(target, item.get('审查绑定'), version, authority['端']):
-            raise SystemExit('封存审查未绑定或已变化，要按当前规则重审、重新封存；旧证据保持原样')
+    if not continuing:
+        item = next(x for x in seal['成品'] if d / x['文件'] == target)
+        raw = target.read_text(encoding='utf-8')
+        typ = parse_draft(raw)[0].get('类型')
+        version = item.get('规则版本', seal['规则版本'])
+        if (item.get('类型') != typ or not compatible_version(version, state.get('新要求'), typ)
+                or receipt_version(target, state.get('新要求'), typ, authority['端']) != version):
+            raise SystemExit('这条成品适用的规则已变化，须按本类型当前规则重审、重新封存')
+        if sha256(raw.encode('utf-8')) != item['哈希']:
+            raise SystemExit(f'{target.name} 封存后被改过，要重新过闸、重审、重封存')
+        if needs_review(item.get('类型'), state, package=True):
+            if seal.get('审查负责端') != authority['端']:
+                raise SystemExit(f'这条成品缺当前 {authority["端"]} 负责端的独立审查，请本端重审、重封存后取用。')
+            if binding_problems(target, item.get('审查绑定'), version, authority['端']):
+                raise SystemExit('封存审查未绑定或已变化，要按当前规则重审、重新封存；旧证据保持原样')
     pre = snapshot(state)
-    res, header, body, raw, ctx = gate_one(target, state, package=True, actor=authority['端'])
+    res, header, body, raw, ctx = gate_one(
+        target, state, package=True, actor=authority['端'], expect_next=next_labels if continuing else None)
     if res.ok:
         parts, delivery = check_delivery(body, state, res, target, authority['端'])
     print_result(target.relative_to(ROOT), res)
     if not res.ok:
         print('（规则或进度已变化，这条成品要按新规则改好重审后才能发；改不及就当场写草稿过闸。）')
         raise SystemExit(1)
+    if args.只验:
+        print('当前固定稿通过程序、双审及图文预演。未写放行，未推进课堂。')
+        return
     advance(state, header, body)
     log_release(state, target, header, raw, '封存', pre, True, delivery, authority)
+    if continuing:
+        state['放行'][-1]['续课逐件封存'] = True
     if day >= 3 and getattr(args, '按用户选择', ''):
         # 真实请求用于解释替代路线和帮助记录，绝不显示在待发正文。
         state['放行'][-1]['路线选择原话'] = args.按用户选择
@@ -5732,9 +5805,19 @@ def replay_one(f, st, e, pre, *, advance_state=False):
         RULES, TERMS, RULE_FILE_BASELINE = tmp / 'r.json', tmp / 't.json', tmp / 'b.json'
         _CANARY_IDS.clear()
     try:
+        next_labels = None
+        if (current_rules and e.get('包') and saved_course_continuation(st)
+                and e.get('续课逐件封存') is not True):
+            return [('闸S19', '同课续课固定稿缺逐件封存标记')]
+        if e.get('续课逐件封存') is True:
+            if not e.get('包') or not saved_course_continuation(st):
+                return [('闸S19', '放行没有已保存的同课次续课依据')]
+            _, target, next_labels = continuation_fixed_material(st, e.get('路线选择原话', ''))
+            if target.resolve() != f.resolve():
+                return [('闸S19', '放行不是实际停点可取的固定稿')]
         recorded_intake = e.get('本次接手简报')
         res, header, body, _, _ = gate_one(f, st, package=bool(e.get('包')), actor=actor, intake=recorded_intake,
-                                          replay_version=ver, replay_live=current_rules)
+                                          replay_version=ver, replay_live=current_rules, expect_next=next_labels)
         if is_intake(header, body) and (not isinstance(recorded_intake, dict) or recorded_intake.get('端') != actor):
             res.add('闸S46', '接手报告缺放行时绑定的本端简报')
         if res.ok and advance_state:
@@ -6306,7 +6389,7 @@ def selftest(quiet=False):
         msgs.extend(calc_problems)
     # 4. 宽度估计校准（N1窄屏实测：原式超宽，窄屏版不超）
     cal = calibrate()
-    reissue_error = reissue_regression() or registered_reissue_regression()
+    reissue_error = reissue_regression() or registered_reissue_regression() or saved_course_regression()
     if reissue_error:
         ok = False
         msgs.append(reissue_error)
@@ -6485,6 +6568,7 @@ def main():
     p.add_argument('--天', type=int, required=True)
     p = sub.add_parser('取')
     p.add_argument('文件', nargs='?')
+    p.add_argument('--只验', action='store_true', help='按实际停点预演当前固定稿，不写放行')
     p.add_argument('--按用户选择', help='用户明确要求先讲或示范时，记录当次真实原话以取已备讲解')
     p = sub.add_parser('新要求')
     p.add_argument('原话', nargs='?')
