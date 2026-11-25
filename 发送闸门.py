@@ -2132,6 +2132,54 @@ def pending_mobile_reissue(state):
     return None
 
 
+def registered_reissue_scope(state):
+    """限定在正式放行过、系统明确登记为原号重发的同一段。"""
+    if not state or not state.get('已开课'):
+        return None
+    task = system_task()
+    pending = task.get('pendingClassroomReissue') or {}
+    saved_task = (head_json('系统原件/学习记录/系统状态.json') or {}).get('currentTask', {})
+    if any(task.get(key) != saved_task.get(key)
+           for key in ('contentDay', 'currentEventId', 'pendingClassroomReissue')):
+        return None
+    where = state.get('位置') or {}
+    day, event, segment = state.get('天'), where.get('事件'), where.get('段')
+    number = pending.get('number')
+    if (str(day) != str(task.get('contentDay')) or event != task.get('currentEventId')
+            or (day, event, segment) != (pending.get('day'), pending.get('event'), pending.get('segment'))
+            or not isinstance(number, int)):
+        return None
+    prior = saved_session(state)
+    if not any(entry.get('类型') == '讲解' and classroom_number(entry) == number
+               and (entry.get('事件'), str(entry.get('段'))) == (event, str(segment))
+               for entry in session_releases(prior)):
+        return None
+    waiting = state.get('待发小结') or {}
+    if pending_mobile_reissue(state) == number or (
+            (waiting.get('事件'), waiting.get('段')) == (event, segment)
+            and any(entry.get('类型') == '重讲' and classroom_number(entry) == number
+                    and (entry.get('事件'), str(entry.get('段'))) == (event, str(segment))
+                    for entry in session_releases(state))):
+        return {'事件': event, '段': segment, '原条': number}
+    return None
+
+
+def registered_reissue_draft(state, header):
+    scope = registered_reissue_scope(state)
+    opened = state.get('开课记录') or []
+    if not scope or not opened or opened[-1].get('原号续课') != scope:
+        return False
+    if header.get('类型') == '事务' and header.get('用途') == '接手报告':
+        return str(header.get('天')) == str(state['天'])
+    if (str(header.get('天')), header.get('事件'), str(header.get('段'))) != (
+            str(state['天']), scope['事件'], str(scope['段'])):
+        return False
+    if pending_mobile_reissue(state):
+        return header.get('类型') == '重讲' and header.get('重发原条') == str(scope['原条'])
+    return (header.get('类型') == '核答' and header.get('预写') != '是'
+            or header.get('类型') == '答疑' and header.get('用途') == '续发小结')
+
+
 def reissue_problem(header, state):
     value = header.get('重发原条')
     requested = requested_classroom_number(header)
@@ -3343,6 +3391,55 @@ def reissue_regression():
     return ''
 
 
+def registered_reissue_regression():
+    from unittest.mock import patch
+    event = 'D03-concept-03'
+    where = {'事件': event, '段': 5}
+    original = {'序号': 19, '课堂条号': 17, '事件': event, '段': '5', '类型': '讲解'}
+    task = {'contentDay': '3', 'currentEventId': event,
+            'pendingClassroomReissue': {'day': 3, 'event': event, 'segment': 5, 'number': 17}}
+    state = {'天': 3, '已开课': True, '位置': where, '放行': [original],
+             '新要求': [{'编号': MOBILE_CHAT_REQUIREMENT}], '开课记录': []}
+    prior = copy.deepcopy(state)
+    saved_task = copy.deepcopy(task)
+    header = {'天': '3', '事件': event, '段': '5'}
+    retry = dict(header, 类型='重讲', 重发原条='17')
+    feedback = dict(header, 类型='核答')
+    summary = dict(header, 类型='答疑', 用途='续发小结')
+    with patch.dict(globals(), {'system_task': lambda: task, 'saved_session': lambda _: prior,
+                                'head_json': lambda _: {'currentTask': copy.deepcopy(saved_task)}}):
+        scope = registered_reissue_scope(state)
+        if scope != dict(where, 原条=17) or registered_reissue_draft(state, retry):
+            return '已登记重发须先取得限定开课记录'
+        saved_task.pop('pendingClassroomReissue')
+        if registered_reissue_scope(state):
+            return '未经提交的重发登记取得限定续课'
+        saved_task.update(task)
+        state['开课记录'] = [{'原话': '开第3天', '原号续课': scope}]
+        if not registered_reissue_draft(state, retry) or any(
+                registered_reissue_draft(state, bad) for bad in (
+                    dict(retry, 天='4'), dict(retry, 事件='D03-opening-01'),
+                    dict(retry, 段='4'), dict(retry, 重发原条='19'), feedback, summary)):
+            return '限定续课误放其他课次、位置、课堂号或提前核答'
+        state['放行'].append(dict(original, 序号=20, 类型='重讲'))
+        state['待发小结'] = where
+        if (not all(registered_reissue_draft(state, draft) for draft in (feedback, summary))
+                or registered_reissue_draft(state, dict(feedback, 预写='是'))):
+            return '原号重讲后限定续课的实答或小结路径异常'
+        state.pop('待发小结')
+        if registered_reissue_scope(state):
+            return '小结完成后仍保留原号续课范围'
+    before = {'天': 3, '开课记录': [], '新要求': []}
+    after = dict(before, 开课记录=state['开课记录'])
+    if not match_session_state(before, after):
+        return '放行重放误拦真实的原号续课口令'
+    if (opening_command_problem('重新开始第3天', 3, restart=True)
+            or not opening_command_problem('重新开始第3天', 3)
+            or not opening_command_problem('从头开始第4天', 3, restart=True)):
+        return '明确重开与正常续课口令未正确区分'
+    return ''
+
+
 def mobile_delivery_test():
     # 第3天真题的四阶矩阵曾在手机上显示 TeX 命令。从题面到待发文件走一遍实际路径。
     source = next((PREP_DIR / '第03天').glob('02-D03-retest-01-1-净题.md'), None)
@@ -4054,13 +4151,15 @@ def next_prepared_material(plan, drafts, state, *, user_choice=''):
         raise SystemExit(f'{eid} 还没完成，请先核本段、补救或如实收口。')
     raise SystemExit('当天没有可取的成品。下一课次须由用户明确开始。')
 
-def opening_command_problem(quote, day):
-    command = re.fullmatch(
-        r'(?:请\s*)?(?:(?:开始|开)\s*第\s*([0-9]+)\s*天|开始(?:今天的课)?)(?:吧)?[。！!\s]*',
-        quote.strip(),
-    )
+def opening_command_problem(quote, day, *, restart=False):
+    if restart:
+        phrase = r'(?:重新|从头)\s*开始(?:\s*第\s*([0-9]+)\s*天|今天的课)?'
+    else:
+        phrase = r'(?:(?:开始|开)\s*第\s*([0-9]+)\s*天|开始(?:今天的课)?)'
+    command = re.fullmatch(rf'(?:请\s*)?{phrase}(?:吧)?[。！!\s]*', quote.strip())
     if not command:
-        return '须收到用户明确开课口令，例如“开始”或“开第3天”。'
+        return ('重开须收到明确的从头开始口令，例如“重新开始第3天”。' if restart
+                else '须收到用户明确开课口令，例如“开始”或“开第3天”。')
     if command[1] and int(command[1]) != day:
         return '用户明示的课次与 --天 不一致。'
     return ''
@@ -4069,7 +4168,7 @@ def opening_command_problem(quote, day):
 def cmd_open(args):
     authority = teaching_authority()
     day = int(args.天)
-    problem = opening_command_problem(args.原话, day)
+    problem = opening_command_problem(args.原话, day, restart=args.重开)
     if problem:
         raise SystemExit(problem)
     print('先跑自检：')
@@ -4079,16 +4178,22 @@ def cmd_open(args):
     task = system_task()
     saved_day = int(task.get('contentDay') or 0)
     state = load_session(day)
-    if state and args.重开 and not re.search(r'重讲|重新|从头|再讲|没学过', args.原话):
-        raise SystemExit('--重开 只用于用户要求从头重讲：原话里要有“重讲、重新、从头”之类的说法。')
     requirements = (state or {}).get('新要求', [])
     preflight = day >= 3
-    if preflight:
+    scope = registered_reissue_scope(state) if preflight and state and state.get('天') == day and not args.重开 else None
+    if scope:
+        problems = session_integrity(state)
+        if problems:
+            raise SystemExit('原号续课历史对账未通过：' + '；'.join(problems))
+    elif preflight:
         require_day_preparation(day, requirements, authority['端'], bool(state and not args.重开))
     archived = (state.get('归档放行', []) + state.get('放行', [])) if state else []
     if state and not args.重开:
         state['已开课'] = True
-        state.setdefault('开课记录', []).append({'时间': now(), '原话': args.原话})
+        record = {'时间': now(), '原话': args.原话}
+        if scope:
+            record['原号续课'] = scope
+        state.setdefault('开课记录', []).append(record)
         save_session(state)
         print(f'续上第{day}天会话：当前位置 {state.get("位置")}，阶段 {state.get("阶段")}。')
     else:
@@ -4109,6 +4214,9 @@ def cmd_open(args):
                 pend[side] = pend.get(side, 0) + 1
     for side, n in pend.items():   # 审计二第8条：对照一端确认，另一端要复核；开课时提示，不挡课
         print(f'提示：对照表有 {n} 条由{other[side]}确认、待{side}复核（发送闸门/对照表.md）；{side}端空闲时复核后用  确认对照  改确认人。')
+    if scope:
+        print(f'已开放原第{scope["原条"]}条限定续课。固定稿仍须通过现行整日封存校验才可取用。')
+        return
     pkg = actor_seal_path(PREP_DIR / f'第{day:02d}天', authority['端'])
     if pkg.exists():
         print(f'有课前封存成品：{pkg.relative_to(ROOT)}。上课用  发送闸门.py 取  逐条取用。')
@@ -4148,8 +4256,7 @@ def cmd_check(args, register=True):
                     raise SystemExit('还没开课：用户说“开始”后先运行 开课。开课前只能发“事务”（如接手报告），且不编号。')
             register = False
     authority = teaching_authority() if register else None
-    if register and state.get('已开课') and state['天'] >= 3:
-        require_day_preparation(state['天'], state.get('新要求', []), authority['端'], True)
+    preflight = register and state.get('已开课') and state['天'] >= 3
     all_ok = True
     if register:   # 草稿留在仓库里随日结保存，对账时核得到原文
         home = f'发送闸门/会话/草稿/第{state["天"]:02d}天/'
@@ -4161,6 +4268,14 @@ def cmd_check(args, register=True):
     for p in args.草稿:
         pre = snapshot(state)
         h, b = parse_draft(Path(p).read_text(encoding='utf-8'))
+        if preflight:
+            if registered_reissue_draft(state, h):
+                problems = session_integrity(state)
+                if problems:
+                    raise SystemExit('原号续课历史对账未通过：' + '；'.join(problems))
+            else:
+                require_day_preparation(state['天'], state.get('新要求', []), authority['端'], True)
+                preflight = False
         if register and h.get('用途') == '续发小结' and (args.原话 != '继续' or len(args.草稿) != 1):
             raise SystemExit('续发小结须单独运行核，并用 --原话 提供正文发出后收到的“继续”。')
         report = is_intake(h,b)
@@ -5463,8 +5578,10 @@ def match_session_state(derived, recorded):
         for item in new[len(old):]:
             if not isinstance(item, dict):
                 return False
-            if k == '开课记录' and '开始' not in str(item.get('原话', '')):
-                return False
+            if k == '开课记录':
+                quote, day = str(item.get('原话', '')), recorded.get('天')
+                if opening_command_problem(quote, day) and opening_command_problem(quote, day, restart=True):
+                    return False
             if k == '新要求' and not (requirement_shape(item) or item.get('原话')):
                 return False
     if not recorded.get('开课记录'):
@@ -6189,7 +6306,7 @@ def selftest(quiet=False):
         msgs.extend(calc_problems)
     # 4. 宽度估计校准（N1窄屏实测：原式超宽，窄屏版不超）
     cal = calibrate()
-    reissue_error = reissue_regression()
+    reissue_error = reissue_regression() or registered_reissue_regression()
     if reissue_error:
         ok = False
         msgs.append(reissue_error)
