@@ -4054,11 +4054,24 @@ def next_prepared_material(plan, drafts, state, *, user_choice=''):
         raise SystemExit(f'{eid} 还没完成，请先核本段、补救或如实收口。')
     raise SystemExit('当天没有可取的成品。下一课次须由用户明确开始。')
 
+def opening_command_problem(quote, day):
+    command = re.fullmatch(
+        r'(?:请\s*)?(?:(?:开始|开)\s*第\s*([0-9]+)\s*天|开始(?:今天的课)?)(?:吧)?[。！!\s]*',
+        quote.strip(),
+    )
+    if not command:
+        return '须收到用户明确开课口令，例如“开始”或“开第3天”。'
+    if command[1] and int(command[1]) != day:
+        return '用户明示的课次与 --天 不一致。'
+    return ''
+
+
 def cmd_open(args):
     authority = teaching_authority()
     day = int(args.天)
-    if '开始' not in args.原话:
-        raise SystemExit('用户原话里没有“开始”。没说开始不开讲（讲课框架第21条，T037）。')
+    problem = opening_command_problem(args.原话, day)
+    if problem:
+        raise SystemExit(problem)
     print('先跑自检：')
     ok = selftest(quiet=True)
     if not ok:
@@ -6095,6 +6108,12 @@ def selftest(quiet=False):
     for name, excerpt, source in pool:
         if source != '好样例' and not anchor_windows(name, excerpt):
             cov.append(f'考核 {name} 在公开题面中找不到已登记的错处原文，须重新确认考核锚点')
+    for quote, accepted in (
+            ('开第3天', True), ('请开始第 3 天吧！', True), ('开始今天的课', True),
+            ('开始', True), ('开始第4天吧', False), ('先别开始第3天', False),
+            ('暂时不开始', False), ('继续', False)):
+        if bool(opening_command_problem(quote, 3)) == accepted:
+            cov.append(f'开课口令回归与预期不符：{quote}')
     cov += historical_regression_problems()
     cov += missing_references(ROOT)
     if cov:
