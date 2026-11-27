@@ -240,6 +240,37 @@ def record_report(report, root):
     return key
 
 
+# 2026-11-27 用户不便导出平台数据，明确授权第3天放行流水20—34以本人确认代替平台逐字比对。
+# 清单字节固定，只核这15条；清单被改、扩大或范围外的放行仍按平台导出严格核对。
+DAY3_ATTESTED_LIST = '第03天-用户确认免核.json'
+DAY3_ATTESTED_SHA256 = 'c4b24d7216e16e6c2fb79e6eb67bf4a23f44180291ead4968d325fcf602a991a'
+DAY3_ATTESTED_RANGE = tuple(range(20, 35))
+
+
+def user_attested(root, expected):
+    path = root / DAY3_ATTESTED_LIST
+    if not path.is_file():
+        return set(), []
+    data = path.read_bytes()
+    if digest(data) != DAY3_ATTESTED_SHA256:
+        return set(), ['第3天用户确认免核清单被改动，不能使用']
+    rows = json.loads(data)['清单']
+    if [row['放行流水'] for row in rows] != list(DAY3_ATTESTED_RANGE):
+        return set(), ['第3天用户确认免核清单范围不符']
+    problems = []
+    session = json.loads((root.parent / '第03天.json').read_text(encoding='utf-8'))
+    repo = root.parent.parent.parent
+    for row in rows:
+        seq = row['放行流水']
+        entries = session.get('放行', [])
+        entry = entries[seq - 1] if seq <= len(entries) else {}
+        draft = repo / row['放行文件']
+        if (entry.get('序号') != seq or entry.get('哈希') != row['放行哈希'] or entry.get('文件') != row['放行文件']
+                or not draft.is_file() or digest(draft.read_bytes()) != row['放行哈希']):
+            problems.append(f'第3天·第{seq}条放行与用户确认免核清单对不上')
+    return ({(3, row['放行流水']) for row in rows} if not problems else set()), problems
+
+
 def save_problems(root, expected, release_count, *, deferred=()):
     latest = {}
     for path in root.glob('第*天/*.json'):
@@ -252,7 +283,7 @@ def save_problems(root, expected, release_count, *, deferred=()):
         except (KeyError, TypeError, ValueError, OSError) as exc:
             return [f'实发核对记录无法验证：{path.name}（{exc}）']
 
-    problems = []
+    attested, problems = user_attested(root, expected)
     numbers_by_id = {}
     ids_by_number = {}
     checked_days = set()
@@ -274,7 +305,7 @@ def save_problems(root, expected, release_count, *, deferred=()):
                 ids_by_number[number] = msg
         for day in sorted(checked_days):
             for seq in range(1, release_count(day) + 1):
-                if (day, seq) not in ids_by_number:
+                if (day, seq) not in ids_by_number and (day, seq) not in attested:
                     problems.append(f'第{day}天·第{seq}条正式放行缺平台实发核对')
         for (day, seq), msg in sorted(ids_by_number.items()):
             pending = []
