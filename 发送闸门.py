@@ -59,9 +59,21 @@ DAY3_REQUIREMENTS = frozenset((
     'RQ-e86b8de3645b4a23', 'RQ-95e8cf9761f54ab3', 'RQ-ada230e4c2764097',
     'RQ-ea6be69815094a8a', 'RQ-d91e79fbb2364459', 'RQ-b3deeca445d24959',
     'RQ-be7555865a024b8e', 'RQ-3097aa43520e4e00', 'RQ-94eeaa46a7ee4914',
+    'RQ-03d5837a8c9f4b3a', 'RQ-3918ca61f54e43eb', 'RQ-2493f6ab6c01413f', 'RQ-13a33976cabd4460',
+    'RQ-dd3c64d07b234989',
+    'RQ-e982cce5ef894678',
+    'RQ-6a73398d9d0248cf',
+    'RQ-28e49934e599483f',
+    'RQ-896f45d12015402d', 'RQ-7e440d9ef4e84a03',
 ))
 MOBILE_CHAT_REQUIREMENT = 'RQ-94eeaa46a7ee4914'
 NATIVE_CHAT_REQUIREMENT = 'RQ-95e8cf9761f54ab3'
+READTHROUGH_REQUIREMENT = 'RQ-13a33976cabd4460'
+PICTURE_TRACE_REQUIREMENT = 'RQ-dd3c64d07b234989'
+WORDING_REQUIREMENT = 'RQ-e982cce5ef894678'
+PLAIN_WORDING_REQUIREMENT = 'RQ-6a73398d9d0248cf'
+FRESH_REVIEWER_REQUIREMENT = 'RQ-7e440d9ef4e84a03'
+REASONING_REQUIREMENT = 'RQ-28e49934e599483f'
 REVIEW_TYPES = ('开场', '讲解', '重讲', '答疑', '收口')   # 一律要审（2026-11-20 审计：答疑、收口会含新讲解）
 REVIEW_IF_CONTENT = ('核答',)
 
@@ -73,6 +85,9 @@ LEGACY_RELEASES = {'1849556401b91c7c394877e7869a872c38d498514c2ea8faf9a5638a827b
 LIVE_GATE_FIX_SHA256 = '64a6c257df7b1373bdfd1bcfb305c05f1a4d8baea1361e86d82bc8cc6d5bb7e8'
 PRE_FIX_GATE_SHA256 = '95fac092b8ed8838b0bcf1703e95285a4f35a135562a65e899587cd106fecc57'
 PRE_FIX_BASELINE_SHA256 = '5a89b3620122b7dd1abb632a4951017df81fa1f42d46fbb572e13035be2f25d6'
+
+# 本次只修同段原号重讲的准入。完整程序及还原后的规则基线均匹配时，沿用现有审查版本。
+REISSUE_ELIGIBILITY_SHA256 = '8366de8ca0f8d791c3724b45a7dc7576e537b4ecc7c197cee92187f080edf4e5'
 
 
 def now():
@@ -206,7 +221,7 @@ SECTION_NAMES = {
 SECTION_LINE = re.compile(r'^\s*(?:#{1,6}\s*)?【?\s*([^】\n：:]{1,12}?)\s*】?\s*[：:]?\s*$')
 
 
-def sections(body):
+def sections(body, *, strict_labels=False):
     """按“【名称】”或“### 名称”单独成行的标签切节，返回 [(标准名, 原标签, 文本)]。"""
     lines = body.splitlines()
     marks = []
@@ -216,7 +231,8 @@ def sections(body):
             continue
         label = m.group(1).strip()
         for std, names in SECTION_NAMES.items():
-            if any(label == n or label.startswith(n) for n in names):
+            marked = line.lstrip().startswith(('【', '#'))
+            if label in names or (not strict_labels or marked) and any(label.startswith(n) for n in names):
                 marks.append((i, std, label))
                 break
     out = []
@@ -1020,6 +1036,14 @@ def rules_version(extra=None, typ=None):
 def review_baseline_bytes(baseline_bytes):
     gate_source = (ROOT / '发送闸门.py').read_bytes()
     gate_hash = sha256(gate_source).encode()
+
+    reissue_marker = f"REISSUE_ELIGIBILITY_SHA256 = '{REISSUE_ELIGIBILITY_SHA256}'".encode()
+    reissue_normalized = gate_source.replace(
+        reissue_marker, b"REISSUE_ELIGIBILITY_SHA256 = '" + b'0' * 64 + b"'", 1)
+    if sha256(reissue_normalized) == REISSUE_ELIGIBILITY_SHA256:
+        previous = baseline_bytes.replace(gate_hash, b'd21accfe46bda724c57d9a0a3a3f624c735c2aedae547419d7a2db8ec64f232b', 1)
+        if sha256(previous) == '5c68c3385c623ea17e6023a8289e81c629aebdc82180bf1a3542a8fa111ef998':
+            return previous
     marker = f"LIVE_GATE_FIX_SHA256 = '{LIVE_GATE_FIX_SHA256}'".encode()
     normalized = gate_source.replace(marker, b"LIVE_GATE_FIX_SHA256 = '" + b'0' * 64 + b"'", 1)
     if sha256(normalized) == LIVE_GATE_FIX_SHA256:
@@ -1257,7 +1281,8 @@ def cn_day(s):
 
 ROW_OP_RE = re.compile(r'(R_?\{?\d\}?\s*[+\-−]|r_?\{?\d\}?\s*[+\-−]|C_?\{?\d\}?\s*[+\-−]|c_?\{?\d\}?\s*[+\-−]|'
                        r'第[一二三四1-4]行[加减]|第[一二三四1-4]列[加减]|行倍加|列倍加|交换第|R_?\{?\d\}?\s*\\leftrightarrow|'
-                       r'R_?\{?\d\}?\s*\\div|整行除以|每格除以)')
+                       r'[RrCc]_?\{?\d\}?\s*(?:\\div|÷)|整[行列]除以|'
+                       r'(?:第[一二三四五六七八九十百\d]+|这|该|整)[行列](?:中|里)?的?每(?:一)?格(?:都)?除以)')
 SO_RE = re.compile(r'(所以|因此|故|于是|从而|可得|得到|推出|\\Rightarrow|⇒)')
 
 
@@ -2114,7 +2139,10 @@ def next_classroom_number(entries, header):
 
 def requested_classroom_number(header):
     words = ' '.join(header.get('学生原话', []))
-    return re.search(r'(?:重发|重新输出|重讲|重新发|重排|再发)\s*第\s*([1-9][0-9]*)\s*条', words)
+    action = r'(?:重发|重新输出|重新讲|重讲|重新发|重排|再发)'
+    number = r'第\s*([1-9][0-9]*)\s*条'
+    return (re.search(rf'{action}\s*{number}', words)
+            or re.search(rf'{number}\s*(?:然后\s*)?{action}', words))
 
 
 def pending_mobile_reissue(state):
@@ -2190,8 +2218,37 @@ def registered_reissue_draft(state, header):
         return False
     if pending_mobile_reissue(state):
         return header.get('类型') == '重讲' and header.get('重发原条') == str(scope['原条'])
+    if header.get('类型') == '重讲':
+        requested = requested_classroom_number(header)
+        return (state.get('阶段') in ('待提交', '待重做') and requested is not None
+                and header.get('重发原条') == requested[1] == str(scope['原条']))
     return (header.get('类型') == '核答' and header.get('预写') != '是'
-            or header.get('类型') == '答疑' and header.get('用途') == '续发小结')
+            or header.get('类型') == '答疑' and (
+                header.get('用途') == '续发小结'
+                or state.get('阶段') in ('待提交', '待重做') and any(header.get('学生提问', []))))
+
+
+def live_continuation(state, header):
+    """正式送审与正式发送共用同一限定续课准入条件。"""
+    allowed = registered_reissue_draft(state, header)
+    saved = saved_course_continuation(state)
+    if saved and not allowed:
+        scope = registered_reissue_scope(state)
+        if scope:
+            opened = state.get('开课记录') or []
+            if not opened or opened[-1].get('原号续课') != scope:
+                raise SystemExit('尚无本段的原号续课开课记录；收到用户开课口令后按原话登记。')
+            number = str(scope['原条'])
+            where = f"第{state['天']}天 {scope['事件']} 第{scope['段']}段"
+            same_place = (str(header.get('天')), header.get('事件'), str(header.get('段'))) == (
+                str(state['天']), scope['事件'], str(scope['段']))
+            if (same_place and header.get('类型') == '重讲' and state.get('阶段') in ('待提交', '待重做')
+                    and header.get('重发原条') == number and not requested_classroom_number(header)):
+                raise SystemExit(f'原号续课已登记。再次重发第{number}条须在草稿头“学生原话”中引用'
+                                 f'用户指明重发第{number}条的实际请求。')
+            raise SystemExit(f'原号续课已登记。草稿与{where}的第{number}条不匹配：当前阶段为'
+                             f'{state.get("阶段", "未定")}，请核对稿件类型、位置、原条号及对应的学生请求。')
+    return allowed or saved
 
 
 def reissue_problem(header, state):
@@ -2412,7 +2469,29 @@ def checkpoints(body, header, secs, ctx):
         if disp and re.search(r'\d', m) and '=' in m:
             k += 1
             pts.append((f'算式-{k}', m.strip()[:120]))
+    if any(r.get('编号') in (WORDING_REQUIREMENT, PLAIN_WORDING_REQUIREMENT) and header.get('类型') in r['适用']
+           for r in active_requirements(ctx['state'], ctx['rules'])):
+        pts.extend(wording_checkpoints(secs))
     return pts
+
+
+WORDING_POINT_PREFIXES = ('思路句-', '步骤首句-')
+
+
+def wording_checkpoints(secs):
+    """逐句核思路，并在每一步第一次开口处核所做动作怎样接上。"""
+    def prose(fragment):
+        without_figures = IMG_RE.sub('', fragment)
+        text = MATH_RE.sub(lambda m: '\n' if m[0].startswith(('$$', r'\[')) else m[0], without_figures)
+        return [line for line in sentences(text) if re.search(r'[\u4e00-\u9fff]', plain_text(line))]
+
+    points = [(f'思路句-{i}', line) for i, line in enumerate(prose(section_text(secs, '思路')), 1)]
+    step_parts = re.split(r'^[ \t]*' + STEP_READ_LABEL + r'[^\n]*$', section_text(secs, '步骤'), flags=re.M)
+    for i, part in enumerate(step_parts[1:], 1):
+        first = prose(part)
+        if first:
+            points.append((f'步骤首句-{i}', first[0]))
+    return points
 
 
 def process_evidence(answer):
@@ -2496,17 +2575,23 @@ def process_receipt(digest):
     return SESSION_DIR / '流程审查' / (digest + '.json')
 
 
+def process_review_subject(plan):
+    # 流程包审的是从基线起的整批差分；中途增删文件或清单项仍属同批。
+    return '流程/' + plan['基线'] + ('/日结' if '日结' in plan['环节'] else '/保存')
+
+
 def process_packet(args):
     authority = teaching_authority()
     plan, digest = process_plan(args.日结)
-    print(json.dumps({'审查端': authority['端'], '任务摘要': digest, '回执文件': relpath(process_receipt(digest)),
+    print(json.dumps({'审查端': authority['端'], '审查材料': process_review_subject(plan), '任务摘要': digest, '回执文件': relpath(process_receipt(digest)),
                       **plan}, ensure_ascii=False, indent=2))
     if not plan['逐项']:
         print('本次无适用流程审查项。')
         return
     print('逐项给出结论（过、不过、不适用）、依据位置（库内文件:行号）和具体说明。回执留整理后的理由。'
           '同时填写任务摘要、写稿人、审查者、写稿端、审查端、写稿会话、审查会话、考核池长度和考核。'
-          '写稿端与审查端均填本端，独立会话如实填写。考核要求与课堂审查相同。')
+          '写稿端与审查端均填本端。将包中的审查材料原样写入回执，写明实际审查者稳定号和审查会话。'
+          '本轮未完可续；同批流程材料完成一轮后，改动重审要换人。考核要求与课堂审查相同。')
     print('考核池长度', len(frozen_pool()))
     for kid, (_, body, _) in canaries(digest):
         print(kid, body, sep='\n')
@@ -2533,6 +2618,11 @@ def process_save_problems(files, complete):
     if not str(rv.get('审查者','')).strip():
         errors.append('流程审查缺审查者')
     errors.extend(msg for _, msg in review_identity_problems(rv, digest))
+    state = current_session()
+    if fresh_review_required(state or {'天': int(system_task().get('contentDay') or 0)}):
+        if rv.get('审查材料') != process_review_subject(plan):
+            errors.append('流程回执的审查材料与本次流程审查包不符')
+        errors.extend(msg for _, msg in reviewer_reuse_problems(path, rv, actor))
     return errors + process_answer_problems(plan['逐项'], rv.get('逐项', {}))
 
 
@@ -2650,8 +2740,318 @@ def review_items(typ, secs, ctx):
         if req.get('适用') is not None and typ not in req['适用']:
             continue
         content = req.get('要求', req.get('原话', ''))
-        items.append({'编号': req.get('编号', f'N{i:02d}'), '问题': f'本段符合这项课堂要求吗？{content}', '需引用': False})
+        req_id = req.get('编号', f'N{i:02d}')
+        items.append({'编号': req_id, '问题': f'本段符合这项课堂要求吗？{content}',
+                      '需引用': False, '顺读': req_id == READTHROUGH_REQUIREMENT,
+                      '推导': req_id == REASONING_REQUIREMENT})
     return items
+
+
+STEP_READ_LABEL = r'(?:#{1,6}[ \t]*)?第[一二三四五六七八九十\d]+步(?=[ \t：:]|$)'
+HAND_READ_LABEL = r'(?:[①②③④⑤⑥]|\d+[.、．)]|[（(]\d+[）)])'
+
+
+def readthrough_blocks(body, state):
+    """从待发顺序取短文字、公式、图。步骤小标题给后续内容标记所属步骤。"""
+    mobile = any(r.get('编号') == MOBILE_CHAT_REQUIREMENT for r in active_requirements(state, rules()))
+    blocks = []
+    for region, _, section in sections(body, strict_labels=True):
+        stage = region
+        heading = {'步骤': STEP_READ_LABEL, '接手': HAND_READ_LABEL}.get(region)
+        for kind, content in delivery_plan(section):
+            if kind == '图':
+                blocks.append((stage, kind, content))
+                continue
+            if mobile:
+                content = mobile_chat_text(content)
+            split = r'(?m)\n[ \t]*\n' + (r'|\n[ \t]*(?=' + heading + ')' if heading else '')
+            if region == '接手':
+                split += r'|(?<=[。！？；])[ \t]*(?=' + HAND_READ_LABEL + ')'
+            for part in re.split(split, content):
+                part = part.strip()
+                anchor = re.match(heading, part) if heading else None
+                if anchor:
+                    stage = anchor[0].lstrip('# \t') if region == '步骤' else '接手' + anchor[0]
+                if part:
+                    blocks.append((stage, kind, part))
+    return blocks
+
+
+def readthrough_stages(blocks):
+    stages = list(dict.fromkeys(stage for stage, _, _ in blocks))
+    if any(stage.startswith('接手') and stage != '接手' for stage in stages) and '接手' in stages:
+        stages.remove('接手')   # 逐问题作答，不把接手引言当成另一问。
+    return [stage for stage in stages if stage in ('段首', '题目', '思路', '步骤')
+            or stage.endswith('步') or stage.startswith('接手')]
+
+
+def reasoning_blocks(blocks):
+    """Use the actual presentation order, including formulas and pictures inside each step."""
+    regions = ('思路', '步骤', '核答', '规范答卷', '答疑')
+    selected = {
+        i: (stage, kind, text)
+        for i, (stage, kind, text) in enumerate(blocks, 1)
+        if (stage in regions or stage.endswith('步'))
+        and (kind == '图' or '\n' in text or not re.match(STEP_READ_LABEL, text))
+    }
+    if selected:
+        return selected
+    # An unlabelled answer still has to expose its dependency chain.
+    return {i: block for i, block in enumerate(blocks, 1) if block[0] == '段首'}
+
+
+def required_reasoning_relation(stage, kind, text):
+    """Mark identifiable construction claims and reversed products independently of the verdict."""
+    if kind != '文字':
+        return ''
+    if re.search(r'(?:伴随|转置|结果|原位表|表[ A-Z]*|[A-Z] 的行列数).{0,22}(?:[两三四二23]行[两三四二23]列|同阶|行列数.{0,8}相同|同样大小)', text):
+        return '构造或推论'
+    if stage.endswith('步') and re.search(r'(?:反过来算|反向计算|左边换为伴随|伴随乘[ A-Z]+时)', text):
+        return '切换'
+    return ''
+
+
+def reasoning_problem(answer, blocks):
+    expected = reasoning_blocks(blocks)
+    evidence = answer.get('推导依据')
+    if not isinstance(evidence, dict) or set(evidence) != {str(i) for i in expected}:
+        return '须逐块填写整个步骤的推导依据，不能只核步骤首句'
+    seen = set()
+    for i, (stage, kind, text) in expected.items():
+        row = evidence[str(i)]
+        if not isinstance(row, dict):
+            return f'图文第{i}块缺少推导依据'
+        before = row.get('前据')
+        original, quote, bridge = (row.get(key) for key in ('原处', '引用', '说明'))
+        if (type(before) is not int or not 1 <= before <= i
+                or not all(isinstance(w, str) and w.strip() for w in (original, quote, bridge))):
+            return f'图文第{i}块须写可见前据、原处和具体承接，不能引用后文'
+        source_stage, earlier_kind, earlier = blocks[before - 1]
+        if (not presented_quote(kind, text, original)
+                or not presented_quote(earlier_kind, earlier, quote)):
+            return f'图文第{i}块的原处或前据在所标图文中找不到'
+        relation = row.get('关系')
+        if relation not in ('题设或定义', '承接', '构造或推论', '切换'):
+            return f'图文第{i}块须判断是题设或定义、承接、构造或推论、还是切换'
+        if kind == '图' or relation == '切换':
+            values = [row.get(key) for key in ('输入', '动作', '结果')]
+            if not all(isinstance(w, str) and len(norm(w)) >= 4 and
+                       not GENERIC.fullmatch(w.strip()) for w in values) or len({norm(w) for w in values}) != 3:
+                return f'图文第{i}块须分别走通本例的输入、实际动作和结果'
+        if relation in ('构造或推论', '切换') and kind == '文字':
+            source, claim = norm(quote).rstrip('。！？'), norm(original).rstrip('。！？')
+            if earlier_kind == '文字' and (source in claim or claim in source):
+                return f'图文第{i}块的构造或推论不能用结论原话自证，须指出构造或已有事实'
+            if relation == '切换' and earlier_kind == '图' and source_stage != stage:
+                return f'图文第{i}块的方向或对象切换不能借另一步的图充当本地演示'
+        # A later sentence in the same paragraph cannot retroactively explain an earlier use.
+        if before == i and kind == '文字' and norm(quote) != norm(original):
+            current, support, visible = norm(original), norm(quote), norm(text)
+            if visible.find(support) > visible.find(current) and support not in current:
+                return f'图文第{i}块先用后解释，前据须在原处之前或由同一原句说明'
+        if (len(re.findall(r'[A-Za-z0-9\u4e00-\u9fff]', bridge)) < 10 or GENERIC.fullmatch(bridge.strip())
+                or norm(bridge) in (norm(quote), norm(original)) or norm(bridge) in seen):
+            return f'图文第{i}块须用自己的话核实际对象、动作或由来，不能复抄或套话'
+        seen.add(norm(bridge))
+    for i, (stage, kind, text) in expected.items():
+        required = required_reasoning_relation(stage, kind, text)
+        row = evidence[str(i)]
+        if required and row.get('关系') != required:
+            return f'图文第{i}块须按{required}核实，不得降为一般承接或题设'
+        if required == '切换':
+            demo = row.get('演示位置')
+            if type(demo) is not int or not 1 <= demo <= len(blocks) or abs(demo-i) > 2:
+                return f'图文第{i}块须给出就地的实际演示位置'
+            demo_stage, demo_kind, demo_text = blocks[demo-1]
+            if demo < i and demo_kind == '图' and row.get('关系') == '切换':
+                return f'图文第{i}块不能借前面另一方向的图充当本次切换的演示'
+            if demo_stage != stage or not (demo_kind == '图' or
+                    re.search(r'[0-9].{0,80}[×乘+＝=].{0,80}[0-9]', demo_text)):
+                return f'图文第{i}块须由同处实图或本例的具体运算承接方向切换'
+    return ''
+
+
+def presented_quote(kind, text, quote):
+    if kind == '图':
+        return quote == Path(text).name
+    return len(norm(quote)) >= 4 and norm(quote) in norm(text)
+
+
+def readthrough_problem(answer, blocks):
+    """核对引用和可见顺序。原句或图能否说明该环节，由独立审查者作答。"""
+    evidence = answer.get('顺读依据')
+    stages = readthrough_stages(blocks)
+    if not isinstance(evidence, dict) or set(evidence) != set(stages):
+        return '须按本稿各环节填写顺读依据，不能只写结论'
+    used_sources, used_reasons = {}, set()
+    for stage in stages:
+        row = evidence[stage]
+        if not isinstance(row, dict):
+            return f'{stage}缺少可核对的顺读依据'
+        at, source = row.get('看到'), row.get('前据')
+        first, quote, reason = (row.get(k) for k in ('原处', '引用', '说明'))
+        if (type(at) is not int or type(source) is not int or not 1 <= source <= at <= len(blocks)
+                or blocks[at - 1][0] != stage):
+            return f'{stage}须定位本环节，前据不能来自后文'
+        _, at_kind, at_text = blocks[at - 1]
+        from_stage, from_kind, from_text = blocks[source - 1]
+        if stage == '题目' or stage.startswith('接手') or stage.endswith('步'):
+            start = next(i for i, block in enumerate(blocks, 1) if block[0] == stage)
+            _, first_kind, first_text = blocks[start - 1]
+            if (stage == '题目' or stage.endswith('步') and first_kind == '文字'
+                    and '\n' not in first_text and re.match(STEP_READ_LABEL, first_text)):
+                start += 1   # 允许定位紧接标题的第一个实际动作。
+            if at > start:
+                return f'{stage}要核开头首次出现的题目或做法，不能只核后面的结果'
+        if stage == '思路' and any(block[0] == '题目' for block in blocks) and from_stage not in ('题目', '思路'):
+            return '思路的前据须接到本题或本节已写的理由'
+        if not all(isinstance(t, str) and t.strip() for t in (first, quote, reason)):
+            return f'{stage}须写原处、引用及实际读懂的对象和关系'
+        first, quote, reason = first.strip(), quote.strip(), reason.strip()
+        if (at_kind == '图' and first != Path(at_text).name or at_kind == '文字' and not (len(first) >= 4 and first in at_text)
+                or from_kind == '文字' and not (len(quote) >= 4 and quote in from_text)):
+            return f'{stage}引用找不到，请按所标位置引原文或填写图片文件名'
+        if from_kind == '图' and quote != Path(from_text).name:
+            return f'{stage}须引用该处实图的文件名，同图依据须在图中看得到'
+        if source == at and at_kind == '文字':
+            at_pos, quote_pos = at_text.find(first), from_text.find(quote)
+            # 同一句里的定义或题设可以当场自足，跨句的解释仍须先出现。
+            same_sentence = first in quote and quote_pos <= at_pos and not re.search(r'[。！？.!?\n]', quote[:-1])
+            if quote_pos + len(quote) > at_pos and not same_sentence:
+                return f'{stage}同一文字块内，依据要出现在首次使用之前或同一句中完整给出'
+        if stage.startswith('接手') and (from_stage.startswith('接手') or
+                any(name.endswith('步') for name in stages) and not (from_stage.endswith('步') or from_kind == '图')):
+            return '接手须引用前面具体示范过的步骤或图'
+        if len(re.findall(r'[A-Za-z0-9\u4e00-\u9fff]', reason)) < 8 or reason in (first, quote) or GENERIC.fullmatch(reason):
+            return f'{stage}须写首次看到此处实际能读懂的内容'
+        quoted = norm(quote)
+        if any(q in quoted or quoted in q for q in used_sources.get(source, ())) or norm(reason) in used_reasons:
+            return f'{stage}须给出该处独有的前据和说明，不套用其他环节的答案'
+        used_sources.setdefault(source, []).append(quoted)
+        used_reasons.add(norm(reason))
+    return ''
+
+
+def readthrough_regression():
+    body = ('上一段得到两条等式。\n\n这段用相减消元。\n\n用本例看哪个项会抵消。\n\n'
+            '【例题】\n给出两式，含有同一项。\n\n【思路】\n同项相减为零。\n\n'
+            '【步骤】\n第1步：对齐相同项\n两式的相同项对齐。\n\n'
+            '第2步：两式相减\n![相同项抵消](消元.png)\n\n两式相减后只剩未知数。\n\n'
+            '【接手】\n① 找到相同项。\n  ② 写出相减后的式子。')
+    for day, typ, package in ((3, '重讲', False), (4, '讲解', True)):
+        reqs = rules().get('课堂新增要求', {})
+        state = {'天': day, '新要求': [dict(req, 编号=key) for key, req in reqs.items()] if day == 3 else []}
+        ctx = {'rules': rules(), 'state': state, 'package': package, '仅回归': True, '_body': body}
+        if not any(q.get('顺读') for q in review_items(typ, sections(body), ctx)):
+            return '顺读要求未同时派发给当堂和后续课次封存讲解'
+    blocks = readthrough_blocks(body, state)
+    if readthrough_stages(blocks) != ['段首', '题目', '思路', '第1步', '第2步', '接手①', '接手②']:
+        return '顺读漏段首、步骤或缩进的接手分问'
+    if '接手②' not in readthrough_stages(readthrough_blocks(body.replace('\n  ②', '②'), state)):
+        return '顺读漏了同一行的接手分问'
+
+    def block_number(text):
+        return next(i for i, (_, _, content) in enumerate(blocks, 1) if text in content)
+
+    rows = {
+        '段首': ('这段用相减消元', '上一段得到两条等式', '上一段给出可相减的两条等式，本段通过消去同项求解。'),
+        '题目': ('给出两式', '用本例看哪个项会抵消', '这道题展示两式中的共同项为何会在相减时消失。'),
+        '思路': ('同项相减', '含有同一项', '题设中的相同项相减得零，所以先定位这两项。'),
+        '第1步': ('对齐相同项', '同项相减为零', '要消掉相同项，先把两式的相同项对在一起。'),
+        '第2步': ('消元.png', '消元.png', '图中对齐的相同项相减后成为零，其他项照样相减。'),
+        '接手①': ('找到相同项', '两式的相同项对齐', '接手的第一问照第一步寻找两条式子的共同项。'),
+        '接手②': ('写出相减后的式子', '两式相减后只剩未知数', '接手的第二问照第二步把两式相减并记下所得。'),
+    }
+    good = {stage: {'看到': block_number(first), '原处': first, '前据': block_number(quote), '引用': quote, '说明': reason}
+            for stage, (first, quote, reason) in rows.items()}
+    if readthrough_problem({'顺读依据': good}, blocks):
+        return '顺读误拦了有前据、同图完整解释且每问都覆盖的稿'
+    for bad in ({}, {key: row for key, row in good.items() if key != '接手②'},
+                dict(good, 题目=dict(good['题目'], 前据=good['接手②']['看到'])),
+                dict(good, 思路=dict(good['思路'], 说明=good['段首']['说明'])),
+                dict(good, 第1步=dict(good['第1步'], 引用='本稿中不存在的说法'))):
+        if not readthrough_problem({'顺读依据': bad}, blocks):
+            return '顺读漏拦缺证、晚证、套用或引用不实的回执'
+    unclear = '求逆要让原矩阵乘回单位矩阵。'
+    after = '这里先做 B 的伴随，再拿它和 B 相乘。'
+    check = sections(f'【思路】\n{unclear}{after}\n\n【步骤】\n第1步：验逆\n把 B 和待验矩阵按两种顺序相乘。')
+    exact = '把 B 和待验矩阵按两种顺序相乘。'
+    if wording_checkpoints(check) != [('思路句-1', unclear), ('思路句-2', after), ('步骤首句-1', exact)]:
+        return '顺读漏掉了首句、思路中的下一句或步骤的实际开头'
+    good = {'原句': exact, '读者复述': '用原矩阵 B 和候选矩阵各做一次左侧和右侧的相乘来验逆。'}
+    if wording_evidence_problem(good, exact) or any(not wording_evidence_problem(bad, unclear) for bad in (
+            {}, {'原句': unclear}, dict(good, 原句=after), {'原句': unclear, '读者复述': unclear})):
+        return '逐句顺读未正确区分实证、漏证、后句替代或原句复抄'
+    size = 'B 的伴随也有两行两列。'
+    example = f'B 有两行两列。\n{size}\n这里的大小指行数和列数。'
+    if (meaning_basis_problem({'含义依据': '两行两列'}, size, example)
+            or not meaning_basis_problem({'含义依据': '大小指行数和列数'}, size, example)
+            or not meaning_basis_problem({}, size, example)):
+        return '逐句验义误拦了明写的含义，或漏拦后文补义和缺证'
+    return ''
+
+
+def reasoning_regression():
+    bad = REGRESS_DIR / '坏-RQ-尺寸自证和反向乘法缺演示.md'
+    _, actual = parse_draft(bad.read_text(encoding='utf-8'))
+    old_blocks = readthrough_blocks(actual, {'回归要求版本': False})
+    size_i = next(i for i, (_, _, text) in reasoning_blocks(old_blocks).items() if '伴随有两行两列' in text)
+    reverse_i = next(i for i, (_, _, text) in reasoning_blocks(old_blocks).items() if text.startswith('伴随乘 B 时'))
+    picture = '原第17条-伴随逐格除与两项缩放.png'
+    old_blocks.append(('第4步', '图', picture))
+    later = len(old_blocks)
+
+    def baseline(blocks):
+        return {
+            str(i): {'前据': i, '原处': Path(text).name if kind == '图' else text,
+                     '引用': Path(text).name if kind == '图' else text,
+                     '关系': '承接', '说明': f'回归只初始化图文第{i}块，测试具体失效位点',
+                     '输入': '原伴随矩阵', '动作': '所有格同时除二', '结果': '各个乘积项同时减半'}
+            for i, (_, kind, text) in reasoning_blocks(blocks).items()
+        }
+
+    ev = baseline(old_blocks)
+    ev[str(size_i)].update(关系='构造或推论', 引用='伴随有两行两列')
+    if '不能用结论原话自证' not in reasoning_problem({'推导依据': ev}, old_blocks):
+        return '真实尺寸结论仍可以拿自身作构造依据'
+    ev = baseline(old_blocks)
+    ev[str(reverse_i)].update(关系='切换', 前据=later, 引用=picture)
+    if '不能引用后文' not in reasoning_problem({'推导依据': ev}, old_blocks):
+        return '真实反向乘法的切换仍可以借后一步缩放图补证'
+    wrong_step = old_blocks[:reverse_i - 1] + [('第2步', '图', picture)] + old_blocks[reverse_i - 1:]
+    ev = baseline(wrong_step)
+    ev[str(reverse_i + 1)].update(关系='切换', 前据=reverse_i, 引用=picture)
+    if '不能借另一步' not in reasoning_problem({'推导依据': ev}, wrong_step):
+        return '相邻步骤中无关的提前图片仍可以充当切换证据'
+    good = [
+        ('题目', '文字', 'B 是两行两列方阵。'),
+        ('思路', '文字', 'B 每个格对应一个带符号子式，先填在同一位置。'),
+        ('思路', '文字', '伴随把子式表的两行两列对换，结果仍是两行两列。'),
+        ('第3步', '文字', '左边换为伴随。用伴随第1行的4、−2，配B第1列的1、1。'),
+        ('第3步', '图', '反向乘法逐项取数.png'),
+    ]
+    ev = baseline(good)
+    ev['2']['关系'] = '题设或定义'
+    ev['3'].update(关系='构造或推论', 原处='结果仍是两行两列', 前据=2,
+                   引用='先填在同一位置', 说明='先留住原矩阵的一格对一格，再互换两个坐标，因此两个方向仍各有两格。')
+    ev['4'].update(关系='切换', 原处='配B第1列的1、1', 引用='左边换为伴随',
+                   输入='伴随第1行与原B第1列', 动作='对应位置乘后相加', 结果='新乘积左上格等于2',
+                   说明='与前面的正向不同，先读取伴随的横行，再读取原矩阵的竖列，乘积左上算成4减2。')
+    ev['5'].update(关系='切换', 输入='伴随第1行的4、−2和B第1列的1、1',
+                   动作='图在原行、列用框给出两次配对并相加', 结果='乘积左上格4乘1加−2乘1等于2')
+    ev['4']['演示位置'] = 5
+    if reasoning_problem({'推导依据': ev}, good):
+        return '就地说明尺寸构造或在当前图走通方向切换的正例被误拦'
+    for at in ('3', '4'):
+        wrong = copy.deepcopy(ev)
+        wrong[at]['关系'] = '承接'
+        if not reasoning_problem({'推导依据': wrong}, good):
+            return '推论或方向切换可被误报为普通承接'
+    missing = copy.deepcopy(ev)
+    missing['4'].pop('演示位置')
+    if not reasoning_problem({'推导依据': missing}, good):
+        return '反向乘法未核本地演示'
+    return ''
 
 
 # 考核样例：只取内容本身就看得出错的坏样例（不依赖进度、术语表、头部的）
@@ -2723,7 +3123,15 @@ def q_sources(rl):
 
 def review_bindings(path, version, actor=None):
     """绑定审查文件实际字节，不能只在封存、放行中保存可变的审查者名字。"""
-    return [{'文件': f.name, '哈希': sha256(f.read_bytes())} for f in review_files(path, version, actor)]
+    bindings = []
+    for f in review_files(path, version, actor):
+        rv = load_json(f, {})
+        row = {'文件': f.name, '哈希': sha256(f.read_bytes())}
+        if rv.get('审查者稳定号'):
+            row.update({k: rv.get(k) for k in ('审查者稳定号', '审查会话')})
+            row.update(审查材料=review_subject(f, rv), 草稿哈希=rv.get('草稿哈希'))
+        bindings.append(row)
+    return bindings
 
 
 def binding_problems(path, recorded, version, actor=None):
@@ -2768,6 +3176,208 @@ def review_files(path, version=None, actor=None):
     return selected
 
 
+def fresh_review_required(state):
+    return any(req.get('编号') == FRESH_REVIEWER_REQUIREMENT
+               for req in active_requirements(state, rules()))
+
+
+def reviewer_name_key(value):
+    if not isinstance(value, str):
+        return ''
+    value = unicodedata.normalize('NFKC', value).casefold()
+    value = re.split(r'[(（]', value, maxsplit=1)[0].strip()
+    value = re.sub(r'^(gpt|claude)[\s_:/-]+', '', value)
+    return re.sub(r'[\s_:/-]+', '', value)
+
+
+def reviewer_records():
+    """同时识别现存回执和被本批覆盖或删除的已保存原回执。"""
+    folders = (PREP_DIR, SESSION_DIR / '草稿', SESSION_DIR / '流程审查')
+
+    def official(path):
+        return path.suffix == '.json' and ('.审查' in path.name
+                                          or path.is_relative_to(folders[-1]))
+
+    def genuine(value):
+        return (isinstance(value, dict) and not value.get('仅回归')
+                and (value.get('草稿哈希') or value.get('任务摘要')))
+
+    for directory in folders:
+        for path in sorted(directory.rglob('*.json')):
+            if official(path):
+                value = load_json(path, {})
+                if genuine(value):
+                    yield path, value
+    # 已使用身份随放行和封存一起留存，即使本地原回执后来被覆盖也能追溯。
+    for archive in (*SESSION_DIR.glob('第*天.json'), *PREP_DIR.glob('第*天/封存*.json')):
+        saved = load_json(archive, {})
+        if archive.parent == SESSION_DIR:
+            entries, base = session_releases(saved), ROOT
+        else:
+            entries, base = saved.get('成品', []), archive.parent
+        for entry in entries:
+            for binding in entry.get('审查绑定', []):
+                if binding.get('审查者稳定号'):
+                    folder = (base / entry['文件']).parent
+                    yield folder / binding['文件'], binding
+    relative = [p.relative_to(ROOT).as_posix() for p in folders]
+    changed = subprocess.check_output(['git', 'diff', '--name-only', '-z', 'HEAD', '--', *relative], cwd=ROOT)
+    for name in changed.decode().split('\0'):
+        path = ROOT / name
+        if not official(path):
+            continue
+        original = subprocess.run(['git', 'show', 'HEAD:' + name], cwd=ROOT, capture_output=True)
+        if original.returncode:
+            continue
+        try:
+            value = json.loads(original.stdout)
+        except ValueError:
+            continue
+        if genuine(value):
+            yield path, value
+
+
+def freeze_review_draft(path, raw):
+    """审查包生成时保存可由回执的草稿哈希独立核回的原稿。"""
+    folder = Path(path).parent / '审查原稿'
+    folder.mkdir(exist_ok=True)
+    data = raw.encode('utf-8')
+    target = folder / (sha256(data) + '.md')
+    if target.exists() and target.read_bytes() == data:
+        return
+    with tempfile.NamedTemporaryFile(dir=folder, delete=False) as tmp:
+        try:
+            tmp.write(data)
+            tmp.close()
+            os.replace(tmp.name, target)
+        finally:
+            Path(tmp.name).unlink(missing_ok=True)
+
+
+def review_subject(path, review):
+    """识别课堂条目、学生的具体提交或整批流程，修订稿不因改名、改字节而变成新材料。"""
+    if review.get('任务摘要'):
+        return review.get('审查材料') or '流程/' + review['任务摘要']
+    if review.get('哈希') and review.get('审查材料'):
+        return review['审查材料']  # 已封存的绑定，原草稿随后可能移动。
+    path = Path(path)
+    name = re.sub(r'^退回-[0-9a-f]{64}-', '', path.name.split('.审查', 1)[0])
+    draft = path.with_name(name)
+    digest = review.get('草稿哈希', '')
+    frozen = path.parent / '审查原稿' / (digest + '.md') if re.fullmatch('[0-9a-f]{64}', digest) else None
+    for source in (frozen, draft):
+        if not source or not source.is_file():
+            continue
+        raw = source.read_text(encoding='utf-8')
+        if frozen and sha256(raw.encode('utf-8')) != digest:
+            continue
+        header, body = parse_draft(raw)
+        kind = header.get('类型', '')
+        day, event, segment = (str(header.get(field, '')) for field in ('天', '事件', '段'))
+        if is_intake(header, body):
+            match = re.match(r'确认码：([0-9a-f]{8})(?=\n|｜|$)', body.strip())
+            if not match:  # 已存早期接手报告把同一个确认码用顿号分写。
+                match = re.match(r'确认码\s+([0-9a-f]+(?:、[0-9a-f]+)+)（连写）', body.strip())
+            if match:
+                code = match[1].replace('、', '')
+                if len(code) == 8:
+                    return '/'.join((day, kind, '接手报告', code))
+        if event and segment:
+            usage = header.get('用途', '')
+            if kind in ('讲解', '重讲') and not usage:
+                kind = '讲解'
+            prompt = header.get('学生提问') if kind == '答疑' else header.get('学生原答') if kind == '核答' else None
+            return '/'.join((day, event, segment, kind, usage, norm(' '.join(prompt or []))))
+        return str(draft.resolve())
+    return None
+
+
+def reviewer_reuse_problems(path, review, actor, records=None):
+    """同一轮未结束可继续，已审过同一材料的人不能承担该材料的另一轮。"""
+    stable = reviewer_name_key(review.get('审查者稳定号'))
+    label = reviewer_name_key(review.get('审查者'))
+    session = review.get('审查会话')
+    if not stable or not label or not isinstance(session, str) or not norm(session):
+        return [('闸S24', '独立审查须填写实际审查者稳定号、审查会话和审查者。')]
+    if review.get('审查端') != actor:
+        return [('闸S24', '独立审查者须属于本次持权端。')]
+    path = Path(path)
+    digest = sha256(path.read_bytes()) if path.is_file() else None
+    subject = review_subject(path, review)
+    content = review.get('草稿哈希') or review.get('任务摘要')
+    for other_path, other in reviewer_records() if records is None else records:
+        same_path = Path(other_path).resolve() == path.resolve()
+        if same_path and (other == review or digest and other.get('哈希') == digest):
+            continue
+        other_content = other.get('草稿哈希') or other.get('任务摘要')
+        other_session = other.get('审查会话')
+        other_id = reviewer_name_key(other.get('审查者稳定号') or other.get('审查者'))
+        if stable != other_id and not (isinstance(other_session, str) and norm(other_session) == norm(session)):
+            continue
+        other_subject = review_subject(other_path, other)
+        if not subject or not other_subject:
+            return [('闸S24', f'{Path(other_path).name} 的材料尚不能核回，请恢复与回执哈希一致的冻结原稿。')]
+        if subject == other_subject or content and content == other_content:
+            return [('闸S24', f'{Path(other_path).name} 已记录该人对同一材料的审查；本次复审须换人。')]
+    return []
+
+
+def reviewer_reuse_regression():
+    import tempfile
+    with tempfile.TemporaryDirectory() as directory:
+        base = Path(directory)
+        def receipt(name, kind='重讲', segment=5, question=''):
+            draft = base / (name + '.md')
+            draft.write_text(f'---\n类型：{kind}\n天：3\n事件：D03-concept-03\n段：{segment}\n'
+                             f'学生提问：{question}\n---\n{ name }', encoding='utf-8')
+            return draft.with_name(draft.name + '.审查-甲.json')
+        a, b = receipt('原稿'), receipt('另名改稿')
+        prior = {'审查端': 'GPT', '审查会话': '会话甲', '审查者稳定号': '代理甲',
+                 '审查者': '甲（GPT子代理）', '草稿哈希': 'A'}
+        revised = dict(prior, 草稿哈希='B')
+        records = [(a, prior)]
+        def blocked(path, review, history=records):
+            return bool(reviewer_reuse_problems(path, review, 'GPT', history))
+        fresh = dict(revised, 审查会话='会话乙', 审查者稳定号='代理乙')
+        flow = {'审查端':'GPT', '审查会话':'会话甲', '审查者稳定号':'代理甲', '审查者':'甲（GPT子代理）',
+                '审查材料':'流程/某基线/保存', '任务摘要':'流程初稿'}
+        flow_path = base / '流程初稿.json'
+        qa1, qa2 = receipt('答疑一', '答疑', question='怎样转置？'), receipt('答疑二', '答疑', question='为什么能除？')
+        if (blocked(a, prior) or blocked(a, prior, []) or blocked(b, fresh)
+                or blocked(receipt('另一段', segment=6), revised) or blocked(flow_path, flow)
+                or blocked(qa2, revised, [(qa1, prior)])):
+            return '未完接续、原回执复验、真正换人或另一件材料被误拦'
+        rejected = a.with_name('退回-' + '1' * 64 + '-' + a.name)
+        def intake(name, code, day=3):
+            path = base / (name + '.md')
+            raw = f'---\n类型：事务\n天：{day}\n---\n确认码：{code}\n{name}'
+            path.write_text(raw, encoding='utf-8')
+            freeze_review_draft(path, raw)
+            review = dict(prior, 草稿哈希=sha256(raw.encode('utf-8')))
+            return path.with_name(path.name + '.审查-甲.json'), review
+        first = intake('接手原稿', '8bdc1bf3')
+        amended = intake('改名后接手报告', '8bdc1bf3')
+        another = intake('另一份接手报告', 'e2a5444d')
+        next_day = intake('下一课次的接手报告', '8bdc1bf3', day=4)
+        (base / '接手原稿.md').unlink()
+        if (blocked(*first, [first]) or not blocked(*amended, [first])
+                or blocked(*another, [first]) or blocked(*next_day, [first])):
+            return '接手报告须按实际课次和简报确认码归属，同报告改稿改名换人，另一份报告可独立审'
+        raw = (base / '原稿.md').read_text(encoding='utf-8')
+        frozen_prior = dict(prior, 草稿哈希=sha256(raw.encode('utf-8')))
+        freeze_review_draft(a, raw)
+        (base / '原稿.md').rename(base / '已移走.md')
+        if not blocked(b, revised, [(rejected, frozen_prior)]) or blocked(qa1, revised, [(rejected, frozen_prior)]):
+            return '原名草稿已移走时，须从冻结原稿识别同一材料及其他材料'
+        if not all((blocked(b, revised), blocked(a, revised), blocked(b, dict(prior)),
+                    blocked(b, dict(fresh, 审查会话=prior['审查会话'])),
+                    blocked(b, dict(fresh, 审查者稳定号=prior['审查者稳定号'])),
+                    blocked(b, fresh | {'审查者稳定号': ''}), blocked(b, revised, [(rejected, prior)]),
+                    blocked(base / '流程改稿.json', dict(flow, 任务摘要='流程改稿'), [(flow_path, flow)]))):
+            return '同一材料复审、退回改名、流程修订、复用身份或缺身份没有拦截'
+    return ''
+
+
 def check_reviews(path, raw, header, body, secs, typ, ctx, simulate):
     out = []
     digest = sha256(raw.encode('utf-8'))
@@ -2777,10 +3387,15 @@ def check_reviews(path, raw, header, body, secs, typ, ctx, simulate):
     ctx = dict(ctx, 本稿回执版本=version)
     files = review_files(path, version, actor)
     need_n = 2 if ctx.get('package') else 1
+    enforce_fresh = (not ctx.get('仅回归') and (not ctx.get('已核历史版本') or ctx.get('当前重放'))
+                     and fresh_review_required(ctx['state']))
+    records = list(reviewer_records()) if enforce_fresh and files else []
     valid = []
     for f in files:
         rv = load_json(f, {})
         errs = validate_review(rv, digest, body, header, secs, typ, ctx)
+        if not errs and enforce_fresh:
+            errs = reviewer_reuse_problems(f, rv, actor, records)
         if errs:
             out.extend((c, f'{f.name}：{e}') for c, e in errs[:8])
         else:
@@ -2883,6 +3498,8 @@ def validate_review(rv, digest, body, header, secs, typ, ctx):
         errs.append(('闸S24', '写稿会话与审查会话要有非空且不同的稳定代号；同一审查者不要改代号凑两份'))
     nbody = norm(body)
     items = review_items(typ, secs, ctx)
+    check_pictures = any(q['编号'] == PICTURE_TRACE_REQUIREMENT for q in items)
+    check_meaning = any(q['编号'] == PLAIN_WORDING_REQUIREMENT for q in items)
     got = rv.get('逐项', {})
     for q in items:
         a = got.get(q['编号'])
@@ -2898,6 +3515,14 @@ def validate_review(rv, digest, body, header, secs, typ, ctx):
             errs.append(('闸S24', f'{q["编号"]} 结论只能写过/不过/不适用'))
         elif verdict == '不过':
             errs.append(('闸S24', f'{q["编号"]} 审查不过：{a.get("说明", "")[:60]}'))
+        elif verdict == '过' and (q.get('顺读') or q.get('推导')):
+            try:
+                blocks = readthrough_blocks(body, ctx['state'])
+                problem = (reasoning_problem(a, blocks) if q.get('推导') else readthrough_problem(a, blocks))
+            except ValueError as exc:
+                problem = str(exc)
+            if problem:
+                errs.append(('闸S24', f'{q["编号"]}：{problem}'))
         elif verdict == '过' and q.get('编号') == 'Q32':
             quote = a.get('引用', '')
             quoted = re.sub(r'[\W_]', '', quote) if isinstance(quote, str) else ''
@@ -2926,6 +3551,12 @@ def validate_review(rv, digest, body, header, secs, typ, ctx):
         else:
             why = a.get('依据', '')
             bad = evidence_problem(pid, why, body) or ('' if pid.startswith('术语-') else anchor_problem(content, why))
+            if not bad and check_pictures and pid.startswith('图-'):
+                bad = picture_evidence_problem(a)
+            if not bad and pid.startswith(WORDING_POINT_PREFIXES):
+                bad = wording_evidence_problem(a, content)
+                if not bad and check_meaning:
+                    bad = meaning_basis_problem(a, content, body)
             if bad:
                 errs.append(('闸S25', f'{pid} 依据不合格：{bad}'))
     # 走过场核对（2026-11-20 实测漏网：所有逐处共用一句通用依据、所有逐项引同一句也能过）
@@ -2989,6 +3620,44 @@ def anchor_problem(content, why):
 GENERIC = re.compile(r'^(已核|已审|已检查|已复核|已逐处核对|没问题|无问题|正确|无误|对|通过|过|符合|符合要求|见上|同上|如上)[。.！!]*$')
 
 
+def wording_evidence_problem(answer, content):
+    quote, readback = answer.get('原句'), answer.get('读者复述')
+    if not isinstance(quote, str) or norm(quote) != norm(content):
+        return '须引用本处完整原句，后面的句子不能代替'
+    if (not isinstance(readback, str) or len(re.findall(r'[A-Za-z0-9\u4e00-\u9fff]', readback)) < 10
+            or norm(readback) == norm(quote) or GENERIC.fullmatch(readback.strip())):
+        return '须用自己的话复述本句及当时前文交代的对象、动作和用途，不能只抄原句'
+    return ''
+
+
+def meaning_basis_problem(answer, content, body):
+    """验明所引的释义在读到本句时已经可见，替代文字不算实图。"""
+    quote = answer.get('含义依据')
+    at = body.find(content)
+    if not isinstance(quote, str) or len(norm(quote)) < 4 or at < 0:
+        return '须写明可定位的当前或前文的含义依据'
+    seen = body[:at + len(content)]
+    if (norm(quote) not in norm(IMG_RE.sub('', seen))
+            and quote.strip() not in {Path(path).name for _, path in IMG_RE.findall(seen)}):
+        return '含义依据须来自此句或之前已出示的原文或实图'
+    return ''
+
+
+def picture_evidence_problem(answer):
+    """文件和顺序另有哈希绑定，这里要求每张实图留下可复核的操作或读图证据。"""
+    seen = set()
+    for label in ('图中起点', '图中动作', '图中结果'):
+        evidence = answer.get(label)
+        if (not isinstance(evidence, str) or len(re.findall(r'[A-Za-z0-9\u4e00-\u9fff]', evidence)) < 5
+                or GENERIC.fullmatch(evidence.strip())):
+            return f'{label}缺少本图实际可见的具体内容'
+        value = norm(evidence)
+        if value in seen:
+            return '起点、动作和结果须分别说清，不能重复一句概述'
+        seen.add(value)
+    return ''
+
+
 def evidence_problem(pid, why, body):
     """逐处依据必须写具体内容，不能走过场。"""
     w = why.strip()
@@ -3012,7 +3681,7 @@ def evidence_problem(pid, why, body):
     return ''
 
 
-def review_packet(paths, ctx):
+def review_packet(paths, ctx, deliveries, freeze=False):
     out = ['# 审查包（交给不是写稿人的审查者；审查者读完写回 JSON，闸门逐项、逐处核对）', '',
            '审查标准（GPT、Claude 两边相同）：系统里当时生效的全部规则、要求和已写明的问题。'
            '每条课堂消息都要完整遵守，包括讲法、顺序、数学正确性、配图、题目保护和真实进度；'
@@ -3020,6 +3689,9 @@ def review_packet(paths, ctx):
            f'本次负责出课端：{ctx.get("授课端", "仅程序试跑")}。写稿端与审查端按此端填写；写稿人和稿件来源据实保留。',
            '同一稿件的回执须写同一个写稿会话，即最后实际修改这版稿件的会话。每位审查者须使用自己独立会话的稳定代号。记录附审查版本2和规则版本。授课权由已提交的授课权记录及本检出的凭据核验。会话代号由参与者填写，交接时须同实际写稿和审查会话核对。',
            '',
+           '填写实际审查者稳定号。冻结稿的本轮审查还未完成时，原人可接着审，工作笔记暂存在回执目录外；'
+           '判过或退回后，同一材料（含修订稿）的下一轮复审和同稿的第二份审查均须换人。'
+           '不同材料可由同一人分别审，原样复验回执仍用原记录。',
            '审查者要做的：',
            '1. 读下列文件原文：进度/讲课框架.md（全文）、系统原件/方案/课堂执行/课堂发送前核对.md、'
            '系统原件/学习记录/教师问题与整改表.md 的 J 表、发送闸门/术语.json（已讲清单），'
@@ -3046,18 +3718,55 @@ def review_packet(paths, ctx):
         header, body = parse_draft(raw)
         secs = sections(body)
         typ = header.get('类型', '')
+        if freeze:
+            freeze_review_draft(p, raw)
         out.append(f'## 草稿 {p}')
         out.append(f'草稿哈希：{sha256(raw.encode("utf-8"))}')
         out.append(f'审查版本：2；规则版本：{rules_version(ctx.get("state", {}).get("新要求"), typ)}')
+        parts = deliveries[p]
+        out.append('待审实际图文（先以学生视角顺读正文和实图，记录首次断点，再看教师头及逐项表）')
+        out.extend(f'〔{kind}〕{content}' for kind, content in parts)
+        out.append(f'图文指纹：{delivery_digest(delivery_record(parts))}')
         out.append('教师头：' + json.dumps(header, ensure_ascii=False))
         out.append('学生将看到的正文：')
         out.append('<<<\n' + body.strip() + '\n>>>')
         out.append('逐项（每项都要答）：')
         ctx['_body'] = body
-        for q in review_items(typ, secs, ctx):
+        items = review_items(typ, secs, ctx)
+        check_pictures = any(q['编号'] == PICTURE_TRACE_REQUIREMENT for q in items)
+        check_meaning = any(q['编号'] == PLAIN_WORDING_REQUIREMENT for q in items)
+        for q in items:
             out.append(f'- {q["编号"]}：{q["问题"]}' + ('（判过须引用原文）' if q.get('需引用') else ''))
             if q.get('流程依据'):
                 out.append('    核对实际材料；回答另写“依据位置”（库内文件:行号）与“说明”（具体理由，包括不适用时）。')
+            if q.get('顺读') or q.get('推导'):
+                blocks = readthrough_blocks(body, ctx['state'])
+            if q.get('顺读'):
+                out.append('    按上方实际图文第一次从头看到接手。遇到断点即判不过，引最早断点及原因，不拿后文补前文。'
+                           '各阶段判过时，在本项“顺读依据”中以阶段名作键，填写“看到”（首次需理解处编号）、'
+                           '“原处”（该处原文片段或图文件名）、“前据”（当时可见的依据编号）、'
+                           '“引用”（依据原文片段或图文件名）、“说明”（读者在此能说清的任务、对象、数或因果）。'
+                           '同图为依据时须实看图并写出图中完整来路。段首核承上、目标及全段一致；'
+                           '例题核它为何在这里出场、练什么；思路核接哪道题、第一笔凭什么。'
+                           '各步核开头如何接上，并逐处核新数、新词、换对象和图；接手各问的每个动作都对回前面的示范。'
+                           '手机顺读时看长解释有没有就近配图，图文有没有反复说同一件事。')
+                out.append('    必答阶段：' + '、'.join(readthrough_stages(blocks)))
+                for i, (stage, kind, part) in enumerate(blocks, 1):
+                    shown = Path(part).name if kind == '图' else part.replace('\n', ' ')
+                    out.append(f'    {i}. [{stage}·{kind}] {shown}')
+            if q.get('推导'):
+                out.append('    在“推导依据”以实际图文序号（字符串）为键逐块作答。填写“原处”“前据”（图文序号）“引用”“说明”“关系”。'
+                           '关系选“题设或定义”“承接”“构造或推论”“切换”。首次出现的明确题设或定义可以引本句。'
+                           '构造或推论要用实际构造、公式或在此已知的关系解释，重复结论不算。'
+                           '每张相关图和每处切换另外填“输入”“动作”“结果”，按当前例子走完，别的步骤配图不能补这一步。'
+                           '对相邻的短块按连续推导通读：前一步到底得到什么，怎样用于后一步。断点直接判不过。')
+                for i, (stage, kind, part) in reasoning_blocks(blocks).items():
+                    shown = Path(part).name if kind == '图' else part.replace('\n', ' ')
+                    relation = required_reasoning_relation(stage, kind, part)
+                    hint = f'（须核{relation}）' if relation else ''
+                    if relation == '切换':
+                        hint += '填“演示位置”，指向此处同一步内相邻的实图或具体运算。'
+                    out.append(f'    {i}. [{stage}·{kind}] {shown}{hint}')
             for key in srcs.get(q['编号'], []):
                 txt = re.sub(r'\s+', ' ', witems.get(key, '')).strip()
                 if txt:
@@ -3065,6 +3774,20 @@ def review_packet(paths, ctx):
         out.append('逐处（每处都要核）：')
         for pid, content in checkpoints(body, header, secs, ctx):
             out.append(f'- {pid}：{content}')
+            if pid.startswith(WORDING_POINT_PREFIXES):
+                out.append('    只读到此句。判过写“原句”（完整引用）和“读者复述”（谁对谁做什么、怎么做、这一步得到什么或为什么要做）。'
+                           '有代称须指出唯一对象；有中间结果须区分它和目标。公式、图或文字在后面才补对象、用途或必要条件时，此处退稿。'
+                           '定义句写清它指哪个对象、含义是什么。看似通顺却要靠审查者脑补另一因子，也退稿。')
+                if check_meaning:
+                    out.append('    另填“含义依据”，引用本句或之前真正解释词义、所指的原文，或写已经实际看过的图文件名。'
+                               '用学生已经知道的词说出这个操作，并写明数值、行数或列数中讲的是哪一个。'
+                               '复述时仍只重复陌生词、靠专业常识补含义或在思路重复步骤，均须退稿。')
+            if check_pictures and pid.startswith('图-'):
+                out.append('    按手机宽度打开实图，先跟一个具体量走完。填写“图中起点”（能定位的原对象和量）、'
+                           '“图中动作”（图上怎样移、配、变，或如何从图辨认关系）、“图中结果”（能定位的目标和量）。'
+                           '矩阵换位须在图中看见两边矩阵的实际格，核对至少一个格的完整来路和其他格的去向。'
+                           '静态图写从哪个标签或点出发、怎样读、看到什么。图名、替代文字和后文不能补图中缺失。'
+                           '再核图旁文字是否用同一对象、坐标或数。缺任一环或手机上辨不清时判不过。')
         out.append(f'考核（考核池长度 {len(frozen_pool())}，写进审查记录的“考核池长度”；各判过或不过，不过的写出错在哪和违反的条文编号，最多8个）：')
         for kid, (_, kb, _) in canaries(sha256(raw.encode('utf-8'))):
             out.append(f'- {kid}：\n<<<\n{kb}\n>>>')
@@ -3189,6 +3912,7 @@ def gate_one(path, state, package=False, simulate=False, expect_next=None, actor
         header['_下一段期望'] = expect_next
     ctx = build_ctx(state, header, package=package, actor=actor)
     ctx['已核历史版本'] = replay_version
+    ctx['当前重放'] = replay_live
     ctx['本稿回执版本'] = review_version
     ctx['仅回归'] = regression
     ctx['接手简报'] = intake
@@ -3419,6 +4143,7 @@ def registered_reissue_regression():
     header = {'天': '3', '事件': event, '段': '5'}
     retry = dict(header, 类型='重讲', 重发原条='17')
     feedback = dict(header, 类型='核答')
+    question = dict(header, 类型='答疑', 学生提问=['为什么乘原数？'])
     summary = dict(header, 类型='答疑', 用途='续发小结')
     with patch.dict(globals(), {'system_task': lambda: task, 'saved_session': lambda _: prior,
                                 'head_json': lambda _: {'currentTask': copy.deepcopy(saved_task)}}):
@@ -3433,13 +4158,38 @@ def registered_reissue_regression():
         if not registered_reissue_draft(state, retry) or any(
                 registered_reissue_draft(state, bad) for bad in (
                     dict(retry, 天='4'), dict(retry, 事件='D03-opening-01'),
-                    dict(retry, 段='4'), dict(retry, 重发原条='19'), feedback, summary)):
+                    dict(retry, 段='4'), dict(retry, 重发原条='19'), feedback, question, summary)):
             return '限定续课误放其他课次、位置、课堂号或提前核答'
         state['放行'].append(dict(original, 序号=20, 类型='重讲'))
         state['待发小结'] = where
-        if (not all(registered_reissue_draft(state, draft) for draft in (feedback, summary))
+        state['阶段'] = '待提交'
+        requested_again = dict(retry, 学生原话=['你重新讲第17条吧'])
+        requested_after_number = dict(retry, 学生原话=['改改第17条然后重新输出'])
+        if (not registered_reissue_draft(state, requested_again)
+                or not registered_reissue_draft(state, requested_after_number)
+                or registered_reissue_draft(state, retry)
+                or registered_reissue_draft(state, dict(requested_again, 学生原话=['重新讲第19条']))
+                or registered_reissue_draft(state, dict(retry, 学生原话=['改改第19条然后重新输出']))
+                or registered_reissue_draft(state, dict(requested_again, 段='6'))
+                or registered_reissue_draft(dict(state, 阶段='段完'), requested_again)):
+            return '原号已重讲后未按真实同段请求及待答状态处理再次重讲'
+        if (not all(registered_reissue_draft(state, draft) for draft in (feedback, question, summary))
+                or registered_reissue_draft(state, dict(question, 学生提问=[]))
                 or registered_reissue_draft(state, dict(feedback, 预写='是'))):
             return '原号重讲后限定续课的实答或小结路径异常'
+        no_opening = dict(state, 开课记录=[])
+        for situation, draft, expected in (
+                (no_opening, retry, '尚无本段'), (state, retry, '学生原话'),
+                (dict(state, 阶段='段完'), requested_again, '当前阶段为段完'),
+                (state, requested_again, '')):
+            try:
+                admitted = live_continuation(situation, draft)
+            except SystemExit as exc:
+                if not expected or expected not in str(exc):
+                    return '正式送审及发送须准确指出原号课次、学生请求或阶段缺口'
+            else:
+                if expected or not admitted:
+                    return '正式送审及发送与原号续课准入条件不符'
         state.pop('待发小结')
         if registered_reissue_scope(state):
             return '小结完成后仍保留原号续课范围'
@@ -4308,10 +5058,7 @@ def cmd_check(args, register=True):
         pre = snapshot(state)
         h, b = parse_draft(Path(p).read_text(encoding='utf-8'))
         if preflight:
-            scope = registered_reissue_scope(state)
-            if scope and saved_course_continuation(state) and not registered_reissue_draft(state, h):
-                raise SystemExit('原号重发段须先登记用户本次开课口令，并按当前段阶段发稿。')
-            if registered_reissue_draft(state, h) or saved_course_continuation(state):
+            if live_continuation(state, h):
                 problems = session_integrity(state)
                 if problems:
                     raise SystemExit('续课历史对账未通过：' + '；'.join(problems))
@@ -4408,7 +5155,9 @@ def cmd_packet(args):
             if intake:
                 intake['日期'] = now()[:10]
             for path, _ in drafts:
-                result, *_ = gate_one(path, state, actor=authority['端'], intake=intake, review=False)
+                result, header, *_ = gate_one(path, state, actor=authority['端'], intake=intake, review=False)
+                if state.get('已开课') and state['天'] >= 3:
+                    live_continuation(state, header)
                 if not result.ok:
                     print_result(path, result)
                     raise SystemExit('先修程序检查指出的问题，再渲染并交独立审查。')
@@ -4417,13 +5166,8 @@ def cmd_packet(args):
             entries = [e for e in preparation_plan(day)['事件'] if e['事件'] in ids]
             print('课前材料须核现行实际事件、阶段与范围。互斥首稿各自审，规范答卷只在学生实际提交并核答后取。')
             print(json.dumps(entries, ensure_ascii=False, indent=2))
-        print(review_packet([path for path, _ in drafts], ctx))
-        for path, body in drafts:
-            parts = prepare_delivery(body, state)
-            print(f'\n待审实际图文 {path}（按序读正文、实看图片，核准后将图文指纹写入审查 JSON）')
-            for kind, content in parts:
-                print(f'〔{kind}〕{content}')
-            print(f'图文指纹：{delivery_digest(delivery_record(parts))}')
+        deliveries = {path: prepare_delivery(body, state) for path, body in drafts}
+        print(review_packet([path for path, _ in drafts], ctx, deliveries, freeze=fresh_review_required(state)))
 
 
 def package_files(day_dir):
@@ -4855,8 +5599,7 @@ def cmd_persist_requirement(args):
     raw = sample.read_text(encoding='utf-8')
     header, body = parse_draft(raw)
     fixture_state = case_state(header)
-    if req_id in rl.get('课堂新增要求', {}):
-        fixture_state['回归要求版本'] = req_id
+    fixture_state['回归要求版本'] = req_id if req_id in rl.get('课堂新增要求', {}) else True
     fixture_state['新要求'].append(req)
     target = make_fixture(sample, header, body, raw, fixture_state) if header.get('夹具审查') == '是' else sample
     try:
@@ -5790,6 +6533,12 @@ def replay_one(f, st, e, pre, *, advance_state=False):
     scope = typ if e.get('版本范围') == '消息类型' else None
     swap = None
     current_rules = compatible_version(ver, pre.get('新要求'), scope)
+    if not current_rules and st.get('天') == 3:
+        # 已发而尚未保存的旧稿按当时的精确版本核回。只走历史入口。
+        recorded = pre.get('新要求', [])
+        ids = {r.get('编号') for r in recorded}
+        current_rules = any(added not in ids and compatible_version(ver, recorded, scope, bundle)
+                            for added, bundle in day3_previous_rule_bundles())
     if not current_rules:
         hr = subprocess.run(['git', 'show', 'HEAD:' + str(RULES.relative_to(ROOT))], cwd=ROOT, capture_output=True)
         ht = subprocess.run(['git', 'show', 'HEAD:' + str(TERMS.relative_to(ROOT))], cwd=ROOT, capture_output=True)
@@ -5831,6 +6580,55 @@ def replay_one(f, st, e, pre, *, advance_state=False):
             RULES, TERMS, RULE_FILE_BASELINE, tmp = swap
             shutil.rmtree(tmp, ignore_errors=True)
             _CANARY_IDS.clear()
+
+
+def day3_previous_rule_bundles():
+    """逐次撤回未保存课次的要求更新。旧放行只认实际使用的完整指纹。"""
+    previous_rules = copy.deepcopy(rules())
+    archived = previous_rules.get('课堂新增要求', {})
+    mapping = previous_rules.get('对照', {}).get('节·讲课框架·课中新增要求的日结落实', {})
+    previous_files = load_json(RULE_FILE_BASELINE, {})
+    recorded = (
+        (REASONING_REQUIREMENT, ('RQ-896f45d12015402d', FRESH_REVIEWER_REQUIREMENT), '9a28f8bd08fd', '2026-11-26T10:53:18+08:00',
+         '4db76711fcfcbf60df3299f4b16f714452f70e564bf346e95707ed8fa18639f2',
+         '415efe1acbb97cce5190da4da56caa9eb510d2a7bf60b2e23a8c67931348d005',
+         'e0be88b9d07514b58855c326edcf239a8e83f2bbbabbdf37356cb914ea6b3b46',
+         'd2689c9f37972b0f694a108669e92102e6345daa639bfd7a1a03fb57d98e5e71'),
+        (PLAIN_WORDING_REQUIREMENT, (), '234e42103a82', '2026-11-26T10:32:00+08:00',
+         'a0e20085acff4f55ea60d767cde9f0b0f780e47bb4a125119c0897c0b3b946f2',
+         '1d6f2cd75f39eb1d57dc3d010575c77cff5bb9029311abbeb2b39d4e82fc9748',
+         'dfaade09a6aa4b5f62e90e9918b1e40bd63901076f8c4c3728a5709d1bfac15d',
+         '93037b94aefffac2ae9d65d3140b12d250eaa2ecde1ec3a5ac69ade4ab250cbc'),
+        (WORDING_REQUIREMENT, (), 'f20fadc9b95c', '2026-11-26T10:11:37+08:00',
+         'a9e2c1a28de736e443268303254a456b890c7102e6d99d16157e44414f3179b0',
+         'e3f6db1762a08f47a42fc3e23e6235ea8e082204919e4492e74f9b9f12060832',
+         '4e485a4e01c889d0ae6a715405c61c68daeaf76210f3203c861db0ee7e5d7564',
+         '73ff74bf9b8f1a5f574d3ff857a6259193d66cb8b8360bb63bef0fd1a3488e73'),
+        (PICTURE_TRACE_REQUIREMENT, (), '1c7d49a0f0be', '2026-11-26T07:59:50+08:00',
+         '486794175c6428ea2bc8c705372bf0a35dd7eb73947995bc6e76bb5a5aa3f33b',
+         '649521d17ee3c428226efc5a3394d41a4b1f0456c8df57b4e859d4a8812e8d2d',
+         '1a002a9e59a0413813532a3b81ac23ac1742273577d1f020c7b26310c6d25671',
+         '71c2730dec18ed54754f7af86c94b542f09623b614e880e497aba32e55cc586c'),
+        (READTHROUGH_REQUIREMENT, ('RQ-03d5837a8c9f4b3a', 'RQ-3918ca61f54e43eb', 'RQ-2493f6ab6c01413f'),
+         '6db536e1c4ba', '2026-11-23T05:21:04+08:00',
+         'd21accfe46bda724c57d9a0a3a3f624c735c2aedae547419d7a2db8ec64f232b',
+         '9e5127fad5501ca1abae10e08cbc86339b9e9c067f0ce99538681e86d1f5959a',
+         '6a5b6907fd54944ff7e206ba7bbc07e09cda2e5ad5ff78b1eb71858b1a1d739c',
+         '5c68c3385c623ea17e6023a8289e81c629aebdc82180bf1a3542a8fa111ef998'),
+    )
+    for added, related, fingerprint, confirmed, gate_hash, framework_hash, rules_hash, baseline_hash in recorded:
+        for key in (added, *related):
+            sample = archived.pop(key, {}).get('坏样例')
+            if sample:
+                previous_files.pop(f'发送闸门/回归/{sample}', None)
+        previous_files['发送闸门/说明.md'] = 'ddefb647bf9bcf50dba434b822e458d3cac2cdaf92fe45921996ba92fd1f453c'
+        mapping.update(指纹=fingerprint, 确认=f'GPT {confirmed}')
+        original_rules = (json.dumps(previous_rules, ensure_ascii=False, indent=1) + '\n').encode()
+        previous_files.update({'发送闸门.py': gate_hash, '发送闸门/规则.json': sha256(original_rules),
+                               '进度/讲课框架.md': framework_hash})
+        original_files = (json.dumps(previous_files, ensure_ascii=False, indent=1) + '\n').encode()
+        if sha256(original_rules) == rules_hash and sha256(original_files) == baseline_hash:
+            yield added, (original_rules, TERMS.read_bytes(), original_files)
 
 
 def session_integrity(state):
@@ -6302,6 +7100,10 @@ def selftest(quiet=False):
     table = rl['对照']
     cov, n_items = coverage_problems(rl)
     cov += rule_file_problems()
+    for text, expected in (('把伴随的每格除以 d', False), ('把第二行的每格除以 2', True),
+                           ('整行除以 2', True), ('R1÷2', True), ('第1列加第2列', True)):
+        if bool(ROW_OP_RE.search(text)) != expected:
+            cov.append(f'行列操作识别与实际操作范围不符：{text}')
     pool = frozen_pool()
     if [name for name, _, _ in pool] != rl.get('考核池', []):
         cov.append('考核池清单有样例原文缺失')
@@ -6397,6 +7199,14 @@ def selftest(quiet=False):
     if feedback_error:
         ok = False
         msgs.append(feedback_error)
+    readthrough_error = readthrough_regression() or reasoning_regression()
+    if readthrough_error:
+        ok = False
+        msgs.append(readthrough_error)
+    reviewer_error = reviewer_reuse_regression()
+    if reviewer_error:
+        ok = False
+        msgs.append(reviewer_error)
     mobile_error = mobile_delivery_test()
     if mobile_error:
         ok = False
