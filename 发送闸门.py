@@ -3504,10 +3504,10 @@ def cold_read_problems(cold, digest, author_session, reviewer_session, people=()
     if cold.get('草稿哈希') != digest:
         errs.append(('闸S24', f'{COLD_READ_REQUIREMENT}：冷读对应的不是当前草稿，改稿后须重新冷读'))
     if (not isinstance(session, str) or not reviewer_name_key(session)
-            or reviewer_name_key(session) in (reviewer_name_key(author_session or ''), reviewer_name_key(reviewer_session or ''))):
+            or reviewer_name_key(session) in {reviewer_name_key(x) for x in (author_session, reviewer_session, *people)}):
         errs.append(('闸S24', f'{COLD_READ_REQUIREMENT}：冷读审查者须是写稿人和正式审查者以外的第三人'))
     reader = cold.get('审查者', '')
-    others = {reviewer_name_key(x) for x in people} - {''}
+    others = {reviewer_name_key(x) for x in (*people, author_session, reviewer_session)} - {''}
     if not reviewer_name_key(reader) or reviewer_name_key(reader) in others:
         errs.append(('闸S24', f'{COLD_READ_REQUIREMENT}：冷读审查者须写明稳定代号，且不得是写稿人或正式审查者'))
     earlier = cold.get('前轮冷读者')
@@ -7419,7 +7419,10 @@ def make_fixture(case, header, body, raw, state):
     cold = None if header.get('夹具缺冷读') == '是' else {
         '审查会话': header.get('夹具冷读会话', '回归冷读会话'), '审查者': header.get('夹具冷读者', '回归冷读者'),
         '前轮冷读者': split_items(header.get('夹具前轮冷读者', '')), '草稿哈希': digest, '结论': '过', '必须改': [],
-        '逐句': ['夹具冷读：段首能看懂', '夹具冷读：题目能看懂', '夹具冷读：步骤能看懂']}
+        '逐句': (split_items(header['夹具冷读逐句']) if header.get('夹具冷读逐句') else
+                 ['夹具冷读：段首能看懂', '夹具冷读：题目能看懂', '夹具冷读：步骤能看懂'])}
+    if cold is not None and header.get('夹具冷读缺前轮') == '是':
+        cold.pop('前轮冷读者')
     save_json(tmp / (case.name + '.审查-夹具.json'),
               {'仅回归': True, '冷读': cold, '草稿哈希': digest, '审查版本': 2, '规则版本': rules_version(state.get('新要求'), header.get('类型')),
                '写稿端': 'GPT', '审查端': 'GPT', '写稿会话': '回归写稿会话', '审查会话': '回归独立审查会话',

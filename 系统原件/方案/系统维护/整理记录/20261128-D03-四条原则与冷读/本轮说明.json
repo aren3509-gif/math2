@@ -7,11 +7,11 @@
   "files": {
     "交接状态.md": {
       "before": "6f224eb34b824aad3ee7abfa99649837211edb6b6378bb4d6ce60c4b519df350",
-      "after": "6df294f15bf322eced4fb14fa8a23d3bc5427adca38582c2a3d556c35014bccd"
+      "after": "1195fef2a8aa4cfa16fbdf323081f6517ffd4f2026760f9fd0159a31afd205f2"
     },
     "发送闸门.py": {
       "before": "8c1d35bb37f17453468ceaa98f22b121d5ae11a71e01cdd455e3ac6380393e13",
-      "after": "cf274364ab3b12196b88f026da5d31f6acb0407d0f37676279b4a6919cf61094"
+      "after": "b9d50b2a1ad5c13e84ce776c16b29434118a22b3c5fc0fb82c3a846e3e6363ce"
     },
     "发送闸门/会话/第03天.json": {
       "before": "c86daa3f522090228892d8315b26a845481bce86388c6e06f5ba2c8cc053c92f",
@@ -23,7 +23,7 @@
     },
     "发送闸门/规则文件指纹.json": {
       "before": "1ecb08b1d9973c9e898fac2e0266473691be54740825076b83dd8e9354fd022e",
-      "after": "ed95492878eedf4c080d320ce5004f810d9306058fa95303c75d7bdfc91dbc9c"
+      "after": "4779cebea238be3d59bc43226e8256cf9644b1d93a9d221fea2ce17b0df0f045"
     },
     "发送闸门/说明.md": {
       "before": "e0fbcc66f4dc02f23920826425b1119b998b6112d7d89989281a22021be21529",
@@ -35,7 +35,7 @@
     },
     "开课简报基准.json": {
       "before": "1dbbc0b7ed94a2caa96155fe05ecd61743046c0bd188d5f6859f7ff5d7dcbdae",
-      "after": "1bdbf1550dcdd5c6038046532b8d1d72fe7beac143e8d4e1b0e38c718ab1980f"
+      "after": "d9878ee874412608dc1d53d391280f387a0c26cff5cf1618c28cba73a5b1577e"
     },
     "系统原件/学习记录/系统状态.json": {
       "before": "c736d222fca0f6a369ceef26429ed859563761c735eefd942baa1d44a348b403",
@@ -92,6 +92,38 @@
     "发送闸门/回归/对照-RQ-冷读齐全不误拦.md": {
       "before": null,
       "after": "58e3f64f7ca10810ccd8e8ea9dfa90980ed117531ad22fbdcf8551c576d48eb0"
+    },
+    "发送闸门/会话/草稿/第03天/36-D03-concept-03-5-构造伴随并求逆-冷读定稿.md": {
+      "before": null,
+      "after": "82941223fa323fe1a643993f4998bae1bd1b44587963099d1d52a497e07959aa"
+    },
+    "发送闸门/会话/草稿/第03天/放行配图/原第17条-B乘伴随逐格.png": {
+      "before": null,
+      "after": "f0a215f369d0247b360ca2fed29bf548667cbb16b01319f293bc800fc60bac77"
+    },
+    "发送闸门/会话/草稿/第03天/放行配图/原第17条-伴随乘B逐格.png": {
+      "before": null,
+      "after": "718a442e61709226ca4344437c5dacb0a8676f36634abb3b6e03d00e9610c313"
+    },
+    "发送闸门/会话/草稿/第03天/放行配图/原第17条-四格逐格.png": {
+      "before": null,
+      "after": "e3f571f2ba09400a83ddea3c4c03714c37bc765aa7a496f35d19ecb1046ad1a4"
+    },
+    "发送闸门/会话/草稿/第03天/放行配图/原第17条-表C转置对调.png": {
+      "before": null,
+      "after": "08780770514f69889493fb9a3f83155d5a1f473c910e6b3fafefeb5e16b571d6"
+    },
+    "发送闸门/回归/坏-RQ-冷读缺前轮名单.md": {
+      "before": null,
+      "after": "fa19ab7b7b457c89c967d712374dbf3d1e2e3dcd07a796e7ee3870b70713054d"
+    },
+    "发送闸门/回归/坏-RQ-冷读者借写稿会话.md": {
+      "before": null,
+      "after": "31fa8aeab0f1f9fba6c190be1c9e55f32869e41d842601fede23e54f7b8b21ea"
+    },
+    "发送闸门/回归/坏-RQ-冷读逐句全是标点.md": {
+      "before": null,
+      "after": "12ac9346fd1e145e5ea0b985d8b237b65ecd6b9f740b711412f13203bc424e2f"
     }
   },
   "scopeExclusions": [
@@ -99,5 +131,5 @@
     "第17条讲稿另走课堂闸门"
   ],
   "notLearningEvidence": true,
-  "note": "路径相对仓库根；系统状态.json、教学规则.md、当前版本清单.json 的改动前原件见本批 修改前/（系统状态以 HEAD 为准，原 activeMaintenance 另存为 previousMaintenanceBeforeD03Rules）。"
+  "note": "路径相对仓库根；系统状态.json、教学规则.md、当前版本清单.json 的改动前原件见本批 修改前/（系统状态以 HEAD 为准，原 activeMaintenance 另存为 previousMaintenanceBeforeD03Rules）。 本批分两次保存（bfcc345 及其后续补强提交），before 均以本批开始前的 c7378f5 为准。"
 }
