@@ -1,7 +1,6 @@
 {
-  "holder": "GPT",
-  "since": "2026-11-25T18:00:10+08:00",
-  "sessionHash": "a63a16bc4dc3c60bac16fcb1aeebc611f896ef0808291ebfaeeeca0abb31edc8",
+  "holder": null,
+  "since": null,
   "history": [
     {
       "event": "claim",
@@ -650,6 +649,13 @@
       "at": "2026-11-25T18:00:10+08:00",
       "previousHolder": "GPT",
       "reason": "用户确认旧会话已停，未保存内容已补记或可放弃，授权接管"
+    },
+    {
+      "event": "release",
+      "actor": "GPT",
+      "at": "2026-11-27T19:48:04+08:00"
     }
-  ]
+  ],
+  "releasedBy": "GPT",
+  "releasedAt": "2026-11-27T19:48:04+08:00"
 }
