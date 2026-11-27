@@ -64,6 +64,23 @@ class DeliveryReadback(unittest.TestCase):
         self.assertEqual(self.observe(third), ([], []))
         self.assertEqual(self.blockers(), [])
 
+    def test_end_without_readback_not_required(self):
+        self.observe(self.part(1, 1))
+        self.expected[3] = self.expected[1]
+        claude_end = {3}   # 第3条由没有平台读回接口的一端放行
+        needs = lambda day, seq: seq not in claude_end
+        blockers = save_problems(self.evidence, self.release, lambda day: len(self.expected),
+                                 readback_required=needs)
+        self.assertIn('第1天·第2条正式放行缺平台实发核对', blockers)   # 可读回端照常要求
+        self.assertNotIn('第1天·第3条正式放行缺平台实发核对', blockers)
+        third = self.part(1, 1)
+        third.update(起号=3, 止号=3)
+        third['消息'][0].update(消息ID='test-3', 正文='错字\n\n✅ 第1天·第3条')
+        self.observe(third)   # 若有读回导入，仍逐字核对
+        blockers = save_problems(self.evidence, self.release, lambda day: len(self.expected),
+                                 readback_required=needs)
+        self.assertIn('文字与放行不符', ' '.join(blockers))
+
     def test_identity_across_ranges_and_corrections(self):
         self.observe(self.part(1, 1))
         other = self.part(2, 2)

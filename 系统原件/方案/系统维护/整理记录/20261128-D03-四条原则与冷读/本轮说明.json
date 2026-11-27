@@ -1,17 +1,17 @@
 {
   "batch": "20261128-D03-四条原则与冷读",
   "date": "2026-11-28",
-  "scope": "合并第3天内容类课中要求为四条原则，闸门新增冷读强制，教学规则升1.74新增R074；不改教学事件、数学、日程与学习事实。",
+  "scope": "合并第3天内容类课中要求为四条原则，闸门新增冷读强制，教学规则升1.74新增R074；不改教学事件、数学、日程与学习事实。另含实发核对按端区分（用户2026-11-28同意）：只有可读回的GPT端放行才要求平台核对。",
   "base": "c7378f571e71cb7ed85e38baec343f066375bf28",
   "previousBatch": "20261123-D03-手机公式与续课停点",
   "files": {
     "交接状态.md": {
       "before": "6f224eb34b824aad3ee7abfa99649837211edb6b6378bb4d6ce60c4b519df350",
-      "after": "1195fef2a8aa4cfa16fbdf323081f6517ffd4f2026760f9fd0159a31afd205f2"
+      "after": "956837c187e00b8bdc62fdcfe6c8060a8ae1191b41b3df91dfeae44b99398fa8"
     },
     "发送闸门.py": {
       "before": "8c1d35bb37f17453468ceaa98f22b121d5ae11a71e01cdd455e3ac6380393e13",
-      "after": "b9d50b2a1ad5c13e84ce776c16b29434118a22b3c5fc0fb82c3a846e3e6363ce"
+      "after": "7a7c03083f48cf3f7ea71d109afdfd0357528d099f230d681e52a3a00ba619bb"
     },
     "发送闸门/会话/第03天.json": {
       "before": "c86daa3f522090228892d8315b26a845481bce86388c6e06f5ba2c8cc053c92f",
@@ -23,7 +23,7 @@
     },
     "发送闸门/规则文件指纹.json": {
       "before": "1ecb08b1d9973c9e898fac2e0266473691be54740825076b83dd8e9354fd022e",
-      "after": "4779cebea238be3d59bc43226e8256cf9644b1d93a9d221fea2ce17b0df0f045"
+      "after": "df7c9b209ccd5be72f80cbb411cd34c8698e571403d1e95159aeb9d5e240ea8d"
     },
     "发送闸门/说明.md": {
       "before": "e0fbcc66f4dc02f23920826425b1119b998b6112d7d89989281a22021be21529",
@@ -124,6 +124,14 @@
     "发送闸门/回归/坏-RQ-冷读逐句全是标点.md": {
       "before": null,
       "after": "12ac9346fd1e145e5ea0b985d8b237b65ecd6b9f740b711412f13203bc424e2f"
+    },
+    "实发核对.py": {
+      "before": "003ca4ee8ba1b286b512361929fcd47e0a6cdc33d7ce1a462a885bfea92330e5",
+      "after": "332d6669e376bbf05b5492660c5991fc60374850c029c501634efc70add60de8"
+    },
+    "工具/实发核对回归.py": {
+      "before": "8b5fd8e5c5636a8f6dd1bec0d531e9a9b715771f7eb63e055699e4233334c69e",
+      "after": "bab0f9a446744b98adf11581cb45fba77826f53a1a97b4936dfa6420fe8ae630"
     }
   },
   "scopeExclusions": [
@@ -131,5 +139,5 @@
     "第17条讲稿另走课堂闸门"
   ],
   "notLearningEvidence": true,
-  "note": "路径相对仓库根；系统状态.json、教学规则.md、当前版本清单.json 的改动前原件见本批 修改前/（系统状态以 HEAD 为准，原 activeMaintenance 另存为 previousMaintenanceBeforeD03Rules）。 本批分两次保存（bfcc345 及其后续补强提交），before 均以本批开始前的 c7378f5 为准。"
+  "note": "路径相对仓库根；系统状态.json、教学规则.md、当前版本清单.json 的改动前原件见本批 修改前/（系统状态以 HEAD 为准，原 activeMaintenance 另存为 previousMaintenanceBeforeD03Rules）。 本批分两次保存（bfcc345 及其后续补强提交），before 均以本批开始前的 c7378f5 为准。 第三次保存（a44d26c 之后）加入实发核对按端区分与交接补全。"
 }

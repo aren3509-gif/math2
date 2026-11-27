@@ -6776,6 +6776,20 @@ def release_evidence(day, seq):
     return delivery_record(delivery_plan(parse_draft(draft)[1]))
 
 
+# 2026-11-28 用户同意（“同意”，06:26）：按说明第七节（边界）“平台提供会话只读接口时”才核实发。GPT端（Codex云端会话）
+# 可读回；Claude端没有平台读回接口，其放行以闸门记下的待发图文哈希为准，发送时逐段原样照贴、按位置发图。
+# 只对明确记为 Claude 端的放行免平台核对；GPT端、缺端旧记录及其他取值照旧要求。
+NO_READBACK_ENDS = frozenset({'Claude'})
+
+
+def release_needs_readback(day, seq):
+    entries = session_releases(load_session(day) or {})
+    if not 1 <= seq <= len(entries):
+        return True
+    side = (entries[seq - 1].get('授课权依据') or {}).get('端')
+    return side not in NO_READBACK_ENDS
+
+
 def cmd_actual_delivery(args):
     from 实发核对 import import_export, import_attachment_supplement
     teaching_authority()
@@ -6839,7 +6853,7 @@ def day_end_problems(files, recon_only=False, defer_attachment_evidence=False):
         except ValueError as exc:
             probs.append(str(exc))
     probs += save_problems(evidence_root, release_evidence, lambda day: len(session_releases(load_session(day))),
-                           deferred=deferred)
+                           deferred=deferred, readback_required=release_needs_readback)
     probs += process_save_problems(files, not recon_only)
     if not state:
         return probs + requirement_wording_problems(state, rules())
@@ -6899,7 +6913,8 @@ def cmd_preparation_check(args):
     problems.extend(reconcile_problems(state))
     from 实发核对 import save_problems
     problems.extend(save_problems(SESSION_DIR / '实发核对', release_evidence,
-                                  lambda day: len(session_releases(load_session(day)))))
+                                  lambda day: len(session_releases(load_session(day))),
+                                  readback_required=release_needs_readback))
     print(json.dumps({'passed': not problems, 'problems': problems}, ensure_ascii=False))
     if problems and not args.json:
         raise SystemExit(1)

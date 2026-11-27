@@ -271,7 +271,9 @@ def user_attested(root, expected):
     return ({(3, row['放行流水']) for row in rows} if not problems else set()), problems
 
 
-def save_problems(root, expected, release_count, *, deferred=()):
+def save_problems(root, expected, release_count, *, deferred=(), readback_required=None):
+    """readback_required(day, seq) 为假时，该条放行的发出端没有平台读回接口，不要求平台核对；
+    已导入的读回照常逐条核对。"""
     latest = {}
     for path in root.glob('第*天/*.json'):
         try:
@@ -305,7 +307,8 @@ def save_problems(root, expected, release_count, *, deferred=()):
                 ids_by_number[number] = msg
         for day in sorted(checked_days):
             for seq in range(1, release_count(day) + 1):
-                if (day, seq) not in ids_by_number and (day, seq) not in attested:
+                if (day, seq) not in ids_by_number and (day, seq) not in attested and (
+                        readback_required is None or readback_required(day, seq)):
                     problems.append(f'第{day}天·第{seq}条正式放行缺平台实发核对')
         for (day, seq), msg in sorted(ids_by_number.items()):
             pending = []
