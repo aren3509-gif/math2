@@ -74,6 +74,15 @@ WORDING_REQUIREMENT = 'RQ-e982cce5ef894678'
 PLAIN_WORDING_REQUIREMENT = 'RQ-6a73398d9d0248cf'
 FRESH_REVIEWER_REQUIREMENT = 'RQ-7e440d9ef4e84a03'
 REASONING_REQUIREMENT = 'RQ-28e49934e599483f'
+# 2026-11-27 用户同意把第3天内容类要求合并为四条原则；机检沿用到接替的新编号。
+SCOPE_REQUIREMENT = 'RQ-262c13ee5b7545be'
+ORDER_REQUIREMENT = 'RQ-e4fe1834adf840bc'
+CONCISE_REQUIREMENT = 'RQ-d4bf0efd8d5c4891'
+COLD_READ_REQUIREMENT = 'RQ-507e190d93454fb4'
+READTHROUGH_IDS = frozenset((READTHROUGH_REQUIREMENT, ORDER_REQUIREMENT))
+PICTURE_TRACE_IDS = frozenset((PICTURE_TRACE_REQUIREMENT, CONCISE_REQUIREMENT))
+PLAIN_WORDING_IDS = frozenset((PLAIN_WORDING_REQUIREMENT, SCOPE_REQUIREMENT))
+WORDING_IDS = frozenset((WORDING_REQUIREMENT, PLAIN_WORDING_REQUIREMENT, SCOPE_REQUIREMENT, ORDER_REQUIREMENT))
 REVIEW_TYPES = ('开场', '讲解', '重讲', '答疑', '收口')   # 一律要审（2026-11-20 审计：答疑、收口会含新讲解）
 REVIEW_IF_CONTENT = ('核答',)
 
@@ -2483,7 +2492,7 @@ def checkpoints(body, header, secs, ctx):
         if disp and re.search(r'\d', m) and '=' in m:
             k += 1
             pts.append((f'算式-{k}', m.strip()[:120]))
-    if any(r.get('编号') in (WORDING_REQUIREMENT, PLAIN_WORDING_REQUIREMENT) and header.get('类型') in r['适用']
+    if any(r.get('编号') in WORDING_IDS and header.get('类型') in r['适用']
            for r in active_requirements(ctx['state'], ctx['rules'])):
         pts.extend(wording_checkpoints(secs))
     return pts
@@ -2756,7 +2765,7 @@ def review_items(typ, secs, ctx):
         content = req.get('要求', req.get('原话', ''))
         req_id = req.get('编号', f'N{i:02d}')
         items.append({'编号': req_id, '问题': f'本段符合这项课堂要求吗？{content}',
-                      '需引用': False, '顺读': req_id == READTHROUGH_REQUIREMENT,
+                      '需引用': False, '顺读': req_id in READTHROUGH_IDS,
                       '推导': req_id == REASONING_REQUIREMENT})
     return items
 
@@ -3486,6 +3495,33 @@ def review_identity_problems(rv, digest):
     return errs
 
 
+def cold_read_problems(cold, digest, author_session, reviewer_session, people=()):
+    """冷读须由写稿人和正式审查者以外的第三人完成，绑定同一草稿，逐句写读法并判过（用户 2026-11-27 要求）。"""
+    if not isinstance(cold, dict):
+        return [('闸S24', f'{COLD_READ_REQUIREMENT}：缺冷读记录。先由另一位只按学生已学词和原话读稿的审查者冷读判过')]
+    errs = []
+    session = cold.get('审查会话', '')
+    if cold.get('草稿哈希') != digest:
+        errs.append(('闸S24', f'{COLD_READ_REQUIREMENT}：冷读对应的不是当前草稿，改稿后须重新冷读'))
+    if (not isinstance(session, str) or not reviewer_name_key(session)
+            or reviewer_name_key(session) in (reviewer_name_key(author_session or ''), reviewer_name_key(reviewer_session or ''))):
+        errs.append(('闸S24', f'{COLD_READ_REQUIREMENT}：冷读审查者须是写稿人和正式审查者以外的第三人'))
+    reader = cold.get('审查者', '')
+    others = {reviewer_name_key(x) for x in people} - {''}
+    if not reviewer_name_key(reader) or reviewer_name_key(reader) in others:
+        errs.append(('闸S24', f'{COLD_READ_REQUIREMENT}：冷读审查者须写明稳定代号，且不得是写稿人或正式审查者'))
+    earlier = cold.get('前轮冷读者')
+    if not isinstance(earlier, list) or reviewer_name_key(reader) in {reviewer_name_key(x) for x in earlier}:
+        errs.append(('闸S24', f'{COLD_READ_REQUIREMENT}：改稿后须换新冷读者，前轮冷读者要列在“前轮冷读者”里且不得重复'))
+    notes = cold.get('逐句')
+    distinct = {k for k in (re.sub(r'[\W_]+', '', norm(n)) for n in notes if isinstance(n, str)) if len(k) >= 6} if isinstance(notes, list) else set()
+    if len(distinct) < 3:
+        errs.append(('闸S24', f'{COLD_READ_REQUIREMENT}：冷读须逐句写出学生此时要做什么、能否看懂'))
+    if cold.get('必须改') != [] or cold.get('结论') != '过':
+        errs.append(('闸S24', f'{COLD_READ_REQUIREMENT}：冷读未判过或仍有必须改的问题，审查不过'))
+    return errs
+
+
 def validate_review(rv, digest, body, header, secs, typ, ctx):
     errs = []
     if rv.get('仅回归') and not ctx.get('仅回归'):
@@ -3512,8 +3548,11 @@ def validate_review(rv, digest, body, header, secs, typ, ctx):
         errs.append(('闸S24', '写稿会话与审查会话要有非空且不同的稳定代号；同一审查者不要改代号凑两份'))
     nbody = norm(body)
     items = review_items(typ, secs, ctx)
-    check_pictures = any(q['编号'] == PICTURE_TRACE_REQUIREMENT for q in items)
-    check_meaning = any(q['编号'] == PLAIN_WORDING_REQUIREMENT for q in items)
+    check_pictures = any(q['编号'] in PICTURE_TRACE_IDS for q in items)
+    check_meaning = any(q['编号'] in PLAIN_WORDING_IDS for q in items)
+    if any(q['编号'] == COLD_READ_REQUIREMENT for q in items):
+        errs += cold_read_problems(rv.get('冷读'), digest, author_session, reviewer_session,
+                                   (rv.get('审查者', ''), rv.get('写稿人', ''), rv.get('审查者稳定号', '')))
     got = rv.get('逐项', {})
     for q in items:
         a = got.get(q['编号'])
@@ -3699,7 +3738,7 @@ def review_packet(paths, ctx, deliveries, freeze=False):
     out = ['# 审查包（交给不是写稿人的审查者；审查者读完写回 JSON，闸门逐项、逐处核对）', '',
            '审查标准（GPT、Claude 两边相同）：系统里当时生效的全部规则、要求和已写明的问题。'
            '每条课堂消息都要完整遵守，包括讲法、顺序、数学正确性、配图、题目保护和真实进度；'
-           '程序能判的已由闸门判过，其余由你逐项、逐处判。写稿人自审不算。两端各用本端独立审查者，不交叉互审。',
+           '程序能判的已由闸门判过，其余由你逐项、逐处判。写稿人自审不算。两端各用本端独立审查者，不交叉互审。有冷读要求（RQ-507e）适用时，回执须带“冷读”字段，写法见说明第三节“冷读”。',
            f'本次负责出课端：{ctx.get("授课端", "仅程序试跑")}。写稿端与审查端按此端填写；写稿人和稿件来源据实保留。',
            '同一稿件的回执须写同一个写稿会话，即最后实际修改这版稿件的会话。每位审查者须使用自己独立会话的稳定代号。记录附审查版本2和规则版本。授课权由已提交的授课权记录及本检出的凭据核验。会话代号由参与者填写，交接时须同实际写稿和审查会话核对。',
            '',
@@ -3747,8 +3786,8 @@ def review_packet(paths, ctx, deliveries, freeze=False):
         out.append('逐项（每项都要答）：')
         ctx['_body'] = body
         items = review_items(typ, secs, ctx)
-        check_pictures = any(q['编号'] == PICTURE_TRACE_REQUIREMENT for q in items)
-        check_meaning = any(q['编号'] == PLAIN_WORDING_REQUIREMENT for q in items)
+        check_pictures = any(q['编号'] in PICTURE_TRACE_IDS for q in items)
+        check_meaning = any(q['编号'] in PLAIN_WORDING_IDS for q in items)
         for q in items:
             out.append(f'- {q["编号"]}：{q["问题"]}' + ('（判过须引用原文）' if q.get('需引用') else ''))
             if q.get('流程依据'):
@@ -5417,17 +5456,34 @@ REQUIREMENT_FIELDS = ('要求', '适用', '禁用', '必含')
 REQUIREMENT_HEADING = '## 课中新增要求的日结落实'
 
 
+def replaced_ids(req):
+    """替换可写一个编号；合并多条时写编号列表。"""
+    value = req.get('替换')
+    if not value:
+        return []
+    return [value] if isinstance(value, str) else list(value)
+
+
+def replacement_valid(value):
+    if isinstance(value, str):
+        return bool(REQUIREMENT_ID.fullmatch(value))
+    return (isinstance(value, list) and len(value) >= 2 and len(set(value)) == len(value)
+            and all(isinstance(v, str) and REQUIREMENT_ID.fullmatch(v) for v in value))
+
+
 def apply_requirement(entries, req):
     """新条文仅接替明确指定且有交集的旧条文范围。"""
     key = req['编号']
     scope = req['适用']
-    prior_id = req.get('替换')
-    if prior_id:
+    # 先核完全部前项再改：任一前项已无交集就整条不生效，不留下半改的状态。
+    updates = {}
+    for prior_id in replaced_ids(req):
         prior = entries.get(prior_id)
         overlap = set(scope) & set(prior['适用']) if prior else set()
         if not overlap:
             return f'{key} 指定的前项 {prior_id} 在适用范围内已无有效条文'
-        entries[prior_id] = dict(prior, 适用=[typ for typ in prior['适用'] if typ not in overlap])
+        updates[prior_id] = dict(prior, 适用=[typ for typ in prior['适用'] if typ not in overlap])
+    entries.update(updates)
     entries[key] = req
     return ''
 
@@ -5460,8 +5516,11 @@ def active_requirements(state, rl):
     selected = persisted if state.get('回归要求版本', True) else {}
     # 第3天的前态按当时已登记的要求顺序重放，归档后也不向旧记录追溯新要求。
     recorded_day3 = DAY3_REQUIREMENTS if state.get('天', 0) <= 3 and '回归要求版本' not in state else ()
+    # 第3天课堂登记过的后续要求（含合并接替旧项的）也按登记先后套用，前项先于接替项生效。
+    session_ids = {r.get('编号') for r in state.get('新要求', []) if r.get('编号')}
+    deferred = set(recorded_day3) | (session_ids if recorded_day3 else set())
     for key, req in selected.items():
-        if key in recorded_day3:
+        if key in deferred:
             continue
         apply_requirement(entries, dict(req, 编号=key))
         if key == state.get('回归要求版本'):
@@ -5472,7 +5531,7 @@ def active_requirements(state, rl):
         if not req.get('编号'):
             if legacy_requirement_fingerprint(req) not in bindings:
                 legacy.append(req)
-        elif req['编号'] not in persisted or req['编号'] in recorded_day3:
+        elif req['编号'] not in persisted or req['编号'] in deferred:
             apply_requirement(entries, req)
     return legacy + [req for req in entries.values() if req['适用']]
 
@@ -5518,11 +5577,13 @@ def cmd_require(args):
     if any(check_user_wording(raw, value) for value in [wording] + words):
         raise SystemExit('“要求”和关键词须整理为可执行要求，不照录整条用户原话。')
     req_id = 'RQ-' + uuid.uuid4().hex[:16]
-    replaces = args.替换
+    replace_list = list(dict.fromkeys(args.替换 or []))
+    replaces = (replace_list[0] if len(replace_list) == 1 else replace_list) if replace_list else None
     entries = {req['编号']: req for req in active_requirements(state, rules()) if req.get('编号')}
-    if replaces and replaces not in entries:
+    if any(r not in entries for r in replace_list):
         raise SystemExit('指定的旧要求编号当前没有有效条文。')
-    scope = args.适用 or (entries[replaces]['适用'] if replaces else list(TEACHING_TYPES))
+    scope = args.适用 or (list(dict.fromkeys(t for r in replace_list for t in entries[r]['适用']))
+                          if replace_list else list(TEACHING_TYPES))
     req = {'编号': req_id, '时间': now(), '要求': wording, '适用': list(dict.fromkeys(scope)),
            '禁用': forbidden, '必含': required,
            '原话指纹': sha256(norm(raw).encode('utf-8')), '原话长度': len(norm(raw))}
@@ -5538,7 +5599,7 @@ def cmd_require(args):
     save_json(evidence, {'编号': req_id, '时间': req['时间'], '原话': prior['原话']})
     state.setdefault('新要求', []).append(req)
     save_session(state)
-    previous = f'，在交集范围内替换 {replaces}' if replaces else ''
+    previous = f'，在交集范围内替换 {"、".join(replace_list)}' if replace_list else ''
     print(f'已登记 {req_id}{previous}，下一条起生效。日结按同一编号落实到讲课框架、规则对照及反例。')
 
 
@@ -5559,7 +5620,7 @@ def requirement_shape(req):
 
 
 def framework_requirement_text(req):
-    suffix = f'（替换 {req["替换"]} 在重合类型上的要求）' if req.get('替换') else ''
+    suffix = f'（替换 {"、".join(replaced_ids(req))} 在重合类型上的要求）' if req.get('替换') else ''
     return req['要求'] + suffix
 
 
@@ -5575,7 +5636,7 @@ def persisted_requirement_problems(rl, fw):
                 or (('原话指纹' in req or '原话长度' in req) and not
                     (re.fullmatch(r'[0-9a-f]{64}', str(req.get('原话指纹', '')))
                      and type(req.get('原话长度')) is int and req['原话长度'] > 0))
-                or ('替换' in req and (not isinstance(req['替换'], str) or not REQUIREMENT_ID.fullmatch(req['替换'])))):
+                or ('替换' in req and not replacement_valid(req['替换']))):
             out.append(f'{req_id} 没有有效的课堂要求与检查定义')
             continue
         problem = apply_requirement(active, dict(req, 编号=req_id))
@@ -5607,8 +5668,9 @@ def cmd_persist_requirement(args):
     if sample.name != args.样例 or sample.suffix != '.md' or not sample.is_file():
         raise SystemExit('回归反例须在发送闸门/回归/下。')
     rl = copy.deepcopy(rules())
-    if req.get('替换') and req['替换'] not in rl.get('课堂新增要求', {}):
-        raise SystemExit(f'先落实被替换的 {req["替换"]}，再落实 {req_id}。')
+    for prior_id in replaced_ids(req):
+        if prior_id not in rl.get('课堂新增要求', {}):
+            raise SystemExit(f'先落实被替换的 {prior_id}，再落实 {req_id}。')
     import shutil
     raw = sample.read_text(encoding='utf-8')
     header, body = parse_draft(raw)
@@ -5638,7 +5700,15 @@ def cmd_persist_requirement(args):
         if REQUIREMENT_HEADING not in fw:
             fw = fw.rstrip() + '\n\n' + REQUIREMENT_HEADING + '\n\n| 编号 | 执行要求 |\n|---|---|\n'
         block = re.search(r'^' + re.escape(REQUIREMENT_HEADING) + r'\n.*?(?=^## |\Z)', fw, re.M | re.S)
-        fw = fw[:block.end()].rstrip() + '\n' + row + '\n\n' + fw[block.end():]
+        # 新行接在本节最后一条要求行之后，留在要求表内，不落到表后的说明文字里。
+        last = None
+        for m in re.finditer(r'^\|\s*RQ-[0-9a-f]{16}\s*\|[^\n]*\n', fw[block.start():block.end()], re.M):
+            last = m
+        if last:
+            at = block.start() + last.end()
+            fw = fw[:at] + row + '\n' + fw[at:]
+        else:
+            fw = fw[:block.end()].rstrip() + '\n' + row + '\n\n' + fw[block.end():]
         path.write_text(fw, encoding='utf-8')
     elif rows != [wording]:
         raise SystemExit(f'{req_id} 的讲课框架行存在冲突，请按登记内容核对。')
@@ -7161,7 +7231,7 @@ def selftest(quiet=False):
         header, body = parse_draft(raw)
         want = header.get('期望', '')
         state = case_state(header)
-        state['回归要求版本'] = sample_versions.get(c.name)
+        state['回归要求版本'] = sample_versions.get(c.name) or header.get('情景要求版本')
         target = c
         if header.get('夹具审查') == '是':
             target = make_fixture(c, header, body, raw, state)
@@ -7176,6 +7246,12 @@ def selftest(quiet=False):
         else:
             want_codes = set(split_items(want.replace('拦', '')))
             good = bool(want_codes & codes_hit)
+        # 精确断言：须由指定原因拦下（期望含），且指定原因不得出现（期望不含），防止被别的错误顺带拦住。
+        texts = [m for _, m in res.errors]
+        for need in split_items(header.get('期望含', '')):
+            good = good and any(need in m for m in texts)
+        for avoid in split_items(header.get('期望不含', '')):
+            good = good and not any(avoid in m for m in texts)
         if good:
             passed += 1
         else:
@@ -7340,8 +7416,12 @@ def make_fixture(case, header, body, raw, state):
         kh = {kid: {'结论': '不过', '说明': '这段违反了写明规则'} for kid in kh}
     if header.get('夹具考核') == '判过':
         kh = {kid: {'结论': '过', '说明': '夹具：判过'} for kid in kh}
+    cold = None if header.get('夹具缺冷读') == '是' else {
+        '审查会话': header.get('夹具冷读会话', '回归冷读会话'), '审查者': header.get('夹具冷读者', '回归冷读者'),
+        '前轮冷读者': split_items(header.get('夹具前轮冷读者', '')), '草稿哈希': digest, '结论': '过', '必须改': [],
+        '逐句': ['夹具冷读：段首能看懂', '夹具冷读：题目能看懂', '夹具冷读：步骤能看懂']}
     save_json(tmp / (case.name + '.审查-夹具.json'),
-              {'仅回归': True, '草稿哈希': digest, '审查版本': 2, '规则版本': rules_version(state.get('新要求'), header.get('类型')),
+              {'仅回归': True, '冷读': cold, '草稿哈希': digest, '审查版本': 2, '规则版本': rules_version(state.get('新要求'), header.get('类型')),
                '写稿端': 'GPT', '审查端': 'GPT', '写稿会话': '回归写稿会话', '审查会话': '回归独立审查会话',
                '写稿人': header.get('夹具写稿人', '回归写稿人'),
                '审查者': header.get('夹具审查者', '回归夹具（子代理）'), '考核池长度': len(frozen_pool()), '逐项': items, '逐处': pts, '考核': kh, '发现的问题': []})
@@ -7401,7 +7481,7 @@ def main():
     p.add_argument('--旧项', help='迁移既有旧格式要求，例如 N01，追加绑定记录')
     p.add_argument('--要求', required=True, help='教师整理为简洁、可执行的中性要求')
     p.add_argument('--适用', nargs='+', choices=TEACHING_TYPES)
-    p.add_argument('--替换', help='明确替换某条既有课堂要求，填写其 RQ 编号')
+    p.add_argument('--替换', nargs='+', help='明确替换既有课堂要求，填写 RQ 编号；合并多条时依次列出')
     p.add_argument('--禁用', nargs='*')
     p.add_argument('--必含', nargs='*')
     p = sub.add_parser('落地要求')
