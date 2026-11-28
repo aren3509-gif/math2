@@ -1333,6 +1333,15 @@ def intake_progress(state, day, saved_event, events):
     seg = where.get('段')
     stage = active.get('阶段')
     prefix = f'上次教学放行第{classroom_number(last)}条（{last["类型"]}）。'
+    request = system_task().get('pendingClassroomReissue') or {}
+    cutoff = request.get('afterRelease')
+    if (type(cutoff) is int and stage in ('待提交', '待重做')
+            and (day, event, seg) == (request.get('day'), request.get('event'), request.get('segment'))
+            and not any(e['序号'] > cutoff and e.get('类型') == '重讲'
+                        and classroom_number(e) == request['number']
+                        and (e.get('事件'), str(e.get('段'))) == (event, str(seg))
+                        for e in session_releases(active))):
+        return event, prefix + f'当前第{seg}段，等学生明确要求后原号重发第{request["number"]}条，再等学生作答。'
     reissue = pending_mobile_reissue(active)
     if reissue:
         return event, prefix + f'当前第{seg}段，手机显示曾中断。先从第{reissue}条开头原号重发，再等待作答。'
@@ -1958,7 +1967,11 @@ def run_checks(path, header, body, raw, state, ctx, simulate=False):
     for s in sentences(text):
         for m in re.finditer(r'第\s*([一二三四五六七八九十\d]+)\s*天', s):
             n = cn_day(m.group(1))
-            hit = detect_terms(s, tl['术语'])
+            # “用第N天的甲，算乙”只回指甲。后半句若另标课次，由它自己的日期核对。
+            attribution = s
+            if re.search(r'用\s*$', s[:m.start()]) and re.match(r'\s*的', s[m.end():]):
+                attribution = re.split(r'[，,；;]\s*(?=算|计算|求|检验|验证|核对|检查)', s[m.end():], maxsplit=1)[0]
+            hit = detect_terms(attribution, tl['术语'])
             for main in hit:
                 if main in taught and n not in taught[main] and n != day and n is not None and n < day:
                     R.add('闸S17', f'出处说错：“{main}”是第{"、".join(map(str, sorted(taught[main])))}天学的，正文写第{n}天')
@@ -4267,6 +4280,17 @@ def registered_reissue_regression():
         state['放行'].append(dict(original, 序号=20, 类型='重讲'))
         state['待发小结'] = where
         state['阶段'] = '待提交'
+        # 同号已重讲过，新一轮修订仍要以登记时的最后流水为界。
+        request = task['pendingClassroomReissue']
+        request['afterRelease'] = 20
+        def note(entries):
+            return intake_progress(dict(state, 放行=entries), 3, event, [])[1]
+        baseline = state['放行']
+        if ('等学生明确要求' not in note(baseline)
+                or '等学生明确要求' not in note([*baseline, dict(original, 序号=21, 类型='事务')])
+                or '等待作答提交' not in note([*baseline, dict(original, 序号=22, 类型='重讲')])):
+            return '接手报告没有区分已登记待重发、事务报告和真正原号重发后的等待作答'
+        request.pop('afterRelease')
         requested_again = dict(retry, 学生原话=['你重新讲第17条吧'])
         requested_after_number = dict(retry, 学生原话=['改改第17条然后重新输出'])
         if (not registered_reissue_draft(state, requested_again)
