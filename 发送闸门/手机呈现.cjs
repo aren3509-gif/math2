@@ -1,4 +1,4 @@
-const { readFileSync } = require('node:fs');
+const { readFileSync, writeFileSync, existsSync } = require('node:fs');
 const { chromium } = require('playwright');
 const katex = require('katex');
 const path = require('node:path');
@@ -54,13 +54,39 @@ async function check(page, mathCount, viewportWidth) {
   },{mathCount, viewportWidth});
 }
 
+async function renderWidePreview(page, inputPath, outputPath) {
+  if (!inputPath || !outputPath) throw new Error('宽图排版需要源 PNG 和新的输出 PNG 路径');
+  const source = readFileSync(inputPath);
+  const pngHeader = Buffer.from('89504e470d0a1a0a', 'hex');
+  if (!source.subarray(0, 8).equals(pngHeader)) throw new Error('输入须为 PNG');
+  const width = source.readUInt32BE(16);
+  const height = source.readUInt32BE(20);
+  if (width <= 2 * height) throw new Error('这张图没有超过 2:1，沿用原件即可');
+  const margin = Math.max(16, Math.ceil(width / 30));
+  const canvasWidth = 2 * Math.ceil((width + 2 * margin) / 2);
+  const canvasHeight = canvasWidth / 2;
+  await page.setViewportSize({width: canvasWidth, height: canvasHeight});
+  const left = Math.floor((canvasWidth - width) / 2);
+  const top = Math.floor((canvasHeight - height) / 2);
+  await page.setContent(`<style>body{margin:0;background:white}img{position:absolute;left:${left}px;top:${top}px}</style><img alt="" src="data:image/png;base64,${source.toString('base64')}">`);
+  await page.locator('img').evaluate(image => image.decode());
+  const screenshot = await page.screenshot({type: 'png'});
+  writeFileSync(outputPath, screenshot, {flag: 'wx'});
+}
+
 async function main() {
-  const input = JSON.parse(readFileSync(0, 'utf8'));
-  const launchOptions = process.env.MATH2_CHROMIUM ? {executablePath: process.env.MATH2_CHROMIUM} : {};
+  const wide = process.argv[2] === '--宽图排版';
+  const input = wide ? null : JSON.parse(readFileSync(0, 'utf8'));
+  const executable = process.env.MATH2_CHROMIUM || (wide && ['/usr/bin/chromium', '/usr/bin/chromium-browser'].find(existsSync));
+  const launchOptions = executable ? {executablePath: executable} : {};
   const browser = await chromium.launch(launchOptions);
   try {
-    const page = await browser.newPage({deviceScaleFactor: 2, viewport:{width:390,height:844}});
+    const page = await browser.newPage({deviceScaleFactor: wide ? 1 : 2, viewport:{width:390,height:844}});
     await page.route('**/*', route => route.abort());
+    if (wide) {
+      await renderWidePreview(page, process.argv[3], process.argv[4]);
+      return;
+    }
     for (const segment of input.segments) {
       const html = renderPage(segment);
       for (const width of [320, 360, 390, 430]) {

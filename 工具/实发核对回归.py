@@ -4,6 +4,7 @@ import hashlib
 import json
 import sys
 import unittest
+import zipfile
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
@@ -64,6 +65,61 @@ class DeliveryReadback(unittest.TestCase):
         third['消息'][0].update(消息ID='test-3', 正文='测试文字\n\n✅ 第1天·第3条')
         self.assertEqual(self.observe(third), ([], []))
         self.assertEqual(self.blockers(), [])
+
+    def test_account_export_selects_one_thread_and_current_branch(self):
+        from Codex平台读回 import account_messages
+
+        def node(key, parent, text):
+            return {'id': key, 'parent': parent, 'children': [], 'message': {
+                'id': key, 'author': {'role': 'assistant'}, 'recipient': 'all',
+                'content': {'content_type': 'text', 'parts': [text]}}}
+
+        nodes = {k: node(k, 'root', text) for k, text in [('live', ' 原文\n'), ('old', '旧稿')]}
+        nodes['root'] = {'id': 'root', 'parent': None, 'children': ['live', 'old'], 'message': None}
+        row = {'id': 'target', 'current_node': 'live', 'mapping': nodes}
+        archive_path = self.export.with_suffix('.zip')
+
+        def archive(*records):
+            with zipfile.ZipFile(archive_path, 'w') as archive:
+                archive.writestr('conversations-000.json', json.dumps(records))
+        archive(dict(row, id='other'), row)
+        result = account_messages(archive_path, 'target')
+        self.assertEqual([(m['id'], m['text']) for m in result], [('live', ' 原文\n')])
+        with self.assertRaisesRegex(ValueError, '没有找到'):
+            account_messages(archive_path, 'missing')
+        archive(row, row)
+        with self.assertRaisesRegex(ValueError, '多份导出'):
+            account_messages(archive_path, 'target')
+        nodes['root']['children'] = []
+        archive(row)
+        with self.assertRaisesRegex(ValueError, '父子节点'):
+            account_messages(archive_path, 'target')
+
+    def test_account_media_checks_only_selected_messages_and_received_attachment(self):
+        from Codex平台读回 import current_branch_messages, received_parts
+        raw = b'bytes from the account export'
+        def node(key, parent, children, content):
+            return {'id': key, 'parent': parent, 'children': children,
+                    'message': {'id': key, 'author': {'role': 'assistant'}, 'content': content}}
+        asset = {'content_type': 'image_asset_pointer', 'asset_pointer': 'file-service://file-demo',
+                 'size_bytes': len(raw)}
+        data = {'current_node': 'b', 'mapping': {
+            'a': node('a', None, ['b'], {'content_type': 'unsupported'}),
+            'b': node('b', 'a', [], {'content_type': 'multimodal_text', 'parts': ['前文', asset, '后文']})}}
+        old, actual = current_branch_messages(data)
+        with self.assertRaisesRegex(ValueError, '未支持'):
+            received_parts(old, None)
+        self.assertEqual(received_parts(actual, None)[1], {'类型': '图'})
+        with zipfile.ZipFile(self.export, 'w') as archive:
+            archive.writestr('media/file-demo.png', raw)
+        with zipfile.ZipFile(self.export) as archive:
+            self.assertEqual(received_parts(actual, archive), [
+                {'类型': '文字', '正文': '前文'}, {'类型': '图', '附件SHA256': hashlib.sha256(raw).hexdigest()},
+                {'类型': '文字', '正文': '后文'}])
+        with zipfile.ZipFile(self.export, 'a') as archive:
+            archive.writestr('media/file-demo/image.png', raw)
+        with zipfile.ZipFile(self.export) as archive, self.assertRaisesRegex(ValueError, '多个文件'):
+            received_parts(actual, archive)
 
     def test_first_codex_release_requires_readback(self):
         issues = save_problems(self.evidence, self.release, lambda day: 1,

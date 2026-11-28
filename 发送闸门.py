@@ -3777,7 +3777,7 @@ def review_packet(paths, ctx, deliveries, freeze=False):
         out.append(f'草稿哈希：{sha256(raw.encode("utf-8"))}')
         out.append(f'审查版本：2；规则版本：{rules_version(ctx.get("state", {}).get("新要求"), typ)}')
         parts = deliveries[p]
-        out.append('待审实际图文（先以学生视角顺读正文和实图，记录首次断点，再看教师头及逐项表）')
+        out.append('待审实际图文（先以学生视角顺读正文和实图，记录首次断点，再看教师头及逐项表；Codex 宽图核对原图的四边、括号及标注）')
         out.extend(f'〔{kind}〕{content}' for kind, content in parts)
         out.append(f'图文指纹：{delivery_digest(delivery_record(parts))}')
         out.append('教师头：' + json.dumps(header, ensure_ascii=False))
@@ -4034,7 +4034,35 @@ def mobile_chat_text(content):
     return result
 
 
-def prepare_delivery(body, state, *, render=True, asset_dir=None):
+def codex_phone_image(name, target, render):
+    source = delivery_asset(name)
+    with source.open('rb') as file:
+        header = file.read(24)
+    if not header.startswith(b'\x89PNG\r\n\x1a\n') or len(header) != 24:
+        return name
+    width = int.from_bytes(header[16:20], 'big')
+    height = int.from_bytes(header[20:24], 'big')
+    if width <= 2 * height:
+        return name
+    output = target / f'codex-2x1-v1-{sha256(source.read_bytes())}.png'
+    if render:
+        target.mkdir(parents=True, exist_ok=True)
+        with tempfile.TemporaryDirectory(dir=target) as temp:
+            rendered = Path(temp) / 'preview.png'
+            result = subprocess.run(['node', str(GATE / '手机呈现.cjs'), '--宽图排版',
+                                     str(source), str(rendered)], cwd=ROOT,
+                                    capture_output=True, text=True, timeout=90)
+            if result.returncode:
+                raise ValueError(f'Codex 手机宽图排版失败：{result.stderr.strip()[-500:]}')
+            try:
+                os.link(rendered, output)
+            except FileExistsError:
+                if rendered.read_bytes() != output.read_bytes():
+                    raise ValueError(f'Codex 手机展示图与现存字节不一致：{output.name}')
+    return relpath(output)
+
+
+def prepare_delivery(body, state, *, render=True, asset_dir=None, actor=None):
     """先核实际待发图文，保留旧稿的分段和显示口径用于历史重放。"""
     parts = delivery_plan(body)
     requirements = {req.get('编号') for req in active_requirements(state, rules())}
@@ -4110,6 +4138,9 @@ def prepare_delivery(body, state, *, render=True, asset_dir=None):
                         raise ValueError('同一内容的手机图片已有不同字节，须核对旧图')
                 else:
                     shutil.copyfile(file, filename)
+        if actor == 'GPT':
+            result = [(kind, codex_phone_image(content, target, render) if kind == '图' else content)
+                      for kind, content in result]
         return result
 
 
@@ -4294,6 +4325,20 @@ def mobile_delivery_test():
             if any(kind == '文字' and has_math_source(value) for kind, value in parts):
                 return '第3天复验的出站文字含公式源码'
             delivery_record(parts)
+            # 核本端发送、回放与原件共存。夹具为 3∶1 不透明 PNG。
+            import base64
+            wide = Path(tmp) / '宽图.png'
+            wide.write_bytes(base64.b64decode('iVBORw0KGgoAAAANSUhEUgAAADwAAAAUCAIAAABeYcl+AAAAOklEQVR4nO3OQQ0AMAwDsWT8OXcc9rip0hmBm2RmsspZN05yfgdemKaYppimmKaYppimmKaYpuxLt71/MwYlCbOZgwAAAABJRU5ErkJggg=='))
+            wide_body = f'前文。\n\n![配图]({wide})\n\n后文。'
+            fitted = prepare_delivery(wide_body, state, asset_dir=Path(tmp), actor='GPT')
+            rendered = delivery_asset(fitted[1][1])
+            header = rendered.read_bytes()[:24]
+            if (fitted[0] != ('文字', '前文。') or fitted[-1] != ('文字', '后文。')
+                    or rendered == wide or int.from_bytes(header[16:20], 'big') != 2 * int.from_bytes(header[20:24], 'big')
+                    or sha256(wide.read_bytes()) not in rendered.name
+                    or prepare_delivery(wide_body, state, asset_dir=Path(tmp), render=False, actor='GPT') != fitted
+                    or prepare_delivery(wide_body, state, asset_dir=Path(tmp), actor='Claude')[1][1] != str(wide)):
+                return '手机宽图排版的原图、图序、比例或回放不符'
             picture = f'![题面图]({formula_images[0]})'
             mixed = '\n\n'.join(('先看原图。', picture, r'再看 $x^2$ 和 \(x^2\)。', r'\[x^2\]'))
             together = prepare_delivery(mixed, state, asset_dir=Path(tmp))
@@ -4340,13 +4385,13 @@ def mobile_delivery_test():
 def check_delivery(body, state, result, path=None, actor=None, *, render=True, version=None):
     try:
         # 独审时已有待发图。逐字节核回审查指纹，缺图时才重新渲染。
-        parts = prepare_delivery(body, state, render=render and path is None)
         try:
+            parts = prepare_delivery(body, state, render=render and path is None, actor=actor)
             record = delivery_record(parts)
         except ValueError:
             if not render or path is None:
                 raise
-            parts = prepare_delivery(body, state)
+            parts = prepare_delivery(body, state, actor=actor)
             record = delivery_record(parts)
         if path:
             digest = delivery_digest(record)
@@ -4361,9 +4406,9 @@ def check_delivery(body, state, result, path=None, actor=None, *, render=True, v
         return None, None
 
 
-def delivery_problems(body, state, recorded):
+def delivery_problems(body, state, recorded, actor=None):
     try:
-        expected = delivery_record(prepare_delivery(body, state, render=False))
+        expected = delivery_record(prepare_delivery(body, state, render=False, actor=actor))
     except (OSError, ValueError) as exc:
         return [f'待发图文核对失败：{exc}']
     return [] if recorded == expected else ['待发图文的顺序、正文或图片字节与放行不一致']
@@ -5166,7 +5211,9 @@ def marker(state):
 
 def print_delivery(body, state=None, parts=None):
     if parts is None:
-        parts = prepare_delivery(body, state or {'天': 0})
+        entries = session_releases(state)
+        actor = (entries[-1].get('授课权依据') or {}).get('端') if entries else None
+        parts = prepare_delivery(body, state or {'天': 0}, actor=actor)
     print('—— 原样发送（不增不减，不改一个字；最后一行标记也要发）——')
     if state is not None:
         mk = marker(state)
@@ -5231,7 +5278,7 @@ def cmd_packet(args):
             entries = [e for e in preparation_plan(day)['事件'] if e['事件'] in ids]
             print('课前材料须核现行实际事件、阶段与范围。互斥首稿各自审，规范答卷只在学生实际提交并核答后取。')
             print(json.dumps(entries, ensure_ascii=False, indent=2))
-        deliveries = {path: prepare_delivery(body, state) for path, body in drafts}
+        deliveries = {path: prepare_delivery(body, state, actor=authority['端']) for path, body in drafts}
         print(review_packet([path for path, _ in drafts], ctx, deliveries, freeze=fresh_review_required(state)))
 
 
@@ -6548,7 +6595,7 @@ def replay_problems(state):
                 legacy.advance(st, h, body)
         else:
             errs_ = replay_one(f, st, e, pre, advance_state=True)
-            errs_ += [('闸F18', p) for p in delivery_problems(body, pre, e.get('待发图文'))]
+            errs_ += [('闸F18', p) for p in delivery_problems(body, pre, e.get('待发图文'), (e.get('授课权依据') or {}).get('端'))]
         for code, msg in errs_[:4]:
             probs.append(f'放行第{e.get("序号")}条（{e.get("文件")}）按当时状态重过闸不通过 [{code}] {msg[:60]}')
         if errs_:
@@ -6789,8 +6836,8 @@ def release_evidence(day, seq):
     return delivery_record(delivery_plan(parse_draft(draft)[1]))
 
 
-# 2026-11-28 用户同意（“同意”，06:26）：按说明第七节（边界）“平台提供会话只读接口时”才核实发。GPT端（Codex云端会话）
-# 可读回；Claude端没有平台读回接口，其放行以闸门记下的待发图文哈希为准，发送时逐段原样照贴、按位置发图。
+# GPT 放行必须取得实发证据。按本会话可用的官方接口或对应账户导出核对，手机画面由收件端另证。
+# Claude 端沿用已授权的逐段原样发送口径。
 # 只对明确记为 Claude 端的放行免平台核对；GPT端、缺端旧记录及其他取值照旧要求。
 NO_READBACK_ENDS = frozenset({'Claude'})
 
