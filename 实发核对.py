@@ -217,7 +217,7 @@ def import_attachment_supplement(export, original, root, expected):
     return record_report(supplement, root)
 
 
-def record_report(report, root):
+def record_report(report, root, *, return_path=False):
     day, first, last, source = scope(report)
     evidence = json.dumps(report, ensure_ascii=False, sort_keys=True).encode()
     folder = root / f'第{day:02d}天'
@@ -246,6 +246,8 @@ def record_report(report, root):
         with tempfile.NamedTemporaryFile(dir=folder, prefix='.写入-', delete=False) as tmp:
             tmp.write((json.dumps(stamped, ensure_ascii=False, indent=1) + '\n').encode())
         os.replace(tmp.name, path)
+    if return_path:
+        return previous if unchanged else path
     return key
 
 
@@ -280,11 +282,11 @@ def user_attested(root, expected):
     return ({(3, row['放行流水']) for row in rows} if not problems else set()), problems
 
 
-def save_problems(root, expected, release_count, *, deferred=(), readback_required=None, new_gpt_releases=()):
+def save_problems(root, expected, release_count, *, deferred=(), readback_required=None, new_gpt_releases=(), verified=None, additional_reports=()):
     """readback_required(day, seq) 为假时，该条放行的发出端没有平台读回接口，不要求平台核对；
     已导入的读回照常逐条核对。"""
     latest = {}
-    for path in root.glob('第*天/*.json'):
+    for path in (*root.glob('第*天/*.json'), *additional_reports):
         try:
             report, timestamp, _ = read_report(path)
             day, first, last, source = scope(report)
@@ -325,6 +327,8 @@ def save_problems(root, expected, release_count, *, deferred=(), readback_requir
         for (day, seq), msg in sorted(ids_by_number.items()):
             pending = []
             issues, unknown = message_problems(day, seq, msg, expected, archive_check=True, pending=pending)
+            if verified is not None and not issues and not unknown:
+                verified.add((day, seq))
             problems.extend(issues)
             problems.extend('实发附件未证实：' + item for item, key in zip(unknown, pending)
                             if key not in deferred)

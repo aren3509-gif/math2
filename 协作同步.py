@@ -380,6 +380,17 @@ def main():
     demand(mine(lock, args.actor),
            f'授课权不在本会话（当前：{lock.get("holder")}）；先 start --actor 领取，不能替另一端写入。')
     files = set(args.files)
+    preview_evidence = {}
+    if lock.get('preparationDay') is None and args.actor == 'GPT' and (ROOT / '原件清单.json').is_file():
+        from 发送闸门 import automatic_readback_files
+        receipts = automatic_readback_files(args.actor, preview=args.dry_run)
+        files.update(receipts)
+        if args.dry_run:
+            preview_evidence = {p: cached for p, cached in receipts.items() if not (ROOT / p).exists()}
+    save_workspace(args, request, lock, files, preview_evidence)
+
+
+def save_workspace(args, request, lock, files, preview_evidence):
     demand(LOCK not in files, '授课权.json 只能由 start/save --release 写入，不能列入保存。')
     for name in files:
         q = Path(name)
@@ -388,6 +399,7 @@ def main():
         demand(target.resolve().is_relative_to(ROOT) and not target.is_symlink() and not target.is_dir(), '只允许仓库内明确文件。')
     changed = set(filter(None, git('diff', '--name-only', '-z').split('\0')))
     changed.update(filter(None, git('ls-files', '--others', '--exclude-standard', '-z').split('\0')))
+    changed.update(preview_evidence)
     demand(LOCK not in changed, '工作区的授课权文件被改动；先恢复为 base 版本，禁止手改。')
     demand((changed or args.release) and changed <= files, '没有变更，或还有未列入的变更；核清全部文件后再保存。')
     def snapshot():
@@ -413,8 +425,14 @@ def main():
             action = ['备课检查', '--天', str(prep_day), '--json']
             if args.release:
                 action.append('--完成')
-        out = run(sys.executable, '-B', '发送闸门.py', *action, '--文件', *sorted(files))
-        day_end = json.loads(out.strip().splitlines()[-1])
+        if preview_evidence:
+            from 发送闸门 import day_end_problems
+            issues = day_end_problems(sorted(files), recon_only=bool(mode),
+                                      defer_attachment_evidence=args.延期附件核验, preview_evidence=preview_evidence)
+            day_end = {'passed': not issues, 'problems': issues}
+        else:
+            out = run(sys.executable, '-B', '发送闸门.py', *action, '--文件', *sorted(files))
+            day_end = json.loads(out.strip().splitlines()[-1])
         title = '备课检查' if prep_day is not None else ('日结检查' if not mode else '保存前对账')
         demand(day_end.get('passed') is True, title + '未通过，补齐后再保存：'
                + '；'.join(day_end.get('problems', [])))

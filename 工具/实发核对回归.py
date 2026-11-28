@@ -52,6 +52,137 @@ class DeliveryReadback(unittest.TestCase):
         data.update(起号=first, 止号=last, 消息=data['消息'][first-1:last])
         return data
 
+    def test_group_review_identity_crosses_receipt_boundary(self):
+        import 发送闸门 as gate
+        first = {'写稿人': 'teacher', '写稿会话': 'writer', '审查者': 'alpha（GPT独审）',
+                 '审查者稳定号': 'alpha', '审查会话': 'session-a',
+                 '冷读': {'审查者': 'reader', '审查会话': 'read-session'}}
+        second = dict(first, 审查者='beta', 审查者稳定号='beta', 审查会话='session-b')
+        self.assertFalse(gate.cross_review_problems([first, second]))
+        for field, clash in [('审查者', 'GPT-beta'), ('审查者稳定号', 'Beta'), ('审查会话', 'session-b')]:
+            bad = dict(first, 冷读={**first['冷读'], field: clash})
+            for group in ([bad, second], [second, bad]):
+                self.assertTrue(gate.cross_review_problems(group))
+
+    def test_automatic_range_reissue_time_order_and_foreign_messages(self):
+        from Codex平台读回 import reported_range
+        rows = [{'序号': 9, '课堂条号': 1, '时间': '1970-01-01T00:03:20+00:00'},
+                {'序号': 10, '课堂条号': 2, '时间': '1970-01-01T00:05:00+00:00'}]
+        sample = [{'id': f'p-{n}', 'text': f'测试文字\n\n✅ 第1天·第{n}条', 'observed_at': t}
+                  for n, t in [(1, 201), (2, 301)]]
+        def expected(day, seq):
+            return {'课堂条号': seq - 8, '待发图文': self.expected[1]}
+        def check(items):
+            return reported_range(items, None, 't', 1, rows, expected)
+        old = dict(sample[0], id='old', observed_at=110)
+        report, missing = check([old, *sample])
+        self.assertEqual([m['消息ID'] for m in report['消息']], ['p-1','p-2'])
+        self.assertFalse(missing)
+        for invalid in ([old, sample[1]], [*sample, dict(sample[0], id='duplicate')],
+                        [sample[1], sample[0]], [sample[0], {'id':'extra','text':'多发'},sample[1]],
+                        [sample[0], dict(sample[1], observed_at=None)]):
+            with self.assertRaises(ValueError):
+                check(invalid)
+
+    def test_automatic_live_reference_uses_only_corresponding_export_bytes(self):
+        from unittest.mock import patch
+        from 工具 import Codex平台读回 as source
+        image = self.image.read_bytes()
+        rows = [{'序号': 2, '时间': '1970-01-01T00:00:01+00:00'}]
+        def expected(day, seq):
+            return [dict(self.expected[2][0], 文件='目录/附件.png')]
+        text = '![课堂配图](</workspace/目录/附件.png>)\n\n✅ 第1天·第2条'
+        live = [{'id':'real-id','text':text,'observed_at':2}]
+        archive = self.export.with_suffix('.zip')
+        node = {'id':'a','parent':None,'children':[], 'message': {
+            'id':'real-id','create_time':2, 'author':{'role':'assistant'}, 'content':{'content_type':'text','parts':[text]}}}
+        def fixture(name, payload, mid='real-id'):
+            node['message']['id'] = mid
+            with zipfile.ZipFile(archive,'w') as z:
+                z.writestr('conversations.json',json.dumps([{'id':'t','current_node':'a','mapping':{'a':node}}]))
+                z.writestr(name, payload)
+        def verify():
+            return source.verified_release_report('t', 1, rows, expected)
+        def sources(thread):
+            yield live, None
+            yield source.account_messages(archive, thread), archive
+        with patch.object(source, 'automatic_sources', side_effect=sources):
+            member = 'workspace/目录/附件.png'
+            fixture(member, image)
+            self.assertEqual(verify()['消息'][0]['图文'][0]['哈希'], self.expected[2][0]['哈希'])
+            for path, payload, mid in [('其他/附件.png',image,'real-id'),(member,b'wrong','real-id'),(member,image,'wrong-id')]:
+                fixture(path, payload, mid)
+                with self.assertRaises(ValueError):
+                    verify()
+
+    def test_empty_or_stale_sources_fall_back_but_conflicts_stop(self):
+        from unittest.mock import patch
+        from 工具 import Codex平台读回 as source
+        rows = [{'序号': 1, '时间': '1970-01-01T00:00:10+00:00'}]
+        item = {'type': 'agentMessage', 'id': 'current', 'observed_at': 11,
+                'text': '测试文字\n\n✅ 第1天·第1条'}
+        def turns(row):
+            return [{'id': 'turn', 'items': [row]}]
+        def verify():
+            return source.verified_release_report('thread', 1, rows, self.release)
+        old = dict(item, id='old', observed_at=5)
+        with patch.object(source, 'read_live', side_effect=[turns(old), turns(item)]) as reader:
+            self.assertEqual(verify()['消息'][0]['消息ID'], 'current')
+            self.assertEqual(reader.call_count, 2)
+        with patch.object(source, 'read_live', side_effect=[[], []]), patch.dict(
+                'os.environ', MATH2_CODEX_EXPORT=str(self.export)), patch.object(
+                source, 'account_messages', return_value=[item]) as exported:
+            self.assertEqual(verify()['来源'], 'Codex 账户导出 thread')
+            exported.assert_called_once_with(self.export, 'thread')
+        with patch.object(source, 'read_live', side_effect=[turns(dict(item, text='错文\n\n✅ 第1天·第1条')), turns(item)]) as reader:
+            with self.assertRaises(ValueError):
+                verify()
+            self.assertEqual(reader.call_count, 1)
+
+    def test_automatic_save_preflight_and_repeat(self):
+        from contextlib import ExitStack
+        from unittest.mock import patch
+        import 发送闸门 as gate
+        import 协作同步 as sync
+        from 工具 import Codex平台读回 as source
+        root = self.export.parent
+        folder = root / '会话'
+        state = {'天':1,'放行':[{'序号':1,'时间':'1970-01-01T00:00:01+00:00',
+                                 '授课权依据':{'端':'GPT'}, 'Codex线程':'actual-thread'}]}
+        live = [{'id':'id','observed_at':2,'text':'测试文字\n\n✅ 第1天·第1条'}]
+        with ExitStack() as mocks:
+            for obj, name, value in [(gate,'ROOT',root), (gate,'SESSION_DIR',folder)]:
+                mocks.enter_context(patch.object(obj,name,value))
+            for obj, name, value in [(gate,'current_session',state), (gate,'load_session',state),
+                                     (gate,'saved_session',{}), (sync,'git_dir',root/'.git')]:
+                mocks.enter_context(patch.object(obj,name,return_value=value))
+            mocks.enter_context(patch.object(gate,'release_evidence',side_effect=self.release))
+            with patch.object(source,'automatic_sources',side_effect=source.Unavailable('线程不可达')):
+                with self.assertRaisesRegex(ValueError,'线程不可达'):
+                    gate.automatic_readback_files('GPT')
+                self.assertFalse(list(folder.rglob('*.json')))
+            import 实发核对 as proof
+            original = proof.save_problems
+            published = {}
+            def overlap(*args, additional_reports=(), **kwargs):
+                if additional_reports:
+                    self.assertFalse(list(folder.rglob('*.json')))
+                    published.update(gate.automatic_readback_files('GPT'))
+                return original(*args, additional_reports=additional_reports, **kwargs)
+            with patch.object(source, 'automatic_sources', return_value=[(live, None)]):
+                with patch.object(proof, 'save_problems', side_effect=overlap):
+                    planned = gate.automatic_readback_files('GPT', preview=True)
+                self.assertEqual(planned, published)
+                self.assertEqual(len(planned), 1)
+                target = root / next(iter(planned))
+                self.assertEqual(target.read_bytes(), next(iter(planned.values())).read_bytes())
+            with patch.object(source, 'automatic_sources', side_effect=AssertionError('已有真实回执不应再次读取')):
+                self.assertEqual(gate.automatic_readback_files('GPT', preview=True), planned)
+                self.assertTrue(target.is_file())
+                self.assertEqual(gate.automatic_readback_files('GPT'), planned)
+                self.assertEqual(gate.automatic_readback_files('Claude'), {})
+            self.assertEqual(len(list(folder.rglob('*.json'))),1)
+
     def test_required_coverage_tracks_releases_on_observed_days(self):
         self.assertEqual(self.blockers(), [])  # 没有平台回读的课堂沿用既有边界
         self.assertEqual(self.observe(self.part(1, 1)), ([], []))

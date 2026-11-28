@@ -1,5 +1,7 @@
 """把 Codex 官方会话接口或完整分页导出中的实发消息转换成闸门导入格式。"""
 from contextlib import nullcontext
+from datetime import datetime
+import math
 import argparse
 import asyncio
 import hashlib
@@ -110,7 +112,7 @@ def current_branch_messages(conversation):
         if msg.get('recipient') not in (None, 'all') or msg.get('channel') in ('analysis', 'tool'):
             continue
         content = msg['content']
-        item = {'type': 'agentMessage', 'id': msg['id'], 'text': ''}
+        item = {'type': 'agentMessage', 'id': msg['id'], 'text': '', 'observed_at': msg.get('create_time')}
         if (content.get('content_type') == 'text' and isinstance(content.get('parts'), list)
                 and len(content['parts']) == 1 and isinstance(content['parts'][0], str)):
             item['text'] = content['parts'][0]
@@ -183,6 +185,10 @@ def messages(turns):
             if not key or key in seen_items or not isinstance(item['text'], str):
                 raise ValueError('平台消息 ID 或正文异常')
             seen_items.add(key)
+            if 'observed_at' not in item:
+                # 顶点回复在轮次末尾；其余消息只有轮次起始这个已知下界。
+                when = turn.get('completedAt') if item.get('phase') == 'final_answer' else turn.get('startedAt')
+                item = dict(item, observed_at=when, turn_end=turn.get('completedAt'))
             result.append(item)
     return result
 
@@ -245,19 +251,127 @@ def received_parts(item, archive):
     return result
 
 
-def automatic_messages(thread_id):
+def automatic_sources(thread_id):
     errors = []
+    available = False
     for local, label in ((False, '客户端接口'), (True, '本机历史')):
         try:
             turns = asyncio.run(read_live(thread_id, local))
-            return messages(turns), None
+            available = True
+            yield messages(turns), None
         except (Unavailable, OSError, TimeoutError) as exc:
             errors.append(f'{label}：{str(exc) or type(exc).__name__}')
     archive = os.getenv('MATH2_CODEX_EXPORT')
     if archive:
         path = Path(archive).expanduser()
-        return account_messages(path, thread_id), path
+        yield account_messages(path, thread_id), path
+        return
+    if available:
+        return
     raise Unavailable('；'.join(errors) + '。有账户导出时可指定 --账户导出 或 MATH2_CODEX_EXPORT。')
+
+
+def automatic_messages(thread_id):
+    last = ([], None)
+    for last in automatic_sources(thread_id):
+        if last[0]:
+            break
+    return last
+
+
+class NoReleasedMessages(ValueError):
+    """当前来源尚无本次放行的末标。只有这种缺失可以继续换来源定位。"""
+
+
+def classroom_marker(item):
+    if 'account_content' in item:
+        parts = item['account_content'].get('parts')
+        last = parts[-1] if isinstance(parts, list) and parts else None
+    else:
+        last = item['text']
+    if isinstance(last, str):
+        return re.search(r'(?:\A|\n\n)(✅ 第[0-9]+天·第[0-9]+条)\Z', last)
+
+
+def select_released(items, day, entries):
+    """只以真实消息末标定位边界。边界之间的额外消息一并交给逐条比较。"""
+    wanted = [f'✅ 第{day}天·第{row.get("课堂条号", row["序号"])}条' for row in entries]
+    released_at = [datetime.fromisoformat(row['时间']).timestamp() for row in entries]
+    relevant = set(wanted)
+    positions = []
+    seen = []
+    for index, item in enumerate(items):
+        marker = classroom_marker(item)
+        if marker and marker[1] in relevant:
+            end = item.get('turn_end') or item.get('observed_at')
+            if type(end) in (int, float) and end < released_at[0]:
+                continue
+            positions.append(index)
+            seen.append(marker[1])
+    if wanted and not seen:
+        raise NoReleasedMessages('该来源尚无本次放行的课堂末标')
+    if not wanted or seen != wanted:
+        raise ValueError('当前线程的课堂末标缺失、重复或顺序不符；请用真实首末消息 ID 定位，保留原记录')
+    for pos, since in zip(positions, released_at):
+        stamp = items[pos].get('observed_at')
+        if type(stamp) not in (int, float) or not math.isfinite(stamp) or stamp < since:
+            raise ValueError('平台消息时间不能绑定到本次放行；请按真实消息 ID 核对')
+    return items[positions[0]:positions[-1] + 1]
+
+
+def exported_reference_bytes(part, archive):
+    """只取平台导出中与消息引用完整路径精确对应的成员，绝不打开工作区同名文件。"""
+    ref = part.get('平台图片引用')
+    if not archive or not ref or not ref.startswith('/') or ref.startswith('//'):
+        return part
+    member = ref[1:]
+    if PurePosixPath(member).as_posix() != member or '..' in PurePosixPath(member).parts:
+        return part
+    hits = [entry for entry in archive.infolist() if entry.filename == member and not entry.is_dir()]
+    if len(hits) > 1:
+        raise ValueError('账户导出中同一图片引用对应多个成员')
+    if hits:
+        if hits[0].file_size > 128 * 1024 * 1024:
+            raise ValueError('导出图片超过 128 MiB')
+        with archive.open(hits[0]) as stream:
+            part['附件SHA256'] = hashlib.file_digest(stream, 'sha256').hexdigest()
+    return part
+
+
+def reported_range(items, account, thread, day, entries, expected):
+    from 实发核对 import observed_message, comparison
+    selected = select_released(items, day, entries)
+    source = ('Codex 账户导出 ' if account else 'Codex 会话 ') + thread
+    with zipfile.ZipFile(account) if account and zipfile.is_zipfile(account) else nullcontext() as archive:
+        messages = []
+        for item in selected:
+            parts = [exported_reference_bytes(p, archive) for p in received_parts(item, archive)]
+            messages.append(observed_message({'消息ID': item['id'], '图文': parts}, Path.cwd()))
+    report = {'天': day, '起号': entries[0]['序号'], '止号': entries[-1]['序号'], '来源': source, '消息': messages}
+    issues, missing = comparison(report, expected)
+    if issues:
+        raise ValueError('；'.join(issues))
+    return report, missing
+
+
+def verified_release_report(thread, day, entries, expected):
+    observed_ids = None
+    missing = []
+    for items, account in automatic_sources(thread):
+        try:
+            report, unknown = reported_range(items, account, thread, day, entries, expected)
+        except NoReleasedMessages:
+            continue
+        ids = [m['消息ID'] for m in report['消息']]
+        if observed_ids is not None and ids != observed_ids:
+            raise ValueError('不同平台来源对应的消息 ID 不一致')
+        if not unknown:
+            return report
+        observed_ids, missing = ids, unknown
+    if missing:
+        raise ValueError('；'.join(missing))
+    raise Unavailable('各可用来源均未找到本批放行的实际消息')
+
 
 
 def main():
@@ -300,7 +414,7 @@ def main():
         raise ValueError('实际消息范围颠倒')
     selected = items[start:end + 1]
     with zipfile.ZipFile(account) if account and zipfile.is_zipfile(account) else nullcontext() as archive:
-        actual = [{'消息ID': item['id'], '图文': received_parts(item, archive)} for item in selected]
+        actual = [{'消息ID': item['id'], '图文': [exported_reference_bytes(p, archive) for p in received_parts(item, archive)]} for item in selected]
     source_name = 'Codex 账户导出 ' if account else 'Codex 会话 '
     # 不按末标过滤消息，缺末标、多发或少发交给实发核对原样报告。
     print(json.dumps({'天': args.天, '起号': args.起流水, '止号': args.止流水,

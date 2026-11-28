@@ -2548,8 +2548,10 @@ def process_change_set():
     return {p: sha256((ROOT / p).read_bytes()) if (ROOT / p).is_file() else None for p in sorted(paths)}
 
 
-def process_plan(complete):
+def process_plan(complete, preview_evidence=None):
     changed = process_change_set()
+    for name, cached in (preview_evidence or {}).items():
+        changed[name] = sha256(cached.read_bytes())
     phases = set()
     monitored = set(monitored_rule_files())
     if any(p.startswith(('系统原件/方案/', '系统原件/资料/教学备课母本/', '进度/方法体系工作/'))
@@ -2605,6 +2607,10 @@ def process_review_subject(plan):
 
 def process_packet(args):
     authority = teaching_authority()
+    try:
+        automatic_readback_files(authority['端'])
+    except ValueError as exc:
+        raise SystemExit(str(exc)) from exc
     plan, digest = process_plan(args.日结)
     print(json.dumps({'审查端': authority['端'], '审查材料': process_review_subject(plan), '任务摘要': digest, '回执文件': relpath(process_receipt(digest)),
                       **plan}, ensure_ascii=False, indent=2))
@@ -2620,8 +2626,8 @@ def process_packet(args):
         print(kid, body, sep='\n')
 
 
-def process_save_problems(files, complete):
-    plan, digest = process_plan(complete)
+def process_save_problems(files, complete, preview_evidence=None):
+    plan, digest = process_plan(complete, preview_evidence)
     if not plan['逐项']:
         return []
     path = process_receipt(digest)
@@ -3160,6 +3166,19 @@ def review_bindings(path, version, actor=None):
 def binding_problems(path, recorded, version, actor=None):
     if recorded != review_bindings(path, version, actor):
         return [('闸S24', '审查记录未绑定或封存/放行后已变化，要重新审查、封存后取用')]
+    return cross_review_problems([load_json(f, {}) for f in review_files(path, version, actor)])
+
+
+def cross_review_problems(reviews):
+    if len(reviews) < 2:
+        return []
+    formal = {reviewer_name_key(rv.get(k)) for rv in reviews for k in
+              ('审查者', '审查者稳定号', '审查会话', '写稿人', '写稿会话')} - {''}
+    for rv in reviews:
+        cold = rv.get('冷读')
+        if isinstance(cold, dict) and any(reviewer_name_key(cold.get(k)) in formal
+                                         for k in ('审查者', '审查者稳定号', '审查会话')):
+            return [('闸S24', '整组回执的冷读者或冷读会话与写稿、正式审查身份重叠，须重新独立审查')]
     return []
 
 
@@ -3423,6 +3442,7 @@ def check_reviews(path, raw, header, body, secs, typ, ctx, simulate):
             out.extend((c, f'{f.name}：{e}') for c, e in errs[:8])
         else:
             valid.append(rv)
+    out.extend(cross_review_problems(valid))
     names = {norm(v.get('审查会话', '')) for v in valid}
     author_sessions = {norm(v['写稿会话']) for v in valid}
     if len(author_sessions) > 1:
@@ -4442,6 +4462,8 @@ def log_release(state, path, header, raw, source, pre=None, package=False, deliv
         entry['待发图文'] = delivery
     if authority is not None:
         entry['授课权依据'] = authority
+        if actor == 'GPT' and os.environ.get('CODEX_THREAD_ID'):
+            entry['Codex线程'] = os.environ['CODEX_THREAD_ID']
     number = next_classroom_number(session_releases(state), header)
     if number != entry['序号'] or header.get('重发原条'):
         entry['课堂条号'] = number
@@ -6850,6 +6872,94 @@ def release_needs_readback(day, seq):
     return side not in NO_READBACK_ENDS
 
 
+def automatic_readback_files(actor, *, preview=False):
+    """返回正式相对路径及相应缓存。预演只读取工作区，不发布或清理正式文件。"""
+    if actor != 'GPT':
+        return {}
+    state = current_session()
+    entries = new_releases(state) if state else []
+    pending = [e for e in entries if (e.get('授课权依据') or {}).get('端') == 'GPT']
+    if not pending:
+        return {}
+    from 实发核对 import read_report, record_report, save_problems
+    from 工具.Codex平台读回 import Unavailable, verified_release_report
+    import 协作同步 as sync
+
+    day = state['天']
+    root = SESSION_DIR / '实发核对'
+    folder = root / f'第{day:02d}天'
+    cache = sync.git_dir() / 'math2-codex-readback'
+    groups = []
+    for row in pending:
+        if (not groups or row['序号'] != groups[-1][-1]['序号'] + 1
+                or row.get('Codex线程') != groups[-1][-1].get('Codex线程')):
+            groups.append([])
+        groups[-1].append(row)
+
+    def problems(verified=None, additional_reports=()):
+        return save_problems(root, release_evidence, lambda d: len(session_releases(load_session(d))),
+                             readback_required=release_needs_readback,
+                             new_gpt_releases=[(day, row['序号']) for row in pending],
+                             verified=verified, additional_reports=additional_reports)
+
+    verified = set()
+    needed = problems(verified)
+    generated = {}
+    if needed:
+        reports = []
+        try:
+            for group in groups:
+                if all((day, row['序号']) in verified for row in group):
+                    continue
+                thread = group[0].get('Codex线程')
+                if not thread:
+                    raise ValueError('放行未记录 Codex 线程，请任课端从原客户端按实际消息 ID 导入')
+                reports.append(verified_release_report(thread, day, group, release_evidence))
+        except (Unavailable, ValueError, KeyError, TypeError, OSError, TimeoutError) as exc:
+            raise ValueError(f'Codex 自动核对未完成：{exc}。保留本地放行，任课端补齐实收证据后重试。') from exc
+        if folder.resolve() != folder or (cache / folder.name).resolve() != cache / folder.name:
+            raise ValueError('自动核对证据目录不能重定向')
+        for report in reports:
+            cached = record_report(report, cache, return_path=True)
+            if cached.is_symlink() or read_report(cached)[0] != report:
+                raise ValueError('实发核对缓存与本次平台观测不符')
+            target = folder / cached.name
+            generated[target.relative_to(ROOT).as_posix()] = cached
+            if preview and not target.exists():
+                continue
+            if not target.exists():
+                folder.mkdir(parents=True, exist_ok=True)
+                # 完整写入后发布，避免中断留下半个 JSON；与 git 目录位于不同磁盘时也可工作。
+                with tempfile.NamedTemporaryFile(dir=folder, delete=False) as tmp:
+                    tmp.write(cached.read_bytes())
+                staged = Path(tmp.name)
+                try:
+                    os.link(staged, target)
+                except FileExistsError:
+                    pass
+                finally:
+                    staged.unlink(missing_ok=True)
+            if target.is_symlink() or target.read_bytes() != cached.read_bytes():
+                raise ValueError('自动核对摘要同名内容不一致')
+        remaining = problems(additional_reports=generated.values() if preview else ())
+        if remaining:
+            raise ValueError('；'.join(remaining))
+
+    # 流程审查包可能已落盘；只自动随存此批、同线程且与本机生成缓存逐字节相同的文件。
+    for group in groups:
+        thread = group[0].get('Codex线程')
+        for target in folder.glob('*.json'):
+            cached = cache / folder.name / target.name
+            if not cached.is_file() or target.is_symlink() or cached.is_symlink():
+                continue
+            report, _, _ = read_report(target)
+            if (report['起号'] == group[0]['序号'] and report['止号'] == group[-1]['序号']
+                    and report['来源'] in (f'Codex 会话 {thread}', f'Codex 账户导出 {thread}')
+                    and target.read_bytes() == cached.read_bytes()):
+                generated[target.relative_to(ROOT).as_posix()] = cached
+    return generated
+
+
 def cmd_actual_delivery(args):
     from 实发核对 import import_export, import_attachment_supplement
     teaching_authority()
@@ -6894,7 +7004,7 @@ def day3_attachment_deferral(files, state, recon_only):
             for row in load_json(path)}
 
 
-def day_end_problems(files, recon_only=False, defer_attachment_evidence=False):
+def day_end_problems(files, recon_only=False, defer_attachment_evidence=False, *, preview_evidence=None):
     probs = []
     if not recon_only and not selftest(quiet=True):   # 只对账时由 协作同步.py check 先跑过自检
         probs.append('闸门自检未通过')
@@ -6914,9 +7024,10 @@ def day_end_problems(files, recon_only=False, defer_attachment_evidence=False):
             probs.append(str(exc))
     probs += save_problems(evidence_root, release_evidence, lambda day: len(session_releases(load_session(day))),
                            deferred=deferred, readback_required=release_needs_readback,
+                           additional_reports=(preview_evidence or {}).values(),
                            new_gpt_releases=[(state['天'], e['序号']) for e in new_releases(state)
                                              if (e.get('授课权依据') or {}).get('端') == 'GPT'] if state else ())
-    probs += process_save_problems(files, not recon_only)
+    probs += process_save_problems(files, not recon_only, preview_evidence)
     if not state:
         return probs + requirement_wording_problems(state, rules())
     listed = set(files or [])

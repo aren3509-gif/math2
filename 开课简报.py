@@ -469,7 +469,7 @@ def build():
             and any(e.get('类型') in TEACHING_TYPES for e in session.get('放行', [])))
 
     out.append('# 数学二开课简报（现场生成）')
-    out.append('Codex 接手按《发送闸门/说明.md》使用手机展示图；实发证据可从本线程官方接口或账户导出取得。')
+    out.append('Codex 接手按《发送闸门/说明.md》使用手机展示图；流程审查包和保存会自动核对新增 GPT 放行；实发证据取自对应线程官方接口或账户导出。')
     out.append('\n## 一、当前状态与恢复位置')
     formal = state.get('formalTeachingStarted') is True
     out.append(f"- 维护版本：{version}；正式课：{'已开始，开始日 ' + str(state.get('formalTeachingStartDate')) if formal else '未开始'}；当前保存待续第{day}天（实际开第几天以用户口令为准，不按自然日期追赶）")
