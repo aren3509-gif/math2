@@ -183,6 +183,99 @@ class DeliveryReadback(unittest.TestCase):
                 self.assertEqual(gate.automatic_readback_files('Claude'), {})
             self.assertEqual(len(list(folder.rglob('*.json'))),1)
 
+    def test_partial_batch_retains_seen_messages_and_detects_conflicts(self):
+        from unittest.mock import patch
+        from 工具 import Codex平台读回 as source
+        rows = [{'序号': n, '时间': '1970-01-01T00:00:01+00:00'} for n in (1, 2, 3)]
+        def sample(n):
+            return {'id': f'm{n}', 'text': f'测试文字\n\n✅ 第1天·第{n}条', 'observed_at': 2}
+        def read(items):
+            with patch.object(source, 'automatic_sources', return_value=[(items, None)]):
+                return source.release_reports('thread', 1, rows, lambda d, n: self.expected[1], allow_pending=True)
+        self.assertEqual(read([]), [])
+        self.assertEqual([r['起号'] for r in read([sample(1), sample(3)])], [1, 3])
+        for invalid in ([sample(3), sample(1)], [sample(1), sample(1)],
+                        [sample(1), {'id':'extra', 'text':'额外消息'}, sample(3)],
+                        [dict(sample(3), text='错误正文\n\n✅ 第1天·第3条')]):
+            with self.assertRaises(ValueError):
+                read(invalid)
+
+    def test_unreadable_sibling_cannot_hide_real_differences(self):
+        from unittest.mock import patch
+        from 工具 import Codex平台读回 as source
+        rows = [{'序号': n, '时间': '1970-01-01T00:00:01+00:00'} for n in (1, 2)]
+        def item(n):
+            return {'id': f'm{n}', 'text': f'测试文字\n\n✅ 第1天·第{n}条', 'observed_at': 2}
+        def read(items):
+            with patch.object(source, 'automatic_sources', return_value=[(items,None)]):
+                return source.release_reports('t',1,rows,lambda d,n:self.expected[1],allow_pending=True)
+        unknown_time = dict(item(1), observed_at=None)
+        unknown_format = dict(item(1), account_content={'content_type':'unknown','parts':['✅ 第1天·第1条']})
+        for unknown in (unknown_time,unknown_format):
+            self.assertEqual([r['起号'] for r in read([unknown,item(2)])], [2])
+            with self.assertRaisesRegex(ValueError,'文字与放行不符'):
+                read([unknown,dict(item(2),text='错文\n\n✅ 第1天·第2条')])
+            with self.assertRaisesRegex(ValueError,'额外发言'):
+                read([unknown,{'id':'extra','text':'额外'},item(2)])
+        with self.assertRaisesRegex(ValueError,'文字与放行不符'):
+            read([dict(item(1),text='错文\n\n✅ 第1天·第1条'),dict(item(2),observed_at=None)])
+
+    def test_pending_is_durable_and_only_missing_slots_are_deferred(self):
+        from 实发核对 import record_report
+        tracked = {(1, 1), (1, 2)}
+        def status():
+            result = {}
+            problems = save_problems(self.evidence, self.release, lambda day: 2, new_gpt_releases=tracked,
+                                     tracked=tracked, outstanding=result)
+            return problems, result
+        self.assertEqual(status()[1], {number: '平台消息待核' for number in tracked})
+        self.assertTrue(save_problems(self.evidence, self.release, lambda d:2, new_gpt_releases=tracked))
+        self.observe(self.part(1,1))
+        self.expected[2] = self.expected[2] * 2
+        def observe_parts(a, b):
+            parts = [{'类型':'图', '哈希': value} for value in (a,b)]
+            report = {'天':1, '起号':2, '止号':2, '来源':'真实来源夹具', '消息':[
+                {'消息ID':'p2', '图文':parts, '末标':'✅ 第1天·第2条'}]}
+            record_report(report, self.evidence)
+        h = self.expected[2][0]['哈希']
+        observe_parts(h, None)
+        self.assertEqual(status(), ([], {(1,2):'第2段图片字节待核'}))
+        observe_parts(None, h)
+        self.assertEqual(status(), ([], {}))
+        observe_parts(None, '0'*64)
+        self.assertTrue(status()[0])
+
+    def test_pending_persists_across_day_and_only_closes_with_evidence(self):
+        import 发送闸门 as gate
+        import 协作同步 as sync
+        from 工具 import Codex平台读回 as source
+        from contextlib import ExitStack
+        from unittest.mock import patch
+        root = self.export.parent
+        row = {'序号':1,'课堂条号':1,'时间':'1970-01-01T00:00:01+00:00',
+               '授课权依据':{'端':'GPT'},'Codex线程':'原会话','实发核验':'随进度跟踪'}
+        with ExitStack() as stack:
+            folder = root / '会话'
+            folder.mkdir()
+            (folder/'第01天.json').write_text(json.dumps({'天':1,'归档放行':[row]}))
+            stack.enter_context(patch.object(gate,'ROOT',root))
+            stack.enter_context(patch.object(gate,'SESSION_DIR',folder))
+            stack.enter_context(patch.object(gate,'current_session',return_value={'天':2}))
+            stack.enter_context(patch.object(gate,'saved_session',return_value={}))
+            stack.enter_context(patch.object(gate,'release_evidence',side_effect=self.release))
+            stack.enter_context(patch.object(sync,'git_dir',return_value=root/'.git'))
+            with patch.object(source,'automatic_sources',side_effect=source.Unavailable('线程缺失')):
+                self.assertEqual(gate.automatic_readback_files('GPT'), {})
+                self.assertEqual(gate.pending_receipt_status(), ['第1天第1条（流水1）：平台消息待核'])
+            live = [{'id':'m','text':'测试文字\n\n✅ 第1天·第1条', 'observed_at':3}]
+            with patch.object(source,'automatic_sources',return_value=[(live,None)]) as observed:
+                preview = gate.automatic_readback_files('GPT',preview=True)
+                self.assertFalse(gate.pending_receipt_status(preview.values()))
+                self.assertTrue(gate.pending_receipt_status())
+                gate.automatic_readback_files('GPT')
+                observed.assert_called_with('原会话')
+            self.assertFalse(gate.pending_receipt_status())
+
     def test_required_coverage_tracks_releases_on_observed_days(self):
         self.assertEqual(self.blockers(), [])  # 没有平台回读的课堂沿用既有边界
         self.assertEqual(self.observe(self.part(1, 1)), ([], []))

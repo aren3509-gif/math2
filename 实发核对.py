@@ -282,14 +282,25 @@ def user_attested(root, expected):
     return ({(3, row['放行流水']) for row in rows} if not problems else set()), problems
 
 
-def save_problems(root, expected, release_count, *, deferred=(), readback_required=None, new_gpt_releases=(), verified=None, additional_reports=()):
+def save_problems(root, expected, release_count, *, deferred=(), readback_required=None, new_gpt_releases=(), verified=None, additional_reports=(), tracked=(), outstanding=None, identities=None):
     """readback_required(day, seq) 为假时，该条放行的发出端没有平台读回接口，不要求平台核对；
     已导入的读回照常逐条核对。"""
     latest = {}
+    tracked = set(tracked)
+    received_images = {}
     for path in (*root.glob('第*天/*.json'), *additional_reports):
         try:
             report, timestamp, _ = read_report(path)
             day, first, last, source = scope(report)
+            # 同一真实消息可分次取得多张图。只复用已按该条放行核准的附件位点。
+            for seq, msg in enumerate(report['消息'][:last-first+1], first):
+                if (day, seq) not in tracked or range_problems(report):
+                    continue
+                conflicts, _ = message_problems(day, seq, msg, expected, archive_check=True)
+                if not conflicts:
+                    for pos, part in enumerate(msg['图文']):
+                        if part['类型'] == '图' and part['哈希'] is not None:
+                            received_images[(day, seq, msg['消息ID'], pos)] = part['哈希']
             scope_id = (day, first, last, source)
             if scope_id not in latest or timestamp > latest[scope_id][0]:
                 latest[scope_id] = (timestamp, report)
@@ -316,20 +327,35 @@ def save_problems(root, expected, release_count, *, deferred=(), readback_requir
                 if number in ids_by_number and ids_by_number[number]['消息ID'] != message_id:
                     problems.append(f'第{day}天·第{seq}条的重叠导出对应不同平台消息ID')
                 ids_by_number[number] = msg
+        # 学习进度与收件证据分别记账。只有采用此流程的真实 GPT 放行可留待核。
+        for number in tracked - ids_by_number.keys():
+            if outstanding is not None:
+                outstanding[number] = '平台消息待核'
         for day, seq in new_gpt_releases:
-            if day not in checked_days:
+            if day not in checked_days and (day, seq) not in tracked:
                 problems.append(f'第{day}天·第{seq}条新增 Codex 放行缺平台实发核对')
         for day in sorted(checked_days):
             for seq in range(1, release_count(day) + 1):
-                if (day, seq) not in ids_by_number and (day, seq) not in attested and (
+                if (day, seq) not in ids_by_number and (day, seq) not in attested and (day, seq) not in tracked and (
                         readback_required is None or readback_required(day, seq)):
                     problems.append(f'第{day}天·第{seq}条正式放行缺平台实发核对')
         for (day, seq), msg in sorted(ids_by_number.items()):
+            if identities is not None:
+                identities[(day, seq)] = msg['消息ID']
+            if (day, seq) in tracked:
+                msg = deepcopy(msg)
+                for pos, part in enumerate(msg['图文']):
+                    if part['类型'] == '图' and part['哈希'] is None:
+                        part['哈希'] = received_images.get((day, seq, msg['消息ID'], pos))
             pending = []
             issues, unknown = message_problems(day, seq, msg, expected, archive_check=True, pending=pending)
             if verified is not None and not issues and not unknown:
                 verified.add((day, seq))
             problems.extend(issues)
+            if unknown and (day, seq) in tracked:
+                if outstanding is not None:
+                    outstanding[(day, seq)] = '、'.join(f'第{key[4]}段图片字节待核' for key in pending)
+                continue
             problems.extend('实发附件未证实：' + item for item, key in zip(unknown, pending)
                             if key not in deferred)
     except (KeyError, TypeError, ValueError, OSError) as exc:

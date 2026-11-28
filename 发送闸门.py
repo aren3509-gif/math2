@@ -4462,8 +4462,10 @@ def log_release(state, path, header, raw, source, pre=None, package=False, deliv
         entry['待发图文'] = delivery
     if authority is not None:
         entry['授课权依据'] = authority
-        if actor == 'GPT' and os.environ.get('CODEX_THREAD_ID'):
-            entry['Codex线程'] = os.environ['CODEX_THREAD_ID']
+        if actor == 'GPT':
+            entry['实发核验'] = '随进度跟踪'
+            if os.environ.get('CODEX_THREAD_ID'):
+                entry['Codex线程'] = os.environ['CODEX_THREAD_ID']
     number = next_classroom_number(session_releases(state), header)
     if number != entry['序号'] or header.get('重发原条'):
         entry['课堂条号'] = number
@@ -6872,54 +6874,107 @@ def release_needs_readback(day, seq):
     return side not in NO_READBACK_ENDS
 
 
+def tracked_releases():
+    """跨课次从放行原记录重建待核索引，旧课次的免核与延期范围沿用原约定。"""
+    tracked = {}
+    for path in SESSION_DIR.glob('第*天.json'):
+        state = load_json(path)
+        for row in session_releases(state):
+            if tracks_receipt(row):
+                tracked[(state['天'], row['序号'])] = row
+    return tracked
+
+
+def tracks_receipt(row):
+    return row.get('实发核验') == '随进度跟踪' and (row.get('授课权依据') or {}).get('端') == 'GPT'
+
+
+def pending_receipt_status(additional_reports=()):
+    from 实发核对 import save_problems
+    tracked = tracked_releases()
+    if not tracked:
+        return []
+    outstanding = {}
+    issues = save_problems(SESSION_DIR / '实发核对', release_evidence, lambda d: len(session_releases(load_session(d))),
+                           readback_required=release_needs_readback, tracked=tracked, outstanding=outstanding,
+                           additional_reports=additional_reports)
+    if issues:
+        raise ValueError('；'.join(issues))
+    return [f'第{day}天第{classroom_number(tracked[(day, seq)])}条（流水{seq}）：{reason}'
+            for (day, seq), reason in sorted(outstanding.items())]
+
+
 def automatic_readback_files(actor, *, preview=False):
     """返回正式相对路径及相应缓存。预演只读取工作区，不发布或清理正式文件。"""
     if actor != 'GPT':
         return {}
     state = current_session()
-    entries = new_releases(state) if state else []
-    pending = [e for e in entries if (e.get('授课权依据') or {}).get('端') == 'GPT']
-    if not pending:
-        return {}
+    tracked = tracked_releases()
+    candidates = dict(tracked)
+    for row in new_releases(state) if state else ():
+        if (row.get('授课权依据') or {}).get('端') == 'GPT':
+            candidates[(state['天'], row['序号'])] = row
+    by_day = {}
+    for (day, seq), row in sorted(candidates.items()):
+        by_day.setdefault(day, []).append(row)
+    generated = {}
+    for day, rows in by_day.items():
+        generated.update(readback_day(day, rows, tracked, preview))
+    return generated
+
+
+def readback_day(day, pending, tracked, preview):
     from 实发核对 import read_report, record_report, save_problems
-    from 工具.Codex平台读回 import Unavailable, verified_release_report
+    from 工具.Codex平台读回 import Unavailable, release_reports, verified_release_report
     import 协作同步 as sync
 
-    day = state['天']
     root = SESSION_DIR / '实发核对'
     folder = root / f'第{day:02d}天'
     cache = sync.git_dir() / 'math2-codex-readback'
     groups = []
     for row in pending:
         if (not groups or row['序号'] != groups[-1][-1]['序号'] + 1
-                or row.get('Codex线程') != groups[-1][-1].get('Codex线程')):
+                or row.get('Codex线程') != groups[-1][-1].get('Codex线程')
+                or row.get('授课权依据') != groups[-1][-1].get('授课权依据')
+                or tracks_receipt(row) != tracks_receipt(groups[-1][-1])):
             groups.append([])
         groups[-1].append(row)
 
+    identities = {}
     def problems(verified=None, additional_reports=()):
         return save_problems(root, release_evidence, lambda d: len(session_releases(load_session(d))),
                              readback_required=release_needs_readback,
                              new_gpt_releases=[(day, row['序号']) for row in pending],
-                             verified=verified, additional_reports=additional_reports)
+                             verified=verified, additional_reports=additional_reports, tracked=tracked, identities=identities)
 
     verified = set()
-    needed = problems(verified)
+    initial = problems(verified)
+    if initial and all((day, row['序号']) in tracked for row in pending):
+        raise ValueError('；'.join(initial))
     generated = {}
-    if needed:
+    if initial or any((day, row['序号']) not in verified for row in pending):
         reports = []
         try:
             for group in groups:
                 if all((day, row['序号']) in verified for row in group):
                     continue
                 thread = group[0].get('Codex线程')
-                if not thread:
+                if all((day, row['序号']) in tracked for row in group):
+                    if thread:
+                        reports.extend(release_reports(thread, day, group, release_evidence, allow_pending=True))
+                elif thread:
+                    reports.append(verified_release_report(thread, day, group, release_evidence))
+                else:
                     raise ValueError('放行未记录 Codex 线程，请任课端从原客户端按实际消息 ID 导入')
-                reports.append(verified_release_report(thread, day, group, release_evidence))
         except (Unavailable, ValueError, KeyError, TypeError, OSError, TimeoutError) as exc:
             raise ValueError(f'Codex 自动核对未完成：{exc}。保留本地放行，任课端补齐实收证据后重试。') from exc
         if folder.resolve() != folder or (cache / folder.name).resolve() != cache / folder.name:
             raise ValueError('自动核对证据目录不能重定向')
         for report in reports:
+            for seq, msg in enumerate(report['消息'], report['起号']):
+                old_id = identities.get((day, seq))
+                if old_id is not None and old_id != msg['消息ID']:
+                    raise ValueError('本次实发与已登记的对应消息 ID 不一致')
             cached = record_report(report, cache, return_path=True)
             if cached.is_symlink() or read_report(cached)[0] != report:
                 raise ValueError('实发核对缓存与本次平台观测不符')
@@ -6953,7 +7008,7 @@ def automatic_readback_files(actor, *, preview=False):
             if not cached.is_file() or target.is_symlink() or cached.is_symlink():
                 continue
             report, _, _ = read_report(target)
-            if (report['起号'] == group[0]['序号'] and report['止号'] == group[-1]['序号']
+            if (group[0]['序号'] <= report['起号'] <= report['止号'] <= group[-1]['序号']
                     and report['来源'] in (f'Codex 会话 {thread}', f'Codex 账户导出 {thread}')
                     and target.read_bytes() == cached.read_bytes()):
                 generated[target.relative_to(ROOT).as_posix()] = cached
@@ -7024,7 +7079,7 @@ def day_end_problems(files, recon_only=False, defer_attachment_evidence=False, *
             probs.append(str(exc))
     probs += save_problems(evidence_root, release_evidence, lambda day: len(session_releases(load_session(day))),
                            deferred=deferred, readback_required=release_needs_readback,
-                           additional_reports=(preview_evidence or {}).values(),
+                           additional_reports=(preview_evidence or {}).values(), tracked=tracked_releases(),
                            new_gpt_releases=[(state['天'], e['序号']) for e in new_releases(state)
                                              if (e.get('授课权依据') or {}).get('端') == 'GPT'] if state else ())
     probs += process_save_problems(files, not recon_only, preview_evidence)
@@ -7045,7 +7100,10 @@ def day_end_problems(files, recon_only=False, defer_attachment_evidence=False, *
         old_task = (head_json('系统原件/学习记录/系统状态.json') or {}).get('currentTask', {})
         day_changed = str(old_task.get('contentDay') or '') != str(system_task().get('contentDay') or '')
         closed = any(e.get('类型') == '收口' for e in state.get('放行', []))
-        if not (day_changed or closed):   # 换天或已收口时，普通保存也跑完整日结检查（审计第12条）
+        # 课后仅新增已核对过的收件证据时，不重复已经保存的日结。
+        receipt_only = closed and not new_releases(state) and all(
+            path.startswith('发送闸门/会话/实发核对/') for path in process_change_set())
+        if not day_changed and (not closed or receipt_only):
             return probs + requirement_wording_problems(state, rules())
     fw = (ROOT / '进度/讲课框架.md').read_text(encoding='utf-8')
     probs += requirement_day_end_problems(state, rules(), fw)
@@ -7087,7 +7145,7 @@ def cmd_preparation_check(args):
     from 实发核对 import save_problems
     problems.extend(save_problems(SESSION_DIR / '实发核对', release_evidence,
                                   lambda day: len(session_releases(load_session(day))),
-                                  readback_required=release_needs_readback))
+                                  readback_required=release_needs_readback, tracked=tracked_releases()))
     print(json.dumps({'passed': not problems, 'problems': problems}, ensure_ascii=False))
     if problems and not args.json:
         raise SystemExit(1)

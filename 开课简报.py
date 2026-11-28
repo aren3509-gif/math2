@@ -461,7 +461,7 @@ def build():
     else:
         view, source = s2(day)
     today = view['events']
-    from 发送闸门 import current_session, intake_progress, TEACHING_TYPES
+    from 发送闸门 import current_session, intake_progress, pending_receipt_status, TEACHING_TYPES
     session = current_session() or {}
     saved = cur
     cur, progress = intake_progress(session, day, saved, today)
@@ -469,13 +469,20 @@ def build():
             and any(e.get('类型') in TEACHING_TYPES for e in session.get('放行', [])))
 
     out.append('# 数学二开课简报（现场生成）')
-    out.append('Codex 接手按《发送闸门/说明.md》使用手机展示图；流程审查包和保存会自动核对新增 GPT 放行；实发证据取自对应线程官方接口或账户导出。')
+    out.append('Codex 接手按《发送闸门/说明.md》使用手机展示图；实际学习进度正常保存，收件缺证随放行登记；GPT 任课端在流程审查包和保存时自动重查历次待核记录。')
     out.append('\n## 一、当前状态与恢复位置')
     formal = state.get('formalTeachingStarted') is True
     out.append(f"- 维护版本：{version}；正式课：{'已开始，开始日 ' + str(state.get('formalTeachingStartDate')) if formal else '未开始'}；当前保存待续第{day}天（实际开第几天以用户口令为准，不按自然日期追赶）")
     out.append(f"- 授课权：{lock.get('holder') or '空闲'}（{lock.get('since') or ''}）")
     out.append(f"- **恢复位置（以此为准，不是日表第一项）**：{cur}" + ('' if live else '；' + ct.get('currentTopic', '')))
     out.append('- 本课接续：' + progress)
+    try:
+        pending = pending_receipt_status()
+    except ValueError as exc:
+        out.append('- 收件核对发现异常，任课端需查证：' + str(exc))
+    else:
+        if pending:
+            out.append('- 学习进度已单独记录。收件待核：' + '；'.join(pending))
     out.append(f"- 最后真实证据：{ct.get('lastEvidence')}；{ct.get('lastResult', '')}")
     if not live:
         out.append(f"- 下一步与欠账：{ct.get('nextAction', '')}")

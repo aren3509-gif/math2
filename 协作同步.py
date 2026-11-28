@@ -228,6 +228,8 @@ def publish_save(receipt):
     PENDING_SAVE.unlink()
     result = dict(passed=True, pushed=True, commit=commit, nextBase=commit,
                   checks=receipt['checks'], released=receipt['release'])
+    if receipt.get('收件待核'):
+        result['收件待核'] = receipt['收件待核']
     if receipt['release']:
         release = lock_at(commit)['history'][-1]
         next_day = release.get('nextPreparationDay')
@@ -381,16 +383,17 @@ def main():
            f'授课权不在本会话（当前：{lock.get("holder")}）；先 start --actor 领取，不能替另一端写入。')
     files = set(args.files)
     preview_evidence = {}
+    receipts = {}
     if lock.get('preparationDay') is None and args.actor == 'GPT' and (ROOT / '原件清单.json').is_file():
         from 发送闸门 import automatic_readback_files
         receipts = automatic_readback_files(args.actor, preview=args.dry_run)
         files.update(receipts)
         if args.dry_run:
             preview_evidence = {p: cached for p, cached in receipts.items() if not (ROOT / p).exists()}
-    save_workspace(args, request, lock, files, preview_evidence)
+    save_workspace(args, request, lock, files, preview_evidence, receipts)
 
 
-def save_workspace(args, request, lock, files, preview_evidence):
+def save_workspace(args, request, lock, files, preview_evidence, receipts):
     demand(LOCK not in files, '授课权.json 只能由 start/save --release 写入，不能列入保存。')
     for name in files:
         q = Path(name)
@@ -407,7 +410,7 @@ def save_workspace(args, request, lock, files, preview_evidence):
             name: hashlib.sha256((ROOT / name).read_bytes()).hexdigest()
             if (ROOT / name).is_file() else None for name in files})
     prep_day = lock.get('preparationDay')
-    handoff_only = args.release and prep_day is None and not changed
+    handoff_only = args.release and prep_day is None and changed <= receipts.keys()
     if prep_day is not None:
         demand(prep_day == preparation_target(), '正式课次已经变化，先重新核对备课任务。')
         preparation_scope(files, prep_day)
@@ -439,8 +442,14 @@ def save_workspace(args, request, lock, files, preview_evidence):
         count += 1
     demand(snapshot() == before, '核验期间文件发生变化；停止保存，请重新核验。')
     planned = sorted(changed | ({LOCK} if args.release else set()))
+    pending = {}
+    if (ROOT / '原件清单.json').is_file():
+        from 发送闸门 import pending_receipt_status
+        outstanding = pending_receipt_status(preview_evidence.values())
+        if outstanding:
+            pending['收件待核'] = outstanding
     if args.dry_run:
-        print(json.dumps(dict(passed=True, dryRun=True, checks=count, files=planned, release=args.release),
+        print(json.dumps(dict(passed=True, dryRun=True, checks=count, files=planned, release=args.release, **pending),
                          ensure_ascii=False))
         return
     try:
@@ -474,7 +483,7 @@ def save_workspace(args, request, lock, files, preview_evidence):
         # 提交前失败：撤销暂存、锁恢复为 base 版本，保留其他修改，可直接重试
         restore_lock(args.base)
         raise
-    receipt = dict(request, commit=git('rev-parse', 'HEAD'), checks=count)
+    receipt = dict(request, commit=git('rev-parse', 'HEAD'), checks=count, **pending)
     pending_temp = PENDING_SAVE.with_suffix('.tmp')
     pending_temp.write_text(json.dumps(receipt, ensure_ascii=False) + '\n', encoding='utf-8')
     pending_temp.replace(PENDING_SAVE)

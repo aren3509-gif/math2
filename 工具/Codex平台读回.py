@@ -39,9 +39,8 @@ async def read_live(thread_id, local_history):
                     if 'error' in response:
                         error = response['error']
                         message = str(error.get('message', ''))
-                        if error.get('code') == -32601 or 'thread not loaded' in message.lower():
-                            raise Unavailable(f'{method}：{message}')
-                        raise ValueError(f'{method} 失败：{message}')
+                        # RPC 明确拒绝或暂时不能提供该读取时，下一真实来源仍可用。
+                        raise Unavailable(f'{method}：{message}')
                     return response['result']
             raise Unavailable('官方会话接口已关闭，未取得完整回复')
 
@@ -59,7 +58,7 @@ async def read_live(thread_id, local_history):
                               'sortDirection': 'asc', 'limit': 25, 'cursor': cursor})
             for turn in page['data']:
                 if turn.get('itemsView') != 'full':
-                    raise ValueError('接口未返回完整消息')
+                    raise Unavailable('接口未返回完整消息')
                 turns.append(turn)
             cursor = page['nextCursor']
             if cursor is None:
@@ -124,6 +123,14 @@ def current_branch_messages(conversation):
     return messages([{'id': conversation['current_node'], 'items': reversed(result)}])
 
 
+class Unreadable(ValueError):
+    """缺少可核实的原文、附件表示或时间。与已观察到的冲突分开。"""
+
+
+class ThreadAbsent(Unavailable, ValueError):
+    """导出可读，但没有指定线程。"""
+
+
 def account_messages(path, thread_id):
     """在本机扫描导出 JSON，不解包 ZIP，不输出其他对话。"""
     found = None
@@ -150,7 +157,7 @@ def account_messages(path, thread_id):
                     raise ValueError('账户导出的会话标识冲突')
                 found = current_branch_messages(row)
             else:
-                raise ValueError('已找到目标线程，但原文结构未获支持')
+                raise Unreadable('已找到目标线程，但原文结构未获支持')
 
     if zipfile.is_zipfile(path):
         with zipfile.ZipFile(path) as archive:
@@ -167,7 +174,7 @@ def account_messages(path, thread_id):
         with path.open('rb') as stream:
             inspect(json.load(stream))
     if found is None:
-        raise ValueError('导出中没有找到支持格式的目标线程；请用官方导出查看器核对')
+        raise ThreadAbsent('导出中没有找到支持格式的目标线程；请用官方导出查看器核对')
     return found
 
 
@@ -219,14 +226,14 @@ def received_parts(item, archive):
         return observed_parts(item['text'])
     content = item['account_content']
     if content.get('content_type') not in ('text', 'multimodal_text') or not isinstance(content.get('parts'), list):
-        raise ValueError(f"所选实际消息 {item['id']} 含未支持的内容格式")
+        raise Unreadable(f"所选实际消息 {item['id']} 含未支持的内容格式")
     result = []
     for part in content['parts']:
         if isinstance(part, str):
             result.extend(observed_parts(part))
             continue
         if not isinstance(part, dict) or part.get('content_type') != 'image_asset_pointer':
-            raise ValueError(f"所选实际消息 {item['id']} 含未支持的附件格式")
+            raise Unreadable(f"所选实际消息 {item['id']} 含未支持的附件格式")
         image = {'类型': '图'}
         pointer = re.fullmatch(r'(?:file-service|sediment)://(file[-_][A-Za-z0-9_-]+)', str(part.get('asset_pointer', '')))
         if pointer and archive:
@@ -293,8 +300,8 @@ def classroom_marker(item):
         return re.search(r'(?:\A|\n\n)(✅ 第[0-9]+天·第[0-9]+条)\Z', last)
 
 
-def select_released(items, day, entries):
-    """只以真实消息末标定位边界。边界之间的额外消息一并交给逐条比较。"""
+def located_rows(items, day, entries):
+    """先验证整批边界、数量和顺序；再逐条检查可绑定的实际消息。"""
     wanted = [f'✅ 第{day}天·第{row.get("课堂条号", row["序号"])}条' for row in entries]
     released_at = [datetime.fromisoformat(row['时间']).timestamp() for row in entries]
     relevant = set(wanted)
@@ -310,13 +317,25 @@ def select_released(items, day, entries):
             seen.append(marker[1])
     if wanted and not seen:
         raise NoReleasedMessages('该来源尚无本次放行的课堂末标')
-    if not wanted or seen != wanted:
-        raise ValueError('当前线程的课堂末标缺失、重复或顺序不符；请用真实首末消息 ID 定位，保留原记录')
-    for pos, since in zip(positions, released_at):
-        stamp = items[pos].get('observed_at')
-        if type(stamp) not in (int, float) or not math.isfinite(stamp) or stamp < since:
-            raise ValueError('平台消息时间不能绑定到本次放行；请按真实消息 ID 核对')
-    return items[positions[0]:positions[-1] + 1]
+    if positions and positions != list(range(positions[0], positions[-1] + 1)):
+        raise ValueError('已定位的课堂消息之间存在额外发言')
+    if wanted and seen == wanted:
+        rows = entries
+    elif seen and len(relevant) == len(wanted) and seen == [m for m in wanted if m in set(seen)]:
+        rows = [entries[wanted.index(marker)] for marker in seen]
+    else:
+        raise ValueError('当前线程的课堂末标重复或顺序不符；请用真实首末消息 ID 定位')
+    return list(zip(rows, (items[pos] for pos in positions)))
+
+
+def bind_release_time(item, row):
+    since = datetime.fromisoformat(row['时间']).timestamp()
+    stamp = item.get('observed_at')
+    if (type(stamp) not in (int, float) or not math.isfinite(stamp)
+            or stamp < since <= (item.get('turn_end') or stamp)):
+        raise Unreadable('平台没有可绑定到本次放行的消息时间')
+    if stamp < since:
+        raise ValueError('平台消息时间不能绑定到本次放行；请按真实消息 ID 核对')
 
 
 def exported_reference_bytes(part, archive):
@@ -338,40 +357,72 @@ def exported_reference_bytes(part, archive):
     return part
 
 
-def reported_range(items, account, thread, day, entries, expected):
+def observed_reports(items, account, thread, day, entries, expected, allow_pending):
     from 实发核对 import observed_message, comparison
-    selected = select_released(items, day, entries)
+    pairs = located_rows(items, day, entries)
+    if len(pairs) < len(entries) and not allow_pending:
+        raise ValueError('当前来源只含本批部分课堂末标')
     source = ('Codex 账户导出 ' if account else 'Codex 会话 ') + thread
+    singles = []
+    missing = []
     with zipfile.ZipFile(account) if account and zipfile.is_zipfile(account) else nullcontext() as archive:
-        messages = []
-        for item in selected:
-            parts = [exported_reference_bytes(p, archive) for p in received_parts(item, archive)]
-            messages.append(observed_message({'消息ID': item['id'], '图文': parts}, Path.cwd()))
-    report = {'天': day, '起号': entries[0]['序号'], '止号': entries[-1]['序号'], '来源': source, '消息': messages}
-    issues, missing = comparison(report, expected)
-    if issues:
-        raise ValueError('；'.join(issues))
-    return report, missing
+        for row, item in pairs:
+            try:
+                bind_release_time(item, row)
+                parts = [exported_reference_bytes(p, archive) for p in received_parts(item, archive)]
+            except Unreadable:
+                if allow_pending:
+                    continue
+                raise
+            msg = observed_message({'消息ID': item['id'], '图文': parts}, Path.cwd())
+            single = {'天': day, '起号': row['序号'], '止号': row['序号'], '来源': source, '消息': [msg]}
+            issues, unknown = comparison(single, expected)
+            if issues:
+                raise ValueError('；'.join(issues))
+            singles.append(single)
+            missing.extend(unknown)
+    if len(singles) < len(entries):
+        return singles, missing
+    batch = dict(singles[0], 止号=entries[-1]['序号'], 消息=[r['消息'][0] for r in singles])
+    return [batch], missing
+
+
+def reported_range(items, account, thread, day, entries, expected):
+    reports, missing = observed_reports(items, account, thread, day, entries, expected, False)
+    return reports[0], missing
+
+
+def release_reports(thread, day, entries, expected, *, allow_pending=False):
+    """保留已观察的实际消息；缺证不能掩盖本批其他真实矛盾。"""
+    ids = {}
+    partial = []
+    try:
+        for items, account in automatic_sources(thread):
+            try:
+                observed, missing = observed_reports(items, account, thread, day, entries, expected, allow_pending)
+            except NoReleasedMessages:
+                continue
+            for batch in observed:
+                for seq, msg in enumerate(batch['消息'], batch['起号']):
+                    if seq in ids and ids[seq] != msg['消息ID']:
+                        raise ValueError('不同平台来源对应的消息 ID 不一致')
+                    ids[seq] = msg['消息ID']
+                if batch not in partial:
+                    partial.append(batch)
+                if len(batch['消息']) == len(entries) and not missing:
+                    return [batch]
+    except (Unavailable, Unreadable, FileNotFoundError, PermissionError, TimeoutError):
+        if not allow_pending:
+            raise
+    if allow_pending:
+        return partial
+    if partial:
+        raise ValueError('实收附件字节待核')
+    raise Unavailable('各可用来源均未找到本批放行的实际消息')
 
 
 def verified_release_report(thread, day, entries, expected):
-    observed_ids = None
-    missing = []
-    for items, account in automatic_sources(thread):
-        try:
-            report, unknown = reported_range(items, account, thread, day, entries, expected)
-        except NoReleasedMessages:
-            continue
-        ids = [m['消息ID'] for m in report['消息']]
-        if observed_ids is not None and ids != observed_ids:
-            raise ValueError('不同平台来源对应的消息 ID 不一致')
-        if not unknown:
-            return report
-        observed_ids, missing = ids, unknown
-    if missing:
-        raise ValueError('；'.join(missing))
-    raise Unavailable('各可用来源均未找到本批放行的实际消息')
-
+    return release_reports(thread, day, entries, expected)[0]
 
 
 def main():
