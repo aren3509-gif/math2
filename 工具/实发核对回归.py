@@ -14,6 +14,43 @@ from 实发核对 import (ARCHIVED_LAYOUT_DIFFERENCE, import_attachment_suppleme
 
 
 class DeliveryReadback(unittest.TestCase):
+    def test_readback_actor_and_invalid_authority(self):
+        import 发送闸门 as gate
+        from unittest.mock import patch
+        for authority, required, tracked in [
+                ({'端': 'GPT'}, True, True), ({'端': 'Claude'}, False, False),
+                ({'端': ['Claude']}, True, False), ('Claude', True, False),
+                (None, True, False), ({'端': '未知端'}, True, False)]:
+            entry = {'授课权依据': authority, '实发核验': '随进度跟踪'}
+            with self.subTest(authority=authority), patch.object(gate, 'load_session', return_value={'放行': [entry]}):
+                self.assertEqual(gate.release_needs_readback(3, 1), required)
+                self.assertTrue(gate.release_needs_readback(3, 2))
+                self.assertEqual(gate.tracks_receipt(entry), tracked)
+                if not isinstance(authority, dict) or authority.get('端') not in ('GPT', 'Claude'):
+                    with self.assertRaises(ValueError):
+                        gate.replay_authority(entry)
+
+    def test_sealed_historical_waiver_and_tampered_draft(self):
+        import shutil
+        from 实发核对 import DAY3_ATTESTED_LIST, user_attested
+        repo = Path(__file__).resolve().parents[1]
+        rel = Path('发送闸门/会话/实发核对')
+        with TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            waiver = rel / DAY3_ATTESTED_LIST
+            data = json.loads((repo / waiver).read_text())
+            drafts = [Path(row['放行文件']) for row in data['清单']]
+            for name in [waiver, rel.parent / '第03天.json', *drafts]:
+                (root / name).parent.mkdir(parents=True, exist_ok=True)
+                shutil.copyfile(repo / name, root / name)
+            approved, problems = user_attested(root / rel, None)
+            self.assertFalse(problems)
+            self.assertEqual(approved, {(3, row['放行流水']) for row in data['清单']})
+            (root / drafts[0]).write_text('测试：历史稿发生变化')
+            approved, problems = user_attested(root / rel, None)
+            self.assertFalse(approved)
+            self.assertTrue(problems)
+
     def setUp(self):
         temp = TemporaryDirectory()
         self.addCleanup(temp.cleanup)

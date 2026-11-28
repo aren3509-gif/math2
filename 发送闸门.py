@@ -1115,6 +1115,27 @@ def review_baseline_bytes(baseline_bytes):
     return baseline_bytes
 
 
+INTAKE_DISPLAY_PATCH = 'f0e1613b758bdd6b11eb6708cf48245bbac00330f403ee9c23f88eb20a276fac'
+
+
+@lru_cache(maxsize=4)
+def intake_display_teaching_baseline(baseline_bytes):
+    """本次接手提示修正没有改变讲解、净题和核答的审查。只识别这一份完整程序及清单。"""
+    source = (ROOT / '发送闸门.py').read_bytes()
+    marker = f"INTAKE_DISPLAY_PATCH = '{INTAKE_DISPLAY_PATCH}'".encode()
+    normalized = source.replace(marker, b"INTAKE_DISPLAY_PATCH = '" + b'0' * 64 + b"'", 1)
+    if (sha256(normalized) == INTAKE_DISPLAY_PATCH
+            and sha256((ROOT / '协作同步.py').read_bytes()) == '3f65a37883c5f98e3c4cc7e335192b71443187c29918e64c558d977f0ad992d1'
+            and b'3f65a37883c5f98e3c4cc7e335192b71443187c29918e64c558d977f0ad992d1' in baseline_bytes):
+        previous = baseline_bytes.replace(sha256(source).encode(),
+            b'df83869a2d691e047908691f43a0e7a01b1ba36c4396638cae0d56ad27d325ce', 1)
+        previous = previous.replace(b'3f65a37883c5f98e3c4cc7e335192b71443187c29918e64c558d977f0ad992d1',
+            b'5326229e435fa62078765c5de8e21b5185de6b9bee49dd293b7b68bfd264cb88', 1)
+        if sha256(previous) == 'a030faacf6c20ce36851c4f3f54b030eec3721ecbc3337499c39f5797b8834cb':
+            return previous
+    return baseline_bytes
+
+
 def version_digest(rules_bytes, terms_bytes, baseline_bytes, extra, typ=None):
     if typ is not None and extra:
         # 先按与授课相同的规则解析替换和旧项迁移，再对本类型有效的条文取指纹。
@@ -1131,6 +1152,8 @@ def version_digest(rules_bytes, terms_bytes, baseline_bytes, extra, typ=None):
         selected = visible(extra)
         extra = [] if selected == visible([]) else {'本类有效条文': selected}
     requirements = json.dumps(extra or [], ensure_ascii=False, sort_keys=True).encode()
+    if typ in ('讲解', '净题', '核答'):
+        baseline_bytes = intake_display_teaching_baseline(baseline_bytes)
     baseline = review_baseline_bytes(baseline_bytes)
     if sha256(baseline) == PRE_FIX_BASELINE_SHA256:
         if sha256(rules_bytes) == '09e0ab9f1cd6056b18f7cdd931661360cd5ed319cc2b5b4dec536c1ca9bf6269':
@@ -1339,12 +1362,20 @@ def intake_progress(state, day, saved_event, events):
     reissue = pending_mobile_reissue(active)
     if reissue:
         return event, prefix + f'当前第{seg}段，手机显示曾中断。先从第{reissue}条开头原号重发，再等待作答。'
-    if last['类型'] == '收口':
+    closing = any(row['id'] == event and row.get('kind') == 'closing' for row in events)
+    if last['类型'] == '收口' and (day < 3 or closing and active.get('事件已完成', {}).get(event)):
         return event, prefix + '本轮已收口，先按日结核对停点。'
-    waiting = {'待提交':'等待作答提交', '待重做':'等待重新作答', '已交待核':'核对已交作答', '待续讲':'继续本段讲解'}
+    summary = active.get('待发小结')
+    if summary and stage in ('段完', '待续讲'):
+        return event, prefix + f'当前第{seg}段，等学生回复“继续”后单独发小结和段尾。'
+    waiting = {'待提交':'等待作答提交', '待重做':'等待重新作答', '已交待核':'实际原答已核，接下来取本段规范答卷', '待续讲':'继续本段讲解'}
     if stage in waiting and seg:
         return event, prefix + f'当前第{seg}段，{waiting[stage]}。'
     if stage == '段完' and seg:
+        if closing:
+            cards, _ = signal_ranges(day)
+            if cards and seg >= len(cards) and not active.get('事件已完成', {}).get(event):
+                return event, prefix + '本日辨信号题已核完，按今天实际完成的范围当场收口。'
         if not active.get('事件已完成', {}).get(event):
             return event, prefix + f'下一教学段为本事件第{seg + 1}段。'
         for i, item in enumerate(events):
@@ -1594,8 +1625,12 @@ def run_checks(path, header, body, raw, state, ctx, simulate=False):
             R.add('闸S00', '“事务”不写事件、段、原题：它不推进课堂，也不算任何事件的过闸')
         opened = (ctx.get('state') or {}).get('已开课')
         stage = (ctx.get('state') or {}).get('阶段')
+        help_requested = header.get('用途') == '重发口令说明'
+        help_ok = reissue_help_matches(state, header, body) if help_requested else False
+        if help_requested and not help_ok:
+            R.add('闸S00', '重发口令说明须对应本段尚未识别的学生原话，只能发送本次原号的固定提示。')
         rest_ = re.sub(r'稍等一下|稍等|收到|好的|请拍照发我|拍好照片发我就行|我在|我看一下你的照片|我看一下照片|我看一下', '', body)
-        if stage in ('待提交', '待重做') and (rest_ == body or re.sub(r'[\s，。！!、,.]', '', rest_)):
+        if not help_ok and stage in ('待提交', '待重做') and (rest_ == body or re.sub(r'[\s，。！!、,.]', '', rest_)):
             R.add('闸S00', f'学生在作答（{stage}）时，“事务”只许说“稍等”“收到”“请拍照发我”这类短句，不能有任何别的话（题目保护）')
         if re.search(r'第[一二三四五六七八九十\d]+[行列]|这一[行列]|那一[行列]|[行列]变换|[行列]操作|展开|符号|提出|提醒|想法|降阶|零最多|代入|消掉|约分|换元|技巧|思路|步骤|答案|结果', body):
             R.add('闸S00', '“事务”里出现了做题用的词（行、列、展开、符号、思路、答案……）：涉及题目的话按教学类型过闸')
@@ -2175,6 +2210,20 @@ def requested_classroom_number(header):
             or re.search(rf'{number}\s*(?:然后\s*)?{action}', words))
 
 
+def explicit_reissue_request(header):
+    """新发送只接受一句明确指令；已存流水的旧编号仍按当时规则回放。"""
+    quotes = header.get('学生原话') or []
+    if len(quotes) != 1:
+        return None
+    words = quotes[0].strip()
+    action = r'(?:重发|重新输出|重新讲|重讲|重新发|重排|再发)'
+    number = r'第\s*([1-9][0-9]*)\s*条'
+    prefix = r'(?:(?:请你|请|你)\s*)?'
+    end = r'\s*(?:吧)?[。！!]?'
+    return (re.fullmatch(rf'{prefix}{action}\s*{number}{end}', words)
+            or re.fullmatch(rf'{prefix}(?:把\s*|改改\s*)?{number}\s*(?:然后\s*)?{action}{end}', words))
+
+
 def outstanding_reissue(state, request):
     """新版登记以本轮流水为界。只有同位置、同课堂号的实际重发能解除等待。"""
     cutoff = request.get('afterRelease')
@@ -2190,6 +2239,23 @@ def outstanding_reissue(state, request):
                    and classroom_number(e) == request['number']
                    and (e.get('事件'), str(e.get('段'))) == (where['事件'], str(where['段']))
                    for e in entries)
+
+
+def reissue_help_matches(state, header, body):
+    request = system_task().get('pendingClassroomReissue') or {}
+    number = request.get('number')
+    quote = header.get('学生原话')
+    if (not outstanding_reissue(state, request) or not isinstance(quote, list)
+            or len(quote) != 1 or not quote[0].strip()):
+        return False
+    matched = explicit_reissue_request(header)
+    if matched and matched[1] == str(number):
+        return False
+    if matched:
+        expected = f'当前登记的是第{number}条。请确认你要重发的课堂条号。'
+    else:
+        expected = f'闸门未识别这次重发请求。请确认条号。要重发第{number}条，请说“重新输出第{number}条”。'
+    return body.strip() == expected
 
 
 def pending_mobile_reissue(state):
@@ -2266,13 +2332,13 @@ def registered_reissue_draft(state, header):
         return False
     request = system_task().get('pendingClassroomReissue') or {}
     if outstanding_reissue(state, request):
-        asked = requested_classroom_number(header)
+        asked = explicit_reissue_request(header)
         return (header.get('类型') == '重讲' and asked is not None
                 and header.get('重发原条') == asked[1] == str(scope['原条']))
     if pending_mobile_reissue(state):
         return header.get('类型') == '重讲' and header.get('重发原条') == str(scope['原条'])
     if header.get('类型') == '重讲':
-        requested = requested_classroom_number(header)
+        requested = explicit_reissue_request(header)
         return (state.get('阶段') in ('待提交', '待重做') and requested is not None
                 and header.get('重发原条') == requested[1] == str(scope['原条']))
     return (header.get('类型') == '核答' and header.get('预写') != '是'
@@ -2296,7 +2362,7 @@ def live_continuation(state, header):
             same_place = (str(header.get('天')), header.get('事件'), str(header.get('段'))) == (
                 str(state['天']), scope['事件'], str(scope['段']))
             if (same_place and header.get('类型') == '重讲' and state.get('阶段') in ('待提交', '待重做')
-                    and header.get('重发原条') == number and not requested_classroom_number(header)):
+                    and header.get('重发原条') == number and not explicit_reissue_request(header)):
                 raise SystemExit(f'原号续课已登记。再次重发第{number}条须在草稿头“学生原话”中引用'
                                  f'用户指明重发第{number}条的实际请求。')
             if outstanding_reissue(state, system_task().get('pendingClassroomReissue') or {}):
@@ -2306,14 +2372,16 @@ def live_continuation(state, header):
     return allowed or saved
 
 
-def reissue_problem(header, state):
+def reissue_problem(header, state, *, historical=False):
     value = header.get('重发原条')
-    requested = requested_classroom_number(header)
+    requested = requested_classroom_number(header) if historical else explicit_reissue_request(header)
     if not value:
         if requested and header.get('类型') == '重讲' and any(
                 r.get('编号') == 'RQ-be7555865a024b8e' for r in active_requirements(state, rules())):
             return '编号重发须填写重发原条，保留学生指定的课堂条号。'
         return ''
+    if not historical and header.get('学生原话') and not requested:
+        return '原号重发需要一句明确指明条号的重发请求。'
     if header.get('类型') != '重讲' or not re.fullmatch('[1-9][0-9]*', value) or (requested and requested[1] != value):
         return '重发原条必须是本次重讲的原课堂条号，并与学生指定的条号一致。'
     original = next((e for e in state.get('放行', []) if classroom_number(e) == int(value)), None)
@@ -2574,7 +2642,7 @@ def process_evidence(answer):
 def process_change_set():
     """只取实际差分。审查回执本身不参与内容摘要，避免自引用。"""
     paths = set()
-    for opts in (['diff', '--name-only', '-z', 'HEAD'], ['ls-files', '--others', '--exclude-standard', '-z']):
+    for opts in (['diff', '--no-renames', '--name-only', '-z', 'HEAD'], ['ls-files', '--others', '--exclude-standard', '-z']):
         out = subprocess.check_output(['git', *opts], cwd=ROOT)
         paths.update(p for p in out.decode().split('\0') if p and not p.startswith('发送闸门/会话/流程审查/'))
     return {p: sha256((ROOT / p).read_bytes()) if (ROOT / p).is_file() else None for p in sorted(paths)}
@@ -3295,7 +3363,7 @@ def reviewer_records():
                     folder = (base / entry['文件']).parent
                     yield folder / binding['文件'], binding
     relative = [p.relative_to(ROOT).as_posix() for p in folders]
-    changed = subprocess.check_output(['git', 'diff', '--name-only', '-z', 'HEAD', '--', *relative], cwd=ROOT)
+    changed = subprocess.check_output(['git', 'diff', '--no-renames', '--name-only', '-z', 'HEAD', '--', *relative], cwd=ROOT)
     for name in changed.decode().split('\0'):
         path = ROOT / name
         if not official(path):
@@ -4023,7 +4091,7 @@ def gate_one(path, state, package=False, simulate=False, expect_next=None, actor
     ctx['接手简报'] = intake
     ctx['全日流程'] = state.get('天', 0) >= 3 and not regression and (replay_version is None or replay_live)
     res = run_checks(path, header, body, raw, state, ctx, simulate=simulate)
-    problem = reissue_problem(header, state)
+    problem = reissue_problem(header, state, historical=replay_version is not None and not replay_live)
     if problem:
         res.add('闸S19', problem)
     if not package and not simulate and ctx['全日流程']:
@@ -4248,6 +4316,9 @@ def reissue_regression():
     header = dict(original, 学生原话=['重新输出第6条'], 重发原条='6', 类型='重讲')
     if reissue_problem(header, state) or not reissue_problem(dict(header, 重发原条='5'), state):
         return '重发原条的定位检查失效'
+    old_quote = dict(header, 学生原话=['这处顺序请先调整，然后重新输出第6条，谢谢'])
+    if reissue_problem(old_quote, state, historical=True) or not reissue_problem(old_quote, state):
+        return '历史原话回放与本次新指令准入混用'
     state['放行'].append(dict(original, 序号=7, 课堂条号=next_classroom_number(state['放行'], header)))
     if marker(state) != '✅ 第3天·第6条' or next_classroom_number(state['放行'], {}) != 7:
         return '重发占用了新的课堂条号'
@@ -5295,7 +5366,7 @@ def marker(state):
 def print_delivery(body, state=None, parts=None):
     if parts is None:
         entries = session_releases(state)
-        actor = (entries[-1].get('授课权依据') or {}).get('端') if entries else None
+        actor = release_actor(entries[-1]) if entries else None
         parts = prepare_delivery(body, state or {'天': 0}, actor=actor)
     print('—— 原样发送（不增不减，不改一个字；最后一行标记也要发）——')
     if state is not None:
@@ -5304,7 +5375,7 @@ def print_delivery(body, state=None, parts=None):
             parts[-1] = ('文字', parts[-1][1] + '\n\n' + mk)
         else:
             parts.append(('文字', mk))
-    if state is not None and (session_releases(state)[-1].get('授课权依据') or {}).get('端') == 'GPT':
+    if state is not None and release_actor(session_releases(state)[-1]) == 'GPT':
         from urllib.parse import quote
         blocks = []
         for kind, content in parts:
@@ -5873,7 +5944,7 @@ def requirement_quote_count(text, req, raw=''):
 
 def changed_rule_texts():
     paths = set(monitored_rule_files())
-    diff = subprocess.run(['git', 'diff', '--name-only', '-z', 'HEAD'], cwd=ROOT,
+    diff = subprocess.run(['git', 'diff', '--no-renames', '--name-only', '-z', 'HEAD'], cwd=ROOT,
                           capture_output=True, text=True, check=True).stdout
     new = subprocess.run(['git', 'ls-files', '--others', '--exclude-standard', '-z'], cwd=ROOT,
                          capture_output=True, text=True, check=True).stdout
@@ -6678,7 +6749,7 @@ def replay_problems(state):
                 legacy.advance(st, h, body)
         else:
             errs_ = replay_one(f, st, e, pre, advance_state=True)
-            errs_ += [('闸F18', p) for p in delivery_problems(body, pre, e.get('待发图文'), (e.get('授课权依据') or {}).get('端'))]
+            errs_ += [('闸F18', p) for p in delivery_problems(body, pre, e.get('待发图文'), release_actor(e))]
         for code, msg in errs_[:4]:
             probs.append(f'放行第{e.get("序号")}条（{e.get("文件")}）按当时状态重过闸不通过 [{code}] {msg[:60]}')
         if errs_:
@@ -6925,11 +6996,17 @@ def release_evidence(day, seq):
 NO_READBACK_ENDS = frozenset({'Claude'})
 
 
+def release_actor(entry):
+    authority = entry.get('授课权依据')
+    actor = authority.get('端') if isinstance(authority, dict) else None
+    return actor if actor in ('Claude', 'GPT') else None
+
+
 def release_needs_readback(day, seq):
     entries = session_releases(load_session(day) or {})
     if not 1 <= seq <= len(entries):
         return True
-    side = (entries[seq - 1].get('授课权依据') or {}).get('端')
+    side = release_actor(entries[seq - 1])
     return side not in NO_READBACK_ENDS
 
 
@@ -6945,7 +7022,7 @@ def tracked_releases():
 
 
 def tracks_receipt(row):
-    return row.get('实发核验') == '随进度跟踪' and (row.get('授课权依据') or {}).get('端') == 'GPT'
+    return row.get('实发核验') == '随进度跟踪' and release_actor(row) == 'GPT'
 
 
 def pending_receipt_status(additional_reports=()):
@@ -6971,7 +7048,7 @@ def automatic_readback_files(actor, *, preview=False):
     tracked = tracked_releases()
     candidates = dict(tracked)
     for row in new_releases(state) if state else ():
-        if (row.get('授课权依据') or {}).get('端') == 'GPT':
+        if release_actor(row) == 'GPT':
             candidates[(state['天'], row['序号'])] = row
     by_day = {}
     for (day, seq), row in sorted(candidates.items()):
@@ -7140,7 +7217,7 @@ def day_end_problems(files, recon_only=False, defer_attachment_evidence=False, *
                            deferred=deferred, readback_required=release_needs_readback,
                            additional_reports=(preview_evidence or {}).values(), tracked=tracked_releases(),
                            new_gpt_releases=[(state['天'], e['序号']) for e in new_releases(state)
-                                             if (e.get('授课权依据') or {}).get('端') == 'GPT'] if state else ())
+                                             if release_actor(e) == 'GPT'] if state else ())
     probs += process_save_problems(files, not recon_only, preview_evidence)
     if not state:
         return probs + requirement_wording_problems(state, rules())

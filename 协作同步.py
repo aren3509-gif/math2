@@ -301,7 +301,7 @@ def main():
             if own.get('preparationDay') == args.备课 and mine(own, args.actor):
                 demand(remote_head() == base, '远端基线已变化，保留已有备课稿并先核对。')
                 demand(not git('diff', '--cached', '--name-only'), '暂存区已有内容，先核对待保存文件。')
-                changed = set(filter(None, git('diff', '--name-only', '-z', 'HEAD').split('\0')))
+                changed = set(filter(None, git('diff', '--no-renames', '--name-only', '-z', 'HEAD').split('\0')))
                 changed.update(filter(None, git('ls-files', '--others', '--exclude-standard', '-z').split('\0')))
                 preparation_scope(changed, args.备课)
                 demand(preparation_target() == args.备课, '实际停点已变化，先核对本次备课范围。')
@@ -400,7 +400,7 @@ def save_workspace(args, request, lock, files, preview_evidence, receipts):
         demand(not q.is_absolute() and '..' not in q.parts and q.parts and q.parts[0] != '.git', '文件路径无效。')
         target = ROOT / q
         demand(target.resolve().is_relative_to(ROOT) and not target.is_symlink() and not target.is_dir(), '只允许仓库内明确文件。')
-    changed = set(filter(None, git('diff', '--name-only', '-z').split('\0')))
+    changed = set(filter(None, git('diff', '--no-renames', '--name-only', '-z').split('\0')))
     changed.update(filter(None, git('ls-files', '--others', '--exclude-standard', '-z').split('\0')))
     changed.update(preview_evidence)
     demand(LOCK not in changed, '工作区的授课权文件被改动；先恢复为 base 版本，禁止手改。')
@@ -476,7 +476,7 @@ def save_workspace(args, request, lock, files, preview_evidence, receipts):
         git('--literal-pathspecs', 'add', '--', *stage)
         demand(snapshot()[1] == before[1] and not git('diff', '--name-only'),
                '暂存期间文件发生变化；人工核对后重新核验。')
-        demand(set(filter(None, git('diff', '--cached', '--name-only', '-z').split('\0'))) == set(planned),
+        demand(set(filter(None, git('diff', '--cached', '--no-renames', '--name-only', '-z').split('\0'))) == set(planned),
                '暂存文件集合变化；先人工核对。')
         git('commit', '-m', args.message + '\n\nTeaching-Client: ' + args.actor)
     except Exception:
