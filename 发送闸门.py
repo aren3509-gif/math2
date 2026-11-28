@@ -1334,13 +1334,7 @@ def intake_progress(state, day, saved_event, events):
     stage = active.get('阶段')
     prefix = f'上次教学放行第{classroom_number(last)}条（{last["类型"]}）。'
     request = system_task().get('pendingClassroomReissue') or {}
-    cutoff = request.get('afterRelease')
-    if (type(cutoff) is int and stage in ('待提交', '待重做')
-            and (day, event, seg) == (request.get('day'), request.get('event'), request.get('segment'))
-            and not any(e['序号'] > cutoff and e.get('类型') == '重讲'
-                        and classroom_number(e) == request['number']
-                        and (e.get('事件'), str(e.get('段'))) == (event, str(seg))
-                        for e in session_releases(active))):
+    if outstanding_reissue(active, request):
         return event, prefix + f'当前第{seg}段，等学生明确要求后原号重发第{request["number"]}条，再等学生作答。'
     reissue = pending_mobile_reissue(active)
     if reissue:
@@ -2181,6 +2175,23 @@ def requested_classroom_number(header):
             or re.search(rf'{number}\s*(?:然后\s*)?{action}', words))
 
 
+def outstanding_reissue(state, request):
+    """新版登记以本轮流水为界。只有同位置、同课堂号的实际重发能解除等待。"""
+    cutoff = request.get('afterRelease')
+    where = state.get('位置') or {}
+    if (type(cutoff) is not int or state.get('阶段') not in ('待提交', '待重做')
+            or (state.get('天'), where.get('事件'), where.get('段')) !=
+               (request.get('day'), request.get('event'), request.get('segment'))):
+        return False
+    entries = state.get('放行') or []
+    if not entries or entries[-1]['序号'] < cutoff:
+        return False
+    return not any(e['序号'] > cutoff and e.get('类型') == '重讲'
+                   and classroom_number(e) == request['number']
+                   and (e.get('事件'), str(e.get('段'))) == (where['事件'], str(where['段']))
+                   for e in entries)
+
+
 def pending_mobile_reissue(state):
     if not any(r.get('编号') == MOBILE_CHAT_REQUIREMENT for r in state.get('新要求', [])):
         return None
@@ -2247,11 +2258,17 @@ def registered_reissue_draft(state, header):
     opened = state.get('开课记录') or []
     if not scope or not opened or opened[-1].get('原号续课') != scope:
         return False
-    if header.get('类型') == '事务' and header.get('用途') == '接手报告':
-        return str(header.get('天')) == str(state['天'])
+    if header.get('类型') == '事务':
+        return (str(header.get('天')) == str(state['天'])
+                and not header.get('事件') and not header.get('段'))
     if (str(header.get('天')), header.get('事件'), str(header.get('段'))) != (
             str(state['天']), scope['事件'], str(scope['段'])):
         return False
+    request = system_task().get('pendingClassroomReissue') or {}
+    if outstanding_reissue(state, request):
+        asked = requested_classroom_number(header)
+        return (header.get('类型') == '重讲' and asked is not None
+                and header.get('重发原条') == asked[1] == str(scope['原条']))
     if pending_mobile_reissue(state):
         return header.get('类型') == '重讲' and header.get('重发原条') == str(scope['原条'])
     if header.get('类型') == '重讲':
@@ -2282,6 +2299,8 @@ def live_continuation(state, header):
                     and header.get('重发原条') == number and not requested_classroom_number(header)):
                 raise SystemExit(f'原号续课已登记。再次重发第{number}条须在草稿头“学生原话”中引用'
                                  f'用户指明重发第{number}条的实际请求。')
+            if outstanding_reissue(state, system_task().get('pendingClassroomReissue') or {}):
+                raise SystemExit(f'先按学生真实请求重发第{number}条，再处理该段作答。')
             raise SystemExit(f'原号续课已登记。草稿与{where}的第{number}条不匹配：当前阶段为'
                              f'{state.get("阶段", "未定")}，请核对稿件类型、位置、原条号及对应的学生请求。')
     return allowed or saved
@@ -4290,7 +4309,23 @@ def registered_reissue_regression():
                 or '等学生明确要求' not in note([*baseline, dict(original, 序号=21, 类型='事务')])
                 or '等待作答提交' not in note([*baseline, dict(original, 序号=22, 类型='重讲')])):
             return '接手报告没有区分已登记待重发、事务报告和真正原号重发后的等待作答'
+        saved_task.update(copy.deepcopy(task))
+        transaction = {'天': '3', '类型': '事务'}
+        asked = dict(retry, 学生原话=['重新输出第17条'])
+        if (not registered_reissue_draft(state, transaction) or not registered_reissue_draft(state, asked)
+                or any(registered_reissue_draft(state, h) for h in
+                       (feedback, question, summary, retry, dict(transaction, 天='4'), dict(transaction, 段='5')))):
+            return '登记后须允许本课事务及本人原号请求；实际重发以前不能核答或总结'
+        for typ in ('事务', '重讲'):
+            # 同号但不同段的重讲也不能解除当前登记。
+            interim = dict(original, 序号=21, 类型=typ, 段='6')
+            if registered_reissue_draft(dict(state, 放行=[*baseline, interim]), feedback):
+                return '无关放行误解除本段重发登记'
+        delivered = dict(original, 序号=22, 类型='重讲')
+        if not registered_reissue_draft(dict(state, 放行=[*baseline, delivered]), feedback):
+            return '真正原号重发后没有恢复核答入口'
         request.pop('afterRelease')
+        saved_task.update(copy.deepcopy(task))
         requested_again = dict(retry, 学生原话=['你重新讲第17条吧'])
         requested_after_number = dict(retry, 学生原话=['改改第17条然后重新输出'])
         if (not registered_reissue_draft(state, requested_again)
@@ -5215,7 +5250,7 @@ def cmd_check(args, register=True):
             raise SystemExit('续发小结须单独运行核，并用 --原话 提供正文发出后收到的“继续”。')
         report = is_intake(h,b)
         intake = load_json(intake_file()) if official and report else None
-        if official and h.get('类型') in TEACHING_TYPES:
+        if official and not report and (register or h.get('类型') in TEACHING_TYPES):
             require_intake()
         if official and report:
             owner = authority or teaching_authority()

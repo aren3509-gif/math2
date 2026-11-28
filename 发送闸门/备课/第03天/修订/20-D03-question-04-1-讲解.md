@@ -53,9 +53,17 @@ D. $\begin{pmatrix}c&0&0\\0&b&0\\0&0&a\end{pmatrix}$
 
 ### 第2步　再乘左边并核位置
 
-左边乘 $S^{\mathrm T}$ 得 $\begin{pmatrix}u+2v&v\\2v&v\end{pmatrix}$。
+先把 $S$ 的第一列转成 $S^{\mathrm T}$ 的第一行：
+\[
+S=\begin{pmatrix}1&0\\1&1\end{pmatrix},\qquad S^{\mathsf T}=\begin{pmatrix}1&1\\0&1\end{pmatrix}.
+\]
+用这行的两个 1 配 $DS^2$ 的第一列，上格与下格相加，左上结果就是 $u+2v$。
 
-例如，若乘回的结果为 $\begin{pmatrix}11&3\\6&3\end{pmatrix}$，右下格给 $v=3$。左上格给 $u+2\times 3=11$，于是 $u=5$。
+把乘积与给出的结果并排，先读两边的绿色右下格。
+
+![图中左边是待定乘积，右边是数值；两个绿格用于读出第二个对角元 v](发送闸门/备课/第03天/配图/乘回读对角元.png)
+
+右下格给 $v=3$，左上格给 $u+2\times3=11$，所以 $u=5$。
 
 【接手】
 

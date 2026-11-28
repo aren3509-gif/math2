@@ -30,7 +30,7 @@ x+y=1,\\
 x+2y=3.
 \end{cases}
 \]
-系数排成二阶方阵，右端为 \(\begin{pmatrix}1\\3\end{pmatrix}\)。
+用替列法求这个方程组的解。系数排成二阶方阵，右端为 \(\begin{pmatrix}1\\3\end{pmatrix}\)。
 
 【思路】
 

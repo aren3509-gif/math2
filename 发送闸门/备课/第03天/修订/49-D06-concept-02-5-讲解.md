@@ -55,15 +55,9 @@ A=\begin{pmatrix}2&1\\0&3\end{pmatrix}.
 
 一列非零向量本身线性无关。这里用 $\begin{pmatrix}1\\0\end{pmatrix}$ 这一列就能表示全部解，因此这个特征空间的维数是 $1$。
 
-第2步 取一列乘回原矩阵
+第2步 用原矩阵核对这个方向
 
-在属于 $2$ 的向量里取 $t=1$，整列乘回。
-\[
-u=\begin{pmatrix}1\\0\end{pmatrix},
-\qquad Au=\begin{pmatrix}2\\0\end{pmatrix}=2u.
-\]
-
-原定义要求的倍数关系成立。
+上一段已经乘回过 \(u=\begin{pmatrix}1\\0\end{pmatrix}\)，得到 \(Au=2u\)。取同一方向上的任意非零倍 \(tu\)，矩阵乘法给出 \(A(tu)=tAu=2(tu)\)。这样一次核对就管到整条直线上的非零列。
 
 【接手】
 
