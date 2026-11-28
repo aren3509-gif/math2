@@ -1,6 +1,7 @@
 {
-  "holder": null,
-  "since": null,
+  "holder": "GPT",
+  "since": "2026-11-28T19:19:11+08:00",
+  "sessionHash": "a6e38d37125bd7b7c0ca2735eb3f52a5869bb69821d5e8abbafeff6fce956db0",
   "history": [
     {
       "event": "claim",
@@ -764,8 +765,13 @@
       "event": "release",
       "actor": "GPT",
       "at": "2026-11-28T12:21:07+08:00"
+    },
+    {
+      "event": "claim",
+      "actor": "GPT",
+      "at": "2026-11-28T19:19:11+08:00",
+      "previousHolder": null,
+      "reason": null
     }
-  ],
-  "releasedBy": "GPT",
-  "releasedAt": "2026-11-28T12:21:07+08:00"
+  ]
 }
