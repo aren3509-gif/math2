@@ -8,7 +8,8 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from 实发核对 import ARCHIVED_LAYOUT_DIFFERENCE, import_export, message_problems, save_problems
+from 实发核对 import (ARCHIVED_LAYOUT_DIFFERENCE, import_attachment_supplement, import_export,
+                  message_problems, read_report, save_problems)
 
 
 class DeliveryReadback(unittest.TestCase):
@@ -63,6 +64,36 @@ class DeliveryReadback(unittest.TestCase):
         third['消息'][0].update(消息ID='test-3', 正文='测试文字\n\n✅ 第1天·第3条')
         self.assertEqual(self.observe(third), ([], []))
         self.assertEqual(self.blockers(), [])
+
+    def test_first_codex_release_requires_readback(self):
+        issues = save_problems(self.evidence, self.release, lambda day: 1,
+                               new_gpt_releases=[(1, 1)])
+        self.assertIn('第1天·第1条新增 Codex 放行缺平台实发核对', issues)
+
+    def test_codex_inline_reference_preserves_order_and_needs_received_bytes(self):
+        from Codex平台读回 import observed_parts
+        first, second = self.expected[1][0], self.expected[2][0]
+        second['文件'] = '图/示意.png'
+        self.expected[1] = [first, second]
+        data = self.part(1, 1)
+        msg = data['消息'][0]
+        del msg['正文']
+        for name, swapped in [('%E7%A4%BA%E6%84%8F.png', False), ('other.png', True)]:
+            body = f'测试文字\n\n![课堂配图](</work/{name}>)\n\n✅ 第1天·第1条'
+            msg['图文'] = observed_parts(body)
+            issues, unknown = self.observe(data)
+            self.assertEqual(bool(issues), swapped)
+            self.assertTrue(unknown)
+            original = max(self.evidence.rglob('*.json'), key=lambda f: read_report(f)[1])
+            supplement = {'来源': '实收测试附件', '附件': [
+                {'放行流水': 1, '平台消息ID': msg['消息ID'], '图文位置': 2, '附件': self.image.name}]}
+            self.export.write_text(json.dumps(supplement), encoding='utf-8')
+            if swapped:
+                with self.assertRaisesRegex(ValueError, '图片引用与放行不符'):
+                    import_attachment_supplement(self.export, original, self.evidence, self.release)
+            else:
+                import_attachment_supplement(self.export, original, self.evidence, self.release)
+                self.assertNotIn('缺实际附件', ' '.join(self.blockers()))
 
     def test_end_without_readback_not_required(self):
         self.observe(self.part(1, 1))

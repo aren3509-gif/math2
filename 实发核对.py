@@ -7,6 +7,7 @@ import re
 import tempfile
 import time
 from pathlib import Path
+from urllib.parse import unquote
 
 
 def digest(data):
@@ -49,7 +50,11 @@ def observed_message(message, folder):
         if not isinstance(part, dict):
             raise ValueError('图文段格式错误')
         if part.get('类型') == '图':
-            summary.append({'类型': '图', '哈希': attachment_hash(part, folder)})
+            image = {'类型': '图', '哈希': attachment_hash(part, folder)}
+            if '平台图片引用' in part:
+                name = Path(unquote(part['平台图片引用'])).name
+                image['引用文件名指纹'] = digest(name.encode())
+            summary.append(image)
         elif part.get('类型') == '文字' and isinstance(part.get('正文'), str):
             body = part['正文']
             if i == len(parts) - 1:
@@ -117,6 +122,9 @@ def message_problems(day, seq, message, expected, *, archive_check=False, pendin
         issues.append(f'{label}图文顺序或数量不符')
         return issues, unknown
     for n, (source, target) in enumerate(zip(observed, wanted), 1):
+        if '引用文件名指纹' in source and '文件' in target:
+            if source['引用文件名指纹'] != digest(Path(target['文件']).name.encode()):
+                issues.append(f'{label}第{n}段图片引用与放行不符')
         if source['类型'] == '图' and source['哈希'] is None:
             unknown.append(f'{label}第{n}段图片缺实际附件字节或平台SHA256')
             if pending is not None:
@@ -164,7 +172,8 @@ def supplement_report(original, attachments, source, expected):
         if message['消息ID'] != message_id or position > len(message['图文']):
             raise ValueError('补证与原平台消息或图文位置不符')
         part = message['图文'][position - 1]
-        if (part != {'类型': '图', '哈希': None} or not isinstance(actual, str)
+        if (part.get('类型') != '图' or '哈希' not in part or part['哈希'] is not None
+                or not isinstance(actual, str)
                 or not re.fullmatch('[0-9a-f]{64}', actual)):
             raise ValueError('补证只接受原读回缺图的实际SHA256')
         part['哈希'] = actual
@@ -271,7 +280,7 @@ def user_attested(root, expected):
     return ({(3, row['放行流水']) for row in rows} if not problems else set()), problems
 
 
-def save_problems(root, expected, release_count, *, deferred=(), readback_required=None):
+def save_problems(root, expected, release_count, *, deferred=(), readback_required=None, new_gpt_releases=()):
     """readback_required(day, seq) 为假时，该条放行的发出端没有平台读回接口，不要求平台核对；
     已导入的读回照常逐条核对。"""
     latest = {}
@@ -305,6 +314,9 @@ def save_problems(root, expected, release_count, *, deferred=(), readback_requir
                 if number in ids_by_number and ids_by_number[number]['消息ID'] != message_id:
                     problems.append(f'第{day}天·第{seq}条的重叠导出对应不同平台消息ID')
                 ids_by_number[number] = msg
+        for day, seq in new_gpt_releases:
+            if day not in checked_days:
+                problems.append(f'第{day}天·第{seq}条新增 Codex 放行缺平台实发核对')
         for day in sorted(checked_days):
             for seq in range(1, release_count(day) + 1):
                 if (day, seq) not in ids_by_number and (day, seq) not in attested and (

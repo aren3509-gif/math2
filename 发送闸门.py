@@ -5174,6 +5174,18 @@ def print_delivery(body, state=None, parts=None):
             parts[-1] = ('文字', parts[-1][1] + '\n\n' + mk)
         else:
             parts.append(('文字', mk))
+    if state is not None and (session_releases(state)[-1].get('授课权依据') or {}).get('端') == 'GPT':
+        from urllib.parse import quote
+        blocks = []
+        for kind, content in parts:
+            if kind == '图':
+                path = delivery_asset(content).resolve()
+                blocks.append(f'![课堂配图](<{quote(str(path), safe="/")}>)')
+            else:
+                blocks.append(content)
+        print('\n\n'.join(blocks))
+        print('—— 发送结束 ——')
+        return
     for kind, content in parts:
         if kind == '图':
             print(f'〔发图〕{content}')
@@ -5915,6 +5927,7 @@ RULE_DEPENDENCIES = (
     'phone_runtime.py',
     '接收核验.py',
     '工具/仓库续接核验.py',
+    '工具/Codex平台读回.py',
     '系统原件/方案/课堂执行/N1窄屏公式呈现-教师说明.md',
     '系统原件/方案/课堂执行/N1窄屏公式呈现.json',
     '系统原件/方案/课堂执行/N1公式呈现取用.py',
@@ -6853,7 +6866,9 @@ def day_end_problems(files, recon_only=False, defer_attachment_evidence=False):
         except ValueError as exc:
             probs.append(str(exc))
     probs += save_problems(evidence_root, release_evidence, lambda day: len(session_releases(load_session(day))),
-                           deferred=deferred, readback_required=release_needs_readback)
+                           deferred=deferred, readback_required=release_needs_readback,
+                           new_gpt_releases=[(state['天'], e['序号']) for e in new_releases(state)
+                                             if (e.get('授课权依据') or {}).get('端') == 'GPT'] if state else ())
     probs += process_save_problems(files, not recon_only)
     if not state:
         return probs + requirement_wording_problems(state, rules())
