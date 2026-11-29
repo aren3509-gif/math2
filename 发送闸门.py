@@ -1136,7 +1136,7 @@ def intake_display_teaching_baseline(baseline_bytes):
     return baseline_bytes
 
 
-EXAM31_GATE = 'cc0451f64326def195b6bb67b9c13e361ff230d4e81355ea18421273a2802324'
+EXAM31_GATE = 'a7caedf3c33828817e0a0792d6b7cfb3ba3d5ed3b0324cdbcaa7ef9b25d59ff2'
 
 
 @lru_cache(maxsize=4)
@@ -2794,7 +2794,7 @@ def process_packet(args):
         return
     print('逐项给出结论（过、不过、不适用）、依据位置（库内文件:行号）和具体说明。回执留整理后的理由。'
           '考核引文版本填2。同时填写任务摘要、写稿人、审查者、写稿端、审查端、写稿会话、审查会话、考核池长度和考核。'
-          '写稿端与审查端均填本端。将包中的审查材料原样写入回执，写明实际审查者稳定号和审查会话。'
+          '写稿端与审查端均填本端。将包中的审查材料原样写入回执。审查者姓名须附真实独立方式（子代理、独立会话或另一端），另填实际审查者稳定号和审查会话。'
           '本轮未完可续；同批流程材料完成一轮后，改动重审要换人。考核要求与课堂审查相同。')
     print('考核池长度', len(frozen_pool()))
     for kid, (_, body, _) in canaries(digest):
@@ -3670,7 +3670,7 @@ def anchor_windows(name, text):
 EXAM_QUOTE_GROUPS = {
     '坏-F02-代码框.md': {
         '错处': ('5:de2ddbd78ccd6285', '5:34c12eed55354bbf'),
-        '呈现': ('3:cb8fa38dfa0ce214', ('5:6ff8d272b8144f98', '4:e875561b6079b3da', '3:cb8fa38dfa0ce214')),
+        '呈现': ('3:cb8fa38dfa0ce214', ('5:6ff8d272b8144f98', '4:e875561b6079b3da', '3:cb8fa38dfa0ce214', '3:bf56d5ea78c6a25f')),
         '条文编号': ('T019',),
         '条文原句': {'节·讲课框架·五、底线': '19:e2ed71172992ff54'},
     },
