@@ -1,6 +1,7 @@
 """一次生成正式审查包、学生冷读材料、空白回执和教师侧派工。不会登记学生作答或发送课条。"""
 import argparse
 from contextlib import redirect_stdout
+from copy import deepcopy
 import hashlib
 import json
 import os
@@ -14,7 +15,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 import 发送闸门 as gate
 from 合并审查包 import organize_sources, read_source
-from 主控指令 import handoffs, validate_handoffs
+from 主控指令 import handoffs, source_refs, validate_handoffs
 
 
 def digest(data):
@@ -179,12 +180,28 @@ def prepare(args):
                       '冷读输入': {f.name: digest(f.read_bytes()) for f in sorted(student.iterdir())}}
             records.append(record)
             review_ids = tuple(template['逐项'])
-            tasks = handoffs(gate, path=p, header=h, body=body, metadata=record,
+            cold_id = gate.COLD_READ_REQUIREMENT
+            draft_name = record['稿件']
+            reading_files = tuple(reading_by_draft[draft_name]) if len(inputs) > 1 else None
+            review_files = [*(reading_files or (packet.name,)), f'{folder.name}/空白回执.json']
+            if cold_id in review_ids:
+                review_files.append('本版已过冷读原件')
+            expected_inputs = {
+                '主控': [draft_name, packet.name, '批次.json'],
+                '作者': [draft_name, *deepcopy(source_refs(gate, h))],
+                '独审': review_files,
+            }
+            tasks = handoffs(gate, path=p, header=h, body=body, metadata=deepcopy(record),
                              student_files=tuple(record['冷读输入']), packet_name=packet.name,
                              review_ids=review_ids, fixed=args.封存, item_folder=folder.name,
-                             reading_manifest=reading_by_draft.get(record['稿件']))
-            validate_handoffs(tasks, review_ids=review_ids, cold_id=gate.COLD_READ_REQUIREMENT,
-                              binding=record)
+                             reading_manifest=reading_files)
+            try:
+                validate_handoffs(tasks, review_ids=review_ids, cold_id=cold_id, binding=record)
+                for role, allowed in expected_inputs.items():
+                    if tasks[role]['可见输入'] != allowed:
+                        raise ValueError(f'{role}派工的可见输入与本稿授权材料或顺序不一致')
+            except ValueError as error:
+                raise ValueError(f'{p.name}：{error}') from error
             task_folder = folder / '派工'
             task_folder.mkdir()
             draft_task_paths = {}
