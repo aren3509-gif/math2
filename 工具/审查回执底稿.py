@@ -1,5 +1,6 @@
 """从闸门生成的单稿审查包提取空白回执。用法：审查回执底稿.py 审查包文件 > 临时底稿.json。"""
 import argparse
+from collections import Counter
 import hashlib
 import json
 import re
@@ -55,6 +56,15 @@ def make_template(packet):
             '发现的问题': []}
 
 
+def current_packet_problems(template, gate):
+    problems = []
+    if template.get('考核引文版本') != 2:
+        problems.append('本次新提交须用当前审查包，并照包填写考核引文版本')
+    if template['考核池长度'] != len(gate.frozen_pool()):
+        problems.append('本次新提交须用当前考核池的正式审查包')
+    return problems
+
+
 def check_citations(packet, template, review, *, submission=False):
     """核对自写回执的引用和依据，仅报告位置，不修改回执或判考核。"""
     root = Path(__file__).resolve().parents[1]
@@ -72,6 +82,12 @@ def check_citations(packet, template, review, *, submission=False):
     points = dict(gate.checkpoints(body, header, gate.sections(body), ctx))
     problems = []
     if submission:
+        problems.extend(current_packet_problems(template, gate))
+        if review.get('考核引文版本') != template.get('考核引文版本'):
+            problems.append('回执的考核引文版本须与正式审查包一致')
+        size = template['考核池长度']
+        if type(review.get('考核池长度')) is not int or review['考核池长度'] != size:
+            problems.append('本次新提交须用当前考核池长度，并与正式审查包一致')
         author = review.get('写稿会话')
         reader = review.get('审查会话')
         for field in ('写稿人', '审查者', '审查者稳定号', '审查会话', '写稿会话'):
@@ -130,6 +146,7 @@ def check_citations(packet, template, review, *, submission=False):
             issue = gate.process_evidence(answer)
             if issue:
                 problems.append(f'{key}：{issue}')
+    own_points = Counter()
     for key, fields in template['逐处'].items():
         answer = review.get('逐处', {}).get(key, {})
         if not isinstance(answer, dict):
@@ -151,8 +168,25 @@ def check_citations(packet, template, review, *, submission=False):
             issue = gate.wording_evidence_problem(answer, content)
         if not issue and '含义依据' in fields:
             issue = gate.meaning_basis_problem(answer, content, body)
+        if not issue and submission:
+            # 与正式闸S25的逐处检验一致。仅核公开正文和自写依据。
+            own = gate.norm(re.sub(r'[“「][^”」]*[”」]', '', why))
+            for quote in (gate.norm(content), gate.norm(content)[:40], gate.norm(key)):
+                own = own.replace(quote, '')
+            own = re.sub(r'[0-9０-９]+', '', own)
+            if own and not key.startswith('术语-'):
+                own_points[own] += 1
+            if len(own) < 6:
+                issue = '除所引原文外，请写本处的条件、出处或复算'
         if issue:
             problems.append(f'{key}：{issue}')
+    if submission:
+        if any(count > 2 for count in own_points.values()):
+            problems.append('至少三处套用同一句依据，请逐处核对原文并写出各自的条件、出处或复算')
+        quotes = [gate.norm(a['引用']) for a in review['逐项'].values()
+                  if isinstance(a, dict) and a.get('结论') == '过' and isinstance(a.get('引用'), str) and a['引用']]
+        if len(quotes) >= 3 and max(Counter(quotes).values()) * 2 > len(quotes):
+            problems.append('过半逐项使用同一处引用，请核对每一项各自由哪段原文支持')
     return problems
 
 
@@ -160,12 +194,19 @@ if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('审查包', type=Path)
     mode = parser.add_mutually_exclusive_group()
+    mode.add_argument('--新审底稿', action='store_true', help='派新审前核对当前考核材料，并输出空白回执')
     mode.add_argument('--交前核对', type=Path, metavar='自写回执', help='检查身份、逐项填写与引用。只读，不读取自写考核答案、不判整稿')
     mode.add_argument('--核引用', type=Path, metavar='自写回执', help='只读核对原文定位、出处及逐处依据格式；不判考核或整稿')
     args = parser.parse_args()
     try:
         packet = args.审查包.read_text(encoding='utf-8')
         template = make_template(packet)
+        if args.新审底稿:
+            sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+            import 发送闸门 as gate
+            problems = current_packet_problems(template, gate)
+            if problems:
+                parser.exit(1, '\n'.join(problems) + '\n')
         if args.核引用 or args.交前核对:
             source = args.核引用 or args.交前核对
             review = json.loads(source.read_text(encoding='utf-8'))
