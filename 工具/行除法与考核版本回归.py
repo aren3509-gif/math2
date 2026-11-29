@@ -70,5 +70,65 @@ class RowDivisionTests(unittest.TestCase):
                     self.assertEqual(gate.canaries(digest, size), [('K1', expected[first]), ('K2', expected[second])])
 
 
+class SingleCaseReplacementTests(unittest.TestCase):
+    retired = '坏-S14-操作无目的.md'
+    replacement = '坏-净题复验要求点出方法.md'
+
+    def test_equivalent_papers_and_history(self):
+        effective = len(gate.frozen_pool()[:30]) - 1
+        for i in range(effective):
+            for offset in range(effective - 1):
+                digest = f'{i:08x}{offset:08x}' + '0' * 48
+                old = gate.canaries(digest, 30)
+                updated = gate.canaries(digest, 31)
+                affected = any(row[0] == self.retired for _, row in old)
+                self.assertEqual([(k, self.replacement if row[0] == self.retired else row[0])
+                                  for k, row in old], [(k, row[0]) for k, row in updated])
+                self.assertEqual(gate.current_exam(digest, 30), not affected)
+                self.assertTrue(gate.current_exam(digest, 30, historical=True))
+                self.assertTrue(gate.current_exam(digest, 31))
+        for wrong in (None, '30', 29, 32, True, 30.0):
+            self.assertFalse(gate.current_exam(digest, wrong))
+
+    def test_exact_rule_boundary(self):
+        r = gate.RULES.read_bytes()
+        b = gate.RULE_FILE_BASELINE.read_bytes()
+        old_rules, old_baseline = gate.exam31_previous_bundle(r, b)
+        for typ in [None, '事务', '讲解', '净题', '核答']:
+            extra = [{'编号': '测试', '要求': '核验适用范围', '适用': ['讲解']}]
+            self.assertEqual(gate.version_digest(r, gate.TERMS.read_bytes(), b, extra, typ),
+                             gate.version_digest(old_rules, gate.TERMS.read_bytes(), old_baseline, extra, typ))
+        self.assertIsNone(gate.exam31_previous_bundle(r + b' ', b))
+        self.assertIsNone(gate.exam31_previous_bundle(r, b + b' '))
+
+    def test_case_and_neutral_control(self):
+        for name, codes in [(self.replacement, ['闸S11']), ('好-净题复验.md', [])]:
+            path = gate.REGRESS_DIR / name
+            header, _ = gate.parse_draft(path.read_text())
+            r = gate.gate_one(path, gate.case_state(header), regression=True, simulate=True, review=False)[0]
+            self.assertEqual([code for code, _ in r.errors], codes)
+        protected = gate.frozen_pool()[-1]
+        self.assertEqual(protected[0], self.replacement)
+        # 临时内存只检考核判据，不创建可用的正式回执。
+        digest = next(f'{i:08x}' + '0' * 56 for i in range(30)
+                      if gate.canaries(f'{i:08x}' + '0' * 56, 31)[0][1] == protected)
+        name, excerpt, source = protected
+        text = gate.anchor_windows(name, excerpt)[0]
+        ids = sorted(gate.canary_accept(name, source) & set(gate.written_items()))
+        readable = [i for i in ids if gate.canary_ids(i) == {i}]
+        self.assertGreaterEqual(len(readable), 2)
+        unrelated = [f'T{i:03d}' for i in range(1, 30) if f'T{i:03d}' not in ids]
+        for verdict, description, ok in [
+                ('不过', text + readable[0], True),
+                ('不过', text + readable[1], True),
+                ('过', text + readable[0], False),
+                ('不过', text + unrelated[0], False),
+                ('不过', readable[0], False),
+                ('不过', text + readable[0] + ' '.join(unrelated[:8]), False)]:
+            record = {'考核池长度': 31, '考核': {'K1': {'结论': verdict, '说明': description}}}
+            problems = gate.review_identity_problems(record, digest)
+            self.assertEqual(not any('考核 K1' in reason for _, reason in problems), ok)
+
+
 if __name__ == '__main__':
     unittest.main()

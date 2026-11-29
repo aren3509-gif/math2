@@ -74,6 +74,10 @@ def check_citations(packet, template, review):
         answer = review.get('逐项', {}).get(key, {})
         if not isinstance(answer, dict):
             raise ValueError(f'{key} 的回执须为对象')
+        if key in gate.READTHROUGH_IDS and answer.get('结论') == '过':
+            issue = gate.readthrough_problem(answer, gate.readthrough_blocks(body, ctx['state']))
+            if issue:
+                problems.append(f'{key}：{issue}')
         if '依据位置' in fields and answer.get('结论') in ('过', '不适用'):
             issue = gate.process_evidence(answer)
             if issue:

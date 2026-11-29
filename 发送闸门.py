@@ -1136,7 +1136,39 @@ def intake_display_teaching_baseline(baseline_bytes):
     return baseline_bytes
 
 
+EXAM31_GATE = '3f99749098504f158dc89edaf5aeac88c431ba364518e32e9b8ad71c51290d68'
+
+
+@lru_cache(maxsize=4)
+def exam31_previous_bundle(rules_bytes, baseline_bytes):
+    """仅对这次考核更正沿用教学规则版本；考卷是否等价另按抽到的两题核对。"""
+    if sha256(rules_bytes) != 'bfa6ca6dd706ba451e4460d9fc5b93822b97f8089cef9c1df029adf7fa5ef234':
+        return None
+    source = (ROOT / '发送闸门.py').read_bytes()
+    marker = f"EXAM31_GATE = '{EXAM31_GATE}'".encode()
+    normalized = source.replace(marker, b"EXAM31_GATE = '" + b'0' * 64 + b"'", 1)
+    if sha256(normalized) != EXAM31_GATE:
+        return None
+    original_baseline = baseline_bytes.replace(sha256(source).encode(),
+        b'9c3b536afd7ea5fc570085bcb780fdd1d4597c29795ea77105acfab33410fa83', 1)
+    original_baseline = original_baseline.replace(sha256(rules_bytes).encode(),
+        b'ea0a169f8b0420a1c550ce15433f8e2ef8871d5741c76695a540d48528dcd5f8', 1)
+    if sha256(original_baseline) != 'a839ca8a1f495ade574dd2771de4982ecd41ee3f56ec05a6816d81bb866585eb':
+        return None
+    previous = json.loads(rules_bytes)
+    new = previous['考核池'].pop()
+    del previous['考核锚点指纹'][new]
+    del previous['考核样例更正']['坏-S14-操作无目的.md']
+    original_rules = (json.dumps(previous, ensure_ascii=False, indent=1) + '\n').encode()
+    if sha256(original_rules) != 'ea0a169f8b0420a1c550ce15433f8e2ef8871d5741c76695a540d48528dcd5f8':
+        return None
+    return original_rules, original_baseline
+
+
 def version_digest(rules_bytes, terms_bytes, baseline_bytes, extra, typ=None):
+    previous = exam31_previous_bundle(rules_bytes, baseline_bytes)
+    if previous:
+        rules_bytes, baseline_bytes = previous
     if typ is not None and extra:
         # 先按与授课相同的规则解析替换和旧项迁移，再对本类型有效的条文取指纹。
         # 旧要求可能无编号，运行时审查清单中的 N 编号也必须一致。
@@ -3286,6 +3318,19 @@ def canaries(digest, n=None):
     return [('K1', pool[i]), ('K2', pool[j])]
 
 
+def current_exam(digest, size, *, historical=False):
+    current = len(frozen_pool())
+    if type(size) is not int:
+        return False
+    if size == current:
+        return True
+    if size != 30 or current != 31 or not exam31_previous_bundle(RULES.read_bytes(), RULE_FILE_BASELINE.read_bytes()):
+        return False
+    if not isinstance(digest, str) or not re.fullmatch('[0-9a-f]{64}', digest):
+        return False
+    return historical or canaries(digest, size) == canaries(digest, current)
+
+
 def q_sources(rl):
     """审查项 → 它负责的写明条目编号（来自对照表），给审查者对着原文审。"""
     out = {}
@@ -3309,10 +3354,13 @@ def review_bindings(path, version, actor=None):
     return bindings
 
 
-def binding_problems(path, recorded, version, actor=None):
+def binding_problems(path, recorded, version, actor=None, *, historical=False):
     if recorded != review_bindings(path, version, actor):
         return [('闸S24', '审查记录未绑定或封存/放行后已变化，要重新审查、封存后取用')]
-    return cross_review_problems([load_json(f, {}) for f in review_files(path, version, actor)])
+    reviews = [load_json(f, {}) for f in review_files(path, version, actor)]
+    if not historical and any(not current_exam(rv.get('草稿哈希'), rv.get('考核池长度')) for rv in reviews):
+        return [('闸S24', '本次成品的考核题已更正，须按新包独立审查。')]
+    return cross_review_problems(reviews)
 
 
 def cross_review_problems(reviews):
@@ -3701,7 +3749,7 @@ def validate_review(rv, digest, body, header, secs, typ, ctx):
     version = ctx.get('本稿回执版本') or ctx.get('已核历史版本') or rules_version(ctx.get('state', {}).get('新要求'), typ)
     if rv.get('审查版本') != 2 or rv.get('规则版本') != version:
         errs.append(('闸S24', '需要审查版本2，且规则版本须与本次审查包一致'))
-    if rv.get('考核池长度') != len(frozen_pool()):
+    if not current_exam(digest, rv.get('考核池长度'), historical=bool(ctx.get('已核历史版本'))):
         errs.append(('闸S24', '本次新审查的考核池长度必须照当前审查包填写；历史放行按固定旧证据核验'))
     side, rside = rv.get('写稿端'), rv.get('审查端')
     author_session, reviewer_session = rv.get('写稿会话', ''), rv.get('审查会话', '')
@@ -6843,7 +6891,7 @@ def replay_problems(state):
         if needs_review(h.get('类型'), pre, package=package):
             actor = e['授课权依据']['端']  # replay_one 已核回对应提交的实际持权端
             probs.extend(f'放行第{e.get("序号")}条：{msg}' for _, msg in
-                         binding_problems(f, e.get('审查绑定'), e.get('规则版本'), actor))
+                         binding_problems(f, e.get('审查绑定'), e.get('规则版本'), actor, historical=True))
             ok = 0
             sessions = set()
             for rf in review_files(f, e.get('规则版本'), actor):
