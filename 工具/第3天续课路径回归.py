@@ -11,7 +11,7 @@ from unittest.mock import patch
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import 发送闸门 as gate
 
-BASE = 'fc2a9a8325cdb565b18113995e7270ec9849e7b5'
+BASE = 'e5075445c5c1cbc9d4f2d1d10abe25f1144540c0'
 FEEDBACK = '【核答】\n隔离测试。\n\n【规范答卷】\n隔离测试。'
 SUMMARY = '【小总结】\n隔离测试。\n\n【段尾】\n隔离测试。'
 
@@ -141,7 +141,7 @@ def check_reissue_help(state, folder):
     scope = dict(事件='D03-concept-03', 段=5, 原条=17)
     opened = dict(state, 开课记录=[{'原号续课': scope}])
     reissue = dict(类型='重讲', 天='3', 事件=scope['事件'], 段='5', 重发原条='17')
-    original = next((gate.SESSION_DIR / '草稿/第03天').glob('36-*.md'))
+    original = gate.SESSION_DIR / '草稿/第03天/44-D03-concept-03-5-第17条修订候选.md'
     raw = original.read_text()
     header, delimiter, body = raw.partition('\n---\n')
     require(bool(delimiter), '原第17条缺少稿头')
@@ -157,8 +157,7 @@ def check_reissue_help(state, folder):
                        (['改改第17条然后重新输出'], True), (['重新输出第19条'], False),
                        (['别发', '重新输出第17条'], False), *[([q], False) for q in ambiguous]]:
         draft = dict(reissue, 学生原话=quotes)
-        with patch.object(gate, 'registered_reissue_scope', return_value=scope):
-            require(gate.registered_reissue_draft(opened, draft) == ok, ('原号准入', quotes))
+        require(gate.registered_reissue_draft(opened, draft) == ok, ('原号准入', quotes))
         require((not gate.reissue_problem(draft, opened)) == ok, ('原号检查', quotes))
     examples.extend((quote, unknown, True) for quote in ambiguous)
     path = folder / '测试事务.md'
@@ -172,16 +171,27 @@ def check_reissue_help(state, folder):
                     '未审查的口令说明不应放行')
 
 
+@lru_cache(maxsize=None)
+def snapshot_json(path):
+    data = subprocess.check_output(['git', 'show', f'{BASE}:{path}'], cwd=gate.ROOT)
+    return json.loads(data)
+
+
 def main():
-    data = subprocess.check_output(['git', 'show', BASE + ':发送闸门/会话/第03天.json'], cwd=gate.ROOT)
-    state = json.loads(data)
-    # 已发试题由真实开课/重发测试另核，此处从同段重发后交答开始。
-    released = dict(state['放行'][-1], 类型='重讲', 课堂条号=17, 序号=state['放行'][-1]['序号'] + 1)
+    state = copy.deepcopy(snapshot_json('发送闸门/会话/第03天.json'))
+    task = snapshot_json('系统原件/学习记录/系统状态.json')['currentTask']
+    # 从同一保存点核登记、历史放行和本轮截止流水，只在临时内存模拟一次新重发。
+    previous = next(e for e in reversed(state['放行'])
+                    if e['类型'] == '重讲' and gate.classroom_number(e) == 17)
+    released = dict(previous, 序号=state['放行'][-1]['序号'] + 1)
     with tempfile.TemporaryDirectory(dir=gate.ROOT) as folder:
         (Path(folder) / '.gitignore').write_text('*\n')
-        task = json.loads(subprocess.check_output(['git', 'show', BASE + ':系统原件/学习记录/系统状态.json'], cwd=gate.ROOT))['currentTask']
-        with patch.object(gate, 'system_task', return_value=task):
+        with patch.object(gate, 'system_task', return_value=task), patch.object(gate, 'head_json', snapshot_json):
+            require(gate.outstanding_reissue(state, task['pendingClassroomReissue']), '快照缺本轮重发登记')
             check_reissue_help(state, Path(folder))
+            pending = dict(task['pendingClassroomReissue'], afterRelease=34)
+            with patch.object(gate, 'system_task', return_value=dict(task, pendingClassroomReissue=pending)):
+                require(gate.registered_reissue_scope(state) is None, '旧登记截止流水不能替代本轮登记')
         state['放行'].append(released)
         audit = RouteCheck(Path(folder))
         # 同一轮验收的题库、站卡与登记原话只读；缓存不依赖学生提交的选题策略查询。
