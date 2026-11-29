@@ -1,0 +1,9 @@
+第3天演练隔离核验通过。
+未能准备送审材料：23-D03-question-05-1-讲解.md [闸S02] 段首缺用途句：说清学什么、学完能解决哪一类题（服务哪道真题）
+23-D03-question-05-1-讲解.md [闸S36] 把一道题拆成几步讲时，要先说一句“考场上写成一条连等式”，并在规范答卷给连等版
+Traceback (most recent call last):
+  File "/tmp/d3audit/本轮同源封存当前稿.py", line 19, in <module>
+    subprocess.run(cmd,cwd=box,env=dict(os.environ,MATH2_CHROMIUM='/usr/bin/chromium'),check=True)
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3', '-B', '工具/送审准备.py', '--封存', '--验手机', '--稿', '发送闸门/备课/第03天/修订/23-D03-question-05-1-讲解.md', '/tmp/d3audit/23两份原卷合并返修/修前包/1/学生冷读/已学词.txt', '/tmp/d3audit/23两份原卷合并返修/修前包/1/学生冷读/学生原话.txt', '--输出', '/tmp/d3audit/23两份原卷合并返修/新版/送审']' returned non-zero exit status 1.
