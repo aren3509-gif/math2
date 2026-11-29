@@ -240,7 +240,13 @@ def verify_two_stage(output, index, record, needs_cold):
         folder = Path(opening['交付目录'])
         assert set(p.name for p in folder.iterdir()) == set(record['独审首读顺序'])
         ticket = opening['本人顺读件绑定']
-        first = save(f'{index}-{reviewer}首读.json', {**ticket,'实际顺序':'测试夹具按正文读图并复算','首个障碍':'无'})
+        order = '测试夹具按正文读图并复算' if reviewer == '甲' else ['先按正文读图', '再复算']
+        if index == 1 and reviewer == '乙':
+            for invalid in ([], ['先读正文', ' '], {'步骤': '读图'}):
+                bad = save('坏顺序.json', {**ticket, '实际顺序': invalid, '首个障碍': '无'})
+                run('后卷', reviewer, '--顺读件', bad, '--写稿身份', author, *cold_args, failure='实际顺序须为')
+                assert not (folder.parent/'本人首次顺读件.json').exists() and not (folder.parent/'后卷').exists()
+        first = save(f'{index}-{reviewer}首读.json', {**ticket, '实际顺序': order, '首个障碍': '无'})
         args = ['--顺读件', first, '--写稿身份', author, *cold_args]
         if reviewer == '乙':
             run('后卷',reviewer,'--顺读件',output/f'{index}-甲首读.json','--写稿身份',author,*cold_args,failure='错稿错人')
@@ -285,7 +291,7 @@ def verify_two_stage(output, index, record, needs_cold):
         assert re.findall(r'^## 草稿 (.+)$',packet,re.M) == [record['稿件']]
         assert (folder.parent/'本人首次顺读件.json').read_bytes() == first.read_bytes()
         assert full == run('后卷',reviewer,*args)
-        first.write_text(first.read_text().replace('测试夹具按正文读图并复算','更改过的首次记录'))
+        save(first.name, {**load(first), '实际顺序': '更改过的首次记录'})
         run('后卷',reviewer,*args,failure='已有不同的首次提交')
     print(f'第{index}稿两名独审分别完成两阶段；错人、提前、缺件、覆盖首件拦截和重试恢复通过。')
 

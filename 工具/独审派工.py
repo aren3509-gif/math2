@@ -169,7 +169,7 @@ def dispatch(gate, a):
     if a.阶段 == '首读':
         publish(home / '首读材料', visible)
         return {'交付目录': str(home / '首读材料'), '仅交付': names, '本人顺读件绑定': ticket,
-                '指令': '只交正文和各图。请本人另写实际顺序、首个障碍（无则填无）及上述绑定后交回。'}
+                '指令': '只交正文和各图。请本人将上述绑定字段逐项放在回执顶层，另写实际顺序（非空文字或逐步文字列表）及首个障碍（文字，无则填无）。'}
     if not a.顺读件 or not a.写稿身份:
         raise ValueError('后卷须提交本人顺读件及本稿写稿身份')
     first_folder = home / '首读材料'
@@ -179,9 +179,15 @@ def dispatch(gate, a):
     # 固定本次读取的字节，校验和独占留存针对同一原件。
     first = a.顺读件.read_bytes()
     reading = json.loads(first)
-    if not isinstance(reading, dict) or any(reading.get(k) != v for k,v in ticket.items()) or any(
-            not isinstance(reading.get(k), str) or not reading[k].strip() for k in ('实际顺序','首个障碍')):
-        raise ValueError('本人首读件缺实际顺序、首个障碍或错稿错人')
+    if not isinstance(reading, dict) or any(reading.get(k) != v for k, v in ticket.items()):
+        raise ValueError('本人首读件与登记不符：错稿错人或输入已变')
+    order = reading.get('实际顺序')
+    steps = order if isinstance(order, list) else [order]
+    if not steps or not all(isinstance(step, str) and step.strip() for step in steps):
+        raise ValueError('实际顺序须为非空文字或逐步文字列表')
+    obstacle = reading.get('首个障碍')
+    if not isinstance(obstacle, str) or not obstacle.strip():
+        raise ValueError('首个障碍须写明具体文字，无则填“无”')
     with TemporaryDirectory(dir=home) as tmp:
         source = Path(tmp) / '首读件.json'
         source.write_bytes(first)
