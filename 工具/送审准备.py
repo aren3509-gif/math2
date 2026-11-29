@@ -87,6 +87,37 @@ def check_fixed(day, selected, requirements, actor):
         raise ValueError('\n'.join(errors))
 
 
+
+STEP_HEADING = re.compile(r'^[ \t]*(?:#{1,6}[ \t]*)?第[一二三四五六七八九十\d]+步', re.M)
+EXAM_CONTEXT = r'(?:考场|答卷)(?![^。！？；.!?;\n]*(?:不必|不要|不可|不应|不用|无需|不能|不宜|无须))'
+EXAM_CHAIN = re.compile(EXAM_CONTEXT + r'[^。！？；.!?;\n]*?(?:写(?:成|作|为)?|连成|合成)[^。！？；.!?;\n]*?连等')
+CHAIN_OF_STEPS = re.compile(
+    EXAM_CONTEXT + r'[^。！？；.!?;\n]*?(?:把|将)(?:这些|这[两几二2]|上述|以上|前[面述])'
+    r'[^。！？；.!?;\n]{0,16}?(?:步|次(?:计算|运算|乘法|变形))'
+    r'[^。！？；.!?;\n]{0,16}?(?:写|连|合|成)[^。！？；.!?;\n]{0,16}?连等'
+)
+
+
+def check_chain_notice(header, body):
+    """Q21 初筛能从明文证实是同一条连等的跨步讲解。"""
+    if header.get('类型') not in ('讲解', '重讲') or not header.get('原题'):
+        return
+    # 原正文顺序与待发图文一致。图保留占位，图片替代字、公式和隐藏注释不作提示。
+    visible = gate.plain_text(re.sub(r'<!--.*?(?:-->|\Z)', '', body, flags=re.S))
+    prefix = []
+    for section, _, content in gate.sections(visible):
+        if section in ('段首', '题目', '思路'):
+            prefix.append(content)
+        if section != '步骤':
+            continue
+        headings = list(STEP_HEADING.finditer(content))
+        # 只有后文说把前面几步写成同一条连等，才能区别于多个各自成立的任务。
+        if len(headings) < 2 or not CHAIN_OF_STEPS.search(content, headings[0].end()):
+            continue
+        if not EXAM_CHAIN.search('\n'.join([*prefix, content[:headings[0].start()]])):
+            raise ValueError('[Q21/T049] 正文已把同一条考场连等拆成多步讲。请在第一步标题前先说明考场连等写法。')
+
+
 def prepare(args):
     start = time.monotonic()
     inputs = [(Path(name).resolve(), Path(terms).read_bytes(), Path(feedback).read_bytes())
@@ -109,6 +140,7 @@ def prepare(args):
     for path, _, _ in inputs:
         header, body = gate.parse_draft(path.read_text(encoding='utf-8'))
         try:
+            check_chain_notice(header, body)
             scopes[path] = delivery_scope(gate, path, header, body, state, args.封存)
         except ValueError as error:
             raise ValueError(f'{path.name}：{error}') from error

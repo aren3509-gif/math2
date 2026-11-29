@@ -1151,17 +1151,41 @@ PRE_EXAM_CITATION_GATE_SHA256 = '3842700e511ba1cec32b04151be97ab20068ba1eddfe332
 PRE_EXAM_CITATION_BASELINE_SHA256 = 'a2694b38de6b4c632e07fadeb87f2e83dddb918c3b7abe9c929db2d9e8735989'
 
 
+ANSWER_SLOT_GATE_SHA256 = 'c8fa25cee311fe7ca1ef7c629f26b5dc0b344859113d41212142f11cc64a1c1a'
+PRE_ANSWER_SLOT_GATE_SHA256 = 'feb463d1c807e0fe58f8d097d6ae3b5767afefc2a1a8165126a3eb3fefd237ae'
+PRE_ANSWER_SLOT_BASELINE_SHA256 = '8444c47c4af6e55ae34185f6285447d3e9ba8bd73c4f717c3a5011b9806397d1'
+
+
+def answer_slot_gate_signed(source):
+    marker = f"ANSWER_SLOT_GATE_SHA256 = '{ANSWER_SLOT_GATE_SHA256}'".encode()
+    normalized = source.replace(marker, b"ANSWER_SLOT_GATE_SHA256 = '" + b'0' * 64 + b"'", 1)
+    return sha256(normalized) == ANSWER_SLOT_GATE_SHA256
+
+
+def answer_slot_previous_baseline(source, baseline):
+    # 只改变题干中单选答题空的定界符对照。待发字节与考核不变。
+    if answer_slot_gate_signed(source):
+        previous = baseline.replace(sha256(source).encode(), PRE_ANSWER_SLOT_GATE_SHA256.encode(), 1)
+        if sha256(previous) == PRE_ANSWER_SLOT_BASELINE_SHA256:
+            return previous
+    return baseline
+
+
 def exam_citation_signed(source):
     marker = f"EXAM_CITATION_GATE_SHA256 = '{EXAM_CITATION_GATE_SHA256}'".encode()
     normalized = source.replace(marker, b"EXAM_CITATION_GATE_SHA256 = '" + b'0' * 64 + b"'", 1)
-    return sha256(normalized) == EXAM_CITATION_GATE_SHA256
+    return sha256(normalized) == EXAM_CITATION_GATE_SHA256 or answer_slot_gate_signed(source)
 
 
 @lru_cache(maxsize=4)
 def current_exam_citation_bundle(source, baseline):
     if not exam_citation_signed(source):
         return None
-    previous = baseline.replace(sha256(source).encode(), PRE_EXAM_CITATION_GATE_SHA256.encode(), 1)
+    gate_hash = sha256(source)
+    if answer_slot_gate_signed(source):
+        baseline = answer_slot_previous_baseline(source, baseline)
+        gate_hash = PRE_ANSWER_SLOT_GATE_SHA256
+    previous = baseline.replace(gate_hash.encode(), PRE_EXAM_CITATION_GATE_SHA256.encode(), 1)
     if previous != baseline and sha256(previous) == PRE_EXAM_CITATION_BASELINE_SHA256:
         return previous
     return None
@@ -1231,6 +1255,7 @@ def exam31_previous_bundle(rules_bytes, baseline_bytes):
 
 
 def version_digest(rules_bytes, terms_bytes, baseline_bytes, extra, typ=None):
+    baseline_bytes = answer_slot_previous_baseline((ROOT / '发送闸门.py').read_bytes(), baseline_bytes)
     previous = exam31_previous_bundle(rules_bytes, baseline_bytes)
     if previous:
         rules_bytes, baseline_bytes = previous
@@ -1805,8 +1830,14 @@ def run_checks(path, header, body, raw, state, ctx, simulate=False):
                 continue
             required, siblings = question_scope(p['stem'], pid, not modern_scope or signal == pid)
             must_quote = typ in ('讲解', '重讲', '净题')
-            if must_quote and (not required or norm(required) not in norm(body)):
-                R.add('闸S03', f'{pid} 题干不是完整原文（不删、不缩写、不改写、不换数字）')
+            if must_quote:
+                required_text, body_text = norm(required), norm(body)
+                # 单选题末尾“则 A=（ ）。”的 A= 可作普通文字显示。
+                # 只替换索引题干结尾这一对排版定界符，其余题干仍全文逐字比较。
+                slot = '则$A=$()。'
+                alternate = required_text.removesuffix(slot) + '则A=()。' if required_text.endswith(slot) else None
+                if not required_text or (required_text not in body_text and (not alternate or alternate not in body_text)):
+                    R.add('闸S03', f'{pid} 题干不是完整原文（不删、不缩写、不改写、不换数字）')
             if any(_ckey(other) in _ckey(body) for other in siblings):
                 R.add('闸S03', f'{pid} 含本次未释放的其他原问')
             for op in p.get('options', []) if must_quote else ():
