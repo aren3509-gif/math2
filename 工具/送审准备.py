@@ -6,6 +6,7 @@ import hashlib
 import json
 import os
 from pathlib import Path
+import shlex
 import subprocess
 from tempfile import TemporaryDirectory
 import time
@@ -202,6 +203,22 @@ def prepare(args):
                         raise ValueError(f'{role}派工的可见输入与本稿授权材料或顺序不一致')
             except ValueError as error:
                 raise ValueError(f'{p.name}：{error}') from error
+            if cold_id in review_ids:
+                tasks['冷读']['交付JSON'] = {
+                    '审查者': '本人稳定代号',
+                    '审查会话': '本次真实且稳定的独立冷读会话标识',
+                    '逐句': '字符串列表。按顺序写出学生此时要做什么、能否看懂，至少三条不同的具体记录',
+                    '必须改': '字符串列表。没有必改才填 []',
+                    '结论': '只填“过”或“不过”。过须无必改，不过须列出必改',
+                    '输入SHA256': record['冷读输入'],
+                }
+                tasks['主控']['冷读交前核对'] = {
+                    '命令': shlex.join(['python3', '-B', '工具/首次收取审查回执.py', '--冷读交前核对',
+                                         '自写冷读回执.json', str(output / folder.name / student.name)]),
+                    '使用': '将自写冷读回执.json 换成本人实际草卷。通过只表示格式与输入绑定可留存，不等于过冷读。',
+                    '主控绑定复核': '原样留存首件。绑定副本核本稿草稿哈希、前轮冷读者及本次作者和独审身份。',
+                    '可选本稿哈希校验': f"草卷已填写草稿哈希时，可加 --草稿哈希 {record['草稿哈希']}。",
+                }
             task_folder = folder / '派工'
             task_folder.mkdir()
             draft_task_paths = {}
