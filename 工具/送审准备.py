@@ -123,6 +123,9 @@ def prepare(args):
             template = section[1]
             h, body = gate.parse_draft(p.read_text(encoding='utf-8'))
             parts = gate.prepare_delivery(body, state, render=False, actor=owner['端'])
+            for kind, content in parts:
+                if kind == '文字' and any(ch in '¼½¾⅐⅑⅒⅓⅔⅕⅖⅗⅘⅙⅚⅛⅜⅝⅞↉' for ch in content):
+                    raise ValueError(f'{p.name}：学生文字含单字斜排分数，请改为横线分式')
             delivery = gate.delivery_record(parts)
             if gate.delivery_digest(delivery) != template['图文指纹']:
                 raise ValueError(f'{p.name} 图文已变，请重新出包')
