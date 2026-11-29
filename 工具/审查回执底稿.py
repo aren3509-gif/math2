@@ -190,16 +190,54 @@ def check_citations(packet, template, review, *, submission=False):
     return problems
 
 
+def check_process_citations(packet, review):
+    """按已发流程包核对自写回执的公开依据，保留独立审查者的原判。"""
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+    import 发送闸门 as gate
+
+    plan, _ = json.JSONDecoder().raw_decode(packet.lstrip())
+    if not isinstance(plan, dict) or not isinstance(review, dict) or not isinstance(plan.get('逐项'), list):
+        raise ValueError('请提供正式流程审查包和自写回执')
+    if not str(plan.get('审查材料', '')).startswith('流程/'):
+        raise ValueError('输入材料不是流程审查包')
+    for key in ('审查材料', '任务摘要'):
+        if not plan.get(key) or review.get(key) != plan[key]:
+            raise ValueError(f'流程包与回执的{key}不一致')
+    answers = review.get('逐项')
+    if not isinstance(answers, dict) or set(answers) != {q['编号'] for q in plan['逐项']}:
+        return ['回执逐项编号与流程包不一致']
+    problems = []
+    for question in plan['逐项']:
+        key = question['编号']
+        answer = answers[key]
+        if not isinstance(answer, dict) or answer.get('结论') not in ('过', '不过', '不适用'):
+            problems.append(f'{key} 缺少独立结论')
+            continue
+        issue = gate.process_evidence(answer)
+        if not issue and question.get('时机') == '原件落实' and answer['结论'] != '不过':
+            issue = gate.requirement_source_evidence(answer)
+        if issue:
+            problems.append(f'{key}：{issue}')
+    return problems
+
+
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('审查包', type=Path)
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument('--新审底稿', action='store_true', help='派新审前核对当前考核材料，并输出空白回执')
+    mode.add_argument('--流程交前核对', type=Path, metavar='自写流程回执', help='只读核对流程包身份、逐项编号及所引文件行号')
     mode.add_argument('--交前核对', type=Path, metavar='自写回执', help='检查身份、逐项填写与引用。只读，不读取自写考核答案、不判整稿')
     mode.add_argument('--核引用', type=Path, metavar='自写回执', help='只读核对原文定位、出处及逐处依据格式；不判考核或整稿')
     args = parser.parse_args()
     try:
         packet = args.审查包.read_text(encoding='utf-8')
+        if args.流程交前核对:
+            review = json.loads(args.流程交前核对.read_bytes())
+            problems = check_process_citations(packet, review)
+            if problems:
+                parser.exit(1, '\n'.join(problems) + '\n')
+            parser.exit(0, '流程包与所引依据核对通过。\n')
         template = make_template(packet)
         if args.新审底稿:
             sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
