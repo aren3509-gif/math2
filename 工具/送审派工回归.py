@@ -3,6 +3,9 @@ from argparse import Namespace
 import json
 import os
 from pathlib import Path
+import re
+import subprocess
+import sys
 from tempfile import TemporaryDirectory, gettempdir
 from unittest.mock import patch
 
@@ -115,6 +118,71 @@ def verify_rejected(output, case, role, index):
     assert not output.exists() and not list(output.parent.iterdir()), f'{case}：留下发布目录或暂存半包'
 
 
+def verify_handoff(work):
+    gate = preparation.gate
+    package = work / '正常单净题/正式审查包.txt'
+    blank = work / '正常单净题/1/空白回执.json'
+    raw = package.read_text()
+    expected = '备课交接·' + gate.preparation_handoff(3)[0][:16]
+    assert expected in load(blank)['逐项']
+    wrong = '备课交接·' + ('0' if expected[-1] != '0' else '1') * 16
+    wrong_packet = work / '旧交接号.txt'
+    missing_packet = work / '无交接号.txt'
+    wrong_packet.write_text(raw.replace(expected, wrong, 1))
+    missing_packet.write_text(re.sub(r'^- ' + re.escape(expected) + r'：.*\n', '', raw, count=1, flags=re.M))
+
+    def check(package, *mode):
+        return subprocess.run([sys.executable, '-B', '工具/审查回执底稿.py', str(package), *mode],
+                              text=True, capture_output=True)
+
+    assert check(package, '--新审底稿').returncode == 0
+    for invalid in (wrong_packet, missing_packet):
+        assert check(invalid).returncode == 0, '历史原件仍应能读取'
+        for mode in (('--新审底稿',), ('--交前核对', str(blank))):
+            result = check(invalid, *mode)
+            assert result.returncode == 1 and expected in result.stderr and '审查包的备课交接编号' in result.stderr
+    for key in (wrong, None):
+        review = load(blank)
+        row = review['逐项'].pop(expected)
+        if key is not None:
+            review['逐项'][key] = row
+        wrong_review = work / '错交接自写草卷.json'
+        wrong_review.write_text(json.dumps(review, ensure_ascii=False))
+        result = check(package, '--交前核对', str(wrong_review))
+        assert result.returncode == 1 and expected in result.stderr and '自写回执的备课交接编号' in result.stderr
+    result = check(package, '--交前核对', str(blank))
+    assert result.returncode == 1 and '缺少真实身份' in result.stderr and '备课交接编号' not in result.stderr
+
+    target = f'{gate.DAY3_DEFERRED_BASE}:交接状态.md'
+    real_run = subprocess.run
+    saved_hash = 'a' * 64
+    with patch.object(gate, 'head_json', return_value={'history': [
+            {'nextPreparationDay': 4, 'handoffSha256': saved_hash, 'at': '回归释放时间'}]}), \
+            patch.object(gate.subprocess, 'run', side_effect=AssertionError('有已存哈希时无需读取文件')):
+        assert gate.preparation_handoff(4)[0] == saved_hash
+    with patch.object(gate, 'head_json', return_value=None), \
+            patch.object(gate.subprocess, 'run', return_value=subprocess.CompletedProcess([], 128, b'', b'')):
+        assert re.fullmatch(r'[0-9a-f]{64}', gate.preparation_handoff(3)[0])
+
+    def missing_git_object(command, *args, **kwargs):
+        if command == ['git', 'show', target]:
+            return subprocess.CompletedProcess(command, 128, b'', b'')
+        return real_run(command, *args, **kwargs)
+
+    output = work / '缺历史' / '发布目标'
+    with patch.object(gate.subprocess, 'run', missing_git_object):
+        try:
+            preparation.prepare(options(output, [QUESTION]))
+        except ValueError as error:
+            assert '第3天' in str(error) and target in str(error) and '重新出包' in str(error)
+        else:
+            raise AssertionError('缺少指定历史仍能出包')
+    assert not output.exists() and not list(output.parent.iterdir())
+    verify_positive(output, [QUESTION])
+    assert (output / '正式审查包.txt').read_bytes() == package.read_bytes()
+    print('备课交接回归通过。缺历史、错号和缺号均拦截，恢复后同稿出包。')
+
+
 def main():
     os.chdir(ROOT)
     state_files = (preparation.gate.session_path(3), preparation.gate.SESSION_DIR / '当前.json',
@@ -127,6 +195,7 @@ def main():
         work = Path(tmp)
         verify_positive(work / '正常双稿', PAIR)
         verify_positive(work / '正常单净题', [QUESTION])
+        verify_handoff(work)
         for case, role, index in CASE_FAILURES:
             verify_rejected(work / case / '发布目标', case, role, index)
             print(f'已拒绝 {case}')

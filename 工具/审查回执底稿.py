@@ -56,12 +56,38 @@ def make_template(packet):
             '发现的问题': []}
 
 
-def current_packet_problems(template, gate):
+HANDOFF_PREFIX = '备课交接·'
+
+
+def handoff_number_problem(items, expected, origin, day):
+    actual = [key for key in items if key.startswith(HANDOFF_PREFIX)]
+    if actual != [expected]:
+        found = '、'.join(actual) if actual else '缺失'
+        return f'第{day}天{origin}的备课交接编号为{found}，应为 {expected}。请用当前交接依据重新出包。'
+    return ''
+
+
+def current_packet_problems(template, gate, draft, header, review=None):
     problems = []
     if template.get('考核引文版本') != 2:
         problems.append('本次新提交须用当前审查包，并照包填写考核引文版本')
     if template['考核池长度'] != len(gate.frozen_pool()):
         problems.append('本次新提交须用当前考核池的正式审查包')
+    path = draft.resolve()
+    if not path.is_relative_to(gate.PREP_DIR):
+        return problems
+    day = int(header['天'])
+    if not path.is_relative_to(gate.PREP_DIR / f'第{day:02d}天'):
+        problems.append('固定稿课次与备课目录不一致，请重新出包')
+    elif day >= 3:
+        expected = HANDOFF_PREFIX + gate.preparation_handoff(day)[0][:16]
+        packet_issue = handoff_number_problem(template['逐项'], expected, '审查包', day)
+        if packet_issue:
+            problems.append(packet_issue)
+        elif review is not None:
+            review_issue = handoff_number_problem(review['逐项'], expected, '自写回执', day)
+            if review_issue:
+                problems.append(review_issue)
     return problems
 
 
@@ -82,7 +108,9 @@ def check_citations(packet, template, review, *, submission=False):
     points = dict(gate.checkpoints(body, header, gate.sections(body), ctx))
     problems = []
     if submission:
-        problems.extend(current_packet_problems(template, gate))
+        problems = current_packet_problems(template, gate, draft, header, review)
+        if problems:
+            return problems
         if review.get('考核引文版本') != template.get('考核引文版本'):
             problems.append('回执的考核引文版本须与正式审查包一致')
         size = template['考核池长度']
@@ -242,7 +270,9 @@ if __name__ == '__main__':
         if args.新审底稿:
             sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
             import 发送闸门 as gate
-            problems = current_packet_problems(template, gate)
+            draft = gate.ROOT / re.search(r'^## 草稿 (.+)$', packet, re.M)[1]
+            header, _ = gate.parse_draft(draft.read_text(encoding='utf-8'))
+            problems = current_packet_problems(template, gate, draft, header)
             if problems:
                 parser.exit(1, '\n'.join(problems) + '\n')
         if args.核引用 or args.交前核对:

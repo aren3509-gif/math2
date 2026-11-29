@@ -1140,7 +1140,7 @@ EXAM31_GATE = 'a7caedf3c33828817e0a0792d6b7cfb3ba3d5ed3b0324cdbcaa7ef9b25d59ff2'
 
 
 # 仅教师命令和只读提示改变时，恢复 bbb6f916 的清单，继续用原来的考核更正规则逐题判断。
-TEACHER_GATE_SHA256 = 'b80b12530f73fbb0adc6bfd4cbb8361f18fc8f4184006b776a681bd91f0608f1'
+TEACHER_GATE_SHA256 = '4603fab20fba6f27e5ca25bacea3182b1cb1cb2d3761742791d9a9986e96a387'
 TEACHER_MODULE_SHA256 = '46383308b04ee4588e48de667373b17328ca4a1b56dffcb9c37ec1b6022409bf'
 PRE_TEACHER_GATE_SHA256 = 'f175908f24afde5970a8faf5a90565d925668b605ef1977b0eed0d1d442632b5'
 
@@ -2912,6 +2912,10 @@ def preparation_handoff(day):
     handoff = ROOT / '交接状态.md'
     # 封存对应已保存的交接。工作区的暂停日结尚未保存时不能使旧证据失效。
     closed = (head_json('授课权.json') or {}).get('history', [])
+    latest = next((entry for entry in reversed(closed)
+                   if entry.get('nextPreparationDay') == day and entry.get('handoffSha256')), None)
+    if latest:
+        return latest['handoffSha256'], f'已保存的交接状态.md（释放时间 {latest["at"]}）'
     day_release = next((entry for entry in reversed(closed)
                         if day in (entry.get('nextPreparationDay'), entry.get('continuingDay'))), None)
     # 这次暂停不产生下一课的备课依据。同一课仍核对暂停前的已封存依据。
@@ -2920,12 +2924,11 @@ def preparation_handoff(day):
         and any(entry.get('continuingDay') == day and entry.get('attachmentEvidenceDeferred') is True
                 for entry in closed)
     ) else 'HEAD'
-    saved = subprocess.run(['git', 'show', basis + ':' + relpath(handoff)], cwd=ROOT, capture_output=True)
+    target = basis + ':' + relpath(handoff)
+    saved = subprocess.run(['git', 'show', target], cwd=ROOT, capture_output=True)
+    if saved.returncode and (basis != 'HEAD' or day_release):
+        raise SystemExit(f'第{day}天缺少已保存的备课交接依据 {target}，请补齐指定提交及文件后重新出包。')
     text = saved.stdout.decode('utf-8-sig') if saved.returncode == 0 else handoff.read_text(encoding='utf-8-sig')
-    latest = next((entry for entry in reversed(closed)
-                   if entry.get('nextPreparationDay') == day and entry.get('handoffSha256')), None)
-    if latest:
-        return latest['handoffSha256'], f'已保存的交接状态.md（释放时间 {latest["at"]}）'
     sections = []
     for block in re.split(r'(?=^## )', text, flags=re.M):
         title = block.splitlines()[0] if block else ''
@@ -2961,7 +2964,7 @@ def review_items(typ, secs, ctx):
     day = int(ctx.get('state', {}).get('天') or 0)
     if (ctx.get('package') and day >= 3 and not ctx.get('仅回归') and not ctx.get('已核历史版本')
             and (not ctx.get('state', {}).get('不取日表') or ctx.get('state', {}).get('仅预演材料'))):
-        digest, source = preparation_handoff(day)
+        digest, source = ctx.get('备课交接依据') or preparation_handoff(day)
         items.append({'编号': '备课交接·' + digest[:16], '流程依据': True, '可不适用': True,
                       '问题': f'依据{source}核本稿。哪项已记录的改进适用于本材料、在哪一处落实？'
                              '若没有适用事项，写明核过的来源和范围。'})
@@ -5631,6 +5634,7 @@ def cmd_packet(args):
                     print_result(path, result)
                     raise SystemExit('先修程序检查指出的问题，再渲染并交独立审查。')
         if args.封存 and day >= 3:
+            ctx['备课交接依据'] = preparation_handoff(day)
             ids = {parse_draft(Path(path).read_text(encoding='utf-8'))[0].get('事件') for path, _ in drafts}
             entries = [e for e in preparation_plan(day)['事件'] if e['事件'] in ids]
             print('课前材料须核现行实际事件、阶段与范围。互斥首稿各自审，规范答卷只在学生实际提交并核答后取。')
