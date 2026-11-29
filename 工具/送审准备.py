@@ -5,6 +5,7 @@ from copy import deepcopy
 import hashlib
 import json
 import os
+import re
 from pathlib import Path
 import shlex
 import subprocess
@@ -16,8 +17,9 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 import 发送闸门 as gate
 from 合并审查包 import organize_sources, read_source
-from 独审派工 import student_display
-from 主控指令 import draft_scope, handoffs, source_refs, validate_handoffs
+from 独审派工 import encode, publish, student_display
+from 审查回执底稿 import current_packet_problems
+from 主控指令 import delivery_scope, draft_scope, handoffs, source_refs, validate_handoffs
 
 
 def digest(data):
@@ -103,6 +105,13 @@ def prepare(args):
     state = gate.load_session(day) or {'天': day}
     if args.封存:
         check_fixed(day, {p for p, _, _ in inputs}, state.get('新要求', []), owner['端'])
+    scopes = {}
+    for path, _, _ in inputs:
+        header, body = gate.parse_draft(path.read_text(encoding='utf-8'))
+        try:
+            scopes[path] = delivery_scope(gate, path, header, body, state, args.封存)
+        except ValueError as error:
+            raise ValueError(f'{path.name}：{error}') from error
     checked = time.monotonic()
     output.parent.mkdir(parents=True, exist_ok=True)
     with TemporaryDirectory(dir=output.parent) as tmp:
@@ -172,6 +181,7 @@ def prepare(args):
                       '版本': template['规则版本'], '图文指纹': template['图文指纹'],
                       '冷读输入': {f.name: digest(f.read_bytes()) for f in sorted(student.iterdir())}}
             record['独审首读顺序'] = order
+            record['课堂投放'] = scopes[p]
             records.append(record)
             review_ids = tuple(template['逐项'])
             cold_id = gate.COLD_READ_REQUIREMENT
@@ -217,11 +227,17 @@ def prepare(args):
             review = tasks['独审']
             review['可见输入'] = [f'{i}/学生冷读/{name}' for name in record['独审首读顺序']]
             review['目标'] = '本人先按学生视角顺读正文和实际图片'
+            review['后卷执行动作'] = review['执行动作']
             review['执行动作'] = ['逐图定位，记本人真实阅读次序、首个理解障碍（无则写无）。']
             review['交付物'] = '绑定本人稳定号、会话及本稿输入哈希的首次顺读件'
             review['权限边界'] = '只交首读命令列出的正文及实际图片。后卷须由同一审者在首读件留存后领取。'
             review['通过条件'] = '本人实读后原样留存顺读件，含实际顺序、首个障碍及本次图文与身份绑定。'
             review['退回处理'] = '保留首次原件并报告实际卡点；复审依正式流程换人。'
+            if args.封存:
+                tasks['主控']['作者返修合单'] = shlex.join([
+                    'python3', '-B', '工具/送审准备.py', '返修', str(output), '--稿序', str(i),
+                    '--首次原件', '第一份正式首次原件.json', '第二份正式首次原件.json',
+                ])
             tasks['主控']['独审两阶段'] = {
                 '入口': shlex.join(['python3','-B','工具/送审准备.py','独审派工','首读',str(output),'--稿序',str(i)]),
                 '首读': '为每名审者分别加 --审查者稳定号 和 --审查会话，交付命令列出的材料。勿附教师身份、冷读回执、逐项或整个批次。',
@@ -254,7 +270,7 @@ def prepare(args):
                 raise ValueError(f'{p.name} 准备期间适用规则有变化')
         if any(digest(p.read_bytes()) != expected for p, expected in bound_images.items()):
             raise ValueError('准备期间图文来源发生变化，请重新出包')
-        report = {'独审派工版本': 1, '固定稿': args.封存, '正式包SHA256': digest(source[0]), '输入': records, '派工': task_paths,
+        report = {'独审派工版本': 2, '固定稿': args.封存, '正式包SHA256': digest(source[0]), '输入': records, '派工': task_paths,
                   '只计程序秒': {'读取与预检': round(checked-start,4), '正式出包': round(official-checked,4),
                             '整理及校验': round(time.monotonic()-official,4)}}
         if previews:
@@ -265,8 +281,246 @@ def prepare(args):
     return report
 
 
+def repair_location(location, body, blocks, images, failed):
+    """Only return anchors that can be checked against this version's delivery."""
+    body = gate.norm(body)
+    text = gate.norm(location)
+    quoted = [gate.norm(quote).rstrip('。.,，;；') for quote in re.findall(r'[“「]([^”」]+)[”」]', location)]
+    quoted = [re.split(r'…|\.{2,}', quote, 1)[0] for quote in quoted]
+    if any(len(quote) < 4 or quote not in body for quote in quoted):
+        return ()
+    anchors = list(quoted)
+    if text and text in body:
+        anchors.append(text)
+    for number in re.findall(r'第(\d+)处', location):
+        index = int(number) - 1
+        if not 0 <= index < len(blocks):
+            return ()
+        anchors.append(gate.norm(blocks[index][2]))
+    for number in re.findall(r'图(\d+)', location):
+        index = int(number) - 1
+        if not 0 <= index < len(images):
+            return ()
+        anchors.append(images[index])
+    anchors.extend(image for image in images if image in location)
+    anchors.extend(gate.norm(item['位置']) for item in failed
+                   if item['位置已核'] and item['编号'] in location)
+    return tuple(anchors)
+
+
+def repair_covers(item, anchors):
+    location = gate.norm(item['位置'] or '').rstrip('。.,，;；')
+    fragments = [
+        gate.norm(quote).rstrip('。.,，;；')
+        for value in (item['原判'].get('说明'), item['原判'].get('依据'))
+        if isinstance(value, str)
+        for quote in re.findall(r'[“「]([^”」]+)[”」]', value)
+    ]
+    return any(len(part) >= 8 and any(part in anchor or anchor in part for anchor in anchors if len(anchor) >= 8)
+               for part in [location, *fragments])
+
+
+def revision_batch(args):
+    batch = args.批次目录.resolve()
+    if batch.is_relative_to(ROOT):
+        raise ValueError('请使用仓外教师送审批次')
+    if not args.首次原件 or len(args.首次原件) == 1:
+        return {'状态': '待齐同版两份正式首次原件'}
+    if len(args.首次原件) != 2:
+        raise ValueError('须提供正好两份正式首次原件')
+    report = json.loads((batch / '批次.json').read_bytes())
+    if not report['固定稿'] or not 1 <= args.稿序 <= len(report['输入']):
+        raise ValueError('返修合单使用固定稿批次内的实际稿序')
+    record = report['输入'][args.稿序 - 1]
+    packet, _, sections = read_source(batch / '正式审查包.txt', report['正式包SHA256'])
+    name, (_, template, *_) = sections[args.稿序 - 1]
+    path = (ROOT / name).resolve()
+    if not path.is_relative_to(gate.PREP_DIR) or name != record['稿件']:
+        raise ValueError('批次中的原稿路径不一致')
+    binding = {key: template[key] for key in ('草稿哈希', '图文指纹', '规则版本', '审查版本')}
+    if any(record[key] != binding[other] for key, other in
+           [('草稿哈希', '草稿哈希'), ('图文指纹', '图文指纹'), ('版本', '规则版本')]):
+        raise ValueError('正式包与批次的同版登记不一致')
+    raw = path.read_text(encoding='utf-8')
+    if digest(raw.encode()) != binding['草稿哈希']:
+        raise ValueError('原稿已变，请用本版正式包从正常入口重新出包')
+    header, body = gate.parse_draft(raw)
+    day = int(header['天'])
+    state = gate.load_session(day) or {'天': day}
+    typ = header['类型']
+    actor = re.search(r'^本次负责出课端：(GPT|Claude)。', packet.decode(), re.M)
+    if not actor or not gate.compatible_version(binding['规则版本'], state.get('新要求'), typ):
+        raise ValueError('正式包缺少负责端或适用规则已变化')
+    problems = current_packet_problems(template, gate, path, header)
+    if problems:
+        raise ValueError('；'.join(problems))
+    actor = actor[1]
+    delivery = gate.delivery_record(gate.prepare_delivery(body, state, render=False, actor=actor))
+    if gate.delivery_digest(delivery) != binding['图文指纹']:
+        raise ValueError('本版实际图文与正式包指纹不一致')
+
+    payloads = [file.read_bytes() for file in args.首次原件]
+    hashes = [digest(payload) for payload in payloads]
+    if hashes[0] == hashes[1]:
+        raise ValueError('同一原件或字节相同的副本只能收一次')
+    reviews = [json.loads(payload) for payload in payloads]
+    identities = []
+    authors = []
+    for review in reviews:
+        if not isinstance(review, dict) or review.get('仅回归') or any(
+                review.get(key) != value for key, value in binding.items()):
+            raise ValueError('回执不属于本版正式稿或不能用作正式首件')
+        if any(not isinstance(review.get(key), dict) or review[key].keys() != template[key].keys()
+               for key in ('逐项', '逐处', '考核')):
+            raise ValueError('正式回执的逐项、逐处或考核编号与本稿正式包不一致')
+        for group, verdicts in [('逐项', ('过', '不过', '不适用')), ('逐处', ('过', '不过'))]:
+            if any(not isinstance(answer, dict) or answer.get('结论') not in verdicts
+                   for answer in review[group].values()):
+                raise ValueError(f'正式首卷的{group}结论未填齐')
+        if not isinstance(review.get('发现的问题'), list):
+            raise ValueError('正式首卷缺少发现的问题清单')
+        key = gate.reviewer_name_key
+        identity = {key(review.get(field)) for field in ('审查者', '审查者稳定号', '审查会话')}
+        author = tuple(key(review.get(field)) for field in ('写稿人', '写稿会话'))
+        if '' in identity or '' in author or identity.intersection(author):
+            raise ValueError('缺实际身份或写稿人与审查者重叠')
+        if review.get('写稿端') != actor or review.get('审查端') != actor:
+            raise ValueError('写稿、审查与正式包负责人不是同一端')
+        identities.append(identity)
+        authors.append(author)
+    if identities[0].intersection(identities[1]) or authors[0] != authors[1]:
+        raise ValueError('两份回执须来自不同审查者和独立会话，并指向同一写稿身份')
+    problems = gate.cross_review_problems(reviews)
+    if problems:
+        raise ValueError('；'.join(problem for _, problem in problems))
+
+    header['_body'] = body
+    ctx = gate.build_ctx(state, header, package=True, actor=actor)
+    ctx.update(_body=body, 本稿回执版本=binding['规则版本'])
+    sections = gate.sections(body)
+    points = dict(gate.checkpoints(body, header, sections, ctx))
+    images = [Path(row['文件']).name for row in delivery if row['类型'] == '图']
+    blocks = gate.readthrough_blocks(body, state)
+    fixes = []
+    legacy = {}
+    pending = []
+    proof = []
+    originals = []
+    disputes = []
+    rejected = []
+    unassigned = []
+    for review, fingerprint, path_in in sorted(zip(reviews, hashes, args.首次原件, strict=True),
+                                               key=lambda row: row[1]):
+        prior = {'审查者稳定号': review['审查者稳定号'], '审查会话': review['审查会话'], 'SHA256': fingerprint}
+        originals.append(dict(prior, 文件=str(path_in.resolve())))
+        errors = gate.validate_review(review, binding['草稿哈希'], body, header, sections, typ, ctx)
+        if (review.get('考核引文版本') != template.get('考核引文版本')
+                or review.get('考核池长度') != template['考核池长度']):
+            proof.append(dict(prior, 原因='正式考核凭据与原包不一致'))
+        failed = []
+        covered = []
+        for group in ('逐项', '逐处'):
+            for number, answer in review[group].items():
+                if answer.get('结论') != '不过':
+                    continue
+                note = answer.get('说明')
+                if (number == gate.COLD_READ_REQUIREMENT or
+                        '依据位置' in template[group][number]):
+                    proof.append(dict(prior, 编号=number, 原判=answer))
+                    if isinstance(note, str) and note.strip():
+                        covered.append(note)
+                    continue
+                location = points.get(number) if group == '逐处' else answer.get('引用')
+                row = {'编号': number, '类别': group, '位置': location, '原判': answer,
+                       '位置已核': isinstance(location, str) and bool(location.strip())
+                       and (location in body or location in images)}
+                failed.append(row)
+                rejected.append(dict(prior, **row))
+        structured = []
+        for problem in review['发现的问题']:
+            if not isinstance(problem, dict):
+                continue
+            if problem.get('级别') in ('建议', '可选'):
+                continue
+            fields = ('位置', '影响', '最小改法', '复验标准')
+            if (problem.get('级别') == '必改' and any(item['位置已核'] for item in failed)
+                    and all(isinstance(problem.get(field), str) and problem[field].strip() for field in fields)):
+                anchors = repair_location(problem['位置'], body, blocks, images, failed)
+                if anchors:
+                    row = {'位置': problem['位置'], '影响': problem['影响'],
+                           '改法': problem['最小改法'], '复验': problem['复验标准']}
+                    structured.append(anchors)
+                    if row not in fixes:
+                        fixes.append(row)
+                    continue
+            pending.append(dict(prior, 原判=problem))
+        for item in failed:
+            note = item['原判'].get('说明')
+            if isinstance(note, str) and note.strip():
+                covered.append(note)
+            if structured:
+                if not any(repair_covers(item, anchors) for anchors in structured):
+                    unassigned.append(dict(prior, **item))
+                continue
+            if not item['位置已核'] or not isinstance(note, str) or not note.strip():
+                pending.append(dict(prior, **item))
+                continue
+            row = legacy.setdefault(note, {'位置': [], '改法及原判': note,
+                                           '复验': '在修订稿对应位置按同一审查项目复核原问题。'})
+            if item['位置'] not in row['位置']:
+                row['位置'].append(item['位置'])
+        for problem in review['发现的问题']:
+            if isinstance(problem, str) and not any(note in problem or problem in note for note in covered):
+                pending.append(dict(prior, 原判=problem))
+        proof.extend(dict(prior, 原因=problem) for _, problem in errors
+                     if ' 审查不过：' not in problem and not problem.startswith('审查记录列有未解决的问题：'))
+
+    for row in legacy.values():
+        # 旧式判词可出现在多个检查项。只用两份原卷共有的原文位置合并。
+        matches = [fix for fix in fixes if isinstance(fix['位置'], str) and any(
+            len(gate.norm(location)) >= 8 and gate.norm(location).rstrip('。.,，;；')
+            in gate.norm(fix['位置']) for location in row['位置'])]
+        if len(matches) == 1:
+            matches[0].setdefault('补充原判', []).append(row['改法及原判'])
+        else:
+            fixes.append(row)
+
+    for group in ('逐项', '逐处'):
+        for number in template[group]:
+            conclusions = [review[group][number]['结论'] for review in reviews]
+            if conclusions[0] != conclusions[1] and '不过' in conclusions:
+                disputes.append({'编号': number, '结论': dict(zip(hashes, conclusions, strict=True))})
+    result = {'稿件': name, '同版绑定': binding, '首次原件': originals, '回执侧待核': proof,
+              '原判分歧': disputes, '正文退件清册': rejected, '未归并原判': unassigned}
+    if pending or unassigned:
+        return dict(result, 状态='正文必改位置或归属待核', 待核=pending, 合单草稿=fixes)
+    if not fixes:
+        return dict(result, 状态='回执侧待核' if proof else '两份均未列正文必改')
+    output = batch / str(args.稿序) / '作者返修'
+    card = {'责任人': '作者', '稿件': name, '本次绑定': binding, '必改': fixes,
+            '主控交付': '核对主控输出的原判分歧，按适用规则裁定后将本单一次交作者。',
+            '新版复验': '修订稿与配图按原送审准备入口重新出包，独审仍用原两阶段入口。'}
+    if path.read_text(encoding='utf-8') != raw or any(
+            digest(file.read_bytes()) != expected
+            for file, expected in zip(args.首次原件, hashes, strict=True)):
+        raise ValueError('合单期间原稿或原件已变化，请重新核对')
+    publish(output, {'返修合单.json': encode(card)})
+    return dict(result, 状态='已生成一份作者返修合单，主控核冲突后交付',
+                作者返修合单=str(output / '返修合单.json'))
+
+
 if __name__ == '__main__':
-    parser = argparse.ArgumentParser(description=__doc__, epilog='两阶段领件：工具/送审准备.py 独审派工 --help')
+    parser = argparse.ArgumentParser(description=__doc__, epilog='领件与合单：工具/送审准备.py 独审派工 --help 或 返修 --help')
+    if sys.argv[1:2] == ['返修']:
+        parser.add_argument('批次目录', type=Path, help='原仓外教师送审批次')
+        parser.add_argument('--稿序', required=True, type=int)
+        parser.add_argument('--首次原件', type=Path, nargs='*', help='两位原审者已留存的正式首次回执')
+        args = parser.parse_args(sys.argv[2:])
+        try:
+            print(json.dumps(revision_batch(args), ensure_ascii=False, indent=2))
+        except (OSError, ValueError, KeyError, IndexError, TypeError, AttributeError) as error:
+            parser.exit(1, f'未生成作者返修合单：{error}\n')
+        sys.exit(0)
     if sys.argv[1:2] == ['独审派工']:
         import 独审派工
         独审派工.arguments(parser)

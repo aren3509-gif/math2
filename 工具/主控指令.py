@@ -1,4 +1,5 @@
 """从现行课堂、稿件和审查包生成只读的教师指令。学生输出由原闸门独立生成。"""
+from copy import deepcopy
 from functools import lru_cache
 import json
 from pathlib import Path
@@ -48,6 +49,7 @@ COMMAND_STAGES = {
 DISPATCH = '相同输入一次出包。检索、逐字节比对由程序做；独立冷读与数学复算按风险选能胜任的最低档。可独立的任务并行；发现重复等待、误判或档位不合适即调整，记录原因和同口径用时。'
 TRIGGER = '维护、教师演练和交接示例均无课堂触发效力。开课、原号重发、课内继续分别取学生当次真实原话。'
 SOURCE_INDEX = '资料/教学备课母本/同型训练索引.json'
+FORMAL_REVIEW_ACTION = '一次走完本版全部适用项。每条必改写明原句或图格、问题、具体改法和验收办法。'
 
 
 @lru_cache(maxsize=2)
@@ -104,10 +106,154 @@ def cold_instructions(scope):
     return goal, [cold_scope_action(scope), STAGES['冷读'][1], '标明哪句话第一次用到未学的词，图上哪一格、哪一步找不到。']
 
 
+def confirmed_net_predecessor(gate, state, event, segment):
+    if (state.get('阶段') != '已交待核' or state.get('待发小结')
+            or state.get('位置') != {'事件': event, '段': segment}
+            or not gate.actual_feedback(state, '接规范答卷', prepared=False)):
+        return False
+    for row in reversed(gate.session_releases(state)):
+        if row.get('类型') not in ('开场', '净题', '讲解', '重讲'):
+            continue
+        if (row['类型'] != '净题' or row.get('来源') != '封存' or not row.get('包')
+                or row.get('事件') != event or str(row.get('段')) != str(segment)
+                or not row.get('文件') or not row.get('哈希')):
+            return False
+        path = gate.ROOT / row['文件']
+        for source in (path, path.parent / '审查原稿' / (row['哈希'] + '.md')):
+            if not source.resolve().is_relative_to(gate.ROOT.resolve()) or not source.is_file():
+                continue
+            raw = source.read_text(encoding='utf-8')
+            if gate.sha256(raw.encode()) == row['哈希']:
+                header, _ = gate.parse_draft(raw)
+                return header.get('类型') == '净题' and gate.draft_slot(header)[:2] == (event, segment)
+        return False
+    return False
+
+
+def selected_first_type(gate, entry, choices):
+    if len(choices) == 1:
+        return choices[0][0]['类型']
+    try:
+        return gate.prepared_question_type(entry)
+    except SystemExit:
+        return '未获许可'
+
+
+def delivery_scope(gate, path, header, body, state, fixed):
+    """只提供教师用的投放阶段；不复述作答、题解或审查结论。"""
+    classroom_state = state
+    if fixed:
+        state = {'天': int(header['天']), '新要求': state.get('新要求', [])}
+    typ = header['类型']
+    event, segment, _ = gate.draft_slot(header)
+    sections = gate.sections(body)
+    waiting = state.get('待发小结') or {}
+    has_pending_summary = (waiting.get('事件'), waiting.get('段')) == (event, segment)
+    feedback_first = has_pending_summary and gate.feedback_before_summary(state)
+    sources = ['本稿稿头与正文分节', '发送闸门.py 的 check_progress、advance、pending_tail_release']
+    stages = [label for label in ('核答', '规范答卷', '小总结', '段尾') if gate.has_section(sections, label)]
+    delivery = '本稿正文与原位图片同一课堂条发送'
+    if stages:
+        delivery += '，本条包含' + '、'.join(stages)
+    before = '按当前获准的备课或课堂入口交付本稿'
+    next_step = '按本稿段尾及正常闸门状态办理后续'
+
+    if fixed and state['天'] >= 3 and (typ == '净题' or header.get('预写') == '是'):
+        day = int(header['天'])
+        drafts = gate.prepared_drafts(gate.PREP_DIR / f'第{day:02d}天')
+        choices = [(h, b) for _, h, b in drafts if gate.draft_slot(h) == (event, segment, '首稿')]
+        entry = next((item for item in gate.preparation_plan(day)['事件'] if item['事件'] == event), {})
+        segments = entry.get('固定段') or []
+        policy = segments[segment - 1] if 0 < segment <= len(segments) else {}
+        planned = set(policy.get('首稿', []))
+        actual = {h['类型'] for h, _ in choices}
+        if typ == '净题':
+            if '净题' not in planned or actual != planned or len(choices) != len(planned):
+                raise ValueError('净题的同段首稿与现行备课清单不一致')
+            first = selected_first_type(gate, entry, choices)
+            sources += ['同段备课清单、实际首稿和 next_prepared_material',
+                        '备选首稿按 prepared_question_type 与现行 T1 题源选择']
+            delivery = '只发题面和作答要求（题面原有图片随题原位发）'
+            if first != '净题':
+                return {'本稿前': f'日表列有净题备选，现行题源首稿为{first}。本稿可作条件备课；只有正常选择器依法取到本稿才可起用',
+                        '本稿发送': f'当前不可向学生起用本稿。若正常取到本稿，{delivery}',
+                        '继续时机': '若依法发出净题，随后等学生实际提交，再针对原答核答',
+                        '依据': sources}
+            return {'本稿前': '到本段并由正常选择器取到本稿后发题', '本稿发送': delivery,
+                    '继续时机': '发题后等学生实际提交，再针对原答核答', '依据': sources}
+        if (planned == actual == {'讲解'} and len(choices) == 1 and policy.get('接手')
+                and gate.has_section(gate.sections(choices[0][1]), '接手')
+                and gate.separate_summary(state, '讲解') and gate.feedback_before_summary(state)):
+            return {'本稿前': '本段日表只排带接手的讲解；本稿是课前预写的教师参考答卷，可在备课中独审',
+                    '本稿发送': '仅供教师参考，无学生投放；收到实际接手作答后另写针对原答的核答并过闸',
+                    '继续时机': '按实际核答完成后学生另说“继续”的时点，另发该段小总结和段尾',
+                    '依据': [*sources, '本段备课清单首稿及接手标记、稿头“预写：是”',
+                             '正常选择器按实际核答进入下一阶段；接手段适用 RQ-3097aa43520e4e00']}
+        if '净题' not in planned or '净题' not in actual:
+            raise ValueError('预写规范答卷没有正常选择器可取的独立净题前序；请按讲解或重讲后的当场核答路径派工')
+        sources += ['同段备课清单列有独立净题；当前首稿由 prepared_question_type 和 T1 题源决定',
+                    'next_prepared_material 的已交待核分支及 actual_feedback']
+        before = '须有同段已合法放行的独立净题和学生实际作答，且针对原答的核答已放行并登记“下一步：接规范答卷”'
+        if len(choices) > 1:
+            first = selected_first_type(gate, entry, choices)
+            if first != '净题':
+                confirmed = confirmed_net_predecessor(gate, classroom_state, event, segment)
+                if confirmed:
+                    try:
+                        confirmed = gate.continuation_fixed_material(classroom_state)[1].resolve() == path.resolve()
+                    except SystemExit:
+                        confirmed = False
+                if not confirmed:
+                    after = '独立净题路线合法取到本稿后，发完再按本稿段尾办理'
+                    if first == '讲解':
+                        after = '走当前接手讲解时先核答，再等“继续”另发小结和段尾；' + after
+                    return {'本稿前': f'日表列有净题备选，现行题源首稿为{first}。本稿可作条件备课独审。{before}',
+                            '本稿发送': f'当前不可向学生起用本稿。若实况满足前序并按正常选择器取到本稿，{delivery}',
+                            '继续时机': after,
+                            '依据': sources}
+                before = f'现行题源首稿为{first}。本段已有经哈希核对的净题放行和真实核答凭据，仍须由正常选择器取用'
+    elif gate.separate_summary(state, typ):
+        sources.append('现行登记的正文与小结分发要求（separate_summary、feedback_before_summary）')
+        if gate.feedback_before_summary(state) and gate.has_section(sections, '接手'):
+            next_step = '发本稿后等作答；放行针对原答的核答后再等“继续”，另发小总结和段尾'
+        else:
+            next_step = '发本稿后等“继续”，另发小总结和段尾'
+        delivery += '；小总结与段尾另发'
+        if typ == '重讲':
+            before = '同段重讲按当前课堂阶段办理；标记原号时须核对原放行及本次明确请求'
+        elif header.get('续讲') == '是':
+            before = '同段针对原答核答后，到达待续讲阶段再取本稿'
+        elif fixed:
+            before = '前序教学办完后，按本事件本段的正常选稿结果取讲解；前条段尾若等“继续”，先核该回复'
+    elif typ == '核答' and feedback_first:
+        if header.get('预写') == '是' or header.get('下一步') == '接规范答卷' or '段尾' in stages:
+            raise ValueError('本段当前是接手后的当场核答路径，不能套用独立净题预写答卷')
+        before = '同段讲解或重讲已经发送，收到学生本次实际接手作答后才发本稿'
+        sources.append('同事件同段的当前待发小结登记，以及 RQ-3097aa43520e4e00')
+        next_step = ('先等学生重做并核完，再等“继续”另发小总结和段尾'
+                     if header.get('下一步') == '等重做' else '本稿核答完成后等学生说“继续”，另发小总结和段尾')
+    elif typ == '核答':
+        before = '收到学生实际提交后，按当前同段待提交或待重做状态针对原答核答'
+        if header.get('下一步') == '接规范答卷':
+            next_step = '放行本条核答后按已交待核状态取规范答卷'
+        elif header.get('下一步') == '等重做':
+            next_step = '先等实际重做并核答'
+    elif header.get('用途') == '续发小结':
+        before = '同段正文已发；有接手时须先核答完成，此后收到单独的“继续”才发本稿'
+
+    if '段尾' in stages:
+        after = deepcopy(state)
+        gate.advance(after, header, body)
+        after['放行'] = [{'类型': typ, '文件': gate.relpath(path),
+                           '哈希': gate.sha256(path.read_text(encoding='utf-8').encode())}]
+        if gate.pending_tail_release(after):
+            next_step = '本条发完，收到学生随后单独的“继续”，绑定本条放行流水才开下一段'
+    return {'本稿前': before, '本稿发送': delivery, '继续时机': next_step, '依据': sources}
+
+
 def handoffs(gate, *, path, header, body, metadata, student_files, packet_name, review_ids, fixed,
              item_folder, reading_manifest=None):
     """调用处已通过正常出包和字节核对，以本次正式包的适用条目决定派工。"""
-    del body
     binding = {k: metadata[k] for k in ('草稿哈希', '图文指纹', '版本')}
     name = metadata['稿件']
     target = ' '.join(str(part) for part in (f"第{header['天']}天", header.get('事件'),
@@ -118,17 +264,26 @@ def handoffs(gate, *, path, header, body, metadata, student_files, packet_name, 
     tasks = {
         '主控': card('主控', target + ' 的教师侧验收', [name, packet_name, '批次.json'],
                    ['核对稿件、图文及回执哈希。', '先派新冷读，过后才送正式审查。' if cold else '正式包无冷读条目，直接按包独审。',
-                    f'派给{needed}名独立审查者，各自首次作答。', DISPATCH], TRIGGER,
+                    f'派给{needed}名独立审查者，各自首次作答。' + ('收齐同版两份意见，合并后一次交作者。' if fixed else ''), DISPATCH], TRIGGER,
                    '原始退回、同版有效回执、正常取稿或核发的教师侧证据', STAGES['取稿'][2], STAGES['取稿'][3]),
         '作者': card('作者', target + ' 按母本逐问成稿', [name, *source_refs(gate, header)],
-                   [STAGES['备课'][1], '核每个条件怎样用于推导，示例与原题的阶数、对象和输出分别对齐。'],
+                   [STAGES['备课'][1], '核每个条件怎样用于推导，示例与原题的阶数、对象和输出分别对齐。逐项修正，自查图前图后及重复，只改所需。'],
                    '教师来源只在备课侧流转；保留学生自己选择、作答的环节。', '修订稿、逐问复算和相应配图',
                    STAGES['备课'][2], STAGES['备课'][3]),
         '独审': card('独立审查者', target + ' 独立判卷', [*review_input, f'{item_folder}/空白回执.json', *(['本版已过冷读原件'] if cold else [])],
-                   [STAGES['独审'][1], '先独立复算，再核逐处引文、考核与所指原页；据实给过、不过或不适用。'],
+                   [STAGES['独审'][1], '先独立复算，再核逐处引文、考核与所指原页；据实给过、不过或不适用。', FORMAL_REVIEW_ACTION],
                    '本端独立于作者、冷读者及另一正式审者；不读其他正式审者的回执。', '本人独立填写且未被覆盖的首份正式回执',
                    f'本人的回执由正常闸门核验；本稿共需{needed}份有效独审。', STAGES['独审'][3]),
     }
+    if header['类型'] in ('讲解', '重讲'):
+        terms = gate.terms()['术语']
+        used = gate.detect_terms(body, terms)
+        tasks['作者']['旧知首用核对'] = {
+            '来源': '发送闸门/术语.json',
+            '本稿命中': [{'词': term['词'], '已讲课次': term['已讲']}
+                         for term in terms if term.get('需复习') and term.get('已讲') and term['词'] in used],
+            '核法': '结合本课已复习记录，定位学生第一次需要用它的句或图格。审查前遮住后文，'
+                    '核对当时能否由先前的一句话和实例完成这一步。已有合适实例就前移或引用，避免重复讲。'}
     if cold:
         scope = draft_scope(gate, path, header, fixed)
         goal, actions = cold_instructions(scope)
@@ -138,6 +293,8 @@ def handoffs(gate, *, path, header, body, metadata, student_files, packet_name, 
         tasks['冷读']['本稿范围'] = scope
     for task in tasks.values():
         task['本次绑定'] = binding.copy()
+    for task in tasks.values():
+        task['课堂投放'] = deepcopy(metadata['课堂投放'])
     return tasks
 
 
@@ -155,6 +312,8 @@ def validate_handoffs(tasks, *, review_ids, cold_id, binding, scope):
             raise ValueError(f'{role}派工责任人与正式角色不符')
         if task.get('本次绑定') != expected:
             raise ValueError(f'{role}派工未绑定本稿、图文和规则版本')
+        if task.get('课堂投放') != binding['课堂投放']:
+            raise ValueError(f'{role}派工的课堂投放路径与当前稿件不一致')
         for field in ('责任人', '目标', '可见输入', '执行动作', '权限边界', '交付物', '通过条件', '退回处理'):
             value = task.get(field)
             if field in ('可见输入', '执行动作'):
@@ -226,6 +385,8 @@ def show(gate, args):
                             '资格核验': '按本次正式包收件，并以正常取稿或核发入口的退出结果为准。'}
             scope = draft_scope(gate, path, header, fixed)
             result['本稿']['范围'] = scope
+            if stage in ('备课', '冷读', '独审', '取稿'):
+                result['当前指令']['课堂投放'] = delivery_scope(gate, path, header, body, state, fixed)
             if stage == '冷读':
                 goal, actions = cold_instructions(scope)
                 result['当前指令']['本稿范围'] = scope

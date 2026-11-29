@@ -176,6 +176,164 @@ def verify_positive(output, drafts):
         verify_two_stage(output, index, report['输入'][index-1], '冷读' in roles)
 
 
+def verify_delivery_scope(work):
+    gate = preparation.gate
+    net = QUESTION
+    lecture = FIXED / '修订/17-D03-question-01-1-讲解.md'
+    answer = FIXED / '修订/18-D03-question-01-1-核答.md'
+    output = work / '首次路线'
+    report = preparation.prepare(options(output, [answer, lecture]))
+    data = [record['课堂投放'] for record in report['输入']]
+    assert '接规范答卷' in data[0]['本稿前'] and '现行题源首稿为讲解' in data[0]['本稿前']
+    assert '条件备课独审' in data[0]['本稿前'] and '当前不可向学生起用' in data[0]['本稿发送']
+    assert '规范答卷、小总结、段尾' in data[0]['本稿发送']
+    assert '另发' in data[1]['本稿发送'] and '放行针对原答的核答后' in data[1]['继续时机']
+    for index, record in enumerate(report['输入'], 1):
+        cold = load(output / report['派工'][record['稿件']]['冷读'])
+        review = load(output / report['派工'][record['稿件']]['独审'])
+        main = load(output / report['派工'][record['稿件']]['主控'])
+        author = load(output / report['派工'][record['稿件']]['作者'])
+        assert cold['课堂投放'] == review['课堂投放'] == data[index - 1]
+        if record['稿件'].endswith(lecture.name):
+            recap = author['旧知首用核对']
+            assert {'矩阵等价', '秩'} <= {row['词'] for row in recap['本稿命中']}
+            assert '遮住后文' in recap['核法']
+        assert '同版两份意见' in ' '.join(main['执行动作'])
+        assert '自查图前图后及重复，只改所需' in ' '.join(author['执行动作'])
+        assert '原句或图格、问题、具体改法和验收' in ' '.join(review['后卷执行动作'])
+        folder = output / str(index) / '学生冷读'
+        visible = (folder / '待发图文.md').read_text()
+        assert ('【小总结】' in visible) == (index == 1)
+        assert ('【段尾】' in visible) == (index == 1)
+        for name in ('已学词.txt', '学生原话.txt'):
+            assert (folder / name).read_bytes() == (EVIDENCE / name).read_bytes()
+    print('正常备课出包说明18号暂不可向学生起用；17号带接手讲解先等提交，小结段尾另发。')
+
+    prepared = gate.prepared_drafts(FIXED)
+    plan = gate.preparation_plan(3)
+    saved = gate.load_session(3)
+    requirements = saved['新要求']
+    event = 'D03-question-01'
+    entry = next(row for row in plan['事件'] if row['事件'] == event)
+    assert '净题' in entry['固定段'][0]['首稿']
+    assert not any(row.get('事件') == event and row.get('类型') == '净题' for row in gate.session_releases(saved))
+    boundary = dict(gate.preparation_simulation(plan, prepared, requirements), 恢复事件=event)
+    for wording in ('', '先讲一遍', '我想先独立做这道题'):
+        assert gate.prepared_question_type(entry, wording) == '讲解'
+        assert gate.continuation_fixed_material(boundary, wording)[1] == lecture
+        print(f'当前T1题源实测，测试参数{wording!r}的正常首稿均为17号讲解。')
+    try:
+        gate.continuation_fixed_material(saved)
+    except SystemExit as error:
+        assert '待真实提交' in str(error), error
+    else:
+        raise AssertionError('当前真实停点仍待提交却取到了新稿')
+    print('当前实际停点待真实提交，已保存历史无本题净题放行。独立净题路线暂无可验证的合法起用凭据。')
+
+    lead = FIXED / '08-D03-concept-03-4-讲解.md'
+    targeted = gate.SESSION_DIR / '草稿/第03天/15-D03-concept-03-4-补交核答.md'
+    lead_header, lead_body = gate.parse_draft(lead.read_text())
+    actual = gate.preparation_simulation(plan, prepared, requirements)
+    prior = FIXED / '修订/04-D03-concept-03-1-讲解.md'
+    gate.advance(actual, *gate.parse_draft(prior.read_text()))
+    gate.advance(actual, lead_header, lead_body)
+    target_header, target_body = gate.parse_draft(targeted.read_text())
+    assert actual['待发小结']['段'] == 4
+    scoped = preparation.delivery_scope(gate, targeted, target_header, target_body, actual, False)
+    assert '接手作答' in scoped['本稿前'] and '小总结' not in scoped['本稿发送']
+    assert '核答完成后等' in scoped['继续时机']
+    result, *_ = gate.gate_one(targeted, actual, actor='GPT', review=False)
+    assert result.ok, result.errors
+    assert gate.prepare_delivery(target_body, actual, render=False, actor='GPT')
+    targeted_output = work / '针对原答'
+    opts = options(targeted_output, [targeted])
+    opts.封存 = False
+    freeze = gate.freeze_review_draft
+    with (patch.object(gate, 'load_session', return_value=actual),
+          patch.object(gate, 'current_session', return_value=actual),
+          patch.object(gate, 'freeze_review_draft', side_effect=lambda path, raw: freeze(work / Path(path).name, raw)),
+          patch.object(gate, 'system_task', return_value={})):
+        targeted_batch = preparation.prepare(opts)
+    assert targeted_batch['输入'][0]['课堂投放'] == scoped
+    gate.advance(actual, target_header, target_body)
+    assert actual['阶段'] == '段完' and actual['待发小结']['段'] == 4
+    print('实际稿头与正常闸门验证接手后的定向核答：规范答卷随核答，小结持续待发。')
+
+    reference_output = work / '教师参考'
+    reference = next(path for path, _, _ in prepared if path.name.startswith('32-'))
+    reference_batch = preparation.prepare(options(reference_output, [reference]))
+    record = reference_batch['输入'][0]
+    route = record['课堂投放']
+    assert '可在备课中独审' in route['本稿前'] and '无学生投放' in route['本稿发送']
+    assert route == load(reference_output / reference_batch['派工'][record['稿件']]['独审'])['课堂投放']
+    verify_two_stage(reference_output, 1, record, needs_cold='冷读' in reference_batch['派工'][record['稿件']])
+    reference_numbers = set()
+    for path, header, body in prepared:
+        route = preparation.delivery_scope(gate, path, header, body, {'新要求': requirements}, True)
+        if '无学生投放' in route['本稿发送']:
+            assert header.get('预写') == '是'
+            reference_numbers.add(int(path.name.split('-', 1)[0]))
+    assert {32, 40, 50} <= reference_numbers and 18 not in reference_numbers
+    print(f'正常出包并完成32号教师参考稿的两阶段备课独审夹具；{len(prepared)}份范围扫描无误，教师参考为{sorted(reference_numbers)}。')
+
+    rejected = work / '错选前序'
+    with patch.object(gate, 'prepared_drafts', return_value=[row for row in prepared if row[0] != net]):
+        try:
+            preparation.prepare(options(rejected, [answer]))
+        except ValueError as error:
+            assert '没有正常选择器可取的独立净题前序' in str(error)
+        else:
+            raise AssertionError('只剩带接手讲解前序的18号仍被派工')
+    assert not rejected.exists()
+    print('故障注入移除18号日表登记的净题备课稿，正常派工拒绝。')
+
+
+def verify_net_delivery_scope(work):
+    gate = preparation.gate
+    prepared = gate.prepared_drafts(FIXED)
+    plan = gate.preparation_plan(3)
+    state = gate.load_session(3)
+    conditional_net = {16, 19, 22, 25, 42, 54, 57}
+    conditional_answers = {18, 21, 24, 27, 44, 56, 59}
+    net_only = 2
+    numbers = lambda p: int(p.name.split('-', 1)[0])
+    selected = {numbers(p): (p, h) for p, h, _ in prepared
+                if numbers(p) in conditional_net | conditional_answers | {net_only, 17}}
+    assert len(selected) == 16
+    output = work / '七组净题与规范答卷'
+    report = preparation.prepare(options(output, [p for p, _ in selected.values()]))
+    entries = {entry['事件']: entry for entry in plan['事件']}
+    for index, record in enumerate(report['输入'], 1):
+        path = ROOT / record['稿件']
+        number = numbers(path)
+        h = selected[number][1]
+        scope = record['课堂投放']
+        cards = report['派工'][record['稿件']]
+        assert {'主控', '作者', '独审'} <= cards.keys()
+        assert all(load(output / card)['课堂投放'] == scope for card in cards.values()), number
+        if number in conditional_net | {net_only}:
+            boundary = dict(gate.preparation_simulation(plan, prepared, state['新要求']), 恢复事件=h['事件'])
+            for request in ('', '先讲一遍', '请先给净题') if number in conditional_net else ('',):
+                selected_path = gate.continuation_fixed_material(boundary, request)[1]
+                if number in conditional_net:
+                    assert gate.prepared_question_type(entries[h['事件']], request) == '讲解'
+                    assert selected_path != path and '讲解' in selected_path.name
+                else:
+                    assert selected_path == path
+            assert '只发题面和作答要求' in scope['本稿发送'] and '等学生实际提交' in scope['继续时机']
+            assert '继续' not in scope['继续时机'] and '段尾' not in scope['继续时机']
+            assert ('当前不可向学生起用' in scope['本稿发送']) == (number in conditional_net)
+            visible = (output / str(index) / '学生冷读/待发图文.md').read_text()
+            assert not any(tag in visible for tag in ('【段尾】', '【小总结】', '【规范答卷】'))
+        elif number in conditional_answers:
+            assert '条件备课' in scope['本稿前']
+            assert '当前不可向学生起用' in scope['本稿发送'] and '规范答卷、小总结、段尾' in scope['本稿发送']
+            assert '实际作答' in scope['本稿前'] and '接规范答卷' in scope['本稿前']
+        else:
+            assert '小总结与段尾另发' in scope['本稿发送'] and '等作答' in scope['继续时机']
+    print('正常出包和角色卡核对通过：7份条件净题、7份对应预写答卷、17号讲解及02号唯一首稿净题。')
+
+
 def verify_two_stage(output, index, record, needs_cold):
     def run(phase, actor, *extra, failure=None):
         cmd = [sys.executable, '-B', '工具/送审准备.py', '独审派工', phase, str(output), '--稿序', str(index),
@@ -284,6 +442,10 @@ def verify_two_stage(output, index, record, needs_cold):
                     cold.write_bytes(old_cold)
             print('写稿身份混入先前判词被拒；适用冷读时另验嵌套他稿判词被拒。')
         full = run('后卷',reviewer,*args)
+        assert '原句或图格、问题、具体改法和验收' in full['指令']
+        if '课堂投放' in record:
+            assert '课堂投放.json' not in opening['仅交付']
+            assert load(Path(full['交付目录']) / '课堂投放.json') == record['课堂投放']
         assert (Path(full['交付目录'])/'写稿身份.json').read_bytes() == author.read_bytes()
         if needs_cold:
             assert (Path(full['交付目录'])/'绑定冷读.json').read_bytes() == cold.read_bytes()
@@ -389,6 +551,7 @@ def verify_handoff(work):
 def main():
     parser = ArgumentParser(description=__doc__)
     parser.add_argument('--冷读范围', action='store_true', help='只验证固定稿与原号重发的冷读范围')
+    parser.add_argument('--投放范围', action='store_true', help='只验证独立净题及带接手讲解的投放范围')
     args = parser.parse_args()
     os.chdir(ROOT)
     state_files = (preparation.gate.session_path(3), preparation.gate.SESSION_DIR / '当前.json',
@@ -399,8 +562,12 @@ def main():
         temporary_parent = ROOT.parent
     with TemporaryDirectory(prefix='送审派工回归-', dir=temporary_parent) as tmp:
         work = Path(tmp)
-        verify_cold_scope(work)
+        if not args.投放范围:
+            verify_cold_scope(work)
         if not args.冷读范围:
+            verify_delivery_scope(work)
+            verify_net_delivery_scope(work)
+        if not args.冷读范围 and not args.投放范围:
             verify_positive(work / '正常双稿', PAIR)
             verify_positive(work / '正常单净题', [QUESTION])
             verify_handoff(work)
@@ -409,7 +576,7 @@ def main():
                 print(f'已拒绝 {case}')
     assert not work.exists()
     assert [path.read_bytes() for path in state_files] == session_before, '真实课堂或系统状态发生变化'
-    if not args.冷读范围:
+    if not args.冷读范围 and not args.投放范围:
         print(f'送审派工回归通过。正常发布 2 例，拦截坏例 {len(CASE_FAILURES)} 例，均已清理。')
 
 

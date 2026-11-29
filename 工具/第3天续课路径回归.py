@@ -203,7 +203,7 @@ def main():
             audit.walk(state)
         for issue in sorted(audit.errors):
             print(*issue)
-        print(f'走到收口 {audit.completed} 条组合路线，实际检查 {len(audit.visited)} 份固定稿。')
+        print(f'教师模拟遍历到收口的组合共 {audit.completed} 条，检查 {len(audit.visited)} 份固定稿。组合覆盖包含备选路线，遇资格阻断仍继续检查下游。')
         require(not audit.errors, '存在分支取稿问题')
         alternatives = {gate.draft_slot(h) for p,h,_ in audit.drafts if p in audit.visited and h['类型']=='净题'}
         forks = sum(sum(gate.draft_slot(h) == slot for _,h,_ in audit.drafts)>1 for slot in alternatives)

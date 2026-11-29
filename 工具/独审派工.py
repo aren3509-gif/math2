@@ -9,6 +9,7 @@ import uuid
 from 合并审查包 import read_source
 from 审查回执底稿 import current_packet_problems
 from 首次收取审查回执 import check_cold, submit
+from 主控指令 import FORMAL_REVIEW_ACTION, delivery_scope
 
 
 def sha(data):
@@ -51,6 +52,27 @@ def publish(folder, files):
 
 def encode(value):
     return (json.dumps(value, ensure_ascii=False, indent=2) + '\n').encode()
+
+
+def reserve_reviewer(gate, folder, home, identity):
+    """同一稿同一稳定号只允许一个会话，原会话可重试。"""
+    if (home / '首读登记.json').is_file():
+        return  # 既有登记仍由原绑定核验。
+    stable = gate.reviewer_name_key(identity['审查者稳定号'])
+    for path in home.parent.glob('*/首读登记.json'):
+        if path.parent != home and gate.reviewer_name_key(load(path).get('审查者稳定号')) == stable:
+            raise ValueError('本稿该审查者稳定号已有另一首读会话')
+    directory = folder / '独审稳定号'
+    directory.mkdir(exist_ok=True)
+    lock = directory / (sha(stable.encode()) + '.json')
+    with TemporaryDirectory(dir=directory) as tmp:
+        source = Path(tmp) / '登记.json'
+        source.write_bytes(encode({'审查会话': identity['审查会话']}))
+        try:
+            submit(source, lock)
+        except ValueError:
+            if not lock.is_file() or lock.read_bytes() != source.read_bytes():
+                raise ValueError('本稿该审查者稳定号已有另一首读会话') from None
 
 
 def student_display(gate, parts, state, header, fixed):
@@ -119,6 +141,11 @@ def dispatch(gate, a):
     state = gate.load_session(day) or {'天': day}
     if gate.rules_version(state.get('新要求'), header['类型']) != binding['版本']:
         raise ValueError('本稿审查规则已变，请重新出包')
+    scope = record.get('课堂投放')
+    if report.get('独审派工版本', 1) >= 2 and not scope:
+        raise ValueError('当前批次缺少课堂投放路径，请通过 工具/送审准备.py 重新出包')
+    if scope is not None and scope != delivery_scope(gate, gate.ROOT / name, header, body, state, report['固定稿']):
+        raise ValueError('批次的课堂投放路径与当前稿件不一致，请重新出包')
     actor = re.search(r'^本次负责出课端：(GPT|Claude)。', packet.decode(), re.M)
     if not actor:
         raise ValueError('正式包缺少负责端')
@@ -153,6 +180,7 @@ def dispatch(gate, a):
     if a.阶段 == '首读':
         if a.顺读件 or a.写稿身份 or a.绑定冷读:
             raise ValueError('首读阶段不接受教师材料或后卷')
+        reserve_reviewer(gate, folder, home, identity)
         home.mkdir(parents=True, exist_ok=True)
         if not ticket_path.exists():
             with TemporaryDirectory(dir=home) as tmp:
@@ -212,6 +240,8 @@ def dispatch(gate, a):
         raise ValueError('写稿身份未绑定本稿或与审者相同')
     files = {'正式审查包.txt': preamble.encode() + section[0], '空白回执.json': blank,
              '写稿身份.json': author_bytes}
+    if scope is not None:
+        files['课堂投放.json'] = encode(scope)
     if gate.COLD_READ_REQUIREMENT in template['逐项']:
         if not a.绑定冷读:
             raise ValueError('本稿后卷缺绑定冷读')
@@ -235,4 +265,4 @@ def dispatch(gate, a):
         raise ValueError('本稿无冷读条目，不交额外判词')
     publish(home / '后卷', files)
     return {'交付目录': str(home / '后卷'), **identity, '稿件': name, '仅交付': list(files),
-            '指令': '仅交同一审者。本稿正式包指定的规则原件、备课母本、稿及首读原图按本稿范围另供查阅。'}
+            '指令': '仅交同一审者。本人首读原件已封存。仅交付清单中的本版绑定冷读可用于核验冷读条目，严禁查阅他人的正式回执或前轮判词。本稿正式包指定的规则原件、备课母本、稿及首读原图按本稿范围另供查阅。' + FORMAL_REVIEW_ACTION}
