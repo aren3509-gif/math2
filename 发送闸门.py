@@ -2045,12 +2045,17 @@ def _ckey(s):
 
 
 def clean_source(event):
-    """复验净题原文里给学生的那一节（第一个标题下的说明），不含教师用的“指定片段”等。"""
+    """取复验净题给学生的作答要求；带练习标题的取标题下方，直接以说明开篇的取原题标题之前。"""
     f = SYS / f'资料/教学备课母本/N1训练与补救/复验净题/{event}.md'
     if not event or not f.is_file():
         return ''
-    parts = re.split(r'^#\s.*$', f.read_text(encoding='utf-8-sig'), flags=re.M)
-    return parts[1] if len(parts) > 1 else ''
+    text = f.read_text(encoding='utf-8-sig')
+    sections = re.split(r'^# ([^\n]+)$', text, maxsplit=2, flags=re.M)
+    if len(sections) == 1:
+        return ''
+    opening, first_title, first_section = sections[:3]
+    # 三份完整复练以作答要求开篇，首个标题已经是原题。
+    return opening if CLEAN_TITLE.fullmatch(first_title) else first_section
 
 
 def question_scope(stem, pid, full_signal=False):

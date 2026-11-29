@@ -1,0 +1,2524 @@
+{
+  "schemaVersion": 1,
+  "updatedDate": "2026-11-17",
+  "learner": {
+    "foundation": "用户自述零基础；具体能力逐项据真实作答认定",
+    "dailyHoursSelfReport": "3—5",
+    "scoreTarget": 140,
+    "targetIsGuarantee": false,
+    "formalLearningDayOne": "2026-11-10",
+    "actualStudyMinutes": null,
+    "timingRule": "仅据用户真实计时；消息间隔和模型处理时间不算学习用时",
+    "monthBudgetSelfReportDays": 30
+  },
+  "visualTeaching": {
+    "date": "2026-11-04",
+    "instruction": "后续在相应讲解处主动给出配图，帮助理解和记忆；图与当前任务、公式、条件对应，展示后解释并让学生用图完成相关动作。",
+    "rule": "按实际理解困难选择曲线、区域、几何、依赖或条件流程图；图中符号与题目对应，解释空实点、箭头与坐标；逐步建立图与公式的联系，不以装饰图替代教学，不机械每题配图。无提示检验前不以图泄露方法。",
+    "currentVisual": {
+      "purpose": "区分趋近值与点值，用同一条直线及不同点值解释连续条件",
+      "png": "资料/图解/连续-点值与趋近值.png",
+      "svg": "资料/图解/连续-点值与趋近值.svg",
+      "source": "资料/图解/连续图解源.py",
+      "authorVisualReview": "已实际查看，数学、中文、空实点和箭头核对；学生理解待反馈"
+    },
+    "executionPlan": "方案/课堂执行/逐日配图与展示.json",
+    "positionPresentation": {
+      "date": "2026-11-07",
+      "instruction": "涉及位置的知识直接在原式或图上标行列、方向和对应，保留原布局，用编号/箭头/框选/同色解释。",
+      "example": "资料/图解/矩阵-行列位置与同位配对.png",
+      "understandingVerified": false
+    }
+  },
+  "protection": {
+    "reservedWholePapers": [
+      2021,
+      2022,
+      2026
+    ],
+    "specificIndependentParents": [
+      "M2-2016-Q04",
+      "M2-2017-Q09",
+      "M2-2018-Q03",
+      "M2-2020-Q02",
+      "M2-2023-Q02",
+      "M2-2025-Q04"
+    ],
+    "isolatedSourceGap": null,
+    "exposureRule": "题面、标签、提示和解答按实际展示记录；作者读取、文件发布不推定学生阅读；同源不算另一道题",
+    "thisSession": "下列为聊天概念教学演示；不增加真题数、不作为异题真题迁移或整卷分数证据",
+    "historicalSourceGapBeforeS1": "M2-2023-Q21-P02",
+    "sourceGapResolution": "用户2026-11-08指定四图后，S1对四题五范围实核接入；M2-2023-Q21-P02不再隔离。原缺损/冲突只追溯，当前题面取资料/用户指定题面/20261108/来源.json，不声称官方认证。"
+  },
+  "observedNeeds": [
+    {
+      "need": "陌生术语、条件与动作连接不清会使读题停住",
+      "basis": "用户自述及追问有定义、为什么先找点值、为什么靠近但不等于时选该段"
+    },
+    {
+      "need": "点值与极限概念曾混淆",
+      "basis": "曾将点值5称为该点极限；已解释，后续简单题即时表现改善"
+    },
+    {
+      "need": "公式书写与关键依据需要具体反馈",
+      "basis": "早期写lim g(x)=2x+a=a；后续手写题极限式已纠正；左右不等判断未列两具体值"
+    },
+    {
+      "need": "约去共同因子需非零，不能直接约加法项",
+      "basis": "早期约分条件遗漏非零；经讲解能正确处理部分短算式；保持未验证"
+    },
+    {
+      "need": "不接受将所有不会都归为算术不会",
+      "basis": "用户明确指出为什么一直算数，831截图中自述卡在效用函数术语；不操作831文件"
+    }
+  ],
+  "sessionEvidence": [
+    {
+      "id": "C01",
+      "task": "x=0.001时选择f(x)的规则",
+      "studentQuote": "x+1，因为0.001不等于0",
+      "support": "刚解释分段规则后局部接手",
+      "result": "本动作正确"
+    },
+    {
+      "id": "C02",
+      "task": "g(0)的实际取值",
+      "studentQuote": "等于5，根据的是x=0的规定",
+      "support": "明确提问局部接手",
+      "result": "本动作正确"
+    },
+    {
+      "id": "C03",
+      "task": "2x+a在x趋近0时的极限",
+      "studentQuote": "会越来越靠近a，因为x靠近0时2x的极限等于0",
+      "support": "已提醒a固定",
+      "result": "本动作正确"
+    },
+    {
+      "id": "C04",
+      "task": "g(x)=(2x+a,x≠0;5,x=0)连续条件",
+      "studentQuote": "因为当x=0时，g(0)=5；x→0时，limg(x)=2x+a=a，要让g(x))在0处连续，则应g(0)=lim x→0g(x)，即a=5.",
+      "support": "逐步提示后完整连接",
+      "result": "结论与主线正确；极限等号书写修正"
+    },
+    {
+      "id": "C05",
+      "task": "h(x)=(2x−1,x≠2;b,x=2)在2处连续",
+      "studentAnswerTranscription": "h(2)=b；lim(x→2)h(x)=lim(x→2)(2x−1)=3；连续要求h(2)=lim(x→2)h(x)，即b=3",
+      "source": "本会话用户手写图片07150e3b251cae2727fba94ae847f542.jpg",
+      "support": "紧接示范的同结构演示；本次未给步骤提示，无法核实是否回看聊天",
+      "result": "完整正确；即时简单概念迁移，不是真题或延迟证据"
+    },
+    {
+      "id": "C06",
+      "task": "p(x)=(x+1,x<0;b,x=0;x+2,x>0)能否连续",
+      "studentQuote": "没有，因为x→0时左右极限不相等",
+      "support": "未给步骤；此前已教连续与左右不等概念",
+      "result": "判断和核心理由正确；讲评补左右极限1与2；不记完整书面依据已独立写出"
+    }
+  ],
+  "currentEvidenceLimits": {
+    "immediateConceptChecks": "上述简单范围已有真实反馈",
+    "independentOriginalPaperProblem": "未验证",
+    "delayedRetention": "未验证",
+    "mixedMethodSelection": "未验证",
+    "timedPerformance": "未验证",
+    "wholeSyllabusMastery": "未知"
+  },
+  "mode": "正式教学进行中",
+  "phase": "formal_teaching",
+  "formalTeachingStarted": true,
+  "formalTeachingStartDate": "2026-11-10",
+  "planApproval": "用户授权修订与审计当前方案；不等于正式开课，等待升级完成后明确口令",
+  "storageRoot": "D:\\ChatGPT\\数二手册\\带学系统",
+  "recordRole": "当前真实学习、实际教学与来源记录；规划安排、教师准备及学习证据分开",
+  "materialManifest": "资料/资料清单.json",
+  "potentialDifficulties": "资料/完整卡点表.md",
+  "priorExamplesStatus": "仅为了解卡点的小范围试教；保留原始表现，不计正式课时或正式学习天数",
+  "materials": {
+    "examAnalysis": "资料/考情与差异/考试大纲与真题考情命题分析.md",
+    "materialDifferences": "资料/考情与差异/考纲与材料差异核验结论.md",
+    "questionAnalysis": "资料/逐题分析",
+    "originalPapers": "资料/真题原卷",
+    "answers": "资料/答案解析",
+    "syllabus": "资料/考纲",
+    "questionTable": "资料/数据/原题与小问总表.json",
+    "historicalMethodClassification": "资料/数据/方法与组合总表.json",
+    "questionUseHistory": "资料/数据/题目用途表.json"
+  },
+  "rules": {
+    "path": "方案/教学规则.md",
+    "version": "1.74",
+    "updatedDate": "2026-11-28",
+    "sha256": "12e6c04d88f82d75d9c9db1d68d717044ae4e7679a8ea2a838fcf49ec89d0a67",
+    "status": "现行教学约束；正式已于2026-11-10开课，当前日次与停点读currentTask；试课不抵扣，831同步已取消。"
+  },
+  "latestUserRequirement": "用最强模型实际保障重点题型完整复练材料及足额位置；总时间≤150小时，保留全部原题和必要教学；改完独立复核，不虚报解决；正式已于2026-11-10开课。",
+  "directories": {
+    "资料": "资料",
+    "方案": "方案",
+    "教学内容记录": "教学内容记录",
+    "学习记录": "学习记录"
+  },
+  "planLocation": {
+    "directory": "方案",
+    "fileExists": true,
+    "path": "方案/30天带学规划.md",
+    "version": "3.18",
+    "approval": "用户授权升级审查，当前调整待评阅；正式已于2026-11-10开课"
+  },
+  "dailyRecords": {
+    "formalDays": 0,
+    "teachingContentDirectory": "教学内容记录",
+    "learningRecordDirectory": "学习记录",
+    "status": "正式30自然日已于2026-11-10（Asia/Shanghai）启动；第1自然日已收口",
+    "teachingContentOrganization": "主题正文＋每日实际范围索引",
+    "learningRecordOrganization": "原始事实与按需分析＋跨日个人档案",
+    "formalDaysMeaning": "正式已收口内容日数；当前0，不删除课前试教证据",
+    "enteredNaturalDay": 1,
+    "currentContentDay": 1,
+    "completedContentDays": 0,
+    "day1Summary": {
+      "date": "2026-11-10",
+      "window": "20:26—23:26（据消息时间，未分事件精确计时）",
+      "completedEvents": [
+        "D01-opening-01",
+        "D01-concept-01",
+        "D01-question-02",
+        "D01-concept-03",
+        "D01-question-01",
+        "D02-concept-01"
+      ],
+      "unfinishedEvents": [
+        {
+          "eventId": "D01-exam_setup-01",
+          "reason": "用户“好麻烦”后选择“跳过”",
+          "route": "N1CatchUp候选日补，用压缩版"
+        },
+        {
+          "eventId": "D02-concept-01",
+          "stage": 1,
+          "reason": "必教续讲“一般幂与反函数”教师漏讲（T025）",
+          "route": "第2天开场补讲"
+        }
+      ],
+      "unusedSlots": [
+        "D01-repair-01",
+        "D01-closing-01（由日末整理替代口头收口）",
+        "D01-buffer-01"
+      ],
+      "evidence": [
+        "F001",
+        "F002",
+        "F003",
+        "F004",
+        "F005",
+        "F006",
+        "F007",
+        "F008",
+        "F009",
+        "F010"
+      ],
+      "teacherIssues": [
+        "T015",
+        "T016",
+        "T017",
+        "T018",
+        "T019",
+        "T020",
+        "T021",
+        "T022",
+        "T023",
+        "T024",
+        "T025"
+      ]
+    },
+    "day3Summary": {
+      "date": "2026-11-16—17",
+      "status": "未完暂停日结，继续第3课次",
+      "evidence": [
+        "F035",
+        "F036",
+        "F037",
+        "F038",
+        "F039",
+        "F040"
+      ],
+      "currentEvent": "D03-concept-03",
+      "completedWithinEvent": [
+        "增广求逆N及乘回",
+        "左乘记录",
+        "撤销操作",
+        "右乘计算与列识别",
+        "连续左乘记录"
+      ],
+      "unfinishedWithinEvent": "累计记录与逆的整体联系需重讲，B已发未答；可逆条件、伴随、分块未学",
+      "actualEffectiveMinutes": null,
+      "knownClaudeEstimatedMinutes": 108,
+      "gptActualEffectiveMinutes": null,
+      "wholeDayCompleted": false,
+      "nextAction": "先按结果/真题目标串清主线→同一(A|E)同步变化解释累计得到逆，保留末尾E→完整重发B题并等答→核清后可逆条件、伴随、分块；2020Q14仍需无提示复验"
+    }
+  },
+  "personalProfile": "学习记录/个人学习档案.md",
+  "recordOrganization": {
+    "authorization": "用户2026-11-04明确授权记录分类与整理方式；课程规划未因此获批",
+    "teachingContent": "正式教学后按完整主题保存可复习正文，按天索引实际教过的范围与版本，不重复堆长解",
+    "learningEvidence": "按实际需要记录原始表现、提示、错误与卡点变化、补救效果、独立保持等；事实、判断和推测分开",
+    "personalProfile": "概括当前能做、仍需帮助、变化及证据边界；引用原始记录，不改写历史",
+    "currentPhase": "试课暂停，当前是教师准备整改；原始试课事实保留，不记正式学习。"
+  },
+  "governingPrinciple": {
+    "rule": "R047",
+    "userInstruction": "最终的一切都是为了让我在应试考试中达到目标的分数，你的所有一切行为都是服务于这个原则的，不要跑偏",
+    "targetScore": 140,
+    "totalScore": 150,
+    "scope": "全部教学与辅助行为；以真实独立及限时应试能力验证，不保证成绩"
+  },
+  "teachingImprovementRecord": "学习记录/教学问题与改进记录.md",
+  "preparation": {
+    "summary": "方案/系统维护/整理记录/20261129-G4复验题与课堂等待/本轮说明.json",
+    "teacherPlans": "资料/教学备课母本/逐日实施稿/入口.md",
+    "syllabusChildren": 298,
+    "questionParents": 247,
+    "answerRanges": 274,
+    "capacity": "方案/覆盖与容量/容量与全量任务安排.md",
+    "role": "待教准备，不是学习进度",
+    "studentQuestionPack": "资料/课堂题面/题面索引.json",
+    "classroomProtocol": "方案/课堂执行/课堂启动与提交约定.md",
+    "substantiveReview": "方案/系统维护/整理记录/20261107-N2-全247独立复核/N2实改与审计报告.md",
+    "status": "本批列明的定向材料和停点修复已验；固定课件另据现行双审逐件验收",
+    "checkedDate": "2026-11-08",
+    "sourceComparison": "资料/用户指定题面/20261108/来源.json",
+    "substantiveVerification": "方案/系统维护/整理记录/20261129-G4复验题与课堂等待/定向验收结果.json",
+    "directoryGuide": "说明.md",
+    "directoryAudit": "方案/系统维护/整理记录/目录整理核验.json",
+    "executionProtocol": "方案/课堂执行/教学执行与接续检查.md",
+    "newSessionHandoff": "方案/课堂执行/正式教学新会话交接.md",
+    "syllabusBasis": "2026-11-05用户明确提供考纲为最新版，本课程按此执行，不再列版本待确认",
+    "sequenceReview": "方案/30天带学规划.md",
+    "executionLedger": "方案/覆盖与容量/逐日执行事件.json",
+    "substantiveOptimizationVerification": "方案/系统维护/整理记录/20261108-S1-用户指定题面/S1实际接入核验.json",
+    "capacityEstimateMinutes": 8982,
+    "maximumWindowMinutes": 9000,
+    "capacityBoundary": "未实测；多数后段近5h，3/4h有具体原问欠账，不保证30自然日消化全量或140分",
+    "sourceDisputes": [],
+    "independentContentReview": "方案/系统维护/整理记录/20261107-N2-全247独立复核/全系统非逐题复核/320来源逐条当前证据映射.json",
+    "independentBudgetReview": "方案/系统维护/整理记录/20261107-N2-全247独立复核/独立集成与恢复复核/30日90分支与38包独立预算核验.json",
+    "historicalSnapshot": "方案/系统维护/历史规划/20261105-已核同步历史镜像",
+    "executionVersion": "RF7-fixed-complete-practice-20261110",
+    "currentReview": "本批验收14份学生可见复验要求、生成器、空白回执工具、停点投影、T069与T070索引和核答分流说明。逐份固定课件另依现行规则、双审及封存结果判定。",
+    "currentAudit": "方案/系统维护/整理记录/20261129-G4复验题与课堂等待/本轮说明.json",
+    "auditCompleteWithinScope": true,
+    "currentVerificationCounts": {
+      "receipt": "方案/系统维护/整理记录/20261129-G4复验题与课堂等待/定向验收结果.json",
+      "notLearningEvidence": true
+    },
+    "historicalVerificationCountsNote": "历轮计数及证据保留各自范围；当前维护通过取activeMaintenance所指本批实际验收与恢复，未改数学沿用匹配字节的既有实审。",
+    "historicalN1VerificationCounts": {
+      "notLearningEvidence": true,
+      "integrationChecks": 44,
+      "restoredFiles": 2361,
+      "boundMaterialFiles": 840,
+      "restoredLinks": 2941,
+      "formulaLookupInstances": 262,
+      "meaning": "结构/版本/恢复证据；数学教学质量另看本轮实际内容独审与主控复核，不用计数代内容"
+    },
+    "finalDeliveryCondition": "定向验收结果逐项列出本批对象的实际证据。固定课件、实际学习和收件各按各自凭据核验。",
+    "historicalVerificationCountsN2": {
+      "notLearningEvidence": true,
+      "questionParentsIndependentlyReviewed": 247,
+      "originalRanges": 274,
+      "indeterminateOriginalRanges": [],
+      "conceptEvents": 54,
+      "methodEntries": 70,
+      "dailyDrafts": 30,
+      "retestPackets": 35,
+      "protectedTypePackets": 38,
+      "sourceProblemEntries": 320,
+      "notDistinctIncidentCount": true,
+      "integrationChecks": 44,
+      "baseRestoredFiles": 3566,
+      "boundDependencyFiles": 906,
+      "activeReviewedTextSources": 693,
+      "renderedFormulaInstances": 10410,
+      "renderedUniqueFormulas": 5357,
+      "renderSyntaxFailures": 0,
+      "renderOverflow": 0,
+      "formulaLookupInstances": 336,
+      "sendRegressionCases": 364,
+      "restoreScriptRegressionCases": 21,
+      "meaning": "这些是不同范围的准备复核证据，不能相加成问题数、掌握量或成绩。最后收口字节以实际增量恢复回执为准。",
+      "independentRestoreChecks": 21
+    },
+    "currentQuestionRevisionReview": "方案/系统维护/整理记录/20261108-S1-用户指定题面/独立数学核查.json",
+    "currentTrainingReview": "方案/系统维护/整理记录/20261108-S2-训练容量维护/独立审查.json",
+    "historicalRestoreReceiptsBeforeE1": {
+      "independentRestoreReceipt": "方案/系统维护/整理记录/20261107-N2-全247独立复核/独立集成与恢复复核/完整恢复独立验收.json",
+      "preliminaryRestoreReceipt": "方案/系统维护/整理记录/20261108-S1-用户指定题面/初步恢复恢复结果.json"
+    },
+    "historicalVerificationCountsBeforeE1": {
+      "notLearningEvidence": true,
+      "baselineQuestionParentsIndependentlyReviewed": 247,
+      "originalRanges": 274,
+      "indeterminateOriginalRanges": [],
+      "S1ChangedParents": 4,
+      "S1ChangedRanges": 5,
+      "trainingSingleParentRowsReviewed": 135,
+      "actualRangeRepairAddressesChecked": 274,
+      "retestPacketsChecked": 35,
+      "existingProtectedPackets": 38,
+      "sourceFilesPreserved": 297,
+      "associationChecks": 47,
+      "integrationChecks": 23,
+      "activeReviewedTextSources": 694,
+      "renderedFormulaInstances": 10543,
+      "renderedUniqueFormulas": 5377,
+      "formulaLookupInstances": 337,
+      "renderSyntaxFailures": 0,
+      "renderOverflow": 0,
+      "sendPriorAndNewCases": 388,
+      "currentFourCleanDeliveryCases": 24,
+      "meaning": "计数分别对应数学、实际入口、保全、呈现和发送的限定证据；不相加成问题数，不代表学习完成或保证成绩。最终恢复文件数取实际回执。"
+    },
+    "historicalTrainingReviewBeforeS2": "方案/系统维护/整理记录/20261108-S1-用户指定题面/训练接续独立复核.json",
+    "currentMetadataSource": "activeMaintenance；本区镜像由当前叙述核验同步，不独立维护。",
+    "finalAcceptanceReceipt": "方案/系统维护/整理记录/20261129-G4复验题与课堂等待/最终更新验收结果.json",
+    "acceptanceMode": "direct_update_no_restore_user_requested",
+    "restorationRequired": false
+  },
+  "cloudDeployment": {
+    "space_id": "page_space_a0ee78e1a22c819185d123fbc5d5c21e",
+    "root_page_id": "page_6aebb9b717b881918ba3364152ddfc82",
+    "entry_page_id": "page_6aebb9c64f408191bab8251389b395b1",
+    "entry_url": "https://chatgpt.com/space/page_6aebb9c64f408191bab8251389b395b1",
+    "status": "历史部署证据保留；不是当前工作入口或日常维护者",
+    "contract": "方案/课堂执行/DOT云端运行与维护约定.md",
+    "localBackupRoot": "D:\\ChatGPT\\数二手册\\带学系统",
+    "formalRootSwitched": false,
+    "automaticLocalSync": false,
+    "formalTeachingUnaffected": true,
+    "rawWorkspace": "https://chatgpt.com/space/page_27ce7546714c8191bc0a0baaf34bfffa",
+    "rawWorkspacePageId": "page_27ce7546714c8191bc0a0baaf34bfffa",
+    "directFileGuide": "方案/课堂执行/云端原文件使用与维护入口.md",
+    "deliveryMethod": "Pages Files原文件直传；不经过聊天附件",
+    "dotSoleDailyMaintainer": false,
+    "canonicalEntry": "https://chatgpt.com/space/page_6aebb9c64f408191bab8251389b395b1",
+    "acceptanceReceipt": "https://chatgpt.com/space/page_c0577295fc7c8191ab2bace87bb21e11",
+    "persistentWorkingDirectory": "/数学二带学系统/当前工作文件",
+    "persistentWorkingFiles": 23,
+    "currentCloudStateSHA256": "a7a3c4a9bde9a18a0f45a3dcc174010295a41e1b9a86256eb4fe1c5a1df815ef",
+    "localCopyRole": "本次用户指定的唯一当前工作入口",
+    "rawIndividualMirrorStatus": "已停止冗余全量逐文件镜像，保留过程证据；全系统以完整只读基线恢复，日常改动由DOT维护当前工作文件",
+    "currentAuthority": "历史部署信息保留；本次用户指定D盘为唯一当前工作根，不云端双向同步"
+  },
+  "formalTeachingEndDate": "2026-12-09",
+  "currentTask": {
+    "naturalDay": "3",
+    "contentDay": "3",
+    "parentId": null,
+    "lastEvidence": "F044",
+    "lastResult": "F041局部复验过，F042可逆判定正确，F043—F044增广正确并经提示补齐双侧验证。第5段接手A尚待作答。",
+    "nextAction": "第3天第5段，等待学生提交接手A的实际作答。收到后单独核答；如需重做，等待重做。核答完成且学生单独说“继续”，再发本段小结和段尾。",
+    "pendingValidation": [
+      "第5段接手A等待作答与核答；本段小结、乘积与转置的逆及后续待完成",
+      "第3天后续概念、七道真题及收口仍待完成",
+      "示范后接手的保持、异题迁移、限时仍无证据"
+    ],
+    "timing": null,
+    "status": "第3天第17条“构造伴随并求逆”（D03-concept-03 第5段）已按原号重发，放行流水37。接手A尚未作答，小结及段尾尚未发送。",
+    "trialAuthorization": {
+      "date": "2026-11-06",
+      "userQuote": "先按第一天的教学给我试一下课，我说正式开课才算第一天",
+      "planContentDay": 1,
+      "formalDay": null,
+      "eventId": "D01-concept-01",
+      "scope": "历史试课授权与已发生记录：有界性试课取得E012/E013；现已暂停进入系统升级，不能据本历史条目自动恢复试课。",
+      "formalStartTriggered": false
+    },
+    "latestPresentationBaseline": "资料/教学备课母本/首课与前五天/2017Q01-完整认可讲解与答卷框架.md",
+    "standardSequence": "第3课次计划：逆伴随、向量方程及特征定义完整应用。全日预计300分钟，4小时窗计划排入235分钟。具体顺序取逐日执行事件的day/order；实际续课从最后放行和学生作答接续。",
+    "actualTrialSequence": "函数基础部分→2017Q01完整试讲与受助过程→补复合接手E011正确→口头进入基本性质；有界性定义与例题未实际讲授；2026-11-07恢复有界性试课、展示08图、就教师表述断点补讲后取得E012上界理由正确作答；升级后按用户继续试课指令转入矩阵，图形与定义讲解经反馈重讲，取得E014第二行和E015完整矩阵正确作答（均有帮助）",
+    "previousOriginalQuestionId": "M2-2023-Q22",
+    "currentEventId": "D03-concept-03",
+    "currentTopic": "第3天第17条｜构造伴随并求逆",
+    "propertySequenceApproval": {
+      "date": "2026-11-06",
+      "order": [
+        "有界性",
+        "奇偶性",
+        "周期性"
+      ],
+      "studentQuote": "可以",
+      "basis": "教师已明确这是讲解组织路线，三者无必须依次学习的数学前置关系；用户随后认可。",
+      "notLearningEvidence": true,
+      "currentStatus": "历史试课顺序认可；本轮应试用途审查调整正式位置，不作当前D1执行序列"
+    },
+    "formalStartExecution": "方案/课堂执行/课前证据复用与正式首日接续.json",
+    "currentTopicPendingValidation": [
+      "第5段接手A等待作答与核答；本段小结、乘积与转置的逆及后续待完成",
+      "第3天后续概念、七道真题及收口仍待完成",
+      "示范后接手的保持、异题迁移、限时仍无证据"
+    ],
+    "latestUserSteering": {
+      "date": "2026-11-07",
+      "userRequirement": "按原已授权十步完成整套系统全部可提前处理的问题；247题逐题逐式独立复核、实修并查新错，与连续正文、训练补救、真实时间及恢复一并收口。（当时正式开课仍等口令，现已于2026-11-10开课）831同步已取消。",
+      "formalStartTriggered": false,
+      "historicalPriorSteering": {
+        "date": "2026-11-07",
+        "userQuote": "具体讲解每一步也要连贯；历轮用户/教师发现和新增问题都要核；全部发831；高效保质、固定范围收口。",
+        "formalStartTriggered": false
+      }
+    },
+    "removedExtraTask": "用户明确删除本节补表、坐标定位及图外说明；保留既有E012/E013事实，不要求补完取消动作，不授相关能力全面通过",
+    "formalInstructionPolicy": "正式完整教学；试课不抵扣内容或分钟，只用于教师改进和题目接触史；忘记或卡住时可以重教",
+    "priorTopicPendingValidation": {
+      "2017Q01历史待验": [
+        "公式自主提取",
+        "非零条件主动检查",
+        "完整规范过程",
+        "连续三项解释",
+        "保持",
+        "异题迁移"
+      ],
+      "有界性历史待验": [
+        "界与取值及界不唯一的自主说明",
+        "无提示构造上下界与规范证明",
+        "保持",
+        "异题迁移"
+      ]
+    },
+    "pendingTaskVisualHelp": {
+      "task": "用当前A计算输入(1,2,-1)的三个输出",
+      "given": "图中示范第2行展开为2×1+(-1)×2+1×(-1)，未给三个输出结果。",
+      "studentAnswerReceived": true,
+      "notIndependentTest": true,
+      "evidenceId": "E016"
+    },
+    "pendingExercise": {
+      "kind": "自编小变式，非新增真题",
+      "condition": "对任意x1,x2,x3，B乘输入列等于输出列(2x1-x3, x1+3x2)",
+      "request": "确定B的行列并写出完整B",
+      "answerReceived": true,
+      "status": "E017已正确回答尺寸及全部系数",
+      "evidenceId": "E017",
+      "answer": [
+        [
+          2,
+          0,
+          -1
+        ],
+        [
+          1,
+          3,
+          0
+        ]
+      ]
+    },
+    "currentSectionReviewDraft": {
+      "path": "资料/教学备课母本/首课与前五天/2023Q22P01-矩阵入门完整试课讲解.md",
+      "approved": true,
+      "scope": "矩阵入门与2023Q22第Ⅰ问，不含第Ⅱ问和全部特殊矩阵",
+      "revision": "M1归档并接入当前入口",
+      "approvalScope": "本轮矩阵小节讲解及反馈的清楚连贯性；不覆盖整体方案或后续新增预防例",
+      "approvalQuote": "你这次就讲的非常清楚，思路也很顺畅。"
+    },
+    "latestMaintenanceSteering": "用户要求避免叙述与次级入口漏同步，并按工作难度选合适模型和推理强度、节省额度；确定性检查本地完成，子代理未完成不计独审。",
+    "sourceTranscript": "作答照片/20261116-正式第3天/GPT原会话6afa8238-聊天原文.json",
+    "unfinishedContent": "第5段接手A等待作答与核答；本段小结、乘积与转置的逆及后续待完成。第3天后续概念、七道真题及收口仍待完成。示范后接手的保持、异题迁移、限时仍无证据。",
+    "pendingClassroomReissue": {
+      "day": 3,
+      "event": "D03-concept-03",
+      "segment": 5,
+      "number": 17,
+      "afterRelease": 34
+    },
+    "classroomReissueOutcome": {
+      "release": 37,
+      "status": "已按原号重发。原登记保留供放行回放。"
+    }
+  },
+  "trainingIndex": {
+    "teacher": "资料/教学备课母本/同型训练索引.json",
+    "student": "资料/同类训练可释放索引.json",
+    "parents": 247,
+    "ranges": 274,
+    "taskTypes": 190,
+    "families": 13,
+    "notMasteryEvidence": true,
+    "actionConnection": "方案/系统维护/整理记录/20261108-S1-用户指定题面/训练组织/单题类型训练接续.json"
+  },
+  "formalStartWithdrawal": {
+    "date": "2026-11-06",
+    "userQuote": "等你升级完我说正式开课才正式开课，前面的开课不算，你和831系统也说一下，都不算正式开课",
+    "previousStartInterpretation": "曾按11月5日理解为正式开始；现已撤销，原经过保留，不倒改原话",
+    "previousStartDate": "2026-11-05",
+    "previousEndDate": "2026-12-04",
+    "historyTreatment": "C01—C06及E001—E004全部保留为课前试教/评课；不计正式课时、正式天数、正式真题完成或掌握",
+    "startGate": "本轮升级审计完成后，用户明确说正式开课，才设置当日为正式第1自然日"
+  },
+  "teachingInteractionEvents": [
+    {
+      "id": "E001",
+      "path": "学习记录/学习事件记录.md",
+      "notNewParentPerEvent": true,
+      "identity": "课前试课/评课，不是正式课时或新增独立真题"
+    },
+    {
+      "id": "E002",
+      "path": "学习记录/学习事件记录.md",
+      "notNewParentPerEvent": true,
+      "identity": "课前试课/评课，不是正式课时或新增独立真题"
+    },
+    {
+      "id": "E003",
+      "path": "学习记录/学习事件记录.md",
+      "notNewParentPerEvent": true,
+      "identity": "课前试课/评课，不是正式课时或新增独立真题"
+    },
+    {
+      "id": "E004",
+      "path": "学习记录/学习事件记录.md",
+      "notNewParentPerEvent": true,
+      "identity": "课前试课/评课，不是正式课时或新增独立真题"
+    },
+    {
+      "id": "E005",
+      "path": "学习记录/学习事件记录.md",
+      "notNewParentPerEvent": true,
+      "identity": "课前试课/评课，不是正式课时或新增独立真题"
+    },
+    {
+      "id": "E006",
+      "path": "学习记录/学习事件记录.md",
+      "notNewParentPerEvent": true,
+      "identity": "课前试课/评课，不是正式课时或新增独立真题"
+    },
+    {
+      "id": "E007",
+      "path": "学习记录/学习事件记录.md",
+      "notNewParentPerEvent": true,
+      "identity": "课前试课/评课，不是正式课时或新增独立真题"
+    },
+    {
+      "id": "E008",
+      "path": "学习记录/学习事件记录.md",
+      "notNewParentPerEvent": true,
+      "identity": "课前试课/评课，不是正式课时或新增独立真题"
+    },
+    {
+      "id": "E009",
+      "path": "学习记录/学习事件记录.md",
+      "notNewParentPerEvent": true,
+      "identity": "课前试课/评课，不是正式课时或新增独立真题"
+    },
+    {
+      "id": "E010",
+      "path": "学习记录/学习事件记录.md",
+      "notNewParentPerEvent": true,
+      "identity": "课前试课/评课，不是正式课时或新增独立真题"
+    },
+    {
+      "id": "E011",
+      "path": "学习记录/学习事件记录.md",
+      "notNewParentPerEvent": true,
+      "identity": "课前试课/评课，不是正式课时或新增独立真题"
+    },
+    {
+      "id": "E012",
+      "path": "学习记录/学习事件记录.md",
+      "notNewParentPerEvent": true,
+      "identity": "课前概念演示的有帮助后即时接手，不是正式课时或独立真题"
+    },
+    {
+      "id": "E013",
+      "path": "学习记录/学习事件记录.md",
+      "notNewParentPerEvent": true,
+      "identity": "课前概念演示即时接手，不是正式课时或独立真题"
+    },
+    {
+      "id": "E014",
+      "path": "学习记录/学习事件记录.md",
+      "notNewParentPerEvent": true,
+      "identity": "课前矩阵试课，充分示范后的同题即时接手，不是正式课时或独立真题"
+    },
+    {
+      "id": "E015",
+      "path": "学习记录/学习事件记录.md",
+      "notNewParentPerEvent": true,
+      "identity": "课前矩阵试课，充分示范后的同题即时接手，不是正式课时或独立真题"
+    },
+    {
+      "id": "E016",
+      "path": "学习记录/学习事件记录.md",
+      "notNewParentPerEvent": true,
+      "identity": "课前试课，有图示帮助的同题数值乘法接手，非独立真题或正式课时"
+    },
+    {
+      "id": "E017",
+      "path": "学习记录/学习事件记录.md",
+      "notNewParentPerEvent": true,
+      "identity": "课前试课，自编变式即时结构变化接手，非真题/正式课时/保持证据"
+    }
+  ],
+  "personalizedImprovement": {
+    "policy": "方案/课堂执行/个性化持续改进闭环.md",
+    "basis": "用户明确两系统根据自己情况自我升级/自我递归",
+    "notLearningEvidence": true,
+    "currentKnownEvidence": "C01—C06及E001—E017保留课前身份；E017自编B变式尺寸及系数正确，任意输入条件自主说明、独立保持及不同真题迁移待验。",
+    "loop": "事实→归因→最小实改→接手→分别复验→决定保留或调整",
+    "modelDelegation": "主控按用户授权自主选模型/推理强度；结果亲核，不因代理自报授通过"
+  },
+  "crossSystemDelivery": {
+    "revision": "R2",
+    "status": "已实际发送，目标会话已确认校验一致并开始读取执行",
+    "receipt": "方案/系统维护/整理记录/20261106-831新版R2发送回执.json",
+    "recipientCompletion": "尚在执行，未记831系统升级或自身审计完成",
+    "packageSHA256": "678500d01465076c8598661878acbbb5e7d1dec2e63581034437a8982f97304f"
+  },
+  "nextUpgradeReview": "方案/系统维护/待办.md",
+  "trialPaused": true,
+  "trialPauseUserQuote": "可以，就这个顺序吧。试课先暂停，根据刚刚所有的试课对话对系统进行升级，同时给831也发一下",
+  "crossSystemR3": {
+    "status": "最终R3已实际送达，831已确认并入当前升级并开始核包/完整读取",
+    "receipt": "方案/系统维护/整理记录/20261106-831最终R3发送回执.json",
+    "packageSHA256": "36944179eb57e633236961e4789841e31567d21998fbba515125f80abc6e9c4e",
+    "recipientComplete": false
+  },
+  "activeMaintenance": {
+    "batch": "20261129-G4复验题与课堂等待",
+    "status": "本批列明的定向材料和停点修复已验；固定课件另据现行双审逐件验收",
+    "scope": "本批验收14份学生可见复验要求、生成器、空白回执工具、停点投影、T069与T070索引和核答分流说明。逐份固定课件另依现行规则、双审及封存结果判定。",
+    "overallAccepted": true,
+    "formalStartAuthorized": false,
+    "crossSystemDelivery": "已取消，不发送",
+    "executionEntry": "方案/系统维护/整理记录/20261129-G4复验题与课堂等待/本轮说明.json",
+    "verificationReceipt": "方案/系统维护/整理记录/20261129-G4复验题与课堂等待/定向验收结果.json",
+    "finalAcceptanceReceipt": "方案/系统维护/整理记录/20261129-G4复验题与课堂等待/最终更新验收结果.json",
+    "acceptanceMode": "direct_update_no_restore_user_requested",
+    "restorationRequired": false,
+    "versions": {
+      "rules": "1.74",
+      "plan": "3.18",
+      "daily": "1.31",
+      "unchangedBaselineEvents": "RF7-fixed-complete-practice-20261110",
+      "adaptiveExecution": "S2-RF7"
+    },
+    "remainingWork": [],
+    "knownOpenPreparationDefects": [],
+    "owners": {
+      "root": "GPT Codex",
+      "independent": "audit_history_math，正式流程审查另留同批回执"
+    },
+    "acceptanceCondition": "定向验收结果逐项列出本批对象的实际证据。固定课件、实际学习和收件各按各自凭据核验。",
+    "knownExecutionLimits": [
+      "固定完整复练保障准备材料及默认足额位置，不是已掌握或任意失败都能在150小时内全部完成的保证",
+      "D30共享仅1分钟；旧25/40分钟返回均无默认足额位置，须另获真实容量才允许置换",
+      "24个不同完整原问范围不等于全部190细类均完成独立保持；个人实际速度和保持迁移待正式真实作答",
+      "40条无关旧公式变体是HEAD已存在并仍被guard阻止，本批不调用不扩修；S56历史缺图及平台原因未解决",
+      "本批范围是第三天及其受影响入口与前三课次问题汇总，不声称其他课次全量复审或历史平台故障已修",
+      "规则摘要已由GPT按实际原文更新；跨端正式登记仍按协作入口，不冒充Claude登记",
+      "课前验收不生成学生新答卷、成绩或保持迁移证据；已有正确和帮助记录保留",
+      "本地技术验收不代表历史实发核验、手机实显、远端归档或授课权释放。"
+    ],
+    "followUpBatches": [],
+    "sourceDisputes": [],
+    "sourceAdjudications": [
+      {
+        "teacherFile": "资料/教学备课母本/模拟卷教师备课/LL4-T1-Q03.md",
+        "status": "用户转达Claude已裁定；教师材料与计分口径已同步，不作学生作答证据"
+      },
+      {
+        "teacherFile": "资料/教学备课母本/模拟卷教师备课/LL4-T2-Q16.md",
+        "status": "用户转达Claude已裁定；教师材料与计分口径已同步，不作学生作答证据"
+      }
+    ]
+  },
+  "crossSystemR4": {
+    "status": "已实际发入原831会话界面，尚待目标接收确认",
+    "receipt": "方案/系统维护/整理记录/20261107-831最终R4发送回执.json",
+    "packageSHA256": "3a25de0619a3f72b3f18c7d8e8c8384fcff3877685053dd1ecc1c91aa15a0683",
+    "sentUiVerified": true,
+    "recipientAcknowledged": false,
+    "recipientComplete": false
+  },
+  "trialResume": {
+    "date": "2026-11-07",
+    "userQuote": "继续试课",
+    "formalStartTriggered": false,
+    "scope": "按当前D1顺序试教矩阵作用及2023Q22第Ⅰ问；不回到已撤独立有界包，不授正式进度。"
+  },
+  "lastCompletedMaintenance": {
+    "batch": "20261129-G4复验题与课堂等待",
+    "status": "本批列明的定向材料和停点修复已验；固定课件另据现行双审逐件验收",
+    "scope": "本批验收14份学生可见复验要求、生成器、空白回执工具、停点投影、T069与T070索引和核答分流说明。逐份固定课件另依现行规则、双审及封存结果判定。",
+    "overallAccepted": true,
+    "formalStartAuthorized": false,
+    "crossSystemDelivery": "已取消，不发送",
+    "executionEntry": "方案/系统维护/整理记录/20261129-G4复验题与课堂等待/本轮说明.json",
+    "verificationReceipt": "方案/系统维护/整理记录/20261129-G4复验题与课堂等待/定向验收结果.json",
+    "finalAcceptanceReceipt": "方案/系统维护/整理记录/20261129-G4复验题与课堂等待/最终更新验收结果.json",
+    "acceptanceMode": "direct_update_no_restore_user_requested",
+    "restorationRequired": false,
+    "versions": {
+      "rules": "1.74",
+      "plan": "3.18",
+      "daily": "1.31",
+      "unchangedBaselineEvents": "RF7-fixed-complete-practice-20261110",
+      "adaptiveExecution": "S2-RF7"
+    },
+    "remainingWork": [],
+    "knownOpenPreparationDefects": [],
+    "owners": {
+      "root": "GPT Codex",
+      "independent": "audit_history_math，正式流程审查另留同批回执"
+    },
+    "acceptanceCondition": "定向验收结果逐项列出本批对象的实际证据。固定课件、实际学习和收件各按各自凭据核验。",
+    "knownExecutionLimits": [
+      "固定完整复练保障准备材料及默认足额位置，不是已掌握或任意失败都能在150小时内全部完成的保证",
+      "D30共享仅1分钟；旧25/40分钟返回均无默认足额位置，须另获真实容量才允许置换",
+      "24个不同完整原问范围不等于全部190细类均完成独立保持；个人实际速度和保持迁移待正式真实作答",
+      "40条无关旧公式变体是HEAD已存在并仍被guard阻止，本批不调用不扩修；S56历史缺图及平台原因未解决",
+      "本批范围是第三天及其受影响入口与前三课次问题汇总，不声称其他课次全量复审或历史平台故障已修",
+      "规则摘要已由GPT按实际原文更新；跨端正式登记仍按协作入口，不冒充Claude登记",
+      "课前验收不生成学生新答卷、成绩或保持迁移证据；已有正确和帮助记录保留",
+      "本地技术验收不代表历史实发核验、手机实显、远端归档或授课权释放。"
+    ],
+    "followUpBatches": [],
+    "sourceDisputes": [],
+    "sourceAdjudications": [
+      {
+        "teacherFile": "资料/教学备课母本/模拟卷教师备课/LL4-T1-Q03.md",
+        "status": "用户转达Claude已裁定；教师材料与计分口径已同步，不作学生作答证据"
+      },
+      {
+        "teacherFile": "资料/教学备课母本/模拟卷教师备课/LL4-T2-Q16.md",
+        "status": "用户转达Claude已裁定；教师材料与计分口径已同步，不作学生作答证据"
+      }
+    ]
+  },
+  "crossSystemR5": {
+    "receipt": "方案/系统维护/整理记录/20261107-831即时R5批次1发送回执.json",
+    "sentAtUTC": "2026-11-06T18:39:45.648Z",
+    "status": "73条完整对话及指令已实际发至831经济学，目标已回复将校验/完整读取并并入整改",
+    "sha256": "a3b9464d7651186d304571014cbc17d7a7fa28022fcb54615dff3889c081bd90",
+    "recipientFullReadVerified": false,
+    "recipientUpgradeComplete": false,
+    "finalAuditPackageSent": true,
+    "finalDelivery": {
+      "receipt": "方案/系统维护/整理记录/20261107-R5最终831发送回执.json",
+      "packagePath": "D:\\ChatGPT\\数二手册\\带学系统\\方案\\系统维护\\交接包\\20261107-数二全会话与系统升级审计交831-R5最终完整版.zip",
+      "sha256": "85b454f90c9a611093a8919601e558ebb827499e61a124f01753f9a27903c7a4",
+      "sentAtUTC": "2026-11-06T20:14:28.137Z",
+      "receivedAcknowledgementUTC": "2026-11-06T20:14:48.794Z",
+      "received": true,
+      "fullReadVerified": false,
+      "recipientUpgradeComplete": false,
+      "allVisibleMessages": 319,
+      "userMessages": 123,
+      "assistantMessages": 196
+    }
+  },
+  "crossSystemM1": {
+    "recipientThreadId": "01a1ab80-6755-7e13-8cde-d8df9e498bbb",
+    "authorization": "用户本轮明确要求升级后发送完整小节试课聊天和升级材料",
+    "sent": false,
+    "received": false,
+    "readCompleteVerified": false,
+    "recipientUpgradeCompleteVerified": false,
+    "scopeOfTopLevelFlags": "顶部发送/完成标志指尚未冻结的M1最终升级审计包；本次即时完整聊天同步单列，不重复发送。",
+    "immediateChatSync": {
+      "revision": "M1-immediate-chat-sync-165034",
+      "packagePath": "D:\\ChatGPT\\数二手册\\带学系统\\方案\\系统维护\\交接包\\20261107-上次投递回复后至165034完整对话交831.zip",
+      "packageSHA256": "be8e1d53f478f031559d0df5f516c030ea957e37d34af0f84eda38ecaab2990b",
+      "messages": 112,
+      "userMessages": 43,
+      "assistantMessages": 69,
+      "sent": true,
+      "recipientReceived": true,
+      "recipientFullReadVerified": false,
+      "recipientUpgradeCompleteVerified": false,
+      "scope": "即时完整聊天同步，不是M1最终审计完成包",
+      "receipt": "方案\\系统维护\\整理记录\\20261107-831增量对话即时发送回执.json",
+      "sentAtUTC": "2026-11-07T08:58:15.106Z",
+      "receivedAtUTC": "2026-11-07T08:58:31.287Z"
+    }
+  },
+  "evidenceAssetRecovery": {
+    "index": "学习记录/作答附件/原始作答资产索引.json",
+    "C05": "方案/系统维护/整理记录/20261107-N1-C05原图恢复证据.json",
+    "originalEvidenceFieldsUnchanged": true
+  },
+  "historicalPreparationR5": {
+    "summary": "方案/准备验收/开课前复查结论.md",
+    "teacherPlans": "资料/教学备课母本/逐日实施稿/入口.md",
+    "syllabusChildren": 298,
+    "questionParents": 247,
+    "answerRanges": 274,
+    "newFigureGroups": 18,
+    "capacity": "方案/覆盖与容量/容量与全量任务安排.md",
+    "role": "待教准备，不是学习进度",
+    "studentQuestionPack": "资料/课堂题面/题面索引.json",
+    "classroomProtocol": "方案/课堂执行/课堂启动与提交约定.md",
+    "substantiveReview": "方案/准备验收/开课前复查结论.md",
+    "questionSpecificFigures": 4,
+    "status": "R5已知准备缺陷实改及限定审计完成；真实课堂效果待验",
+    "checkedDate": "2026-11-07",
+    "sourceComparison": "资料/外部核源/2023Q21对照版本及教师备课.md",
+    "substantiveVerification": "方案/准备验收/核验记录/实质准备核验.json",
+    "directoryGuide": "说明.md",
+    "directoryAudit": "方案/系统维护/整理记录/目录整理核验.json",
+    "executionProtocol": "方案/课堂执行/教学执行与接续检查.md",
+    "newSessionHandoff": "方案/课堂执行/正式教学新会话交接.md",
+    "syllabusBasis": "2026-11-05用户明确提供考纲为最新版，本课程按此执行，不再列版本待确认",
+    "sequenceReview": "方案/30天带学规划.md",
+    "executionLedger": "方案/覆盖与容量/逐日执行事件.json",
+    "substantiveOptimizationVerification": "方案/准备验收/核验记录/20261107-R5实质优化核验.json",
+    "capacityEstimateMinutes": 8602,
+    "maximumWindowMinutes": 8820,
+    "capacityBoundary": "未实测；多数后段近5h，3/4h有具体原问欠账，不保证30自然日消化全量或140分",
+    "sourceDisputes": [
+      "M2-2023-Q21-P02",
+      "M2-2019-Q03-WHOLE",
+      "M2-2020-Q21-WHOLE",
+      "M2-2023-Q06-WHOLE"
+    ],
+    "finalVerificationCounts": {
+      "firstFive": 424,
+      "wholeCourse": 2205,
+      "substantive": 3230,
+      "optimization": 4013,
+      "directory": 5161
+    },
+    "independentContentReview": "方案/系统维护/整理记录/全系统内容独立复核.json",
+    "independentBudgetReview": "方案/系统维护/整理记录/课程容量独立复核.json",
+    "historicalSnapshot": "方案/系统维护/历史规划/20261105-已核同步历史镜像",
+    "executionVersion": "1.8",
+    "currentReview": "三路独审与主控读回完成，所列缺陷关闭；非247父题全部解法重审或最优性认证。",
+    "currentAudit": "方案/系统维护/整理记录/20261107-R5实质升级与审计报告.md",
+    "auditCompleteWithinScope": true,
+    "currentVerificationCounts": {
+      "relationship": 4292,
+      "substantive": 4465,
+      "threePartyCoverage": 774,
+      "failures": 0,
+      "notLearningEvidence": true
+    },
+    "postAuditClassroomRevision": {
+      "date": "2026-11-07",
+      "rules": "1.52",
+      "plan": "3.0",
+      "daily": "1.13",
+      "scope": "规则、排程、实际课稿、训练框架与图、95项系统教师防线和60项学生联查同步",
+      "validation": "R5限定准备审计通过；正式学习效果未验"
+    },
+    "historicalVerificationCountsNote": "finalVerificationCounts为11月5日及历史准备计数；当前只看currentVerificationCounts及R5带日期记录。"
+  },
+  "n1PreparationReview": {
+    "contentAndExecutionKnownDefectsClosed": true,
+    "restorePassed": true,
+    "deliveryVerified": false,
+    "formalStartAuthorized": false,
+    "scope": "见本轮逐项复核与实改报告；不授全题独立双重证明、真实时长或掌握",
+    "deliveryStatus": "cancelled_by_user_not_sent"
+  },
+  "historicalCompletedMaintenanceBeforeN1": {
+    "revision": "R5",
+    "date": "2026-11-07",
+    "scope": "已知准备缺陷、95项防线与60项关联及受影响消费者",
+    "audit": "方案/系统维护/整理记录/20261107-R5实质升级与审计报告.md",
+    "notLearningEvidence": true,
+    "finalDeliverySeparatelyVerified": true,
+    "finalDeliveryReceipt": "方案/系统维护/整理记录/20261107-R5最终831发送回执.json"
+  },
+  "historicalMaintenanceN1": {
+    "batch": "20261107-N1-九步实改",
+    "status": "本轮数学二实修与列明审计、恢复完成；831同步由用户取消",
+    "owner": "主控负责整合、入口、原答保全和交付；预算、内容、训练各自独占文件，交叉复核后主控亲核。",
+    "scope": [
+      "全部当前课程入口、真实前置和30日预算",
+      "54概念与247父题274原问的当前准备内容",
+      "190类型训练、保持迁移、补救及独立题保护",
+      "原答保全、课堂异常、显示与恢复",
+      "历轮问题对账、新查漏、独审及完整831交接"
+    ],
+    "remainingWork": [],
+    "snapshot": "方案/系统维护/整理记录/20261107-N1-九步实改-基线.json",
+    "regressionRequirement": {
+      "userQuote": "你别升级升级又引入新问题",
+      "policy": "最小修改、改前备份、新旧内容回归、反例复核；不承诺未知风险为零"
+    },
+    "efficiency": "固定范围；未改且已核内容不重复审；新改动和具体问题才追加复验",
+    "audit": "方案/系统维护/整理记录/20261107-N1-十步执行与当前进度.md",
+    "reconciledIssues": "方案/系统维护/整理记录/20261107-N1-逐项处理与预防复核.md",
+    "latestUserRequirement": "按吸收合并后的10步继续实修与复核；完成后全面审计、实际恢复验证、完整聊天及实改审计发原831；正式开课等用户明确说。",
+    "accountabilityReview": "方案/系统维护/整理记录/20261107-M1-教师履责缺口完整说明.md",
+    "completedPreparationEvidence": {
+      "conceptEntryIndex": "方案/系统维护/整理记录/20261107-M1-全部概念课前入口复核.json",
+      "conceptEvents": 54,
+      "M1DraftFiles": 39,
+      "M1Events": 46,
+      "regressionFile": "方案/系统维护/整理记录/20261107-M1-回归检查.json",
+      "checksAtThatRun": 262,
+      "meaning": "所列准备与回归证据，不是全题重新终审、真实用时或学习效果；本条后续状态纠正未冒称包含在旧检查中。"
+    },
+    "latestDeliveryInstruction": "用户最新“不用给831了”取消本轮最终打包与投递，未发送；原历史回执保留。",
+    "priorBatch": "20261107-M1-讲解升级",
+    "baseline": "方案/系统维护/整理记录/20261107-N1-九步实改-基线.json",
+    "steps": [
+      {
+        "step": 1,
+        "name": "核清目标与真实起点",
+        "status": "已完成本轮核对；正式日0、日期空，C01—C06/E001—E017及原答/帮助保留，试课不抵扣。"
+      },
+      {
+        "step": 2,
+        "name": "问题清单与主动查漏",
+        "status": "320条来源记录逐条处理，新查漏另列；数量含重叠，不宣称320种独立错误。当前准备实修已复核，本轮831交付由用户取消，未发送。"
+      },
+      {
+        "step": 3,
+        "name": "考场任务倒推课程",
+        "status": "247父题274原范围、60条考纲298动作映射保留；真实前置、原问完整组和30日日序已核，损坏/争议范围按边界隔离。"
+      },
+      {
+        "step": 4,
+        "name": "连续教学正文",
+        "status": "175公开与72保护父题教师材料已由负责代理实际读；核心缺口、必要解释、条件与接手实修，主控定向复算并复核消费者，认可稿原字节保留。"
+      },
+      {
+        "step": 5,
+        "name": "完整任务、答卷与类型框架",
+        "status": "273可定位范围都有实际框架正文；布尔标记污染已修。净题、核答、完整所求及正确异解同步；不编官方步骤分。"
+      },
+      {
+        "step": 6,
+        "name": "训练与补救",
+        "status": "190类型274范围、35复验、38保护候选类114分支及62公开支持接入具体位置；来源稀少不伪造异题，局部不冒整题。"
+      },
+      {
+        "step": 7,
+        "name": "逐日真实负荷",
+        "status": "439事件8731分钟，30日上限8820；原必要事件未压缩。3/4小时停止分支、整卷准备缺课分支及共享补救池已核，不保证短窗同量或无限补救。"
+      },
+      {
+        "step": 8,
+        "name": "按入口走课",
+        "status": "正常/无作答准备、正确异解、漏答、模糊手写、超时与暂停有实际回应；44概念入口和当前图接通，260分行变体/262源实例已实际显示与取用。"
+      },
+      {
+        "step": 9,
+        "name": "独立审查与主控复核",
+        "status": "Astra Max内容/训练与执行独审已完成列明范围，主控实修后亲核；末次旧日序/总量/映射回灌/显示状态均已更正。独审范围不扩大为全247题独立双重证明。"
+      },
+      {
+        "step": 10,
+        "name": "同步、恢复与交付",
+        "status": "840组成材料绑定及2361完整文件隔离恢复通过，44关联检查/2941链接/262公式从恢复根运行。用户取消本轮831打包/投递，未发送；最后状态增量单独保全读回。"
+      }
+    ],
+    "formalStartAuthorized": false,
+    "executionEntry": "方案/系统维护/整理记录/20261107-N1-十步执行与当前进度.md",
+    "latestAcceptanceInstruction": "所有已发现与本轮查漏准备问题实修、关联复核和回归通过后才可完成本轮；每项交原证据、实际改动、修后内容与验证结果。不能空口承诺或虚称一点问题没有。未知风险不能作绝对零保证。",
+    "restoreEvidence": "方案/系统维护/整理记录/20261107-N1-恢复验证结果.json",
+    "deliveryCancellation": "方案/系统维护/整理记录/20261107-N1-取消831最终同步.json",
+    "postFreezeEvidence": "方案/系统维护/整理记录/20261107-N1-状态增量恢复核验.json"
+  },
+  "historicalPreparationBeforeN2Final": {
+    "summary": "方案/系统维护/整理记录/20261107-N2-全247独立复核/全系统当前验收入口.md",
+    "teacherPlans": "资料/教学备课母本/逐日实施稿/入口.md",
+    "syllabusChildren": 298,
+    "questionParents": 247,
+    "answerRanges": 274,
+    "newFigureGroups": 18,
+    "capacity": "方案/覆盖与容量/容量与全量任务安排.md",
+    "role": "待教准备，不是学习进度",
+    "studentQuestionPack": "资料/课堂题面/题面索引.json",
+    "classroomProtocol": "方案/课堂执行/课堂启动与提交约定.md",
+    "substantiveReview": "方案/系统维护/整理记录/20261107-N1-实改与审计报告.md",
+    "questionSpecificFigures": 4,
+    "status": "N2按原十步完成全系统准备实修与复核，当前整体验收尚在收口",
+    "checkedDate": "2026-11-08",
+    "sourceComparison": "资料/外部核源/2023Q21对照版本及教师备课.md",
+    "substantiveVerification": "方案/准备验收/核验记录/实质准备核验.json",
+    "directoryGuide": "说明.md",
+    "directoryAudit": "方案/系统维护/整理记录/目录整理核验.json",
+    "executionProtocol": "方案/课堂执行/教学执行与接续检查.md",
+    "newSessionHandoff": "方案/课堂执行/正式教学新会话交接.md",
+    "syllabusBasis": "2026-11-05用户明确提供考纲为最新版，本课程按此执行，不再列版本待确认",
+    "sequenceReview": "方案/30天带学规划.md",
+    "executionLedger": "方案/覆盖与容量/逐日执行事件.json",
+    "substantiveOptimizationVerification": "方案/准备验收/核验记录/20261107-R5实质优化核验.json",
+    "capacityEstimateMinutes": 8739,
+    "maximumWindowMinutes": 8820,
+    "capacityBoundary": "未实测；多数后段近5h，3/4h有具体原问欠账，不保证30自然日消化全量或140分",
+    "sourceDisputes": [
+      "M2-2023-Q21-P02",
+      "M2-2019-Q03-WHOLE",
+      "M2-2020-Q21-WHOLE",
+      "M2-2023-Q06-WHOLE"
+    ],
+    "finalVerificationCounts": {
+      "firstFive": 424,
+      "wholeCourse": 2205,
+      "substantive": 3230,
+      "optimization": 4013,
+      "directory": 5161
+    },
+    "independentContentReview": "方案/系统维护/整理记录/全系统内容独立复核.json",
+    "independentBudgetReview": "方案/系统维护/整理记录/课程容量独立复核.json",
+    "historicalSnapshot": "方案/系统维护/历史规划/20261105-已核同步历史镜像",
+    "executionVersion": "1.10",
+    "currentReview": "当前复核具体范围及逐项证据从N2入口取得，原题缺源与正式学习证据边界保留",
+    "currentAudit": "方案/系统维护/整理记录/20261107-N2-全247独立复核/全系统当前验收入口.md",
+    "auditCompleteWithinScope": false,
+    "currentVerificationCounts": {
+      "notLearningEvidence": true,
+      "status": "当前终验未完成，不沿用N1计数"
+    },
+    "postAuditClassroomRevision": {
+      "date": "2026-11-07",
+      "rules": "1.52",
+      "plan": "3.0",
+      "daily": "1.13",
+      "scope": "规则、排程、实际课稿、训练框架与图、95项系统教师防线和60项学生联查同步",
+      "validation": "R5限定准备审计通过；正式学习效果未验"
+    },
+    "historicalVerificationCountsNote": "旧finalVerificationCounts、historicalN1VerificationCounts保留其历史范围；当前结论只取N2现行证据，不以旧计数冒充当前通过",
+    "historicalN1VerificationCounts": {
+      "notLearningEvidence": true,
+      "integrationChecks": 44,
+      "restoredFiles": 2361,
+      "boundMaterialFiles": 840,
+      "restoredLinks": 2941,
+      "formulaLookupInstances": 262,
+      "meaning": "结构/版本/恢复证据；数学教学质量另看本轮实际内容独审与主控复核，不用计数代内容"
+    }
+  },
+  "historicalMaintenanceN2": {
+    "batch": "20261107-N2-全247独立复核",
+    "status": "N2全系统准备已验收；等待明确正式开课",
+    "executionEntry": "方案/系统维护/整理记录/20261107-N2-全247独立复核/全系统当前验收入口.md",
+    "scope": "按已授权十步完成整套应试带学服务的实际正文、题面答卷框架、训练补救、前置负荷、发送呈现和恢复；247题独立复核是其中组件，不是本轮范围上限。",
+    "remainingWork": [],
+    "formalStartAuthorized": false,
+    "crossSystemDelivery": "已取消，不发送",
+    "originalAuthorizedScope": "按已授权十步完成整套应试带学服务的实际正文、题面答卷框架、训练补救、前置负荷、发送呈现和恢复；247题独立复核是其中组件，不是本轮范围上限。",
+    "scopeClarification": "用户早已要求全系统，未新增范围。主控曾把再次强调误说成扩大范围，现纠正执行记录。",
+    "wholeSystemAcceptanceEntry": "方案/系统维护/整理记录/20261107-N2-全247独立复核/全系统当前验收入口.md",
+    "overallAccepted": true,
+    "acceptanceBoundary": "已发现准备缺陷实修并在当前内容及执行上复核；原题源限制与学生真实学习未验分别保留，不称全部274旧命题数学通过。",
+    "finalDeliveryCondition": "finalRestoreReceipt存在且passed=true；没有回执不得仅凭本状态文字宣布最后恢复完成。",
+    "finalRestoreReceipt": "方案/系统维护/整理记录/20261107-N2-全247独立复核/最终收口恢复结果.json"
+  },
+  "previousMaintenanceBeforeS2": {
+    "batch": "20261108-S1-用户指定题面",
+    "status": "本轮查明准备缺陷已实修复核并实际恢复；最终接受必须核finalRestoreReceipt的passed",
+    "scope": "仅用户新指定四题五范围及单题类训练接续；现有8739分钟及8820窗口保留",
+    "remainingWork": [],
+    "formalStartAuthorized": false,
+    "crossSystemDelivery": "已取消，不发送",
+    "overallAccepted": true,
+    "executionEntry": "方案/系统维护/整理记录/20261108-S1-用户指定题面/本轮说明.md",
+    "completionRetraction": {
+      "date": "2026-11-08",
+      "reason": "恢复基线输入冻结与复验补救字段定位属于旧漏检；此前结论过满。新素材接入同时发现并修复新缺陷。",
+      "userRequirement": "这次必须解决完所有问题，不得有遗漏",
+      "notLearningFacts": true
+    },
+    "finalRestoreReceipt": "方案/系统维护/整理记录/20261108-S1-用户指定题面/最终收口恢复结果.json",
+    "acceptanceCondition": "finalRestoreReceipt实际存在且passed=true；旧结论与初步恢复不替代最终元数据恢复。",
+    "knownOpenPreparationDefects": [],
+    "resourceLimits": [
+      "未取得官方细分步骤分",
+      "135单父题细类并非都有完整异题与专属复验；12类有专属复验，其余按已核共享动作及原有混合/整卷取证",
+      "时长为准备估计，超量失败没有无限补救容量；不暗加第31天"
+    ]
+  },
+  "S2Execution": {
+    "entry": "资料/教学备课母本/N1训练与补救/训练执行入口.md",
+    "runtime": "资料/教学备课母本/N1训练与补救/S2训练执行.py",
+    "journal": "资料/教学备课母本/N1训练与补救/S2实际占用账.json",
+    "evidence": "资料/教学备课母本/N1训练与补救/S2训练实证.json",
+    "conditionalDefaultMinutes": 8949,
+    "notLearningFacts": true,
+    "baselineMinutes": 8932,
+    "maximumMinutes": 9000,
+    "conditionalDefaultMeaning": "T4默认D6保持17占窗外余量；三纸卷保持71已含8932，仍由真实唯一账与来源逐包核准。旧前移互斥分支不叠加。",
+    "priorityRoute": "资料/教学备课母本/N1训练与补救/T4优先保持路线.json"
+  },
+  "previousMaintenanceBeforeEvaluation": {
+    "batch": "20261108-S2-训练容量维护",
+    "status": "已实修复核并实际恢复；最终接受同时要求finalRestoreReceipt的passed",
+    "scope": "余量旧数字、训练深度与容量调配、重复维护正文和验收漏项；不改已核数学",
+    "overallAccepted": true,
+    "formalStartAuthorized": false,
+    "crossSystemDelivery": "已取消，不发送",
+    "remainingWork": [],
+    "knownOpenPreparationDefects": [],
+    "executionEntry": "方案/系统维护/整理记录/20261108-S2-训练容量维护/本轮说明.md",
+    "finalRestoreReceipt": "方案/系统维护/整理记录/20261108-S2-训练容量维护/最终恢复结果.json",
+    "versions": {
+      "rules": "1.57",
+      "plan": "3.5",
+      "daily": "1.18",
+      "unchangedBaselineEvents": "1.11-S1",
+      "adaptiveExecution": "S2"
+    },
+    "resourceLimits": [
+      "总时长8739基线/8761条件默认/8820上限，均为准备估计",
+      "D30首次讲评类无第31天异日保持窗口；训练实证仍未知",
+      "任意数量失败不能由有限剩余时间无条件消化，题源与官方评分证据边界保持"
+    ],
+    "acceptanceCondition": "本批最终恢复回执存在且passed=true；不得用旧回执代替。"
+  },
+  "evaluationBeforeE1": {
+    "batch": "20261108-全面评价",
+    "status": "评价完成；已确认当前叙述同步缺陷尚未实修",
+    "scope": "全面评价与发现登记；保留S2已验范围，不重写数学或制造学习事实",
+    "overallAccepted": false,
+    "formalStartAuthorized": false,
+    "crossSystemDelivery": "已取消，不发送",
+    "executionEntry": "方案/系统维护/整理记录/20261108-全面评价/评价与发现.md",
+    "remainingWork": [
+      "按真实事件修复当前规划旧日序与活动备课旧分钟说明",
+      "统一当前回执字段用途，检查同类语义遗漏和关联消费者",
+      "对实际改动定向复核与恢复后更新接受状态"
+    ],
+    "knownOpenPreparationDefects": [
+      {
+        "id": "EVAL-01",
+        "status": "confirmed_unfixed",
+        "summary": "当前规划日序与事件/日稿冲突，活动备课预算历史值及次级当前回执未同步",
+        "evidence": "方案/系统维护/整理记录/20261108-全面评价/评价与发现.md"
+      }
+    ],
+    "versions": {
+      "rules": "1.57",
+      "plan": "3.5",
+      "daily": "1.18",
+      "unchangedBaselineEvents": "1.11-S1",
+      "adaptiveExecution": "S2"
+    },
+    "previousAcceptedReceipt": "方案/系统维护/整理记录/20261108-S2-训练容量维护/最终恢复结果.json",
+    "acceptanceCondition": "本次为评价发现，不是整改完成；旧S2通过仅保留原范围，不能替代本次缺陷的修后验收。"
+  },
+  "previousMaintenanceBeforeT1": {
+    "batch": "20261108-E1-说明同步实修",
+    "status": "EVAL-01及关联叙述、次级入口已实修复核并实际恢复；最终接受须本批回执通过",
+    "scope": "EVAL-01及关联当前叙述旧日序、旧分钟、旧回执；不更改原事件安排、数学正文和学习事实",
+    "overallAccepted": true,
+    "formalStartAuthorized": false,
+    "crossSystemDelivery": "已取消，不发送",
+    "executionEntry": "方案/系统维护/整理记录/20261108-E1-说明同步实修/本轮说明.md",
+    "remainingWork": [],
+    "knownOpenPreparationDefects": [],
+    "versions": {
+      "rules": "1.58",
+      "plan": "3.6",
+      "daily": "1.19",
+      "unchangedBaselineEvents": "1.11-S1",
+      "adaptiveExecution": "S2"
+    },
+    "finalRestoreReceipt": "方案/系统维护/整理记录/20261108-E1-说明同步实修/最终恢复结果.json",
+    "acceptanceCondition": "本批定向复核和真实恢复回执通过后才接受；此前回执只证明各自旧范围。",
+    "verificationReceipt": "方案/系统维护/整理记录/20261108-E1-说明同步实修/定向验收结果.json",
+    "resolvedPreparationDefects": [
+      "EVAL-01及同源入口遗漏"
+    ]
+  },
+  "previousMaintenanceBeforeT2": {
+    "batch": "20261108-T1-训练负荷与教学执行",
+    "status": "T1三项准备改进已实修、限定独审与恢复通过；以本批最终回执为准",
+    "scope": "加强完整训练与异日回访，落实负荷调配和教师发送/批改的真实执行；保留原题、保护、时间与历史",
+    "overallAccepted": true,
+    "formalStartAuthorized": false,
+    "crossSystemDelivery": "已取消，不发送",
+    "executionEntry": "方案/系统维护/整理记录/20261108-T1-训练负荷与教学执行/本轮说明.md",
+    "verificationReceipt": "方案/系统维护/整理记录/20261108-T1-训练负荷与教学执行/定向验收结果.json",
+    "finalRestoreReceipt": "方案/系统维护/整理记录/20261108-T1-训练负荷与教学执行/最终恢复结果.json",
+    "remainingWork": [],
+    "knownOpenPreparationDefects": [],
+    "acceptanceCondition": "本批实际材料、预算与执行分支修后复核并恢复通过；不由学习效果未发生预填掌握。",
+    "versions": {
+      "rules": "1.59",
+      "plan": "3.7",
+      "daily": "1.20",
+      "unchangedBaselineEvents": "T1-T1-tail-20261108",
+      "adaptiveExecution": "S2-T1"
+    }
+  },
+  "previousMaintenanceBeforeT3": {
+    "batch": "20261109-T2-训练均衡与可靠执行",
+    "status": "T2三项准备改进已实修、限定独审与恢复通过；以本批最终回执为准",
+    "scope": "Astra Max提出实质方案，适配模型实施，限定独审与恢复；不以新增规则代替实物改进",
+    "overallAccepted": true,
+    "formalStartAuthorized": false,
+    "crossSystemDelivery": "已取消，不发送",
+    "executionEntry": "方案/系统维护/整理记录/20261109-T2-训练均衡与可靠执行/本轮说明.md",
+    "verificationReceipt": "方案/系统维护/整理记录/20261109-T2-训练均衡与可靠执行/定向验收结果.json",
+    "finalRestoreReceipt": "方案/系统维护/整理记录/20261109-T2-训练均衡与可靠执行/最终恢复结果.json",
+    "remainingWork": [],
+    "knownOpenPreparationDefects": [],
+    "acceptanceCondition": "本批实际材料、预算与执行分支修后复核并恢复通过；不由学习效果未发生预填掌握。",
+    "versions": {
+      "rules": "1.60",
+      "plan": "3.8",
+      "daily": "1.21",
+      "unchangedBaselineEvents": "T2-300-paper-days-20261109",
+      "adaptiveExecution": "S2-T2"
+    }
+  },
+  "previousMaintenanceBeforeT4": {
+    "batch": "20261109-T3-150小时应试深化",
+    "status": "T3应试深化已实修、限定独审与恢复通过；以本批最终回执为准",
+    "scope": "Astra Max统一设计；适配模型实做具体正文/训练与执行，受影响内容独审及实际恢复；既有未改证据复用",
+    "overallAccepted": true,
+    "formalStartAuthorized": false,
+    "crossSystemDelivery": "已取消，不发送",
+    "executionEntry": "方案/系统维护/整理记录/20261109-T3-150小时应试深化/本轮说明.md",
+    "verificationReceipt": "方案/系统维护/整理记录/20261109-T3-150小时应试深化/定向验收结果.json",
+    "finalRestoreReceipt": "方案/系统维护/整理记录/20261109-T3-150小时应试深化/最终恢复结果.json",
+    "remainingWork": [],
+    "knownOpenPreparationDefects": [],
+    "versions": {
+      "rules": "1.61",
+      "plan": "3.9",
+      "daily": "1.22",
+      "unchangedBaselineEvents": "T2-300-paper-days-20261109",
+      "adaptiveExecution": "S2-T3"
+    },
+    "acceptanceCondition": "本批实际内容、运行、容量及恢复分别取证通过；不以无法提前生成的个人学习结果冒充准备缺陷或通过。"
+  },
+  "previousMaintenanceBeforeEV5": {
+    "batch": "20261109-T4-适配与可靠交付",
+    "status": "T4适配与可靠交付已实修、限定独审与恢复通过；以本批最终回执为准",
+    "scope": "本次全面评价暴露的教学跨度、完整保持与迁移深度、有限补救容量、个人适配及两处实际入口缺陷；落实正文、训练、预算和执行。",
+    "overallAccepted": true,
+    "formalStartAuthorized": false,
+    "crossSystemDelivery": "已取消，不发送",
+    "executionEntry": "方案/系统维护/整理记录/20261109-T4-适配与可靠交付/本轮说明.md",
+    "verificationReceipt": "方案/系统维护/整理记录/20261109-T4-适配与可靠交付/定向验收结果.json",
+    "finalRestoreReceipt": "方案/系统维护/整理记录/20261109-T4-适配与可靠交付/最终恢复结果.json",
+    "remainingWork": [],
+    "knownOpenPreparationDefects": [],
+    "versions": {
+      "rules": "1.62",
+      "plan": "3.10",
+      "daily": "1.23",
+      "unchangedBaselineEvents": "T4-actual-concept-windows-20261109",
+      "adaptiveExecution": "S2-T4"
+    },
+    "acceptanceCondition": "本批实改的内容、训练、容量和实际执行均核验；冻结后独审及真实恢复通过才接受。未知学习效果不伪造、有限资源不宣称无限。"
+  },
+  "previousMaintenanceBeforeEV6": {
+    "batch": "20261109-EV5-独立现状评价",
+    "status": "EV5本批全范围内容及执行审查、实际恢复通过；以本批最终回执为准",
+    "scope": "当前整套应试带学准备：54概念正文、247父题/274范围实质证据、190类型/35复验/5完整保持/11自编、全执行入口分支、图示时机、前置与150小时容量、版本隔离及完整恢复；逐项复用已验未改依据，发现项实修并核关联。",
+    "overallAccepted": true,
+    "formalStartAuthorized": false,
+    "crossSystemDelivery": "已取消，不发送",
+    "executionEntry": "方案/系统维护/整理记录/20261109-EV5-独立现状评价/实修说明.json",
+    "verificationReceipt": "方案/系统维护/整理记录/20261109-EV5-独立现状评价/定向验收结果.json",
+    "finalRestoreReceipt": "方案/系统维护/整理记录/20261109-EV5-独立现状评价/最终恢复结果.json",
+    "remainingWork": [],
+    "knownOpenPreparationDefects": [],
+    "versions": {
+      "rules": "1.62",
+      "plan": "3.11",
+      "daily": "1.24",
+      "unchangedBaselineEvents": "T4-actual-concept-windows-20261109",
+      "adaptiveExecution": "S2-EV5"
+    },
+    "acceptanceCondition": "本次评价不是修复或验收；三缺陷实修、关联复核与本批实际回执通过前不标准备完成。",
+    "finalDeliveryCondition": "本批全量内容/训练/图示、全部运行入口及受影响分支审查、当前冻结关联验证、实际完整恢复均通过；任何已确认未修或漏审项不得接受。"
+  },
+  "previousMaintenanceBeforeRF7": {
+    "batch": "20261109-EV6-教学训练与验收实修",
+    "status": "EV6本批全范围内容及执行审查、实际恢复通过；以本批最终回执为准",
+    "scope": "教学密度和接手独立性、训练保持迁移与日程容错、验收语义漏检和新旧隔离；先统一设计，再实际实施和独立复核",
+    "overallAccepted": true,
+    "formalStartAuthorized": false,
+    "crossSystemDelivery": "已取消，不发送",
+    "executionEntry": "方案/系统维护/整理记录/20261109-EV6-教学训练与验收实修/实修说明.json",
+    "verificationReceipt": "方案/系统维护/整理记录/20261109-EV6-教学训练与验收实修/定向验收结果.json",
+    "finalRestoreReceipt": "方案/系统维护/整理记录/20261109-EV6-教学训练与验收实修/最终恢复结果.json",
+    "versions": {
+      "rules": "1.63",
+      "plan": "3.12",
+      "daily": "1.25",
+      "unchangedBaselineEvents": "T4-actual-concept-windows-20261109",
+      "adaptiveExecution": "S2-EV5"
+    },
+    "knownOpenPreparationDefects": [],
+    "remainingWork": [],
+    "acceptanceCondition": "逐项证据判断，不以脚本passed代教学可用和安排合理；无法在150h诚实解决的约束须明示，不能包装成已解决",
+    "resolvedPreparationDefects": [
+      {
+        "id": "EV6-01",
+        "summary": "现行规划和教师入口旧数及漏检",
+        "status": "resolved_and_independently_rechecked"
+      },
+      {
+        "id": "EV6-02",
+        "summary": "基本函数接手泄露和首次接手前跨度",
+        "status": "resolved_and_independently_rechecked"
+      },
+      {
+        "id": "EV6-03",
+        "summary": "矩阵概念与原题重复及B跨段题面截断",
+        "status": "resolved_and_independently_rechecked"
+      },
+      {
+        "id": "EV6-04",
+        "summary": "导数首次接手前跨度与重复展开",
+        "status": "resolved_and_independently_rechecked"
+      },
+      {
+        "id": "EV6-05",
+        "summary": "D10扩展时机及续讲完整完成联动",
+        "status": "resolved_and_independently_rechecked"
+      },
+      {
+        "id": "EV6-06",
+        "summary": "T1独做序列提前提示方法",
+        "status": "resolved_and_independently_rechecked"
+      },
+      {
+        "id": "EV6-07",
+        "summary": "已有跨日完整原问在新主题之后",
+        "status": "resolved_and_independently_rechecked"
+      },
+      {
+        "id": "EV6-08",
+        "summary": "同日原位未完续做与已发生超时不能接入真实补救",
+        "status": "resolved_and_independently_rechecked"
+      },
+      {
+        "id": "EV6-09",
+        "summary": "旧结构验收不能替代当前负载和联动验收",
+        "status": "resolved_and_independently_rechecked"
+      },
+      {
+        "id": "A01",
+        "initial": "普通跨日完整净剩8曾允许只锁1分钟",
+        "resolution": "普通原位同/跨日均核具体剩余及正估时，后续资源段核最近估时；不足整笔拒绝。",
+        "evidence": "astra-独立反例结果.json；astra-扩展反例结果.json",
+        "status": "resolved_and_independently_rechecked"
+      },
+      {
+        "id": "A02",
+        "initial": "baseline-resume后续段复制claimId，跨日真实续做失败且净剩信息丢失",
+        "resolution": "新资源段唯一claimId、同attempt，前段实际3封存，剩余输出/估时5及成立步骤保留。",
+        "evidence": "astra-扩展反例结果.json",
+        "status": "resolved_and_independently_rechecked"
+      },
+      {
+        "id": "A03",
+        "initial": "原位已完整42缺公开超额结算路径",
+        "resolution": "原record-baseline对完整原位自动尝试原日付2；不足保存真实42和告警，不伪称未完重做。",
+        "evidence": "astra-独立反例结果.json；astra-扩展反例结果.json",
+        "status": "resolved_and_independently_rechecked"
+      },
+      {
+        "id": "A04",
+        "initial": "T1批改转接丢remainingMinutesEstimate",
+        "resolution": "合法完整净剩估时及原位更正凭据原样转S2；缺估时保事实但不授续做，非法估时拒绝。",
+        "evidence": "astra-扩展反例结果.json",
+        "status": "resolved_and_independently_rechecked"
+      },
+      {
+        "id": "A05",
+        "initial": "3/4小时前缀已保留repair但S2按全日预算给池0",
+        "resolution": "只复用当前已核前缀held支持槽；源必须已选且真实前置通，可选训练保持关闭。",
+        "evidence": "astra-扩展反例结果.json",
+        "status": "resolved_and_independently_rechecked"
+      },
+      {
+        "id": "A06",
+        "initial": "六指定独立单题被T1统一要求先完成所在整卷",
+        "resolution": "按当前保护名单、题面索引与paper范围唯一分类；六单题只交本题，整卷保持原整卷门。",
+        "evidence": "astra-结构与证据复核结果.json的274实际取包",
+        "status": "resolved_and_independently_rechecked"
+      },
+      {
+        "id": "A07",
+        "initial": "四问改序后正文、前置和范围顶部多处旧序；2022保护讲评日历史28与事件实际29冲突",
+        "resolution": "逐行核58原题教师稿全部位置差分，去掉日序位置后原数学逐字相同；4概念定位和6日稿也核完。当前叙述增加相关语法与双事件绑定。",
+        "evidence": "astra-结构与证据复核结果.json；当前叙述核验.py",
+        "status": "resolved_and_independently_rechecked"
+      },
+      {
+        "id": "A08",
+        "initial": "两个实际投送review使用斜线分式，T3原段每stage三份收口与新门冲突，现行标题仍EV5",
+        "resolution": "review横线分式、原说明段改阶段反馈/复盘与全节总结框架；六事件含D10及当前EV6标题一致。",
+        "evidence": "当前T3分段映射与T3应试深化与课堂执行.md",
+        "status": "resolved_and_independently_rechecked"
+      },
+      {
+        "id": "A09",
+        "initial": "总核验原禁所有保护教师稿SHA变化会拒合法定位修复；旧4站回归锁未覆盖追加源定位绑定",
+        "resolution": "保护稿只准显式ID推导定位变更，其他全文保持；回归只准原4站order与定位报告8个精确源SHA，其余站字段相等并有越界反例。",
+        "evidence": "定向核验.py；ev6-关联运行回归.py",
+        "status": "resolved_and_independently_rechecked"
+      }
+    ]
+  },
+  "previousMaintenanceBeforeRF7H1": {
+    "batch": "20261110-RF7-重点题型完整复练",
+    "status": "RF7重点完整复练已直接更新；材料、容量、执行、新旧隔离及独立复核通过；本批不恢复",
+    "scope": "重点题型完整复练的实际材料、固定容量、课堂取用与失败返回；保留全部原题、必要教学、休息与真实历史，总窗不超过9000分钟。",
+    "overallAccepted": true,
+    "formalStartAuthorized": false,
+    "crossSystemDelivery": "已取消，不发送",
+    "executionEntry": "方案/系统维护/整理记录/20261110-RF7-重点题型完整复练/本轮说明.json",
+    "verificationReceipt": "方案/系统维护/整理记录/20261110-RF7-重点题型完整复练/定向验收结果.json",
+    "versions": {
+      "rules": "1.64",
+      "plan": "3.13",
+      "daily": "1.26",
+      "unchangedBaselineEvents": "RF7-fixed-complete-practice-20261110",
+      "adaptiveExecution": "S2-RF7"
+    },
+    "remainingWork": [],
+    "knownOpenPreparationDefects": [],
+    "owners": {
+      "root": "状态、主入口说明、现行叙述与验收工具、主控采纳和直接更新验收",
+      "materials_audit": "已交付9项复练净题/核答18MD；追加三候选只读估时，后续施工须明确派工",
+      "retest_execution": "已交付RF7完整复练.py、S2训练执行.py、N1发送负载核验.py；测试只用隔离内存事实，不写真学习账",
+      "rf7_implementation": "GPT-6.1 Sol medium定向施工已批准方案；原设计代理已停止，不再用Max"
+    },
+    "acceptanceCondition": "按用户最新要求直接更新当前系统，不运行恢复；完整材料、足额固定位置、实际执行及新旧隔离经冻结后独审与当前源验收通过才接受。正式开课仍等明确口令。",
+    "acceptanceMode": "direct_update_no_restore_user_requested",
+    "restorationRequired": false,
+    "finalAcceptanceReceipt": "方案/系统维护/整理记录/20261110-RF7-重点题型完整复练/最终更新验收结果.json",
+    "independentReviewModel": "gpt-6.1-sol",
+    "independentReviewReasoningEffort": "high",
+    "independentReviewInstruction": "本批按实际任务选Sol high独立复核；这是本任务选型，不约束其他代理或以后任务。确定性核算本地完成，未改内容复用匹配字节证据。",
+    "modelPolicy": "所有子代理的模型和强度均不固定；按具体任务选择最适合配置，保证质量并节省额度，不默认最高强度",
+    "knownExecutionLimits": [
+      "固定完整复练保障准备材料及默认足额位置，不是已掌握或任意失败都能在150小时内全部完成的保证",
+      "D30共享仅1分钟；旧25/40分钟返回均无默认足额位置，须另获真实容量才允许置换",
+      "24个不同完整原问范围不等于全部190细类均完成独立保持；个人实际速度和保持迁移待正式真实作答"
+    ]
+  },
+  "previousMaintenanceBeforeMP1": {
+    "batch": "20261110-RF7H1-接手叙述实修",
+    "status": "RF7H1接手叙述缺陷已实修，定向反例、冻结后独审及直接更新验收通过；正式未开课",
+    "scope": "接手实际读到的RF7当前容量叙述冲突、目录旧分钟及相同漏检；仅叙述和定向防线，未改数学、事件、容量或学习事实",
+    "overallAccepted": true,
+    "formalStartAuthorized": false,
+    "crossSystemDelivery": "已取消，不发送",
+    "executionEntry": "方案/系统维护/整理记录/20261110-RF7H1-接手叙述实修/本轮说明.json",
+    "verificationReceipt": "方案/系统维护/整理记录/20261110-RF7H1-接手叙述实修/定向验收结果.json",
+    "finalAcceptanceReceipt": "方案/系统维护/整理记录/20261110-RF7H1-接手叙述实修/最终更新验收结果.json",
+    "acceptanceMode": "direct_update_no_restore_user_requested",
+    "restorationRequired": false,
+    "versions": {
+      "rules": "1.64",
+      "plan": "3.13",
+      "daily": "1.27",
+      "unchangedBaselineEvents": "RF7-fixed-complete-practice-20261110",
+      "adaptiveExecution": "S2-RF7"
+    },
+    "remainingWork": [],
+    "knownOpenPreparationDefects": [],
+    "owners": {
+      "root": "全部实修及验收；独审代理只读准备文件并仅写本批独审回执"
+    },
+    "acceptanceCondition": "本批叙述内容、未改字节复用、真实底账、定向反例及冻结后独立复核通过；不恢复，不开课",
+    "knownExecutionLimits": [
+      "固定完整复练保障准备材料及默认足额位置，不是已掌握或任意失败都能在150小时内全部完成的保证",
+      "D30共享仅1分钟；旧25/40分钟返回均无默认足额位置，须另获真实容量才允许置换",
+      "24个不同完整原问范围不等于全部190细类均完成独立保持；个人实际速度和保持迁移待正式真实作答"
+    ]
+  },
+  "teachingModelPolicy": {
+    "userConfirmed": true,
+    "date": "2026-11-10",
+    "mainTeacher": {
+      "model": "gpt-6.1-sol",
+      "reasoningEffort": "high"
+    },
+    "subagents": {
+      "selection": "按具体复杂问题选择合适模型和推理强度",
+      "qualityFirst": true,
+      "saveUsageSubjectToQuality": true,
+      "fixedModel": null,
+      "fixedEffort": null,
+      "defaultHighest": false,
+      "rootVerifiesAdoption": true
+    },
+    "clientConfigurationVerified": false,
+    "clientConfigurationBoundary": "此字段记录用户执行约定，不证明当前客户端模型已切换"
+  },
+  "formalStart": {
+    "userQuote": "正式开课",
+    "messageTimeLocal": "2026-11-10T20:26+08:00",
+    "timezone": "Asia/Shanghai",
+    "dayOne": "2026-11-10",
+    "dayThirty": "2026-12-09",
+    "teacherModel": "Claude Opus 5.5（用户约定日常默认High强度；非原件GPT-6.1 Sol）",
+    "note": "迁移到手机Claude工作副本后开课；试课C01—C06/E001—E017不抵扣正式内容或分钟",
+    "previousState": {
+      "formalTeachingStarted": false,
+      "enteredNaturalDay": null
+    }
+  },
+  "formalEvidence": [
+    {
+      "id": "F001",
+      "day": 1,
+      "event": "D01-concept-01",
+      "task": "h(x)=√(4−x)定义域值域",
+      "result": "正确（区间形式与x=4由教师补）",
+      "support": "讲解后即时接手",
+      "path": "学习记录/学习事件记录.md"
+    },
+    {
+      "id": "F002",
+      "day": 1,
+      "event": "D01-concept-01",
+      "task": "H(x)定义域区间与F(−2)",
+      "result": "全部正确；教师曾误读括号已撤回",
+      "support": "讲解后即时接手",
+      "path": "学习记录/学习事件记录.md"
+    },
+    {
+      "id": "F003",
+      "day": 1,
+      "event": "D01-concept-01",
+      "task": "2017Q01按输入选段取值",
+      "result": "三问全部正确",
+      "support": "讲解后即时接手",
+      "path": "学习记录/学习事件记录.md"
+    },
+    {
+      "id": "F004",
+      "day": 1,
+      "event": "D01-question-02",
+      "task": "2017Q01完整讲练全题",
+      "result": "答案A正确；第一个等号后丢lim（与试课C04同型，第2次）",
+      "support": "完整讲解到交接后作答",
+      "path": "学习记录/学习事件记录.md"
+    },
+    {
+      "id": "F005",
+      "day": 1,
+      "event": "D01-concept-03",
+      "task": "由输出反写B并逐行乘回",
+      "result": "尺寸、系数、补0正确；右式漏写3经逐行展开暴露",
+      "support": "讲解后即时接手，第3步按教师给的展开样式补",
+      "path": "学习记录/学习事件记录.md"
+    },
+    {
+      "id": "F006",
+      "day": 1,
+      "event": "D01-concept-03",
+      "task": "H(t)对称/反对称求t及比较位置",
+      "result": "全对；反对称未顺带核对角线",
+      "support": "讲解与两类归纳后即时接手",
+      "path": "学习记录/学习事件记录.md"
+    },
+    {
+      "id": "F007",
+      "day": 1,
+      "event": "D01-question-01",
+      "task": "2023Q22第Ⅰ问求A",
+      "result": "全对，过程完整；缺“对任意x成立逐行比较系数”依据句",
+      "support": "同日同方法讲后无提示完成",
+      "path": "学习记录/学习事件记录.md"
+    },
+    {
+      "id": "F008",
+      "day": 1,
+      "event": "D02-concept-01",
+      "task": "ln√(4−x)运算顺序与定义域",
+      "result": "全对；⇒用法与合并区间写法由教师补",
+      "support": "讲解后即时接手",
+      "path": "学习记录/学习事件记录.md"
+    },
+    {
+      "id": "F009",
+      "day": 1,
+      "event": "D02-concept-01",
+      "task": "sin(2x)找周期并验证",
+      "result": "初答T=2π是周期但验证代入错位、定义域说明不会；纠正后验证π及定义域正确",
+      "support": "讲解后接手，纠正后补答",
+      "path": "学习记录/学习事件记录.md"
+    },
+    {
+      "id": "F010",
+      "day": 1,
+      "event": "D02-concept-01",
+      "task": "arcsin(2x)定义域与输出范围",
+      "result": "初答定义域错（内外层输入要求混淆）、输出对；重讲后全对",
+      "support": "首讲看不懂后重讲arcsin，再作答",
+      "path": "学习记录/学习事件记录.md"
+    },
+    {
+      "id": "F011",
+      "day": 2,
+      "event": "D02-retest-02",
+      "task": "2017Q01撤提示复验",
+      "result": "无提示全对，选A；每个等号前保留lim；缺等价替换依据句",
+      "support": "无（复验净题）",
+      "path": "学习记录/学习事件记录.md"
+    },
+    {
+      "id": "F012",
+      "day": 2,
+      "event": "D02-retest-01",
+      "task": "2023Q22矩阵一行局部短检",
+      "result": "三行全对并逐行乘回",
+      "support": "无；局部短检不授保持",
+      "path": "学习记录/学习事件记录.md"
+    },
+    {
+      "id": "F013",
+      "day": 2,
+      "event": "D02-concept-02",
+      "task": "第1段：x²在2处导数",
+      "result": "4Δx+(Δx)²→4+Δx→4，全对",
+      "support": "首讲两次看不懂后重讲（Δx、具体三步）",
+      "path": "学习记录/学习事件记录.md"
+    },
+    {
+      "id": "F014",
+      "day": 2,
+      "event": "D02-concept-02",
+      "task": "第2段：(2,4)处切线法线",
+      "result": "初答斜率误用f′(1)=2；改正后全对",
+      "support": "指出斜率须用切点导数",
+      "path": "学习记录/学习事件记录.md"
+    },
+    {
+      "id": "F015",
+      "day": 2,
+      "event": "D02-concept-02",
+      "task": "第3段：x²ln x求导",
+      "result": "全对，先写x>0",
+      "support": "无（示范后接手）",
+      "path": "学习记录/学习事件记录.md"
+    },
+    {
+      "id": "F016",
+      "day": 2,
+      "event": "D02-concept-02",
+      "task": "第4段：微分与近似",
+      "result": "初答dy=Δy·dx、精确式漏原值4；重讲后dy对，精确式仍漏4，教师给出规范",
+      "support": "两次重讲",
+      "path": "学习记录/学习事件记录.md"
+    },
+    {
+      "id": "F017",
+      "day": 2,
+      "event": "D02-concept-02",
+      "task": "第5段：√(t²+4)链式求导",
+      "result": "初答里层写成2t（值与导数混淆）、t=1代入原函数；填空三步后全对",
+      "support": "填空式提示",
+      "path": "学习记录/学习事件记录.md"
+    },
+    {
+      "id": "F018",
+      "day": 2,
+      "event": "D02-question-03",
+      "task": "2016Q13距离变化率",
+      "result": "初答漏乘里层导数且2进分子；改后(x⁶)′误为6x；最终完整答卷正确2√2v₀",
+      "support": "首教后接手，多次指出断点",
+      "path": "学习记录/学习事件记录.md"
+    },
+    {
+      "id": "F019",
+      "day": 2,
+      "event": "D02-bridge-01",
+      "task": "2024Q14一阶乘积求导",
+      "result": "2x(eˣ+1)+x²eˣ全对",
+      "support": "无（示范后接手）",
+      "path": "学习记录/学习事件记录.md"
+    },
+    {
+      "id": "F020",
+      "day": 2,
+      "event": "D02-concept-04",
+      "task": "AB与BA",
+      "result": "AB全对，BA₁₁=1≠2判断对；自测转置尺寸口误",
+      "support": "无",
+      "path": "学习记录/学习事件记录.md"
+    },
+    {
+      "id": "F021",
+      "day": 2,
+      "event": "D02-concept-03",
+      "task": "沿第2行展开|T|",
+      "result": "划掉位置对，二阶用加号得−11；改正后13",
+      "support": "指出二阶相减",
+      "path": "学习记录/学习事件记录.md"
+    },
+    {
+      "id": "F022",
+      "day": 2,
+      "event": "D02-concept-03",
+      "task": "倍加造零后沿列展开",
+      "result": "第3行算成(0,−4,0)漏1，二阶得12写13（凑）；教师给正确过程",
+      "support": "指出逐位计算与不凑答案",
+      "path": "学习记录/学习事件记录.md"
+    },
+    {
+      "id": "F023",
+      "day": 2,
+      "event": "D02-question-02",
+      "task": "2020Q14四阶含参行列式",
+      "result": "列变换两列对；展开受多次重讲；最终a²(a²−4)正确",
+      "support": "首教、完整重讲、图示",
+      "path": "学习记录/学习事件记录.md"
+    },
+    {
+      "id": "F024",
+      "day": 2,
+      "event": "D02-question-01",
+      "task": "2019Q14 A₁₁−A₁₂",
+      "result": "概念重讲后，自主用行倍加造零只算一个二阶，得−4正确",
+      "support": "代数余子式定义重讲、完整重讲；造零路线自选",
+      "path": "学习记录/学习事件记录.md"
+    },
+    {
+      "id": "F025",
+      "day": 2,
+      "event": "D03-concept-02",
+      "task": "第1轮消元R3−R2",
+      "result": "全对，最后一行含义经讲解",
+      "support": "固定规则与逐步图多次重讲",
+      "path": "学习记录/学习事件记录.md"
+    },
+    {
+      "id": "F026",
+      "day": 2,
+      "event": "D03-concept-02",
+      "task": "自编B求秩",
+      "result": "消元三步全对，r(B)=2",
+      "support": "无（示范后接手）",
+      "path": "学习记录/学习事件记录.md"
+    },
+    {
+      "id": "F027",
+      "day": 2,
+      "event": "D03-concept-02",
+      "task": "V行消元验列操作不改秩",
+      "result": "r(V)=2全对",
+      "support": "无",
+      "path": "学习记录/学习事件记录.md"
+    },
+    {
+      "id": "F028",
+      "day": 2,
+      "event": "D03-concept-02",
+      "task": "算AF并与V比较",
+      "result": "初答抄错A且称一样；改后全对",
+      "support": "教师核实手写后指出",
+      "path": "学习记录/学习事件记录.md"
+    },
+    {
+      "id": "F029",
+      "day": 2,
+      "event": "D03-concept-02",
+      "task": "等价判断与只许列操作",
+      "result": "A~B、A≁I、M→N可达均全对",
+      "support": "图示完整重讲",
+      "path": "学习记录/学习事件记录.md"
+    },
+    {
+      "id": "F030",
+      "day": 2,
+      "event": "D03-concept-02",
+      "task": "含参A(t)秩分支",
+      "result": "t=0秩2、t≠0秩3、t=0等价，全对",
+      "support": "代t=0、t=5演示",
+      "path": "学习记录/学习事件记录.md"
+    },
+    {
+      "id": "F031",
+      "day": 2,
+      "event": "D03-question-08",
+      "task": "2018Q23第Ⅰ问r(B)求a",
+      "result": "初答抄错3为1、倍数用1得a=0；改后a=2全对；缺依据句",
+      "support": "指出两处断点",
+      "path": "学习记录/学习事件记录.md"
+    },
+    {
+      "id": "F032",
+      "day": 3,
+      "event": "D03-retest-01",
+      "task": "复验2020Q14（无提示）",
+      "result": "行倍加对；C₂−C₁首位0−a写成a、(2,1)展开漏变号记A₂₂、末步a²+4写成a²−4，末值碰巧等于答案；未答除法；复验未通过",
+      "support": "无",
+      "path": "学习记录/学习事件记录.md"
+    },
+    {
+      "id": "F033",
+      "day": 3,
+      "event": "D03-retest-01",
+      "task": "看规范答卷后自写2020Q14",
+      "result": "自选新路线每步全对；仍漏除法说明",
+      "support": "看过规范答卷（受助）",
+      "path": "学习记录/学习事件记录.md"
+    },
+    {
+      "id": "F034",
+      "day": 3,
+      "event": "D03-concept-03",
+      "task": "第1段接手：算AX验证是否为E",
+      "result": "四位置全对",
+      "support": "补讲矩阵乘矩阵配对规则与四格图（受助接手）",
+      "path": "学习记录/学习事件记录.md"
+    },
+    {
+      "id": "F035",
+      "day": 3,
+      "event": "D03-concept-03",
+      "task": "用增广行变化求N逆，并计算NN逆四位置",
+      "result": "N=[[2,1],[0,3]]；N逆=[[1/2,-1/6],[0,1/3]]；NN逆=E，四位置全对。中途仍写(N|E)=变化后矩阵，教师已指出应以箭头连接；解释后未重交该记号，不冒称原稿已改。",
+      "support": "紧接示范的受助接手；不记无提示独立、保持、迁移或限时",
+      "path": "学习记录/学习事件记录.md",
+      "sourceThread": "6afa8238-27b0-8191-9571-673b46cef014",
+      "sourceTurn": "01a1e491-f925-75d4-b99f-97cc87b64f17；01a1e495-a884-704e-8527-dbb2a349c962",
+      "sourceTranscript": "作答照片/20261116-正式第3天/GPT原会话6afa8238-聊天原文.json",
+      "attachments": [
+        "作答照片/20261116-正式第3天/GPT原图-007.jpg",
+        "作答照片/20261116-正式第3天/GPT原图-008.jpg"
+      ]
+    },
+    {
+      "id": "F036",
+      "day": 3,
+      "event": "D03-concept-03",
+      "task": "在E上记录行操作并左乘A",
+      "result": "F=[[1,0],[2,1]]，FA=[[2,1],[8,5]]；四位置和第2行加2倍第1行的整行核对正确。",
+      "support": "紧接示范的受助接手；不记无提示独立、保持、迁移或限时",
+      "path": "学习记录/学习事件记录.md",
+      "sourceThread": "6afa8238-27b0-8191-9571-673b46cef014",
+      "sourceTurn": "01a1e4ac-83c3-729a-b5e6-f518c5bd7148",
+      "sourceTranscript": "作答照片/20261116-正式第3天/GPT原会话6afa8238-聊天原文.json",
+      "attachments": [
+        "作答照片/20261116-正式第3天/GPT原图-011.jpg"
+      ]
+    },
+    {
+      "id": "F037",
+      "day": 3,
+      "event": "D03-concept-03",
+      "task": "撤销第1行减第2行，并以HC恢复A",
+      "result": "H=[[1,1],[0,1]]；HC=[[2,1],[4,3]]=A，四位置正确。HL=LH=E为教师核对，不写成学生另交。",
+      "support": "紧接示范的受助接手；不记无提示独立、保持、迁移或限时",
+      "path": "学习记录/学习事件记录.md",
+      "sourceThread": "6afa8238-27b0-8191-9571-673b46cef014",
+      "sourceTurn": "01a1e4cf-87f0-76d3-a37c-efb61b6ce0a1",
+      "sourceTranscript": "作答照片/20261116-正式第3天/GPT原会话6afa8238-聊天原文.json",
+      "attachments": [
+        "作答照片/20261116-正式第3天/GPT原图-015.jpg"
+      ]
+    },
+    {
+      "id": "F038",
+      "day": 3,
+      "event": "D03-concept-03",
+      "task": "右乘AF并识别列变化",
+      "result": "AF=[[4,1],[10,3]]，四位置正确；学生写原第1列+2倍原第2列=新第1列，第2列不变。首讲看不懂，改先计算、逐列对照后完成。",
+      "support": "紧接示范的受助接手；不记无提示独立、保持、迁移或限时",
+      "path": "学习记录/学习事件记录.md",
+      "sourceThread": "6afa8238-27b0-8191-9571-673b46cef014",
+      "sourceTurn": "01a1e512-d9ee-7084-987c-20c8ed0604e1",
+      "sourceTranscript": "作答照片/20261116-正式第3天/GPT原会话6afa8238-聊天原文.json",
+      "attachments": [
+        "作答照片/20261116-正式第3天/GPT原图-025.jpg"
+      ]
+    },
+    {
+      "id": "F039",
+      "day": 3,
+      "event": "D03-concept-03",
+      "task": "先用L再用G左乘，记录两步次序及完整矩阵",
+      "result": "学生写G×(L×A)；LA=[[-2,-2],[4,3]]；G(LA)=[[-2,-2],[8,7]]。次序、两步完整矩阵均正确。",
+      "support": "紧接示范的受助接手；不记无提示独立、保持、迁移或限时",
+      "path": "学习记录/学习事件记录.md",
+      "sourceThread": "6afa8238-27b0-8191-9571-673b46cef014",
+      "sourceTurn": "01a1e530-ceca-743d-ac9f-fa0a6da21e50",
+      "sourceTranscript": "作答照片/20261116-正式第3天/GPT原会话6afa8238-聊天原文.json",
+      "attachments": [
+        "作答照片/20261116-正式第3天/GPT原图-029.jpg"
+      ]
+    },
+    {
+      "id": "F040",
+      "day": 3,
+      "event": "D03-concept-03",
+      "task": "保留从单位矩阵开始的累计记录表达",
+      "result": "用户原话：不应该是A 的逆＝T×L×G×E。教师确认正确，末尾E可以保留。只支持这一表达判断正确，不支持整体原理已讲通。",
+      "support": "在教师已给累计式后主动纠正；非独立测验",
+      "path": "学习记录/学习事件记录.md",
+      "sourceThread": "6afa8238-27b0-8191-9571-673b46cef014",
+      "sourceTurn": "01a1e549-a118-7275-bc96-6cf92f7abeee",
+      "sourceTranscript": "作答照片/20261116-正式第3天/GPT原会话6afa8238-聊天原文.json",
+      "attachments": []
+    },
+    {
+      "id": "F041",
+      "day": 3,
+      "event": "D03-retest-01",
+      "task": "2020年第14题含参行列式局部复验",
+      "result": "两次行倍加、两次列倍加及两次展开正确，自行写出完整求值并说明未以含参数的式子作除数。",
+      "support": "净题后提交；本次验收为原定局部复验，未认定整题限时或异题迁移。",
+      "path": "学习记录/学习事件记录.md",
+      "sourceDraft": "发送闸门/会话/草稿/第03天/05-D03-retest-01-1-核答.md",
+      "sourceGateRelease": 5,
+      "attachments": []
+    },
+    {
+      "id": "F042",
+      "day": 3,
+      "event": "D03-concept-03",
+      "task": "用行列式判断二阶方阵是否可逆",
+      "result": "两条对角线的乘积相减得0，正确判断给定方阵没有逆。",
+      "support": "紧接示范的自编接手；未认定独立保持。",
+      "path": "学习记录/学习事件记录.md",
+      "sourceDraft": "发送闸门/会话/草稿/第03天/11-D03-concept-03-2-接手核答.md",
+      "sourceGateRelease": 11,
+      "attachments": []
+    },
+    {
+      "id": "F043",
+      "day": 3,
+      "event": "D03-concept-03",
+      "task": "增广求逆与初次乘回验算",
+      "result": "两次整行运算及候选矩阵正确；XB左下格写错第二个因子，数值恰好仍为0，本次照片未见BX。",
+      "support": "示范后自编接手；核答提示改该格并补另一顺序。",
+      "path": "学习记录/学习事件记录.md",
+      "sourceDraft": "发送闸门/会话/草稿/第03天/14-D03-concept-03-4-接手核答.md",
+      "sourceGateRelease": 16,
+      "attachments": []
+    },
+    {
+      "id": "F044",
+      "day": 3,
+      "event": "D03-concept-03",
+      "task": "订正左下格并补另一顺序乘回",
+      "result": "XB左下改为0×2+1×0=0；BX四格依次为1、0、0、1；两侧验算完整正确。",
+      "support": "按核答提示后补交；不把重复誊写或另一顺序补交认作无提示独立证据。",
+      "path": "学习记录/学习事件记录.md",
+      "sourceDraft": "发送闸门/会话/草稿/第03天/15-D03-concept-03-4-补交核答.md",
+      "sourceGateRelease": 17,
+      "attachments": []
+    }
+  ],
+  "previousMaintenanceBeforeD1F": {
+    "batch": "20261110-MP1-日常教学模型约定",
+    "status": "MP1模型约定已同步，定向核验及独立复核通过；正式未开课",
+    "scope": "仅同步日常主讲Sol/high及复杂问题子代理按需选型的执行约定；未改数学、日序、题目、分钟或学习事实",
+    "overallAccepted": true,
+    "formalStartAuthorized": false,
+    "crossSystemDelivery": "已取消，不发送",
+    "executionEntry": "方案/系统维护/整理记录/20261110-MP1-日常教学模型约定/本轮说明.json",
+    "verificationReceipt": "方案/系统维护/整理记录/20261110-MP1-日常教学模型约定/定向验收结果.json",
+    "finalAcceptanceReceipt": "方案/系统维护/整理记录/20261110-MP1-日常教学模型约定/最终更新验收结果.json",
+    "acceptanceMode": "direct_update_no_restore_user_requested",
+    "restorationRequired": false,
+    "versions": {
+      "rules": "1.65",
+      "plan": "3.14",
+      "daily": "1.27",
+      "unchangedBaselineEvents": "RF7-fixed-complete-practice-20261110",
+      "adaptiveExecution": "S2-RF7"
+    },
+    "remainingWork": [],
+    "knownOpenPreparationDefects": [],
+    "owners": {
+      "root": "全部施工及主控核验",
+      "independent": "未施工代理只读复核及本批独审产物"
+    },
+    "acceptanceCondition": "最新用户模型约定及关联入口一致，未改内容字节复用，独审及同批实际验收通过；不恢复，不开课",
+    "knownExecutionLimits": [
+      "固定完整复练保障准备材料及默认足额位置，不是已掌握或任意失败都能在150小时内全部完成的保证",
+      "D30共享仅1分钟；旧25/40分钟返回均无默认足额位置，须另获真实容量才允许置换",
+      "24个不同完整原问范围不等于全部190细类均完成独立保持；个人实际速度和保持迁移待正式真实作答"
+    ]
+  },
+  "previousMaintenanceBeforeK1": {
+    "batch": "20261111-D1F-首日教学反馈实修",
+    "status": "D1F首日教学反馈实修已完成，定向核验及独立复核通过；正式第1天已收口",
+    "scope": "按正式第1天真实学习与教学反馈：补手机Claude端执行约定（语言、排版、配图、严谨、讲法即时调整、日末记录分析与系统更新、必教续讲、换会话、模型提醒），反三角段开头补方向说明，正切半圈配图入库，考场演练压缩做法；未改数学结论、日序、题目、分钟或学习事实",
+    "overallAccepted": true,
+    "formalStartAuthorized": false,
+    "crossSystemDelivery": "已取消，不发送",
+    "executionEntry": "方案/系统维护/整理记录/20261111-D1F-首日教学反馈实修/本轮说明.json",
+    "verificationReceipt": "方案/系统维护/整理记录/20261111-D1F-首日教学反馈实修/定向验收结果.json",
+    "finalAcceptanceReceipt": "方案/系统维护/整理记录/20261111-D1F-首日教学反馈实修/最终更新验收结果.json",
+    "acceptanceMode": "direct_update_no_restore_user_requested",
+    "restorationRequired": false,
+    "versions": {
+      "rules": "1.65",
+      "plan": "3.14",
+      "daily": "1.27",
+      "unchangedBaselineEvents": "RF7-fixed-complete-practice-20261110",
+      "adaptiveExecution": "S2-RF7"
+    },
+    "remainingWork": [],
+    "knownOpenPreparationDefects": [],
+    "owners": {
+      "root": "全部施工及主控核验",
+      "independent": "未施工代理只读复核及本批独审产物"
+    },
+    "acceptanceCondition": "用户第1天反馈对应的入口、源稿、映射哈希一致，未改内容字节复用，独审及同批实际验收通过；不恢复",
+    "knownExecutionLimits": [
+      "固定完整复练保障准备材料及默认足额位置，不是已掌握或任意失败都能在150小时内全部完成的保证",
+      "D30共享仅1分钟；旧25/40分钟返回均无默认足额位置，须另获真实容量才允许置换",
+      "24个不同完整原问范围不等于全部190细类均完成独立保持；个人实际速度和保持迁移待正式真实作答"
+    ]
+  },
+  "previousMaintenanceBeforeK2": {
+    "batch": "20261111-K1-开课状态叙述统一",
+    "status": "K1开课状态叙述统一已完成，定向核验及独立复核通过；正式已于2026-11-10开课，第2天待开场",
+    "scope": "把规则、主规划、每日安排、AGENTS、课堂执行、备课母本、覆盖与容量、教学内容记录、入口说明及核验工具固定文字中“正式未开课/日0/等开课口令”的现在时旧叙述统一为2026-11-10已开课事实；带日期历史记录、版本表、会话交接、核验记录保留，学习记录只在文末追加注记；未改数学、日序、题目、分钟、保护或学习事实",
+    "overallAccepted": true,
+    "formalStartAuthorized": false,
+    "crossSystemDelivery": "已取消，不发送",
+    "executionEntry": "方案/系统维护/整理记录/20261111-K1-开课状态叙述统一/本轮说明.json",
+    "verificationReceipt": "方案/系统维护/整理记录/20261111-K1-开课状态叙述统一/定向验收结果.json",
+    "finalAcceptanceReceipt": "方案/系统维护/整理记录/20261111-K1-开课状态叙述统一/最终更新验收结果.json",
+    "acceptanceMode": "direct_update_no_restore_user_requested",
+    "restorationRequired": false,
+    "versions": {
+      "rules": "1.66",
+      "plan": "3.15",
+      "daily": "1.28",
+      "unchangedBaselineEvents": "RF7-fixed-complete-practice-20261110",
+      "adaptiveExecution": "S2-RF7"
+    },
+    "remainingWork": [],
+    "knownOpenPreparationDefects": [],
+    "owners": {
+      "root": "全部施工及主控核验",
+      "independent": "未施工代理只读复核及本批独审产物"
+    },
+    "acceptanceCondition": "改动文件只含开课状态叙述替换及版本号/日期，当前版本清单字节一致，叙述与ready核验通过，独审通过；不恢复",
+    "knownExecutionLimits": [
+      "固定完整复练保障准备材料及默认足额位置，不是已掌握或任意失败都能在150小时内全部完成的保证",
+      "D30共享仅1分钟；旧25/40分钟返回均无默认足额位置，须另获真实容量才允许置换",
+      "24个不同完整原问范围不等于全部190细类均完成独立保持；个人实际速度和保持迁移待正式真实作答"
+    ]
+  },
+  "previousMaintenanceBeforeK3": {
+    "batch": "20261111-K2-固定讲题结构",
+    "status": "K2固定讲题结构已写入，定向核验及独立复核通过；正式已于2026-11-10开课，第2天待开场",
+    "scope": "在教学规则D1F节新增用户2026-11-11固定讲题结构（完整题目与交付→一句话思路与步数→逐步推进、理由先于式子→回到原题检查→一次一个新概念→短块与横线分式），并补充规范答卷按考场标准答法写、与讲解分开，规则版本1.67；未改数学、日序、题目、分钟、保护或学习事实",
+    "overallAccepted": true,
+    "formalStartAuthorized": false,
+    "crossSystemDelivery": "已取消，不发送",
+    "executionEntry": "方案/系统维护/整理记录/20261111-K2-固定讲题结构/本轮说明.json",
+    "verificationReceipt": "方案/系统维护/整理记录/20261111-K2-固定讲题结构/定向验收结果.json",
+    "finalAcceptanceReceipt": "方案/系统维护/整理记录/20261111-K2-固定讲题结构/最终更新验收结果.json",
+    "acceptanceMode": "direct_update_no_restore_user_requested",
+    "restorationRequired": false,
+    "versions": {
+      "rules": "1.67",
+      "plan": "3.15",
+      "daily": "1.28",
+      "unchangedBaselineEvents": "RF7-fixed-complete-practice-20261110",
+      "adaptiveExecution": "S2-RF7"
+    },
+    "remainingWork": [],
+    "knownOpenPreparationDefects": [],
+    "owners": {
+      "root": "全部施工及主控核验",
+      "independent": "未施工代理只读复核及本批独审产物"
+    },
+    "acceptanceCondition": "改动文件只含开课状态叙述替换及版本号/日期，当前版本清单字节一致，叙述与ready核验通过，独审通过；不恢复",
+    "knownExecutionLimits": [
+      "固定完整复练保障准备材料及默认足额位置，不是已掌握或任意失败都能在150小时内全部完成的保证",
+      "D30共享仅1分钟；旧25/40分钟返回均无默认足额位置，须另获真实容量才允许置换",
+      "24个不同完整原问范围不等于全部190细类均完成独立保持；个人实际速度和保持迁移待正式真实作答"
+    ]
+  },
+  "previousMaintenanceBeforeK4a": {
+    "batch": "20261111-K3-讲课框架",
+    "status": "K3讲课框架已写入，定向核验及独立复核通过；正式已于2026-11-10开课，第2天未正式开始，停点D02-retest-02",
+    "scope": "把教学规则D1F节K2“讲题结构”一条替换为用户确认的讲课框架（K3续区分思路、步骤、规范答卷并吸收831框架）：总原则；段首三句、题目与条件、思路、步骤、接手作答、规范答卷、小总结固定五行、段尾八部分；四种段落用法；底线与发送前自查；完整保留K2七点；规则版本1.68。未改数学、日序、题目、分钟、净题保护、证据认定或学习事实",
+    "overallAccepted": true,
+    "formalStartAuthorized": false,
+    "crossSystemDelivery": "已取消，不发送",
+    "executionEntry": "方案/系统维护/整理记录/20261111-K3-讲课框架/本轮说明.json",
+    "verificationReceipt": "方案/系统维护/整理记录/20261111-K3-讲课框架/定向验收结果.json",
+    "finalAcceptanceReceipt": "方案/系统维护/整理记录/20261111-K3-讲课框架/最终更新验收结果.json",
+    "acceptanceMode": "direct_update_no_restore_user_requested",
+    "restorationRequired": false,
+    "versions": {
+      "rules": "1.68",
+      "plan": "3.15",
+      "daily": "1.28",
+      "unchangedBaselineEvents": "RF7-fixed-complete-practice-20261110",
+      "adaptiveExecution": "S2-RF7"
+    },
+    "remainingWork": [],
+    "knownOpenPreparationDefects": [],
+    "owners": {
+      "root": "全部施工及主控核验",
+      "independent": "未施工代理只读复核及本批独审产物"
+    },
+    "acceptanceCondition": "改动文件只含D1F节讲题结构一条替换及版本号，当前版本清单字节一致，叙述与ready核验通过，独审通过；不恢复",
+    "knownExecutionLimits": [
+      "固定完整复练保障准备材料及默认足额位置，不是已掌握或任意失败都能在150小时内全部完成的保证",
+      "D30共享仅1分钟；旧25/40分钟返回均无默认足额位置，须另获真实容量才允许置换",
+      "24个不同完整原问范围不等于全部190细类均完成独立保持；个人实际速度和保持迁移待正式真实作答"
+    ]
+  },
+  "previousMaintenanceBeforeK4b": {
+    "batch": "20261112-K4a-主干方法体系",
+    "status": "K4a主干方法体系第一包已写入，叙述、全量入口回归、ready与独审通过",
+    "scope": "K4a：主干方法体系第一包——九章主干方法表与题型挂靠入系统；教学规则D1F讲课框架加“选方法”（以主干方法表为准，门槛含考场验算，按稳→懂→快→全过程→通用迁移，小题大题分定）；开课简报每题显示主干方法；线代乙全部联动改写（2018Q23两问改通法并交全部P、2019Q22交全部表示、秩等式首教第10天）。计划分钟不改；未改学习事实",
+    "overallAccepted": true,
+    "formalStartAuthorized": false,
+    "crossSystemDelivery": "已取消，不发送",
+    "executionEntry": "方案/系统维护/整理记录/20261112-K4a-主干方法体系/本轮说明.json",
+    "verificationReceipt": "方案/系统维护/整理记录/20261112-K4a-主干方法体系/定向验收结果.json",
+    "finalAcceptanceReceipt": "方案/系统维护/整理记录/20261112-K4a-主干方法体系/最终更新验收结果.json",
+    "acceptanceMode": "direct_update_no_restore_user_requested",
+    "restorationRequired": false,
+    "versions": {
+      "rules": "1.69",
+      "plan": "3.15",
+      "daily": "1.28",
+      "unchangedBaselineEvents": "RF7-fixed-complete-practice-20261110",
+      "adaptiveExecution": "S2-RF7"
+    },
+    "remainingWork": [],
+    "knownOpenPreparationDefects": [],
+    "owners": {
+      "root": "全部施工及主控核验",
+      "independent": "未施工代理只读复核及本批独审产物"
+    },
+    "acceptanceCondition": "改动文件只含D1F节讲题结构一条替换及版本号，当前版本清单字节一致，叙述与ready核验通过，独审通过；不恢复",
+    "knownExecutionLimits": [
+      "固定完整复练保障准备材料及默认足额位置，不是已掌握或任意失败都能在150小时内全部完成的保证",
+      "D30共享仅1分钟；旧25/40分钟返回均无默认足额位置，须另获真实容量才允许置换",
+      "24个不同完整原问范围不等于全部190细类均完成独立保持；个人实际速度和保持迁移待正式真实作答"
+    ],
+    "followUpBatches": [
+      "其余各章联动文件按上课日期滚动改写（K4b起）",
+      "极限与连续、一元性质证明与最值两章审查",
+      "全系统终审"
+    ]
+  },
+  "previousMaintenanceBeforeK4bErrata": {
+    "batch": "20261113-K4b-主干方法联动",
+    "status": "20261113-K4b-主干方法联动已完成：正文联动独审、全量入口与不变项核验通过；最终就绪核验见同批回执",
+    "scope": "K4b四章主干方法联动：一元导数、线代甲、一元积分、二重积分及必要共享接口；修复原独审及消费者误套，九组区域图。计划分钟、原题保护和真实学习事实保持；其余章节工作稿未发布。",
+    "overallAccepted": true,
+    "formalStartAuthorized": false,
+    "crossSystemDelivery": "已取消，不发送",
+    "executionEntry": "方案/系统维护/整理记录/20261113-K4b-主干方法联动/本轮说明.json",
+    "verificationReceipt": "方案/系统维护/整理记录/20261113-K4b-主干方法联动/定向验收结果.json",
+    "finalAcceptanceReceipt": "方案/系统维护/整理记录/20261113-K4b-主干方法联动/最终更新验收结果.json",
+    "acceptanceMode": "direct_update_no_restore_user_requested",
+    "restorationRequired": false,
+    "versions": {
+      "rules": "1.69",
+      "plan": "3.15",
+      "daily": "1.28",
+      "unchangedBaselineEvents": "RF7-fixed-complete-practice-20261110",
+      "adaptiveExecution": "S2-RF7"
+    },
+    "remainingWork": [],
+    "knownOpenPreparationDefects": [],
+    "owners": {
+      "root": "本包施工汇总、亲核及维护收口",
+      "independent": "未参与本包正文施工的只读独审代理"
+    },
+    "acceptanceCondition": "本包实际数学与方法联动独审通过、全量入口回归通过；计划分钟与既有学习事实保持，绑定与版本及最终就绪核验通过。",
+    "knownExecutionLimits": [
+      "固定完整复练保障准备材料及默认足额位置，不是已掌握或任意失败都能在150小时内全部完成的保证",
+      "D30共享仅1分钟；旧25/40分钟返回均无默认足额位置，须另获真实容量才允许置换",
+      "24个不同完整原问范围不等于全部190细类均完成独立保持；个人实际速度和保持迁移待正式真实作答"
+    ],
+    "followUpBatches": [
+      "K4c各章工作稿继续修订、自检与独立复核",
+      "极限与连续、一元性质证明与最值正文实施及挂靠",
+      "全系统方法体系终审"
+    ]
+  },
+  "previousMaintenanceBeforeChainDedup": {
+    "batch": "20261113-K4bErrata-复审勘误",
+    "status": "20261113-K4bErrata-复审勘误已完成：正文联动独审、全量入口与不变项核验通过；最终就绪核验见同批回执",
+    "scope": "按Claude截图8组清单修正K4b措辞、首教范围、自足示例、链式求导行数、重复核答、I05索引和格式；计划分钟、学习事实、原题保护保持，K4c及极限性质正文不在本批。",
+    "overallAccepted": true,
+    "formalStartAuthorized": false,
+    "crossSystemDelivery": "已取消，不发送",
+    "executionEntry": "方案/系统维护/整理记录/20261113-K4bErrata-复审勘误/本轮说明.json",
+    "verificationReceipt": "方案/系统维护/整理记录/20261113-K4bErrata-复审勘误/定向验收结果.json",
+    "finalAcceptanceReceipt": "方案/系统维护/整理记录/20261113-K4bErrata-复审勘误/最终更新验收结果.json",
+    "acceptanceMode": "direct_update_no_restore_user_requested",
+    "restorationRequired": false,
+    "versions": {
+      "rules": "1.69",
+      "plan": "3.15",
+      "daily": "1.28",
+      "unchangedBaselineEvents": "RF7-fixed-complete-practice-20261110",
+      "adaptiveExecution": "S2-RF7"
+    },
+    "remainingWork": [],
+    "knownOpenPreparationDefects": [],
+    "owners": {
+      "root": "本包施工汇总、亲核及维护收口",
+      "independent": "未参与本包正文施工的只读独审代理"
+    },
+    "acceptanceCondition": "本包实际数学与方法联动独审通过、全量入口回归通过；计划分钟与既有学习事实保持，绑定与版本及最终就绪核验通过。",
+    "knownExecutionLimits": [
+      "固定完整复练保障准备材料及默认足额位置，不是已掌握或任意失败都能在150小时内全部完成的保证",
+      "D30共享仅1分钟；旧25/40分钟返回均无默认足额位置，须另获真实容量才允许置换",
+      "24个不同完整原问范围不等于全部190细类均完成独立保持；个人实际速度和保持迁移待正式真实作答"
+    ],
+    "followUpBatches": [
+      "K4c各章工作稿继续修订、自检与独立复核",
+      "极限与连续、一元性质证明与最值正文实施及挂靠",
+      "全系统方法体系终审"
+    ]
+  },
+  "previousMaintenanceBeforeK4cSpectrum": {
+    "batch": "20261113-ChainDedup-链式去重",
+    "status": "20261113-ChainDedup-链式去重已完成：正文联动独审、全量入口与不变项核验通过；最终就绪核验见同批回执",
+    "scope": "按Claude新截图保留YD-2三行主法，只移除同例重复推导、合并2016Q13导语、删除147份逐题稿169处固定套话；具体数学检查、原题保护、计划分钟与学习事实保持。K4c独立分支续修尚未发布。",
+    "overallAccepted": true,
+    "formalStartAuthorized": false,
+    "crossSystemDelivery": "已取消，不发送",
+    "executionEntry": "方案/系统维护/整理记录/20261113-ChainDedup-链式去重/本轮说明.json",
+    "verificationReceipt": "方案/系统维护/整理记录/20261113-ChainDedup-链式去重/定向验收结果.json",
+    "finalAcceptanceReceipt": "方案/系统维护/整理记录/20261113-ChainDedup-链式去重/最终更新验收结果.json",
+    "acceptanceMode": "direct_update_no_restore_user_requested",
+    "restorationRequired": false,
+    "versions": {
+      "rules": "1.69",
+      "plan": "3.15",
+      "daily": "1.28",
+      "unchangedBaselineEvents": "RF7-fixed-complete-practice-20261110",
+      "adaptiveExecution": "S2-RF7"
+    },
+    "remainingWork": [],
+    "knownOpenPreparationDefects": [],
+    "owners": {
+      "root": "本包施工汇总、亲核及维护收口",
+      "independent": "未参与本包正文施工的只读独审代理"
+    },
+    "acceptanceCondition": "本包实际数学与方法联动独审通过、全量入口回归通过；计划分钟与既有学习事实保持，绑定与版本及最终就绪核验通过。",
+    "knownExecutionLimits": [
+      "固定完整复练保障准备材料及默认足额位置，不是已掌握或任意失败都能在150小时内全部完成的保证",
+      "D30共享仅1分钟；旧25/40分钟返回均无默认足额位置，须另获真实容量才允许置换",
+      "24个不同完整原问范围不等于全部190细类均完成独立保持；个人实际速度和保持迁移待正式真实作答"
+    ],
+    "followUpBatches": [
+      "K4c各章工作稿继续修订、自检与独立复核",
+      "极限与连续、一元性质证明与最值正文实施及挂靠",
+      "全系统方法体系终审"
+    ]
+  },
+  "previousMaintenanceBeforeK4cRest": {
+    "batch": "20261113-K4cSpectrum-谱章联动",
+    "status": "20261113-K4cSpectrum-谱章联动已完成：正文联动独审、全量入口与不变项核验通过；最终就绪核验见同批回执",
+    "scope": "K4c谱章：特征值相似与二次型全章主干与真实执行联动，优先覆盖第3/6/7天；修活跃标题及保真385份原见证。计划分钟、原题保护、学习事实不变；其他K4c与极限性质正文不在本批。",
+    "overallAccepted": true,
+    "formalStartAuthorized": false,
+    "crossSystemDelivery": "已取消，不发送",
+    "executionEntry": "方案/系统维护/整理记录/20261113-K4cSpectrum-谱章联动/本轮说明.json",
+    "verificationReceipt": "方案/系统维护/整理记录/20261113-K4cSpectrum-谱章联动/定向验收结果.json",
+    "finalAcceptanceReceipt": "方案/系统维护/整理记录/20261113-K4cSpectrum-谱章联动/最终更新验收结果.json",
+    "acceptanceMode": "direct_update_no_restore_user_requested",
+    "restorationRequired": false,
+    "versions": {
+      "rules": "1.69",
+      "plan": "3.15",
+      "daily": "1.28",
+      "unchangedBaselineEvents": "RF7-fixed-complete-practice-20261110",
+      "adaptiveExecution": "S2-RF7"
+    },
+    "remainingWork": [],
+    "knownOpenPreparationDefects": [],
+    "owners": {
+      "root": "本包施工汇总、亲核及维护收口",
+      "independent": "未参与本包正文施工的只读独审代理"
+    },
+    "acceptanceCondition": "本包实际数学与方法联动独审通过、全量入口回归通过；计划分钟与既有学习事实保持，绑定与版本及最终就绪核验通过。",
+    "knownExecutionLimits": [
+      "固定完整复练保障准备材料及默认足额位置，不是已掌握或任意失败都能在150小时内全部完成的保证",
+      "D30共享仅1分钟；旧25/40分钟返回均无默认足额位置，须另获真实容量才允许置换",
+      "24个不同完整原问范围不等于全部190细类均完成独立保持；个人实际速度和保持迁移待正式真实作答"
+    ],
+    "followUpBatches": [
+      "K4c多元微分、微分方程、几何物理及整卷策略各包继续独审发布",
+      "极限与连续、一元性质证明与最值正文实施及挂靠",
+      "全系统方法体系终审"
+    ]
+  },
+  "previousMaintenanceBeforeK5Methods": {
+    "batch": "20261113-K4cRest-其余联动",
+    "status": "20261113-K4cRest-其余联动已完成：正文联动独审、全量入口与不变项核验通过；最终就绪核验见同批回执",
+    "scope": "K4c其余三章及整卷：多元微分、微分方程、几何物理全方法联动和整卷通用选法验算，原首轮缺陷实际闭环、当前来源绑定修真，已接受谱章防退步通过。原分钟、原问保护与学习事实保持；极限性质正文及全系统终审后续完成。",
+    "overallAccepted": true,
+    "formalStartAuthorized": false,
+    "crossSystemDelivery": "已取消，不发送",
+    "executionEntry": "方案/系统维护/整理记录/20261113-K4cRest-其余联动/本轮说明.json",
+    "verificationReceipt": "方案/系统维护/整理记录/20261113-K4cRest-其余联动/定向验收结果.json",
+    "finalAcceptanceReceipt": "方案/系统维护/整理记录/20261113-K4cRest-其余联动/最终更新验收结果.json",
+    "acceptanceMode": "direct_update_no_restore_user_requested",
+    "restorationRequired": false,
+    "versions": {
+      "rules": "1.69",
+      "plan": "3.15",
+      "daily": "1.28",
+      "unchangedBaselineEvents": "RF7-fixed-complete-practice-20261110",
+      "adaptiveExecution": "S2-RF7"
+    },
+    "remainingWork": [],
+    "knownOpenPreparationDefects": [],
+    "owners": {
+      "root": "本包施工汇总、亲核及维护收口",
+      "independent": "未参与本包正文施工的只读独审代理"
+    },
+    "acceptanceCondition": "本包实际数学与方法联动独审通过、全量入口回归通过；计划分钟与既有学习事实保持，绑定与版本及最终就绪核验通过。",
+    "knownExecutionLimits": [
+      "固定完整复练保障准备材料及默认足额位置，不是已掌握或任意失败都能在150小时内全部完成的保证",
+      "D30共享仅1分钟；旧25/40分钟返回均无默认足额位置，须另获真实容量才允许置换",
+      "24个不同完整原问范围不等于全部190细类均完成独立保持；个人实际速度和保持迁移待正式真实作答"
+    ],
+    "followUpBatches": [
+      "极限与连续、一元性质证明与最值正文实施及挂靠",
+      "全系统方法体系终审"
+    ]
+  },
+  "previousMaintenanceBeforeK5AuditFix": {
+    "batch": "20261113-K5Methods-极限性质与终审",
+    "status": "20261113-K5Methods-极限性质与终审已完成：正文联动独审、全量入口与不变项核验通过；最终就绪核验见同批回执",
+    "scope": "极限与连续、一元性质证明与最值两章34缺失型及全部当前方法消费者联动；11章190型方法体系准备终审、截图记号格式与摘要登记、真实前置与容量引用校正；原事件454/8982、原问保护及学习事实保持，不作学习效果认证。",
+    "overallAccepted": true,
+    "formalStartAuthorized": false,
+    "crossSystemDelivery": "已取消，不发送",
+    "executionEntry": "方案/系统维护/整理记录/20261113-K5Methods-极限性质与终审/本轮说明.json",
+    "verificationReceipt": "方案/系统维护/整理记录/20261113-K5Methods-极限性质与终审/定向验收结果.json",
+    "finalAcceptanceReceipt": "方案/系统维护/整理记录/20261113-K5Methods-极限性质与终审/最终更新验收结果.json",
+    "acceptanceMode": "direct_update_no_restore_user_requested",
+    "restorationRequired": false,
+    "versions": {
+      "rules": "1.69",
+      "plan": "3.15",
+      "daily": "1.28",
+      "unchangedBaselineEvents": "RF7-fixed-complete-practice-20261110",
+      "adaptiveExecution": "S2-RF7"
+    },
+    "remainingWork": [],
+    "knownOpenPreparationDefects": [],
+    "owners": {
+      "root": "本包施工汇总、亲核及维护收口",
+      "independent": "未参与本包正文施工的只读独审代理"
+    },
+    "acceptanceCondition": "本包实际数学与方法联动独审通过、全量入口回归通过；计划分钟与既有学习事实保持，绑定与版本及最终就绪核验通过。",
+    "knownExecutionLimits": [
+      "固定完整复练保障准备材料及默认足额位置，不是已掌握或任意失败都能在150小时内全部完成的保证",
+      "D30共享仅1分钟；旧25/40分钟返回均无默认足额位置，须另获真实容量才允许置换",
+      "24个不同完整原问范围不等于全部190细类均完成独立保持；个人实际速度和保持迁移待正式真实作答"
+    ],
+    "followUpBatches": []
+  },
+  "previousMaintenanceBeforeD03Mobile": {
+    "batch": "20261121-G2-讲练小结与行操作",
+    "status": "本批教师材料与取用索引已按同一版本检查",
+    "scope": "课堂小结按本段示例与条件组织。行列操作由运算式指向目标行列。复验学生题面只要求写出每步依据。",
+    "overallAccepted": true,
+    "formalStartAuthorized": false,
+    "crossSystemDelivery": "已取消，不发送",
+    "executionEntry": "方案/系统维护/整理记录/20261121-G2-讲练小结与行操作/本轮说明.json",
+    "verificationReceipt": "方案/系统维护/整理记录/20261121-G2-讲练小结与行操作/定向验收结果.json",
+    "finalAcceptanceReceipt": "方案/系统维护/整理记录/20261121-G2-讲练小结与行操作/最终更新验收结果.json",
+    "acceptanceMode": "direct_update_no_restore_user_requested",
+    "restorationRequired": false,
+    "versions": {
+      "rules": "1.73",
+      "plan": "3.18",
+      "daily": "1.31",
+      "unchangedBaselineEvents": "RF7-fixed-complete-practice-20261110",
+      "adaptiveExecution": "S2-RF7"
+    },
+    "remainingWork": [],
+    "knownOpenPreparationDefects": [],
+    "owners": {
+      "root": "GPT工程主会话",
+      "independent": "Astra 独立审读九份修订材料，复验净题另由发送闸门审查"
+    },
+    "acceptanceCondition": "教师材料按当前规则成稿，绑定哈希和取用入口可验证，学习事实不变",
+    "knownExecutionLimits": [
+      "固定完整复练保障准备材料及默认足额位置，不是已掌握或任意失败都能在150小时内全部完成的保证",
+      "D30共享仅1分钟；旧25/40分钟返回均无默认足额位置，须另获真实容量才允许置换",
+      "24个不同完整原问范围不等于全部190细类均完成独立保持；个人实际速度和保持迁移待正式真实作答",
+      "G4其余14份复验净题待相应复验前处理；40条无关旧公式变体是HEAD已存在并仍被guard阻止，本批不调用不扩修；S56历史缺图及平台原因未解决",
+      "本批范围是第三天及其受影响入口与前三课次问题汇总，不声称其他课次全量复审或历史平台故障已修",
+      "规则摘要已由GPT按实际原文更新；跨端正式登记仍按协作入口，不冒充Claude登记",
+      "课前验收不生成学生新答卷、成绩或保持迁移证据；已有正确和帮助记录保留"
+    ],
+    "followUpBatches": [],
+    "sourceDisputes": [],
+    "sourceAdjudications": [
+      {
+        "teacherFile": "资料/教学备课母本/模拟卷教师备课/LL4-T1-Q03.md",
+        "status": "用户转达Claude已裁定；教师材料与计分口径已同步，不作学生作答证据"
+      },
+      {
+        "teacherFile": "资料/教学备课母本/模拟卷教师备课/LL4-T2-Q16.md",
+        "status": "用户转达Claude已裁定；教师材料与计分口径已同步，不作学生作答证据"
+      }
+    ]
+  },
+  "previousMaintenanceBeforeD03Rules": {
+    "batch": "20261123-D03-手机公式与续课停点",
+    "status": "本地手机公式技术验收通过；正式日结实发待核",
+    "scope": "本地修复第3天手机行内公式显示，保留正文、配图和旧放行，明确第17条原号重发。历史实发对账和手机实显另行核验。",
+    "overallAccepted": true,
+    "formalStartAuthorized": false,
+    "crossSystemDelivery": "已取消，不发送",
+    "executionEntry": "方案/系统维护/整理记录/20261123-D03-手机公式与续课停点/本轮说明.json",
+    "verificationReceipt": "方案/系统维护/整理记录/20261123-D03-手机公式与续课停点/定向验收结果.json",
+    "finalAcceptanceReceipt": "方案/系统维护/整理记录/20261123-D03-手机公式与续课停点/最终更新验收结果.json",
+    "acceptanceMode": "direct_update_no_restore_user_requested",
+    "restorationRequired": false,
+    "versions": {
+      "rules": "1.73",
+      "plan": "3.18",
+      "daily": "1.31",
+      "unchangedBaselineEvents": "RF7-fixed-complete-practice-20261110",
+      "adaptiveExecution": "S2-RF7"
+    },
+    "remainingWork": [],
+    "knownOpenPreparationDefects": [],
+    "owners": {
+      "root": "GPT本会话",
+      "independent": "GPT-6.2 Sol MAX /root/day3_seal_second"
+    },
+    "acceptanceCondition": "本地就绪、自检、旧放行重放和第17条试核。日结实发对账另走强校验。",
+    "knownExecutionLimits": [
+      "固定完整复练保障准备材料及默认足额位置，不是已掌握或任意失败都能在150小时内全部完成的保证",
+      "D30共享仅1分钟；旧25/40分钟返回均无默认足额位置，须另获真实容量才允许置换",
+      "24个不同完整原问范围不等于全部190细类均完成独立保持；个人实际速度和保持迁移待正式真实作答",
+      "G4其余14份复验净题待相应复验前处理；40条无关旧公式变体是HEAD已存在并仍被guard阻止，本批不调用不扩修；S56历史缺图及平台原因未解决",
+      "本批范围是第三天及其受影响入口与前三课次问题汇总，不声称其他课次全量复审或历史平台故障已修",
+      "规则摘要已由GPT按实际原文更新；跨端正式登记仍按协作入口，不冒充Claude登记",
+      "课前验收不生成学生新答卷、成绩或保持迁移证据；已有正确和帮助记录保留",
+      "本地技术验收不代表历史实发核验、手机实显、远端归档或授课权释放。"
+    ],
+    "followUpBatches": [],
+    "sourceDisputes": [],
+    "sourceAdjudications": [
+      {
+        "teacherFile": "资料/教学备课母本/模拟卷教师备课/LL4-T1-Q03.md",
+        "status": "用户转达Claude已裁定；教师材料与计分口径已同步，不作学生作答证据"
+      },
+      {
+        "teacherFile": "资料/教学备课母本/模拟卷教师备课/LL4-T2-Q16.md",
+        "status": "用户转达Claude已裁定；教师材料与计分口径已同步，不作学生作答证据"
+      }
+    ]
+  }
+}
