@@ -1,4 +1,4 @@
-"""一次生成正式审查包、学生冷读材料和空白回执。不会登记学生作答或发送课条。"""
+"""一次生成正式审查包、学生冷读材料、空白回执和教师侧派工。不会登记学生作答或发送课条。"""
 import argparse
 from contextlib import redirect_stdout
 import hashlib
@@ -14,6 +14,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 import 发送闸门 as gate
 from 合并审查包 import organize_sources, read_source
+from 主控指令 import handoffs, validate_handoffs
 
 
 def digest(data):
@@ -117,8 +118,19 @@ def prepare(args):
             raise ValueError('正式包与所选草稿的顺序不同')
         official = time.monotonic()
         records = []
+        task_paths = {}
         bound_images = {}
         previews = []
+        reading_by_draft = {}
+        if len(inputs) > 1:
+            reading_folder = stage / '正式合阅'
+            manifest = organize_sources([output / packet.name], [source], reading_folder)
+            preamble = manifest['原包索引'][0]['顺序'][:1] if source[1] else []
+            reading_by_draft = {
+                entry['草稿']: [str((reading_folder / name).relative_to(stage))
+                                for name in [*preamble, *entry['顺序']]]
+                for entry in manifest['各稿']
+            }
         for i, ((p, terms, feedback), (_, section)) in enumerate(zip(inputs, sections), 1):
             template = section[1]
             h, body = gate.parse_draft(p.read_text(encoding='utf-8'))
@@ -162,11 +174,25 @@ def prepare(args):
                 previews.extend(phone_segments(parts, footer, folder / '排版预览'))
             (student / '待发图文.md').write_text('\n\n'.join(lines)+'\n', encoding='utf-8')
             write_json(folder / '空白回执.json', template)
-            records.append({'稿件': str(p.relative_to(ROOT)), '草稿哈希': template['草稿哈希'],
-                            '版本': template['规则版本'], '图文指纹': template['图文指纹'],
-                            '冷读输入': {f.name: digest(f.read_bytes()) for f in sorted(student.iterdir())}})
-        if len(inputs) > 1:
-            organize_sources([output / packet.name], [source], stage / '正式合阅')
+            record = {'稿件': str(p.relative_to(ROOT)), '草稿哈希': template['草稿哈希'],
+                      '版本': template['规则版本'], '图文指纹': template['图文指纹'],
+                      '冷读输入': {f.name: digest(f.read_bytes()) for f in sorted(student.iterdir())}}
+            records.append(record)
+            review_ids = tuple(template['逐项'])
+            tasks = handoffs(gate, path=p, header=h, body=body, metadata=record,
+                             student_files=tuple(record['冷读输入']), packet_name=packet.name,
+                             review_ids=review_ids, fixed=args.封存, item_folder=folder.name,
+                             reading_manifest=reading_by_draft.get(record['稿件']))
+            validate_handoffs(tasks, review_ids=review_ids, cold_id=gate.COLD_READ_REQUIREMENT,
+                              binding=record)
+            task_folder = folder / '派工'
+            task_folder.mkdir()
+            draft_task_paths = {}
+            for role, task in tasks.items():
+                task_file = task_folder / f'{role}.json'
+                write_json(task_file, task)
+                draft_task_paths[role] = str(task_file.relative_to(stage))
+            task_paths[record['稿件']] = draft_task_paths
         if previews:
             render = subprocess.run(['node', str(gate.GATE / '手机呈现.cjs')],
                                     input=json.dumps({'segments': previews}, ensure_ascii=False),
@@ -186,7 +212,7 @@ def prepare(args):
                 raise ValueError(f'{p.name} 准备期间适用规则有变化')
         if any(digest(p.read_bytes()) != expected for p, expected in bound_images.items()):
             raise ValueError('准备期间图文来源发生变化，请重新出包')
-        report = {'固定稿': args.封存, '正式包SHA256': digest(source[0]), '输入': records,
+        report = {'固定稿': args.封存, '正式包SHA256': digest(source[0]), '输入': records, '派工': task_paths,
                   '只计程序秒': {'读取与预检': round(checked-start,4), '正式出包': round(official-checked,4),
                             '整理及校验': round(time.monotonic()-official,4)}}
         if previews:

@@ -1139,6 +1139,32 @@ def intake_display_teaching_baseline(baseline_bytes):
 EXAM31_GATE = 'a7caedf3c33828817e0a0792d6b7cfb3ba3d5ed3b0324cdbcaa7ef9b25d59ff2'
 
 
+# 仅教师命令和只读提示改变时，恢复 bbb6f916 的清单，继续用原来的考核更正规则逐题判断。
+TEACHER_GATE_SHA256 = 'b80b12530f73fbb0adc6bfd4cbb8361f18fc8f4184006b776a681bd91f0608f1'
+TEACHER_MODULE_SHA256 = '46383308b04ee4588e48de667373b17328ca4a1b56dffcb9c37ec1b6022409bf'
+PRE_TEACHER_GATE_SHA256 = 'f175908f24afde5970a8faf5a90565d925668b605ef1977b0eed0d1d442632b5'
+
+
+def teacher_previous_baseline(source, baseline_bytes):
+    marker = f"TEACHER_GATE_SHA256 = '{TEACHER_GATE_SHA256}'".encode()
+    normalized = source.replace(marker, b"TEACHER_GATE_SHA256 = '" + b'0' * 64 + b"'", 1)
+    module = ROOT / '工具/主控指令.py'
+    if (sha256(normalized) != TEACHER_GATE_SHA256 or not module.is_file()
+            or sha256(module.read_bytes()) != TEACHER_MODULE_SHA256):
+        return None
+    # 已保存的两版清单仍交原考核更正逻辑验证；其余输入必须能逐字节复原本批之前的整份清单。
+    previous_hash = 'be8896c3d466d31024305b9d14316e4382252a948a6c157570e5828ac142adb5'
+    if sha256(baseline_bytes) in (previous_hash, '50a3975af4924baac76297a9e8fe701389f0e28388813c478d791ef10f566d13'):
+        return baseline_bytes
+    line = f' "工具/主控指令.py": "{TEACHER_MODULE_SHA256}",\n'.encode()
+    following = ' "工具/仓库续接核验.py":'.encode()
+    if line + following not in baseline_bytes:
+        return None
+    previous = baseline_bytes.replace(line + following, following, 1).replace(
+        sha256(source).encode(), PRE_TEACHER_GATE_SHA256.encode(), 1)
+    return previous if sha256(previous) == previous_hash else None
+
+
 @lru_cache(maxsize=4)
 def exam31_previous_bundle(rules_bytes, baseline_bytes):
     """仅对这次考核更正沿用教学规则版本；考卷是否等价另按抽到的两题核对。"""
@@ -1147,9 +1173,13 @@ def exam31_previous_bundle(rules_bytes, baseline_bytes):
     source = (ROOT / '发送闸门.py').read_bytes()
     marker = f"EXAM31_GATE = '{EXAM31_GATE}'".encode()
     normalized = source.replace(marker, b"EXAM31_GATE = '" + b'0' * 64 + b"'", 1)
+    gate_hash = sha256(source)
     if sha256(normalized) != EXAM31_GATE:
-        return None
-    original_baseline = baseline_bytes.replace(sha256(source).encode(),
+        baseline_bytes = teacher_previous_baseline(source, baseline_bytes)
+        if baseline_bytes is None:
+            return None
+        gate_hash = PRE_TEACHER_GATE_SHA256
+    original_baseline = baseline_bytes.replace(gate_hash.encode(),
         b'9c3b536afd7ea5fc570085bcb780fdd1d4597c29795ea77105acfab33410fa83', 1)
     if sha256(baseline_bytes) == '50a3975af4924baac76297a9e8fe701389f0e28388813c478d791ef10f566d13':
         original_baseline = original_baseline.replace(
@@ -6302,6 +6332,7 @@ RULE_DEPENDENCIES = (
     '接收核验.py',
     '工具/仓库续接核验.py',
     '工具/Codex平台读回.py',
+    '工具/主控指令.py',
     '系统原件/方案/课堂执行/N1窄屏公式呈现-教师说明.md',
     '系统原件/方案/课堂执行/N1窄屏公式呈现.json',
     '系统原件/方案/课堂执行/N1公式呈现取用.py',
@@ -8038,6 +8069,11 @@ def main():
             stream.reconfigure(encoding='utf-8', errors='backslashreplace')
     ap = argparse.ArgumentParser(description='数学二发送闸门')
     sub = ap.add_subparsers(dest='cmd', required=True)
+    p = sub.add_parser('主控指令', help='读取本端教师在当前环节要做的操作和验收条件')
+    p.add_argument('--天', type=int)
+    p.add_argument('--稿', type=Path)
+    p.add_argument('--环节', choices=('接手', '备课', '冷读', '独审', '取稿', '课堂', '保存', '验收'))
+    p.add_argument('--json', action='store_true')
     p = sub.add_parser('开课')
     p.add_argument('--天', required=True)
     p.add_argument('--原话', required=True)
@@ -8109,6 +8145,18 @@ def main():
     p.add_argument('--只对账', action='store_true', help='暂停、换端的普通保存用：只做对账和闸门记录入列检查')
     p.add_argument('--延期附件核验', action='store_true', help='仅限第3天本次经授权的暂停交接')
     a = ap.parse_args()
+    if a.cmd == '主控指令':
+        from 工具.主控指令 import show
+        return show(sys.modules[__name__], a)
+    try:
+        from 工具.主控指令 import notify
+        notify(sys.modules[__name__], a)
+    except (Exception, SystemExit) as exc:
+        # 审查包会冻结原稿，流程审查包可能保存读回。只有只读诊断可在提示损坏时继续。
+        diagnostic = a.cmd in ('状态', '日报', '试', '备课清单', '接手报告模板', '备课检查', '日结检查', '自检')
+        if not (diagnostic or (a.cmd == '取' and a.只验)):
+            raise SystemExit(f'教师指令读取失败，已在执行{a.cmd}前中止：{exc}') from exc
+        print(f'教师指令读取失败，继续只读诊断：{exc}', file=sys.stderr)
     if a.cmd == '开课':
         cmd_open(a)
     elif a.cmd == '核':
