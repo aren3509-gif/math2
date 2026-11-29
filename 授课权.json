@@ -1,7 +1,7 @@
 {
-  "holder": "Claude",
-  "since": "2026-11-30T04:33:30+08:00",
-  "sessionHash": "2875c996d98944588ae2c9595b4160b0c753c82a618e543fadc4560ce23b5009",
+  "holder": "GPT",
+  "since": "2026-11-30T05:03:37+08:00",
+  "sessionHash": "7cf53bba467eb79f839f69497dd2c5988100e8f3388acb50e0aadfadef5b5a62",
   "history": [
     {
       "event": "claim",
@@ -796,6 +796,13 @@
       "at": "2026-11-30T04:33:30+08:00",
       "previousHolder": null,
       "reason": null
+    },
+    {
+      "event": "takeover",
+      "actor": "GPT",
+      "at": "2026-11-30T05:03:37+08:00",
+      "previousHolder": "Claude",
+      "reason": "用户说明 Claude 额度已用尽，明确要求 GPT 直接领取授课权，以远端 main 最后已保存记录接续。Claude 未推送的内容未核实。"
     }
   ]
 }
