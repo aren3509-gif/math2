@@ -54,7 +54,7 @@ def make_template(packet):
             '发现的问题': []}
 
 
-def check_citations(packet, template, review):
+def check_citations(packet, template, review, *, submission=False):
     """核对自写回执的引用和依据，仅报告位置，不修改回执或判考核。"""
     root = Path(__file__).resolve().parents[1]
     sys.path.insert(0, str(root))
@@ -70,6 +70,35 @@ def check_citations(packet, template, review):
     ctx = {'terms': gate.terms(), 'rules': gate.rules(), 'state': gate.load_session(int(header['天'])) or {}}
     points = dict(gate.checkpoints(body, header, gate.sections(body), ctx))
     problems = []
+    if submission:
+        author = review.get('写稿会话')
+        reader = review.get('审查会话')
+        for field in ('写稿人', '审查者', '审查者稳定号', '审查会话', '写稿会话'):
+            if not isinstance(review.get(field), str) or not review[field].strip():
+                problems.append(f'{field}缺少真实身份')
+        if author and reader and gate.norm(author) == gate.norm(reader):
+            problems.append('写稿会话和审查会话须独立')
+        if not re.search(r'子代理|独立会话|另一端|独立审查', str(review.get('审查者', ''))):
+            problems.append('审查者字段须写明本次实际独立方式')
+        if review.get('写稿端') not in ('GPT', 'Claude') or review.get('审查端') != review.get('写稿端'):
+            problems.append('写稿端与审查端须填写同一负责端')
+        live = dict(ctx, _body=body, package=draft.is_relative_to(gate.PREP_DIR))
+        items = gate.review_items(header['类型'], gate.sections(body), live)
+        for item in items:
+            key = item['编号']
+            if key not in template['逐项']:
+                continue
+            answer = review['逐项'].get(key, {})
+            if not isinstance(answer, dict):
+                raise ValueError(f'{key} 的回执须为对象')
+            verdict = answer.get('结论')
+            if verdict not in ('过', '不过', '不适用'):
+                problems.append(f'{key}缺少独立结论')
+            elif verdict == '不适用':
+                if not item.get('可不适用'):
+                    problems.append(f'{key}是该稿的必答项')
+                elif len(gate.norm(answer.get('说明', ''))) < 8:
+                    problems.append(f'{key}须具体说明本稿为何不适用')
     for key, fields in template['逐项'].items():
         answer = review.get('逐项', {}).get(key, {})
         if not isinstance(answer, dict):
@@ -111,17 +140,20 @@ def check_citations(packet, template, review):
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('审查包', type=Path)
-    parser.add_argument('--核引用', type=Path, metavar='自写回执', help='只读核对原文定位、出处及逐处依据格式；不判考核或整稿')
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument('--交前核对', type=Path, metavar='自写回执', help='检查身份、逐项填写与引用。只读，不读取自写考核答案、不判整稿')
+    mode.add_argument('--核引用', type=Path, metavar='自写回执', help='只读核对原文定位、出处及逐处依据格式；不判考核或整稿')
     args = parser.parse_args()
     try:
         packet = args.审查包.read_text(encoding='utf-8')
         template = make_template(packet)
-        if args.核引用:
-            review = json.loads(args.核引用.read_text(encoding='utf-8'))
-            problems = check_citations(packet, template, review)
+        if args.核引用 or args.交前核对:
+            source = args.核引用 or args.交前核对
+            review = json.loads(source.read_text(encoding='utf-8'))
+            problems = check_citations(packet, template, review, submission=bool(args.交前核对))
             if problems:
                 parser.exit(1, '\n'.join(problems) + '\n')
-            print('已填写的引用检查未报定位问题。正式结论以首份提交及正常闸门为准。')
+            print('所选填报检查通过。正式结论以首份提交及正常闸门为准。')
         else:
             print(json.dumps(template, ensure_ascii=False, indent=2))
     except (OSError, ValueError, IndexError) as error:
