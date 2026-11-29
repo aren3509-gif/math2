@@ -3,6 +3,7 @@ import argparse
 import hashlib
 import json
 import re
+import sys
 from pathlib import Path
 
 
@@ -53,12 +54,71 @@ def make_template(packet):
             '发现的问题': []}
 
 
+def check_citations(packet, template, review):
+    """核对自写回执的引用和依据，仅报告位置，不修改回执或判考核。"""
+    root = Path(__file__).resolve().parents[1]
+    sys.path.insert(0, str(root))
+    import 发送闸门 as gate
+
+    if not isinstance(review, dict) or not all(isinstance(review.get(k), dict) for k in ('逐项', '逐处')):
+        raise ValueError('回执须含逐项和逐处对象')
+    for key in ('草稿哈希', '图文指纹', '规则版本'):
+        if review.get(key) != template[key]:
+            raise ValueError(f'回执与审查包的{key}不一致')
+    draft = root / re.search(r'^## 草稿 (.+)$', packet, re.M)[1]
+    header, body = gate.parse_draft(draft.read_text(encoding='utf-8'))
+    ctx = {'terms': gate.terms(), 'rules': gate.rules(), 'state': gate.load_session(int(header['天'])) or {}}
+    points = dict(gate.checkpoints(body, header, gate.sections(body), ctx))
+    problems = []
+    for key, fields in template['逐项'].items():
+        answer = review.get('逐项', {}).get(key, {})
+        if not isinstance(answer, dict):
+            raise ValueError(f'{key} 的回执须为对象')
+        if '依据位置' in fields and answer.get('结论') in ('过', '不适用'):
+            issue = gate.process_evidence(answer)
+            if issue:
+                problems.append(f'{key}：{issue}')
+    for key, fields in template['逐处'].items():
+        answer = review.get('逐处', {}).get(key, {})
+        if not isinstance(answer, dict):
+            raise ValueError(f'{key} 的回执须为对象')
+        if answer.get('结论') != '过':
+            continue
+        if key not in points:
+            raise ValueError(f'当前稿件或检查项已变动：{key}')
+        content = points[key]
+        why = answer.get('依据', '')
+        if not isinstance(why, str):
+            raise ValueError(f'{key} 的依据须为文字')
+        issue = gate.evidence_problem(key, why, body)
+        if not issue and not key.startswith('术语-'):
+            issue = gate.anchor_problem(content, why)
+        if not issue and '图中起点' in fields:
+            issue = gate.picture_evidence_problem(answer)
+        if not issue and '原句' in fields:
+            issue = gate.wording_evidence_problem(answer, content)
+        if not issue and '含义依据' in fields:
+            issue = gate.meaning_basis_problem(answer, content, body)
+        if issue:
+            problems.append(f'{key}：{issue}')
+    return problems
+
+
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('审查包', type=Path)
+    parser.add_argument('--核引用', type=Path, metavar='自写回执', help='只读核对原文定位、出处及逐处依据格式；不判考核或整稿')
     args = parser.parse_args()
     try:
-        template = make_template(args.审查包.read_text(encoding='utf-8'))
+        packet = args.审查包.read_text(encoding='utf-8')
+        template = make_template(packet)
+        if args.核引用:
+            review = json.loads(args.核引用.read_text(encoding='utf-8'))
+            problems = check_citations(packet, template, review)
+            if problems:
+                parser.exit(1, '\n'.join(problems) + '\n')
+            print('已填写的引用检查未报定位问题。正式结论以首份提交及正常闸门为准。')
+        else:
+            print(json.dumps(template, ensure_ascii=False, indent=2))
     except (OSError, ValueError, IndexError) as error:
-        parser.exit(1, f'无法生成底稿：{error}\n')
-    print(json.dumps(template, ensure_ascii=False, indent=2))
+        parser.exit(1, f'无法处理审查材料：{error}\n')

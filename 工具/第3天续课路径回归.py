@@ -141,7 +141,7 @@ def check_reissue_help(state, folder):
     scope = dict(事件='D03-concept-03', 段=5, 原条=17)
     opened = dict(state, 开课记录=[{'原号续课': scope}])
     reissue = dict(类型='重讲', 天='3', 事件=scope['事件'], 段='5', 重发原条='17')
-    original = gate.SESSION_DIR / '草稿/第03天/44-D03-concept-03-5-第17条修订候选.md'
+    original = gate.SESSION_DIR / '草稿/第03天/45-D03-concept-03-5-第17条待口令候选.md'
     raw = original.read_text()
     header, delimiter, body = raw.partition('\n---\n')
     require(bool(delimiter), '原第17条缺少稿头')
