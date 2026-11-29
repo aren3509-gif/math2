@@ -1140,8 +1140,8 @@ EXAM31_GATE = 'a7caedf3c33828817e0a0792d6b7cfb3ba3d5ed3b0324cdbcaa7ef9b25d59ff2'
 
 
 # 仅教师命令和只读提示改变时，恢复 bbb6f916 的清单，继续用原来的考核更正规则逐题判断。
-TEACHER_GATE_SHA256 = '4603fab20fba6f27e5ca25bacea3182b1cb1cb2d3761742791d9a9986e96a387'
-TEACHER_MODULE_SHA256 = '46383308b04ee4588e48de667373b17328ca4a1b56dffcb9c37ec1b6022409bf'
+TEACHER_GATE_SHA256 = 'e74f161fbc8ace56635ce5294d6abb46552c65c24148df6ef94e4a905e254a96'
+TEACHER_MODULE_SHA256 = '0062ddc76e401aee1d20bd1f13aad5abafc4f3fd58541386585e1491e610b997'
 PRE_TEACHER_GATE_SHA256 = 'f175908f24afde5970a8faf5a90565d925668b605ef1977b0eed0d1d442632b5'
 
 
@@ -2811,6 +2811,7 @@ def process_review_subject(plan):
 
 
 def process_packet(args):
+    require_confirmed_rule_files()
     authority = teaching_authority()
     try:
         automatic_readback_files(authority['端'])
@@ -5489,6 +5490,64 @@ def cmd_open(args):
         print('没有课前封存成品：每条消息当场写草稿、过闸、需审的先审，再原样发送。')
 
 
+def pending_tail_release(state):
+    """只查本轮尚未开始下一段的段尾；事务、临时收口和普通答疑不消费回复。"""
+    if state.get('阶段') != '段完' or state.get('待发小结'):
+        return None
+    for entry in reversed(state.get('放行', [])):
+        kind = entry.get('类型')
+        if kind in ('事务', '收口'):
+            continue
+        if kind not in ('核答', '答疑'):
+            return None
+        path = ROOT / entry['文件']
+        digest = entry['哈希']
+        for source in (path, path.parent / '审查原稿' / (digest + '.md')):
+            if source.resolve().is_relative_to(ROOT.resolve()) and source.is_file():
+                raw = source.read_text(encoding='utf-8')
+                if sha256(raw.encode()) == digest:
+                    break
+        else:
+            raise ValueError(f'第{entry["序号"]}次放行的段尾原稿无法按哈希核回')
+        header, body = parse_draft(raw)
+        tail = section_text(sections(body), '段尾')
+        if re.search(r'(?:回(?:复|我)?|说)\s*[“「"]?继续(?:[”」"\s。！？，、；]|$)', tail):
+            return entry
+        if kind == '核答' or header.get('用途') == '续发小结':
+            return None
+    return None
+
+
+def next_lesson_permission(state, header, wording, reply_to):
+    """以教师从当前对话取得的原话绑定本轮段尾流水；预验与回看不消耗口令。"""
+    reviewing = header.get('类型') == '重讲' and (
+        header.get('重发原条') or (header.get('事件'), str(header.get('段'))) ==
+        ((state.get('位置') or {}).get('事件'), str((state.get('位置') or {}).get('段'))))
+    if header.get('类型') not in ('开场', '讲解', '净题', '重讲') or reviewing:
+        if reply_to is not None:
+            raise ValueError('段尾回复流水只用于开始下一教学段')
+        return None
+    waiting = pending_tail_release(state)
+    if not waiting:
+        if reply_to is not None:
+            raise ValueError('当前没有与该回复流水对应的待继续段尾')
+        return None
+    seq = waiting['序号']
+    scope = f'{state["天"]}:{seq}'
+    if wording != '继续' or reply_to != scope:
+        raise ValueError(f'第{seq}次放行的段尾仍待回复；收到学生随后单独的“继续”后，'
+                         f'用 --原话 继续 --回复流水 {scope} 核发下一段')
+    return {'回复流水': scope, '原话': wording}
+
+
+def release_permission(state, header, args):
+    try:
+        return next_lesson_permission(state, header, getattr(args, '原话', None),
+                                      getattr(args, '回复流水', None))
+    except ValueError as exc:
+        raise SystemExit(str(exc)) from exc
+
+
 def cmd_check(args, register=True):
     official = register
     if register:
@@ -5525,6 +5584,7 @@ def cmd_check(args, register=True):
                 preflight = False
         if register and h.get('用途') == '续发小结' and (args.原话 != '继续' or len(args.草稿) != 1):
             raise SystemExit('续发小结须单独运行核，并用 --原话 提供正文发出后收到的“继续”。')
+        permission = release_permission(state, h, args) if register else None
         report = is_intake(h,b)
         intake = load_json(intake_file()) if official and report else None
         if official and not report and (register or h.get('类型') in TEACHING_TYPES):
@@ -5554,6 +5614,8 @@ def cmd_check(args, register=True):
         if register:
             advance(state, header, body)
             log_release(state, p, header, raw, '当场', pre, delivery=delivery, authority=authority)
+            if permission:
+                state['放行'][-1]['段尾接续'] = permission
             if report:
                 record = {k:intake[k] for k in ('端', '码', '天', '日期', '位置', '接续', '变更')}
                 record['成品'] = int(INTAKE_FORMAT.fullmatch(body.strip()).group('成品'))
@@ -5603,6 +5665,7 @@ def print_delivery(body, state=None, parts=None):
 
 
 def cmd_packet(args):
+    require_confirmed_rule_files()
     by_day = {}
     for path in args.草稿:
         header, body = parse_draft(Path(path).read_text(encoding='utf-8'))
@@ -5848,6 +5911,8 @@ def cmd_take(args):
                 raise SystemExit(f'这条成品缺当前 {authority["端"]} 负责端的独立审查，请本端重审、重封存后取用。')
             if binding_problems(target, item.get('审查绑定'), version, authority['端']):
                 raise SystemExit('封存审查未绑定或已变化，要按当前规则重审、重新封存；旧证据保持原样')
+    permission = None if args.只验 else release_permission(
+        state, parse_draft(target.read_text(encoding='utf-8'))[0], args)
     pre = snapshot(state)
     res, header, body, raw, ctx = gate_one(
         target, state, package=True, actor=authority['端'], expect_next=next_labels if continuing else None)
@@ -5862,6 +5927,8 @@ def cmd_take(args):
         return
     advance(state, header, body)
     log_release(state, target, header, raw, '封存', pre, True, delivery, authority)
+    if permission:
+        state['放行'][-1]['段尾接续'] = permission
     if continuing:
         state['放行'][-1]['续课逐件封存'] = True
     if day >= 3 and getattr(args, '按用户选择', ''):
@@ -6951,6 +7018,14 @@ def replay_problems(state):
         st = copy.deepcopy(derived)
         st['放行'] = entries[active_from:i]
         st['归档放行'] = entries[:active_from]
+        permission = e.get('段尾接续')
+        try:
+            expected = next_lesson_permission(st, h, (permission or {}).get('原话'),
+                                              (permission or {}).get('回复流水'))
+            if permission != expected:
+                raise ValueError('段尾回复记录与当时等待不符')
+        except (ValueError, AttributeError) as exc:
+            return probs + [f'第{i + 1}次放行：{exc}']
         if legacy:
             errs_ = legacy.replay_one(f, st, e, pre)
             if not errs_:
@@ -8085,7 +8160,8 @@ def main():
     for name in ('核', '试'):
         p = sub.add_parser(name)
         p.add_argument('草稿', nargs='+')
-        p.add_argument('--原话', help='单独核发小结时填写正文发出后收到的原话')
+        p.add_argument('--原话', help='单独发小结或按段尾开始下一段时填写本次学生原话')
+        p.add_argument('--回复流水', help='本次回复所接的课次:段尾放行流水')
     p = sub.add_parser('审查包')
     p.add_argument('草稿', nargs='+')
     p.add_argument('--封存', action='store_true')
@@ -8096,6 +8172,8 @@ def main():
     p.add_argument('--天', type=int, required=True)
     p = sub.add_parser('取')
     p.add_argument('文件', nargs='?')
+    p.add_argument('--原话', help='按段尾开始下一段时，填写本次学生单独回复的原话')
+    p.add_argument('--回复流水', help='本次回复所接的课次:段尾放行流水')
     p.add_argument('--只验', action='store_true', help='按实际停点预演当前固定稿，不写放行')
     p.add_argument('--按用户选择', help='用户明确要求先讲或示范时，记录当次真实原话以取已备讲解')
     p = sub.add_parser('新要求')

@@ -16,7 +16,8 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 import 发送闸门 as gate
 from 合并审查包 import organize_sources, read_source
-from 主控指令 import handoffs, source_refs, validate_handoffs
+from 独审派工 import student_display
+from 主控指令 import draft_scope, handoffs, source_refs, validate_handoffs
 
 
 def digest(data):
@@ -148,37 +149,29 @@ def prepare(args):
             student.mkdir(parents=True)
             (student / '学生原话.txt').write_bytes(feedback)
             (student / '已学词.txt').write_bytes(terms)
-            lines = []
             for (kind, content), binding in zip(parts, delivery, strict=True):
                 if kind == '文字':
-                    lines.append(content)
-                else:
-                    asset = gate.delivery_asset(content)
-                    to = student / asset.name
-                    data = asset.read_bytes()
-                    if digest(data) != binding['哈希']:
-                        raise ValueError(f'准备期间图片已变：{asset.name}')
-                    previous = bound_images.setdefault(asset, binding['哈希'])
-                    if previous != binding['哈希']:
-                        raise ValueError(f'不同稿引用的同一图片发生变化：{asset.name}')
-                    if to.exists() and to.read_bytes() != data:
-                        raise ValueError(f'同名图片字节不同：{asset.name}')
-                    to.write_bytes(data)
-                    lines.append('![课堂配图]('+asset.name+')')
-            footer = ''
-            if not args.封存:
-                entries = gate.session_releases(state)
-                number = gate.next_classroom_number(entries, h)
-                projection = {'天': day, '放行': [{'序号': len(entries)+1, '课堂条号': number}]}
-                footer = gate.marker(projection)
-                lines.append(footer)
+                    continue
+                asset = gate.delivery_asset(content)
+                to = student / asset.name
+                data = asset.read_bytes()
+                if digest(data) != binding['哈希']:
+                    raise ValueError(f'准备期间图片已变：{asset.name}')
+                previous = bound_images.setdefault(asset, binding['哈希'])
+                if previous != binding['哈希']:
+                    raise ValueError(f'不同稿引用的同一图片发生变化：{asset.name}')
+                if to.exists() and to.read_bytes() != data:
+                    raise ValueError(f'同名图片字节不同：{asset.name}')
+                to.write_bytes(data)
+            text, order, footer = student_display(gate, parts, state, h, args.封存)
             if args.验手机:
                 previews.extend(phone_segments(parts, footer, folder / '排版预览'))
-            (student / '待发图文.md').write_text('\n\n'.join(lines)+'\n', encoding='utf-8')
+            (student / '待发图文.md').write_bytes(text)
             write_json(folder / '空白回执.json', template)
             record = {'稿件': str(p.relative_to(ROOT)), '草稿哈希': template['草稿哈希'],
                       '版本': template['规则版本'], '图文指纹': template['图文指纹'],
                       '冷读输入': {f.name: digest(f.read_bytes()) for f in sorted(student.iterdir())}}
+            record['独审首读顺序'] = order
             records.append(record)
             review_ids = tuple(template['逐项'])
             cold_id = gate.COLD_READ_REQUIREMENT
@@ -197,7 +190,8 @@ def prepare(args):
                              review_ids=review_ids, fixed=args.封存, item_folder=folder.name,
                              reading_manifest=reading_files)
             try:
-                validate_handoffs(tasks, review_ids=review_ids, cold_id=cold_id, binding=record)
+                validate_handoffs(tasks, review_ids=review_ids, cold_id=cold_id, binding=record,
+                                  scope=draft_scope(gate, p, h, args.封存))
                 for role, allowed in expected_inputs.items():
                     if tasks[role]['可见输入'] != allowed:
                         raise ValueError(f'{role}派工的可见输入与本稿授权材料或顺序不一致')
@@ -219,6 +213,20 @@ def prepare(args):
                     '主控绑定复核': '原样留存首件。绑定副本核本稿草稿哈希、前轮冷读者及本次作者和独审身份。',
                     '可选本稿哈希校验': f"草卷已填写草稿哈希时，可加 --草稿哈希 {record['草稿哈希']}。",
                 }
+            # 独审后卷的输入已按正式包核过。首次派工只发布学生可见文件。
+            review = tasks['独审']
+            review['可见输入'] = [f'{i}/学生冷读/{name}' for name in record['独审首读顺序']]
+            review['目标'] = '本人先按学生视角顺读正文和实际图片'
+            review['执行动作'] = ['逐图定位，记本人真实阅读次序、首个理解障碍（无则写无）。']
+            review['交付物'] = '绑定本人稳定号、会话及本稿输入哈希的首次顺读件'
+            review['权限边界'] = '只交首读命令列出的正文及实际图片。后卷须由同一审者在首读件留存后领取。'
+            review['通过条件'] = '本人实读后原样留存顺读件，含实际顺序、首个障碍及本次图文与身份绑定。'
+            review['退回处理'] = '保留首次原件并报告实际卡点；复审依正式流程换人。'
+            tasks['主控']['独审两阶段'] = {
+                '入口': shlex.join(['python3','-B','工具/送审准备.py','独审派工','首读',str(output),'--稿序',str(i)]),
+                '首读': '为每名审者分别加 --审查者稳定号 和 --审查会话，交付命令列出的材料。勿附教师身份、冷读回执、逐项或整个批次。',
+                '后卷': '同一命令将首读改为后卷，补 --顺读件、--写稿身份，有冷读条目时补 --绑定冷读。留存后交本人，重试使用原件。',
+                '边界': '主控保管可信正式包、核定审者真实会话并逐文件交付。程序核稿和发件，共享盘的实际读取权限由平台控制。'}
             task_folder = folder / '派工'
             task_folder.mkdir()
             draft_task_paths = {}
@@ -246,7 +254,7 @@ def prepare(args):
                 raise ValueError(f'{p.name} 准备期间适用规则有变化')
         if any(digest(p.read_bytes()) != expected for p, expected in bound_images.items()):
             raise ValueError('准备期间图文来源发生变化，请重新出包')
-        report = {'固定稿': args.封存, '正式包SHA256': digest(source[0]), '输入': records, '派工': task_paths,
+        report = {'独审派工版本': 1, '固定稿': args.封存, '正式包SHA256': digest(source[0]), '输入': records, '派工': task_paths,
                   '只计程序秒': {'读取与预检': round(checked-start,4), '正式出包': round(official-checked,4),
                             '整理及校验': round(time.monotonic()-official,4)}}
         if previews:
@@ -258,7 +266,16 @@ def prepare(args):
 
 
 if __name__ == '__main__':
-    parser = argparse.ArgumentParser(description=__doc__)
+    parser = argparse.ArgumentParser(description=__doc__, epilog='两阶段领件：工具/送审准备.py 独审派工 --help')
+    if sys.argv[1:2] == ['独审派工']:
+        import 独审派工
+        独审派工.arguments(parser)
+        args = parser.parse_args(sys.argv[2:])
+        try:
+            print(json.dumps(独审派工.dispatch(gate, args), ensure_ascii=False, indent=2))
+        except (OSError, ValueError, KeyError, IndexError, TypeError) as error:
+            parser.exit(1, f'未发布派工：{error}\n')
+        sys.exit(0)
     parser.add_argument('--稿', nargs=3, action='append', required=True, metavar=('草稿','已学词','原反馈'))
     parser.add_argument('--输出', type=Path, required=True)
     parser.add_argument('--封存', action='store_true', help='走课前材料入口，固定稿未到真实课序时不猜课堂号')
@@ -271,4 +288,6 @@ if __name__ == '__main__':
         result = prepare(args)
     except (OSError, ValueError, KeyError, subprocess.TimeoutExpired) as error:
         parser.exit(1, f'未能准备送审材料：{error}\n')
+    print('独审分两阶段。请按每稿主控卡的命令，以该审者稳定号和同一真实会话先领首读，再凭本人首件领后卷。')
+    print('主控保管可信正式包、核定真实会话并逐文件交付。程序核稿和发件，共享盘读取权限由平台控制。')
     print(f'准备完成，共 {len(result["输入"])} 稿。人工审查与放行按正式闸门办理。')

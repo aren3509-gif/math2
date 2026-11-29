@@ -76,10 +76,38 @@ def card(role, target, inputs, actions, boundary, artifact, acceptance, retry):
             '交付物': artifact, '通过条件': acceptance, '退回处理': retry}
 
 
+def draft_scope(gate, path, header, fixed):
+    scope = {'天': header['天'], '事件': header.get('事件'), '段': header.get('段'),
+             '类型': header['类型'], '用途': header.get('用途') or ('课前固定稿' if fixed else '当场课堂稿'),
+             '课题': header.get('段名'), '原题标识': gate.split_items(header.get('原题'))}
+    prefix = path.name.partition('-')[0]
+    if fixed and prefix.isdecimal():
+        scope['备课文件序号'] = prefix
+    if header['类型'] == '重讲' and header.get('重发原条'):
+        scope['课堂原条号'] = header['重发原条']
+    return scope
+
+
+def cold_scope_action(scope):
+    action = '以本稿范围确定要读的课题和任务。学生原话是核对相关障碍的证据。'
+    if '课堂原条号' in scope:
+        action += f"本稿按课堂原号重发第{scope['课堂原条号']}条，核对同一事件同一段的相关反馈。"
+    else:
+        if '备课文件序号' in scope:
+            action += f"备课文件序号{scope['备课文件序号']}只定位备课文件。"
+        action += '课堂流水由实际放行产生。历史重发口令只定位其原课堂条目。'
+    return action + '将与本稿对应的具体卡点及同类讲解问题用于本次判断。'
+
+
+def cold_instructions(scope):
+    goal = '按学生实际可见顺序读' + (f"《{scope['课题']}》" if scope['课题'] else '本次图文')
+    return goal, [cold_scope_action(scope), STAGES['冷读'][1], '标明哪句话第一次用到未学的词，图上哪一格、哪一步找不到。']
+
+
 def handoffs(gate, *, path, header, body, metadata, student_files, packet_name, review_ids, fixed,
              item_folder, reading_manifest=None):
     """调用处已通过正常出包和字节核对，以本次正式包的适用条目决定派工。"""
-    del path, body
+    del body
     binding = {k: metadata[k] for k in ('草稿哈希', '图文指纹', '版本')}
     name = metadata['稿件']
     target = ' '.join(str(part) for part in (f"第{header['天']}天", header.get('事件'),
@@ -102,16 +130,18 @@ def handoffs(gate, *, path, header, body, metadata, student_files, packet_name, 
                    f'本人的回执由正常闸门核验；本稿共需{needed}份有效独审。', STAGES['独审'][3]),
     }
     if cold:
-        tasks['冷读'] = card('新冷读者', '按学生实际可见顺序读懂本次图文', list(student_files),
-                          [STAGES['冷读'][1], '标明哪句话第一次用到未学的词，图上哪一格、哪一步找不到。'],
+        scope = draft_scope(gate, path, header, fixed)
+        goal, actions = cold_instructions(scope)
+        tasks['冷读'] = card('新冷读者', goal, list(student_files), actions,
                           '只交付学生冷读目录中的列名文件；不提供教师稿、母本、审题考核、答案或以前的判词。',
                           '按阅读顺序写首次原话、必须改之处和本次判定', STAGES['冷读'][2], STAGES['冷读'][3])
+        tasks['冷读']['本稿范围'] = scope
     for task in tasks.values():
         task['本次绑定'] = binding.copy()
     return tasks
 
 
-def validate_handoffs(tasks, *, review_ids, cold_id, binding):
+def validate_handoffs(tasks, *, review_ids, cold_id, binding, scope):
     """发布派工前逐卡核角色、八个必填项和同版绑定，失败由批次的临时目录整体回滚。"""
     roles = {'主控', '作者', '独审'}
     if cold_id in review_ids:
@@ -134,8 +164,13 @@ def validate_handoffs(tasks, *, review_ids, cold_id, binding):
                 valid = isinstance(value, str) and bool(value.strip())
             if not valid:
                 raise ValueError(f'{role}派工的{field}缺失或内容为空')
-    if '冷读' in tasks and sorted(tasks['冷读']['可见输入']) != sorted(binding['冷读输入']):
-        raise ValueError('冷读派工输入与本稿学生材料不一致')
+    if '冷读' in tasks:
+        cold = tasks['冷读']
+        if sorted(cold['可见输入']) != sorted(binding['冷读输入']):
+            raise ValueError('冷读派工输入与本稿学生材料不一致')
+        goal, actions = cold_instructions(scope)
+        if cold.get('本稿范围') != scope or cold['目标'] != goal or cold['执行动作'] != actions:
+            raise ValueError('冷读派工范围、目标或动作与当前稿件不一致')
 
 
 def stage_card(stage):
@@ -189,6 +224,13 @@ def show(gate, args):
                             '需要冷读': gate.COLD_READ_REQUIREMENT in items,
                             '独审需求': (2 if fixed else 1) if gate.needs_review(header['类型'], state, package=fixed) else 0,
                             '资格核验': '按本次正式包收件，并以正常取稿或核发入口的退出结果为准。'}
+            scope = draft_scope(gate, path, header, fixed)
+            result['本稿']['范围'] = scope
+            if stage == '冷读':
+                goal, actions = cold_instructions(scope)
+                result['当前指令']['本稿范围'] = scope
+                result['当前指令']['目标'] = goal
+                result['当前指令']['执行动作'] = ' '.join(actions)
             if result['本稿']['独审需求'] and actor:
                 errors = gate.check_reviews(path, raw, header, body, gate.sections(body), header['类型'], context, True)
                 result['回执核验'] = {'范围': '当前持权端和规则下的独审回执', '结论': '未通过' if errors else '通过',
