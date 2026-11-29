@@ -3770,7 +3770,7 @@ def anchor_problem(content, why):
     # 独立成行的短等式可能只有单字母和常见小整数。保留符号和次序，并另查复算依据。
     equation = c.rstrip('.,。').strip('$')
     if (len(equation) >= 5 and re.fullmatch(r'[A-Za-z0-9|_{}()^+*/.\\-]+=[A-Za-z0-9|_{}()^+*/.\\-]+', equation)
-            and re.search(r'[A-Za-z]', equation) and not re.search(r'[A-Za-z]{2,}|[4-9]', equation)):
+            and not re.search(r'[A-Za-z]{2,}|[4-9]', equation)):
         literal = re.compile(r'(?<![A-Za-z0-9_+*/^=\-])' + re.escape(equation)
                              + r'(?![A-Za-z0-9_+*/^=\-])')
         if not literal.search(w):
@@ -4136,7 +4136,7 @@ def delivery_asset(name):
     raise ValueError(f'找不到待发图片：{name}')
 
 
-def mobile_chat_text(content):
+def mobile_chat_text(content, *, attach_punctuation=True):
     """普通文字保留简单记号，其余数学独占一个展示块。"""
     parts = []
     offset = 0
@@ -4144,10 +4144,18 @@ def mobile_chat_text(content):
         leading = content[offset:match.start()]
         display, expression, _ = math_spans(match.group())[0]
         expression = expression.strip()
+        if attach_punctuation:
+            # 同一手机格式版本还补齐单数字分式的两组括号，保留题库原文及旧流水。
+            expression = re.sub(r'(\\(?:[dt]?frac))([0-9])([0-9])', r'\1{\2}{\3}', expression)
         offset = match.end()
         if not display and re.fullmatch(r'(?:[+\-−]?\d+(?:\.\d+)?|[A-Za-z])', expression):
             parts.extend((leading, expression))
         else:
+            # 手机显示公式独占一段。句读随前面的公式，避免下一段只剩逗号或句号。
+            punctuation = re.match(r'[ \t]*([，。；：、！？]+)', content[offset:]) if attach_punctuation else None
+            if punctuation:
+                expression += r'\text{' + punctuation[1] + '}'
+                offset += punctuation.end()
             parts.extend((leading.rstrip(' \t\n'), '\n\n$$\n', expression, '\n$$\n\n'))
             while offset < len(content) and content[offset] in ' \t\n':
                 offset += 1
@@ -4187,7 +4195,7 @@ def codex_phone_image(name, target, render):
     return relpath(output)
 
 
-def prepare_delivery(body, state, *, render=True, asset_dir=None, actor=None):
+def prepare_delivery(body, state, *, render=True, asset_dir=None, actor=None, attach_punctuation=True):
     """先核实际待发图文，保留旧稿的分段和显示口径用于历史重放。"""
     parts = delivery_plan(body)
     requirements = {req.get('编号') for req in active_requirements(state, rules())}
@@ -4212,7 +4220,7 @@ def prepare_delivery(body, state, *, render=True, asset_dir=None, actor=None):
             if has_math_source(text):
                 raise ValueError('文字仍含裸 TeX 或未配对的公式定界符。请将每个公式写完整，不能跨图')
             if mobile_text:
-                content = mobile_chat_text(content)
+                content = mobile_chat_text(content, attach_punctuation=attach_punctuation)
             elif native_text and formulas:
                 # 仅供旧放行和旧封存的原样重放。
                 def chat_math(match):
@@ -4513,6 +4521,18 @@ def mobile_delivery_test():
                 return '第17条截图中的行内数字、字母或伴随记号转换有误'
             if math_spans(phone_parts[-1][1]) != [(True, '\n' + display[2:-2] + '\n', 0)]:
                 return '手机文字模式改变了矩阵展示式原意'
+            fractions = r'题面保真：\(\frac12+\tfrac34+\dfrac56+\frac{7}{8}\)。'
+            if (r'\frac{1}{2}+\tfrac{3}{4}+\dfrac{5}{6}+\frac{7}{8}' not in mobile_chat_text(fractions)
+                    or r'\frac12+\tfrac34+\dfrac56+\frac{7}{8}' not in mobile_chat_text(
+                        fractions, attach_punctuation=False)):
+                return '手机数字分式的括号与新旧版本不符'
+            punctuation_text = r'代入 \(x+y\)，再取 \(d_2\)、\(d_3\)。'
+            attached = mobile_chat_text(punctuation_text)
+            old = mobile_chat_text(punctuation_text, attach_punctuation=False)
+            expected_formulas = [r'x+y\text{，}', r'd_2\text{、}', r'd_3\text{。}']
+            if ([expr.strip() for _, expr, _ in math_spans(attached)] != expected_formulas
+                    or re.search(r'(?m)^[，。、]', attached) or not re.search(r'(?m)^，再取', old)):
+                return '手机公式后的句读位置与新旧输出口径不符'
             if prepare_delivery(literal, phone_state) != [('文字', literal)]:
                 return '手机文字模式改动了普通文本或文件路径'
             invalid = Result()
@@ -4561,9 +4581,10 @@ def check_delivery(body, state, result, path=None, actor=None, *, render=True, v
         return None, None
 
 
-def delivery_problems(body, state, recorded, actor=None):
+def delivery_problems(body, state, recorded, actor=None, *, attach_punctuation=True):
     try:
-        expected = delivery_record(prepare_delivery(body, state, render=False, actor=actor))
+        expected = delivery_record(prepare_delivery(body, state, render=False, actor=actor,
+                                                    attach_punctuation=attach_punctuation))
     except (OSError, ValueError) as exc:
         return [f'待发图文核对失败：{exc}']
     return [] if recorded == expected else ['待发图文的顺序、正文或图片字节与放行不一致']
@@ -4595,6 +4616,7 @@ def log_release(state, path, header, raw, source, pre=None, package=False, deliv
              '前态': pre, '包': package, '审查绑定': review_bindings(path, version, actor)}
     if delivery is not None:
         entry['待发图文'] = delivery
+        entry['手机句读版本'] = 2
     if authority is not None:
         entry['授课权依据'] = authority
         if actor == 'GPT':
@@ -6754,7 +6776,15 @@ def replay_problems(state):
                 legacy.advance(st, h, body)
         else:
             errs_ = replay_one(f, st, e, pre, advance_state=True)
-            errs_ += [('闸F18', p) for p in delivery_problems(body, pre, e.get('待发图文'), release_actor(e))]
+            # 旧放行仍核当时的出站字节；本版写入的流水按新的标点位置核回。
+            punctuation_version = e.get('手机句读版本', 1)
+            if type(punctuation_version) is not int or punctuation_version not in (1, 2):
+                errs_.append(('闸F18', '未知的手机句读版本'))
+            elif punctuation_version != 2 and compatible_version(
+                    e.get('规则版本'), pre.get('新要求'), h.get('类型')):
+                errs_.append(('闸F18', '现行放行须绑定本次使用的手机句读版本'))
+            errs_ += [('闸F18', p) for p in delivery_problems(
+                body, pre, e.get('待发图文'), release_actor(e), attach_punctuation=punctuation_version == 2)]
         for code, msg in errs_[:4]:
             probs.append(f'放行第{e.get("序号")}条（{e.get("文件")}）按当时状态重过闸不通过 [{code}] {msg[:60]}')
         if errs_:

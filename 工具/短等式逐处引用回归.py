@@ -10,6 +10,7 @@ import 发送闸门 as gate
 class ShortEquation(unittest.TestCase):
     def test_exact_equation_and_independent_reason(self):
         for equation, note in [
+            ('-1+2=1,', '将 x=-1 和 y=2 代入原题第一式，左边相加得到右边的 1。'),
             ('|A|=(a-2)K,', '从第2列提出相同的因子 a-2，所余行列式为 K。'),
             ('X=-A^{-1}B^{-1}.', '在 AX=-B^{-1} 两边同时左乘逆矩阵，次序保持。'),
         ]:
@@ -21,6 +22,7 @@ class ShortEquation(unittest.TestCase):
 
     def test_wrong_sign_order_or_incomplete_formula(self):
         for source, misquote in [
+            ('-1+2=1,', '1+2=1'), ('-1+2=1,', '1'), ('-1+2=1,', '-1+2=10'),
             ('|A|=(a-2)K,', '|A|=(a+2)K'), ('X=-A^{-1}B^{-1}.', 'X=-B^{-1}A^{-1}'),
             ('|A|=(a-2)K,', '|A|=(a-2)K+1'), ('|A|=(a-2)K,', '(a-2)K'),
             ('|A|=(a-2)K,', '2'), ('X=-A^{-1}B^{-1}.', '1'),
