@@ -239,6 +239,21 @@ def document_views(root):
         result[rel] = text
     return result
 
+def reissue_outcome(task, session):
+    """原登记供历史重放。是否已履行取同一天、段、原号及截点之后的教学放行。"""
+    request = task.get('pendingClassroomReissue') or {}
+    cutoff = request.get('afterRelease')
+    if type(cutoff) is not int or session.get('天') != request.get('day'):
+        return None
+    for entry in session.get('归档放行', []) + session.get('放行', []):
+        if (entry.get('序号', 0) > cutoff and entry.get('类型') == '重讲'
+                and entry.get('课堂条号', entry.get('序号')) == request.get('number')
+                and entry.get('事件') == request.get('event')
+                and str(entry.get('段')) == str(request.get('segment'))):
+            return {'release': entry['序号'], 'status': '已按原号重发。原登记保留供放行回放。'}
+    return None
+
+
 def state_view(root, state):
     s = copy.deepcopy(state)
     active = s['activeMaintenance']
@@ -252,11 +267,31 @@ def state_view(root, state):
     capacity = read(root / '方案/覆盖与容量/容量计算.json')
     prep['capacityEstimateMinutes'] = sum(e['minutes'] for e in ledger['events'])
     prep['maximumWindowMinutes'] = capacity['maximumThirtyDayMinutes']
-    first = next(d for d in capacity['daily'] if d['day'] == 1)
-    cutoff = next(b for b in first['budgets'] if b['window'] == 240)
-    s['currentTask']['standardSequence'] = ('当前第1天：函数基础→2017Q01完整讲练→矩阵作用→2023Q22第Ⅰ问；'
-        f"再接公共准备和基本函数，全日{first['plannedWindowMinutes']}分钟，4小时条件截止排入{cutoff['scheduledMinutes']}分钟。"
-        '按当前执行账本真实day/order；必要前置未通先补，试课不抵扣。')
+    task = s['currentTask']
+    day = task.get('contentDay')
+    schedule = next((row for row in capacity['daily'] if str(row['day']) == str(day)), None)
+    if schedule:
+        cutoff = next(b for b in schedule['budgets'] if b['window'] == 240)
+        task['standardSequence'] = (
+            f"第{day}课次计划：{schedule['title']}。全日预计{schedule['plannedWindowMinutes']}分钟，"
+            f"4小时窗计划排入{cutoff['scheduledMinutes']}分钟。具体顺序取逐日执行事件的day/order；"
+            "实际续课从最后放行和学生作答接续。")
+    elif day:
+        task['standardSequence'] = f"第{day}课次的安排读对应日程；从最后真实停点接续。"
+    else:
+        task['standardSequence'] = "尚未指定正式课次；从最后真实停点核对。"
+    request = task.get('pendingClassroomReissue') or {}
+    request_day = request.get('day')
+    if type(request_day) is int:
+        release_file = root.parent / '发送闸门/会话' / f'第{request_day:02d}天.json'
+        if release_file.is_file():
+            outcome = reissue_outcome(task, read(release_file))
+            if outcome:
+                task['classroomReissueOutcome'] = outcome
+            else:
+                task.pop('classroomReissueOutcome', None)
+    else:
+        task.pop('classroomReissueOutcome', None)
     prep['summary'] = prep['currentAudit'] = active['executionEntry']
     if active.get('finalAcceptanceReceipt'):
         prep['finalAcceptanceReceipt'] = active['finalAcceptanceReceipt']

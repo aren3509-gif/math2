@@ -32,7 +32,6 @@ def raw_text(header, body):
 class PreparationTests(unittest.TestCase):
     def setUp(self):
         self.original = gate.PREP_DIR / '第03天'
-        self.historical = gate.current_session()
         stack = ExitStack()
         self.addCleanup(stack.close)
         folder = Path(stack.enter_context(TemporaryDirectory(prefix='.整日课前回归-', dir=gate.ROOT)))
@@ -62,15 +61,16 @@ class PreparationTests(unittest.TestCase):
             out.append((path, h, body))
         return out
 
-    def test_live_stage_after_two_historical_releases_needs_entire_preparation(self):
-        # 照常打开既有会话后，避免曾放行导致两件旧稿被当整日。
+    def test_unsaved_stage_after_two_local_releases_needs_entire_preparation(self):
+        # 本地已有两次放行，但尚无对应的已提交教学放行。
         for src in gate.package_files(self.original)[:2]:
             shutil.copyfile(src, self.day / src.name)
-        state = copy.deepcopy(self.historical) if self.historical and self.historical['天'] == 3 else self.fresh()
+        state = self.fresh(放行=[{'序号':1, '类型':'事务'}, {'序号':2, '类型':'开场'}])
+        self.assertFalse(gate.saved_course_continuation(state))
         gate.save_session(state)
         before = gate.session_path(3).read_bytes()
         with self.assertRaisesRegex(SystemExit, '当日固定教学材料未备齐'):
-            gate.cmd_take(SimpleNamespace(文件=None, 按用户选择=''))
+            gate.cmd_take(SimpleNamespace(文件=None, 按用户选择='', 只验=False))
         with patch.object(gate, 'selftest', return_value=True), self.assertRaisesRegex(SystemExit, '当日固定教学材料未备齐'):
             gate.cmd_open(SimpleNamespace(天='3', 原话='开始第3天', 重开=False))
         self.assertEqual(gate.session_path(3).read_bytes(), before)
@@ -95,12 +95,18 @@ class PreparationTests(unittest.TestCase):
     def test_old_session_cannot_continue_by_numbering_live_transaction_or_reply(self):
         gate.save_session(self.fresh(位置={'事件':'D03-retest-01','段':1},阶段='待提交'))
         before = gate.session_path(3).read_bytes()
-        rows = self.items([(draft(3,'D03-retest-01','答疑',学生提问=['隔离合成问题']),'回到：原题。')])
-        transaction = self.day / '02-事务.md'
-        transaction.write_text(raw_text({'类型':'事务'}, '收到。'),encoding='utf-8')
-        for path in (transaction, rows[0][0]):
-            with self.assertRaisesRegex(SystemExit,'当日固定教学材料未备齐'):
-                gate.cmd_check(SimpleNamespace(草稿=[str(path)]))
+        plan = gate.preparation_plan(3)
+        with TemporaryDirectory() as folder, patch.object(gate, 'ROOT', Path(folder)), \
+                patch.object(gate, 'preparation_plan', return_value=plan):
+            directory = Path(folder) / '发送闸门/会话/草稿/第03天'
+            directory.mkdir(parents=True)
+            for header, body in [
+                    ({'类型':'事务'}, '收到。'),
+                    (draft(3,'D03-retest-01','答疑',学生提问=['隔离合成问题']), '回到：原题。')]:
+                path = directory / (header['类型'] + '.md')
+                path.write_text(raw_text(header, body), encoding='utf-8')
+                with self.assertRaisesRegex(SystemExit,'当日固定教学材料未备齐'):
+                    gate.cmd_check(SimpleNamespace(草稿=[str(path)]))
         self.assertEqual(gate.session_path(3).read_bytes(),before)
 
     def test_changed_saved_handoff_rejects_preparation_without_altering_session(self):
@@ -204,7 +210,7 @@ class PreparationTests(unittest.TestCase):
         opening = draft(3,'D03-opening-01','开场')
         first = draft(3,event,'净题',原题=['M2-2020-Q14-WHOLE'])
         answer = draft(3,event,'核答',原题=['M2-2020-Q14-WHOLE'],预写='是',本事件完='是')
-        later = draft(3,'D03-concept-03','讲解')
+        later = draft(3,'D03-concept-03','讲解',下一段='随后一段')
         drafts = self.items([(opening,'开场'),(first,'局部题面的完整正文'),
                             (answer,'【规范答卷】\n等待真实作答后的答卷。'),(later,'随后一段')])
         self.assertIsNone(gate.check_retest_activation(dict(self.actual_row(event),天=3)))
@@ -216,14 +222,14 @@ class PreparationTests(unittest.TestCase):
             seal['成品'].append({'文件':p.name,'通过':True,'类型':h['类型'],
                                  '规则版本':gate.receipt_version(p,[],h['类型'],'GPT'),
                                  '哈希':gate.sha256(p.read_bytes()),'审查绑定':[]})
-        take = SimpleNamespace(文件=None, 按用户选择='')
+        take = SimpleNamespace(文件=None, 按用户选择='', 只验=False)
         def effects(path,_state,**_kwargs):
             return gate.Result(), *gate.parse_draft(path.read_text()), path.read_text(), {}
         with patch.multiple(gate, require_day_preparation=lambda *_: (self.day,seal,drafts),
                             needs_review=lambda *_a,**_k:False, gate_one=effects,
                             check_delivery=lambda *_a,**_k:([],[])):
             with self.assertRaisesRegex(SystemExit,'只能按封存顺序取'):
-                gate.cmd_take(SimpleNamespace(文件=drafts[2][0].name, 按用户选择=''))
+                gate.cmd_take(SimpleNamespace(文件=drafts[2][0].name, 按用户选择='', 只验=False))
             gate.cmd_take(take)
             now = gate.current_session()
             self.assertEqual([x['类型'] for x in now['放行']],['净题'])
@@ -261,7 +267,7 @@ class PreparationTests(unittest.TestCase):
         plan = gate.preparation_plan(10)
         self.assertTrue(next(e for e in plan['事件'] if e['事件']==event)['固定段'][0]['续讲'])
         feedback = draft(10,event,'核答',预写='是')
-        continuation = draft(10,event,'讲解',续讲='是')
+        continuation = draft(10,event,'讲解',续讲='是',下一段='第二段')
         second = draft(10,event,'讲解',number=2)
         fixtures = self.items([(feedback,'段后答卷'),(continuation,'必讲下一小节'),(second,'第二段')])
         state = self.fresh(天=10,位置={'事件':event,'段':1},阶段='已交待核')
@@ -273,6 +279,9 @@ class PreparationTests(unittest.TestCase):
         gate.log_release(state,p,h,p.read_text(encoding='utf-8'),'封存')
         self.assertEqual(gate.next_prepared_material(plan,fixtures,state)[0],fixtures[1][0])
         gate.advance(state,continuation,fixtures[1][2])
+        with self.assertRaisesRegex(SystemExit,'须收到继续'):
+            gate.next_prepared_material(plan,fixtures,state)
+        gate.advance(state,draft(10,event,'答疑',用途='续发小结'), '本段小结和段尾')
         self.assertEqual(gate.next_prepared_material(plan,fixtures,state)[0],fixtures[2][0])
 
     def test_declaring_registered_synonym_does_not_register_other_terms(self):

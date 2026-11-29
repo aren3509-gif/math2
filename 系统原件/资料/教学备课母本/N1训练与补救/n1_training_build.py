@@ -256,7 +256,55 @@ LOCAL_TASKS = {
  ('D30-retest-01','M2-2020-Q17-WHOLE'):'本次给定已求出的驻点 (0,0)、(1/6,1/12)。从原函数恢复二阶偏导，在两点判别局部类型，并核极小值；不把给定驻点算成本次独立求得。',
 }
 
+CLEAN_RETEST_INSTRUCTIONS = {
+    'D02-retest-01': '本次只做第（Ⅰ）问的第一行。按原题输入顺序写出三个系数，用一般输入列向量核对这一行的结果。',
+    'D03-retest-01': '请从原题自行选择并写出一段能够降低阶数的完整计算过程。写清每一步怎样从上一个式子得到下一个式子；最后说明是否用过含a的式子作除法，若用过，写出当时需要的非零条件。本次不提供中间结果或方法提示。',
+    'D04-retest-01': '把含参数的矩阵化为阶梯形，写出它的秩。与题中第二个矩阵的秩比较，写出参数条件。',
+    'D06-retest-03': '只做第（Ⅰ）问。写出增广矩阵中决定有无解的那一行，说明何时会出现矛盾，并写出对应的参数值。',
+    'D07-retest-01': '写出矩阵乘题给列向量后的三个分量，再写出它们与同一个特征值之间的关系，求出参数。',
+    'D09-retest-01': '分别写出矩阵作用于三个列向量的结果及依据，再写出所求向量的表达式。',
+    'D09-retest-02': '写出原积分区域的边界，再按新次序写出两个积分变量各自的上下限。',
+    'D12-retest-01': '写出从原方程得到的微分等式。把它积分，写出所得等式，再写清初值代入哪一式。',
+    'D13-retest-01': '写出三个无穷小量用来比较阶数的首项，说明为什么余下的项不改变比较结果，并给出从低阶到高阶的顺序。',
+    'D14-retest-01': '分别写出零点处的函数值、左极限和右极限，再写出连续条件给出的参数关系。',
+    'D18-retest-01': '本次给定两个驻点 \\((0,0)\\)、\\(\\bigl(\\frac{1}{6},\\frac{1}{12}\\bigr)\\)。写出判别各点性质所用的二阶偏导数及判别过程。若有局部极值，写出其值。',
+    'D19-retest-01': '分别写出无极值点和有拐点需要满足的导数符号条件，再给出同时满足这两个条件的参数范围。',
+    'D20-retest-01': '写出从题给极限到零点处差商极限的关键等式，标明用到的条件，并给出由此得到的导数。',
+    'D24-retest-01': '本次给定两个驻点 \\((0,0)\\)、\\(\\bigl(\\frac{1}{6},\\frac{1}{12}\\bigr)\\)。写出判别各点性质所用的二阶偏导数及判别过程。若有局部极值，写出其值。',
+    'D24-retest-02': '本次完整作答第（2）问；第（1）问保留在原题中，可承接此前自己已求得并核清的结果，不据本次作答重新登记第（1）问完成。\n从空白过程独立完成，写出必要依据与结果；本次不附方法或中间答案。',
+    'D30-retest-01': '2020 年第 11 题写出指定点处的全微分及完整计算。\n\n2023 年第 22 题只做第（Ⅱ）问。本次给定三组数据。\n\n特征值 \\(2\\) 对应的特征向量为 \\(\\begin{pmatrix}4\\\\3\\\\1\\end{pmatrix}\\)。\n\n特征值 \\(-1\\) 对应的特征向量为 \\(\\begin{pmatrix}1\\\\0\\\\-2\\end{pmatrix}\\)。\n\n特征值 \\(-2\\) 对应的特征向量为 \\(\\begin{pmatrix}0\\\\1\\\\-1\\end{pmatrix}\\)。\n\n自行确定列序，写出 \\(P\\) 和 \\(\\Lambda\\)，检验 \\(P\\) 可逆且 \\(AP=P\\Lambda\\)。\n\n2020 年第 17 题给定两个驻点 \\((0,0)\\)、\\(\\bigl(\\frac{1}{6},\\frac{1}{12}\\bigr)\\)。分别说明两点的性质与判别依据。若有局部极值，写出其值。',
+}
+
+def refresh_retest_instructions(root, rows):
+    """在现行复验安排里只换学生说明，保留已验收的范围、真题和核答。"""
+    paths = {row['eventId']: root / row['cleanDelivery'] for row in rows}
+    updates = {}
+    for event, instructions in CLEAN_RETEST_INSTRUCTIONS.items():
+        path = paths[event]
+        raw = path.read_bytes()
+        newline = b'\r\n' if b'\r\n' in raw else b'\n'
+        title, separator, body = raw.partition(newline)
+        _, boundary, question = body.partition(newline + b'# ')
+        if not separator or not boundary:
+            raise ValueError(f'{event} 缺原题标题，不能替换说明')
+        head = instructions.encode().replace(b'\n', newline)
+        updated = title + newline * 2 + head + newline * 2 + b'# ' + question
+        if updated != raw:
+            updates[path] = updated
+    for path, data in updates.items():
+        path.write_bytes(data)
+    return len(updates)
+
+
 def main():
+    current_root = Path(__file__).resolve().parents[3]
+    index_path = current_root / '资料/教学备课母本/N1训练与补救/训练执行索引.json'
+    if index_path.is_file():
+        current_rows = json.loads(index_path.read_text(encoding='utf-8-sig'))['retests']
+        if any(row.get('RF7FullPractice') for row in current_rows):
+            count = refresh_retest_instructions(current_root, current_rows)
+            print(f'现行复验安排已启用。更新 {count} 份学生说明。')
+            return
     source_rel = '资料/教学备课母本/同型训练索引.json'
     assignment_rel = '方案/覆盖与容量/题型母题逐日分配.json'
     ledger_rel = '方案/覆盖与容量/逐日执行事件.json'
@@ -343,7 +391,7 @@ def main():
         answer_rel = '资料/教学备课母本/N1训练与补救/复验核答/' + e['id'] + '.md'
         clean_lines = ['# 练习 '+e['id'], '',
             ('完成下面指定原问的全部所求，提交前不附方法标签、参考答案或提示图。' if len(full_ids)==len(rid_list) else
-             '按各部分写明的范围作答。指定片段中给出的中间信息就是本次起点；这种定向检查不计无提示完整原问。完整部分仍只按原题作答。'), '']
+             CLEAN_RETEST_INSTRUCTIONS.get(e['id'], '请按原题所列范围提交作答。')), '']
         answer_lines = ['# '+e['id']+' 教师核答与反馈', '', '教师专用。先读原答；以下来源仅在本次提交后使用。', '']
         parts=[]
         conditional=copy.deepcopy(e.get('conditionalReplacement'))

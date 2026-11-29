@@ -24,7 +24,7 @@ LESSON = 'TEST-lesson'
 QUESTION = 'M2-2000-Q01-WHOLE'
 STEM = '求一与一相加所得的结果。'
 TOPIC = '本段考试动作'
-TAKE = SimpleNamespace(文件=None, 按用户选择='')
+TAKE = SimpleNamespace(文件=None, 按用户选择='', 只验=False)
 SEAL = SimpleNamespace(天='第03天', 恢复=None)
 
 
@@ -54,7 +54,7 @@ class ScopedSealTests(unittest.TestCase):
         self.session = self.folder / '发送闸门/会话'
         self.classdir = self.prep / '第03天'
         self.classdir.mkdir(parents=True)
-        for name in ('进度','开课简报.py','CLAUDE.md'):
+        for name in ('进度','开课简报.py','CLAUDE.md','发送闸门.py','实发核对.py','协作同步.py'):
             (self.folder / name).symlink_to(gate.ROOT / name)
         self.log = StringIO()
         stack.enter_context(redirect_stdout(self.log))
@@ -80,7 +80,8 @@ class ScopedSealTests(unittest.TestCase):
             problem_index=lambda: {QUESTION.rsplit('-', 1)[0]: {'stem':STEM}},
         ))
         self.pic = self.classdir / '样例.png'
-        existing = next((gate.SYS/'资料/图解').rglob('特征向量的方向.png'))
+        # 图片字节参与正式交付指纹。采用窄图，封存漂移测试无需调用宽图排版。
+        existing = gate.SYS / '资料/图解/教学准备/D2Fix-行列式-二阶.png'
         shutil.copyfile(existing, self.pic)
         self.prepared()
         self.seal_file = self.classdir / '封存.json'
@@ -109,7 +110,7 @@ class ScopedSealTests(unittest.TestCase):
                 '【步骤】\n第1步：相加这两个位置的数\n两个位置各取一，合起来是二。\n'
                 '这样可以对照题目检查应当交的结果。\n')
         if picture:
-            body += f'\n看图，认出本例中的两个方向。\n![隔离样例]({gate.relpath(self.pic)})\n'
+            body += f'\n看图，区分第一行的两个位置。\n![隔离样例]({gate.relpath(self.pic)})\n'
         head = {}
         if handoff:
             head['接手对应'] = '①第1步'
@@ -206,7 +207,7 @@ class ScopedSealTests(unittest.TestCase):
         with self.assertRaisesRegex(SystemExit,'本类型当前要求双审'):
             gate.require_day_preparation(3, reqs, 'GPT')
         with self.assertRaisesRegex(SystemExit,'本类型当前要求双审'):
-            gate.cmd_open(SimpleNamespace(天=3, 原话='开始第3天，从头重讲', 重开=True))
+            gate.cmd_open(SimpleNamespace(天=3, 原话='重新开始第3天', 重开=True))
         self.guarded(gate.cmd_open, SimpleNamespace(天=3, 原话='开始今天的课', 重开=False))
         self.guarded(gate.cmd_take, TAKE)
         self.assertEqual(gate.current_session()['放行'][-1]['类型'],'净题')
