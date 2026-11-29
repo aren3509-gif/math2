@@ -78,6 +78,11 @@ def organize(paths, destination, expected_hashes=None):
         raise ValueError('指定原包 SHA256 时，须按输入顺序为每个原包各提供一个')
     sources = [read_source(path, checksum) for path, checksum in
                zip(paths, expected_hashes or [None] * len(paths))]
+    return organize_sources(paths, sources, destination)
+
+
+def organize_sources(paths, sources, destination):
+    """用已解析的正式包整理目录，原包索引指向交付后仍可读取的位置。"""
     packets = [packet for _, _, sections in sources for _, packet in sections]
     if len(packets) < 2:
         raise ValueError('至少需要两份不同的草稿：提供一份多稿正式包或多份单稿正式包')

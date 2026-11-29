@@ -22,10 +22,24 @@ def make_template(packet):
     def fields(section, names, *, allow_empty=False):
         if allow_empty and not section.strip():
             return {}
-        ids = re.findall(r'^- ([^：\n]+)：', section, re.M)
-        if not ids or len(set(ids)) != len(ids):
+        matches = list(re.finditer(r'^- ([^：\n]+)：', section, re.M))
+        if not matches or len({m[1] for m in matches}) != len(matches):
             raise ValueError('缺少检查点或编号重复，请核对完整审查包')
-        return {key: dict.fromkeys(names, '') for key in ids}
+        result = {}
+        for i, match in enumerate(matches):
+            end = matches[i + 1].start() if i + 1 < len(matches) else len(section)
+            block = section[match.end():end]
+            keys = list(names)
+            if '\n    核对实际材料；回答另写“依据位置”' in block:
+                keys += ['依据位置', '说明']
+            if '\n    按手机宽度打开实图' in block:
+                keys += ['图中起点', '图中动作', '图中结果']
+            if '\n    只读到此句。判过写“原句”' in block:
+                keys += ['原句', '读者复述']
+            if '\n    另填“含义依据”' in block:
+                keys.append('含义依据')
+            result[match[1]] = dict.fromkeys(keys, '')
+        return result
     if not version or not delivery:
         raise ValueError('审查版本或图文指纹缺失')
     exams = re.findall(r'^- (K\d+)：\n<<<\n.*?\n>>>', exam, re.M | re.S)

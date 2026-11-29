@@ -1325,6 +1325,41 @@ def cn_day(s):
     return None
 
 
+# 单独的行名分式有分母。检查它是否悬空；真正没有标除数的竖式由下方另一项核。
+ROW_FRACTION = re.compile(
+    r'\\(?:[dt]?frac)\s*\{\s*(?:[Rr]_\s*(?:\{\d+\}|\d+)|\\text\s*\{第[^{}]+行\})\s*\}'
+    r'\s*\{[^{}]+\}')
+ROW_STEP_BOUNDARY = re.compile(r'(?m)^(?:【[^】\n]+】|#{1,6} |第[一二三四五六七八九十\d]+步)')
+ROW_VALUES = (
+    r'\\begin\{(?:[pbBvV]?matrix|array)\}|'
+    r'[（(]\s*(?:[+−\-]?[0-9A-Za-z]|\\[a-z]+)[^()（）,，。\n]*[,，][^()（）。\n]+[)）]|'
+    r'[+−\-]?\d+\s*[,，、和与]\s*[+−\-]?\d+')
+ROW_NAME = r'第\s*[一二三四五六七八九十\d]+\s*行|[Rr]_\s*(?:\{\d+\}|\d+)'
+ROW_LINK = r'[^。！？；;\n]{0,28}?(?:[：:]?\s*)(?:' + ROW_VALUES + ')'
+ROW_INPUT = re.compile('(?:原行|原来.{0,6}行|' + ROW_NAME + ')' + ROW_LINK)
+ROW_RESULT = re.compile('(?:新行|得到|结果|商为|' + ROW_NAME + ')' + ROW_LINK)
+
+
+def orphan_row_fraction(body):
+    if 'frac' not in body:
+        return False
+    for section in ROW_STEP_BOUNDARY.split(body):
+        for formula in MATH_RE.finditer(section):
+            token = formula[0]
+            border = 1 if token.startswith('$') and not token.startswith('$$') else 2
+            expression = token[border:-border]
+            fraction = ROW_FRACTION.search(expression)
+            if not fraction:
+                continue
+            # 同一算式里的等号两侧可以直接交代行值，正文须明确把各值联系到原行与新行。
+            lhs, rhs = expression[:fraction.start()], expression[fraction.end():]
+            source = ROW_INPUT.search(section[:formula.start()]) or re.search(ROW_VALUES, lhs)
+            result = ROW_RESULT.search(section[formula.end():]) or re.search(ROW_VALUES, rhs)
+            if not source or not result:
+                return True
+    return False
+
+
 ROW_OP_RE = re.compile(r'(R_?\{?\d\}?\s*[+\-−]|r_?\{?\d\}?\s*[+\-−]|C_?\{?\d\}?\s*[+\-−]|c_?\{?\d\}?\s*[+\-−]|'
                        r'第[一二三四1-4]行[加减]|第[一二三四1-4]列[加减]|行倍加|列倍加|交换第|R_?\{?\d\}?\s*\\leftrightarrow|'
                        r'[RrCc]_?\{?\d\}?\s*(?:\\div|÷)|整[行列]除以|'
@@ -1934,13 +1969,13 @@ def run_checks(path, header, body, raw, state, ctx, simulate=False):
         R.add('闸S40', '认错一两句就够，马上给改正后的讲法')
     if re.search(r'\\leftarrow|←|\\gets', body) and ROW_OP_RE.search(text + ' ' + ' '.join(m_ for _, m_, _ in spans)):
         R.add('闸S41', '行操作不用赋值箭头“←”；写成“原行经运算→新行”')
-    if re.search(r'\\frac\{\s*[Rr]_|\\frac\{\s*\\text\{第', body):
-        R.add('闸S41', '行除法不用无除数的横线；写“原行→每格除以几→新行”')
+    if orphan_row_fraction(body):
+        R.add('闸S41', '行名分式未交代原行或新行；请把原行、除数、结果写清')
     # 整行除法竖式的横线需表示具体除法；横线两边仅写原行和商时看不出除数。
     for diagram in re.finditer(r'\\begin\{array\}\{[clr|]+\}(.*?)\\end\{array\}', body, re.S):
         contents = diagram.group(1)
         before = body[max(0, diagram.start() - 400):diagram.start()]
-        if (r'\hline' in contents and re.search(r'(?:每个数都除以|每格除以|各项同除).*?竖式[^。\n]{0,12}[：:]\s*\\\[\s*$', before, re.S)
+        if (r'\hline' in contents and re.search(r'(?:每个数都除以|每格除以|各项同除).*?竖式[^。\n]{0,12}[：:]\s*(?:\\\[|\$\$)\s*$', before, re.S)
                 and not re.search(r'\\div|÷|除以|除数', contents)):
             R.add('闸S41', '行除法竖式的横线上下只有原行和商；在竖式里标出除数')
             break
@@ -3217,9 +3252,10 @@ def canary_ids(src):
     return {re.sub(r'\s+', '', i) for i in ids} or {'__无__'}
 
 
-def frozen_pool():
+def frozen_pool(rl=None):
     """考核池：规则.json 的“考核池”清单，只许在末尾追加（补回归样例不会改变已有审查分到的考核）。"""
-    return read_canary_pool(tuple(rules().get('考核池', [])))
+    config = rules() if rl is None else rl
+    return read_canary_pool(tuple(config.get('考核池', [])))
 
 
 @lru_cache(maxsize=4)
@@ -3234,10 +3270,15 @@ def read_canary_pool(names):
 
 
 def canaries(digest, n=None):
-    """按草稿哈希从考核池前 n 段里选两段（n 取审查包生成时的池长度，写进审查记录）。"""
-    pool = frozen_pool()
+    """按冻结池前缀抽题。更正样例自追加的池版本起就位，旧池仍抽到原题。"""
+    config = rules()
+    pool = frozen_pool(config)
     n = len(pool) if n is None else min(int(n), len(pool))
     pool = pool[:n]
+    by_name = {item[0]: item for item in pool}
+    replacements = {old: new for old, new in config.get('考核样例更正', {}).items() if new in by_name}
+    if replacements:
+        pool = [by_name[replacements.get(item[0], item[0])] for item in pool if item[0] not in replacements.values()]
     if len(pool) < 2:
         return []
     i = int(digest[:8], 16) % len(pool)
@@ -7608,6 +7649,12 @@ def selftest(quiet=False):
         if bool(ROW_OP_RE.search(text)) != expected:
             cov.append(f'行列操作识别与实际操作范围不符：{text}')
     pool = frozen_pool()
+    pool_names = [item[0] for item in pool]
+    changes = rl.get('考核样例更正', {})
+    if (changes.keys() & set(changes.values()) or len(set(changes.values())) != len(changes)
+            or any(old not in pool_names or new not in pool_names or pool_names.index(new) <= pool_names.index(old)
+                   for old, new in changes.items())):
+        cov.append('考核样例更正须指向新追加、唯一且不成链的样例')
     if [name for name, _, _ in pool] != rl.get('考核池', []):
         cov.append('考核池清单有样例原文缺失')
     for name, excerpt, source in pool:

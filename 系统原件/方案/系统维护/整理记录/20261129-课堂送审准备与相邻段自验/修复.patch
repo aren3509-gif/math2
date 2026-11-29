@@ -1,0 +1,283 @@
+diff --git a/发送闸门.py b/发送闸门.py
+index 063c988..295e974 100644
+--- a/发送闸门.py
++++ b/发送闸门.py
+@@ -1325,6 +1325,41 @@ def cn_day(s):
+     return None
+ 
+ 
++# 单独的行名分式有分母。检查它是否悬空；真正没有标除数的竖式由下方另一项核。
++ROW_FRACTION = re.compile(
++    r'\\(?:[dt]?frac)\s*\{\s*(?:[Rr]_\s*(?:\{\d+\}|\d+)|\\text\s*\{第[^{}]+行\})\s*\}'
++    r'\s*\{[^{}]+\}')
++ROW_STEP_BOUNDARY = re.compile(r'(?m)^(?:【[^】\n]+】|#{1,6} |第[一二三四五六七八九十\d]+步)')
++ROW_VALUES = (
++    r'\\begin\{(?:[pbBvV]?matrix|array)\}|'
++    r'[（(]\s*(?:[+−\-]?[0-9A-Za-z]|\\[a-z]+)[^()（）,，。\n]*[,，][^()（）。\n]+[)）]|'
++    r'[+−\-]?\d+\s*[,，、和与]\s*[+−\-]?\d+')
++ROW_NAME = r'第\s*[一二三四五六七八九十\d]+\s*行|[Rr]_\s*(?:\{\d+\}|\d+)'
++ROW_LINK = r'[^。！？；;\n]{0,28}?(?:[：:]?\s*)(?:' + ROW_VALUES + ')'
++ROW_INPUT = re.compile('(?:原行|原来.{0,6}行|' + ROW_NAME + ')' + ROW_LINK)
++ROW_RESULT = re.compile('(?:新行|得到|结果|商为|' + ROW_NAME + ')' + ROW_LINK)
++
++
++def orphan_row_fraction(body):
++    if 'frac' not in body:
++        return False
++    for section in ROW_STEP_BOUNDARY.split(body):
++        for formula in MATH_RE.finditer(section):
++            token = formula[0]
++            border = 1 if token.startswith('$') and not token.startswith('$$') else 2
++            expression = token[border:-border]
++            fraction = ROW_FRACTION.search(expression)
++            if not fraction:
++                continue
++            # 同一算式里的等号两侧可以直接交代行值，正文须明确把各值联系到原行与新行。
++            lhs, rhs = expression[:fraction.start()], expression[fraction.end():]
++            source = ROW_INPUT.search(section[:formula.start()]) or re.search(ROW_VALUES, lhs)
++            result = ROW_RESULT.search(section[formula.end():]) or re.search(ROW_VALUES, rhs)
++            if not source or not result:
++                return True
++    return False
++
++
+ ROW_OP_RE = re.compile(r'(R_?\{?\d\}?\s*[+\-−]|r_?\{?\d\}?\s*[+\-−]|C_?\{?\d\}?\s*[+\-−]|c_?\{?\d\}?\s*[+\-−]|'
+                        r'第[一二三四1-4]行[加减]|第[一二三四1-4]列[加减]|行倍加|列倍加|交换第|R_?\{?\d\}?\s*\\leftrightarrow|'
+                        r'[RrCc]_?\{?\d\}?\s*(?:\\div|÷)|整[行列]除以|'
+@@ -1934,13 +1969,13 @@ def run_checks(path, header, body, raw, state, ctx, simulate=False):
+         R.add('闸S40', '认错一两句就够，马上给改正后的讲法')
+     if re.search(r'\\leftarrow|←|\\gets', body) and ROW_OP_RE.search(text + ' ' + ' '.join(m_ for _, m_, _ in spans)):
+         R.add('闸S41', '行操作不用赋值箭头“←”；写成“原行经运算→新行”')
+-    if re.search(r'\\frac\{\s*[Rr]_|\\frac\{\s*\\text\{第', body):
+-        R.add('闸S41', '行除法不用无除数的横线；写“原行→每格除以几→新行”')
++    if orphan_row_fraction(body):
++        R.add('闸S41', '行名分式未交代原行或新行；请把原行、除数、结果写清')
+     # 整行除法竖式的横线需表示具体除法；横线两边仅写原行和商时看不出除数。
+     for diagram in re.finditer(r'\\begin\{array\}\{[clr|]+\}(.*?)\\end\{array\}', body, re.S):
+         contents = diagram.group(1)
+         before = body[max(0, diagram.start() - 400):diagram.start()]
+-        if (r'\hline' in contents and re.search(r'(?:每个数都除以|每格除以|各项同除).*?竖式[^。\n]{0,12}[：:]\s*\\\[\s*$', before, re.S)
++        if (r'\hline' in contents and re.search(r'(?:每个数都除以|每格除以|各项同除).*?竖式[^。\n]{0,12}[：:]\s*(?:\\\[|\$\$)\s*$', before, re.S)
+                 and not re.search(r'\\div|÷|除以|除数', contents)):
+             R.add('闸S41', '行除法竖式的横线上下只有原行和商；在竖式里标出除数')
+             break
+@@ -3217,9 +3252,10 @@ def canary_ids(src):
+     return {re.sub(r'\s+', '', i) for i in ids} or {'__无__'}
+ 
+ 
+-def frozen_pool():
++def frozen_pool(rl=None):
+     """考核池：规则.json 的“考核池”清单，只许在末尾追加（补回归样例不会改变已有审查分到的考核）。"""
+-    return read_canary_pool(tuple(rules().get('考核池', [])))
++    config = rules() if rl is None else rl
++    return read_canary_pool(tuple(config.get('考核池', [])))
+ 
+ 
+ @lru_cache(maxsize=4)
+@@ -3234,10 +3270,15 @@ def read_canary_pool(names):
+ 
+ 
+ def canaries(digest, n=None):
+-    """按草稿哈希从考核池前 n 段里选两段（n 取审查包生成时的池长度，写进审查记录）。"""
+-    pool = frozen_pool()
++    """按冻结池前缀抽题。更正样例自追加的池版本起就位，旧池仍抽到原题。"""
++    config = rules()
++    pool = frozen_pool(config)
+     n = len(pool) if n is None else min(int(n), len(pool))
+     pool = pool[:n]
++    by_name = {item[0]: item for item in pool}
++    replacements = {old: new for old, new in config.get('考核样例更正', {}).items() if new in by_name}
++    if replacements:
++        pool = [by_name[replacements.get(item[0], item[0])] for item in pool if item[0] not in replacements.values()]
+     if len(pool) < 2:
+         return []
+     i = int(digest[:8], 16) % len(pool)
+@@ -7608,6 +7649,12 @@ def selftest(quiet=False):
+         if bool(ROW_OP_RE.search(text)) != expected:
+             cov.append(f'行列操作识别与实际操作范围不符：{text}')
+     pool = frozen_pool()
++    pool_names = [item[0] for item in pool]
++    changes = rl.get('考核样例更正', {})
++    if (changes.keys() & set(changes.values()) or len(set(changes.values())) != len(changes)
++            or any(old not in pool_names or new not in pool_names or pool_names.index(new) <= pool_names.index(old)
++                   for old, new in changes.items())):
++        cov.append('考核样例更正须指向新追加、唯一且不成链的样例')
+     if [name for name, _, _ in pool] != rl.get('考核池', []):
+         cov.append('考核池清单有样例原文缺失')
+     for name, excerpt, source in pool:
+diff --git a/发送闸门/回归/坏-S41-行除法竖式缺少除数.md b/发送闸门/回归/坏-S41-行除法竖式缺少除数.md
+new file mode 100644
+index 0000000..830f158
+--- /dev/null
++++ b/发送闸门/回归/坏-S41-行除法竖式缺少除数.md
+@@ -0,0 +1,22 @@
++---
++类型：答疑
++学生提问：把这一行同时除以 2 的竖式怎么看？
++天：3
++事件：D03-concept-03
++段：1
++段名：逆矩阵是什么
++下一段：用消元求逆矩阵
++情景恢复：D03-concept-03
++情景日表：[{"id": "D03-opening-01", "kind": "opening"}, {"id": "D03-retest-01", "kind": "retest"}, {"id": "D03-concept-03", "kind": "concept"}, {"id": "D03-question-01", "kind": "question"}, {"id": "D03-question-04", "kind": "question"}, {"id": "D03-question-05", "kind": "question"}]
++来源：T066
++期望：拦 闸S41
++---
++把横线上方的原行换成下方的新行。每格除以 2 的竖式：
++\[
++\begin{array}{rr}
++4 & 6\\ \hline
++2 & 3
++\end{array}
++\]
++
++回到：读完竖式，把算出的新行写回第一行。
+diff --git a/发送闸门/规则.json b/发送闸门/规则.json
+index b0faf48..49a8e54 100644
+--- a/发送闸门/规则.json
++++ b/发送闸门/规则.json
+@@ -7884,7 +7884,8 @@
+   "坏-S41-赋值箭头.md",
+   "坏-S43-预报答案.md",
+   "好-事务.md",
+-  "好-净题复验.md"
++  "好-净题复验.md",
++  "坏-S41-行除法竖式缺少除数.md"
+  ],
+  "考核池说明": "只许在末尾追加；只收除出题针对的错以外没有别的内容错的坏样例（审查者能认出唯一的错）",
+  "净题标准要求": [
+@@ -8039,6 +8040,14 @@
+    "2:7791935ac9c87eda",
+    "2:ea3d72bda6ac82ce",
+    "7:171d40c69938994f"
++  ],
++  "坏-S41-行除法竖式缺少除数.md": [
++   "8:24ddde109a1d920b",
++   "8:59a64689bf55dc25",
++   "8:6e00fcacb80255da",
++   "8:6fd30512df82059e",
++   "8:79c64e16f9e39f00",
++   "8:f2bd6217ac6ac70b"
+   ]
+  },
+  "考核锚点说明": "考核段错处原文的指纹（不存明文）：每条为“长度:指纹”，8字以内整段取指纹，更长的取每个连续8字片段；审查者的考核说明里要有一段能对上。新增考核段用  考核锚点 样例名 错处原文  写入。",
+@@ -8836,5 +8845,8 @@
+    "原话长度": 13,
+    "坏样例": "坏-RQ-冷读未定义先用.md"
+   }
++ },
++ "考核样例更正": {
++  "坏-S41-无除数横线.md": "坏-S41-行除法竖式缺少除数.md"
+  }
+ }
+diff --git a/发送闸门/规则文件指纹.json b/发送闸门/规则文件指纹.json
+index 8330b9b..24d2b31 100644
+--- a/发送闸门/规则文件指纹.json
++++ b/发送闸门/规则文件指纹.json
+@@ -4,7 +4,7 @@
+  "phone_runtime.py": "7fc5901e89e258be94bf0328e01170ba34386d674c7005297d10c5af3077adee",
+  "协作入口.md": "43a9c8487b54cca9e5df23c424669245b7b2348d98f6ce04e217aeea01b9092a",
+  "协作同步.py": "3f65a37883c5f98e3c4cc7e335192b71443187c29918e64c558d977f0ad992d1",
+- "发送闸门.py": "c4fb9b5d1ab5e82f2e94c45368afa33096c48f7362bd5696edb91771649e9bf5",
++ "发送闸门.py": "9c3b536afd7ea5fc570085bcb780fdd1d4597c29795ea77105acfab33410fa83",
+  "发送闸门/package-lock.json": "cc836cd7d2bb399ced4d41e11ca0734e5dc25e721a25043f567591c489ffff97",
+  "发送闸门/package.json": "b572e8cfb737d77d5d03b084e3aee091ac6fdcd5ebc2fcaa90357a08e0f942fc",
+  "发送闸门/回归/其他历史问题.json": "764ca22806f00d41bc7b8e4dd70df24372a9b47bebcdf642a475814530be8557",
+@@ -137,6 +137,7 @@
+  "发送闸门/回归/坏-S40-认错冗长.md": "25f100e64613abfdb5e1f46d853ac952416a20019bda1e6bb6fe2d40ce977118",
+  "发送闸门/回归/坏-S41-加减混说.md": "b3605a2bb0d70d616f0c47cdb88815df6ca39c5dacab97cdde5e059d98ce954c",
+  "发送闸门/回归/坏-S41-无除数横线.md": "605e9f5378688c4e18b8fe7a6febb30b34c3323712ae74821edffbbfad71336a",
++ "发送闸门/回归/坏-S41-行除法竖式缺少除数.md": "d91fcb7a98a1afd3835a746ecef483208533e151e142221c48cab1b3df5e9dca",
+  "发送闸门/回归/坏-S41-赋值箭头.md": "a3c579d396db01c5de62ffe2dac8ed2c7d5bde0c0c7e555244b9be58d9eb898b",
+  "发送闸门/回归/坏-S42-累计不从E.md": "0fa872fce872d5bb7424cca3d2ebf0cc0bf6b47a8a5b7f43e07045d525fd3301",
+  "发送闸门/回归/坏-S43-预报答案.md": "f6ddc0dab3598005815a78b1a34091e06761cdc71f3ff8bdc5acaca24c64160d",
+@@ -157,7 +158,7 @@
+  "发送闸门/手机呈现.cjs": "88f8f48e44e7bf88684da02f8f88bd0cdcff0dc66545d17b2aebdbf0a055f6f9",
+  "发送闸门/术语.json": "4878f556ba2fdfb7410dcc4fdb21050122854b50ae341bcf5da9fbce0a4b7e63",
+  "发送闸门/核算依赖.txt": "47fd19021144e071cc43b6e265aafada0056abe89724ad95bd6e3a8e37995b94",
+- "发送闸门/规则.json": "c7e192f30635c31e003988af4b5af8d7b1f86693fd32dc50d29eb4703d5126ff",
++ "发送闸门/规则.json": "ea0a169f8b0420a1c550ce15433f8e2ef8871d5741c76695a540d48528dcd5f8",
+  "发送闸门/说明.md": "01d8545abb06642198cd9b4305cad6c309746784b19226d37b7091e169d501a1",
+  "实发核对.py": "4181617ddaa6e3754371cad5f398989feda40bb46c24475ffe09187cc6832f64",
+  "工具/Codex平台读回.py": "e139990f857166fb634348cd4b6f1e77ff29e51e489901c7195be91a1371e285",
+diff --git a/工具/行除法与考核版本回归.py b/工具/行除法与考核版本回归.py
+new file mode 100644
+index 0000000..a716c1a
+--- /dev/null
++++ b/工具/行除法与考核版本回归.py
+@@ -0,0 +1,74 @@
++"""核对行除法反馈、冻结考核版本和正式闸门收到的学生正文。"""
++import sys
++import tempfile
++import unittest
++from pathlib import Path
++
++sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
++import 发送闸门 as gate
++
++
++class RowDivisionTests(unittest.TestCase):
++    replacement = '坏-S41-行除法竖式缺少除数.md'
++    retired = '坏-S41-无除数横线.md'
++
++    def test_actual_gate(self):
++        replacement = (gate.REGRESS_DIR / self.replacement).read_text()
++        head = replacement[:replacement.rindex('---') + 3] + '\n'
++        end = '\n\n回到：把算出的新行写回第一行。\n'
++        before = r'原来第一行是 \((2,4)\)。'
++        after = r'每个位置都除以 2，得到新行 \((1,2)\)。'
++        bare = r'\[\frac{R_1}{2}\]'
++        worked = r'\[\frac{R_1}{2}=\begin{pmatrix}2\div2&4\div2\end{pmatrix}=\begin{pmatrix}1&2\end{pmatrix}\]'
++        archived = (gate.REGRESS_DIR / '坏-J63-原始除法竖式.md').read_text()
++        sequence = (gate.SYS / '资料/教学备课母本/逐题备课/M2-2023-Q03.md').read_text()
++        unrelated = r'另一个点是 \((3,5)\)，与计算无关。'
++        for name, raw, expected in (
++            ('2023年第3题数列比值', head + sequence + end, None),
++            ('真实旧图式', archived, '横线上下只有原行和商'),
++            ('真实旧图式双美元', archived.replace(r'\[', '$$').replace(r'\]', '$$'), '横线上下只有原行和商'),
++            ('行内分式无上下文', head + r'将第一行除以二。\(\frac{R_1}{2}\)。' + end, '未交代原行或新行'),
++            ('公式末逗号', head + r'\[\frac{R_1}{2},\]' + end, '未交代原行或新行'),
++            ('无关坐标', head + unrelated + '\n' + bare + '\n' + unrelated + end, '未交代原行或新行'),
++            ('仅以另一个行号作答', head + before + r'\[\frac{R_1}{2}=R_2\]' + end, '未交代原行或新行'),
++            ('行内原新行齐全', head + before + r'\(\frac{R_1}{2}\)' + after + end, None),
++            ('新题原件', replacement, '横线上下只有原行和商'),
++            ('竖式明确给出除数', replacement.replace(r'\hline', r'\hline 4\div2 & 6\div2\\'), None),
++            ('式内完整两步', head + before + '\n' + worked + end, None),
++            ('前后同时给出', head + before + '\n' + bare + '\n' + after + end, None),
++            ('符号行', head + r'第一行是 \((a,b)\)。' + '\n' + bare + '\n' + r'新行是 \((a/2,b/2)\)。' + end, None),
++            ('缺原行', head + bare + '\n' + after + end, '未交代原行或新行'),
++            ('缺新行', head + before + '\n' + bare + end, '未交代原行或新行'),
++            ('换步骤后才有新行', head + before + '\n' + bare + '\n第2步\n' + after + end, '未交代原行或新行'),
++            ('等价分式字体', head + bare.replace(r'\frac', r'\dfrac') + end, '未交代原行或新行'),
++        ):
++            with self.subTest(name=name), tempfile.TemporaryDirectory() as directory:
++                path = Path(directory) / '核验.md'
++                path.write_text(raw)
++                header, _ = gate.parse_draft(raw)
++                result, *_ = gate.gate_one(path, gate.case_state(header), simulate=True, regression=True, review=False)
++                reasons = [msg for code, msg in result.errors if code == '闸S41']
++                if expected:
++                    self.assertTrue(any(expected in msg for msg in reasons), reasons)
++                else:
++                    self.assertEqual(reasons, [])
++                if name in ('新题原件', '竖式明确给出除数'):
++                    self.assertEqual([code for code, _ in result.errors], ['闸S41'] if expected else [])
++
++    def test_frozen_draw(self):
++        pool = gate.frozen_pool()
++        transition = next(i + 1 for i, row in enumerate(pool) if row[0] == self.replacement)
++        self.assertEqual(transition, 30)
++        for size in range(20, transition + 1):
++            historical = list(pool[:min(size, transition - 1)])
++            expected = [pool[transition - 1] if size == transition and row[0] == self.retired else row
++                        for row in historical]
++            for first in range(len(expected)):
++                for offset in range(len(expected) - 1):
++                    second = (first + 1 + offset) % len(expected)
++                    digest = f'{first:08x}{offset:08x}' + '0' * 48
++                    self.assertEqual(gate.canaries(digest, size), [('K1', expected[first]), ('K2', expected[second])])
++
++
++if __name__ == '__main__':
++    unittest.main()
