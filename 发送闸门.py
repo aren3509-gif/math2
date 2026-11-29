@@ -1145,12 +1145,44 @@ TEACHER_MODULE_SHA256 = '1b30e6189ea7a1ec9c2a67d8e6a60e0ca9c7bdfcad0e6a51650dc03
 PRE_TEACHER_GATE_SHA256 = 'f175908f24afde5970a8faf5a90565d925668b605ef1977b0eed0d1d442632b5'
 
 
+EXAM_CITATION_POLICY = '思路引文第1版'
+EXAM_CITATION_GATE_SHA256 = '7828959ebe84e3ba588ca22043659614b481b6c10ad37d63f6c462a5dbea1ea0'
+PRE_EXAM_CITATION_GATE_SHA256 = '3842700e511ba1cec32b04151be97ab20068ba1eddfe332b37cd93722fc35b1c'
+PRE_EXAM_CITATION_BASELINE_SHA256 = 'a2694b38de6b4c632e07fadeb87f2e83dddb918c3b7abe9c929db2d9e8735989'
+
+
+def exam_citation_signed(source):
+    marker = f"EXAM_CITATION_GATE_SHA256 = '{EXAM_CITATION_GATE_SHA256}'".encode()
+    normalized = source.replace(marker, b"EXAM_CITATION_GATE_SHA256 = '" + b'0' * 64 + b"'", 1)
+    return sha256(normalized) == EXAM_CITATION_GATE_SHA256
+
+
+@lru_cache(maxsize=4)
+def current_exam_citation_bundle(source, baseline):
+    if not exam_citation_signed(source):
+        return None
+    previous = baseline.replace(sha256(source).encode(), PRE_EXAM_CITATION_GATE_SHA256.encode(), 1)
+    if previous != baseline and sha256(previous) == PRE_EXAM_CITATION_BASELINE_SHA256:
+        return previous
+    return None
+
+
+def current_exam_citation():
+    return current_exam_citation_bundle((ROOT / '发送闸门.py').read_bytes(),
+                                        RULE_FILE_BASELINE.read_bytes()) is not None
+
+
 def teacher_previous_baseline(source, baseline_bytes):
     marker = f"TEACHER_GATE_SHA256 = '{TEACHER_GATE_SHA256}'".encode()
     normalized = source.replace(marker, b"TEACHER_GATE_SHA256 = '" + b'0' * 64 + b"'", 1)
     module = ROOT / '工具/主控指令.py'
-    if (sha256(normalized) != TEACHER_GATE_SHA256 or not module.is_file()
-            or sha256(module.read_bytes()) != TEACHER_MODULE_SHA256):
+    gate_hash = sha256(source)
+    if sha256(normalized) != TEACHER_GATE_SHA256:
+        if not exam_citation_signed(source):
+            return None
+        baseline_bytes = current_exam_citation_bundle(source, baseline_bytes) or baseline_bytes
+        gate_hash = PRE_EXAM_CITATION_GATE_SHA256
+    if not module.is_file() or sha256(module.read_bytes()) != TEACHER_MODULE_SHA256:
         return None
     # 已保存的两版清单仍交原考核更正逻辑验证；其余输入必须能逐字节复原本批之前的整份清单。
     previous_hash = 'be8896c3d466d31024305b9d14316e4382252a948a6c157570e5828ac142adb5'
@@ -1161,7 +1193,7 @@ def teacher_previous_baseline(source, baseline_bytes):
     if line + following not in baseline_bytes:
         return None
     previous = baseline_bytes.replace(line + following, following, 1).replace(
-        sha256(source).encode(), PRE_TEACHER_GATE_SHA256.encode(), 1)
+        gate_hash.encode(), PRE_TEACHER_GATE_SHA256.encode(), 1)
     return previous if sha256(previous) == previous_hash else None
 
 
@@ -2052,7 +2084,7 @@ def run_checks(path, header, body, raw, state, ctx, simulate=False):
         R.add('闸S42', '要累计操作时，先写从E开始的完整过程，再说明E为什么能省去')
     if typ in ('讲解', '重讲'):
         early = section_text(secs, '思路') + section_text(secs, '段首') + section_text(secs, '接手')
-        if re.search(r'答案(是|为|就是)|结果(一定|就)是|最后会得到', plain_text(early)):
+        if EARLY_ANSWER.search(plain_text(early)):
             R.add('闸S43', '在学生动手前预报了答案或结果；只说要做什么、为什么')
     for sc in rl['适用范围说法']:
         if any(sc['词'] == m_ or sc['词'] in al for m_, al in new_terms(header)):
@@ -2852,7 +2884,8 @@ def process_save_problems(files, complete, preview_evidence=None):
         errors.append('写稿会话和审查会话必须有效且不同')
     if not str(rv.get('审查者','')).strip():
         errors.append('流程审查缺审查者')
-    errors.extend(msg for _, msg in review_identity_problems(rv, digest))
+    live_citation = not rv.get('仅回归') and current_exam_citation()
+    errors.extend(msg for _, msg in review_identity_problems(rv, digest, live_citation=live_citation))
     state = current_session()
     if fresh_review_required(state or {'天': int(system_task().get('contentDay') or 0)}):
         if rv.get('审查材料') != process_review_subject(plan):
@@ -3750,7 +3783,108 @@ def matches_exam_quote_group(name, excerpt, answer, cited):
     return False
 
 
-def review_identity_problems(rv, digest):
+EARLY_ANSWER = re.compile(r'答案(是|为|就是)|结果(一定|就)是|最后会得到')
+
+
+THOUGHT_RULE = 'D1F-3思路'
+THOUGHT_QUOTE = r'(?:“(?P<cn>[^“”]+)”|「(?P<corner>[^「」]+)」|"(?P<ascii>[^"]+)")'
+THOUGHT_LOCATION = r'(?:【思路】|思路)(?:中|里|部分|处)?'
+OUTCOME = r'(?:本题的)?(?:答案|结果|结论)'
+OUTCOME_LEARNER = r'(?:学生|读者)'
+OUTCOME_ORDER = (
+    r'在(?:解释(?:方法|理由)?|说明(?:选法|理由)?|推理|推导|计算|运算|动手|'
+    r'得出(?:结论|结果)|学生动手)(?:之前|前)(?:就|便)?(?:直接|提前)?'
+)
+OUTCOME_ACTIONS = (
+    rf'(?:预报|预告|公布|报出|写出|给出|说出|透露|报)(?:了)?{OUTCOME}(?:给(?:了)?{OUTCOME_LEARNER})?',
+    rf'把{OUTCOME}(?:直接)?(?:告知|告诉|说给|报给|给)(?:了)?{OUTCOME_LEARNER}',
+    rf'(?:向|给|对){OUTCOME_LEARNER}(?:直接)?(?:报出|说出|给出|公布|透露)(?:了)?{OUTCOME}',
+)
+OUTCOME_ACTION = '(?:' + '|'.join(OUTCOME_ACTIONS) + ')'
+THOUGHT_OUTCOME_PREDICATE = (
+    rf'(?:(?:{OUTCOME_ORDER}|提前|预先|直接){OUTCOME_ACTION}|'
+    rf'(?:预报|预告)(?:了)?{OUTCOME}(?:给(?:了)?{OUTCOME_LEARNER})?)'
+)
+THOUGHT_OUTCOME_CLAIM = re.compile(
+    rf'(?:问题出在|错在|该段)?{THOUGHT_LOCATION}'
+    rf'(?:的|把|直接写(?:了)?|写(?:了|道|着)?|出现(?:了)?)?\s*[：:]?\s*'
+    rf'{THOUGHT_QUOTE}\s*[，,:：]?\s*(?:这(?:句(?:话)?|样写)\s*)?'
+    rf'{THOUGHT_OUTCOME_PREDICATE}\s*[，,]?\s*(?:违反|违背|见|依据)\s*(?P<rule>[^\s，,；;。]+)'
+    rf'(?P<extra>(?:\s*[，,；;。].*)?)',
+)
+THOUGHT_OUTCOME_ADDENDUMS = (
+    r'应(?:当)?(?:先)?(?:交代|说明|解释)(?:选法|理由|方法|题给条件)',
+    r'(?:题给|题目给出的)(?:条件|关系|信息)(?:和(?:选法|理由|依据))?'
+    r'(?:均|都)?未(?:交代|说明|解释)',
+)
+THOUGHT_RULE_QUOTE = r'(?:思路不列步骤、)?不写要靠步骤(?:才推得出|推出)的结论'
+THOUGHT_CANONICAL_PREDICATE = re.compile(
+    rf'(?:在)?(?:{THOUGHT_LOCATION})?(?:{THOUGHT_OUTCOME_PREDICATE}'
+    rf'|直接(?:预告|公布)(?:需推导|尚待计算)的{OUTCOME}'
+    rf'|学生尚未得出就预报)'
+)
+THOUGHT_CANONICAL_CONTEXT = (
+    r'(?:错处原文|违反|违背|依据|及|规定)',
+    rf'{THOUGHT_LOCATION}(?:直接说|写|直接写)?',
+    rf'安排进{THOUGHT_LOCATION}而没有从题设找起笔',
+    r'(?:也)?(?:没|没有|未)说明(?:题面|题给|已知)(?:条件|关系)如何(?:导出|确定)(?:第一笔|第一步)',
+    r'(?:也)?(?:没有|没|未)由(?:已知|题给)(?:条件|关系)说明(?:为什么|为何)(?:采取|选择)(?:第一笔|第一步)',
+    r'应(?:解释|说明)(?:怎样|如何)(?:用|利用)(?:已知|题给)(?:乘积|等式|条件)检验(?:两个|两张)?(?:矩阵|对象|量)的关系',
+    rf'{OUTCOME}在(?:计算|推理|推导)(?:之后|后)再(?:报|给出|写出)',
+    rf'{THOUGHT_LOCATION}(?:该|应)(?:交代|说明)(?:为什么|为何)(?:选|选择)(?:第一笔|第一步)',
+    r'(?:只写想法和理由|不写运算|不写本题的数字|缺少选择依据)',
+    THOUGHT_RULE_QUOTE,
+    r'(?:要求)?第一笔的理由来自已知',
+    r'关键第一笔的理由只能来自当前可见题设和已教结论',
+)
+
+
+def thought_sentence_quote(quote, thought, name):
+    quote = re.sub(r'^【思路】\s*', '', quote)
+    return bool(anchor_windows(name, quote)) and any(norm(quote) == norm(sentence) for sentence in sentences(thought))
+
+
+def thought_teaching_addendum(text, quote):
+    extra = text.strip().strip('，,；;。').strip()
+    if not extra or any(re.fullmatch(form, extra) for form in THOUGHT_OUTCOME_ADDENDUMS):
+        return True
+    suggestion = re.fullmatch(r'应(?:当)?(?:交代|说明|解释)(?:为什么|为何)(?:利用|使用|选用)([一-龥]{2,12})的性质', extra)
+    return bool(suggestion and re.search(
+        rf'(?:{EARLY_ANSWER.pattern})(?:一个|一张|一组)?{re.escape(suggestion[1])}[。！？]?$', quote))
+
+
+def thought_outcome_evidence(name, excerpt, answer, cited, allowed, *, shorthand):
+    """现行同一考点各条号共用完整原引、定位和肯定归因。"""
+    thought = section_text(sections(excerpt), '思路')
+    claim = THOUGHT_OUTCOME_CLAIM.fullmatch(answer.strip())
+    if claim:
+        quote = claim['cn'] or claim['corner'] or claim['ascii']
+        rule = claim['rule']
+        valid_rule = (cited == {rule} and (rule in allowed or (shorthand and rule == '框架3')))
+        if valid_rule and thought_sentence_quote(quote, thought, name):
+            return thought_teaching_addendum(claim['extra'], quote)
+    if not cited.intersection(allowed):
+        return False
+    # 正式条号的旧式写法可句首引原文、补条文原话或分句说明；每一分句都须能核对。
+    quotation = re.compile(THOUGHT_QUOTE)
+    quoted = [m['cn'] or m['corner'] or m['ascii'] for m in quotation.finditer(answer)]
+    original = [q for q in quoted if thought_sentence_quote(q, thought, name)]
+    if len(original) != 1 or any(q not in original and not re.fullmatch(THOUGHT_RULE_QUOTE, q) for q in quoted):
+        return False
+    plain = quotation.sub('，', answer)
+    if not re.search(THOUGHT_LOCATION, original[0] + plain):
+        return False
+    references = '|'.join(map(re.escape, sorted(allowed | {'J05'})))
+    plain = re.sub(rf'(?:{references})', '', plain)
+    chunks = [part.strip() for part in re.split(r'[，,；;。！!：:、]', plain) if part.strip()]
+    claims = [part for part in chunks if THOUGHT_CANONICAL_PREDICATE.fullmatch(part)]
+    return len(claims) == 1 and all(
+        part in claims or any(re.fullmatch(form, part) for form in THOUGHT_CANONICAL_CONTEXT)
+        for part in chunks
+    )
+
+
+def review_identity_problems(rv, digest, *, live_citation=False):
     """审查记录的身份与考核（发送时和保存重放时共用）。"""
     errs = []
     who = rv.get('审查者', '')
@@ -3795,6 +3929,10 @@ def review_identity_problems(rv, digest):
         supported = bool(hit and pointed)
         if not supported and npool is not None and npool >= 31 and rv.get('考核引文版本') == 2:
             supported = matches_exam_quote_group(cname, excerpt, said, cited)
+        if live_citation and npool is not None and is_thought_outcome_exam(cname):
+            supported = thought_outcome_evidence(
+                cname, excerpt, said, cited, canary_accept(cname, src, current_citation=True),
+                shorthand=npool == 31 and rv.get('考核引文版本') == 2)
         if a.get('结论') != '不过' or not supported or len(cited) > 8:
             errs.append(('闸S24', f'考核 {kid} 没答对：要判出它过不过；不过的要引出错处原文、写出违反的条文编号（框架、要求、T、J、核对等，最多8个）；本份审查作废'))
     return errs
@@ -3836,7 +3974,9 @@ def validate_review(rv, digest, body, header, secs, typ, ctx):
     who = rv.get('审查者', '')
     if not who.strip():
         errs.append(('闸S24', '缺审查者'))
-    errs += review_identity_problems(rv, digest)
+    live_citation = (not ctx.get('已核历史版本') and not ctx.get('仅回归') and current_exam_citation())
+    errs += review_identity_problems(rv, digest,
+                                     live_citation=live_citation or ctx.get('重放考核引文', False))
     version = ctx.get('本稿回执版本') or ctx.get('已核历史版本') or rules_version(ctx.get('state', {}).get('新要求'), typ)
     if rv.get('审查版本') != 2 or rv.get('规则版本') != version:
         errs.append(('闸S24', '需要审查版本2，且规则版本须与本次审查包一致'))
@@ -4262,6 +4402,7 @@ def advance(state, header, body):
 
 def gate_one(path, state, package=False, simulate=False, expect_next=None, actor=None, *,
              regression=False, intake=None, replay_version=None, replay_live=False, review_version=None,
+             replay_exam_citation=False,
              review=True):
     raw = Path(path).read_text(encoding='utf-8')
     header, body = parse_draft(raw)
@@ -4271,6 +4412,7 @@ def gate_one(path, state, package=False, simulate=False, expect_next=None, actor
     ctx = build_ctx(state, header, package=package, actor=actor)
     ctx['已核历史版本'] = replay_version
     ctx['当前重放'] = replay_live
+    ctx['重放考核引文'] = replay_exam_citation
     ctx['本稿回执版本'] = review_version
     ctx['仅回归'] = regression
     ctx['接手简报'] = intake
@@ -4794,6 +4936,8 @@ def log_release(state, path, header, raw, source, pre=None, package=False, deliv
              '新讲': header.get('新讲'), '挪动': header.get('挪动'), '预写': header.get('预写') == '是',
              '审查': [load_json(f, {}).get('审查者') or f.name for f in review_files(path, version, actor)],
              '前态': pre, '包': package, '审查绑定': review_bindings(path, version, actor)}
+    if entry['审查绑定'] and current_exam_citation():
+        entry['考核引文口径'] = EXAM_CITATION_POLICY
     if delivery is not None:
         entry['待发图文'] = delivery
         entry['手机句读版本'] = 2
@@ -7066,7 +7210,9 @@ def replay_problems(state):
                 if rv.get('图文指纹') != delivery_digest(e.get('待发图文')):
                     probs.append(f'放行第{e.get("序号")}条的图文与独立审查记录不符')
                 dg = sha256(raw.encode('utf-8'))
-                errs = review_identity_problems(rv, dg) if rv.get('草稿哈希') == dg else ['哈希不符']
+                cite = e.get('考核引文口径') == EXAM_CITATION_POLICY
+                errs = (review_identity_problems(rv, dg, live_citation=cite)
+                        if rv.get('草稿哈希') == dg else ['哈希不符'])
                 if not errs:
                     sessions.add(norm(rv.get('审查会话', '')))
                     ok += 1
@@ -7114,6 +7260,9 @@ def replay_one(f, st, e, pre, *, advance_state=False):
         actor = replay_authority(e)
     except (RuntimeError, TypeError, KeyError, ValueError, OSError) as exc:
         return [('闸S24', f'放行授课权依据无法核回：{exc}')]
+    citation = e.get('考核引文口径')
+    if citation not in (None, EXAM_CITATION_POLICY):
+        return [('闸S24', '放行所记的考核引文口径无法核回')]
     ver = e.get('规则版本')
     typ = parse_draft(f.read_text(encoding='utf-8'))[0].get('类型')
     if typ not in TYPES or typ != e.get('类型') or e.get('版本范围') not in (None, '消息类型'):
@@ -7155,7 +7304,8 @@ def replay_one(f, st, e, pre, *, advance_state=False):
                 return [('闸S19', '放行不是实际停点可取的固定稿')]
         recorded_intake = e.get('本次接手简报')
         res, header, body, _, _ = gate_one(f, st, package=bool(e.get('包')), actor=actor, intake=recorded_intake,
-                                          replay_version=ver, replay_live=current_rules, expect_next=next_labels)
+                                          replay_version=ver, replay_live=current_rules, expect_next=next_labels,
+                                          replay_exam_citation=citation == EXAM_CITATION_POLICY)
         if is_intake(header, body) and (not isinstance(recorded_intake, dict) or recorded_intake.get('端') != actor):
             res.add('闸S46', '接手报告缺放行时绑定的本端简报')
         if res.ok and advance_state:
@@ -8020,10 +8170,19 @@ def case_state(header):
 _CANARY_IDS = {}
 
 
-def canary_accept(name, src):
+@lru_cache(maxsize=128)
+def is_thought_outcome_exam(name):
+    header, body = parse_draft((REGRESS_DIR / name).read_text(encoding='utf-8'))
+    codes = split_items(header.get('期望', '').replace('拦', ''))
+    thought = section_text(sections(body), '思路')
+    return '闸S43' in codes and bool(EARLY_ANSWER.search(plain_text(thought)))
+
+
+def canary_accept(name, src, *, current_citation=False):
     """考核段可接受的条文编号：样例来源，加上闸门对这段实际拦下的每项检查所对应的全部写明条目。
     审查者写出其中任一条（这段确实违反的条文）即算答对，不要求猜中出题人想的那一条。"""
-    if name not in _CANARY_IDS:
+    key = (name, current_citation)
+    if key not in _CANARY_IDS:
         ids = set(canary_ids(src)) - {'__无__'}
         c = REGRESS_DIR / name
         header, body = parse_draft(c.read_text(encoding='utf-8'))
@@ -8031,8 +8190,10 @@ def canary_accept(name, src):
         for k, v in rules().get('对照', {}).items():
             if codes & set(v.get('检查', [])):
                 ids.add(k)
-        _CANARY_IDS[name] = ids or {'__无__'}
-    return _CANARY_IDS[name]
+        if current_citation and is_thought_outcome_exam(name) and written_items().get(THOUGHT_RULE):
+            ids.add(THOUGHT_RULE)
+        _CANARY_IDS[key] = ids or {'__无__'}
+    return _CANARY_IDS[key]
 
 
 _RAISED = {}

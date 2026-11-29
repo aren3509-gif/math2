@@ -1,5 +1,7 @@
 """核对行除法反馈、冻结考核版本和正式闸门收到的学生正文。"""
 import sys
+import json
+from copy import deepcopy
 import tempfile
 import unittest
 from unittest.mock import patch
@@ -155,6 +157,49 @@ class QuoteEvidenceTests(unittest.TestCase):
                     self.assertEqual(gate.matches_exam_quote_group(case, body, explanation, set()), expected)
             with patch.object(gate, 'written_items', return_value={'别的条文': rule}):
                 self.assertFalse(gate.matches_exam_quote_group(case, excerpt, answer, set()))
+
+
+class ThoughtCitationTests(unittest.TestCase):
+    def test_definition_before_example_keeps_its_own_exam_criteria(self):
+        self.assertFalse(gate.is_thought_outcome_exam('坏-S26-先命名后例子.md'))
+        self.assertTrue(gate.is_thought_outcome_exam('坏-S43-预报答案.md'))
+        folders = gate.ROOT / '发送闸门/备课/第03天'
+        for number in (60, 61):
+            receipts = [json.loads(path.read_bytes()) for path in
+                        folders.rglob(f'{number}-*.审查-GPT-*.json')]
+            current = [rv for rv in receipts if rv.get('考核引文版本') == 2]
+            self.assertGreaterEqual(len(current), 2)
+            for rv in current:
+                with self.subTest(reviewer=rv['审查者']):
+                    self.assertEqual(gate.review_identity_problems(rv, rv['草稿哈希'], live_citation=True), [])
+
+    def test_real_receipts_and_incomplete_citations(self):
+        folder = (gate.SYS / '方案/系统维护/整理记录/20261129-同课换会话交接'
+                  / '段尾继续与相邻段整改/交接同源与净题投放/17展开先认原数')
+        originals = sorted(folder.glob('*正式首次.json'))
+        self.assertEqual(len(originals), 2)
+        for path in originals:
+            review = json.loads(path.read_bytes())
+            digest = review['草稿哈希']
+            [(code, error)] = gate.review_identity_problems(review, digest)
+            self.assertIn('考核 K2', error)
+            self.assertEqual(gate.review_identity_problems(review, digest, live_citation=True), [])
+            text = review['考核']['K2']['说明']
+            negated = text.replace('直接报答案', '没有直接报答案').replace('预报答案', '没有预报答案')
+            self.assertNotEqual(negated, text)
+            sample = gate.sentences(gate.section_text(gate.sections(gate.canaries(digest)[1][1][1]), '思路'))[0]
+            anchored = f'【思路】写“{sample}”，'
+            reworded = deepcopy(review)
+            reworded['考核']['K2']['说明'] = anchored + '在推导前就把答案告诉了学生，违反框架3。'
+            self.assertEqual(gate.review_identity_problems(reworded, digest, live_citation=True), [])
+            denied_later = anchored + '在推导前直接报答案，违反框架3；应说明为什么这项指控完全不成立。'
+            for rejected in ('', '框架3', negated, denied_later, text + ' 不过上面的判断不成立。',
+                             text.replace('思路', '段尾'), text + ' T001 T002 T003 T004 T005 T006 T007'):
+                with self.subTest(receipt=path.name, changed=rejected):
+                    broken = deepcopy(review)
+                    broken['考核']['K2']['说明'] = rejected
+                    self.assertTrue(gate.review_identity_problems(broken, digest, live_citation=True))
+
 
 
 if __name__ == '__main__':
