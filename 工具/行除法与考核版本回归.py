@@ -2,6 +2,7 @@
 import sys
 import tempfile
 import unittest
+from unittest.mock import patch
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
@@ -128,6 +129,32 @@ class SingleCaseReplacementTests(unittest.TestCase):
             record = {'考核池长度': 31, '考核': {'K1': {'结论': verdict, '说明': description}}}
             problems = gate.review_identity_problems(record, digest)
             self.assertEqual(not any('考核 K1' in reason for _, reason in problems), ok)
+
+
+class QuoteEvidenceTests(unittest.TestCase):
+    def test_separate_fragments_and_exact_source(self):
+        case = '虚拟案例'
+
+        def fingerprint(text):
+            return f'{len(text)}:{gate.anchor_fp(case, text)}'
+
+        rule = '每次引用都标明数据来源'
+        group = {'错处': tuple(fingerprint(part) for part in ('首格甲', '末格乙')),
+                 '呈现': (fingerprint('※'), (fingerprint('星形标注'),)),
+                 '条文原句': {'虚拟条文': fingerprint(rule)}}
+        excerpt = '首格甲※末格乙'
+        answer = '星形标注处的首格甲和末格乙。' + rule
+        with patch.dict(gate.EXAM_QUOTE_GROUPS, {case: group}), patch.object(
+                gate, 'written_items', return_value={'虚拟条文': rule}):
+            for body, explanation, expected in (
+                    (excerpt, answer, True), (excerpt, answer.replace(rule, '另一个要求'), False),
+                    (excerpt, answer.replace('末格乙', '末格丙'), False),
+                    (excerpt, answer.replace('星形标注', ''), False),
+                    (excerpt.replace('※', ''), answer, False)):
+                with self.subTest(body=body, explanation=explanation):
+                    self.assertEqual(gate.matches_exam_quote_group(case, body, explanation, set()), expected)
+            with patch.object(gate, 'written_items', return_value={'别的条文': rule}):
+                self.assertFalse(gate.matches_exam_quote_group(case, excerpt, answer, set()))
 
 
 if __name__ == '__main__':

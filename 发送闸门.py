@@ -1136,7 +1136,7 @@ def intake_display_teaching_baseline(baseline_bytes):
     return baseline_bytes
 
 
-EXAM31_GATE = '3f99749098504f158dc89edaf5aeac88c431ba364518e32e9b8ad71c51290d68'
+EXAM31_GATE = 'cc0451f64326def195b6bb67b9c13e361ff230d4e81355ea18421273a2802324'
 
 
 @lru_cache(maxsize=4)
@@ -1151,6 +1151,9 @@ def exam31_previous_bundle(rules_bytes, baseline_bytes):
         return None
     original_baseline = baseline_bytes.replace(sha256(source).encode(),
         b'9c3b536afd7ea5fc570085bcb780fdd1d4597c29795ea77105acfab33410fa83', 1)
+    if sha256(baseline_bytes) == '50a3975af4924baac76297a9e8fe701389f0e28388813c478d791ef10f566d13':
+        original_baseline = original_baseline.replace(
+            b'3368f38f1d0f0efdd1c6093a0bd3ec8ca9d3b4fdbf944efc7881422f2b5a8132', b'9c3b536afd7ea5fc570085bcb780fdd1d4597c29795ea77105acfab33410fa83', 1)
     original_baseline = original_baseline.replace(sha256(rules_bytes).encode(),
         b'ea0a169f8b0420a1c550ce15433f8e2ef8871d5741c76695a540d48528dcd5f8', 1)
     if sha256(original_baseline) != 'a839ca8a1f495ade574dd2771de4982ecd41ee3f56ec05a6816d81bb866585eb':
@@ -2790,7 +2793,7 @@ def process_packet(args):
         print('本次无适用流程审查项。')
         return
     print('逐项给出结论（过、不过、不适用）、依据位置（库内文件:行号）和具体说明。回执留整理后的理由。'
-          '同时填写任务摘要、写稿人、审查者、写稿端、审查端、写稿会话、审查会话、考核池长度和考核。'
+          '考核引文版本填2。同时填写任务摘要、写稿人、审查者、写稿端、审查端、写稿会话、审查会话、考核池长度和考核。'
           '写稿端与审查端均填本端。将包中的审查材料原样写入回执，写明实际审查者稳定号和审查会话。'
           '本轮未完可续；同批流程材料完成一轮后，改动重审要换人。考核要求与课堂审查相同。')
     print('考核池长度', len(frozen_pool()))
@@ -3662,6 +3665,57 @@ def anchor_windows(name, text):
             if f'{n}:' + anchor_fp(name, flat[i:i + n]) in fps]
 
 
+# 新版引文证据只保存题面/条文的带题名指纹。组合中的各片段须全部命中。
+# 旧回执没有引文版本，仍使用其当时的原判条件。
+EXAM_QUOTE_GROUPS = {
+    '坏-F02-代码框.md': {
+        '错处': ('5:de2ddbd78ccd6285', '5:34c12eed55354bbf'),
+        '呈现': ('3:cb8fa38dfa0ce214', ('5:6ff8d272b8144f98', '4:e875561b6079b3da', '3:cb8fa38dfa0ce214')),
+        '条文编号': ('T019',),
+        '条文原句': {'节·讲课框架·五、底线': '19:e2ed71172992ff54'},
+    },
+    '坏-F17-括号不配.md': {
+        '错处': ('12:0cdb7f79cbaae35d',),
+        '条文原句': {'D1F-底线': '9:baae45c29b040977'},
+    },
+    '坏-S41-行除法竖式缺少除数.md': {
+        '错处': ('8:732b8edf4d98892a', '3:917e46a5e85376bd', '3:79927fcbac15ccc4'),
+        '条文编号': ('框架38', 'T066', 'J63'),
+    },
+}
+
+
+def matches_fragment(name, fingerprint, text):
+    width, expected = fingerprint.split(':')
+    width = int(width)
+    # 行内两个数中间的空格有意义，不能把 1 1 和 11 归成同一片段。
+    flat = re.sub(r'(?<=\d)\s+(?=\d)', '␣', text)
+    flat = re.sub(r'\s+', '', flat)
+    return any(anchor_fp(name, flat[i:i + width]) == expected
+               for i in range(len(flat) - width + 1))
+
+
+def matches_exam_quote_group(name, excerpt, answer, cited):
+    group = EXAM_QUOTE_GROUPS.get(name)
+    if not group:
+        return False
+    for fragment in group['错处']:
+        if not matches_fragment(name, fragment, excerpt) or not matches_fragment(name, fragment, answer):
+            return False
+    if '呈现' in group:
+        marker, descriptions = group['呈现']
+        if not matches_fragment(name, marker, excerpt) or not any(
+                matches_fragment(name, term, answer) for term in descriptions):
+            return False
+    if cited.intersection(group.get('条文编号', ())):
+        return True
+    for rule, fragment in group.get('条文原句', {}).items():
+        if (matches_fragment(name, fragment, answer)
+                and matches_fragment(name, fragment, written_items().get(rule, ''))):
+            return True
+    return False
+
+
 def review_identity_problems(rv, digest):
     """审查记录的身份与考核（发送时和保存重放时共用）。"""
     errs = []
@@ -3704,7 +3758,10 @@ def review_identity_problems(rv, digest):
         # 要指出错处原文（考核锚点）：背一串常用编号、不读这段的，指不出来（审计三）
         # 锚点只存指纹（审计四：明文锚点放在规则.json里，不读考核段也能抄出错处）
         pointed = bool(set(anchor_windows(cname, excerpt)).intersection(anchor_windows(cname, said)))
-        if a.get('结论') != '不过' or not hit or not pointed or len(cited) > 8:
+        supported = bool(hit and pointed)
+        if not supported and npool is not None and npool >= 31 and rv.get('考核引文版本') == 2:
+            supported = matches_exam_quote_group(cname, excerpt, said, cited)
+        if a.get('结论') != '不过' or not supported or len(cited) > 8:
             errs.append(('闸S24', f'考核 {kid} 没答对：要判出它过不过；不过的要引出错处原文、写出违反的条文编号（框架、要求、T、J、核对等，最多8个）；本份审查作废'))
     return errs
 
@@ -3977,7 +4034,7 @@ def review_packet(paths, ctx, deliveries, freeze=False):
            '"写稿会话":"写稿会话稳定代号","审查会话":"独立审查会话稳定代号",'
            '"草稿哈希":"…","写稿人":"写这份草稿的一端和会话","审查者":"代号（端、模型）",'
            '"逐项":{"Q01":{"结论":"过","引用":"…"}},"逐处":{"所以-1":{"结论":"过","依据":"…"}},'
-           '"考核池长度":N,"考核":{"K1":{"结论":"过或不过","说明":"错在哪，违反哪条（编号）"},"K2":{…}},"发现的问题":[]}', '']
+           '"考核引文版本":2,"考核池长度":N,"考核":{"K1":{"结论":"过或不过","说明":"错在哪，违反哪条（编号）"},"K2":{…}},"发现的问题":[]}', '']
     srcs = q_sources(ctx['rules'])
     witems = written_items()
     for p in paths:
@@ -4055,7 +4112,7 @@ def review_packet(paths, ctx, deliveries, freeze=False):
                            '矩阵换位须在图中看见两边矩阵的实际格，核对至少一个格的完整来路和其他格的去向。'
                            '静态图写从哪个标签或点出发、怎样读、看到什么。图名、替代文字和后文不能补图中缺失。'
                            '再核图旁文字是否用同一对象、坐标或数。缺任一环或手机上辨不清时判不过。')
-        out.append(f'考核（考核池长度 {len(frozen_pool())}，写进审查记录的“考核池长度”；各判过或不过，不过的写出错在哪和违反的条文编号，最多8个）：')
+        out.append(f'考核（考核池长度 {len(frozen_pool())}，考核引文版本填2，写进审查记录的“考核池长度”；各判过或不过，不过的写出错在哪和违反的条文编号，最多8个）：')
         for kid, (_, kb, _) in canaries(sha256(raw.encode('utf-8'))):
             out.append(f'- {kid}：\n<<<\n{kb}\n>>>')
         out.append('')
@@ -7708,6 +7765,16 @@ def selftest(quiet=False):
     for name, excerpt, source in pool:
         if source != '好样例' and not anchor_windows(name, excerpt):
             cov.append(f'考核 {name} 在公开题面中找不到已登记的错处原文，须重新确认考核锚点')
+    for name, group in EXAM_QUOTE_GROUPS.items():
+        excerpt = next((body for file, body, _ in pool if file == name), '')
+        fragments = list(group['错处'])
+        if '呈现' in group:
+            fragments.append(group['呈现'][0])
+        if not all(matches_fragment(name, fragment, excerpt) for fragment in fragments):
+            cov.append(f'考核 {name} 的组合引文未落到冻结题面')
+        for rule, fragment in group.get('条文原句', {}).items():
+            if not matches_fragment(name, fragment, written_items().get(rule, '')):
+                cov.append(f'考核 {name} 的补充条文引文未落到登记来源')
     for quote, accepted in (
             ('开第3天', True), ('请开始第 3 天吧！', True), ('开始今天的课', True),
             ('开始', True), ('开始第4天吧', False), ('先别开始第3天', False),

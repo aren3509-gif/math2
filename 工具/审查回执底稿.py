@@ -50,6 +50,7 @@ def make_template(packet):
             '图文指纹': delivery[1], **dict.fromkeys(
                 ('写稿人', '写稿端', '写稿会话', '审查者', '审查者稳定号', '审查端', '审查会话'), ''),
             '逐项': fields(items, ['结论', '引用']), '逐处': fields(points, ['结论', '依据'], allow_empty=True),
+            **({'考核引文版本': 2} if '考核引文版本填2' in exam.splitlines()[0] else {}),
             '考核池长度': int(exam.split('，', 1)[0]), '考核': {key: {'结论': '', '说明': ''} for key in exams},
             '发现的问题': []}
 
@@ -94,6 +95,24 @@ def check_citations(packet, template, review, *, submission=False):
             verdict = answer.get('结论')
             if verdict not in ('过', '不过', '不适用'):
                 problems.append(f'{key}缺少独立结论')
+            elif verdict == '过' and item.get('推导'):
+                issue = gate.reasoning_problem(answer, gate.readthrough_blocks(body, ctx['state']))
+                if issue:
+                    problems.append(f'{key}：{issue}')
+            elif verdict == '过' and not item.get('顺读') and (item.get('需引用') or key == 'Q32'):
+                quote = answer.get('引用', '')
+                if not isinstance(quote, str):
+                    raise ValueError(f'{key} 的引用须为文字')
+                if key == 'Q32':
+                    letters = re.sub(r'[\W_]', '', quote)
+                    short = min(8, len(re.sub(r'[\W_]', '', body)))
+                    matches = bool(letters) and len(letters) >= short and quote.strip() in body
+                else:
+                    letters = gate.norm(re.sub(r'[【】#]', '', quote))
+                    matches = (len(letters) >= 8 and not re.fullmatch(r'\s*[【#].*', quote.strip())
+                               and gate.norm(quote) in gate.norm(body))
+                if not matches:
+                    problems.append(f'{key}须引用本稿原始正文中可定位的文字')
             elif verdict == '不适用':
                 if not item.get('可不适用'):
                     problems.append(f'{key}是该稿的必答项')
