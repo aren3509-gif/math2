@@ -1,0 +1,1160 @@
+{
+  "schema_version": 1,
+  "source_commit": "8cb142437879ca151a418630d441e122cac1a84d",
+  "source_repo": "https://github.com/aren3509-gif/math2",
+  "source_ref": "refs/heads/main",
+  "remote_heads_verified": "实际运行 git ls-remote origin refs/heads/main 后作本次取证。",
+  "source_snapshot_recorded": "2026-12-04T03:00:18+08:00",
+  "stable_reviewer": "evidence_review",
+  "reviewer_thread": "01a23af4-eb91-7882-bed7-ae0058e770d5",
+  "purpose": "教师后台一手证据索引，供五项运行验收引用。",
+  "source_files": [
+    {
+      "path": "系统原件/学习记录/系统状态.json",
+      "sha256": "87cc5cf7b4f9caa846bbe10648dec3ef65e6dcd5f1b1a583e8429cb2a5279604"
+    },
+    {
+      "path": "系统原件/学习记录/学习事件记录.md",
+      "sha256": "d939d0d5a1e7e1df3292766aa3be571d762693047eebc911397c7cab7916c7fd"
+    },
+    {
+      "path": "系统原件/学习记录/个人学习档案.md",
+      "sha256": "9844f918044f486e36431b2f9b9cee05780e873474b33572e1791bc89d21dbb2"
+    },
+    {
+      "path": "发送闸门/会话/第03天.json",
+      "sha256": "f5a52c75add474e83b90d427741eef948bc5ae9c120f1cbf85768fdbc620e39e"
+    },
+    {
+      "path": "进度/方法体系工作/首讲试行/教师入口.md",
+      "sha256": "6106975e0e221c0faddb79a32a4d8f5db863624c1d77037126986d3418747cf6"
+    },
+    {
+      "path": "进度/方法体系工作/首讲试行/17天执行手册.md",
+      "sha256": "bbe08313c30f96f2f25b28848880386294c38f1f18114538848b75bbb8233fdf"
+    },
+    {
+      "path": "进度/方法体系工作/首讲试行/17天应试日表.json",
+      "sha256": "8c58a11ceb3ad7f9b186e2e7fac4e824fed8e480c23ac9e92de61517496290d6"
+    },
+    {
+      "path": "进度/方法体系工作/首讲试行/第3课次续课与应急诊断.md",
+      "sha256": "ceb3dbc8584da166da92cb93fc021bb482e6769a516918a7ee0af0bf9a8e7352"
+    },
+    {
+      "path": "第3天换会话交接.md",
+      "sha256": "ae1fdd668cbcaf6ae7dbfe00403063fce59230e7740f4224b110acb3ad5a51b5"
+    }
+  ],
+  "classroom": {
+    "formal_evidence_count": 44,
+    "lesson": "3",
+    "event": "D03-concept-03",
+    "last_evidence": "F044",
+    "stage": "第5段原A待答",
+    "protected_or_student_files_modified": false
+  },
+  "protection": {
+    "reserved_whole_papers": [
+      2021,
+      2022,
+      2026
+    ],
+    "protected_specific_parents": [
+      "M2-2016-Q04",
+      "M2-2017-Q09",
+      "M2-2018-Q03",
+      "M2-2020-Q02",
+      "M2-2023-Q02",
+      "M2-2025-Q04"
+    ],
+    "source": {
+      "file": "系统原件/学习记录/系统状态.json",
+      "lines": [
+        33,
+        51
+      ]
+    },
+    "method": "只读取保护编号与日表开放槽，未读取受保护题面、标签、答案或整卷PDF。",
+    "rule": "题面、标签、提示和解答按实际展示记录；作者读取、文件发布不推定学生阅读；同源不算另一道题"
+  },
+  "five_checks": {
+    "A": {
+      "目的": "核十项首次教学的原问、前置、第一笔、完整核算和独立净题。",
+      "来源": [
+        {
+          "file": "进度/方法体系工作/首讲试行/教师入口.md",
+          "lines": [
+            13,
+            17
+          ]
+        },
+        {
+          "file": "进度/方法体系工作/首讲试行/17天执行手册.md",
+          "lines": [
+            38,
+            43
+          ]
+        }
+      ],
+      "边界": "教师原创练习可测这次作答；历史帮助和教师试算均不生成新F。"
+    },
+    "B": {
+      "目的": "找四个真正发生的具体困难并给当下不同反馈。",
+      "四类": [
+        {
+          "类型": "复合内外层",
+          "证据": [
+            "F010",
+            "F017",
+            "F018"
+          ],
+          "断点": "内层值与导数及在哪个表达式代点；填空或多次提示后的正确同无提示分开。"
+        },
+        {
+          "类型": "极限符号及条件",
+          "证据": [
+            "F004",
+            "F011",
+            "F032",
+            "F033",
+            "F041"
+          ],
+          "断点": "F004中途丢lim；F011改正书写但漏等价前提；F032末值碰巧对且漏含参除法说明，F041为后来同题局部证据。"
+        },
+        {
+          "类型": "矩阵位置、符号和乘法顺序",
+          "证据": [
+            "F020",
+            "F021",
+            "F032",
+            "F043",
+            "F044"
+          ],
+          "断点": "圈行列、按原位置赋余子式符号和逐格配因子。F043错因子结果恰为0，F044提示后补另一顺序。"
+        },
+        {
+          "类型": "推导依据遗漏",
+          "证据": [
+            "F007",
+            "F011",
+            "F031"
+          ],
+          "断点": "能给正确矩阵或参数，仍可能少对任意输入逐行比较系数、等价替换条件、列变换不改秩。"
+        }
+      ]
+    },
+    "C": {
+      "目的": "同错误片段分概念、条件、方法、计算、证明逻辑、书写六类，均查最早失效行。",
+      "结构": {
+        "概念": [
+          "F010",
+          "F017"
+        ],
+        "条件": [
+          "F011",
+          "F033"
+        ],
+        "方法": [
+          "F023",
+          "F024"
+        ],
+        "计算": [
+          "F022",
+          "F032",
+          "F043"
+        ],
+        "证明逻辑": [
+          "F007",
+          "F031"
+        ],
+        "书写": [
+          "F004",
+          "F011"
+        ]
+      },
+      "边界": "F007和F031是遗漏依据的真实证据；仿真证明反例和错因分类只属工件。"
+    },
+    "D": {
+      "目的": "冷启动检查正常、截断、知识点切换、原题中断和受助未独立。",
+      "来源": [
+        {
+          "file": "进度/方法体系工作/首讲试行/第3课次续课与应急诊断.md",
+          "lines": [
+            9,
+            11
+          ]
+        },
+        {
+          "file": "进度/方法体系工作/首讲试行/17天执行手册.md",
+          "lines": [
+            39,
+            44
+          ]
+        },
+        {
+          "file": "第3天换会话交接.md",
+          "lines": [
+            9,
+            9
+          ]
+        },
+        {
+          "file": "系统原件/学习记录/学习事件记录.md",
+          "lines": [
+            481,
+            494
+          ]
+        }
+      ],
+      "取用": "D03-concept-03第5段原A待答，流水37为原号17、38为课堂23事务，35至38平台待核。F044在第4段，绝不可作为A答卷。历史重发指令以当时身份保留，12月4日业务另按用户最新指令。"
+    },
+    "E": {
+      "目的": "在隔离副本按示范、接手、独做、诊断、补救、陌生迁移、延迟预约和更新状态重放。",
+      "来源": [
+        {
+          "file": "进度/方法体系工作/首讲试行/17天执行手册.md",
+          "lines": [
+            40,
+            44
+          ]
+        },
+        {
+          "file": "进度/方法体系工作/首讲试行/17天执行手册.md",
+          "lines": [
+            54,
+            60
+          ]
+        },
+        {
+          "file": "系统原件/学习记录/学习事件记录.md",
+          "lines": [
+            461,
+            477
+          ]
+        }
+      ],
+      "边界": "同题订正、异题首做、隔日无提示和实测用时的身份不能相互替代。源F只作参照，实验用答卷和预约不进真实系统。"
+    }
+  },
+  "directly_viewed_student_photos": [
+    {
+      "path": "作答照片/20261115-正式第2天/09-F017初.jpg",
+      "sha256": "7d358978dc8d990c1482f829ca6f7c63cd7c165545d0e83c2dd2a1e8d63831a3",
+      "method": "独立审者直接看了本检出中的原始照片，字节与远端快照相同。",
+      "visible": "原卷面写“里层算出来是2t”，在t=1处代回原函数得到√5。"
+    },
+    {
+      "path": "作答照片/20261110-正式第1天/F004-2017Q01全题.jpg",
+      "sha256": "c5e63352a86f344ac5564e0a1b0469e2b60ad1c2771a7a1795e5dca5528d5524",
+      "method": "独立审者直接看了本检出中的原始照片，字节与远端快照相同。",
+      "visible": "第一行只在最左保留lim；中间把随x变动的分式直接接在等号后。"
+    },
+    {
+      "path": "作答照片/20261116-正式第3天/F032-2020Q14复验原答.jpg",
+      "sha256": "9c4aab9fe2f4dbcbf1f46638c84b62d9d4911865224b3315eb275c8222d2e396",
+      "method": "独立审者直接看了本检出中的原始照片，字节与远端快照相同。",
+      "visible": "列相减首位写a，展开标A22；余下二阶写a²−(−2)×2，下一行却化成a²−4。"
+    },
+    {
+      "path": "作答照片/20261110-正式第1天/F007-2023Q22P01.jpg",
+      "sha256": "7c763f29dfdf612918681837a772b94e6a704c249013ee47956e906cda231c5a",
+      "method": "独立审者直接看了本检出中的原始照片，字节与远端快照相同。",
+      "visible": "三行矩阵、逐行乘回齐全，卷面没有写对任意输入成立所以逐行比系数。"
+    }
+  ],
+  "formal_evidence": [
+    {
+      "id": "F004",
+      "source_lines": [
+        {
+          "file": "系统原件/学习记录/系统状态.json",
+          "lines": [
+            1608,
+            1608
+          ]
+        },
+        {
+          "file": "系统原件/学习记录/学习事件记录.md",
+          "lines": [
+            197,
+            200
+          ]
+        }
+      ],
+      "recorded_task": "2017Q01完整讲练全题",
+      "recorded_result": "答案A正确；第一个等号后丢lim（与试课C04同型，第2次）",
+      "recorded_help": "完整讲解到交接后作答",
+      "raw_attachments": [
+        {
+          "path": "作答照片/20261110-正式第1天/F004-2017Q01全题.jpg",
+          "sha256": "c5e63352a86f344ac5564e0a1b0469e2b60ad1c2771a7a1795e5dca5528d5524",
+          "visual_reviewed": true
+        }
+      ]
+    },
+    {
+      "id": "F007",
+      "source_lines": [
+        {
+          "file": "系统原件/学习记录/系统状态.json",
+          "lines": [
+            1635,
+            1635
+          ]
+        },
+        {
+          "file": "系统原件/学习记录/学习事件记录.md",
+          "lines": [
+            221,
+            223
+          ]
+        }
+      ],
+      "recorded_task": "2023Q22第Ⅰ问求A",
+      "recorded_result": "全对，过程完整；缺“对任意x成立逐行比较系数”依据句",
+      "recorded_help": "同日同方法讲后无提示完成",
+      "raw_attachments": [
+        {
+          "path": "作答照片/20261110-正式第1天/F007-2023Q22P01.jpg",
+          "sha256": "7c763f29dfdf612918681837a772b94e6a704c249013ee47956e906cda231c5a",
+          "visual_reviewed": true
+        }
+      ]
+    },
+    {
+      "id": "F008",
+      "source_lines": [
+        {
+          "file": "系统原件/学习记录/系统状态.json",
+          "lines": [
+            1644,
+            1644
+          ]
+        },
+        {
+          "file": "系统原件/学习记录/学习事件记录.md",
+          "lines": [
+            233,
+            235
+          ]
+        }
+      ],
+      "recorded_task": "ln√(4−x)运算顺序与定义域",
+      "recorded_result": "全对；⇒用法与合并区间写法由教师补",
+      "recorded_help": "讲解后即时接手",
+      "raw_attachments": [
+        {
+          "path": "作答照片/20261110-正式第1天/F008-ln根号定义域.jpg",
+          "sha256": "827cc26cc4e05cb1ec919a0514bebc11196c4a0e8e96f0b5efa0faed6fa75ad7",
+          "visual_reviewed": false
+        }
+      ]
+    },
+    {
+      "id": "F010",
+      "source_lines": [
+        {
+          "file": "系统原件/学习记录/系统状态.json",
+          "lines": [
+            1662,
+            1662
+          ]
+        },
+        {
+          "file": "系统原件/学习记录/学习事件记录.md",
+          "lines": [
+            248,
+            251
+          ]
+        }
+      ],
+      "recorded_task": "arcsin(2x)定义域与输出范围",
+      "recorded_result": "初答定义域错（内外层输入要求混淆）、输出对；重讲后全对",
+      "recorded_help": "首讲看不懂后重讲arcsin，再作答",
+      "raw_attachments": [
+        {
+          "path": "作答照片/20261110-正式第1天/F010a-arcsin2x初答.jpg",
+          "sha256": "947f142b0f38e39be10e9082db1c9c9152d7a2206b2a78b4ca02e46badffa405",
+          "visual_reviewed": false
+        },
+        {
+          "path": "作答照片/20261110-正式第1天/F010b-arcsin2x重做.jpg",
+          "sha256": "748da5441c9122f57e73360eb10299936684ce28a4ec3bf6da938019f38a83d4",
+          "visual_reviewed": false
+        }
+      ]
+    },
+    {
+      "id": "F011",
+      "source_lines": [
+        {
+          "file": "系统原件/学习记录/系统状态.json",
+          "lines": [
+            1671,
+            1671
+          ]
+        },
+        {
+          "file": "系统原件/学习记录/学习事件记录.md",
+          "lines": [
+            278,
+            278
+          ]
+        }
+      ],
+      "recorded_task": "2017Q01撤提示复验",
+      "recorded_result": "无提示全对，选A；每个等号前保留lim；缺等价替换依据句",
+      "recorded_help": "无（复验净题）",
+      "raw_attachments": [
+        {
+          "path": "作答照片/20261115-正式第2天/01-F011.jpg",
+          "sha256": "c9c7c29d57bbbbf397041d2206af8ea5772e19c1ec82542e499595e6f55e5609",
+          "visual_reviewed": false
+        }
+      ]
+    },
+    {
+      "id": "F012",
+      "source_lines": [
+        {
+          "file": "系统原件/学习记录/系统状态.json",
+          "lines": [
+            1680,
+            1680
+          ]
+        },
+        {
+          "file": "系统原件/学习记录/学习事件记录.md",
+          "lines": [
+            279,
+            279
+          ]
+        }
+      ],
+      "recorded_task": "2023Q22矩阵一行局部短检",
+      "recorded_result": "三行全对并逐行乘回",
+      "recorded_help": "无；局部短检不授保持",
+      "raw_attachments": [
+        {
+          "path": "作答照片/20261115-正式第2天/02-F012.jpg",
+          "sha256": "d9f53cd381b0ecef819b259a131aec605960643d8f517c2684489032426ba224",
+          "visual_reviewed": false
+        }
+      ]
+    },
+    {
+      "id": "F013",
+      "source_lines": [
+        {
+          "file": "系统原件/学习记录/系统状态.json",
+          "lines": [
+            1689,
+            1689
+          ]
+        },
+        {
+          "file": "系统原件/学习记录/学习事件记录.md",
+          "lines": [
+            281,
+            281
+          ]
+        }
+      ],
+      "recorded_task": "第1段：x²在2处导数",
+      "recorded_result": "4Δx+(Δx)²→4+Δx→4，全对",
+      "recorded_help": "首讲两次看不懂后重讲（Δx、具体三步）",
+      "raw_attachments": [
+        {
+          "path": "作答照片/20261115-正式第2天/03-F013.jpg",
+          "sha256": "05f7d8a59923d502ec035a9d96d93d2334a515f37abb533307885360176f172a",
+          "visual_reviewed": false
+        }
+      ]
+    },
+    {
+      "id": "F014",
+      "source_lines": [
+        {
+          "file": "系统原件/学习记录/系统状态.json",
+          "lines": [
+            1698,
+            1698
+          ]
+        },
+        {
+          "file": "系统原件/学习记录/学习事件记录.md",
+          "lines": [
+            282,
+            282
+          ]
+        }
+      ],
+      "recorded_task": "第2段：(2,4)处切线法线",
+      "recorded_result": "初答斜率误用f′(1)=2；改正后全对",
+      "recorded_help": "指出斜率须用切点导数",
+      "raw_attachments": [
+        {
+          "path": "作答照片/20261115-正式第2天/04-F014初.jpg",
+          "sha256": "835f9c6c039b47e6a1751c282eee9365532f339563ac23c610731b5bbc4906ae",
+          "visual_reviewed": false
+        },
+        {
+          "path": "作答照片/20261115-正式第2天/05-F014改.jpg",
+          "sha256": "d9092530f0bccbebd48f8d8cd8664c34e96d2d463f44d2130b1ee9ff546f4539",
+          "visual_reviewed": false
+        }
+      ]
+    },
+    {
+      "id": "F015",
+      "source_lines": [
+        {
+          "file": "系统原件/学习记录/系统状态.json",
+          "lines": [
+            1707,
+            1707
+          ]
+        },
+        {
+          "file": "系统原件/学习记录/学习事件记录.md",
+          "lines": [
+            283,
+            283
+          ]
+        }
+      ],
+      "recorded_task": "第3段：x²ln x求导",
+      "recorded_result": "全对，先写x>0",
+      "recorded_help": "无（示范后接手）",
+      "raw_attachments": [
+        {
+          "path": "作答照片/20261115-正式第2天/06-F015.jpg",
+          "sha256": "1b2ed65a9f2f769550b43f820ca9cbb24b7f00b0bc9685db31cbcdd762232b37",
+          "visual_reviewed": false
+        }
+      ]
+    },
+    {
+      "id": "F016",
+      "source_lines": [
+        {
+          "file": "系统原件/学习记录/系统状态.json",
+          "lines": [
+            1716,
+            1716
+          ]
+        },
+        {
+          "file": "系统原件/学习记录/学习事件记录.md",
+          "lines": [
+            284,
+            284
+          ]
+        }
+      ],
+      "recorded_task": "第4段：微分与近似",
+      "recorded_result": "初答dy=Δy·dx、精确式漏原值4；重讲后dy对，精确式仍漏4，教师给出规范",
+      "recorded_help": "两次重讲",
+      "raw_attachments": [
+        {
+          "path": "作答照片/20261115-正式第2天/07-F016初.jpg",
+          "sha256": "0ed4bdce28c50fdde23022cc4538855e9e44a039ca6d77211d5f3fa0f685b08b",
+          "visual_reviewed": false
+        },
+        {
+          "path": "作答照片/20261115-正式第2天/08-F016改.jpg",
+          "sha256": "0a4d345f0bc585ce511d89a02df7614d3ce1039d7e099ace1bddef786f330e7b",
+          "visual_reviewed": false
+        }
+      ]
+    },
+    {
+      "id": "F017",
+      "source_lines": [
+        {
+          "file": "系统原件/学习记录/系统状态.json",
+          "lines": [
+            1725,
+            1725
+          ]
+        },
+        {
+          "file": "系统原件/学习记录/学习事件记录.md",
+          "lines": [
+            285,
+            285
+          ]
+        }
+      ],
+      "recorded_task": "第5段：√(t²+4)链式求导",
+      "recorded_result": "初答里层写成2t（值与导数混淆）、t=1代入原函数；填空三步后全对",
+      "recorded_help": "填空式提示",
+      "raw_attachments": [
+        {
+          "path": "作答照片/20261115-正式第2天/09-F017初.jpg",
+          "sha256": "7d358978dc8d990c1482f829ca6f7c63cd7c165545d0e83c2dd2a1e8d63831a3",
+          "visual_reviewed": true
+        },
+        {
+          "path": "作答照片/20261115-正式第2天/10-F017改.jpg",
+          "sha256": "f0da58b3bb0a84c9e5e8aa0f703bdd1e5e86e534c3efdefb60927a9012938cba",
+          "visual_reviewed": false
+        }
+      ]
+    },
+    {
+      "id": "F018",
+      "source_lines": [
+        {
+          "file": "系统原件/学习记录/系统状态.json",
+          "lines": [
+            1734,
+            1734
+          ]
+        },
+        {
+          "file": "系统原件/学习记录/学习事件记录.md",
+          "lines": [
+            286,
+            286
+          ]
+        }
+      ],
+      "recorded_task": "2016Q13距离变化率",
+      "recorded_result": "初答漏乘里层导数且2进分子；改后(x⁶)′误为6x；最终完整答卷正确2√2v₀",
+      "recorded_help": "首教后接手，多次指出断点",
+      "raw_attachments": [
+        {
+          "path": "作答照片/20261115-正式第2天/11-F018初.jpg",
+          "sha256": "567162f8170939e18fcf79d21409c65659d32533b52e0e758e641a365540888c",
+          "visual_reviewed": false
+        },
+        {
+          "path": "作答照片/20261115-正式第2天/12-F018改.jpg",
+          "sha256": "dc24564ea29602146dc91f7d1bd79e7c15537b38816afc89795cffd50d1165df",
+          "visual_reviewed": false
+        },
+        {
+          "path": "作答照片/20261115-正式第2天/13-F018重写.jpg",
+          "sha256": "9052684d04d9e32d50af3b3dc9d8666c7a6074cb85e20b80e0fdfa58f821f913",
+          "visual_reviewed": false
+        }
+      ]
+    },
+    {
+      "id": "F019",
+      "source_lines": [
+        {
+          "file": "系统原件/学习记录/系统状态.json",
+          "lines": [
+            1743,
+            1743
+          ]
+        },
+        {
+          "file": "系统原件/学习记录/学习事件记录.md",
+          "lines": [
+            287,
+            287
+          ]
+        }
+      ],
+      "recorded_task": "2024Q14一阶乘积求导",
+      "recorded_result": "2x(eˣ+1)+x²eˣ全对",
+      "recorded_help": "无（示范后接手）",
+      "raw_attachments": [
+        {
+          "path": "作答照片/20261115-正式第2天/14-F019.jpg",
+          "sha256": "41dce8b30f0073658f4437e413362cc64add5dcdb9dc1271bed0b5fb3116bc66",
+          "visual_reviewed": false
+        }
+      ]
+    },
+    {
+      "id": "F020",
+      "source_lines": [
+        {
+          "file": "系统原件/学习记录/系统状态.json",
+          "lines": [
+            1752,
+            1752
+          ]
+        },
+        {
+          "file": "系统原件/学习记录/学习事件记录.md",
+          "lines": [
+            288,
+            288
+          ]
+        }
+      ],
+      "recorded_task": "AB与BA",
+      "recorded_result": "AB全对，BA₁₁=1≠2判断对；自测转置尺寸口误",
+      "recorded_help": "无",
+      "raw_attachments": [
+        {
+          "path": "作答照片/20261115-正式第2天/15-F020.jpg",
+          "sha256": "69fed4aedd2fc8c929dde57ac364a114820026db6e16cd29dd3587dc2c058bf5",
+          "visual_reviewed": false
+        }
+      ]
+    },
+    {
+      "id": "F021",
+      "source_lines": [
+        {
+          "file": "系统原件/学习记录/系统状态.json",
+          "lines": [
+            1761,
+            1761
+          ]
+        },
+        {
+          "file": "系统原件/学习记录/学习事件记录.md",
+          "lines": [
+            290,
+            290
+          ]
+        }
+      ],
+      "recorded_task": "沿第2行展开|T|",
+      "recorded_result": "划掉位置对，二阶用加号得−11；改正后13",
+      "recorded_help": "指出二阶相减",
+      "raw_attachments": [
+        {
+          "path": "作答照片/20261115-正式第2天/16-F021初.jpg",
+          "sha256": "3d195c6b1880c8b031bd446adff63b5a0bd8d12c151a1da5dafd3d3a51a0dfcf",
+          "visual_reviewed": false
+        },
+        {
+          "path": "作答照片/20261115-正式第2天/17-F021改.jpg",
+          "sha256": "d501e8412d7a9f7ac9c0bbd59b8f103f801ee6de02304050b2e7c07e313dec83",
+          "visual_reviewed": false
+        }
+      ]
+    },
+    {
+      "id": "F022",
+      "source_lines": [
+        {
+          "file": "系统原件/学习记录/系统状态.json",
+          "lines": [
+            1770,
+            1770
+          ]
+        },
+        {
+          "file": "系统原件/学习记录/学习事件记录.md",
+          "lines": [
+            290,
+            290
+          ]
+        }
+      ],
+      "recorded_task": "倍加造零后沿列展开",
+      "recorded_result": "第3行算成(0,−4,0)漏1，二阶得12写13（凑）；教师给正确过程",
+      "recorded_help": "指出逐位计算与不凑答案",
+      "raw_attachments": [
+        {
+          "path": "作答照片/20261115-正式第2天/18-F022.jpg",
+          "sha256": "4c2dd8c2f4f57916787e5535da6724f5b1d8fdb7f885d27cf3d52485c8c138a0",
+          "visual_reviewed": false
+        }
+      ]
+    },
+    {
+      "id": "F023",
+      "source_lines": [
+        {
+          "file": "系统原件/学习记录/系统状态.json",
+          "lines": [
+            1779,
+            1779
+          ]
+        },
+        {
+          "file": "系统原件/学习记录/学习事件记录.md",
+          "lines": [
+            291,
+            291
+          ]
+        }
+      ],
+      "recorded_task": "2020Q14四阶含参行列式",
+      "recorded_result": "列变换两列对；展开受多次重讲；最终a²(a²−4)正确",
+      "recorded_help": "首教、完整重讲、图示",
+      "raw_attachments": [
+        {
+          "path": "作答照片/20261115-正式第2天/19-F023列变换.jpg",
+          "sha256": "9f55560946a7ad4412fbbed2bf952885301d659f76df34656cfee4a6ca3340f8",
+          "visual_reviewed": false
+        },
+        {
+          "path": "作答照片/20261115-正式第2天/20-F023展开.jpg",
+          "sha256": "b3c55f05eacd6d6caf6aa20e5abb91a4037dbdd3f5c799ace347a49b349766bd",
+          "visual_reviewed": false
+        }
+      ]
+    },
+    {
+      "id": "F024",
+      "source_lines": [
+        {
+          "file": "系统原件/学习记录/系统状态.json",
+          "lines": [
+            1788,
+            1788
+          ]
+        },
+        {
+          "file": "系统原件/学习记录/学习事件记录.md",
+          "lines": [
+            292,
+            292
+          ]
+        }
+      ],
+      "recorded_task": "2019Q14 A₁₁−A₁₂",
+      "recorded_result": "概念重讲后，自主用行倍加造零只算一个二阶，得−4正确",
+      "recorded_help": "代数余子式定义重讲、完整重讲；造零路线自选",
+      "raw_attachments": [
+        {
+          "path": "作答照片/20261115-正式第2天/21-F024.jpg",
+          "sha256": "e58ab4530342212be6bccbd3db1bff17fce9079fbc4309bcaf1eb3b37e8d32dd",
+          "visual_reviewed": false
+        }
+      ]
+    },
+    {
+      "id": "F026",
+      "source_lines": [
+        {
+          "file": "系统原件/学习记录/系统状态.json",
+          "lines": [
+            1806,
+            1806
+          ]
+        },
+        {
+          "file": "系统原件/学习记录/学习事件记录.md",
+          "lines": [
+            303,
+            303
+          ]
+        }
+      ],
+      "recorded_task": "自编B求秩",
+      "recorded_result": "消元三步全对，r(B)=2",
+      "recorded_help": "无（示范后接手）",
+      "raw_attachments": [
+        {
+          "path": "作答照片/20261115-正式第2天/23-F026秩.jpg",
+          "sha256": "80b60c3602f8a9c32e4acc628ae563fa19402f71919f1af70e258e39b1c4f037",
+          "visual_reviewed": false
+        }
+      ]
+    },
+    {
+      "id": "F028",
+      "source_lines": [
+        {
+          "file": "系统原件/学习记录/系统状态.json",
+          "lines": [
+            1824,
+            1824
+          ]
+        },
+        {
+          "file": "系统原件/学习记录/学习事件记录.md",
+          "lines": [
+            304,
+            304
+          ]
+        }
+      ],
+      "recorded_task": "算AF并与V比较",
+      "recorded_result": "初答抄错A且称一样；改后全对",
+      "recorded_help": "教师核实手写后指出",
+      "raw_attachments": [
+        {
+          "path": "作答照片/20261115-正式第2天/25-F028AF初.jpg",
+          "sha256": "8ac6239feb9e4efeae4c5aeae02352899a094599c971e53920baec5b6cf64153",
+          "visual_reviewed": false
+        },
+        {
+          "path": "作答照片/20261115-正式第2天/26-F028AF抄错.jpg",
+          "sha256": "686ea85d2175e3c02ab24b27b3f749df128cb24ed296980f889bb9b516f6def7",
+          "visual_reviewed": false
+        },
+        {
+          "path": "作答照片/20261115-正式第2天/27-F028AF改.jpg",
+          "sha256": "e6f01d70eea4f0e6fcc47327292c0e676549cac39db6006f80d4aaf50079d7fc",
+          "visual_reviewed": false
+        }
+      ]
+    },
+    {
+      "id": "F029",
+      "source_lines": [
+        {
+          "file": "系统原件/学习记录/系统状态.json",
+          "lines": [
+            1833,
+            1833
+          ]
+        },
+        {
+          "file": "系统原件/学习记录/学习事件记录.md",
+          "lines": [
+            305,
+            305
+          ]
+        }
+      ],
+      "recorded_task": "等价判断与只许列操作",
+      "recorded_result": "A~B、A≁I、M→N可达均全对",
+      "recorded_help": "图示完整重讲",
+      "raw_attachments": [
+        {
+          "path": "作答照片/20261115-正式第2天/28-F029MN.jpg",
+          "sha256": "d66756b537f592d235b4befd169d53fc725351200e9879b577bf9dacbc16c163",
+          "visual_reviewed": false
+        }
+      ]
+    },
+    {
+      "id": "F030",
+      "source_lines": [
+        {
+          "file": "系统原件/学习记录/系统状态.json",
+          "lines": [
+            1842,
+            1842
+          ]
+        },
+        {
+          "file": "系统原件/学习记录/学习事件记录.md",
+          "lines": [
+            306,
+            306
+          ]
+        }
+      ],
+      "recorded_task": "含参A(t)秩分支",
+      "recorded_result": "t=0秩2、t≠0秩3、t=0等价，全对",
+      "recorded_help": "代t=0、t=5演示",
+      "raw_attachments": [
+        {
+          "path": "作答照片/20261115-正式第2天/29-F030参数.jpg",
+          "sha256": "dd44b34815fc9698cdd67d9c7e98dd15a3c5ccc3c3b259dfcd87d1fddd17cc2b",
+          "visual_reviewed": false
+        }
+      ]
+    },
+    {
+      "id": "F031",
+      "source_lines": [
+        {
+          "file": "系统原件/学习记录/系统状态.json",
+          "lines": [
+            1851,
+            1851
+          ]
+        },
+        {
+          "file": "系统原件/学习记录/学习事件记录.md",
+          "lines": [
+            307,
+            307
+          ]
+        }
+      ],
+      "recorded_task": "2018Q23第Ⅰ问r(B)求a",
+      "recorded_result": "初答抄错3为1、倍数用1得a=0；改后a=2全对；缺依据句",
+      "recorded_help": "指出两处断点",
+      "raw_attachments": [
+        {
+          "path": "作答照片/20261115-正式第2天/30-F031初.jpg",
+          "sha256": "d6cb6bfb4c7c4d3c23c73844736e65946e54367de9237228e3c24d4bde030fdc",
+          "visual_reviewed": false
+        },
+        {
+          "path": "作答照片/20261115-正式第2天/31-F031改.jpg",
+          "sha256": "3b8d26d0f7ed6a6df0c90f400180779b5d7c1f630e9f2f47b702bf969dc20c2e",
+          "visual_reviewed": false
+        }
+      ]
+    },
+    {
+      "id": "F032",
+      "source_lines": [
+        {
+          "file": "系统原件/学习记录/系统状态.json",
+          "lines": [
+            1860,
+            1860
+          ]
+        },
+        {
+          "file": "系统原件/学习记录/学习事件记录.md",
+          "lines": [
+            316,
+            316
+          ]
+        }
+      ],
+      "recorded_task": "复验2020Q14（无提示）",
+      "recorded_result": "行倍加对；C₂−C₁首位0−a写成a、(2,1)展开漏变号记A₂₂、末步a²+4写成a²−4，末值碰巧等于答案；未答除法；复验未通过",
+      "recorded_help": "无",
+      "raw_attachments": [
+        {
+          "path": "作答照片/20261116-正式第3天/F032-2020Q14复验原答.jpg",
+          "sha256": "9c4aab9fe2f4dbcbf1f46638c84b62d9d4911865224b3315eb275c8222d2e396",
+          "visual_reviewed": true
+        }
+      ]
+    },
+    {
+      "id": "F033",
+      "source_lines": [
+        {
+          "file": "系统原件/学习记录/系统状态.json",
+          "lines": [
+            1869,
+            1869
+          ]
+        },
+        {
+          "file": "系统原件/学习记录/学习事件记录.md",
+          "lines": [
+            318,
+            318
+          ]
+        }
+      ],
+      "recorded_task": "看规范答卷后自写2020Q14",
+      "recorded_result": "自选新路线每步全对；仍漏除法说明",
+      "recorded_help": "看过规范答卷（受助）",
+      "raw_attachments": [
+        {
+          "path": "作答照片/20261116-正式第3天/F033-2020Q14看答卷后重写.jpg",
+          "sha256": "de925c19b3b6f01f953b0b296c0e6a07593865f9460c4e82e0b3344d41439b8a",
+          "visual_reviewed": false
+        }
+      ]
+    },
+    {
+      "id": "F041",
+      "source_lines": [
+        {
+          "file": "系统原件/学习记录/系统状态.json",
+          "lines": [
+            1976,
+            1976
+          ]
+        },
+        {
+          "file": "系统原件/学习记录/学习事件记录.md",
+          "lines": [
+            437,
+            443
+          ]
+        }
+      ],
+      "recorded_task": "2020年第14题含参行列式局部复验",
+      "recorded_result": "两次行倍加、两次列倍加及两次展开正确，自行写出完整求值并说明未以含参数的式子作除数。",
+      "recorded_help": "净题后提交；本次验收为原定局部复验，未认定整题限时或异题迁移。",
+      "raw_attachments": [],
+      "graded_message": {
+        "path": "发送闸门/会话/草稿/第03天/05-D03-retest-01-1-核答.md",
+        "sha256": "b6b1d0f295adee0c61ba948911977c39ad5854193910bfbc7e24b873f13432ba"
+      },
+      "source_limit": "本快照核学习事件所存原答文字或照片转写及已列核答；未声称持有单独原始图像字节。"
+    },
+    {
+      "id": "F042",
+      "source_lines": [
+        {
+          "file": "系统原件/学习记录/系统状态.json",
+          "lines": [
+            1988,
+            1988
+          ]
+        },
+        {
+          "file": "系统原件/学习记录/学习事件记录.md",
+          "lines": [
+            449,
+            455
+          ]
+        }
+      ],
+      "recorded_task": "用行列式判断二阶方阵是否可逆",
+      "recorded_result": "两条对角线的乘积相减得0，正确判断给定方阵没有逆。",
+      "recorded_help": "紧接示范的自编接手；未认定独立保持。",
+      "raw_attachments": [],
+      "graded_message": {
+        "path": "发送闸门/会话/草稿/第03天/11-D03-concept-03-2-接手核答.md",
+        "sha256": "5f84ab30d5cdce6128b8ab554bf97a669e5148a0fd71771c29555237f6823b93"
+      },
+      "source_limit": "本快照核学习事件所存原答文字或照片转写及已列核答；未声称持有单独原始图像字节。"
+    },
+    {
+      "id": "F043",
+      "source_lines": [
+        {
+          "file": "系统原件/学习记录/系统状态.json",
+          "lines": [
+            2000,
+            2000
+          ]
+        },
+        {
+          "file": "系统原件/学习记录/学习事件记录.md",
+          "lines": [
+            461,
+            467
+          ]
+        }
+      ],
+      "recorded_task": "增广求逆与初次乘回验算",
+      "recorded_result": "两次整行运算及候选矩阵正确；XB左下格写错第二个因子，数值恰好仍为0，本次照片未见BX。",
+      "recorded_help": "示范后自编接手；核答提示改该格并补另一顺序。",
+      "raw_attachments": [],
+      "graded_message": {
+        "path": "发送闸门/会话/草稿/第03天/14-D03-concept-03-4-接手核答.md",
+        "sha256": "299a353700b1d0ef02f0dff8462bb6981457cb4de54f3ec57f0dbc872d0d2c6b"
+      },
+      "source_limit": "本快照核学习事件所存原答文字或照片转写及已列核答；未声称持有单独原始图像字节。"
+    },
+    {
+      "id": "F044",
+      "source_lines": [
+        {
+          "file": "系统原件/学习记录/系统状态.json",
+          "lines": [
+            2012,
+            2012
+          ]
+        },
+        {
+          "file": "系统原件/学习记录/学习事件记录.md",
+          "lines": [
+            473,
+            479
+          ]
+        }
+      ],
+      "recorded_task": "订正左下格并补另一顺序乘回",
+      "recorded_result": "XB左下改为0×2+1×0=0；BX四格依次为1、0、0、1；两侧验算完整正确。",
+      "recorded_help": "按核答提示后补交；不把重复誊写或另一顺序补交认作无提示独立证据。",
+      "raw_attachments": [],
+      "graded_message": {
+        "path": "发送闸门/会话/草稿/第03天/15-D03-concept-03-4-补交核答.md",
+        "sha256": "a5d1a9a1ab138c12f09e292ac8a95baa191e761b22f0b51179345f54f1fce140"
+      },
+      "source_limit": "本快照核学习事件所存原答文字或照片转写及已列核答；未声称持有单独原始图像字节。"
+    }
+  ]
+}

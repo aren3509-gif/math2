@@ -1,0 +1,74 @@
+{
+  "日期": "2026-12-04",
+  "工作": "课前停点投影修回及原生复测",
+  "改前主线": "8cb142437879ca151a418630d441e122cac1a84d",
+  "来源退回": "发送闸门/会话/流程审查/e7027820bea4a16df5232c9595ae5b075a6a821eaa6b694ca79d641c45e83365.json",
+  "修前实测": {
+    "根因": "现行currentTask取消原号重发登记、改为等待原A，正式首日的两个派生停点仍为原动作。",
+    "接收和就绪均退出": 1,
+    "错误": [
+      "正式首日JSON预算/停点/完整证据不同于真实来源",
+      "正式首日MD事实不同于真实来源：formal-firstday-stop",
+      "正文事实不同于当前事件：方案/课堂执行/课前证据复用与正式首日接续.md",
+      "正文、来源或当前入口已变更，旧验收不能复用"
+    ]
+  },
+  "同步命令": "python -B phone_runtime.py ready --sync",
+  "派生修改": {
+    "系统原件/方案/课堂执行/课前证据复用与正式首日接续.json": {
+      "改前Git原字节": "b1e4d446905b6c2c81906bb2cf178b1a8480a8de640a38ff8abe3c1c16596341",
+      "修后文件字节": "617bf2fb22ef307dff58d02d0031c5e18aeb76c90a597fb182663b3c1aea99c8"
+    },
+    "系统原件/方案/课堂执行/课前证据复用与正式首日接续.md": {
+      "改前Git原字节": "c8b3a8813e1931220c33265530ba2365dc60a83af504879d0a8a8fc7c628c95d",
+      "修后文件字节": "925c0e9664e0a41b75214814496206df703d27cf4978bc222abdfcfe430cbbe9"
+    }
+  },
+  "正式状态SHA256": "6708e7a7a49be05162418c8d62b29c66efc3c7796a51dbb046f77d65acfc4049",
+  "本次核验": {
+    "phone_runtime.py ready": {
+      "passed": true,
+      "errors": [],
+      "readyCheck": true,
+      "inputDigest": "25084568c24a044e5bd8c21f7f770aa730e6a3ddea6a7eca860823c908b895ec",
+      "factBlocks": 30,
+      "currentEntryFiles": 54,
+      "dailyDrafts": 30
+    },
+    "接收核验.py --resume": {
+      "passed": true,
+      "errors": [],
+      "counts": {
+        "sourceFiles": 1616,
+        "currentReady": true,
+        "inputDigest": "25084568c24a044e5bd8c21f7f770aa730e6a3ddea6a7eca860823c908b895ec",
+        "originalRanges": 274,
+        "protectedRangesWithheld": 76,
+        "conceptStages": 17,
+        "RF7FullRetests": 12,
+        "s2Days": 30,
+        "s2CleanTasks": 190
+      }
+    },
+    "只读同课入口": {
+      "入口": [
+        "发送闸门.py → intake_progress",
+        "saved_course_continuation",
+        "registered_reissue_scope",
+        "pending_mobile_reissue",
+        "live_continuation",
+        "check_progress",
+        "next_prepared_material"
+      ],
+      "结果": "现行简报恢复D03-concept-03第5段待提交；真原A取自流水37的草稿42。正常同课准入，待答阶段缺原答不可核答且不能先取下一稿或发小结；隔离进程用仅存内存的输入验证收到答卷可进入当场核答。",
+      "历史放行": 38,
+      "最后真实作答": "F044",
+      "实测新增课堂放行": 0
+    }
+  },
+  "11月29日原回执SHA256": {
+    "系统原件/方案/系统维护/整理记录/20261129-同课换会话交接/定向验收结果.json": "9f1c1a0bf0b335f65487da1d4df32d44973d657d79a9543e2ae259e281c56880",
+    "系统原件/方案/系统维护/整理记录/20261129-同课换会话交接/最终更新验收结果.json": "c49a5b08b65d05bd5e062c53483f1dc180949e8c8f37efc6a9eb7ff0ad4f1dac"
+  },
+  "现场结论": "两份派生稿经原生同步后和权威停点相符，原程序从处理正确的动态停点计算回原准备摘要。11月29日准备回执仍对应原批次。本件是12月4日修回后的教师运行验证，发布由另一独立审查人把关。"
+}

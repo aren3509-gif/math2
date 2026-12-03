@@ -1,0 +1,477 @@
+{
+  "author": "evidence_review",
+  "phase": "首讲活动材料全部30份首轮检查",
+  "scope": "正规呈现格式，与独立数学核算和横向溢出各自记录。",
+  "rules": [
+    "进度/讲课框架.md:179",
+    "发送闸门/对照表.md:774"
+  ],
+  "count": 18,
+  "materials": {
+    "首讲/A01-复合函数的定义域.md": {
+      "sha256": "418ff5afa430b3d63e612016767fc4bef35f8dbe6677ba592929d88ad61dd954",
+      "保存原件": "首讲/修订前/分式规范/A01-复合函数的定义域.md",
+      "findings": [
+        {
+          "line": 7,
+          "formula_source": "u(x)=1/(x-2)",
+          "finding": [
+            "留有斜杠"
+          ]
+        },
+        {
+          "line": 11,
+          "formula_source": "1+u(x)=1+\\frac1{x-2}=\\frac{x-1}{x-2}\\ge0.",
+          "finding": [
+            "分子或分母缺花括号"
+          ]
+        },
+        {
+          "line": 27,
+          "formula_source": "u(x)=2/(x-3)",
+          "finding": [
+            "留有斜杠"
+          ]
+        },
+        {
+          "line": 27,
+          "formula_source": "1+u(x)=(x-1)/(x-3)",
+          "finding": [
+            "留有斜杠"
+          ]
+        }
+      ]
+    },
+    "首讲/A02-被抵消的极限项.md": {
+      "sha256": "2f824d2145447af54611dccfa869d58612e97300428827abf58ace028e60b75b",
+      "保存原件": "首讲/修订前/分式规范/A02-被抵消的极限项.md",
+      "findings": [
+        {
+          "line": 9,
+          "formula_source": "\\lim_{x\\to0}\\frac{\\sqrt{1+x}-1-x/2}{x^2}.",
+          "finding": [
+            "留有斜杠"
+          ]
+        },
+        {
+          "line": 13,
+          "formula_source": "x/2",
+          "finding": [
+            "留有斜杠"
+          ]
+        },
+        {
+          "line": 22,
+          "formula_source": "\\lim_{u\\to1}-\\frac1{2(u+1)^2}=-\\frac18.",
+          "finding": [
+            "分子或分母缺花括号"
+          ]
+        },
+        {
+          "line": 30,
+          "formula_source": "x=(u^2-1)/2",
+          "finding": [
+            "留有斜杠"
+          ]
+        },
+        {
+          "line": 30,
+          "formula_source": "-2/(u+1)^2",
+          "finding": [
+            "留有斜杠"
+          ]
+        },
+        {
+          "line": 30,
+          "formula_source": "-1/2",
+          "finding": [
+            "留有斜杠"
+          ]
+        },
+        {
+          "line": 32,
+          "formula_source": "\\lim_{u\\to0}\\sin u/u=1",
+          "finding": [
+            "留有斜杠"
+          ]
+        }
+      ]
+    },
+    "首讲/A03-隐函数的二阶导数.md": {
+      "sha256": "769d9360b5b748780460ca7dcd372202ddc97507ce8a3f4c3e68adc5e88bb41b",
+      "保存原件": "首讲/修订前/分式规范/A03-隐函数的二阶导数.md",
+      "findings": [
+        {
+          "line": 9,
+          "formula_source": "1/y+x",
+          "finding": [
+            "留有斜杠"
+          ]
+        },
+        {
+          "line": 13,
+          "formula_source": "(1/y+x)y'+y=0.",
+          "finding": [
+            "留有斜杠"
+          ]
+        },
+        {
+          "line": 17,
+          "formula_source": "y'(1)=-1/2",
+          "finding": [
+            "留有斜杠"
+          ]
+        },
+        {
+          "line": 17,
+          "formula_source": "D=1/y+x",
+          "finding": [
+            "留有斜杠"
+          ]
+        },
+        {
+          "line": 17,
+          "formula_source": "D'=1-y'/y^2",
+          "finding": [
+            "留有斜杠"
+          ]
+        },
+        {
+          "line": 25,
+          "formula_source": "2y''(1)-\\frac14-1=0,\\qquad y''(1)=\\frac58.",
+          "finding": [
+            "分子或分母缺花括号"
+          ]
+        },
+        {
+          "line": 33,
+          "formula_source": "(1/y+2x)y'+2y=0",
+          "finding": [
+            "留有斜杠"
+          ]
+        },
+        {
+          "line": 33,
+          "formula_source": "(1/y+2x)y''-(y')^2/y^2+4y'=0",
+          "finding": [
+            "留有斜杠"
+          ]
+        }
+      ]
+    },
+    "首讲/A04-对称区间上的积分选法.md": {
+      "sha256": "8940354781981cf4fb93f6a44e928be7015e9c7d33fc8890bb39f61cfba9be0a",
+      "保存原件": "首讲/修订前/分式规范/A04-对称区间上的积分选法.md",
+      "findings": [
+        {
+          "line": 27,
+          "formula_source": "\\int_{-1}^{1}du/(1+u^2)=\\pi/2",
+          "finding": [
+            "留有斜杠"
+          ]
+        },
+        {
+          "line": 27,
+          "formula_source": "I=\\pi^2/4",
+          "finding": [
+            "留有斜杠"
+          ]
+        },
+        {
+          "line": 27,
+          "formula_source": "0<I<\\pi^2/2",
+          "finding": [
+            "留有斜杠"
+          ]
+        },
+        {
+          "line": 31,
+          "formula_source": "\\int_0^2 x/[1+(x-1)^2]\\,dx",
+          "finding": [
+            "留有斜杠"
+          ]
+        },
+        {
+          "line": 31,
+          "formula_source": "\\int_0^2 dx/[1+(x-1)^2]=\\pi/2",
+          "finding": [
+            "留有斜杠"
+          ]
+        }
+      ]
+    },
+    "首讲/A05-重因式分母的原函数.md": {
+      "sha256": "c393fe48804b59d671d2c47a7baa8ee1a2020d639c422c2b62ec86c21aa3acf6",
+      "保存原件": "首讲/修订前/分式规范/A05-重因式分母的原函数.md",
+      "findings": [
+        {
+          "line": 3,
+          "formula_source": "\\int dx/x=\\ln|x|+C",
+          "finding": [
+            "留有斜杠"
+          ]
+        },
+        {
+          "line": 26,
+          "formula_source": "(1/(x+1))'=-1/(x+1)^2",
+          "finding": [
+            "留有斜杠"
+          ]
+        },
+        {
+          "line": 28,
+          "formula_source": "\\ln|x|+\\ln|x+1|+\\frac3{x+1}+C.",
+          "finding": [
+            "分子或分母缺花括号"
+          ]
+        },
+        {
+          "line": 36,
+          "formula_source": "\\ln|x|-\\ln|x+1|+1/(x+1)+C",
+          "finding": [
+            "留有斜杠"
+          ]
+        }
+      ]
+    },
+    "首讲/A06-用伴随矩阵解方程.md": {
+      "sha256": "7909bc0a961b2cb5d71ae841776124e1e63fd65a79234602b0758c1eef613476",
+      "保存原件": "首讲/修订前/分式规范/A06-用伴随矩阵解方程.md",
+      "findings": [
+        {
+          "line": 30,
+          "formula_source": "A^{-1}=\\begin{pmatrix}-2&1\\\\3/2&-1/2\\end{pmatrix}.",
+          "finding": [
+            "留有斜杠"
+          ]
+        },
+        {
+          "line": 34,
+          "formula_source": "(3/2)\\cdot1+(-1/2)\\cdot(-1)=2",
+          "finding": [
+            "留有斜杠"
+          ]
+        }
+      ]
+    },
+    "首讲/A07-含参数方程组的解.md": {
+      "sha256": "0a06b0be7505e9b2898444fb875e6fe18ddcc66318a95b4cb67b9f8202c41e52",
+      "保存原件": "首讲/修订前/分式规范/A07-含参数方程组的解.md",
+      "findings": [
+        {
+          "line": 27,
+          "formula_source": "s=(b-6)/a",
+          "finding": [
+            "留有斜杠"
+          ]
+        }
+      ]
+    },
+    "首讲/A09-二重积分换序.md": {
+      "sha256": "266ddfcfc52cacbaa79ed7d2c596ed98594b9123dc7b7a0c26a1be65e56967bf",
+      "保存原件": "首讲/修订前/分式规范/A09-二重积分换序.md",
+      "findings": [
+        {
+          "line": 30,
+          "formula_source": "I=\\tfrac12\\int_0^1\\cos u\\,du=\\tfrac12\\sin1 .",
+          "finding": [
+            "分子或分母缺花括号"
+          ]
+        },
+        {
+          "line": 34,
+          "formula_source": "0<I<1/2",
+          "finding": [
+            "留有斜杠"
+          ]
+        }
+      ]
+    },
+    "首讲/A10-微分方程到最值与面积.md": {
+      "sha256": "29d3f169ed0b9a4dc05f629c7d9776880c817a1f377f267ea6ab8f394b965689",
+      "保存原件": "首讲/修订前/分式规范/A10-微分方程到最值与面积.md",
+      "findings": [
+        {
+          "line": 15,
+          "formula_source": "x=1/2",
+          "finding": [
+            "留有斜杠"
+          ]
+        },
+        {
+          "line": 15,
+          "formula_source": "y(1/2)=2e^{-1/2}",
+          "finding": [
+            "留有斜杠"
+          ]
+        },
+        {
+          "line": 27,
+          "formula_source": "x=2/3",
+          "finding": [
+            "留有斜杠"
+          ]
+        }
+      ]
+    },
+    "首讲/独立净题/P31.md": {
+      "sha256": "f91f282399b0f72f91eddc1b85cf1fe26cdb5527cedfd7c1bb7b134aa910cfa5",
+      "保存原件": "首讲/修订前/分式规范/独立净题/P31.md",
+      "findings": [
+        {
+          "line": 3,
+          "formula_source": "q(t)=t/(t-2)",
+          "finding": [
+            "留有斜杠"
+          ]
+        }
+      ]
+    },
+    "首讲/教师核答/P07.md": {
+      "sha256": "8671aa3fd71240f740bf4c28bde2dd65af40cb8726d062862e7aeec5fb30e057",
+      "保存原件": "首讲/修订前/分式规范/教师核答/P07.md",
+      "findings": [
+        {
+          "line": 3,
+          "formula_source": "1/(x-1)+2/(x+1)-2/(x+1)^2",
+          "finding": [
+            "留有斜杠"
+          ]
+        },
+        {
+          "line": 5,
+          "formula_source": "\\ln|x-1|+2\\ln|x+1|+\\frac2{x+1}+C .",
+          "finding": [
+            "分子或分母缺花括号"
+          ]
+        }
+      ]
+    },
+    "首讲/教师核答/P29.md": {
+      "sha256": "6d5015c79bb7d9ea8a792abc7a476e55ad6f6d2ff5661cba8a4b2afa49502f2e",
+      "保存原件": "首讲/修订前/分式规范/教师核答/P29.md",
+      "findings": [
+        {
+          "line": 3,
+          "formula_source": "1/4",
+          "finding": [
+            "留有斜杠"
+          ]
+        },
+        {
+          "line": 3,
+          "formula_source": "z(1/4)=2e^{-1/2}",
+          "finding": [
+            "留有斜杠"
+          ]
+        },
+        {
+          "line": 4,
+          "formula_source": "\\left[-(2x+\\tfrac32)e^{-2x}\\right]_{0}^{1}\n=\\tfrac32-\\tfrac72e^{-2}.",
+          "finding": [
+            "分子或分母缺花括号"
+          ]
+        }
+      ]
+    },
+    "首讲/教师核答/P42.md": {
+      "sha256": "8d947c41cc7b7546b6fdcd90275fa088e11f93bb7d15294d7e5058b7e19610f0",
+      "保存原件": "首讲/修订前/分式规范/教师核答/P42.md",
+      "findings": [
+        {
+          "line": 3,
+          "formula_source": "s=(c-3)/k",
+          "finding": [
+            "留有斜杠"
+          ]
+        }
+      ]
+    },
+    "首讲/教师核答/P58.md": {
+      "sha256": "136058e1d9bc9c7cfff3732fb50bef2515ae6d1acc2243f9778b95efe2da1298",
+      "保存原件": "首讲/修订前/分式规范/教师核答/P58.md",
+      "findings": [
+        {
+          "line": 3,
+          "formula_source": "g(x)=f(x)/x",
+          "finding": [
+            "留有斜杠"
+          ]
+        },
+        {
+          "line": 3,
+          "formula_source": "g(2)-g(1)=4/2-1=1",
+          "finding": [
+            "留有斜杠"
+          ]
+        },
+        {
+          "line": 3,
+          "formula_source": "(xf'(x)-f(x))/x^2",
+          "finding": [
+            "留有斜杠"
+          ]
+        },
+        {
+          "line": 3,
+          "formula_source": "h(x)=f(x)/x-x",
+          "finding": [
+            "留有斜杠"
+          ]
+        }
+      ]
+    },
+    "首讲/教师核答/P62.md": {
+      "sha256": "078fe9e57eee60868303040f7c051ec4951050def59cdd88dbd8b3a892580f3e",
+      "保存原件": "首讲/修订前/分式规范/教师核答/P62.md",
+      "findings": [
+        {
+          "line": 3,
+          "formula_source": "I=1/2",
+          "finding": [
+            "留有斜杠"
+          ]
+        }
+      ]
+    },
+    "首讲/教师核答/P75.md": {
+      "sha256": "ff4ea94be5791ef27482ab4092decc3ffe4735242c0732745d8a075a33ecb225",
+      "保存原件": "首讲/修订前/分式规范/教师核答/P75.md",
+      "findings": [
+        {
+          "line": 3,
+          "formula_source": "\\int_0^1 x^2 e^{x^3}\\,dx=(e-1)/3",
+          "finding": [
+            "留有斜杠"
+          ]
+        }
+      ]
+    },
+    "首讲/教师核答/P84.md": {
+      "sha256": "c379e2218ceab00cb5549e9eebbf35ab47411d7216350117155defb6094d0b3f",
+      "保存原件": "首讲/修订前/分式规范/教师核答/P84.md",
+      "findings": [
+        {
+          "line": 3,
+          "formula_source": "2\\lim_{t\\to0}(\\sin t/t)^2=2",
+          "finding": [
+            "留有斜杠"
+          ]
+        }
+      ]
+    },
+    "首讲/教师核答/P93.md": {
+      "sha256": "994b3c00076e9b2f5d2b86abc9b71d315ecfbe2e07750900e43439f75cb55f27",
+      "保存原件": "首讲/修订前/分式规范/教师核答/P93.md",
+      "findings": [
+        {
+          "line": 3,
+          "formula_source": "B^{-1}=\\frac13\\begin{pmatrix}1&1\\\\-1&2\\end{pmatrix}",
+          "finding": [
+            "分子或分母缺花括号"
+          ]
+        }
+      ]
+    }
+  }
+}

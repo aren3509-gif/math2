@@ -170,10 +170,20 @@ def report(day, show_all, evidence_id):
     if len(days) != len(plan["逐日"]) or sum(budget.values()) != plan["总预算分钟"]:
         raise ValueError("日表日期重复或总预算不符")
     future = sum(n for d, n in budget.items() if d > today)
-    print(f"日历预算 {sum(budget.values())} 分钟　查询日之后的计划窗 {future} 分钟")
+    print(f"日历预算 {sum(budget.values())} 分钟　自查询日起含当日的计划上限 {future + budget.get(today, 0)} 分钟　查询日之后的计划窗 {future} 分钟")
+    closed = {}
+    for stamp, entry in timing.get("应试未开课结清", {}).items():
+        if (stamp not in budget or entry["未用分钟"] != budget[stamp] or parts.get(stamp)
+                or entry["占窗分钟"] != 0 or entry["有效分钟"] != 0 or not entry["依据"]
+                or date.fromisoformat(entry["结清日"]) <= date.fromisoformat(stamp)):
+            raise ValueError(f"{stamp} 的未开课结清与实际片段或原预算不符，请核原账")
+        if entry["结清日"] <= today:
+            closed[stamp] = entry
+            print(f"{stamp} 已结清　原窗 {budget[stamp]} 分钟，全部未用，占窗及有效教学均为0分钟")
     selected = [d for d in days if d <= today]
     recorded = [p for d in selected for p in parts.get(d, [])]
-    print(f"截至查询日已登记的有效分钟　{minutes(recorded, '有效分钟')}；缺记录日不按计划补算。")
+    actual_total = minutes(recorded, "有效分钟") if recorded or not closed else "0"
+    print(f"截至查询日已登记的有效分钟　{actual_total}；缺记录日不按计划补算。")
     print(f"原课次用时账的已核累计欠账 {timing['累计欠账分钟']} 分钟；未核时段另记。")
     print(f"正式作答证据 {len(evidence)} 条（含局部接手与订正）。近期卷面与帮助如下。")
     for item in state["formalEvidence"][-3:]:
@@ -188,9 +198,12 @@ def report(day, show_all, evidence_id):
     if show_all:
         for stamp, row in days.items():
             actual = minutes(parts.get(stamp, []), "有效分钟") if stamp <= today else "查询日之后"
-            print(f"{stamp}　{budget[stamp]:3}分钟　{row['内容']}　有效分钟 {actual}")
+            print(f"{stamp}　{budget[stamp]:3}分钟　{row['内容']}　有效分钟 {'0（未开课结清）' if stamp in closed else actual}")
     if today in days:
         row = days[today]
+        instruction = timing.get("应试课前指令", {}).get(today)
+        if instruction:
+            print(f"本日课前交接（实际进度以最新原答为准）　{instruction}")
         print(f"当日安排　{row['内容']}\n教师动作　{row['教学动作']}\n收口证据　{row['当日核证']}")
         print("当日容量　" + " / ".join(f"{name} {value}" for name, value in windows[row["窗口"]].items()))
         print("原事件取材　" + ("、".join(row["原事件"]) or "按手册核材料清单"))
