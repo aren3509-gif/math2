@@ -1,7 +1,7 @@
 {
-  "holder": "GPT",
-  "since": "2026-12-04T19:29:34+08:00",
-  "sessionHash": "f3f62253f8adcdd30728660642e73407cf3b10cdcbaaaa37f1b362a356052d27",
+  "holder": "Claude",
+  "since": "2026-12-04T19:48:01+08:00",
+  "sessionHash": "ab5b19b6dbb3f77c7c09c619f611c36a086096f98a02e6182d16550f06b1973f",
   "history": [
     {
       "event": "claim",
@@ -841,6 +841,13 @@
       "at": "2026-12-04T19:29:34+08:00",
       "previousHolder": null,
       "reason": null
+    },
+    {
+      "event": "takeover",
+      "actor": "Claude",
+      "at": "2026-12-04T19:48:01+08:00",
+      "previousHolder": "GPT",
+      "reason": "用户于2026-12-04明确授权：原GPT Work会话额度耗尽，允许以最新远端main为基线接管；无法恢复的未推送后台修改须登记缺失范围，全部历史原始学习记录保留"
     }
   ]
 }
