@@ -1,0 +1,2472 @@
+{
+  "version": "1.0",
+  "source": [
+    "进度/方法体系工作/首讲试行/17天应试日表.json",
+    "系统原件/方案/覆盖与容量/题型母题逐日分配.json",
+    "系统原件/方案/覆盖与容量/逐日执行事件.json",
+    "进度/方法体系工作/首讲试行/实测验收/教师运行.md"
+  ],
+  "windowMinutes": 4620,
+  "expiredDec03Minutes": 300,
+  "days": [
+    {
+      "date": "2026-12-04",
+      "window": "讲练",
+      "minutes": 300,
+      "slots": [
+        {
+          "slot": "提取",
+          "minutes": 20,
+          "tasks": [
+            {
+              "minutes": 20,
+              "action": "接第5段原A原笔；先收真实作答，逐格核对及必要补救。原17不得重发。",
+              "rangeIds": [],
+              "eventIds": [
+                "D03-concept-03"
+              ],
+              "sourceChecks": []
+            }
+          ]
+        },
+        {
+          "slot": "首讲示范",
+          "minutes": 100,
+          "tasks": [
+            {
+              "minutes": 35,
+              "action": "按原段尾许可续第6段，处理逆、转置、乘法顺序；保留学生接手",
+              "rangeIds": [],
+              "eventIds": [
+                "D03-concept-03"
+              ],
+              "sourceChecks": []
+            },
+            {
+              "minutes": 30,
+              "action": "先讲秩与等价的条件，完整示范、返回本原问、收学生推导和答卷",
+              "rangeIds": [
+                "M2-2016-Q14-WHOLE"
+              ],
+              "eventIds": [
+                "D03-question-01"
+              ],
+              "role": "完整首次教学",
+              "sourceChecks": [
+                {
+                  "rangeId": "M2-2016-Q14-WHOLE",
+                  "originalRole": "teach",
+                  "originalMinutes": 18,
+                  "prerequisiteEventIds": [
+                    "D03-concept-02"
+                  ],
+                  "sourceEvent": "D03-question-01",
+                  "retestEvent": null
+                }
+              ],
+              "entryGate": "先核本题所有前置的真实原笔与受助史、净题版本及曝光。前置不齐或当前可用分钟不足则先用本槽补教；占用后剩余不到完整原问所需即挂欠，禁止截短题目或越槽。保持另按原保持事件计时。"
+            },
+            {
+              "minutes": 8,
+              "action": "按原课序只发净题，保存未提示的第一笔与答卷",
+              "rangeIds": [
+                "M2-2024-Q08-WHOLE"
+              ],
+              "eventIds": [
+                "D03-question-04"
+              ],
+              "role": "独立作答",
+              "sourceChecks": [
+                {
+                  "rangeId": "M2-2024-Q08-WHOLE",
+                  "originalRole": "supplement",
+                  "originalMinutes": 8,
+                  "prerequisiteEventIds": [
+                    "D03-concept-03"
+                  ],
+                  "sourceEvent": "D03-question-04",
+                  "retestEvent": null
+                }
+              ],
+              "entryGate": "先核本题所有前置的真实原笔与受助史、净题版本及曝光。前置不齐或当前可用分钟不足则先用本槽补教；占用后剩余不到完整原问所需即挂欠，禁止截短题目或越槽。保持另按原保持事件计时。"
+            },
+            {
+              "minutes": 27,
+              "action": "3号四项自编诊断；依原顺序先核函数、极限、连续，再核行列式、秩与相容。收答后才开4号内容",
+              "rangeIds": [],
+              "eventIds": [
+                "D04-concept-03"
+              ],
+              "sourceChecks": []
+            }
+          ]
+        },
+        {
+          "slot": "撤助与原题",
+          "minutes": 90,
+          "tasks": [
+            {
+              "minutes": 35,
+              "action": "差商到链式法则；用真实答卷检查内外层和取值点",
+              "rangeIds": [],
+              "eventIds": [
+                "D02-concept-02"
+              ],
+              "sourceChecks": []
+            },
+            {
+              "minutes": 30,
+              "action": "隐导、高阶与参数求导，核每一层取值；过关后接净题",
+              "rangeIds": [],
+              "eventIds": [
+                "D13-concept-02",
+                "D13-concept-03"
+              ],
+              "sourceChecks": []
+            },
+            {
+              "minutes": 25,
+              "action": "求导接手后独立完成参数曲线原问",
+              "rangeIds": [
+                "M2-2017-Q10-WHOLE"
+              ],
+              "eventIds": [
+                "D13-question-03"
+              ],
+              "role": "独立作答",
+              "sourceChecks": [
+                {
+                  "rangeId": "M2-2017-Q10-WHOLE",
+                  "originalRole": "supplement",
+                  "originalMinutes": 10,
+                  "prerequisiteEventIds": [
+                    "D13-concept-02"
+                  ],
+                  "sourceEvent": "D13-question-03",
+                  "retestEvent": null
+                }
+              ],
+              "entryGate": "先核本题所有前置的真实原笔与受助史、净题版本及曝光。前置不齐或当前可用分钟不足则先用本槽补教；占用后剩余不到完整原问所需即挂欠，禁止截短题目或越槽。保持另按原保持事件计时。"
+            }
+          ]
+        },
+        {
+          "slot": "交错与修复",
+          "minutes": 60,
+          "tasks": [
+            {
+              "minutes": 25,
+              "action": "从导数符号表判单调与极值，示范并收接手，自编低负荷例只作知识支持；完整2019Q15未排",
+              "rangeIds": [],
+              "eventIds": [
+                "D13-concept-04"
+              ],
+              "supportRangeIds": [
+                "M2-2019-Q15-WHOLE"
+              ],
+              "sourceChecks": []
+            },
+            {
+              "minutes": 20,
+              "action": "行列式交错练习：求两个代数余子式之差，核删除行列与符号",
+              "rangeIds": [
+                "M2-2019-Q14-WHOLE"
+              ],
+              "eventIds": [
+                "D02-question-01"
+              ],
+              "role": "混合训练",
+              "sourceChecks": [
+                {
+                  "rangeId": "M2-2019-Q14-WHOLE",
+                  "originalRole": "work",
+                  "originalMinutes": 12,
+                  "prerequisiteEventIds": [
+                    "D02-concept-03"
+                  ],
+                  "sourceEvent": "D02-question-01",
+                  "retestEvent": null
+                }
+              ],
+              "entryGate": "先核本题所有前置的真实原笔与受助史、净题版本及曝光。前置不齐或当前可用分钟不足则先用本槽补教；占用后剩余不到完整原问所需即挂欠，禁止截短题目或越槽。保持另按原保持事件计时。"
+            },
+            {
+              "minutes": 15,
+              "action": "回到当天最早错误并重做原题；某问仍受助则保留帮助史",
+              "rangeIds": [],
+              "eventIds": [
+                "D03-repair-01"
+              ],
+              "sourceChecks": []
+            }
+          ]
+        },
+        {
+          "slot": "反馈与收口",
+          "minutes": 30,
+          "tasks": [
+            {
+              "minutes": 30,
+              "action": "讲评、短休与交接；逐项保存未结内容（含未完成的原第3课次）与首个可返回的容量槽",
+              "rangeIds": [],
+              "eventIds": [],
+              "sourceChecks": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2026-12-05",
+      "window": "讲练",
+      "minutes": 300,
+      "slots": [
+        {
+          "slot": "提取",
+          "minutes": 20,
+          "tasks": [
+            {
+              "minutes": 20,
+              "action": "昨日受助项目原位无提示提取；未学时先补先修，核微分和行变换",
+              "rangeIds": [],
+              "eventIds": [],
+              "sourceChecks": []
+            }
+          ]
+        },
+        {
+          "slot": "首讲示范",
+          "minutes": 100,
+          "tasks": [
+            {
+              "minutes": 50,
+              "action": "完整原函数条件、示范、接手与原问独答；先接回第1课接点及差商",
+              "rangeIds": [
+                "M2-2016-Q02-WHOLE"
+              ],
+              "eventIds": [
+                "D03-concept-01",
+                "D03-question-07"
+              ],
+              "role": "完整首次教学",
+              "sourceChecks": [
+                {
+                  "rangeId": "M2-2016-Q02-WHOLE",
+                  "originalRole": "teach",
+                  "originalMinutes": 20,
+                  "prerequisiteEventIds": [
+                    "D03-concept-01",
+                    "D02-concept-02",
+                    "D01-question-02"
+                  ],
+                  "sourceEvent": "D03-question-07",
+                  "retestEvent": null
+                }
+              ],
+              "entryGate": "先核本题所有前置的真实原笔与受助史、净题版本及曝光。前置不齐或当前可用分钟不足则先用本槽补教；占用后剩余不到完整原问所需即挂欠，禁止截短题目或越槽。保持另按原保持事件计时。"
+            },
+            {
+              "minutes": 50,
+              "action": "线性表示与相容，完整教原问、验证所有参数并收规范作答",
+              "rangeIds": [
+                "M2-2016-Q22-P01"
+              ],
+              "eventIds": [
+                "D04-concept-02",
+                "D04-concept-03",
+                "D04-question-01"
+              ],
+              "role": "完整首次教学",
+              "sourceChecks": [
+                {
+                  "rangeId": "M2-2016-Q22-P01",
+                  "originalRole": "teach",
+                  "originalMinutes": 40,
+                  "prerequisiteEventIds": [
+                    "D04-concept-03"
+                  ],
+                  "sourceEvent": "D04-question-01",
+                  "retestEvent": null
+                }
+              ],
+              "entryGate": "先核本题所有前置的真实原笔与受助史、净题版本及曝光。前置不齐或当前可用分钟不足则先用本槽补教；占用后剩余不到完整原问所需即挂欠，禁止截短题目或越槽。保持另按原保持事件计时。"
+            }
+          ]
+        },
+        {
+          "slot": "撤助与原题",
+          "minutes": 90,
+          "tasks": [
+            {
+              "minutes": 35,
+              "action": "定积分、换元与分部先辨条件；两法用自编对比例逐步撤助",
+              "rangeIds": [],
+              "eventIds": [
+                "D04-concept-01",
+                "D05-concept-01"
+              ],
+              "sourceChecks": []
+            },
+            {
+              "minutes": 35,
+              "action": "定积分净题，提交后核换元上下限并复做首错",
+              "rangeIds": [
+                "M2-2020-Q03-WHOLE"
+              ],
+              "eventIds": [
+                "D05-question-06"
+              ],
+              "role": "独立作答",
+              "sourceChecks": [
+                {
+                  "rangeId": "M2-2020-Q03-WHOLE",
+                  "originalRole": "supplement",
+                  "originalMinutes": 20,
+                  "prerequisiteEventIds": [
+                    "D04-concept-01",
+                    "D05-concept-01"
+                  ],
+                  "sourceEvent": "D05-question-06",
+                  "retestEvent": null
+                }
+              ],
+              "entryGate": "先核本题所有前置的真实原笔与受助史、净题版本及曝光。前置不齐或当前可用分钟不足则先用本槽补教；占用后剩余不到完整原问所需即挂欠，禁止截短题目或越槽。保持另按原保持事件计时。"
+            },
+            {
+              "minutes": 20,
+              "action": "条件和边界到面积、体积的积分式，先学会写微元再完整接手；反常面积另排",
+              "rangeIds": [],
+              "eventIds": [
+                "D21-concept-01"
+              ],
+              "sourceChecks": []
+            }
+          ]
+        },
+        {
+          "slot": "交错与修复",
+          "minutes": 60,
+          "tasks": [
+            {
+              "minutes": 20,
+              "action": "从相容性独立返回通解，代回核验",
+              "rangeIds": [
+                "M2-2025-Q16-WHOLE"
+              ],
+              "eventIds": [
+                "D04-question-02"
+              ],
+              "role": "独立作答",
+              "sourceChecks": [
+                {
+                  "rangeId": "M2-2025-Q16-WHOLE",
+                  "originalRole": "work",
+                  "originalMinutes": 12,
+                  "prerequisiteEventIds": [
+                    "D04-concept-02",
+                    "D04-concept-03"
+                  ],
+                  "sourceEvent": "D04-question-02",
+                  "retestEvent": null
+                }
+              ],
+              "entryGate": "先核本题所有前置的真实原笔与受助史、净题版本及曝光。前置不齐或当前可用分钟不足则先用本槽补教；占用后剩余不到完整原问所需即挂欠，禁止截短题目或越槽。保持另按原保持事件计时。"
+            },
+            {
+              "minutes": 25,
+              "action": "交错考查积分平均值，交卷后才评",
+              "rangeIds": [
+                "M2-2016-Q21-P01"
+              ],
+              "eventIds": [
+                "D05-question-03"
+              ],
+              "role": "混合训练",
+              "sourceChecks": [
+                {
+                  "rangeId": "M2-2016-Q21-P01",
+                  "originalRole": "supplement",
+                  "originalMinutes": 25,
+                  "prerequisiteEventIds": [
+                    "D04-concept-01",
+                    "D05-concept-01"
+                  ],
+                  "sourceEvent": "D05-question-03",
+                  "retestEvent": null
+                }
+              ],
+              "entryGate": "先核本题所有前置的真实原笔与受助史、净题版本及曝光。前置不齐或当前可用分钟不足则先用本槽补教；占用后剩余不到完整原问所需即挂欠，禁止截短题目或越槽。保持另按原保持事件计时。"
+            },
+            {
+              "minutes": 15,
+              "action": "真实错误返回原解；明日提取",
+              "rangeIds": [],
+              "eventIds": [],
+              "sourceChecks": []
+            }
+          ]
+        },
+        {
+          "slot": "反馈与收口",
+          "minutes": 30,
+          "tasks": [
+            {
+              "minutes": 30,
+              "action": "收卷、小结与短休，预约翌日回做及下一次混排",
+              "rangeIds": [],
+              "eventIds": [],
+              "sourceChecks": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2026-12-06",
+      "window": "讲练",
+      "minutes": 300,
+      "slots": [
+        {
+          "slot": "提取",
+          "minutes": 20,
+          "tasks": [
+            {
+              "minutes": 20,
+              "action": "复验上一日选法与通解；先齐备区域作图、常微分方程、特征向量前置",
+              "rangeIds": [],
+              "eventIds": [],
+              "sourceChecks": []
+            }
+          ]
+        },
+        {
+          "slot": "首讲示范",
+          "minutes": 100,
+          "tasks": [
+            {
+              "minutes": 45,
+              "action": "完整区域换序，从作图到反写积分限并自检",
+              "rangeIds": [
+                "M2-2020-Q10-WHOLE"
+              ],
+              "eventIds": [
+                "D06-question-04"
+              ],
+              "role": "完整首次教学",
+              "sourceChecks": [
+                {
+                  "rangeId": "M2-2020-Q10-WHOLE",
+                  "originalRole": "teach",
+                  "originalMinutes": 18,
+                  "prerequisiteEventIds": [
+                    "D04-concept-01",
+                    "D06-concept-01"
+                  ],
+                  "sourceEvent": "D06-question-04",
+                  "retestEvent": null
+                }
+              ],
+              "entryGate": "先核本题所有前置的真实原笔与受助史、净题版本及曝光。前置不齐或当前可用分钟不足则先用本槽补教；占用后剩余不到完整原问所需即挂欠，禁止截短题目或越槽。保持另按原保持事件计时。"
+            },
+            {
+              "minutes": 55,
+              "action": "先讲特征空间、特征向量和对角化，再交学生独立构造，保留验算",
+              "rangeIds": [
+                "M2-2023-Q22-P02"
+              ],
+              "eventIds": [
+                "D06-concept-02",
+                "D07-concept-02",
+                "D07-question-03"
+              ],
+              "role": "独立作答",
+              "sourceChecks": [
+                {
+                  "rangeId": "M2-2023-Q22-P02",
+                  "originalRole": "work",
+                  "originalMinutes": 30,
+                  "prerequisiteEventIds": [
+                    "D06-concept-02",
+                    "D07-concept-02"
+                  ],
+                  "sourceEvent": "D07-question-03",
+                  "retestEvent": null
+                }
+              ],
+              "entryGate": "先核本题所有前置的真实原笔与受助史、净题版本及曝光。前置不齐或当前可用分钟不足则先用本槽补教；占用后剩余不到完整原问所需即挂欠，禁止截短题目或越槽。保持另按原保持事件计时。"
+            }
+          ]
+        },
+        {
+          "slot": "撤助与原题",
+          "minutes": 90,
+          "tasks": [
+            {
+              "minutes": 40,
+              "action": "先示范方程分类、初值和验证，再交独立净题",
+              "rangeIds": [
+                "M2-2019-Q17-P01"
+              ],
+              "eventIds": [
+                "D09-concept-01",
+                "D12-question-03"
+              ],
+              "role": "独立作答",
+              "sourceChecks": [
+                {
+                  "rangeId": "M2-2019-Q17-P01",
+                  "originalRole": "work",
+                  "originalMinutes": 30,
+                  "prerequisiteEventIds": [
+                    "D09-concept-01"
+                  ],
+                  "sourceEvent": "D12-question-03",
+                  "retestEvent": null
+                }
+              ],
+              "entryGate": "先核本题所有前置的真实原笔与受助史、净题版本及曝光。前置不齐或当前可用分钟不足则先用本槽补教；占用后剩余不到完整原问所需即挂欠，禁止截短题目或越槽。保持另按原保持事件计时。"
+            },
+            {
+              "minutes": 25,
+              "action": "完整教设型和共振，示范、撤助、独答原问",
+              "rangeIds": [
+                "M2-2017-Q04-WHOLE"
+              ],
+              "eventIds": [
+                "D10-concept-01",
+                "D10-question-02"
+              ],
+              "role": "完整首次教学",
+              "sourceChecks": [
+                {
+                  "rangeId": "M2-2017-Q04-WHOLE",
+                  "originalRole": "teach",
+                  "originalMinutes": 18,
+                  "prerequisiteEventIds": [
+                    "D10-concept-01"
+                  ],
+                  "sourceEvent": "D10-question-02",
+                  "retestEvent": null
+                }
+              ],
+              "entryGate": "先核本题所有前置的真实原笔与受助史、净题版本及曝光。前置不齐或当前可用分钟不足则先用本槽补教；占用后剩余不到完整原问所需即挂欠，禁止截短题目或越槽。保持另按原保持事件计时。"
+            },
+            {
+              "minutes": 25,
+              "action": "作图并从极径角限完整独答",
+              "rangeIds": [
+                "M2-2023-Q20-WHOLE"
+              ],
+              "eventIds": [
+                "D07-concept-01",
+                "D07-question-09"
+              ],
+              "role": "独立作答",
+              "sourceChecks": [
+                {
+                  "rangeId": "M2-2023-Q20-WHOLE",
+                  "originalRole": "supplement",
+                  "originalMinutes": 25,
+                  "prerequisiteEventIds": [
+                    "D07-concept-01"
+                  ],
+                  "sourceEvent": "D07-question-09",
+                  "retestEvent": null
+                }
+              ],
+              "entryGate": "先核本题所有前置的真实原笔与受助史、净题版本及曝光。前置不齐或当前可用分钟不足则先用本槽补教；占用后剩余不到完整原问所需即挂欠，禁止截短题目或越槽。保持另按原保持事件计时。"
+            }
+          ]
+        },
+        {
+          "slot": "交错与修复",
+          "minutes": 60,
+          "tasks": [
+            {
+              "minutes": 20,
+              "action": "独答谱的反求并核非零条件",
+              "rangeIds": [
+                "M2-2017-Q14-WHOLE"
+              ],
+              "eventIds": [
+                "D06-question-03"
+              ],
+              "role": "混合训练",
+              "sourceChecks": [
+                {
+                  "rangeId": "M2-2017-Q14-WHOLE",
+                  "originalRole": "work",
+                  "originalMinutes": 12,
+                  "prerequisiteEventIds": [
+                    "D06-concept-02"
+                  ],
+                  "sourceEvent": "D06-question-03",
+                  "retestEvent": null
+                }
+              ],
+              "entryGate": "先核本题所有前置的真实原笔与受助史、净题版本及曝光。前置不齐或当前可用分钟不足则先用本槽补教；占用后剩余不到完整原问所需即挂欠，禁止截短题目或越槽。保持另按原保持事件计时。"
+            },
+            {
+              "minutes": 25,
+              "action": "不同母题核换序；已见或经提示只作一般练习",
+              "rangeIds": [
+                "M2-2017-Q13-WHOLE"
+              ],
+              "eventIds": [
+                "D06-question-02"
+              ],
+              "role": "迁移训练",
+              "sourceChecks": [
+                {
+                  "rangeId": "M2-2017-Q13-WHOLE",
+                  "originalRole": "work",
+                  "originalMinutes": 12,
+                  "prerequisiteEventIds": [
+                    "D04-concept-01",
+                    "D06-concept-01"
+                  ],
+                  "sourceEvent": "D06-question-02",
+                  "retestEvent": null
+                }
+              ],
+              "entryGate": "先核本题所有前置的真实原笔与受助史、净题版本及曝光。前置不齐或当前可用分钟不足则先用本槽补教；占用后剩余不到完整原问所需即挂欠，禁止截短题目或越槽。保持另按原保持事件计时。"
+            },
+            {
+              "minutes": 15,
+              "action": "重画最早错限或修正方程并回原卷",
+              "rangeIds": [],
+              "eventIds": [],
+              "sourceChecks": []
+            }
+          ]
+        },
+        {
+          "slot": "反馈与收口",
+          "minutes": 30,
+          "tasks": [
+            {
+              "minutes": 30,
+              "action": "回收答卷、重述条件及短休，记录复验到期日",
+              "rangeIds": [],
+              "eventIds": [],
+              "sourceChecks": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2026-12-07",
+      "window": "讲练",
+      "minutes": 300,
+      "slots": [
+        {
+          "slot": "提取",
+          "minutes": 20,
+          "tasks": [
+            {
+              "minutes": 20,
+              "action": "复现上一日第一笔；检查等价无穷小、连续、可导等真假条件",
+              "rangeIds": [],
+              "eventIds": [],
+              "sourceChecks": []
+            }
+          ]
+        },
+        {
+          "slot": "首讲示范",
+          "minutes": 100,
+          "tasks": [
+            {
+              "minutes": 45,
+              "action": "比较三种无穷小的第一非零项，讲清定义域和阶",
+              "rangeIds": [
+                "M2-2016-Q01-WHOLE"
+              ],
+              "eventIds": [
+                "D12-question-01"
+              ],
+              "role": "完整首次教学",
+              "sourceChecks": [
+                {
+                  "rangeId": "M2-2016-Q01-WHOLE",
+                  "originalRole": "teach",
+                  "originalMinutes": 18,
+                  "prerequisiteEventIds": [
+                    "D12-concept-01"
+                  ],
+                  "sourceEvent": "D12-question-01",
+                  "retestEvent": null
+                }
+              ],
+              "entryGate": "先核本题所有前置的真实原笔与受助史、净题版本及曝光。前置不齐或当前可用分钟不足则先用本槽补教；占用后剩余不到完整原问所需即挂欠，禁止截短题目或越槽。保持另按原保持事件计时。"
+            },
+            {
+              "minutes": 55,
+              "action": "完整证明：从题设推导可导性、写完差商极限再取导数",
+              "rangeIds": [
+                "M2-2025-Q18-WHOLE"
+              ],
+              "eventIds": [
+                "D18-question-03"
+              ],
+              "role": "完整首次教学",
+              "sourceChecks": [
+                {
+                  "rangeId": "M2-2025-Q18-WHOLE",
+                  "originalRole": "work",
+                  "originalMinutes": 30,
+                  "prerequisiteEventIds": [
+                    "D02-concept-02",
+                    "D12-concept-02"
+                  ],
+                  "sourceEvent": "D18-question-03",
+                  "retestEvent": null
+                }
+              ],
+              "entryGate": "先核本题所有前置的真实原笔与受助史、净题版本及曝光。前置不齐或当前可用分钟不足则先用本槽补教；占用后剩余不到完整原问所需即挂欠，禁止截短题目或越槽。保持另按原保持事件计时。"
+            }
+          ]
+        },
+        {
+          "slot": "撤助与原题",
+          "minutes": 90,
+          "tasks": [
+            {
+              "minutes": 45,
+              "action": "应用罗尔前先检查闭区间与可导条件，构造辅助函数后撤助",
+              "rangeIds": [
+                "M2-2020-Q20-P01"
+              ],
+              "eventIds": [
+                "D22-question-10"
+              ],
+              "role": "完整首次教学",
+              "sourceChecks": [
+                {
+                  "rangeId": "M2-2020-Q20-P01",
+                  "originalRole": "supplement",
+                  "originalMinutes": 25,
+                  "prerequisiteEventIds": [
+                    "D18-concept-01"
+                  ],
+                  "sourceEvent": "D22-question-10",
+                  "retestEvent": null
+                }
+              ],
+              "entryGate": "先核本题所有前置的真实原笔与受助史、净题版本及曝光。前置不齐或当前可用分钟不足则先用本槽补教；占用后剩余不到完整原问所需即挂欠，禁止截短题目或越槽。保持另按原保持事件计时。"
+            },
+            {
+              "minutes": 45,
+              "action": "全微分中独立识别两条传递路径，申请帮助就标受助",
+              "rangeIds": [
+                "M2-2020-Q11-WHOLE"
+              ],
+              "eventIds": [
+                "D14-question-02"
+              ],
+              "role": "独立作答",
+              "sourceChecks": [
+                {
+                  "rangeId": "M2-2020-Q11-WHOLE",
+                  "originalRole": "work",
+                  "originalMinutes": 12,
+                  "prerequisiteEventIds": [
+                    "D14-concept-02"
+                  ],
+                  "sourceEvent": "D14-question-02",
+                  "retestEvent": null
+                }
+              ],
+              "entryGate": "先核本题所有前置的真实原笔与受助史、净题版本及曝光。前置不齐或当前可用分钟不足则先用本槽补教；占用后剩余不到完整原问所需即挂欠，禁止截短题目或越槽。保持另按原保持事件计时。"
+            }
+          ]
+        },
+        {
+          "slot": "交错与修复",
+          "minutes": 60,
+          "tasks": [
+            {
+              "minutes": 25,
+              "action": "换无提示极限，先看抵消后决定展开深度",
+              "rangeIds": [
+                "M2-2019-Q01-WHOLE"
+              ],
+              "eventIds": [
+                "D12-question-07"
+              ],
+              "role": "混合训练",
+              "sourceChecks": [
+                {
+                  "rangeId": "M2-2019-Q01-WHOLE",
+                  "originalRole": "supplement",
+                  "originalMinutes": 8,
+                  "prerequisiteEventIds": [
+                    "D12-concept-02"
+                  ],
+                  "sourceEvent": "D12-question-07",
+                  "retestEvent": null
+                }
+              ],
+              "entryGate": "先核本题所有前置的真实原笔与受助史、净题版本及曝光。前置不齐或当前可用分钟不足则先用本槽补教；占用后剩余不到完整原问所需即挂欠，禁止截短题目或越槽。保持另按原保持事件计时。"
+            },
+            {
+              "minutes": 20,
+              "action": "多元偏导的组合求值，自行选择变量",
+              "rangeIds": [
+                "M2-2019-Q11-WHOLE"
+              ],
+              "eventIds": [
+                "D15-question-04"
+              ],
+              "role": "混合训练",
+              "sourceChecks": [
+                {
+                  "rangeId": "M2-2019-Q11-WHOLE",
+                  "originalRole": "supplement",
+                  "originalMinutes": 10,
+                  "prerequisiteEventIds": [
+                    "D14-concept-02"
+                  ],
+                  "sourceEvent": "D15-question-04",
+                  "retestEvent": null
+                }
+              ],
+              "entryGate": "先核本题所有前置的真实原笔与受助史、净题版本及曝光。前置不齐或当前可用分钟不足则先用本槽补教；占用后剩余不到完整原问所需即挂欠，禁止截短题目或越槽。保持另按原保持事件计时。"
+            },
+            {
+              "minutes": 15,
+              "action": "真错误返回首个断点；安排明日条件复述",
+              "rangeIds": [],
+              "eventIds": [],
+              "sourceChecks": []
+            }
+          ]
+        },
+        {
+          "slot": "反馈与收口",
+          "minutes": 30,
+          "tasks": [
+            {
+              "minutes": 30,
+              "action": "逐份回收原笔，记录证明必要条件、延迟位与休整",
+              "rangeIds": [],
+              "eventIds": [],
+              "sourceChecks": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2026-12-08",
+      "window": "讲练",
+      "minutes": 300,
+      "slots": [
+        {
+          "slot": "提取",
+          "minutes": 20,
+          "tasks": [
+            {
+              "minutes": 20,
+              "action": "无提示重述昨日差商和条件，核矩阵特征值、正交与极值前置",
+              "rangeIds": [],
+              "eventIds": [],
+              "sourceChecks": []
+            }
+          ]
+        },
+        {
+          "slot": "首讲示范",
+          "minutes": 100,
+          "tasks": [
+            {
+              "minutes": 50,
+              "action": "极值存在与分类：驻点、分类条件与结论；再让学生完成原问",
+              "rangeIds": [
+                "M2-2020-Q17-WHOLE"
+              ],
+              "eventIds": [
+                "D16-question-01"
+              ],
+              "role": "完整首次教学",
+              "sourceChecks": [
+                {
+                  "rangeId": "M2-2020-Q17-WHOLE",
+                  "originalRole": "teach",
+                  "originalMinutes": 40,
+                  "prerequisiteEventIds": [
+                    "D16-concept-01"
+                  ],
+                  "sourceEvent": "D16-question-01",
+                  "retestEvent": null
+                }
+              ],
+              "entryGate": "先核本题所有前置的真实原笔与受助史、净题版本及曝光。前置不齐或当前可用分钟不足则先用本槽补教；占用后剩余不到完整原问所需即挂欠，禁止截短题目或越槽。保持另按原保持事件计时。"
+            },
+            {
+              "minutes": 50,
+              "action": "从配方到惯性与规范形，做完整变换、逐步撤掉提示",
+              "rangeIds": [
+                "M2-2023-Q09-WHOLE"
+              ],
+              "eventIds": [
+                "D09-question-01"
+              ],
+              "role": "完整首次教学",
+              "sourceChecks": [
+                {
+                  "rangeId": "M2-2023-Q09-WHOLE",
+                  "originalRole": "work",
+                  "originalMinutes": 12,
+                  "prerequisiteEventIds": [
+                    "D09-concept-02"
+                  ],
+                  "sourceEvent": "D09-question-01",
+                  "retestEvent": null
+                }
+              ],
+              "entryGate": "先核本题所有前置的真实原笔与受助史、净题版本及曝光。前置不齐或当前可用分钟不足则先用本槽补教；占用后剩余不到完整原问所需即挂欠，禁止截短题目或越槽。保持另按原保持事件计时。"
+            }
+          ]
+        },
+        {
+          "slot": "撤助与原题",
+          "minutes": 90,
+          "tasks": [
+            {
+              "minutes": 30,
+              "action": "反常积分的分端点判敛，原问完整首讲、撤助、独答",
+              "rangeIds": [
+                "M2-2016-Q03-WHOLE"
+              ],
+              "eventIds": [
+                "D20-concept-02",
+                "D20-question-01"
+              ],
+              "role": "完整首次教学",
+              "sourceChecks": [
+                {
+                  "rangeId": "M2-2016-Q03-WHOLE",
+                  "originalRole": "teach",
+                  "originalMinutes": 18,
+                  "prerequisiteEventIds": [
+                    "D20-concept-02"
+                  ],
+                  "sourceEvent": "D20-question-01",
+                  "retestEvent": null
+                }
+              ],
+              "entryGate": "先核本题所有前置的真实原笔与受助史、净题版本及曝光。前置不齐或当前可用分钟不足则先用本槽补教；占用后剩余不到完整原问所需即挂欠，禁止截短题目或越槽。保持另按原保持事件计时。"
+            },
+            {
+              "minutes": 35,
+              "action": "条件极值与边界逐项独做，收原始推导",
+              "rangeIds": [
+                "M2-2018-Q19-WHOLE"
+              ],
+              "eventIds": [
+                "D16-question-05"
+              ],
+              "role": "独立作答",
+              "sourceChecks": [
+                {
+                  "rangeId": "M2-2018-Q19-WHOLE",
+                  "originalRole": "supplement",
+                  "originalMinutes": 25,
+                  "prerequisiteEventIds": [
+                    "D16-concept-02"
+                  ],
+                  "sourceEvent": "D16-question-05",
+                  "retestEvent": null
+                }
+              ],
+              "entryGate": "先核本题所有前置的真实原笔与受助史、净题版本及曝光。前置不齐或当前可用分钟不足则先用本槽补教；占用后剩余不到完整原问所需即挂欠，禁止截短题目或越槽。保持另按原保持事件计时。"
+            },
+            {
+              "minutes": 25,
+              "action": "正交对角化核前置，把特征向量正交化并回当前推导",
+              "rangeIds": [],
+              "eventIds": [
+                "D08-concept-02",
+                "D10-concept-02"
+              ],
+              "sourceChecks": []
+            }
+          ]
+        },
+        {
+          "slot": "交错与修复",
+          "minutes": 60,
+          "tasks": [
+            {
+              "minutes": 20,
+              "action": "按给定正、负惯性指数判参数范围，先收净题原答",
+              "rangeIds": [
+                "M2-2016-Q08-WHOLE"
+              ],
+              "eventIds": [
+                "D10-question-01"
+              ],
+              "role": "混合训练",
+              "sourceChecks": [
+                {
+                  "rangeId": "M2-2016-Q08-WHOLE",
+                  "originalRole": "work",
+                  "originalMinutes": 12,
+                  "prerequisiteEventIds": [
+                    "D09-concept-02",
+                    "D06-concept-02"
+                  ],
+                  "sourceEvent": "D10-question-01",
+                  "retestEvent": null
+                }
+              ],
+              "entryGate": "先核本题所有前置的真实原笔与受助史、净题版本及曝光。前置不齐或当前可用分钟不足则先用本槽补教；占用后剩余不到完整原问所需即挂欠，禁止截短题目或越槽。保持另按原保持事件计时。"
+            },
+            {
+              "minutes": 25,
+              "action": "反常积分交错判别，用户指定题面优先",
+              "rangeIds": [
+                "M2-2019-Q03-WHOLE"
+              ],
+              "eventIds": [
+                "D20-question-06"
+              ],
+              "role": "混合训练",
+              "sourceChecks": [
+                {
+                  "rangeId": "M2-2019-Q03-WHOLE",
+                  "originalRole": "supplement",
+                  "originalMinutes": 8,
+                  "prerequisiteEventIds": [
+                    "D20-concept-02"
+                  ],
+                  "sourceEvent": "D20-question-06",
+                  "retestEvent": null
+                }
+              ],
+              "entryGate": "先核本题所有前置的真实原笔与受助史、净题版本及曝光。前置不齐或当前可用分钟不足则先用本槽补教；占用后剩余不到完整原问所需即挂欠，禁止截短题目或越槽。保持另按原保持事件计时。"
+            },
+            {
+              "minutes": 15,
+              "action": "返原题补最早断点；首卷前标明待验证任务",
+              "rangeIds": [],
+              "eventIds": [],
+              "sourceChecks": []
+            }
+          ]
+        },
+        {
+          "slot": "反馈与收口",
+          "minutes": 30,
+          "tasks": [
+            {
+              "minutes": 30,
+              "action": "阶段收口、短休，区分受助、独立、保持与待测",
+              "rangeIds": [],
+              "eventIds": [],
+              "sourceChecks": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2026-12-09",
+      "window": "整卷",
+      "minutes": 300,
+      "slots": [
+        {
+          "slot": "开场",
+          "minutes": 5,
+          "tasks": [
+            {
+              "minutes": 5,
+              "action": "版本、暴露与计时核查",
+              "rangeIds": [],
+              "eventIds": [],
+              "sourceChecks": []
+            }
+          ]
+        },
+        {
+          "slot": "连续独立整卷",
+          "minutes": 180,
+          "tasks": [
+            {
+              "minutes": 180,
+              "action": "独立作答",
+              "rangeIds": [],
+              "eventIds": [],
+              "role": "独立作答",
+              "paperYear": 2021,
+              "sourceChecks": []
+            }
+          ]
+        },
+        {
+          "slot": "交卷后讲评",
+          "minutes": 25,
+          "tasks": [
+            {
+              "minutes": 25,
+              "action": "收整份答卷，交卷后首次讲评",
+              "rangeIds": [],
+              "eventIds": [],
+              "sourceChecks": []
+            }
+          ]
+        },
+        {
+          "slot": "交接",
+          "minutes": 10,
+          "tasks": [
+            {
+              "minutes": 10,
+              "action": "交接原始卷面与用时",
+              "rangeIds": [],
+              "eventIds": [],
+              "sourceChecks": []
+            }
+          ]
+        },
+        {
+          "slot": "收口",
+          "minutes": 5,
+          "tasks": [
+            {
+              "minutes": 5,
+              "action": "收口",
+              "rangeIds": [],
+              "eventIds": [],
+              "sourceChecks": []
+            }
+          ]
+        },
+        {
+          "slot": "主块内休整",
+          "minutes": 15,
+          "tasks": [
+            {
+              "minutes": 15,
+              "action": "整卷主块休整（不占独做180分钟）",
+              "rangeIds": [],
+              "eventIds": [],
+              "sourceChecks": []
+            }
+          ]
+        },
+        {
+          "slot": "恢复",
+          "minutes": 10,
+          "tasks": [
+            {
+              "minutes": 10,
+              "action": "恢复",
+              "rangeIds": [],
+              "eventIds": [],
+              "sourceChecks": []
+            }
+          ]
+        },
+        {
+          "slot": "当卷原排复练与余量",
+          "minutes": 50,
+          "tasks": [
+            {
+              "minutes": 50,
+              "action": "当卷错题原排复练与余量；凭真实原卷决定题号",
+              "rangeIds": [],
+              "eventIds": [],
+              "sourceChecks": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2026-12-10",
+      "window": "复盘",
+      "minutes": 300,
+      "slots": [
+        {
+          "slot": "无提示重建",
+          "minutes": 45,
+          "tasks": [
+            {
+              "minutes": 45,
+              "action": "按前一日整卷原笔无提示重建。未交卷则保留证据缺口，选已学错问",
+              "rangeIds": [],
+              "eventIds": [],
+              "sourceChecks": []
+            }
+          ]
+        },
+        {
+          "slot": "原卷讲评",
+          "minutes": 80,
+          "tasks": [
+            {
+              "minutes": 80,
+              "action": "对照实际失分定位首错与必要前置，逐题重新讲评",
+              "rangeIds": [],
+              "eventIds": [],
+              "sourceChecks": []
+            }
+          ]
+        },
+        {
+          "slot": "原题订正",
+          "minutes": 60,
+          "tasks": [
+            {
+              "minutes": 60,
+              "action": "从原卷重新作答订正，并保留每次帮助",
+              "rangeIds": [],
+              "eventIds": [],
+              "sourceChecks": []
+            }
+          ]
+        },
+        {
+          "slot": "异题或混合复验",
+          "minutes": 75,
+          "tasks": [
+            {
+              "minutes": 8,
+              "action": "固定原问无提示保持，按原事件逐题预算和反馈执行",
+              "rangeIds": [
+                "M2-2020-Q10-WHOLE"
+              ],
+              "eventIds": [
+                "D26-retest-01",
+                "D06-question-04"
+              ],
+              "role": "混合训练",
+              "condition": "已真实学习才算保持；未学转前置，另约独做。",
+              "sourceChecks": [
+                {
+                  "rangeId": "M2-2020-Q10-WHOLE",
+                  "originalRole": "teach",
+                  "originalMinutes": 18,
+                  "prerequisiteEventIds": [
+                    "D04-concept-01",
+                    "D06-concept-01"
+                  ],
+                  "sourceEvent": "D06-question-04",
+                  "retestEvent": "D26-retest-01"
+                }
+              ],
+              "entryGate": "先核本题所有前置的真实原笔与受助史、净题版本及曝光。前置不齐或当前可用分钟不足则先用本槽补教；占用后剩余不到完整原问所需即挂欠，禁止截短题目或越槽。保持另按原保持事件计时。"
+            },
+            {
+              "minutes": 67,
+              "action": "按首错选择不同母题复验；只有核未见且有对应原答、同源判定及实余分钟才执行",
+              "rangeIds": [],
+              "eventIds": [],
+              "sourceChecks": []
+            }
+          ]
+        },
+        {
+          "slot": "反馈与休整",
+          "minutes": 40,
+          "tasks": [
+            {
+              "minutes": 40,
+              "action": "反馈、休整、预约下一次返回；按真实失分调整下一日",
+              "rangeIds": [],
+              "eventIds": [],
+              "sourceChecks": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2026-12-11",
+      "window": "混合",
+      "minutes": 300,
+      "slots": [
+        {
+          "slot": "间隔提取",
+          "minutes": 25,
+          "tasks": [
+            {
+              "minutes": 25,
+              "action": "依据首卷和复盘原答进行间隔提取（无证据则核前置）",
+              "rangeIds": [],
+              "eventIds": [],
+              "sourceChecks": []
+            }
+          ]
+        },
+        {
+          "slot": "未标方法的独做",
+          "minutes": 110,
+          "tasks": [
+            {
+              "minutes": 25,
+              "action": "无章标签混排导数、计算与几何",
+              "rangeIds": [
+                "M2-2024-Q14-WHOLE"
+              ],
+              "eventIds": [
+                "D13-question-11"
+              ],
+              "role": "混合训练",
+              "sourceChecks": [
+                {
+                  "rangeId": "M2-2024-Q14-WHOLE",
+                  "originalRole": "supplement",
+                  "originalMinutes": 10,
+                  "prerequisiteEventIds": [
+                    "D13-concept-03"
+                  ],
+                  "sourceEvent": "D13-question-11",
+                  "retestEvent": null
+                }
+              ],
+              "entryGate": "先核本题所有前置的真实原笔与受助史、净题版本及曝光。前置不齐或当前可用分钟不足则先用本槽补教；占用后剩余不到完整原问所需即挂欠，禁止截短题目或越槽。保持另按原保持事件计时。"
+            },
+            {
+              "minutes": 25,
+              "action": "无标签选法独做线代原问",
+              "rangeIds": [
+                "M2-2018-Q23-P01"
+              ],
+              "eventIds": [
+                "D03-question-08"
+              ],
+              "role": "混合训练",
+              "sourceChecks": [
+                {
+                  "rangeId": "M2-2018-Q23-P01",
+                  "originalRole": "supplement",
+                  "originalMinutes": 25,
+                  "prerequisiteEventIds": [
+                    "D03-concept-02"
+                  ],
+                  "sourceEvent": "D03-question-08",
+                  "retestEvent": null
+                }
+              ],
+              "entryGate": "先核本题所有前置的真实原笔与受助史、净题版本及曝光。前置不齐或当前可用分钟不足则先用本槽补教；占用后剩余不到完整原问所需即挂欠，禁止截短题目或越槽。保持另按原保持事件计时。"
+            },
+            {
+              "minutes": 35,
+              "action": "独立提交求极限问题；交卷前不讲方法",
+              "rangeIds": [
+                "M2-2017-Q17-WHOLE"
+              ],
+              "eventIds": [
+                "D22-question-07"
+              ],
+              "role": "混合训练",
+              "sourceChecks": [
+                {
+                  "rangeId": "M2-2017-Q17-WHOLE",
+                  "originalRole": "supplement",
+                  "originalMinutes": 25,
+                  "prerequisiteEventIds": [
+                    "D05-concept-01",
+                    "D04-concept-01"
+                  ],
+                  "sourceEvent": "D22-question-07",
+                  "retestEvent": null
+                }
+              ],
+              "entryGate": "先核本题所有前置的真实原笔与受助史、净题版本及曝光。前置不齐或当前可用分钟不足则先用本槽补教；占用后剩余不到完整原问所需即挂欠，禁止截短题目或越槽。保持另按原保持事件计时。"
+            },
+            {
+              "minutes": 25,
+              "action": "指定独立净题，保留未见状态与原始答卷，收卷后才能讲评",
+              "rangeIds": [
+                "M2-2018-Q03-WHOLE"
+              ],
+              "eventIds": [
+                "D23-question-01"
+              ],
+              "role": "独立作答",
+              "sourceChecks": [
+                {
+                  "rangeId": "M2-2018-Q03-WHOLE",
+                  "originalRole": "work",
+                  "originalMinutes": 12,
+                  "prerequisiteEventIds": [],
+                  "sourceEvent": "D23-question-01",
+                  "retestEvent": null,
+                  "prerequisiteVisibility": "教师从原事件内部核；开放前隐去前置与归属"
+                }
+              ],
+              "entryGate": "先核本题所有前置的真实原笔与受助史、净题版本及曝光。前置不齐或当前可用分钟不足则先用本槽补教；占用后剩余不到完整原问所需即挂欠，禁止截短题目或越槽。保持另按原保持事件计时。"
+            }
+          ]
+        },
+        {
+          "slot": "交卷后反馈",
+          "minutes": 55,
+          "tasks": [
+            {
+              "minutes": 55,
+              "action": "逐题还原选法和首错；允许等价推导，记录耗时与帮助",
+              "rangeIds": [],
+              "eventIds": [],
+              "sourceChecks": []
+            }
+          ]
+        },
+        {
+          "slot": "定向修复及返回",
+          "minutes": 75,
+          "tasks": [
+            {
+              "minutes": 35,
+              "action": "真实首卷及混合题首错逐题修复并回原问",
+              "rangeIds": [],
+              "eventIds": [],
+              "sourceChecks": []
+            },
+            {
+              "minutes": 40,
+              "action": "用12/5微元、12/8判敛接回积分应用，完整首讲反常面积。若真实首错未闭合，先用本槽修复，本原问列未完成，13日不可记保持",
+              "rangeIds": [
+                "M2-2023-Q19-P01"
+              ],
+              "eventIds": [
+                "D21-question-03"
+              ],
+              "role": "完整首次教学",
+              "sourceChecks": [
+                {
+                  "rangeId": "M2-2023-Q19-P01",
+                  "originalRole": "teach",
+                  "originalMinutes": 40,
+                  "prerequisiteEventIds": [
+                    "D21-concept-01",
+                    "D20-concept-02"
+                  ],
+                  "sourceEvent": "D21-question-03",
+                  "retestEvent": null
+                }
+              ],
+              "entryGate": "先核本题所有前置的真实原笔与受助史、净题版本及曝光。前置不齐或当前可用分钟不足则先用本槽补教；占用后剩余不到完整原问所需即挂欠，禁止截短题目或越槽。保持另按原保持事件计时。"
+            }
+          ]
+        },
+        {
+          "slot": "收口与休整",
+          "minutes": 35,
+          "tasks": [
+            {
+              "minutes": 35,
+              "action": "短休，收卷登记失分与待验，保留次日完整整卷时段",
+              "rangeIds": [],
+              "eventIds": [],
+              "sourceChecks": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2026-12-12",
+      "window": "整卷",
+      "minutes": 300,
+      "slots": [
+        {
+          "slot": "开场",
+          "minutes": 5,
+          "tasks": [
+            {
+              "minutes": 5,
+              "action": "版本、暴露与计时核查",
+              "rangeIds": [],
+              "eventIds": [],
+              "sourceChecks": []
+            }
+          ]
+        },
+        {
+          "slot": "连续独立整卷",
+          "minutes": 180,
+          "tasks": [
+            {
+              "minutes": 180,
+              "action": "独立作答",
+              "rangeIds": [],
+              "eventIds": [],
+              "role": "独立作答",
+              "paperYear": 2022,
+              "sourceChecks": []
+            }
+          ]
+        },
+        {
+          "slot": "交卷后讲评",
+          "minutes": 25,
+          "tasks": [
+            {
+              "minutes": 25,
+              "action": "收整份答卷，交卷后首次讲评",
+              "rangeIds": [],
+              "eventIds": [],
+              "sourceChecks": []
+            }
+          ]
+        },
+        {
+          "slot": "交接",
+          "minutes": 10,
+          "tasks": [
+            {
+              "minutes": 10,
+              "action": "交接原始卷面与用时",
+              "rangeIds": [],
+              "eventIds": [],
+              "sourceChecks": []
+            }
+          ]
+        },
+        {
+          "slot": "收口",
+          "minutes": 5,
+          "tasks": [
+            {
+              "minutes": 5,
+              "action": "收口",
+              "rangeIds": [],
+              "eventIds": [],
+              "sourceChecks": []
+            }
+          ]
+        },
+        {
+          "slot": "主块内休整",
+          "minutes": 15,
+          "tasks": [
+            {
+              "minutes": 15,
+              "action": "整卷主块休整（不占独做180分钟）",
+              "rangeIds": [],
+              "eventIds": [],
+              "sourceChecks": []
+            }
+          ]
+        },
+        {
+          "slot": "恢复",
+          "minutes": 10,
+          "tasks": [
+            {
+              "minutes": 10,
+              "action": "恢复",
+              "rangeIds": [],
+              "eventIds": [],
+              "sourceChecks": []
+            }
+          ]
+        },
+        {
+          "slot": "当卷原排复练与余量",
+          "minutes": 50,
+          "tasks": [
+            {
+              "minutes": 50,
+              "action": "当卷错题原排复练与余量；凭真实原卷决定题号",
+              "rangeIds": [],
+              "eventIds": [],
+              "sourceChecks": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2026-12-13",
+      "window": "复盘",
+      "minutes": 300,
+      "slots": [
+        {
+          "slot": "无提示重建",
+          "minutes": 45,
+          "tasks": [
+            {
+              "minutes": 45,
+              "action": "按前一日整卷原笔无提示重建。未交卷则保留证据缺口，选已学错问",
+              "rangeIds": [],
+              "eventIds": [],
+              "sourceChecks": []
+            }
+          ]
+        },
+        {
+          "slot": "原卷讲评",
+          "minutes": 80,
+          "tasks": [
+            {
+              "minutes": 80,
+              "action": "对照实际失分定位首错与必要前置，逐题重新讲评",
+              "rangeIds": [],
+              "eventIds": [],
+              "sourceChecks": []
+            }
+          ]
+        },
+        {
+          "slot": "原题订正",
+          "minutes": 60,
+          "tasks": [
+            {
+              "minutes": 60,
+              "action": "从原卷重新作答订正，并保留每次帮助",
+              "rangeIds": [],
+              "eventIds": [],
+              "sourceChecks": []
+            }
+          ]
+        },
+        {
+          "slot": "异题或混合复验",
+          "minutes": 75,
+          "tasks": [
+            {
+              "minutes": 35,
+              "action": "固定原问无提示保持，按原事件逐题预算和反馈执行",
+              "rangeIds": [
+                "M2-2025-Q18-WHOLE",
+                "M2-2023-Q19-P01"
+              ],
+              "eventIds": [
+                "D28-retest-01",
+                "D18-question-03",
+                "D21-question-03"
+              ],
+              "role": "混合训练",
+              "condition": "已真实学习才算保持；未学转前置，另约独做。",
+              "sourceChecks": [
+                {
+                  "rangeId": "M2-2025-Q18-WHOLE",
+                  "originalRole": "work",
+                  "originalMinutes": 30,
+                  "prerequisiteEventIds": [
+                    "D02-concept-02",
+                    "D12-concept-02"
+                  ],
+                  "sourceEvent": "D18-question-03",
+                  "retestEvent": "D28-retest-01"
+                },
+                {
+                  "rangeId": "M2-2023-Q19-P01",
+                  "originalRole": "teach",
+                  "originalMinutes": 40,
+                  "prerequisiteEventIds": [
+                    "D21-concept-01",
+                    "D20-concept-02"
+                  ],
+                  "sourceEvent": "D21-question-03",
+                  "retestEvent": "D28-retest-01"
+                }
+              ],
+              "entryGate": "先核本题所有前置的真实原笔与受助史、净题版本及曝光。前置不齐或当前可用分钟不足则先用本槽补教；占用后剩余不到完整原问所需即挂欠，禁止截短题目或越槽。保持另按原保持事件计时。"
+            },
+            {
+              "minutes": 40,
+              "action": "按首错选择不同母题复验；只有核未见且有对应原答、同源判定及实余分钟才执行",
+              "rangeIds": [],
+              "eventIds": [],
+              "sourceChecks": []
+            }
+          ]
+        },
+        {
+          "slot": "反馈与休整",
+          "minutes": 40,
+          "tasks": [
+            {
+              "minutes": 40,
+              "action": "反馈、休整、预约下一次返回；按真实失分调整下一日",
+              "rangeIds": [],
+              "eventIds": [],
+              "sourceChecks": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2026-12-14",
+      "window": "混合",
+      "minutes": 300,
+      "slots": [
+        {
+          "slot": "间隔提取",
+          "minutes": 25,
+          "tasks": [
+            {
+              "minutes": 25,
+              "action": "先从两卷真实错因提取条件；检查是否有原问返回预约",
+              "rangeIds": [],
+              "eventIds": [],
+              "sourceChecks": []
+            }
+          ]
+        },
+        {
+          "slot": "未标方法的独做",
+          "minutes": 110,
+          "tasks": [
+            {
+              "minutes": 40,
+              "action": "先完整复现辅助函数的前提，再交已学方法的无标签证明原问",
+              "rangeIds": [
+                "M2-2020-Q20-P02"
+              ],
+              "eventIds": [
+                "D22-question-11"
+              ],
+              "role": "混合训练",
+              "sourceChecks": [
+                {
+                  "rangeId": "M2-2020-Q20-P02",
+                  "originalRole": "supplement",
+                  "originalMinutes": 25,
+                  "prerequisiteEventIds": [
+                    "D18-concept-01"
+                  ],
+                  "sourceEvent": "D22-question-11",
+                  "retestEvent": null
+                }
+              ],
+              "entryGate": "先核本题所有前置的真实原笔与受助史、净题版本及曝光。前置不齐或当前可用分钟不足则先用本槽补教；占用后剩余不到完整原问所需即挂欠，禁止截短题目或越槽。保持另按原保持事件计时。"
+            },
+            {
+              "minutes": 40,
+              "action": "提取特征值及相似条件后，独答原第1小问",
+              "rangeIds": [
+                "M2-2019-Q23-P01"
+              ],
+              "eventIds": [
+                "D08-question-04"
+              ],
+              "role": "混合训练",
+              "sourceChecks": [
+                {
+                  "rangeId": "M2-2019-Q23-P01",
+                  "originalRole": "supplement",
+                  "originalMinutes": 25,
+                  "prerequisiteEventIds": [
+                    "D06-concept-02",
+                    "D07-concept-02"
+                  ],
+                  "sourceEvent": "D08-question-04",
+                  "retestEvent": null
+                }
+              ],
+              "entryGate": "先核本题所有前置的真实原笔与受助史、净题版本及曝光。前置不齐或当前可用分钟不足则先用本槽补教；占用后剩余不到完整原问所需即挂欠，禁止截短题目或越槽。保持另按原保持事件计时。"
+            },
+            {
+              "minutes": 30,
+              "action": "无标签转回二重积分，不提前暴露选法",
+              "rangeIds": [
+                "M2-2019-Q18-WHOLE"
+              ],
+              "eventIds": [
+                "D22-question-09"
+              ],
+              "role": "混合训练",
+              "sourceChecks": [
+                {
+                  "rangeId": "M2-2019-Q18-WHOLE",
+                  "originalRole": "supplement",
+                  "originalMinutes": 25,
+                  "prerequisiteEventIds": [
+                    "D07-concept-01"
+                  ],
+                  "sourceEvent": "D22-question-09",
+                  "retestEvent": null
+                }
+              ],
+              "entryGate": "先核本题所有前置的真实原笔与受助史、净题版本及曝光。前置不齐或当前可用分钟不足则先用本槽补教；占用后剩余不到完整原问所需即挂欠，禁止截短题目或越槽。保持另按原保持事件计时。"
+            }
+          ]
+        },
+        {
+          "slot": "交卷后反馈",
+          "minutes": 55,
+          "tasks": [
+            {
+              "minutes": 55,
+              "action": "交卷后辨析何处条件不足、步骤断裂或仅书写缺失",
+              "rangeIds": [],
+              "eventIds": [],
+              "sourceChecks": []
+            }
+          ]
+        },
+        {
+          "slot": "定向修复及返回",
+          "minutes": 75,
+          "tasks": [
+            {
+              "minutes": 45,
+              "action": "补救最早断点后重做最初错问",
+              "rangeIds": [],
+              "eventIds": [],
+              "sourceChecks": []
+            },
+            {
+              "minutes": 30,
+              "action": "同难度不同母题检验导数证不等式；必须先有独立选法证据",
+              "rangeIds": [
+                "M2-2018-Q18-WHOLE"
+              ],
+              "eventIds": [
+                "D16-question-04"
+              ],
+              "role": "迁移训练",
+              "sourceChecks": [
+                {
+                  "rangeId": "M2-2018-Q18-WHOLE",
+                  "originalRole": "supplement",
+                  "originalMinutes": 25,
+                  "prerequisiteEventIds": [
+                    "D13-concept-04"
+                  ],
+                  "sourceEvent": "D16-question-04",
+                  "retestEvent": null
+                }
+              ],
+              "entryGate": "先核本题所有前置的真实原笔与受助史、净题版本及曝光。前置不齐或当前可用分钟不足则先用本槽补教；占用后剩余不到完整原问所需即挂欠，禁止截短题目或越槽。保持另按原保持事件计时。"
+            }
+          ]
+        },
+        {
+          "slot": "收口与休整",
+          "minutes": 35,
+          "tasks": [
+            {
+              "minutes": 35,
+              "action": "小结两卷共性风险与短休，准备下一日独立整卷",
+              "rangeIds": [],
+              "eventIds": [],
+              "sourceChecks": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2026-12-15",
+      "window": "整卷",
+      "minutes": 300,
+      "slots": [
+        {
+          "slot": "开场",
+          "minutes": 5,
+          "tasks": [
+            {
+              "minutes": 5,
+              "action": "版本、暴露与计时核查",
+              "rangeIds": [],
+              "eventIds": [],
+              "sourceChecks": []
+            }
+          ]
+        },
+        {
+          "slot": "连续独立整卷",
+          "minutes": 180,
+          "tasks": [
+            {
+              "minutes": 180,
+              "action": "独立作答",
+              "rangeIds": [],
+              "eventIds": [],
+              "role": "独立作答",
+              "paperYear": 2026,
+              "sourceChecks": []
+            }
+          ]
+        },
+        {
+          "slot": "交卷后讲评",
+          "minutes": 25,
+          "tasks": [
+            {
+              "minutes": 25,
+              "action": "收整份答卷，交卷后首次讲评",
+              "rangeIds": [],
+              "eventIds": [],
+              "sourceChecks": []
+            }
+          ]
+        },
+        {
+          "slot": "交接",
+          "minutes": 10,
+          "tasks": [
+            {
+              "minutes": 10,
+              "action": "交接原始卷面与用时",
+              "rangeIds": [],
+              "eventIds": [],
+              "sourceChecks": []
+            }
+          ]
+        },
+        {
+          "slot": "收口",
+          "minutes": 5,
+          "tasks": [
+            {
+              "minutes": 5,
+              "action": "收口",
+              "rangeIds": [],
+              "eventIds": [],
+              "sourceChecks": []
+            }
+          ]
+        },
+        {
+          "slot": "主块内休整",
+          "minutes": 15,
+          "tasks": [
+            {
+              "minutes": 15,
+              "action": "整卷主块休整（不占独做180分钟）",
+              "rangeIds": [],
+              "eventIds": [],
+              "sourceChecks": []
+            }
+          ]
+        },
+        {
+          "slot": "恢复",
+          "minutes": 10,
+          "tasks": [
+            {
+              "minutes": 10,
+              "action": "恢复",
+              "rangeIds": [],
+              "eventIds": [],
+              "sourceChecks": []
+            }
+          ]
+        },
+        {
+          "slot": "当卷原排复练与余量",
+          "minutes": 50,
+          "tasks": [
+            {
+              "minutes": 50,
+              "action": "当卷错题原排复练与余量；凭真实原卷决定题号",
+              "rangeIds": [],
+              "eventIds": [],
+              "sourceChecks": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2026-12-16",
+      "window": "复盘",
+      "minutes": 300,
+      "slots": [
+        {
+          "slot": "无提示重建",
+          "minutes": 45,
+          "tasks": [
+            {
+              "minutes": 45,
+              "action": "按前一日整卷原笔无提示重建。未交卷则保留证据缺口，选已学错问",
+              "rangeIds": [],
+              "eventIds": [],
+              "sourceChecks": []
+            }
+          ]
+        },
+        {
+          "slot": "原卷讲评",
+          "minutes": 80,
+          "tasks": [
+            {
+              "minutes": 80,
+              "action": "对照实际失分定位首错与必要前置，逐题重新讲评",
+              "rangeIds": [],
+              "eventIds": [],
+              "sourceChecks": []
+            }
+          ]
+        },
+        {
+          "slot": "原题订正",
+          "minutes": 60,
+          "tasks": [
+            {
+              "minutes": 60,
+              "action": "从原卷重新作答订正，并保留每次帮助",
+              "rangeIds": [],
+              "eventIds": [],
+              "sourceChecks": []
+            }
+          ]
+        },
+        {
+          "slot": "异题或混合复验",
+          "minutes": 75,
+          "tasks": [
+            {
+              "minutes": 35,
+              "action": "固定原问无提示保持，按原事件逐题预算和反馈执行",
+              "rangeIds": [
+                "M2-2020-Q11-WHOLE",
+                "M2-2023-Q22-P02",
+                "M2-2020-Q17-WHOLE"
+              ],
+              "eventIds": [
+                "D30-retest-01",
+                "D14-question-02",
+                "D07-question-03",
+                "D16-question-01"
+              ],
+              "role": "混合训练",
+              "condition": "已真实学习才算保持；未学转前置，另约独做。",
+              "sourceChecks": [
+                {
+                  "rangeId": "M2-2020-Q11-WHOLE",
+                  "originalRole": "work",
+                  "originalMinutes": 12,
+                  "prerequisiteEventIds": [
+                    "D14-concept-02"
+                  ],
+                  "sourceEvent": "D14-question-02",
+                  "retestEvent": "D30-retest-01"
+                },
+                {
+                  "rangeId": "M2-2023-Q22-P02",
+                  "originalRole": "work",
+                  "originalMinutes": 30,
+                  "prerequisiteEventIds": [
+                    "D06-concept-02",
+                    "D07-concept-02"
+                  ],
+                  "sourceEvent": "D07-question-03",
+                  "retestEvent": "D30-retest-01"
+                },
+                {
+                  "rangeId": "M2-2020-Q17-WHOLE",
+                  "originalRole": "teach",
+                  "originalMinutes": 40,
+                  "prerequisiteEventIds": [
+                    "D16-concept-01"
+                  ],
+                  "sourceEvent": "D16-question-01",
+                  "retestEvent": "D30-retest-01"
+                }
+              ],
+              "entryGate": "先核本题所有前置的真实原笔与受助史、净题版本及曝光。前置不齐或当前可用分钟不足则先用本槽补教；占用后剩余不到完整原问所需即挂欠，禁止截短题目或越槽。保持另按原保持事件计时。"
+            },
+            {
+              "minutes": 40,
+              "action": "按首错选择不同母题复验；只有核未见且有对应原答、同源判定及实余分钟才执行",
+              "rangeIds": [],
+              "eventIds": [],
+              "sourceChecks": []
+            }
+          ]
+        },
+        {
+          "slot": "反馈与休整",
+          "minutes": 40,
+          "tasks": [
+            {
+              "minutes": 40,
+              "action": "反馈、休整、预约下一次返回；按真实失分调整下一日",
+              "rangeIds": [],
+              "eventIds": [],
+              "sourceChecks": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2026-12-17",
+      "window": "混合",
+      "minutes": 300,
+      "slots": [
+        {
+          "slot": "间隔提取",
+          "minutes": 25,
+          "tasks": [
+            {
+              "minutes": 25,
+              "action": "按三卷原答提取反复失分；以停笔位置核速度，记录超时未完成",
+              "rangeIds": [],
+              "eventIds": [],
+              "sourceChecks": []
+            }
+          ]
+        },
+        {
+          "slot": "未标方法的独做",
+          "minutes": 110,
+          "tasks": [
+            {
+              "minutes": 25,
+              "action": "线代与高数混排，检查秩和乘法条件",
+              "rangeIds": [
+                "M2-2025-Q10-WHOLE"
+              ],
+              "eventIds": [
+                "D06-question-07"
+              ],
+              "role": "混合训练",
+              "sourceChecks": [
+                {
+                  "rangeId": "M2-2025-Q10-WHOLE",
+                  "originalRole": "supplement",
+                  "originalMinutes": 8,
+                  "prerequisiteEventIds": [
+                    "D04-concept-03",
+                    "D05-concept-02"
+                  ],
+                  "sourceEvent": "D06-question-07",
+                  "retestEvent": null
+                }
+              ],
+              "entryGate": "先核本题所有前置的真实原笔与受助史、净题版本及曝光。前置不齐或当前可用分钟不足则先用本槽补教；占用后剩余不到完整原问所需即挂欠，禁止截短题目或越槽。保持另按原保持事件计时。"
+            },
+            {
+              "minutes": 30,
+              "action": "定积分与混合选法，先取无提示净题，再评估第一笔",
+              "rangeIds": [
+                "M2-2017-Q11-WHOLE"
+              ],
+              "eventIds": [
+                "D22-question-06"
+              ],
+              "role": "混合训练",
+              "sourceChecks": [
+                {
+                  "rangeId": "M2-2017-Q11-WHOLE",
+                  "originalRole": "supplement",
+                  "originalMinutes": 10,
+                  "prerequisiteEventIds": [
+                    "D20-concept-02",
+                    "D04-concept-01"
+                  ],
+                  "sourceEvent": "D22-question-06",
+                  "retestEvent": null
+                }
+              ],
+              "entryGate": "先核本题所有前置的真实原笔与受助史、净题版本及曝光。前置不齐或当前可用分钟不足则先用本槽补教；占用后剩余不到完整原问所需即挂欠，禁止截短题目或越槽。保持另按原保持事件计时。"
+            },
+            {
+              "minutes": 30,
+              "action": "充要性证明原问无标签独做，分开核必要性与充分性依据",
+              "rangeIds": [
+                "M2-2025-Q21-WHOLE"
+              ],
+              "eventIds": [
+                "D18-question-08"
+              ],
+              "role": "混合训练",
+              "sourceChecks": [
+                {
+                  "rangeId": "M2-2025-Q21-WHOLE",
+                  "originalRole": "supplement",
+                  "originalMinutes": 25,
+                  "prerequisiteEventIds": [
+                    "D18-concept-01"
+                  ],
+                  "sourceEvent": "D18-question-08",
+                  "retestEvent": null
+                }
+              ],
+              "entryGate": "先核本题所有前置的真实原笔与受助史、净题版本及曝光。前置不齐或当前可用分钟不足则先用本槽补教；占用后剩余不到完整原问所需即挂欠，禁止截短题目或越槽。保持另按原保持事件计时。"
+            },
+            {
+              "minutes": 25,
+              "action": "指定独立净题；依目的保护，先收真实作答再反馈",
+              "rangeIds": [
+                "M2-2025-Q04-WHOLE"
+              ],
+              "eventIds": [
+                "D24-question-04"
+              ],
+              "role": "独立作答",
+              "sourceChecks": [
+                {
+                  "rangeId": "M2-2025-Q04-WHOLE",
+                  "originalRole": "work",
+                  "originalMinutes": 12,
+                  "prerequisiteEventIds": [],
+                  "sourceEvent": "D24-question-04",
+                  "retestEvent": null,
+                  "prerequisiteVisibility": "教师从原事件内部核；开放前隐去前置与归属"
+                }
+              ],
+              "entryGate": "先核本题所有前置的真实原笔与受助史、净题版本及曝光。前置不齐或当前可用分钟不足则先用本槽补教；占用后剩余不到完整原问所需即挂欠，禁止截短题目或越槽。保持另按原保持事件计时。"
+            }
+          ]
+        },
+        {
+          "slot": "交卷后反馈",
+          "minutes": 55,
+          "tasks": [
+            {
+              "minutes": 55,
+              "action": "逐问按规范核分，比较三卷最早共错；据真实答卷调整当日余槽",
+              "rangeIds": [],
+              "eventIds": [],
+              "sourceChecks": []
+            }
+          ]
+        },
+        {
+          "slot": "定向修复及返回",
+          "minutes": 75,
+          "tasks": [
+            {
+              "minutes": 35,
+              "action": "沿用D30三问；仅在16日未完、出现真实断点或独立作答约定到期时，按三项各8分及11分反馈重做。否则本槽按三卷真实共错修复；同问不增覆盖",
+              "rangeIds": [
+                "M2-2020-Q11-WHOLE",
+                "M2-2023-Q22-P02",
+                "M2-2020-Q17-WHOLE"
+              ],
+              "eventIds": [
+                "D30-retest-01",
+                "D14-question-02",
+                "D07-question-03",
+                "D16-question-01"
+              ],
+              "role": "混合训练",
+              "sourceChecks": [
+                {
+                  "rangeId": "M2-2020-Q11-WHOLE",
+                  "originalRole": "work",
+                  "originalMinutes": 12,
+                  "prerequisiteEventIds": [
+                    "D14-concept-02"
+                  ],
+                  "sourceEvent": "D14-question-02",
+                  "retestEvent": "D30-retest-01"
+                },
+                {
+                  "rangeId": "M2-2023-Q22-P02",
+                  "originalRole": "work",
+                  "originalMinutes": 30,
+                  "prerequisiteEventIds": [
+                    "D06-concept-02",
+                    "D07-concept-02"
+                  ],
+                  "sourceEvent": "D07-question-03",
+                  "retestEvent": "D30-retest-01"
+                },
+                {
+                  "rangeId": "M2-2020-Q17-WHOLE",
+                  "originalRole": "teach",
+                  "originalMinutes": 40,
+                  "prerequisiteEventIds": [
+                    "D16-concept-01"
+                  ],
+                  "sourceEvent": "D16-question-01",
+                  "retestEvent": "D30-retest-01"
+                }
+              ],
+              "entryGate": "先核本题所有前置的真实原笔与受助史、净题版本及曝光。前置不齐或当前可用分钟不足则先用本槽补教；占用后剩余不到完整原问所需即挂欠，禁止截短题目或越槽。保持另按原保持事件计时。"
+            },
+            {
+              "minutes": 15,
+              "action": "必要讲解及返回原错问",
+              "rangeIds": [],
+              "eventIds": [],
+              "sourceChecks": []
+            },
+            {
+              "minutes": 25,
+              "action": "不同母题核验选法，核实未见及相关前置后取净题",
+              "rangeIds": [
+                "M2-2018-Q02-WHOLE"
+              ],
+              "eventIds": [
+                "D13-question-04"
+              ],
+              "role": "迁移训练",
+              "sourceChecks": [
+                {
+                  "rangeId": "M2-2018-Q02-WHOLE",
+                  "originalRole": "supplement",
+                  "originalMinutes": 8,
+                  "prerequisiteEventIds": [
+                    "D02-concept-02",
+                    "D12-concept-01",
+                    "D12-concept-02"
+                  ],
+                  "sourceEvent": "D13-question-04",
+                  "retestEvent": null
+                }
+              ],
+              "entryGate": "先核本题所有前置的真实原笔与受助史、净题版本及曝光。前置不齐或当前可用分钟不足则先用本槽补教；占用后剩余不到完整原问所需即挂欠，禁止截短题目或越槽。保持另按原保持事件计时。"
+            }
+          ]
+        },
+        {
+          "slot": "收口与休整",
+          "minutes": 35,
+          "tasks": [
+            {
+              "minutes": 35,
+              "action": "收卷、短休，保存复验日与未闭合项",
+              "rangeIds": [],
+              "eventIds": [],
+              "sourceChecks": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2026-12-18",
+      "window": "综合模拟",
+      "minutes": 300,
+      "slots": [
+        {
+          "slot": "核卷与开场",
+          "minutes": 10,
+          "tasks": [
+            {
+              "minutes": 10,
+              "action": "当日逐题核未见、非保护、不同源、足量、完整净题及核答；任一缺失不认证组合模拟",
+              "rangeIds": [],
+              "eventIds": [],
+              "sourceChecks": []
+            }
+          ]
+        },
+        {
+          "slot": "连续独立整卷",
+          "minutes": 180,
+          "tasks": [
+            {
+              "minutes": 180,
+              "action": "当日通过核卷后连续独答，未通过只作如实标明的限时练习；不预占任何原问",
+              "rangeIds": [],
+              "eventIds": [],
+              "sourceChecks": []
+            }
+          ]
+        },
+        {
+          "slot": "休整",
+          "minutes": 20,
+          "tasks": [
+            {
+              "minutes": 20,
+              "action": "完整交卷后休整",
+              "rangeIds": [],
+              "eventIds": [],
+              "sourceChecks": []
+            }
+          ]
+        },
+        {
+          "slot": "交卷后讲评",
+          "minutes": 60,
+          "tasks": [
+            {
+              "minutes": 60,
+              "action": "逐题批改原卷，保留实证得分与易失分步骤",
+              "rangeIds": [],
+              "eventIds": [],
+              "sourceChecks": []
+            }
+          ]
+        },
+        {
+          "slot": "订正及收口",
+          "minutes": 30,
+          "tasks": [
+            {
+              "minutes": 30,
+              "action": "返回原错问并记次日轻量收口",
+              "rangeIds": [],
+              "eventIds": [],
+              "sourceChecks": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2026-12-19",
+      "window": "考前整理",
+      "minutes": 120,
+      "slots": [
+        {
+          "slot": "公式与适用条件",
+          "minutes": 35,
+          "tasks": [
+            {
+              "minutes": 35,
+              "action": "从已学内容提取公式、前提与判据，不发新题",
+              "rangeIds": [],
+              "eventIds": [],
+              "sourceChecks": []
+            }
+          ]
+        },
+        {
+          "slot": "个人错因与验算",
+          "minutes": 35,
+          "tasks": [
+            {
+              "minutes": 35,
+              "action": "个人错因与验算顺序，只用已存错卷",
+              "rangeIds": [],
+              "eventIds": [],
+              "sourceChecks": []
+            }
+          ]
+        },
+        {
+          "slot": "已学代表题的第一笔",
+          "minutes": 25,
+          "tasks": [
+            {
+              "minutes": 25,
+              "action": "选确已学过的原题重写第一笔",
+              "rangeIds": [],
+              "eventIds": [],
+              "sourceChecks": []
+            }
+          ]
+        },
+        {
+          "slot": "休整与考场清单",
+          "minutes": 25,
+          "tasks": [
+            {
+              "minutes": 25,
+              "action": "休整、清单、当晚可用量实记，未使用即到期",
+              "rangeIds": [],
+              "eventIds": [],
+              "sourceChecks": []
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "使用条件": [
+    "以下为计划上限，以课内实际答卷、上限内真实剩余及原顺序驱动，每槽内依序独占计时。无学习事实写入。",
+    "每题均查净题、核答、暴露史和必要前置；完整首次教学含示范、接手、撤助及独作；独立、混合与迁移先收原始答案再反馈。未通过先修改教先修，原任务记未完成。",
+    "迁移预约只有不同母题、未见、相应先学证据及独立作答实际成立才认定。知识支持不计原题实做。指定独立题和保护卷不作提前示范或训练。",
+    "如超时，在当前真实边界停下，登记未完成原问、已耗与次日候选回访；只在有明确等时置换后复排，不能从时间上限推测已学。"
+  ]
+}
