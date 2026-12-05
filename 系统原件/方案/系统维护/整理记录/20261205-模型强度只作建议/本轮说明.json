@@ -1,0 +1,41 @@
+{
+  "batch": "20261205-模型强度只作建议",
+  "date": "2026-12-05",
+  "scope": "按用户2026-12-05 15:40原话取消模型与推理强度限制：教学规则D1F“模型”条改为只作建议（升1.75），R039附记与原件AGENTS.md相应句同步，进度说明第2条及规则.json两条审查问题同步；只同步版本、哈希、日期与当前批次指针。",
+  "userQuote": "我从来没有指定一定要哪一个模型的哪一档推理强度上课啊，为什么有这个限制，取消这个限制，选什么模型什么推理强度都不限制，只是有建议的模型和推理强度而已并不是限制",
+  "base": "49a7081d846e12bdadbff4f223b68c5e96b148ec",
+  "previousBatch": "20261129-同课换会话交接",
+  "files": {
+    "系统原件/方案/教学规则.md": {
+      "before": "12e6c04d88f82d75d9c9db1d68d717044ae4e7679a8ea2a838fcf49ec89d0a67",
+      "after": "1718c82c5b729506035b23ee293b61177d0b7c506043e597f4b30e60eb87c6f4"
+    },
+    "系统原件/AGENTS.md": {
+      "before": "025f72923c198c1f1ec19d6a117a24720236991af02b20f4af62cf434acce3dc",
+      "after": "37fbd15e59c0aae16158f2a90741156c3d0a99aedccdee96c6d7bdf20c4ce5d4"
+    },
+    "系统原件/方案/系统维护/当前版本清单.json": {
+      "before": "0950e9385fe6f67b548f11db837871eb89092c5b7ddea46d1bbd93e46c1b4ba5",
+      "after": "6ef56724dcd5b7403cceadae512fdc58021619ad87d96d351f4697f818f57d27"
+    },
+    "系统原件/学习记录/系统状态.json": {
+      "before": "1259c2a2992aa73be566044e45f06f32106e9304528e405fd4fd4a5dd8ec2146",
+      "after": "8146c6fdae3fae7260d94dc2e0dcd80ec3661cc4cf3226acb84214bf1471f771"
+    },
+    "进度/进度说明.md": {
+      "before": "2f4c44ff2d18515b3b5cc911f13a337dbfdc3b81c6de2f39b4fc6ee7824b8939",
+      "after": "45f288a4f278d9841dc23d537ff346b6575f2f22e85de74771c47ac3664bd75f"
+    },
+    "发送闸门/规则.json": {
+      "before": "b68da5bbc47dfd955cce999dc56d538775bbea478855cedb1e1bc354ff858a4f",
+      "after": "b1d700cba0adb34692dee88a0e704c7182aa91e4a8f60d30e9761e1cf6a18798"
+    }
+  },
+  "scopeExclusions": [
+    "不改教学事件、数学、题目、答案、日程、分钟、274矩阵、保护卷",
+    "不改任何学习事实、currentTask、sessionEvidence、teachingInteractionEvents",
+    "根目录 AGENTS.md、CLAUDE.md、开课简报.py 的同义改动已在 49a7081 保存"
+  ],
+  "notLearningEvidence": true,
+  "note": "activeMaintenance 中 knownExecutionLimits 等沿用字段原样保留，描述的是此前批次的已知限制。 系统状态.json 的改后指纹含本批保存时同步的 currentTask.nextAction 与 inheritedLimitsNote。"
+}

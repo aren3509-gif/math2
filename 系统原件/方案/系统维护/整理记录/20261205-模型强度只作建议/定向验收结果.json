@@ -1,0 +1,14 @@
+{
+  "batch": "20261205-模型强度只作建议",
+  "passed": true,
+  "scope": "本地技术验收：当前叙述核验（含--ready）、仓库续接核验、接收核验--resume、phone_runtime ready、闸门自检与回归。",
+  "checks": {
+    "版本": "教学规则1.75与当前版本清单、系统状态rules、activeMaintenance与lastCompletedMaintenance一致",
+    "改动范围": "只改模型条文与版本元数据，未动数学与学习事实"
+  },
+  "独立复核": {
+    "身份": "Claude 独立子代理流程审查（换人）",
+    "回执目录": "发送闸门/会话/流程审查/"
+  },
+  "notLearningEvidence": true
+}

@@ -2035,6 +2035,12 @@ def run_checks(path, header, body, raw, state, ctx, simulate=False):
         methods = ctx.get('methods', {})
         if not code:
             R.add('闸S29', '讲题或给规范答卷要在头部写“主法：主干方法编号”（选最简单最不易错的主法）')
+        elif code == '无':
+            # 2026-12-05 隔离演练：函数定义域等第1天基础题型不在主干方法表内，诊断核答无合法主法可填
+            if header.get('原题'):
+                R.add('闸S29', '带原题的讲题和核答必须写主干方法表里的主法编号，不能写“主法：无”')
+            elif len(re.sub(r'\s', '', str(header.get('主法说明', '')))) < 8:
+                R.add('闸S29', '“主法：无”只限主干方法表未收的题型：头部须写“主法说明”，说明表里没有哪一类、本稿按什么依据做')
         elif code not in methods:
             R.add('闸S29', f'主法 {code} 不在主干方法表里')
     if '快法' in text:

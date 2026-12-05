@@ -16,6 +16,9 @@ def read(path):
     return json.loads(path.read_text(encoding="utf-8-sig"))
 
 
+CARRY_SLOT = "前日接续"
+
+
 def segments(timing, dates, windows):
     """原课次可以跨多个自然日，同日也可分段。重复片段须回到原记录核清。"""
     by_date = defaultdict(list)
@@ -27,7 +30,13 @@ def segments(timing, dates, windows):
                 raise ValueError(f"请核对第{lesson}课次应试片段的日期和唯一编号：{day} / {label}")
             if not part.get("记录位置") or not part.get("计时依据"):
                 raise ValueError(f"{day} / {label} 缺正式记录位置或计时依据")
-            if part.get("容量槽") not in windows[dates[day]["窗口"]]:
+            carry = part.get("接续前日")
+            if carry is not None:
+                # 用户2026-12-05：前一天没学完的内容次日接着学，接续用时不计入当天正式学习时间（不占当日容量槽和上限）。
+                if (not isinstance(carry, str) or carry not in dates or carry >= day
+                        or part.get("容量槽") != CARRY_SLOT or not str(part.get("接续内容", "")).strip()):
+                    raise ValueError(f"{day} / {label} 的前日接续须写早于当天的“接续前日”日期、容量槽“{CARRY_SLOT}”和“接续内容”")
+            elif part.get("容量槽") not in windows[dates[day]["窗口"]]:
                 raise ValueError(f"{day} / {label} 须绑定该日的一个容量槽")
             window, effective = part["占窗分钟"], part["有效分钟"]
             for value in (window, effective):
@@ -53,9 +62,14 @@ def day_caps(timing, budget):
     return caps
 
 
+def formal(rows):
+    """计入当天正式学习时间的片段；前日接续不计（用户2026-12-05）。"""
+    return [p for p in rows if p.get("接续前日") is None]
+
+
 def check_caps(parts, caps):
     for stamp, rows in parts.items():
-        known = sum(p["占窗分钟"] for p in rows if p["占窗分钟"] is not None)
+        known = sum(p["占窗分钟"] for p in formal(rows) if p["占窗分钟"] is not None)
         if stamp in caps and known > caps[stamp]:
             raise ValueError(f"{stamp} 已登记占窗 {known} 分钟，超过当日上限 {caps[stamp]} 分钟")
 
@@ -224,8 +238,10 @@ def report(day, show_all, evidence_id):
             print(f"{stamp} 已结清　原窗 {budget[stamp]} 分钟，全部未用，占窗及有效教学均为0分钟")
     selected = [d for d in days if d <= today]
     recorded = [p for d in selected for p in parts.get(d, [])]
-    actual_total = minutes(recorded, "有效分钟") if recorded or not closed else "0"
-    print(f"截至查询日已登记的有效分钟　{actual_total}；缺记录日不按计划补算。")
+    actual_total = minutes(formal(recorded), "有效分钟") if formal(recorded) or not closed else "0"
+    carried_total = [p for p in recorded if p.get("接续前日") is not None]
+    print(f"截至查询日已登记的正式有效分钟　{actual_total}；缺记录日不按计划补算。"
+          + (f"另有前日接续有效分钟　{minutes(carried_total, '有效分钟')}（不计入各日正式学习时间）。" if carried_total else ""))
     print(f"原课次用时账的已核累计欠账 {timing['累计欠账分钟']} 分钟；未核时段另记。")
     print(f"正式作答证据 {len(evidence)} 条（含局部接手与订正）。近期卷面与帮助如下。")
     for item in state["formalEvidence"][-3:]:
@@ -239,7 +255,10 @@ def report(day, show_all, evidence_id):
         print(f"到期复验　{review['编号']}　{review['来源证据']}　{review['到期']}　{review['任务']}　{review['容量槽']}")
     if show_all:
         for stamp, row in days.items():
-            actual = minutes(parts.get(stamp, []), "有效分钟") if stamp <= today else "查询日之后"
+            actual = minutes(formal(parts.get(stamp, [])), "有效分钟") if stamp <= today else "查询日之后"
+            carry_day = [p for p in parts.get(stamp, []) if p.get("接续前日") is not None]
+            if carry_day and stamp <= today:
+                actual += f"（另前日接续 {minutes(carry_day, '有效分钟')}）"
             print(f"{stamp}　{budget[stamp]:3}分钟　{row['内容']}　有效分钟 {'0（未开课结清）' if stamp in closed else actual}")
     if today in days:
         row = days[today]
@@ -249,15 +268,20 @@ def report(day, show_all, evidence_id):
         print(f"当日安排　{row['内容']}\n教师动作　{row['教学动作']}\n收口证据　{row['当日核证']}")
         print("当日容量　" + " / ".join(f"{name} {value}" for name, value in windows[row["窗口"]].items()))
         print("原事件取材　" + ("、".join(row["原事件"]) or "按手册核材料清单"))
-        day_parts = parts.get(today, [])
+        all_parts = parts.get(today, [])
+        day_parts = formal(all_parts)
+        carried = [p for p in all_parts if p.get("接续前日") is not None]
         print(f"当日占窗分钟　{minutes(day_parts, '占窗分钟')}　有效分钟　{minutes(day_parts, '有效分钟')}")
+        if carried:
+            print(f"前日接续（不计入当天正式学习时间）　占窗 {minutes(carried, '占窗分钟')}　有效 {minutes(carried, '有效分钟')}　"
+                  + "、".join(f"{p['接续前日']}：{p['接续内容']}" for p in carried))
         if caps[today] != budget[today]:
             grant = timing["一次性容量授权"][today]
             print(f"今日一次性授权　上限 {caps[today]} 分钟（常规 {budget[today]}），授权人 {grant['授权人']}，仅限 {today}，不结转；原因：{grant['原因']}")
         if day_parts and all(p["占窗分钟"] is not None for p in day_parts):
             balance = caps[today] - sum(p["占窗分钟"] for p in day_parts)
             print(f"当日已登记片段结余 {balance} 分钟（逾期不结转）")
-        for part in day_parts:
+        for part in all_parts:
             print(f"片段 {part['片段号']}　{part['容量槽']}　{part['记录位置']}　{part.get('未完及返回', '见所引正式记录')}")
     else:
         print("查询日期在17天窗口以外，当日没有应试排课。")

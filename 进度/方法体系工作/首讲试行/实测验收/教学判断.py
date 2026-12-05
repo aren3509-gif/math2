@@ -124,7 +124,9 @@ def available_slots(schedule,timing,offers,evidence=()):
                 and fact.get("应试日期")==v["到期"])
     for part in parts:
         key=part["日期"],part["容量槽"]
-        used[key]=used.get(key,0)+(part["占窗分钟"] if part["占窗分钟"] is not None else float("inf"))
+        carry=part.get("接续前日")
+        if not (isinstance(carry,str) and carry<part["日期"] and part["容量槽"]=="前日接续" and str(part.get("接续内容","")).strip()):  # 只有合法的前日接续不占当日容量槽（用户2026-12-05）
+            used[key]=used.get(key,0)+(part["占窗分钟"] if part["占窗分钟"] is not None else float("inf"))
         for v in part.get("复验安排",[]):
             key=v["到期"],v["容量槽"]
             # 只有同槽同日的可核支出才能替代此预约。错日收口不能腾出原槽。
