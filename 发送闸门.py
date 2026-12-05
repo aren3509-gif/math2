@@ -1532,7 +1532,8 @@ def intake_progress(state, day, saved_event, events):
     summary = active.get('待发小结')
     if summary and stage in ('段完', '待续讲'):
         return event, prefix + f'当前第{seg}段，等学生回复“继续”后单独发小结和段尾。'
-    waiting = {'待提交':'等待作答提交', '待重做':'等待重新作答', '已交待核':'实际原答已核，接下来取本段规范答卷', '待续讲':'继续本段讲解'}
+    waiting = {'待提交':'等待作答提交', '待重做':'等待重新作答', '已交待核':'实际原答已核，接下来取本段规范答卷', '待续讲':'继续本段讲解',
+               '搁置':'已按用户授权搁置未完，按17天应试日表接续'}
     if stage in waiting and seg:
         return event, prefix + f'当前第{seg}段，{waiting[stage]}。'
     if stage == '段完' and seg:
@@ -1916,7 +1917,11 @@ def run_checks(path, header, body, raw, state, ctx, simulate=False):
         fin = header.get('最终答案', '')
         if fin and norm(paper).count(norm(fin)) > 2:
             R.add('闸S10', '规范答卷结论写了不止一次；一条线，结论只写一次')
-    if typ == '净题':
+    if typ == '净题' and header.get('自编') == '是' and not split_items(header.get('原题', [])) \
+            and header.get('事件') in (ctx.get('应试事件') or []):
+        for message in self_made_clean_problems(body, rl):
+            R.add('闸S11', message)
+    elif typ == '净题':
         extras = clean_extra(header, body, signal=signal, modern_scope=modern_scope)
         if extras:
             R.add('闸S11', '净题只许标准题面与作答要求，不许夹提示或新增讲法：' + '；'.join(extras[:3]))
@@ -2272,6 +2277,29 @@ def current_signal_scope(header, events):
         return None
     ranges, _ = signal_ranges(int(text))
     return ranges[n - 1] if 0 < n <= len(ranges) and header.get('原题') == [ranges[n - 1]] else None
+
+
+def self_made_clean_problems(body, rl):
+    """17天调度的自编净题（诊断、独做、迁移）：只许“自编练习”标题行、题面和标准作答要求，不附图、不带提示词。"""
+    out = []
+    secs = sections(body)
+    names = [name for name, _, value in secs if value.strip()]
+    if names != ['题目', '作答要求']:
+        out.append('自编净题只含【题目与条件】和【作答要求】两节')
+    stem = [l.strip() for l in section_text(secs, '题目').splitlines() if l.strip()]
+    if not stem or not stem[0].startswith('自编练习'):
+        out.append('自编净题第一行写“自编练习。”，说明不是真题')
+    allowed = {_ckey(x) for x in rl.get('净题标准要求', [])}
+    for line in section_text(secs, '作答要求').splitlines():
+        if line.strip() and _ckey(line) not in allowed:
+            out.append('作答要求只用标准说法：' + line.strip()[:30])
+    if IMG_RE.search(body):
+        out.append('自编净题不附图')
+    plain = norm(plain_text(body))
+    for w in rl['净题禁用词']:
+        if norm(w) in plain:
+            out.append(f'净题里出现提示性的话“{w}”；交卷前只发题面和作答要求')
+    return out
 
 
 def clean_extra(header, body, *, signal=None, modern_scope=True):
@@ -2687,6 +2715,8 @@ def check_progress(typ, header, secs, day, event, seg, state, ctx):
             out.append(('闸S19', '课前预写的规范答卷和小总结，要先发针对实际作答的核答反馈（头部“下一步：接规范答卷”）再发'))
         return out
     if typ == '重讲':
+        if pending == '搁置':
+            return [('闸S19', '本段已按用户授权搁置；先用“应试调度 --动作 恢复”接回，不能用重讲另起')]
         if not cur or cur['事件'] != event or cur['段'] != seg:
             out.append(('闸S19', f'重讲对象应是当前段 {cur}'))
         if modern and ev['kind'] in FIXED_KINDS and header.get('本事件完') == '是':
@@ -2704,6 +2734,8 @@ def check_progress(typ, header, secs, day, event, seg, state, ctx):
         return out
     if modern and header.get('续讲') == '是':
         return [('闸S22', '当前没有已核完真实提交的必讲续讲。')]
+    if ctx.get('应试事件') and typ in ('讲解', '净题'):
+        return out + yingshi_order_problems(state, header, typ, event, seg, ctx)
     if typ == '开场':
         first = ids[0] if ids else None
         if event != first:
@@ -3746,7 +3778,7 @@ def check_reviews(path, raw, header, body, secs, typ, ctx, simulate):
                or receipt_version(path, ctx['state'].get('新要求'), typ, actor))
     ctx = dict(ctx, 本稿回执版本=version)
     files = review_files(path, version, actor)
-    need_n = 2 if ctx.get('package') else 1
+    need_n = 2 if ctx.get('package') or ctx.get('应试双审') else 1
     enforce_fresh = (not ctx.get('仅回归') and (not ctx.get('已核历史版本') or ctx.get('当前重放'))
                      and fresh_review_required(ctx['state']))
     records = list(reviewer_records()) if enforce_fresh and files else []
@@ -4367,6 +4399,11 @@ def build_ctx(state, header=None, package=False, actor=None):
         ctx['events'] = day_events(day)
     else:
         ctx['events'] = state.get('情景日表', [])
+    ys = state.get('应试调度')
+    if ys:
+        have = {e['id'] for e in ctx['events']}
+        ctx['events'] = list(ctx['events']) + [e for e in ys.get('事件', []) if e['id'] not in have]
+        ctx['应试事件'] = [e['id'] for e in ys.get('事件', [])]
     if header:
         event = header.get('事件', '')
         ev = next((e for e in ctx['events'] if e['id'] == event), None)
@@ -4471,6 +4508,8 @@ def gate_one(path, state, package=False, simulate=False, expect_next=None, actor
     ctx['仅回归'] = regression
     ctx['接手简报'] = intake
     ctx['全日流程'] = state.get('天', 0) >= 3 and not regression and (replay_version is None or replay_live)
+    ctx['应试双审'] = bool(header.get('类型') in ('讲解', '净题')
+                       and header.get('事件') in (ctx.get('应试事件') or []))
     res = run_checks(path, header, body, raw, state, ctx, simulate=simulate)
     problem = reissue_problem(header, state, historical=replay_version is not None and not replay_live)
     if problem:
@@ -5045,6 +5084,140 @@ def teaching_authority(allow_preparation=False, day=None):
 RESERVED_KINDS = {'repair', 'buffer', 'review_spare', 'retention_buffer'}
 LIVE_KINDS = {'paper', 'paper_teach', 'paper_handoff', 'paper_rebuild', 'error_analysis', 'retest_feedback'}
 FIXED_KINDS = {'opening', 'concept', 'question', 'retest', 'bridge', 'closing'}
+
+# ---------------------------------------------------------------- 应试调度（2026-12-05 用户授权）
+# 17天应试日表决定这一期的任务先后；原30课次事件保留原身份，按日表跨课次调用。
+# 只放开课序：搁置须用户原话，跨课次新讲稿和净题须两份本端独审（同课前封存标准），
+# 数学、审查、冷读、答案隔离、保护题和编号检查一律照旧。
+YS_PLAN = ROOT / '进度/方法体系工作/首讲试行/17天应试日表.json'
+YS_ACTIONS = ('开启', '搁置', '恢复')
+
+
+YS_TASKS = ROOT / '进度/方法体系工作/首讲试行/真题覆盖审计/日表.json'
+
+
+def yingshi_event_ids(date):
+    """截至该日的17天应试事件：先按逐日教学任务的日期、时间槽和任务顺序（含原问事件），
+    再补17天日表“原事件”里同日未列的事件；同一事件取第一次出现的日期。"""
+    plan, tasks = load_json(YS_PLAN, {}), load_json(YS_TASKS, {})
+    detail = {}
+    for day in tasks.get('days', []):
+        for slot in day.get('slots', []):
+            for task in slot.get('tasks', []):
+                detail.setdefault(day['date'], []).extend(task.get('eventIds', []))
+    seq = []
+    dates = sorted({row['日期'] for row in plan.get('逐日', [])} | set(detail))
+    for when in (d for d in dates if str(d) <= str(date)):
+        listed = list(detail.get(when, []))
+        row = next((r for r in plan.get('逐日', []) if r.get('日期') == when), {})
+        listed += [eid for eid in row.get('原事件', []) if eid not in listed]
+        seq.extend((eid, when) for eid in listed)
+    seen, out = set(), []
+    for eid, when in seq:
+        if eid not in seen:
+            seen.add(eid)
+            out.append((eid, when))
+    return out
+
+
+def yingshi_snapshot(date):
+    lessons = {e['id']: e['day'] for e in load_json(SYS / '方案/覆盖与容量/逐日执行事件.json',
+                                                     {'events': []})['events']}
+    out = []
+    for eid, when in yingshi_event_ids(date):
+        if eid not in lessons:
+            raise SystemExit(f'17天日表的 {eid} 不在原事件底账里，停下核对。')
+        row = next((e for e in day_events(lessons[eid]) if e['id'] == eid), None)
+        if row is None:
+            raise SystemExit(f'取不到 {eid} 在原第{lessons[eid]}课次的日表行。')
+        out.append(dict(row, 原课次=lessons[eid], 应试日期=when))
+    return out
+
+
+def apply_yingshi_action(state, act):
+    """开启、搁置、恢复。现场命令与保存重放共用，返回问题说明，空串表示成立。"""
+    kind = act.get('动作')
+    if kind not in YS_ACTIONS:
+        return '未知的应试调度动作'
+    if not isinstance(act.get('原话'), str) or not act['原话'].strip() or not act.get('时间'):
+        return '应试调度动作须有用户原话和时间'
+    if kind == '开启':
+        rows = act.get('事件')
+        if str(act.get('日期', '')) != str(act['时间'])[:10]:
+            return '应试调度只能按开启当天（北京时间）取事件，不能预开以后的日期'
+        if not isinstance(rows, list) or rows != yingshi_snapshot(act['日期']):
+            return '应试事件须与17天日表截至开启当日的整张事件表逐行、逐项、按原顺序一致'
+        state['应试调度'] = {'日期': act['日期'], '原话': act['原话'], '时间': act['时间'],
+                         '事件': copy.deepcopy(rows)}
+        return ''
+    if not state.get('应试调度'):
+        return '先开启应试调度'
+    pos = state.get('位置') or {}
+    where = (act.get('事件'), act.get('段'))
+    if kind == '搁置':
+        if state.get('阶段') not in ('待提交', '待重做') or where != (pos.get('事件'), pos.get('段')):
+            return '只能搁置当前正在等作答的这一段'
+        state.setdefault('搁置', []).append({
+            '事件': where[0], '段': where[1], '阶段': state['阶段'], '待发小结': state.get('待发小结'),
+            '时间': act['时间'], '原话': act['原话'], '状态': '搁置未完'})
+        state['阶段'] = '搁置'
+        state.pop('待发小结', None)
+        return ''
+    entry = next((e for e in state.get('搁置', []) if (e.get('事件'), e.get('段')) == where
+                  and e.get('状态') == '搁置未完'), None)
+    if entry is None:
+        return '没有这一段的搁置记录'
+    if state.get('阶段') in ('待提交', '待重做', '已交待核', '待续讲') or state.get('待发小结'):
+        return '当前段还没办完，不能恢复搁置段'
+    state['位置'] = {'事件': entry['事件'], '段': entry['段']}
+    state['阶段'] = entry['阶段']
+    if entry.get('待发小结'):
+        state['待发小结'] = copy.deepcopy(entry['待发小结'])
+    entry.update(状态='已恢复', 恢复时间=act['时间'], 恢复原话=act['原话'])
+    return ''
+
+
+def yingshi_order_problems(state, header, typ, event, seg, ctx):
+    """应试调度下新一段（讲解、净题）的课序：按17天日表，原课次顺序不再阻断。"""
+    ids = ctx.get('应试事件') or []
+    kinds = {e['id']: e.get('kind') for e in ctx.get('events', [])}
+    finished = state.get('事件已完成', {})
+    if event not in ids:
+        return [('闸S19', f'{event} 不在17天日表截至今日的原事件里')]
+    if kinds.get(event) == 'paper' or kinds.get(event, '').startswith('paper'):
+        return [('闸S19', '整卷只经现行整卷入口发无解答原卷。')]
+    out = []
+    cur = state.get('位置') or {}
+    parked_now = state.get('阶段') == '搁置'
+    if cur.get('事件') == event and not parked_now:
+        if typ == '讲解' and header.get('续讲') == '是':
+            return out
+        if seg != cur.get('段', 0) + 1:
+            out.append(('闸S19', f'段号应为 {cur.get("段", 0) + 1}（上一段是第{cur.get("段")}段）'))
+        return out
+    if any(e.get('事件') == event and e.get('状态') == '搁置未完' for e in state.get('搁置', [])):
+        return [('闸S19', f'{event} 有搁置未完的段，先用“应试调度 --动作 恢复”接回原段，不另起')]
+    if finished.get(event):
+        return [('闸S19', f'{event} 本轮已讲完，复习或复验另按复验入口办理')]
+    sent = [int(e['段']) for e in state.get('放行', []) if e.get('事件') == event
+            and str(e.get('段', '')).isdecimal() and e.get('类型') in ('讲解', '净题', '重讲')]
+    expected = max(sent) + 1 if sent else 1
+    if seg != expected:
+        out.append(('闸S19', f'{event} 应从第{expected}段接着发'))
+    if cur.get('事件') and not parked_now and not completed_event(state, cur['事件']) and not header.get('挪动'):
+        out.append(('闸S19', f'上一事件 {cur["事件"]} 还没讲完（头部“本事件完”未标），换事件须写“挪动：用户原话”'))
+    if kinds.get(event) not in RESERVED_KINDS:
+        started = {e.get('事件') for e in state.get('放行', [])}
+        parked = {e.get('事件') for e in state.get('搁置', [])}
+        skipped = [x for x in ids[:ids.index(event)] if kinds.get(x) not in RESERVED_KINDS
+                   and not finished.get(x) and x not in started and x not in parked]
+        if skipped and not header.get('挪动'):
+            out.append(('闸S19', '跳过了 ' + '、'.join(skipped) + '；挪动要用户同意，头部写“挪动：用户原话”'))
+    if kinds.get(event) == 'retest' and typ != '净题':
+        out.append(('闸S11', '复验事件第一条只能发净题'))
+    if kinds.get(event) in ('question',) and ctx.get('protected_event') and typ != '净题':
+        out.append(('闸S11', '保护题首次只能发净题'))
+    return out
 DAY3_CONCEPTS = PREP_DIR / '第03天/概念段序.json'
 S2_MATERIAL = SYS / '资料/教学备课母本/N1训练与补救'
 SIGNAL_REQUEST = '看到什么信号？用哪个方法码？第一步写什么？只说不做。'
@@ -5408,6 +5581,10 @@ def prepared_draft_route(state, header, events):
     if header.get('预写') == '是':
         return '课前预写规范答卷只能按提交后的正确阶段取用。'
     entry = next((e for e in events if e['id'] == event), None)
+    ys = state.get('应试调度') or {}
+    if (entry and typ in ('净题', '讲解') and not entry['kind'].startswith('paper')
+            and event in [e['id'] for e in ys.get('事件', [])]):
+        return ''   # 17天调度的当场稿：两份本端独审另由 应试双审 强制
     if entry and entry['kind'] in FIXED_KINDS and typ in ('开场','净题','讲解'):
         return f'第{day}天课前成品须用“取”逐件出课，不能从会话草稿改类型或段号跳过。'
     if entry and entry['kind'] == 'paper' and typ in ('开场', '净题', '讲解', '核答', '重讲'):
@@ -5550,6 +5727,8 @@ def next_prepared_material(plan, drafts, state, *, user_choice=''):
     current = state.get('位置') or {}
     if phase in ('待提交','待重做'):
         raise SystemExit('当前接手或净题仍待真实提交，请先等用户并针对原答当场核答。')
+    if phase == '搁置':
+        raise SystemExit('当前段已按用户授权搁置：按17天日表用 核 发两份独审的当场稿，或先“应试调度 --动作 恢复”。')
     by_slot = {}
     for path, header, body in drafts:
         by_slot.setdefault(draft_slot(header), []).append((path, header, body))
@@ -5744,6 +5923,35 @@ def release_permission(state, header, args):
                                       getattr(args, '回复流水', None))
     except ValueError as exc:
         raise SystemExit(str(exc)) from exc
+
+
+def cmd_yingshi(args):
+    state = current_session()
+    opened = [str(x.get('时间', '')) for x in (state or {}).get('开课记录', []) if isinstance(x, dict)]
+    if (not state or not state.get('已开课') or int(state.get('天', 0)) < 3
+            or not opened or max(opened)[:10] != now()[:10]):
+        raise SystemExit('先按用户今天的开课口令开课，再办理应试调度。')
+    teaching_authority()
+    act = {'动作': args.动作, '时间': now(), '原话': args.原话.strip()}
+    if args.动作 == '开启':
+        act['日期'] = now()[:10]
+        if args.日期 and args.日期 != act['日期']:
+            raise SystemExit('应试调度只能按今天（北京时间）开启，不能预开以后的日期。')
+        act['事件'] = yingshi_snapshot(act['日期'])
+    else:
+        pos = state.get('位置') or {}
+        act['事件'] = args.事件 or pos.get('事件')
+        act['段'] = args.段 if args.段 is not None else pos.get('段')
+    problem = apply_yingshi_action(state, act)
+    if problem:
+        raise SystemExit(problem)
+    state.setdefault('应试调度记录', []).append(act)
+    save_session(state)
+    if args.动作 == '开启':
+        print('应试调度已开启（' + act['日期'] + '）：' + '、'.join(
+            f"{r['id']}（原第{r['原课次']}课次，{r['应试日期']}）" for r in act['事件']))
+    else:
+        print(f"{args.动作}：{act['事件']} 第{act['段']}段；当前阶段 {state.get('阶段')}")
 
 
 def cmd_check(args, register=True):
@@ -7082,9 +7290,13 @@ def reconcile_problems(state):
         return probs + [f'取不到第{state["天"]}天日表，无法对账']
     ids = [e['id'] for e in events]
     kinds = {e['id']: e.get('kind') for e in events}
+    for row in ((state or {}).get('应试调度') or {}).get('事件', []):
+        if row['id'] not in kinds:
+            kinds[row['id']] = row.get('kind')
+    ys_ids = [r['id'] for r in ((state or {}).get('应试调度') or {}).get('事件', []) if r['id'] not in ids]
     teach = [e for e in releases if e.get('类型') != '事务']   # 事务不算任何事件的过闸
     released = {e.get('事件') for e in teach}
-    for eid in sorted((mentioned & set(ids)) - released):
+    for eid in sorted((mentioned & set(ids + ys_ids)) - released):
         probs.append(f'对账不符：学习记录写了本日事件 {eid}，放行记录里却没有这个事件的过闸消息（没过闸就发了，或记错事件）')
     # 同一条核答只支持一个新 F 号，且必须对上新记录中的完整原答和明确写出的事件。
     answered = [e for e in new_rel if e.get('类型') == '核答' and not e.get('预写') and e.get('学生原答')]
@@ -7140,7 +7352,7 @@ def new_releases(state):
     return session_releases(state)[len(session_releases(saved_session(state))):]
 
 
-SESSION_METADATA = ('开课记录', '新要求')
+SESSION_METADATA = ('开课记录', '新要求', '应试调度记录')
 
 
 def session_seed(day):
@@ -7150,10 +7362,27 @@ def session_seed(day):
             '本次已讲': [], '已复习': [], '新要求': [], '收口建议次数': 0, '事件已完成': {}}
 
 
-def match_session_state(derived, recorded):
+def match_session_state(derived, recorded, upper=None):
     """位置、阶段等只由已验证的前一状态和草稿推进。开课原话、课中新要求只能依序追加。"""
     if not isinstance(recorded, dict):
         return False
+    old_log, new_log = derived.get('应试调度记录', []), recorded.get('应试调度记录', [])
+    if not isinstance(new_log, list) or new_log[:len(old_log)] != old_log:
+        return False
+    stamps = [str(x.get('时间', '')) for x in derived.get('开课记录', []) + old_log if isinstance(x, dict)]
+    floor = max(stamps, default='')
+    for act in new_log[len(old_log):]:
+        when = str(act.get('时间', '')) if isinstance(act, dict) else ''
+        # 调度动作的时间须晚于此前开课与调度记录、早于其后的放行和保存时刻，不能事后预开以后的日期。
+        if not when or when < floor or when > (upper or now()):
+            return False
+        opened = [str(x.get('时间', '')) for x in recorded.get('开课记录', []) if isinstance(x, dict)
+                  and str(x.get('时间', '')) <= when]
+        if not opened or max(opened)[:10] != when[:10]:
+            return False   # 调度动作须在同一天的开课之后
+        floor = when
+        if apply_yingshi_action(derived, copy.deepcopy(act)):
+            return False
     if {k: v for k, v in derived.items() if k not in SESSION_METADATA} != {
             k: v for k, v in recorded.items() if k not in SESSION_METADATA}:
         return False
@@ -7208,7 +7437,7 @@ def replay_problems(state):
             return probs + [f'第{i + 1}次放行的课堂条号与草稿或历史放行不符']
         legacy = legacy_release_module(state, e)
         pre = e.get('前态')
-        if not match_session_state(derived, pre):
+        if not match_session_state(derived, pre, upper=e.get('时间')):
             restarted = restart_state(pre, seed) if active_from < i <= archived else None
             if restarted is None:
                 return probs + [f'放行第{e.get("序号")}条前态与开课位置或上一条放行后状态不连续']
@@ -8218,7 +8447,9 @@ def case_state(header):
             '阶段': header.get('情景阶段'), '本次已讲': split_items(header.get('情景本次已讲', '')),
             '已复习': split_items(header.get('情景已复习', '')), '新要求': json.loads(header.get('情景新要求', '[]')),
             '收口建议次数': int(header.get('情景收口次数', 0) or 0),
-            '事件已完成': json.loads(header.get('情景已完成', '{}'))}
+            '事件已完成': json.loads(header.get('情景已完成', '{}')),
+            **({'应试调度': json.loads(header['情景应试调度'])} if header.get('情景应试调度') else {}),
+            **({'搁置': json.loads(header['情景搁置'])} if header.get('情景搁置') else {})}
 
 
 _CANARY_IDS = {}
@@ -8377,6 +8608,12 @@ def main():
         p.add_argument('草稿', nargs='+')
         p.add_argument('--原话', help='单独发小结或按段尾开始下一段时填写本次学生原话')
         p.add_argument('--回复流水', help='本次回复所接的课次:段尾放行流水')
+    p = sub.add_parser('应试调度', help='用户授权后开启17天调度、搁置或恢复一段（只改课序，不放宽质量检查）')
+    p.add_argument('--原话', required=True, help='用户本次授权的原话')
+    p.add_argument('--动作', choices=YS_ACTIONS, default='开启')
+    p.add_argument('--日期', help='开启时的北京时间日期，默认今天')
+    p.add_argument('--事件')
+    p.add_argument('--段', type=int)
     p = sub.add_parser('审查包')
     p.add_argument('草稿', nargs='+')
     p.add_argument('--封存', action='store_true')
@@ -8456,6 +8693,8 @@ def main():
         print(f'教师指令读取失败，继续只读诊断：{exc}', file=sys.stderr)
     if a.cmd == '开课':
         cmd_open(a)
+    elif a.cmd == '应试调度':
+        cmd_yingshi(a)
     elif a.cmd == '核':
         cmd_check(a, True)
     elif a.cmd == '试':

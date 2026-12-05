@@ -40,6 +40,45 @@ def segments(timing, dates, windows):
     return by_date
 
 
+def day_caps(timing, budget):
+    """各日上限：日表原窗；用户一次性授权只对写明的那一天有效，不结转、不延续到别日。"""
+    caps = dict(budget)
+    for stamp, grant in timing.get("一次性容量授权", {}).items():
+        if (stamp not in budget or grant.get("适用日期") != stamp or type(grant.get("上限分钟")) is not int
+                or not budget[stamp] < grant["上限分钟"] <= 900 or not str(grant.get("授权人", "")).strip()
+                or not str(grant.get("原话", "")).strip() or not str(grant.get("原因", "")).strip()
+                or stamp in timing.get("应试未开课结清", {})):
+            raise ValueError(f"{stamp} 的一次性容量授权须写适用日期、授权人、原话、原因，上限在原窗与900分钟之间")
+        caps[stamp] = grant["上限分钟"]
+    return caps
+
+
+def check_caps(parts, caps):
+    for stamp, rows in parts.items():
+        known = sum(p["占窗分钟"] for p in rows if p["占窗分钟"] is not None)
+        if stamp in caps and known > caps[stamp]:
+            raise ValueError(f"{stamp} 已登记占窗 {known} 分钟，超过当日上限 {caps[stamp]} 分钟")
+
+
+def gate_schedule(history):
+    """闸门会话里的17天调度：已开启的事件、搁置段与原课次身份。"""
+    ys = history.get("应试调度")
+    if not ys:
+        return
+    done = history.get("事件已完成", {})
+    where = history.get("位置") or {}
+    marks = []
+    for row in ys.get("事件", []):
+        parked = any(e.get("事件") == row["id"] and e.get("状态") == "搁置未完" for e in history.get("搁置", []))
+        flag = ("已讲完" if done.get(row["id"]) else "进行中" if where.get("事件") == row["id"] and history.get("阶段") != "搁置"
+                else "搁置未完" if parked else "未开始")
+        marks.append(f"{row['id']}（原第{row['原课次']}课次，{row['应试日期']}，{flag}）")
+    print(f"17天调度（{ys['日期']}开启）　" + "、".join(marks))
+    for item in history.get("搁置", []):
+        print(f"搁置　{item['事件']} 第{item['段']}段　{item['状态']}　原阶段{item['阶段']}　{item['时间']}　原话：{item['原话']}")
+    print(f"闸门停点　{where.get('事件')} 第{where.get('段')}段　阶段 {history.get('阶段')}")
+
+
 def minutes(parts, field):
     if not parts:
         return "未登记"
@@ -151,6 +190,7 @@ def report(day, show_all, evidence_id):
     print(f"最新正式记录　第{lesson}课次　{task['currentEventId']}　最后证据 {task['lastEvidence']}")
     print(f"当前任务　{task['status']}\n接续动作　{task['nextAction']}")
     print(f"本检出所载持有端　{lock['holder'] or '空闲'}（远端及本会话凭据另核）")
+    gate_schedule(history)
     if releases:
         last = releases[-1]
         number = last.get("课堂条号", last["序号"])
@@ -169,6 +209,8 @@ def report(day, show_all, evidence_id):
     budget = {k: sum(windows[v["窗口"]].values()) for k, v in days.items()}
     if len(days) != len(plan["逐日"]) or sum(budget.values()) != plan["总预算分钟"]:
         raise ValueError("日表日期重复或总预算不符")
+    caps = day_caps(timing, budget)
+    check_caps(parts, caps)
     future = sum(n for d, n in budget.items() if d > today)
     print(f"日历预算 {sum(budget.values())} 分钟　自查询日起含当日的计划上限 {future + budget.get(today, 0)} 分钟　查询日之后的计划窗 {future} 分钟")
     closed = {}
@@ -209,8 +251,11 @@ def report(day, show_all, evidence_id):
         print("原事件取材　" + ("、".join(row["原事件"]) or "按手册核材料清单"))
         day_parts = parts.get(today, [])
         print(f"当日占窗分钟　{minutes(day_parts, '占窗分钟')}　有效分钟　{minutes(day_parts, '有效分钟')}")
+        if caps[today] != budget[today]:
+            grant = timing["一次性容量授权"][today]
+            print(f"今日一次性授权　上限 {caps[today]} 分钟（常规 {budget[today]}），授权人 {grant['授权人']}，仅限 {today}，不结转；原因：{grant['原因']}")
         if day_parts and all(p["占窗分钟"] is not None for p in day_parts):
-            balance = budget[today] - sum(p["占窗分钟"] for p in day_parts)
+            balance = caps[today] - sum(p["占窗分钟"] for p in day_parts)
             print(f"当日已登记片段结余 {balance} 分钟（逾期不结转）")
         for part in day_parts:
             print(f"片段 {part['片段号']}　{part['容量槽']}　{part['记录位置']}　{part.get('未完及返回', '见所引正式记录')}")

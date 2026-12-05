@@ -344,9 +344,16 @@ def run(root):
     plan=read(root/"进度/方法体系工作/首讲试行/17天应试日表.json")
     timing=read(root/"系统原件/学习记录/每日实际用时.json")
     stamp=lambda n:{"日期":"2026-12-05","容量槽":"提取","分钟":n}
-    assert available_slots(plan,timing,[stamp(8)])[("2026-12-05","提取")]==8
-    refuse(lambda:available_slots(plan,timing,[stamp(21)]))
-    refuse(lambda:available_slots(plan,timing,[dict(stamp(1),日期="2026-12-03")]))
+    # 常规日按槽核；用户2026-12-05给的一次性容量授权另测，不让它改变常规日的反例。
+    usual={k:v for k,v in timing.items() if k!="一次性容量授权"}
+    assert available_slots(plan,usual,[stamp(8)])[("2026-12-05","提取")]==8
+    refuse(lambda:available_slots(plan,usual,[stamp(21)]))
+    refuse(lambda:available_slots(plan,usual,[dict(stamp(1),日期="2026-12-03")]))
+    grant=timing.get("一次性容量授权",{}).get("2026-12-05")
+    if grant:
+        assert available_slots(plan,timing,[stamp(21)])[("2026-12-05","提取")]==21
+        refuse(lambda:available_slots(plan,timing,[stamp(grant["上限分钟"]+1)]),"一次性授权")
+        refuse(lambda:available_slots(plan,timing,[dict(stamp(1),日期="2026-12-03")]))
     caps=[sum(plan["窗口"][d["窗口"]].values()) for d in plan["逐日"] if d["日期"]>="2026-12-04"]
     assert len(caps)==16 and sum(caps)==4620 and caps[0]==300 and sum(caps[1:])==4320
     protection=scan_protection(root)

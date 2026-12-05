@@ -141,7 +141,17 @@ def available_slots(schedule,timing,offers,evidence=()):
             raise ValueError("请核对容量槽、日期及唯一分配")
         key=d,s
         cap=schedule["窗口"][rows[d]["窗口"]][s]
-        if d in timing.get("应试未开课结清",{}) or n>cap-used.get(key,0)-held.get(key,0):
+        grant=timing.get("一次性容量授权",{}).get(d)
+        if grant is not None and (grant.get("适用日期")!=d or type(grant.get("上限分钟")) is not int
+                or not sum(schedule["窗口"][rows[d]["窗口"]].values())<grant["上限分钟"]<=900
+                or not all(str(grant.get(k,"")).strip() for k in ("授权人","原话","原因"))):
+            raise ValueError("一次性容量授权须写适用日期、授权人、原话、原因，上限在原窗与900分钟之间")
+        if grant:   # 当日一次性授权：只核整日总量，槽位比例不再限死；不延及别日
+            day_used=sum(v for (dd,_),v in used.items() if dd==d)+sum(v for (dd,_),v in held.items() if dd==d)
+            day_used+=sum(v for (dd,_),v in result.items() if dd==d)
+            if d in timing.get("应试未开课结清",{}) or n>grant["上限分钟"]-day_used:
+                raise ValueError("拟排分钟超出当日一次性授权容量")
+        elif d in timing.get("应试未开课结清",{}) or n>cap-used.get(key,0)-held.get(key,0):
             raise ValueError("拟排分钟超出真实可分配容量")
         result[key]=n
     return result

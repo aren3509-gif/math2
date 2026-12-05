@@ -1,0 +1,488 @@
+# 应试兼容整改·定稿代码全套测试原始输出（2026-12-05 12:0x，脚本 /tmp/ft/run_all.sh 一次跑完；全部在隔离副本；审查回执为测试夹具，未进正式仓库）
+
+正式检出 HEAD 160fbae；发送闸门.py sha256 151f27930bed1cff7a698c7fa2c90433baa125acba1ffa91d12a91bb518a027c；执行台 sha256 11fac17c468fe19c4a3e039aca1a601413fa604e1a3d298398f3544da88bbc1c；教学判断 sha256 9f277f4e9dcf074c38cff55c720121dce48b23608c75a4c3e2bd692aacb93d28
+
+=================== 单元测试 units.py（命令：python3 -B /tmp/ft/units.py，在正式工作区副本）
+# 一、开启与搁置（A，J37）
+A0 截至12-05的17天事件： D03-concept-03(2026-12-03)、D04-concept-03(2026-12-03)、D03-repair-01(2026-12-03)、D03-question-01(2026-12-04)、D03-question-04(2026-12-04)、D02-concept-02(2026-12-04)、D13-concept-02(2026-12-04)、D13-concept-03(2026-12-04)、D13-question-03(2026-12-04)、D13-concept-04(2026-12-04)、D02-question-01(2026-12-04)、D02-concept-03(2026-12-04)、D03-concept-01(2026-12-05)、D03-question-07(2026-12-05)、D04-concept-02(2026-12-05)、D04-question-01(2026-12-05)、D04-concept-01(2026-12-05)、D05-concept-01(2026-12-05)、D05-question-06(2026-12-05)、D21-concept-01(2026-12-05)、D04-question-02(2026-12-05)、D05-question-03(2026-12-05)
+A1 正常开启后搁置原A → 成立
+A2 未开启先搁置 → 先开启应试调度
+A3 搁置无原话 → 应试调度动作须有用户原话和时间
+A4 搁置后：阶段 搁置 ｜放行条数不变 True ｜已完成不变 True ｜搁置 搁置未完 ｜待发小结已收存 True
+A5 已搁置再搁置 → 只能搁置当前正在等作答的这一段
+A6 → 当前段还没办完，不能恢复搁置段
+A7 段完后恢复 → 成立 {'事件': 'D03-concept-03', '段': 5} 待提交 待发小结已接回
+A8 恢复无原话 → 应试调度动作须有用户原话和时间
+# 二、开启记录防伪（J37 b、c）
+X1 预开12-19（时间仍12-05） → 应试调度只能按开启当天（北京时间）取事件，不能预开以后的日期
+X2 改原问事件种类、清空原题范围 → 应试事件须与17天日表截至开启当日的整张事件表逐行、逐项、按原顺序一致
+X3 改原课次 → 应试事件须与17天日表截至开启当日的整张事件表逐行、逐项、按原顺序一致
+X4 加入整卷事件 → 应试事件须与17天日表截至开启当日的整张事件表逐行、逐项、按原顺序一致
+X5 只留一项 → 应试事件须与17天日表截至开启当日的整张事件表逐行、逐项、按原顺序一致
+X6 整表倒序 → 应试事件须与17天日表截至开启当日的整张事件表逐行、逐项、按原顺序一致
+# 三、保存重放（篡改与时间）
+Y0 正常开启+搁置 → 重放一致
+Y1 停点改段完 → 重放不一致，拒保存
+Y2 搁置改已完成 → 重放不一致，拒保存
+Y3 删搁置记录 → 重放不一致，拒保存
+Y4 记录里改事件种类 → 重放不一致，拒保存
+Y5 时间日期一起写12-19并带当日整表：apply → 成立
+Y5 同上保存重放 → 重放不一致，拒保存
+Y6 开启时间05:00（早于当天05:48开课） → 重放不一致，拒保存
+Y7 开启时间12-04 10:00 → 重放不一致，拒保存
+Y8 正常开启，但其后放行时间早于开启 → 重放不一致，拒保存
+Y9 当天没有开课记录、07:10开启、其后放行08:00（只靠同日开课规则拦）→ 重放不一致，拒保存 ｜apply: 成立
+# 四、课序（B、C、H）
+B1 搁置后发诊断 D03-repair-01 净题 → 课序通过 ｜两份独审
+B2 越过12-03、12-04首项直接到原第13课次 D13-concept-02 → ['跳过了 D04-concept-03、D03-question-01、D03-question-04、D02-concept-02；挪动要用户同意，头部写“挪动：用户原话”'] ｜两份独审
+B3 同上写挪动原话 → 课序通过 ｜两份独审
+B4 原课次日表外的 D06-concept-02 → ['D06-concept-02 不在17天日表截至今日的原事件里'] 
+B5 17天首项 D04-concept-03 第1段 → 课序通过 ｜两份独审
+B6 D04-concept-03 从第2段开始 → ['D04-concept-03 应从第1段接着发'] ｜两份独审
+Z1 搁置段对原A发重讲 → ['本段已按用户授权搁置；先用“应试调度 --动作 恢复”接回，不能用重讲另起'] 
+C1 原课次日表下一项 D03-question-01（17天排在12-04，原题须写） → ['D03-question-01 是原题事件，头部“原题”要写日表登记的 M2-2016-Q14-WHOLE（据此核题干完整和题目保护）', '跳过了 D04-concept-03；挪动要用户同意，头部写“挪动：用户原话”'] ｜两份独审
+H3 12月4日矩阵 D02-concept-03（前面事件完成后） → 课序通过 ｜两份独审
+H4a 12月5日原函数 D03-concept-01（原第4课次） → 课序通过 ｜两份独审
+H4b 12月5日线性方程组 D04-concept-02（越过12-05前项） → ['跳过了 D03-concept-01、D03-question-07；挪动要用户同意，头部写“挪动：用户原话”'] ｜两份独审
+H4c 同上写挪动原话 → 课序通过 ｜两份独审
+C2 未开启应试调度（旧行为）发 D02-concept-02 → ['本段小结尚未收到继续并单独放行，不能提前总结或开始下一段。'] 
+C3 12-06开启时新增事件： ['D06-question-04', 'D06-concept-02', 'D07-concept-02', 'D07-question-03', 'D09-concept-01', 'D12-question-03', 'D10-concept-01', 'D10-question-02', 'D07-concept-01', 'D07-question-09', 'D06-question-03', 'D06-question-02', 'D06-concept-01']
+# 五、教学判断（E）与授权核对（D9—D12）
+E 矩阵：依据 ['F032', 'F038', 'F043', 'F044'] ｜首个动作： 指着具体行列配对，只核有疑问的一格；将左右乘各写一行，先确认因子的次序再算数。 ｜新格式证据 []
+E 复合函数：依据 ['F010', 'F017', 'F018'] ｜首个动作： 先画输入链 x → 内层值 u → 外层输出；把 u 与 u′ 分在两栏，先让学生指认本题的 u。 ｜新格式证据 []
+E 极限条件：依据 ['F004', 'F011'] ｜首个动作： 对齐写两行极限式，把仍在取极限的量圈出；再写替换依据和邻域条件。 ｜新格式证据 []
+E 推导依据：依据 ['F007', 'F031', 'F033'] ｜首个动作： 在相邻两行之间留一个理由栏，请说明对任意输入、非零条件或定理前提中哪一条允许这一步。 ｜新格式证据 []
+
+=================== 容量与复验 units2.py（命令：python3 -B /tmp/ft/units2.py）
+正式授权条目： {"适用日期": "2026-12-05", "上限分钟": 900, "授权人": "学生本人（用户）", "原话": "今天的实际时间上限是15小时，即900分钟。", "原因": "用户要求今天学完17天计划12月3日至5日的任务；只对当天有效，12月6日起恢复每日300分钟，12月3日、4日未用分钟不结转，教师后台、备课、审查和等待不计学习时间", "记录时间": "2026-12-05T05:42:00+08:00"}
+# 六、容量（D）
+D1 有授权、登记900分钟 → 返回码0｜日历预算 4920 分钟　自查询日起含当日的计划上限 4320 分钟　查询日之后的计划窗 4020 分钟｜2026-12-03 已结清　原窗 300 分钟，全部未用，占窗及有效教学均为0分钟｜今日一次性授权　上限 900 分钟（常规 300），授权人 学生本人（用户），仅限 2026-12-05，不结转；原因：用户要求今天学完17天计划12月3日至5日的任务；只对当天有效，12月6日起恢复每日300分钟，12月3日、4日未用分钟不结转，教师后台、备课、审查和等待不计学习时间｜当日已登记片段结余 0 分钟（逾期不结转）
+D2 有授权、登记901分钟 → 返回码1｜执行台无法确认当前记录，请教师核对原件：2026-12-05 已登记占窗 901 分钟，超过当日上限 900 分钟
+D3 无授权、登记301分钟 → 返回码1｜执行台无法确认当前记录，请教师核对原件：2026-12-05 已登记占窗 301 分钟，超过当日上限 300 分钟
+D4 有授权，查12月6日 → 返回码0｜日历预算 4920 分钟　自查询日起含当日的计划上限 4020 分钟　查询日之后的计划窗 3720 分钟｜2026-12-03 已结清　原窗 300 分钟，全部未用，占窗及有效教学均为0分钟
+D5 键与适用日期不一致 → 返回码1｜执行台无法确认当前记录，请教师核对原件：2026-12-06 的一次性容量授权须写适用日期、授权人、原话、原因，上限在原窗与900分钟之间
+D6 授权超过900 → 返回码1｜执行台无法确认当前记录，请教师核对原件：2026-12-05 的一次性容量授权须写适用日期、授权人、原话、原因，上限在原窗与900分钟之间
+D7 授权缺原话 → 返回码1｜执行台无法确认当前记录，请教师核对原件：2026-12-05 的一次性容量授权须写适用日期、授权人、原话、原因，上限在原窗与900分钟之间
+D8 给已结清的12月3日补授权 → 返回码1｜执行台无法确认当前记录，请教师核对原件：2026-12-03 的一次性容量授权须写适用日期、授权人、原话、原因，上限在原窗与900分钟之间
+D9 正式授权排600 → {('2026-12-05', '首讲示范'): 600}
+D10 授权两槽合计901 → 拒绝： 拟排分钟超出当日一次性授权容量
+D11 上限改5000排4000 → 拒绝： 一次性容量授权须写适用日期、授权人、原话、原因，上限在原窗与900分钟之间
+D12 键12-06、适用日期12-05 → 拒绝： 一次性容量授权须写适用日期、授权人、原话、原因，上限在原窗与900分钟之间
+D13 缺授权人 → 拒绝： 一次性容量授权须写适用日期、授权人、原话、原因，上限在原窗与900分钟之间
+D14 无授权，12-06首讲示范150 → 拒绝： 拟排分钟超出真实可分配容量
+# 七、预约复验（E、R1）
+E 输入 {"来源证据": "F044", "实际学习日期": "2026-12-05", "可分配": [{"日期": "2026-12-06", "容量槽": "提取", "分钟": 10}]}
+E 用11月的F044按12-05预约 → 返回码 1 ｜ ValueError: 复验须绑定同知识点及同一实际学习日期的正式原答
+R1 临时加入的模拟证据： {"id": "F999", "event": "D03-repair-01", "day": 3, "task": "隔离测试模拟作答", "result": "模拟", "support": "无", "path": "作答照片/隔离测试.jpg", "应试能力观察": {"知识点": "矩阵", "行为": "作答", "日期": "2026-12-05", "原答": "作答照片/隔离测试.jpg", "母题": "隔离测试母题", "正确": true, "有帮助": false, "看过答案": false, "此前未见": true}}
+R1 输入： {"来源证据": "F999", "实际学习日期": "2026-12-05", "可分配": [{"日期": "2026-12-06", "容量槽": "提取", "分钟": 10}, {"日期": "2026-12-08", "容量槽": "提取", "分钟": 10}, {"日期": "2026-12-12", "容量槽": "当卷原排复练与余量", "分钟": 10}]}
+R1 命令：python3 -B 进度/方法体系工作/首讲试行/实测验收/教学判断.py --repo . --领域 矩阵 --复验 /tmp/ft/retest_f999.json
+R1 返回码 0 ｜预约输出：
+[
+  {
+    "原候选日": "2026-12-06",
+    "到期": "2026-12-06",
+    "容量槽": "提取",
+    "已预约分钟": 8
+  },
+  {
+    "原候选日": "2026-12-08",
+    "到期": "2026-12-08",
+    "容量槽": "提取",
+    "已预约分钟": 8
+  },
+  {
+    "原候选日": "2026-12-12",
+    "到期": "2026-12-12",
+    "容量槽": "未获容量",
+    "已预约分钟": 0
+  }
+]
+
+还原后系统状态与备份一致： True ｜用时账一致： True
+
+=================== 端到端预演 chain2.sh（新会话接管、开启、搁置、接手报告、诊断、跨课次、保存读回、新会话恢复、未开课拒绝）
+## H0 新会话接管（隔离）
+"passed": true
+## A 开启前搁置
+先开启应试调度
+## A 开启
+应试调度已开启（2026-12-05）：D03-concept-03（原第3课次，2026-12-03）、D04-concept-03（原第3课次，2026-12-03）、D03-repair-01（原第3课次，2026-12-03）、D03-question-01（原第3课次，2026-12-04）、D03-question-04（原第3课次，2026-12-04）、D02-concept-02（原第2课次，2026-12-04）、D13-concept-02（原第13课次，2026-12-04）、D13-concept-03（原第13课次，2026-12-04）、D13-question-03（原第13课次，2026-12-04）、D13-concept-04（原第13课次，2026-12-04）、D02-question-01（原第2课次，2026-12-04）、D02-concept-03（原第2课次，2026-12-04）、D03-concept-01（原第4课次，2026-12-05）、D03-question-07（原第4课次，2026-12-05）、D04-concept-02（原第3课次，2026-12-05）、D04-question-01（原第3课次，2026-12-05）、D04-concept-01（原第4课次，2026-12-05）、D05-concept-01（原第5课次，2026-12-05）、D05-question-06（原第6课次，2026-12-05）、D21-concept-01（原第21课次，2026-12-05）、D04-question-02（原第4课次，2026-12-05）、D05-question-03（原第5课次，2026-12-05）
+## A 搁置前发诊断
+  [闸S19] 本段小结尚未收到继续并单独放行，不能提前总结或开始下一段。
+## A 无原话搁置
+发送闸门.py 应试调度: error: the following arguments are required: --原话
+## A 搁置
+搁置：D03-concept-03 第5段；当前阶段 搁置
+放行不变 True | 事件已完成不变 True | 阶段 搁置 | 搁置 搁置未完
+## 刷新简报与接手报告
+- 本课接续：上次教学放行第17条（重讲）。当前第5段，已按用户授权搁置未完，按17天应试日表接续。
+- 17天调度（2026-12-05开启，任务先后以此为准；原30课次停点仍为 D03-concept-03）：D03-concept-03（原第3课次·2026-12-03）、D04-concept-03（原第3课次·2026-12-03）、D03-repair-01（原第3课次·2026-12-03）、D03-question-01（原第3课次·2026-12-04）、D03-question-04（原第3课次·2026-12-04）、D02-concept-02（原第2课次·2026-12-04）、D13-concept-02（原第13课次·2026-12-04）、D13-concept-03（原第13课次·2026-12-04）、D13-question-03（原第13课次·2026-12-04）、D13-concept-04（原第13课次·2026-12-04）、D02-question-01（原第2课次·2026-12-04）、D02-concept-03（原第2课次·2026-12-04）、D03-concept-01（原第4课次·2026-12-05）、D03-question-07（原第4课次·2026-12-05）、D04-concept-02（原第3课次·2026-12-05）、D04-question-01（原第3课次·2026-12-05）、D04-concept-01（原第4课次·2026-12-05）、D05-concept-01（原第5课次·2026-12-05）、D05-question-06（原第6课次·2026-12-05）、D21-concept-01（原第21课次·2026-12-05）、D04-question-02（原第4课次·2026-12-05）、D05-question-03（原第5课次·2026-12-05）
+- 搁置：D03-concept-03 第5段（搁置未完，原阶段待提交）。搁置不等于完成或掌握；后续真题需要时用“发送闸门.py 应试调度 --动作 恢复”接回。
+下列交接及学习记录引文作历史对账。引文的“发开场”安排限于本轮开场尚未放行时；此次以本课接续为准。
+通过：发送闸门/会话/草稿/第03天/69-接手报告.md
+需读改动的规则文件：AGENTS.md、CLAUDE.md、协作入口.md、开课简报.py、进度/进度说明.md、进度/讲课框架.md、发送闸门/说明.md、发送闸门/规则.json、系统原件/AGENTS.md、系统原件/方案/教学规则.md、系统原件/方案/30天带学规划.md、系统原件/方案/每日教学安排.md、系统原件/方案/课堂执行/正式教学新会话交接.md、系统原件/方案/课堂执行/课堂发送前核对.md、系统原件/方案/课堂执行/教学执行与接续检查.md、系统原件/方案/课堂执行/课堂启动与提交约定.md、系统原件/方案/课堂执行/实施与个人档案口径.md、系统原件/方案/课堂执行/逐日配图与展示.md、系统原件/资料/教学备课母本/主干方法/一元导数与微分.md、系统原件/资料/教学备课母本/主干方法/线代乙-秩方程组向量组.md、系统原件/资料/教学备课母本/主干方法/线代甲-行列式与矩阵.md
+## A 接手报告核准后、搁置中用“取”取下一份固定稿（应拒）
+当前段已按用户授权搁置：按17天日表用 核 发两份独审的当场稿，或先“应试调度 --动作 恢复”。
+## F 诊断净题一份审查
+不通过：发送闸门/会话/草稿/第03天/70-D03-repair-01-1-诊断净题.md（1 处），改好重新过闸，不能发送：
+  [闸S24] 需要 2 份与当前草稿一致的独立审查（不同审查者），现有效 1 份；写稿端与审查端均须为本次持权端，先运行 审查包 生成清单交给审查者
+## F 诊断净题两份审查
+通过：发送闸门/会话/草稿/第03天/70-D03-repair-01-1-诊断净题.md
+✅ 第3天·第25条
+## F 核答（一份审查加冷读）
+通过：发送闸门/会话/草稿/第03天/71-D03-repair-01-1-诊断核答.md
+✅ 第3天·第26条
+## B 跨到原第13课次、无挪动
+  [闸S19] 跳过了 D04-concept-03、D03-question-01、D03-question-04、D02-concept-02；挪动要用户同意，头部写“挪动：用户原话”
+## B 有挪动原话
+通过：发送闸门/会话/草稿/第03天/72-D13-concept-02-1-导数独做.md
+✅ 第3天·第27条
+位置 {'事件': 'D13-concept-02', '段': 1} 阶段 待提交 事件已完成 {'D03-opening-01': True, 'D03-retest-01': True, 'D03-repair-01': True} 放行 42
+## G 保存与远端读回
+"passed": true "pushed": true "commit": "f9ee045a3098c3bb5d10f548fe95ff634603279c" 
+f9ee045a3098c3bb5d10f548fe95ff634603279c	refs/heads/main
+系统原件/学习记录/学习事件记录.md: OK 系统原件/学习记录/系统状态.json: OK 
+## G 新会话恢复
+- **恢复位置（以此为准，不是日表第一项）**：D13-concept-02
+- 本课接续：上次教学放行第27条（净题）。当前第1段，等待作答提交。
+- 17天调度（2026-12-05开启，任务先后以此为准；原30课次停点仍为 D03-concept-03）：D03-concept-03（原第3课次·2026-12-03）、D04-concept-03（原第3课次·2026-12-03）、D03-repair-01（原第3课次·2026-12-03·已讲完）、D03-question-01（原第3课次·2026-12-04）、D03-question-04（原第3课次·2026-12-04）、D02-concept-02（原第2课次·2026-12-04）、D13-concept-02（原第13课次·2026-12-04）、D13-concept-03（原第13课次·2026-12-04）、D13-question-03（原第13课次·2026-12-04）、D13-concept-04（原第13课次·2026-12-04）、D02-question-01（原第2课次·2026-12-04）、D02-concept-03（原第2课次·2026-12-04）、D03-concept-01（原第4课次·2026-12-05）、D03-question-07（原第4课次·2026-12-05）、D04-concept-02（原第3课次·2026-12-05）、D04-question-01（原第3课次·2026-12-05）、D04-concept-01（原第4课次·2026-12-05）、D05-concept-01（原第5课次·2026-12-05）、D05-question-06（原第6课次·2026-12-05）、D21-concept-01（原第21课次·2026-12-05）、D04-question-02（原第4课次·2026-12-05）、D05-question-03（原第5课次·2026-12-05）
+- 搁置：D03-concept-03 第5段（搁置未完，原阶段待提交）。搁置不等于完成或掌握；后续真题需要时用“发送闸门.py 应试调度 --动作 恢复”接回。
+下列交接及学习记录引文作历史对账。引文的“发开场”安排限于本轮开场尚未放行时；此次以本课接续为准。
+{'事件': 'D13-concept-02', '第几段': 1, '阶段': '待提交', '唯一下一动作': '当前第1段，等待作答提交。', '原30课次停点': {'课次': 3, '事件': 'D03-concept-03'}} 搁置 ['搁置未完']
+## A 恢复原A（当前段待提交时）
+当前段还没办完，不能恢复搁置段
+## G 新会话执行台
+当前任务　第3课次第5段原A尚未作答；学习者2026-12-05同意先搁置（开课后用应试调度登记，不算完成或掌握），按17天日表先做12月3日诊断；不重复发送原号17。
+接续动作　2026-12-05 05:48 已按“开始今天的课”开课，尚未发出教学消息。接续时先刷新简报、发接手报告，再开启应试调度并登记原A搁置，按17天逐日任务先做12月3日函数、极限、连续与行列式、秩、方程组诊断，再接12月4日、5日；不重复发送原号17。
+17天调度（2026-12-05开启）　D03-concept-03（原第3课次，2026-12-03，搁置未完）、D04-concept-03（原第3课次，2026-12-03，未开始）、D03-repair-01（原第3课次，2026-12-03，已讲完）、D03-question-01（原第3课次，2026-12-04，未开始）、D03-question-04（原第3课次，2026-12-04，未开始）、D02-concept-02（原第2课次，2026-12-04，未开始）、D13-concept-02（原第13课次，2026-12-04，进行中）、D13-concept-03（原第13课次，2026-12-04，未开始）、D13-question-03（原第13课次，2026-12-04，未开始）、D13-concept-04（原第13课次，2026-12-04，未开始）、D02-question-01（原第2课次，2026-12-04，未开始）、D02-concept-03（原第2课次，2026-12-04，未开始）、D03-concept-01（原第4课次，2026-12-05，未开始）、D03-question-07（原第4课次，2026-12-05，未开始）、D04-concept-02（原第3课次，2026-12-05，未开始）、D04-question-01（原第3课次，2026-12-05，未开始）、D04-concept-01（原第4课次，2026-12-05，未开始）、D05-concept-01（原第5课次，2026-12-05，未开始）、D05-question-06（原第6课次，2026-12-05，未开始）、D21-concept-01（原第21课次，2026-12-05，未开始）、D04-question-02（原第4课次，2026-12-05，未开始）、D05-question-03（原第5课次，2026-12-05，未开始）
+搁置　D03-concept-03 第5段　搁置未完　原阶段待提交　2026-12-05T11:57:00+08:00　原话：选择方案1：暂时跳过原A，优先完成新17天应试计划第1天的诊断课程。
+闸门停点　D13-concept-02 第1段　阶段 待提交
+本日课前交接（实际进度以最新原答为准）　学习者要求今天从17天计划12月3日内容学到12月5日内容，当天上限900分钟（一次性）。原A（第3课次D03-concept-03第5段）经学习者同意先搁置、保留未完，后续真题需要伴随与求逆时先接回；不重发原号17。先做12月3日函数、极限、连续与行列式、秩、方程组诊断，再按逐日教学任务推进12月4日、5日；实际进度以原答为准。
+今日一次性授权　上限 900 分钟（常规 300），授权人 学生本人（用户），仅限 2026-12-05，不结转；原因：用户要求今天学完17天计划12月3日至5日的任务；只对当天有效，12月6日起恢复每日300分钟，12月3日、4日未用分钟不结转，教师后台、备课、审查和等待不计学习时间
+## A 当天未开课时运行应试调度（另一隔离副本，删去12-05开课记录）
+"passed": true
+已删去12-05开课记录，剩 ['2026-12-04T09:28:26+08:00']
+先按用户今天的开课口令开课，再办理应试调度。
+
+=================== phone_runtime ready（副本，核 nextAction 等同步件）
+{'passed': True, 'errors': []}
+
+=================== 274原问覆盖复核（副本）
+matrix matches all source ids, gap, classifications and dated slots
+all original fixed retest reservations retained
+first-use original event budget and mandatory teach roles preserved
+
+=================== 发送闸门自检（副本）
+自检：写明条目 701 条、对照表 701 条、未落点或原文已改 0 条；回归样例 149/149 达期望；宽度校准 {'窄屏版总数': 307, '窄屏版误报': 41, '原式总数': 307, '原式漏报': 0}；通过
+
+=================== 原有验收：验收运行（五场）
+{"五场通过": 5, "保护哨兵": true, "冲突拒绝": true, "正式课堂写入": 0}
+通过。首讲、适配、补救、恢复、教学链、保护、独立整卷及输出后正式原件均已复核。
+
+=================== 原有验收：冷启动实测（五场）
+{"五场通过": 5, "保护哨兵": true, "冲突拒绝": true, "正式课堂写入": 0}
+
+=================== 正式检出学习记录指纹（测试前后应一致）
+d939d0d5a1e7e1df3292766aa3be571d762693047eebc911397c7cab7916c7fd  系统原件/学习记录/学习事件记录.md
+学习事件记录与 HEAD 相同
+
+# 附：测试脚本原文（便于复跑）
+
+## /tmp/ft/run_all.sh
+#!/bin/bash
+# 定稿代码全套测试：所有操作在 /tmp/ft 隔离副本；审查回执为测试夹具，不进正式仓库。
+export MATH2_CHROMIUM=/usr/bin/google-chrome
+cd /home/claude/math2 && echo "正式检出 HEAD $(git rev-parse --short HEAD)；发送闸门.py sha256 $(sha256sum 发送闸门.py | cut -d' ' -f1)；执行台 sha256 $(sha256sum 进度/方法体系工作/首讲试行/17天执行台.py | cut -d' ' -f1)；教学判断 sha256 $(sha256sum 进度/方法体系工作/首讲试行/实测验收/教学判断.py | cut -d' ' -f1)"
+rm -rf /tmp/ft/w && git clone -q --no-local /home/claude/math2 /tmp/ft/w && python3 - <<'EOF'
+import subprocess,shutil,os
+os.chdir('/home/claude/math2')
+for x in subprocess.run(['git','status','--porcelain','-z','-uall'],capture_output=True).stdout.decode().split('\0'):
+    if x:
+        f=x[3:]; d='/tmp/ft/w/'+f; os.makedirs(os.path.dirname(d),exist_ok=True); shutil.copy2(f,d)
+EOF
+cp -r /home/claude/math2/发送闸门/node_modules /tmp/ft/w/发送闸门/
+cd /tmp/ft/w
+echo; echo "=================== 单元测试 units.py（命令：python3 -B /tmp/ft/units.py，在正式工作区副本）"; python3 -B /tmp/ft/units.py 2>&1 | grep -v 主控
+echo; echo "=================== 容量与复验 units2.py（命令：python3 -B /tmp/ft/units2.py）"; python3 -B /tmp/ft/units2.py 2>&1 | grep -v 主控
+echo; echo "=================== 端到端预演 chain2.sh（新会话接管、开启、搁置、接手报告、诊断、跨课次、保存读回、新会话恢复、未开课拒绝）"; bash /tmp/ft/chain2.sh 2>&1 | grep -v "^>"
+echo; echo "=================== phone_runtime ready（副本，核 nextAction 等同步件）"; cd /tmp/ft/w && python3 -B phone_runtime.py ready 2>&1 | tail -1 | python3 -c "import sys,json;d=json.loads(sys.stdin.read());print({k:d[k] for k in ('passed','errors')})"
+echo; echo "=================== 274原问覆盖复核（副本）"; cd /tmp/ft/w && python3 -B 进度/方法体系工作/首讲试行/真题覆盖审计/复核.py 2>&1 | tail -3
+echo; echo "=================== 发送闸门自检（副本）"; cd /tmp/ft/w && python3 -B 发送闸门.py 自检 2>&1 | grep -v 主控 | tail -1
+echo; echo "=================== 原有验收：验收运行（五场）"; cd /tmp/ft/w/进度/方法体系工作/首讲试行/实测验收 && timeout 1500 python3 -B 验收运行.py --repo ../../../.. 2>&1 | tail -3
+echo; echo "=================== 原有验收：冷启动实测（五场）"; timeout 1500 python3 -B 恢复/冷启动实测.py --repo ../../../.. 2>&1 | tail -2
+echo; echo "=================== 正式检出学习记录指纹（测试前后应一致）"; cd /home/claude/math2 && sha256sum 系统原件/学习记录/学习事件记录.md && git diff --quiet HEAD -- 系统原件/学习记录/学习事件记录.md && echo "学习事件记录与 HEAD 相同"
+
+## /tmp/ft/units.py
+"""定稿代码单元测试：在正式会话副本上调用闸门、执行台与教学判断的函数。只读正式文件，副本内改动测后还原。"""
+import sys, json, copy, subprocess, importlib.util
+sys.argv=['x']; sys.path.insert(0,'.')
+spec=importlib.util.spec_from_file_location('g','发送闸门.py'); g=importlib.util.module_from_spec(spec); spec.loader.exec_module(g)
+base=json.load(open('发送闸门/会话/第03天.json'))
+Q='选择方案1：暂时跳过原A，优先完成新17天应试计划第1天的诊断课程。'
+T0='2026-12-05T07:10:00+08:00'
+rows=g.yingshi_snapshot('2026-12-05')
+openact={'动作':'开启','时间':T0,'原话':Q,'日期':'2026-12-05','事件':rows}
+park={'动作':'搁置','时间':'2026-12-05T07:11:00+08:00','原话':Q,'事件':'D03-concept-03','段':5}
+def apply(acts):
+    st=copy.deepcopy(base)
+    for a in acts:
+        e=g.apply_yingshi_action(st,copy.deepcopy(a))
+        if e: return st,e
+    return st,''
+def show(label, acts):
+    print(label,'→',apply(acts)[1] or '成立')
+def replay(label, log, upper=None, mutate=None):
+    rec,e=apply(log); rec['应试调度记录']=copy.deepcopy(log)
+    if mutate: mutate(rec)
+    ok=g.match_session_state(copy.deepcopy(base), rec, upper=upper)
+    print(label,'→','重放一致' if ok else '重放不一致，拒保存')
+BODY='【段首】\n测试标题\n这一段用来测试，学完能解决本题。\n承接上一段。\n\n读完请回“继续”。'
+def order(label, st, typ, event, seg, extra=None):
+    h={'类型':typ,'天':'3','事件':event,'段':str(seg),'段名':'测试','下一段':'乘积与转置的逆'}; h.update(extra or {}); h['_body']=BODY
+    ctx=g.build_ctx(st,h); ctx['全日流程']=True
+    r=[m for _,m in g.check_progress(typ,h,g.sections(BODY),3,event,seg,st,ctx)]
+    print(label,'→',r or '课序通过','｜两份独审' if ctx.get('应试双审') or (typ in ('讲解','净题') and event in (ctx.get('应试事件') or [])) else '')
+print('# 一、开启与搁置（A，J37）')
+print('A0 截至12-05的17天事件：', '、'.join(f'{e}({d})' for e,d in g.yingshi_event_ids('2026-12-05')))
+show('A1 正常开启后搁置原A',[openact,park])
+show('A2 未开启先搁置',[park])
+show('A3 搁置无原话',[openact,dict(park,原话='')])
+st,_=apply([openact,park]); print('A4 搁置后：阶段',st['阶段'],'｜放行条数不变',st['放行']==base['放行'],'｜已完成不变',st['事件已完成']==base['事件已完成'],'｜搁置',st['搁置'][0]['状态'],'｜待发小结已收存',bool(st['搁置'][0]['待发小结']))
+show('A5 已搁置再搁置',[openact,park,park])
+st2,_=apply([openact,park]); st2['位置']={'事件':'D03-repair-01','段':1}; st2['阶段']='待提交'
+print('A6 →', g.apply_yingshi_action(copy.deepcopy(st2),{'动作':'恢复','时间':'t','原话':'恢复原A','事件':'D03-concept-03','段':5}) or '成立')
+st3,_=apply([openact,park]); st3['位置']={'事件':'D03-repair-01','段':1}; st3['阶段']='段完'
+e=g.apply_yingshi_action(st3,{'动作':'恢复','时间':'t','原话':'恢复原A','事件':'D03-concept-03','段':5})
+print('A7 段完后恢复 →', e or '成立', st3['位置'], st3['阶段'], '待发小结已接回' if st3.get('待发小结') else '无待发小结')
+show('A8 恢复无原话',[openact,park,{'动作':'恢复','时间':'t','原话':'','事件':'D03-concept-03','段':5}])
+print('# 二、开启记录防伪（J37 b、c）')
+show('X1 预开12-19（时间仍12-05）',[dict(openact,日期='2026-12-19',事件=g.yingshi_snapshot('2026-12-19'))])
+r=copy.deepcopy(rows); r[3]=dict(r[3],kind='concept',rangeIds=[]); show('X2 改原问事件种类、清空原题范围',[dict(openact,事件=r)])
+r=copy.deepcopy(rows); r[0]=dict(r[0],原课次=2); show('X3 改原课次',[dict(openact,事件=r)])
+show('X4 加入整卷事件',[dict(openact,事件=rows+[dict(rows[0],id='D25-paper-01')])])
+show('X5 只留一项',[dict(openact,事件=rows[:1])])
+show('X6 整表倒序',[dict(openact,事件=list(reversed(rows)))])
+print('# 三、保存重放（篡改与时间）')
+replay('Y0 正常开启+搁置',[openact,park])
+replay('Y1 停点改段完',[openact,park],mutate=lambda s:s.update(阶段='段完'))
+replay('Y2 搁置改已完成',[openact,park],mutate=lambda s:s['搁置'][0].update(状态='已完成'))
+replay('Y3 删搁置记录',[openact,park],mutate=lambda s:s.update(应试调度记录=s['应试调度记录'][:1]))
+replay('Y4 记录里改事件种类',[openact,park],mutate=lambda s:s['应试调度记录'][0]['事件'][3].update(kind='concept'))
+fut=dict(openact,时间='2026-12-19T07:10:00+08:00',日期='2026-12-19',事件=g.yingshi_snapshot('2026-12-19'))
+print('Y5 时间日期一起写12-19并带当日整表：apply →', apply([fut])[1] or '成立')
+replay('Y5 同上保存重放',[fut])
+replay('Y6 开启时间05:00（早于当天05:48开课）',[dict(openact,时间='2026-12-05T05:00:00+08:00')])
+replay('Y7 开启时间12-04 10:00',[dict(openact,时间='2026-12-04T10:00:00+08:00',日期='2026-12-04',事件=g.yingshi_snapshot('2026-12-04'))])
+replay('Y8 正常开启，但其后放行时间早于开启',[openact],upper='2026-12-05T07:00:00+08:00')
+nob=copy.deepcopy(base); nob['开课记录']=[x for x in nob['开课记录'] if not str(x.get('时间','')).startswith('2026-12-05')]
+rec=copy.deepcopy(nob); e=g.apply_yingshi_action(rec,copy.deepcopy(openact)); rec['应试调度记录']=[openact]
+print('Y9 当天没有开课记录、07:10开启、其后放行08:00（只靠同日开课规则拦）→', '重放一致' if g.match_session_state(copy.deepcopy(nob), rec, upper='2026-12-05T08:00:00+08:00') else '重放不一致，拒保存', '｜apply:', e or '成立')
+print('# 四、课序（B、C、H）')
+st,_=apply([openact,park])
+order('B1 搁置后发诊断 D03-repair-01 净题', st,'净题','D03-repair-01',1)
+order('B2 越过12-03、12-04首项直接到原第13课次 D13-concept-02', st,'讲解','D13-concept-02',1)
+order('B3 同上写挪动原话', st,'讲解','D13-concept-02',1,{'挪动':['（测试）先做导数']})
+order('B4 原课次日表外的 D06-concept-02', st,'讲解','D06-concept-02',1)
+order('B5 17天首项 D04-concept-03 第1段', st,'讲解','D04-concept-03',1)
+order('B6 D04-concept-03 从第2段开始', st,'讲解','D04-concept-03',2)
+order('Z1 搁置段对原A发重讲', st,'重讲','D03-concept-03',5,{'学生原话':['再讲一遍']})
+order('C1 原课次日表下一项 D03-question-01（17天排在12-04，原题须写）', st,'讲解','D03-question-01',1)
+done=copy.deepcopy(st); done['阶段']='段完'
+for e in ['D04-concept-03','D03-repair-01','D03-question-01','D03-question-04','D02-concept-02','D13-concept-02','D13-concept-03','D13-question-03','D13-concept-04','D02-question-01','D02-concept-03']:
+    done['事件已完成'][e]=True
+done['位置']={'事件':'D02-concept-03','段':2}   # 模拟：12-03、12-04 各项已讲完，停在12-04最后一项之后
+nd=copy.deepcopy(done); nd['事件已完成'].pop('D02-concept-03'); nd['位置']={'事件':'D02-question-01','段':1}
+order('H3 12月4日矩阵 D02-concept-03（前面事件完成后）', nd,'讲解','D02-concept-03',1)
+order('H4a 12月5日原函数 D03-concept-01（原第4课次）', done,'讲解','D03-concept-01',1)
+order('H4b 12月5日线性方程组 D04-concept-02（越过12-05前项）', done,'讲解','D04-concept-02',1)
+order('H4c 同上写挪动原话', done,'讲解','D04-concept-02',1,{'挪动':['（测试）先做线性方程组']})
+open0=copy.deepcopy(base); open0.pop('应试调度',None)
+order('C2 未开启应试调度（旧行为）发 D02-concept-02', open0,'讲解','D02-concept-02',1)
+print('C3 12-06开启时新增事件：', [e for e,_ in g.yingshi_event_ids('2026-12-06')][len(g.yingshi_event_ids('2026-12-05')):])
+print('# 五、教学判断（E）与授权核对（D9—D12）')
+for dom in ('矩阵','复合函数','极限条件','推导依据'):
+    d=json.loads(subprocess.run([sys.executable,'-B','进度/方法体系工作/首讲试行/实测验收/教学判断.py','--repo','.','--领域',dom],capture_output=True,text=True).stdout)
+    t=d['针对本领域的教学']; print(f'E {dom}：依据',t['依据'],'｜首个动作：',t['首个动作'],'｜新格式证据',d.get('新格式能力证据'))
+
+## /tmp/ft/units2.py
+"""容量（D）与预约复验（R1）。在隔离副本内临时改用时账和系统状态，测后还原。"""
+import sys, json, copy, subprocess, importlib.util, shutil
+T='系统原件/学习记录/每日实际用时.json'; S='系统原件/学习记录/系统状态.json'
+shutil.copy(T,'/tmp/ft/timing.bak'); shutil.copy(S,'/tmp/ft/state.bak')
+orig=json.load(open(T,encoding='utf-8'))
+G=orig['一次性容量授权']['2026-12-05']
+print('正式授权条目：', json.dumps(G,ensure_ascii=False))
+def part(n,label): return {"日期":"2026-12-05","片段号":label,"容量槽":"首讲示范","占窗分钟":n,"有效分钟":n,"记录位置":"隔离测试","计时依据":"隔离测试模拟"}
+def desk(label, timing, day='2026-12-05'):
+    json.dump(timing,open(T,'w'),ensure_ascii=False)
+    r=subprocess.run([sys.executable,'-B','进度/方法体系工作/首讲试行/17天执行台.py','--日期',day],capture_output=True,text=True)
+    out=[l for l in (r.stdout+r.stderr).splitlines() if any(k in l for k in ('授权','结余','已结清','计划上限','Error','超过'))]
+    print(f'{label} → 返回码{r.returncode}｜'+'｜'.join(out))
+def with_parts(ps, grant=True):
+    t=copy.deepcopy(orig)
+    if not grant: t.pop('一次性容量授权',None)
+    t['天']['3'].setdefault('应试片段',[]).extend(ps); return t
+print('# 六、容量（D）')
+desk('D1 有授权、登记900分钟', with_parts([part(600,'T1'),part(300,'T2')]))
+desk('D2 有授权、登记901分钟', with_parts([part(600,'T1'),part(301,'T2')]))
+desk('D3 无授权、登记301分钟', with_parts([part(301,'T1')],grant=False))
+desk('D4 有授权，查12月6日', with_parts([part(600,'T1')]), day='2026-12-06')
+t=with_parts([]); t['一次性容量授权']={'2026-12-06':dict(G,适用日期='2026-12-05')}; desk('D5 键与适用日期不一致', t)
+t=with_parts([]); t['一次性容量授权']={'2026-12-05':dict(G,上限分钟=1200)}; desk('D6 授权超过900', t)
+t=with_parts([]); t['一次性容量授权']={'2026-12-05':{k:v for k,v in G.items() if k!='原话'}}; desk('D7 授权缺原话', t)
+t=with_parts([]); t['一次性容量授权']={'2026-12-03':dict(G,适用日期='2026-12-03')}; desk('D8 给已结清的12月3日补授权', t)
+shutil.copy('/tmp/ft/timing.bak',T)
+sys.argv=['x']
+spec=importlib.util.spec_from_file_location('j','进度/方法体系工作/首讲试行/实测验收/教学判断.py'); j=importlib.util.module_from_spec(spec); spec.loader.exec_module(j)
+sch=json.load(open('进度/方法体系工作/首讲试行/17天应试日表.json',encoding='utf-8'))
+def slots(label, grants, offers):
+    x=copy.deepcopy(orig); x['一次性容量授权']=grants
+    try: print(label,'→',j.available_slots(sch,x,offers))
+    except ValueError as e: print(label,'→ 拒绝：',e)
+slots('D9 正式授权排600', {'2026-12-05':G}, [{'日期':'2026-12-05','容量槽':'首讲示范','分钟':600}])
+slots('D10 授权两槽合计901', {'2026-12-05':G}, [{'日期':'2026-12-05','容量槽':'首讲示范','分钟':600},{'日期':'2026-12-05','容量槽':'撤助与原题','分钟':301}])
+slots('D11 上限改5000排4000', {'2026-12-05':dict(G,上限分钟=5000)}, [{'日期':'2026-12-05','容量槽':'首讲示范','分钟':4000}])
+slots('D12 键12-06、适用日期12-05', {'2026-12-06':G}, [{'日期':'2026-12-06','容量槽':'首讲示范','分钟':800}])
+slots('D13 缺授权人', {'2026-12-05':{k:v for k,v in G.items() if k!='授权人'}}, [{'日期':'2026-12-05','容量槽':'首讲示范','分钟':100}])
+slots('D14 无授权，12-06首讲示范150', {}, [{'日期':'2026-12-06','容量槽':'首讲示范','分钟':150}])
+print('# 七、预约复验（E、R1）')
+item={"来源证据":"F044","实际学习日期":"2026-12-05","可分配":[{"日期":"2026-12-06","容量槽":"提取","分钟":10}]}
+json.dump(item,open('/tmp/ft/retest_f044.json','w'),ensure_ascii=False)
+r=subprocess.run([sys.executable,'-B','进度/方法体系工作/首讲试行/实测验收/教学判断.py','--repo','.','--领域','矩阵','--复验','/tmp/ft/retest_f044.json'],capture_output=True,text=True)
+print('E 输入',json.dumps(item,ensure_ascii=False)); print('E 用11月的F044按12-05预约 → 返回码',r.returncode,'｜',(r.stderr.strip().splitlines() or [''])[-1])
+st=json.load(open(S,encoding='utf-8'))
+fake={"id":"F999","event":"D03-repair-01","day":3,"task":"隔离测试模拟作答","result":"模拟","support":"无","path":"作答照片/隔离测试.jpg",
+  "应试能力观察":{"知识点":"矩阵","行为":"作答","日期":"2026-12-05","原答":"作答照片/隔离测试.jpg","母题":"隔离测试母题","正确":True,"有帮助":False,"看过答案":False,"此前未见":True}}
+st['formalEvidence'].append(fake); json.dump(st,open(S,'w'),ensure_ascii=False,indent=2)
+item={"来源证据":"F999","实际学习日期":"2026-12-05","可分配":[{"日期":"2026-12-06","容量槽":"提取","分钟":10},{"日期":"2026-12-08","容量槽":"提取","分钟":10},{"日期":"2026-12-12","容量槽":"当卷原排复练与余量","分钟":10}]}
+json.dump(item,open('/tmp/ft/retest_f999.json','w'),ensure_ascii=False)
+cmd=[sys.executable,'-B','进度/方法体系工作/首讲试行/实测验收/教学判断.py','--repo','.','--领域','矩阵','--复验','/tmp/ft/retest_f999.json']
+print('R1 临时加入的模拟证据：',json.dumps(fake,ensure_ascii=False)); print('R1 输入：',json.dumps(item,ensure_ascii=False)); print('R1 命令：python3 -B 进度/方法体系工作/首讲试行/实测验收/教学判断.py --repo . --领域 矩阵 --复验 /tmp/ft/retest_f999.json')
+r=subprocess.run(cmd,capture_output=True,text=True)
+k=r.stdout.find('}\n['); print('R1 返回码',r.returncode,'｜预约输出：'); print(r.stdout[k+2:] if k>=0 else r.stdout[-800:]+r.stderr[-500:])
+shutil.copy('/tmp/ft/state.bak',S)
+print('还原后系统状态与备份一致：', open(S,'rb').read()==open('/tmp/ft/state.bak','rb').read(), '｜用时账一致：', open(T,'rb').read()==open('/tmp/ft/timing.bak','rb').read())
+
+## /tmp/ft/chain2.sh
+#!/bin/bash
+# 端到端隔离预演：所有操作在 /tmp/ft/chain 副本，远端是本地裸库；审查回执为测试夹具，不进入正式仓库。
+set -u
+export MATH2_CHROMIUM=/usr/bin/google-chrome
+R=/tmp/ft/chain; rm -rf $R; mkdir -p $R; git clone -q --no-local /home/claude/math2 $R/work
+cd /home/claude/math2 && python3 - <<'EOF'
+import subprocess,shutil,os
+for x in subprocess.run(['git','status','--porcelain','-z','-uall'],capture_output=True).stdout.decode().split('\0'):
+    if x:
+        f=x[3:]; d='/tmp/ft/chain/work/'+f; os.makedirs(os.path.dirname(d),exist_ok=True); shutil.copy2(f,d)
+EOF
+cp -r /home/claude/math2/发送闸门/node_modules $R/work/发送闸门/
+cd $R/work && git -c user.name=t -c user.email=t@t add -A && git -c user.name=t -c user.email=t@t commit -qm "隔离预演基线
+
+Teaching-Client: Claude" && git clone -q --bare . ../remote.git && git remote set-url origin ../remote.git && git fetch -q origin
+G="python3 -B 发送闸门.py"; D=发送闸门/会话/草稿/第03天; FR="python3 -B /tmp/ys/fake_review.py"
+echo "## H0 新会话接管（隔离）"; timeout 900 python3 -B 协作同步.py start --actor Claude --takeover "隔离预演" 2>&1 | grep -o '"passed": [a-z]*' | head -1
+Q="选择方案1：暂时跳过原A，优先完成新17天应试计划第1天的诊断课程。"
+echo "## A 开启前搁置"; $G 应试调度 --动作 搁置 --原话 "$Q" 2>&1 | grep -v 主控 | tail -1
+echo "## A 开启"; $G 应试调度 --原话 "$Q" 2>&1 | grep -v 主控 | tail -1 
+cat > $D/70-D03-repair-01-1-诊断净题.md <<'EOF'
+---
+类型：净题
+天：3
+事件：D03-repair-01
+段：1
+段名：诊断一
+自编：是
+核算：极限(lambda x: (sqrt(1+2*x)-1)/x, 0) == 1
+---
+【题目与条件】
+自编练习。求下面的极限。
+
+$$
+\lim_{x\to0}\frac{\sqrt{1+2x}-1}{x}
+$$
+
+【作答要求】
+写出完整过程，写完拍照发我
+EOF
+echo "## A 搁置前发诊断"; $G 试 $D/70-D03-repair-01-1-诊断净题.md 2>&1 | grep -v 主控 | grep "闸S19" | head -2
+echo "## A 无原话搁置"; $G 应试调度 --动作 搁置 2>&1 | grep -v 主控 | tail -1 
+cp 发送闸门/会话/第03天.json $R/pre.json
+echo "## A 搁置"; $G 应试调度 --动作 搁置 --原话 "$Q" 2>&1 | grep -v 主控 | tail -1
+python3 -c "
+import json;a=json.load(open('$R/pre.json'));b=json.load(open('发送闸门/会话/第03天.json'))
+print('放行不变',a['放行']==b['放行'],'| 事件已完成不变',a['事件已完成']==b['事件已完成'],'| 阶段',b['阶段'],'| 搁置',b['搁置'][0]['状态'])"
+sha256sum 系统原件/学习记录/学习事件记录.md 系统原件/学习记录/系统状态.json > $R/records.sha
+echo "## 刷新简报与接手报告"; timeout 900 python3 -B 协作同步.py card --actor Claude 2>&1 | grep "本课接续\|17天调度\|搁置：" 
+$G 接手报告模板 --会话类型 新会话 --模型 "Claude Opus 5.5" --强度 低 --昨日共 0 --已落实 0 2>/dev/null | grep -v 主控 > $D/69-接手报告.md
+$FR $D/69-接手报告.md a >/dev/null 2>&1; $G 核 $D/69-接手报告.md 2>&1 | grep -v 主控 | grep "✅\|闸" | head -2
+echo "## A 接手报告核准后、搁置中用“取”取下一份固定稿（应拒）"; $G 取 --只验 2>&1 | grep -v 主控 | tail -1
+echo "## F 诊断净题一份审查"; $FR $D/70-D03-repair-01-1-诊断净题.md b >/dev/null 2>&1; $G 核 $D/70-D03-repair-01-1-诊断净题.md 2>&1 | grep -v 主控 | grep "✅\|闸" | head -2
+echo "## F 诊断净题两份审查"; $FR $D/70-D03-repair-01-1-诊断净题.md c >/dev/null 2>&1; $G 核 $D/70-D03-repair-01-1-诊断净题.md 2>&1 | grep -v 主控 | grep "✅\|闸" | head -2
+cat > $D/71-D03-repair-01-1-诊断核答.md <<'EOF'
+---
+类型：核答
+天：3
+事件：D03-repair-01
+段：1
+段名：诊断一
+学生原答：（隔离预演模拟原答）分子有理化后得 2 除以 根号下1加2x 再加1，极限为1
+本事件完：是
+主法：YJ-1
+核算：极限(lambda x: 2/(sqrt(1+2*x)+1), 0) == 1
+---
+【核答】
+第1天学过极限：x 越来越接近 0 时，式子越来越接近的那个数。
+
+你把分子乘了共轭，得到的式子对，极限 1 对。
+
+【规范答卷】
+
+$$
+\lim_{x\to0}\frac{\sqrt{1+2x}-1}{x}
+$$
+
+$$
+=\lim_{x\to0}\frac{2}{\sqrt{1+2x}+1}=1
+$$
+EOF
+echo "## F 核答（一份审查加冷读）"; $FR $D/71-D03-repair-01-1-诊断核答.md d >/dev/null 2>&1; $G 核 $D/71-D03-repair-01-1-诊断核答.md 2>&1 | grep -v 主控 | grep "✅\|闸" | head -2
+cat > $D/72-D13-concept-02-1-导数独做.md <<'EOF'
+---
+类型：净题
+天：3
+事件：D13-concept-02
+段：1
+段名：复合求导独做
+自编：是
+核算：导数(lambda x: (3*x**2+1)**4, 1) == 1536
+---
+【题目与条件】
+自编练习。设 y 等于 3x 的平方加 1 的四次方，求 x 等于 1 处的导数。
+
+【作答要求】
+写出完整过程，写完拍照发我
+EOF
+echo "## B 跨到原第13课次、无挪动"; $FR $D/72-D13-concept-02-1-导数独做.md e >/dev/null 2>&1; $FR $D/72-D13-concept-02-1-导数独做.md f >/dev/null 2>&1; $G 试 $D/72-D13-concept-02-1-导数独做.md 2>&1 | grep -v 主控 | grep "闸S19" | head -2
+sed -i 's/^自编：是$/自编：是\n挪动：（隔离预演）先做12月4日的复合求导/' $D/72-D13-concept-02-1-导数独做.md; rm -f $D/72-*.json
+echo "## B 有挪动原话"; $FR $D/72-D13-concept-02-1-导数独做.md e >/dev/null 2>&1; $FR $D/72-D13-concept-02-1-导数独做.md f >/dev/null 2>&1; $G 核 $D/72-D13-concept-02-1-导数独做.md 2>&1 | grep -v 主控 | grep "✅\|闸" | head -3
+python3 -c "
+import json;s=json.load(open('发送闸门/会话/第03天.json'));print('位置',s['位置'],'阶段',s['阶段'],'事件已完成',s['事件已完成'],'放行',len(s['放行']))"
+echo "## G 保存与远端读回"; B=$(git rev-parse HEAD); mapfile -t F < <(git status --porcelain -z -uall | tr '\0' '\n' | sed '/^$/d;s/^...//')
+timeout 1200 python3 -B 协作同步.py save --base $B --actor Claude --message "隔离预演：搁置、诊断、跨课次" "${F[@]}" 2>&1 | tail -1 | grep -o '"passed": [a-z]*\|"pushed": [a-z]*\|"commit": "[0-9a-f]*"\|"error": "[^"]*"' | tr '\n' ' '; echo; git ls-remote origin refs/heads/main 
+sha256sum -c $R/records.sha | tr '\n' ' '; echo
+echo "## G 新会话恢复"; git clone -q --no-local $R/remote.git $R/work2; cp -r 发送闸门/node_modules $R/work2/发送闸门/; cd $R/work2
+timeout 900 python3 -B 协作同步.py start --actor Claude --takeover "隔离预演新会话" 2>&1 | grep "恢复位置（\|本课接续\|17天调度\|搁置：" 
+python3 -B 进度/方法体系工作/首讲试行/实测验收/恢复/恢复交接.py --repo . 2>&1 | python3 -c "import json,sys;d=json.load(sys.stdin);print({k:d[k] for k in ('事件','第几段','阶段','唯一下一动作','原30课次停点')}, '搁置', [s['状态'] for s in d['搁置']])"
+echo "## A 恢复原A（当前段待提交时）"; $G 应试调度 --动作 恢复 --事件 D03-concept-03 --段 5 --原话 "（隔离预演）恢复原A" 2>&1 | grep -v 主控 | tail -1
+echo "## G 新会话执行台"; python3 -B 进度/方法体系工作/首讲试行/17天执行台.py 2>&1 | grep "17天调度\|搁置\|闸门停点\|今日一次性授权\|当前任务"
+echo "## A 当天未开课时运行应试调度（另一隔离副本，删去12-05开课记录）"
+cd $R && git clone -q --no-local $R/remote.git $R/work3 && cp -r $R/work/发送闸门/node_modules $R/work3/发送闸门/ && cd $R/work3
+timeout 900 python3 -B 协作同步.py start --actor Claude --takeover "隔离预演：未开课测试" 2>&1 | grep -o '"passed": [a-z]*' | head -1
+python3 - <<'EOF'
+import json; p='发送闸门/会话/第03天.json'; s=json.load(open(p))
+s['开课记录']=[x for x in s['开课记录'] if not str(x.get('时间','')).startswith('2026-12-05')]
+json.dump(s,open(p,'w'),ensure_ascii=False,indent=1); print('已删去12-05开课记录，剩', [x['时间'] for x in s['开课记录']][-1:])
+EOF
+python3 -B 发送闸门.py 应试调度 --原话 "（隔离）开启" 2>&1 | grep -v 主控 | tail -1
+## 测试审查回执的来历
+链内“F”段的审查回执，是隔离副本里按回归夹具格式生成的测试回执（脚本 /tmp/ys/fake_review.py，不入库）。它只用来跑通放行、编号和保存重放这些机械环节，不代表任何真实审查，也从未进入正式仓库。

@@ -444,6 +444,65 @@
         "进度/讲课框架.md": "46dce4e623b8ec408ab6dc2964f10b6624c5b30cd5b7b81ab6bf1d93faedf749",
         "进度/进度说明.md": "2f4c44ff2d18515b3b5cc911f13a337dbfdc3b81c6de2f39b4fc6ee7824b8939"
       }
+    },
+    {
+      "by": "Claude",
+      "at": "2026-12-05T06:37:03+08:00",
+      "note": "应试期兼容整改：闸门新增应试调度（开启、搁置、恢复，跨原课次事件，两份独审），说明新增应试调度节，入口与简报摘要第1条补一句，简报第一节显示17天调度与搁置",
+      "files": {
+        "AGENTS.md": "cc03922b5abb654b63074bb0ace0c0c228ed7fdb23c5265fab07a0c6a990c32d",
+        "CLAUDE.md": "3b7a1e0e7477ac2a419c6ac615573411440118024ecc6b29982b2387161903cb",
+        "开课简报.py": "6322658f66f7c3105edd6476d48932419e7018fe6a42a1ee08ba916a81fea052",
+        "发送闸门/说明.md": "971c4a5a114f7c08b21926a63fb7ac077e90066f845fc84830c0276f47d89507"
+      }
+    },
+    {
+      "by": "Claude",
+      "at": "2026-12-05T07:06:27+08:00",
+      "note": "应试期兼容整改定稿：闸门应试调度（开启、搁置、恢复，跨原课次，两份独审，自编净题，搁置段禁重讲另起，开启只取当天、事件行与底账逐字一致），说明新增应试调度节，入口第3条补一句并注依据日期，简报显示17天调度与搁置；规则.json为对照与指纹确认",
+      "files": {
+        "AGENTS.md": "3473df2cb06fdb4b47f7ca94b5bf17fbb89f4ca547a45ebc0a88388c4ad6dc95",
+        "CLAUDE.md": "02ffb6d7a186017e751f6a1a614a7e3a399c44f2c04f0e1c012120a32e949ae2",
+        "开课简报.py": "6322658f66f7c3105edd6476d48932419e7018fe6a42a1ee08ba916a81fea052",
+        "发送闸门/说明.md": "1f43eb3cb2b67395349acc42dfd9c30ee1e0f34ec02d1d13ecfcd3e5dbeb79e3",
+        "发送闸门/规则.json": "e7661ffc922d57ac3accfe8cb3d871cc4665a5001231c40b45d1c6cb3d90f5c7"
+      }
+    },
+    {
+      "by": "Claude",
+      "at": "2026-12-05T07:19:19+08:00",
+      "note": "应试期兼容整改定稿（第三版）：开启事件表须与当日17天表整表一致、调度动作时间须在前后记录与保存时刻之间；说明“应试调度”保存条补写；其余同前",
+      "files": {
+        "AGENTS.md": "3473df2cb06fdb4b47f7ca94b5bf17fbb89f4ca547a45ebc0a88388c4ad6dc95",
+        "CLAUDE.md": "02ffb6d7a186017e751f6a1a614a7e3a399c44f2c04f0e1c012120a32e949ae2",
+        "开课简报.py": "6322658f66f7c3105edd6476d48932419e7018fe6a42a1ee08ba916a81fea052",
+        "发送闸门/说明.md": "a56d5c4e57380301fa9e3b87659b124b4487b6cfb3e4f937e8fc6e4f8959ad11",
+        "发送闸门/规则.json": "e7661ffc922d57ac3accfe8cb3d871cc4665a5001231c40b45d1c6cb3d90f5c7"
+      }
+    },
+    {
+      "by": "Claude",
+      "at": "2026-12-05T10:54:52+08:00",
+      "note": "应试期兼容整改定稿（第四版）：应试调度只在当天已开课后运行；其余同前",
+      "files": {
+        "AGENTS.md": "3473df2cb06fdb4b47f7ca94b5bf17fbb89f4ca547a45ebc0a88388c4ad6dc95",
+        "CLAUDE.md": "02ffb6d7a186017e751f6a1a614a7e3a399c44f2c04f0e1c012120a32e949ae2",
+        "开课简报.py": "6322658f66f7c3105edd6476d48932419e7018fe6a42a1ee08ba916a81fea052",
+        "发送闸门/说明.md": "a56d5c4e57380301fa9e3b87659b124b4487b6cfb3e4f937e8fc6e4f8959ad11",
+        "发送闸门/规则.json": "e7661ffc922d57ac3accfe8cb3d871cc4665a5001231c40b45d1c6cb3d90f5c7"
+      }
+    },
+    {
+      "by": "Claude",
+      "at": "2026-12-05T11:32:03+08:00",
+      "note": "应试期兼容整改定稿（第五版）：调度动作须在同一天开课之后（命令与重放都核）；其余同前",
+      "files": {
+        "AGENTS.md": "3473df2cb06fdb4b47f7ca94b5bf17fbb89f4ca547a45ebc0a88388c4ad6dc95",
+        "CLAUDE.md": "02ffb6d7a186017e751f6a1a614a7e3a399c44f2c04f0e1c012120a32e949ae2",
+        "开课简报.py": "6322658f66f7c3105edd6476d48932419e7018fe6a42a1ee08ba916a81fea052",
+        "发送闸门/说明.md": "e4dae87c591c7cf12fde590e348b70086715a9d48996f1a6cd2e4d441d237150",
+        "发送闸门/规则.json": "e7661ffc922d57ac3accfe8cb3d871cc4665a5001231c40b45d1c6cb3d90f5c7"
+      }
     }
   ],
   "note": "reviewed=经非作者复核、摘要已覆盖的规则版本；pending=作者已更新摘要、待另一端复核的改动。与 reviewed 不同的规则文件，新会话都须读改动部分。"

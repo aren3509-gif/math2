@@ -86,8 +86,17 @@ def recover(root):
         raise ValueError("现行课堂与正式课次不同，教师先对账。")
     course = session or {}
     where = course.get("位置") or {}
+    schedule = course.get("应试调度") or {}
+    scheduled = [r["id"] for r in schedule.get("事件", [])]
+    lesson_event = eid
     if where and where.get("事件") != eid:
-        raise ValueError("本段实际课堂事件与正式任务不同，教师先对账。")
+        # 17天调度可跨原课次取事件；原30课次停点仍以正式任务为准，两层分别报告。
+        if where.get("事件") not in scheduled:
+            raise ValueError("本段实际课堂事件与正式任务不同，教师先对账。")
+        eid = where["事件"]
+        event = events.get(eid)
+        if not event:
+            raise ValueError("17天调度事件不在原事件底账，教师先对账。")
     evidence = state.get("formalEvidence", [])
     key = task.get("lastEvidence")
     found = [e for e in evidence if e["id"] == key]
@@ -121,7 +130,9 @@ def recover(root):
         if not remaining and phase:
             remaining = [next_note.split("。", 1)[-1] or phase]
         invitation = str(task.get("nextAction") or "")
-        if invitation.startswith(("等待本人明确开课", "等本人明确开课", "等用户明确开课")):
+        if scheduled and session and course.get("已开课"):
+            action = next_note.split("。", 1)[-1] or next_note
+        elif invitation.startswith(("等待本人明确开课", "等本人明确开课", "等用户明确开课")):
             action = invitation.split("。", 1)[0] + "。"
         elif session and course.get("已开课") and scoped:
             action = next_note.split("。", 1)[-1] or next_note
@@ -143,7 +154,12 @@ def recover(root):
             "原题范围": [] if restricted else event.get("rangeIds", []),
             "最后真实作答": answer, "同事件帮助史": relevant_help, "未完成事项": remaining,
             "唯一下一动作": action, "保护": restricted or restricted_last,
-            "本次新增掌握认证": 0, "当前流水数": len(releases), "来源": [STATE.as_posix(), "发送闸门/会话/当前.json",
+            "本次新增掌握认证": 0, "当前流水数": len(releases),
+            "原30课次停点": {"课次": day, "事件": lesson_event},
+            "17天调度": [{"事件": r["id"], "原课次": r["原课次"], "应试日期": r["应试日期"],
+                        "已讲完": bool(course.get("事件已完成", {}).get(r["id"]))} for r in schedule.get("事件", [])],
+            "搁置": [{k: s.get(k) for k in ("事件", "段", "阶段", "状态", "时间", "原话")} for s in course.get("搁置", [])],
+            "来源": [STATE.as_posix(), "发送闸门/会话/当前.json",
             f"发送闸门/会话/第{day:02d}天.json", EVENTS.as_posix()]}
 
 
